@@ -149,163 +149,8 @@ const coreCover = (page: any): Promise<number> => page.evaluate(() => {
 
 // ------------------------------------------------------------------ gallery
 async function gallery(viewport: { width: number; height: number }, mobile: boolean, label: string) {
-  console.log(`\ngallery ${label}`);
-  const { page, errors, thirdParty, requests, close } = await open(viewport, mobile);
-  await page.goto(srv.url('index.html'));
-  await page.waitForFunction(() => document.documentElement.dataset.gallery === 'ready', null, { timeout: 20000 });
-  // ---- the lander ---- six featured cards, then every other family and home in a native <details> (reference/story/lander.md): the cards are in two lists
-  const CARDS = '#grid .card, #grid-rest .card';
-  const cards = await page.$$eval(CARDS, (els: Element[]) => els.length);
-  ok(cards === HOMES, `${cards} cards`);
-  const featured = await page.$$eval('#grid .card', (els: Element[]) => els.length);
-  ok(featured >= 1 && featured <= 6, `${featured} featured cards in the first list, every other family and home behind "Show every family and home"`);
-  // a family's card is headed by the family ("The Brennan family of Wrenfield": the three flagship homes share a name) and names its home on the line under it, so the
-  // names that must be distinct and clean are the HOMES': that line for a family's card, the heading for a home's own
-  const titles: string[] = await page.$$eval(CARDS, (els: HTMLElement[]) => els.map(e => ((e.querySelector('.home-line')?.textContent || '').split(' · ')[0]) || e.querySelector('h3')!.textContent || ''));
-  const headings: string[] = await page.$$eval('.card h3', (els: Element[]) => els.map(e => e.textContent || ''));
-  ok(titles.length === HOMES && headings.length === HOMES && ![...titles, ...headings].some(t => /base\s*game|basegame|\bBG\b/i.test(t)) && new Set(titles).size === HOMES, `the homes' names on the cards carry no Sims jargon and are all distinct (${titles.slice(0, 3).join(', ')}, …)`);
-  const familyHeads: string[] = await page.$$eval('.card-family h3', (els: Element[]) => els.map(e => e.textContent || ''));
-  ok(new Set(familyHeads).size === familyHeads.length, `every family's heading is its own, the three Brennan homes told apart (${familyHeads.slice(0, 2).join(' | ')} …)`);
-  // no builder is credited anywhere: no credit line on a card, no builds list, no credits block, and not the word "by" on a card; the footer is the brand line, the sign-off,
-  // the company links, the fine print, every home's page and the copyright
-  const credited = await page.evaluate(() => ({
-    spans: document.querySelectorAll('.credit, #builds, #builds-list, .builds, [data-stat="builders"]').length,
-    cardText: Array.from(document.querySelectorAll('.card .facts')).map(c => c.textContent || '').filter(t => /\bby\b/i.test(t)).length,
-    titles: Array.from(document.querySelectorAll('.card [title], .card [aria-label]')).map(e => `${e.getAttribute('title') || ''} ${e.getAttribute('aria-label') || ''}`).filter(t => /\bsims\b|credit/i.test(t)).length,
-    foot: (document.querySelector('.site-foot') as HTMLElement).innerText,
-    search: (document.querySelector('#q') as HTMLInputElement).placeholder,
-  }));
-  ok(credited.spans === 0 && credited.cardText === 0 && credited.titles === 0, `no card, tooltip or footer list credits a builder (${credited.spans} credit elements, ${credited.cardText} fact rows with "by", ${credited.titles} tooltips)`);
-  ok(!/credit|builder|sims|every frame is drawn|three\.js|webgl/i.test(credited.foot) && /© 2026 LifeScope Inc\., DBA Companion Intelligence\./.test(credited.foot) && !/builder/i.test(credited.search), `the footer has no credits block and no blurb, and keeps the copyright; the search says "${credited.search}"`);
-  const footHeads = await page.$$eval('.site-foot .foot-links p, .site-foot .foot-links b', (els: Element[]) => els.length);
-  const footLinks: string[] = await page.$$eval('.site-foot .foot-links a', (els: HTMLAnchorElement[]) => els.map(a => a.href));
-  ok(footHeads === 0 && ['https://ci.computer/', 'https://ci.computer/core', 'https://ci.computer/download', 'https://docs.ci.computer/docs/apps-available/first-party-apps', 'https://ci.computer/privacy-policy', 'https://ci.computer/terms-of-service'].every(l => footLinks.includes(l)) && (await page.$$eval('.site-foot .foot-links a', (els: Element[]) => els.length)) === 6, `the footer's company links are all there, with no heading above them (${footLinks.length} links), under the brand line`);
-  // searching a builder's handle (read from the specs, not listed here) finds no home: the search reads the name, the style and the id
-  const visible = () => page.$$eval(CARDS, (els: HTMLElement[]) => els.filter(e => !e.hidden).length);
-  const found: string[] = [];
-  for (const handle of builderHandles(ROOT)) {
-    await page.fill('#q', handle);
-    await sleep(220);
-    if ((await visible()) > 0) found.push(handle);
-  }
-  await page.fill('#q', '');
-  await sleep(220);
-  ok(found.length === 0 && (await visible()) === HOMES, `no search finds a home by its builder's handle${found.length ? ` (found: ${found.join(', ')})` : ''}`);
-  // every card is a link, and none of them forces autoplay
-  const hrefs: string[] = await page.$$eval('#grid .card h3 a, #grid-rest .card h3 a, #grid-rest .card-plain > a, #hero-play, #hero-media', (els: HTMLAnchorElement[]) => els.map(a => a.href));
-  ok(hrefs.length === HOMES + 2 && hrefs.every(h => !new URL(h).searchParams.has('play')), 'no gallery link forces autoplay (the player decides, and honours reduced motion)');
-  // the people on the cards, the pairs in words, the label, the hero's picture and the campaign
-  const front = await page.evaluate(() => ({
-    families: document.querySelectorAll('.card-family').length,
-    discs: document.querySelectorAll('.card-family .cast .disc').length,
-    jobs: Array.from(document.querySelectorAll('.card-family .cast .who span')).map(e => e.textContent || ''),
-    pairs: Array.from(document.querySelectorAll('.card-family .pairs-lines li')).every(li => /^.+, alternative to .+$/.test(li.textContent || '')),
-    shown: Array.from(document.querySelectorAll('.card-family')).every(c => c.querySelectorAll('.pairs-lines li:not([hidden])').length <= 2),
-    cta: Array.from(document.querySelectorAll('.card-family .go')).every(e => (e.textContent || '').trim() === 'Meet the family'),
-    label: (document.querySelector('.fiction-label') as HTMLElement | null)?.innerText || '',
-    labelShown: !!document.querySelector('.fiction-label') && (document.querySelector('.fiction-label') as HTMLElement).getBoundingClientRect().height > 0,
-    heroSrc: (document.querySelector('.hero-media img') as HTMLImageElement).currentSrc,
-  }));
-  const manifestFamilies = Object.keys(JSON.parse(fs.readFileSync(path.join(DIR, 'story', 'manifest.json'), 'utf8')).byFamily || {}).length;
-  ok(front.families === manifestFamilies && front.discs >= front.families * 2 && front.pairs && front.shown && front.cta, `${front.families} family cards (one for each family with a page), ${front.discs} people on them as monogram discs, each pair line "<app>, alternative to <service>" and at most two showing, each card ends "Meet the family"`);
-  ok(front.jobs.length > 0 && front.jobs.every(j => /^[a-z ]+$/.test(j)) && front.jobs.some(j => j === 'organiser') && front.jobs.some(j => j === 'builder'), `each person's job is in words under the name (${[...new Set(front.jobs)].join(', ')})`);
-  ok(front.label === 'Fictional family. Real software.' && front.labelShown, `"${front.label}" is on screen in the hero`);
-  ok(mobile ? /portal\/thumbs\/[a-z0-9-]+\.webp$/.test(front.heroSrc) : /portal\/previews\/[a-z0-9-]+\.jpg$/.test(front.heroSrc), `the hero's picture is ${front.heroSrc.replace(srv.origin + BASE, '')} (a phone gets the 640 px one, not the 1600 px hero.webp that drove the LCP to 3.5 s)`);
-  if (mobile) {
-    const bytes = (await (await fetch(front.heroSrc)).arrayBuffer()).byteLength;
-    ok(bytes < 80 * 1024, `and it is ${Math.round(bytes / 1024)} KB`);
-  }
-  // the job chips (a chip is a category of content/story/categories.json): the address carries the choice (and keeps every other parameter), the families narrow with the
-  // details open, and a second press lets go
-  await page.click('#personas .persona[data-persona="code"]');
-  const builders = await visible();
-  ok(builders > 0 && builders < HOMES && (await page.evaluate(() => location.search)).includes('persona=code') && await page.evaluate(() => (document.getElementById('all-homes') as HTMLDetailsElement).open), `Code narrows to ${builders}, the address says persona=code and every match shows`);
-  await page.click('#personas .persona[data-persona="code"]');
-  ok((await visible()) === HOMES && !(await page.evaluate(() => location.search)).includes('persona'), 'pressing it again lets it go');
-  // the cards go to their family's page; the homes' own pages are linked from the footer, in the rendered DOM a crawler that runs the page reads
-  const pageLinks: string[] = await page.$$eval('a[href*="homes/"]', (els: HTMLAnchorElement[]) => els.map(a => new URL(a.href).pathname));
-  ok(pageLinks.length === HOMES && new Set(pageLinks).size === HOMES && pageLinks.every(h => h.startsWith(`${BASE}homes/`)), `once gallery.js has run, the page links all ${new Set(pageLinks).size} homes' own pages (the footer's list: ${pageLinks[0].replace(BASE, '')} … ${pageLinks[pageLinks.length - 1].replace(BASE, '')})`);
-  // load every thumbnail (lazy ones too, and the ones behind the disclosure) and check each decoded
-  await page.evaluate(() => { (document.getElementById('all-homes') as HTMLDetailsElement).open = true; });
-  await page.$$eval('.card img', (imgs: HTMLImageElement[]) => imgs.forEach(i => { i.loading = 'eager'; }));
-  await page.waitForFunction(() => Array.from(document.querySelectorAll<HTMLImageElement>('.card img')).every(i => i.complete), null, { timeout: 20000 });
-  const decoded = await page.$$eval('.card img', (imgs: HTMLImageElement[]) => imgs.filter(i => i.naturalWidth === 640 && i.naturalHeight === 360).length);
-  ok(decoded === HOMES, `${decoded} of ${HOMES} thumbnails decoded at 640 × 360`);
-  await page.evaluate(() => { (document.getElementById('all-homes') as HTMLDetailsElement).open = false; window.scrollTo(0, 0); });
-  await sleep(300);
-  await shot(page, `gallery-${label}`);
-  if (!mobile) {
-    // a pointer over a card warms three.js, the engine and that home's spec — never room-creator.html, whose player URL
-    // carries a query and so could never be served from that request. They are ordinary fetches (a prefetch is refused with
-    // a 503 by the live zone), and the engine's modules are asked for by the hash the player will use
-    // a family's card goes to its page, a light one: hovering it warms nothing; the link that opens the player (the hero's tour) warms the engine and that home's spec
-    // park the pointer on the sticky header first: hover() scrolls the card into view, and a pointer left over the hero's picture (where the page layout puts it
-    // depends on how long the lander is) would meet the tour link as the page moves under it and warm the engine, which is not what a card does
-    await page.mouse.move(2, 2);
-    await sleep(150);
-    const before = requests.length;
-    await page.hover('#grid .card:nth-child(5) h3 a');
-    await sleep(800);
-    const coldAsks = requests.slice(before).map((u: string) => u.replace(srv.origin, '')).filter((u: string) => /\/(assets|content)\//.test(u));
-    ok(coldAsks.length === 0, `hovering a family's card (it opens its page) warms nothing${coldAsks.length ? `: ${coldAsks.slice(0, 3).join(', ')}` : ''}`);
-    const before2 = requests.length;
-    await page.hover('#hero-play');
-    await sleep(1500);
-    const warmed: string[] = requests.slice(before2).map((u: string) => u.replace(srv.origin, '')).filter((u: string) => /\/(assets|content)\//.test(u));
-    const idHero = new URL(await page.$eval('#hero-play', (a: HTMLAnchorElement) => a.href)).searchParams.get('house');
-    const viewerUrl = await page.evaluate(() => JSON.parse(document.querySelector('script[type="importmap"]')!.textContent!).imports['./assets/viewer.js']);
-    ok(warmed.some(u => u.includes('assets/vendor/three/three.module.min.js')) && warmed.some(u => u.includes(`content/houses/${idHero}.json`)) && warmed.some(u => u.endsWith(viewerUrl.replace(/^\.\//, ''))) && !warmed.some(u => u.includes('room-creator')), `hovering the tour link warms ${warmed.length} files: three.js, the engine and ${idHero}'s spec`);
-    ok(await page.$$eval('link[rel="prefetch"]', (ls: Element[]) => ls.length) === 0, 'and with plain fetches: no <link rel="prefetch"> (the live zone refuses those with a 503)');
-  }
-  await page.fill('#q', 'brick');
-  await sleep(250);
-  const brick = await visible();
-  ok(brick > 0 && brick < HOMES, `search "brick" narrows to ${brick}`);
-  ok((await page.evaluate(() => location.search)).includes('q=brick'), 'the search is in the URL (it found something)');
-  await page.fill('#q', '');
-  await sleep(250);   // the search input is debounced: let the cleared query land before the next filter
-  // the kind of place: apartments are the six homes of that type, and Any lets go
-  if (await page.$('#types')) {
-    await page.click('#types button[data-type="apartment"]');
-    const apartments = await visible(), want = await page.$$eval('.card[data-type="apartment"]', (els: Element[]) => els.length);
-    ok(apartments === want && want > 0 && apartments < HOMES, `"Apartments" shows the ${apartments} apartments`);
-    await page.click('#types button[data-type=""]');
-    ok((await visible()) === HOMES, '"Any" shows all of them again');
-  }
-  await page.fill('#q', 'zzzz-no-such-home');
-  await sleep(250);
-  ok(await page.isVisible('#empty'), 'no match shows the empty state');
-  ok(!(await page.evaluate(() => location.search)).includes('q='), 'and the typed text is not in the address (it found nothing)');
-  await page.click('#clear');
-  ok((await visible()) === HOMES, `clear filters shows all ${HOMES}`);
-  if (!mobile) {
-    await page.evaluate(() => document.getElementById('homes')!.scrollIntoView());
-    await sleep(400);
-    await shot(page, `gallery-${label}-grid`);
-  } else {
-    await page.evaluate(() => window.scrollTo(0, 1100));
-    await sleep(400);
-    await shot(page, `gallery-${label}-scrolled`);
-  }
-  // the hero's "See Companion Core" points at the band that says what it is, and puts focus on its heading
-  await page.click('[data-cta="see-core"]');
-  await sleep(300);
-  ok(await page.evaluate(() => location.hash === '#core' && document.getElementById('core')!.matches('.cta-band') && document.activeElement?.id === 'cta-title'), 'the hero\'s "See Companion Core" goes to the band that says, and focus is on its heading');
-  // a family's card opens that family's page (which goes on to the tour), and the hero's tour opens the player
-  await page.click('#grid .card:nth-child(2) h3 a');
-  await page.waitForURL(/\/family\/[a-z-]+$/, { waitUntil: 'commit', timeout: 30000 });
-  ok(true, `a family's card opens its page (${new URL(page.url()).pathname.replace(BASE, '')})`);
-  await page.goBack();
-  await page.waitForFunction(() => document.documentElement.dataset.gallery === 'ready', null, { timeout: 20000 });
-  await page.click('#hero-play');
-  // the navigation, not its load event (three.js and the engine are part of that, and a loaded machine takes a
-  // while over them); viewerReady below waits for the player itself
-  await page.waitForURL(/room-creator\?mode=view/, { waitUntil: 'commit', timeout: 30000 });
-  await viewerReady(page);
-  ok(true, `the hero's "Take the tour" opens the player (${new URL(page.url()).searchParams.get('house')}, ${new URL(page.url()).searchParams.get('family') || 'no tour'})`);
-  ok(errors.length === 0, `no console errors${errors.length ? ': ' + errors.join(' | ') : ''}`);
-  ok(thirdParty.length === 0, `the gallery and the player ask no third party for anything${thirdParty.length ? ': ' + thirdParty.join(' | ') : ''}`);
-  await close();
+  const { testHomeGallery } = await import('./test-home-gallery.mts');
+  await testHomeGallery({ open, url: srv.url, check: ok, shot, sleep, OUT: DIR }, viewport, mobile, label);
 }
 
 // ------------------------------------------------------------------ the built site's own pages
@@ -322,34 +167,12 @@ async function pages() {
   // card linking its page (./homes/<id>): every home once, so a crawler and a visitor without JavaScript see all of them
   const storyManifest = JSON.parse(fs.readFileSync(path.join(DIR, 'story', 'manifest.json'), 'utf8'));
   const byFamily: Record<string, { house: string }> = storyManifest.byFamily || {};
-  const heroSlug: string = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'story', 'lander.json'), 'utf8')).hero.slug;
-  const chunks = gallery.text.slice(gallery.text.indexOf('<ul class="grid"'), gallery.text.indexOf('<div class="empty" id="empty"')).split(/(?=<li class="card)/).slice(1);
-  const famCards = chunks.filter(c => c.startsWith('<li class="card card-family')).map(c => ({ house: (c.match(/data-id="([^"]+)"/) || [])[1], slug: (c.match(/data-slug="([^"]+)"/) || [])[1], href: (c.match(/<h3><a href="\.\/family\/([^"?#]+)" data-campaign aria-label="[^"]+">[^<]+<\/a><\/h3>/) || [])[1], discs: (c.match(/<span class="disc"/g) || []).length, replaces: /, alternative to /.test(c) && !/\breplaces\b/i.test(c.replace(/<[^>]+>/g, ' ')), home: /<p class="home-line">[^<]+<\/p>/.test(c) }));
-  ok(famCards.length === Object.keys(byFamily).length && famCards.every(c => c.slug === c.href && byFamily[c.slug]?.house === c.house) && famCards.map(c => c.slug).sort().join() === Object.keys(byFamily).sort().join(), `the gallery's HTML has a static card for each of the ${famCards.length} families with a page (the featured ones first, then the rest in the story's order), each linking ./family/<slug>`);
-  ok(famCards[0]?.slug === heroSlug, `the first card is the hero family's (${famCards[0]?.slug})`);
-  const homeCards = chunks.filter(c => c.startsWith('<li class="card card-plain" ')).map(c => c.match(/^<li class="card card-plain" data-id="([^"]+)" data-type="[^"]*" data-find="[^"]*"><a href="\.\/homes\/([^"]+)"/)).filter(Boolean) as RegExpMatchArray[];
-  ok(homeCards.every(m => m[1] === m[2]) && [...famCards.map(c => c.house), ...homeCards.map(m => m[1])].sort().join() === [...ids].sort().join(), `and a card linking its page (./homes/<id>) for each of the ${homeCards.length} homes with no family: every one of the ${ids.length} homes is there once`);
-  ok(famCards.every(c => c.discs >= 2 && c.replaces && c.home), 'each family card has its home, its people (monogram discs, each with a job) and its pairs, in words: "<app>, alternative to <service>"');
-  ok(/<div class="jobs" id="personas"[^>]*>[\s\S]*?<button[^>]*data-persona="[a-z][a-z-]*"/.test(gallery.text) && /name="vh-clean-urls"/.test(gallery.text), 'and the chips for the jobs the families do');
-  ok(links.every(l => gallery.text.includes(`href="${l}"`)) && gallery.text.includes('href="https://ci.computer/privacy-policy"') && gallery.text.includes('href="https://ci.computer/terms-of-service"'), 'and carries the main site, /core, /download, the docs, privacy and terms');
-  // one callout, not four: the header, the band and the footer offer Buy and Download (the hero only says what the Core is, and
-  // points at the band), the main site is linked from the header and the footer, and no sentence is said twice
-  const count = (t: string, url: string) => t.split(`href="${url}"`).length - 1;
-  ok(count(gallery.text, links[1]) === 3 && count(gallery.text, links[2]) === 3 && count(gallery.text, links[0]) === 2, `the gallery offers Buy Companion Core ${count(gallery.text, links[1])}×, Download ${count(gallery.text, links[2])}× and links ci.computer ${count(gallery.text, links[0])}×`);
-  const claimsFile = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'story', 'claims.json'), 'utf8'));
-  const claimText = (id: string): string => claimsFile.allowedClaims.find((c: { id: string }) => c.id === id).text;
-  const coreSize = gallery.text.split(claimText('core-size')).length - 1;
-  ok(coreSize === 1, `what the Core is (claims.json core-size) is said once on the gallery (${coreSize}); every sentence of the band is claims.json's`);
-  const heroLinks = [...gallery.text.matchAll(/id="hero-(?:play|media)"[^>]*? href="([^"]+)"/g)].map(m => m[1]);
-  ok(heroLinks.length === 2 && heroLinks.every(h => h.startsWith('./room-creator?mode=view') && !h.includes('.html')), 'its hero links go to the player without .html');
-  // ---- front page ---- the hero tours the flagship family when that family has a page; one h1 that says the number of homes in words; the label; no price, no logo
-  const heroFamily = heroLinks[0].includes('&amp;family=') ? new URL(heroLinks[0].replace(/&amp;/g, '&'), 'http://x/').searchParams.get('family') : null;
-  ok(!heroFamily || !!byFamily[heroFamily], `the hero's "Take the tour" plays ${heroFamily ? `the ${heroFamily} family's tour` : 'a home'}`);
-  const h1s = [...gallery.text.matchAll(/<h1[^>]*>([^<]*)<\/h1>/g)].map(m => m[1]);
-  // ---- story v2 ---- (the owner asked for real logos and screenshots: the front page now carries those of content/story/app-media.json, each beside the name it identifies, with alt
-  // text, its size and lazy loading: the family pages' hooks hold them to that. What is still never there: a logo or picture fetched from anywhere else.)
-  ok(h1s.length === 1 && h1s[0] === claimText('rent-line') && gallery.text.includes('Fictional family. Real software.') && !/[$€£]\s?\d|<img[^>]+src="(?:https?:)?\/\//i.test(gallery.text), `one <h1> ("${h1s[0]}"), the label, no price and no image from anywhere but the site (the real logos and screenshots are the site's own files)`);
-  // ---- end story v2 ----
+  const cardIds = [...gallery.text.matchAll(/<li class="home-card" data-id="([^"]+)"/g)].map(m => m[1]);
+  ok(cardIds.length === ids.length && new Set(cardIds).size === ids.length && [...cardIds].sort().join() === [...ids].sort().join(), 'every home is present once in the HTML before JavaScript');
+  ok(Object.keys(byFamily).every(slug => gallery.text.includes(`href="./family/${slug}"`)), 'every family has a working static story link');
+  ok(links.every(l => gallery.text.includes(`href="${l}"`)), 'Companion links remain available in the home detail sheet');
+  ok(!/id="all-homes"|id="swap"|id="hero-play"/.test(gallery.text), 'no hidden collection or retired marketing flow');
+  ok(/<h1[^>]*>Explore the homes<\/h1>/.test(gallery.text), 'one meaningful gallery heading');
   // every word of the front page, the Core band and the footer included, goes through claims.json's rules (scripts/story/lib/site-copy.mts: banned phrases at their
   // severity, headings in sentence case, the disclosures the page owes). This block used to stop at the band ("main's wording, which says your own AI, apps and memory"),
   // which is how a claim the Core cannot make stayed on the page the whole site points at. A home's name is the portal's own words (the internal-id rules do not read it).
@@ -465,7 +288,7 @@ async function previews() {
   ok(og(player, 'og:image').endsWith('portal/hero.jpg') && og(player, 'og:site_name') === og(gallery, 'og:site_name'), `the player previews with the same image and site name (${og(player, 'og:site_name')})`);
   // the import map (~8 KB) comes after the charset, the title and the preview tags, not before them
   const raw = await (await fetch(srv.url('index.html'))).text();
-  ok(raw.search(/<meta charset/i) < 1024 && raw.indexOf('<meta property="og:title"') < 4096 && raw.indexOf('<meta name="twitter:image:alt"') < raw.indexOf('type="importmap"') && raw.indexOf('type="importmap"') < raw.indexOf('rel="modulepreload"'), `the gallery's charset (byte ${raw.search(/<meta charset/i)}) and preview tags (og:title at ${raw.indexOf('<meta property="og:title"')}) come before its import map (${raw.indexOf('type="importmap"')}), which comes before the first module`);
+  ok(raw.search(/<meta charset/i) < 1024 && raw.indexOf('<meta property="og:title"') < 4096 && raw.indexOf('<meta name="twitter:image:alt"') < raw.indexOf('type="importmap"') && raw.indexOf('type="importmap"') < raw.indexOf('<script type="module"'), `the gallery's charset and preview tags precede the import map and first module`);
   const jpeg = await fetch(srv.url('portal/hero.jpg'));
   const bytes = new Uint8Array(await jpeg.arrayBuffer());
   ok(jpeg.ok && bytes[0] === 0xff && bytes[1] === 0xd8, 'portal/hero.jpg is served, and is a JPEG');
@@ -807,7 +630,8 @@ async function motion(id: string) {
   await page.goto(srv.url('index.html'));
   await page.waitForFunction(() => document.documentElement.dataset.gallery === 'ready', null, { timeout: 20000 });
   // ---- front page ---- the gallery's way into the player is the hero's tour (a family's card goes to its page first)
-  await page.click('#hero-play');
+  await page.click('.home-tile');
+  await page.click('#detail-tour');
   await viewerReady(page);
   const a = await scrubT(page); await sleep(900); const b = await scrubT(page);
   ok((await page.getAttribute('.vh', 'data-playing')) === '0' && a === 0 && b === 0, 'a tour opened from the gallery holds still');
@@ -888,8 +712,8 @@ async function failureCases() {
     await page.route((u: URL) => u.pathname.endsWith('/assets/home-names.js'), (r: any) => r.fulfill({ status: 404, contentType: 'text/plain', body: 'not found' }));
     await page.goto(srv.url('index.html'));
     const listed = await page.waitForFunction(() => document.documentElement.dataset.gallery === 'ready', null, { timeout: 20000 }).then(() => true).catch(() => false);
-    const cards = await page.$$eval('#grid .card:not(.skel), #grid-rest .card', (els: Element[]) => els.length);
-    const jargon = await page.$$eval('.card h3', (els: Element[]) => els.filter(e => /base\s*game|basegame|\bBG\b/i.test(e.textContent || '')).length);
+    const cards = await page.$$eval('.home-card', (els: Element[]) => els.length);
+    const jargon = await page.$$eval('.home-card h2', (els: Element[]) => els.filter(e => /base\s*game|basegame|\bBG\b/i.test(e.textContent || '')).length);
     ok(listed && cards === HOMES && jargon === 0, `home-names.js not downloading: the gallery still lists ${cards} homes (${jargon} with Sims jargon)`);
     await shot(page, 'failure-names-gallery');
     await page.goto(srv.url('room-creator.html?mode=view&house=cocoon'));
@@ -941,18 +765,16 @@ async function campaign() {
     await page.waitForFunction(() => document.documentElement.dataset.gallery === 'ready', null, { timeout: 20000 });
     const hrefs = async (sel: string): Promise<string[]> => page.$$eval(sel, (as: HTMLAnchorElement[]) => as.map(a => a.getAttribute('href') || ''));
     const core = await hrefs('a[href^="https://ci.computer/core"]'), dl = await hrefs('a[href^="https://ci.computer/download"]'), site = await hrefs('a[href^="https://ci.computer?"], a[href="https://ci.computer"]');
-    ok(core.length === 3 && core.every(h => h.startsWith(`https://ci.computer/core?${tags}`)) && dl.length === 3 && dl.every(h => h.startsWith(`https://ci.computer/download?${tags}`)) && site.length === 2 && site.every(h => h.includes(tags)), `the 3 links to /core, the 3 to /download and the 2 to ci.computer carry the tags (${core[0]})`);
+    ok(core.length === 1 && core.every(h => h.startsWith(`https://ci.computer/core?${tags}`)) && dl.length === 1 && dl.every(h => h.startsWith(`https://ci.computer/download?${tags}`)) && site.length === 1 && site.every(h => h.includes(tags)), `the 3 links to /core, the 3 to /download and the 2 to ci.computer carry the tags (${core[0]})`);
     const clean = await hrefs('a[href^="https://docs.ci.computer"], a[href*="privacy-policy"], a[href*="terms-of-service"]');
     ok(clean.length >= 3 && clean.every(h => !h.includes('utm_') && !h.includes('fbclid')), 'the docs, privacy and terms links do not');
-    const tour = await hrefs('#hero-play, #hero-media, #grid .card h3 a');
+    const tour = await hrefs('.home-tile');
     ok(tour.length > 2 && tour.every(h => h.includes(tags)) && tour[0].includes('&fbclid=AbC_123-xyz%2B'), `the hero's tour and every card carry them into the player and the family pages (${tour[0]})`);
     const stored = await page.evaluate(() => JSON.parse(sessionStorage.getItem('ci-campaign') || '{}'));
     ok(Object.keys(stored).join() === 'utm_source,utm_campaign,fbclid' && stored.fbclid === 'AbC_123-xyz+', `sessionStorage "ci-campaign" holds only the listed tags (${Object.keys(stored).join(', ')})`);
-    ok((await page.evaluate(() => location.search)) === `?${tags}&fbclid=AbC_123-xyz%2B&persona=code` && (await page.getAttribute('#personas [data-persona="code"]', 'aria-pressed')) === 'true', 'the address keeps the tags byte for byte beside the filter');
-    await page.click('#personas [data-persona="play"]');
-    ok((await page.evaluate(() => location.search)) === `?${tags}&fbclid=AbC_123-xyz%2B&persona=play`, 'a filter changes only its own parameter');
-    // the campaign survives a click from the front page to a family's page, and from there to ci.computer and a home's page
-    await page.click('#grid .card:not([hidden]) h3 a');
+    ok((await page.evaluate(() => location.search)).includes(tags), 'opening the gallery preserves the campaign address');
+    await page.click('.home-tile');
+    await page.click('#detail-story');
     await page.waitForURL(/\/family\/[a-z-]+\?/, { waitUntil: 'commit', timeout: 30000 });
     await sleep(500);
     const onFamily = await hrefs('a[href^="https://ci.computer/core"], a[href^="https://ci.computer/download"], a[href*="room-creator?mode=view"]');
@@ -967,7 +789,7 @@ async function campaign() {
     await page.goto(srv.url(`index.html?${tags}`));
     await page.waitForFunction(() => document.documentElement.dataset.gallery === 'ready', null, { timeout: 20000 });
     const core = await page.$$eval('a[href^="https://ci.computer/core"]', (as: HTMLAnchorElement[]) => as.map(a => a.getAttribute('href')));
-    ok(core.length === 3 && core.every(h => h === `https://ci.computer/core?${tags}`), 'with sessionStorage blocked the links still carry the address\'s tags');
+    ok(core.length === 1 && core.every(h => h === `https://ci.computer/core?${tags}`), 'with sessionStorage blocked the links still carry the address\'s tags');
     ok(errors.length === 0, `and the page raises no console error${errors.length ? ': ' + errors.join(' | ') : ''}`);
     await close();
   }
@@ -1039,7 +861,7 @@ async function webkit() {
       const { page, errors, close } = await open({ width: 1440, height: 900 }, false, wk, b);
       await page.goto(srv.url('index.html'));
       await page.waitForFunction(() => document.documentElement.dataset.gallery === 'ready', null, { timeout: 30000 });
-      const cards = await page.$$eval('#grid .card', (els: Element[]) => els.length);
+      const cards = await page.$$eval('.home-card', (els: Element[]) => els.length);
       ok(cards === HOMES, `WebKit gallery: ${cards} cards`);
       await shot(page, 'webkit-gallery');
       ok(errors.length === 0, `WebKit gallery: no console errors${errors.length ? ': ' + errors.join(' | ') : ''}`);

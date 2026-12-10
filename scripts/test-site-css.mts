@@ -63,7 +63,7 @@ for (const [name, h] of [['a family\'s page', fam]] as const) {
 const home = fs.readFileSync(path.join(ROOT, 'scripts', 'portal-pages.mts'), 'utf8');
 ok(/<a class="nav-download" href="\$\{LINKS\.download\}"><span class="nav-long">Download Companion<\/span><span class="nav-short">Download<\/span><\/a>/.test(home), 'a home\'s page: the header has the same short and long Download (the long one overlapped the lockup on a phone)');
 const front = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-ok(/class="nav-download"[^>]*><span class="nav-long">Download Companion<\/span><span class="nav-short">Download<\/span>/.test(front) && /class="nav-buy"[^>]*><span class="nav-long">Buy Companion Core<\/span><span class="nav-short">Buy Core<\/span>/.test(front), 'the front page: the same header');
+ok(/class="gallery-header"/.test(front) && /class="home-grid"/.test(front) && !/class="site-nav"/.test(front) && /id="home-dialog"/.test(front), 'the front page keeps a compact gallery header and puts details in its dialog');
 ok(!fs.existsSync(path.join(ROOT, 'portal', 'site.js')), 'portal/site.js, the script of the menu that is no more, is gone');
 
 const nf = notFoundPage('https://homes.ci.computer/', 'thirty-six');

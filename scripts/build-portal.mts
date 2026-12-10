@@ -73,15 +73,14 @@ import path from 'node:path';
 import { ROOT, parseArgs, serve, tailscaleAddress } from './portal-lib.mts';
 import { redactIndex, redactSpecText, guardOutput, GUARD_ALLOW } from './portal-redact.mts';
 import {
-  type House, LINKS, SITE_NAME, PLAYER_TITLE, HERO_ALT, TITLE_MAX, TWITTER_SITE, esc, numberWord, capital, galleryCards, galleryHomeIndex, galleryLd, homeDescription, homeLd, homePage, homeTitle, homeUrl, notFoundPage, playerLd,
+  type House, LINKS, SITE_NAME, PLAYER_TITLE, HERO_ALT, TITLE_MAX, TWITTER_SITE, esc, numberWord, capital, galleryLd, homeDescription, homeLd, homePage, homeTitle, homeUrl, notFoundPage, playerLd,
 } from './portal-pages.mts';
 import { buildStorySite } from './story/site.mts';
 // ---- front page ----
-import { HERO, readFamilies, frontCards, meetFamily, homesWithoutFamily, readStories, landerFamilies, proofBlock, coreFigure, swapBlock, appsNamed, heroCount } from './portal-front.mts';
+import { readFamilies, meetFamily, homesWithoutFamily } from './portal-front.mts';
 import { MEET_MARKER } from './portal-pages.mts';
-import { finePrint, finePrintHtml, missingFinePrint } from './story/lib/fine-print.mts';
-import { computeLander, readInputs as landerInputs, familiesWord } from './story/lib/lander.mts';
-import { landerChecks, landerHeadChecks } from './story/lib/lander-check.mts';
+import { finePrint, missingFinePrint } from './story/lib/fine-print.mts';
+import { homeGalleryCards, homeGalleryChecks } from './portal-gallery.mts';
 import { displayName } from '../assets/home-names.js';
 
 const args = parseArgs(process.argv.slice(2));
@@ -265,15 +264,6 @@ const familyPages = story.built.map(b => b.file);
 // The families the front page tells (static HTML in index.html, at step 5d), the hero's tour, and "Meet the family" on the home each
 // one lives in. Only current families are here (story.built); a home with none keeps its plain card and its page without the block.
 const front = readFamilies({ ROOT, dir: path.resolve(ROOT, args.families && args.families !== 'true' ? args.families : path.join('content', 'families')), built: story.built, cards: story.cards });
-const heroFamily = front.find(f => f.slug === HERO.slug && f.house === HERO.house);
-if (!heroFamily) console.log(`front: the hero's tour is the ${HERO.slug} family, which is not current (pnpm run story:validate -- ${HERO.slug}): the hero plays its home`);
-// the lander's choices (content/story/lander.json, scripts/story/lib/lander.mts): the pairs the page may show, the chooser's chips, the featured families, the proof
-const landerFiles = landerInputs(ROOT);
-const lander = computeLander({ root: ROOT, stories: readStories({ dir: path.resolve(ROOT, args.families && args.families !== 'true' ? args.families : path.join('content', 'families')), built: story.built }), families: landerFamilies(front), houses, files: landerFiles });
-for (const line of lander.log) console.log(line);
-for (const e of lander.check.errors) problems.push(e);
-for (const w of lander.check.warnings) { console.log(`front: ${w}`); if (story.strict) problems.push(`${w} (--strict-families wants the plan to hold)`); }
-for (const n of lander.featured.notes) { console.log(`front: ${n}`); if (story.strict) problems.push(`featured families: ${n}`); }
 for (const h of houses) {
   const file = path.join(OUT, 'homes', `${h.id}.html`);
   if (!fs.existsSync(file)) continue;
@@ -309,67 +299,15 @@ for (const h of houses) {
   if (!gallery.includes(rel)) problems.push('index.html: no relative og:image for the hero to make absolute');
   gallery = gallery.replace(rel, `<meta property="og:image" content="${esc(hero)}">\n  <meta property="og:url" content="${esc(SITE)}">`);
 
-  // the head: the message and the Core in the title, the count in words in the description. claims.json's words and the data's; the source holds neither
-  {
-    const msg = Object.values(lander.messages)[0];
-    if (msg) {
-      const title = `${msg.text.replace(/\.$/, '')} · Companion Core`;
-      const desc = `A Companion Core is a small personal server for local AI and your household's apps. ${familiesWord(front.length)} show how. Fictional family. Real software.`;
-      const swap = (re: RegExp, to: string, what: string): void => { if (!re.test(gallery)) problems.push(`index.html: no ${what} to write`); else gallery = gallery.replace(re, () => to); };
-      swap(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`, '<title>');
-      swap(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(desc)}">`, 'description');
-      swap(/<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${esc(title)}">`, 'og:title');
-      swap(/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${esc(desc)}">`, 'og:description');
-    }
-  }
-  // ---- front page ---- the cards: the featured families' (the plan's six that pass the gate) in the first list, everything else in the second, which sits in a
-  // native <details> (static HTML: a crawler, a visitor without JavaScript and an in-app browser with a slow script see every family and every home; gallery.js adopts them)
-  const cards = frontCards(houses, front, lander, galleryCards);
-  const list = /(<ul class="grid" id="grid" aria-label="[^"]*")( aria-busy="true")?>[\s\S]*?<\/ul>/;
-  if (!list.test(gallery)) problems.push('index.html: no <ul class="grid" id="grid" aria-label="…"> to write the featured families into');
-  else gallery = gallery.replace(list, (_m, open: string) => `${open}>\n        ${cards.featured}\n      </ul>`);
-  const rest = /(<ul class="grid grid-rest" id="grid-rest"[^>]*)><\/ul>/;
-  if (!rest.test(gallery)) problems.push('index.html: no <ul class="grid grid-rest" id="grid-rest"></ul> to write the other families and homes into');
-  else gallery = gallery.replace(rest, (_m, open: string) => `${open}>\n        ${cards.rest}\n      </ul>`);
-  // ---- front page ---- the hero tours the Brennan family (index.html's source says so); without a current one it plays the home
-  if (!gallery.includes(`house=${HERO.house}&amp;family=${HERO.slug}"`)) problems.push(`index.html: the hero's tour link is not house=${HERO.house}&family=${HERO.slug} (content/story/lander.json hero)`);
-  else if (!heroFamily) gallery = gallery.split(`&amp;family=${HERO.slug}"`).join('"');
-  // ---- end front page ----
-  // ---- the lander ---- (reference/story/lander.md): the blocks and the words, written at their markers in index.html. A claim and the fine print are claims.json's words, never
-  // retyped; the lists are the plan's and the families'. The Core's own picture (portal/stage/<house>/) is the band's when its frames are committed.
-  {
-    const at = (marker: RegExp, html: string, what: string): void => {
-      if (!marker.test(gallery)) problems.push(`index.html: no <!-- ${what}: --> marker to write ${what} at`);
-      else gallery = gallery.replace(marker, () => html);
-    };
-    const claimText = new Map(landerFiles.claims.allowedClaims.map((c) => [c.id, c.text]));
-    gallery = gallery.replace(/<!-- claim:([a-z0-9-]+) -->/g, (_m, id: string) => {
-      const t = claimText.get(id);
-      if (t === undefined) { problems.push(`index.html: <!-- claim:${id} --> names no claim in claims.json`); return ''; }
-      return esc(t);
-    });
-    at(/<!-- lander-hero-count:[\s\S]*?-->/, esc(heroCount(front.length)), 'lander-hero-count');
-    at(/<!-- lander-proof:[\s\S]*?-->/, proofBlock(lander, front), 'lander-proof');
-    const disclosure = (id: string): string => landerFiles.claims.disclosures.find((d) => d.id === id)?.text ?? '';
-    const heroHome = heroFamily?.house ?? HERO.house;
-    const fig = coreFigure(ROOT, heroHome, 'The Companion Core on a writing desk in the Library, drawn in 3D.', disclosure('stylised-art'));
-    at(/<!-- lander-core-fig:[\s\S]*?-->/, fig, 'lander-core-fig');
-    if (fig) gallery = gallery.replace('<section class="cta-band" id="core"', () => '<section class="cta-band has-fig" id="core"');
-    at(/<!-- lander-swap:[\s\S]*?-->/, swapBlock(lander, front), 'lander-swap');
-    at(/<!-- lander-count:[\s\S]*?-->/, esc(lander.count), 'lander-count');
-    at(/<!-- lander-apps:[\s\S]*?-->/, appsNamed(front), 'lander-apps');
-    // the fine print: the hero's chip, the band's lines (the stylised-art line is the figure's caption when there is a figure), the footer's
-    at(/<!-- fine-hero:[\s\S]*?-->/, `<div class="hero-chips">${finePrint('lander-hero').html.replace('<p data-fine="fictional-family">', '<p class="fiction-label" data-fine="fictional-family">')}</div>`, 'fine-hero');
-    at(/<!-- fine-core:[\s\S]*?-->/, finePrintHtml(finePrint('lander-core').items.filter((i) => i.id !== 'stylised-art' || !fig), { cls: 'cta-note' }), 'fine-core');
-    at(/<!-- fine-foot:[\s\S]*?-->/, `<div class="foot-notes">${finePrint('lander-footer').html}</div>`, 'fine-foot');
-  }
-  // ---- end the lander ----
-  // every home's own page, linked from the footer (the cards go to the player; gallery.js leaves this list as it is)
-  const marker = /<!-- foot-homes:[\s\S]*?-->/;
-  if (!marker.test(gallery)) problems.push('index.html: no <!-- foot-homes: --> marker to write the list of the homes\' pages at');
-  else gallery = gallery.replace(marker, () => galleryHomeIndex(houses));
+  // Every home is visible from the first paint. No hero, chooser or hidden list.
+  const cards = homeGalleryCards(houses, front);
+  if (!gallery.includes('<!-- gallery-cards: -->')) problems.push('index.html: missing gallery-cards marker');
+  gallery = gallery.replace('<!-- gallery-cards: -->', () => cards);
+  gallery = gallery.replace('<!-- gallery-count: -->', () => `${capital(numberWord(houses.length))} homes to explore`);
+  gallery = gallery.replace('<!-- fine-foot: -->', () => finePrint('lander-footer').html);
+  gallery = gallery.replace('<!-- fine-core: -->', () => finePrint('lander-core').html);
   // links without ".html", and the mark gallery.js reads to do the same for the cards it draws
-  gallery = gallery.replace(/href="\.\/room-creator\.html\?/g, 'href="./room-creator?');
+  gallery = gallery.replace(/((?:href|data-tour)="\.\/room-creator)\.html\?/g, '$1?');
   gallery = gallery.replace('<meta name="viewport" content="width=device-width, initial-scale=1">', m => `${m}\n  <meta name="vh-clean-urls" content="1">`);
   fs.writeFileSync(ix, gallery);
 
@@ -448,7 +386,7 @@ for (const h of houses) {
   };
   const galleryTitle = (fs.readFileSync(path.join(OUT, 'index.html'), 'utf8').match(/<title>([^<]*)<\/title>/) || [])[1] || '';
   const galleryDesc = (fs.readFileSync(path.join(OUT, 'index.html'), 'utf8').match(/<meta name="description" content="([^"]*)">/) || [])[1] || '';
-  seo('index.html', SITE, galleryLd(SITE, lander.featured.slugs.flatMap((slug) => { const f = front.find((x) => x.slug === slug); return f ? [{ url: new URL(`family/${slug}`, SITE).href, name: f.title }] : []; }), galleryTitle, galleryDesc.replace(/&quot;/g, '"').replace(/&amp;/g, '&')));
+    seo('index.html', SITE, galleryLd(SITE, front.map(f => ({ url: new URL(`family/${f.slug}`, SITE).href, name: f.title })), galleryTitle, galleryDesc.replace(/&quot;/g, '"').replace(/&amp;/g, '&')));
   seo('room-creator.html', null, playerLd(SITE));
   for (const h of houses) {
     const file = path.join('homes', `${h.id}.html`);
@@ -650,22 +588,9 @@ for (const p of ['index.html', 'room-creator.html', ...homePages, ...familyPages
   }
   // the gallery's static list is the data's, and its links need no ".html"
   const g = read('index.html');
-  const homeIndex = (g.match(/<nav class="foot-homes"[\s\S]*?<\/nav>/) || [''])[0];
-  const indexed = [...homeIndex.matchAll(/<a href="\.\/homes\/([^"]+)">/g)].map(m => decodeURIComponent(m[1]));
-  if (indexed.join() !== houses.map(h => h.id).join()) problems.push(`index.html: the footer lists ${indexed.length} homes' own pages, index.json has ${houses.length}`);
-  if (alt(g) !== HERO_ALT) problems.push('index.html: its og:image:alt is not HERO_ALT (portal-pages.mts), which the 404 page uses');
-  // ---- front page ---- the static list is each current family's card, in the story's order, then a card for each home with no current
-  // family (so every home is still there once: index.json's homes), and the campaign script, the family links and the tour are in it
-  const listed = [...g.matchAll(/<li class="card[^"]*" data-id="([^"]+)"/g)].map(m => m[1]).filter(id => id !== '');
-  const byFam = (slug: string): string => front.find(f => f.slug === slug)?.house ?? '';
-  const wanted = [...lander.featured.slugs.map(byFam), ...front.filter(f => !lander.featured.slugs.includes(f.slug)).map(f => f.house), ...houses.filter(h => !front.some(f => f.house === h.id)).map(h => h.id)];
-  if (listed.join() !== wanted.join()) problems.push(`index.html: the static cards (${listed.length}) are not the current families then the homes with none (${wanted.length})`);
-  if (new Set(houses.map(h => h.id)).size !== new Set(listed).size) problems.push(`index.html: the static cards cover ${new Set(listed).size} of index.json's ${houses.length} homes`);
-  for (const f of front) if (!g.includes(`<a href="./family/${f.slug}" data-campaign `)) problems.push(`index.html: the ${f.slug} family's card does not link ./family/${f.slug}`);
-  if (front.length && !/<div class="jobs" id="personas"[^>]*>[\s\S]*?<button/.test(g)) problems.push('index.html: families, but no job chips');
-  problems.push(...landerChecks(g, { data: lander, claims: landerFiles.claims, services: landerFiles.services, apps: landerFiles.apps, links: { site: LINKS.site, core: LINKS.core, download: LINKS.download, docs: LINKS.docs },
-    missingFine: (html, surface) => missingFinePrint(html, surface).map(String) }));
-  { const m = Object.values(lander.messages)[0]; if (m) problems.push(...landerHeadChecks(g, m.text)); }
+  if (alt(g) !== HERO_ALT) problems.push('index.html: its preview image alt must match HERO_ALT');
+  problems.push(...homeGalleryChecks(g, houses, front));
+  problems.push(...missingFinePrint(g, 'lander-footer').map(id => `index.html: missing ${id} disclosure`));
   if (!/<script src="\.\/portal\/campaign\.js\?v=[0-9a-f]{10}" defer data-cfasync="false"><\/script>/.test(g)) problems.push('index.html: no portal/campaign.js (with its content hash, defer and data-cfasync="false")');
   // the player loads it too, before the module that writes its address (the page's one module is at the end of its body)
   { const rcText = read('room-creator.html'), at = rcText.search(/<script src="\.\/portal\/campaign\.js\?v=[0-9a-f]{10}" defer data-cfasync="false"><\/script>/), mod = rcText.search(/<script type="module"/);

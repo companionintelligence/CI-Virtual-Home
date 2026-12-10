@@ -154,7 +154,7 @@ test('the switcher: both links, the current section marked, in a page that has n
   const a = injectSwitcher(index, { up: './', current: 'homes', page: true })!;
   assert.equal((a.match(/class="nav-homes"/g) || []).length, 1); assert.equal((a.match(/class="nav-offices"/g) || []).length, 1);
   assert.match(a, /<a class="nav-homes" href="\.\/#homes" data-campaign aria-current="page">Homes<\/a>\s*<a class="nav-offices" href="\.\/office" data-campaign>Offices<\/a>/);
-  assert.ok(a.indexOf('nav-homes') < a.indexOf('nav-docs'), 'the switcher comes first in the nav');
+  assert.ok(/<header class="gallery-header">[\s\S]*?<nav class="site-nav gallery-switch"/.test(a), 'the opt-in switcher is in the gallery header');
   assert.ok(a.includes(`<style data-office-switch>${SWITCH_CSS}</style>\n</head>`));
   const home = homePage({ id: 'aurora', name: 'Aurora', style: 'A villa', storeys: 3, areaSqm: 336 }, 'https://homes.ci.computer/');
   const h = injectSwitcher(home, { up: '../', current: 'homes', page: false })!;
@@ -260,7 +260,7 @@ test('without --offices: no office file, no switcher; with it: five files more, 
     assert.equal((t.match(/class="nav-offices"/g) || []).length, 1, f); assert.equal((t.match(/class="nav-homes"/g) || []).length, 1, f);
     assert.equal((t.match(/data-office-switch/g) || []).length, 1, f);
     // the same four links, the same count of everything else: the rest of the page is the page
-    const stripped = t.replace(/<style data-office-switch>[\s\S]*?<\/style>\n/, '').replace(/<a class="nav-homes"[^>]*>Homes<\/a>\s*<a class="nav-offices"[^>]*>Offices<\/a>/, '');
+    const stripped = t.replace(/<style data-office-switch>[\s\S]*?<\/style>\n/, '').replace(/<nav class="site-nav gallery-switch"[^>]*>[\s\S]*?<\/nav>/, '').replace(/<a class="nav-homes"[^>]*>Homes<\/a>\s*<a class="nav-offices"[^>]*>Offices<\/a>/, '');
     const original = fs.readFileSync(path.join(off, f), 'utf8').replace(/<a class="nav-homes"[^>]*>Homes<\/a>/, '');
     assert.equal(stripped.replace(/\s+/g, ' '), original.replace(/\s+/g, ' '), `${f}: with the switcher taken out it is the page of the build without the flag`);
   }

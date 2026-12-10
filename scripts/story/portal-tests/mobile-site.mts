@@ -35,7 +35,7 @@ function auditPage(): Record<string, string[]> {
   const out: Record<string, string[]> = { overflow: [], box: [], header: [], targets: [], type: [], textEdge: [], images: [], clipped: [] };
   const vw = innerWidth, vh = innerHeight;
   const sel = (e: Element): string => { let s = e.tagName.toLowerCase(); if ((e as HTMLElement).id) s += '#' + (e as HTMLElement).id; const c = (typeof (e as HTMLElement).className === 'string' ? (e as HTMLElement).className : '').trim().split(/\s+/).filter(Boolean).slice(0, 2); return c.length ? `${s}.${c.join('.')}` : s; };
-  const shown = (e: Element): boolean => { for (let p: Element | null = e; p; p = p.parentElement) { const c = getComputedStyle(p); if (c.display === 'none' || c.visibility === 'hidden' || p.hasAttribute('hidden')) return false; } const r = e.getBoundingClientRect(); return r.width >= 1 && r.height >= 1; };
+  const shown = (e: Element): boolean => { for (let p: Element | null = e; p; p = p.parentElement) { const c = getComputedStyle(p); if (c.display === 'none' || c.visibility === 'hidden' || p.hasAttribute('hidden') || p.classList.contains('sr-only')) return false; } const r = e.getBoundingClientRect(); return r.width >= 1 && r.height >= 1; };
   const scroller = (e: Element): boolean => { for (let p = e.parentElement; p && p !== document.body && p !== document.documentElement; p = p.parentElement) { const c = getComputedStyle(p); if (/(auto|scroll|hidden|clip)/.test(c.overflowX) && p.getBoundingClientRect().width <= vw + 1) return true; } return false; };
   // the page's own width, and every box
   const de = document.documentElement;
@@ -71,7 +71,7 @@ function auditPage(): Record<string, string[]> {
     if (e.matches('input[type=search], input[type=text]') && parseFloat(cs.fontSize) < 16) out.type.push(`${sel(e)} is ${cs.fontSize}: a phone zooms in on a field under 16 px`);
   }
   // type floors
-  const LABEL = '.eyebrow, .fiction-label, .disclosure, .hero-badge, .poster-badge, .chip, .tag, .pair, .who-nav-text, .moment-room, .day-at, .day-who, .swap-h, .tag-scripted, .sib small, .more-ba dt, .steps-compact h3, .proof-eyebrow, .proof-pair dt, .jobs-label, .brand-title, .nm, .avatar, .disc, .fact, .step-n, .who-facts, .count, .address, .legal, .skip, .btn, .site-nav, .thumb-play, .thumb-missing, .seg, .crumbs, .cast .who, .nav-short, .nav-long, .home-facts, .shot-dialog, h1, h2, h3, summary';
+  const LABEL = '.tile-family, .gallery-header, .gallery-count, .eyebrow, .fiction-label, .disclosure, .hero-badge, .poster-badge, .chip, .tag, .pair, .who-nav-text, .moment-room, .day-at, .day-who, .swap-h, .tag-scripted, .sib small, .more-ba dt, .steps-compact h3, .proof-eyebrow, .proof-pair dt, .jobs-label, .brand-title, .nm, .avatar, .disc, .fact, .step-n, .who-facts, .count, .address, .legal, .skip, .btn, .site-nav, .thumb-play, .thumb-missing, .seg, .crumbs, .cast .who, .nav-short, .nav-long, .home-facts, .shot-dialog, h1, h2, h3, summary';
   const SMALL = '.foot-notes, .site-foot, .fine, .cta-limits, .cta-note, figcaption, .note, .strip, .hero-hint, .hero-note, .hero-noscript, .hero-chips, .home-note, .plan-hint, .plan-cap, .film-note, .more-cap, .swap-cap, .limits, .siblings, .apps-named, .instead, .home-line, .pairs-lines, .go, .style, .no-family, .homes-live, .swap-note, .agent .limits, .moment .note, .moment .chips, .plan-foot';
   const groups: Record<string, number> = {};
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
@@ -162,11 +162,9 @@ export default async function mobileSite(ctx: TestCtx): Promise<void> {
         return { vh: innerHeight, h1: b('h1'), tour: b('#hero-play, .hero-actions .btn-primary, .hero-cta .btn-primary'), pic: b('#hero-media, .hero .poster, .hero-media'), buy: b('.site-head .nav-buy'), core: top('#core'), who: top('section.who'), page: document.documentElement.scrollHeight / innerHeight };
       });
       if (pg.name === 'front') {
-        const inFold = (r: { bottom: number } | null): boolean => !!r && r.bottom <= f.vh + 1;
-        note('fold', pg.name, [!inFold(f.h1) && 'the message', !inFold(f.buy) && 'Buy', !landscape && !inFold(f.tour) && 'the tour button', landscape && !(f.pic && f.pic.top < f.vh - 80) && 'the picture (the tour\'s link)'].filter(Boolean) as string[]);
-        if (vp.tag === '390x844') note('depth', pg.name, [f.core > 2.5 && `the Core's offer is ${f.core.toFixed(2)} screens down (at most 2.5)`, f.page > 7.5 && `the page is ${f.page.toFixed(2)} screens (at most 7.5)`].filter(Boolean) as string[]);
-        if (vp.tag === '390x844') depth = `Core ${f.core.toFixed(2)}, page ${f.page.toFixed(2)} screens`;
-        fold = `tour button to ${f.tour ? Math.round(f.tour.bottom) : '-'} of ${f.vh}`;
+        const first = await page.locator('.home-card').first().boundingBox();
+        note('fold', pg.name, !first || first.y > 100 ? ['homes must begin within the first 100px'] : []);
+        fold = `first home starts at ${first ? Math.round(first.y) : '-'}px`;
       } else if (pg.name.startsWith('family/')) {
         // (a 568 px screen holds the name, the tagline and the picture, which is a link to the tour with a play mark; the button is the next thing under it)
         note('fold', pg.name, [!landscape && vp.h >= 640 && !inFoldOf(f.tour, f.vh) && 'the tour button', vp.h < 640 && !(f.pic && f.pic.top < f.vh - 80) && 'the picture (the tour\'s link)', !inFoldOf(f.h1, f.vh) && 'the name'].filter(Boolean) as string[]);
@@ -197,7 +195,7 @@ export default async function mobileSite(ctx: TestCtx): Promise<void> {
     for (const w of [521, 600, 701, 740, 781, 834, 1024]) for (const pg of [PAGES[0], PAGES[1], PAGES[PAGES.length - 2]]) {
       const { page, close } = await ctx.open({ width: w, height: 1000 }, true, PHONE);
       await page.goto(ctx.url(pg.path)); await sleep(300);
-      const r = await page.evaluate(() => { const b = (s: string) => { const e = document.querySelector(s); if (!e || getComputedStyle(e).display === 'none') return null; const x = e.getBoundingClientRect(); return x.width ? { l: x.left, r: x.right } : null; }; const items = ['.site-head .brand-ci', '.site-head .brand-title', '.site-nav .nav-homes', '.site-nav .nav-docs', '.site-nav .nav-download', '.site-nav .nav-buy'].map(b).filter(Boolean) as { l: number; r: number }[]; return { items, vw: innerWidth, x: document.documentElement.scrollWidth - innerWidth }; });
+      const r = await page.evaluate(() => { const b = (s: string) => { const e = document.querySelector(s); if (!e || getComputedStyle(e).display === 'none') return null; const x = e.getBoundingClientRect(); return x.width ? { l: x.left, r: x.right } : null; }; const items = ['.gallery-brand', '.site-head .brand-ci', '.site-head .brand-title', '.site-nav .nav-homes', '.site-nav .nav-docs', '.site-nav .nav-download', '.site-nav .nav-buy'].map(b).filter(Boolean) as { l: number; r: number }[]; return { items, vw: innerWidth, x: document.documentElement.scrollWidth - innerWidth }; });
       const lap = r.items.some((it, i) => i > 0 && it.l < r.items[i - 1].r - 1) || r.items[r.items.length - 1].r > r.vw || r.x > 1;
       if (lap) bad.push(`${pg.name} at ${w}`);
       await close();
@@ -236,7 +234,7 @@ export default async function mobileSite(ctx: TestCtx): Promise<void> {
       }));
     }
     const ids = stops.map(s => s.id);
-    ok(ids[0] === 'skip' && ids[1] === 'brand-ci' && ids[2] === 'nav-download' && ids[3] === 'nav-buy', `${pg.name}: the tab order starts at the skip link, the lockup, Download and Buy (${ids.slice(0, 6).join(', ')})`);
+    ok(pg.name === 'front' ? ids[0] === 'skip' && ids[1] === 'gallery-brand' && ids[2] === 'home-tile' : ids[0] === 'skip' && ids[1] === 'brand-ci' && ids[2] === 'nav-download' && ids[3] === 'nav-buy', `${pg.name}: the tab order starts at the skip link and brand, then the primary content (${ids.slice(0, 6).join(', ')})`);
     ok(stops.every(s => s.ring) && stops.every(s => s.on), `${pg.name}: each of the first ${stops.length} stops has a ring of 2 px or more and is on the screen${stops.filter(s => !s.ring || !s.on).length ? ' (not: ' + stops.filter(s => !s.ring || !s.on).map(s => s.id).join(', ') + ')' : ''}`);
     await close();
   }
@@ -258,7 +256,7 @@ export default async function mobileSite(ctx: TestCtx): Promise<void> {
     if (can) {
       for (const pg of [PAGES[0], PAGES[1]]) {
         await page.goto(ctx.url(pg.path)); await sleep(500);
-        const v = await page.evaluate(() => { const r = (s: string) => { const e = document.querySelector(s); return e ? e.getBoundingClientRect() : null; }; const probe = getComputedStyle(document.body).paddingLeft; const brand = r('.site-head .brand-ci'), buy = r('.site-head .nav-buy'); return { inset: probe, brandLeft: brand ? brand.left : -1, buyRight: buy ? innerWidth - buy.right : -1, vw: innerWidth }; });
+        const v = await page.evaluate(() => { const r = (s: string) => { const e = document.querySelector(s); return e ? e.getBoundingClientRect() : null; }; const probe = getComputedStyle(document.body).paddingLeft; const brand = r('.gallery-brand, .site-head .brand-ci'), buy = r('.gallery-header > p, .site-head .nav-buy'); return { inset: probe, brandLeft: brand ? brand.left : -1, buyRight: buy ? innerWidth - buy.right : -1, vw: innerWidth }; });
         ok(parseFloat(v.inset) >= 46 && v.brandLeft >= 46 && v.buyRight >= 46, `${pg.name} on its side with 47 px cut-outs: the lockup starts ${Math.round(v.brandLeft)} px in and Buy ends ${Math.round(v.buyRight)} px from the right edge (the page's own side padding is ${v.inset})`);
       }
       // the skip link, focused, and the narrow family page's tour bar
@@ -334,7 +332,7 @@ export default async function mobileSite(ctx: TestCtx): Promise<void> {
     ok(m.lcp > 0 && m.lcp < 2500, `${pg.name}: throttled to Slow 4G with a CPU 4x slower the largest picture is painted at ${Math.round(m.lcp)} ms (under 2500), ${m.lcpSrc.replace(/^.*\/(portal\/[^/]+\/[^/]+)$/, '$1')}`);
     ok(m.cls < 0.05, `${pg.name}: and the page shifted ${m.cls.toFixed(4)} while it arrived (under 0.05)`);
     ok(bytes < 1024 * 1024 && files < 30, `${pg.name}: and it asked for ${Math.round(bytes / 1024)} KB in ${files} files before a first touch (under 1024 KB and 30 files)`);
-    if (pg.name === 'front') ok(m.ready > 0 && m.ready < 4000, `the chooser is live ${Math.round(m.ready)} ms in (the script has run and enabled its controls)`);
+    if (pg.name === 'front') ok(m.ready > 0 && m.ready < 4000, `the gallery is interactive ${Math.round(m.ready)} ms in (the script has run and enabled its controls)`);
     await close();
   }
   // the chooser's controls are inert until the script runs, on a phone as everywhere
@@ -342,7 +340,7 @@ export default async function mobileSite(ctx: TestCtx): Promise<void> {
     const { page, close } = await ctx.open({ width: 390, height: 844 }, true, { ...PHONE, javaScriptEnabled: false });
     await page.goto(ctx.url('')); await sleep(300);
     const t = await page.evaluate(() => ({ n: document.querySelectorAll('#swap button, #q').length, off: Array.from(document.querySelectorAll('#swap button, #q')).every(c => (c as HTMLButtonElement).disabled), x: document.documentElement.scrollWidth - innerWidth }));
-    ok(t.n > 10 && t.off && t.x <= 1, `with no script on a phone the chooser's ${t.n} controls are disabled (not focusable, so none is dead) and the page does not scroll sideways`);
+    ok(t.n === 0 && t.x <= 1, `with no script on a phone there are no dead chooser controls and the page does not scroll sideways`);
     await close();
   }
 }

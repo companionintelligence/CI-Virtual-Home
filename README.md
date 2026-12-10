@@ -381,7 +381,7 @@ Every URL in the site is relative, so the same tree works at the root of any hos
 `pages.dev` address) and under a sub-path; `portal:preview` and `portal:test` serve it at `/ci-virtual-home/` to
 prove it. `portal:build` copies only what the site loads into `dist/` (and refuses stale compiled assets, a missing
 spec or thumbnail, a link to a file it does not ship, a root-relative URL, a count typed in
-`index.html` (the lander writes its counts as words from the data), a lander that breaks its own checks (`scripts/story/lib/lander-check.mts`), and a built page without the four
+`index.html` (the gallery writes its count from the data), a gallery that omits a home or its detail links (`scripts/portal-gallery.mts`), and a built page without the four
 links above, a `<script>` without `data-cfasync="false"`, a second `<h1>` or invalid JSON-LD); CI runs it on every PR. Nothing renders in CI: when a house's look changes, re-run
 `pnpm run portal:thumbs --house <id>` on a GPU and commit the new thumbnail and preview with the change.
 `portal:test` is the check to run before pushing portal work.
@@ -481,18 +481,7 @@ on your own hardware. The contract for the writers, the validator and the film i
 - **The order after an edit:** `pnpm run story:validate -- <slug>`, `story:voice -- <slug> --stale`, `story:bake -- <slug>`, `portal:og`, then `portal:build` and `portal:test`.
   The `.voice.json`, `.bake.json`, audio and link-preview images are generated and committed; never hand-edit them.
 <!-- front page -->
-- **The front page** (`index.html`, `portal/gallery.js`, `portal/gallery.css`, `scripts/portal-front.mts`, `scripts/story/lib/lander.mts`, `pairs.mts` and `lander-check.mts`, the plan `content/story/lander.json`, the `lander` blocks of
-  `scripts/build-portal.mts`; the contract is [`reference/story/lander.md`](reference/story/lander.md)) is the Companion Core's lander. It says what a Core is in the hero ("Stop renting your intelligence."; a small personal server
-  that runs the household's apps and local AI at home; "Fictional family. Real software."; one action, `Take the tour`, the Brennan family's tour in the player), argues in three steps ("From rented to kept",
-  `claims.json`'s own words), shows one pair in full (a beat of the Brennan file, with `Watch this moment` into the tour), offers the Core in one band (the claims, the engine's stylised Core, `Buy Companion Core`, `Download Companion`,
-  the docs, what a Core is not), and then lets a visitor choose by the service they rent ("What do you rent today?": a chip for each service with the app that is an alternative to it, a chip for each job, a search, and the kind of
-  place when there is more than one), under six featured families and, in a native `<details>`, every other family and home. The Core's offer is about 1.5 screens down on a desktop and 2.4 on a phone (the page it replaced:
-  9.6 and 23.5). Every claim and line of fine print is `claims.json`'s, written at a marker; the cards, the proof and the chips are written into `index.html` as static HTML at build time (a crawler, a visitor without JavaScript and an
-  in-app browser with a slow script read them; the chooser's controls are `disabled` until `gallery.js` runs). A pair reads "<app>, alternative to <service>"; the six counsel has not cleared are on the plan's `hold` list and
-  appear nowhere on the page. Featured families pass the ad-ready gate (no `avoid` app, no service a story may not name, a home lit as day), so only a few of the families can be featured today. Counts are words ("Thirty fictional
-  families in thirty-six homes."), written from the data. The filters live in the address (`?service=<id>&persona=<category>&type=<kind>&q=`), keep every parameter that is not theirs, and let an ad link to the exact pair
-  (`/?service=google-photos`). The Core's picture is `pnpm run portal:thumbs -- --stage`. A home's page (`homes/<id>`) has "Meet the family" when a current family lives there. The hero tours the plan's `hero` (the Brennans at
-  Seraphine); when that family is not current the hero plays the home. The headline's claim, `rent-line`, is the owner's own wording (approved 2026-10-20, `ok-verbatim`). A claim the plan names that is on `hold` in `claims.json` builds with a warning and fails a push to main, so an unsanctioned line cannot go live.
+- **The front page** (`index.html`, `portal/homes.css`, `portal/gallery.js`, `scripts/portal-gallery.mts`; [gallery contract](reference/story/lander.md)) is a full-page grid of every home. Hover or keyboard focus reveals a short preview; click or tap opens a detail sheet with “Step inside” into the family's tour. All homes are present in static HTML, with working links to their family pages when scripts are unavailable. The layout uses one column on phones, two on tablets and three on desktop. Product links and disclosures remain available inside the sheet's “About these experiences.” Gallery and mobile browser checks cover keyboard access, scroll restoration, reduced motion, safe areas and campaign links. The five camera locks changed by main's recent HouseSpec edits must be rebaked before a strict release build.
 - **Campaign passthrough** (`portal/campaign.js`, `scripts/test-campaign.mts`, `pnpm run test:campaign`; the `campaign` leg of `portal:test`). An ad's
   `utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term`, `fbclid`, `ttclid`, `gclid` and `msclkid` are read from the address, kept in
   `sessionStorage` under `ci-campaign` and put, **in the browser only** (the built hrefs stay exactly `https://ci.computer`, `/core` and `/download`: step 7

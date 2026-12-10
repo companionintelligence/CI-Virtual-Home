@@ -24,6 +24,7 @@ export function injectSwitcher(html: string, o: { up: './' | '../'; current: 'ho
   let out: string;
   if (homes.test(html)) out = html.replace(homes, () => links);
   else if (/<nav class="site-nav" aria-label="Site">/.test(html)) out = html.replace(/(<nav class="site-nav" aria-label="Site">)/, (_m, open: string) => `${open}\n      ${links}`);
+  else if (/<header class="gallery-header">/.test(html)) out = html.replace('</header>', () => `<nav class="site-nav gallery-switch" aria-label="Site">${links}</nav></header>`);
   else return null;
   if (!out.includes('</head>')) return null;
   return out.replace('</head>', () => `  <style data-office-switch>${SWITCH_CSS}</style>\n</head>`);
