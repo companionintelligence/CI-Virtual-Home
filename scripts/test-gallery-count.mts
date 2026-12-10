@@ -38,7 +38,7 @@ test('index.html is a source with no typed count and no figure: the counts come 
   const body = html.slice(html.indexOf('<body')).replace(/<!--[\s\S]*?-->/g, ' ');
   assert.ok(!/\b(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|(?:twen|thir|for|fif|six|seven|eigh|nine)ty(?:-\w+)?|(?:thir|four|fif|six|seven|eigh|nine)teen) (?:fictional |homes?\b|famil)/i.test(body), 'no spelled count');
   // the markers the build fills with the words are there
-  for (const m of ['lander-hero-count', 'lander-count', 'lander-swap', 'lander-proof']) assert.ok(html.includes(`<!-- ${m}:`), `the ${m} marker`);
+  for (const m of ['gallery-count', 'gallery-cards']) assert.ok(html.includes(`<!-- ${m}:`), `the ${m} marker`);
   const index = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'houses', 'index.json'), 'utf8')).houses as unknown[];
   assert.ok(index.length >= 30, `${index.length} homes in the index`);
 });
