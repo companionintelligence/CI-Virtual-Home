@@ -42,6 +42,17 @@ html[data-story] .vh-end { display: none !important; }
   html[data-story] .vh-title { padding-inline: 8px; }
 }
 
+/* The camera toolbar and the fiction label normally share the same row.
+   Keep both readable while exploring, including phones in landscape. */
+@media (max-width: 1399px) {
+  html[data-story] .vh[data-fly="1"] .vh-flybar,
+  html[data-story] .vh .vh-toast,
+  html[data-story] .vh[data-fly="1"] .vh-help { margin-top: calc(var(--st-min) * .81 + 15px); }
+}
+@media (max-width: 359px) {
+  html[data-story] .vh-flybar-label { display: none; }
+}
+
 /* ---- the tour's layer */
 .st { position: absolute; inset: 0; z-index: 6; pointer-events: none; font-family: var(--vh-font); color: var(--foreground); overflow-wrap: anywhere; }
 .st * { box-sizing: border-box; }
@@ -159,6 +170,9 @@ html[data-story] .vh-help { z-index: 7; }
 .st-card[data-mode="sheet"] .st-kicker > .st-with { display: none; }
 .st-card[data-mode="sheet"] .st-who { flex: 0 1 auto; }
 .st-card[data-mode="sheet"] .st-row { flex-wrap: nowrap; }
+.st-card:has(.st-look) .st-row { flex-wrap: wrap; }
+.st-card .st-look { padding: .35rem .65rem; min-height: 44px; color: var(--primary-foreground); background: var(--primary); font-weight: 700; }
+.st-card .st-look:hover { filter: brightness(.9); }
 .st-card[data-mode="sheet"] .st-chips { flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; margin: 0 -0.4rem; padding: 3px 0.4rem; }
 .st-card[data-mode="sheet"] .st-chips::-webkit-scrollbar { display: none; }
 .st-card[data-mode="sheet"] .st-chip { flex: none; white-space: nowrap; max-width: none; }

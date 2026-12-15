@@ -98,7 +98,7 @@ export function widestLine(card: HTMLElement): number {
   const plain = FIT_BOXES.split(', ').filter(s => !PINNED.split(', ').includes(s)).join(', ');
   let w = rightEdge(card, plain) - left;
   if (!Number.isFinite(w)) w = 0;
-  for (const b of Array.from(card.querySelectorAll<HTMLElement>('.st-more-btn'))) {
+  for (const b of Array.from(card.querySelectorAll<HTMLElement>('.st-head .st-more-btn'))) {
     const head = b.parentElement; if (!head || b.closest('[hidden]')) continue;
     const kick = head.querySelector('.st-kicker'), gap = parseFloat(getComputedStyle(head).columnGap) || 0;
     const k = kick ? rightEdge(kick, '.st-disc') : -Infinity;
@@ -246,6 +246,17 @@ export class BeatCard {
     c.append(hide(el('p', 'st-foot', FICTIONAL_LINE)));
     this.setSayVisible(false);
     if (keepFocus && this.more) { try { this.more.focus({ preventScroll: true }); } catch { /* the card is not showing yet */ } }
+  }
+  /** Keep the featured app next to the action on a phone. */
+  addLookAround(onClick: () => void): void {
+    this.el.querySelectorAll('.st-chip-replaces').forEach(chip => chip.remove());
+    const look = el('button', 'st-btn st-look', 'Look around');
+    look.type = 'button';
+    look.addEventListener('click', onClick);
+    // Keep the camera action above the fold even if a short sheet scrolls.
+    const head = this.el.querySelector('.st-head')!;
+    if (this.more) (this.el.querySelector('.st-row') ?? this.el).append(this.more);
+    head.append(look);
   }
   /** is the detail open */
   get expanded(): boolean { return !!this.more && this.more.getAttribute('aria-expanded') === 'true'; }

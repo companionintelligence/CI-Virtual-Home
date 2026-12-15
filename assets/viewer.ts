@@ -143,7 +143,7 @@ function fitFov(fov: number, aspect: number): number {
 }
 const FLY_KEYS = new Set(['w', 'a', 's', 'd', 'q', 'e', 'arrowup', 'arrowdown']);
 // the parameters the player and the tour write themselves; any other one in the address is kept by url() (assets/story/url.ts OWN_PARAMS is the same list)
-const OWN_PARAMS = new Set(['mode', 'house', 'family', 'shot', 't', 'tod', 'play', 'beat', 'member']);
+const OWN_PARAMS = new Set(['mode', 'house', 'family', 'shot', 't', 'tod', 'play', 'beat', 'member', 'entry']);
 const titleCase = (k: string): string => k.replace(/[-_]+/g, ' ').replace(/^\w/, c => c.toUpperCase());
 function shotLabel(key: string, preset: any): string {
   const type = preset.type || key;
@@ -657,6 +657,7 @@ export function mountViewer(api: Api) {
     set(...best);
   }
   function setPlaying(on: boolean) {
+    if (on && flying && storyFamily()) exitFly();
     if (on && t >= 1 && !(shot && shot.preset.closed)) t = 0;   // play at the end starts over
     playing = on;
     dirty = true;
@@ -748,7 +749,7 @@ export function mountViewer(api: Api) {
     root.dataset.fly = '1';
     el.flybar.inert = false;
     el.fly.classList.add('on'); el.fly.setAttribute('aria-pressed', 'true');
-    if (!pathTouched) setPath(true, false);
+    if (!pathTouched && !storyFamily()) setPath(true, false);
     ghost.visible = ghostRay.visible = true;
     ghostDirty = true; dirty = true;
     flyAspect = camera.aspect;
@@ -763,13 +764,20 @@ export function mountViewer(api: Api) {
   function exitFly() {
     if (!flying) return;
     flying = false;
+    el.toast.classList.remove('on');
     tween = null;
     setCutaway(false);
     keys.clear();
     clearControlDeltas();
     root.dataset.fly = '0';
     el.flybar.inert = true;
-    if (el.flybar.contains(document.activeElement)) el.fly.focus();
+    if (el.flybar.contains(document.activeElement)) {
+      // A phone tucks Fly into its closed tools menu. Restore the visible
+      // control once the story card has reappeared.
+      const look = root.querySelector<HTMLButtonElement>('.st-look');
+      if (look) requestAnimationFrame(() => look.isConnected && look.offsetWidth ? look.focus() : el.play.focus());
+      else (el.fly.offsetWidth ? el.fly : el.play).focus();
+    }
     el.fly.classList.remove('on'); el.fly.setAttribute('aria-pressed', 'false');
     ghost.visible = ghostRay.visible = false;
     dirty = true;
@@ -824,6 +832,7 @@ export function mountViewer(api: Api) {
   let tween: { t: number; dur: number; p0: any; p1: any; q0: any; q1: any } | null = null;
   function overview() {
     if (!flying) enterFly();
+    if (!pathTouched) setPath(true, false);
     const pts = pathGroup ? pathGroup.children[0].geometry.attributes.position : null;
     const box = new THREE.Box3();
     const h = api.house();
@@ -957,7 +966,7 @@ export function mountViewer(api: Api) {
   function fadeGhost() {
     const d = camera.position.distanceTo(ghost.position);
     const k = Math.max(0, Math.min(1, (d - 0.4) / 1.2));
-    ghost.visible = ghostRay.visible = k > 0.01;
+    ghost.visible = ghostRay.visible = k > 0.01 && (!storyFamily() || showPath);
     ghostFrustum.material.opacity = GHOST_OPACITY[0] * k;
     ghostEye.material.opacity = GHOST_OPACITY[1] * k;
     ghostRay.material.opacity = GHOST_OPACITY[2] * k;

@@ -265,8 +265,9 @@ Every `__house*` hook the gates and the portal use is unchanged; the editor adds
 
 ## The web portal
 
-A static site anyone can open: [`index.html`](index.html) lists the homes from `content/houses/index.json` with
-the committed thumbnails (no WebGL on the gallery), and a card opens the live player,
+[`index.html`](index.html) features five homes from [the showcase](assets/showcase.ts). The gallery uses pre-rendered views and loads WebGL when visitors step inside. The public build omits the other homes and their family routes. To restore the entire catalogue, run `pnpm run portal:build -- --all-homes`. The source editor keeps all homes.
+
+The plain player accepts these parameters
 
 ```
 room-creator.html?mode=view&house=<id>[&shot=<shot>][&t=<0…1>][&tod=day|golden|dusk|night][&play=1|0]
@@ -481,7 +482,7 @@ on your own hardware. The contract for the writers, the validator and the film i
 - **The order after an edit:** `pnpm run story:validate -- <slug>`, `story:voice -- <slug> --stale`, `story:bake -- <slug>`, `portal:og`, then `portal:build` and `portal:test`.
   The `.voice.json`, `.bake.json`, audio and link-preview images are generated and committed; never hand-edit them.
 <!-- front page -->
-- **The front page** (`index.html`, `portal/homes.css`, `portal/gallery.js`, `scripts/portal-gallery.mts`; [gallery contract](reference/story/lander.md)) is a full-page grid of every home. Hover or keyboard focus reveals a short preview; click or tap opens a detail sheet with “Step inside” into the family's tour. All homes are present in static HTML, with working links to their family pages when scripts are unavailable. The layout uses one column on phones, two on tablets and three on desktop. Product links and disclosures remain available inside the sheet's “About these experiences.” Gallery and mobile browser checks cover keyboard access, scroll restoration, reduced motion, safe areas and campaign links. The five camera locks changed by main's recent HouseSpec edits must be rebaked before a strict release build.
+- **The front page** is a [five-home gallery](reference/story/lander.md). Hover or focus previews a scene. A tap opens home details, product links and two ways into the tour. Step inside opens the featured stop with a free camera option. Full tour starts from the beginning. With scripts blocked, each tile links to a family page. Regenerate the paired views with `pnpm run portal:thumbs -- --showcase`.
 - **Campaign passthrough** (`portal/campaign.js`, `scripts/test-campaign.mts`, `pnpm run test:campaign`; the `campaign` leg of `portal:test`). An ad's
   `utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term`, `fbclid`, `ttclid`, `gclid` and `msclkid` are read from the address, kept in
   `sessionStorage` under `ci-campaign` and put, **in the browser only** (the built hrefs stay exactly `https://ci.computer`, `/core` and `/download`: step 7

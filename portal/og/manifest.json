@@ -15,9 +15,17 @@
     "key": "d82672e888",
     "file": "bellamy-nwosu.jpg"
   },
+  "brennan": {
+    "key": "8e9d437d64",
+    "file": "brennan.jpg"
+  },
   "castellanos": {
     "key": "956eab4bb8",
     "file": "castellanos.jpg"
+  },
+  "chaudhry": {
+    "key": "edc9a17f57",
+    "file": "chaudhry.jpg"
   },
   "chowdhury-osei": {
     "key": "eec8ac65f7",
@@ -39,6 +47,10 @@
     "key": "186c2aafa2",
     "file": "ferrante-oyelowo.jpg"
   },
+  "halvorsen": {
+    "key": "d284e5aca9",
+    "file": "halvorsen.jpg"
+  },
   "home": {
     "key": "0888b42519",
     "file": "home.jpg"
@@ -46,6 +58,10 @@
   "ibarra-holm": {
     "key": "e6d4c6f04c",
     "file": "ibarra-holm.jpg"
+  },
+  "iyer": {
+    "key": "90176bedbd",
+    "file": "iyer.jpg"
   },
   "karimi-santos": {
     "key": "66185cd418",
@@ -106,6 +122,10 @@
   "tran-mcallister": {
     "key": "4919c02c7b",
     "file": "tran-mcallister.jpg"
+  },
+  "valdivia": {
+    "key": "fd845a0a7e",
+    "file": "valdivia.jpg"
   },
   "vance-takahashi": {
     "key": "1277b3fbfa",

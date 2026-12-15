@@ -35,7 +35,7 @@
       <img src="./assets/brand/ci-logo-mark.svg" alt="" width="32" height="32">
       <span>Companion <span class="brand-divider" aria-hidden="true">/</span> <strong>Homes</strong></span>
     </a>
-    <p>Pick a home. Step inside.</p>
+    <p>Explore in 3D</p>
     <span class="gallery-count"><!-- gallery-count: --></span>
   </header>
   <main id="homes" class="homes-gallery" tabindex="-1">
@@ -43,7 +43,7 @@
     <ul class="home-grid" id="grid" aria-label="Homes to explore">
       <!-- gallery-cards: -->
     </ul>
-    <p class="gallery-loading" id="gallery-loading">Opening the homes…</p>
+    <p class="gallery-loading" id="gallery-loading">Opening the homes</p>
     <noscript><p class="gallery-noscript">Choose a home to read its story. Interactive tours need JavaScript.</p></noscript>
   </main>
   <dialog class="home-dialog" id="home-dialog" aria-labelledby="detail-title">
@@ -57,13 +57,18 @@
       <p class="fiction-label">Fictional family. Real software.</p>
       <div class="detail-actions">
         <a class="step-inside" id="detail-tour" data-campaign>Step inside <svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a>
+        <a id="detail-full" data-campaign hidden>Full tour</a>
         <a id="detail-story" data-campaign>Meet the family</a>
         <a id="detail-home" data-campaign>About the home</a>
       </div>
+      <nav aria-label="Companion" class="detail-products">
+        <a href="https://ci.computer/core">Buy Companion Core</a>
+        <a href="https://ci.computer/download">Download Companion</a>
+      </nav>
       <details class="scene-notes">
         <summary>About these experiences</summary>
         <p>Explore how a Companion Core brings a household’s apps and local AI home.</p>
-        <nav aria-label="Companion"><a href="https://ci.computer/core">Buy Companion Core</a><a href="https://ci.computer/download">Download Companion</a><a href="https://docs.ci.computer/docs/apps-available/first-party-apps">Docs</a></nav>
+        <a href="https://docs.ci.computer/docs/apps-available/first-party-apps">Docs</a>
         <!-- fine-foot: -->
         <!-- fine-core: -->
         <p><a href="https://ci.computer/privacy-policy">Privacy</a> · <a href="https://ci.computer/terms-of-service">Terms</a></p>

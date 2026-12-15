@@ -223,7 +223,8 @@ export default async function mobileSite(ctx: TestCtx): Promise<void> {
     await page.goto(ctx.url(pg.path)); await sleep(500);
     await page.evaluate(() => { document.documentElement.style.scrollBehavior = 'auto'; (document.activeElement as HTMLElement | null)?.blur(); });
     const stops: { id: string; ring: boolean; on: boolean }[] = [];
-    for (let i = 0; i < 12; i++) {
+    const limit = pg.name === 'front' ? Math.min(12, 2 + await page.locator('.home-tile').count()) : 12;
+    for (let i = 0; i < limit; i++) {
       await page.keyboard.press('Tab');
       await sleep(60);
       stops.push(await page.evaluate(() => {

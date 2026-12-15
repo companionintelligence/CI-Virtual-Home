@@ -1,7 +1,7 @@
 #!/usr/bin/env -S node --experimental-strip-types
 // Assembles the web portal for Cloudflare Pages: exactly the files the site loads, nothing else.
 //
-//   pnpm run build && pnpm run portal:build [--out dist] [--site-url https://homes.ci.computer/] [--families <dir>] [--strict-families] [--stale-report] [--offices]
+//   pnpm run build && pnpm run portal:build [--out dist] [--site-url https://homes.ci.computer/] [--families <dir>] [--strict-families] [--stale-report] [--offices] [--all-homes]
 //   pnpm run portal:preview [--port 8081] [--tailscale | --host <ipv4>]   build, then serve <out> at http://127.0.0.1:8081/ci-virtual-home/
 //                                         (--tailscale: also on this machine's Tailscale address, so other devices on the tailnet can open it; never 0.0.0.0)
 //
@@ -80,6 +80,7 @@ import { buildStorySite } from './story/site.mts';
 import { readFamilies, meetFamily, homesWithoutFamily } from './portal-front.mts';
 import { MEET_MARKER } from './portal-pages.mts';
 import { finePrint, missingFinePrint } from './story/lib/fine-print.mts';
+import { showcase } from '../assets/showcase.js';
 import { homeGalleryCards, homeGalleryChecks } from './portal-gallery.mts';
 import { displayName } from '../assets/home-names.js';
 
@@ -130,9 +131,32 @@ copy(path.join('portal', '_headers'), '_headers');
 copy(path.join('portal', 'icons', 'favicon.ico'), 'favicon.ico');
 copy(path.join('portal', 'icons', 'apple-touch-icon.png'), 'apple-touch-icon.png');
 
+// --all-homes restores the full catalogue. Apply this once before publishing any
+// specs, images, pages, search metadata or story navigation. The source editor
+// and strict validation still have the complete library.
+const index = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'houses', 'index.json'), 'utf8'));
+const library: House[] = index.houses;
+const curated = args['all-homes'] !== 'true';
+if (curated) {
+  index.houses = showcase.map(({ id }) => {
+    const home = library.find(h => h.id === id);
+    if (!home) throw new Error(`Unknown featured home: ${id}`);
+    return home;
+  });
+}
+const houses: House[] = index.houses;
+const published = new Set(houses.map(h => h.id));
+if (published.size !== houses.length || !published.has('aurora')) throw new Error('The gallery needs distinct homes including the default player home, Aurora');
+
 // 3. portal: styles, script, the hero, the thumbnails, the icons and the manifest. (portal/og/ and portal/fonts/ are the story's:
 //    scripts/story/site.mts ships them under a hash of their content, which _headers lets a cache keep for a year)
-for (const f of walk('portal', f => /\.(css|js|webp|jpg|png|ico|webmanifest)$/.test(f) && !f.startsWith(path.join('portal', 'og') + path.sep))) copy(f);
+for (const f of walk('portal', f => /\.(css|js|webp|jpg|png|ico|webmanifest)$/.test(f) && !f.startsWith(path.join('portal', 'og') + path.sep))) {
+  const [, folder, file] = f.split(path.sep);
+  if (folder === 'stage' && !published.has(file)) continue;
+  if (['thumbs', 'previews'].includes(folder) && !published.has(path.parse(file).name)) continue;
+  if (folder === 'showcase' && (!curated || !published.has(path.parse(file).name.replace(/-(inside|small)$/, '')))) continue;
+  copy(f);
+}
 
 // ---- campaign link rules ---- portal/campaign.json (portal/campaign.js reads it at run time; README -> Campaign link rules): a short authored list of
 // {match, to, from, until} mappings for the sanctioned ci.computer links, EMPTY by default. It is copied as it is (it is not a script or a style, so
@@ -189,7 +213,6 @@ for (const f of walk(path.join('assets', 'brand'), () => true)) copy(f);
 // 5. the specs, redacted (scripts/portal-redact.mts): the repository's `author`, `source` and filed title stay in the repository; what is
 // shipped carries the portal's name for each home and no builder. `index` below stays the repository's own (the pages written here
 // take names from it through displayName, and nothing of it is written out as it is).
-const index = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'houses', 'index.json'), 'utf8'));
 const ship = (toRel: string, text: string): void => {
   const to = path.join(OUT, toRel);
   fs.mkdirSync(path.dirname(to), { recursive: true });
@@ -213,7 +236,6 @@ if (!fs.existsSync(path.join(ROOT, 'portal', 'hero.jpg'))) problems.push('no por
 
 // 5b. the front page's numbers are words the build writes from the data (the families word in the hero and the description, the count line above the
 // families), never typed in index.html: a spelled number or a figure in the source would go stale when a home is added, so the build refuses one.
-const houses: House[] = index.houses || [];
 const COUNT_WORD = numberWord(houses.length);
 {
   const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
@@ -256,7 +278,7 @@ const SITE = ((args['site-url'] && args['site-url'] !== 'true' ? args['site-url'
 // after them. `story.cards` is the cards (type FamiliesIndex, also written to story/families.<hash>.json and named by
 // story/manifest.json) and `story.built` the pages; the block below turns them into what the front page and the homes' pages need,
 // step 5d writes the cards into index.html and step 7 holds the result to the same rules as the homes' own pages (scripts/portal-front.mts).
-const story = await buildStorySite({ ROOT, OUT, SITE, args, problems, houses });
+const story = await buildStorySite({ ROOT, OUT, SITE, args, problems, houses: library, publication: curated ? showcase : undefined });
 files += story.files; bytes += story.bytes;
 const familyPages = story.built.map(b => b.file);
 
@@ -300,14 +322,23 @@ for (const h of houses) {
   gallery = gallery.replace(rel, `<meta property="og:image" content="${esc(hero)}">\n  <meta property="og:url" content="${esc(SITE)}">`);
 
   // Every home is visible from the first paint. No hero, chooser or hidden list.
-  const cards = homeGalleryCards(houses, front);
+  if (curated) {
+    gallery = gallery.replace('id="grid"', 'id="grid" data-showcase');
+    for (const { id, slug } of showcase) {
+      for (const suffix of ['', '-small', '-inside']) {
+        if (!fs.existsSync(path.join(OUT, 'portal', 'showcase', id + suffix + '.webp'))) problems.push(`Missing ${id}${suffix}.webp. Run pnpm run portal:thumbs -- --showcase`);
+      }
+      if (story.strict && !front.some(f => f.house === id && f.slug === slug && f.hasTour)) problems.push(`Missing featured tour for ${id}`);
+    }
+  }
+  const cards = homeGalleryCards(houses, front, curated);
   if (!gallery.includes('<!-- gallery-cards: -->')) problems.push('index.html: missing gallery-cards marker');
   gallery = gallery.replace('<!-- gallery-cards: -->', () => cards);
   gallery = gallery.replace('<!-- gallery-count: -->', () => `${capital(numberWord(houses.length))} homes to explore`);
   gallery = gallery.replace('<!-- fine-foot: -->', () => finePrint('lander-footer').html);
   gallery = gallery.replace('<!-- fine-core: -->', () => finePrint('lander-core').html);
   // links without ".html", and the mark gallery.js reads to do the same for the cards it draws
-  gallery = gallery.replace(/((?:href|data-tour)="\.\/room-creator)\.html\?/g, '$1?');
+  gallery = gallery.replace(/((?:href|data-tour|data-full)="\.\/room-creator)\.html\?/g, '$1?');
   gallery = gallery.replace('<meta name="viewport" content="width=device-width, initial-scale=1">', m => `${m}\n  <meta name="vh-clean-urls" content="1">`);
   fs.writeFileSync(ix, gallery);
 

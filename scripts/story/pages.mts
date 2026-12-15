@@ -424,7 +424,7 @@ export function homeHtml(c: FamilyPageCtx): string {
           </figure>`;
           }).join('\n          ')}
         </div>
-        <p class="note">A diagram of the rooms, drawn from the home’s layout. It leaves out walls, doors and stairs. The pins show the room each person uses${core && plan.levels.some(l => l.rooms.some(r => r.name === core)) ? ', and the small box marks the Companion Core' : ''}.</p>
+        <p class="note">A diagram of the rooms, drawn from the home’s layout. It leaves out walls, doors and stairs. The pins show the room each person uses${core && plan.levels.some(l => l.rooms.some(r => r.name === core)) ? ', and a square marks the Companion Core' : ''}.</p>
       </div>` : '';
   return `<section class="block" id="home" aria-labelledby="home-h">
       <h2 id="home-h">The home</h2>

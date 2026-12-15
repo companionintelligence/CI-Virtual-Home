@@ -4,7 +4,7 @@
 // @check-house skip — it tests dist/, which `pnpm run portal:build` makes; run `pnpm run portal:test` after portal work
 //
 //   pnpm run build && pnpm run portal:build && pnpm run portal:test [--dir dist] [--base /ci-virtual-home/]
-//        [--house aurora,lakecabin,mirage] [--shots test/portal] [--headed] [--hook <hook files>] [--only gallery,pages,previews,caching,player,motion,failures,editor,campaign,hooks,webkit]
+//        [--house aurora,lakecabin,seraphine] [--shots test/portal] [--headed] [--hook <hook files>] [--only gallery,pages,previews,caching,player,motion,failures,editor,campaign,hooks,webkit]
 //
 //   gallery   a card for every home, every thumbnail decoded, the static hero figures match the data, no link forces
 //             autoplay, card names carry no pack-tag jargon and are distinct, hovering a card warms the player (not
@@ -79,7 +79,7 @@ import type { TestCtx, TestFn } from './story/hooks.ts';
 const args = parseArgs(process.argv.slice(2));
 const DIR = path.resolve(args.dir || path.join(ROOT, 'dist'));
 const BASE = args.base || '/ci-virtual-home/';
-const HOUSES = (args.house || 'aurora,lakecabin,mirage').split(',').filter(Boolean);
+const HOUSES = (args.house || 'aurora,lakecabin,seraphine').split(',').filter(Boolean);
 const SHOTS = path.resolve(args.shots || path.join(ROOT, 'test', 'portal'));
 // --only <legs>: run just those (the whole run is the default)
 const ONLY = args.only && args.only !== 'true' ? new Set(args.only.split(',').filter(Boolean)) : null;
@@ -629,12 +629,24 @@ async function motion(id: string) {
   const { page, errors, close } = await open({ width: 1440, height: 900 }, false, { reducedMotion: 'reduce' });
   await page.goto(srv.url('index.html'));
   await page.waitForFunction(() => document.documentElement.dataset.gallery === 'ready', null, { timeout: 20000 });
-  // ---- front page ---- the gallery's way into the player is the hero's tour (a family's card goes to its page first)
+  const featured = await page.locator('[data-showcase]').count() > 0;
   await page.click('.home-tile');
   await page.click('#detail-tour');
   await viewerReady(page);
+  if (featured) {
+    const look = page.locator('.st-look');
+    await look.waitFor();
+    const stop = await page.getAttribute('.vh', 'data-beat');
+    ok(stop === new URL(page.url()).searchParams.get('beat') && !await page.isVisible('.st-start'), 'gallery goes directly to the selected scene');
+    await look.click();
+    await page.waitForSelector('.st-card', { state: 'hidden' });
+    ok(await page.isVisible('.vh-flybar') && await page.getAttribute('[data-act="path"]', 'aria-pressed') !== 'true', 'Look around clears the text and path');
+    await page.keyboard.press('Escape');
+    await look.waitFor();
+    ok(await page.getAttribute('.vh', 'data-beat') === stop, 'returning from the camera keeps the selected scene');
+  }
   const a = await scrubT(page); await sleep(900); const b = await scrubT(page);
-  ok((await page.getAttribute('.vh', 'data-playing')) === '0' && a === 0 && b === 0, 'a tour opened from the gallery holds still');
+  ok((await page.getAttribute('.vh', 'data-playing')) === '0' && a === b && (featured ? a > 0 : a === 0), 'a tour opened from the gallery holds still at its selected stop');
   await page.goto(srv.url(`room-creator.html?mode=view&house=${id}&play=1`));
   await viewerReady(page);
   await sleep(600);
@@ -716,7 +728,7 @@ async function failureCases() {
     const jargon = await page.$$eval('.home-card h2', (els: Element[]) => els.filter(e => /base\s*game|basegame|\bBG\b/i.test(e.textContent || '')).length);
     ok(listed && cards === HOMES && jargon === 0, `home-names.js not downloading: the gallery still lists ${cards} homes (${jargon} with Sims jargon)`);
     await shot(page, 'failure-names-gallery');
-    await page.goto(srv.url('room-creator.html?mode=view&house=cocoon'));
+    await page.goto(srv.url('room-creator.html?mode=view&house=aurora'));
     const card = await page.waitForSelector('.vh-fail', { timeout: 60000 }).catch(() => null);
     await sleep(500);
     const title = await page.title();

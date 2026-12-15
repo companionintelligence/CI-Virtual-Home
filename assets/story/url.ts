@@ -1,9 +1,9 @@
 // The tour's part of the address bar: ?family=<slug>&beat=<id or number> and ?family=<slug>&member=<id>.
 //
-// The player (assets/viewer.ts) already owns family, shot, t and tod and rewrites them with replaceState; the tour adds two
-// parameters. `beat` it keeps current as the tour moves (when the player rewrites the address without it, a time-of-day change does, the
+// The player (assets/viewer.ts) already owns family, shot, t and tod and rewrites them with replaceState; the tour adds the parameters below.
+// `beat` it keeps current as the tour moves (when the player rewrites the address without it, a time-of-day change does, the
 // director writes it back on its next tick: `sync`). `member` only says where a tour opens (the family's page links "Start with Sally"
-// to it); it is read once, at boot, and is not kept in the address.
+// to it). Like the gallery's entry marker, it is read once at boot and dropped from outgoing links.
 //
 // A beat is named by its id (a link that survives a story edit that reorders the beats) or, in a hand-made link, by its
 // 1-based number. The id of an unknown beat is ignored: the tour opens at the start. So does the id of an unknown member.
@@ -16,7 +16,7 @@
 import type { RuntimeBeat } from './runtime.js';
 
 /** The parameters of the player and the tour. The same list is in assets/viewer.ts (url()); the test keeps the two equal. */
-export const OWN_PARAMS: readonly string[] = ['mode', 'house', 'family', 'shot', 't', 'tod', 'play', 'beat', 'member'];
+export const OWN_PARAMS: readonly string[] = ['mode', 'house', 'family', 'shot', 't', 'tod', 'play', 'beat', 'member', 'entry'];
 
 /** The beat a link asks for, as an index into `beats`, or -1. */
 export function beatFromQuery(q: URLSearchParams, beats: Array<Pick<RuntimeBeat, 'id'>>): number {

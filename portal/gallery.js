@@ -5,7 +5,25 @@ const dialog = document.getElementById('home-dialog');
 const loading = document.getElementById('gallery-loading');
 let trigger;
 
+// Fetch a second image only when somebody shows interest. A slow or missing
+// interior never hides the exterior or prevents opening the tour.
+function preview(link) {
+  const src = link.closest('.home-card').dataset.inside;
+  if (!src || link.querySelector('.tile-inside')) return;
+  const image = new Image(1280, 720);
+  image.alt = '';
+  image.className = 'tile-inside';
+  image.onload = () => image.classList.add('loaded');
+  image.onerror = () => image.remove();
+  image.src = src;
+  link.querySelector('img').after(image);
+}
+
 function enhance() {
+  for (const link of grid.querySelectorAll('[data-inside] .home-tile')) {
+    link.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') preview(link); });
+    link.addEventListener('focus', () => preview(link));
+  }
   grid.addEventListener('click', event => {
     const link = event.target.closest('.home-tile');
     if (!link || !dialog?.showModal || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
@@ -18,9 +36,14 @@ function enhance() {
     document.getElementById('detail-description').textContent = text('.tile-description');
     document.getElementById('detail-facts').textContent = text('.home-facts');
     const image = document.getElementById('detail-image');
-    image.src = link.querySelector('img').src;
+    const exterior = link.querySelector('img').src;
+    image.onerror = () => { image.onerror = null; image.src = exterior; };
+    image.src = card.dataset.inside || exterior;
     image.alt = `A 3D view of ${text('h2')}`;
     document.getElementById('detail-tour').href = card.dataset.tour;
+    const full = document.getElementById('detail-full');
+    full.hidden = !card.dataset.full;
+    if (card.dataset.full) full.href = card.dataset.full;
     document.getElementById('detail-home').href = card.dataset.home;
     const story = document.getElementById('detail-story');
     story.hidden = !card.dataset.story;
@@ -42,13 +65,17 @@ function enhance() {
 // request before showing the entire collection.
 async function sourceGallery() {
   if (grid.children.length) return;
-  const [{ displayName }, response] = await Promise.all([import('../assets/home-names.js'), fetch('./content/houses/index.json')]);
+  const [{ displayName }, { showcase }, response] = await Promise.all([import('../assets/home-names.js'), import('../assets/showcase.js'), fetch('./content/houses/index.json')]);
   if (!response.ok) throw new Error('The homes could not be loaded.');
   const { houses } = await response.json();
-  for (const [i, h] of houses.entries()) {
+  grid.dataset.showcase = '';
+  for (const [i, feature] of showcase.entries()) {
+    const h = houses.find(h => h.id === feature.id);
+    if (!h) throw new Error('Missing home ' + feature.id);
     const card = document.createElement('li');
     card.className = 'home-card';
     card.dataset.id = h.id;
+    card.dataset.inside = `./portal/showcase/${feature.id}-inside.webp`;
     card.dataset.tour = `./room-creator.html?mode=view&house=${encodeURIComponent(h.id)}`;
     card.dataset.home = `./homes/${encodeURIComponent(h.id)}`;
     const link = document.createElement('a');
@@ -57,18 +84,20 @@ async function sourceGallery() {
     link.dataset.campaign = '';
     link.setAttribute('aria-label', `Explore ${displayName(h)}`);
     const img = document.createElement('img');
-    img.width = 640; img.height = 360; img.alt = ''; img.decoding = 'async';
+    img.width = 1280; img.height = 720; img.alt = ''; img.decoding = 'async';
     if (i >= 3) img.loading = 'lazy';
-    img.src = `./portal/thumbs/${encodeURIComponent(h.id)}.webp`;
+    img.src = `./portal/showcase/${encodeURIComponent(h.id)}.webp`;
     const caption = document.createElement('div'); caption.className = 'tile-caption';
     const family = document.createElement('p'); family.className = 'tile-family'; family.textContent = 'Look around in 3D';
     const title = document.createElement('h2'); title.textContent = displayName(h);
     const peek = document.createElement('div'); peek.className = 'tile-peek';
     const inner = document.createElement('div'); inner.className = 'tile-peek-inner';
-    const description = document.createElement('p'); description.className = 'tile-description'; description.textContent = h.style || '';
+    const description = document.createElement('p'); description.className = 'tile-description'; description.textContent = feature.description;
     const facts = document.createElement('p'); facts.className = 'home-facts'; facts.textContent = [h.storeys ? `${h.storeys} storeys` : '', h.areaSqm ? `${h.areaSqm} m²` : ''].filter(Boolean).join(' · ');
     const invite = document.createElement('span'); invite.className = 'tile-invite'; invite.textContent = 'Explore home';
-    inner.append(description, facts, invite); peek.append(inner); caption.append(family, title, peek); link.append(img, caption); card.append(link); grid.append(card);
+    const hook = document.createElement('p'); hook.className = 'tile-hook'; hook.textContent = feature.hook;
+    const arrow = document.createElement('span'); arrow.className = 'tile-arrow'; arrow.textContent = '↗';
+    inner.append(description, facts, invite); peek.append(inner); caption.append(family, title, hook, arrow, peek); link.append(img, caption); card.append(link); grid.append(card);
   }
 }
 

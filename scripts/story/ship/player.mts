@@ -82,6 +82,11 @@ export default async function shipPlayer(ctx: ShipCtx): Promise<void> {
         console.log(`${msg} (a draft tour: fine here, refused on the production site)`);
       }
       const rs: any = joinRuntime(story, voice, bake);
+      // Older stories used categorical comparisons. Keep the app name and
+      // reserve service comparisons for the reviewed “alternative to” copy.
+      for (const beat of rs.beats) {
+        if (beat.popup.chips) beat.popup.chips = beat.popup.chips.filter((chip: string) => !/^replaces /i.test(chip));
+      }
       // the clips, as URLs. audio.mts ships them from content/families (or $CI_STORY_FAMILIES_DIR); a family whose files sit elsewhere (the test
       // families) is shipped here, by the same call: a clip is named by the hash of its bytes, so shipping it twice is the same file.
       for (const [id, c] of Object.entries<any>(rs.audio)) {

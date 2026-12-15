@@ -95,6 +95,7 @@ export class Director {
   private resizeObs: ResizeObserver | null = null;
   private resizeTimer = 0;
   private initial = -1;
+  private galleryBeat = -1;
   private ticks = 0;
   private shift = 0;                 // px the picture is shifted up (syncShift)
   private shiftKey = '';
@@ -146,6 +147,7 @@ export class Director {
     // (the player seeks to it itself; the card names the moment). A beat is a shared moment; a member is a way in, and the card says whose.
     const q = env.query || new URLSearchParams();
     let at = beatFromQuery(q, rs.beats), who: { name: string } | null = null;
+    const preview = at >= 0 && q.get('entry') === 'gallery';
     if (at < 0) {
       const m = memberFromQuery(q, rs.members, rs.chapters, rs.beats);
       if (m >= 0) { at = m; who = rs.members.find(x => x.id === q.get('member')) || null; }
@@ -155,13 +157,20 @@ export class Director {
     if (at >= 0) env.control.seek(rs.beats[at].rest / this.T);
     env.control.setPlaying(false);
 
-    // the family on the start card: each person who has a beat in their own room, in the story's order
-    const members: StartMember[] = rs.members.map(m => ({ id: m.id, name: m.name, archetype: m.archetype || '', colour: m.colour, beat: memberBeat(rs.chapters, rs.beats, m.id) })).filter(m => m.beat >= 0);
-    this.start = new StartCard(host, rs, {
-      shared: at >= 0 && !who ? rs.beats[at] : null, member: who, members, audio: !!this.narrator,
-      onChoose: (c, to) => this.begin(c, to),
-    });
-    this.start.focus();
+    // Visitors have already chosen a scene in the gallery. Hold at its rest
+    // pose without a second prompt, audio or automatic camera movement.
+    if (preview) {
+      this.galleryBeat = at;
+      this.begin('preview');
+    } else {
+      // the family on the start card: each person who has a beat in their own room, in the story's order
+      const members: StartMember[] = rs.members.map(m => ({ id: m.id, name: m.name, archetype: m.archetype || '', colour: m.colour, beat: memberBeat(rs.chapters, rs.beats, m.id) })).filter(m => m.beat >= 0);
+      this.start = new StartCard(host, rs, {
+        shared: at >= 0 && !who ? rs.beats[at] : null, member: who, members, audio: !!this.narrator,
+        onChoose: (c, to) => this.begin(c, to),
+      });
+      this.start.focus();
+    }
     this.unbind = bindKeys({
       startCardOpen: () => !!this.start, startFromKey: () => this.begin(this.narrator ? 'sound' : 'silent'),
       togglePlay: () => this.togglePlay(), step: (d, ch) => this.step(d, ch), toggleMute: () => this.toggleSound(),
@@ -253,7 +262,7 @@ export class Director {
 
   // ------------------------------------------------------------------ starting
   /** The first gesture. Narration is only ever turned on from here, from M, or from the sound button: each is a click or a key press. */
-  private begin(choice: StartChoice, at = -1): void {
+  private begin(choice: StartChoice | 'preview', at = -1): void {
     if (this.started) return;
     this.started = true;
     if (at >= 0 && at < this.rs.beats.length) this.initial = at;       // "Start with Sally": her room's first beat
@@ -266,6 +275,11 @@ export class Director {
     this.syncSoundUi();
     focusEl(this.env.root.querySelector<HTMLElement>('.vh-play'));
     const first = this.initial >= 0 ? this.initial : 0;
+    if (choice === 'preview') {
+      this.stepBeat = first;
+      this.stepClock = Number.MAX_SAFE_INTEGER;
+      return;
+    }
     if (this.stepMode) this.goBeat(first, true);
     else {
       if (this.initial >= 0) this.jump(this.rs.beats[first].speechAt, true);
@@ -576,6 +590,12 @@ export class Director {
     const ch = this.rs.chapters.find(c => c.id === b.chapter)!;
     const w = (id: string) => this.rs.audio?.[id];
     this.card.fill(this.rs, b, ch.title, { narration: w(b.id)?.words ?? null, say: w(`${b.id}.say`)?.words ?? null }, { narration: Math.max(1500, (b.sayAt ?? b.t1) * 1000 - b.speechAt * 1000), say: 3000 });
+    if (i === this.galleryBeat) {
+      this.card.addLookAround(() => {
+        this.env.control.enterFly();
+        focusEl(this.env.root.querySelector<HTMLElement>('[data-act="exit-fly"]'));
+      });
+    }
     this.placedFor = ''; this.replace();
     this.chapters.setCurrent(i);
     this.env.root.dataset.beat = b.id;
@@ -626,7 +646,7 @@ export class Director {
     // ---- the card
     const b = rs.beats[bi];
     const showFrom = Math.min(b.popupAt, b.speechAt);
-    const cardOn = !this.endMode && (this.stepMode ? true : clock >= showFrom && clock < b.t1 + 0.001);
+    const cardOn = !flying && !this.endMode && (this.stepMode ? true : clock >= showFrom && clock < b.t1 + 0.001);
     this.card.show(cardOn);
     if (cardOn) {
       const sayOn = !b.say ? false : this.stepMode && !this.soundOn ? true : b.sayAt !== null && clock >= b.sayAt;

@@ -967,7 +967,7 @@
         "note": "Steam needs a Valve account."
       },
       "detail": {
-        "before": "A cloud gaming service such as GeForce Now runs the session on its own servers and streams it to the player.",
+        "before": "Steve wants to play his Steam games upstairs.",
         "after": "Steam Headless runs the session on the Core, and Steve plays it in a browser in his room.",
         "steps": [
           "Sign in with his own Valve account",
