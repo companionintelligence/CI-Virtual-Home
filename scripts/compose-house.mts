@@ -37,6 +37,7 @@
 // Re-baking is safe: an item the composer wrote carries `src: 'compose@1'`, an authored one does not, so a re-bake
 // keeps yours and replaces the composer's. JSON is written with 2-space indent like the specs (a float authored as
 // `3.0` comes back as `3`: the numbers are the same).
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -78,6 +79,26 @@ const keepsPiece = (it: any) => KEEP.has(it.type) || (opt('keep') !== 'none' && 
 
 // ---- the dress phase alone: strip, then (--dress) dress, and write
 if (DRESS || UNDRESS) {
+  // A locked layout can have hand-placed props in the default bake. Only replay
+  // an edit against the exact hosts and recipe output it was reviewed on.
+  const edits = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'dress-adjustments.json'), 'utf8'))[spec.id];
+  function adjusted(room: any, key: string, generated: any[]) {
+    const edit = edits?.[key];
+    if (!edit || !room.lock || (level ?? room.dress?.level ?? 0.5) !== 0.5) return generated;
+    const input = createHash('sha256').update(JSON.stringify([room.bounds, room.items, generated])).digest('hex').slice(0, 24);
+    if (input !== edit.input) {
+      console.warn(`${spec.id}/${key}: layout or recipe changed, skipping dress adjustments. Review before publishing.`);
+      return generated;
+    }
+    const bySlot = new Map(generated.map(it => [it.dk.slice(key.length + 1), it]));
+    const order: string[] = edit.order ?? [...bySlot.keys()];
+    return order.map(slot => {
+      const change = edit.changes[slot];
+      if (change?.type) return { ...change, src: DRESS_SRC, dk: key + ':' + slot };
+      if (!bySlot.has(slot)) throw new Error(`Missing dress slot ${key}:${slot}`);
+      return { ...bySlot.get(slot), ...change };
+    });
+  }
   const { dressRooms } = await import(path.join(ROOT, 'assets', 'room-dress.js'));
   const level = opt('level') !== null ? Number(opt('level')) : undefined;
   if (level !== undefined && !(level >= 0 && level <= 1)) { console.error('--level is 0..1'); process.exit(2); }
@@ -92,8 +113,15 @@ if (DRESS || UNDRESS) {
     const res = dressRooms(spec, level === undefined ? {} : { level });
     for (const lv of spec.levels || []) for (const room of lv.rooms || []) {
       const r = res.get(room); if (!r || !wanted(room)) continue;
-      room.items = [...(room.items || []), ...r.items]; added += r.items.length;
-      rows.push({ level: lv.id, name: room.name, program: r.program, items: r.items.length, level_: r.level, slots: r.slots.map((x: any) => `${x.slot}:${x.n}`).join(' '), skipped: r.skipped.length });
+      const items = adjusted(room, lv.id + '.' + (room.no ?? room.name), r.items);
+      room.items = [...(room.items || []), ...items]; added += items.length;
+      const slots = new Map<string, number>();
+      for (const it of items) {
+        const slot = it.dk.split(':').at(-2);
+        slots.set(slot, (slots.get(slot) ?? 0) + 1);
+      }
+      rows.push({ level: lv.id, name: room.name, program: r.program, items: items.length, level_: r.level,
+        slots: [...slots].map(([slot, n]) => `${slot}:${n}`).join(' '), skipped: r.skipped.length });
     }
   }
   console.log(`${path.relative(process.cwd(), file)}: ${UNDRESS ? `stripped ${stripped} dress item${stripped === 1 ? '' : 's'}` : `dressed ${rows.length} room${rows.length === 1 ? '' : 's'} with ${added} items${stripped ? ` (after stripping ${stripped})` : ''}`}`);

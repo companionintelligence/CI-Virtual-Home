@@ -118,6 +118,19 @@ const CAT: Catalog = {
 const scene = (): { d: SceneDump; wall: number } => { const d = dump(); const wall = ent(d, 'wall', null, { isWall: true }, 'Parametric Wall (10m · SOUTH)'); box(d, wall, [10, 2.8, 0.16], [0, 1.4, 4.08]); return { d, wall }; };
 const kinds = (d: SceneDump) => findCollisions(d, CAT);
 {
+  const d = dump();
+  const e = ent(d, 'item', 'chandelier', { level: 1, at: [0, 3.86, 0] });
+  box(d, e, [.5, 1.46, .5], [0, 3.13, 0]);
+  const floors = () => findCollisions(d, { chandelier: { hangs: 'ceiling' } }).findings.filter(f => f.kind === 'floor');
+  d.levels[1].footprint = [{ x: 2, z: 2, w: 2, d: 2 }];
+  check(!floors().length, 'a high roof canopy outside the upper footprint hangs in the lower room');
+  d.parts[0].box!.m = at(0, .60, 0);
+  check(floors().length === 1, 'a chandelier penetrating the actual lower floor still fails');
+  d.parts[0].box!.m = at(0, 3.13, 0);
+  d.levels[1].footprint[0].x = d.levels[1].footprint[0].z = -1;
+  check(floors().length === 1, 'an upper slab under the canopy still blocks the chandelier');
+}
+{
   const { d } = scene();
   const sofa = ent(d, 'item', 'sofa'); box(d, sofa, [2.2, 0.8, 0.95], [3, 0.4, 3.95]);                       // through the slab and out of its far side
   const lampTable = ent(d, 'item', 'side-table'); box(d, lampTable, [0.6, 0.55, 0.6], [0, 0.275, -3]);

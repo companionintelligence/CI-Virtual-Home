@@ -32,8 +32,8 @@
     },
     "aurora": {
       "rooms": 20,
-      "items": 116,
-      "sha256": "85642b7933eab5d5306e8b6159a3a426be70dbe7e8f621ced8d2dff2e3c233ee",
+      "items": 122,
+      "sha256": "4a52ab13444aa3d7efbdc547cc4a5f27396ceef035a999ae09f41b06feafd19f",
       "roomHashes": {
         "l1/Kitchen": "79a1fdf1a934026e",
         "l1/Dining": "a0020cc6d78f500a",
@@ -43,8 +43,8 @@
         "l1/Laundry": "c0ad5bd610f7788c",
         "l1/Mudroom": "ae3fd2e19b47541d",
         "l1/Guest Bath": "791a2e24e0c7c3fc",
-        "l1/Covered Patio": "e98131c6fbb13204",
-        "l1/Carport": "8812dfbf1dec6ba7",
+        "l1/Covered Patio": "86a5a4c71ce3d23e",
+        "l1/Carport": "0d0d45599e5070fc",
         "l1/Garden Lounge": "bd9b378ab149b139",
         "l2/Hall": "708b0e3af5be9eaa",
         "l2/Landing": "9b5b804ed0ff5dba",
@@ -52,8 +52,8 @@
         "l2/Shower Room": "19a07644202225c0",
         "l2/Primary Bedroom": "ace0dbc59541b778",
         "l2/Bath": "8c9097271d8f6d1a",
-        "l2/Balcony": "ea33556b8a384aed",
-        "l2/Roof Terrace": "4a978444209e31e7",
+        "l2/Balcony": "052b6bb4fe308408",
+        "l2/Roof Terrace": "1132139784bac8fb",
         "l3/Sky Lounge": "96e1706914278992"
       }
     },
@@ -297,15 +297,15 @@
     },
     "lakecabin": {
       "rooms": 15,
-      "items": 73,
-      "sha256": "cdf8121937a0c75219e718855996d0d4901b5508afb33ac1ba0ae5ca48c0f767",
+      "items": 75,
+      "sha256": "0e27f02d0e1f85bcc015b63db2e770fbc53edb5e65943169e648cbd6b897e030",
       "roomHashes": {
         "l1/Living Room": "e9b986620a5556b9",
         "l1/Bath": "33b1f8fb7ba9f443",
         "l1/Dining": "9bdd56ae6eb3b74d",
         "l1/Kitchen": "7845a374961b2638",
         "l1/Lake Passage": "6d7e20e5c4661890",
-        "l1/Lake Deck": "4a02ec32d499c004",
+        "l1/Lake Deck": "119ee8bd82d58052",
         "l1/Lake Hall": "d5b9022a03114c67",
         "l1/Study": "0f9bf0fd03750d76",
         "l1/Stair Hall": "683f9831ca2f6b0d",
@@ -341,9 +341,9 @@
       }
     },
     "mesamariposa": {
-      "rooms": 17,
-      "items": 98,
-      "sha256": "78cfec2aa4bc65326a07b66129f2778e7eca8e973ac46061496947d7b8245391",
+      "rooms": 18,
+      "items": 101,
+      "sha256": "f391ab91d6e9a867dbd101a17b608a9956ba0d9d4ada6b8fc9df078a49ac405a",
       "roomHashes": {
         "l1/Conservatory Dining": "5f9b9718ef296a26",
         "l1/Living Room": "2ed0be51bc3c1259",
@@ -354,7 +354,8 @@
         "l1/Garage": "435521ca5f594058",
         "l1/Sun Room": "a087ed6279b75eb1",
         "l1/Porch": "a21a4595cf52a2e2",
-        "l1/Covered Lounge": "0c99ebb27814cac4",
+        "l1/Garage Apron": "124c057374bdefc0",
+        "l1/Covered Lounge": "bb69726711d6a52b",
         "l2/Primary Bedroom": "bf20756dcb59ec4b",
         "l2/Primary Bath": "586e951c348894e0",
         "l2/Upper Passage": "daaefe1e7d99e495",
@@ -740,8 +741,8 @@
   },
   "fleet": {
     "houses": 36,
-    "rooms": 482,
-    "items": 3224,
-    "sha256": "4bffb447f500dc928f595861d6954b9d8dc9ab8dd70df00285339d6c1450780e"
+    "rooms": 483,
+    "items": 3235,
+    "sha256": "5fbf21c2743384eba3cc3276a3c52424915f6dee6efa3f69e2b8b228ae0f2e9d"
   }
 }

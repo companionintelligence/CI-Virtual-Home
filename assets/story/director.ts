@@ -21,11 +21,13 @@ import { Narrator } from './audio.js';
 import { BeatCard, StartCard, EndCard, el, type StartChoice, type StartMember } from './popup.js';
 import { Chapters } from './chapters.js';
 import { Announcer, beatAnnouncement, labelCanvas, focusEl, hasFocus } from './a11y.js';
+import { featuredDemo } from './demos.js';
+import { tourMap } from './demo-map.js';
 import { bindKeys } from './keys.js';
 import { writeBeat, beatInUrl, familyPageUrl, beatFromQuery, memberFromQuery, memberBeat, tourHref } from './url.js';
 
 export type Control = {
-  seek(t: number): void; setPlaying(on: boolean): void; selectShot(s: any, o?: any): void;
+  requestDraw(): void; seek(t: number): void; setPlaying(on: boolean): void; selectShot(s: any, o?: any): void;
   toast(msg: string, ms?: number): void; enterFly(o?: any): void; exitFly(): void;
 };
 export type Env = {
@@ -96,6 +98,9 @@ export class Director {
   private resizeTimer = 0;
   private initial = -1;
   private galleryBeat = -1;
+  private demo: ReturnType<typeof featuredDemo> = null;
+  private map: ReturnType<typeof tourMap> | null = null;
+  private mapButton?: HTMLButtonElement;
   private ticks = 0;
   private shift = 0;                 // px the picture is shifted up (syncShift)
   private shiftKey = '';
@@ -176,7 +181,7 @@ export class Director {
       togglePlay: () => this.togglePlay(), step: (d, ch) => this.step(d, ch), toggleMute: () => this.toggleSound(),
       chapter: n => this.userGoChapter(n), toggleChapters: () => this.chapters.toggle(this.btnChapters, true),
       chaptersOpen: () => this.chapters.isOpen, closeChapters: () => this.chapters.close(true),
-      moreOpen: () => this.card.expanded, closeMore: () => { const had = hasFocus(this.card.el); this.card.setMore(false); if (had) this.card.focusMore(); },
+      moreOpen: () => !!this.demo?.isOpen || this.card.expanded, closeMore: () => { if (this.demo?.isOpen) { this.demo.close(true); return; } const had = hasFocus(this.card.el); this.card.setMore(false); if (had) this.card.focusMore(); },
       helpOpen: () => { const h = env.root.querySelector<HTMLElement>('.vh-help'); return !!h && !h.hidden; },
       flying: () => this.flying, leaveFreeLook: () => this.leaveFreeLook(),
     });
@@ -223,6 +228,19 @@ export class Director {
       if (!this.narrator) this.btnSound.hidden = true;
       actions.prepend(this.btnChapters, this.btnSound, Object.assign(el('span', 'vh-sep'), { ariaHidden: 'true' }));
     } else { this.btnChapters = el('button') as HTMLButtonElement; this.btnSound = el('button') as HTMLButtonElement; }
+    const flybar = root.querySelector('.vh-flybar');
+    if (flybar && typeof HTMLDialogElement !== 'undefined') {
+      const button = this.mapButton = el('button', 'vh-pill vh-pill-quiet st-map-btn', 'Map');
+      button.type = 'button';
+      button.setAttribute('aria-haspopup', 'dialog');
+      button.onclick = () => {
+        if (!this.flying || this.map) return;
+        const close = () => { this.map?.dispose(); this.map = null; };
+        this.map = tourMap({ api: this.env.api, root, rs: this.rs, beat: this.beat, close,
+          seek: i => { close(); this.userGoBeat(i); } });
+      };
+      flybar.querySelector('[data-act="cutaway"]')?.before(button);
+    }
     // the shortcuts panel says what the keys do in the tour
     const dl = root.querySelector('.vh-help dl');
     if (dl) {
@@ -471,7 +489,8 @@ export class Director {
    */
   private shiftFor(o: { w: number; h: number }): number {
     if (this.noShift || this.flying || !sheetLayout(o.w, o.h) || sidePhone(o.w, o.h)) return 0;
-    return Math.round(o.h * PHONE_SHIFT);
+    const preview = this.demo && !this.playing && this.env.root.dataset.demo !== 'aurora';
+    return Math.round(o.h * (preview ? this.demo!.shift : PHONE_SHIFT));
   }
   private syncShift(): void {
     const o = this.rect();
@@ -485,6 +504,7 @@ export class Director {
     cam.updateProjectionMatrix();
     this.shift = want;
     this.placedFor = '';                                      // the cards are solved again for the new framing
+    if (this.demo?.isOpen || this.flying || this.playing) { this.env.control.requestDraw(); return; }
     try { this.env.control.seek(this.t); } catch { /* the player draws the next frame anyway */ }   // (a paused player draws a frame when it is asked to seek: the shift shows at once)
   }
   private subjectIn(cam: { eye: [number, number, number]; target: [number, number, number]; fov: number }, sp: Subject, w: number, h: number): Rect | null {
@@ -521,6 +541,13 @@ export class Director {
     // a phone on its side takes the side panel (whatever its width: 740 px is the phone's type scale but not a layout for a sheet), a phone upright the sheet
     const side = sidePhone(o.w, o.h);
     const out: ReturnType<typeof placePopup> & { type: number } | SheetOut & { type: number } = !side && sheetLayout(o.w, o.h) ? this.placeSheetFor(o, focus, core, bars) : this.placePanelFor(o, focus, core, bars, side);
+    // An interactive panel stays on an edge. In particular, the movie demo
+    // reframes around the panel, so a centred card would obscure the screen.
+    if (this.demo && out.mode === 'card' && !this.chapters.isOpen) {
+      const ins = this.insets();
+      const left = focus && focus.x + focus.w / 2 > o.w / 2;
+      out.rect.x = left ? 12 + ins.left : o.w - out.rect.w - 12 - ins.right;
+    }
     this.card.put(out.rect, out.mode, 'where' in out ? (out as SheetOut).where : undefined);
     this.place_ = { rect: out.rect, mode: out.mode, subject: focus, ok: out.ok, overlapFocus: out.overlapFocus, slot: out.slot, variant: out.variant, scrolls: out.scrolls, type: out.type, refused: out.refused };
   }
@@ -561,15 +588,16 @@ export class Director {
     const flags = [{ compact: false, tight: false }, { compact: true, tight: false }, { compact: false, tight: true }, { compact: true, tight: true }];
     const x = 8 + ins.left, width = o.w - 16 - ins.left - ins.right;
     this.card.setMode('sheet');
+    const frac = this.demo?.isOpen && o.h < 700 ? .5 : PHONE_SHEET_FRAC;
     const variants: SheetVariant[] = [];
     let type = 0;
     for (const f of flags) {
       this.card.setCompact(f.compact); this.card.setTight(f.tight);
-      const m = this.card.measure(width, o.h * PHONE_SHEET_FRAC);
+      const m = this.card.measure(width, o.h * frac);
       variants.push({ full: m.full, type: m.type, tag: `${f.compact ? 'compact ' : ''}${f.tight ? 'tight' : ''}`.trim() || 'full' });
       if (!type || m.type < type) type = m.type;
     }
-    const out = placePhoneSheet({ vw: o.w, vh: o.h, x, width, focus, core, bars, variants, floor: typeFloor(o.w) });
+    const out = placePhoneSheet({ vw: o.w, vh: o.h, frac, x, width, focus, core, bars, variants, floor: typeFloor(o.w) });
     const f = flags[out.variant]; this.card.setCompact(f.compact); this.card.setTight(f.tight);
     return { ...out, type: variants[out.variant].type ?? type };
   }
@@ -585,17 +613,24 @@ export class Director {
 
   // ------------------------------------------------------------------ a beat begins
   private enterBeat(i: number): void {
+    this.demo?.dispose();
+    this.demo = null;
     this.beat = i;
     const b = this.rs.beats[i];
     const ch = this.rs.chapters.find(c => c.id === b.chapter)!;
     const w = (id: string) => this.rs.audio?.[id];
     this.card.fill(this.rs, b, ch.title, { narration: w(b.id)?.words ?? null, say: w(`${b.id}.say`)?.words ?? null }, { narration: Math.max(1500, (b.sayAt ?? b.t1) * 1000 - b.speechAt * 1000), say: 3000 });
-    if (i === this.galleryBeat) {
+    this.demo = featuredDemo(this.env, b, this.host, this.card.el, () => {
+      if (this.card.expanded) this.card.setMore(false);
+      this.placedFor = ''; this.replace();
+    });
+    if (this.demo || i === this.galleryBeat) {
       this.card.addLookAround(() => {
         this.env.control.enterFly();
         focusEl(this.env.root.querySelector<HTMLElement>('[data-act="exit-fly"]'));
       });
     }
+    this.syncShift();
     this.placedFor = ''; this.replace();
     this.chapters.setCurrent(i);
     this.env.root.dataset.beat = b.id;
@@ -647,8 +682,11 @@ export class Director {
     const b = rs.beats[bi];
     const showFrom = Math.min(b.popupAt, b.speechAt);
     const cardOn = !flying && !this.endMode && (this.stepMode ? true : clock >= showFrom && clock < b.t1 + 0.001);
+    if (!flying && this.map) { this.map.dispose(); this.map = null; }
     this.card.show(cardOn);
-    if (cardOn) {
+    this.demo?.tick(cardOn && !playing && !this.scrubbed());
+    if (this.demo?.isOpen) this.card.aim(null, null, 'sheet');
+    else if (cardOn) {
       const sayOn = !b.say ? false : this.stepMode && !this.soundOn ? true : b.sayAt !== null && clock >= b.sayAt;
       this.card.setSayVisible(sayOn);
       this.captions(b, clock);
@@ -725,7 +763,12 @@ export class Director {
   private aimLeader(): void {
     const p = this.place_; if (!p || !this.card.visible) return;
     const live = this.liveSubject();
-    if (!live) { this.card.aim(null, null, p.mode); return; }
+    if (!live || this.chapters.isOpen) { this.demo?.hidePin(); this.card.aim(null, null, p.mode); return; }
+    if (this.demo && !this.playing && !this.chapters.isOpen) {
+      this.demo.aim(live.x + live.w / 2, live.y + live.h / 2);
+      this.card.aim(null, null, 'sheet');
+      return;
+    }
     if (p.mode === 'card') this.card.aim(leaderTo(this.card.box, live), null, 'card');
     else this.card.aim(null, [live.x + live.w / 2, live.y + live.h / 2], 'sheet');
   }
@@ -816,6 +859,8 @@ export class Director {
     this.unbind();
     this.resizeObs?.disconnect();
     clearTimeout(this.resizeTimer); clearTimeout(this.fadeTimer);
+    this.demo?.dispose();
+    this.map?.dispose(); this.mapButton?.remove();
     this.narrator?.destroy();
     this.card.destroy(); this.end.destroy(); this.chapters.destroy(); this.live.destroy(); this.start?.destroy();
     // (the picture is the player's again: no shift)

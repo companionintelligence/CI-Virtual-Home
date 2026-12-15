@@ -11,6 +11,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { pathToFileURL } from 'node:url';
 import { spawnSync } from 'node:child_process';
+import { assertCampaignHomes } from './check-campaign-homes.mts';
 
 export interface ExportOptions {
   root: string;
@@ -22,6 +23,7 @@ export interface ExportOptions {
   apiKey?: string;
   platforms: string[];
   apply: boolean;
+  allHomes?: boolean;
   family?: string;
   cut?: string;
   max?: number;
@@ -48,6 +50,7 @@ export interface VideoExportItem {
   hook: string;
   captions: string[];
   cta: string;
+  campaignLinks?: string[];
   warnings: string[];
 }
 
@@ -78,11 +81,13 @@ export interface ExportRecord {
 
 interface CutPlan {
   id?: string;
+  slug?: string;
   member?: string;
   name?: string;
   archetype?: string;
   hook?: { text?: string };
   captions?: string[];
+  parts?: Array<{ text?: string }>;
   cta?: { label?: string; url?: string };
 }
 
@@ -156,10 +161,19 @@ function itemFromFile(root: string, filePath: string, cutIndex: Map<string, { fa
   const errors = Array.isArray(report.gates.errors) ? report.gates.errors.map(clean).filter(Boolean) : [];
   if (errors.length) return null;
   const bytes = fs.readFileSync(filePath);
-  const indexed = cutIndex.get(report.cut) ?? { family: report.cut.split('-')[0] ?? 'unknown', house: '', cut: {} as CutPlan };
+  const indexed = cutIndex.get(report.cut);
   const record = report.record;
   const warnings = Array.isArray(report.gates.warnings) ? report.gates.warnings.map(clean).filter(Boolean) : [];
-  const plan = indexed.cut;
+  // Ordinary persona cuts are indexed from the committed manifest. Scene
+  // variants are generated from a house's story at render time, so their
+  // report carries the exact plan needed for Brand Studio export.
+  const plan = indexed?.cut ?? (report.plan as CutPlan | undefined) ?? {};
+  const family = indexed?.family || clean(plan.slug) || report.cut.split('-scene-')[0] || report.cut.split('-')[0] || 'unknown';
+  const familyFile = readJson<{ house?: string }>(path.join(root, `content/families/${family}.json`), {});
+  const house = indexed?.house || clean(familyFile.house);
+  const captions = Array.isArray(plan.captions) && plan.captions.length
+    ? plan.captions.map(clean).filter(Boolean)
+    : (Array.isArray(plan.parts) ? plan.parts.map((p) => clean(p.text)).filter(Boolean) : []);
   const relativePath = slash(path.relative(root, filePath));
   const fileSha = sha256(bytes);
   return {
@@ -170,8 +184,8 @@ function itemFromFile(root: string, filePath: string, cutIndex: Map<string, { fa
     sha256: fileSha,
     bytes: bytes.length,
     cutId: report.cut,
-    family: indexed.family,
-    house: indexed.house,
+    family,
+    house,
     member: clean(plan.member),
     name: clean(plan.name) || clean(plan.member) || report.cut,
     aspect: clean(report.aspect) || 'unknown',
@@ -181,8 +195,9 @@ function itemFromFile(root: string, filePath: string, cutIndex: Map<string, { fa
     lighting: clean(record.lighting),
     audio: clean(record.audio),
     hook: clean(plan.hook?.text),
-    captions: Array.isArray(plan.captions) ? plan.captions.map(clean).filter(Boolean) : [],
+    captions,
     cta: clean(plan.cta?.label),
+    campaignLinks: [...new Set([plan.cta?.url, report.plan?.cta?.url].map(clean).filter(Boolean))],
     warnings,
   };
 }
@@ -287,6 +302,7 @@ async function ensureCampaign(transport: Transport, options: ExportOptions): Pro
 }
 
 export async function publishBatch(options: ExportOptions, items: VideoExportItem[], transport: Transport): Promise<{ exported: ExportRecord[]; skipped: string[] }> {
+  assertCampaignHomes(items, options);
   const manifest = manifestFor(options);
   const exported: ExportRecord[] = [];
   const skipped: string[] = [];
@@ -360,6 +376,7 @@ function parseArgs(argv: string[], root: string): ExportOptions {
     apiKey: flags['api-key'] ?? process.env.BRAND_STUDIO_API_KEY,
     platforms,
     apply: flags.apply === 'true',
+    allHomes: flags['all-homes'] === 'true',
     family: flags.family,
     cut: flags.cut,
     max,
@@ -371,6 +388,7 @@ export async function main(argv = process.argv.slice(2)): Promise<number> {
   const options = parseArgs(argv, root);
   const items = discoverVideos(options);
   if (!items.length) throw new Error('No audited MP4/report pairs matched the requested filters.');
+  if (!options.apply) assertCampaignHomes(items, options);
   const manifest = manifestFor(options);
   const already = new Set(manifest.items.map((x) => x.key));
   console.log(`${items.length} audited video${items.length === 1 ? '' : 's'} found in ${slash(path.relative(root, options.adsDir))}`);

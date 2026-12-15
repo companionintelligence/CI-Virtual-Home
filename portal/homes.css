@@ -48,8 +48,27 @@ button { font: inherit; }
 html:has(.home-dialog[open]) { overflow: hidden; }
 .dialog-close-form { position: sticky; top: 12px; height: 0; z-index: 2; display: flex; justify-content: flex-end; margin-right: 12px; }
 .dialog-close { display: grid; place-items: center; border: 1px solid var(--line); border-radius: 3px; background: var(--paper); color: var(--ink); width: 44px; height: 44px; font-size: 28px; cursor: pointer; }
-.detail-image { height: min(36svh, 370px); background: #dfece6; }
+.detail-image { position: relative; height: min(36svh, 370px); background: #dfece6; }
 .detail-image img { display: block; width: 100%; height: 100%; object-fit: cover; }
+#watch-story, #story-tour {
+  display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px;
+  color: #fff; background: #041620ed; border: 1px solid #ffffff5e; font-weight: 700; font-size: 15px; cursor: pointer;
+}
+#watch-story { position: absolute; left: 16px; bottom: 14px; padding: 0 16px; border-radius: 24px; }
+#watch-story span { font-size: 13px; color: #82f6d4; }
+#watch-story:hover { background: #066c80; }
+#story-player { padding: 0; border: 0; color: #fff; background: #041620; border-radius: 8px; width: min(95vw, 495px, calc((100svh - 76px) * 9 / 16)); max-height: 98svh; }
+#story-player::backdrop { background: rgb(2 13 18 / .88); }
+#story-player .dialog-close-form { top: 6px; margin-right: 6px; }
+#story-player .dialog-close { background: #041620d9; color: #fff; border-color: #ffffff52; border-radius: 50%; }
+#story-player video { display: block; color-scheme: dark; width: 100%; aspect-ratio: 9/16; }
+#story-player p { margin: 72px 16px 18px; }
+#story-tour { min-height: 52px; text-decoration: none; color: #041620; border: 0; background: #82f6d4; }
+#story-tour:hover { background: #d3f5e9; }
+@media (orientation: landscape) and (max-height: 500px) {
+  #story-player { width: min(96vw, 480px); }
+  #story-player video { height: calc(97svh - 52px); }
+}
 .detail-body { padding: 24px 32px 12px; }
 .detail-family { color: var(--link); font-size: 13px; font-weight: 600; margin: 0 0 8px; }
 .detail-body h2 { font-size: clamp(25px, 4vw, 36px); font-weight: 600; letter-spacing: -.03em; line-height: 1.15; margin: 0 0 14px; }

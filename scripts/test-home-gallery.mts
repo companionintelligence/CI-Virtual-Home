@@ -41,7 +41,9 @@ export async function testHomeGallery(ctx: Ctx, viewport: { width: number; heigh
       await first.focus();
       await page.keyboard.press('Enter');
     } else await first.tap();
-    ok(await page.locator('#home-dialog').isVisible() && await page.locator('#detail-title').textContent() === names[0], `${label}: activation opens the correct home details`);
+    const details = page.locator('#home-dialog');
+    const closeDetails = details.getByRole('button', { name: 'Close home details', exact: true });
+    ok(await details.isVisible() && await details.locator('#detail-title').textContent() === names[0], `${label}: activation opens the correct home details`);
     const href = new URL(await page.locator('#detail-tour').getAttribute('href'), ctx.url(''));
     ok(href.pathname.endsWith('/room-creator') && href.searchParams.get('mode') === 'view' && !!href.searchParams.get('family'), `${label}: Step inside opens the home's family tour without a redirect`);
     if (layout.curated) {
@@ -49,18 +51,18 @@ export async function testHomeGallery(ctx: Ctx, viewport: { width: number; heigh
       ok(href.searchParams.get('entry') === 'gallery' && href.searchParams.has('beat') && !full.searchParams.has('beat') && full.searchParams.get('family') === href.searchParams.get('family'), `${label}: direct scene and full tour for the same family`);
       ok(await page.locator('.detail-products a').first().isVisible(), `${label}: product links outside the disclosure`);
     }
-    ok(await page.locator('.dialog-close').evaluate((e: HTMLElement) => e.getBoundingClientRect().height >= 44), `${label}: close is a 44px target`);
+    ok(await closeDetails.evaluate((e: HTMLElement) => e.getBoundingClientRect().height >= 44), `${label}: close is a 44px target`);
     await page.keyboard.press('Tab');
     ok(await page.evaluate(() => !!document.activeElement.closest('#home-dialog')), `${label}: focus stays in the modal`);
     await ctx.shot(page, `gallery-${label}-details`);
-    if (mobile) await page.locator('.dialog-close').tap(); else await page.keyboard.press('Escape');
-    ok(!await page.locator('#home-dialog').isVisible() && await first.evaluate((e: HTMLElement) => e === document.activeElement), `${label}: close restores focus to the selected home`);
+    if (mobile) await closeDetails.tap(); else await page.keyboard.press('Escape');
+    ok(!await details.isVisible() && await first.evaluate((e: HTMLElement) => e === document.activeElement), `${label}: close restores focus to the selected home`);
     const last = page.locator('.home-tile').last();
     await last.scrollIntoViewIfNeeded();
     await page.mouse.move(0, 0);
     const before = await page.evaluate(() => scrollY);
     await last.click();
-    await page.locator('.dialog-close').click();
+    await closeDetails.click();
     ok(Math.abs(await page.evaluate(() => scrollY) - before) < 2, `${label}: closing details preserves the gallery scroll position`);
     ok(!requests.some(u => /assets\/(vendor\/three|viewer\.js|house-builder\.js)/.test(u)), `${label}: browsing and details load no 3D engine`);
     ok(errors.length === 0 && thirdParty.length === 0, `${label}: no page errors or third-party requests${errors.length ? ': ' + errors.join('; ') : ''}`);

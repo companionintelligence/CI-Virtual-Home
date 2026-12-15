@@ -12,6 +12,8 @@
 import { PROPS } from './props/index.js';
 import { DEG, hex, mix } from './build-context.js';
 import { HERO_SET } from './item-map.js';
+import { heroFrame } from './hero-frame.js';
+import { showcase } from './showcase.js';
 import { composeHouse, snapWallMount, stackOnSurface, SRC } from './room-composer.js';
 import { isComposed } from './room-programs.js';
 import { analyzeRoom } from './room-geo.js';
@@ -21,6 +23,30 @@ import { DRESS_SRC, isDress, dressOff, dressOptIn, dressHouse } from './room-dre
 
 /** the offset of a composed item's room floor over the storey's (see buildRooms) */
 const ON_FLOOR = Symbol('onFloor');
+
+// Seat the writing desk's small goods before fixtures sample the lamp's world position.
+// The Core occupies the right third. Leave its whole column free for a top-down reveal.
+function dressHeroDesk(it, hero) {
+  if (it.type !== 'upper-cabinets' && it.type !== 'desk-lamp' && it.type !== 'book-stack') return it;
+  const { at: [x, z], side, fwd, rot, surface } = hero;
+  const dx = it.at[0] - x, dz = it.at[1] - z;
+  const u = dx * side[0] + dz * side[1], v = dx * fwd[0] + dz * fwd[1];
+  // Shallow wall storage over the monitor leaves a clear overhead view of the Core.
+  if (surface === 'desk' && it.type === 'upper-cabinets' && Math.abs(u) < 0.05 && v < -0.3 && v > -0.5 &&
+      Math.cos((it.rot || 0) * DEG - rot + Math.PI) > 0.999) {
+    return { ...it, d: Math.min(it.d ?? 0.35, -v - 0.16) };
+  }
+  const lamp = it.type === 'desk-lamp';
+  if (surface !== 'writing-desk' || (!lamp && it.type !== 'book-stack')) return it;
+  const { footprint: [w, d], height } = PROPS.get('writing-desk');
+  if (it.y == null || Math.abs(it.y - height) > 0.005 || Math.abs(u) > w / 2 || Math.abs(v) > d / 2) return it;
+  // The knuckle reaches 162 mm behind the lamp origin. Turn the shade toward the books
+  // and keep both the knuckle and the entire 180 mm base inside the back edge.
+  const across = lamp ? -w / 2 + 0.18 : -0.10;
+  const depth = lamp ? -0.055 : -0.10;
+  const at = [x + across * side[0] + depth * fwd[0], z + across * side[1] + depth * fwd[1]];
+  return { ...it, at, rot: lamp ? (rot - Math.PI) / DEG + 18 : it.rot };
+}
 
 // ---- rug on rug --------------------------------------------------------------------------------------------------------------------
 // Every rug is a 12 mm slab with its top at the same height, so one laid over another (a runner across an area rug, a patterned rug over a
@@ -72,6 +98,7 @@ export function createRoomsBuild(bctx, { ITEMS, DESK_TOP, ON_SURFACE, kitb }) {
     // 25 specs also list the desk set as room items at hero.at; whatever surface the hero uses, those are
     // the hero set's copy, not extra furniture (a shelf hero with a room-item desk under it is two heroes)
     const heroHere = spec.hero && spec.hero.level === lv.id;
+    const stage = heroHere && showcase.some(home => home.id === spec.id) ? heroFrame(spec.hero) : null;
     // The page's own plant builders (the registry marks its plants foliage itself): a splayed leaf's box
     // covers far more than the leaf, so the scene QA's box tests would call every plant near a wall a clash.
     const PAGE_FOLIAGE = new Set(['fiddle-leaf', 'monstera', 'bonsai', 'bamboo', 'cactus-group']);
@@ -105,7 +132,8 @@ export function createRoomsBuild(bctx, { ITEMS, DESK_TOP, ON_SURFACE, kitb }) {
         items = items.map(it => { if (it.src === SRC || it.src === DRESS_SRC) return it; const a = snapWallMount(it, geo) || it; return stackOnSurface(a, items) || a; });
       }
       const rugOver = rugLayers(items);
-      for (const it of items) {
+      for (const item of items) {
+        const it = stage ? dressHeroDesk(item, stage) : item;
         if (heroHere && HERO_SET.has(it.type) && Math.hypot(it.at[0] - spec.hero.at[0], it.at[1] - spec.hero.at[1]) < 1.3) continue;
         const prop = PROPS.get(it.type);
         const fn = ITEMS[it.type] || (prop && (p => prop.create(p, propCtx(it, H)))); if (!fn) continue;

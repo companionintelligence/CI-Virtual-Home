@@ -37,13 +37,26 @@ test('the public build removes every unlisted home, including leftovers from --a
     assert.deepEqual(slugs.map(s => manifest.byFamily[s].house).sort(), [...ids].sort());
     const urls = [...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => new URL(m[1]).pathname);
     assert.deepEqual(urls.sort(), ['/', ...ids.map(id => '/homes/' + id), ...slugs.map(s => '/family/' + s)].sort());
-    if (all) continue;
+    if (all) {
+      assert.ok(!gallery.includes('data-film='));
+      assert.ok(!fs.existsSync(path.join(out, 'portal/uncloud')));
+      continue;
+    }
+    assert.deepEqual(files('portal/uncloud'), ids.map(id => id + '.mp4').sort());
     assert.deepEqual(slugs, showcase.map(f => f.slug));
-    assert.deepEqual(files('story'), ['manifest.json', manifest.families, ...slugs.map(s => manifest.byFamily[s].story)].map(f => path.basename(f)).sort());
+    const demoCss = json(manifest.byFamily[slugs[0]].story).demoCss;
+    assert.match(demoCss, /^story\/demos\.[a-f0-9]{10}\.css$/);
+    assert.match(read(demoCss), /\.st-demo-pin/);
+    assert.deepEqual(files('story'), ['manifest.json', demoCss, manifest.families, ...slugs.map(s => manifest.byFamily[s].story)].map(f => path.basename(f)).sort());
     assert.deepEqual(files('portal/showcase'), ids.flatMap(id => [id + '.webp', id + '-inside.webp', id + '-small.webp']).sort());
     for (const { id, slug, beat } of showcase) {
+      assert.ok(gallery.includes(`data-film="./portal/uncloud/${id}.mp4"`));
+      const clip = fs.readFileSync(path.join(out, 'portal/uncloud', id + '.mp4'));
+      assert.equal(clip.toString('ascii', 4, 8), 'ftyp');
+      assert.ok(clip.length <= 2200000, 'Gallery clip exceeds 2.2 MB');
       const story = json(manifest.byFamily[slug].story);
-      assert.ok(story.beats.some(b => b.id === beat));
+      assert.equal(story.demoCss, demoCss);
+      assert.equal(story.beats.filter(b => b.id === beat).length, 1);
       assert.ok(gallery.includes(`house=${id}&amp;family=${slug}&amp;beat=${beat}&amp;entry=gallery`));
     }
   }

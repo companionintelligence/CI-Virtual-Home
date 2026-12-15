@@ -403,7 +403,7 @@ export function installGeo() {
   // ------------------------------------------------------------------------------------------------------------------------------
   geo.sceneMeta = () => {
     const d = dbg(), spec = d.house.spec, a = d.house.anchors;
-    const levels = (spec.levels || []).map((l: any) => ({ id: l.id, y: l.y || 0, height: l.height || 2.8 }));
+    const levels = (spec.levels || []).map((l: any) => ({ id: l.id, y: l.y || 0, height: l.height || 2.8, footprint: l.footprint }));
     const rooms: any[] = [], voids: any[] = [];
     (spec.levels || []).forEach((l: any, li: number) => {
       for (const r of l.rooms || []) if (r.bounds) rooms.push({ level: li, levelId: l.id, name: r.name, bounds: { x: r.bounds.x, z: r.bounds.z, w: r.bounds.w, d: r.bounds.d }, program: r.program || null, floorOffset: typeof r.floorOffset === 'number' ? r.floorOffset : 0, y: l.y || 0, height: l.height || 2.8 });

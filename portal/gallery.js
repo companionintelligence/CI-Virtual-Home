@@ -24,12 +24,42 @@ function enhance() {
     link.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') preview(link); });
     link.addEventListener('focus', () => preview(link));
   }
+  const watch = document.getElementById('watch-story');
+  const player = document.getElementById('story-player');
+  const video = player.querySelector('video');
+  const failure = player.querySelector('[role="status"]');
+  function unavailable() {
+    if (!player.open) return;
+    failure.hidden = false;
+    video.hidden = true;
+  }
+  watch.addEventListener('click', () => {
+    const card = trigger.closest('.home-card');
+    document.getElementById('story-title').textContent = card.querySelector('h2').textContent + ' · Uncloud story';
+    document.getElementById('story-tour').href = card.dataset.tour;
+    failure.hidden = true;
+    video.hidden = false;
+    player.showModal();
+    video.src = card.dataset.film;
+    video.play().catch(e => {
+      // A playback preference can block autoplay. Native controls still work.
+      if (e.name === 'NotSupportedError') unavailable();
+    });
+  });
+  video.addEventListener('error', unavailable);
+  player.addEventListener('close', () => {
+    video.pause();
+    video.removeAttribute('src');
+    video.load();
+  });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) video.pause(); });
   grid.addEventListener('click', event => {
     const link = event.target.closest('.home-tile');
     if (!link || !dialog?.showModal || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
     event.preventDefault();
     const card = link.closest('.home-card');
     trigger = link;
+    watch.hidden = !card.dataset.film;
     const text = selector => link.querySelector(selector)?.textContent || '';
     document.getElementById('detail-title').textContent = text('h2');
     document.getElementById('detail-family').textContent = text('.tile-family');
@@ -38,6 +68,10 @@ function enhance() {
     const image = document.getElementById('detail-image');
     const exterior = link.querySelector('img').src;
     image.onerror = () => { image.onerror = null; image.src = exterior; };
+    image.style.background = '';
+    if (card.dataset.inside && exterior) {
+      image.style.background = 'center / cover no-repeat url("' + exterior + '")';
+    }
     image.src = card.dataset.inside || exterior;
     image.alt = `A 3D view of ${text('h2')}`;
     document.getElementById('detail-tour').href = card.dataset.tour;
@@ -75,6 +109,7 @@ async function sourceGallery() {
     const card = document.createElement('li');
     card.className = 'home-card';
     card.dataset.id = h.id;
+    card.dataset.film = './portal/uncloud/' + h.id + '.mp4';
     card.dataset.inside = `./portal/showcase/${feature.id}-inside.webp`;
     card.dataset.tour = `./room-creator.html?mode=view&house=${encodeURIComponent(h.id)}`;
     card.dataset.home = `./homes/${encodeURIComponent(h.id)}`;

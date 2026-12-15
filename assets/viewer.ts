@@ -244,6 +244,7 @@ export function mountViewer(api: Api) {
         <button class="vh-iconbtn vh-more" data-act="more" aria-label="More controls" aria-expanded="false" aria-controls="vh-tools" title="Speed, path, fly, quality">${icon('more')}</button>
         <div class="vh-tools" id="vh-tools" role="group" aria-label="Playback">
           <button class="vh-tool" data-act="speed" aria-label="Playback speed" title="Playback speed">${icon('gauge', 'vh-show-compact')}<span class="vh-show-compact">Speed</span><b class="vh-speed-val">1×</b></button>
+          <button class="vh-tool vh-hour" data-act="hour" hidden></button>
           <button class="vh-tool" data-act="path" aria-pressed="false" title="Show the camera path  P">${icon('route')}<span>Path</span></button>
           <button class="vh-tool" data-act="fly" aria-pressed="false" title="Fly the camera yourself  F">${icon('fly')}<span>Fly</span></button>
           <button class="vh-tool" data-act="hq" aria-pressed="false" title="Best quality: ambient occlusion, bloom and colour grading. Slower on most devices.">${icon('sparkles', 'vh-i-hq')}${icon('loader', 'vh-i-busy')}<span>Best quality</span></button>
@@ -320,6 +321,8 @@ export function mountViewer(api: Api) {
   const glass = createGlassSwap(THREE, api.scene, !no.has('glass'));
   let tod: string | null = null;   // the viewer's choice; null = the house's own hour
   let ready = false;
+  let demoDirty = false;     // local prop changes don't reapply the underlying camera track
+  const dismissDemo = () => { if (root.hasAttribute('data-demo')) root.dispatchEvent(new Event('vh-dismiss-demo')); };
   let dirty = true;          // something changed: draw a frame even while paused
   let loadToken = 0;
   let scrubbing = false;
@@ -535,10 +538,19 @@ export function mountViewer(api: Api) {
     }));
   }
   renderTods();
+  const hour = root.querySelector<HTMLButtonElement>('.vh-hour')!;
+  if (storyP) hour.hidden = false;
 
   function syncChips() {
     for (const b of el.shots.querySelectorAll<HTMLElement>('.vh-chip')) { const on = !!shot && b.dataset.shot === shot.key; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); }
     const cur = api.lighting();
+    if (storyP) {
+      hour.innerHTML = icon(TOD_ICONS[cur] || 'sun');
+      const label = document.createElement('span');
+      label.textContent = 'Lighting · ' + (api.TIME_OF_DAY[cur]?.label || cur);
+      hour.append(label);
+      hour.setAttribute('aria-label', label.textContent + '. Tap for the next time of day');
+    }
     for (const b of el.tods.querySelectorAll<HTMLElement>('.vh-chip')) { const on = b.dataset.tod === cur; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); }
     const active = el.shots.querySelector<HTMLElement>('.vh-chip.on');
     if (active) active.scrollIntoView({ block: 'nearest', inline: 'nearest' });
@@ -657,6 +669,7 @@ export function mountViewer(api: Api) {
     set(...best);
   }
   function setPlaying(on: boolean) {
+    if (on) dismissDemo();
     if (on && flying && storyFamily()) exitFly();
     if (on && t >= 1 && !(shot && shot.preset.closed)) t = 0;   // play at the end starts over
     playing = on;
@@ -665,6 +678,7 @@ export function mountViewer(api: Api) {
     poke();
   }
   function seek(nt: number) {
+    dismissDemo();
     t = shot && shot.preset.closed ? ((nt % 1) + 1) % 1 : clamp01(nt);
     dirty = true;
     syncTransport();
@@ -691,7 +705,79 @@ export function mountViewer(api: Api) {
     syncChips(); syncTransport(true); syncUrl();
   }
 
+  // Compile only on lighting intent. On desktop this is entering the chips,
+  // on phones opening the menu that contains Lighting. Never use the editor
+  // prewarm loop. It walks all children including glass and hidden originals.
+  let cancelLighting = () => {};
+  let lightsPrepared = false;
+  function prepareLights() {
+    if (!ready || playing || flying || hq || lightsPrepared || api.lighting() !== 'day' ||
+        !window.requestIdleCallback || (window as any).__fillNoWarm === true) return;
+    const lamps: any[] = [], meshes: any[] = [], seen = new Set();
+    api.scene.traverse((o: any) => {
+      if (o.userData.fixtureLight && !o.visible) lamps.push(o);
+      if (o.isMesh && o.visible && o.material && !seen.has(o.material)) {
+        seen.add(o.material);
+        meshes.push(o);
+      }
+    });
+    if (!lamps.length) return;
+    lightsPrepared = true;
+    let index = 0, job = 0;
+    const timing = stats.lightingPrep = { slices: 0, longestMs: 0, totalMs: 0, complete: false };
+    cancelLighting = () => { window.cancelIdleCallback(job); cancelLighting = () => {}; };
+    function slice(budget: IdleDeadline) {
+      if (playing || flying || hq || root.dataset.demo || !ready || api.lighting() !== 'day' ||
+          lamps.some(l => l.visible)) { lightsPrepared = false; return; }
+      if (budget.timeRemaining() < 5) { job = requestIdleCallback(slice); return; }
+      const start = performance.now();
+      try {
+        for (const l of lamps) l.visible = true;
+        // compile() visits the scene for its lights, then just the supplied meshes.
+        const batch = new THREE.Group();
+        batch.children = meshes.slice(index, index + 12);
+        renderer.compile(batch, camera, api.scene);
+        index += batch.children.length;
+      } catch { return; } // first use compiles the remainder
+      finally { for (const l of lamps) l.visible = false; }
+      const ms = performance.now() - start;
+      timing.slices++; timing.totalMs += ms; timing.longestMs = Math.max(timing.longestMs, ms);
+      if (index >= meshes.length) timing.complete = true;
+      else if (ms < 25) job = requestIdleCallback(slice); // yield on a slow driver
+    }
+    job = requestIdleCallback(slice);
+  }
+  el.tods.addEventListener('pointerenter', prepareLights);
+  el.tods.addEventListener('focusin', prepareLights);
+  // The first switch can still block on GPU compilation. Paint feedback
+  // before submitting that frame, including when a touch skips the prewarm.
+  let lightingFrame = 0, litOnce = false;
+  function clearLightingNotice() {
+    cancelAnimationFrame(lightingFrame);
+    lightingFrame = 0;
+    root.querySelector('.vh-lighting-status')?.remove();
+  }
   function setTod(key: string) {
+    cancelLighting();
+    dismissDemo();
+    clearLightingNotice();
+    if (storyP && !litOnce && api.lighting() === 'day' && key !== 'day') {
+      const notice = document.createElement('div');
+      notice.className = 'vh-toast on vh-lighting-status';
+      notice.setAttribute('role', 'status');
+      notice.textContent = 'Changing the lighting';
+      root.append(notice);
+      lightingFrame = requestAnimationFrame(() => {
+        lightingFrame = requestAnimationFrame(() => {
+          lightingFrame = 0;
+          applyTod(key);
+        });
+      });
+      return;
+    }
+    applyTod(key);
+  }
+  function applyTod(key: string) {
     tod = key;
     api.setLighting(key);
     glass.sync();   // the window glow's twins are cloned from the panes as they are now
@@ -741,6 +827,7 @@ export function mountViewer(api: Api) {
     if ('_scale' in controls) controls._scale = 1;
   }
   function enterFly({ keepDrag = false } = {}) {
+    dismissDemo();
     if (flying || !ready) return;
     if (!keepDrag) clearControlDeltas();
     flying = true;
@@ -907,7 +994,7 @@ export function mountViewer(api: Api) {
   let stepped: number | null = null, upSpent = 0, upTrial: number | null = null, upDone = false;   // the ratio left by the accepted step down; seconds at ≥ upFps; the ratio being tried again
   const stats: Record<string, any> = { fps: 0, pixelRatio, settled };
   (window as any).__houseViewer = stats;
-  stats.control = { seek, setPlaying, selectShot, toast, enterFly, exitFly };   // what the tour drives (assets/story/director.ts)
+  stats.control = { requestDraw: () => { demoDirty = true; }, seek, setPlaying, selectShot, toast, enterFly, exitFly };   // what the tour drives (assets/story/director.ts)
   function setPixelRatio(pr: number) {
     pixelRatio = pr; stats.pixelRatio = pr;
     renderer.setPixelRatio(pr);
@@ -1007,7 +1094,7 @@ export function mountViewer(api: Api) {
       const turned = controls.update();
       const floored = keepAboveGround();
       if (walked || turned || floored || !wasFlying || dirty || moved) { flyDress(); fadeGhost(); dirty = true; }
-    } else if (moved || dirty || wasFlying) {
+    } else if (moved || (dirty && !root.hasAttribute('data-demo')) || wasFlying) {
       api.applyFrame(t);
       fitCamera();
       dirty = true;
@@ -1017,26 +1104,69 @@ export function mountViewer(api: Api) {
     nowTarget.visible = showPath && !flying;
     if (nowTarget.visible && dirty) { const p = nowTarget.geometry.attributes.position; p.setXYZ(0, controls.target.x, controls.target.y, controls.target.z); p.needsUpdate = true; }
     stats.t = t; stats.playing = playing;   // the tour reads the clock from here
-    if (dirty) { render(); dirty = false; }
+    if (dirty || demoDirty) {
+      render(); dirty = demoDirty = false;
+      if (!litOnce && api.lighting() !== 'day') {
+        litOnce = true;
+        clearLightingNotice();
+      }
+      if (root.hasAttribute('data-demo-pending')) {
+        delete root.dataset.demoPending;
+        performance.mark('vh-demo-frame');
+      }
+      if (root.dataset.presenting === 'pending') {
+        performance.mark('vh-first-draw');
+        root.dataset.presenting = 'drawn';
+      }
+    }
+    if (root.dataset.presenting === 'drawn' && root.dataset.beat === params.get('beat') &&
+        root.querySelector<HTMLElement>('.st-card:not([hidden]) .st-look')?.getClientRects().length) {
+      performance.mark('vh-feature-visible');
+      delete root.dataset.presenting;
+    }
     if (shownEndCard && !endPlaced) placeEndCard();
   }
 
   // ------------------------------------------------------------------ loading a house
+  let slowTour = 0;
   function showLoading(id: string) {
+    dismissDemo();
+    cancelLighting();
+    clearLightingNotice();
+    litOnce = false;
+    lightsPrepared = false;
+    delete root.dataset.presenting;
+    if (id !== html.dataset.interior) delete html.dataset.interior;
+    clearTimeout(slowTour);
+    el.error.querySelector('.vh-family-fallback')?.remove();
+    const family = params.get('family') || '';
+    if (html.dataset.interior === id && /^[a-z-]+$/.test(family)) {
+      const story = document.createElement('a');
+      story.className = 'vh-btn vh-family-fallback';
+      story.href = './family/' + family;
+      story.textContent = 'Read the family’s story';
+      el.error.querySelector('a')!.before(story);
+      slowTour = window.setTimeout(() => {
+        if (root.dataset.state === 'loading') showError('You can read the family’s story while you wait.', true);
+      }, 30000);
+    }
     const e = houseEntry(id);
     el.loadingName.textContent = e ? displayName(e) : 'Loading';
     el.loadingMeta.textContent = e ? metaLine(e) : '';
     // the poster: the head script set it on <html> for the first home (the root inherits it); a home the index
     // lists gets its own here, and an id it does not list asks for no picture at all
-    if (e) root.style.setProperty('--vh-poster', `url("${new URL(`./portal/thumbs/${encodeURIComponent(id)}.webp`, location.href).href}")`);
+    if (html.dataset.interior === id) root.style.removeProperty('--vh-poster');
+    else if (e) root.style.setProperty('--vh-poster', `url("${new URL(`./portal/thumbs/${encodeURIComponent(id)}.webp`, location.href).href}")`);
     el.error.hidden = true; el.loadingCard.hidden = false;
     el.end.hidden = true; shownEndCard = false; root.dataset.endcard = '0';
     setMore(false);
     root.dataset.state = 'loading';
     html.dataset.viewer = 'mounted';
   }
-  function showError(message: string) {
+  function showError(message: string, slow = false) {
     el.loadingCard.hidden = true; el.error.hidden = false;
+    el.error.querySelector('h2')!.textContent = slow ? 'Still loading this home' : 'We could not open this home.';
+    el.error.classList.toggle('vh-slow', slow);
     el.errorMsg.textContent = message;
     root.dataset.state = 'error';
   }
@@ -1093,7 +1223,7 @@ export function mountViewer(api: Api) {
     const token = loadToken;
     const h = api.house();
     batchHouse(h);
-    if (storyP) await (await storyP)?.prepare(api, h);   // registers the tour's shot before the shots are listed
+    const entryTime = storyP && await (await storyP)?.prepare(api, h);   // registers the tour's shot before the shots are listed
     houseId = h.id;
     const e = houseEntry(h.id);
     // the portal's name for the home (home-names.ts), then its facts
@@ -1110,11 +1240,19 @@ export function mountViewer(api: Api) {
     // middle in doorways and stairwells, framed a metre from a wall, and is one tap away (and a link can ask for it).
     const s = findShot(shotKey) || (storyP && findShot('story')) || findShot(DEFAULT_SHOT) || findShot('door-to-core') || shots[0];
     if (!s) { showError('This home has no camera shots.'); return; }
+    if (s.key === 'story' && typeof entryTime === 'number') at = entryTime;
     await precompile(s, at);
     if (token !== loadToken) return;   // another home was asked for meanwhile: its own onHouse takes over
     ready = true;
     if (flying) exitFly();
     selectShot(s, { play: play && s.key !== 'story', at });   // (the tour waits for its start card)
+    if (html.dataset.interior === h.id && s.key === 'story' && typeof entryTime === 'number') {
+      root.dataset.presenting = 'pending';
+      performance.mark('vh-player-ready');
+      // A missing card must never trap visitors behind the poster.
+      setTimeout(() => { if (token === loadToken) delete root.dataset.presenting; }, 4000);
+    }
+    clearTimeout(slowTour);
     root.dataset.state = 'ready';
     html.dataset.viewer = 'ready';
     canvas.setAttribute('aria-label', `${name}, 3D view`);
@@ -1186,6 +1324,7 @@ export function mountViewer(api: Api) {
     moreOpen = on;
     root.dataset.more = on ? '1' : '0';
     el.more.setAttribute('aria-expanded', String(on));
+    if (on && hour.offsetWidth) prepareLights();
     if (on) { root.classList.remove('vh-idle'); clearTimeout(idleTimer); } else poke();
   }
   window.addEventListener('pointerdown', (e) => {
@@ -1229,6 +1368,7 @@ export function mountViewer(api: Api) {
     else if (act === 'more') setMore(!moreOpen);
     else if (act === 'replay') { seek(0); setPlaying(true); }
     else if (act === 'try-shot') { const n = shots.find(x => x.key === b.dataset.shot); if (n) { selectShot(n, { play: true }); poke(); } }
+    else if (act === 'hour') cycleTod(1);
     else if (act === 'speed') setRate(SPEEDS[(SPEEDS.indexOf(rate) + 1) % SPEEDS.length]);
     else if (act === 'path') setPath(!showPath);
     else if (act === 'fly') { setMore(false); flying ? exitFly() : enterFly(); }
@@ -1285,6 +1425,7 @@ export function mountViewer(api: Api) {
   }, { capture: true, passive: false });
 
   window.addEventListener('keydown', (e) => {
+    if ((e.target as Element)?.closest?.('.st-demo, dialog')) return;
     const tag = (e.target as HTMLElement).tagName;
     if (tag === 'TEXTAREA' || (tag === 'INPUT' && (e.target as HTMLInputElement).type !== 'range')) return;
     if (e.metaKey || e.ctrlKey || e.altKey) return;

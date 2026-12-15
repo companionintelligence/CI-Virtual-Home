@@ -36,6 +36,7 @@ export function bindKeys(a: KeyActions): () => void {
   const onKey = (e: KeyboardEvent) => {
     if (e.metaKey || e.ctrlKey || e.altKey || e.isComposing) return;
     const t = e.target as HTMLElement | null;
+    if (t?.closest?.('.st-demo, dialog')) return;
     const tag = t?.tagName || '';
     if (tag === 'TEXTAREA' || tag === 'SELECT' || (tag === 'INPUT' && (t as HTMLInputElement).type !== 'range')) return;
     if (t?.isContentEditable) return;

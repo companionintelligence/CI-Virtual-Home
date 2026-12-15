@@ -1,0 +1,90 @@
+/* Keep both ways into the room visible when the story sheet scrolls. */
+.st-card .st-head:has(.st-try) { grid-template-columns: 1.55fr 1fr; gap: 8px; }
+.st-head:has(.st-try) .st-kicker { display: none; }
+.st-card .st-head:has(.st-try) .st-btn { min-height: 44px; padding: 4px; font-size: clamp(16px, 1.28vw, 19px); text-wrap: balance; letter-spacing: normal; }
+.st-card .st-try { color: var(--primary-foreground); background: var(--primary); font-weight: 700; }
+.st-card .st-head:has(.st-try) .st-look { color: var(--foreground); background: var(--vh-hover); font-weight: 600; }
+.st-card .st-head:has(.st-try) button:hover { filter: brightness(.93); }
+/* The question takes the place of the title. Leave the caption and More control intact. */
+.st-card:has(.st-try) .st-title { display: none; }
+.st-card:has(.st-try) .st-head { background: var(--st-paper); }
+.st-uncloud { margin-block: 10px 6px; }
+.st-uncloud-pair {
+  display: block; font-size: clamp(14px, 1.14vw, 17px); line-height: 1.35;
+  font-weight: 500; letter-spacing: normal; word-spacing: normal; color: var(--muted-foreground);
+}
+.st-uncloud-pair b {
+  display: inline-block; vertical-align: .08em; margin-right: .35em; padding: .15em .4em;
+  font-size: .8em; font-weight: 800; text-transform: uppercase; letter-spacing: .06em;
+  color: var(--vh-link); background: var(--vh-on); border-radius: var(--st-r-ctl);
+}
+.st-uncloud-to { display: inline-block; max-width: 100%; }
+.st-uncloud-pair strong { color: var(--vh-link); font-weight: 800; }
+.st-uncloud-arrow::before { content: "→"; color: var(--vh-link); }
+.st-uncloud-question { margin: 6px 0 0; font-size: clamp(21px, 2vw, 30px); font-weight: 700; line-height: 1.16; letter-spacing: -.02em; text-wrap: balance; }
+.st-demo-pin {
+  position: absolute; transform: translate(-50%,-50%); width: 46px; height: 46px; padding: 0;
+  border: 6px solid #ffffff50; border-radius: 50%; pointer-events: auto; cursor: pointer;
+  color: white; background: #00664f padding-box; box-shadow: 0 1px 12px #001f2680;
+  font: 500 26px/1 var(--vh-font); touch-action: manipulation;
+}
+.st-demo-pin:hover { background: #004a3a; }
+.st-card[data-demo] > :not(.st-demo) { display: none !important; }
+.st .st-card[data-demo] { pointer-events: auto; --st-pt: 8px; --st-px: 14px; scroll-padding-block: 100px 5px; overflow-anchor: none; }
+.st-demo { font-size: clamp(16px, 1.3vw, 19px); line-height: 1.35; }
+.st-demo-top {
+  display: grid; grid-template-columns: minmax(0, 1fr) 44px; column-gap: 4px; align-items: center;
+  position: sticky; top: calc(-1 * var(--st-pt)); z-index: 2; background: var(--st-paper);
+  margin-inline: calc(-1 * var(--st-px)); padding-inline: var(--st-px); margin-bottom: 6px;
+}
+.st-demo-top::before { content: ""; position: absolute; bottom: 100%; inset-inline: 0; height: var(--st-pt); background: inherit; }
+.st-uncloud-app { display: flex; align-items: center; min-height: 44px; text-decoration: none; }
+.st-uncloud-app strong, .st-uncloud-alternatives { text-decoration: underline; text-underline-offset: .18em; }
+.st-uncloud-app:hover strong, .st-uncloud-alternatives:hover { text-decoration-thickness: 2px; }
+.st-uncloud-outcome {
+  grid-column: 1 / -1; margin: 0; padding-bottom: 6px; font-size: inherit; font-weight: 650;
+  letter-spacing: normal; line-height: 1.22; text-wrap: pretty;
+}
+.st-demo[data-uncloud="payoff"] .st-uncloud-outcome { color: var(--vh-link); border-inline-start: 3px solid currentColor; padding: 2px 0 2px 8px; margin-bottom: 4px; }
+.st-demo-close { margin-left: auto; min-width: 44px; min-height: 44px; font: 400 28px/1 var(--vh-font); cursor: pointer; border: 0; background: transparent; color: var(--foreground); }
+.st-demo-close:hover { background: var(--vh-hover); }
+.st-demo-footer { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; border-top: 1px solid var(--vh-ring); margin-top: 8px; padding-top: 6px; }
+.st-demo-footer a {
+  flex: auto; display: flex; align-items: center; justify-content: center; min-height: 44px;
+  font-size: clamp(15px, 1.1vw, 17px); font-weight: 650; text-align: center; letter-spacing: normal;
+}
+.st-uncloud-alternatives { color: var(--vh-link); }
+.st-uncloud-shop { padding: 4px 8px; background: var(--primary); color: var(--primary-foreground); border-radius: var(--st-r-ctl); text-decoration: none; }
+.st-uncloud-shop:hover { filter: brightness(.9); }
+.st-uncloud-download { padding: 4px 8px; color: var(--vh-link); border: 1px solid currentColor; border-radius: var(--st-r-ctl); text-decoration: none; }
+.st-uncloud-download:hover { filter: brightness(.9); }
+.demo-receipts p { margin: 8px 0; }
+.receipt-query { display: flex; gap: 6px; }
+.receipt-query input, .receipt-query button { font: inherit; border-radius: var(--st-r-ctl); min-height: 44px; padding: 0 8px; border: 1px solid var(--vh-ring); }
+.receipt-query input { background: var(--st-paper); color: var(--foreground); color-scheme: light; width: 100%; }
+.receipt-query input::placeholder { color: var(--muted-foreground); opacity: 1; }
+.receipt-query button { flex: none; background: var(--primary); color: var(--primary-foreground); cursor: pointer; }
+.demo-receipts details { border-top: 1px dashed var(--vh-ring); }
+.demo-receipts summary { cursor: pointer; padding-block: 11px; min-height: 44px; }
+.demo-receipts time { float: right; }
+.demo-receipts details p { margin-top: 0; }
+@media (max-height: 630px) {
+  .st-uncloud { margin-block: 5px; }
+  .st-uncloud-question { font-size: 20px; margin-top: 3px; }
+  .st .st-card[data-demo] { --st-pt: 5px; --st-px: 10px; }
+  .st-demo-top { margin-bottom: 3px; }
+  .st-demo-footer { margin-top: 4px; }
+  .st-demo .ci-demo-lake svg { height: 72px; }
+  .st-demo .ci-demo-lake { font-size: 16px; gap: 3px; }
+  .st-demo .ci-demo-loft { font-size: 16px; }
+  .st-demo .demo-receipts p { margin-block: 4px; }
+  .st-demo .demo-vinyl { gap: 3px; }
+}
+@media (max-width: 680px) {
+  .vh-flybar:has(.st-map-btn) .vh-flybar-label { display: none; }
+  .vh .vh-flybar:has(.st-map-btn) { padding: 5px; gap: 2px; }
+  .vh .vh-flybar:has(.st-map-btn) .vh-pill { padding-inline: clamp(5px, 2vw, 12px); min-height: 44px; white-space: nowrap; }
+}
+@media (max-width: 370px) {
+  .vh .vh-flybar:has(.st-map-btn) .vh-pill { font-size: 12px; padding-inline: 5px; }
+}

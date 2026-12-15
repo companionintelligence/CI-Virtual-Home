@@ -8,6 +8,7 @@
 // --out writes the plans somewhere else (fleet-audit.mts --built: test/qa/plans), leaving the committed ones alone.
 // --specs <dir> builds the specs in <dir> (test/fixtures/houses: the fixtures the twins are proved on — test-twins.mts) as if they
 // were content/houses/, and copies each spec beside its plan in --out.
+import { LAUNCH_ARGS } from './portal-lib.mts';
 import fs from 'node:fs'; import path from 'node:path'; import http from 'node:http';
 const args = Object.fromEntries(process.argv.slice(2).reduce((a, x, i, arr) => { if (x.startsWith('--')) a.push([x.slice(2), arr[i + 1] && !arr[i + 1].startsWith('--') ? arr[i + 1] : 'true']); return a; }, []));
 const ROOT = path.resolve(import.meta.dirname, '..');
@@ -35,12 +36,12 @@ const server = http.createServer((req, res) => { const u = decodeURIComponent(ne
 await new Promise<void>(resolve => server.listen(0, () => resolve()));
 const port = (server.address() as import('node:net').AddressInfo).port;
 const pw = await loadPlaywright();
-const browser = await pw.chromium.launch({ headless: true, args: ['--use-angle=metal', '--ignore-gpu-blocklist'] });
+const browser = await pw.chromium.launch({ headless: true, args: process.env.PORTAL_GL ? LAUNCH_ARGS : ['--use-angle=metal', '--ignore-gpu-blocklist'] });
 const page = await (await browser.newContext({ viewport: { width: 1200, height: 800 } })).newPage();
 let n = 0;
 for (const id of ids) {
   await page.goto(`http://localhost:${port}/room-creator.html?house=${id}`, { waitUntil: 'domcontentloaded' });
-  await page.waitForFunction(h => document.documentElement.dataset.houseReady === h, id);
+  await page.waitForFunction(h => document.documentElement.dataset.houseReady === h, id, { timeout: 90000 });
   // assets/plan-export/ picks each stream's key off the anchors, in the page (its URL built at run time, so the
   // Node type-check does not try to resolve it from scripts/)
   const plan: Record<string, any> = await page.evaluate(async () => { const { planOf } = await import(new URL('assets/plan-export/index.js', location.href).href); return planOf(__houseDebug().house.anchors); });

@@ -24,8 +24,9 @@ export function homeGalleryCards(houses: readonly House[], families: readonly Fr
     const sizes = `(max-width: 640px) 350px, (max-width: 1050px) ${i === 0 ? '100vw' : '50vw'}, ${i < 2 ? '50vw' : '34vw'}`;
     const sources = feature ? ` srcset="./portal/${image}-small.webp 720w, ./portal/${image}.webp 1280w" sizes="${sizes}"` : '';
     const full = highlight ? ` data-full="${tour}"` : '';
+    const film = feature ? ` data-film="./portal/uncloud/${id}.mp4"` : '';
     const inside = feature ? ` data-inside="./portal/${image}-inside.webp"` : '';
-    return `<li class="home-card" data-id="${esc(h.id)}" data-slug="${esc(f?.slug || '')}" data-tour="${highlight || tour}"${full}${inside} data-home="./homes/${id}" data-story="${f ? story : ''}">
+    return `<li class="home-card" data-id="${esc(h.id)}" data-slug="${esc(f?.slug || '')}" data-tour="${highlight || tour}"${full}${inside}${film} data-home="./homes/${id}" data-story="${f ? story : ''}">
       <a class="home-tile" href="${story}" data-campaign aria-label="Explore ${name}${feature ? `, ${esc(feature.hook)}` : ''}">
         <img${sources} src="./portal/${image}.webp" alt="" width="${feature ? 1280 : 640}" height="${feature ? 720 : 360}" decoding="async"${i < 3 ? (i === 0 ? ' fetchpriority="high"' : '') : ' loading="lazy"'}>
         <div class="tile-caption"><p class="tile-family">${family}</p><h2>${name}</h2>

@@ -45,7 +45,13 @@
       }
       // the player's own title from the start (the static one above is the editor's), then the home's
       document.title = 'Virtual homes · Companion Intelligence';
-      if (/^[a-z0-9-]+$/.test(id)) d.style.setProperty('--vh-poster', 'url("' + new URL('./portal/thumbs/' + id + '.webp', location.href).href + '")');
+      // Filled only in the curated build. Never guess an interior URL from a visitor's query.
+      var featured = /* SHOWCASE_ENTRIES */ [];
+      var inside = q.get('entry') === 'gallery' && featured.some(function (s) {
+        return s.id === id && s.beat === q.get('beat') && s.slug === q.get('family');
+      });
+      if (inside) d.dataset.interior = id;
+      if (/^[a-z0-9-]+$/.test(id)) d.style.setProperty('--vh-poster', 'url("' + new URL(inside ? './portal/showcase/' + id + '-inside.webp' : './portal/thumbs/' + id + '.webp', location.href).href + '")');
       document.write('<link rel="stylesheet" href="./portal/viewer.css">');
       // The list of homes, asked for now, beside three.js and the engine: the loader names the home long before
       // the player mounts, and viewer.ts and the page's first build take this promise instead of fetching again.
@@ -10119,8 +10125,8 @@
     // -------------------------------------------------------------
     let clock = new THREE.Clock();
 
-    // ?mode=view — the portal's player (assets/viewer.ts; portal/viewer.css hides the editor chrome). Once it has
-    // mounted it owns the frame: animate() hands it the delta and returns, and it plays the shots through the same
+    // ?mode=view — the portal's player (assets/viewer.ts; portal/viewer.css hides the editor chrome). It owns
+    // every frame, including the first. While the module loads the poster stays up. It plays the shots through the same
     // applySplineFrame the recorder uses. It reaches the page only through this object, so every __house* hook
     // above behaves exactly as it does in the editor; without ?mode=view none of this runs.
     let viewer = null;
@@ -10159,8 +10165,8 @@
       requestAnimationFrame(animate);
 
       const delta = clock.getDelta();
+      if (VIEW_MODE) { viewer?.frame(delta); return; }
       const time = clock.getElapsedTime();
-      if (viewer) { viewer.frame(delta); return; }
       if (recording) return;   // a still or a film owns the canvas (the Record and Still buttons)
 
       // Live playback of camera motion spline (loop-beat: round the beat, or v1 phase, the playhead is in)
@@ -10195,11 +10201,11 @@
       }
 
       if (width >= 2 && height >= 2) {
-        if (renderPreview && !isRecordingVideo && !VIEW_MODE) { const pr = renderer.getPixelRatio(); renderFrame(Math.max(2, Math.round(width * pr)), Math.max(2, Math.round(height * pr)), activeCamera); }
+        if (renderPreview && !isRecordingVideo) { const pr = renderer.getPixelRatio(); renderFrame(Math.max(2, Math.round(width * pr)), Math.max(2, Math.round(height * pr)), activeCamera); }
         else renderer.render(scene, activeCamera);
       }
       // the overlays (DOM canvases over the view): the path follows the camera, the plan inset the playhead
-      if (!VIEW_MODE && !isRecordingVideo) {
+      if (!isRecordingVideo) {
         if (pathOverlay.visible) { pathOverlay.setPlayhead(activeShot && playhead.eye ? { x: playhead.eye[0], y: playhead.eye[1], z: playhead.eye[2] } : null); pathOverlay.draw(activeCamera); }
         if (!planInsetEl.hidden && playhead.dirty) { playhead.dirty = false; planInset.setView(playhead.t, playhead.eye, playhead.look, playhead.fov, 16 / 9); }
       }

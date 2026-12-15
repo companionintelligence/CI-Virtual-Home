@@ -48,7 +48,13 @@
   </main>
   <dialog class="home-dialog" id="home-dialog" aria-labelledby="detail-title">
     <form method="dialog" class="dialog-close-form"><button class="dialog-close" aria-label="Close home details" autofocus>×</button></form>
-    <div class="detail-image"><img id="detail-image" alt="" width="640" height="360"></div>
+    <div class="detail-image">
+      <img id="detail-image" alt="" width="640" height="360">
+      <button id="watch-story" type="button" hidden>
+        <svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path fill="#82f6d4" d="M1 1v12l10-6z"/></svg>
+        Watch story <span>12s</span>
+      </button>
+    </div>
     <div class="detail-body">
       <p class="detail-family" id="detail-family"></p>
       <h2 id="detail-title"></h2>
@@ -63,7 +69,7 @@
       </div>
       <nav aria-label="Companion" class="detail-products">
         <a href="https://ci.computer/core">Buy Companion Core</a>
-        <a href="https://ci.computer/download">Download Companion</a>
+        <a href="https://ci.computer/download">Download Companion Hub</a>
       </nav>
       <details class="scene-notes">
         <summary>About these experiences</summary>
@@ -74,6 +80,13 @@
         <p><a href="https://ci.computer/privacy-policy">Privacy</a> · <a href="https://ci.computer/terms-of-service">Terms</a></p>
       </details>
     </div>
+  </dialog>
+  <dialog id="story-player" aria-labelledby="story-title">
+    <h2 class="sr-only" id="story-title"></h2>
+    <form method="dialog" class="dialog-close-form"><button class="dialog-close" aria-label="Close video" autofocus>×</button></form>
+    <video playsinline controls preload="none" aria-describedby="detail-description"></video>
+    <p role="status" hidden>Video unavailable. You can still step inside the home.</p>
+    <a class="step-inside" id="story-tour" data-campaign>Try it in 3D <svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a>
   </dialog>
 </body>
 </html>

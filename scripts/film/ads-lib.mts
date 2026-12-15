@@ -116,6 +116,67 @@ export function buildPlans(only?: string[], claims: Claims = loadClaims(), dir =
   return { plans, unreadable };
 }
 
+// ---- scene marketing variants -----------------------------------------------------------------------------------------------------------------
+/**
+ * Pick distinct, public-facing story beats for a house-level social batch.
+ *
+ * The ordinary ad kit makes one cut per persona.  A scene batch needs a wider
+ * editorial spread: setup, first-run, agent, and room/app moments.  The
+ * selected beat is promoted to the hook in an isolated copy of the story and
+ * planFamilyCuts supplies the same camera, caption timing, placement and
+ * disclosure rules as the persona cuts.  Nothing here changes authored story
+ * files or the committed persona manifest.
+ */
+export function buildSceneVariantPlans(fam: AdFamily, count = 10, fps = CUT.fps): CutPlan[] {
+  if (!fam.rs || count < 1) return [];
+  const kinds = new Map(fam.story.chapters.map(c => [c.id, c.kind]));
+  const members = fam.story.members.filter(m => !!m.archetype);
+  if (!members.length) return [];
+  const candidates = fam.story.beats.filter(b => {
+    const kind = kinds.get(b.chapter);
+    return (kind === 'room' || kind === 'outside') && !/^(outro|close)$/i.test(b.id);
+  });
+  // Keep the author's film flag as the first editorial signal, then fill the
+  // batch with app-led beats. Stable story order makes the batch deterministic.
+  const ordered = [
+    ...candidates.filter(b => b.film),
+    ...candidates.filter(b => !b.film && b.app && b.member),
+    ...candidates.filter(b => !b.film && b.app),
+    ...candidates.filter(b => !b.film && b.with?.length),
+    ...candidates,
+  ];
+  const seen = new Set<string>(), selected = ordered.filter(b => !seen.has(b.id) && seen.add(b.id)).slice(0, count);
+  const times = timesOf(fam.rs), out: CutPlan[] = [];
+  for (let i = 0; i < selected.length; i++) {
+    const source = selected[i], member = members.find(m => m.id === source.member) ?? members[0];
+    const story = JSON.parse(JSON.stringify(fam.story)) as Story;
+    story.members = [member];
+    story.beats = story.beats.map(b => ({
+      ...b,
+      film: b.id === source.id,
+      // Setup and shared beats do not have a member in authored content. Give
+      // the isolated cut a narrator without changing the source story.
+      member: b.id === source.id ? member.id : b.member,
+    }));
+    const planned = planFamilyCuts(story, times, fps).cuts[0];
+    if (!planned) continue;
+    // The legacy story keeps this comparison in its pass-1 shape. In public
+    // marketing copy, the stronger v3 wording avoids implying model parity.
+    const softenChip = (chip: string) => chip.replace(/^replaces\s+/i, 'alternative to ');
+    planned.parts = planned.parts.map(p => ({ ...p, card: { ...p.card, chips: p.card.chips.map(softenChip) } }));
+    planned.chips = planned.chips.map(softenChip);
+    const beatSlug = source.id.replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '').toLowerCase();
+    planned.id = `${fam.slug}-scene-${String(i + 1).padStart(2, '0')}-${beatSlug}`;
+    planned.slug = fam.slug;
+    planned.cta = i % 2 === 0
+      ? { label: 'Buy Companion Core', url: 'https://ci.computer/core' }
+      : { label: 'Download Companion', url: 'https://ci.computer/download' };
+    planned.notes = [`scene variant ${i + 1}/${count}: ${source.id}`, ...planned.notes];
+    out.push(planned);
+  }
+  return out;
+}
+
 // ---- the hash ---------------------------------------------------------------------------------------------------------------------------------------
 /** JSON with sorted keys: the same value is the same text on every machine */
 export function canon(v: unknown): string {

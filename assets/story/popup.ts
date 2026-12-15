@@ -362,7 +362,7 @@ export class BeatCard {
     let w = Math.round(r.w), h = Math.round(r.h);
     whileLaidOut(c, () => {
       // the container fits the text: a wide window's card is trimmed to its widest line (a phone's sheet is full width by contract); the left edge and the height stay
-      if (mode === 'card') w = fitWidth(c, r.w);
+      if (mode === 'card' && !c.dataset.demo) w = fitWidth(c, r.w);
       // a card whose content is taller than its box scrolls inside it, so it takes the pointer (one that fits leaves the picture to the pointer)
       c.dataset.scroll = c.scrollHeight > (mode === 'sheet' ? c.clientHeight : Math.round(r.h)) + 1 ? '1' : '0';
       if (mode === 'sheet') h = Math.round(c.getBoundingClientRect().height);

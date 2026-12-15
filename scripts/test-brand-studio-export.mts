@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
-import { publishBatch, socialCopy, planKey, type ExportOptions, type VideoExportItem } from './export-brand-studio.mts';
+import { discoverVideos, publishBatch, socialCopy, planKey, type ExportOptions, type VideoExportItem } from './export-brand-studio.mts';
 
 const item: VideoExportItem = {
   key: 'brennan-steve|brennan-steve.9x16.mp4|abc',
@@ -24,6 +24,28 @@ test('social copy carries the audited story and disclosure', () => {
 
 test('plan keys include the Brand Studio destination and platform set', () => {
   assert.equal(planKey(options, item), 'CI0|Test campaign|Instagram,LinkedIn|brennan-steve|brennan-steve.9x16.mp4|abc');
+});
+
+test('discovers scene-variant metadata from the render report when no ads manifest entry exists', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ci-vh-scene-export-'));
+  const adsDir = path.join(dir, 'video', 'scenes');
+  fs.mkdirSync(adsDir, { recursive: true });
+  const fileName = 'seraphine-scene-01-library.9x16.r360.mp4';
+  const filePath = path.join(adsDir, fileName);
+  fs.writeFileSync(filePath, Buffer.from('scene-video'));
+  fs.mkdirSync(path.join(dir, 'content', 'families'), { recursive: true });
+  fs.writeFileSync(path.join(dir, 'content', 'families', 'seraphine.json'), JSON.stringify({ house: 'seraphine' }));
+  fs.writeFileSync(filePath.replace(/\.mp4$/, '.report.json'), JSON.stringify({
+    cut: 'seraphine-scene-01-library',
+    plan: { id: 'seraphine-scene-01-library', slug: 'seraphine', member: 'sam', name: 'Sam', hook: { text: 'A calm corner for a busy day' }, captions: ['The Core keeps the room in rhythm.'], cta: { label: 'Buy Companion Core', url: 'https://ci.computer/core' } },
+    aspect: '9x16', record: { width: 360, height: 640, durationS: 17.1, lighting: 'day', audio: 'none' }, gates: { errors: [], warnings: [] },
+  }));
+  const found = discoverVideos({ ...options, root: dir, adsDir, manifestPath: path.join(dir, 'manifest.json') });
+  assert.equal(found.length, 1);
+  assert.equal(found[0].family, 'seraphine');
+  assert.equal(found[0].house, 'seraphine');
+  assert.equal(found[0].cta, 'Buy Companion Core');
+  assert.match(socialCopy(found[0]), /Buy Companion Core/);
 });
 
 test('publishes one asset, topic, campaign tag, and one social row per platform', async () => {

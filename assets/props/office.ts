@@ -14,6 +14,7 @@
 //   • None of the dark literals below is one of the material kit's role keys (0x0f172a / 0x1e293b / 0x334155 …),
 //     so kit.theme() leaves bezels and rack faces dark whatever the house's cabinet colour is.
 import { registerProps } from './registry.js';
+import { Kit, box as block, cylinder, roundedBox } from './dress-kit.js';
 
 // ---- small builders shared by the props below
 const cyl = (THREE, rt, rb, h, mat, x = 0, y = 0, z = 0, seg = 16) => {
@@ -231,7 +232,7 @@ registerProps({
     iso: [{ shape: 'box', box: [-0.65, 0.67, -0.17, 0.65, 0.75, 0.17], color: '#1f2937' }, { shape: 'box', box: [-0.58, 0.75, 0.01, 0.58, 0.77, 0.17], color: 'role:linen' }, { shape: 'box', box: [-0.47, 0, -0.02, -0.43, 0.67, 0.02], color: 'role:metal' }, { shape: 'box', box: [0.43, 0, -0.02, 0.47, 0.67, 0.02], color: 'role:metal' }],
   },
 
-  // ---- record player (on a surface): a plinth, platter, a record with a coloured label, tonearm, two knobs
+  // ---- record player (on a surface): the disc stays a direct child for demo-vinyl's spinning print
   'record-player': {
     footprint: [0.45, 0.36], height: 0.11, surface: true, params: ['color'], tags: ['office', 'living', 'bedroom', 'studio'],
     create(it, { THREE, std, box, group, colors, hex, rng }) {
@@ -242,10 +243,33 @@ registerProps({
       g.add(cyl(THREE, 0.15, 0.15, 0.004, std(0x0b0f19, { roughness: 0.2, metalness: 0.2 }), -0.04, 0.074, 0.01, 40));   // the record
       g.add(cyl(THREE, 0.05, 0.05, 0.002, std(pick(rng, [colors.accent, colors.fabric, 0xeab308, 0xdc2626, 0xf8fafc]), { roughness: 0.7 }), -0.04, 0.077, 0.01, 24));   // label
       g.add(cyl(THREE, 0.004, 0.004, 0.02, metal, -0.04, 0.08, 0.01, 8));                           // spindle
-      g.add(cyl(THREE, 0.028, 0.028, 0.03, metal, 0.17, 0.075, -0.11, 16));                         // tonearm pivot
-      g.add(strut(THREE, [0.17, 0.095, -0.11], [0.04, 0.088, 0.05], 0.005, metal));                 // tonearm
-      g.add(box(0.024, 0.012, 0.03, darkPlastic(std), 0.035, 0.084, 0.055));                       // headshell
-      for (const x of [0.15, 0.19]) g.add(cyl(THREE, 0.011, 0.011, 0.012, metal, x, 0.066, 0.13, 12));   // knobs
+      const deck = new Kit();
+      const x = 0.17, z = -0.11, bearing = Math.atan2(-0.13, 0.16);
+      deck.add('rubber', cylinder(0.03, 0.029, 0.006, 20), { x, y: 0.06, z });
+      deck.add('steel', cylinder(0.023, 0.023, 0.02, 20), { x, y: 0.066, z });
+      deck.add('rubber', cylinder(0.017, 0.016, 0.0139, 16), { x, y: 0.086, z });
+      g.add(strut(THREE, [x, 0.095, z], [0.04, 0.088, 0.05], 0.005, metal));
+      // Rear stub and counterweight along the arm's axis, behind the bearing.
+      deck.with({ x, y: 0.092, z, ry: bearing }, () => {
+        deck.add('steel', cylinder(0.004, 0.004, 0.033, 8), { rx: -Math.PI / 2 });
+        deck.add('rubber', cylinder(0.0078, 0.0078, 0.02, 12), { z: -0.025, rx: -Math.PI / 2 });
+        deck.add('steel', cylinder(0.0079, 0.0079, 0.003, 12), { z: -0.039, rx: -Math.PI / 2 });
+      });
+      // Headshell, finger lift, cartridge and cantilever. Only the tip meets the groove at y = 0.076.
+      deck.with({ x: 0.04, y: 0.088, z: 0.05, ry: -0.77 }, () => {
+        deck.add('rubber', block(0.018, 0.006, 0.032, true), { z: 0.009 });
+        deck.add('steel', block(0.022, 0.002, 0.004, true), { x: 0.014, y: 0.003, z: 0.012, rz: 0.32 });
+        deck.add('accent', block(0.013, 0.005, 0.018), { y: -0.008, z: 0.012 });
+        deck.add('steel', cylinder(0.00035, 0.0012, 0.008, 6), { y: -0.0075, z: 0.015, rx: 2.17 });
+      });
+      // Recessed run switch and speed dial with a contrasting index.
+      deck.add('rubber', block(0.031, 0.004, 0.042), { x: 0.141, y: 0.06, z: 0.13 });
+      deck.add('steel', block(0.022, 0.006, 0.032, true), { x: 0.141, y: 0.065, z: 0.13, rx: -0.14 });
+      deck.add('accent', block(0.013, 0.001, 0.004, true), { x: 0.141, y: 0.0699, z: 0.141, rx: -0.14 });
+      deck.add('rubber', cylinder(0.02, 0.02, 0.004, 20), { x: 0.191, y: 0.06, z: 0.13 });
+      deck.add('steel', cylinder(0.015, 0.014, 0.011, 20), { x: 0.191, y: 0.064, z: 0.13 });
+      deck.add('rubber', block(0.002, 0.001, 0.009), { x: 0.187, y: 0.075, z: 0.123, ry: 0.52 });
+      g.add(deck.build({ THREE, std, group, colors }, 'Tonearm and controls', { accent: 0xc54c32, rubber: 0x171a1e }));
       return g;
     },
     iso: [{ shape: 'box', box: [-0.225, 0, -0.18, 0.225, 0.06, 0.18], color: 'role:wood' }, { shape: 'cyl', box: [-0.19, 0.06, -0.14, 0.11, 0.078, 0.16], color: '#0b0f19' }],
@@ -358,24 +382,75 @@ registerProps({
     footprint: [1.56, 2.4], height: 1.66, params: ['color'], tags: ['living', 'library', 'studio'],
     create(it, { THREE, std, box, group, colors, hex }) {
       const g = group('Grand Piano'), oz = -0.2;   // oz: every z below is shifted so the footprint is centred
-      const lacquer = std(it.color ? hex(it.color) : 0x141414, { roughness: 0.18, metalness: 0.1 });
-      const white = std(colors.linen, { roughness: 0.35 }), black = std(0x0b0b0c, { roughness: 0.4 }), brass = std(0xb08d57, { metalness: 0.8, roughness: 0.3 });
+      const finish = it.color ? hex(it.color) : 0x141414;
+      const lacquer = std(finish, { roughness: 0.18, metalness: 0.1 });
+      const parts = new Kit();   // one mesh per finish, including all 88 keys
       // the case outline in plan (x, z): the straight bass side at −x, the bentside curving in to the tail
       const s = new THREE.Shape();
       s.moveTo(-0.75, 0.75); s.lineTo(0.75, 0.75); s.lineTo(0.75, 0.25);
       s.bezierCurveTo(0.75, -0.1, 0.25, -0.2, 0.05, -0.45); s.bezierCurveTo(-0.15, -0.72, -0.2, -1.0, -0.45, -1.0);
       s.lineTo(-0.75, -0.95); s.lineTo(-0.75, 0.75);
-      const slab = (depth, mat) => { const geo = new THREE.ExtrudeGeometry(s, { depth, bevelEnabled: false, curveSegments: 16 }); geo.rotateX(Math.PI / 2); const m = new THREE.Mesh(geo, mat); m.castShadow = true; m.receiveShadow = true; return m; };
-      const body = slab(0.34, lacquer); body.position.set(0, 0.95, oz); g.add(body);   // rotateX(π/2) sends the depth down, from y 0.95
+      const slab = (depth, mat, shape = s) => { const geo = new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled: false, curveSegments: 16 }); geo.rotateX(Math.PI / 2); const m = new THREE.Mesh(geo, mat); m.castShadow = true; m.receiveShadow = true; return m; };
+      // Recess the soundboard inside a bent rim matching the case. The lid keeps the full outline.
+      const inset = s.getPoints(16).map(p => p.multiplyScalar(0.9));
+      const rim = s.clone();
+      rim.holes.push(new THREE.Path(inset));
+      const body = slab(0.26, lacquer); body.position.set(0, 0.87, oz); g.add(body);
+      const edge = slab(0.08, lacquer, rim); edge.position.set(0, 0.95, oz); g.add(edge);
+      const board = slab(0.012, std(0xae6232, { roughness: 0.48 }), new THREE.Shape(inset));
+      board.position.set(0, 0.882, oz); g.add(board);
       const lid = new THREE.Group(); lid.position.set(-0.75, 0.97, oz); lid.rotation.z = 0.5; g.add(lid);   // hinged along the bass side
       const lidSlab = slab(0.02, lacquer); lidSlab.position.set(0.75, 0.02, 0); lid.add(lidSlab);
-      g.add(box(0.015, 0.02, 0.015, black, 0.6, 1.2, oz + 0.2));   // (the prop stick is hidden by the lid)
-      for (const [x, z] of [[-0.62, 0.62], [0.62, 0.62], [-0.4, -0.85]]) { g.add(box(0.1, 0.62, 0.1, lacquer, x, 0.31, z + oz)); g.add(box(0.06, 0.04, 0.06, brass, x, 0.02, z + oz)); }
+      for (const z of [-0.69, -0.06, 0.57]) parts.add('brass', block(0.036, 0.034, 0.12), { x: -0.73, y: 0.948, z });
+      const socket = new THREE.Vector3(1.31, 0.004, 0.32).applyAxisAngle(new THREE.Vector3(0, 0, 1), lid.rotation.z).add(lid.position);
+      parts.add('brass', block(0.05, 0.023, 0.06), { x: 0.71, y: 0.95, z: 0.32 });
+      g.add(strut(THREE, [0.71, 0.96, oz + 0.32], socket.toArray(), 0.016, lacquer, 10));
+
+      // The long bass and short treble courses terminate on two angled bridges.
+      const span = (role, x0, z0, x1, z1, y, w, h) => {
+        const dx = x1 - x0, dz = z1 - z0;
+        parts.add(role, block(w, h, Math.hypot(dx, dz)), { x: (x0 + x1) / 2, y, z: (z0 + z1) / 2, ry: Math.atan2(dx, dz) });
+      };
+      parts.add('brass', block(1.31, 0.029, 0.083), { y: 0.882, z: 0.535 });
+      for (const [x0, z0, x1, z1, count] of [[-0.63, -0.815, -0.245, -0.76, 12], [-0.235, -0.525, 0.595, 0.14, 27]]) {
+        span('brass', x0, z0, x1, z1, 0.882, 0.051, 0.029);
+        for (let n = 0; n < count; n++) {
+          const t = (n + 0.5) / count, x = x0 + (x1 - x0) * t, z = z0 + (z1 - z0) * t;
+          span('steel', x, z, x + 0.032, 0.54, 0.91, 0.006, 0.003);
+        }
+      }
+      for (const [x, z] of [[-0.64, -0.815], [-0.24, -0.76], [0.16, -0.21], [0.61, 0.14]])
+        span('brass', x, z, x + 0.028, 0.55, 0.882, 0.029, 0.052);
+      for (const [x, z] of [[-0.62, 0.62], [0.62, 0.62], [-0.4, -0.85]]) {
+        g.add(box(0.1, 0.62, 0.1, lacquer, x, 0.31, z + oz));
+        parts.add('brass', block(0.104, 0.042, 0.104), { x, y: 0.001, z });
+      }
+      // Pedal lyre, connecting rods and three polished toe levers.
+      for (const x of [-0.11, 0.11]) parts.add('cabinet', block(0.036, 0.493, 0.049), { x, y: 0.12, z: 0.68 });
+      parts.add('cabinet', block(0.29, 0.077, 0.105), { y: 0.055, z: 0.68 });
+      for (const x of [-0.065, 0, 0.065]) {
+        parts.add('brass', cylinder(0.006, 0.006, 0.48, 8), { x, y: 0.131, z: 0.68 });
+        parts.add('brass', roundedBox(0.036, 0.019, 0.134, 0.008, 1, true), { x, y: 0.075, z: 0.786, rx: 0.12 });
+      }
       g.add(box(1.46, 0.08, 0.24, lacquer, 0, 0.72, 0.87 + oz));                          // key bed
-      g.add(box(1.34, 0.02, 0.15, white, 0, 0.77, 0.91 + oz));                            // keys
-      for (let o = 0; o < 6; o++) { const x0 = -0.67 + o * 0.223, wk = 0.223 / 7; g.add(box(wk * 1.7, 0.014, 0.09, black, x0 + wk * 1.5, 0.786, 0.88 + oz)); g.add(box(wk * 2.7, 0.014, 0.09, black, x0 + wk * 5, 0.786, 0.88 + oz)); }
+      // A0 to C8. Start on A, skipping the gaps after B and E and the last C.
+      const pitch = 1.34 / 52, ivory = block(pitch - 0.0018, 0.022, 0.161), sharp = block(0.014, 0.015, 0.098);
+      for (let i = 0; i < 52; i++) {
+        const x = -0.67 + (i + 0.5) * pitch;
+        parts.add('ceramic', ivory, { x, y: 0.76, z: 0.9045 });
+        if (i < 51 && i % 7 !== 1 && i % 7 !== 4) parts.add('rubber', sharp, { x: x + pitch / 2, y: 0.782, z: 0.874 });
+      }
+      parts.add('cabinet', block(1.34, 0.048, 0.068), { y: 0.76, z: 0.784 });
+      parts.add('fabric', block(1.34, 0.038, 0.006), { y: 0.76, z: 0.821 });
+      parts.add('brass', block(1.32, 0.005, 0.004), { y: 0.742, z: 0.991 });
       for (const sx of [-1, 1]) g.add(box(0.06, 0.1, 0.24, lacquer, sx * 0.7, 0.8, 0.87 + oz));   // cheek blocks
-      const desk = box(0.7, 0.26, 0.02, lacquer, 0, 1.08, 0.66 + oz); desk.rotation.x = -0.25; g.add(desk);   // music desk
+      parts.add('cabinet', block(0.74, 0.023, 0.075), { y: 0.95, z: 0.706 });
+      parts.add('cabinet', block(0.7, 0.214, 0.02), { y: 0.966, z: 0.695, rx: -0.25 });
+      const detail = parts.build({ THREE, std, group, colors }, 'Piano fittings', {
+        cabinet: finish, rubber: 0x0b0b0c, ceramic: 0xfffaec, fabric: 0x9a2328, brass: 0xd3a051,
+      });
+      detail.position.z = oz;
+      g.add(detail);
       g.add(box(0.8, 0.06, 0.34, lacquer, 0, 0.47, 1.21 + oz));                           // bench seat
       g.add(box(0.76, 0.04, 0.3, std(0x2b2622, { roughness: 0.6 }), 0, 0.515, 1.21 + oz));
       for (const [sx, sz] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) g.add(box(0.04, 0.44, 0.04, lacquer, sx * 0.36, 0.22, 1.21 + oz + sz * 0.13));

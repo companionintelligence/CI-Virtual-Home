@@ -7,6 +7,10 @@
 //                    the pictures are the same frames. Without it the launch is the committed one (Metal on a Mac, SwiftShader elsewhere), so the
 //                    look of the pictures already committed never depends on the flag. For one new home: --house <id> --no-hero
 //
+//   pnpm run portal:thumbs -- --showcase [--house id,id] [--compact-only] [--gl default]
+//     Updates the selected previews and their manifest. To adopt already reviewed files without rendering:
+//     node --experimental-strip-types scripts/showcase-manifest.mts --adopt-reviewed [--house id,id]
+//
 //   pnpm run portal:thumbs -- --stage [--house seraphine] [--frame 240] [--tod day] [--gl default]
 //     --stage        instead of the gallery's pictures, the Core's own picture for the front page's band (reference/story/lander.md): frame <--frame> of the
 //                    committed core-orbit shot (the product orbit the goldens hold; frame 240 is the side-on view with the Core's front panel to the camera) in daylight, through the same composer, written to
@@ -32,7 +36,8 @@
 // re-running on an unchanged tree rewrites the same files.
 //
 // Commit the output: the gallery never runs WebGL, so these files ARE the gallery.
-import { showcase } from '../assets/showcase.js';
+import { showcase } from '../assets/showcase.ts';
+import { compactSize, recordShowcase, showcaseShots } from './showcase-manifest.mts';
 import { joinRuntime, type RuntimeStory } from '../assets/story/runtime.js';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -181,37 +186,35 @@ let failed = 0;
 if (args.showcase === 'true') {
   const dir = path.join(path.dirname(OUT), 'showcase');
   fs.mkdirSync(dir, { recursive: true });
-  const frames: Record<string, Partial<Shot>> = {
-    lakecabin: { angle: -32, elevation: 14, tod: 'golden', tight: 1.02 },
-    mesamariposa: { angle: 32, elevation: 20, tod: 'day', tight: 1.02 },
-    'studio-loft': { angle: -32, elevation: 16, tod: 'golden', tight: 1.19, lookY: 3.2 },
-    aurora: { angle: 32, elevation: 18, tod: 'day', tight: 1.03 },
-    seraphine: { angle: 32, elevation: 15, tod: 'golden', tight: 1.07, lookY: 1.5 },
-  };
-  const size = { res: '720', w: 1280, h: 720, maxKb: 150 };
+  const selected = args.house ? HOUSES : showcase.map(h => h.id);
+  const compactOnly = args['compact-only'] === 'true';
   const compact = await browser.newPage();
   for (const { id, slug, beat } of showcase) {
-    if (!HOUSES.includes(id)) continue;
-    const read = (ext: string) => JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'families', slug + ext), 'utf8'));
-    const story = joinRuntime(read('.json'), null, read('.bake.json'));
+    if (!selected.includes(id)) continue;
     try {
-      if (args['compact-only'] !== 'true') await render(id, [
-        { ...size, ...frames[id], file: path.join(dir, id + '.webp') },
-        { ...size, story, beat, tod: 'day', file: path.join(dir, id + '-inside.webp') },
-      ]);
+      if (!compactOnly) {
+        const read = (ext: string) => JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'families', slug + ext), 'utf8'));
+        const story = joinRuntime(read('.json'), null, read('.bake.json'));
+        const { outside, inside } = showcaseShots(id);
+        await render(id, [
+          { ...outside, file: path.join(dir, id + '.webp') },
+          { ...inside, story, beat, file: path.join(dir, id + '-inside.webp') },
+        ]);
+      }
       // Phones need a small first paint, even on a high-density display.
       const source = fs.readFileSync(path.join(dir, id + '.webp')).toString('base64');
-      const small = await compact.evaluate(async (src: string) => {
+      const small = await compact.evaluate(async ({ src, w, h, quality }) => {
         const img = new Image(); img.src = 'data:image/webp;base64,' + src; await img.decode();
-        const c = document.createElement('canvas'); c.width = 720; c.height = 405;
+        const c = document.createElement('canvas'); c.width = w; c.height = h;
         const g = c.getContext('2d')!; g.imageSmoothingQuality = 'high'; g.drawImage(img, 0, 0, c.width, c.height);
-        return c.toDataURL('image/webp', 0.8).split(',')[1];
-      }, source);
+        return c.toDataURL('image/webp', quality).split(',')[1];
+      }, { src: source, ...compactSize });
       fs.writeFileSync(path.join(dir, id + '-small.webp'), Buffer.from(small, 'base64'));
     } catch (err) { failed++; console.error(id, err); }
   }
   await browser.close();
   await srv.close();
+  if (!failed) recordShowcase(selected, dir, compactOnly);
   process.exit(failed ? 1 : 0);
 }
 if (args.stage === 'true') {

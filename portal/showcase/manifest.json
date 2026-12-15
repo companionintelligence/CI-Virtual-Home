@@ -1,0 +1,177 @@
+{
+  "version": 1,
+  "homes": {
+    "lakecabin": {
+      "slug": "chaudhry",
+      "beat": "garden-camera",
+      "specSha": "601d051c21b8bd5daeedb8b87222532812d213b714459dea12b9364c419391b3",
+      "bakeSha": "c22f2e5a79795b29814c55f3a78859e0f9a9ca6a66a10401d51815aa929ce659",
+      "rendererSha": "b11ffbdaa6114d80f762761ef72ad7e5a763496fd9f58caa7a7c5b0ecf1bfdeb",
+      "outside": {
+        "res": "720",
+        "w": 1280,
+        "h": 720,
+        "maxKb": 150,
+        "angle": -32,
+        "elevation": 14,
+        "tod": "golden",
+        "tight": 1.02
+      },
+      "inside": {
+        "res": "720",
+        "w": 1280,
+        "h": 720,
+        "maxKb": 150,
+        "tod": "day"
+      },
+      "compact": {
+        "w": 720,
+        "h": 405,
+        "quality": 0.8
+      },
+      "files": {
+        "lakecabin.webp": "acf4826f973851084257364a6d098d9e8b408f6379ed7494f0ef7c87dad1cf58",
+        "lakecabin-inside.webp": "cc43f26a8eb611e3666d14c48902cd74e4d291e1df6f1cdeea76ad0978141d34",
+        "lakecabin-small.webp": "9afbd0f326fad5065d035eadc77db79865c3e952f3d5115a36590fab61335c95"
+      }
+    },
+    "mesamariposa": {
+      "slug": "iyer",
+      "beat": "records-trim",
+      "specSha": "4b174c365b800453effdd6aafaf8f9d1750c727700b06faa24e8f998549f44eb",
+      "bakeSha": "f82d350c711813898ba10aad00e4f77e5342b33c8688ce602a48845695ef65bb",
+      "rendererSha": "b11ffbdaa6114d80f762761ef72ad7e5a763496fd9f58caa7a7c5b0ecf1bfdeb",
+      "outside": {
+        "res": "720",
+        "w": 1280,
+        "h": 720,
+        "maxKb": 150,
+        "angle": 32,
+        "elevation": 20,
+        "tod": "day",
+        "tight": 1.02
+      },
+      "inside": {
+        "res": "720",
+        "w": 1280,
+        "h": 720,
+        "maxKb": 150,
+        "tod": "day"
+      },
+      "compact": {
+        "w": 720,
+        "h": 405,
+        "quality": 0.8
+      },
+      "files": {
+        "mesamariposa.webp": "c5cfa379a4adb9bb24f06ffc9ebf870062a1b85c095ab420c519a1fb7de023c6",
+        "mesamariposa-inside.webp": "135980515dcde980f48f40d1df9e3774237c057361cbba8a94e13703c41fc13c",
+        "mesamariposa-small.webp": "cf16bc8e94dc073cedf689d3595efbcd80e24ddd2839c32593585fa7a2c7c53f"
+      }
+    },
+    "studio-loft": {
+      "slug": "valdivia",
+      "beat": "loft-wall",
+      "specSha": "d466762c68042310cf7f8b18d5c2f395f1cd60243da73a3926befe054a31df59",
+      "bakeSha": "9abed97b375daab97df35fd5704d72159a305bb200ec02d5f8235c5280d0f91d",
+      "rendererSha": "b11ffbdaa6114d80f762761ef72ad7e5a763496fd9f58caa7a7c5b0ecf1bfdeb",
+      "outside": {
+        "res": "720",
+        "w": 1280,
+        "h": 720,
+        "maxKb": 150,
+        "angle": -32,
+        "elevation": 16,
+        "tod": "golden",
+        "tight": 1.19,
+        "lookY": 3.2
+      },
+      "inside": {
+        "res": "720",
+        "w": 1280,
+        "h": 720,
+        "maxKb": 150,
+        "tod": "day"
+      },
+      "compact": {
+        "w": 720,
+        "h": 405,
+        "quality": 0.8
+      },
+      "files": {
+        "studio-loft.webp": "e01b89b4808a1dba7308f3ca541b5461dcf50ab305cb3a55d59e6f74931924a7",
+        "studio-loft-inside.webp": "7241ec392efe4fa851b71e2b3bfa58a4a83fd2557145c052253ab6e56aeed6a6",
+        "studio-loft-small.webp": "603cd2ffe55f0ac3ea7f346bb310b0a428438c52990265557d1a8664b3dfa839"
+      }
+    },
+    "aurora": {
+      "slug": "halvorsen",
+      "beat": "living-scene",
+      "specSha": "be7b28bac44c16a2774d98171fa7e6ab55740a6feddfb5f58e1368b4da211ad8",
+      "bakeSha": "ce624cdf6a4ce8ff74003ffe97abbfa6fe70bb1667a735c7a5da80f72c7209c6",
+      "rendererSha": "b11ffbdaa6114d80f762761ef72ad7e5a763496fd9f58caa7a7c5b0ecf1bfdeb",
+      "outside": {
+        "res": "720",
+        "w": 1280,
+        "h": 720,
+        "maxKb": 150,
+        "angle": 32,
+        "elevation": 18,
+        "tod": "day",
+        "tight": 1.03
+      },
+      "inside": {
+        "res": "720",
+        "w": 1280,
+        "h": 720,
+        "maxKb": 150,
+        "tod": "day"
+      },
+      "compact": {
+        "w": 720,
+        "h": 405,
+        "quality": 0.8
+      },
+      "files": {
+        "aurora.webp": "55c82ed0cd730b8010cf9acdb04adfea66ad189acfe0b5a3b8d98ff445250647",
+        "aurora-inside.webp": "e6d1dab531c8b797ad9327839be60506231e2f6048389803c71c9e1110b1e8c1",
+        "aurora-small.webp": "7ed29b20c37028536181ec2366cafb85b5cc84ae32bfb3e43487868183c031a9"
+      }
+    },
+    "seraphine": {
+      "slug": "brennan",
+      "beat": "office-tuning",
+      "specSha": "d9700815bee24436b4cab783f2620f92f9a8f5ffc12b0d43360c8e0feb5258eb",
+      "bakeSha": "493ba65b23098b8ee7d94cdfc3feb74d1219ab1e1e3f9127ade6d6bc28240727",
+      "rendererSha": "b11ffbdaa6114d80f762761ef72ad7e5a763496fd9f58caa7a7c5b0ecf1bfdeb",
+      "outside": {
+        "res": "720",
+        "w": 1280,
+        "h": 720,
+        "maxKb": 150,
+        "angle": 32,
+        "elevation": 15,
+        "tod": "golden",
+        "tight": 1.07,
+        "lookY": 1.5
+      },
+      "inside": {
+        "res": "720",
+        "w": 1280,
+        "h": 720,
+        "maxKb": 150,
+        "tod": "day"
+      },
+      "compact": {
+        "w": 720,
+        "h": 405,
+        "quality": 0.8
+      },
+      "files": {
+        "seraphine.webp": "1bb12bce8cf9a967dec85d6c610b2cf1e60c246ab84dfbdcf92cb2b7e059fc63",
+        "seraphine-inside.webp": "37bcdbca467561abae03964be6828498be81a211efe1f36f19bbfa292744b527",
+        "seraphine-small.webp": "4074dc0d2cd7acc5678b256167514c2fe95fb7fb123322bc620cf87ee1f7820f"
+      }
+    }
+  }
+}

@@ -47,7 +47,7 @@ const ROOM_MIN_AREA = 2.5;            // m² — a cupboard gets no light
 export const ROOM_FILL_K = 0.375;     // × the floor-illuminance target below (service 0.6 and hall 0.45 still scale it down). v1 had 0.3 and leaned on light leaking in from the next room; the room clip took that away, 0.375 is the most the five bench rooms take with every clip row under 1 %
 export const FILL_PENUMBRA = 1.0;     // the whole cone is a falloff: no edge
 export const FILL_ANGLE_MAX = 1.25;   // rad (~72°): a wider cone only lights the lawn
-/** lampGain under which the room's light is off for good: day (0.035). Off is hidden, with the night programs built in idle time (see applyLampGain, prewarmNight). */
+/** lampGain under which the room's light is hidden: day (0.035). */
 export const FILL_ON_GAIN = 0.1;
 // Practical lamp pools (plan 5.2 L3, LIGHT v2 item 3): a room that has a lamp is lit the way a room with a lamp is lit, from the lamp. One static
 // light at the lamp head nearest the room's centre (no camera dependence, no shadow) IS that room's light: the fill spot is not made when
@@ -119,8 +119,8 @@ const readGain = (): number => {
  *  frame costs what it did before any room light existed. Hiding changes three's NUM_SPOT_LIGHTS, and a lit material that meets a light count it has not run before compiles
  *  a program for it: v1 hid the lights and the first Day-to-Dusk switch cost 2.6 to 13.9 s in the editor, 5.5 s in the player (every program, built on the first night
  *  frame). v2 left them in the scene at intensity 0 instead, which made the switch free and every day frame 15-23 % dearer (sixteen spot set-ups a fragment for nothing).
- *  v3 hides them again and BUILDS THE NIGHT PROGRAMS IN IDLE TIME after the house is up (prewarmNight below): three keeps every program a material has built in its own
- *  Map, so once the lit variant exists the switch is a lookup, and neither hour pays for the other. (A third way, evaluating the lights in one shader loop whose bound is a
+ *  The editor prewarms the night programs after the build. The player compiles only the requested hour (see below). Three caches the programs on each material,
+ *  so subsequent switches are lookups. (A third way, evaluating the lights in one shader loop whose bound is a
  *  uniform so no program ever changes, was built and measured: +7-10 % on a day frame, the loop's mere presence. Not shipped.) `window.__fillZero = true`, set before the build,
  *  brings v2's intensity-0 policy back for an A/B. */
 export const hideOffGain = (): boolean => {
@@ -135,8 +135,7 @@ export function applyLampGain(gain: number = readGain()) {
   const hide = hideOffGain();
   if (gain < FILL_ON_GAIN) current.sawOff = true;
   let show = !hide || gain >= FILL_ON_GAIN;
-  // LIGHT v3.1 (2): a person's flip to dusk before the night programs are built would build them on the first frame (380-830 ms). That flip keeps the room lights hidden
-  // until the pre-warm is done (a few frames in the player, a second or two in the editor; the hour itself changes at once) and shows them then, a lookup. Only a flip the
+  // LIGHT v3.1 (2): an early editor flip keeps the room lights hidden until the pre-warm is done. Only a flip the
   // UI makes (`window.__houseUiFlip`) waits: a build, a harness and an offline frame never see a held light (see settleNight).
   const hold = show && hide && gain >= FILL_ON_GAIN && (uiFlip() || !!current.held) && holdForWarm(current);   // `current.held`: a relight that is not a UI flip (the sun slider) must not release lights a flip is still holding (a 500 ms cold compile)
   if (hold) show = false;
@@ -147,6 +146,11 @@ export function applyLampGain(gain: number = readGain()) {
   }
 }
 const uiFlip = (): boolean => typeof window !== 'undefined' && (window as any).__houseUiFlip === true;
+// The player precompiles its opening hour, including explicit dusk/night links. A later change needs the lights
+// visible on the very next draw: a paused tour may never redraw after an asynchronous hold. The light benchmark
+// explicitly sets __fillNoWarm to false for its prewarmed comparison, even in view mode.
+const playerCompilesOnDemand = (): boolean => typeof document !== 'undefined' && document.documentElement.dataset.mode === 'view'
+  && (window as any).__fillNoWarm !== false;
 const setHeld = (s: any, held: boolean) => {
   if (!!s.held === held) return;
   s.held = held;
@@ -156,6 +160,7 @@ const setHeld = (s: any, held: boolean) => {
  *  a house that opens at dusk is lit from its first frame, as it always was. Starts the pre-warm if it has not begun. */
 function holdForWarm(s: any): boolean {
   if (!s.sawOff || !s.lights.length || (window as any).__fillNoWarm === true) return false;   // no room lights: nothing to build, nothing to hold
+  if (playerCompilesOnDemand()) return false;
   if (!s.prewarm) { clearTimeout(s.prewarmTimer); prewarmNight(s); }
   return !!s.prewarm && !s.prewarm.done;
 }
@@ -223,6 +228,7 @@ function prewarmNight(s: any) {
 }
 function schedulePrewarm(s: any) {
   if (typeof window === 'undefined' || !hideOffGain() || (window as any).__fillNoWarm === true) return;   // __fillNoWarm: v1's cold switch, for the hitch test to measure
+  if (playerCompilesOnDemand()) return;
   clearTimeout(s.prewarmTimer);
   s.prewarmTimer = setTimeout(() => prewarmNight(s), PREWARM_DELAY_MS);   // re-armed by each storey's dressLevel: it starts once the last one is up
 }

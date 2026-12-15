@@ -3,6 +3,7 @@
 //
 //   pnpm run story:ads                              refresh content/story/ads.json and print the plan (rendering needs a choice: a family, a member or --all)
 //   pnpm run story:ads -- --all                     render the stale 9:16 cuts of every family that has a bake lock (hours: a cut is minutes)
+//   pnpm run story:ads -- --scene-variants 10 --all render ten distinct social cuts per 3D scene (writes the scene batch to --out)
 //        [--family brennan,...] [--member sally,...]  only these (a family may also be named on its own: pnpm run story:ads -- brennan)
 //        [--aspect 9x16|1x1|4x5|16x9|all]           (default 9x16, the one the campaign leads with; several: --aspect 9x16,1x1)
 //        [--res 1080]                               the short edge in pixels: 360, 540, 720, 1080, 1440 or 2160 (540 renders the same picture at a quarter of the cost, to look at)
@@ -28,8 +29,8 @@ import { ROOT, loadPlaywright, serve, stubGoogleFonts, type Served } from './por
 import { cutFormat, CUT_KEYS, CUT_RES, type CutKey, type CutPlan } from '../assets/story/film/cut/plan.js';
 import { CANVAS_TYPE_MIN } from '../assets/story/place.js';
 import {
-  buildPlans, buildManifest, readManifest, writeManifest, manifestDrift, manifestText, adsJsonPath, adsOutDir, cutHash, toolSha, endModelOf, badgeOf, loadClaims, DEFAULTS,
-  readRenders, writeRenders, renderKey, renderState, outName, glArgs, glMode, chromiumFor, type AdFamily, type GlMode, type RenderRecord,
+  buildPlans, buildSceneVariantPlans, buildManifest, readManifest, writeManifest, manifestDrift, manifestText, adsJsonPath, adsOutDir, cutHash, toolSha, endModelOf, badgeOf, loadClaims, DEFAULTS,
+  readRenders, writeRenders, renderKey, renderState, outName, glArgs, glMode, chromiumFor, copyProblems, type AdFamily, type GlMode, type RenderRecord,
 } from './film/ads-lib.mts';
 import { encodeArgs, type AudioMode } from './film/ads-encode.mts';
 import { gate, BLANK_STD } from './film/ads-qa.mts';
@@ -37,7 +38,7 @@ import { gate, BLANK_STD } from './film/ads-qa.mts';
 const FRAMES_PER_CALL = 12, JPEG_QUALITY = 0.95;
 
 // ---- arguments ----------------------------------------------------------------------------------------------------------------------------
-const argv = process.argv.slice(2), valued = new Set(['family', 'member', 'aspect', 'res', 'gl', 'lighting', 'audio', 'stills', 'at', 'out']);
+const argv = process.argv.slice(2), valued = new Set(['family', 'member', 'aspect', 'res', 'gl', 'lighting', 'audio', 'stills', 'at', 'out', 'scene-variants']);
 const flags: Record<string, string> = {}, positional: string[] = [];
 for (let i = 0; i < argv.length; i++) { const a = argv[i]; if (a.startsWith('--')) { const k = a.slice(2); flags[k] = valued.has(k) ? argv[++i] : 'true'; } else positional.push(a); }
 const bad = (m: string): never => { console.error(m); process.exit(2); };
@@ -48,6 +49,8 @@ if (ASPECTS.some(a => !CUT_KEYS.includes(a))) bad(`--aspect must be ${CUT_KEYS.j
 const LIGHTING = flags.lighting || DEFAULTS.lighting;
 if (!['day', 'golden'].includes(LIGHTING)) bad(`--lighting must be day or golden: an ad is held to daylight and warm light (got ${LIGHTING})`);
 const AUDIO = (flags.audio || DEFAULTS.audio) as AudioMode;
+const SCENE_VARIANTS = flags['scene-variants'] ? +(flags['scene-variants']) : 0;
+if (SCENE_VARIANTS && (!Number.isInteger(SCENE_VARIANTS) || SCENE_VARIANTS < 1 || SCENE_VARIANTS > 20)) bad(`--scene-variants must be an integer from 1 to 20, got ${flags['scene-variants']}`);
 if (!['none', 'silent'].includes(AUDIO)) bad(`--audio must be none or silent (got ${flags.audio})`);
 let GL: GlMode; try { GL = glMode(flags.gl); } catch (e: any) { bad(e.message); }
 if (flags.out) process.env.CI_ADS_OUT = flags.out;
@@ -76,7 +79,10 @@ type Job = { fam: AdFamily; plan: CutPlan; aspect: CutKey; hash: string; key: st
 const TOOL = toolSha(), renders = readRenders(), jobs: Job[] = [], notReady: string[] = [];
 for (const [slug, { fam, cuts }] of built.plans) {
   if (families.length && !families.includes(slug)) continue;
-  for (const plan of cuts) {
+  const sourceCuts = SCENE_VARIANTS ? buildSceneVariantPlans(fam, SCENE_VARIANTS) : cuts;
+  for (const plan of sourceCuts) {
+    const copyIssues = copyProblems(plan, claims);
+    if (copyIssues.length) { plan.status = 'blocked'; plan.notes.push(`blocked by the copy lint: ${copyIssues.slice(0, 4).join('; ')}`); }
     if (members && !members.includes(plan.member)) continue;
     if (plan.status === 'no-bake') { notReady.push(`${plan.id}: ${fam.bakeWhy || 'the bake lock has no times for one of its beats'}`); continue; }
     if (plan.status === 'blocked') { notReady.push(`${plan.id}: ${plan.notes[plan.notes.length - 1]}`); continue; }
@@ -94,7 +100,7 @@ const todo = jobs.filter(j => STILLS || flags.force === 'true' || j.state !== 'c
 const table = (j: Job) => `${j.plan.id.padEnd(22)} ${j.aspect.padEnd(5)} ${j.plan.duration.toFixed(2).padStart(6)} s ${String(j.plan.frames).padStart(4)} f  ${j.plan.parts.map(p => p.beat).join(' + ').padEnd(34)} ${j.state}`;
 log(`${jobs.length} cut${jobs.length === 1 ? '' : 's'} planned at ${RES} (${ASPECTS.join(', ')}), ${todo.length} to render${STILLS ? ' as stills' : ''}`);
 for (const j of jobs) log(`  ${table(j)}${todo.includes(j) ? '' : '  (skipped: current)'}`);
-const SELECTED = families.length > 0 || !!members || flags.all === 'true';
+const SELECTED = families.length > 0 || !!members || flags.all === 'true' || SCENE_VARIANTS > 0;
 if (!DRY && !SELECTED) log('nothing is rendered without a choice: name a family (brennan, or --family), a member (--member), or --all. This was the plan only.');
 if (DRY || !SELECTED || !todo.length) process.exit(0);
 
@@ -182,7 +188,10 @@ async function encode(page: any, j: Job, f: ReturnType<typeof cutFormat>, info: 
   const bytes = fs.readFileSync(final), sha = crypto.createHash('sha256').update(bytes).digest('hex'), wall = (Date.now() - tj) / 1000;
   const rec: RenderRecord = { hash: j.hash, tool: TOOL, file: name, sha256: sha, bytes: bytes.length, width: f.out.w, height: f.out.h, durationS: +rep.probe.duration.toFixed(3), frames: info.frames, res: RES, lighting: LIGHTING, audio: AUDIO, gl: GL, renderer, wallSeconds: +wall.toFixed(1), frameDigest: digest.digest('hex') };
   const all = readRenders(); all.renders[j.key] = rec; writeRenders(all);
-  fs.writeFileSync(path.join(outDir, name.replace(/\.mp4$/, '.report.json')), JSON.stringify({ cut: j.plan.id, aspect: j.aspect, hash: j.hash, record: rec, gates: rep, cards: info.cards, hook: info.hook, endCard: info.end, captions: info.captions, tracking: info.tracking, typeFloor: CANVAS_TYPE_MIN, typePainted: audit, spreadMin: Math.min(...spread.map(s => s[1])), blankFrames: blanks, browser: cr.note }, null, 1));
+  // Keep the exact scene plan beside the media. Persona cuts can be recovered
+  // from content/story/ads.json, while house-level scene variants are
+  // intentionally ephemeral and need their own exportable source metadata.
+  fs.writeFileSync(path.join(outDir, name.replace(/\.mp4$/, '.report.json')), JSON.stringify({ cut: j.plan.id, plan: j.plan, aspect: j.aspect, hash: j.hash, record: rec, gates: rep, cards: info.cards, hook: info.hook, endCard: info.end, captions: info.captions, tracking: info.tracking, typeFloor: CANVAS_TYPE_MIN, typePainted: audit, spreadMin: Math.min(...spread.map(s => s[1])), blankFrames: blanks, browser: cr.note }, null, 1));
   doneN++;
   log(`  ${j.plan.id} ${j.aspect}: ${f.out.w}x${f.out.h}, ${(bytes.length / 1048576).toFixed(1)} MiB, ${rep.probe.duration.toFixed(2)} s, ${wall.toFixed(0)} s wall (${(wall / (info.frames / info.fps)).toFixed(1)} s per second of film)`);
 }

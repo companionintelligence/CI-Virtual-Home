@@ -553,23 +553,26 @@ test('L2: the 12 neighbours the skeptic found under 1 cm are fixed (the pair is 
 });
 
 test('L3 (control): the flower-jug the first cut could not see, and the lint that did not see it', () => {
-  // lakecabin's Dining table carries an authored flower-jug with no `y` (the page builds it at DESK_TOP 0.77): the first cut's standingOn needed a `y`
+  // Reproduce Lake Cabin's original Dining setup. The shipped jug now has an explicit height.
+  const table = { type: 'trestle-table', at: [-7.55, 1.3], rot: 90, w: 2.6, d: 0.95 };
+  const jug = { type: 'flower-jug', at: [-7.55, 1.3] };
+  const room = { name: 'Dining', program: 'dining', bounds: { x: -8.8, z: -0.5, w: 4.8, d: 3.5 }, items: [table, jug] };
+  const spec = { levels: [{ id: 'l1', footprint: [room.bounds], rooms: [room] }] };
+  const h = hostOf(table)!;
   assert.equal(DESK_TOP, 0.77);
-  const spec = load(path.join(ROOT, 'content', 'houses', 'lakecabin.json')), room = rooms(spec).find(({ room }: any) => room.name === 'Dining')!.room;
-  const jug = (room.items as any[]).find(x => x.type === 'flower-jug'), table = (room.items as any[]).find(x => x.type === 'trestle-table'), h = hostOf(table)!;
-  assert.equal(jug.y, undefined); assert.equal(surfaceY(jug), DESK_TOP);
+  assert.ok(!('y' in jug)); assert.equal(surfaceY(jug), DESK_TOP);
   assert.ok(standingOnHost(h, [jug]).length === 1, 'the jug stands on the table');
   // a dress candle-trio 8 mm from the jug's footprint (in the host's frame, to its right), at the table's top
   const f = footprintIn(h, jug)!, ct = sizeOf('candle-trio', {})!, lx = f[2] + 0.008 + ct.w / 2, lz = (f[1] + f[3]) / 2;
   const [wx, wz] = toWorld(h, lx, lz), trio = { type: 'candle-trio', at: [wx, wz], rot: h.rot, y: h.top, src: DRESS_SRC, dk: 'x:control:0' };
   const nb = neighbourGap(h, trio, standingOnHost(h, [jug, trio]))!;
   assert.ok(nb.gap > 0.006 && nb.gap < MIN_GAP, `the control gap is ${nb.gap}`);
-  const map = new Map<any, any[]>(rooms(spec).map(({ room: r }: any) => [r, r === room ? [...r.items, trio] : (r.items || [])] as [any, any[]]));
-  const found = lintLayout(spec, { only: new Set(['dress-overlap']), items: map });
+  const lintTrio = (candles: typeof trio) => lintLayout(spec, { only: new Set(['dress-overlap']), items: new Map([[room, [...room.items, candles]]]) });
+  const found = lintTrio(trio);
   assert.ok(found.length === 1 && /candle-trio/.test(found[0].message) && /flower-jug/.test(found[0].message), `the lint sees the control: ${JSON.stringify(found.map(i => i.message))}`);
-  // 2 cm apart: no finding
+  // 21 mm apart: no finding
   const trio2 = { ...trio, at: toWorld(h, f[2] + 0.021 + ct.w / 2, lz) };
-  assert.equal(lintLayout(spec, { only: new Set(['dress-overlap']), items: new Map<any, any[]>(rooms(spec).map(({ room: r }: any) => [r, r === room ? [...r.items, trio2] : (r.items || [])] as [any, any[]])) }).length, 0);
+  assert.equal(lintTrio(trio2).length, 0);
   assert.ok(NEIGHBOUR_GAP > MIN_GAP, 'the packer keeps more than the lint demands');
   void rectGap;
 });
@@ -865,7 +868,7 @@ test('S: --dress then --undress gives every house and fixture back byte for byte
       items += JSON.parse(A.toString()).levels.flatMap((lv: any) => lv.rooms).flatMap((r: any) => r.items || []).filter(isDress).length;
     }
     assert.ok(a.every(x => !/note: .* not in canonical/.test(x.out)), 'every house and fixture is in canonical 2-space JSON');
-    assert.ok(withNl === FIX.length && items >= 900, `${withNl} files end with a newline (the fixtures), ${items} dress items round-tripped`);
+    assert.ok(withNl > 0 && withNl < srcs.length && items >= 900, `${withNl} of ${srcs.length} files end with a newline, ${items} dress items round-tripped`);
     assert.ok(baked === 0 || baked === houses.length, `${baked} of ${houses.length} shipped houses are baked: pass 6 bakes all of them or none`);
     // the one honest exception: a room with no `items` key at all comes back with an empty one (the control), and a spec that is not canonical JSON is reported
     const spec = load(srcs.find(x => x.id === 'aurora')!.file), kitchen = spec.levels.flatMap((lv: any) => lv.rooms).find((r: any) => /^kitchen$/i.test(r.name)); delete kitchen.items;

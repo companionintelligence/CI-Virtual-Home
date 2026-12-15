@@ -56,7 +56,7 @@
 // (step 5c2) and held to the same checks (step 7). Where the story is told is up to the homes' own front page: see FRONT PAGE HOOK below.
 //
 // Everything the site references is relative, so the same tree works at / and under /ci-virtual-home/. No
-// goldens, scripts, scenes, videos or TypeScript sources go out. The build refuses to run on stale or missing
+// goldens, scripts, scenes, master renders or TypeScript sources go out. The build refuses to run on stale or missing
 // compiled assets (a .ts newer than its .js), and checks that every house in index.json has a spec and a
 // thumbnail, that nothing the HTML links is missing from the output, and that the gallery's static hero figures
 // (what a crawler or a visitor without JavaScript reads) are the ones gallery.js computes from index.json, that the hand-written
@@ -81,6 +81,7 @@ import { readFamilies, meetFamily, homesWithoutFamily } from './portal-front.mts
 import { MEET_MARKER } from './portal-pages.mts';
 import { finePrint, missingFinePrint } from './story/lib/fine-print.mts';
 import { showcase } from '../assets/showcase.js';
+import { checkShowcaseManifest } from './showcase-manifest.mts';
 import { homeGalleryCards, homeGalleryChecks } from './portal-gallery.mts';
 import { displayName } from '../assets/home-names.js';
 
@@ -146,6 +147,8 @@ if (curated) {
 }
 const houses: House[] = index.houses;
 const published = new Set(houses.map(h => h.id));
+// Only the reviewed gallery encodes ship. No discovery of raw renders or drafts.
+if (curated) for (const { id } of showcase) copy(`portal/uncloud/${id}.mp4`);
 if (published.size !== houses.length || !published.has('aurora')) throw new Error('The gallery needs distinct homes including the default player home, Aurora');
 
 // 3. portal: styles, script, the hero, the thumbnails, the icons and the manifest. (portal/og/ and portal/fonts/ are the story's:
@@ -256,7 +259,8 @@ const SITE = ((args['site-url'] && args['site-url'] !== 'true' ? args['site-url'
     files++; bytes += page.length;
   }
   const rc = path.join(OUT, 'room-creator.html');
-  const text = fs.readFileSync(rc, 'utf8');
+  const text = fs.readFileSync(rc, 'utf8').replace('/* SHOWCASE_ENTRIES */ []',
+    JSON.stringify(curated ? showcase.map(({ id, slug, beat }) => ({ id, slug, beat })) : []));
   if (!text.includes('</head>')) problems.push('room-creator.html has no </head> for the share tag');
   else fs.writeFileSync(rc, text.replace('</head>', () => [
     '  <meta name="vh-share" content="homes/">',
@@ -285,7 +289,8 @@ const familyPages = story.built.map(b => b.file);
 // ---- front page ----
 // The families the front page tells (static HTML in index.html, at step 5d), the hero's tour, and "Meet the family" on the home each
 // one lives in. Only current families are here (story.built); a home with none keeps its plain card and its page without the block.
-const front = readFamilies({ ROOT, dir: path.resolve(ROOT, args.families && args.families !== 'true' ? args.families : path.join('content', 'families')), built: story.built, cards: story.cards });
+const familyDir = path.resolve(ROOT, args.families && args.families !== 'true' ? args.families : path.join('content', 'families'));
+const front = readFamilies({ ROOT, dir: familyDir, built: story.built, cards: story.cards });
 for (const h of houses) {
   const file = path.join(OUT, 'homes', `${h.id}.html`);
   if (!fs.existsSync(file)) continue;
@@ -324,6 +329,12 @@ for (const h of houses) {
   // Every home is visible from the first paint. No hero, chooser or hidden list.
   if (curated) {
     gallery = gallery.replace('id="grid"', 'id="grid" data-showcase');
+    const stale = checkShowcaseManifest(path.join(ROOT, 'portal', 'showcase'), path.join(OUT, 'portal', 'showcase'), familyDir);
+    if (stale.length) {
+      const message = `Stale showcase previews (portal/showcase/manifest.json): ${stale.join('; ')}. Run pnpm run portal:thumbs -- --showcase`;
+      if (story.strict) problems.push(message);
+      else console.warn(message);
+    }
     for (const { id, slug } of showcase) {
       for (const suffix of ['', '-small', '-inside']) {
         if (!fs.existsSync(path.join(OUT, 'portal', 'showcase', id + suffix + '.webp'))) problems.push(`Missing ${id}${suffix}.webp. Run pnpm run portal:thumbs -- --showcase`);

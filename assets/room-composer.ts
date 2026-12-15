@@ -1549,7 +1549,11 @@ export function stackOnSurface(it: any, items: any[]): any | null {
   if (layerOf(it.type) !== 'surface' || !Array.isArray(it.at)) return null;
   const under = items.filter(o => o !== it && layerOf(o.type) === 'body').map(o => ({ o, box: itemObb(o) })).filter(u => u.box && overlap(obb(it.at[0], it.at[1], 0.05, 0.05), u.box) > 0);
   if (!under.length) return null;
-  const top = Math.max(...under.map(u => { const pl = PLACEMENT[u.o.type]; const s = sizeOf(u.o.type, u.o)!; return pl && pl.top !== undefined ? pl.top : s.h; }));
+  // A table on a raised patio carries its accessories up with it.
+  const top = Math.max(...under.map(({ o }) => {
+    const pl = PLACEMENT[o.type];
+    return (o.y ?? 0) + (pl?.top ?? sizeOf(o.type, o)!.h);
+  }));
   const y = it.y ?? 0.77;
   return Math.abs(y - top) > 0.02 ? { ...it, y: mm(top) } : null;
 }

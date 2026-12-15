@@ -736,8 +736,8 @@
                 "narrEnd": 10.8,
                 "sentences": "2/2",
                 "tour": {
-                  "from": 68.883,
-                  "to": 78.531
+                  "from": 68.117,
+                  "to": 77.765
                 }
               }
             ],
@@ -755,7 +755,7 @@
             }
           },
           "notes": [],
-          "hash": "f838682b4c3f05d7e1f683cb2576028a978eade3a5b0b715a94f8f9b14136958"
+          "hash": "f618c2eff8a78d856668905a021410b02cc64d080db6f6931d27dbc72b346dbe"
         },
         {
           "id": "brennan-john",
@@ -816,8 +816,8 @@
                 "narrEnd": 12,
                 "sentences": "2/2",
                 "tour": {
-                  "from": 210.735,
-                  "to": 221.833
+                  "from": 212.56,
+                  "to": 223.658
                 }
               }
             ],
@@ -835,7 +835,7 @@
             }
           },
           "notes": [],
-          "hash": "54a03e3ed90a79f0a88e831ef8f0cea2468a5ae4976dab5b10ea735f14b5b450"
+          "hash": "9a2cb5c78d45f1d21234405f7477d739f77a6ca742577f83582497ab135aa19d"
         },
         {
           "id": "brennan-steve",
@@ -896,8 +896,8 @@
                 "narrEnd": 12.4,
                 "sentences": "2/2",
                 "tour": {
-                  "from": 276.128,
-                  "to": 287.626
+                  "from": 277.953,
+                  "to": 289.451
                 }
               }
             ],
@@ -915,7 +915,7 @@
             }
           },
           "notes": [],
-          "hash": "64f0de997d50312e10251f1e2ee4140f0d096f2ca48b783e728e01053b6f0d61"
+          "hash": "278c57cdfb827eae3f4b5c33d444c6d9f3e59dcf04810b278bc0b6cb238fab1c"
         },
         {
           "id": "brennan-jean",
@@ -976,8 +976,8 @@
                 "narrEnd": 12,
                 "sentences": "2/2",
                 "tour": {
-                  "from": 335.964,
-                  "to": 346.812
+                  "from": 337.789,
+                  "to": 348.637
                 }
               }
             ],
@@ -995,7 +995,7 @@
             }
           },
           "notes": [],
-          "hash": "035c6a9cfc1a01f1ff673f40ec41e2278886fdc8b3b92b106104be7acf3afb20"
+          "hash": "227d5b8de6e6b75d6a7ba3e4a956c55708deae0784f62cd3d7d532951774f6df"
         }
       ]
     },
@@ -1946,8 +1946,8 @@
                 "narrEnd": 12.4,
                 "sentences": "2/2",
                 "tour": {
-                  "from": 66.821,
-                  "to": 78.319
+                  "from": 68.077,
+                  "to": 79.575
                 }
               }
             ],
@@ -1965,7 +1965,7 @@
             }
           },
           "notes": [],
-          "hash": "155c3e2eb8c0c090562f896b6ac9b902dfb263100e647b1af056145a2427b0d1"
+          "hash": "500e8e45ab1f2c6ea19f5d845771e64cc63187a120419b209fc5fbe56b0bc0bf"
         },
         {
           "id": "chaudhry-imran",
@@ -2023,8 +2023,8 @@
                 "narrEnd": 12,
                 "sentences": "2/2",
                 "tour": {
-                  "from": 233.298,
-                  "to": 245.196
+                  "from": 245.92,
+                  "to": 257.018
                 }
               }
             ],
@@ -2042,7 +2042,7 @@
             }
           },
           "notes": [],
-          "hash": "06437712952c0a58ddc1c82fdd85e7740320634f4829dc79d93ffd88944e7e45"
+          "hash": "d2aa50126442fa008bcc46d7f232567ab1496a1bf41f9a8b1bde056a7239d29e"
         }
       ]
     },
@@ -2761,8 +2761,8 @@
                 "narrEnd": 14,
                 "sentences": "3/3",
                 "tour": {
-                  "from": 61.31,
-                  "to": 74.408
+                  "from": 62.231,
+                  "to": 75.329
                 }
               }
             ],
@@ -2780,7 +2780,7 @@
             }
           },
           "notes": [],
-          "hash": "b30f739749b9d7c0c904325c3a929bfeeecbef9b890131d836744e2df903020e"
+          "hash": "1073aea5eb5452da2d16c097d4dcd2b4598b5233cacca9068976601ab4b06b0f"
         },
         {
           "id": "halvorsen-mats",
@@ -2841,8 +2841,8 @@
                 "narrEnd": 14,
                 "sentences": "2/2",
                 "tour": {
-                  "from": 137.189,
-                  "to": 150.287
+                  "from": 139.267,
+                  "to": 152.365
                 }
               }
             ],
@@ -2860,7 +2860,7 @@
             }
           },
           "notes": [],
-          "hash": "f12c6e295aab374ec8cf3f40b5982013ddc901c06d4a1a2fe985f46ce1bff8ef"
+          "hash": "5da8184a3aa2c97d771fde930a69434b007c19d70f992a6b0beae2e7a8b9f627"
         }
       ]
     },
@@ -3412,8 +3412,8 @@
                 "narrEnd": 13.2,
                 "sentences": "3/3",
                 "tour": {
-                  "from": 83.73,
-                  "to": 96.028
+                  "from": 83.898,
+                  "to": 96.196
                 }
               }
             ],
@@ -3431,7 +3431,7 @@
             }
           },
           "notes": [],
-          "hash": "b0cfa0d6ca62073ee8afadef98a4c3d87255e1cb29da49e0e7f027f3c2e4f4ab"
+          "hash": "a37b6d24dfe11f795c98abac88f5a4e09ffd93dd7fe989b6f909d0f3b3a06f36"
         },
         {
           "id": "iyer-ravi",
@@ -3492,8 +3492,8 @@
                 "narrEnd": 11.6,
                 "sentences": "2/2",
                 "tour": {
-                  "from": 293.018,
-                  "to": 303.716
+                  "from": 293.726,
+                  "to": 304.424
                 }
               }
             ],
@@ -3511,7 +3511,7 @@
             }
           },
           "notes": [],
-          "hash": "b0ed74f9c53b64ace67d5e1b1a37997ba4ce8bae095ce3bbf419baec6fc97340"
+          "hash": "5a79c6d0e7b7ba72d021566c1e7e8aa498d212201f1225fc1743383a71c2c722"
         },
         {
           "id": "iyer-arjun",
@@ -3572,8 +3572,8 @@
                 "narrEnd": 10.8,
                 "sentences": "2/2",
                 "tour": {
-                  "from": 196.238,
-                  "to": 206.136
+                  "from": 196.388,
+                  "to": 206.286
                 }
               }
             ],
@@ -3591,7 +3591,7 @@
             }
           },
           "notes": [],
-          "hash": "bac5b510826553c7296272cfcfe441150739304482a27842bcfe6598b04bf6a7"
+          "hash": "56aaafdf5ae63b480a6b26d98fc14152acf68a4ba38396a8bf3fc4f1bc1b6ba4"
         },
         {
           "id": "iyer-kavya",
@@ -3648,8 +3648,8 @@
                 "narrEnd": 12.4,
                 "sentences": "2/2",
                 "tour": {
-                  "from": 244.325,
-                  "to": 255.823
+                  "from": 244.475,
+                  "to": 255.973
                 }
               }
             ],
@@ -3667,7 +3667,7 @@
             }
           },
           "notes": [],
-          "hash": "e0024a0d375589fb043d4baf24777c2a6d40a55e116b4ffe49bb2e7c1f7b54ee"
+          "hash": "604001b8110030adf6d2e5d77b73c43c05ca6959a1e46f9533f8f44b12783b9a"
         }
       ]
     },
@@ -4568,7 +4568,7 @@
             }
           },
           "notes": [],
-          "hash": "d1bbf72eae5deaee942f7e89746a525229115fcd17b20104e2e668c44a1eac4f"
+          "hash": "5c59666dbe233346d31c9e5c2d04c146d08d7b5a344b830861a4bc4a3f969b58"
         },
         {
           "id": "moreau-etienne",
@@ -4648,7 +4648,7 @@
             }
           },
           "notes": [],
-          "hash": "724a9990305bd6d9ae8e813247129c1f8b0329e0aa3fe97982338f50776194ab"
+          "hash": "1bbb6ec1eab371ce85148757304d601e23a625f34183deaedc3690423258ecfe"
         },
         {
           "id": "moreau-hugo",
@@ -4728,7 +4728,7 @@
             }
           },
           "notes": [],
-          "hash": "cdf375d0bf699722fdb54e5f959f01070a6c11aa3c5366411bcf016154e3b528"
+          "hash": "068d84059752fb8d182410efdac7da169e3043338e5bf1cb640ca97b2f5a1ecf"
         },
         {
           "id": "moreau-lea",
@@ -4808,7 +4808,7 @@
             }
           },
           "notes": [],
-          "hash": "3f2ce91b6bc7106b6a242a8198fc51d015d2a94963f5dce783a630cd4bb172c6"
+          "hash": "d50c18787674e21d5028586bf6b46d0067e6a2e4b427b5c293a6f9d0f23576cc"
         }
       ]
     },
@@ -6708,7 +6708,7 @@
             }
           },
           "notes": [],
-          "hash": "85aa184033cb51a6395a7ffb4c1f7ece603b3a01b9fb46c3404767acfc171dde"
+          "hash": "563681c10b004e561c19ad890c6d70960bb5cb230a7fa60644464a186a7ee6a9"
         },
         {
           "id": "salazar-rafael",
@@ -6788,7 +6788,7 @@
             }
           },
           "notes": [],
-          "hash": "9ef687acb73a74d0e77cb20a0bf2a131f75a687e09df98ab3655e8fddc9fb877"
+          "hash": "31f19c787e9c984fe79d5ebd805c418916d8a25d2ca1fc65489f15191a1d8106"
         }
       ]
     },
@@ -7610,7 +7610,7 @@
             }
           },
           "notes": [],
-          "hash": "ac6c5079432a5f988a6f9d8a50fdb6b92af5b4e0c712dd71906da0a9f1f6812f"
+          "hash": "97dbd2206a6f8d2724ac69f2c737c0d7d79bd4521613284ad412146ce3d5dc43"
         },
         {
           "id": "tuala-sione",
@@ -7690,7 +7690,7 @@
             }
           },
           "notes": [],
-          "hash": "3e4be792be23f9ed4463fe890bd94c74141117e1ff96ebf357f142aafb0ab96b"
+          "hash": "dd6b400b2556478f92145a226088de16314e64ca512e6bbc7c500ed64bc6cc04"
         }
       ]
     },
@@ -7756,8 +7756,8 @@
                 "narrEnd": 10.8,
                 "sentences": "2/2",
                 "tour": {
-                  "from": 168.253,
-                  "to": 178.228
+                  "from": 169.058,
+                  "to": 179.033
                 }
               }
             ],
@@ -7775,7 +7775,7 @@
             }
           },
           "notes": [],
-          "hash": "c1ad5f21ef5480f7592fc6ca00cca477fe73f35cadb22e41bb2040eadd5c8719"
+          "hash": "34d5a58fc42b709ff6cf060141e42de43aac225229af520872308b7e2d12b90e"
         },
         {
           "id": "valdivia-ximena",
@@ -7836,8 +7836,8 @@
                 "narrEnd": 11.6,
                 "sentences": "2/2",
                 "tour": {
-                  "from": 61.903,
-                  "to": 72.601
+                  "from": 62.708,
+                  "to": 73.406
                 }
               }
             ],
@@ -7855,7 +7855,7 @@
             }
           },
           "notes": [],
-          "hash": "b3b495e145b3a0db868c5301eaea30d9760224dddffc1c9c4fb4191aeec23d49"
+          "hash": "13ae0436108a1c00c52a44e8964149abcb7223b2f091f99ff3ed1d53decc2061"
         }
       ]
     },
@@ -8579,7 +8579,7 @@
             }
           },
           "notes": [],
-          "hash": "7d75d0400b3ec391afbd1b5c1fabdae22e0656f62097a6577826481632df7df0"
+          "hash": "04ac46aa3f3660594ff669c42f9f25e0fac8a5ec600a2235f8fc8c580665a977"
         },
         {
           "id": "whitaker-callum",
@@ -8659,7 +8659,7 @@
             }
           },
           "notes": [],
-          "hash": "e43f3dcf50a7e4419a97ecaab62369311e3cc65ea9e7ded50a89727b3b4de4ba"
+          "hash": "ce50818f96c8d9c4140d2a0953b62df756d4f385e8f6f89a676faf6423f267dd"
         },
         {
           "id": "whitaker-nell",
@@ -8735,7 +8735,7 @@
             }
           },
           "notes": [],
-          "hash": "2506904eb015103cbd1794cf68ac1935b4927c5f8db6037897bfaee5b0af6639"
+          "hash": "395f82dcae2ed007b858db0c91686b2a5fbaea879e7fe11fae4236b15bdf4639"
         }
       ]
     }
