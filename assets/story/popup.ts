@@ -253,10 +253,9 @@ export class BeatCard {
     const look = el('button', 'st-btn st-look', 'Look around');
     look.type = 'button';
     look.addEventListener('click', onClick);
-    // Keep the camera action above the fold even if a short sheet scrolls.
+    // Keep both actions in the header even when the app row scrolls out of view.
     const head = this.el.querySelector('.st-head')!;
-    if (this.more) (this.el.querySelector('.st-row') ?? this.el).append(this.more);
-    head.append(look);
+    head.insertBefore(look, this.more);
   }
   /** is the detail open */
   get expanded(): boolean { return !!this.more && this.more.getAttribute('aria-expanded') === 'true'; }

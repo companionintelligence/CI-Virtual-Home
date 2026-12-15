@@ -22,6 +22,9 @@
 .st-uncloud-pair strong { color: var(--vh-link); font-weight: 800; }
 .st-uncloud-arrow::before { content: "→"; color: var(--vh-link); }
 .st-uncloud-question { margin: 6px 0 0; font-size: clamp(21px, 2vw, 30px); font-weight: 700; line-height: 1.16; letter-spacing: -.02em; text-wrap: balance; }
+/* The sheet solver checks the smallest text in the card, including the comparison badge. */
+.st-card[data-mode="sheet"] .st-head:has(.st-try) .st-btn,
+.st-card[data-mode="sheet"] .st-uncloud :is(.st-uncloud-pair, b, .st-uncloud-question) { font-size: var(--st-min); }
 .st-demo-pin {
   position: absolute; transform: translate(-50%,-50%); width: 46px; height: 46px; padding: 0;
   border: 6px solid #ffffff50; border-radius: 50%; pointer-events: auto; cursor: pointer;

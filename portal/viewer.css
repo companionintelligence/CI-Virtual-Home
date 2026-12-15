@@ -767,7 +767,7 @@ html[data-interior] .vh-loading::before { inset: 0; filter: none; }
   .vh[data-more="1"] .vh-tools { opacity: 1; visibility: visible; transform: none; transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s; }
   .vh[data-more="1"] .vh-more { background-color: var(--vh-on); color: var(--foreground); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--primary) 45%, transparent); }
   .vh[data-more="1"] .vh-end { visibility: hidden; }   /* the sheet opens over the end card: one panel at a time */
-  .vh-tool { height: 44px; padding: 0 12px; gap: 12px; justify-content: flex-start; font-size: 13.5px; color: var(--foreground); }
+  .vh-tool { flex: none; height: 44px; padding: 0 12px; gap: 12px; justify-content: flex-start; font-size: 13.5px; color: var(--foreground); }
   .vh-tool[data-act="speed"] { justify-content: flex-start; }
   .vh-tool .vh-i { width: 17px; height: 17px; }
   .vh-speed-val { margin-left: auto; color: var(--muted-foreground); }

@@ -881,12 +881,18 @@ async function webkit() {
       await page.goto(srv.url(`room-creator.html?mode=view&house=${HOUSES[0]}&shot=orbit`));
       await viewerReady(page);
       await page.mouse.move(700, 300);
+      // Orbit can already be running on load. Start from the beginning and
+      // exercise both clicks from a known paused state.
+      if ((await page.getAttribute('.vh', 'data-playing')) === '1') await page.click('.vh-play');
+      await page.keyboard.press('Home');
+      const a = await scrubT(page);
       await page.click('.vh-play');
-      const a = await scrubT(page); await sleep(900); const c = await scrubT(page);
-      ok(c > a, `WebKit player: plays (t ${a.toFixed(3)} → ${c.toFixed(3)})`);
+      await sleep(900);
+      const c = await scrubT(page);
+      ok(c > a && (await page.getAttribute('.vh', 'data-playing')) === '1', `WebKit player: plays (t ${a.toFixed(3)} → ${c.toFixed(3)})`);
       await page.click('.vh-play'); await sleep(200);
       const p1 = await scrubT(page); await sleep(500); const p2 = await scrubT(page);
-      ok(Math.abs(p2 - p1) < 1e-6, 'WebKit player: pauses and holds');
+      ok(Math.abs(p2 - p1) < 1e-6 && (await page.getAttribute('.vh', 'data-playing')) === '0', 'WebKit player: pauses and holds');
       await shot(page, 'webkit-player');
       ok(errors.length === 0, `WebKit player: no console errors${errors.length ? ': ' + errors.join(' | ') : ''}`);
       await close();

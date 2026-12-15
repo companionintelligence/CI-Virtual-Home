@@ -173,6 +173,15 @@ html[data-story] .vh-help { z-index: 7; }
 .st-card:has(.st-look) .st-row { flex-wrap: wrap; }
 .st-card .st-look { padding: .35rem .65rem; min-height: 44px; color: var(--primary-foreground); background: var(--primary); font-weight: 700; }
 .st-card .st-look:hover { filter: brightness(.9); }
+/* A demo's optional More button gets a third column beside the two actions. */
+.st-head:has(.st-look) { grid-auto-flow: column; grid-auto-columns: max-content; }
+.st-head:has(.st-look) .st-more-btn { margin-block: 0; }
+@media (max-width: 767px), (max-height: 500px) {
+  .st-card[data-mode="card"]:has(.st-look):has(.st-more-btn) { --st-px: 0.9rem; }
+  .st-card .st-head:has(.st-look):has(.st-more-btn) { column-gap: 4px; }
+  .st-head:has(.st-look) .st-more-btn { width: 44px; padding: 0; justify-content: center; }
+  .st-head:has(.st-look) .st-more-label { display: none; }
+}
 .st-card[data-mode="sheet"] .st-chips { flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; margin: 0 -0.4rem; padding: 3px 0.4rem; }
 .st-card[data-mode="sheet"] .st-chips::-webkit-scrollbar { display: none; }
 .st-card[data-mode="sheet"] .st-chip { flex: none; white-space: nowrap; max-width: none; }
@@ -327,7 +336,7 @@ html[data-story] .vh-help { z-index: 7; }
 /* ---- the chapters panel: a drawer on a wide screen, a sheet above the dock below that */
 .st-chapters { position: absolute; z-index: 5; pointer-events: auto; display: flex; flex-direction: column; overflow: hidden; background-color: var(--st-glass); background-image: var(--st-glass-sheen); -webkit-backdrop-filter: var(--st-glass-blur); backdrop-filter: var(--st-glass-blur); box-shadow: var(--st-glass-shadow); border-radius: var(--st-r-card); overflow-wrap: anywhere;
   right: calc(var(--vh-gap, 12px) + env(safe-area-inset-right, 0px)); top: calc(var(--vh-gap, 12px) + var(--vh-top-h, 50px) + 12px + env(safe-area-inset-top, 0px)); bottom: calc(104px + env(safe-area-inset-bottom, 0px)); width: 340px; animation: st-slide 0.22s ease both; }
-@keyframes st-slide { from { opacity: 0; transform: translateX(10px); } }
+@keyframes st-slide { from { opacity: 0; transform: translateX(6px); } }
 .st-ch-head { flex: none; display: flex; align-items: center; justify-content: space-between; padding: 6px 6px 6px 16px; border-bottom: 1px solid var(--vh-ring); }
 .st-ch-head h2 { margin: 0; font-size: 15px; font-weight: 700; }
 .st-x { display: inline-grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: var(--st-r-ctl); background: none; color: var(--foreground); cursor: pointer; }
