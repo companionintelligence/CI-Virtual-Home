@@ -2,7 +2,7 @@
 // .github/workflows/ci.yml keeps the gates the audit of 2026-10 found missing (W6-technical-01, -02, -04, -05, -21), and none of what CLAUDE.md keeps out of it. Reads the file as text; no
 // browser, no network. (deploy.yml's own inline scripts are scripts/test-deploy-workflow.mts's.)
 //   * the story gates run: story:validate, story:cast -- --check, story:cast-lint, story:services:check, story:bake -- --check --all, and the two that are not blocking yet say so
-//   * the build is strict about families on a push and lenient on a pull request, and the copy lint runs over dist/ after the build
+//   * the build is strict about families on main, including a manual run, and lenient on a pull request; the copy lint runs over dist/ after the build
 //   * every job has a timeout, every action is pinned to a commit, the token is read-only and no secret, no deploy token and no repository variable reaches this workflow
 //   * a non-blocking step is one of the named ones (a new continue-on-error needs a line here)
 // @check-house quick
@@ -40,11 +40,12 @@ ok(quick > floor && floor > 0, 'the quick Node tests and the floor-plan graph te
 
 console.log('the portal build and the copy lint');
 const build = run('pnpm run portal:build');
-ok(build && /CI_STORY_STRICT: \$\{\{ github\.event_name == 'push' && '1' \|\| '' \}\}/.test(build.body), 'the build is strict about families on a push (main) and lenient on a pull request');
+ok(build && /CI_STORY_STRICT: \$\{\{ github\.ref == 'refs\/heads\/main' && '1' \|\| '' \}\}/.test(build.body), 'the build is strict about families on main, including manual runs');
 const lint = run('pnpm run story:copy -- dist');
 ok(lint && !/continue-on-error/.test(lint.body) && steps.indexOf(lint) > steps.indexOf(build!), 'the copy lint runs over dist/ after the build and blocks');
 const keep = steps.findIndex(s => s.name.startsWith('Keep the site'));
 ok(keep > steps.indexOf(lint!), 'the site is kept for deploy.yml only after the lint passed');
+ok(/if: github\.event_name != 'pull_request' \|\| github\.event\.pull_request\.head\.repo\.full_name == github\.repository/.test(steps[keep].body), 'manual and push runs keep the site; fork pull requests do not');
 const browser = run('pnpm run portal:test');
 ok(browser && /--dir dist/.test(browser.body) && /continue-on-error: true/.test(browser.body) && steps.indexOf(browser) > keep, 'the browser legs run on dist/ after the site is kept, and do not block yet');
 

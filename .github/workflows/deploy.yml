@@ -58,7 +58,7 @@ permissions:
 concurrency:
   group: >-
     deploy-${{ (github.event_name == 'workflow_run' && github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.pull_requests[0].number) && format('pr-{0}', github.event.workflow_run.pull_requests[0].number)
-    || (github.event_name == 'workflow_run' && github.event.workflow_run.event == 'push' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.conclusion == 'success') && 'production'
+    || (github.event_name == 'workflow_run' && (github.event.workflow_run.event == 'push' || github.event.workflow_run.event == 'workflow_dispatch') && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.conclusion == 'success') && 'production'
     || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') && 'production'
     || format('run-{0}', github.run_id) }}
   cancel-in-progress: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.event == 'pull_request' }}
@@ -126,7 +126,7 @@ jobs:
               sha=$RUN_SHA; run_id=$RUN_ID
               if [ "$RUN_REPO" != "$REPO" ]; then
                 skip "ci ran for ${RUN_REPO}, not for this repository."
-              elif [ "$RUN_EVENT" = push ] && [ "$RUN_BRANCH" = main ]; then
+              elif { [ "$RUN_EVENT" = push ] || [ "$RUN_EVENT" = workflow_dispatch ]; } && [ "$RUN_BRANCH" = main ]; then
                 target=production; branch=main
               elif [ "$RUN_EVENT" = pull_request ]; then
                 target=preview
@@ -137,7 +137,7 @@ jobs:
                 fi
                 if [ "$RUN_ACTOR" = 'dependabot[bot]' ]; then skip "Dependabot's pull requests get no preview."; fi
               else
-                skip "ci ran for a ${RUN_EVENT} on ${RUN_BRANCH}, not a push to main or a pull request from this repository."
+                skip "ci ran for a ${RUN_EVENT} on ${RUN_BRANCH}, not a main build or a pull request from this repository."
               fi
               if [ "$RUN_CONCLUSION" != success ]; then
                 skip "ci did not pass on ${sha} (${RUN_CONCLUSION}: ${RUN_URL}), so ${target} stays on the last commit that did."
@@ -148,7 +148,7 @@ jobs:
               sha=$SHA
               if [ "$REF" != refs/heads/main ]; then
                 skip "a manual run publishes main only; choose main in Run workflow."
-              elif ! run_id=$(gh api "repos/${REPO}/actions/workflows/ci.yml/runs?head_sha=${SHA}&event=push&status=success&per_page=1" --jq '.workflow_runs[0].id // empty'); then
+              elif ! run_id=$(gh api "repos/${REPO}/actions/workflows/ci.yml/runs?head_sha=${SHA}&status=success&per_page=100" --jq '[.workflow_runs[] | select(.event == "push" or .event == "workflow_dispatch")][0].id // empty'); then
                 skip "could not look up ci.yml's runs for ${SHA}, the head of main."
               elif [ -z "$run_id" ]; then
                 skip "ci.yml has not passed on ${SHA}, the head of main."
