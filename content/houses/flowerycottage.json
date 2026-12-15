@@ -1529,24 +1529,13 @@
               "dk": "l2.01:entry:0"
             },
             {
-              "type": "umbrella-stand",
-              "at": [
-                0.19,
-                6.695
-              ],
-              "rot": 90,
-              "src": "dress@1",
-              "dk": "l2.01:entry:1"
-            },
-            {
               "type": "shoe-row",
               "at": [
-                0.224,
-                7.122
+                0.478,
+                5.624
               ],
-              "rot": 90,
               "src": "dress@1",
-              "dk": "l2.01:entry:2"
+              "dk": "l2.01:entry:1"
             }
           ]
         }
