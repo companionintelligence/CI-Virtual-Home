@@ -28,6 +28,7 @@
 // Playwright resolves as story-bake does. ffmpeg and ffprobe must be on PATH. ONE GPU process of this script's own.
 import fs from 'node:fs';
 import path from 'node:path';
+import os from 'node:os';
 import { spawn, spawnSync } from 'node:child_process';
 import { ROOT, loadPlaywright, serve, stubGoogleFonts, type Served } from './portal-lib.mts';
 import { FILM, FILM_KEYS, filmClock, audioPlacements, captionCues, toVtt, overCap, formatFor, type FilmKey } from '../assets/story/film/layout.js';
@@ -302,7 +303,7 @@ async function probeFamily(browser: any, srv: Served, slug: string): Promise<Res
         film: { frames: P.clock.frames, durationS: +P.clock.duration.toFixed(2), interiorFrames: intFrames, titleAndEndCardFrames: extFrames },
         atProbeRes: at, at1080: full,
         projection: { oneAspect1080Min: +(wallPerFilm / 60).toFixed(1), bothAspects1080Min: +(total / 60).toFixed(1), note: 'frames x measured seconds a frame at 1080 (interior and title/end-card frames costed separately), plus one house build and a composer warm-up per aspect. Measured with the machine at its current load.' },
-        load: fs.readFileSync('/proc/loadavg', 'utf8').trim(),
+        load: os.loadavg().map(v => v.toFixed(2)).join(' '),
       };
       fs.writeFileSync(path.join(out, `${slug}.probe.json`), JSON.stringify(report, null, 1) + '\n');
       log(slug, `  renderer: ${renderer}`);
