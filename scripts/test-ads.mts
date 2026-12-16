@@ -402,6 +402,23 @@ test('a sheet takes tighter padding before it takes another place, and the botto
 });
 
 // ---- the manifest ---------------------------------------------------------------------------------------------------------------------------
+test('the manifest can be generated and checked without encoders, and a missing manifest still fails', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ads-plan-'));
+  try {
+    const env = { ...process.env, PATH: dir, CI_ADS_MANIFEST: path.join(dir, 'ads.json') };
+    const run = (flag: string) => spawnSync(process.execPath,
+      ['--experimental-strip-types', path.join(ROOT, 'scripts', 'render-persona-cuts.mts'), flag],
+      { encoding: 'utf8', env });
+    const missing = run('--check');
+    assert.equal(missing.status, 1, missing.stderr);
+    const write = run('--manifest');
+    assert.equal(write.status, 0, write.stderr);
+    const check = run('--check');
+    assert.equal(check.status, 0, check.stderr);
+    assert.match(check.stdout, /ads\.json is current/);
+  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+});
+
 test('the manifest: well formed, one entry per cut, a hash that moves with the words, nothing absolute and no timestamp', () => {
   const built = buildPlans(['brennan'], claims, FROZEN), m = buildManifest(built, claims);
   assert.deepEqual(manifestProblems(m), []);

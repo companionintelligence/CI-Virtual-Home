@@ -98,6 +98,9 @@ async function open(viewport: { width: number; height: number }, mobile = false,
     permissions: ['clipboard-read', 'clipboard-write'], ...extra,
   });
   const page = await ctx.newPage();
+  // Software WebGL can spend longer than Playwright's default 30 s drawing the
+  // first frame. Match the existing 90 s viewer and house readiness budget.
+  if (LAUNCH_ARGS.includes('--use-angle=swiftshader')) page.setDefaultNavigationTimeout(90000);
   const errors: string[] = [], thirdParty: string[] = [], requests: string[] = [];
   page.on('console', (m: any) => { if (m.type() === 'error') errors.push(`console: ${m.text()}`); });
   page.on('pageerror', (e: Error) => errors.push(`page error: ${e.message.split('\n')[0]}`));
@@ -258,12 +261,12 @@ async function pages() {
   }
   {
     // the player and the editor stay out of the index (each home's own page is what a search engine finds)
-    const { page, errors, close } = await open({ width: 1280, height: 800 });
-    await page.goto(srv.url('room-creator?mode=view&house=aurora'));
+    const { page, errors, close } = await open({ width: 1280, height: 800 }, false, { deviceScaleFactor: 1 });
+    await page.goto(srv.url('room-creator?mode=view&house=aurora'), { waitUntil: 'domcontentloaded' });
     await viewerReady(page);
     await sleep(300);
     ok((await page.$$('meta[name="robots"]')).length === 1 && await page.$eval('meta[name="robots"]', (e: HTMLMetaElement) => e.content) === 'noindex, follow' && await page.$('link[rel="canonical"]') === null, 'the player is out of the index, once, with no canonical (the home\'s page is what a search engine finds)');
-    await page.goto(srv.url('room-creator?house=aurora'));
+    await page.goto(srv.url('room-creator?house=aurora'), { waitUntil: 'domcontentloaded' });
     await page.waitForFunction(() => document.documentElement.dataset.houseReady === 'aurora', null, { timeout: 90000 });
     ok((await page.$$('meta[name="robots"]')).length === 1 && /^noindex/.test(await page.$eval('meta[name="robots"]', (e: HTMLMetaElement) => e.content)), 'the editor is noindex, and its script adds no second tag to the one in the HTML');
     ok(errors.length === 0, `no console errors${errors.length ? ': ' + errors.join(' | ') : ''}`);

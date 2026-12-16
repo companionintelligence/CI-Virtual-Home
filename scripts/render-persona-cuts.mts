@@ -62,8 +62,6 @@ const selectedBeats = flags.beats ? new Set(flags.beats.split(',')) : null;
 const DRY = flags['dry-run'] === 'true', STILLS = flags.stills ? path.resolve(flags.stills) : null;
 const log = (m: string) => console.log(m);
 
-for (const t of ['ffmpeg', 'ffprobe']) if (!DRY && spawnSync(t, ['-version'], { stdio: 'ignore' }).status !== 0) bad(`${t} is not on PATH`);
-
 // ---- the plan and the manifest ---------------------------------------------------------------------------------------------------------------
 const claims = loadClaims(), built = buildPlans(undefined, claims), manifest = buildManifest(built, claims);
 for (const u of built.unreadable) log(`  (skipped ${u.slug}: ${u.why})`);
@@ -118,6 +116,11 @@ if (selectedBeats && !jobs.length) bad('No renderable cuts include the selected 
 const SELECTED = families.length > 0 || !!selectedBeats || !!members || flags.all === 'true' || SCENE_VARIANTS > 0;
 if (!DRY && !SELECTED) log('nothing is rendered without a choice: name a family (brennan, or --family), a member (--member), or --all. This was the plan only.');
 if (DRY || !SELECTED || !todo.length) process.exit(0);
+
+// Only encoding a movie needs the media tools. Plan and manifest jobs run on Node-only CI workers.
+if (!STILLS) for (const t of ['ffmpeg', 'ffprobe']) {
+  if (spawnSync(t, ['-version'], { stdio: 'ignore' }).status !== 0) bad(`${t} is not on PATH`);
+}
 
 // ---- the browser ------------------------------------------------------------------------------------------------------------------------------
 const pw = await loadPlaywright(), cr = chromiumFor(pw);
