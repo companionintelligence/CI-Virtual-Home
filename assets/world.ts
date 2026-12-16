@@ -567,7 +567,8 @@ export function buildWorld({ THREE, spec, std, kit = null, ground = null, ground
 
     // front: a door (under a porch, or with a stoop), a garage door with grooves, windows on every face of every storey
     const front: Face = { nx: 0, nz: 1, c: D / 2 };
-    fbox('door', front, doorU, 1.06, 0.02, 1.0, 2.12, 0.04);
+    // The plinth protrudes 40 mm. Set doors just proud of it.
+    fbox('door', front, doorU, 1.06, 0.023, 1.0, 2.12, 0.044);
     fbox('trim', front, doorU, 2.2, 0.04, 1.3, 0.14, 0.08);
     for (const s of [-1, 1]) fbox('trim', front, doorU + s * 0.58, 1.06, 0.04, 0.12, 2.12, 0.08);
     const pc = lay.porch;
@@ -613,7 +614,7 @@ export function buildWorld({ THREE, spec, std, kit = null, ground = null, ground
     if (b && (b.w / 2 - 0.45) * Math.tan(p.pitch) > 1.0) windowAt({ nx: 0, nz: 1, c: D / 2 + b.out }, bayU, H + 0.25, 0.6, 0.55, false);
     if (g) {
       const gf: Face = { nx: 0, nz: 1, c: gz1 }, gw = g.GW - 1.5, gu = (gx0 + gx1) / 2;
-      fbox('garage', gf, gu, 1.1, 0.02, gw, 2.2, 0.04);
+      fbox('garage', gf, gu, 1.1, 0.023, gw, 2.2, 0.044);
       for (let i = 1; i < 4; i++) fbox('groove', gf, gu, 2.2 * i / 4, 0.045, gw - 0.08, 0.025, 0.012);
       fbox('trim', gf, gu, 2.28, 0.04, gw + 0.28, 0.16, 0.08);
       for (const s of [-1, 1]) fbox('trim', gf, gu + s * (gw / 2 + 0.07), 1.1, 0.04, 0.14, 2.2, 0.08);

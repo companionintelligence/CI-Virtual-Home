@@ -2,7 +2,9 @@
 """Generate the offline Uncloud film library. Usage: python3 scripts/uncloud-watch.py OUTPUT_DIRECTORY"""
 import argparse
 import base64
+import csv
 import hashlib
+import io
 import zipfile
 from html import escape
 import json
@@ -11,6 +13,12 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 SERIES = ROOT / "scripts/film/uncloud-series.json"
+ALTERNATIVES = "https://hub.ci.computer/store?category=alternatives"
+DESTINATIONS = {
+    "Shop Core": "https://ci.computer/core",
+    "Download Hub": "https://ci.computer/download",
+    "Explore Server on a Stick": "https://ci.computer/store/p/server-on-a-stick",
+}
 HOMES = {
     "aurora": "Aurora",
     "lakecabin": "Lake Cabin",
@@ -28,9 +36,11 @@ def read_series(path):
     for i, f in enumerate(films, 1):
         if not isinstance(f, dict):
             raise ValueError(f"Expected a film object at entry {i}")
-        for key in ("house", "app", "name", "alternative", "hook", "payoff"):
+        for key in ("house", "app", "name", "alternative", "hook", "payoff", "cta", "url"):
             if not isinstance(f.get(key), str) or not f[key].strip():
                 raise ValueError(f"Missing {key} at entry {i}")
+        if DESTINATIONS.get(f["cta"]) != f["url"]:
+            raise ValueError(f"Invalid CTA or destination at entry {i}")
         if not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9._-]*", f["app"]):
             raise ValueError(f"Invalid app slug at entry {i}")
         shots = f.get("shots")
@@ -57,22 +67,44 @@ DOWN = icon("M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4")
 OUT = icon("M5 19 19 5M6 5h13v13")
 
 
-def film_row(f):
+def stem(row):
+    return "{house}-{number:02d}-{app}".format(**row)
+
+
+def transcript(data):
+    """Use the rendered English track, including only spoken cues."""
+    blocks = data.decode("utf-8-sig").replace("\r\n", "\n").split("\n\n")
+    return " ".join(" ".join(text.split()) for block in blocks if "-->" in block
+                    for text in [block.partition("-->")[2].partition("\n")[2].strip()]
+                    if text and not text.startswith("["))
+
+
+def film_row(f, captions, verified):
     home, num, app = f["house"], f["number"], f["app"]
-    key = f"{home}-{num:02d}-{app}"
+    key = stem(f)
+    # file:// pages cannot reliably fetch sibling WebVTT tracks. Keep a copy
+    # inline for playback and ship the original sidecar in each download.
+    track = base64.b64encode(captions[key]).decode("ascii") if key in captions else ""
     name, alt, hook, payoff = (escape(f[k]) for k in ("name", "alternative", "hook", "payoff"))
     shots = escape(" ".join(f.get("shots", [])))
+    speech = escape(transcript(captions.get(key, b"")))
+    script = (f'<details><summary>Voiceover</summary><p>{speech}</p>'
+              f'<a href="captions/{key}.vtt" download>Captions {DOWN}</a></details>') if speech else ""
+    audit = '<small>Audit passed</small>' if verified else ''
     return f"""
-<tr data-home="{home}" data-search="{app} {shots}">
+<tr data-home="{home}" data-search="{app} {shots}" data-captions="{track}">
   <td class="art"><a class="watch" href="films/{key}.mp4" aria-label="Watch {name} in {HOMES[home]}, film {num}">
     <img src="posters/{key}.jpg" width="432" height="768" loading="lazy" alt="" onerror="this.hidden=true">
     <span class="play">{PLAY}</span>
   </a></td>
   <td class="place"><span>{num:02d}</span> <span>{HOMES[home]}</span></td>
-  <th scope="row" class="name">{name}</th>
+  <th scope="row" class="name">{name}{audit}</th>
   <td class="alt"><span>Alternative to </span>{alt}</td>
-  <td class="story"><strong>{hook}</strong> <span>{payoff}</span></td>
-  <td class="store"><a href="https://hub.ci.computer/store/{app}" target="_blank" rel="noopener noreferrer"
+  <td class="story"><strong>{hook}</strong> <span>{payoff}</span>{script}</td>
+  <td class="store"><a class="cta" href="{escape(f['url'])}" target="_blank" rel="noopener noreferrer">
+    <span>{escape(f['cta'])}</span> {OUT}</a>
+    <a class="scene" href="https://homes.ci.computer/s/{app}" target="_blank" rel="noopener noreferrer">Try scene {OUT}</a>
+    <a class="app" href="https://hub.ci.computer/store/{app}" target="_blank" rel="noopener noreferrer"
     aria-label="{name} on the Companion Hub store (online)">Hub store {OUT}</a>
     <a class="proof" href="proofs/{home}.jpg" target="_blank" rel="noopener"
        aria-label="{HOMES[home]} proof sheet">Proof sheet {OUT}</a></td>
@@ -83,7 +115,7 @@ def embedded(path):
     return base64.b64encode((ROOT / path).read_bytes()).decode("ascii")
 
 
-def page(films, *, portable=False, table=False):
+def page(films, *, seconds=18, captions=None, portable=False, table=False, verified=False):
     # The directory can be moved or opened with file://. Inline the small brand
     # assets and render real links in the HTML so no fetch or server is needed.
     logo = embedded("assets/brand/ci-logo-mark.svg")
@@ -99,7 +131,8 @@ def page(films, *, portable=False, table=False):
         <a href="proofs/{h}.jpg" target="_blank" rel="noopener" aria-label="{name} proof sheet">Proof sheet {OUT}</a>
         {download(h, name)}
       </div>""" for h, name in HOMES.items())
-    rows = "".join(map(film_row, films))
+    rows = "".join(film_row(f, captions or {}, verified) for f in films)
+    csv_link = f'<a href="films.csv" download>Export table {DOWN}</a>' if verified else ''
     grid_view = "" if table else ' class="gallery"'
     return f"""<!doctype html>
 <html lang="en">
@@ -108,7 +141,7 @@ def page(films, *, portable=False, table=False):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="x-dns-prefetch-control" content="off">
-<title>Uncloud stories · Companion Intelligence</title>
+<title>UnCloud your life · Companion Intelligence</title>
 <style>
 /* {license_text} */
 @font-face{{font-family:Manrope;src:url(data:font/woff2;base64,{font}) format('woff2');font-weight:200 800;font-display:swap}}
@@ -122,14 +155,16 @@ def page(films, *, portable=False, table=False):
     <summary>{DOWN} Proofs &amp; downloads</summary>
     <section aria-label="Downloads by home">
       {files}
+      {csv_link}
       <a href="audit.json" target="_blank" rel="noopener">View audit.json {OUT}</a>
     </section>
   </details>
 </header>
 <main>
   <div class="intro">
-    <div><h1>Uncloud <em>stories</em></h1>
-      <p><span id="count" role="status">{len(films)} films · {len(HOMES)} homes</span><b>·</b>12 seconds each</p>
+    <div><h1>UnCloud <em>your life</em></h1>
+      <p><span id="count" role="status">{len(films)} films · {len(HOMES)} homes</span><b>·</b>{seconds} seconds each</p>
+      <a class="compare" href="{ALTERNATIVES}" target="_blank" rel="noopener noreferrer">Compare alternatives on Companion Hub {OUT}</a>
     </div>
     <button id="playAll" class="primary">{PLAY}<span>Play all</span></button>
   </div>
@@ -149,7 +184,7 @@ def page(films, *, portable=False, table=False):
   </table>
   <div id="empty" hidden><h2>No films found</h2><button id="reset">Clear filters</button></div>
 </main>
-<footer>Films play from this folder. Companion Hub store links require internet access.</footer>
+<footer>Films play from this folder. Product and Hub store links require internet access.</footer>
 <dialog aria-label="Film player">
   <div class="player">
     <video controls playsinline preload="none" aria-label="Selected film"></video>
@@ -158,8 +193,9 @@ def page(films, *, portable=False, table=False):
       <p id="error" role="alert" hidden>This film couldn’t play. Check the MP4 in the films folder.</p>
       <div aria-live="polite">
         <p id="location"></p><h2 id="question"></h2><p id="answer"></p>
-        <a id="hub" target="_blank" rel="noopener noreferrer"><span></span> {OUT}</a>
+        <a id="cta" target="_blank" rel="noopener noreferrer"><span></span> {OUT}</a>
         <p id="alternative"></p>
+        <a id="scene" target="_blank" rel="noopener noreferrer">Try the scene {OUT}</a>
       </div>
       <nav aria-label="Film controls">
         <button id="prev" aria-label="Previous film">{icon("M15 5l-7 7 7 7")}</button>
@@ -199,7 +235,13 @@ input:focus-visible { outline:0 }
 header,.intro,.tools,.top,#files section div { display:flex; align-items:center; justify-content:space-between; gap:15px }
 header { padding:19px 0; border-bottom:1px solid var(--rule) }
 .brand { font-weight:800; letter-spacing:-.03em; line-height:1.15 }
-details { position:relative; z-index:2 }
+#files { position:relative; z-index:2 }
+.intro .compare { font-size:14px; padding:8px 0; grid-column:1/-1; justify-content:start }
+.name small { font-size:12px; display:block; margin-top:4px; color:var(--mint) }
+.story summary { padding:0; border:0; color:var(--mint); min-height:36px }
+.story summary::after { content:'+' }
+.story details[open] summary::after { content:'−' }
+.story details a, #scene { font-size:14px; min-height:36px }
 summary { list-style:none; background:none }
 summary::-webkit-details-marker { display:none }
 #files section { position:absolute; top:calc(100% + 8px); right:0; background:var(--panel);
@@ -233,7 +275,7 @@ thead { color:var(--soft); font-size:13px }
 .alt span { display:none }
 .story { width:34%; color:var(--soft) }
 .story strong { display:block; color:var(--ink) }
-.store { white-space:nowrap; font-size:14px; padding-right:0 }
+.store { font-size:14px; padding-right:0 }
 .watch { position:relative; display:grid; place-items:center; width:58px; aspect-ratio:9/16;
   background:linear-gradient(155deg,#214b57,#10303a); border-radius:7px; overflow:hidden }
 .watch img { position:absolute; width:100%; height:100%; object-fit:cover }
@@ -241,9 +283,9 @@ thead { color:var(--soft); font-size:13px }
   border-radius:50%; width:32px; height:32px }
 .play svg { width:18px; height:18px }
 .watch:hover .play,.watch:focus-visible .play { background:var(--mint); border-color:var(--mint); color:var(--deep) }
-.store .proof { display:flex; width:max-content; color:var(--soft) }
+.store :is(.app,.proof,.scene) { display:flex; width:max-content; min-height:35px; color:var(--soft) }
 .gallery,.gallery tr { display:block }
-.gallery thead,.gallery .story,.gallery .proof { display:none }
+.gallery thead,.gallery .story,.gallery .name small,.gallery .store :is(.app,.proof,.scene) { display:none }
 .gallery tbody { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:26px clamp(12px,1.5vw,24px) }
 .gallery td,.gallery th { padding:0; border:0; display:block }
 .gallery .watch { width:100%; border-radius:12px }
@@ -267,7 +309,7 @@ video { width:100%; height:100%; aspect-ratio:9/16; background:#010a0f; object-f
 .top { font-size:14px; font-weight:700 }
 .top button,nav button { min-width:46px; padding:0 }
 h2 { font-size:clamp(25px,3vw,42px); letter-spacing:-.04em; line-height:1.14; margin:10px 0 }
-#hub { margin-top:16px; font-weight:750; min-height:44px }
+#cta { margin-top:16px; font-weight:750; min-height:44px }
 #alternative { font-size:14px }
 #error { color:#ffc9aa }
 nav { justify-content:start }
@@ -284,8 +326,9 @@ nav { justify-content:start }
   table:not(.gallery) .name { font-size:20px }
   .alt span { display:inline }
   .story { font-size:14px }
-  .store .proof { display:inline-flex; margin-left:12px }
-  .gallery .proof { display:none }
+  .store .cta { display:flex; width:fit-content }
+  .store :is(.app,.proof,.scene) { display:inline-flex; margin-right:12px; min-height:44px }
+  .intro .compare { grid-row:3 }
 }
 @media (max-width:660px) {
   header { padding:14px 0; gap:8px }
@@ -317,7 +360,7 @@ nav { justify-content:start }
   .top { position:absolute; top:8px; right:8px }
   #position { display:none }
   #location { margin:0 46px 0 0 }
-  #hub { margin:0 }
+  #cta { margin:0 }
   h2 { font-size:23px }
 }
 @media (max-height:680px) and (orientation:portrait) {
@@ -329,7 +372,7 @@ nav { justify-content:start }
   .player { grid-template-columns:52dvh 1fr }
   video { position:sticky; top:0; height:calc(100dvh - 26px) }
   .info { padding:10px 16px; gap:5px; font-size:14px }
-  #location,#hub,h2 { margin:0 }
+  #location,#cta,h2 { margin:0 }
   h2 { font-size:20px }
 }
 @media (prefers-reduced-motion:no-preference) {
@@ -386,15 +429,25 @@ function show(index, playThrough) {
   $('#question').textContent = text('.story strong');
   $('#answer').textContent = text('.story span');
   $('#alternative').textContent = text('.alt');
-  $('#hub span').textContent = text('.name') + ' on Companion Hub';
-  $('#hub').href = row.querySelector('.store a').href;
+  $('#cta span').textContent = text('.cta span');
+  $('#cta').href = row.querySelector('.cta').href;
+  $('#scene').href = row.querySelector('.scene').href;
   $('#prev').disabled = index === 0;
   $('#next').disabled = index === matches.length - 1;
   $('#error').hidden = true;
   if (!dialog.open) dialog.showModal();
   dialog.scrollTop = 0;
-  video.setAttribute('aria-label', text('.name') + ' · ' + text('.place'));
+  video.setAttribute('aria-label', row.querySelector('.name').firstChild.textContent + ' · ' + text('.place'));
   video.poster = row.querySelector('img').src;
+  video.replaceChildren();
+  if (row.dataset.captions) {
+    const track = document.createElement('track');
+    track.kind = 'captions';
+    track.label = 'English';
+    track.srclang = 'en';
+    track.src = 'data:text/vtt;base64,' + row.dataset.captions;
+    video.append(track);
+  }
   video.src = $('#save').href = row.querySelector('.watch').href;
   video.play().catch(() => {}); // Native controls remain available if autoplay is blocked.
 }
@@ -413,6 +466,7 @@ $('#close').onclick = () => dialog.close();
 dialog.onclick = e => { if (e.target === dialog) dialog.close(); };
 dialog.onclose = () => {
   video.pause();
+  video.replaceChildren();
   video.removeAttribute('src');
   video.removeAttribute('poster');
   video.load();
@@ -420,40 +474,89 @@ dialog.onclose = () => {
 """
 
 
+def library_assets(output, films, report):
+    # Earlier audits covered only 12s movies and had no duration_s field.
+    seconds = report.get("checks", {}).get("duration_s", 12) if report else 18
+    if seconds not in (12, 18):
+        raise ValueError("Expected a 12s or 18s audit")
+    captions = {}
+    for row in films:
+        key = stem(row)
+        track = output / "captions" / (key + ".vtt")
+        if track.is_file():
+            captions[key] = track.read_bytes()
+    return seconds, captions
+
+
 def pack(output, films):
-    """Include only the exact, audited masters. Keep the camera rushes and scores local."""
+    """Check the entire inventory before replacing any packs or review pages."""
     report = json.loads((output / "audit.json").read_text())
-    if not report["ok"] or report["partial"] or report["count"] != len(films):
+    if (report.get("ok") is not True or report.get("partial") is not False
+            or report.get("anomalies") or report.get("flagged_files")
+            or report.get("count") != len(films) or len(report.get("files", [])) != len(films)):
         raise ValueError("Run a complete, clean audit before creating review packs")
-    hashes = {item["file"]: item["sha256"] for item in report["files"]}
+    seconds, captions = library_assets(output, films, report)
+    audited = {item["file"]: item for item in report["files"]}
+    for row in films:
+        key = stem(row)
+        movie = output / "films" / (key + ".mp4")
+        item = audited.get(movie.name, {})
+        if (item.get("anomalies") or item.get("video", {}).get("frames") != seconds * 30
+                or hashlib.sha256(movie.read_bytes()).hexdigest() != item.get("sha256")):
+            raise ValueError(f"Missing or changed since audit: {movie.name}")
+        if seconds == 18 or key in captions or "captions" in item:
+            track = item.get("captions", {})
+            if (key not in captions or track.get("file") != f"captions/{key}.vtt"
+                    or hashlib.sha256(captions[key]).hexdigest() != track.get("sha256")):
+                raise ValueError(f"Missing or changed since audit: captions/{key}.vtt")
+        if not (output / "posters" / (key + ".jpg")).is_file():
+            raise ValueError(f"Missing poster for {key}")
+    for h in HOMES:
+        if not (output / "proofs" / (h + ".jpg")).is_file():
+            raise ValueError(f"Missing proof for {h}")
+
+    def add_episode(z, row, portable=False):
+        key = stem(row)
+        name = key + ".mp4"
+        z.write(output / "films" / name, "films/" + name if portable else name)
+        if key in captions:
+            z.writestr(f"captions/{key}.vtt", captions[key])
+        if portable:
+            z.write(output / "posters" / (key + ".jpg"), f"posters/{key}.jpg")
+
     packs = output / "packs"
     packs.mkdir(exist_ok=True)
     for h in HOMES:
-        episodes = [r for r in films if r["house"] == h]
-        paths = []
-        for row in episodes:
-            name = f"{h}-{row['number']:02d}-{row['app']}.mp4"
-            movie = output / "films" / name
-            if hashlib.sha256(movie.read_bytes()).hexdigest() != hashes.get(name):
-                raise ValueError(f"Missing or changed since audit: {name}")
-            paths.append(movie)
         with zipfile.ZipFile(packs / f"{h}.zip", "w") as z:
-            for movie in paths:
-                z.write(movie, movie.name)
+            for row in films:
+                if row["house"] == h:
+                    add_episode(z, row)
             z.write(output / "proofs" / f"{h}.jpg", f"{h}.jpg")
     (output / "stories.json").write_text(json.dumps(films, indent=2, ensure_ascii=False))
+    sheet = io.StringIO()
+    writer = csv.writer(sheet)
+    writer.writerow(["Home", "Film", "App", "Alternative to", "Hook", "Result", "Voiceover", "Audit",
+                     "Seconds", "LUFS", "Video", "Captions", "Scene", "Hub listing", "Alternatives", "Product"])
+    for row in films:
+        app, key = row["app"], stem(row)
+        item = audited[key + ".mp4"]
+        writer.writerow([HOMES[row["house"]], row["number"], row["name"], row["alternative"], row["hook"],
+                         row["payoff"], transcript(captions.get(key, b"")), "Passed", seconds,
+                         item.get("audio", {}).get("lufs", ""), f"films/{key}.mp4",
+                         f"captions/{key}.vtt" if key in captions else "", f"https://homes.ci.computer/s/{app}",
+                         f"https://hub.ci.computer/store/{app}", ALTERNATIVES, row["url"]])
+    (output / "films.csv").write_bytes(sheet.getvalue().encode("utf-8-sig"))
     with zipfile.ZipFile(output / "uncloud-50.zip", "w") as z:
-        z.writestr("index.html", page(films, portable=True))
-        z.writestr("table.html", page(films, portable=True, table=True))
-        for name in ["stories.json", "audit.json"]:
+        z.writestr("index.html", page(films, portable=True, seconds=seconds, captions=captions, verified=True))
+        z.writestr("table.html", page(films, portable=True, table=True, seconds=seconds, captions=captions, verified=True))
+        for name in ["stories.json", "audit.json", "films.csv"]:
             z.write(output / name, name)
         for row in films:
-            key = "{house}-{number:02d}-{app}".format(**row)
-            for name in [f"films/{key}.mp4", f"posters/{key}.jpg"]:
-                z.write(output / name, name)
+            add_episode(z, row, portable=True)
         for h in HOMES:
             name = f"proofs/{h}.jpg"
             z.write(output / name, name)
+    return seconds, captions
 
 
 def main():
@@ -463,14 +566,17 @@ def main():
     args = parser.parse_args()
     try:
         films = read_series(SERIES)
-        html = page(films)
+        if args.pack:
+            seconds, captions = pack(args.output, films)
+        else:
+            audit = args.output / "audit.json"
+            report = json.loads(audit.read_text()) if audit.is_file() else None
+            seconds, captions = library_assets(args.output, films, report)
         args.output.mkdir(parents=True, exist_ok=True)
         target = args.output / "index.html"
-        target.write_text(html, encoding="utf-8")
-        table = page(films, table=True)
-        (args.output / "table.html").write_text(table, encoding="utf-8")
-        if args.pack:
-            pack(args.output, films)
+        for name in ("index", "table"):
+            html = page(films, seconds=seconds, captions=captions, table=name == "table", verified=args.pack)
+            (args.output / (name + ".html")).write_text(html, encoding="utf-8")
     except (OSError, ValueError) as exc:
         parser.error(str(exc))
     print(f"{target} ({len(films)} films)")

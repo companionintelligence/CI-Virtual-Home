@@ -377,8 +377,11 @@
       "segment": "consumer",
       "app": {
         "id": "steam-headless",
-        "replaces": []
+        "replaces": [
+          "GeForce Now"
+        ]
       },
+      "service": "geforce-now",
       "capability": "run Steam on your Core and play it in a browser on a screen in the house",
       "anchor": {
         "role": "core",
@@ -402,9 +405,10 @@
       },
       "popup": {
         "title": "One install, two laptops",
-        "body": "Dmitri installs his games once, on the Core, and Steam runs there. On either laptop, he signs in with his Valve account and opens the session in a browser tab.",
+        "body": "Dmitri installs his games once on the Core. He signs in with his Valve account and plays through a browser on either laptop at home.",
         "chips": [
-          "Steam Headless"
+          "Steam Headless",
+          "alternative to GeForce Now"
         ],
         "note": "Steam needs a Valve account. A Core may lack the graphics power a game wants."
       },
@@ -508,8 +512,8 @@
         "side": "auto"
       },
       "popup": {
-        "title": "A playlist for the modelling",
-        "body": "On the sofa, Dmitri plays the family's music files through Navidrome on the Core while he models. The playlist is a list of files, not an account.",
+        "title": "Music for building a boat",
+        "body": "Dmitri settles on the sofa with a playlist for his design project. Navidrome streams the songs from the family's own collection on the Core.",
         "chips": [
           "Navidrome",
           "alternative to Apple Music"
@@ -558,8 +562,8 @@
         "side": "right"
       },
       "popup": {
-        "title": "A low-poly boat for coursework",
-        "body": "Dmitri models a low-poly boat for his design coursework in Blockbench, in a browser tab. The file sits in a folder on the Core.",
+        "title": "Dmitri builds a boat in blocks",
+        "body": "Dmitri builds a low-poly boat in Blockbench for his design course. He works in his browser and saves the model to his coursework folder on the Core.",
         "chips": [
           "Blockbench",
           "alternative to MagicaVoxel"
@@ -611,8 +615,8 @@
         "side": "right"
       },
       "popup": {
-        "title": "The new router asks the Core",
-        "body": "The provider swaps the flat's router on Tuesday. Chike points its DNS setting at the Core, and Pi-hole answers the flat's lookups again.",
+        "title": "The new router needs one change",
+        "body": "After the provider replaces the router, Chike sets it to use Pi-hole on the Core. Devices using that DNS setting get the family's filter again.",
         "chips": [
           "Pi-hole",
           "alternative to NextDNS"
@@ -621,7 +625,7 @@
       },
       "detail": {
         "before": "The flat's DNS filter was a NextDNS profile, and the new router did not carry it over.",
-        "after": "Pi-hole answers the flat's DNS from the Core. Chike sets the router to ask the Core, and every device follows it.",
+        "after": "Chike sets the new router to use Pi-hole on the Core. It filters DNS requests from devices using that setting.",
         "steps": [
           "Open the new router's settings",
           "Set its DNS to the Core",
@@ -668,7 +672,7 @@
       },
       "popup": {
         "title": "Thursday's handout, written at the table",
-        "body": "Fernanda writes Thursday's handout at the long table. LibreOffice opens in a browser tab from the Core, and the file lands in her lesson folder there.",
+        "body": "Fernanda used Google Workspace for class handouts. At the long table, she writes Thursday’s lesson in LibreOffice and saves it on the Core.",
         "chips": [
           "LibreOffice",
           "alternative to Google Workspace"
@@ -723,8 +727,8 @@
         "side": "right"
       },
       "popup": {
-        "title": "Friday's diagram, sketched at the table",
-        "body": "Fernanda sketches the water cycle for Friday's lesson in Excalidraw. The board opens in her browser from the Core, and she keeps the drawing beside the handout.",
+        "title": "A sketch of the water cycle",
+        "body": "For Friday's lesson, Fernanda sketches the water cycle in Excalidraw. She saves the drawing beside Thursday's handout in her lesson folder on the Core.",
         "chips": [
           "Excalidraw",
           "alternative to Miro"
@@ -776,8 +780,8 @@
         "side": "left"
       },
       "popup": {
-        "title": "Marking in timed rounds",
-        "body": "Fernanda marks the class's essays in Super Productivity on the Core, one timed round for each batch of five. The timer runs, and the breaks are on the list.",
+        "title": "Five essays before each break",
+        "body": "At the breakfast bar, Fernanda starts a timer in Super Productivity. She marks five essays, takes a break and starts the next batch.",
         "chips": [
           "Super Productivity",
           "alternative to Todoist"
@@ -980,8 +984,8 @@
         "side": "left"
       },
       "popup": {
-        "title": "The weekend project, watched",
-        "body": "On the balcony, Chike adds his weekend project's test page to Uptime Kuma on the Core. If the page stops answering, he hears about it first.",
+        "title": "Is the timetable page still up?",
+        "body": "Out on the balcony, Chike sets Uptime Kuma to check his bus timetable page from the Core. He gets an alert if it stops responding.",
         "chips": [
           "Uptime Kuma",
           "alternative to New Relic"
@@ -989,7 +993,7 @@
       },
       "detail": {
         "before": "The weekend project's page had no check, and Chike learned it was down from a tester's message.",
-        "after": "Uptime Kuma checks the page every few minutes from the Core, and Chike hears about a failure before his testers do.",
+        "after": "Uptime Kuma checks the page every few minutes from the Core. Chike can check the history after each update and gets an alert if a check fails.",
         "steps": [
           "Add the test page as a check",
           "Pick who gets the alert",
@@ -1033,8 +1037,8 @@
         "side": "right"
       },
       "popup": {
-        "title": "The set text reads outside",
-        "body": "The school sends the set text as a file. Ayaan adds it to BookLore, which fetches the cover from outside, and reads it on the balcony.",
+        "title": "Ayaan takes his reading outside",
+        "body": "Ayaan adds his school reading to BookLore on the Core. Out on the balcony, he opens the book where he left off.",
         "chips": [
           "BookLore",
           "alternative to Apple Books"
@@ -1083,8 +1087,8 @@
         "side": "right"
       },
       "popup": {
-        "title": "A weekend project gets a home",
-        "body": "Chike pushes his weekend project, a bus-timetable board, to Forgejo on the Core. Its issues and pull requests sit beside the code.",
+        "title": "Chike updates the bus timetable",
+        "body": "At his desk on the landing, Chike pushes his bus timetable code to Forgejo. The Core holds the repository, issues and pull requests together.",
         "chips": [
           "Forgejo",
           "alternative to GitLab"
@@ -1244,8 +1248,8 @@
         "side": "right"
       },
       "popup": {
-        "title": "Articles kept for the project",
-        "body": "Ayaan saves the articles for his history project in Readeck on the Core. Each one is kept as a clean copy he can read at his desk.",
+        "title": "The sources behind Ayaan's essay",
+        "body": "In his room, Ayaan checks a quote for his history essay. Readeck kept a copy on the Core when he saved the article.",
         "chips": [
           "Readeck",
           "alternative to Instapaper"
@@ -1254,7 +1258,7 @@
       "film": true,
       "detail": {
         "before": "Ayaan saved articles to Instapaper, and the only copy lived in that account.",
-        "after": "Readeck keeps each article as a copy on the Core, so it opens at his desk even if the page changes.",
+        "after": "Readeck keeps a copy of each article on the Core. Ayaan can check his sources even if the original page changes.",
         "steps": [
           "Save the article in Readeck",
           "Tag it with the topic",
@@ -1392,7 +1396,7 @@
       },
       "popup": {
         "title": "Two brothers split a present",
-        "body": "Dmitri adds the cost of their mother's birthday present to Spliit, and Ayaan's share comes out. It works out who owes whom and does not move money.",
+        "body": "Dmitri enters the cost of their mother's birthday present in Spliit. It shows what Ayaan owes. The brothers handle the payment themselves.",
         "chips": [
           "Spliit",
           "alternative to Splitwise"
@@ -1437,9 +1441,9 @@
     }
   },
   "notes": [
-    "Told in the v3 shape: 16 of 20 room beats are pairs. The four pair-less ones are the Companion Memory draft, the OpenClaw permit form, Kokoro reading an essay back and Dmitri's Steam Headless session.",
+    "Seventeen of twenty room beats name a service. The Companion Memory draft, the OpenClaw permit form and Kokoro reading an essay aloud have no comparison.",
     "The file is rademaker.json because the slug is the family's (cast plan: rademaker lives in the home with the long table); the home is the walkup-duplex apartment.",
-    "Steam Headless is pair-less on purpose, as in the Voss flat: its only pairs are cloud gaming services, which the copy lint refuses by name. The persona-replaces warning on living-session is that choice.",
+    "Dmitri runs his own Steam session on the Core. The GeForce Now comparison stays off the landing page under the existing hold in lander.json.",
     "Age rule 16: Ayaan (13) and Dmitri (16) use no chat model or agent in their own beats; Clove and Cassia work only for Fernanda and Chike, who approve every result.",
     "Honest edges carried: Steam needs a Valve account; Pi-hole forwards unblocked lookups to the family DNS provider; Donetick reminders use an outside notification service; BookLore fetches covers from outside; Spliit does not move money.",
     "The home has no TV: the media beat at the couch is Dmitri's Navidrome playlist; he plays Steam in a browser tab at the desk by the door.",

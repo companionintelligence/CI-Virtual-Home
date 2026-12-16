@@ -245,8 +245,8 @@
         "wake": true
       },
       "popup": {
-        "title": "Plugged in on the desk",
-        "body": "Wilfred plugs the Core in behind the desk, and Petra presses the button. The Core wakes and opens its own Wi-Fi network."
+        "title": "Petra switches on the Core",
+        "body": "Wilfred plugs in the Core at his desk. Petra presses the button. The Core wakes and opens its own Wi-Fi network."
       }
     },
     {
@@ -374,8 +374,8 @@
         "framing": "wide"
       },
       "popup": {
-        "title": "Tamarind summarises the old lease",
-        "body": "Tamarind drafts a first-pass summary of a lease from the folder Wilfred connected to Companion Memory. Wilfred checks it against the lease, line by line.",
+        "title": "Wilfred checks the lease summary",
+        "body": "Tamarind drafts a summary from the lease folder Wilfred connected to Companion Memory. Wilfred checks each point against the original lease.",
         "chips": [
           "Companion Memory"
         ]
@@ -476,8 +476,8 @@
         "side": "auto"
       },
       "popup": {
-        "title": "A second copy on the shelf",
-        "body": "Duplicati copies the client folders to a USB drive on the Study shelf, encrypting them first. Wilfred looks at the drive each Friday.",
+        "title": "A backup on the study shelf",
+        "body": "Duplicati encrypts the client folders before copying them to a local USB drive. Wilfred keeps the drive on the study shelf.",
         "chips": [
           "Duplicati",
           "alternative to Carbonite"
@@ -526,8 +526,8 @@
         "side": "left"
       },
       "popup": {
-        "title": "A story that reads itself aloud",
-        "body": "Petra opens her new book in Koodo Reader and turns on read-aloud. The library lives on the Core.",
+        "title": "One more chapter for Petra",
+        "body": "Petra used Apple Books on one tablet. Now she opens a book from the family’s Core in Koodo Reader and turns on read-aloud.",
         "chips": [
           "Koodo Reader",
           "alternative to Apple Books"
@@ -575,8 +575,8 @@
         "side": "left"
       },
       "popup": {
-        "title": "A story told, trimmed and kept",
-        "body": "Petra records her story on the tablet, then trims the cough at the start in AudioMass. She saves the file to the Core, in the folder she chooses.",
+        "title": "Petra cuts out a cough",
+        "body": "Petra records her own story on the tablet. She trims the cough at the start in AudioMass and saves the edited file to her folder on the Core.",
         "chips": [
           "AudioMass",
           "alternative to TwistedWave"
@@ -627,8 +627,8 @@
         "side": "right"
       },
       "popup": {
-        "title": "The talk's outline, drafted together",
-        "body": "Wilfred drafts the outline for his talk to the local law society in CryptPad on the Core. Anwen reads along on her tablet and adds a line.",
+        "title": "Anwen adds to Wilfred’s outline",
+        "body": "At the round table, Wilfred outlines his law society talk in CryptPad. Anwen reads along on her tablet and adds a line to the same document.",
         "chips": [
           "CryptPad",
           "alternative to Microsoft Office"
@@ -678,8 +678,8 @@
         "side": "right"
       },
       "popup": {
-        "title": "The engagement letter, signed here",
-        "body": "A client calls round, and Wilfred opens the engagement letter in Docuseal on a tablet. She signs at the round table, and the signed copy joins her folder.",
+        "title": "Wilfred passes the tablet",
+        "body": "Wilfred opens the engagement letter in Docuseal and passes his tablet across the round table. His client signs, then Wilfred files her copy.",
         "chips": [
           "Docuseal",
           "alternative to DocuSign"
@@ -726,8 +726,8 @@
         "side": "left"
       },
       "popup": {
-        "title": "A note that burns after reading",
-        "body": "A client needs a password Wilfred will not email. He writes it into Cryptgeon and holds the tablet out once. The note then destroys itself.",
+        "title": "A password to share once",
+        "body": "Wilfred makes a one-time link in Cryptgeon and passes his tablet to his client. She reads the password. The link expires after that one use.",
         "chips": [
           "Cryptgeon",
           "alternative to Privnote"
@@ -815,8 +815,8 @@
         "side": "right"
       },
       "popup": {
-        "title": "The fox on the terrace wall",
-        "body": "Frigate on the Core keeps a clip each time the terrace camera sees something move. This morning's clip has the fox at the planters.",
+        "title": "A fox by the planters",
+        "body": "Over morning tea, the family watches a clip from the terrace camera. Frigate saved it on the Core. A fox noses around the planters.",
         "chips": [
           "Frigate",
           "alternative to Nest Cam"
@@ -862,8 +862,8 @@
         "side": "right"
       },
       "popup": {
-        "title": "Every trip on one map",
-        "body": "By the fireplace, Anwen adds the autumn trip to Wales in AirTrail on the Core. Every journey the family has flown sits on one world map.",
+        "title": "Anwen maps the family’s flights",
+        "body": "By the fireplace, Anwen adds the autumn flight to Wales in AirTrail. She opens the map to see it alongside earlier flights.",
         "chips": [
           "AirTrail",
           "alternative to Flighty"
@@ -909,8 +909,8 @@
         "side": "auto"
       },
       "popup": {
-        "title": "A photo hops to Wilfred's tablet",
-        "body": "A photo from Petra's school trip hops from Anwen's phone to Wilfred's tablet with PairDrop. Both devices are on the home Wi-Fi.",
+        "title": "Petra’s school trip photo",
+        "body": "The family uses PairDrop to send a school trip photo from Anwen’s phone to Wilfred’s tablet. Both devices are on the home Wi-Fi.",
         "chips": [
           "PairDrop",
           "alternative to AirDrop"
@@ -1000,8 +1000,8 @@
         "side": "left"
       },
       "popup": {
-        "title": "A journal page for every dish",
-        "body": "Anwen writes each recipe as a page in Logseq on the Core, and links it to the ingredients. A search for rhubarb finds every pudding that uses it.",
+        "title": "What can Anwen make with rhubarb?",
+        "body": "Anwen links recipes to ingredients in her Logseq notebook. At the range, she searches for rhubarb and finds her pudding recipes.",
         "chips": [
           "Logseq",
           "alternative to Notion"
@@ -1142,8 +1142,8 @@
         "side": "auto"
       },
       "popup": {
-        "title": "The Wi-Fi password leaves the fridge",
-        "body": "The Wi-Fi password, the energy account and the library card used to hang on a note by the fridge. VaultWarden on the Core holds them now.",
+        "title": "The kitchen password note comes down",
+        "body": "The family moves the Wi-Fi password and energy account details into VaultWarden on the Core. The handwritten note by the fridge comes down.",
         "chips": [
           "VaultWarden",
           "alternative to LastPass"
@@ -1191,8 +1191,8 @@
         "side": "right"
       },
       "popup": {
-        "title": "The same planter, three springs",
-        "body": "Anwen photographs the herb planter each April, and LibrePhotos builds an album by date. Three springs show the thyme growing.",
+        "title": "Three springs in the herb garden",
+        "body": "Each April, Anwen takes a picture of the same patch of thyme. She compares three years of growth in LibrePhotos albums organised by date.",
         "chips": [
           "LibrePhotos",
           "alternative to iCloud Photos"
@@ -1241,8 +1241,8 @@
         "side": "right"
       },
       "popup": {
-        "title": "Sunday lunch gets its own music",
-        "body": "Anwen plays her own music collection on the terrace, streamed from the Core with mStream. The playlists are files she keeps.",
+        "title": "Sunday lunch on the terrace",
+        "body": "Anwen picks songs from her own collection for Sunday lunch. On the terrace, she opens a browser and streams them from the Core with mStream.",
         "chips": [
           "mStream",
           "alternative to Apple Music"
@@ -1289,8 +1289,8 @@
         "side": "left"
       },
       "popup": {
-        "title": "The watering can has a tag",
-        "body": "A tag on the watering can marks the job done when Wilfred taps it with his phone. Donetick keeps the rota for the pots and the bins.",
+        "title": "Whose turn to water the pots?",
+        "body": "Anwen checks the rota in Donetick. After watering the pots, Wilfred taps the tag on the can with his phone to mark the job done.",
         "chips": [
           "Donetick",
           "alternative to Tody"
@@ -1336,8 +1336,8 @@
         "side": "left"
       },
       "popup": {
-        "title": "Bills set aside in advance",
-        "body": "On the terrace, Wilfred sets money aside in monetr for the boiler service and the water bill. The plan sits on the Core, not on a budgeting website.",
+        "title": "Wilfred plans for the boiler service",
+        "body": "On the terrace bench, Wilfred checks when the boiler service and water bill are due. He uses monetr on the Core to budget for both.",
         "chips": [
           "monetr",
           "alternative to YNAB"
@@ -1384,8 +1384,8 @@
         "side": "auto"
       },
       "popup": {
-        "title": "Petra sketches next year's planters",
-        "body": "Petra and Anwen sketch next year's planters on a shared whiteboard in Excalidraw, which runs on the Core.",
+        "title": "Petra sketches next year’s garden",
+        "body": "Petra draws the beds and paths on an Excalidraw whiteboard. Anwen adds the herbs she wants to grow beside the terrace.",
         "chips": [
           "Excalidraw",
           "alternative to Miro"
@@ -1418,8 +1418,8 @@
         "eye": "aerial"
       },
       "popup": {
-        "title": "One Core, one level flat",
-        "body": "Client folders, recipes, photographs and homework run on one Companion Core. The flat is level from the street door to the terrace."
+        "title": "From the study to the terrace",
+        "body": "Wilfred’s talk, Petra’s books and three springs of garden pictures all share the Companion Core in the study."
       }
     }
   ],

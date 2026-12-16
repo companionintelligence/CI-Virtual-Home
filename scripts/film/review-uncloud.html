@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Uncloud Stories · Screening room</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#eef7f5;--muted:#b2c1c6;--accent:#91efd8;--line:#2c4149}
+body{background:#09171d;color:var(--ink);font:16px/1.42 system-ui,sans-serif;margin:0 auto;padding:0 clamp(14px,3vw,50px);max-width:1540px}
+a{color:var(--accent);text-underline-offset:4px}
+header,nav,.tabs{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px}
+header{padding:20px 0;border-bottom:1px solid var(--line);justify-content:space-between;font-size:14px}
+strong{font-size:16px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+main{display:grid;grid-template-columns:minmax(256px, min(32%,44vh)) minmax(290px,1fr) minmax(270px,28%);align-items:start;gap:clamp(16px,2.7vw,48px);padding:28px 0}
+video{display:block;width:100%;aspect-ratio:9/16;border-radius:16px;background:black;max-height:82vh}
+h1{font-size:clamp(28px,3.1vw,52px);line-height:1.04;letter-spacing:-.04em;margin:14px 0}
+h2{font-size:20px;line-height:1.25;margin:12px 0}
+small,.over{color:var(--accent);font-weight:650;letter-spacing:.08em;text-transform:uppercase;font-size:12px}
+p{color:var(--muted);margin:10px 0 18px}
+nav a{display:grid;align-items:center;min-height:44px}
+button,input,select{font:inherit;color:inherit;background:#13252d;border:1px solid #344952;border-radius:9px;padding:9px 12px;min-height:44px;max-width:100%;cursor:pointer}
+input,select{width:100%;margin:0 0 8px}
+input{cursor:text}
+button:hover{border-color:var(--accent)}
+button[aria-pressed=true]{color:#071c21;background:var(--accent);border-color:transparent;font-weight:650}
+.tabs{gap:7px}
+.tabs button{font-size:14px}
+#note{font-size:14px}
+section{padding-top:12px;border-top:1px solid var(--line);margin-top:16px}
+#flag{color:#ffd493}
+ul{padding-left:20px;color:var(--muted);font-size:14px}
+li+li{margin-top:6px}
+#list{display:grid;gap:7px;overflow:auto;max-height:calc(100dvh - 260px);min-height:300px;padding:4px}
+#list button{display:flex;gap:12px;text-align:left;align-items:center;padding:6px;font-weight:600;width:100%;line-height:1.2}
+#list small{display:block;font-size:10px;opacity:.86;margin-bottom:5px;color:inherit}
+#list img{border-radius:5px;object-fit:cover;width:42px;height:60px}
+#count{font-size:13px;color:var(--muted);display:block;margin:5px 4px}
+:focus-visible{outline:3px solid #ffcf6f;outline-offset:2px}
+@media(max-width:940px){main{grid-template-columns:minmax(240px,40%) 1fr}aside{grid-column:1/-1}#list{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}}
+@media(max-width:580px){main{grid-template-columns:100%;padding:14px 0}video{max-height:55dvh;width:auto;max-width:100%;margin:auto}nav{gap:14px}header{padding:10px 0;gap:0}#list{grid-template-columns:1fr}.tabs button{flex-grow:1}h1{margin:7px 0}}
+</style>
+<header><strong>Uncloud Stories</strong>
+<nav><a href="index.html">Gallery</a><a href="table.html">Film table</a><a href="uncloud-50.zip" download>Download 50</a></nav></header>
+<main>
+<video controls playsinline preload="metadata" aria-label="Story preview"></video>
+<article>
+<div class="over" id="home"></div>
+<h1 id="title"></h1>
+<p id="story"></p>
+<div class="tabs" role="group" aria-label="Edition"></div>
+<p id="note"></p>
+<nav><a id="movie" download>Save MP4</a><a id="vtt" download>Captions</a><a id="audit">Audit</a></nav>
+<section><small>Final shot</small><h2><a id="cta"></a></h2></section>
+<section><small>Editorial review</small>
+<h2 id="flag"></h2><ul id="caveats"></ul>
+<nav><a id="app">Store listing</a><a href="brand-studio.json">Brand Studio preview</a></nav>
+<p id="note2">Catalog and claims checks use local snapshots. Check the workflow, product compatibility and launch copy before publishing. Listen on a phone and headphones, then try the demo muted.</p>
+</section>
+</article>
+<aside>
+<input type="search" placeholder="Find a home, app or story" aria-label="Find a film">
+<select aria-label="Filter films"><option value="">All films</option><option value="feature">Five featured films</option><option value="claims">Check app names</option><option value="caveats">Catalog caveats</option></select>
+<output id="count"></output><div id="list"></div>
+</aside>
+</main>
+<script>
+const data=/* inventory */;
+const $=s=>document.querySelector(s), video=$('video'), search=$('input'), filter=$('select');
+const notes={'':'Emma narrates. Captions are part of the picture.','clean':'Emma narrates. Speech and sound captions are supplied separately.','music-effects':'Music, room tone and sound effects. No voice.','variants':'Only the opening question or invitation changes. The soundtrack stays the same.','auditions':'Isabella reads the same pilot script for comparison with Emma.'};
+filter.options[2].text+=' · '+data.nameChecks;
+filter.options[3].text+=' · '+data.caveatChecks;
+let current, edition='';
+function show(f,version,play=false){
+  const same=current===f;
+  const resume=play || (same && !video.paused);
+  const pos=same && !video.ended ? video.currentTime : 0;
+  current=f;
+  edition=version;
+  const base=version?version+'/':'', path=base+'films/'+f.key+'.mp4';
+  $('#home').textContent=f.home+'   /   '+String(f.number).padStart(2,'0')+'   ·   '+f.name;
+  $('#title').textContent=version==='variants'?f.alternate:f.hook;
+  $('#story').textContent=f.payoff;
+  $('#note').textContent=notes[version];
+  $('#movie').href=path;
+  $('#movie').download=f.key+'-'+(version||'narrated')+'.mp4';
+  $('#vtt').href=base+'captions/'+f.key+'.vtt';
+  $('#vtt').download=f.key+'-'+(version||'narrated')+'.vtt';
+  $('#audit').href=base+'audit.json';
+  $('#cta').textContent=f.cta+' ↗';
+  $('#cta').href=f.url;
+  $('#app').href=f.store;
+  $('#flag').textContent=f.inClaims?'Name found in claims list':'Name missing from claims list';
+  $('#caveats').replaceChildren(...f.caveats.map(s=>{const li=document.createElement('li');li.textContent=s;return li}));
+  if (!same) $('.tabs').replaceChildren(...f.versions.map(v=>{
+    const b=document.createElement('button');
+    b.dataset.edition=v;b.textContent=data.editions[v];
+    b.onclick=()=>show(f,v);
+    return b;
+  }));
+  for(const b of document.querySelectorAll('[data-edition]'))b.setAttribute('aria-pressed',String(b.dataset.edition===version));
+  for(const b of document.querySelectorAll('[data-film]'))b.setAttribute('aria-pressed',String(b.dataset.film===f.key));
+  video.pause();
+  video.poster=base+'posters/'+f.key+'.jpg';
+  video.setAttribute('aria-label', f.name+' · '+data.editions[version]);
+  video.src=path;
+  video.onloadedmetadata=()=>{if(pos && pos<video.duration) video.currentTime=pos};
+  if(resume)video.play().catch(()=>{});
+}
+function refresh(){
+  const q=search.value.toLowerCase().trim(),kind=filter.value;
+  const rows=data.films.filter(f=>(!kind || (kind==='feature'?f.number===1:kind==='claims'?!f.inClaims:f.caveats.length))&&
+    [f.name,f.home,f.alternative,f.hook,f.payoff].join(' ').toLowerCase().includes(q));
+  $('#count').textContent=rows.length+' of '+data.films.length+' films';
+  $('#list').replaceChildren(...rows.map(f=>{
+    const b=document.createElement('button'), img=new Image(), name=document.createElement('span'), desc=document.createElement('small');
+    b.dataset.film=f.key;b.setAttribute('aria-pressed',String(current===f));
+    img.alt='';img.loading='lazy';img.src='posters/'+f.key+'.jpg';
+    desc.textContent=f.home+' / '+String(f.number).padStart(2,'0');
+    name.append(desc,f.name);b.append(img,name);
+    b.onclick=()=>{show(f,f.versions.includes(edition)?edition:'',true);if(innerWidth<=940){video.scrollIntoView({block:'start'});video.focus({preventScroll:true})}};
+    return b;
+  }));
+}
+search.oninput=filter.onchange=refresh;
+show(data.films[0],'');
+refresh();
+</script>
+</html>

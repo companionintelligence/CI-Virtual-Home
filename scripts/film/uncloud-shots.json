@@ -1,6 +1,6 @@
 {
   "lakecabin": {
-    "outro-street": {},
+    "outro-street": { "fitSubject": true, "eye": [12, 9, -24] },
     "garden-camera": {},
     "garden-heron": {
       "eye": [-4.8, 1.7, -8],
@@ -19,12 +19,13 @@
     "kitchen-pebble": {}
   },
   "mesamariposa": {
-    "outro-street": {},
+    "outro-street": { "fitSubject": true, "eye": [-10.2, 10.8, 26] },
     "living-playlist": {},
     "table-clearing": {},
     "table-columns": {},
     "kitchen-recipe": {},
-    "guest-session": {},
+    "guest-session": { "fitSubject": true, "eye": [1.82, 4.77, 5.52] },
+    "guest-vault": {},
     "kids-journal": {},
     "kids-label": {},
     "records-trim": {},
@@ -53,12 +54,12 @@
     "bar-posts": {},
     "loft-lamps": {},
     "couch-draft": {},
-    "shelf-playbook": {},
+    "shelf-playbook": { "fitSubject": true, "eye": [-6.85, 1.43, 5.8] },
     "platform-records": {},
     "platform-weekend": {}
   },
   "aurora": {
-    "outro-street": {},
+    "outro-street": { "fitSubject": true, "eye": [10, 9.5, 25] },
     "living-scene": {
       "eye": [
         8.69,
@@ -84,7 +85,7 @@
     "office-pack": {}
   },
   "seraphine": {
-    "outro-street": {},
+    "outro-street": { "fitSubject": true },
     "office-tuning": {},
     "office-draft": {},
     "living-film": {},

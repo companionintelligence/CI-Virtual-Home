@@ -36,7 +36,7 @@ function gardenChair(ctx, frameMat, slatMat, cushionMat) {
   const { box, group } = ctx, K = kit(ctx), c = group('Garden Chair');
   for (const [sx, sz] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) K.cyl(c, 0.014, 0.014, 0.44, frameMat, sx * 0.19, 0.22, sz * 0.19, 8);
   c.add(box(0.44, 0.03, 0.44, slatMat, 0, 0.455, 0));
-  c.add(box(0.44, 0.42, 0.03, slatMat, 0, 0.66, -0.205));
+  c.add(box(0.44, 0.4, 0.03, slatMat, 0, 0.67, -0.205));
   c.add(box(0.38, 0.035, 0.38, cushionMat, 0, 0.488, 0.01));
   return c;
 }
@@ -89,12 +89,12 @@ const OUTDOOR = {
         g.add(box(0.7, 0.1, 1.9, teak, x, 0.3, 0));                                                   // slat bed
         for (const [sx, sz] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) K.cyl(g, 0.02, 0.02, 0.25, frame, x + sx * 0.3, 0.125, sz * 0.85, 8);
         g.add(box(0.64, 0.08, 1.2, pad, x, 0.39, 0.3));                                              // seat pad
-        const back = box(0.64, 0.08, 0.7, pad, x, 0.39 + 0.35 * Math.sin(0.6), -0.3 - 0.35 * Math.cos(0.6));
+        const back = box(0.62, 0.08, 0.7, pad, x, 0.39 + 0.35 * Math.sin(0.6), -0.3 - 0.35 * Math.cos(0.6));
         back.rotation.x = 0.6; g.add(back);                                                           // raised backrest
         if (s === towelSide) { const t = K.cyl(g, 0.07, 0.07, 0.5, towelMat, x, 0.5, 0.6, 12); t.rotation.z = Math.PI / 2; }
       }
       K.cyl(g, 0.2, 0.2, 0.03, teak, 0, 0.445, 0, 24);                                                  // drinks table
-      K.cyl(g, 0.025, 0.025, 0.43, frame, 0, 0.215, 0, 10);
+      K.cyl(g, 0.025, 0.025, 0.41, frame, 0, 0.225, 0, 10);
       K.cyl(g, 0.14, 0.16, 0.02, frame, 0, 0.01, 0, 20);
       K.cyl(g, 0.035, 0.03, 0.11, std(0xbae6fd, { roughness: 0.1, transparent: true, opacity: 0.6 }), 0.06, 0.515, 0.02, 10);   // a tumbler
       return g;
@@ -217,7 +217,7 @@ const OUTDOOR = {
       for (let i = 0; i < n; i++) {
         const cx = -inner / 2 + inner / n * (i + 0.5);
         g.add(box(cw, 0.13, d - bd - 0.08, cushion, cx, seatY + 0.065, bd / 2 + 0.01));
-        const bc = box(cw, 0.32, 0.11, cushion, cx, seatY + 0.13 + 0.15, -d / 2 + bd + 0.05); bc.rotation.x = -0.1; g.add(bc);
+        const bc = box(cw - 0.02, 0.32, 0.11, cushion, cx, seatY + 0.13 + 0.15, -d / 2 + bd + 0.05); bc.rotation.x = -0.1; g.add(bc);
       }
       const pillow = box(0.38, 0.38, 0.11, std(rng() < 0.5 ? colors.accent : colors.fabric2, { roughness: 0.9 }), (rng() < 0.5 ? -1 : 1) * (inner / 2 - 0.22), seatY + 0.32, -d / 2 + bd + 0.16);
       pillow.rotation.set(-0.16, (rng() - 0.5) * 0.4, 0.06); g.add(pillow);

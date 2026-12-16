@@ -92,7 +92,7 @@ content-hashed WebP files under `portal/apps/<id>/` and `portal/ci/` and the man
           "portal": [ { "id": "...", "file": "...", "w": 0, "h": 0, "alt": "...", "caption": "...", "source": "..." } ] } }
 ```
 
-`logo` or `shot` is `null` when the source has none (code-server and Ollama have no screenshot). Rules: a screenshot shown on the site is REAL (never edited,
+`logo` or `shot` is `null` when the source has none (Ollama has no screenshot). Rules: a screenshot shown on the site is REAL (never edited,
 never composited into a scene or the tour, never with a family's data on it) and carries its caption; a screenshot that shows personal data, a login secret, a real email
 or an internal host is NOT used (the agent checks each one by eye and records the reason in a `rejected` list). Logos identify the app they name and
 carry the alt text; every logo and screenshot is a third-party mark or capture and has a THIRD_PARTY.md row (a grouped row per source is enough).
@@ -104,14 +104,33 @@ capture from CI-Docs (`source` starts `CI-Docs`, the app id starts `ci-`; the do
 (`scripts/story/lib/media-docs.mts`) with its git blob id; every other file of its `public/screenshots/` folder is listed in `rejected` with the reason from a rule in that
 file, and a file no rule names stops the build. An app whose store mark does not identify it is held back in `REJECT_LOGO` (the app is then in `noMedia`).
 
+**Code Server.** CI-Marketplace commit `8307809f` identifies the upstream project as the source of
+`apps/code-server/metadata/screenshots/01-overview.png`. At the manifest pin `e94772196695` the reviewed blob is `a2fb54a4ee6a`.
+The full image shows the welcome screen and theme picker. The browser shows a generic loopback address. No credentials, personal details,
+private hostnames or workspace files are visible. The older `metadata/screenshot-1.jpg` shows the same screen and is listed in `rejected`.
+
+The catalog's `qaSource` records this UI evidence for story QA. There is no `e2e/screenshots/code-server.png` at the pin and no Hub run is implied.
+The caption reads “Real screenshot of Code Server from its software listing. Not a recording of this family.”
+`GALLERY_SHOTS` selects the exact path, and `VETTED` pins the blob. To reproduce just this app, run
+`node --experimental-strip-types scripts/story/build-app-media.mts --apps code-server --no-ci --out /tmp/uc-code-screen/check`.
+Keep `--out` for a subset because its manifest contains only the selected apps.
+
 **Complete, and gated.** The manifest covers every app a family, a persona pool or the cast plan names (and `PREPARED_APPS`): an app with no entry, and not in `noMedia`, fails
 `pnpm run story:media:test` (it reads the committed manifest only, so it holds in CI with no sibling repo) and `portal:build --strict-families`.
 
 Ads and films: **the owner's ruling of 2026-10-22 is that logos and labelled screenshots are wanted on family pages, in the ad cuts and in the films as inserts, and never inside
 the 3D tour or a scene.** In a cut or a film the logo stands inside the chip that names its app (beside the name, never alone, never a service the Core replaces), and a
 real screenshot is an inset beside the card or a full-frame proof beat, for that beat only, whole, with its whole caption at the type floor, never over the subject or the burned
-captions; the end card may carry a row of logos with names. The renderers do not draw these yet (a later track: `assets/story/film/cards.ts`, `film/cut/draw.ts`,
-`--screenshots` in `scripts/render-persona-cuts.mts`); the lander stays text only. The 3D frame, the goldens and the tour never see them.
+captions; the end card may carry a row of logos with names. For selected single-beat portrait cuts, the renderer can show the full capture and its source caption.
+It checks for a matching manifest entry and reserves space above the story card. The tour and its camera frames remain independent of the insert.
+
+To rebuild the three Code Server inserts, run the following after the browser build and story bake.
+
+```sh
+node --experimental-strip-types scripts/render-persona-cuts.mts --scene-variants 20 --aspect 9x16 --screenshots \
+  --family brennan,brennan-hollin,brennan-merrow --beats suite-code,study-code,garage-code
+```
+
 
 ## What did not change
 

@@ -24,6 +24,7 @@ import { ROOT, loadPlaywright, serve, stubGoogleFonts } from './portal-lib.mts';
 import { glArgs, glMode, chromiumFor, type GlMode } from './film/ads-lib.mts';
 import { createAnchorWorld, resolveChain, type Resolved } from '../assets/story/anchors.js';
 import { createPoseCtx, solvePose, type Solved, type PoseCtx } from '../assets/story/poses.js';
+import { planDoorToCore, type Track as PlannerTrack } from '../assets/shot-planner.js';
 import { bakeTrack, trackSha, trackFrameAt, type BakeBeat, type StoryTrack } from '../assets/story/track.js';
 import { focusRect, placePopup, type Rect } from '../assets/story/place.js';
 import { beatAudioSeconds, popupReadSeconds, inputShas, staleReasons, allClipsReal } from '../assets/story/runtime.js';
@@ -38,6 +39,28 @@ export type Baked = {
   lock: BakeLock; solved: Record<string, Solved | null>; resolved: Record<string, Resolved | null>; problems: string[]; notes: string[];
   ctx: PoseCtx; story: Story; voice: VoiceLock | null; ms: number;
 };
+
+// A close, sided delivery holds the chosen door jamb at the edge of the frame,
+// looking into the living space as the camera crosses the threshold. Pan on
+// into the room reveal, then hand the lens and aim back to the Core push-in.
+function composeEntry(pt: PlannerTrack, out: [number, number], side: 'left' | 'right') {
+  const start = (name: string) => pt.beats.find(b => b.name === name)?.t0;
+  const approach = start('approach'), door = start('threshold'), reveal = start('roomReveal'), hero = start('hero');
+  if (approach == null || door == null || reveal == null || hero == null || hero <= reveal) return;
+  const ease = (x: number) => x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x);
+  const inward = Math.atan2(-out[0], out[1]), turn = (side === 'left' ? 1 : -1) * Math.PI / 180;
+  for (let j = 0; j < pt.samples; j++) {
+    const t = j * pt.dt, weight = ease((t - approach + 2) / 1.5) * (1 - ease((t - reveal) / (hero - reveal)));
+    if (!weight) continue;
+    const k = 3 * j, dx = pt.look[k] - pt.pos[k], dz = pt.look[k + 2] - pt.pos[k + 2];
+    const distance = Math.hypot(dx, dz), yaw = Math.atan2(dx, -dz);
+    const target = inward + turn * (27 + 12 * ease((t - door) / 2) + 28 * ease((t - reveal + 3) / 2.6));
+    const angle = yaw + weight * Math.atan2(Math.sin(target - yaw), Math.cos(target - yaw));
+    pt.look[k] = pt.pos[k] + distance * Math.sin(angle);
+    pt.look[k + 2] = pt.pos[k + 2] - distance * Math.cos(angle);
+    pt.fov[j] += weight * (32 + 10 * ease((t - door) / 3) - pt.fov[j]);
+  }
+}
 
 /** Bake one family in memory. `storyPath` defaults to content/families/<slug>.json; pass `story` to bake an unsaved one and `housesDir` to read the house from elsewhere (the tests do). */
 export async function bakeFamily(slug: string, opts: { story?: Story; estimated?: boolean; voice?: VoiceLock | null; table?: RolesTable; ftue?: boolean; housesDir?: string } = {}): Promise<Baked> {
@@ -56,17 +79,25 @@ export async function bakeFamily(slug: string, opts: { story?: Story; estimated?
 
   // ---- poses: the anchor's role -> an instance -> a safe eye. One beat after another, so two beats on one anchor take different shots.
   const solved: Record<string, Solved | null> = {}, resolved: Record<string, Resolved | null> = {};
-  const taken = new Map<string, Array<{ eye: [number, number, number]; yaw: number; level: string | null }>>();
+  const taken = new Map<string, Array<{ eye: [number, number, number]; yaw: number; level: string | null; reframed?: boolean }>>();
   for (const b of story.beats) {
     const chain = resolveChain(aw, b.anchor);
     let s: Solved | null = null, used: Resolved | null = null;
     if (!chain.length) problems.push(`${b.id}: no instance of ${b.anchor.role}${b.anchor.room ? `@${b.anchor.room}` : ''} or its fallbacks in this house`);
     for (const r of chain) {
       const key = `${r.role}:${r.nth}:${r.level}`;
-      s = solvePose(ctx, r, { hint: b.camera, avoid: taken.get(key) || [] });
+      const list = taken.get(key) || [];
+      s = solvePose(ctx, r, {
+        hint: b.camera, avoid: list,
+        plannedIntro: opts.ftue !== false && kindOf.get(b.chapter) === 'ftue',
+        dwellFit: list.some(t => t.reframed),
+      });
       if (s) {
         used = r;
-        const list = taken.get(key) || []; list.push({ eye: s.pose.eye, yaw: Math.atan2(s.pose.target[0] - s.pose.eye[0], s.pose.target[2] - s.pose.eye[2]), level: s.pose.level }); taken.set(key, list);
+        const { eye, target, level } = s.pose;
+        const yaw = Math.atan2(target[0] - eye[0], target[2] - eye[2]);
+        list.push({ eye, yaw, level, reframed: s.compose.some(row => row.liftLimit !== undefined) });
+        taken.set(key, list);
         break;
       }
     }
@@ -82,7 +113,14 @@ export async function bakeFamily(slug: string, opts: { story?: Story; estimated?
     const a = beatAudioSeconds(story, b, voice);
     return { id: b.id, chapterKind: kindOf.get(b.chapter) || 'room', solved: solved[b.id], audioS: a.audioS, readS: popupReadSeconds(b), minS: b.minSeconds || 0, film: !!b.film, wake: !!b.emphasis?.wake };
   });
-  const baked = bakeTrack(ctx, beats, { ftue: opts.ftue });
+  const delivery = story.beats.find(b => b.id === 'ftue-delivery')?.camera;
+  let planned: ReturnType<typeof planDoorToCore> | undefined;
+  if (opts.ftue !== false && world.entry && delivery?.framing === 'close' && (delivery.side === 'left' || delivery.side === 'right')) {
+    const front = story.beats.find(b => b.id === 'ftue-hello')?.camera?.from === 'front';
+    planned = planDoorToCore(world, { duration: 'auto', heroView: front ? { azimuth: 20 } : undefined });
+    if (planned.ok) composeEntry(planned.track, world.entry.out, delivery.side);
+  }
+  const baked = bakeTrack(ctx, beats, { ftue: opts.ftue, planned });
   problems.push(...baked.problems); notes.push(...baked.notes);
 
   const shas = await inputShas({ specText, world, table, story, voice, real });

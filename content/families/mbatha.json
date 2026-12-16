@@ -113,6 +113,7 @@
     {
       "id": "ftue-delivery",
       "chapter": "ftue",
+      "member": "sipho",
       "category": "setup",
       "segment": "consumer",
       "anchor": {
@@ -136,6 +137,7 @@
     {
       "id": "ftue-unbox",
       "chapter": "ftue",
+      "member": "thandi",
       "category": "setup",
       "segment": "consumer",
       "anchor": {
@@ -153,6 +155,7 @@
     {
       "id": "ftue-plug-in",
       "chapter": "ftue",
+      "member": "sipho",
       "category": "setup",
       "segment": "consumer",
       "anchor": {
@@ -166,8 +169,8 @@
         "wake": true
       },
       "popup": {
-        "title": "Plug it in",
-        "body": "The cable goes in beside the monitor. Thandi presses the button, and the Core wakes and opens its own Wi-Fi network."
+        "title": "Thandi switches on the Core",
+        "body": "Sipho plugs in the Core beside the monitor. Thandi presses the button. The Core opens its own Wi-Fi network."
       },
       "film": true
     },
@@ -215,8 +218,8 @@
       },
       "popup": {
         "kind": "phone",
-        "title": "Pick the first agent and apps",
-        "body": "In the Companion Hub store, Thandi picks OpenClaw as the first agent. Sipho adds Gitea and HortusFox, and then they walk away.",
+        "title": "Tools for the nursery",
+        "body": "Thandi chooses OpenClaw in the Companion Hub store. Sipho adds Gitea for the shop’s code and HortusFox for the plants.",
         "note": "Installing apps uses the internet.",
         "phone": {
           "header": "Companion Hub",
@@ -248,7 +251,7 @@
       },
       "popup": {
         "title": "Fern says hello",
-        "body": "At the Library desk, Thandi types a first hello to the agent she named Fern. Fern answers from the Core beside her.",
+        "body": "At the library desk, Thandi greets her new agent, Fern. The reply comes from the Core beside her.",
         "chips": [
           "OpenClaw WebCLI"
         ]
@@ -271,6 +274,7 @@
           "GitHub"
         ]
       },
+      "service": "github",
       "capability": "host private Git repositories, pull requests and issues on your Core",
       "anchor": {
         "role": "core"
@@ -280,11 +284,11 @@
         "side": "left"
       },
       "popup": {
-        "title": "Sipho pushes the postcode fix",
-        "body": "A buyer’s postcode keeps failing, so Sipho pushes a fix to Gitea. The code and its history sit on the Core, not on a rented code host.",
+        "title": "A postcode stalls an order",
+        "body": "The shop rejects a buyer’s postcode. Sipho pushes a fix to Gitea, which keeps the code and its history on the Core.",
         "chips": [
           "Gitea",
-          "replaces GitHub"
+          "alternative to GitHub"
         ]
       },
       "film": true
@@ -296,12 +300,13 @@
       "category": "small-business",
       "segment": "small-business",
       "app": {
-        "id": "gitea",
+        "id": "planka",
         "replaces": [
-          "GitHub"
+          "Trello"
         ]
       },
-      "capability": "host private Git repositories, pull requests and issues on your Core",
+      "service": "trello",
+      "capability": "a real-time Kanban board for a team or a family project",
       "anchor": {
         "role": "room",
         "room": "office"
@@ -311,11 +316,11 @@
         "side": "right"
       },
       "popup": {
-        "title": "Thandi’s request becomes an issue",
-        "body": "From a club chair, Thandi asks for pot sizes on the plant pages. Sipho types it up as a Gitea issue, so the request sits beside the code.",
+        "title": "Which pot fits this plant?",
+        "body": "From the club chair, Thandi adds pot sizes to the shop’s list of changes in Planka. Sipho moves her card to the top of the board.",
         "chips": [
-          "Gitea",
-          "replaces GitHub"
+          "Planka",
+          "alternative to Trello"
         ]
       }
     },
@@ -328,10 +333,16 @@
       "category": "small-business",
       "segment": "small-business",
       "app": {
-        "id": "ci-openclaw",
-        "replaces": []
+        "id": "baserow",
+        "replaces": [
+          "Airtable"
+        ]
       },
-      "capability": "an agent with its own browser, running in its own sandbox",
+      "service": "airtable",
+      "with": [
+        "ci-openclaw"
+      ],
+      "capability": "build a no-code database for orders, inventory or projects",
       "anchor": {
         "role": "room",
         "room": "office"
@@ -342,9 +353,10 @@
       },
       "popup": {
         "title": "Acorn finds the late parcels",
-        "body": "Before packing starts, Sipho asks Acorn to open the courier’s tracking pages. Acorn lists the late parcels, and Sipho decides who gets an email.",
+        "body": "Sipho keeps tracking numbers in Baserow. Acorn checks the numbers against the courier’s tracking pages in its browser. Sipho reads the list and decides who gets an email.",
         "chips": [
-          "OpenClaw WebCLI"
+          "Baserow",
+          "alternative to Airtable"
         ],
         "note": "OpenClaw reaches websites over your home internet."
       },
@@ -365,6 +377,7 @@
           "Salesforce"
         ]
       },
+      "service": "salesforce",
       "capability": "keep customers, deals and custom fields in a CRM you host yourself",
       "anchor": {
         "role": "room",
@@ -375,11 +388,11 @@
         "side": "right"
       },
       "popup": {
-        "title": "Sipho copies each buyer into Twenty",
-        "body": "When a new order lands, Sipho’s script adds the buyer to Twenty. Thandi finds an address there before a delivery, and the customer list is hosted at home.",
+        "title": "A delivery address for Thandi",
+        "body": "Sipho’s script adds each new buyer to Twenty on the Core. Before a delivery, Thandi looks up the address in their customer list.",
         "chips": [
           "Twenty",
-          "replaces Salesforce"
+          "alternative to Salesforce"
         ]
       }
     },
@@ -405,7 +418,7 @@
       },
       "popup": {
         "title": "Thandi repots the jade plant",
-        "body": "Among the birds of paradise, Thandi repots a jade plant and saves its photo and date in HortusFox. The care history lives on the Core.",
+        "body": "Thandi repots a jade plant in the greenhouse. She adds a photo and the date to its care history in HortusFox.",
         "chips": [
           "HortusFox"
         ]
@@ -419,12 +432,13 @@
       "category": "small-business",
       "segment": "small-business",
       "app": {
-        "id": "twenty",
+        "id": "jotty",
         "replaces": [
-          "Salesforce"
+          "Todoist"
         ]
       },
-      "capability": "keep customers, deals and custom fields in a CRM you host yourself",
+      "service": "todoist",
+      "capability": "lightweight checklists and notes with Kanban boards and sharing",
       "anchor": {
         "role": "room",
         "room": "living",
@@ -435,11 +449,11 @@
         "side": "left"
       },
       "popup": {
-        "title": "Sipho logs Thandi’s promise",
-        "body": "Soil on her hands, Thandi tells Sipho what to promise a garden centre. He adds it to the garden centre’s row in Twenty, beside last spring’s order on the Core.",
+        "title": "A promise to the garden centre",
+        "body": "With soil on her hands, Thandi asks Sipho to note her promise to the garden centre. He adds two trays of aloes to Monday’s delivery checklist in Jotty.",
         "chips": [
-          "Twenty",
-          "replaces Salesforce"
+          "Jotty",
+          "alternative to Todoist"
         ]
       }
     },
@@ -448,13 +462,14 @@
       "chapter": "greenhouse",
       "member": "thandi",
       "category": "iot",
-      "segment": "consumer",
+      "segment": "small-business",
       "app": {
         "id": "home-assistant",
         "replaces": [
           "Google Home"
         ]
       },
+      "service": "google-home",
       "capability": "control and automate your smart home from one place, locally",
       "anchor": {
         "role": "room",
@@ -466,11 +481,11 @@
         "side": "left"
       },
       "popup": {
-        "title": "The lamps come on before Thandi",
-        "body": "On autumn mornings the two pendant lamps switch on just before Thandi opens up. Home Assistant runs the routine from the Core, with no cloud account.",
+        "title": "The greenhouse lights come on early",
+        "body": "Thandi schedules the greenhouse lights in Home Assistant on the Core. They come on before customers arrive and switch off at closing.",
         "chips": [
           "Home Assistant",
-          "replaces Google Home"
+          "alternative to Google Home"
         ]
       }
     },
@@ -516,10 +531,13 @@
       "category": "home",
       "segment": "consumer",
       "app": {
-        "id": "yuvomi",
-        "replaces": []
+        "id": "vikunja",
+        "replaces": [
+          "Asana"
+        ]
       },
-      "capability": "a family planner with a shared calendar, tasks, shopping, meals",
+      "service": "asana",
+      "capability": "lists, boards and calendars for tasks, with reminders and recurring jobs",
       "anchor": {
         "role": "couch",
         "nth": 0
@@ -530,9 +548,10 @@
       },
       "popup": {
         "title": "Thandi and Sipho split market jobs",
-        "body": "On the sectional, Thandi and Sipho split Saturday’s market jobs. Crates and labels go to Thandi, the stall table to Sipho, and Yuvomi keeps one task board.",
+        "body": "On the sectional, Sipho splits Saturday’s market jobs with Thandi in Vikunja. She takes the crates and labels. He takes the stall table.",
         "chips": [
-          "Yuvomi"
+          "Vikunja",
+          "alternative to Asana"
         ]
       }
     },
@@ -548,6 +567,7 @@
           "Plex"
         ]
       },
+      "service": "plex",
       "capability": "stream your own movies, shows and music to every screen in the house",
       "anchor": {
         "role": "tv",
@@ -564,11 +584,11 @@
         "side": "left"
       },
       "popup": {
-        "title": "The time-lapse plays again",
-        "body": "The time-lapse of the greenhouse going up plays on the TV, and Thandi and Sipho watch it together. Jellyfin plays their own video files from the Core.",
+        "title": "The greenhouse goes up again",
+        "body": "Thandi and Sipho watch their greenhouse take shape in a time-lapse. Jellyfin streams their own video from the Core to the TV.",
         "chips": [
           "Jellyfin",
-          "replaces Plex"
+          "alternative to Plex"
         ]
       }
     },
@@ -584,6 +604,7 @@
           "QuickBooks"
         ]
       },
+      "service": "quickbooks",
       "capability": "invoicing, expenses, customers and profit and loss for a small business",
       "anchor": {
         "role": "dining-table",
@@ -599,11 +620,11 @@
         "side": "right"
       },
       "popup": {
-        "title": "Thandi raises a garden centre invoice",
-        "body": "After Saturday’s market, Thandi raises the garden centre’s invoice in Akaunting. Takings, invoices and customers share one set of books at home, on the Core.",
+        "title": "Thandi invoices the garden centre",
+        "body": "Thandi used to enter Saturday’s takings in QuickBooks. At the dining table she opens Akaunting on her Core and writes the garden centre’s invoice.",
         "chips": [
           "Akaunting",
-          "replaces QuickBooks"
+          "alternative to QuickBooks"
         ]
       },
       "film": true
@@ -620,6 +641,7 @@
           "Google Photos"
         ]
       },
+      "service": "google-photos",
       "capability": "back up, search and organise your family photos and videos on your own Core",
       "anchor": {
         "role": "dining-table",
@@ -640,7 +662,7 @@
         "body": "At the dining table, Sipho picks a lead picture for each plant page. Thandi’s plant photos back up to Immich, so the originals stay in a library at home.",
         "chips": [
           "Immich",
-          "replaces Google Photos"
+          "alternative to Google Photos"
         ]
       }
     },
@@ -651,10 +673,13 @@
       "category": "food",
       "segment": "consumer",
       "app": {
-        "id": "yuvomi",
-        "replaces": []
+        "id": "grocy",
+        "replaces": [
+          "AnyList"
+        ]
       },
-      "capability": "a family planner with a shared calendar, tasks, shopping, meals",
+      "service": "anylist",
+      "capability": "track the pantry, shopping lists, recipes, chores and household habits in one place",
       "anchor": {
         "role": "kitchen-island",
         "fallback": [
@@ -669,9 +694,10 @@
       },
       "popup": {
         "title": "Thursday’s lunch starts with chives",
-        "body": "Chives from the greenhouse sit on the breakfast bar, and Sipho plans Thursday’s lunch around them in Yuvomi. He adds the rest to the shared list on the Core.",
+        "body": "Chives from the greenhouse sit on the breakfast bar. Sipho picks a soup recipe in Grocy for Thursday’s lunch and adds potatoes to the shared list.",
         "chips": [
-          "Yuvomi"
+          "Grocy",
+          "alternative to AnyList"
         ]
       }
     },
@@ -682,10 +708,16 @@
       "category": "iot",
       "segment": "small-business",
       "app": {
-        "id": "ntfy",
-        "replaces": []
+        "id": "n8n",
+        "replaces": [
+          "Zapier"
+        ]
       },
-      "capability": "send a push notification to your phone from any script or automation",
+      "service": "zapier",
+      "with": [
+        "ntfy"
+      ],
+      "capability": "connect your apps with workflows",
       "anchor": {
         "role": "range",
         "fallback": [
@@ -699,10 +731,11 @@
         "side": "left"
       },
       "popup": {
-        "title": "A new order pings Thandi’s phone",
-        "body": "While a pot simmers, Thandi’s phone buzzes once. A script Sipho runs posts each new web order to ntfy on the Core, which sends the push notification.",
+        "title": "An order arrives while Thandi cooks",
+        "body": "A pot simmers on the range. Thandi’s phone buzzes. Sipho’s n8n workflow sends new order alerts through ntfy on the Core.",
         "chips": [
-          "ntfy"
+          "n8n",
+          "alternative to Zapier"
         ]
       }
     },
@@ -713,10 +746,13 @@
       "category": "home",
       "segment": "consumer",
       "app": {
-        "id": "hortusfox",
-        "replaces": []
+        "id": "logseq",
+        "replaces": [
+          "Notion"
+        ]
       },
-      "capability": "track your plants, watering and care history across rooms and beds, with photos and a garden journal",
+      "service": "notion",
+      "capability": "write a private knowledge base and daily journal in plain Markdown files",
       "anchor": {
         "role": "garden",
         "nth": 1
@@ -727,9 +763,10 @@
       },
       "popup": {
         "title": "Thandi cuts back the lavender",
-        "body": "Beside the lap pool, Thandi cuts back the lavender. She adds a note to its HortusFox page about how hard she cut, so next autumn the note is there.",
+        "body": "Thandi prunes the lavender beside the pool. In her Logseq journal she records how far she cut it back so she can check next autumn.",
         "chips": [
-          "HortusFox"
+          "Logseq",
+          "alternative to Notion"
         ]
       }
     },
@@ -745,6 +782,7 @@
           "ChatGPT"
         ]
       },
+      "service": "chatgpt",
       "with": [
         "jupyterlab"
       ],
@@ -763,11 +801,11 @@
         "eye": "seated"
       },
       "popup": {
-        "title": "Sipho asks a model about stock",
-        "body": "On the loungers, Sipho chases a drifting stock count in a JupyterLab notebook. He asks a model on the Core through Open WebUI, and the question stays there by default.",
+        "title": "Why is the stock count off?",
+        "body": "On a lounger, Sipho checks stock figures in JupyterLab. He asks a local model through Open WebUI. By default, the question stays on the Core.",
         "chips": [
           "Open WebUI",
-          "replaces ChatGPT"
+          "alternative to ChatGPT"
         ]
       }
     },
@@ -785,8 +823,8 @@
         "eye": "aerial"
       },
       "popup": {
-        "title": "A greenhouse, a shop, one Core",
-        "body": "One Companion Core in the Library, beside the greenhouse, keeps the plant journal, code, books and customer list."
+        "title": "From the greenhouse to the shop",
+        "body": "The Companion Core in the library holds Thandi’s plant journal and invoices alongside Sipho’s shop code."
       },
       "film": true
     }
@@ -802,7 +840,7 @@
     "The Library has no desk item in the spec (the only desk role is a kids desk upstairs); the Core stands on the hero desk, so Sipho's desk beats anchor on core and room:office.",
     "The Greenhouse has no role furniture: its beats anchor on room:living nth 2 (Living & Dining and the Library come first, bigger rooms first).",
     "Both companions are OpenClaw (browser errands). Neither has Companion Memory connected, so no beat names it.",
-    "No beat claims the web shop runs on the Core: Sipho's script copies buyers into Twenty and posts new orders to ntfy; no beat says how the shop reaches the Core or that the ping stays local.",
+    "No beat claims the web shop runs on the Core: Sipho's script copies buyers into Twenty and his n8n workflow sends order alerts through ntfy; no beat says how the shop reaches the Core or that the ping stays local.",
     "Home Assistant: the two pendant lamps stand for network lights; no Zigbee or Bluetooth stick is implied."
   ]
 }

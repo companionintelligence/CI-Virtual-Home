@@ -7,8 +7,9 @@ import { vinyl } from './demo-vinyl.js';
 import { lake, lakeProp } from './demo-lake.js';
 import { loft, loftProp } from './demo-loft.js';
 import { receiptsDemo } from './demo-receipts.js';
-import { DOWNLOAD_URL, el } from './popup.js';
-import { hubAlternatives, stories } from './uncloud.js';
+import { DOWNLOAD_URL, el, hubDetails, hubListing } from './popup.js';
+import { alternativesLink, stories } from './uncloud.js';
+import { SIGNOFF } from './types.js';
 
 type Setup = (ctx: DemoContext) => Demo;
 type HouseId = typeof showcase[number]['id'];
@@ -29,7 +30,7 @@ function completed(id: HouseId, body: HTMLElement) {
     case 'lakecabin': return body.querySelector('[data-step]')?.textContent === '3 of 3';
     case 'mesamariposa':
       return Array.from(body.querySelectorAll<HTMLInputElement>('input[type="range"]')).some(i => i.value !== i.defaultValue);
-    case 'studio-loft': return !!body.querySelector('button[aria-pressed="true"]:not(:first-child)');
+    case 'studio-loft': return !!body.querySelector('.ci-demo-loft[data-choice]');
     case 'seraphine': {
       const titles = body.querySelectorAll('details summary strong');
       return titles.length === 2 && Array.from(titles).every(title => title.textContent === 'Piano tuning');
@@ -71,18 +72,29 @@ export function featuredDemo(env: Env, beat: RuntimeBeat, host: HTMLElement, car
   const story = stories[houseId];
   const { root, reduced, api, control } = env;
   const draw = () => control.requestDraw();
-  function comparison() {
+  function comparison(label = 'UnCloud') {
     const pair = el('span', 'st-uncloud-pair');
     const arrow = el('span', 'st-uncloud-arrow');
     arrow.setAttribute('aria-hidden', 'true');
     const destination = el('span', 'st-uncloud-to');
     destination.append(arrow, el('span', 'vh-sr', ' with '), ' ', el('strong', '', story.app));
-    pair.append(el('b', '', 'Uncloud'), ' ', story.alternative, ' ', destination);
+    pair.append(el('b', '', label), ' ', story.alternative, ' ', destination);
     return pair;
   }
   const hook = el('div', 'st-uncloud');
   hook.id = 'st-uncloud-' + houseId;
-  hook.append(comparison(), el('h3', 'st-uncloud-question', story.question));
+  const appLabel = `${story.app}, alternative to ${story.alternative}. View on Companion Hub`;
+  // Keep one listing link on the closed card, in sight even on a short sheet.
+  const listing = card.querySelector<HTMLAnchorElement>('.st-chip-link');
+  const pair = comparison();
+  if (listing?.href === hubListing(story.slug)) {
+    listing.closest('li')?.remove();
+    listing.className = 'st-uncloud-listing';
+    listing.setAttribute('aria-label', appLabel + ' (opens in a new tab)');
+    listing.replaceChildren(pair);
+    hook.append(listing);
+  } else hook.append(pair);
+  hook.append(el('h3', 'st-uncloud-question', story.question));
   const trigger = el('button', 'st-btn st-try', story.action);
   trigger.type = 'button';
   trigger.setAttribute('aria-describedby', hook.id);
@@ -101,9 +113,8 @@ export function featuredDemo(env: Env, beat: RuntimeBeat, host: HTMLElement, car
   const closeButton = el('button', 'st-demo-close', '×');
   closeButton.type = 'button';
   closeButton.setAttribute('aria-label', 'Close demo');
-  const appLink = external(`Uncloud ${story.alternative} with ${story.app}. View on Companion Hub`,
-    'https://hub.ci.computer/store/' + story.slug, 'st-uncloud-app');
-  appLink.replaceChildren(comparison());
+  const appLink = external(appLabel, hubListing(story.slug), 'st-uncloud-app');
+  appLink.replaceChildren(comparison('Demo'));
   const outcome = el('p', 'st-uncloud-outcome');
   top.append(appLink, closeButton, outcome);
   const body = el('div', 'st-demo-body');
@@ -111,20 +122,31 @@ export function featuredDemo(env: Env, beat: RuntimeBeat, host: HTMLElement, car
   live.setAttribute('role', 'status');
   live.setAttribute('aria-atomic', 'true');
   const footer = el('div', 'st-demo-footer');
-  footer.append(external('Shop Core', campaignUrl(houseId, 'https://ci.computer/core'), 'st-uncloud-shop'),
-    external('Download Hub', campaignUrl(houseId, DOWNLOAD_URL), 'st-uncloud-download'),
-    external('More alternatives', hubAlternatives, 'st-uncloud-alternatives'));
-  shell.append(top, body, footer, live);
+  const shop = houseId === 'seraphine'
+    ? external('Explore Server on a Stick', campaignUrl(houseId, 'https://ci.computer/store/p/server-on-a-stick'), 'st-uncloud-shop')
+    : external('Shop Core', campaignUrl(houseId, 'https://ci.computer/core'), 'st-uncloud-shop');
+  const hub = external('Download Hub', campaignUrl(houseId, DOWNLOAD_URL), 'st-uncloud-download');
+  const products = houseId === 'mesamariposa' ? [hub, shop] : [shop, hub];
+  const replay = el('button', 'st-demo-replay', 'Replay story');
+  replay.type = 'button';
+  replay.setAttribute('aria-haspopup', 'dialog');
+  footer.append(...products, alternativesLink('st-uncloud-alternatives', SIGNOFF));
+  // Only the curated gallery ships clips. A plain family tour and the
+  // all-homes build must remain usable without any video requests.
+  if (document.documentElement.dataset.interior === houseId) footer.append(replay);
+  shell.append(top, body, footer, hubDetails([story.slug]), live);
   function showOutcome(done: boolean) {
     shell.dataset.uncloud = done ? 'payoff' : 'question';
+    footer.hidden = !done;
     // The receipt search already shows the question in its empty state.
     outcome.hidden = !done && houseId === 'seraphine';
     outcome.textContent = done ? story.payoff : story.question;
   }
   const status = (msg: string) => {
-    const reveal = current && shell.dataset.uncloud !== 'payoff' && completed(houseId, body);
-    if (reveal) showOutcome(true);
-    live.textContent = reveal ? msg + ' ' + story.payoff : msg;
+    const done = !!current && completed(houseId, body);
+    const changed = done !== (shell.dataset.uncloud === 'payoff');
+    if (changed) showOutcome(done);
+    live.textContent = changed && done ? msg + ' ' + story.payoff : msg;
   };
   const base = { api, root, house, beat, body, draw, status, reduced };
   const life = new AbortController();
@@ -173,6 +195,43 @@ export function featuredDemo(env: Env, beat: RuntimeBeat, host: HTMLElement, car
   }
   const dismiss = () => close();
   root.addEventListener('vh-dismiss-demo', dismiss, { signal: life.signal });
+  replay.onclick = () => {
+    if (!action) return;
+    current?.pause?.();
+    const { signal } = action;
+    const dialog = el('dialog', 'st-demo-movie');
+    dialog.setAttribute('aria-label', story.action + ' · UnCloud story');
+    const video = el('video');
+    video.controls = video.playsInline = true;
+    video.setAttribute('aria-label', story.action);
+    const back = el('button', '', 'Back to demo');
+    const again = el('button', '', 'Try again');
+    back.type = again.type = 'button';
+    back.onclick = () => dialog.close();
+    again.onclick = () => { dialog.close(); close(); open(); };
+    video.onerror = () => {
+      if (dialog.open) video.replaceWith(el('p', '', 'Story unavailable. You can still try the demo.'));
+    };
+    const pause = () => { if (document.hidden) video.pause(); };
+    const release = () => {
+      dialog.onclose = null;
+      document.removeEventListener('visibilitychange', pause);
+      signal.removeEventListener('abort', release);
+      video.pause();
+      video.removeAttribute('src');
+      video.load();
+      dialog.remove();
+      if (!signal.aborted) replay.focus({ preventScroll: true });
+    };
+    dialog.onclose = release;
+    signal.addEventListener('abort', release, { once: true });
+    document.addEventListener('visibilitychange', pause);
+    dialog.append(video, back, again);
+    root.append(dialog);
+    dialog.showModal();
+    video.src = './portal/uncloud/' + houseId + '.mp4';
+    void video.play().catch(() => { /* Native controls remain available. */ });
+  };
   function open() {
     if (action || life.signal.aborted || card.hidden) return;
     performance.mark('vh-demo-request');
@@ -187,12 +246,6 @@ export function featuredDemo(env: Env, beat: RuntimeBeat, host: HTMLElement, car
     trigger.setAttribute('aria-expanded', 'true');
     try {
       current = feature.open({ ...base, signal: action.signal });
-      // A new receipt query may have zero or one match. Clear the previous
-      // two-receipt outcome even when clearing the field emits no status.
-      if (houseId === 'seraphine') body.addEventListener('input', () => {
-        if (shell.dataset.uncloud === 'payoff' && !completed(houseId, body)) showOutcome(false);
-        if (!body.querySelector<HTMLInputElement>('input')?.value.trim()) live.textContent = '';
-      }, { signal: action.signal });
       // Keep Aurora's simulation disclosure, with just one path to Core.
       const core = body.querySelector('a[href="https://ci.computer/core"]');
       if (core) core.replaceWith(core.textContent);
@@ -233,6 +286,7 @@ export function featuredDemo(env: Env, beat: RuntimeBeat, host: HTMLElement, car
   head.prepend(trigger);
   head.after(hook);
   return {
+    app: story.slug,
     close,
     get isOpen() { return !!action; },
     shift: feature.shift,

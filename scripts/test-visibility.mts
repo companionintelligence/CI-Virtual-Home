@@ -59,6 +59,14 @@ vis.applyShotCutaway(preset, 0, eye, null);
 check(seen[seen.length - 1].t === 0 && seen[seen.length - 1].seconds === 0, 'a still (no clock given) is t 0');
 off();
 
+const sheet = obj(), tie = obj({ openTie: true });
+vis.registerCeiling(sheet, 3.18);
+vis.registerCeiling(tie, 3.18);
+vis.applyShotCutaway(preset, 0.2, { ...eye, y: 6 }, target);
+check(tie.visible && !sheet.visible, 'a glass roof exposes the tie supporting the light from above');
+vis.applyShotCutaway(preset, 0.3, eye, target);
+check(tie.visible && sheet.visible, 'the ceiling and tie both show from inside');
+
 // ---- shotPose ------------------------------------------------------------------------------------------------
 const door = obj({}, [5, 0, 5]); door.rotation.y = 0.2;
 const other = obj({}, [6, 0, 6]);

@@ -250,6 +250,14 @@ export function siteCopy(opts: SiteCopyOptions): SiteCopyResult {
   collect(cards.families.map((f: any) => [f.title, f.address, f.tagline, f.members.map((m: any) => m.companion), f.rooms]), cardStrings);
   cardStrings.forEach((s) => check('story/families.json', s));
 
+  const directory = path.join(dir, 'story/directory.json');
+  if (fs.existsSync(directory)) {
+    for (const row of readJson(directory).stories) {
+      if (row.film) continue;
+      for (const field of ['hook','action','outcome','tip']) check(`story/directory.json ${row.id} ${field}`, row[field]);
+    }
+  }
+
   // ---- the ad plan: the words of every cut (content/story/ads.json, the plan the silent videos are rendered from)
   const adsFile = path.join(root, 'content', 'story', 'ads.json');
   if (fs.existsSync(adsFile)) {

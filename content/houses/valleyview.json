@@ -2098,21 +2098,9 @@
         -10.2
       ],
       "rot": 270,
-      "style": "stone",
+      "style": "tv-breast",
       "color": "#b9ac98",
       "w": 1.5,
-      "chimney": false
-    },
-    {
-      "type": "fireplace",
-      "level": "l1",
-      "at": [
-        -3.35,
-        -10.2
-      ],
-      "rot": 270,
-      "style": "tv-breast",
-      "w": 0.8,
       "chimney": false
     },
     {
@@ -3106,6 +3094,11 @@
       "id": "orbit",
       "type": "orbit",
       "duration": 10
+    },
+    {
+      "id": "walkthrough",
+      "type": "walkthrough",
+      "planner": "v2"
     }
   ]
 }

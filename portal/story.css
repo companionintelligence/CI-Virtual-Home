@@ -128,7 +128,15 @@ html[data-story] .vh-help { z-index: 7; }
 .st-live .st-w.st-now { color: var(--foreground); background-color: color-mix(in srgb, var(--vh-link) 26%, transparent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--vh-link) 26%, transparent); }
 .st-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.8rem 0 0; padding: 0; list-style: none; }
 .st-chip { max-width: 100%; padding: 0.3rem 0.9rem; border-radius: var(--st-r-ctl); font-size: var(--st-min); line-height: 1.2; font-weight: 600; background: color-mix(in srgb, var(--foreground) 8%, transparent); box-shadow: inset 0 0 0 1px var(--vh-ring); }
-.st-chip-replaces { background: none; box-shadow: inset 0 0 0 1px var(--vh-ring); color: var(--muted-foreground); font-weight: 500; }
+.st-chip-replaces { display: flex; padding: 0; background: none; font-weight: 500; }
+.st-compare {
+  display: inline-flex; align-items: center; min-height: 44px; padding: .18rem .45rem;
+  color: var(--vh-link); pointer-events: auto; scroll-margin-block-start: 64px;
+  text-decoration: underline; text-underline-offset: .15em;
+}
+.st-compare::after { content: "↗"; margin-left: .25em; }
+.st-compare:hover { text-decoration-thickness: 2px; }
+.st-compare:focus-visible { outline-offset: -2px; }
 .st-say { margin-top: 0.8rem; padding: 0.6rem 0.9rem; border-radius: var(--st-r-ctl); background: color-mix(in srgb, var(--vh-link) 12%, transparent); opacity: 0; visibility: hidden; transform: translateY(4px); transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0.25s; }
 .st-say.st-on { opacity: 1; visibility: visible; transform: none; transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s; }
 .st-say-who { display: block; font-size: var(--st-min); line-height: 1.2; font-weight: 700; color: var(--vh-link); }
@@ -143,7 +151,25 @@ html[data-story] .vh-help { z-index: 7; }
 .st-head .st-kicker { min-width: 0; }
 .st-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.7rem; margin-top: 0.8rem; }
 .st-row .st-chips { margin: 0; }
-.st-chip-app { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.3rem 0.9rem 0.3rem 0.4rem; }
+.st-row:has(.st-chips:empty) { display: none; }
+.st-chip-app { display: flex; padding: 0; background: var(--vh-on); }
+.st-chip-link {
+  display: inline-flex; align-items: center; gap: 0.35rem; min-height: 44px; padding: 0.18rem 0.45rem;
+  color: var(--vh-link); text-decoration: underline; text-underline-offset: 0.15em;
+  border-radius: var(--st-r-ctl); pointer-events: auto; scroll-margin-block-start: 64px;
+}
+.st-chip-link::after { content: "↗"; }
+.st-chip-link:hover { text-decoration-thickness: 2px; }
+.st-chip-link:focus-visible { outline-offset: -2px; }
+.st-hub-details { margin: 0.35rem 0 0; color: var(--muted-foreground); line-height: 1.25; text-wrap: pretty; }
+.st-hub-details strong { color: var(--foreground); }
+.st-hub-details summary {
+  min-height: 44px; padding-block: 0.25rem; color: var(--vh-link);
+  cursor: pointer; pointer-events: auto; scroll-margin-block-start: 64px;
+}
+.st-hub-details summary > span { display: inline-block; }
+.st-hub-details summary:hover { text-decoration: underline; text-underline-offset: 0.15em; }
+.st-hub-details p { margin: 0.25rem 0 0; }
 .st-logo { flex: none; width: calc(var(--st-min) * 1.3); height: calc(var(--st-min) * 1.3); padding: 4px; border-radius: var(--st-r-ctl); object-fit: contain; background: var(--st-paper); }
 /* "More": a button at the right of the kicker, its label in the card's type (a control: the canon's 500) */
 .st-more-btn { position: relative; flex: none; display: inline-flex; align-items: center; gap: 0.5rem; min-height: max(44px, calc(var(--st-min) * 1.5)); margin-block: calc((var(--st-min) * 1.5 - max(44px, var(--st-min) * 1.5)) / 2); padding: 0 0.8rem 0 1rem; border: 0; border-radius: var(--st-r-ctl); background: var(--vh-hover); font: inherit; font-size: var(--st-min); font-weight: 500; line-height: 1.2; letter-spacing: var(--st-track); color: var(--foreground); cursor: pointer; pointer-events: auto; -webkit-tap-highlight-color: transparent; transition: background-color 0.15s ease; }
@@ -185,7 +211,7 @@ html[data-story] .vh-help { z-index: 7; }
 .st-card[data-mode="sheet"] .st-chips { flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; margin: 0 -0.4rem; padding: 3px 0.4rem; }
 .st-card[data-mode="sheet"] .st-chips::-webkit-scrollbar { display: none; }
 .st-card[data-mode="sheet"] .st-chip { flex: none; white-space: nowrap; max-width: none; }
-.st-card[data-mode="sheet"][data-chips="more"] .st-chips { -webkit-mask-image: linear-gradient(90deg, black calc(100% - 1.4rem), transparent); mask-image: linear-gradient(90deg, black calc(100% - 1.4rem), transparent); }
+.st-card[data-mode="sheet"][data-chips="more"] .st-chips:not(:focus-within) { -webkit-mask-image: linear-gradient(90deg, black calc(100% - 1.4rem), transparent); mask-image: linear-gradient(90deg, black calc(100% - 1.4rem), transparent); }
 /* a sheet that has been scrolled keeps its head (the person, the More toggle) in view on an opaque band, as the open card's head always did */
 .st-card[data-mode="sheet"] .st-head { position: sticky; top: calc(-1 * var(--st-pt)); z-index: 1; margin: calc(-1 * var(--st-pt)) calc(-1 * var(--st-px)) 0; padding: var(--st-pt) var(--st-px) 0.2rem; }
 .st-card[data-mode="sheet"][data-scrolled="1"] .st-head { background: var(--st-paper); }

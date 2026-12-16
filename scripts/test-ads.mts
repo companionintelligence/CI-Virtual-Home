@@ -26,7 +26,7 @@ import {
   CUT, CUT_KEYS, CUT_RES, DESIGN, cutFormat, cutCaptionBox, cutBadgeBox, cutCues, cutCaptionChars, placeForCut, sceneAt, tourIn, hookAlpha, planFamilyCuts, pickHookBeat, pickExtension, memberBeats, sentencesOf, wordTimes,
   type CutPlan, type CutKey,
 } from '../assets/story/film/cut/plan.js';
-import { PAL, hookSizes } from '../assets/story/film/cut/draw.js';
+import { PAL, hookSizes, measureProof } from '../assets/story/film/cut/draw.js';
 import { TYPE, DISC_D, CHIP_PAD, CHIP_H, KICK_EM, FLOOR, caps } from '../assets/story/film/cards.js';
 import { canvasCardWidth, canvasCardWidths, canvasVariants, placeCanvasCard, COST_TIGHT, COST_NARROWER, COST_BARE } from '../assets/story/film/layout.js';
 import { CANVAS_TYPE_MIN, TYPE_MIN } from '../assets/story/place.js';
@@ -484,7 +484,7 @@ test('the encode runs: ffmpeg takes a stream of JPEG frames to the file for ever
 });
 
 test('the GPU switch: default is the machine\'s own GPU through ANGLE, software is the repo\'s SwiftShader; PERSONA_CUT_GL; a bad value is refused', () => {
-  assert.ok(glArgs('default', 'linux').includes('--use-angle=default') && glArgs('default', 'linux').includes('--enable-gpu-rasterization'));
+  assert.ok(glArgs('default', 'linux').includes(process.env.PORTAL_GL === 'egl' ? '--use-angle=gl-egl' : '--use-angle=default') && glArgs('default', 'linux').includes('--enable-gpu-rasterization'));
   assert.ok(!glArgs('default', 'linux').some(x => x.includes('swiftshader')));
   assert.deepEqual(glArgs('software', 'linux'), LAUNCH_ARGS); assert.deepEqual(glArgs('default', 'darwin'), LAUNCH_ARGS);
   assert.equal(glMode(undefined, {}), 'default'); assert.equal(glMode(undefined, { PERSONA_CUT_GL: 'software' }), 'software'); assert.equal(glMode('default', { PERSONA_CUT_GL: 'software' }), 'default');
@@ -514,4 +514,20 @@ test('names and records: a render is current while the cut, the code, the hour a
 test('the pure helpers: sentences, canonical JSON', () => {
   assert.deepEqual(sentencesOf('One. Two! Three? Four'), ['One.', 'Two!', 'Three?', 'Four']);
   assert.equal(canon({ b: 1, a: [2, { d: 1, c: 2 }] }), '{"a":[2,{"c":2,"d":1}],"b":1}');
+});
+
+test('a portrait insert preserves the whole screenshot and leaves room for its caption', () => {
+  const caption = 'Real screenshot of Code Server from its software listing. Not a recording of this family.';
+  const image = { naturalWidth: 960, naturalHeight: 600 } as HTMLImageElement;
+  for (const res of CUT_RES) {
+    const f = cutFormat('9x16', res), badge = cutBadgeBox(f, 0), cardTop = 1080 * f.k;
+    const g = { save() {}, restore() {}, measureText: (text: string) => ({ width: text.length * 18 * f.k }) } as any;
+    const p = measureProof(g, f, image, caption, cardTop);
+    assert.equal(p.lines.join(' '), caption);
+    assert.ok(p.px >= CANVAS_TYPE_MIN * f.k);
+    assert.ok(Math.abs(p.w / p.h - 1.6) < 1e-6);
+    assert.ok(p.y > badge.y + badge.h && p.x >= f.safe.left);
+    assert.ok(p.y + p.h + p.pad + p.lines.length * p.line < cardTop);
+    assert.throws(() => measureProof(g, f, image, caption, 380 * f.k), /do not fit/);
+  }
 });

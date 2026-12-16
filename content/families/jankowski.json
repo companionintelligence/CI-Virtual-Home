@@ -113,6 +113,7 @@
     {
       "id": "ftue-delivery",
       "chapter": "ftue",
+      "member": "tomasz",
       "category": "setup",
       "segment": "consumer",
       "anchor": {
@@ -136,6 +137,7 @@
     {
       "id": "ftue-unbox",
       "chapter": "ftue",
+      "member": "agnieszka",
       "category": "setup",
       "segment": "consumer",
       "anchor": {
@@ -152,6 +154,7 @@
     {
       "id": "ftue-plug-in",
       "chapter": "ftue",
+      "member": "tomasz",
       "category": "setup",
       "segment": "consumer",
       "anchor": {
@@ -214,8 +217,8 @@
       },
       "popup": {
         "kind": "phone",
-        "title": "Pick the first agent and apps",
-        "body": "In the Companion Hub store, Agnieszka picks OpenClaw, and the couple add Nextcloud and Forgejo. Then they walk away.",
+        "title": "Agnieszka chooses OpenClaw",
+        "body": "Agnieszka picks OpenClaw in the Companion Hub store. The couple add Nextcloud for client files and Forgejo for Tomasz’s code.",
         "note": "Installing apps uses the internet.",
         "phone": {
           "header": "Companion Hub",
@@ -267,6 +270,7 @@
           "Amazon Kindle"
         ]
       },
+      "service": "kindle",
       "capability": "read ebooks in your browser, with notes and highlights; your library lives on your Core",
       "anchor": {
         "role": "couch",
@@ -289,7 +293,7 @@
         "body": "After lunch, Agnieszka stretches along the sectional with a thick biography from the family’s ebook library. Koodo Reader keeps her place and her margin notes on the Core.",
         "chips": [
           "Koodo Reader",
-          "replaces Amazon Kindle"
+          "alternative to Kindle"
         ]
       }
     },
@@ -305,6 +309,7 @@
           "GitHub"
         ]
       },
+      "service": "github",
       "capability": "host your own Git repositories, issues and pull requests on your Core",
       "anchor": {
         "role": "dining-table",
@@ -322,11 +327,11 @@
         "side": "right"
       },
       "popup": {
-        "title": "A client’s settings get a branch",
-        "body": "Before a client’s install, Tomasz saves her sensor settings as a branch, so any change can be undone. Forgejo keeps that history on the Core.",
+        "title": "A branch for the sensor settings",
+        "body": "At the octagonal table, Tomasz saves a client’s sensor settings in a separate Forgejo branch. He can review earlier versions on the Core.",
         "chips": [
           "Forgejo",
-          "replaces GitHub"
+          "alternative to GitHub"
         ]
       },
       "film": true
@@ -343,6 +348,7 @@
           "ChatGPT"
         ]
       },
+      "service": "chatgpt",
       "with": [
         "jupyterlab"
       ],
@@ -363,11 +369,11 @@
         "side": "left"
       },
       "popup": {
-        "title": "The gappy log gets a question",
-        "body": "A client’s sensor log is full of gaps. Tomasz sorts it in JupyterLab, then asks a model through Open WebUI. The question stays on the Core by default.",
+        "title": "Where are the missing readings?",
+        "body": "In JupyterLab, Tomasz sorts a client’s sensor readings. He asks about the gaps through Open WebUI. By default, the question stays on the Core.",
         "chips": [
           "Open WebUI",
-          "replaces ChatGPT"
+          "alternative to ChatGPT"
         ]
       }
     },
@@ -400,8 +406,8 @@
         "side": "right"
       },
       "popup": {
-        "title": "Gadget drafts, and Tomasz sends",
-        "body": "After an install, Tomasz messages Gadget his notes. Gadget drafts the handover on the Core’s local model, and Tomasz reads it and sends it himself.",
+        "title": "A handover for the client",
+        "body": "Tomasz sends Gadget his installation notes. Gadget drafts a handover using the Core’s local model. Tomasz reads it and sends it to the client himself.",
         "chips": [
           "Hermes"
         ],
@@ -421,9 +427,10 @@
       "app": {
         "id": "homehub",
         "replaces": [
-          "OurHome"
+          "Cozi"
         ]
       },
+      "service": "cozi",
       "capability": "a shared household hub for notes, shopping, chores and expenses",
       "anchor": {
         "role": "counter",
@@ -434,11 +441,11 @@
         "framing": "close"
       },
       "popup": {
-        "title": "Agnieszka gives Tomasz the deck oiling",
-        "body": "The deck needs oil before the weather turns. Agnieszka adds it to the HomeHub chore board and gives it to Tomasz. The board is served from the Core.",
+        "title": "Tomasz takes the deck job",
+        "body": "The deck needs oil before the weather turns. At the kitchen counter, Agnieszka assigns the job to Tomasz on their shared HomeHub board.",
         "chips": [
           "HomeHub",
-          "replaces OurHome"
+          "alternative to Cozi"
         ]
       }
     },
@@ -454,6 +461,7 @@
           "Cozi"
         ]
       },
+      "service": "cozi",
       "capability": "a shared household hub with a recipe book, a shopping list and an expiry tracker",
       "anchor": {
         "role": "fridge",
@@ -472,7 +480,7 @@
         "body": "A neighbour’s boat lands more mackerel than the street can eat. Agnieszka dates the spare bags in HomeHub’s expiry tracker on the Core, so the oldest gets cooked first.",
         "chips": [
           "HomeHub",
-          "replaces Cozi"
+          "alternative to Cozi"
         ]
       }
     },
@@ -488,6 +496,7 @@
           "Google Home"
         ]
       },
+      "service": "google-home",
       "capability": "control and automate your smart home from one place, locally",
       "anchor": {
         "role": "counter",
@@ -499,11 +508,11 @@
         "side": "left"
       },
       "popup": {
-        "title": "Tomasz measures the warm sunroom",
-        "body": "The sunroom runs warm, so Tomasz puts a Wi-Fi sensor there and one in the kitchen. Home Assistant compares both readings on the Core and itself needs no cloud account.",
+        "title": "Is the sunroom warmer?",
+        "body": "One Wi-Fi sensor sits in the kitchen and another in the sunroom. Tomasz compares readings in Home Assistant, which needs no cloud account of its own.",
         "chips": [
           "Home Assistant",
-          "replaces Google Home"
+          "alternative to Google Home"
         ]
       },
       "film": true
@@ -520,6 +529,7 @@
           "DocuSign"
         ]
       },
+      "service": "docusign",
       "capability": "fill and sign PDF forms on any device, from your own Core",
       "anchor": {
         "role": "dining-table",
@@ -541,7 +551,7 @@
         "body": "The boatyard’s owner comes by on Wednesday morning. She signs the engagement letter on her phone, over the home Wi-Fi, with Docuseal on the Core. Agnieszka pours the tea.",
         "chips": [
           "Docuseal",
-          "replaces DocuSign"
+          "alternative to DocuSign"
         ]
       }
     },
@@ -550,13 +560,14 @@
       "chapter": "dining",
       "member": "tomasz",
       "category": "money",
-      "segment": "consumer",
+      "segment": "small-business",
       "app": {
         "id": "monetr",
         "replaces": [
           "YNAB"
         ]
       },
+      "service": "ynab",
       "capability": "budget around recurring expenses by setting money aside for upcoming bills and goals",
       "anchor": {
         "role": "dining-table",
@@ -575,10 +586,10 @@
       },
       "popup": {
         "title": "Money set aside for the van",
-        "body": "The van’s service and the software renewals land in one month. At the dining table Tomasz sets money aside in monetr, which keeps the budget on the Core.",
+        "body": "The work van needs a service the same week as the firm’s software renewals. Tomasz uses monetr on the Core to set aside money for both.",
         "chips": [
           "monetr",
-          "replaces YNAB"
+          "alternative to YNAB"
         ]
       }
     },
@@ -594,6 +605,7 @@
           "Google Drive"
         ]
       },
+      "service": "google-drive",
       "capability": "your files, calendar and contacts on your own Core, synced to your devices",
       "anchor": {
         "role": "desk",
@@ -611,11 +623,11 @@
         "side": "right"
       },
       "popup": {
-        "title": "The payroll run finds its folder",
-        "body": "A client’s payroll run lists her staff’s wages. Agnieszka files it in Nextcloud, on the Core, not in a rented drive.",
+        "title": "Agnieszka files the payroll report",
+        "body": "Agnieszka used Google Drive for payroll. Upstairs, she saves this month’s report in Nextcloud on the Core downstairs.",
         "chips": [
           "Nextcloud",
-          "replaces Google Drive"
+          "alternative to Google Drive"
         ]
       },
       "film": true
@@ -634,6 +646,7 @@
           "Salesforce"
         ]
       },
+      "service": "salesforce",
       "capability": "keep customers, deals and custom fields in a CRM you host yourself",
       "anchor": {
         "role": "desk",
@@ -651,11 +664,11 @@
         "side": "right"
       },
       "popup": {
-        "title": "Truffle moves the boatyard along",
-        "body": "The boatyard has signed. Agnieszka asks Truffle to move the deal along, and Truffle opens Twenty on the Core. Agnieszka checks the new stage herself before the deal moves on.",
+        "title": "The boatyard signs on",
+        "body": "The boatyard has signed its letter. Truffle opens the deal in Twenty on the Core. Agnieszka checks the new stage before the deal moves forward.",
         "chips": [
           "Twenty",
-          "replaces Salesforce"
+          "alternative to Salesforce"
         ]
       },
       "say": {
@@ -675,6 +688,7 @@
           "Zapier"
         ]
       },
+      "service": "zapier",
       "capability": "connect your apps with visual automations",
       "anchor": {
         "role": "desk",
@@ -692,11 +706,11 @@
         "side": "left"
       },
       "popup": {
-        "title": "A report lands where Agnieszka looks",
-        "body": "Each Friday morning, an Activepieces flow Tomasz built gathers the clients’ device reports for Agnieszka. It runs on the Core, and she finds them ready when she bills.",
+        "title": "Friday’s reports are ready for billing",
+        "body": "Tomasz set up Activepieces on the Core to gather clients’ device reports each Friday. Agnieszka has them to hand when she prepares invoices.",
         "chips": [
           "Activepieces",
-          "replaces Zapier"
+          "alternative to Zapier"
         ]
       }
     },
@@ -712,6 +726,7 @@
           "QuickBooks"
         ]
       },
+      "service": "quickbooks",
       "capability": "invoicing, expenses, customers and profit and loss for a small business",
       "anchor": {
         "role": "desk",
@@ -733,7 +748,7 @@
         "body": "This week the boatyard’s first invoice goes out. Agnieszka raises it in Akaunting on the Core, beside her other clients’ invoices and expenses.",
         "chips": [
           "Akaunting",
-          "replaces QuickBooks"
+          "alternative to QuickBooks"
         ]
       }
     },
@@ -749,6 +764,7 @@
           "Microsoft Office"
         ]
       },
+      "service": "microsoft-office",
       "capability": "the LibreOffice suite in your browser",
       "anchor": {
         "role": "room",
@@ -760,11 +776,11 @@
         "side": "left"
       },
       "popup": {
-        "title": "A new client’s handbook takes shape",
-        "body": "A new client wants a staff handbook before the month ends. Agnieszka drafts it in LibreOffice, which runs on the Core and shows in her browser.",
+        "title": "A staff handbook by month’s end",
+        "body": "A new client needs a staff handbook. Agnieszka opens LibreOffice in her browser and starts drafting it at her desk.",
         "chips": [
           "LibreOffice",
-          "replaces Microsoft Office"
+          "alternative to Microsoft Office"
         ]
       }
     },
@@ -780,6 +796,7 @@
           "Spotify"
         ]
       },
+      "service": "spotify",
       "capability": "stream your own music collection to any device",
       "anchor": {
         "role": "patio-seat",
@@ -794,11 +811,11 @@
         "side": "right"
       },
       "popup": {
-        "title": "Tomasz finds the album from breakfast",
-        "body": "After a client call, Tomasz takes his phone to the deck bench and searches for the album Agnieszka mentioned. Navidrome serves it from the Core over the home Wi-Fi.",
+        "title": "An album on the deck",
+        "body": "After a client call, Tomasz takes his phone to the deck bench. Over home Wi-Fi, Navidrome streams the album Agnieszka mentioned at breakfast.",
         "chips": [
           "Navidrome",
-          "replaces Spotify"
+          "alternative to Spotify"
         ]
       }
     },
@@ -814,6 +831,7 @@
           "Ring"
         ]
       },
+      "service": "ring",
       "capability": "a local video recorder with object detection for your IP cameras",
       "anchor": {
         "role": "driveway",
@@ -829,11 +847,11 @@
         "side": "left"
       },
       "popup": {
-        "title": "Tomasz draws the drive’s edge",
-        "body": "Passing cars on the lane keep starting clips, so Tomasz draws a zone around his own drive in Frigate. The clips stay on the Core.",
+        "title": "Tomasz marks the driveway boundary",
+        "body": "Cars on the lane keep triggering clips. Tomasz marks his own driveway as a zone in Frigate. Recordings from his camera stay on the Core.",
         "chips": [
           "Frigate",
-          "replaces Ring"
+          "alternative to Ring"
         ]
       },
       "film": true
@@ -853,7 +871,7 @@
       },
       "popup": {
         "title": "Two businesses, one shelf",
-        "body": "Payroll files, sensor settings and drive clips sit on one Companion Core, on a shelf in the sunroom."
+        "body": "From the sunroom shelf, one Companion Core serves both businesses. It holds Tomasz’s sensor settings and Agnieszka’s payroll files."
       },
       "film": true
     }

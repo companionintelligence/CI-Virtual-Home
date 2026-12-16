@@ -24,6 +24,7 @@
 //   S2 architecture structure-build.ts (slabs, walls, openings, partitions, stairs, balustrades, ceilings, roofs),
 //                   roofs.ts, wall-compiler.ts, floorplan-graph.ts, house-geometry.ts, stairs.ts (a storey's flights: plan
 //                   geometry and the builder), arch-plan.ts (plan geometry shared with the validator and the twins),
+//                   floor-junctions.ts, floor-surfaces.ts, rug-surfaces.ts,
 //                   arch-materials.ts, room-finish.ts (per-room floors, walls, ceilings), facade.ts (cladding zones,
 //                   bands, plinths, opening dressing, stoops), features.ts (porches, bays, balconies, fireplaces,
 //                   built-ins, partition styles); the page's stair, slab and wall builders
@@ -41,6 +42,7 @@
 //                   site-species.ts (the plants' drawing), site-species-masks.ts (generated: what each species hides, and costs), site-structures.ts (stairs, rails, fences, walls),
 //                   world.ts, props/outdoor.ts; the page's pool / fence / garden / cabana builders
 //   S5 shot         shot-planner-v1.ts (shotsFor, routeOn, blockedTest, clearPoint), core-orbit.ts, shot-path.ts,
+//                   camera-clock.ts, camera-motion.ts,
 //                   shot-track.ts (the baked track and the roof-fade rule); planner v2 (behind ?planner=v2 /
 //                   shots[].planner): shot-world.ts (the world it plans on), shot-probe.ts, shot-nav.ts,
 //                   framing.ts (the establishing pose, the hero ring), shot-planner.ts and shot-planner-tour.ts
@@ -50,6 +52,8 @@
 //                   planner's Math, the same last bit in Node and in the browser)
 //   S6 ui           visibility.ts (wall modes, the shot's cutaway, shotHidden / shotPose), viewer.ts, viewer-glass.ts (the player's
 //                   glass without the transmission pass), viewer-batch.ts (the player's live-only batching), home-names.ts, showcase.ts,
+//                   immersive.ts, viewer-daylight.ts, viewer-finish.ts, viewer-sky.ts, viewer-water.ts, workplace-finish.ts,
+//                   workplace.ts, workplace-kit.ts, workplace-rooms.ts, workplace-model.ts (the interactive offices),
 //                   the page's editor UI and overlays, light-guard.ts (the live player's cheap spot and point lights;
 //                   installed only under ?mode=view)
 // Every stream also owns its spec fragment (spec/<stream>.ts), validator plugin (scripts/validate/<stream>.mts),

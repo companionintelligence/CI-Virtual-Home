@@ -57,7 +57,13 @@ const SIDE: Record<string, number> = { lakecabin: -1 };
 // Tall blocks (the apartments, reference/APARTMENTS.md): the aerial ¾ framing is made for a house, which is wider than it is high; a four or five
 // storey block runs out of the top of the frame. `tight` backs the camera off, `lookY` raises the point it looks at (metres above the ground).
 // A home that is not listed is framed as it always was, so the pictures already committed never depend on this table.
-const FRAME: Record<string, { tight?: number; lookY?: number }> = { 'city-one-bed': { tight: 1.34, lookY: 6.2 }, 'walkup-duplex': { tight: 1.24, lookY: 4.6 }, 'two-bed-flat': { tight: 1.12, lookY: 2.6 } };
+const FRAME: Record<string, Pick<Shot, 'tight' | 'lookY' | 'angle' | 'elevation'>> = {
+  'city-one-bed': { tight: 1.34, lookY: 6.2 },
+  'walkup-duplex': { tight: 1.24, lookY: 4.6 },
+  'two-bed-flat': { tight: 1.12, lookY: 2.6 },
+  // Keep the cottage's steep ridge and chimney inside the shorter 1200 × 630 crop too.
+  onestory: { angle: 17, elevation: 21, tight: 1.09, lookY: 3.55 },
+};
 
 fs.mkdirSync(OUT, { recursive: true });
 fs.mkdirSync(PREVIEWS, { recursive: true });

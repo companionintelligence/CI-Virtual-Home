@@ -36,7 +36,11 @@
 // The salvage's landing, credits page and sitemap writers (a families-first front page) are NOT here: git show
 // origin/salvage/2026-10-03-feat-story-site:scripts/story/pages.mts has them.
 import type { Story, Beat, Member, CastingFamily } from '../../assets/story/types.ts';
+import { hubAlternatives, compareLabel } from '../../assets/story/uncloud.ts';
 import { FICTIONAL_LINE, SIGNOFF } from '../../assets/story/types.ts';
+import { beatApps, beatChips, hubListing, isComparison } from '../../assets/story/popup.ts';
+import { costNote, disclosure as privacyLabel } from '../../assets/story/app-stories.ts';
+import hub from '../../content/story/hub-listings.json' with { type: 'json' };
 import { memberChapter } from '../../assets/story/url.ts';
 import { displayName } from '../../assets/home-names.js';
 import { LINKS, SITE_NAME, TITLE_MAX, TWITTER_SITE, ldScript, nf, orgLd, siteLd } from '../portal-pages.mts';
@@ -52,6 +56,7 @@ import { unitOf, unitSpec } from '../apartment-unit.mts';
 
 export const PRODUCT = 'Companion Core';
 export const HUB_URL = 'https://hub.ci.computer/store';
+const hubApps = new Map(hub.apps.map(app => [app.id, app]));
 // The store lists these two as first party, but the project is someone else's: the apps list says whose it is, in the sanctioned attribution words (claims.json `attribution-agents`: Hermes is from Nous Research, OpenClaw is from the OpenClaw Foundation), not "First party". ("Companion Hub" beside the note on open-source projects would also break cap-open-source-companion.)
 const UPSTREAM: Record<string, string> = { 'ci-hermes': 'From Nous Research', 'ci-openclaw': 'From the OpenClaw Foundation' };
 /** the one honest line next to the tour button: what the tour is made of (it is drawn in the visitor's browser, so it needs WebGL; the page does not) */
@@ -231,23 +236,25 @@ const appName = (catalog: Loaded['catalog'], id: string): string => (catalog[id]
 /** the distinct apps of some beats (`app` only; `with` is background), in the order the beats first name them */
 export const appIdsOf = (beats: Beat[]): string[] => [...new Set(beats.map(b => b.app?.id).filter(Boolean) as string[])];
 
-/**
- * The chips of a moment: the authored ones (the app, then what it replaces), or the app's own name when the beat wrote none. Text, not links: the
- * store pages are the apps section's. A chip that names an app of the beat (`app` or `with`) wears that app's real logo, 24 px, beside the name.
- */
+function listingLink(id: string, name: string, cls: string, contents: string): string {
+  return `<a class="${cls}" href="${hubListing(id)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(name)} on Companion Hub (opens in a new tab)">${contents}${icon('out', 'i-out')}</a>`;
+}
+
+/** Link the apps, including supporting ones, and keep the comparison as plain text. */
 export function chipsHtml(b: Beat, catalog: Loaded['catalog'], media: MediaManifest | null = null, rules: RegExp[] = []): string {
   const app = b.app ? catalog[b.app.id] : null;
-  const text = b.popup.chips && b.popup.chips.length ? b.popup.chips : app ? [app.name, ...(b.app!.replaces.length ? [`replaces ${b.app!.replaces.join(', ')}`] : [])] : [];
-  const ids = new Map<string, string>();
-  for (const id of [b.app?.id, ...(b.with || [])]) if (id) ids.set(appName(catalog, id).toLowerCase(), id);
+  const { apps, labels } = beatChips(b, id => catalog[id]?.name);
+  const links = apps.map(({ id, text }) => {
+    const logo = logoImg(appMedia(media, id), { depth: DEPTH, className: 'logo' });
+    return listingLink(id, text, 'chip chip-app', logo + esc(text));
+  });
   // (a "replaces <service>" line the copy rules stop, such as "Open WebUI replaces ChatGPT", is not printed: the page says what the app is, and the card's list does not carry it either)
-  // the pair chip is "replaces <X>" (pass 1) or "alternative to <Service>" (story v3, reference/story/story-v3.md); both are the quiet chip
-  const pairChip = (c: string): boolean => /^(replaces|alternative to) /i.test(c);
-  return text.filter(c => !(pairChip(c) && app && rules.some(r => r.test(`${app.name} ${c}`)))).map(c => {
-    if (pairChip(c)) return `<span class="chip chip-quiet">${esc(c)}</span>`;
-    const id = ids.get(c.trim().toLowerCase()), logo = id ? logoImg(appMedia(media, id), { depth: DEPTH, className: 'logo' }) : '';
-    return `<span class="chip${logo ? ' chip-app' : ''}">${logo}${esc(c)}</span>`;
-  }).join('');
+  for (const label of labels) {
+    const pair = isComparison(label);
+    if (pair && app && rules.some(r => r.test(`${app.name} ${label}`))) continue;
+    links.push(`<span class="chip${pair ? ' chip-quiet' : ''}">${esc(label)}</span>`);
+  }
+  return links.join('');
 }
 
 /** "More about this moment": the beat's `detail` as a native disclosure (no script): how it was, how it is, what you do, one fact about the app. */
@@ -308,7 +315,10 @@ export function swapHtml(id: string, sw: Swap, media: MediaManifest | null, dept
         <div class="swap-cols">
           <div class="swap-col swap-before"><p class="swap-cap">Rented before</p><ul class="swap-list">${sw.before.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
           <span class="swap-arrow" aria-hidden="true">${icon('arrow')}</span>
-          <div class="swap-col swap-now"><p class="swap-cap">On the Core now</p><ul class="swap-list">${sw.now.map(a => `<li>${logoImg(appMedia(media, a.id), { depth, className: 'logo' })}<span>${esc(a.name)}</span></li>`).join('')}</ul></div>
+          <div class="swap-col swap-now"><p class="swap-cap">On the Core now</p><ul class="swap-list">${sw.now.map(a => {
+            const logo = logoImg(appMedia(media, a.id), { depth, className: 'logo' });
+            return `<li>${listingLink(a.id, a.name, 'swap-app', `${logo}<span>${esc(a.name)}</span>`)}</li>`;
+          }).join('')}</ul></div>
         </div>
       </div>`;
 }
@@ -495,12 +505,23 @@ export function familyPage(c: FamilyPageCtx): string {
   const fold = finePrintItems('family-fold', {}, claims), label1 = fold.find(i => i.id === 'fictional-family')!.text;
   const facts: Facts = { agents, narration: !!c.narration, logos: !!media };
   const startNote = finePrintHtml(finePrintItems('family-start', facts, claims), { cls: 'note' });
-  const apps = card.apps.map(a => {
-    const cat = catalog[a.id];
+  // Include setup and supporting apps without changing the gallery card or inventing comparisons for them.
+  const listed = new Map(card.apps.map(a => [a.id, a]));
+  for (const id of s.beats.flatMap(beatApps)) if (!listed.has(id)) listed.set(id, { id, name: appName(catalog, id), replaces: [] });
+  const apps = [...listed.values()].map(a => {
+    const cat = catalog[a.id], live = hubApps.get(a.id);
+    if (!cat || !live || live.price !== 0 || live.model !== 'free' || live.currency !== 'USD') {
+      throw new Error(`${s.slug}: check Hub listing and app price for ${a.id}`);
+    }
     // (a service the story's copy rules stop beside an app, such as "ChatGPT" beside Open WebUI, is left out here as on the cards)
-    const replaces = a.replaces.filter(r => !rules.some(re => re.test(`${a.name} replaces ${r}`)));
-    const inst = replaces.length ? `<span class="instead">Replaces ${esc(replaces.join(', '))}</span>` : `<span class="instead instead-none">${UPSTREAM[a.id] || 'First party'}</span>`;
-    return `<li class="app"><a class="app-name" href="${esc((cat && cat.storeUrl) || HUB_URL)}" target="_blank" rel="noopener">${logoImg(appMedia(media, a.id), { depth: DEPTH, className: 'logo' })}<span>${esc(a.name)}</span>${icon('out', 'i-out')}</a>${replaces.length || (cat && cat.kind === 'first-party') ? inst : ''}</li>`;
+    const replaces = a.replaces.filter(r => live.alternatives.includes(r) && !rules.some(re => re.test(`${a.name} alternative to ${r}`)));
+    const inst = replaces.length ? `<span class="instead">Alternative to ${esc(replaces.join(', '))}</span>` : `<span class="instead instead-none">${UPSTREAM[a.id] || 'First party'}</span>`;
+    const logo = logoImg(appMedia(media, a.id), { depth: DEPTH, className: 'logo' });
+    const link = listingLink(a.id, a.name, 'app-name', `${logo}<span>${esc(a.name)}</span>`);
+    // On family pages make clear that Hub's “diagnostics” are about the software.
+    const data = privacyLabel(live).replace(/\bdiagnostics\b/g, 'app performance and error data');
+    const privacy = `<details class="app-privacy"><summary aria-label="Privacy label for ${esc(a.name)}">Privacy label</summary><p>${esc(data)}</p></details>`;
+    return `<li class="app">${link}${replaces.length || cat.kind === 'first-party' ? inst : ''}${privacy}</li>`;
   }).join('\n          ');
   const hasFilm = !!(c.film && (c.film.src169 || c.film.src916));
   const filmBlock = hasFilm ? `
@@ -616,7 +637,8 @@ export function familyPage(c: FamilyPageCtx): string {
 
     <section class="block" id="apps" aria-labelledby="apps-h">
       <h2 id="apps-h">What runs on the Core</h2>
-      <p class="lead">One Companion Core in the house runs these apps. Each is in the Companion Hub store. Other software is named in text, for what it replaces.</p>
+      <p class="lead">Which service do you use today? Find it below, then open the app’s Hub listing to check its privacy label.</p>
+      <p class="note">Companion Hub lists these apps at no charge. ${esc(costNote)} Listings checked ${esc(hub.checked)}.</p>
       <ul class="apps">
           ${apps}
       </ul>
@@ -641,7 +663,7 @@ export function familyPage(c: FamilyPageCtx): string {
     <section class="closing" aria-labelledby="closing-title">
       <h2 id="closing-title">${esc(SIGNOFF)}</h2>
       <p>${esc(s.closing.body)}</p>
-      <p><a class="btn btn-primary" href="${esc(s.closing.cta.url)}">${esc(s.closing.cta.label)}</a></p>
+      <p class="closing-links"><a class="btn btn-primary" href="${esc(hubAlternatives)}">${esc(compareLabel)}</a><a class="btn btn-ghost" href="${esc(s.closing.cta.url)}">${esc(s.closing.cta.label)}</a></p>
     </section>
   </main>
   ${hasShot ? SHOT_DIALOG : ''}

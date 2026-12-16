@@ -1,0 +1,918 @@
+# The Voss family · Virtual homes · Companion Intelligence
+
+[Index](../README.md) · [Shared copy](../shared.md)
+
+[Open page](https://codex-five-home-showcase.ci-virtual-home.pages.dev/family/voss) · `/family/voss.html`
+
+[Edit the house script](../houses/corner-penthouse.md)
+
+## Page copy
+
+- **[Link](../shared.md#skip-to-the-family-9ab848d3)** Skip to the family
+- **[Link](../shared.md#virtual-homes-93705c23)** Virtual homes
+- **[Link](../shared.md#homes-a42d39db)** Homes
+- **[Link](../shared.md#docs-7af023c4)** Docs
+- **[Link](../shared.md#download-companion-9135e363)** Download Companion
+- **[Link](../shared.md#download-d6eafe82)** Download
+- **[Link](../shared.md#buy-companion-core-93138143)** Buy Companion Core
+- **[Link](../shared.md#buy-core-13d98e3f)** Buy Core
+- **[Text](../shared.md#fictional-family-text)** Fictional family. Real software.
+- **[H1](../shared.md#the-voss-family-a1e7a843)** The Voss family
+- **Text** One Companion Core for a solicitor, a bike shop owner and two teens.
+- **Text** 5 Pedlar's Corner, Sable Court
+- **[Link](../shared.md#interactive-3d-tour-9373b78b)** Interactive 3D tour
+- **[Link](../shared.md#take-tour)** Take the tour
+- **[Link](../shared.md#core-cta)** See Companion Core
+- **[Text](../shared.md#the-tour-draws-the-home-in-3d-in-your-55667faf)** The tour draws the home in 3D in your browser.
+- **[H2](../shared.md#gallery-family)** Meet the family
+- **Text** Esperanza runs her family-law practice from a standing desk. Takumi keeps the bike shop's books in the library nook, two floors above the shop. Anouk games in the long living room, and Yara has a bedroom of her own. One Companion Core stands on the living room console.
+- **[Link](../shared.md#e-a9f51566)** E
+- **[Link](../shared.md#esperanza-bf65efcf)** Esperanza
+- **[Link](../shared.md#lawyer-f5fa3796)** Lawyer
+- **[Link](../shared.md#t-e632b709)** T
+- **[Link](../shared.md#takumi-4891ae60)** Takumi
+- **[Link](../shared.md#business-owner-f2875fb9)** Business-owner
+- **[Link](../shared.md#a-559aead0)** A
+- **[Link](../shared.md#anouk-d3a8c575)** Anouk
+- **[Link](../shared.md#gamer-f5dea2a5)** Gamer
+- **[Link](../shared.md#y-18f5384d)** Y
+- **[Link](../shared.md#yara-366332a9)** Yara
+- **[Link](../shared.md#learner-0815286c)** Learner
+- **[Text](../shared.md#e-a9f51566)** E
+- **[H2](../shared.md#esperanza-bf65efcf)** Esperanza
+- **[Text](../shared.md#lawyer-f5fa3796)** Lawyer
+- **[Text](../shared.md#age-47-1591767a)** Age 47
+- **[Text](../shared.md#office-9e380d99)** Office
+- **[Link](../shared.md#start-with-a78c1dbf)** Start with
+- **[Link](../shared.md#esperanza-bf65efcf)** Esperanza
+- **Text** Esperanza runs her family-law practice from a standing desk. Her client folders sit in Nextcloud on the Core, and Paprika drafts first summaries that she checks line by line.
+- **Text** Paprika
+- **Text** is Esperanza’s Hermes agent. Drafts first summaries of a client's letters from the folder Esperanza connected.
+- **Text** Drafts only. Esperanza checks every line and signs herself.
+- **[H3](../shared.md#rented-before-on-the-core-now-9ba6aabf)** Rented before, on the Core now
+- **[Text](../shared.md#rented-before-984cc25e)** Rented before
+- **[Item](../shared.md#microsoft-office-033b4ae8)** Microsoft Office
+- **[Item](../shared.md#smallpdf-15569e9e)** Smallpdf
+- **[Item](../shared.md#dropbox-4750d0a1)** Dropbox
+- **[Text](../shared.md#on-the-core-now-2ab07625)** On the Core now
+- **[Link](../shared.md#hermes-66e0988d)** Hermes
+- **[Link](../shared.md#companion-memory-007f97ae)** Companion Memory
+- **[Link](../shared.md#onlyoffice-desktop-editors-20e6fb4f)** ONLYOFFICE Desktop Editors
+- **[Link](../shared.md#stirling-pdf-ebd60128)** Stirling-PDF
+- **[Link](../shared.md#nextcloud-337128aa)** Nextcloud
+- **[Text](../shared.md#the-kitchen-c1fe1d9c)** The kitchen
+- **H3** Esperanza checks the summary
+- **Text** Paprika drafts a summary of letters from a client folder Esperanza connected to Companion Memory. In the kitchen, Esperanza checks each line against the originals.
+- **[Link](../shared.md#companion-memory-007f97ae)** Companion Memory
+- **[Text](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
+- **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
+- **[Item](../shared.md#before-9bb72500)** Before
+- **Item** A first summary of a long letter file meant reading every page twice before drafting a line.
+- **[Item](../shared.md#now-fe18013d)** Now
+- **Item** Paprika drafts the summary on the Core from the folder Esperanza connected. She checks every line against the letters before it goes anywhere.
+- **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
+- **Item** Connect the client folder to Companion Memory
+- **Item** Ask Paprika for a first summary
+- **Item** Check each line against the letters
+- **[Text](../shared.md#good-to-know-aab76851)** Good to know
+- **[Text](../shared.md#companion-memory-keeps-your-digital-li-ab08a6b4)** Companion Memory keeps your digital life on your disk, so your agents know your context.
+- **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
+- **H3** The supplier letter, redrafted
+- **Text** Esperanza redrafts the shop's supplier letter in ONLYOFFICE Desktop Editors on the Core, at the standing desk. Takumi reads the final copy there before it goes.
+- **[Link](../shared.md#onlyoffice-desktop-editors-20e6fb4f)** ONLYOFFICE Desktop Editors
+- **[Text](../shared.md#alternative-to-microsoft-office-0bca5616)** alternative to Microsoft Office
+- **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
+- **[Item](../shared.md#before-9bb72500)** Before
+- **Item** Letters were redrafted in Microsoft Office on two laptops, and the latest version was whichever one was saved last.
+- **[Item](../shared.md#now-fe18013d)** Now
+- **Item** ONLYOFFICE Desktop Editors opens the letter in a browser session from the Core, so there is one copy to redraft.
+- **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
+- **Item** Open the letter in the browser session
+- **Item** Redraft the paragraphs she wants changed
+- **Item** Save it for Takumi to read
+- **[Text](../shared.md#good-to-know-aab76851)** Good to know
+- **Text** ONLYOFFICE Desktop Editors writes documents, spreadsheets and slides with a full office suite in your browser.
+- **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
+- **H3** The exhibits go in her order
+- **Text** The evening before a filing, Esperanza lays the paper index on the standing desk. She merges the exhibit PDFs in Stirling-PDF in the order she set.
+- **[Link](../shared.md#stirling-pdf-ebd60128)** Stirling-PDF
+- **[Text](../shared.md#alternative-to-smallpdf-6c67f93c)** alternative to Smallpdf
+- **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
+- **[Item](../shared.md#before-9bb72500)** Before
+- **Item** Loose exhibit PDFs went through Smallpdf to become one bundle, in whatever order they were uploaded.
+- **[Item](../shared.md#now-fe18013d)** Now
+- **Item** Stirling-PDF merges the exhibits on the Core, in the order of the paper index laid beside the keyboard.
+- **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
+- **Item** Lay the paper index on the desk
+- **Item** Add each PDF in the index order
+- **Item** Merge them into one bundle
+- **[Text](../shared.md#good-to-know-aab76851)** Good to know
+- **[Text](../shared.md#stirling-pdf-merges-splits-compresses-d38ab224)** Stirling-PDF merges, splits, compresses and converts PDFs on your own Core.
+- **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
+- **H3** One Nextcloud, two folders
+- **Text** The practice keeps its client folders in Nextcloud on the Core, and the shop keeps its papers in another folder. Esperanza opens hers beside the ladder shelf.
+- **[Link](../shared.md#nextcloud-337128aa)** Nextcloud
+- **[Text](../shared.md#alternative-to-dropbox-8cfeb00e)** alternative to Dropbox
+- **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
+- **[Item](../shared.md#before-9bb72500)** Before
+- **Item** The practice's client folders sat in Dropbox, and the shop's papers shared the same sign-in.
+- **[Item](../shared.md#now-fe18013d)** Now
+- **Item** Nextcloud keeps the client folders on the Core, and the shop's papers sit in a folder of their own.
+- **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
+- **[Item](../shared.md#create-a-folder-for-each-client-e38f4c37)** Create a folder for each client
+- **Item** Keep the shop's papers in their own folder
+- **Item** Open a client's folder beside the shelf
+- **[Text](../shared.md#good-to-know-aab76851)** Good to know
+- **[Text](../shared.md#nextcloud-keeps-your-files-calendar-an-3b754d31)** Nextcloud keeps your files, calendar and contacts on your own Core, synced to your devices.
+- **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
+- **[H3](../shared.md#real-screenshots-of-6bc05d3b)** Real screenshots of
+- **[H3](../shared.md#esperanza-bf65efcf)** Esperanza
+- **[H3](../shared.md#s-apps-407ec3ce)** ’s apps
+- **[Item](../shared.md#real-screenshot-of-companion-memory-wi-9db7f83a)** Real screenshot of Companion Memory with sample data. Not a recording of this family.
+- **[Text](../shared.md#t-e632b709)** T
+- **[H2](../shared.md#takumi-4891ae60)** Takumi
+- **[Text](../shared.md#business-owner-f2875fb9)** Business-owner
+- **[Text](../shared.md#age-45-0493039a)** Age 45
+- **[Text](../shared.md#library-nook-0259ebb1)** Library nook
+- **[Link](../shared.md#start-with-a78c1dbf)** Start with
+- **[Link](../shared.md#takumi-4891ae60)** Takumi
+- **Text** Takumi runs the bike shop in the building and keeps its books at the writing desk in the library nook. Matcha sorts the shop's product photos by part number, and he checks the folders himself.
+- **Text** Matcha
+- **Text** is Takumi’s OpenClaw agent. Renames and sorts the shop's product photos from the part numbers Takumi types.
+- **Text** One folder at a time. Takumi checks each folder before anything goes up.
+- **[H3](../shared.md#rented-before-on-the-core-now-9ba6aabf)** Rented before, on the Core now
+- **[Text](../shared.md#rented-before-984cc25e)** Rented before
+- **[Item](../shared.md#mailchimp-9ddaab18)** Mailchimp
+- **[Item](../shared.md#airtable-61a463ae)** Airtable
+- **[Item](../shared.md#freshbooks-23ab52fd)** FreshBooks
+- **[Item](../shared.md#todoist-764d4c6d)** Todoist
+- **[Item](../shared.md#evernote-5213036e)** Evernote
+- **[Text](../shared.md#on-the-core-now-2ab07625)** On the Core now
+- **[Link](../shared.md#keila-9db9bf1b)** Keila
+- **[Link](../shared.md#grist-05e7a904)** Grist
+- **[Link](../shared.md#invio-da5a7d8c)** Invio
+- **[Link](../shared.md#vikunja-7359a444)** Vikunja
+- **[Link](../shared.md#papra-fbb07850)** Papra
+- **[Link](../shared.md#openclaw-webcli-4ada925d)** OpenClaw WebCLI
+- **Text** The long living room
+- **H3** Spring service reminders
+- **Text** Takumi uses Keila to write a spring reminder for customers whose bikes are due for a service. He sends it through an outside mail provider.
+- **[Link](../shared.md#keila-9db9bf1b)** Keila
+- **[Text](../shared.md#alternative-to-mailchimp-3e30848b)** alternative to Mailchimp
+- **[Text](../shared.md#delivery-depends-on-the-mail-provider-3b8a8082)** Delivery depends on the mail provider.
+- **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
+- **[Item](../shared.md#before-9bb72500)** Before
+- **Item** Every customer got the same shop note, whether their bike was due a service or not.
+- **[Item](../shared.md#now-fe18013d)** Now
+- **Item** Keila holds the list on the Core, and Takumi sends the reminder only to the customers whose bikes are due. An outside mail provider delivers it.
+- **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
+- **Item** Pick the customers with bikes due
+- **Item** Write the spring reminder
+- **[Item](../shared.md#send-it-through-the-mail-provider-7771e387)** Send it through the mail provider
+- **[Text](../shared.md#good-to-know-aab76851)** Good to know
+- **Text** Keila sends newsletters and email campaigns from your own Core.
+- **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
+- **[Text](../shared.md#the-kitchen-c1fe1d9c)** The kitchen
+- **H3** Takumi plans the parts order
+- **Text** Takumi counts inner tubes and brake pads at the shop on Friday. Back in the kitchen, he enters the counts in Grist for Saturday's order.
+- **[Link](../shared.md#grist-05e7a904)** Grist
+- **[Text](../shared.md#alternative-to-airtable-c1af3c42)** alternative to Airtable
+- **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
+- **[Item](../shared.md#before-9bb72500)** Before
+- **Item** The shop's stock count sat in an Airtable base, apart from the order list.
+- **[Item](../shared.md#now-fe18013d)** Now
+- **Item** Grist keeps the stock in a table stored as a SQLite file on the Core. Takumi's counts and the order sit side by side.
+- **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
+- **Item** Count the tubes, chains and pads
+- **Item** Type the counts into the stock table
+- **Item** Write the order from what is low
+- **[Text](../shared.md#good-to-know-aab76851)** Good to know
+- **[Text](../shared.md#grist-is-a-spreadsheet-database-with-r-85ba4494)** Grist is a spreadsheet-database with real Python formulas, stored as a SQLite file you can copy.
+- **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
+- **H3** Invoicing the repairs
+- **Text** Takumi used FreshBooks for bike repairs. At his desk, he turns today’s repair tags into invoices with Invio on his Core.
+- **[Link](../shared.md#invio-da5a7d8c)** Invio
+- **[Text](../shared.md#alternative-to-freshbooks-56bf74d1)** alternative to FreshBooks
+- **Text** Client links only work for people who can reach the Core.
+- **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
+- **[Item](../shared.md#before-9bb72500)** Before
+- **Item** Repair invoices were built in FreshBooks, and each bike's history lived in a separate notebook.
+- **[Item](../shared.md#now-fe18013d)** Now
+- **Item** Invio keeps the invoices on the Core. Takumi prints each one for the customer at the counter.
+- **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
+- **Item** Open the day's repair tags
+- **Item** Raise one invoice for each bike
+- **Item** Print it for the customer
+- **[Text](../shared.md#good-to-know-aab76851)** Good to know
+- **Text** Invio creates and shares invoices, with client links for people who can reach your Core.
+- **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
+- **H3** A due date on every repair
+- **Text** Each repair gets a task in Vikunja on the Core with the pick-up date. When a customer calls, Takumi reads the date from the list.
+- **[Link](../shared.md#vikunja-7359a444)** Vikunja
+- **[Text](../shared.md#alternative-to-todoist-1aaf6431)** alternative to Todoist
+- **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
+- **[Item](../shared.md#before-9bb72500)** Before
+- **Item** Repair dates lived on paper tags and in Takumi's head, and a late bike was noticed when the customer called.
+- **[Item](../shared.md#now-fe18013d)** Now
+- **Item** Vikunja keeps each repair as a task with a due date and a reminder on the Core.
+- **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
+- **Item** Add a task for each bike
+- **Item** Set the pick-up date as the due date
+- **Item** Tick it off when the bike goes home
+- **[Text](../shared.md#good-to-know-aab76851)** Good to know
+- **[Text](../shared.md#vikunja-gives-you-lists-boards-and-cal-755daa44)** Vikunja gives you lists, boards and calendars for tasks, with reminders and recurring jobs.
+- **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
+- **H3** Is the frame under warranty?
+- **Text** A customer calls about a bike frame. Takumi opens the warranty card he scanned into Papra and checks the date on the receipt beside it.
+- **[Link](../shared.md#papra-fbb07850)** Papra
+- **[Text](../shared.md#alternative-to-evernote-ca75ad69)** alternative to Evernote
+- **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
+- **[Item](../shared.md#before-9bb72500)** Before
+- **Item** Warranty cards went into a shoebox, and the scans of them sat in Evernote under no heading anyone remembered.
+- **[Item](../shared.md#now-fe18013d)** Now
+- **Item** Papra archives each card with its receipt on the Core, so the right one turns up while the customer is still on the line.
+- **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
+- **Item** Scan the card when the bike is sold
+- **Item** File it beside the receipt in Papra
+- **Item** Find it when the customer calls
+- **[Text](../shared.md#good-to-know-aab76851)** Good to know
+- **[Text](../shared.md#papra-archives-the-receipts-warranties-91d47946)** Papra archives the receipts, warranties and contracts you rarely look at, until you need them.
+- **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
+- **H3** Matcha names the product photos
+- **Text** Matcha renames the week's product photos by part number, using the list Takumi typed. Takumi checks the folders before the shop's listing goes up.
+- **[Link](../shared.md#openclaw-a7b90ee8)** OpenClaw
+- **[Text](../shared.md#scripted-fd4f9ff2)** Scripted
+- **Text** Matcha: “The photos are renamed and sorted. Please check a few before you list them.”
+- **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
+- **[Item](../shared.md#before-9bb72500)** Before
+- **Item** Photos from the shop's phone arrived with camera numbers for names, and each one was renamed by hand.
+- **[Item](../shared.md#now-fe18013d)** Now
+- **Item** Matcha renames each photo from Takumi's list and moves it to the right folder. He checks the folders before anything goes online.
+- **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
+- **Item** Type the list of part numbers
+- **Item** Ask Matcha for a naming plan for the photos
+- **Item** Check the folders, then list the parts
+- **[Text](../shared.md#good-to-know-aab76851)** Good to know
+- **[Text](../shared.md#openclaw-is-an-agent-with-browser-auto-533348a8)** OpenClaw is an agent with browser automation and tool use, running in a sandboxed app on your Core.
+- **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
+- **[H3](../shared.md#real-screenshots-of-6bc05d3b)** Real screenshots of
+- **[H3](../shared.md#takumi-4891ae60)** Takumi
+- **[H3](../shared.md#s-apps-407ec3ce)** ’s apps
+- **[Item](../shared.md#real-screenshot-of-grist-from-a-compan-9a8a12d1)** Real screenshot of Grist from a Companion Hub QA run. Not a recording of this family.
+- **[Text](../shared.md#a-559aead0)** A
+- **[H2](../shared.md#anouk-d3a8c575)** Anouk
+- **[Text](../shared.md#gamer-f5dea2a5)** Gamer
+- **[Text](../shared.md#age-16-eba308a8)** Age 16
+- **Text** Living room
+- **[Link](../shared.md#start-with-a78c1dbf)** Start with
+- **[Link](../shared.md#anouk-d3a8c575)** Anouk
+- **Text** Anouk plays from the sofa in the long living room, on a laptop in her lap. She turns her revision into quests and builds her playlists from the family's music files.
+- **[H3](../shared.md#rented-before-on-the-core-now-9ba6aabf)** Rented before, on the Core now
+- **[Text](../shared.md#rented-before-984cc25e)** Rented before
+- **[Item](../shared.md#midjourney-d019cd1d)** Midjourney
+- **[Item](../shared.md#geforce-now-ca115ad4)** GeForce Now
+- **Item** Habitify
+- **[Item](../shared.md#rocket-money-f4b050b4)** Rocket Money
+- **[Text](../shared.md#on-the-core-now-2ab07625)** On the Core now
+- **[Link](../shared.md#comfyui-a96e259b)** ComfyUI
+- **[Link](../shared.md#steam-headless-c8535ac6)** Steam Headless
+- **[Link](../shared.md#habitica-8ec2f603)** Habitica
+- **[Link](../shared.md#wallos-f7e32d46)** Wallos
+- **H3** Concept art by the hearth
+- **Text** By the hearth, Anouk feeds a character description into a ComfyUI pipeline on the Core. Three sketches come back, and she redraws the best one in her game notes.
+- **[Link](../shared.md#comfyui-a96e259b)** ComfyUI
+- **[Text](../shared.md#alternative-to-midjourney-293ead20)** alternative to Midjourney
+- **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
+- **[Item](../shared.md#before-9bb72500)** Before
+- **Item** Anouk's character sketches came from Midjourney prompts, and each result stayed in that service.
+- **[Item](../shared.md#now-fe18013d)** Now
+- **Item** ComfyUI turns the description into sketches on the Core, and she keeps them in a folder beside her game notes.
+- **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
+- **Item** Write the character description
+- **Item** Run the pipeline and look at the sketches
+- **Item** Keep the best one in her folder
+- **[Text](../shared.md#good-to-know-aab76851)** Good to know
+- **[Text](../shared.md#comfyui-generates-images-with-node-bas-4b5df227)** ComfyUI generates images with node-based pipelines on your own AMD GPU.
+- **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
+- **H3** The match starts on the sofa
+- **Text** Anouk's game runs on the Core, and her laptop shows it in a browser tab. She signs in with her own Valve account.
+- **[Link](../shared.md#steam-headless-c8535ac6)** Steam Headless
+- **[Text](../shared.md#alternative-to-geforce-now-1f225b21)** alternative to GeForce Now
+- **[Text](../shared.md#steam-needs-a-valve-account-a-core-may-78b11a41)** Steam needs a Valve account. A Core may lack the graphics power a game wants.
+- **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
+- **[Item](../shared.md#before-9bb72500)** Before
+- **Item** Steam lived on the laptop on Anouk's knees, and so did every download.
+- **[Item](../shared.md#now-fe18013d)** Now
+- **Item** Steam Headless runs her Steam session on the Core. The laptop only opens it in a browser tab, and Valve still keeps the account and the library.
+- **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
+- **Item** Sign in with her own Valve account
+- **[Item](../shared.md#open-the-session-in-a-browser-tab-fff50ebd)** Open the session in a browser tab
+- **Item** Pick a game from her library
+- **[Text](../shared.md#good-to-know-aab76851)** Good to know
+- **[Text](../shared.md#steam-headless-runs-steam-on-your-core-8d508d49)** Steam Headless runs Steam on your Core and plays it in a browser on a screen in the house.
+- **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
+- **Text** Anouk's room
+- **H3** Anouk turns revision into quests
+- **Text** Anouk makes a quest in Habitica for each mock exam topic. From her bed, she ticks off the topics she's covered and checks her level.
+- **[Link](../shared.md#habitica-8ec2f603)** Habitica
+- **[Text](../shared.md#alternative-to-habitify-e6862504)** alternative to Habitify
+- **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
+- **[Item](../shared.md#before-9bb72500)** Before
+- **Item** Anouk logged her revision habits in Habitify.
+- **[Item](../shared.md#now-fe18013d)** Now
+- **Item** Anouk keeps her revision quests in Habitica on the Core. She checks her level at the end of the week.
+- **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
+- **Item** Add a quest for each mock-exam topic
+- **Item** Tick the topic off when it is done
+- **Item** Check the level on Sunday
+- **[Text](../shared.md#good-to-know-aab76851)** Good to know
+- **[Text](../shared.md#habitica-turns-habits-and-chores-into-3accd34d)** Habitica turns habits and chores into a game with levels and quests.
+- **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
+- **Text** Anouk's room
+- **H3** Reminders before each renewal
+- **Text** Anouk lists her game and music subscriptions in Wallos. A reminder arrives before each renewal, and she decides whether to keep it.
+- **[Link](../shared.md#wallos-f7e32d46)** Wallos
+- **[Text](../shared.md#alternative-to-rocket-money-1d61c4e9)** alternative to Rocket Money
+- **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
+- **[Item](../shared.md#before-9bb72500)** Before
+- **Item** Rocket Money listed Anouk's subscriptions, and each renewal still came as a surprise.
+- **[Item](../shared.md#now-fe18013d)** Now
+- **Item** Wallos lists every subscription Anouk pays for on the Core and reminds her before each one renews.
+- **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
+- **Item** Add each subscription and its date
+- **[Item](../shared.md#read-the-reminder-before-the-date-f642af2e)** Read the reminder before the date
+- **Item** Decide whether to keep it
+- **[Text](../shared.md#good-to-know-aab76851)** Good to know
+- **Text** Wallos tracks every subscription you pay for and sends a reminder before it renews.
+- **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
+- **[H3](../shared.md#real-screenshots-of-6bc05d3b)** Real screenshots of
+- **[H3](../shared.md#anouk-d3a8c575)** Anouk
+- **[H3](../shared.md#s-apps-407ec3ce)** ’s apps
+- **[Item](../shared.md#real-screenshot-of-comfyui-from-a-comp-6b0e8e17)** Real screenshot of ComfyUI from a Companion Hub QA run. Not a recording of this family.
+- **[Text](../shared.md#y-18f5384d)** Y
+- **[H2](../shared.md#yara-366332a9)** Yara
+- **[Text](../shared.md#learner-0815286c)** Learner
+- **[Text](../shared.md#age-14-c538df04)** Age 14
+- **[Text](../shared.md#bedroom-three-38b5c95f)** Bedroom three
+- **[Link](../shared.md#start-with-a78c1dbf)** Start with
+- **[Link](../shared.md#yara-366332a9)** Yara
+- **Text** Yara has the bedroom at the end of the hall. She checks her Spanish, plans her essays and reads her book club novel with tools that each do one job on the Core.
+- **[H3](../shared.md#rented-before-on-the-core-now-9ba6aabf)** Rented before, on the Core now
+- **[Text](../shared.md#rented-before-984cc25e)** Rented before
+- **[Item](../shared.md#deepl-35d1922b)** DeepL
+- **[Item](../shared.md#miro-4eed7335)** Miro
+- **[Item](../shared.md#google-workspace-e12154eb)** Google Workspace
+- **[Item](../shared.md#apple-books-4bf9b828)** Apple Books
+- **[Text](../shared.md#on-the-core-now-2ab07625)** On the Core now
+- **[Link](../shared.md#libretranslate-3c04e287)** LibreTranslate
+- **[Link](../shared.md#tldraw-c5c4f383)** tldraw
+- **[Link](../shared.md#collabora-online-7540b096)** Collabora Online
+- **[Link](../shared.md#booklore-c484f328)** BookLore
+- **[Text](../shared.md#the-kitchen-c1fe1d9c)** The kitchen
+- **H3** Two lines to rewrite
+- **Text** At the breakfast bar, Yara types her Spanish paragraph into LibreTranslate. Reading the English translation back, she spots two lines to rewrite.
+- **[Link](../shared.md#libretranslate-3c04e287)** LibreTranslate
+- **[Text](../shared.md#alternative-to-deepl-e2f0f9f3)** alternative to DeepL
+- **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
+- **[Item](../shared.md#before-9bb72500)** Before
+- **Item** Yara pasted her homework into DeepL to see whether it said what she meant.
+- **[Item](../shared.md#now-fe18013d)** Now
+- **Item** LibreTranslate translates text on the Core. Yara writes the Spanish herself and reads the English back to check it.
+- **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
+- **Item** Write the paragraph by hand
+- **[Item](../shared.md#paste-it-into-libretranslate-3c93653d)** Paste it into LibreTranslate
+- **Item** Fix the lines that read differently
+- **[Text](../shared.md#good-to-know-aab76851)** Good to know
+- **[Text](../shared.md#libretranslate-translates-text-and-doc-a545de0a)** LibreTranslate translates text and documents on your own Core.
+- **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
+- **H3** Yara plans her history essay
+- **Text** Yara gives each cause its own note on a tldraw board. She moves the notes around until she knows which point to make first.
+- **[Link](../shared.md#tldraw-c5c4f383)** tldraw
+- **[Text](../shared.md#alternative-to-miro-b4b46550)** alternative to Miro
+- **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
+- **[Item](../shared.md#before-9bb72500)** Before
+- **Item** Yara planned her essays on sticky notes that curled and fell off the wall.
+- **[Item](../shared.md#now-fe18013d)** Now
+- **Item** tldraw keeps the notes on an infinite board on the Core, so she can drag them into a new order.
+- **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
+- **Item** Add a note for each cause
+- **Item** Drag the notes into order
+- **Item** Write the essay from the board
+- **[Text](../shared.md#good-to-know-aab76851)** Good to know
+- **[Text](../shared.md#tldraw-is-a-shared-whiteboard-on-an-in-01138ed5)** tldraw is a shared whiteboard on an infinite canvas.
+- **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
+- **H3** Two laptops, one set of slides
+- **Text** Yara and Anouk open the same slides in Collabora Online from two laptops. Each edit shows in the other's tab as it happens.
+- **[Link](../shared.md#collabora-online-7540b096)** Collabora Online
+- **[Text](../shared.md#alternative-to-google-workspace-5b198117)** alternative to Google Workspace
+- **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
+- **[Item](../shared.md#before-9bb72500)** Before
+- **Item** The class talk's slides were built in Google Workspace and passed back and forth by message.
+- **[Item](../shared.md#now-fe18013d)** Now
+- **Item** Collabora Online opens one file from the Core in both browsers. Yara and Anouk edit the same slides together.
+- **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
+- **Item** Open the slides from the Core
+- **Item** Split the talk between the two laptops
+- **Item** Read it through before Monday
+- **[Text](../shared.md#good-to-know-aab76851)** Good to know
+- **Text** Collabora Online edits documents, spreadsheets and presentations together in the browser.
+- **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
+- **[Text](../shared.md#out-on-the-terrace-c3441297)** Out on the terrace
+- **H3** Book club out on the terrace
+- **Text** Yara's book club picks a novel as an ebook. She keeps it in BookLore on the Core and reads it on the terrace.
+- **[Link](../shared.md#booklore-c484f328)** BookLore
+- **[Text](../shared.md#alternative-to-apple-books-7c863a32)** alternative to Apple Books
+- **[Text](../shared.md#booklore-fetches-covers-and-details-fr-4bb0e7d0)** BookLore fetches covers and details from outside.
+- **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
+- **[Item](../shared.md#before-9bb72500)** Before
+- **Item** Yara's book club reads were bought in Apple Books, and the library stayed inside that one app.
+- **[Item](../shared.md#now-fe18013d)** Now
+- **Item** BookLore keeps the ebook in a library on the Core and opens it in a browser, so Yara reads wherever the home Wi-Fi reaches.
+- **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
+- **Item** Add the ebook to the family library
+- **Item** Open it in a browser on her laptop
+- **Item** Read it out on the terrace
+- **[Text](../shared.md#good-to-know-aab76851)** Good to know
+- **[Text](../shared.md#booklore-manages-and-reads-books-comic-3174761a)** BookLore manages and reads books, comics and PDFs, with automatic covers and metadata.
+- **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
+- **[H2](../shared.md#around-the-house-24e04af6)** Around the house
+- **Text** The long living room
+- **H3** Checks on the bike shop website
+- **Text** Uptime Kuma checks the bike shop's website from the Core every few minutes. If the site stops responding to a check, the family gets an alert.
+- **[Link](../shared.md#uptime-kuma-69dadfc0)** Uptime Kuma
+- **[Text](../shared.md#alternative-to-datadog-12c66daf)** alternative to Datadog
+- **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
+- **[Item](../shared.md#before-9bb72500)** Before
+- **Item** When the shop's website went down, the family found out from a customer's message.
+- **[Item](../shared.md#now-fe18013d)** Now
+- **Item** Uptime Kuma checks the shop's website on a schedule. It alerts the family if the site stops responding to a check.
+- **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
+- **Item** Add the shop's website as a check
+- **Item** Set how often the Core looks
+- **Item** Choose who gets the alert
+- **[Text](../shared.md#good-to-know-aab76851)** Good to know
+- **[Text](../shared.md#uptime-kuma-watches-your-sites-and-ser-1c9a8db9)** Uptime Kuma watches your sites and services and sends an alert when one goes down.
+- **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
+- **Text** The long living room
+- **H3** A wheel delivery before opening
+- **Text** The courier has six wheels for the bike shop and the wrong door. Upstairs, the family opens the building manual in BookStack and reads out directions to the yard.
+- **[Link](../shared.md#bookstack-4b62ec52)** BookStack
+- **[Text](../shared.md#alternative-to-confluence-99e5f649)** alternative to Confluence
+- **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
+- **[Item](../shared.md#before-9bb72500)** Before
+- **Item** A note on the fridge gave one delivery entrance and the old Confluence page gave another. The courier often rang from the wrong door.
+- **[Item](../shared.md#now-fe18013d)** Now
+- **Item** The building manual in BookStack on the Core has separate chapters for the flat and the shop. The shop page gives drivers the right entrance.
+- **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
+- **Item** Add the shop’s delivery entrance to the manual
+- **Item** List the courier’s number beside it
+- **Item** Check the directions before ringing the driver
+- **[Text](../shared.md#good-to-know-aab76851)** Good to know
+- **[Text](../shared.md#bookstack-writes-a-wiki-or-a-set-of-ma-bd265bc7)** BookStack writes a wiki or a set of manuals in books, chapters and pages, with search and history.
+- **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
+- **[Text](../shared.md#the-kitchen-c1fe1d9c)** The kitchen
+- **H3** Dinner chosen in turn
+- **Text** In KitchenOwl on the Core, each night has a name beside it, and that person picks the dish. The shopping list follows the plan.
+- **[Link](../shared.md#kitchenowl-91722405)** KitchenOwl
+- **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
+- **[Item](../shared.md#before-9bb72500)** Before
+- **Item** Dinner was decided at six each evening, and the shopping list was written for a plan that did not exist.
+- **[Item](../shared.md#now-fe18013d)** Now
+- **Item** KitchenOwl plans the week's dinners on the Core, and the shopping list is built from the plan.
+- **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
+- **Item** Put a name beside each night
+- **Item** Let that person pick the dish
+- **Item** Read the shopping list before the run
+- **[Text](../shared.md#good-to-know-aab76851)** Good to know
+- **[Text](../shared.md#kitchenowl-is-a-shared-grocery-list-re-130a644d)** KitchenOwl is a shared grocery list, recipe book, meal planner and expense tracker for the household.
+- **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
+- **[H2](../shared.md#a-day-in-the-house-1c4cced5)** A day in the house
+- **[Text](../shared.md#one-ordinary-day-in-the-order-it-happe-119b37f8)** One ordinary day, in the order it happens. Each line opens the moment above.
+- **[H3](../shared.md#morning-e9376a28)** Morning
+- **[Item](../shared.md#e-a9f51566)** E
+- **[Text](../shared.md#esperanza-bf65efcf)** Esperanza
+- **Text** Esperanza redrafts the shop's supplier letter at the standing desk.
+- **Link** The supplier letter, redrafted
+- **[Item](../shared.md#t-e632b709)** T
+- **[Text](../shared.md#takumi-4891ae60)** Takumi
+- **Text** Takumi turns the repair tags into invoices.
+- **Link** Invoicing the repairs
+- **[H3](../shared.md#afternoon-fb847b43)** Afternoon
+- **[Item](../shared.md#e-a9f51566)** E
+- **[Text](../shared.md#esperanza-bf65efcf)** Esperanza
+- **Text** The exhibits go into one bundle before tomorrow's filing.
+- **Link** The exhibits go in her order
+- **[H3](../shared.md#after-school-3894d495)** After school
+- **[Item](../shared.md#y-18f5384d)** Y
+- **[Text](../shared.md#yara-366332a9)** Yara
+- **Text** Yara checks her Spanish paragraph at the counter.
+- **Link** Two lines to rewrite
+- **[Item](../shared.md#a-559aead0)** A
+- **[Text](../shared.md#anouk-d3a8c575)** Anouk
+- **Text** Anouk starts a session from the sofa.
+- **Link** The match starts on the sofa
+- **[Item](../shared.md#a-559aead0)** A
+- **[Text](../shared.md#anouk-d3a8c575)** Anouk
+- **Text** Anouk ticks off tonight's revision quest.
+- **Link** Anouk turns revision into quests
+- **[H3](../shared.md#weekend-25014bff)** Weekend
+- **[Item](../shared.md#y-18f5384d)** Y
+- **[Text](../shared.md#yara-366332a9)** Yara
+- **Text** Yara takes her book club novel out to the terrace.
+- **Link** Book club out on the terrace
+- **[Item](../shared.md#t-e632b709)** T
+- **[Text](../shared.md#takumi-4891ae60)** Takumi
+- **Text** Takumi writes the shop's spring note.
+- **Link** Spring service reminders
+- **[H2](../shared.md#the-home-36476585)** The home
+- **Text** A white glass pavilion sits on the stone roof of a corner building, above two shops. A long stair climbs from the pavement to the terrace and the front door. Inside, a long living room with a hearth opens onto a library nook and the kitchen.
+- **[Item](../shared.md#1-storey-a3ab28de)** 1 storey
+- **[Item](../shared.md#134-m-272098d2)** 134 m²
+- **Item** 13 rooms
+- **H3** Living room
+- **Text** The Core on its console, a hearth, a long sofa and a lounge chair.
+- **[H3](../shared.md#library-nook-0259ebb1)** Library nook
+- **Text** A writing desk, two ladder shelves and a lounge chair by the entry.
+- **[H3](../shared.md#office-9e380d99)** Office
+- **Text** A standing desk, a ladder shelf and a shell chair.
+- **[H3](../shared.md#kitchen-d98e82ae)** Kitchen
+- **Text** A breakfast bar with three stools, and the range along the wall.
+- **[H3](../shared.md#bedroom-three-38b5c95f)** Bedroom three
+- **Text** A bed under a wall hanging, with a rubber plant in the corner.
+- **[Text](../shared.md#penthouse-e25d47b2)** Penthouse
+- **Text** Esperanza in the office, Takumi in the library nook, Anouk in the living room, Yara in the bedroom three
+- **[Text](../shared.md#scroll-the-plan-sideways-to-see-all-of-1718f6ba)** Scroll the plan sideways to see all of it.
+- **[Link](../shared.md#e-a9f51566)** E
+- **[Link](../shared.md#t-e632b709)** T
+- **[Link](../shared.md#a-559aead0)** A
+- **[Link](../shared.md#y-18f5384d)** Y
+- **[Text](../shared.md#a-diagram-of-the-rooms-drawn-from-the-fdbe33c4)** A diagram of the rooms, drawn from the home’s layout. It leaves out walls, doors and stairs. The pins show the room each person uses, and a square marks the Companion Core.
+- **[H2](../shared.md#what-runs-on-the-core-2929fee1)** What runs on the Core
+- **[Text](../shared.md#which-service-do-you-use-today-find-it-695238e6)** Which service do you use today? Find it below, then open the app’s Hub listing to check its privacy label.
+- **[Text](../shared.md#companion-hub-lists-these-apps-at-no-c-1f4a63d3)** Companion Hub lists these apps at no charge. Hardware, hosting, licenses and connected services can cost extra. Listings checked 2026-12-16.
+- **[Link](../shared.md#hermes-66e0988d)** Hermes
+- **[Item](../shared.md#from-nous-research-c619b4a6)** From Nous Research
+- **[Summary](../shared.md#privacy-label-cd25bcbe)** Privacy label
+- **[Text](../shared.md#data-categories-on-the-hub-label-inclu-3d795b98)** Data categories on the Hub label include user content, identifiers, app performance and error data.
+- **[Link](../shared.md#uptime-kuma-69dadfc0)** Uptime Kuma
+- **[Item](../shared.md#alternative-to-datadog-de3e2371)** Alternative to Datadog
+- **[Summary](../shared.md#privacy-label-cd25bcbe)** Privacy label
+- **[Text](../shared.md#data-categories-on-the-hub-label-inclu-5cc8c414)** Data categories on the Hub label include identifiers, app performance and error data, sensitive information, user content, usage data.
+- **[Link](../shared.md#bookstack-4b62ec52)** BookStack
+- **[Item](../shared.md#alternative-to-confluence-37f44bd5)** Alternative to Confluence
+- **[Summary](../shared.md#privacy-label-cd25bcbe)** Privacy label
+- **[Text](../shared.md#data-categories-on-the-hub-label-inclu-9e0dbf69)** Data categories on the Hub label include user content, contact details.
+- **[Link](../shared.md#comfyui-a96e259b)** ComfyUI
+- **[Item](../shared.md#alternative-to-midjourney-946a2ada)** Alternative to Midjourney
+- **[Summary](../shared.md#privacy-label-cd25bcbe)** Privacy label
+- **[Text](../shared.md#data-categories-on-the-hub-label-inclu-a0384b72)** Data categories on the Hub label include user content.
+- **[Link](../shared.md#steam-headless-c8535ac6)** Steam Headless
+- **[Item](../shared.md#alternative-to-geforce-now-f8d0a0f8)** Alternative to GeForce Now
+- **[Summary](../shared.md#privacy-label-cd25bcbe)** Privacy label
+- **[Text](../shared.md#data-categories-on-the-hub-label-inclu-06d4cc82)** Data categories on the Hub label include identifiers, usage data.
+- **[Link](../shared.md#keila-9db9bf1b)** Keila
+- **[Item](../shared.md#alternative-to-mailchimp-aabc72e4)** Alternative to Mailchimp
+- **[Summary](../shared.md#privacy-label-cd25bcbe)** Privacy label
+- **[Text](../shared.md#data-categories-on-the-hub-label-inclu-f3682064)** Data categories on the Hub label include contact details, user content, identifiers, usage data. The label also reports tracking involving usage data.
+- **[Link](../shared.md#kitchenowl-91722405)** KitchenOwl
+- **[Summary](../shared.md#privacy-label-cd25bcbe)** Privacy label
+- **[Text](../shared.md#data-categories-on-the-hub-label-inclu-66c107aa)** Data categories on the Hub label include contact details, user content, financial information, identifiers.
+- **[Link](../shared.md#grist-05e7a904)** Grist
+- **[Item](../shared.md#alternative-to-airtable-355205f7)** Alternative to Airtable
+- **[Summary](../shared.md#privacy-label-cd25bcbe)** Privacy label
+- **[Text](../shared.md#data-categories-on-the-hub-label-inclu-9783c791)** Data categories on the Hub label include user content, contact details, identifiers.
+- **[Link](../shared.md#libretranslate-3c04e287)** LibreTranslate
+- **[Item](../shared.md#alternative-to-deepl-94e84c6c)** Alternative to DeepL
+- **[Summary](../shared.md#privacy-label-cd25bcbe)** Privacy label
+- **[Text](../shared.md#data-categories-on-the-hub-label-inclu-429b8fff)** Data categories on the Hub label include identifiers, user content.
+- **[Link](../shared.md#companion-memory-007f97ae)** Companion Memory
+- **[Item](../shared.md#first-party-25439cc1)** First party
+- **[Summary](../shared.md#privacy-label-cd25bcbe)** Privacy label
+- **[Text](../shared.md#data-categories-on-the-hub-label-inclu-70164c1d)** Data categories on the Hub label include user content, app performance and error data.
+- **[Link](../shared.md#invio-da5a7d8c)** Invio
+- **[Item](../shared.md#alternative-to-freshbooks-9cc76344)** Alternative to FreshBooks
+- **[Summary](../shared.md#privacy-label-cd25bcbe)** Privacy label
+- **[Text](../shared.md#data-categories-on-the-hub-label-inclu-b02698ae)** Data categories on the Hub label include financial information, contact details, user content, identifiers.
+- **[Link](../shared.md#vikunja-7359a444)** Vikunja
+- **[Item](../shared.md#alternative-to-todoist-365d31e2)** Alternative to Todoist
+- **[Summary](../shared.md#privacy-label-cd25bcbe)** Privacy label
+- **[Text](../shared.md#data-categories-on-the-hub-label-inclu-1002c8f7)** Data categories on the Hub label include user content, identifiers, contact details.
+- **[Link](../shared.md#papra-fbb07850)** Papra
+- **[Item](../shared.md#alternative-to-evernote-b089724c)** Alternative to Evernote
+- **[Summary](../shared.md#privacy-label-cd25bcbe)** Privacy label
+- **[Text](../shared.md#data-categories-on-the-hub-label-inclu-dfe7c407)** Data categories on the Hub label include contact details, financial information, identifiers, sensitive information, user content, usage data.
+- **[Link](../shared.md#openclaw-webcli-4ada925d)** OpenClaw WebCLI
+- **[Item](../shared.md#from-the-openclaw-foundation-7d3a719e)** From the OpenClaw Foundation
+- **[Summary](../shared.md#privacy-label-cd25bcbe)** Privacy label
+- **[Text](../shared.md#data-categories-on-the-hub-label-inclu-3a9c663b)** Data categories on the Hub label include user content, browsing history, app performance and error data.
+- **[Link](../shared.md#habitica-8ec2f603)** Habitica
+- **Item** Alternative to Habitify
+- **[Summary](../shared.md#privacy-label-cd25bcbe)** Privacy label
+- **[Text](../shared.md#data-categories-on-the-hub-label-inclu-40115636)** Data categories on the Hub label include contact details, identifiers, user content, usage data.
+- **[Link](../shared.md#wallos-f7e32d46)** Wallos
+- **[Item](../shared.md#alternative-to-rocket-money-fe88928d)** Alternative to Rocket Money
+- **[Summary](../shared.md#privacy-label-cd25bcbe)** Privacy label
+- **[Text](../shared.md#data-categories-on-the-hub-label-inclu-140df2f4)** Data categories on the Hub label include financial information, identifiers, user content.
+- **[Link](../shared.md#onlyoffice-desktop-editors-20e6fb4f)** ONLYOFFICE Desktop Editors
+- **[Item](../shared.md#alternative-to-microsoft-office-500dc487)** Alternative to Microsoft Office
+- **[Summary](../shared.md#privacy-label-cd25bcbe)** Privacy label
+- **[Text](../shared.md#data-categories-on-the-hub-label-inclu-15bbe1eb)** Data categories on the Hub label include user content, identifiers.
+- **[Link](../shared.md#stirling-pdf-ebd60128)** Stirling-PDF
+- **[Item](../shared.md#alternative-to-smallpdf-d2538045)** Alternative to Smallpdf
+- **[Summary](../shared.md#privacy-label-cd25bcbe)** Privacy label
+- **[Text](../shared.md#data-categories-on-the-hub-label-inclu-4b28a079)** Data categories on the Hub label include user content, identifiers, usage data, app performance and error data. The label also reports tracking involving usage data.
+- **[Link](../shared.md#nextcloud-337128aa)** Nextcloud
+- **[Item](../shared.md#alternative-to-dropbox-a6478c9a)** Alternative to Dropbox
+- **[Summary](../shared.md#privacy-label-cd25bcbe)** Privacy label
+- **[Text](../shared.md#data-categories-on-the-hub-label-inclu-40115636)** Data categories on the Hub label include contact details, identifiers, user content, usage data.
+- **[Link](../shared.md#tldraw-c5c4f383)** tldraw
+- **[Item](../shared.md#alternative-to-miro-06f83c0a)** Alternative to Miro
+- **[Summary](../shared.md#privacy-label-cd25bcbe)** Privacy label
+- **[Text](../shared.md#data-categories-on-the-hub-label-inclu-a0384b72)** Data categories on the Hub label include user content.
+- **[Link](../shared.md#collabora-online-7540b096)** Collabora Online
+- **[Item](../shared.md#alternative-to-google-workspace-204bd458)** Alternative to Google Workspace
+- **[Summary](../shared.md#privacy-label-cd25bcbe)** Privacy label
+- **[Text](../shared.md#data-categories-on-the-hub-label-inclu-2a8060ea)** Data categories on the Hub label include user content, identifiers, sensitive information.
+- **[Link](../shared.md#booklore-c484f328)** BookLore
+- **[Item](../shared.md#alternative-to-apple-books-0bf38db0)** Alternative to Apple Books
+- **[Summary](../shared.md#privacy-label-cd25bcbe)** Privacy label
+- **[Text](../shared.md#data-categories-on-the-hub-label-inclu-1002c8f7)** Data categories on the Hub label include user content, identifiers, contact details.
+- **[Text](../shared.md#the-other-apps-in-these-stories-are-ma-a08556b9)** The other apps in these stories are made by other people, most of them open-source projects. Companion Intelligence did not make them. A logo belongs to its project. It shows which app is named beside it.
+- **[H2](../shared.md#how-it-runs-934baec2)** How it runs
+- **[Text](../shared.md#two-pieces-do-the-work-one-runs-on-the-7fb99b20)** Two pieces do the work. One runs on the Core. The other keeps track of your devices.
+- **[H3](../shared.md#companion-hub-31815573)** Companion Hub
+- **[Text](../shared.md#companion-hub-is-where-you-install-app-b2c8f73b)** Companion Hub is where you install apps on the Core. Pick one in the Companion Hub store and Hub sets it up. Installing apps uses the internet.
+- **[Item](../shared.md#real-screenshot-of-companion-hub-from-b7dc3acb)** Real screenshot of Companion Hub from a product tutorial capture. Not a recording of this family.
+- **[Item](../shared.md#real-screenshot-of-companion-hub-from-09564aa9)** Real screenshot of Companion Hub from a product tutorial capture, with sample data. The disk, CPU and memory figures are the capture machine's, not a Companion Core spec. Not a recording of this family.
+- **[H3](../shared.md#companion-account-8e331b8d)** Companion account
+- **[Text](../shared.md#your-companion-account-pairs-your-devi-fb9fa02f)** Your Companion account pairs your devices with the Hub and lists them. The apps and their files stay on the Core.
+- **[Item](../shared.md#real-screenshot-of-the-companion-accou-bfc622cc)** Real screenshot of the Companion account page from a product tutorial capture, with sample data. Not a recording of this family.
+- **[Item](../shared.md#real-screenshot-of-the-companion-accou-bfc622cc)** Real screenshot of the Companion account page from a product tutorial capture, with sample data. Not a recording of this family.
+- **[H2](../shared.md#how-the-core-starts-ccfdd1c1)** How the Core starts
+- **[Item](../shared.md#1-6b86b273)** 1
+- **[H3](../shared.md#plug-it-in-1afed767)** Plug it in.
+- **[Text](../shared.md#the-parcel-holds-the-companion-core-a-04829dfe)** The parcel holds the Companion Core, a power cable, a quick-start guide and a recovery USB drive. Companion OS is already on its drive. Plug it in and press the button.
+- **[Item](../shared.md#2-d4735e3a)** 2
+- **[H3](../shared.md#join-its-wi-fi-7ec6b2ef)** Join its Wi-Fi.
+- **[Text](../shared.md#the-core-opens-its-own-wi-fi-network-j-ea545501)** The Core opens its own Wi-Fi network. Join it from a phone, choose your home network from the list and enter its password.
+- **[Item](../shared.md#3-4e074085)** 3
+- **[H3](../shared.md#pick-your-apps-and-run-a439eea5)** Pick your apps and run.
+- **[Text](../shared.md#in-the-companion-hub-store-pick-your-f-10abb153)** In the Companion Hub store, pick your first agents and apps. Then walk away. Installing apps uses the internet.
+- **[Text](../shared.md#internet-steps-text)** Some steps use the internet: installing apps from the Companion Hub store, and any website or messaging service your agent talks to.
+- **[Link](../shared.md#previous-family-1bf2f121)** Previous family
+- **[Link](../shared.md#the-steyn-family-6f583042)** The Steyn family
+- **[Link](../shared.md#next-family-540b4600)** Next family
+- **[Link](../shared.md#the-penhallow-family-a7fa14ff)** The Penhallow family
+- **[H2](../shared.md#signoff-text)** UnCloud your life.
+- **Text** A practice, a shop and two sets of homework can live on one Companion Core. Browse the Companion Hub store and pick your first apps.
+- **[Link](../shared.md#compare-alternatives)** Compare alternatives
+- **[Link](../shared.md#core-cta)** See Companion Core
+- **[Link](../shared.md#open-the-picture-at-full-size-f0d3b002)** Open the picture at full size
+- **[Button](../shared.md#close-7d9eb7ac)** Close
+- **[Link](../shared.md#take-tour)** Take the tour
+- **[Text](../shared.md#companion-intelligence-1b68ac15)** Companion Intelligence
+- **[Link](../shared.md#virtual-homes-93705c23)** Virtual homes
+- **[Link](../shared.md#ci-computer-d66bf7ec)** ci.computer
+- **[Link](../shared.md#buy-companion-core-93138143)** Buy Companion Core
+- **[Link](../shared.md#download-companion-9135e363)** Download Companion
+- **[Link](../shared.md#docs-7af023c4)** Docs
+- **[Link](../shared.md#companion-hub-store-12568a5a)** Companion Hub store
+- **[Link](../shared.md#privacy-54a57c31)** Privacy
+- **[Link](../shared.md#terms-ede54899)** Terms
+- **[Text](../shared.md#fictional-family-text)** Fictional family. Real software.
+- **[Text](../shared.md#the-families-on-this-site-are-made-up-4c39c65d)** The families on this site are made up. They are not customers.
+- **[Text](../shared.md#launch-not-offer-text)** This site is not an offer for sale. See ci.computer for current Companion Core models and product details.
+- **[Text](../shared.md#scripted-scenes-text)** Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.
+- **[Text](../shared.md#stylised-art-text)** The Companion Core is drawn as a stylised illustration, not a photograph.
+- **[Text](../shared.md#attribution-agents-text)** Hermes is from Nous Research. OpenClaw is from the OpenClaw Foundation. Companion Hub packages both.
+- **[Text](../shared.md#not-frontier-text)** A Core runs capable open models, not the largest frontier models. If you need the best model in the world this month, a subscription buys that.
+- **[Text](../shared.md#apps-availability-text)** Apps shown are in the Companion Hub store at the time of writing. Availability can change.
+- **[Text](../shared.md#names-owners-text)** Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied.
+- **[Text](../shared.md#names-logos-owners-text)** Product names, logos and brands are the property of their owners. Naming them does not imply endorsement.
+- **[Text](../shared.md#the-home-is-4fd2f4a6)** The home is
+- **[Link](../shared.md#corner-penthouse-2961778c)** Corner Penthouse
+- **[Text](../shared.md#2026-lifescope-inc-dba-companion-intel-3d9cef2e)** © 2026 LifeScope Inc., DBA Companion Intelligence.
+
+## Metadata
+
+- **[Title](../shared.md#the-voss-family-virtual-homes-companio-e65b1f5f)** The Voss family · Virtual homes · Companion Intelligence
+- **[description](../shared.md#one-companion-core-for-a-solicitor-a-b-4431005c)** One Companion Core for a solicitor, a bike shop owner and two teens. Fictional family. Real software.
+- **[og:title](../shared.md#the-voss-family-virtual-homes-companio-e65b1f5f)** The Voss family · Virtual homes · Companion Intelligence
+- **[og:description](../shared.md#one-companion-core-for-a-solicitor-a-b-4431005c)** One Companion Core for a solicitor, a bike shop owner and two teens. Fictional family. Real software.
+- **[og:image:alt](../shared.md#an-aerial-view-of-the-voss-family-home-25f63094)** An aerial view of the Voss family home, rendered in the browser. Fictional family. Real software.
+- **[twitter:title](../shared.md#the-voss-family-virtual-homes-companio-e65b1f5f)** The Voss family · Virtual homes · Companion Intelligence
+- **[twitter:description](../shared.md#one-companion-core-for-a-solicitor-a-b-4431005c)** One Companion Core for a solicitor, a bike shop owner and two teens. Fictional family. Real software.
+
+## Accessibility and tooltips
+
+- **[aria-label](../shared.md#companion-intelligence-1b68ac15)** Companion Intelligence
+- **[aria-label](../shared.md#site-fa795581)** Site
+- **aria-label** Take the tour of the Voss family home, in 3D
+- **[alt](../shared.md#an-aerial-view-of-the-voss-family-home-25f63094)** An aerial view of the Voss family home, rendered in the browser. Fictional family. Real software.
+- **[aria-label](../shared.md#the-family-55bb6cb1)** The family
+- **aria-label** Esperanza, Lawyer
+- **aria-label** Takumi, Business-owner
+- **aria-label** Anouk, Gamer
+- **aria-label** Yara, Learner
+- **[aria-label](../shared.md#hermes-on-companion-hub-opens-in-a-new-c80a0ba2)** Hermes on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#hermes-logo-e05baf22)** Hermes logo
+- **[aria-label](../shared.md#companion-memory-on-companion-hub-open-2b5b826f)** Companion Memory on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#companion-memory-logo-faef91d9)** Companion Memory logo
+- **[aria-label](../shared.md#onlyoffice-desktop-editors-on-companio-abbfcbde)** ONLYOFFICE Desktop Editors on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#onlyoffice-desktop-editors-logo-1d2614b6)** ONLYOFFICE Desktop Editors logo
+- **[aria-label](../shared.md#stirling-pdf-on-companion-hub-opens-in-6dc0f964)** Stirling-PDF on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#stirling-pdf-logo-e39ecab5)** Stirling-PDF logo
+- **[aria-label](../shared.md#nextcloud-on-companion-hub-opens-in-a-27343bfc)** Nextcloud on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#nextcloud-logo-0bd00339)** Nextcloud logo
+- **[aria-label](../shared.md#companion-memory-on-companion-hub-open-2b5b826f)** Companion Memory on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#companion-memory-logo-faef91d9)** Companion Memory logo
+- **aria-label** Watch this moment, Esperanza checks the summary
+- **[aria-label](../shared.md#onlyoffice-desktop-editors-on-companio-abbfcbde)** ONLYOFFICE Desktop Editors on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#onlyoffice-desktop-editors-logo-1d2614b6)** ONLYOFFICE Desktop Editors logo
+- **aria-label** Watch this moment, The supplier letter, redrafted
+- **[aria-label](../shared.md#stirling-pdf-on-companion-hub-opens-in-6dc0f964)** Stirling-PDF on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#stirling-pdf-logo-e39ecab5)** Stirling-PDF logo
+- **aria-label** Watch this moment, The exhibits go in her order
+- **[aria-label](../shared.md#nextcloud-on-companion-hub-opens-in-a-27343bfc)** Nextcloud on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#nextcloud-logo-0bd00339)** Nextcloud logo
+- **aria-label** Watch this moment, One Nextcloud, two folders
+- **[aria-label](../shared.md#open-a-larger-screenshot-companion-mem-9486aca8)** Open a larger screenshot, Companion Memory
+- **[alt](../shared.md#companion-memory-file-gallery-with-sam-4b66a00b)** Companion Memory file gallery with sample pictures in a browser
+- **[aria-label](../shared.md#keila-on-companion-hub-opens-in-a-new-2cd85919)** Keila on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#keila-logo-ae788688)** Keila logo
+- **[aria-label](../shared.md#grist-on-companion-hub-opens-in-a-new-5ca34e37)** Grist on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#grist-logo-a69ce8ab)** Grist logo
+- **[aria-label](../shared.md#invio-on-companion-hub-opens-in-a-new-db5e1717)** Invio on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#invio-logo-44d00ba4)** Invio logo
+- **[aria-label](../shared.md#vikunja-on-companion-hub-opens-in-a-ne-873ab56a)** Vikunja on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#vikunja-logo-3d47acd4)** Vikunja logo
+- **[aria-label](../shared.md#papra-on-companion-hub-opens-in-a-new-b0a9af5e)** Papra on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#papra-logo-e6533729)** Papra logo
+- **[aria-label](../shared.md#openclaw-webcli-on-companion-hub-opens-aa6e2595)** OpenClaw WebCLI on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#openclaw-webcli-logo-5f77201f)** OpenClaw WebCLI logo
+- **[aria-label](../shared.md#keila-on-companion-hub-opens-in-a-new-2cd85919)** Keila on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#keila-logo-ae788688)** Keila logo
+- **aria-label** Watch this moment, Spring service reminders
+- **[aria-label](../shared.md#grist-on-companion-hub-opens-in-a-new-5ca34e37)** Grist on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#grist-logo-a69ce8ab)** Grist logo
+- **aria-label** Watch this moment, Takumi plans the parts order
+- **[aria-label](../shared.md#invio-on-companion-hub-opens-in-a-new-db5e1717)** Invio on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#invio-logo-44d00ba4)** Invio logo
+- **aria-label** Watch this moment, Invoicing the repairs
+- **[aria-label](../shared.md#vikunja-on-companion-hub-opens-in-a-ne-873ab56a)** Vikunja on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#vikunja-logo-3d47acd4)** Vikunja logo
+- **aria-label** Watch this moment, A due date on every repair
+- **[aria-label](../shared.md#papra-on-companion-hub-opens-in-a-new-b0a9af5e)** Papra on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#papra-logo-e6533729)** Papra logo
+- **aria-label** Watch this moment, Is the frame under warranty?
+- **[aria-label](../shared.md#openclaw-on-companion-hub-opens-in-a-n-93da5b8f)** OpenClaw on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#openclaw-webcli-logo-5f77201f)** OpenClaw WebCLI logo
+- **aria-label** Watch this moment, Matcha names the product photos
+- **[aria-label](../shared.md#open-a-larger-screenshot-grist-75e3d28f)** Open a larger screenshot, Grist
+- **[alt](../shared.md#grist-welcome-page-in-a-browser-814b29f3)** Grist welcome page in a browser
+- **[aria-label](../shared.md#comfyui-on-companion-hub-opens-in-a-ne-03a5f1ad)** ComfyUI on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#comfyui-logo-62c62008)** ComfyUI logo
+- **[aria-label](../shared.md#steam-headless-on-companion-hub-opens-79718ff7)** Steam Headless on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#steam-headless-logo-3b4d354f)** Steam Headless logo
+- **[aria-label](../shared.md#habitica-on-companion-hub-opens-in-a-n-b30654bb)** Habitica on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#habitica-logo-9e960985)** Habitica logo
+- **[aria-label](../shared.md#wallos-on-companion-hub-opens-in-a-new-f17a48b2)** Wallos on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#wallos-logo-ee34f471)** Wallos logo
+- **[aria-label](../shared.md#comfyui-on-companion-hub-opens-in-a-ne-03a5f1ad)** ComfyUI on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#comfyui-logo-62c62008)** ComfyUI logo
+- **aria-label** Watch this moment, Concept art by the hearth
+- **[aria-label](../shared.md#steam-headless-on-companion-hub-opens-79718ff7)** Steam Headless on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#steam-headless-logo-3b4d354f)** Steam Headless logo
+- **aria-label** Watch this moment, The match starts on the sofa
+- **[aria-label](../shared.md#habitica-on-companion-hub-opens-in-a-n-b30654bb)** Habitica on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#habitica-logo-9e960985)** Habitica logo
+- **aria-label** Watch this moment, Anouk turns revision into quests
+- **[aria-label](../shared.md#wallos-on-companion-hub-opens-in-a-new-f17a48b2)** Wallos on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#wallos-logo-ee34f471)** Wallos logo
+- **aria-label** Watch this moment, Reminders before each renewal
+- **[aria-label](../shared.md#open-a-larger-screenshot-comfyui-a2dd5f42)** Open a larger screenshot, ComfyUI
+- **[alt](../shared.md#comfyui-node-graph-editor-with-its-def-10169dbd)** ComfyUI node graph editor with its default workflow in a browser
+- **[aria-label](../shared.md#libretranslate-on-companion-hub-opens-fb976125)** LibreTranslate on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#libretranslate-logo-4580d185)** LibreTranslate logo
+- **[aria-label](../shared.md#tldraw-on-companion-hub-opens-in-a-new-cedf1c1f)** tldraw on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#tldraw-logo-f025830b)** tldraw logo
+- **[aria-label](../shared.md#collabora-online-on-companion-hub-open-2f055db4)** Collabora Online on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#collabora-online-logo-8b3db90b)** Collabora Online logo
+- **[aria-label](../shared.md#booklore-on-companion-hub-opens-in-a-n-13779292)** BookLore on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#booklore-logo-a9e3b7b9)** BookLore logo
+- **[aria-label](../shared.md#libretranslate-on-companion-hub-opens-fb976125)** LibreTranslate on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#libretranslate-logo-4580d185)** LibreTranslate logo
+- **aria-label** Watch this moment, Two lines to rewrite
+- **[aria-label](../shared.md#tldraw-on-companion-hub-opens-in-a-new-cedf1c1f)** tldraw on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#tldraw-logo-f025830b)** tldraw logo
+- **aria-label** Watch this moment, Yara plans her history essay
+- **[aria-label](../shared.md#collabora-online-on-companion-hub-open-2f055db4)** Collabora Online on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#collabora-online-logo-8b3db90b)** Collabora Online logo
+- **aria-label** Watch this moment, Two laptops, one set of slides
+- **[aria-label](../shared.md#booklore-on-companion-hub-opens-in-a-n-13779292)** BookLore on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#booklore-logo-a9e3b7b9)** BookLore logo
+- **aria-label** Watch this moment, Book club out on the terrace
+- **[aria-label](../shared.md#uptime-kuma-on-companion-hub-opens-in-5083fbcd)** Uptime Kuma on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#uptime-kuma-logo-494bd047)** Uptime Kuma logo
+- **aria-label** Watch this moment, Checks on the bike shop website
+- **[aria-label](../shared.md#bookstack-on-companion-hub-opens-in-a-5350718b)** BookStack on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#bookstack-logo-325c8a00)** BookStack logo
+- **aria-label** Watch this moment, A wheel delivery before opening
+- **[aria-label](../shared.md#kitchenowl-on-companion-hub-opens-in-a-e326f5d0)** KitchenOwl on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#kitchenowl-logo-6d187ba9)** KitchenOwl logo
+- **aria-label** Watch this moment, Dinner chosen in turn
+- **aria-label** Read the moment, The supplier letter, redrafted
+- **aria-label** Read the moment, Invoicing the repairs
+- **aria-label** Read the moment, The exhibits go in her order
+- **aria-label** Read the moment, Two lines to rewrite
+- **aria-label** Read the moment, The match starts on the sofa
+- **aria-label** Read the moment, Anouk turns revision into quests
+- **aria-label** Read the moment, Book club out on the terrace
+- **aria-label** Read the moment, Spring service reminders
+- **[aria-label](../shared.md#the-home-in-numbers-ec5771c9)** The home in numbers
+- **[aria-label](../shared.md#penthouse-plan-it-scrolls-sideways-on-336d9b60)** Penthouse plan. It scrolls sideways on a small screen.
+- **title** Esperanza, Office
+- **aria-label** Esperanza, in the office. Go to Esperanza’s story
+- **title** Takumi, Library nook
+- **aria-label** Takumi, in the library nook. Go to Takumi’s story
+- **title** Anouk, Living room
+- **aria-label** Anouk, in the living room. Go to Anouk’s story
+- **title** Yara, Bedroom three
+- **aria-label** Yara, in the bedroom three. Go to Yara’s story
+- **[aria-label](../shared.md#hermes-on-companion-hub-opens-in-a-new-c80a0ba2)** Hermes on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#hermes-logo-e05baf22)** Hermes logo
+- **[aria-label](../shared.md#privacy-label-for-hermes-d5108544)** Privacy label for Hermes
+- **[aria-label](../shared.md#uptime-kuma-on-companion-hub-opens-in-5083fbcd)** Uptime Kuma on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#uptime-kuma-logo-494bd047)** Uptime Kuma logo
+- **[aria-label](../shared.md#privacy-label-for-uptime-kuma-e4b76c44)** Privacy label for Uptime Kuma
+- **[aria-label](../shared.md#bookstack-on-companion-hub-opens-in-a-5350718b)** BookStack on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#bookstack-logo-325c8a00)** BookStack logo
+- **[aria-label](../shared.md#privacy-label-for-bookstack-ddb1eb40)** Privacy label for BookStack
+- **[aria-label](../shared.md#comfyui-on-companion-hub-opens-in-a-ne-03a5f1ad)** ComfyUI on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#comfyui-logo-62c62008)** ComfyUI logo
+- **[aria-label](../shared.md#privacy-label-for-comfyui-1d336ebc)** Privacy label for ComfyUI
+- **[aria-label](../shared.md#steam-headless-on-companion-hub-opens-79718ff7)** Steam Headless on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#steam-headless-logo-3b4d354f)** Steam Headless logo
+- **[aria-label](../shared.md#privacy-label-for-steam-headless-ac79cd62)** Privacy label for Steam Headless
+- **[aria-label](../shared.md#keila-on-companion-hub-opens-in-a-new-2cd85919)** Keila on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#keila-logo-ae788688)** Keila logo
+- **aria-label** Privacy label for Keila
+- **[aria-label](../shared.md#kitchenowl-on-companion-hub-opens-in-a-e326f5d0)** KitchenOwl on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#kitchenowl-logo-6d187ba9)** KitchenOwl logo
+- **[aria-label](../shared.md#privacy-label-for-kitchenowl-8039a2ee)** Privacy label for KitchenOwl
+- **[aria-label](../shared.md#grist-on-companion-hub-opens-in-a-new-5ca34e37)** Grist on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#grist-logo-a69ce8ab)** Grist logo
+- **[aria-label](../shared.md#privacy-label-for-grist-cdff1892)** Privacy label for Grist
+- **[aria-label](../shared.md#libretranslate-on-companion-hub-opens-fb976125)** LibreTranslate on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#libretranslate-logo-4580d185)** LibreTranslate logo
+- **[aria-label](../shared.md#privacy-label-for-libretranslate-02b889a6)** Privacy label for LibreTranslate
+- **[aria-label](../shared.md#companion-memory-on-companion-hub-open-2b5b826f)** Companion Memory on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#companion-memory-logo-faef91d9)** Companion Memory logo
+- **[aria-label](../shared.md#privacy-label-for-companion-memory-f0271305)** Privacy label for Companion Memory
+- **[aria-label](../shared.md#invio-on-companion-hub-opens-in-a-new-db5e1717)** Invio on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#invio-logo-44d00ba4)** Invio logo
+- **aria-label** Privacy label for Invio
+- **[aria-label](../shared.md#vikunja-on-companion-hub-opens-in-a-ne-873ab56a)** Vikunja on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#vikunja-logo-3d47acd4)** Vikunja logo
+- **[aria-label](../shared.md#privacy-label-for-vikunja-fcfb4ce3)** Privacy label for Vikunja
+- **[aria-label](../shared.md#papra-on-companion-hub-opens-in-a-new-b0a9af5e)** Papra on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#papra-logo-e6533729)** Papra logo
+- **[aria-label](../shared.md#privacy-label-for-papra-7b3cb89b)** Privacy label for Papra
+- **[aria-label](../shared.md#openclaw-webcli-on-companion-hub-opens-aa6e2595)** OpenClaw WebCLI on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#openclaw-webcli-logo-5f77201f)** OpenClaw WebCLI logo
+- **[aria-label](../shared.md#privacy-label-for-openclaw-webcli-2c7e320b)** Privacy label for OpenClaw WebCLI
+- **[aria-label](../shared.md#habitica-on-companion-hub-opens-in-a-n-b30654bb)** Habitica on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#habitica-logo-9e960985)** Habitica logo
+- **[aria-label](../shared.md#privacy-label-for-habitica-59fa8746)** Privacy label for Habitica
+- **[aria-label](../shared.md#wallos-on-companion-hub-opens-in-a-new-f17a48b2)** Wallos on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#wallos-logo-ee34f471)** Wallos logo
+- **[aria-label](../shared.md#privacy-label-for-wallos-d696ce04)** Privacy label for Wallos
+- **[aria-label](../shared.md#onlyoffice-desktop-editors-on-companio-abbfcbde)** ONLYOFFICE Desktop Editors on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#onlyoffice-desktop-editors-logo-1d2614b6)** ONLYOFFICE Desktop Editors logo
+- **[aria-label](../shared.md#privacy-label-for-onlyoffice-desktop-e-dfb13c36)** Privacy label for ONLYOFFICE Desktop Editors
+- **[aria-label](../shared.md#stirling-pdf-on-companion-hub-opens-in-6dc0f964)** Stirling-PDF on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#stirling-pdf-logo-e39ecab5)** Stirling-PDF logo
+- **[aria-label](../shared.md#privacy-label-for-stirling-pdf-0f300a5c)** Privacy label for Stirling-PDF
+- **[aria-label](../shared.md#nextcloud-on-companion-hub-opens-in-a-27343bfc)** Nextcloud on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#nextcloud-logo-0bd00339)** Nextcloud logo
+- **[aria-label](../shared.md#privacy-label-for-nextcloud-c9a8fc14)** Privacy label for Nextcloud
+- **[aria-label](../shared.md#tldraw-on-companion-hub-opens-in-a-new-cedf1c1f)** tldraw on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#tldraw-logo-f025830b)** tldraw logo
+- **[aria-label](../shared.md#privacy-label-for-tldraw-5fc634de)** Privacy label for tldraw
+- **[aria-label](../shared.md#collabora-online-on-companion-hub-open-2f055db4)** Collabora Online on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#collabora-online-logo-8b3db90b)** Collabora Online logo
+- **aria-label** Privacy label for Collabora Online
+- **[aria-label](../shared.md#booklore-on-companion-hub-opens-in-a-n-13779292)** BookLore on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#booklore-logo-a9e3b7b9)** BookLore logo
+- **[aria-label](../shared.md#privacy-label-for-booklore-ac2daaaa)** Privacy label for BookLore
+- **[aria-label](../shared.md#open-a-larger-screenshot-companion-hub-b2484afa)** Open a larger screenshot, Companion Hub
+- **[alt](../shared.md#companion-hub-store-showing-the-featur-de86cf2e)** Companion Hub store showing the Featured apps
+- **[aria-label](../shared.md#open-a-larger-screenshot-companion-hub-b2484afa)** Open a larger screenshot, Companion Hub
+- **[alt](../shared.md#companion-hub-home-with-five-installed-40ae3f0e)** Companion Hub home with five installed apps and three system meters
+- **[aria-label](../shared.md#open-a-larger-screenshot-the-companion-83a4a30a)** Open a larger screenshot, the Companion account page
+- **[alt](../shared.md#companion-account-home-with-one-device-c94acd49)** Companion account home with one device and one app
+- **[aria-label](../shared.md#open-a-larger-screenshot-the-companion-83a4a30a)** Open a larger screenshot, the Companion account page
+- **[alt](../shared.md#companion-account-dialog-that-names-a-0d93159b)** Companion account dialog that names a new device
+- **[aria-label](../shared.md#other-families-f900e04e)** Other families
+- **[aria-label](../shared.md#screenshot-larger-26618002)** Screenshot, larger
+- **[aria-label](../shared.md#companion-intelligence-1b68ac15)** Companion Intelligence

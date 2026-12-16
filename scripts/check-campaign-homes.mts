@@ -13,6 +13,8 @@ type Options = { root: string; allHomes?: boolean };
 type Home = { slug: string; house: string; beat?: string };
 type CampaignItem = { cutId: string; family: string; house: string; campaignLinks?: string[] };
 
+export const SERVER_ON_A_STICK_URL = 'https://ci.computer/store/p/server-on-a-stick';
+
 // Use the portal's source selection, never a possibly stale local dist/.
 function publishedHomes({ root, allHomes }: Options): Home[] {
   if (!allHomes) return showcase.map(({ slug, id, beat }) => ({ slug, house: id, beat }));
@@ -30,7 +32,12 @@ function readStory(root: string, home: Home): Story {
 
 function checkLink(link: string, homes: Home[], root: string): void {
   const url = new URL(link, 'https://homes.ci.computer/');
-  if (url.origin === 'https://ci.computer' && /^\/(core|download)?\/?$/.test(url.pathname)) return;
+  if (url.origin === 'https://ci.computer' && !url.username && !url.password) {
+    if (/^\/(core|download)?\/?$/.test(url.pathname)) return;
+    // Allow campaign tags, but require the literal product URL before them.
+    // URL.pathname alone normalises dot segments and backslashes.
+    if (link.split(/[?#]/, 1)[0] === SERVER_ON_A_STICK_URL) return;
+  }
   const route = decodeURIComponent(url.pathname).replace(/\/$/, '').replace(/\.html$/, '');
   const page = /^\/(family|homes)\/([^/]+)$/.exec(route);
   const player = route === '/room-creator';

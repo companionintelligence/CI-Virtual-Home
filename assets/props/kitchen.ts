@@ -70,8 +70,17 @@ function baseUnit(ctx, g, { w, d, top = 0.9, color, worktop = true, upstand = fa
   const dark = std(mix(color, 0x000000, 0.45), { roughness: 0.75 }), front = std(color, { roughness: 0.55 }), handle = handleMatOf(ctx);
   const ph = 0.1, ch = top - 0.04 - ph;
   g.add(box(w - 0.02, ph, d - 0.07, plinthMat(std), 0, ph / 2, -0.035));                 // plinth, toe-kick recessed at the front
-  g.add(box(w, ch, d - 0.02, dark, 0, ph + ch / 2, -0.01));                                 // carcass, front face at d/2 − 0.02
-  if (worktop) g.add(box(w, 0.04, d, surface ? surface() : stoneMat(std), 0, top - 0.02, 0));
+  if (worktop) {
+    g.add(box(w, ch, d - 0.02, dark, 0, ph + ch / 2, -0.01));                                // closed carcass
+    g.add(box(w, 0.04, d, surface ? surface() : stoneMat(std), 0, top - 0.02, 0));
+  } else {
+    // A sink needs an open cabinet. The solid filler would cap the bowl 40 mm below the rim.
+    const t = 0.02;
+    for (const s of [-1, 1]) {
+      g.add(box(t, ch, d - 0.02, dark, s * (w - t) / 2, ph + ch / 2, -0.01));
+      g.add(box(w - 2 * t, ch, t, dark, 0, ph + ch / 2, -0.01 + s * (d - 0.02 - t) / 2));
+    }
+  }
   if (upstand) g.add(box(w, 0.06, 0.02, surface ? surface() : stoneMat(std), 0, top + 0.03, -d / 2 + 0.01));
   return { dark, front, handle, zf: d / 2 - 0.02, y0: ph, h: ch };
 }
@@ -154,10 +163,14 @@ registerProps({
       const backD = bz - bd / 2 + d / 2, frontD = d / 2 - (bz + bd / 2);
       g.add(box(bw, 0.04, backD, stone, 0, ty, -d / 2 + backD / 2)); g.add(box(bw, 0.04, frontD, stone, 0, ty, d / 2 - frontD / 2));
       // the basin: a steel tray, walls flush with the worktop
-      const steel = std(STEEL, { metalness: 0.85, roughness: 0.3 }), depth = 0.17, t = 0.012, iw = bw - 0.006, id = bd - 0.006;
-      g.add(box(iw, 0.01, id, steel, 0, 0.9 - depth + 0.005, bz));
-      g.add(box(t, depth, id, steel, -iw / 2 + t / 2, 0.9 - depth / 2, bz)); g.add(box(t, depth, id, steel, iw / 2 - t / 2, 0.9 - depth / 2, bz));
-      g.add(box(iw, depth, t, steel, 0, 0.9 - depth / 2, bz - id / 2 + t / 2)); g.add(box(iw, depth, t, steel, 0, 0.9 - depth / 2, bz + id / 2 - t / 2));
+      const steel = std(STEEL, { metalness: 0.85, roughness: 0.3 }), depth = 0.17, t = 0.012;
+      g.add(box(bw, 0.01, bd, steel, 0, 0.9 - depth + 0.005, bz));
+      const wallH = depth - 0.01;
+      for (const s of [-1, 1]) {
+        g.add(box(t, wallH, bd, steel, s * (bw - t) / 2, 0.9 - wallH / 2, bz));
+        g.add(box(bw - 2 * t, wallH, t, steel, 0, 0.9 - wallH / 2, bz + s * (bd - t) / 2));
+      }
+      g.add(cyl(THREE, 0.032, 0.032, 0.004, plinthMat(std), 0, 0.9 - depth + 0.012, bz));
       // the tap: a riser, a gooseneck arm out over the basin, a spout down
       const chrome = chromeMat(std), tz = bz - bd / 2 - 0.05;
       g.add(cyl(THREE, 0.014, 0.017, 0.28, chrome, 0, 1.04, tz));
@@ -194,8 +207,9 @@ registerProps({
       const w = it.w || 0.6, d = it.d || 0.6, g = group('Dishwasher'), f = faceOf(it, ctx);
       const u = baseUnit(ctx, g, { w, d, color: colors.cabinet });
       const door = std(f.color, f.extra);
-      fronts(ctx, g, { x0: -w / 2, w, y0: u.y0, h: u.h, zf: u.zf, mat: door, handleMat: chromeMat(std), handle: 'h', hlen: w - 0.12 });
+      fronts(ctx, g, { x0: -w / 2, w, y0: u.y0, h: u.h, zf: u.zf, mat: door, handleMat: null, handle: null });
       g.add(box(w - 0.06, 0.05, 0.004, plinthMat(std), 0, u.y0 + u.h - 0.04, u.zf + 0.022));
+      g.add(box(w - 0.12, 0.014, 0.022, chromeMat(std), 0, u.y0 + u.h - 0.09, u.zf + 0.031));
       return g;
     },
     iso: [{ shape: 'box', box: [-0.3, 0, -0.3, 0.3, 0.86, 0.3], color: '#cbd5e1' }, { shape: 'box', box: [-0.3, 0.86, -0.3, 0.3, 0.9, 0.3], color: '#f1f5f9' }],
@@ -208,22 +222,29 @@ registerProps({
       const { std, box, group, mix, colors, hex } = ctx;
       const w = it.w || 1.2, d = it.d || 0.35, h = it.h || 0.7, y0 = it.y !== undefined ? 0 : 1.4, g = group('Upper Cabinets');
       const color = it.color ? hex(it.color) : colors.cabinet;
-      g.add(box(w, h, d - 0.02, std(mix(color, 0x000000, 0.45), { roughness: 0.75 }), 0, y0 + h / 2, (d - 0.02) / 2));     // carcass, back at z = 0
+      const body = std(mix(color, 0x000000, 0.45), { roughness: 0.75 });
       if (it.glass) {   // glass-fronted (pass 4 S3): a pale lit interior, two shelves of crockery, framed glass doors
         const n = Math.max(1, Math.round(w / 0.4)), pw = w / n, zf = d - 0.02, frame = std(color, { roughness: 0.55 });
-        g.add(box(w - 0.04, h - 0.04, 0.01, std(mix(color, 0xffffff, 0.55), { roughness: 0.8 }), 0, y0 + h / 2, zf - 0.02));
+        // The glass looks into a real box. Keep the opaque back behind the shelves.
+        for (const s of [-1, 1]) {
+          g.add(box(0.02, h, zf, body, s * (w / 2 - 0.01), y0 + h / 2, zf / 2));
+          g.add(box(w - 0.04, 0.02, zf, body, 0, y0 + h / 2 + s * (h / 2 - 0.01), zf / 2));
+        }
+        g.add(box(w - 0.04, h - 0.04, 0.02, std(mix(color, 0xffffff, 0.55), { roughness: 0.8 }), 0, y0 + h / 2, 0.01));
         for (const f of [1 / 3, 2 / 3]) g.add(box(w - 0.04, 0.015, d - 0.06, std(mix(color, 0xffffff, 0.45), { roughness: 0.7 }), 0, y0 + h * f, zf / 2));
-        const crock = std(colors.linen, { roughness: 0.3 });
-        for (let i = 0; i < n * 2; i++) for (const f of [1 / 3, 2 / 3]) g.add(box(pw * 0.3, 0.1, 0.1, crock, -w / 2 + (i + 0.5) * pw / 2, y0 + h * f + 0.06, zf / 2));
+        const crock = std(colors.linen, { roughness: 0.3 }), cupH = Math.min(0.1, h / 3 - 0.03);
+        for (let i = 0; i < n * 2; i++) for (const f of [1 / 3, 2 / 3]) g.add(cyl(ctx.THREE, pw * 0.15, pw * 0.1, cupH, crock, -w / 2 + (i + 0.5) * pw / 2, y0 + h * f + 0.0075 + cupH / 2, zf / 2));
         for (let i = 0; i < n; i++) {
           const x = -w / 2 + (i + 0.5) * pw, fw = pw - 0.014, bar = 0.035;
           for (const yy of [y0 + bar / 2 + 0.007, y0 + h - bar / 2 - 0.007]) g.add(box(fw, bar, 0.02, frame, x, yy, zf + 0.01));
-          for (const xx of [x - fw / 2 + bar / 2, x + fw / 2 - bar / 2]) g.add(box(bar, h - 0.014, 0.02, frame, xx, y0 + h / 2, zf + 0.01));
-          g.add(box(fw - 2 * bar, h - 0.014 - 2 * bar, 0.006, std(0xd9e6ea, { roughness: 0.05, metalness: 0.1, transparent: true, opacity: 0.3 }), x, y0 + h / 2, zf + 0.012));
-          g.add(box(0.014, 0.1, 0.02, handleMatOf(ctx), x + (i % 2 ? -1 : 1) * (fw / 2 - bar - 0.02), y0 + 0.12, zf + 0.03));
+          const innerH = h - 0.014 - 2 * bar;
+          for (const xx of [x - fw / 2 + bar / 2, x + fw / 2 - bar / 2]) g.add(box(bar, innerH, 0.02, frame, xx, y0 + h / 2, zf + 0.01));
+          g.add(box(fw - 2 * bar, innerH, 0.006, std(0xd9e6ea, { roughness: 0.05, metalness: 0.1, transparent: true, opacity: 0.3 }), x, y0 + h / 2, zf + 0.012, false));
+          g.add(box(0.014, 0.1, 0.02, handleMatOf(ctx), x + (i % 2 ? -1 : 1) * (fw - bar) / 2, y0 + 0.12, zf + 0.03));
         }
         return g;
       }
+      g.add(box(w, h, d - 0.02, body, 0, y0 + h / 2, (d - 0.02) / 2));
       fronts(ctx, g, { x0: -w / 2, w, y0, h, zf: d - 0.02, n: Math.max(1, Math.round(w / 0.4)), mat: std(color, { roughness: 0.55 }), handleMat: handleMatOf(ctx), handle: 'hb' });
       return g;
     },
@@ -317,7 +338,7 @@ registerProps({
       const zf = d / 2, cw = 0.11;                                                                    // door on the left, controls on the right
       g.add(box(w - cw - 0.03, h - 0.06, 0.02, dark, -cw / 2 - 0.005, 0.16, zf + 0.01));             // door frame
       g.add(box(w - cw - 0.09, h - 0.12, 0.006, glassMat(std), -cw / 2 - 0.005, 0.16, zf + 0.023));   // its window
-      g.add(box(0.012, h - 0.12, 0.02, chromeMat(std), -cw / 2 - 0.005 + (w - cw - 0.03) / 2 - 0.03, 0.16, zf + 0.03));   // bar handle
+      g.add(box(0.012, h - 0.12, 0.02, chromeMat(std), -cw / 2 - 0.005 + (w - cw - 0.03) / 2 - 0.015, 0.16, zf + 0.03));   // bar on the frame beside the window
       g.add(box(cw - 0.03, h - 0.06, 0.02, dark, w / 2 - cw / 2, 0.16, zf + 0.01));                    // control strip
       g.add(knob(THREE, 0.02, 0.014, std(KNOB, { metalness: 0.6, roughness: 0.35 }), w / 2 - cw / 2, 0.12, zf + 0.02));
       for (const y of [0.2, 0.235]) g.add(box(0.04, 0.012, 0.006, std(0x52525b, { roughness: 0.6 }), w / 2 - cw / 2, y, zf + 0.023));
@@ -360,7 +381,7 @@ registerProps({
       const w = it.w || 0.62, g = group(`Corner Run (${it.hand === 'right' ? 'right' : 'left'})`), color = it.color ? hex(it.color) : colors.cabinet;
       const side = it.hand === 'right' ? 1 : -1;
       const u = baseUnit(ctx, g, { w, d: w, color, upstand: true, surface: it.top ? () => topMat(std, it) : null });
-      g.add(box(0.02, 0.06, w, it.top ? topMat(std, it) : stoneMat(std), side * (w / 2 - 0.01), 0.93, 0));   // the upstand on the side wall
+      g.add(box(0.02, 0.06, w - 0.02, it.top ? topMat(std, it) : stoneMat(std), side * (w / 2 - 0.01), 0.93, 0.01));   // meet the back upstand
       fronts(ctx, g, { x0: -w / 2 + (side < 0 ? 0.02 : 0), w: w - 0.02, y0: u.y0, h: u.h, zf: u.zf, mat: u.front, handleMat: u.handle, handle: 'v' });
       return g;
     },

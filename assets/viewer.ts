@@ -36,9 +36,15 @@
 // (fitFov: halfway, in log terms, between keeping the vertical and keeping the horizontal field), after the page's
 // applySplineFrame has set the shot's own. The eye path is the shot's; only how much of it the lens takes in
 // changes, so a phone sees the house at the door and the Core with its desk at the end.
+import { cameraClock } from './camera-clock.js';
 import { displayName } from './home-names.js';
 import { createGlassSwap } from './viewer-glass.js';
 import { bakeStatic, restoreStatic } from './viewer-batch.js';
+import { createFinish } from './viewer-finish.js';
+import { createViewerSky } from './viewer-sky.js';
+import { createViewerWater } from './viewer-water.js';
+import { daylight } from './viewer-daylight.js';
+import { mountImmersive } from './immersive.js';
 // the fine print each panel owes, from claims.json's words (assets/story/fine-print.ts: one rule table for the page writers and the player)
 import { CLAIMS_SNAPSHOT, coreLine, disclosureText, finePrintHtml, finePrintItems } from './story/fine-print.js';
 
@@ -56,6 +62,7 @@ type Api = {
   lighting: () => string;
   setLighting: (name: string) => void;
   hideEditorHelpers: () => void;
+  resize: () => void;
   render: (hq: boolean) => void;
 };
 
@@ -136,7 +143,7 @@ const fmtWhole = (s: number): string => clock(Math.round(s));
 // A shot's vertical field of view, widened for a window narrower than the 16:9 it was framed for: the geometric
 // mean of keeping the vertical field (a 9:19.5 phone would see a 19° sliver across) and keeping the horizontal
 // one (a 108° fisheye), so a phone held upright takes in about twice the width it would, capped at 80°.
-function fitFov(fov: number, aspect: number): number {
+export function fitFov(fov: number, aspect: number): number {
   if (!(aspect > 0) || aspect >= REF_ASPECT) return fov;
   const k = Math.sqrt(REF_ASPECT / aspect);
   return Math.min(80, (2 * Math.atan(Math.tan((fov * Math.PI) / 360) * k) * 180) / Math.PI);
@@ -393,10 +400,10 @@ export function mountViewer(api: Api) {
   // frame function (frameAt(t, aspect) → { eye, target }, a shot with per-waypoint timing) is sampled through
   // it, so the drawn path is the one the camera flies; otherwise the page's eye and target splines are.
   function tracePath(): { eyes: any[]; targets: any[]; rays: any[] } {
-    const p = shot!.preset;
-    const { eye, target } = api.splines();
-    const at = typeof p.frameAt === 'function'
-      ? (t: number) => { const f = p.frameAt(t, camera.aspect); return [f.eye.clone(), f.target.clone()]; }
+    const { eye, target, shot: active } = api.splines();
+    const frameAt = active?.frameAt ?? shot!.preset.frameAt;
+    const at = frameAt
+      ? (t: number) => { const f = frameAt(t, camera.aspect); return [f.eye.clone(), f.target.clone()]; }
       : eye && target ? (t: number) => [eye.getPointAt(t), target.getPointAt(t)] : null;
     if (!at) return { eyes: [], targets: [], rays: [] };
     const N = 480, eyes: any[] = [], targets: any[] = [], rays: any[] = [];
@@ -501,6 +508,8 @@ export function mountViewer(api: Api) {
   const sharePages = (document.querySelector('meta[name="vh-share"]') as HTMLMetaElement | null)?.content || '';
   function shareUrl(): string {
     const fam = storyFamily();
+    // Link to the film's public route, without forwarding visitor-specific click IDs.
+    if (fam && root.dataset.film) return new URL('./s/' + encodeURIComponent(root.dataset.film), location.href).href;
     if (fam) {   // a tour goes out by the family's own page (link previews read it; it forwards a moment to the tour)
       const q = new URLSearchParams(new URL(url(true), location.href).search);
       q.delete('mode'); q.delete('house'); q.delete('family');
@@ -668,7 +677,10 @@ export function mountViewer(api: Api) {
     }
     set(...best);
   }
+  const playbackClock = cameraClock();
+  let voiceRate = 1;
   function setPlaying(on: boolean) {
+    if (on !== playing) { playbackClock.reset(); voiceRate = 1; }
     if (on) dismissDemo();
     if (on && flying && storyFamily()) exitFly();
     if (on && t >= 1 && !(shot && shot.preset.closed)) t = 0;   // play at the end starts over
@@ -678,6 +690,7 @@ export function mountViewer(api: Api) {
     poke();
   }
   function seek(nt: number) {
+    playbackClock.reset(); voiceRate = 1;
     dismissDemo();
     t = shot && shot.preset.closed ? ((nt % 1) + 1) % 1 : clamp01(nt);
     dirty = true;
@@ -687,6 +700,7 @@ export function mountViewer(api: Api) {
 
   function selectShot(s: Shot, { play = true, at = 0 }: { play?: boolean; at?: number } = {}) {
     shot = s;
+    playbackClock.reset(); voiceRate = 1;
     api.useShot(`house:${houseId}:${s.key}`);   // SplinePresets key: the page registers a house's shots under it
     t = clamp01(at);
     el.dur.textContent = ` / ${fmtWhole(shotDuration())}`;
@@ -937,7 +951,14 @@ export function mountViewer(api: Api) {
     const p1 = sphere.center.clone().add(new THREE.Vector3(Math.sin(az) * Math.cos(elev), Math.sin(elev), Math.cos(az) * Math.cos(elev)).multiplyScalar(d));
     // aim a little below the centre: the dock covers the bottom of the frame, so the path sits above it
     const q1 = sphere.center.clone(); q1.y -= Math.tan(vHalf) * d * 0.12;
-    tween = { t: 0, dur: 0.9, p0: camera.position.clone(), p1, q0: controls.target.clone(), q1 };
+    // Interpolate the viewing direction on its shortest turn. A straight
+    // target interpolation can pass through the eye on a reverse view.
+    const q0 = new THREE.Spherical().setFromVector3(controls.target.clone().sub(camera.position));
+    const dest = new THREE.Spherical().setFromVector3(q1.sub(p1));
+    const turn = dest.theta-q0.theta;
+    dest.theta = q0.theta+Math.atan2(Math.sin(turn), Math.cos(turn));
+    const dur = Math.max(1.15, Math.hypot(dest.theta-q0.theta, dest.phi-q0.phi)*.85);
+    tween = { t: 0, dur, p0: camera.position.clone(), p1, q0, q1: dest };
     clearControlDeltas();
     setCutaway(true);   // from above, the path is inside: open the house
     dirty = true;
@@ -945,9 +966,12 @@ export function mountViewer(api: Api) {
   function stepTween(delta: number): boolean {
     if (!tween) return false;
     tween.t = Math.min(1, tween.t + delta / tween.dur);
-    const k = tween.t < 0.5 ? 4 * tween.t ** 3 : 1 - (-2 * tween.t + 2) ** 3 / 2;
+    const {t: u, q0, q1} = tween;
+    const k = u*u*u*(10+u*(-15+6*u));
     camera.position.lerpVectors(tween.p0, tween.p1, k);
-    controls.target.lerpVectors(tween.q0, tween.q1, k);
+    controls.target.setFromSphericalCoords(
+      q0.radius + k*(q1.radius-q0.radius), q0.phi + k*(q1.phi-q0.phi), q0.theta + k*(q1.theta-q0.theta)
+    ).add(camera.position);
     camera.lookAt(controls.target);
     if (tween.t >= 1) tween = null;
     return true;
@@ -990,22 +1014,49 @@ export function mountViewer(api: Api) {
     ? { window: 1.5, frames: 0, low: 28, gain: 1.15, upAfter: Infinity, upFps: 58 }
     : { window: 0.75, frames: 30, low: 42, gain: 1.10, upAfter: 6, upFps: 58 };
   const renderer = api.renderer;
+  const sky = no.has('sky') ? null : createViewerSky(THREE, api.scene, () => { demoDirty = true; });
+  const finish = no.has('finish') ? null : createFinish(renderer);
+  const water = no.has('water') ? null : createViewerWater(THREE, renderer, api.scene);
+  let bounce: ReturnType<typeof daylight>;
+  const vr = mountImmersive({
+    host: el.tools, renderer, scene: api.scene, camera, mode: 'home', className: 'vh-tool vh-vr',
+    onChange(active) {
+      if (active) {
+        setPlaying(false);
+        stats.playing = false;
+        keys.clear();
+        sky?.apply();
+        water?.update(camera, true, false);
+      } else {
+        sky?.restore();
+        api.resize();
+        dirty = true;
+      }
+    },
+  });
+  window.addEventListener('pagehide', e => {
+    if (!e.persisted) { vr.dispose(); bounce?.dispose(); water?.dispose(); sky?.dispose(); finish?.dispose(); }
+  });
   let pixelRatio = renderer.getPixelRatio(), perfTime = 0, perfFrames = 0, trial: { fps: number; pr: number } | null = null, settled = false;
   let stepped: number | null = null, upSpent = 0, upTrial: number | null = null, upDone = false;   // the ratio left by the accepted step down; seconds at ≥ upFps; the ratio being tried again
   const stats: Record<string, any> = { fps: 0, pixelRatio, settled };
   (window as any).__houseViewer = stats;
-  stats.control = { requestDraw: () => { demoDirty = true; }, seek, setPlaying, selectShot, toast, enterFly, exitFly };   // what the tour drives (assets/story/director.ts)
+  stats.control = { syncVoice: (drift: number) => { voiceRate = 1 + Math.max(-.1, Math.min(.1, drift*.65)); }, requestDraw: () => { demoDirty = true; }, seek, setPlaying, selectShot, toast, enterFly, exitFly };   // what the tour drives (assets/story/director.ts)
   function setPixelRatio(pr: number) {
     pixelRatio = pr; stats.pixelRatio = pr;
     renderer.setPixelRatio(pr);
     renderer.setSize(canvas.clientWidth, canvas.clientHeight);
     dirty = true;
   }
+  let fastMotion = false;
   function adapt(delta: number) {
     perfTime += delta; perfFrames++;
     if (perfTime < ADAPT.window || perfFrames < ADAPT.frames) return;
     const fps = perfFrames / perfTime, span = perfTime;
     stats.fps = Math.round(fps);
+    // Avoid alternating between post-processing and direct output near 30 fps.
+    if (fps < 30) fastMotion = true;
+    else if (fps > 48) fastMotion = false;
     perfTime = 0; perfFrames = 0;
     if (upTrial !== null) {   // the step back up: keep it if it still holds, else go down again for good
       if (fps < ADAPT.low) setPixelRatio(upTrial);
@@ -1033,11 +1084,22 @@ export function mountViewer(api: Api) {
   // a house moves but the camera, the roof's fade and the Core's fan); a still frame always redraws it. The
   // renderer's own setting is put back after every frame, so the page's __house* hooks render exactly as before.
   let shadowTick = 0;
-  function render() {
-    const moving = playing || flying;
+  function render(moving = playing || flying) {
     const auto = renderer.shadowMap.autoUpdate;
     renderer.shadowMap.autoUpdate = !moving || shadowTick++ % 3 === 0;
-    try { api.render(hq); } finally { renderer.shadowMap.autoUpdate = auto; }
+    try {
+      sky?.apply();
+      stats.sky = sky?.backend;
+      bounce?.update(api.lighting());
+      water?.update(camera, moving || scrubbing, hq);
+      const enhanced = !hq && !(moving && fastMotion)
+        && finish?.draw(api.scene, camera, api.lighting());
+      if (!enhanced) api.render(hq);
+      stats.finish = hq ? 'cinema' : enhanced ? 'depth' : 'direct';
+    } finally {
+      sky?.restore();
+      renderer.shadowMap.autoUpdate = auto;
+    }
     if (hqFirst) { hqFirst = false; hqWarm = true; hqDone(); toast('Best quality is on. Playback may be slower.'); }
   }
   // the shot's field of view, widened for a narrow window (fitFov); applySplineFrame puts the shot's own back
@@ -1059,15 +1121,15 @@ export function mountViewer(api: Api) {
     ghostRay.material.opacity = GHOST_OPACITY[2] * k;
   }
 
-  let wasFlying = false;
+  let wasFlying = false, flyMotion = false;
   function frame(delta: number) {
-    if (!ready) return;
-    delta = Math.min(delta, 0.25);   // a tab that slept a minute does not skip the shot
-    if (playing || flying) adapt(delta); else { perfTime = 0; perfFrames = 0; }
+    if (!ready || vr.active) return;
+    if ((playing || flyMotion) && delta < .5) adapt(delta); else { perfTime = 0; perfFrames = 0; }
+    delta = playbackClock.step(delta);
     let moved = false;
     if (playing) {
       const d = shotDuration(), t0 = t, pw = shot && shot.preset.power;
-      t += (delta * rate) / d;
+      t += (delta * rate * voiceRate) / d;
       if (pw && t0 < pw.at && t >= pw.at) sayMark();
       if (t >= 1) {
         if (shot && shot.preset.closed) t %= 1;
@@ -1093,6 +1155,10 @@ export function mountViewer(api: Api) {
       const walked = flyMove(delta) || stepTween(delta);
       const turned = controls.update();
       const floored = keepAboveGround();
+      // Draw once more at rest to restore the full reflection and shadows.
+      const inMotion = !!(walked || turned || floored);
+      if (flyMotion && !inMotion) dirty = true;
+      flyMotion = inMotion;
       if (walked || turned || floored || !wasFlying || dirty || moved) { flyDress(); fadeGhost(); dirty = true; }
     } else if (moved || (dirty && !root.hasAttribute('data-demo')) || wasFlying) {
       api.applyFrame(t);
@@ -1100,12 +1166,13 @@ export function mountViewer(api: Api) {
       dirty = true;
     }
     wasFlying = flying;
+    if (!flying) flyMotion = false;
     // with the path showing, a ring marks what the shot is looking at right now (flying, the ghost's ray does)
     nowTarget.visible = showPath && !flying;
     if (nowTarget.visible && dirty) { const p = nowTarget.geometry.attributes.position; p.setXYZ(0, controls.target.x, controls.target.y, controls.target.z); p.needsUpdate = true; }
     stats.t = t; stats.playing = playing;   // the tour reads the clock from here
     if (dirty || demoDirty) {
-      render(); dirty = demoDirty = false;
+      render(playing || flyMotion); dirty = demoDirty = false;
       if (!litOnce && api.lighting() !== 'day') {
         litOnce = true;
         clearLightingNotice();
@@ -1212,7 +1279,8 @@ export function mountViewer(api: Api) {
       api.applyFrame(clamp01(at));
       fitCamera();
       // (its own catch: a compile that fails after the wait has ended must not become an unhandled rejection)
-      const p: Promise<void> = Promise.resolve(renderer.compileAsync(api.scene, camera)).then(() => {}, err => { console.warn('viewer: precompile skipped', err); });
+      const work = hq ? undefined : finish?.compile(api.scene, camera);
+      const p: Promise<void> = Promise.resolve(work ?? renderer.compileAsync(api.scene, camera)).then(() => {}, err => { console.warn('viewer: precompile skipped', err); });
       compiling = p;
       await Promise.race([p, new Promise(r => { timer = window.setTimeout(r, COMPILE_WAIT_MS); })]);
     } catch (err) {
@@ -1222,7 +1290,12 @@ export function mountViewer(api: Api) {
   async function onHouse({ shotKey = null as string | null, at = 0, play = true } = {}) {
     const token = loadToken;
     const h = api.house();
+    bounce?.dispose();
     batchHouse(h);
+    if (!no.has('bounce')) bounce = daylight(api.scene,h.spec,h.anchors.kit?.colors);
+    stats.litMaterials = bounce?.count;
+    stats.detailMaterials = bounce?.detailed;
+    water?.prepare(h);
     const entryTime = storyP && await (await storyP)?.prepare(api, h);   // registers the tour's shot before the shots are listed
     houseId = h.id;
     const e = houseEntry(h.id);

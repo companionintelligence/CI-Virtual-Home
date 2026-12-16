@@ -116,6 +116,7 @@
     {
       "id": "ftue-delivery",
       "chapter": "ftue",
+      "member": "emeka",
       "category": "setup",
       "segment": "consumer",
       "anchor": {
@@ -149,12 +150,13 @@
       },
       "popup": {
         "title": "Chidi reads the guide aloud",
-        "body": "Inside the carton, Chidi finds the Companion Core, a power cable, a quick-start guide and a recovery USB drive. He reads the guide aloud while Emeka lifts out the Core."
+        "body": "Emeka lifts out the Companion Core. Chidi finds a power cable, a recovery USB drive and a quick-start guide. He reads the guide aloud."
       }
     },
     {
       "id": "ftue-plug-in",
       "chapter": "ftue",
+      "member": "ngozi",
       "category": "setup",
       "segment": "consumer",
       "anchor": {
@@ -202,6 +204,7 @@
     {
       "id": "ftue-pick",
       "chapter": "ftue",
+      "member": "emeka",
       "category": "setup",
       "segment": "consumer",
       "with": [
@@ -218,8 +221,8 @@
       },
       "popup": {
         "kind": "phone",
-        "title": "The grandparents pick the first apps",
-        "body": "In the Companion Hub store, Ngozi picks Hermes and Papra, and Emeka adds KitchenOwl and Audiobookshelf. Then the family walks away.",
+        "title": "Shopping for Emeka, stories for Chidi",
+        "body": "Ngozi chooses Hermes and Papra in the Companion Hub store. Emeka adds KitchenOwl for the shopping and Audiobookshelf for Chidi’s stories.",
         "note": "Installing apps uses the internet.",
         "phone": {
           "header": "Companion Hub",
@@ -272,6 +275,7 @@
           "Audible"
         ]
       },
+      "service": "audible",
       "capability": "listen to your audiobooks and podcasts, and pick up where you left off",
       "anchor": {
         "role": "bookshelf",
@@ -288,11 +292,11 @@
         "side": "right"
       },
       "popup": {
-        "title": "A biscuit rides on a whale",
-        "body": "At the bookshelf, Chidi bets Grandpa a biscuit that he can finish the whale audiobook before the weekend. Audiobookshelf keeps the family’s audiobooks on the Core.",
+        "title": "Chidi bets a biscuit",
+        "body": "Chidi picks a whale story from the family’s Audiobookshelf library on the Core. He bets Grandpa a biscuit he’ll finish listening before the weekend.",
         "chips": [
           "Audiobookshelf",
-          "replaces Audible"
+          "alternative to Audible"
         ]
       },
       "film": true
@@ -309,6 +313,7 @@
           "Amazon Kindle"
         ]
       },
+      "service": "kindle",
       "capability": "read ebooks in your browser, with text-to-speech; your library lives on your Core",
       "anchor": {
         "role": "toys",
@@ -333,7 +338,7 @@
         "body": "On the rug by the toy box, Chidi settles into a chapter, and Koodo Reader reads it aloud. The family’s ebooks sit in one library on the Core.",
         "chips": [
           "Koodo Reader",
-          "replaces Amazon Kindle"
+          "alternative to Kindle"
         ]
       }
     },
@@ -344,12 +349,13 @@
       "category": "media",
       "segment": "consumer",
       "app": {
-        "id": "audiobookshelf",
+        "id": "mstream",
         "replaces": [
-          "Audible"
+          "Apple Music"
         ]
       },
-      "capability": "listen to your audiobooks and podcasts, and pick up where you left off",
+      "service": "apple-music",
+      "capability": "stream your own music from your Core to a browser or an app",
       "anchor": {
         "role": "bed",
         "room": "kids",
@@ -370,10 +376,10 @@
       },
       "popup": {
         "title": "Grandpa’s tortoise stories play again",
-        "body": "After school, Chidi lies on his bed and plays the tortoise stories Emeka recorded himself. Audiobookshelf serves them from the Core and picks up where the story stopped.",
+        "body": "After school, Chidi stretches out on his bed. He picks a recording from the family collection in mStream. Grandpa’s tortoise has another trick to try.",
         "chips": [
-          "Audiobookshelf",
-          "replaces Audible"
+          "mStream",
+          "alternative to Apple Music"
         ]
       }
     },
@@ -389,6 +395,7 @@
           "Backblaze"
         ]
       },
+      "service": "backblaze",
       "capability": "back up your files with encryption before they leave your Core",
       "anchor": {
         "role": "core"
@@ -398,11 +405,11 @@
         "side": "left"
       },
       "popup": {
-        "title": "A local disk takes the copy",
-        "body": "On the first Saturday, Ngozi points Duplicati at a local disk. It encrypts the family’s files before copying them across, and the copy stays in the house.",
+        "title": "A backup of the family files",
+        "body": "On the first Saturday, Ngozi backs up the family files. Duplicati encrypts them on the Core before copying them to a local disk.",
         "chips": [
           "Duplicati",
-          "replaces Backblaze"
+          "alternative to Backblaze"
         ]
       }
     },
@@ -429,8 +436,8 @@
         "side": "right"
       },
       "popup": {
-        "title": "Ngozi reads the draft first",
-        "body": "On the loveseat, Ngozi types three lines about a changed hall booking. Gingersnap drafts the reply on the Core’s local model. Ngozi reads it and sends it herself.",
+        "title": "A change to the hall booking",
+        "body": "Ngozi types three lines about the new booking. Gingersnap drafts a reply using the Core’s local model. Ngozi reads it on the loveseat and sends it herself.",
         "chips": [
           "Hermes"
         ],
@@ -448,12 +455,13 @@
       "category": "media",
       "segment": "consumer",
       "app": {
-        "id": "immich",
+        "id": "photoprism",
         "replaces": [
           "Google Photos"
         ]
       },
-      "capability": "back up, search and organise your family photos and videos",
+      "service": "google-photos",
+      "capability": "Browse and tag pictures in a photo library on the Core.",
       "anchor": {
         "role": "couch",
         "room": "living",
@@ -464,11 +472,11 @@
         "side": "left"
       },
       "popup": {
-        "title": "Grandma turns up in the prints",
-        "body": "Among the scanned prints, Chidi finds Ngozi as a girl. Immich keeps the scans on the Core, not in a photo cloud, and the first sort takes a while.",
+        "title": "Who has Chidi’s smile?",
+        "body": "On the loveseat, Chidi browses old family photos scanned into PhotoPrism on the Core. One girl has his smile. Grandpa recognises her. It’s Grandma.",
         "chips": [
-          "Immich",
-          "replaces Google Photos"
+          "PhotoPrism",
+          "alternative to Google Photos"
         ]
       }
     },
@@ -479,10 +487,13 @@
       "category": "productivity",
       "segment": "consumer",
       "app": {
-        "id": "ci-planning",
-        "replaces": []
+        "id": "baikal",
+        "replaces": [
+          "Google Calendar"
+        ]
       },
-      "capability": "plan tasks and time blocks in one local file on your Core",
+      "service": "google-calendar",
+      "capability": "a small CalDAV and CardDAV server for your calendars and contacts",
       "anchor": {
         "role": "room",
         "room": "living"
@@ -493,9 +504,10 @@
       },
       "popup": {
         "title": "The school run follows sports day",
-        "body": "At the loveseat, Emeka blocks out Chidi’s sports day on Wednesday and shifts the school run to fit. Companion Planning keeps the week in one local file on the Core.",
+        "body": "At the loveseat, Emeka adds Chidi’s sports day to the family calendar and shifts the school run. Baikal syncs the changes to both phones.",
         "chips": [
-          "Companion Planning"
+          "Baikal",
+          "alternative to Google Calendar"
         ]
       }
     },
@@ -523,8 +535,8 @@
         "side": "left"
       },
       "popup": {
-        "title": "Plantain goes on the shared list",
-        "body": "By the fridge, Emeka adds plantain to the grocery list in KitchenOwl. Ngozi adds tomato paste from the loveseat. Both land on one list, on the Core.",
+        "title": "Plantain and tomato paste",
+        "body": "At the fridge, Emeka adds plantain to the shared KitchenOwl list. By the time he checks it again, Ngozi has added tomato paste from the loveseat.",
         "chips": [
           "KitchenOwl"
         ]
@@ -552,8 +564,8 @@
         "side": "right"
       },
       "popup": {
-        "title": "Emeka sends the bench note himself",
-        "body": "At the counter, Emeka tells Crumpet the bus shelter has lost its bench. Crumpet drafts a note to the parish council, and Emeka reads it and sends it himself.",
+        "title": "The bus shelter needs a bench",
+        "body": "Emeka tells Crumpet about the missing bench. Crumpet drafts a note to the parish council. Emeka reads it at the counter and sends it himself.",
         "chips": [
           "Hermes"
         ],
@@ -576,6 +588,7 @@
           "Plex"
         ]
       },
+      "service": "plex",
       "capability": "stream your own movies, shows and music to every screen in the house",
       "anchor": {
         "role": "range",
@@ -594,7 +607,7 @@
         "body": "While the stew simmers on the range, Emeka plays highlife albums from his own collection. Jellyfin serves them from the Core to the phone beside the kettle.",
         "chips": [
           "Jellyfin",
-          "replaces Plex"
+          "alternative to Plex"
         ]
       }
     },
@@ -610,6 +623,7 @@
           "Google Drive"
         ]
       },
+      "service": "google-drive",
       "capability": "archive the receipts, warranties and contracts you rarely look at, until you need them",
       "anchor": {
         "role": "dining-table",
@@ -626,11 +640,11 @@
         "side": "right"
       },
       "popup": {
-        "title": "The warranty is found in time",
-        "body": "The kettle breaks on the last day of its warranty. Ngozi finds the receipt in Papra, kept on the Core, not in a rented drive.",
+        "title": "One day left on the warranty",
+        "body": "The kettle breaks on the last day of its warranty. At the table, Ngozi finds the receipt she filed in Papra on the Core.",
         "chips": [
           "Papra",
-          "replaces Google Drive"
+          "alternative to Google Drive"
         ]
       },
       "film": true
@@ -647,6 +661,7 @@
           "YNAB"
         ]
       },
+      "service": "ynab",
       "capability": "track accounts, budgets, bills and savings goals, with rules that sort your transactions",
       "anchor": {
         "role": "dining-table",
@@ -663,11 +678,11 @@
         "side": "left"
       },
       "popup": {
-        "title": "The month’s bills find their budgets",
-        "body": "Ngozi, once the church treasurer, types the month’s bills into Firefly III and sorts them into budgets. The ledger stays in the house, with no budgeting service holding it.",
+        "title": "Ngozi sorts the household bills",
+        "body": "Ngozi used to keep the church accounts. At the trestle table, she enters this month’s bills in Firefly III and sorts them by budget.",
         "chips": [
           "Firefly III",
-          "replaces YNAB"
+          "alternative to YNAB"
         ]
       }
     },
@@ -683,6 +698,7 @@
           "Microsoft Office"
         ]
       },
+      "service": "microsoft-office",
       "capability": "the LibreOffice suite in your browser",
       "anchor": {
         "role": "dining-table",
@@ -699,11 +715,48 @@
         "side": "right"
       },
       "popup": {
-        "title": "The hall agenda is typed up",
-        "body": "Before the hall committee meets, Ngozi types the agenda in LibreOffice, in her browser. The document is saved on the Core.",
+        "title": "An agenda for the hall committee",
+        "body": "Ngozi opens LibreOffice in her browser to draft the hall committee’s agenda. She saves the document on the Core.",
         "chips": [
           "LibreOffice",
-          "replaces Microsoft Office"
+          "alternative to Microsoft Office"
+        ]
+      }
+    },
+    {
+      "id": "table-booking",
+      "chapter": "table",
+      "member": "ngozi",
+      "category": "productivity",
+      "segment": "consumer",
+      "app": {
+        "id": "stirling-pdf",
+        "replaces": [
+          "Adobe Acrobat"
+        ]
+      },
+      "service": "adobe-acrobat",
+      "capability": "merge, split, compress and convert PDFs on your own Core",
+      "anchor": {
+        "role": "dining-table",
+        "room": "dining",
+        "fallback": [
+          {
+            "role": "room",
+            "room": "dining"
+          }
+        ]
+      },
+      "camera": {
+        "framing": "medium",
+        "side": "right"
+      },
+      "popup": {
+        "title": "One file for the committee",
+        "body": "The hall booking has a new date. Ngozi puts the confirmation behind the agenda in Stirling-PDF. She sends the committee one file for the meeting.",
+        "chips": [
+          "Stirling-PDF",
+          "alternative to Adobe Acrobat"
         ]
       }
     },
@@ -714,10 +767,13 @@
       "category": "home",
       "segment": "consumer",
       "app": {
-        "id": "hortusfox",
-        "replaces": []
+        "id": "grist",
+        "replaces": [
+          "Airtable"
+        ]
       },
-      "capability": "track your plants, watering and care history across rooms and beds, with photos and a garden journal",
+      "service": "airtable",
+      "capability": "Track a count over time in a spreadsheet on the Core.",
       "anchor": {
         "role": "deck",
         "room": "patio",
@@ -733,9 +789,10 @@
       },
       "popup": {
         "title": "Chidi counts the green tomatoes",
-        "body": "By the patio, Chidi counts the green tomatoes while Emeka writes each count into HortusFox. The plant journal, with its photos and watering dates, is kept on the Core.",
+        "body": "Chidi counts thirteen green tomatoes, up from nine. Emeka adds a row in Grist on the Core, with one column for each plant.",
         "chips": [
-          "HortusFox"
+          "Grist",
+          "alternative to Airtable"
         ]
       }
     },
@@ -751,6 +808,7 @@
           "Ring"
         ]
       },
+      "service": "ring",
       "capability": "a local video recorder with object detection for your IP cameras",
       "anchor": {
         "role": "deck",
@@ -767,14 +825,51 @@
         "eye": "standing"
       },
       "popup": {
-        "title": "Emeka solves the tomato mystery",
-        "body": "Something keeps taking the ripe tomatoes, so Emeka points an IP camera at the border. Frigate records on the Core, and the footage shows a squirrel.",
+        "title": "Who took the ripe tomatoes?",
+        "body": "Who’s been at the tomatoes? Emeka chose Frigate over Ring to record patio footage on his Core. A squirrel fills the frame.",
         "chips": [
           "Frigate",
-          "replaces Ring"
+          "alternative to Ring"
         ]
       },
       "film": true
+    },
+    {
+      "id": "garden-trusses",
+      "chapter": "garden",
+      "member": "emeka",
+      "category": "home",
+      "segment": "consumer",
+      "app": {
+        "id": "jotty",
+        "replaces": [
+          "Todoist"
+        ]
+      },
+      "service": "todoist",
+      "capability": "lightweight checklists and notes with Kanban boards and sharing",
+      "anchor": {
+        "role": "deck",
+        "room": "patio",
+        "fallback": [
+          {
+            "role": "garden"
+          }
+        ]
+      },
+      "camera": {
+        "framing": "wide",
+        "side": "right",
+        "eye": "standing"
+      },
+      "popup": {
+        "title": "A job for the tallest tomatoes",
+        "body": "The tallest tomato plant leans over the deck. Emeka adds canes to his garden checklist in Jotty. Chidi finds enough string for all three plants.",
+        "chips": [
+          "Jotty",
+          "alternative to Todoist"
+        ]
+      }
     },
     {
       "id": "outro-street",
@@ -790,21 +885,21 @@
         "eye": "aerial"
       },
       "popup": {
-        "title": "Three people share one Core",
-        "body": "Two grandparents and their grandson keep papers, music and stories on one Companion Core."
+        "title": "A biscuit still at stake",
+        "body": "The tomato mystery is solved. Chidi still has a whale story to finish before the weekend."
       },
       "film": true
     }
   ],
   "closing": {
-    "body": "Your receipts, recipes and photographs can sit on a Companion Core at home. Browse the Companion Hub store and pick your first apps.",
+    "body": "Keep receipts, family photos and favourite stories on a Companion Core at home. Browse the Companion Hub store and pick your first apps.",
     "cta": {
       "label": "See Companion Core",
       "url": "https://ci.computer/core"
     }
   },
   "notes": [
-    "The living room has a loveseat and no TV; the only TV item is in the Bedroom. No beat says TV or screen. The media beat at the couch is Immich (a name the casting flag lists), told without any device screen.",
+    "The living room has a loveseat and no TV; the only TV item is in the Bedroom. No beat says TV or screen. The media beat at the couch is PhotoPrism, told without any device screen.",
     "Ngozi's office is the loveseat and the trestle table (no desk). Her room chapter is the living room; papers, budget and the hall agenda are told at the dining table, which the house has.",
     "Chapter order is the walk: Core, Kids Corner (open to the living room, on the Core's side), back to the Core and the loveseat, kitchen, dining table by the back door, garden patio, street.",
     "Frigate needs an IP camera the family has bought (catalog hardware caveat); the beat body says an IP camera and points it at the border, never at a person.",

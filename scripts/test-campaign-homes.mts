@@ -25,6 +25,22 @@ test('the showcase accepts family, home and featured tour links with campaign ta
   })), { root });
 });
 
+test('only the exact Server on a Stick store route accepts campaign links', () => {
+  const product = 'https://ci.computer/store/p/server-on-a-stick';
+  const check = (link: string) => assertCampaignHomes([{ ...visible, campaignLinks: [link] }], { root });
+  check(product);
+  check(product + '?utm_source=uncloud&utm_campaign=seraphine#details');
+  for (const link of [
+    'http://ci.computer/store/p/server-on-a-stick', '//ci.computer/store/p/server-on-a-stick',
+    'https://shop.ci.computer/store/p/server-on-a-stick', 'https://ci.computer.example/store/p/server-on-a-stick',
+    'https://ci.computer@other.example/store/p/server-on-a-stick', 'https://other.example@ci.computer/store/p/server-on-a-stick',
+    'https://ci.computer:444/store/p/server-on-a-stick', '/store/p/server-on-a-stick',
+    'https://ci.computer/store', 'https://ci.computer/store/p/core', 'https://ci.computer/store/p/Server-on-a-stick',
+    'https://ci.computer/store/other/../p/server-on-a-stick', 'https://ci.computer/store/p/%73erver-on-a-stick',
+    product + '/', product + '/extra', product + '-bundle', product + '%2Fextra',
+  ]) assert.throws(() => check(link), /Unknown campaign destination/, link);
+});
+
 test('full-catalogue opt-in still checks family/home pairs', () => {
   assert.throws(() => assertCampaignHomes([hidden], { root }), /adeniran-folake.*--all-homes/);
   assertCampaignHomes([hidden], { root, allHomes: true });

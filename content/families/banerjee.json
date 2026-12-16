@@ -107,6 +107,7 @@
     {
       "id": "ftue-delivery",
       "chapter": "ftue",
+      "member": "rohan",
       "category": "setup",
       "segment": "consumer",
       "anchor": {
@@ -130,6 +131,7 @@
     {
       "id": "ftue-unbox",
       "chapter": "ftue",
+      "member": "ananya",
       "category": "setup",
       "segment": "consumer",
       "anchor": {
@@ -167,6 +169,7 @@
     {
       "id": "ftue-join",
       "chapter": "ftue",
+      "member": "ananya",
       "category": "setup",
       "segment": "consumer",
       "anchor": {
@@ -240,8 +243,8 @@
         "framing": "medium"
       },
       "popup": {
-        "title": "Sorbet answers the first greeting",
-        "body": "Ananya greets Sorbet, the agent she named for the studio’s forms. Sorbet answers, and the Core is running."
+        "title": "Sorbet greets Ananya",
+        "body": "Ananya greets Sorbet, the agent she chose to help with studio forms. Sorbet replies from the Core."
       },
       "say": {
         "speaker": "ananya",
@@ -261,6 +264,7 @@
           "GitHub"
         ]
       },
+      "service": "github",
       "capability": "host your own Git repositories, issues and pull requests on your Core",
       "anchor": {
         "role": "desk",
@@ -278,11 +282,11 @@
         "side": "right"
       },
       "popup": {
-        "title": "Rohan tags the release",
-        "body": "Rohan’s rain-gauge app is ready for release. He tags it at his stair-study desk. Forgejo keeps the code on the Core, not on a rented code host.",
+        "title": "A release for the rain gauge",
+        "body": "At his desk by the stairs, Rohan tags the release of his rain-gauge app. Forgejo keeps the code on the Core.",
         "chips": [
           "Forgejo",
-          "replaces GitHub"
+          "alternative to GitHub"
         ]
       },
       "film": true
@@ -338,10 +342,16 @@
       "category": "productivity",
       "segment": "consumer",
       "app": {
-        "id": "jupyterlab",
-        "replaces": []
+        "id": "grist",
+        "replaces": [
+          "Airtable"
+        ]
       },
-      "capability": "write and run notebooks, code and data in a browser, on your Core",
+      "service": "airtable",
+      "with": [
+        "jupyterlab"
+      ],
+      "capability": "a spreadsheet-database with real Python formulas, stored as a SQLite file you can copy",
       "anchor": {
         "role": "music",
         "room": "office",
@@ -362,10 +372,11 @@
         "side": "right"
       },
       "popup": {
-        "title": "Rohan tries a chord mid-run",
-        "body": "A notebook of rain-gauge readings runs in JupyterLab on the Core. While it finishes, Rohan tries a chord on the grand piano across the room.",
+        "title": "A chord on the grand piano",
+        "body": "Rohan finds a gap in the rain readings he keeps in Grist. He checks the dates in a JupyterLab notebook, then tries a chord on the grand piano.",
         "chips": [
-          "JupyterLab"
+          "Grist",
+          "alternative to Airtable"
         ]
       }
     },
@@ -376,10 +387,16 @@
       "category": "productivity",
       "segment": "small-business",
       "app": {
-        "id": "ci-planning",
-        "replaces": []
+        "id": "baikal",
+        "replaces": [
+          "Google Calendar"
+        ]
       },
-      "capability": "plan tasks and time blocks in one local file on your Core",
+      "service": "google-calendar",
+      "with": [
+        "ci-planning"
+      ],
+      "capability": "a small CalDAV and CardDAV server for your calendars and contacts",
       "anchor": {
         "role": "core"
       },
@@ -388,10 +405,11 @@
         "side": "left"
       },
       "popup": {
-        "title": "Ananya clears Rohan’s release day",
-        "body": "Rohan’s release is due on Thursday. Ananya moves her review to Friday in Companion Planning, so his day stays clear. It is one local file on the Core.",
+        "title": "Thursday stays clear for Rohan",
+        "body": "Rohan needs Thursday for the release. Ananya moves her review to Friday in Companion Planning. She changes their shared calendar too. Baikal syncs both phones.",
         "chips": [
-          "Companion Planning"
+          "Baikal",
+          "alternative to Google Calendar"
         ]
       }
     },
@@ -400,13 +418,14 @@
       "chapter": "living",
       "member": "rohan",
       "category": "media",
-      "segment": "consumer",
+      "segment": "small-business",
       "app": {
         "id": "jellyfin",
         "replaces": [
           "Plex"
         ]
       },
+      "service": "plex",
       "capability": "stream your own movies, shows and music to every screen in the house",
       "anchor": {
         "role": "tv",
@@ -423,11 +442,11 @@
         "side": "left"
       },
       "popup": {
-        "title": "Rohan plays the stop-motion",
-        "body": "On Saturday, Rohan puts Ananya’s stop-motion of a strap design on the TV. Jellyfin plays it from the Core, and Ananya, on the sectional, spots a loose stitch.",
+        "title": "A loose stitch on screen",
+        "body": "Rohan plays the strap prototype video through Jellyfin. On the TV, Ananya spots a loose stitch. She marks the sample for repair.",
         "chips": [
           "Jellyfin",
-          "replaces Plex"
+          "alternative to Plex"
         ]
       }
     },
@@ -443,6 +462,7 @@
           "Google Drive"
         ]
       },
+      "service": "google-drive",
       "with": [
         "open-webui"
       ],
@@ -456,11 +476,11 @@
         "side": "right"
       },
       "popup": {
-        "title": "Ananya files a long client brief",
-        "body": "Ananya saves a long client brief in Nextcloud, beside the drawings. She pastes it to a model on the Core, through Open WebUI, and asks what it requires.",
+        "title": "What does the client need?",
+        "body": "Ananya files the brief beside the drawings in Nextcloud. She pastes it into Open WebUI and asks a local model to list the requirements.",
         "chips": [
           "Nextcloud",
-          "replaces Google Drive"
+          "alternative to Google Drive"
         ]
       }
     },
@@ -476,6 +496,7 @@
           "Datadog"
         ]
       },
+      "service": "datadog",
       "capability": "watch your sites and services and get an alert when one goes down",
       "anchor": {
         "role": "core"
@@ -485,11 +506,11 @@
         "side": "left"
       },
       "popup": {
-        "title": "Rohan checks before the client call",
-        "body": "A router update just finished, and a client call is close. Rohan has Uptime Kuma watch the studio’s board from the Core, and an alert reaches him if it stops.",
+        "title": "Is the studio board online?",
+        "body": "After a router update, Rohan checks the studio board before a client call. Uptime Kuma can alert him if the board goes down.",
         "chips": [
           "Uptime Kuma",
-          "replaces Datadog"
+          "alternative to Datadog"
         ]
       }
     },
@@ -505,6 +526,7 @@
           "Miro"
         ]
       },
+      "service": "miro",
       "capability": "a shared whiteboard on an infinite canvas",
       "anchor": {
         "role": "couch",
@@ -523,10 +545,10 @@
       },
       "popup": {
         "title": "Ananya redraws the strap joint",
-        "body": "Ananya redraws the strap joint on a tldraw board, from the sectional. Rohan asks about the buckle, and she moves one line. The board stays on the Core.",
+        "body": "From the sofa, Ananya sketches the strap joint in tldraw. Rohan asks where the buckle fits. She adjusts the drawing on the Core.",
         "chips": [
           "tldraw",
-          "replaces Miro"
+          "alternative to Miro"
         ]
       }
     },
@@ -542,6 +564,7 @@
           "Trello"
         ]
       },
+      "service": "trello",
       "capability": "a real-time Kanban board for a team or a family project",
       "anchor": {
         "role": "core"
@@ -555,7 +578,7 @@
         "body": "A client approves a leather strap, so Ananya moves its card to prototype on the studio’s Planka board. The cards stay on the Core.",
         "chips": [
           "Planka",
-          "replaces Trello"
+          "alternative to Trello"
         ]
       },
       "film": true
@@ -605,6 +628,7 @@
           "AnyList"
         ]
       },
+      "service": "anylist",
       "capability": "track the pantry, shopping lists, recipes, chores and household habits in one place",
       "anchor": {
         "role": "counter",
@@ -624,7 +648,7 @@
         "body": "Rohan descales the coffee maker because Grocy lists it as due. He ticks the chore off, then adds beans to the shopping list on the Core.",
         "chips": [
           "Grocy",
-          "replaces AnyList"
+          "alternative to AnyList"
         ]
       },
       "film": true
@@ -641,6 +665,7 @@
           "Evernote"
         ]
       },
+      "service": "evernote",
       "capability": "scan and file your paperwork; it reads every page, tags it and makes it searchable",
       "anchor": {
         "role": "kitchen-island",
@@ -655,11 +680,11 @@
         "side": "left"
       },
       "popup": {
-        "title": "The accountant wants the invoices",
-        "body": "The accountant asks for last spring’s print invoices. Ananya types the print shop’s name at the island, and Paperless-ngx pulls up the pages it filed on the Core.",
+        "title": "Last spring’s printing bills",
+        "body": "At the island, Ananya searches Paperless-ngx for the print shop’s name. She finds the invoices her accountant needs.",
         "chips": [
           "Paperless-ngx",
-          "replaces Evernote"
+          "alternative to Evernote"
         ]
       }
     },
@@ -675,6 +700,7 @@
           "LastPass"
         ]
       },
+      "service": "lastpass",
       "capability": "store every password in a vault you host",
       "anchor": {
         "role": "dining-table",
@@ -689,11 +715,11 @@
         "side": "right"
       },
       "popup": {
-        "title": "Rohan saves the new sign-in",
-        "body": "A domain renewal arrives, so Rohan saves the new sign-in at the glass table. VaultWarden hosts the vault on the Core and works with the Bitwarden apps.",
+        "title": "A new password at renewal",
+        "body": "At the glass table, Rohan renews his domain and saves the new sign-in in VaultWarden. The vault on the Core works with the Bitwarden apps.",
         "chips": [
           "VaultWarden",
-          "replaces LastPass"
+          "alternative to LastPass"
         ]
       }
     },
@@ -704,12 +730,13 @@
       "category": "home",
       "segment": "consumer",
       "app": {
-        "id": "grocy",
+        "id": "donetick",
         "replaces": [
-          "AnyList"
+          "Tody"
         ]
       },
-      "capability": "track the pantry, shopping lists, recipes, chores and household habits in one place",
+      "service": "tody",
+      "capability": "assign and track household chores and recurring tasks, with NFC tag completion",
       "anchor": {
         "role": "laundry",
         "fallback": [
@@ -724,11 +751,11 @@
         "side": "left"
       },
       "popup": {
-        "title": "Rohan takes over the bedding",
-        "body": "With Ananya on a deadline, Rohan takes her turn at the bedding. He starts the machine, then marks the empty detergent used up in Grocy on the Core.",
+        "title": "The last scoop of detergent",
+        "body": "Ananya has a deadline, so Rohan takes her turn washing the bedding. He marks the job done in Donetick and sets the empty detergent box aside.",
         "chips": [
-          "Grocy",
-          "replaces AnyList"
+          "Donetick",
+          "alternative to Tody"
         ]
       }
     },
@@ -744,6 +771,7 @@
           "Google Photos"
         ]
       },
+      "service": "google-photos",
       "capability": "back up, search and organise your family photos and videos on your own Core",
       "anchor": {
         "role": "pool",
@@ -758,11 +786,11 @@
         "side": "right"
       },
       "popup": {
-        "title": "Ananya takes the swatches outside",
-        "body": "For the afternoon daylight, Ananya carries the leather swatches to the pool. Her phone backs the photos up to Immich on the Core, not to a photo cloud.",
+        "title": "Leather samples in daylight",
+        "body": "Poolside, Ananya photographs leather swatches in daylight. She’s switched from Google Photos to Immich. Her phone backs up the pictures to her Core.",
         "chips": [
           "Immich",
-          "replaces Google Photos"
+          "alternative to Google Photos"
         ]
       },
       "film": true
@@ -774,10 +802,13 @@
       "category": "home",
       "segment": "consumer",
       "app": {
-        "id": "hortusfox",
-        "replaces": []
+        "id": "logseq",
+        "replaces": [
+          "Notion"
+        ]
       },
-      "capability": "track your plants, watering and care history across rooms and beds, with photos and a garden journal",
+      "service": "notion",
+      "capability": "write a private knowledge base and daily journal in plain Markdown files",
       "anchor": {
         "role": "garden"
       },
@@ -787,9 +818,10 @@
       },
       "popup": {
         "title": "Rohan notes the court’s new flowers",
-        "body": "New flowers have opened in the planted court. Rohan adds them to the HortusFox journal on the Core, with photos alongside.",
+        "body": "New flowers have opened in the planted court. Rohan records the date in his Logseq journal on the Core, alongside last spring’s first blooms.",
         "chips": [
-          "HortusFox"
+          "Logseq",
+          "alternative to Notion"
         ]
       }
     },
@@ -808,7 +840,7 @@
       },
       "popup": {
         "title": "Two desks share one Core",
-        "body": "A board, code, a pantry list and photos run on one Companion Core, from two desks in one house."
+        "body": "Ananya’s strap designs and Rohan’s rain-gauge code share the Companion Core on her living room desk."
       },
       "film": true
     }
@@ -823,7 +855,7 @@
   "notes": [
     "The Core stands on its own desk in the Living Room, which has no desk item in the spec: Ananya’s beats anchor on the core and the room. Rohan’s desk beats use the Stair Study writing desk and laptop.",
     "Sorbet is OpenClaw and opens a supplier website: living-sample carries the website note. Nibs is Hermes: ftue-pick is the first Hermes mention and study-notes carries the chat-service note. Each person sends.",
-    "Open WebUI sits in with at living-brief (the app is Nextcloud) so the ChatGPT chip never meets cap-parity. JupyterLab is the beat app for the notebook; neither beat shows a model chip.",
+    "The brief stays in Nextcloud. Rohan keeps his readings in Grist and checks the dates in JupyterLab.",
     "garden-swatches assumes a phone camera and the Immich phone app; no store badge is shown. Forgejo ships no CI runner, so study-tag shows a release tag only. Rohan’s app is invented, with no employer code.",
     "The pool, loungers and planted court are real site items; the spec has no hot tub or spa, so none is told. Sleeping is never told: both partners sleep upstairs and no beat goes there."
   ]

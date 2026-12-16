@@ -1067,15 +1067,6 @@
               "color": "#151515"
             },
             {
-              "type": "mirror-cabinet",
-              "at": [
-                5.6,
-                -0.98
-              ],
-              "rot": 90,
-              "w": 0.5
-            },
-            {
               "type": "towel-rail",
               "at": [
                 6.5,
@@ -1987,6 +1978,11 @@
       "id": "orbit",
       "type": "orbit",
       "duration": 10
+    },
+    {
+      "id": "walkthrough",
+      "type": "walkthrough",
+      "planner": "v2"
     }
   ],
   "areaSqm": 201,

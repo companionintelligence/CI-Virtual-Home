@@ -1,7 +1,7 @@
 // Interior fixtures — the lights a lived-in house has on its ceilings, and the light they throw.
 //
-// dressLevel(ctx) runs once per storey from house-builder's rooms loop, after the storey's walls and room items
-// are placed. Every room gets
+// dressLevel(ctx) collects each storey's items. Once the ceiling finishes are in, mountCeilingFixtures
+// seats the fixtures against the actual underside, including beams, slopes and changes of height.
 //   recessed downlights  a grid of cans flush with the ceiling: white trim and a warm lens (emissive, tagged
 //                        userData.fixture = 'recessed'), registered with the page as part of the ceiling so a cut
 //                        view, which hides the ceiling, hides them too
@@ -314,15 +314,21 @@ function stateFor(ctx) {
     drumShade: mat({ color: 0xebe2d2, emissive: 0xffd6a0, emissiveIntensity: 0.55, roughness: 0.92, side: THREE.DoubleSide }, 0.55),
     diffuser: mat({ color: 0xfff6ea, emissive: 0xffe0b8, emissiveIntensity: 1.5, roughness: 0.5 }, 1.5),
   };
+  const turned = (points: number[][]) => new THREE.LatheGeometry(points.map(([r, y]) => new THREE.Vector2(r, y)), 24);
+  // A shallow downlight with a turned lip. Only the outside edge meets the plaster. The
+  // diffuser shares the inner rim's 24 edges and sits 8 mm back from the face of the trim.
   const G = {
-    lens: new THREE.CircleGeometry(0.058, 20).rotateX(Math.PI / 2),                 // faces down
-    trim: new THREE.RingGeometry(0.056, 0.088, 24).rotateX(Math.PI / 2),
+    lens: new THREE.CircleGeometry(0.057, 24).rotateX(Math.PI / 2).translate(0, -0.010, 0),
+    trim: turned([[0.057, -0.010], [0.057, -0.015], [0.061, -0.018], [0.084, -0.018], [0.088, -0.014], [0.088, 0]]),
+    fanMount: turned([[0.011, -0.05], [0.055, -0.05], [0.07, 0]]),
+    pendantMount: turned([[0.004, -0.025], [0.052, -0.025], [0.055, -0.022], [0.055, 0]]),
+    chandelierMount: turned([[0.008, -0.03], [0.067, -0.03], [0.07, -0.027], [0.07, 0]]),
     drum: new THREE.CylinderGeometry(0.155, 0.185, 0.3, 32, 1, true),
     diffuser: new THREE.CircleGeometry(0.178, 32).rotateX(Math.PI / 2),            // faces down, closes the drum's foot
   };
   s = {
     rng, pick, lit, scheme, warm: scheme.lampColor, M, G, fanStyle, diningStyle: pick(['dome', 'globe', 'dome']),
-    lights: [], gain: readGain(),
+    lights: [], gain: readGain(), levels: [], placedCount: 0,
     stats: { recessed: 0, pendants: 0, fans: 0, lights: 0, pools: 0, litRooms: [] as string[], glass: 0, halos: 0, lamps: {} as Record<string, number> },
     // kit-rules.ts: which rooms may hang a fan (rooms[].fixtures.fan; under defaults 2 a seeded minority), and the
     // lamp kind each room's floor lamps become (rooms[].fixtures.lamp; defaults 2 seeded) — both keyed lv#room
@@ -491,8 +497,8 @@ export function capLinen(placed: any[]): number {
 function ceilingFan(THREE, s, drop) {
   const g = new THREE.Group(); g.name = `Ceiling Fan (${s.fanStyle})`;
   const add = (geo, m, y, name?) => { const x = new THREE.Mesh(geo, m); x.position.y = y; x.castShadow = false; x.receiveShadow = true; if (name) x.name = name; g.add(x); return x; };
-  add(new THREE.CylinderGeometry(0.07, 0.055, 0.05, 20), s.M.fanBody, -0.025);
-  add(new THREE.CylinderGeometry(0.011, 0.011, drop, 8), s.M.fanBody, -0.05 - drop / 2);
+  add(s.G.fanMount, s.M.fanBody, 0);
+  add(new THREE.CylinderGeometry(0.011, 0.011, drop, 24, 1, true), s.M.fanBody, -0.05 - drop / 2);
   const my = -0.05 - drop - 0.06;
   add(new THREE.CylinderGeometry(0.115, 0.13, 0.12, 24), s.M.fanBody, my, 'motor');
   const a0 = s.rng() * Math.PI * 2;
@@ -511,8 +517,8 @@ function ceilingFan(THREE, s, drop) {
 function pendant(THREE, s, style, drop, r) {
   const g = new THREE.Group(); g.name = `Pendant (${style})`;
   const add = (geo, m, y) => { const x = new THREE.Mesh(geo, m); x.position.y = y; x.castShadow = false; g.add(x); return x; };
-  add(new THREE.CylinderGeometry(0.055, 0.055, 0.025, 16), s.M.canopy, -0.0125);
-  add(new THREE.CylinderGeometry(0.004, 0.004, drop, 6), s.M.canopy, -drop / 2);
+  add(s.G.pendantMount, s.M.canopy, 0);
+  add(new THREE.CylinderGeometry(0.004, 0.004, drop - 0.025, 24, 1, true), s.M.canopy, -(drop + 0.025) / 2);
   if (style === 'globe') {
     add(new THREE.SphereGeometry(r, 24, 16), s.M.globe, -drop - r).userData.fixture = 'pendant';
   } else {
@@ -529,8 +535,8 @@ function pendant(THREE, s, style, drop, r) {
 function chandelier(THREE, s, drop: number) {
   const g = new THREE.Group(); g.name = 'Chandelier';
   const add = (geo, m, x, y, z) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); o.castShadow = false; g.add(o); return o; };
-  add(new THREE.CylinderGeometry(0.07, 0.07, 0.03, 18), s.M.canopy, 0, -0.015, 0);
-  add(new THREE.CylinderGeometry(0.008, 0.008, drop, 8), s.M.canopy, 0, -drop / 2, 0);
+  add(s.G.chandelierMount, s.M.canopy, 0, 0, 0);
+  add(new THREE.CylinderGeometry(0.008, 0.008, drop - 0.03, 24, 1, true), s.M.canopy, 0, -(drop + 0.03) / 2, 0);
   const ring = add(new THREE.TorusGeometry(0.34, 0.009, 8, 40).rotateX(Math.PI / 2), s.M.canopy, 0, -drop, 0);
   ring.castShadow = true;
   for (let k = 0; k < 6; k++) {
@@ -566,8 +572,7 @@ function lampHead_(items: Array<{ o: any; type: string }>, cx: number, cz: numbe
 
 // ---- dressLevel ------------------------------------------------------------------------------------------------
 export function dressLevel(ctx) {
-  const { THREE, spec, lv, y, H, put, placed, anchors, registerCeiling } = ctx;
-  const cans: Array<{ p: Pt; ceil: number }> = [];   // the storey's recessed cans, built after the rooms
+  const { THREE, lv, y, H, placed } = ctx;
   const s = stateFor(ctx);
   tagWindowGlass(placed, s);
   s.stats.linenCapped = (s.stats.linenCapped || 0) + capLinen(placed.filter(o => o.position.y > y - 0.05 && o.position.y < y + H));
@@ -590,18 +595,82 @@ export function dressLevel(ctx) {
   toneHaloLamps(placed.filter(o => onThisStorey(o) && !(o.userData && programmed.has(o.userData.room))), s, THREE, lampOf);
   varyRegistryLamps(placed.filter(onThisStorey), s, THREE, lampOf);
 
-  // the ceiling underside at (x, z): this storey's own ceiling, or the slab of a storey above (0.18 m thick,
-  // ceiling sheet 5 mm under it). null over a stairwell void: nothing hangs in a stairwell.
-  const above = (spec.levels || []).filter(o => (o.y || 0) > y + 0.5 && (o.y || 0) < y + H + 0.5);
-  const ceilAt = (x, z) => {
-    let c = y + H - 0.02;
-    for (const o of above) {
-      if (!(o.footprint || []).some(r => inRect(x, z, r, 0))) continue;
-      if ((o.voids || []).some(v => inRect(x, z, v, 0.35))) return null;
-      c = Math.min(c, (o.y || 0) - 0.19);
-    }
-    return c;
+  // Capture the storey's actual items now. An explicit mount can be at or above
+  // y + H, and matching by height later would file it with the next floor.
+  const items = placed.slice(s.placedCount).filter(o => o.userData.role === 'item' && o.userData.itemType);
+  s.placedCount = placed.length;
+  s.levels.push({ ...ctx, items });
+}
+
+type Surface = { mesh: any; cut: number };
+/** Called once, when all the slab undersides, vaults and room finishes exist. */
+export function mountCeilingFixtures(anchors, surfaces: Map<any, Surface[]>) {
+  const s = states.get(anchors);
+  if (!s) return;
+  for (const ctx of s.levels) mountLevel(ctx, s, surfaces.get(ctx.lv) || []);
+  s.levels.length = 0;
+  schedulePrewarm(s);
+}
+
+// Probe the underside from inside this storey. A can needs one continuous
+// mounting plane across its rim, not just a hit at its centre. This rules out
+// ridge lines, beam edges, tray steps and the edges of stair openings.
+function ceilingProbe(THREE, surfaces: Surface[], y: number) {
+  const up = new THREE.Vector3(0, 1, 0), ray = new THREE.Raycaster();
+  const cuts = new Map(surfaces.map(({ mesh, cut }) => [mesh, cut]));
+  const meshes = [...cuts.keys()];
+  const cast = (x, z) => {
+    ray.set(new THREE.Vector3(x, y + 0.5, z), up);
+    return ray.intersectObjects(meshes, false)[0];
   };
+  return (p: Pt, radius = 0) => {
+    const hit = cast(p.x, p.z);
+    if (!hit) return null;
+    const normal = hit.face.normal.clone().transformDirection(hit.object.matrixWorld);
+    if (normal.y < 0) normal.negate();
+    if (normal.y < 0.7) return null;
+    if (radius) for (let k = 0; k < 8; k++) {
+      const a = k * Math.PI / 4;
+      const edge = cast(p.x + radius * Math.cos(a), p.z + radius * Math.sin(a));
+      if (!edge || Math.abs(normal.dot(edge.point.sub(hit.point))) > 0.0005) return null;
+    }
+    return { ceil: hit.point.y, normal, cut: cuts.get(hit.object) };
+  };
+}
+
+function seatProp(o, height: number) {
+  const canopy = o.getObjectByName('Canopy'), stem = o.getObjectByName('Suspension');
+  if (canopy && stem) {
+    const delta = height - o.position.y - canopy.position.y;
+    const length = stem.geometry.parameters.height;
+    // Leave room for the shade, or the candles above a chandelier's hub.
+    const change = Math.max(delta, (o.userData.itemType === 'chandelier' ? 0.36 : 0.04) - length);
+    canopy.position.y += delta;
+    stem.scale.y = (length + change) / length;
+    stem.position.y += delta - change / 2;
+    for (const m of o.children) if (m !== stem && m !== canopy) m.position.y += delta - change;
+  } else {
+    // The entire flush drum follows the ceiling.
+    const delta = height - o.position.y;
+    const top = Math.max(...o.children.map(m => m.position.y + m.geometry.parameters.height / 2));
+    for (const m of o.children) m.position.y += delta - top;
+  }
+}
+
+function mountLevel(ctx, s, surfaces: Surface[]) {
+  const { THREE, spec, lv, y, H, put, items: placed, anchors, registerCeiling } = ctx;
+  const cans: Array<{ p: Pt; ceil: number; cut: number; normal: any }> = [];
+  const probe = ceilingProbe(THREE, surfaces, y);
+  const above = (spec.levels || []).filter(o => (o.y || 0) > y + 0.5 && (o.y || 0) < y + H + 0.5);
+  const nearVoid = p => above.some(o => (o.voids || []).some(v => inRect(p.x, p.z, v, 0.35)));
+  const ceilAt = (x, z) => {
+    const p = { x, z }, hit = probe(p, 0.07);
+    return hit && !nearVoid(p) && hit.normal.y > 0.9999 ? hit.ceil : null;
+  };
+  for (const o of placed) if (HUNG.has(o.userData.itemType)) {
+    const hit = probe(o.position);
+    if (hit) seatProp(o, hit.ceil);
+  }
   // where the camera climbs or descends: the stair run (the eye rises through this storey's ceiling there) and,
   // on the hero's storey, the hero-reveal's line of approach (it drops in front of the hero from above)
   const DEG = Math.PI / 180;
@@ -624,11 +693,12 @@ export function dressLevel(ctx) {
 
   // what stands in each room (items the builder placed on this storey), as world boxes
   const box = new THREE.Box3();
-  const roomItems = name => placed.filter(o => o.userData && o.userData.room === name && o.userData.role === 'item' && o.position.y > y - 0.05 && o.position.y < y + H)
-    .map(o => { o.updateMatrixWorld(true); box.setFromObject(o); return { o, type: o.userData.itemType, box: box.clone() }; }).filter(x => !x.box.isEmpty());
+  const levelItems = placed.map(o => { o.updateMatrixWorld(true); box.setFromObject(o); return { o, type: o.userData.itemType, box: box.clone() }; }).filter(x => !x.box.isEmpty());
   // nothing tall under a hanging thing: the top of every item whose plan box comes within `reach` of p
   const tallestNear = (items, p: Pt, reach: number) => items.reduce((t, it) => (p.x > it.box.min.x - reach && p.x < it.box.max.x + reach && p.z > it.box.min.z - reach && p.z < it.box.max.z + reach) ? Math.max(t, it.box.max.y) : t, -Infinity);
 
+  const occupied: Array<Pt & { r: number }> = levelItems.filter(i => HUNG.has(i.type))
+    .map(({ o }) => ({ x: o.position.x, z: o.position.z, r: 0.45 }));
   (lv.rooms || []).forEach((room, ri) => {
     const b = room.bounds; if (!b) return;
     const area = b.w * b.d; if (area < 1.2) return;
@@ -638,7 +708,7 @@ export function dressLevel(ctx) {
     const fx = room.fixtures || {};
     const fanOk = s.fans.get(`${lv.id}#${ri}`);   // true / false, or undefined: the geometry decides (today's rule)
     const cx = b.x + b.w / 2, cz = b.z + b.d / 2;
-    const items = roomItems(room.name);
+    const items = levelItems.filter(i => i.o.userData.room === room.name);
     const hung = items.filter(i => HUNG.has(i.type)).map(i => ({ x: (i.box.min.x + i.box.max.x) / 2, z: (i.box.min.z + i.box.max.z) / 2 }));
     // Placed objects stand on the storey's floor (y), whatever height their contents hang at, so the editor's
     // storey filter (it sorts by the placed object's y) files a ground-floor fan under the ground floor. Hanging
@@ -648,7 +718,6 @@ export function dressLevel(ctx) {
     const place = (h, px: number, pz: number) => { const o = put(() => h, px, pz, y, null, 'fixture'); o.userData.room = room.name; return o; };
     const g = holder('Room Light', 'fixtures, light');
     const local = (x, yy, z, ox = cx, oz = cz) => new THREE.Vector3(x - ox, yy - y, z - oz);
-    const occupied: Array<Pt & { r: number }> = hung.map(p => ({ ...p, r: 0.45 }));
     const inRoom = (p: Pt, m: number) => p.x > b.x + m && p.x < b.x + b.w - m && p.z > b.z + m && p.z < b.z + b.d - m;
 
     // pendants over tables and islands (not where the spec already hangs something over it): the longest island
@@ -667,11 +736,16 @@ export function dressLevel(ctx) {
       const r = style === 'globe' ? 0.14 : (role === 'island' ? 0.13 : (n === 1 ? 0.24 : 0.19));
       const cluster = holder('Pendants', 'fixtures, pendant, light');
       for (let k = 0; k < n; k++) {
-        const off = (k - (n - 1) / 2) * step, p = { x: c.x + (alongX ? off : 0), z: c.z + (alongX ? 0 : off) };
-        const ceil = ceilAt(p.x, p.z);
-        if (ceil === null || ceil - y < 2.35 || !clearOf(p, r) || !inRoom(p, 0.25)) continue;
+        const off = (k - (n - 1) / 2) * step;
+        // A canopy straddling a step can move a hand's width along the table.
+        const spot = [off, off - 0.1, off + 0.1].map(u => ({ x: c.x + (alongX ? u : 0), z: c.z + (alongX ? 0 : u) }))
+          .map(p => ({ p, ceil: ceilAt(p.x, p.z) })).find(({ ceil }) => ceil !== null);
+        if (!spot) continue;
+        const { p, ceil } = spot;
+        if (ceil - y < 2.35 || !clearOf(p, r) || !inRoom(p, 0.25)) continue;
         const bottom = y + Math.min(1.95, ceil - y - 0.45);
-        if (tallestNear(items.filter(i => i !== it), p, r) > bottom - 0.1) continue;
+        if (occupied.some(o => Math.hypot(o.x - p.x, o.z - p.z) < o.r + r - 0.2)) continue;
+        if (tallestNear(levelItems.filter(i => i !== it), p, r) > bottom - 0.1) continue;
         const pg = pendant(THREE, s, style, Math.max(0.2, ceil - bottom - 2 * r), r);
         pg.position.copy(local(p.x, ceil, p.z, c.x, c.z)); cluster.add(pg);
         occupied.push({ ...p, r: r + 0.25 }); s.stats.pendants++;
@@ -683,7 +757,8 @@ export function dressLevel(ctx) {
     // would hang; it keeps the fan off, like an authored chandelier does
     if (fx.ceiling === 'chandelier') {
       const p = { x: cx, z: cz }, ceil = ceilAt(p.x, p.z);
-      if (ceil !== null && ceil - y >= 2.4 && clearOf(p, 0.45) && tallestNear(items, p, 0.45) < ceil - 1.0) {
+      if (ceil !== null && ceil - y >= 2.4 && clearOf(p, 0.45) && tallestNear(levelItems, p, 0.45) < ceil - 1.0
+          && !occupied.some(o => Math.hypot(o.x - p.x, o.z - p.z) < o.r + 0.45)) {
         const ch = chandelier(THREE, s, Math.max(0.35, Math.min(0.9, ceil - y - 2.05)));
         ch.position.y = ceil - y; const hh = holder('Chandelier', 'fixtures, chandelier, light'); hh.add(ch); place(hh, p.x, p.z);
         occupied.push({ ...p, r: 1.0 }); s.stats.pendants++;
@@ -702,7 +777,7 @@ export function dressLevel(ctx) {
         if (occupied.some(o => Math.hypot(o.x - p.x, o.z - p.z) < o.r + R)) continue;
         const drop = Math.min(1.6, Math.max(0.1, ceil - y - 2.62));   // blades ~2.45 m up under a tall ceiling
         const fan = ceilingFan(THREE, s, drop);
-        if (tallestNear(items, p, R) > ceil + fan.userData.bladeY - 0.15) continue;
+        if (tallestNear(levelItems, p, R) > ceil + fan.userData.bladeY - 0.15) continue;
         fan.position.y = ceil - y; const fh = holder('Ceiling Fan', 'fixtures, fan, light'); fh.add(fan); place(fh, p.x, p.z);
         occupied.push({ ...p, r: R + 0.12 }); s.stats.fans++;
         break;
@@ -714,12 +789,16 @@ export function dressLevel(ctx) {
     const m = 0.7, spacing = 2.0;
     const axis = (len: number) => { const span = len - 2 * m; if (span < 0.5) return [len / 2]; const n = Math.min(5, Math.max(1, Math.round(span / spacing) + 1)); return n === 1 ? [len / 2] : Array.from({ length: n }, (_, i) => m + span * i / (n - 1)); };
     if (fx.ceiling !== 'none') for (const ox of axis(b.w)) for (const oz of axis(b.d)) {
-      const p = { x: b.x + ox, z: b.z + oz };
-      const ceil = ceilAt(p.x, p.z);
-      if (ceil === null || !clearOf(p, 0.1) || !offWalls(p, 0.3)) continue;
-      if (occupied.some(o => Math.hypot(o.x - p.x, o.z - p.z) < o.r)) continue;
-      if (tallestNear(items, p, 0.1) > ceil - 0.08) continue;
-      cans.push({ p, ceil });
+      // Shift a grid point just clear of a beam or a change in pitch. Keep
+      // both the mounting rim and the fixture's footprint inside the room.
+      for (const [dx, dz] of [[0, 0], [0.18, 0], [-0.18, 0], [0, 0.18], [0, -0.18]]) {
+        const p = { x: b.x + ox + dx, z: b.z + oz + dz };
+        if (nearVoid(p) || !clearOf(p, 0.1) || !offWalls(p, 0.3) || !inRoom(p, 0.1)) break;
+        const hit = probe(p, 0.09);
+        if (!hit) continue;
+        if (hit.ceil - y >= 1.6 && tallestNear(levelItems, p, 0.1) <= hit.ceil - 0.08) cans.push({ p, ...hit });
+        break;
+      }
     }
 
     // The room's light: warm, no shadows, just under the middle of the ceiling, aimed straight down. Nothing
@@ -735,7 +814,9 @@ export function dressLevel(ctx) {
     // dusk cut views look. The end walls of a long room fall off; nothing outside is lit past a faint band.
     const litRoom = s.lit.get(`${lv.id}#${ri}`);
     if (litRoom) {
-      const c0 = ceilAt(cx, cz) ?? (y + H - 0.02);
+      // Keep the existing photometric calibration independent of trim depth.
+      const c0 = nearVoid({ x: cx, z: cz }) ? y + H - 0.02
+        : Math.min(y + H - 0.02, ...above.filter(o => o.footprint.some(r => inRect(cx, cz, r, 0))).map(o => o.y - 0.19));
       const ly = Math.min(c0 - 0.25, y + 2.6), drop = Math.max(1, ly - y);
       const rs = Math.min(b.w, b.d) / 2;
       const angle = Math.min(FILL_ANGLE_MAX, Math.min(80, Math.max(50, Math.atan(rs / Math.max(0.35, drop - 1.9)) / DEG)) * DEG);
@@ -802,23 +883,29 @@ export function dressLevel(ctx) {
   // peppered with floating grey pegs (Pascal's cut views show none: the ceiling and what is in it are gone).
   // A ceiling is passable to the shot gate, so one flat storey-wide set is safe; it is also 2 draw calls a
   // storey where the per-room sets were 3 a room.
-  const heights = [...new Set(cans.map(c => Math.round(c.ceil * 100)))].sort((p, q) => p - q);
-  for (const hc of heights) {
-    const set = cans.filter(c => Math.round(c.ceil * 100) === hc);
-    const h = new THREE.Group(); h.name = `Recessed Lights · ${lv.id} @ ${(hc / 100).toFixed(2)} m`;
+  // Check neighbouring rooms too, including fixtures installed later in room order.
+  const clear = cans.filter(({ p }, i) => !occupied.some(o => Math.hypot(o.x - p.x, o.z - p.z) < o.r)
+    && !cans.some((c, j) => j < i && Math.hypot(c.p.x - p.x, c.p.z - p.z) < 0.2));
+  const heights = [...new Set(clear.map(c => c.cut))].sort((p, q) => p - q);
+  for (const cut of heights) {
+    const set = clear.filter(c => c.cut === cut);
+    const h = new THREE.Group(); h.name = `Recessed Lights · ${lv.id} @ ${cut.toFixed(2)} m`;
     h.userData = { category: 'Lighting', tags: 'fixtures, recessed, light', fixtures: true, level: lv.id };
-    const dummy = new THREE.Object3D();
-    for (const [name, geo, mat, dy] of [['trim', s.G.trim, s.M.trim, -0.004], ['lens', s.G.lens, s.M.lens, -0.006]] as Array<[string, any, any, number]>) {
-      const im = new THREE.InstancedMesh(geo, mat, set.length); im.name = `Recessed ${name}`;
-      set.forEach(({ p, ceil }, i) => { dummy.position.set(p.x, ceil + dy - y, p.z); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+    const dummy = new THREE.Object3D(), up = new THREE.Vector3(0, 1, 0);
+    for (const name of ['trim', 'lens']) {
+      const im = new THREE.InstancedMesh(s.G[name], s.M[name], set.length); im.name = `Recessed ${name}`;
+      set.forEach(({ p, ceil, normal }, i) => {
+        dummy.position.set(p.x, ceil - y, p.z);
+        dummy.quaternion.setFromUnitVectors(up, normal);
+        dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix);
+      });
       im.instanceMatrix.needsUpdate = true; im.computeBoundingBox(); im.computeBoundingSphere();
       im.castShadow = false; im.receiveShadow = false;
       if (name === 'lens') im.userData.fixture = 'recessed';
       h.add(im);
     }
     const o = put(() => h, 0, 0, y, null, 'fixture');
-    if (typeof registerCeiling === 'function') registerCeiling(o, hc / 100);
+    if (typeof registerCeiling === 'function') registerCeiling(o, cut);
     s.stats.recessed += set.length;
   }
-  schedulePrewarm(s);
 }

@@ -1082,15 +1082,6 @@
               "color": "#3d3530"
             },
             {
-              "type": "mirror-cabinet",
-              "at": [
-                -1.43,
-                -2.7
-              ],
-              "rot": 90,
-              "y": 1.4
-            },
-            {
               "type": "bathtub",
               "at": [
                 1.1,
@@ -2367,6 +2358,11 @@
       "id": "orbit",
       "type": "orbit",
       "duration": 10
+    },
+    {
+      "id": "walkthrough",
+      "type": "walkthrough",
+      "planner": "v2"
     }
   ]
 }

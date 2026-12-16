@@ -1,0 +1,877 @@
+family	beat	desktop	mobile	prop	observation
+chaudhry	ftue-delivery	C	X	Parcel at the entrance	Wide shows a doorway beside the stairs. Phone shows only stairs and wall. Frame a parcel at the threshold.
+chaudhry	ftue-unbox	M	M	Unpacked Companion Core	Silver Core sits clearly on the desk in both. Add the empty carton and unpacked accessories for Zara’s moment.
+chaudhry	ftue-plug-in	M	M	Core and power connection	Both views show the silver unit and front controls. Trace the power cable visibly across the desk.
+chaudhry	ftue-join	C	C	Phone pairing with Core	Both show the Core on wood without a handset. Put a phone beside the unit.
+chaudhry	ftue-pick	C	C	App picker on a device	The Core is clear in both views. The desktop monitor displays unrelated notes. Show the app choices on that screen.
+chaudhry	ftue-hello	C	C	First chat on a device	Wide monitor shows kitchen notes. Phone frames the Core alone. Show the greeting on a nearby device.
+chaudhry	study-repo	C	C	Gitea pull request	Wide shows a workstation through the doorway. Phone crops the monitor. Display the actual pull request.
+chaudhry	study-model	C	X	Slow query on a monitor	Wide catches a desk edge beside shelves. Phone isolates coloured bins. Reframe a monitor with the query.
+chaudhry	study-weekend	C	C	Zara’s monthly photo folders	Both show office furnishings without pictures. Show a dated contact sheet or the monthly folders.
+chaudhry	study-easel	C	C	Boxes and arrows on the easel	Both show the easel and paint pots. Replace the simple house painting with boxes and arrows.
+chaudhry	study-triage	C	C	Issue labels on a monitor	Wide monitor shows unrelated notes. Phone centres the chair and Core. Bring labelled issues into view.
+chaudhry	garden-camera	M	M	Deck camera facing the lake	White camera on a post faces the reeds in both views. Neither still shows the swans.
+chaudhry	garden-heron	M	M	Telescope overlooking the lake	Wide shows the complete telescope. Phone clips its upper tube but retains the brass end and tripod. No swans visible.
+chaudhry	living-tv	C	C	Zara’s pictures on the TV	Television is visible in both, but the screen is blank. Show the family album on it.
+chaudhry	living-couch	C	C	Coffee beans or shopping list	Sofa and coffee table fill both frames. Add a coffee bag and a shopping list.
+chaudhry	kitchen-week	M	M	Fridge for meal planning	Tall grey fridge is identifiable behind the plant in both views. Neither shows the menu.
+chaudhry	kitchen-swap	M	C	Stovetop for pancakes	Wide shows a pot on the hob. Phone crops to oven and counter. Raise framing to the burners.
+chaudhry	kitchen-playlist	C	C	Kitchen music player	Counter and cooker are visible without a music source. Set a speaker and player on the counter.
+chaudhry	kitchen-pebble	C	C	Grocery basket on a device	Wide shows the breakfast bar, phone its underside. Raise the view and show a basket on a tablet.
+chaudhry	kitchen-spend	C	C	Groceries and receipt	Both frame an empty breakfast bar. Place the receipt and part of the grocery delivery on top.
+chaudhry	nursery-lullaby	M	M	Zara’s crib	Both clearly show the wooden crib, bedding and teddy bear. The music source is outside the frame.
+chaudhry	nursery-album	M	M	Stacked toy blocks	Coloured blocks and a small tower are clear beside the rocker, with a closer phone view. No album visible.
+chaudhry	outro-street	E	E	Lakeside home in closing recap	Wide closes on the cabin and lake. Phone shows the water and façade. The swan replay remains offscreen.
+iyer	ftue-delivery	C	C	Delivery parcel	The hall has a coat stand and console. Put a shipping carton on the console.
+iyer	ftue-unbox	M	M	Unpacked Companion Core	The Core is clear on the credenza. The packaging and loose accessories are absent.
+iyer	ftue-plug-in	M	M	Core power button	The front of the Core and its controls face the camera.
+iyer	ftue-join	C	C	Phone joining Wi-Fi	The Core is visible. The Wi-Fi list appears in the card only. Place a phone beside the unit.
+iyer	ftue-pick	C	C	App picker on a device	The hardware appears in both frames. The installation choices are in the card.
+iyer	ftue-hello	C	C	First chat on a device	The Core is legible in both shots. Show the agent’s reply on a nearby screen.
+iyer	living-playlist	C	C	Phone or music player	The coffee table holds books and an orchid. Add a phone with track artwork and a play button.
+iyer	table-brochure	C	C	Spanish brochure	The breakfast table has place settings. Add a folded brochure with a Spanish heading.
+iyer	table-reschedule	X	C	Lesson calendar or draft message	The desktop card hides most of the table. The phone shows the dining area. Reframe onto a calendar with two free slots.
+iyer	table-clearing	M	M	Breakfast dishes	Plates and cups show exactly what Arjun needs to clear. The checkmark could follow later.
+iyer	table-columns	C	C	Side-by-side translations	The table is set for breakfast. Show two parallel text columns on an open laptop.
+iyer	table-glossary	C	C	Client glossary	Plates dominate both views. Add an open project folder with paired terms.
+iyer	kitchen-recipe	C	C	Tamarind jar	Only the fridge and cabinets establish the kitchen. Put a nearly empty jar and spoon on a visible counter.
+iyer	kitchen-bell	M	C	Lunch pot on the stove	The pot is clear on desktop. The phone crops the hob. Show the notification beside the pot.
+iyer	guest-session	X	X	Game controller or Steam screen	Both shots center the bed. Place a controller and open gaming laptop on the duvet.
+iyer	guest-vault	X	X	Password vault screen	The bed has no device. Show a masked vault entry and lock icon on a bedside tablet.
+iyer	guest-match	M	M	Framed frog painting	The painting is plainly visible beside the canopy bed in both views.
+iyer	kids-tortoise	C	C	Tortoise quiz	The desk and lamp are visible. Put an illustrated tortoise question on a tablet.
+iyer	kids-label	M	M	Frog painting labeled RANA	The framed frog and its Spanish label sit beside the easel on both screens.
+iyer	kids-journal	M	C	Library book or journal	Books are visible on the desk shelf in the wide view. The phone favors the chair. Open a book on the desk.
+iyer	records-trim	M	M	Record player and vinyl	The turntable, record and tonearm are clearly visible beneath the window.
+iyer	records-week	C	X	Recording calendar	The desktop catches part of a record player. The phone shows the bed. Add a weekly recording board.
+iyer	records-delivery	X	X	Door sound clips or file list	The frog portrait and bed dominate both frames. Frame a recorder and three labeled waveforms.
+iyer	garden-planter	M	C	Poolside planter	The planter is clear on desktop. The phone centers a chair. Reframe and add a watering can.
+iyer	outro-street	E	E	Exterior recap	The villa exterior closes the story. A collection montage could echo the three items named.
+valdivia	ftue-delivery	C	X	Parcel at street door	Wide looks through the entrance into the loft. Phone centres the sofa. Place a parcel across the threshold.
+valdivia	ftue-unbox	M	M	Unpacked Companion Core	White Core is visible on the workshop desk in both. Tape, packaging and loose accessories are missing.
+valdivia	ftue-plug-in	M	M	Core power button	Both show the Core’s front controls on the wooden desk. Wide includes the monitor. No clear power lead.
+valdivia	ftue-join	C	C	Phone beside Core	Both shots centre the Core against red brick. Add a handset showing network selection beside it.
+valdivia	ftue-pick	C	C	App picker on a device	Both clearly frame the Core on the desk. The store selections are only described in the card.
+valdivia	ftue-hello	C	C	First chat on a device	Both face the Core and desk. Show the reply on a device at the sofa.
+valdivia	studio-lines	C	C	Three-ink Hoist Yard drawing	Wide shows coloured strips and workstation. Phone shows an unrelated display. Put the drawing on the desk.
+valdivia	studio-poster	C	C	Open Studios poster layout	Neither workshop view shows the poster. Reuse the illustrated proof from the later easel shot.
+valdivia	studio-reel	C	C	Laptop with press footage	Both show a desktop monitor and chair. Add the editing laptop with a press frame visible.
+valdivia	studio-form	C	C	Paper stock and supplier list	Both show work surfaces without recognisable paper stock or supplier results. Lay out labelled sheets and a shortlist.
+valdivia	studio-warranty	C	X	Paper and ink sample board	Wide includes the workshop desk. Phone isolates pots and shelving. Frame a board pairing paper and ink samples.
+valdivia	fridge-list	M	M	Refrigerator for stock check	Both clearly show the double-door fridge with freezer drawer. No pantry inventory or shopping list visible.
+valdivia	bar-plan	C	C	Launch calendar at breakfast bar	Wide shows stools and vase. Phone looks down at the island. Put a dated launch grid on top.
+valdivia	bar-report	C	C	Draft report over breakfast	Wide shows a pot on the stove, phone mostly cabinets. Add the report beside a breakfast setting.
+valdivia	bar-posts	C	C	Draft social posts for approval	Wide shows a vase, phone the island end and floor. Raise framing to a device with draft posts.
+valdivia	counter-invoice	C	C	Framing quote and gallery invoice	Wide shows sink and range, phone cupboard doors. Put the quote and invoice on the counter.
+valdivia	bar-signing	C	C	Tablet for signing commission	Both show the breakfast bar and stools. Place the tablet with a visible signature field beside the vase.
+valdivia	counter-pipeline	C	C	Client call notes	The flower vase and bare counter dominate both views. Add a phone and notes for the deal.
+valdivia	couch-list	C	C	Newsletter draft on a laptop	Only sofa and ottoman identify the location. Put an open laptop showing the newsletter within reach.
+valdivia	couch-draft	C	C	Quarterly brief with figures	Both show empty seating. Place the draft and figures together on the ottoman for comparison.
+valdivia	shelf-playbook	C	C	Client book with launch notes	Both show coloured storage cubes beside stairs. Show the searchable launch notes on a nearby screen.
+valdivia	shelf-bundle	C	C	Books and marked passage	The shelving holds plain boxes in both views. Replace them with books and one open, marked page.
+valdivia	couch-audio	C	C	Ebook with highlighted passage	Both views look over the sofa back. Move closer to a reader displaying a highlighted passage.
+valdivia	loft-wall	M	M	Red Open Studios proof	Both show the illustrated red sun and Open Studios lettering on an easel. Only one proof is displayed.
+valdivia	loft-lamps	C	C	Phone with lamp controls	Wide includes hanging lights behind the sofa. Phone shows seating alone. Put a handset with controls on the ottoman.
+valdivia	platform-records	M	M	Turntable with vinyl record	Black record, red label and tonearm are visible in both views. The weekday phone is absent.
+valdivia	platform-weekend	C	C	Studio weekend checklist	Both show the upstairs bed and chest. Add a checklist with the poster task still open.
+valdivia	court-reading	C	C	Saved launch page on bench	The courtyard bench is empty in both. Place a tablet displaying the archived page on the seat.
+valdivia	court-prints	C	C	Prints against brick by planter	Wide shows bare brick and planter. Phone crops to stones and paving. Prop prints against the wall and reframe.
+valdivia	outro-street	C	C	Poster at street entrance	Both show the street entrance without the promised poster. Hang the existing Open Studios print by the doorway.
+halvorsen	ftue-delivery	C	X	Parcel at the entrance	Wide looks through the doorway toward dinner settings. Phone frames the table. Place a parcel at the threshold.
+halvorsen	ftue-unbox	M	M	Unpacked Companion Core	Black Core sits beside the monitor in both. Lay out the guide and recovery drive beside it.
+halvorsen	ftue-plug-in	M	M	Core button and power cable	Both show the cabled black Core with its round front button visible on the desk.
+halvorsen	ftue-join	C	C	Phone joining Core Wi-Fi	Both frame the Core and its cable. Add a phone displaying the network choices beside it.
+halvorsen	ftue-pick	C	C	App picker on a device	Both centre the Core on the white desk. The monitor shows no identifiable store selections.
+halvorsen	ftue-hello	C	C	First chat on a device	Wide monitor shows kitchen notes. Phone centres the Core. Show the greeting on Ingrid’s monitor.
+halvorsen	office-deal	C	C	Deal with date and headcount	Both frame Ingrid’s desk and Core from across the room. Show the two updated fields close up.
+halvorsen	office-hold	C	C	Saturday appointment calendar	Both look across the study toward the doorway. Put a calendar with two Saturday entries on the desk.
+halvorsen	office-pack	C	C	Printed venue packet	Storage boxes dominate both frames. The card hides most of the cabinet. Bring the printed floor plan forward.
+halvorsen	office-guests	C	C	Guest list with seating notes	Desk and Core appear in both. Move closer and display the guest names grouped by table.
+halvorsen	living-week	C	C	Diaries on the sofa	Sofa and coffee table are visible in both. Lay out two open diaries showing the same week.
+halvorsen	living-scene	M	M	TV, curtains and pendant lights	Both frame the TV between curtains with pendant lighting nearby. The screen is still dark.
+halvorsen	kitchen-dinner	C	C	Herb pots and shopping list	Desktop shows cookware and canisters. Mobile points at the oven. Aim at the existing herb pots and place the shopping list beside them.
+halvorsen	kitchen-crew	C	C	Lunch receipt on breakfast bar	Fruit bowl and stools identify the bar. Raise the phone view and place the receipt beside the bowl.
+halvorsen	up-push	C	C	Monitor showing a code change	Wide shows a dark workstation. Phone frames desk legs and floor. Tilt up and show the code change.
+halvorsen	up-model	C	C	Test output and chat on monitors	Both show two blank blue screens. Put the failing test on one and chat on the other.
+halvorsen	up-issue	C	X	Single-page seating plan	Wide catches the desk edge beside shelving. Phone isolates storage boxes. Place the printed plan on Mats’s desk.
+halvorsen	up-hours	C	C	Running project timer	Wide shows dark monitors, phone mostly desk legs. Raise framing to a screen with an elapsed timer.
+halvorsen	up-thyme	X	X	Thursday timesheet	Both point at a rug and plant away from the workstation. Return to the desk and show Thursday’s hours.
+halvorsen	garden-plants	M	M	Front entrance planters	Wide shows several square planters. Phone isolates one stone-topped pot. Add visible foliage and drip tubing.
+halvorsen	garden-pool	M	M	Swimming pool	The long pool is clear alongside the house in both views. Add a skimmer at the edge.
+halvorsen	outro-street	E	E	Home with two studies	Both pull back to the whole house for the household recap. Individual desks and Core are indoors.
+brennan	ftue-delivery	C	C	Parcel on front porch	Both look into the hall past the bistro table. Turn toward the porch and show the delivery box.
+brennan	ftue-unbox	M	M	Unpacked Companion Core	White Core is clear beside books and lamp on the library desk. Add the guide and USB drive.
+brennan	ftue-plug-in	M	M	Powered Core beside lamp	Both show the white Core and its glow on the desk. Phone also shows the power lead.
+brennan	ftue-join	C	C	Phone beside Core	Both show the Core and books alone. Put Jean’s phone beside them with network choices visible.
+brennan	ftue-pick	C	C	App picker on a device	The white Core remains clearly visible on the writing desk in both. Store choices are offscreen.
+brennan	ftue-hello	C	C	First chat on a device	Both frame books, desk lamp and Core. Put a device showing the first chat exchange beside the books.
+brennan	office-split	C	C	Two scanned client documents	Wide shows books beside the Core, phone just the unit. Frame the two document previews together.
+brennan	office-week	C	C	Monday calendar and paperwork	Both focus on the Core at the desk. Add an open planner showing the reserved Monday hour.
+brennan	office-letter	C	C	Client folders by surname	Books and plain storage boxes fill both shots. Show labelled folders or a surname search on Sally’s laptop.
+brennan	office-tuning	M	M	Grand piano	The black grand piano with raised lid and keyboard is unmistakable in both. No receipts visible.
+brennan	office-draft	C	C	Draft reply with revised deadline	Wide shows the piano and writing desk. Phone frames the desk. Put the dated draft on an open laptop.
+brennan	living-sign	C	C	Signing laptop at bistro table	Wide shows a bare round table. Phone looks under it. Raise the view and add the signing laptop.
+brennan	living-film	C	C	Lake footage on TV	Both show a dark TV on the console. Display a frame of John’s lake video.
+brennan	kitchen-board	C	C	Weekly menu and appointment calendar	Wide frames the kitchen island, phone its side and cart. Place the weekly plan on the countertop.
+brennan	kitchen-quest	C	C	Bins for collection	Both centre the refrigerator by the kitchen exit. Add bins beside the door or frame them outside.
+brennan	suite-code	C	C	Laptop with catalogue code	Wide shows a blank laptop. Phone cuts it off above the chair. Reframe and display the editor.
+brennan	suite-ask	C	C	Catalogue error on a device	Both show an empty loveseat. Place a laptop displaying the failed test within reach.
+brennan	suite-manual	C	C	House manual on John’s laptop	Open laptop is clear in both, especially on phone. Show the manual chapter on its blank screen.
+brennan	steve-session	C	C	Gaming computer or controller	Wide shows a desk lamp and chair. Phone foregrounds the bed. Add a gaming screen and controller.
+brennan	steve-photos	C	C	Summer photo collection	Desk, chairs and bed fill both frames. Show summer thumbnails on a phone lying on the desk.
+brennan	jean-french	C	C	French paragraph and translation	Both show Jean’s desk and turquoise chair. Add an open notebook beside a screen with the translation.
+brennan	jean-reader	C	X	Comics and homework on a reader	Wide catches books at the desk edge. Phone isolates the bed. Frame a reader with comic covers and PDFs.
+brennan	jean-sources	C	C	Saved screenshot and PDF	Both show the desk, chair and lamp. Display the saved page beside the PDF on a laptop.
+brennan	jean-aloud	C	C	Marked draft and headphones	Wide looks past the doorway toward the desk. Phone frames the chair. Add headphones beside a marked draft.
+brennan	garden-pump	C	C	Pool pump and timer	Pool and decking are visible in both. Frame the pump housing and timer beside the water.
+brennan	garden-listen	C	C	Two phones playing an audiobook	Wide shows patio seating, phone mostly the path. Move to the table and show both phones.
+brennan	outro-street	E	E	Family home in closing recap	Both show the house and garden from outside for the family recap. Library contents stay indoors.
+brennan-hollin	ftue-delivery	X	X	Package on the porch	Both face the living room TV and coffee table. Cut back to the porch with a visible parcel.
+brennan-hollin	ftue-unbox	M	M	Unpacked Companion Core	Black Core is distinct on the white desk in both. Show the opened package, guide and recovery drive.
+brennan-hollin	ftue-plug-in	M	M	Core and power lead	Both show the black unit with front controls and a cable running across the desk.
+brennan-hollin	ftue-join	C	C	Sally’s phone beside the Core	Both show the cabled Core alone. Place a handset showing Wi-Fi settings beside the box.
+brennan-hollin	ftue-pick	C	C	App picker on a device	Both clearly show the Core under the window. Wide monitor shows notes unrelated to the store.
+brennan-hollin	ftue-hello	C	C	First chat on a device	Wide shows a notes dashboard. Phone centres the Core. Put Juniper’s reply on the monitor.
+brennan-hollin	living-session	C	C	Steam game on television	Both show a dark television almost edge-on. Turn toward the screen and display a game.
+brennan-hollin	living-blocks	C	C	Block model of the porch	Both look at sofas and a coffee table with books. Show the block model on a laptop.
+brennan-hollin	lounge-poster	C	C	School fair poster	Lounge chairs flank a table with a mug and book. Put the poster draft on an open laptop.
+brennan-hollin	kids-notes	C	C	School notes organised by year	Both show a closed book and cup in the lounge. Display dated note folders beside the book.
+brennan-hollin	kitchen-calendar	C	C	Shared calls and dinner calendar	Both show a bare fridge and kitchen cupboards. Put a weekly calendar on the fridge at eye level.
+brennan-hollin	kitchen-demo	C	C	Band demo disc and speaker	Wide frames the cooker. Phone centres oven and cabinets. Place the demo disc and speaker on the counter.
+brennan-hollin	office-desks	C	C	Proposal open on a computer	Wide shows a desk lamp and books. Phone centres the stool. Raise framing and show the proposal.
+brennan-hollin	office-follow	X	X	Three client follow-ups	Both centre a dressing table with cosmetics. Move to the work desk and display the three drafts.
+brennan-hollin	office-intake	C	C	New-client checklist	Wide shows a closed book under a lamp. Phone shows the stool. Open the checklist on the desk.
+brennan-hollin	office-renewals	X	X	Domain renewal reminder	Both frame shelves of coloured boxes without a workstation. Show a dated renewal alert at Sally’s desk.
+brennan-hollin	kids-photos	X	X	Art photos for upload	Both frame a vanity with toiletries. Show Jean’s artwork beside a laptop displaying the photo previews.
+brennan-hollin	study-code	C	C	Browser with John’s code	Wide monitor displays Companion Memory. Phone crops the display behind controls. Frame a code editor with project files.
+brennan-hollin	study-quill	C	C	Duplicate welcome messages	Wide sees the desk monitor at a distance. Phone centres the chair. Show two identical messages together.
+brennan-hollin	study-board	C	X	Task card in Sally’s column	Wide catches the workstation edge. Phone shows chair back and storage bins. Turn toward a visible task board.
+brennan-hollin	dining-quiz	C	C	Family quiz questions	Dining table has place settings and fruit. Phone mostly shows chairs. Add question cards or a quiz screen.
+brennan-hollin	front-run	C	C	Running route from the entrance	Wide shows the doorway and pavement. A car blocks much of the phone view. Put running shoes by the door.
+brennan-hollin	front-camera	C	C	Parcel behind flowering shrub	Both show the flower bed and paving without a package. Leave a labelled box partly visible behind the shrub.
+brennan-hollin	front-car	M	M	Car on the drive	Both clearly show a grey car on pale paving. The bonnet is closed and no oil check is visible.
+brennan-hollin	back-tracker	C	C	Day-rate spreadsheet on patio	Patio furniture is distant across the lawn in both. Move in and show the spreadsheet on a laptop.
+brennan-hollin	outro-street	M	M	Picket fence in front of house	The white picket fence named in the title is clear along the flower bed in both views.
+brennan-merrow	ftue-delivery	C	C	Parcel halfway up the steps	Both look into an open doorway beside brickwork. Pull back to show a parcel on the stair landing.
+brennan-merrow	ftue-unbox	C	C	Open box and setup kit	Both show a white Core and cable beside blue items. Add a recognisable guide, USB drive and opened box.
+brennan-merrow	ftue-plug-in	M	M	Cabled Core by kitchen board	Both show the white Core and black lead. Wide includes the dark writing board, mostly cropped on phone.
+brennan-merrow	ftue-join	C	C	John’s phone joining Wi-Fi	Both show the Core standing on a wooden cabinet. Place John’s phone beside it with network settings visible.
+brennan-merrow	ftue-pick	C	C	App picker on a device	Both clearly frame the upright white Core beneath the board. No agent selection screen is visible.
+brennan-merrow	ftue-hello	C	C	First chat on a device	Both show the kitchen Core and cabinet. Add a device displaying Juniper’s reply in Sally’s craft room.
+brennan-merrow	kitchen-board	M	X	Kitchen whiteboard	The desktop view shows the board and markers. The days are unreadable. Mobile shows only the Core. Reframe the board and mark Thursday.
+brennan-merrow	kitchen-hood	M	M	Range hood	The grey extractor canopy and chimney are clearly visible against the tiled wall in both views.
+brennan-merrow	kitchen-vocab	C	C	French word list at glass table	Wide shows bottles on the table. Phone looks underneath. Raise framing and add Jean’s marked French test.
+brennan-merrow	living-dns	C	C	Vocabulary webpage by sofa	Both show the sofa and coffee table with books. Place a laptop displaying the vocabulary page there.
+brennan-merrow	kids-headphones	C	C	Headphones and music phone	Both show the bed beside a short bookcase. Lay headphones and a phone on the blanket.
+brennan-merrow	kids-clip	C	C	School laptop and Steve’s phone	Wide shows an empty desk beneath a lamp. Phone crops to the chair. Frame both devices on the desktop.
+brennan-merrow	kids-floorplan	C	C	Scale drawing of the shared room	Both show two beds and a desk. Add a measuring tape and an open floor plan to the desk.
+brennan-merrow	kids-spellbook	C	C	Card listing three tools	Wide includes the desk, phone the bookcase and bed. Bring a handwritten three-item card into the foreground.
+brennan-merrow	kids-reader	C	C	Highlighted ebook passage	Both show a bare desktop and chair. Put a reader with highlighted lines beneath the lamp.
+brennan-merrow	office-notes	C	C	Call notes and weekly checklist	Wide shows a dark monitor at the standing desk. Phone points underneath. Show the checklist above the chair.
+brennan-merrow	office-draft	C	C	Renewal email with figures	Wide shows a blank monitor. Phone centres chair and desk legs. Raise framing and display the renewal draft.
+brennan-merrow	office-vault	C	C	Vault with masked sign-ins	Wide shows a distant workstation. Phone crops toward the easel. Centre the monitor with masked vault entries.
+brennan-merrow	office-invoice	C	X	March quote and current invoice	Wide catches the desk beside shelving. Phone isolates pots and books. Lay the invoice and quote together.
+brennan-merrow	office-newsletter	C	C	Quarterly newsletter draft	Wide shows a dark screen beside an easel. Phone cuts off the monitor. Frame the newsletter on screen.
+brennan-merrow	garage-code	X	X	Short shelves and cut list	Wide shows a bicycle and wheelbarrow. Phone isolates the wheelbarrow. Show measured boards with their cut list.
+brennan-merrow	garage-repos	C	C	Shelf-jig branch on a computer	Both centre a bicycle beside a workbench. Put an open laptop showing the branch on the bench.
+brennan-merrow	garage-errand	C	C	Shelf brackets and supplier form	The washing machine is clear in both. Add a sample bracket and the order form above the washer.
+brennan-merrow	garage-backup	C	C	Labelled invoice backup drive	Both show a bicycle on the garage floor. Move to the bench and show a labelled external drive.
+brennan-merrow	den-steam	C	C	Game on the den TV	Both show a dark TV on a low cabinet. Display a game frame and place a controller nearby.
+brennan-merrow	den-take	M	M	Drum kit for Steve’s recording	Both clearly show the kit with bass drum, smaller drums and cymbals. The audio editor is offscreen.
+brennan-merrow	garden-lavender	M	M	Lavender beside stepping stones	Purple flower spikes and stepping stones are visible in both. Neither shows the three photographs together.
+brennan-merrow	outro-street	X	X	Kitchen Core beside the whiteboard	Both show exterior stairs and flower beds. Return to the kitchen board and Core for this specific closing line.
+adeniran	ftue-delivery	C	X	Parcel on timber steps	Wide shows the hall and stairs. Phone faces the kitchen. Frame a parcel on the entry step.
+adeniran	ftue-unbox	M	M	Unpacked Companion Core	Both show the silver Core on the credenza. Add the guide, USB drive and packaging alongside.
+adeniran	ftue-plug-in	M	M	Powered Core	Both views clearly show the Core and its glow on the dark credenza. The cable is indistinct.
+adeniran	ftue-join	C	C	Phone joining the Core	Both show the Core alone. Put a phone with Wi-Fi settings beside it.
+adeniran	ftue-pick	C	C	App picker on a device	Both frame the Core clearly beneath the artwork. The store choices appear only in the card.
+adeniran	ftue-hello	C	C	First chat on a device	Both centre the physical Core during setup. The exchange itself is not visible on a device.
+adeniran	living-books	C	C	Client invoices	Both show the brown sofa and coffee table. Add an invoice and calculator on the table.
+adeniran	living-music	C	C	Phone playing choir music	Both frame the couch and round table. Add a phone with a music player open.
+adeniran	living-paper	C	C	Shoebox of till receipts	The Core fills both views. Place a shoebox with loose printed receipts beside it.
+adeniran	living-marlow	C	C	Draft client message	Both show the living room seating. Put a visible message draft on a laptop by the couch.
+adeniran	green-revision	C	C	Chemistry textbook	The bedroom desk and bed are visible. Open a chemistry textbook to a diagram on the desk.
+adeniran	green-lookup	C	C	Lake article on screen	Wide shows a bare white desk. Phone crops to its edge and chair. Add a tablet displaying the article.
+adeniran	green-translate	C	C	Handwritten postcard	Only bedroom furniture appears in either view. Place a postcard with writing and a stamp on the desk.
+adeniran	kitchen-fridge	M	M	Fridge for leftover chicken	Both show the white fridge and freezer drawer. Add a labelled tray to make the leftovers visible.
+adeniran	kitchen-market	C	C	Melon seeds and recipe	Both show the island and stools. Place a seed packet and recipe card on the worktop.
+adeniran	kitchen-hours	C	C	Probe purchase receipt	Wide shows stacked items on the island, phone mostly stools. Add a legible receipt beside a probe.
+adeniran	garage-repos	C	X	Garage computer showing failed script	Wide shows the workshop bench. Phone misses it entirely. Reframe both around a laptop with test output.
+adeniran	garage-tilly	C	C	Failed test and draft question	Both show a tool board and bench. Add a computer showing a failed test and draft message.
+adeniran	garage-ride	M	M	Kunle’s bicycle	Both show a complete bicycle against the garage wall, with the frame and wheels clearly visible.
+adeniran	loft-play	X	X	Gaming laptop	Both show a bed and bedside table without gaming equipment. Frame an open laptop showing a game.
+adeniran	loft-photos	X	X	Summer lake pictures	Both frames show bedding and flooring without pictures. Add a tablet showing a lake photo gallery.
+adeniran	garden-drive	C	C	Delivery parcel behind planter	Both show the drive and planting. Place a recognisable cardboard parcel peeking out behind the planter.
+adeniran	garden-planters	M	C	Lavender in planter	Purple flowers are clear wide. Phone crops the blooms under the header. Lower the planter in frame.
+adeniran	outro-street	E	E	Exterior closing view	Both pull back to the house and garden for the closing recap across floors.
+kovacs	ftue-delivery	C	X	Delivered Core passing the piano	Wide shows the piano without the delivery. Phone shows dining chairs. Frame the boxed Core by the piano.
+kovacs	ftue-unbox	M	M	Unpacked Companion Core	Both show the silver Core on the shelf. Place the guide and recovery drive next to it.
+kovacs	ftue-plug-in	M	M	Core power button	The Core is clearly framed on the shelf in both views. The phone shows its front panel closely.
+kovacs	ftue-join	C	C	Phone with Wi-Fi settings	Both show the shelf and Core. Add a physical phone displaying the network picker.
+kovacs	ftue-pick	C	C	App picker on a device	Both isolate the Core under the artwork. App names appear in the overlay only.
+kovacs	ftue-hello	C	C	First chat on a device	The silver Core is clear beside the books in both shots. No separate chat screen appears.
+kovacs	salon-warranty	C	C	Pool pump invoice	Both show books and the Core on a shelf. Add the installer’s invoice with a pump illustration.
+kovacs	salon-dns	C	C	Tablet displaying weather forum	A railing crosses the sofa in both views. Place a tablet showing the forum above the railing.
+kovacs	salon-docs	C	C	Half-term schedule	Both show the sofa and coffee table. Add an open laptop displaying the family schedule.
+kovacs	salon-draft	C	C	Stonemason’s quote and draft	The salon seating and coffee table are visible. Place a written quote and reply on the table.
+kovacs	den-repos	C	C	Rain gauge or bug report	Both show chairs around a table without instruments. Set a rain gauge and bug report on the table.
+kovacs	den-notebook	C	C	Sensor graph	Wide shows an empty counter. Phone favours stools. Place a screen with diverging traces on the counter.
+kovacs	den-sorrel	X	X	Faulty sensor board	Both focus on a glowing fireplace. Move the view to a work surface with a sensor board.
+kovacs	tv-steam	C	C	TV showing Steam	Both show the TV with a blank blue screen. Show the Steam library on the actual display.
+kovacs	tv-films	C	C	Concert playing on TV	Both face the white sectional. Turn towards the TV and show a school concert frame.
+kovacs	tv-photos	C	C	Winning goal photo	The seating area is visible, but no tournament pictures. Display the goal on the TV or a tablet.
+kovacs	west-reading	C	C	History book or open PDF	Both show shelving filled with coloured boxes. Add an open history book or tablet showing a chapter.
+kovacs	west-notes	C	C	Character notes on canopy bed	The canopy bed appears in both views. Put a notebook with character notes on the covers.
+kovacs	west-homework	C	C	Ratio worksheet	Both show storage boxes on open shelves. Reframe a sheet of paper with the two calculations.
+kovacs	kitchen-supper	C	C	Meal plan beside fridge	Dark fridge and kitchen utensils provide context. Put a weekly menu or shopping list on the fridge.
+kovacs	kitchen-card	C	C	Grandmother’s handwritten card	Wide shows the range and cookware, phone mostly oven and tiles. Stand a card beside the hob.
+kovacs	kitchen-budget	C	C	Household budget sheet	The counter has plants and bottles, with no figures. Add a tablet showing the monthly budget.
+kovacs	garden-fountain	M	M	Running garden fountain	Wide shows the tiered fountain. Phone still shows the basin and water streams. The hall lantern is absent.
+kovacs	outro-street	E	E	Villa closing view	Both give exterior views of the villa and fountain as the family’s activities are recapped.
+haddad	ftue-delivery	X	X	Parcel on timber step	Both face an interior wall with abstract art. Move outside to show a parcel on the step.
+haddad	ftue-unbox	M	M	Unpacked Companion Core	Both frame the Core on the dark desk. Add the recovery drive and guide beside it.
+haddad	ftue-plug-in	M	M	Powered Core on desk	The Core and its light are clear in both views. Wide also shows the monitor.
+haddad	ftue-join	C	C	Phone joining Wi-Fi	Core visible in both, with a monitor wide. Add a physical phone showing the Wi-Fi choices.
+haddad	ftue-pick	C	C	App picker on a device	Both clearly show the desk Core. The wide monitor shows a dashboard rather than the selected apps.
+haddad	ftue-hello	C	C	First chat on a device	Both show the Core beside the monitor during setup. No readable message exchange appears.
+haddad	den-enquiry	C	C	Courtyard project contact record	Wide monitor shows a generic Core dashboard. Phone header obscures it. Enlarge the architect’s contact and deal fields.
+haddad	den-pipeline	C	X	Project flowchart on laptop	Wide shows a desktop monitor. Phone shows chair and rug. Frame an open laptop displaying connected project steps.
+haddad	den-brief	C	C	Architect’s brief and site photos	Both show shelving and coloured boxes. Lay out a printed brief with courtyard photos beside it.
+haddad	lounge-repo	C	C	Export script on screen	Both frame the black sofa and table without a computer. Add a laptop displaying code and a version tag.
+haddad	lounge-read	C	C	Courtyard roof drawing	The coffee table holds a small stack and plants. Show a reference page with a roof drawing.
+haddad	lounge-errand	X	X	Plug-in release notes	Both face lounge furniture and artwork without any software cue. Frame a screen showing the release notes.
+haddad	garage-plotter	C	C	Studio app status screen	Both show the garage bench and tool board. Put a laptop displaying service checks on the bench.
+haddad	dining-week	C	C	Calendar with exam dates	Both show the dining table set for lunch. Add a calendar marked with exams and reviews.
+haddad	dining-renewal	C	C	Texture subscription reminder	Both show place settings and chairs. Display a dated renewal notice beside a sheet of texture samples.
+haddad	kitchen-supper	C	C	Limes and squash curry recipe	Both show a fruit bowl, but limes are indistinct. Add cut limes and a recipe beside the bowl.
+haddad	kitchen-expiry	M	C	Saucepan on the stove	Wide shows a pot on the stove. Phone shows the closed fridge. Frame a dated carton beside the pot.
+haddad	bed-lookup	C	C	Saved essay source on screen	Both show the bed without a readable source. Place a tablet showing the saved page on the duvet.
+haddad	bed-translate	C	C	Dutch planning report	Both show the pale bedroom rug. Lay out the report and translated passages on it.
+haddad	bed-stats	X	X	Notebook showing date column	Both focus on a bed without any computing cue. Add a laptop displaying dated rows and code.
+haddad	garden-topiary	M	C	Clipped front topiary	Wide shows shaped foliage in the front bed. Phone cuts off the crown. Tilt up to include it.
+haddad	outro-street	E	E	House exterior closing view	Both show the brick facade and front garden for the recap of work across floors.
+tesfaye	ftue-delivery	C	C	Parcel on stairs	Both show open stair treads against a tiled wall. Put a delivery carton on the landing.
+tesfaye	ftue-unbox	M	M	Unpacked Companion Core	Both show the black Core and cable on the white counter. Add the carton, guide and USB drive.
+tesfaye	ftue-plug-in	M	M	Core with power cable	The black Core and connected cable stand out against the counter in both views.
+tesfaye	ftue-join	C	C	Phone with Wi-Fi picker	Both show the Core on the counter alone. Add a phone with its Wi-Fi settings open.
+tesfaye	ftue-pick	C	C	App picker on a device	Both show the black Core clearly on white. The store choices are confined to the card.
+tesfaye	ftue-hello	C	C	First chat on a device	Both show the physical Core on the counter during setup. No separate chat screen is visible.
+tesfaye	kitchen-gitea	C	C	Boat rota at round table	Both show the round kitchen table and chairs. Place a laptop displaying the rota script there.
+tesfaye	kitchen-paper	X	C	Boiler letter and school form	Wide shows a microwave and utensils. Phone shows the Core. Place both documents on the white counter.
+tesfaye	kitchen-errand	C	X	Boat booking form	Wide shows the Core beside the card. Phone faces cabinets and floor. Frame a tablet with Saturday’s booking.
+tesfaye	kitchen-model	C	C	Incorrect January rota	Only the round table and chairs give context. Show the conflicting dates on a laptop at the table.
+tesfaye	loggia-meals	C	C	Shopping list with teff flour	Both look through glass at the empty loggia table. Add the list and a bag of flour.
+tesfaye	garden-herbs	M	M	Planted balcony box	Both show a dark planter with greenery attached to the balcony. Herb varieties and seeds are indistinct.
+tesfaye	living-photos	C	C	Portfolio photos	Both show a sofa, stacked books and succulents. Spread comparison prints on the coffee table.
+tesfaye	living-scene	M	X	Pendant lamp above the piano	Wide shows a partly obscured pendant above the piano area. Phone misses both lamps. Frame the fixtures together.
+tesfaye	living-takes	M	M	Upright piano	Both clearly show the upright piano, white keys and bench. The phone crops the upper case.
+tesfaye	living-crit	C	C	Portfolio critique notes	Wide shows sofa and art. Phone favours the rug and lamp. Add an open critique notebook beside the sofa.
+tesfaye	den-tasks	C	C	Airport pickup task	Both show the green sofa and side table. Add a tablet showing the pickup task and flight time.
+tesfaye	den-pad	C	C	Exhibition statement draft	Both show den chairs without a document. Set an open laptop displaying the draft between the seats.
+tesfaye	den-memory	C	C	Dated regatta note	A closed book and cup sit beside the sofa. Open the book to a dated regatta note.
+tesfaye	loft-coots	M	M	Telescope on tripod	The white telescope and tripod are identifiable in both. Lower the tube below the phone header.
+tesfaye	loft-lookup	C	C	Open Spanish poetry collection	Both show colourful closed books on low shelves. Set out a reader displaying the Spanish poem.
+tesfaye	loft-poem	C	C	Poem and translated line	The bookshelf and striped rug are visible. Show the original line beside a handwritten translation.
+tesfaye	outro-street	E	E	Lakeside home closing view	Both pull back to the house and decks for the closing recap of family activities.
+moreau	ftue-delivery	C	X	Parcel from the porch	Wide shows the entry bench. Phone centres on a green rug. Frame the parcel at the threshold.
+moreau	ftue-unbox	M	M	Unpacked Companion Core	Both show the silver Core beside white flowers on the console. Add the guide, cable and USB drive.
+moreau	ftue-plug-in	M	M	Powered Core	Both angles show the physical Core and its glow on the wooden console. Cable connection is unclear.
+moreau	ftue-join	C	C	Phone pairing with Core	Both show the Core and console. Place a phone with Wi-Fi settings open beside the unit.
+moreau	ftue-pick	C	C	App picker on a device	Both show the Core beside stacked books. The first app selections appear only in the card.
+moreau	ftue-hello	C	C	First chat on a device	Both show the console and silver Core clearly during the greeting. No chat window is visible.
+moreau	lounge-forms	C	C	Morning post and invoice	Both show the Core on the console with no identifiable mail. Add envelopes and an itemised invoice.
+moreau	lounge-reading	C	C	Novel open on a reader	Both show the sofa and closed books on a blue table. Put an open ebook reader beside them.
+moreau	lounge-tansy	C	C	Dentist appointment reply	Wide includes the Core, phone frames the sofa and books. Show the appointment message on a phone.
+moreau	lounge-week	C	C	Weekly rota planner	Both show the lounge and coffee table. Add a weekly schedule with the moved review marked.
+moreau	kitchen-budget	C	C	Lunch spending ledger	Wide shows the kitchen island. Phone crops to its end. Place lunch receipts beside a visible ledger.
+moreau	kitchen-dns	C	C	Tablet showing cake recipe	Both show the fridge and cabinetry without a tablet. Set one on the counter with a cake recipe open.
+moreau	kitchen-list	C	C	Empty pesto jar	Both show small potted plants by the sink. Place an open pesto jar and lid beside them.
+moreau	gardenroom-repos	C	C	Game door bug report	The chaise is visible in both. Add a laptop displaying the stuck game door and issue report.
+moreau	gardenroom-sparrow	C	X	Playtester draft at potting bench	Wide shows plants and a chaise, phone a side table. Reframe a potting bench with the draft visible.
+moreau	gardenroom-model	X	X	Three generated cave previews	Both show a lamp and round table without any game imagery. Add a display comparing three caves.
+moreau	garden-plants	M	M	Front garden planters	Both clearly show a long dark planter filled with greenery beside the front path.
+moreau	hugo-play	C	C	Steam library on screen	Both show Hugo’s bed without gaming equipment. Put an open laptop with a visible game library on it.
+moreau	hugo-model	C	C	Lantern model on laptop	Both show the pale platform bed. Place a laptop on the covers displaying the faceted lantern.
+moreau	hugo-handoff	X	X	Lantern model for review	Both look through a doorway at a different striped bed. Reframe the lantern preview on Hugo’s laptop.
+moreau	lea-notes	C	C	Poem with alternate endings	Both show the desk and yellow bedding. Add a page with three alternate lines on the desk.
+moreau	lea-saved-article	C	C	Hot-air balloon article	Both show closed books on a yellow shelf. Display the saved article with a balloon illustration.
+moreau	lea-menu	C	C	Handwritten Italian menu	Both show the checked bedspread and shelf. Place a handwritten menu and pencil on the covers.
+moreau	outro-street	E	E	House exterior closing view	The wide facade and phone garden view close the recap of the game and homework.
+quintero	ftue-delivery	C	C	Parcel on front step	Both look through the open front doorway. Place a delivery carton on the step above the controls.
+quintero	ftue-unbox	M	M	Unpacked Companion Core	The black Core is visible side-on on the mantel in both. Add the guide and USB drive.
+quintero	ftue-plug-in	M	M	Powered Core on mantel	Both clearly show the black Core beneath the arched mirror with a visible glow underneath.
+quintero	ftue-join	C	C	Phone pairing with Core	The mantel Core is clear in both shots. Place a phone showing Wi-Fi settings beside it.
+quintero	ftue-pick	C	C	App picker on a device	Both show the Core prominently beneath the mirror. The app names are confined to the overlay.
+quintero	ftue-hello	C	C	First chat on a device	Both frame the powered Core on the mantel for Willow’s first reply. No chat screen is shown.
+quintero	living-plan	C	C	Clinic shift planner	Both show the green sofa and stacked books. Place an open shift calendar on the coffee table.
+quintero	living-film	M	M	Family room television	Both show the family TV and stand. The blue screen shows neither a film nor an identifiable app.
+quintero	kitchen-bar	C	C	Basil and shopping list	Both show the breakfast bar with stools and fruit. Add a basil pot and shopping list.
+quintero	kitchen-fridge	C	C	Recorder lesson fee notice	The fridge appears in both views. Attach a lesson fee reminder with the due date to its door.
+quintero	dining-forms	C	C	School forms and bills	The table is set with dishes, and phone favours chairs. Move paperwork to the near table edge.
+quintero	dining-thimble	C	C	Draft family update	Wide shows dining furniture and place settings. Phone mostly shows chairs. Add a tablet with the draft.
+quintero	dining-vault	X	X	Password vault screen	Both show only dining settings unrelated to sign-ins. Frame a device displaying three masked vault entries.
+quintero	dining-willow	C	C	Note to swim coach	Both frame the dining table without a message. Add a phone displaying the draft and swimming goggles.
+quintero	camila-pages	C	C	Queen bee research page	The pink desk is clear wide. Phone crops the desktop. Place an illustrated bee page within both frames.
+quintero	camila-card	C	C	Translated school newsletter	Both show the pink desk and chair. Lay out the newsletter with its Spanish translation beside it.
+quintero	camila-moon	X	X	Labelled moon phases	Both face the bed and rug. Wide wall art shows a bird. Frame a labelled lunar diagram instead.
+quintero	mateo-paint	C	C	Dragon painting on easel	Both show the easel edge and paint pots. Turn the canvas towards the camera and show the dragon.
+quintero	mateo-blocks	C	C	Dragon model beside toy box	Both show the open toy box, loose blocks and cushion. Add a tablet displaying the assembled dragon.
+quintero	den-repo	C	C	Laptop showing house scripts	Both show a pale sofa and ottoman. Add a laptop on the ottoman showing code and issues.
+quintero	den-watch	C	X	App status alert	Wide glimpses the mantel Core through a doorway. Phone shows seating alone. Put an alert screen beside the sofa.
+quintero	den-dns	M	M	Den TV receiving DNS settings	The wall-mounted TV is clear in both. Its dark screen gives no evidence of the DNS configuration.
+quintero	garden-beans	C	C	Two rows of bean sprouts	Both show distant green clusters beyond the pool. Move closer and label the two rows to identify the beans.
+quintero	outro-street	E	E	House exterior closing view	Both pull back to the house and garden for the closing recap of the family archive.
+nguyen	ftue-delivery	C	C	Parcel at front door	Both look across the entrance towards the sofa. Place a delivery box beside the threshold.
+nguyen	ftue-unbox	M	M	Unpacked Companion Core	White Core and trailing cable sit on the dark credenza. Add the guide and recovery drive alongside.
+nguyen	ftue-plug-in	M	M	Core power button	Both views isolate the white Core and its cable. The button press itself is hard to see.
+nguyen	ftue-join	C	C	Phone pairing with Core	Both frames show the Core alone. Place a phone displaying Wi-Fi settings beside it.
+nguyen	ftue-pick	C	C	App picker on a device	The white Core fills the credenza shot in both views, with its front ports facing out. Show the selected apps on a device beside it.
+nguyen	ftue-hello	C	C	First chat on a device	Both angles show the Core clearly on the wooden credenza beneath the wall art. Show the agent’s reply on a nearby screen.
+nguyen	living-music	C	C	Phone playing an album	Both show seating beside the windows. Add a phone showing album artwork on the coffee table.
+nguyen	living-album	C	C	Ferry photograph	Sofa and landscape wall art supply lounge context. Show a recognisable ferry photo beside the sofa.
+nguyen	garage-repo	M	M	Duc’s bicycle	The bicycle stands against the garage wall in both frames. No code screen is visible.
+nguyen	garage-roller	C	C	Sticking garage door	Both angles face the workbench and bicycle. Turn towards the garage door and show the track.
+nguyen	garage-ping	C	C	Bins awaiting collection	The garage bench and bike remain in view. Put collection bins beside the bench.
+nguyen	kitchen-chores	M	M	Fridge by the table	Both show the double-door fridge where the swap happens. Add dishes or a chore chart for clarity.
+nguyen	kitchen-list	C	C	Eggs and oranges on shopping list	Breakfast bar and stools fill both views. Add an egg carton and oranges beside a shared list.
+nguyen	dining-week	C	C	Concert and shift calendar	Oval table and chairs are visible, especially low on phone. Put a weekly planner on the table.
+nguyen	dining-form	C	C	School trip form	The tabletop holds a fruit bowl. Put an open trip form where both views can see it.
+nguyen	dining-vault	C	C	Reading-site sign-in screen	Both show dining furniture without a device. Add a tablet displaying a masked sign-in entry.
+nguyen	kids-tides	C	X	Tides ebook page	Wide shows a dark laptop. Phone crops down to desk legs and flooring. Lift framing to a tide illustration.
+nguyen	kids-bridge	C	X	Marble run diagram	Wide shows the desk behind a chair. Phone centres the chair back. Reveal a labelled ramp drawing.
+nguyen	kids-welcome	C	C	Portuguese welcome sign	Laptop screen is dark in both views. Place a Portuguese welcome sign beside the laptop.
+nguyen	kids-photo	X	X	Cardboard marble run or photo	Bunk ladder and bare floor dominate. Frame the completed ramps with the phone and laptop.
+nguyen	kids-fractions	C	C	Science book about volcanoes	Both show a laptop on a white desk. Add an open book with a volcano illustration.
+nguyen	kids-reading	C	C	Laptop showing reading log	Open laptop is clear in both views but its screen is blank. Show a reading log.
+nguyen	garden-hydrangea	M	M	Planter with new growth	Both show leafy shrubs in the raised planter beside wooden steps. The phone and earlier photo are absent.
+nguyen	outro-street	E	E	Home exterior recap	Both pull back to the house and lawn for the closing recap of the family’s shared projects.
+hwang	ftue-delivery	X	X	Parcel on front step	Both frames centre the indoor staircase, missing the front step entirely. Reframe outside with a delivery box.
+hwang	ftue-unbox	C	C	Open box and setup kit	Core and black cable are visible on the credenza. Lay the guide and USB drive beside them.
+hwang	ftue-plug-in	M	M	Core and power lead	Both frames show the cable running along the brick wall to the white Core.
+hwang	ftue-join	C	C	Phone with Wi-Fi settings	The Core is in clear view, but no handset appears. Show a phone beside the Core.
+hwang	ftue-pick	C	C	App picker on a device	Both show the front of the Core on the wooden cabinet, unobstructed by the setup card.
+hwang	ftue-hello	C	C	First chat on a device	White Core is clearly visible against the brick wall in both shots of Poppy’s greeting. Show the agent’s reply on a nearby screen.
+hwang	living-music	C	C	Grand piano beside sofa	Both views show sofa cushions and a coffee table. Turn toward the grand piano already in the living room.
+hwang	living-dns	C	C	Router beside Core	Glass railing, loveseat and coffee table fill both frames. Place the router and Core in view.
+hwang	kitchen-pantry	C	C	Rice container and shopping list	Wide shows fruit on the counter. Phone points at cabinet doors. Raise framing and add a rice jar.
+hwang	kitchen-chores	M	M	Fruit bowl by fridge	Both show colourful fruit in a bowl in front of the fridge. Tag and handset are missing.
+hwang	dining-manual	C	C	Pool instruction manual	Glass dining table is set for meals. Add an open guide with a pool pump diagram.
+hwang	dining-poppy	C	C	Piano lesson reply on device	Dining chairs and place settings fill both shots. Add a device showing a lesson rescheduling draft.
+hwang	dining-paper	C	C	Mooring letter for scanning	Only plates, cutlery and centrepieces are visible on the table. Lay out the letter and scanner.
+hwang	dining-backup	C	C	Backup disk connected to Core	Both linger on the set table. Show the Core and an attached external drive instead.
+hwang	garden-otter	C	C	Cushion in pool or otter footage	Pool edge and path are visible in both. Float a cushion in the water or show the clip.
+hwang	garden-pump	C	C	Pool pump and smart plug	Pool water and masonry are visible. Frame the pump housing with its connected smart plug.
+hwang	study-forge	C	X	Tide app code on screen	Wide shows a study desk. Phone focuses on the chair back. Move around it to show the code.
+hwang	study-linnet	C	X	Browser showing changelog	Desk edges and lamp remain visible wide. Chair blocks the phone view. Frame the draft above it.
+hwang	study-notebook	X	X	Tide prediction graph	The tall chair blocks the work surface in both shots. Show a monitor with the tide calculations.
+hwang	kids-otter	C	C	Otter story page	Colourful books establish the child’s reading corner. Add an illustrated otter story or a playback device.
+hwang	kids-korean	C	C	Korean birthday card	Both show a house-shaped bed with no card. Put an open birthday card on the bedside table.
+hwang	kids-shelf	M	M	Low bookshelf and books	The low green shelf and colourful books fill both frames. No ebook screen or playback control is visible.
+hwang	outro-street	E	E	Home exterior recap	Wide and phone show the home and garden as the narration looks back on the otter story.
+kamau	ftue-delivery	X	X	Parcel from porch	Both look into a play area with a rocking horse. Frame the delivery box at the porch.
+kamau	ftue-unbox	C	C	Packing paper beside Core	The white Core sits beside a blue dish. Add crumpled packing paper, the guide and recovery drive.
+kamau	ftue-plug-in	M	M	Core and power lead	Both views clearly show the Core on the slim console with a dark cable trailing behind it.
+kamau	ftue-join	C	C	Phone pairing with Core	Core and blue dish are visible in both shots. Add a handset showing network selection.
+kamau	ftue-pick	C	C	App picker on a device	The white Core faces the camera on the console in both views during app selection. Show the selected apps on a device beside it.
+kamau	ftue-hello	C	C	First chat on a device	Both shots show the Core on the narrow console beside the blue dish and shelving. Show the agent’s reply on a nearby screen.
+kamau	living-album	C	C	Zuri’s baby photos	Loveseat and coffee table establish the lounge. Show a phone displaying a baby photo with tiny socks.
+kamau	living-backup	C	C	Separate backup drive	The Core is clearly visible in both close-ups. Add a distinct connected disk beside it.
+kamau	living-out	M	M	Lamps for departure scene	Both show a tripod lamp and smaller table lamp. Neither shows the pram or kettle plug.
+kamau	nook-repos	C	C	Coding laptop by rattan chair	Nook chair and lamp are visible. Place a laptop showing the code change beside the chair.
+kamau	nook-flow	M	M	Lamp beside nook chair	White shade and black base are identifiable beside the chair, especially clear on phone.
+kamau	nook-rowan	C	C	Meetup outline on screen	Both return to the chair and lamp. Show a draft outline on a laptop in the nook.
+kamau	dining-note	C	C	Paint sample or paint code	Place settings cover the trestle table. Add a paint swatch beside a note with the colour code.
+kamau	dining-plant	C	C	Peace lily with brown leaf	Both show a distant green plant behind the chairs. Frame the lily closely and show a browning leaf.
+kamau	kitchen-list	C	C	Shopping list on fridge	White fridge is visible beside the stove, but its door is bare. Attach the grocery list.
+kamau	kitchen-plan	C	C	Garden greens for sukuma wiki	Wide shows herbs and a pot, phone shows oven and floor. Frame harvested greens on the counter.
+kamau	kitchen-swap	C	X	Phone showing shared calendar	Wide shows the kitchen counter. Phone crops to lower cabinetry. Raise the view and add a handset.
+kamau	nursery-rhymes	M	M	Zuri’s cot	Both show the cot rails, mattress and toy against the striped rug, even in the low phone crop.
+kamau	garden-beans	M	C	Pergola for climbing beans	Wide shows the white pergola. Phone cuts off its roof above the flowers. Tilt up to include crossbeams.
+kamau	garden-read	C	C	Programming ebook on patio lounger	Both show distant white loungers across the lawn. Move closer and place an open reader on one.
+kamau	garden-seeds	C	C	Seedlings for swapping	Mature shrubs and flowers fill the border. Add a tray of small seedlings ready to share.
+kamau	outro-street	E	E	House and garden recap	Both exterior views take in the house, patio and garden as the narration sums up the year.
+petrov	ftue-delivery	C	C	Parcel on top step	Both look over the interior steps toward the kitchen. Put the delivery box on the top step.
+petrov	ftue-unbox	M	M	Unpacked Companion Core	Black Core is visible beside upright books on the shelf. Cable, guide and USB are unclear.
+petrov	ftue-plug-in	M	M	Core power button	Both show the black Core with a small round button on its front face.
+petrov	ftue-join	C	C	Phone joining Core Wi-Fi	Both show the Core and books alone. Add a handset with Wi-Fi settings open beside the Core.
+petrov	ftue-pick	C	C	App picker on a device	The black Core is visible beside the books in both views during app setup. Show the selected apps on a device beside it.
+petrov	ftue-hello	C	C	First chat on a device	Both views show the Core on the kitchen shelf immediately above the worktop. Show the agent’s reply on a nearby screen.
+petrov	kitchen-shelf	C	C	Phone with playground photos	Shelf holds books and the Core. Add a phone displaying the playground photo grid on the counter.
+petrov	kitchen-lemons	C	C	Lemons on shopping list	Both show the island and two stools. Put a screen showing the lemon entry on the island.
+petrov	kitchen-barley	C	C	Shopping list and porridge	Wide shows a stove, phone mostly the oven door. Frame a porridge bowl and shopping list together.
+petrov	kitchen-recipe	C	C	Stained dumpling recipe card	Both show bare counters and the refrigerator. Set a handwritten recipe card on the worktop.
+petrov	loft-plan	C	C	Launch task board	Loft sofa and coffee table are clear. Show a task board with the changed date on a laptop.
+petrov	loft-paper	C	C	Scanned gas bill	The daybed is visible in both views. Place a tablet displaying the gas bill on it.
+petrov	loft-nettle	C	C	Weekly update on laptop	Both show an empty wooden desk and chair. Add a keyboard and screen with the draft update.
+petrov	loft-files	C	C	Boiler warranty document	Both views show the bare loft desk. Put a labelled warranty document or folder on it.
+petrov	living-week	C	C	Phone with story hour calendar	Both look across the railing toward lounge furniture. Bring a phone showing the calendar into view.
+petrov	living-vault	C	C	Childcare password screen	The desk is empty, with mostly chair and floor on phone. Frame a laptop showing a masked password form.
+petrov	living-renewals	C	C	Trial renewal alert near fireplace	Orange fireplace glow is visible through the railing. Put a device showing the renewal notice beside the chair.
+petrov	living-film	M	M	Family room TV	Both show a dark blue TV screen on a white console. No individual film is identifiable.
+petrov	nursery-songs	M	M	Mila’s toy box	Both views show an open wooden box full of colourful toys beside the cot.
+petrov	nursery-nap	M	C	Nursery lamp beside cot	Wide catches the black shade and tripod at left. Phone shows only the cot. Include the lamp.
+petrov	garden-beds	M	M	Planted bed under willow	Both clearly show leafy plants in a white-edged bed beneath the willow’s drooping branches.
+petrov	garden-deck	C	C	Call notes on side deck	Both show the empty deck and glass rail. Move closer and show a device with meeting notes.
+petrov	outro-street	E	E	House at naptime	Both exterior shots frame the multistorey house and outside stairs during the closing recap.
+cardoso	ftue-delivery	X	X	Parcel on cottage steps	Views face an indoor console with a glass planter and lamp. Frame the box outside the front door.
+cardoso	ftue-unbox	C	C	Quick-start guide beside Core	Both show the wired black Core on a white desk. Lay the missing guide and recovery drive beside it.
+cardoso	ftue-plug-in	M	M	Core power button and cable	Both show the wired Core beside the monitor, with its round front button in view.
+cardoso	ftue-join	C	C	Phone with Wi-Fi settings	Core and leads are clear in both. Put a phone showing network selection on the white desk.
+cardoso	ftue-pick	C	C	App picker on a device	Both show the black Core at the desk edge beside the flowering plants during setup. Show the selected apps on a device beside it.
+cardoso	ftue-hello	C	C	First chat on a device	Both show the black Core on the white desktop, with its front facing the camera. Show the agent’s reply on a nearby screen.
+cardoso	bedroom-rota	C	C	Volunteer rota email	Wide shows a Core dashboard, largely obscured on phone. Show the Thursday email draft above the chair.
+cardoso	bedroom-story	M	C	Leo’s loft bed	Wide shows the raised mattress and frame. Phone centres the lower bed. Tilt up to show the bunk.
+cardoso	bedroom-forms	C	C	Three swimming form scans	Both frame the edge of the bed. Place three form pages or a browser preview on the bed.
+cardoso	bedroom-renewals	C	C	Broadband renewal reminder	The desk monitor shows a Core dashboard, barely visible on phone. Frame a broadband renewal alert instead.
+cardoso	kids-snail	M	M	Pink play tent	Both show the triangular pink and cream tent on its green mat beside the spotted rug.
+cardoso	kids-lamps	C	C	Floor and table lamps for puzzle	Both show a round table and blocks. Reframe the existing floor and table lamps in the Kids Zone. Add the puzzle on the table.
+cardoso	living-cartoon	C	C	Router for DNS setup	Both show a white sofa and coffee table with books. Frame the router or its settings screen.
+cardoso	living-film	C	C	Home video of first steps	The TV is visible but uniformly dark blue in both views. Show a frame of Leo walking.
+cardoso	kitchen-list	C	C	Milk and biscuits on grocery list	Closed fridge and coffee maker are visible. Add a milk carton beside a list showing both groceries.
+cardoso	kitchen-week	C	X	School trip calendar	Wide shows a cutting board. Phone crops to the island base. Raise framing and show the calendar.
+cardoso	kitchen-vault	C	X	Phone with school sign-in	Wide shows worktops and appliances. Phone shows only drawers and floor. Frame a handset with a masked login.
+cardoso	kitchen-reply	C	X	Two playdate invitations	Wide shows kitchen utensils. Phone cuts down to cupboards and flooring. Show both invitations on a screen.
+cardoso	kitchen-recipe	M	C	Chilli pot on hob	Wide shows a black pot on the hob. Phone stops at the oven door. Tilt up and include tins.
+cardoso	garden-snail	C	C	Snail on stepping stones	Path stones are visible behind the rail, especially wide. Move past the railing and show the snail close up.
+cardoso	garden-water	C	C	Potted fern by fence	Border planting and loungers fill the fenced garden. Show a distinct pot with fern fronds in the corner.
+cardoso	outro-street	E	E	Cottage and garden recap	Both pull back to the cottage and street as the narration connects the two snail stories.
+whitaker	ftue-delivery	C	C	New Core at front door	Both face the hallway and living room beyond. Show the incoming Core clearly at the threshold.
+whitaker	ftue-unbox	C	C	Quick-start guide beside Core	The black Core and cable sit on the console. Add the open guide Nell reads and the recovery drive.
+whitaker	ftue-plug-in	M	M	Core power button	Both views show the wired black Core and its small round front button beside the window.
+whitaker	ftue-join	C	C	Phone joining Core Wi-Fi	Both angles centre the Core and cable. Place a handset with Wi-Fi settings open next to it.
+whitaker	ftue-pick	C	C	App picker on a device	Both show the front of the black Core on the white console during app selection. Show the selected apps on a device beside it.
+whitaker	ftue-hello	C	C	First chat on a device	The black Core and trailing lead stand out against the white console and windows in both frames. Show the agent’s reply on a nearby screen.
+whitaker	living-week	C	C	Shared school run calendar	Coffee table holds books and a small plant. Add a screen showing the school run and revised start.
+whitaker	living-photos	C	C	Recording of Alfie’s first steps	Both show the rug and loveseat. Add a phone filming the walk or displaying the first steps.
+whitaker	living-pdf	C	C	Monthly bank statement by crib	Both show the crib, with books on the table in phone view. Add a device displaying statement pages.
+whitaker	kitchen-list	C	C	Bananas on shopping list	Wide shows an empty breakfast bar, phone mostly stools. Raise framing and show bananas beside the list.
+whitaker	kitchen-vault	C	X	Bakery card fee statement	Wide shows bottles and utensils, phone only cupboard fronts. Frame a statement with the fee line visible.
+whitaker	kitchen-lunch	M	C	Pot for Sunday pasta	Wide shows a pot on the hob. Phone frames the oven door. Tilt up to include the pot.
+whitaker	kitchen-meals	C	C	Carrots by fridge	Both show the closed fridge. Place carrots and a small bowl of mash on the counter.
+whitaker	dining-invoice	C	C	Bakery invoice	The trestle table is set with plates and glasses. Show an invoice on a laptop between settings.
+whitaker	dining-reminder	C	C	Three payment reminders	Both show dining furniture and place settings. Bring a screen with the three draft reminders into view.
+whitaker	dining-receipt	C	C	Florist’s receipt	Plates, candles and a blue bowl fill the table. Add a receipt with the florist’s name visible.
+whitaker	dining-folder	C	C	March statement folder	Both angles show the laid dining table. Frame an open folder with a clearly marked March statement.
+whitaker	dining-quarter	C	C	Colouring sheet and quarterly report	Both look through a doorway at dining chairs and plates. Move closer and show crayons beside the draft.
+whitaker	garden-bed	C	C	Ripe strawberry in raised bed	Both show raised beds with uniformly green plants. Frame a single red strawberry among the leaves.
+whitaker	garden-fan	C	C	Greenhouse fan	Wide shows the greenhouse, phone mostly lawn and beds. Mount a visible fan and frame it through the glass.
+whitaker	kids-lookup	C	C	Spelling words on screen	The desk is bare and the phone view favours stools. Add a keyboard and screen showing the word list.
+whitaker	kids-story	C	C	Teddy bear and open reader	Both show the desk and overlapping seats. Place a teddy on the chair and an open reader above it.
+whitaker	kids-lullaby	C	C	Phone playing music beside crib	Crib and brown toy are clear in both. Show Callum’s phone with music controls beside the crib.
+whitaker	outro-street	E	E	Yellow house recap	Both views show the yellow house and front lawn as the narration looks back on family memories.
+hovsepian	ftue-delivery	C	X	Parcel on brick stair	Wide shows interior doorways. Phone frames a wall and bench. Show a carton on the entrance steps.
+hovsepian	ftue-unbox	M	M	Unpacked Companion Core	Black Core clearly sits on the white desk in both. Lay out the missing guide and USB drive.
+hovsepian	ftue-plug-in	M	M	Core power button and cable	Both views isolate the black Core and its front control. The cable is clearer in wide.
+hovsepian	ftue-join	C	C	Phone pairing with Core	Both show the Core on the desk. Add a handset displaying Wi-Fi settings beside it.
+hovsepian	ftue-pick	C	C	App picker on a device	Black Core is visible beside the monitor in both views. App choices appear only in the overlay.
+hovsepian	ftue-hello	C	C	First chat on a device	Both show the Core beside the monitor stand, with its front panel facing the viewer. Show the agent’s reply on a nearby screen.
+hovsepian	office-notes	X	X	Laptop with bakery booking	Sofa, armchair and rug fill both shots. Put an open laptop with the booking on the seat.
+hovsepian	office-newsletter	C	C	Parish newsletter draft	Bookcase and reading chair suggest the study. Add a printed newsletter with distinct notice blocks.
+hovsepian	office-contract	C	C	Contract scan with renewal date	Wide monitor shows a Core dashboard. Phone shows hardware only. Display a dated contract scan in both.
+hovsepian	office-invoice	X	X	Invoice and time sheet	Both face the sofa and rug. Reframe onto the desk with an invoice and hours sheet.
+hovsepian	kitchen-dinners	C	C	Dinner planner at counter	Wide shows counter and range. Phone crops to lower cabinets. Place a meal calendar on the counter.
+hovsepian	kitchen-pudding	C	C	Apricots or shopping list	Both show the sink and fridge. Add a bowl of apricots and a list beside the sink.
+hovsepian	living-repo	C	C	Laptop with reporting scripts	Green loveseat matches the location in both. Put a laptop displaying code on its cushion.
+hovsepian	living-hours	X	X	Hour entry on time sheet	Both face television furniture and shelving. Place a time sheet with one marked hour in view.
+hovsepian	nare-reads	C	C	Class novel and second book	Green loveseat fills both frames without reading material. Add an open book and reader side by side.
+hovsepian	living-walnut	X	X	Dated client draft	Wide shows a dark TV and seating. Phone shows cushions. Add a tablet displaying the dated note.
+hovsepian	living-tapes	C	C	Holiday clip on the TV	The wall television is clear in both views. Its screen is dark, so show a holiday still.
+hovsepian	nare-lookup	C	C	Lighthouse quiz screen	Both establish Nare’s bedroom with the bed. Add a tablet showing a lighthouse question and choices.
+hovsepian	nare-fractions	X	X	Ice cube in water	Bed and pillows occupy both shots. Put a glass of water with floating ice beside the bed.
+hovsepian	nare-letter	X	X	Spanish pen pal letter	Both show bedding without writing materials. Add a handwritten letter and envelope on the coverlet.
+hovsepian	garden-drive	C	C	Driveway camera or recycling lorry	Both show the drive and a parked car. Add a visible camera or footage of the lorry.
+hovsepian	outro-street	E	E	House exterior recap	Both pull back to the blue house and trees for the closing family recap.
+nwachukwu	ftue-delivery	C	C	Parcel on front step	Both show the open entrance without a parcel. Place a delivery carton at the threshold.
+nwachukwu	ftue-unbox	C	C	Quick-start guide beside Core	Both show the Core already shelved. Add the guide Chidi reads and the loose recovery drive.
+nwachukwu	ftue-plug-in	M	M	Core waking on shelf	Both show the black Core on the white shelf. Turn its power button towards the camera.
+nwachukwu	ftue-join	C	C	Handset showing Wi-Fi settings	The shelf and Core appear in both. Place an actual phone with network settings beside the Core.
+nwachukwu	ftue-pick	C	C	App picker on a device	Both clearly show the Core beside upright books. The app list itself is only on the card.
+nwachukwu	ftue-hello	C	C	First chat on a device	Both show the black Core prominently on its white shelf. The loveseat is outside these frames. Show the agent’s reply on a nearby screen.
+nwachukwu	kids-lookup	C	C	Whale audiobook or biscuit	Both show colourful books without identifiable covers. Add a whale cover, headphones and a biscuit.
+nwachukwu	kids-reader	C	C	Read-aloud device by toy box	Both show the blue toy box on wood. Add a reader and the missing rug beside it.
+nwachukwu	kids-stories	C	C	Tortoise audiobook player	Bed and teddy establish the listening spot. Add headphones and a player with tortoise artwork.
+nwachukwu	living-backup	C	C	Local backup disk	The black Core and books are visible in both. Add a separate cabled drive on the shelf.
+nwachukwu	living-draft	C	C	Hall booking message	Both show the cream loveseat. Place a tablet displaying the revised booking on the side table.
+nwachukwu	living-photos	C	C	Old family portrait	Both show the loveseat and rug. Add a framed childhood portrait or a tablet with family photos.
+nwachukwu	living-week	C	C	Sports day calendar	Loveseat visible in both, with no weekly plan. Add a calendar marking sports day and pickup.
+nwachukwu	kitchen-list	C	C	Plantain and tomato paste list	Fridge visible in both, but groceries are indistinct. Attach a shopping list showing both items.
+nwachukwu	kitchen-reply	C	C	Council letter about missing bench	Wide shows counter and cooker. Phone shows cabinets and oven. Add a council letter near the kettle.
+nwachukwu	kitchen-music	M	C	Stew pot and kettle	Wide shows pot on range and kettle. Phone crops to oven. Raise framing and add a handset.
+nwachukwu	table-papers	C	C	Kettle receipt or warranty	Both show dining chairs and table settings. Put the receipt and broken kettle together on the table.
+nwachukwu	table-budget	C	C	Household bills	Wide shows dishes and flowers. Phone crops to chair legs. Add bills and raise the phone framing.
+nwachukwu	table-agenda	C	C	Committee agenda document	Both show dining furniture. Frame the tabletop with a laptop displaying an agenda and numbered items.
+nwachukwu	garden-journal	C	C	Green tomatoes on vines	Lawn, shrubs and brick paving appear in both. Add a tomato plant with visible green fruit.
+nwachukwu	garden-camera	C	C	IP camera and tomato plants	Patio and bushes show in both. Add a camera aimed at fruiting vines and a squirrel.
+nwachukwu	outro-street	E	E	Cottage exterior recap	Wide shows the cottage and garden. Phone frames the frontage and path for the closing callback.
+dekker	ftue-delivery	X	X	Parcel on cottage step	Both face through an interior arch towards the kitchen. Reframe outside with a carton on the step.
+dekker	ftue-unbox	M	M	Unpacked Companion Core	Black Core visible beside books on the shelf in both. Add box, loose cable, guide and recovery drive.
+dekker	ftue-plug-in	M	M	Core and power button	Both show the shelf unit and front control clearly. Expose the power lead to clarify plugging in.
+dekker	ftue-join	C	C	Phone connecting to Core	Both show books and Core. Place a phone displaying Wi-Fi choices on the shelf beside them.
+dekker	ftue-pick	C	C	App picker on a device	The black Core is unobstructed on its shelf in both views. Store choices only appear on the card.
+dekker	ftue-hello	C	C	First chat on a device	The shelf and Core are plainly visible from both angles, with the front control facing out. Show the agent’s reply on a nearby screen.
+dekker	living-album	C	C	Summer family photographs	Sofa, closed books and vase in both. Add an open photo album or tablet showing summer pictures.
+dekker	living-contacts	X	X	Two phones sharing a contact	Sofa and coffee table offer no contact cue. Put two phones showing matching contact cards beside the vase.
+dekker	living-audio	C	C	Audiobook player by loveseat	Both show the tan loveseat with a cushion. Add headphones and a player with a progress bar.
+dekker	joris-windmill	C	C	Windmill story player	Both show the guest bed and folded bedding. Put an audio player with windmill artwork on the bed.
+dekker	joris-honey	X	X	Labelled honey jar	Both face the orange bed and window. Set a honey jar with a clear label beside the pillow.
+dekker	joris-bees	X	X	Bee project notes	Both look through a doorway at another bed and chest. Add a notebook with a bee sketch.
+dekker	kitchen-apples	C	C	Windfall apples and flour	Wide shows breakfast bar and lamp. Phone crops below bar height. Raise framing and add apples and flour.
+dekker	kitchen-loaf	M	M	Oven for the loaf	Oven clearly visible in both, tightly framed on mobile. Add a loaf behind the glass and a reminder phone.
+dekker	kitchen-diary	C	C	Harvest assembly calendar	Fridge visible behind the cooker in both. Add a calendar with the school assembly marked.
+dekker	dining-receipts	C	C	Biscuit tin and receipts	Both show a table set for meals. Replace one place setting with an open tin and loose receipts.
+dekker	dining-vault	X	X	Device showing Wi-Fi vault entry	Both show plates, cutlery and flowers. Add a tablet with a masked Wi-Fi entry beside the vase.
+dekker	dining-service	X	X	Oven service letters	Dining chairs and place settings fill both. Put dated service letters and an envelope on the table.
+dekker	dining-insurance	X	X	Insurance bill and budget	Wide shows the dining set. Phone centres a chair. Frame an insurance notice beside a monthly budget.
+dekker	garden-seeds	C	C	Sweet pea and bean order	Both show the garden and distant deck. Move closer and show seed packets beside a shopping screen.
+dekker	garden-beds	C	X	Rosemary cutting in planter	Wide shows deck railing and foliage. Phone is blocked by tabletop. Place potted rosemary on the table.
+dekker	garden-pool	M	M	Swimming pool	Both clearly show the tiled pool and water. Add a rolled cover beside it to clarify the request.
+dekker	outro-street	E	E	Cottage exterior recap	Both show the blue cottage, orange roof and front path as the family story closes.
+watanabe	ftue-delivery	C	C	Parcel at open door	Both show a hallway and open doorways. Put a delivery box just inside the entrance.
+watanabe	ftue-unbox	M	M	Unpacked Companion Core	Silver Core clearly rests on the pale credenza in both. Add the loose guide and recovery drive.
+watanabe	ftue-plug-in	M	M	Core and power lead	Both show the silver unit with a black lead running behind it along the credenza.
+watanabe	ftue-join	C	C	Phone pairing with Core	Both frame the silver Core beneath the window. Add a real handset displaying network options.
+watanabe	ftue-pick	C	C	App picker on a device	Both clearly show the Core on the credenza. The app selection text belongs to the overlay. Show the selected apps on a device beside it.
+watanabe	ftue-hello	C	C	First chat on a device	Both angles show the silver Core on the long pale cabinet beneath the window. Show the agent’s reply on a nearby screen.
+watanabe	living-scratch	M	M	Turntable and vinyl record	Record, platter and tonearm are clearly visible in both. Phone centres the turntable particularly well.
+watanabe	living-chapter	C	C	Audiobook player on sofa	Both establish the cream sofa. Put a player with headphones and a playback marker on the cushion.
+watanabe	living-field	C	C	Survey field book on low shelf	Both show a low shelf of unlabelled books. Open one to a survey drawing to identify it.
+watanabe	living-caption	X	X	Dated willow photograph	Wide shows shelves and toys. Phone centres the toy box. Display the willow print with a dated caption.
+watanabe	kenji-river	C	C	Written sentence at desk	Both show a child’s desk and green chair. Raise phone framing and add a page bearing “meander”.
+watanabe	kenji-bridge	C	C	Water wheel drawing	Both show the desk and toy box. Add a tablet with a dimensioned wheel sketch.
+watanabe	nursery-light	C	C	Nursery globe lamp	Both views center on the cot. Bring the nursery’s globe lamp into this shot. It appears in the next desktop view.
+watanabe	nursery-list	C	C	Nappies on changing table	Both show a low white chest with a brown pad. Add an identifiable open pack of nappies.
+watanabe	emi-hours	C	C	Weekly planner showing nap time	Both frame an adult bed, giving only sleep context. Add a weekly calendar with nap and work blocks.
+watanabe	emi-quiz	C	C	River quiz on laptop	Both show the blue bed without a device. Place a laptop showing the river quiz on the duvet.
+watanabe	emi-issue	C	X	Error report at writing desk	Wide shows an empty desk. Phone cuts down to legs and carpet. Raise framing and show the report.
+watanabe	kitchen-pickles	M	X	Brine pot and spoon on range	Wide shows pot and spoon on the hob. White foreground surface blocks phone. Raise the camera above it.
+watanabe	kitchen-split	C	C	Market receipt on counter	Wide shows counters and cabinets. Phone mostly shows floor and cupboards. Centre a receipt on the countertop.
+watanabe	kitchen-boiler	X	X	Boiler instruction sheet	Both foreground a lamp, fruit and refrigerator. Add a visible boiler diagram or instruction sheet.
+watanabe	garden-willow	M	C	Willow beside flowers	Drooping willow branches and trunk appear at wide right. Phone shows pond and flowers. Pan right.
+watanabe	garden-geese	C	C	Geese or outdoor camera	Both show lawn, pond and flowers without birds or camera. Place geese along the water’s edge.
+watanabe	outro-street	E	E	Brick house exterior recap	Wide establishes the brick house by water. Phone shows the frontage and flower beds for the closing recap.
+rahimi	ftue-delivery	C	C	Core arriving at hall desk	Both show hall furniture and wall art. Frame the entrance with the delivered Core on the desk.
+rahimi	ftue-unbox	C	C	Guide, power cable and USB drive	Core and connected cables are visible beside the monitor. Lay out the unfolded guide and recovery drive.
+rahimi	ftue-plug-in	M	M	Upright Core and power cable	Both views clearly show the upright silver Core, trailing cable and glow on the green desk.
+rahimi	ftue-join	C	C	Phone displaying Wi-Fi networks	The Core appears in both views without a handset. Add a phone showing available networks beside it.
+rahimi	ftue-pick	C	C	App picker on a device	Both show the upright Core on the green desktop. The app choices appear only in the overlay.
+rahimi	ftue-hello	C	C	First chat on a device	Both show the silver Core beside a black monitor on the green desk. Show the agent’s reply on a nearby screen.
+rahimi	office-slots	C	C	Calendar with swapped lesson slots	Both show a desk and generic dashboard. Replace the monitor content with a timetable highlighting Thursday’s swap.
+rahimi	office-quince	C	C	Three rescheduling notices	Monitor and Core visible in both. Show three draft messages with revised lesson times on the screen.
+rahimi	office-vault	C	C	Paper password notebook	Both show a bare green desk around the hardware. Add an open notebook with obscured entries.
+rahimi	living-photos	C	C	Seaside holiday photographs	Both show the green sofa and coffee table. Place a phone showing beach photos beside the books.
+rahimi	living-tv	M	C	TV for concert film	Wide shows the TV in profile. Phone clips it to an edge. Face the screen and show concert footage.
+rahimi	kitchen-intake	C	C	Trial lesson form	Wide shows the counter. Phone centres the cabinet edge. Bring an instrument selection form into view on a tablet.
+rahimi	kitchen-stew	M	C	Stove for herb stew	Wide shows the hob and oven. Phone clips the hob behind cabinetry. Raise framing and add a stew pot.
+rahimi	kitchen-papers	C	C	Guitar repair invoice	Wide shows the round table. Phone frames its pedestal. Centre a repair invoice on the tabletop.
+rahimi	kitchen-fridge	C	X	Spinach and two yoghurt tubs	Wide establishes the kitchen. Phone faces a blank cabinet side. Show spinach and two tubs on the counter.
+rahimi	garden-ntfy	C	C	Microphone or reminder handset	Deck boards fill both shots without sound equipment. Add a microphone and reminder phone on the deck table.
+rahimi	garden-flowers	M	M	Flower bed for watering	Yellow blooms edge the wide deck. Both show orange flowers in a white planter. Add a watering can.
+rahimi	bed-demo	M	M	Guitar on stand	Both clearly show the pale guitar upright on a black floor stand beside the chair.
+rahimi	bed-notes	X	X	Lesson plan at lounge chair	Railing and bed dominate both. Reframe the lounge chair with an open laptop showing the lesson plan.
+rahimi	bed-term	X	X	Term planning calendar	Both face the bed and stair railing. Add a calendar displaying separate report and enrolment blocks.
+rahimi	bed-backing	C	C	Phone playing backing tracks	Both show the bed, without a handset. Place a phone displaying two tracks on the duvet.
+rahimi	bed-strings	M	M	Guitar needing fresh strings	Both show the guitar on its stand. String wear is indistinct. Add a replacement packet or order screen.
+rahimi	outro-street	E	E	Music school exterior recap	Wide shows the house and pool. Phone shows the entrance garden as the school story closes.
+salazar	ftue-delivery	C	C	Parcel at top of steps	Both show stairs and a doorway overlooking water. Frame the upper landing with a delivery box.
+salazar	ftue-unbox	C	C	Taped carton and Core kit	Both show the Core already upright beside the monitor. Add the opened carton, tape and loose accessories.
+salazar	ftue-plug-in	M	M	Core and connected cable	Both show the upright Core on the dark desktop, with a lead behind it and light at its base.
+salazar	ftue-join	C	C	Pairing phone beside Core	Both show the Core against brick without a handset. Add a phone showing Wi-Fi settings.
+salazar	ftue-pick	C	C	App picker on a device	Both show the upright white Core on the desk. The app choices appear only on the card.
+salazar	ftue-hello	C	C	First chat on a device	Both clearly frame the white Core by the monitor, with a small glow underneath. Show the agent’s reply on a nearby screen.
+salazar	nook-tag	C	C	Tagged invoice script on screen	Both show a monitor and Core with a generic dashboard. Display code and a release tag instead.
+salazar	nook-aspen	C	C	Library release notes	Wide shows the dashboard. Phone clips the monitor. Centre a browser comparing three library versions.
+salazar	nook-model	C	C	March invoice and missing day	Both frame the workstation without an invoice. Show a dated test result highlighting the missing day.
+salazar	nook-flow	C	C	Print order packing slip	Wide shows the dashboard. Phone shows mostly desk and Core. Place a printed packing slip on the desk.
+salazar	nook-pdf	C	C	Timesheets and invoice	Both show the same workstation without documents. Add a merged file preview showing timesheets and invoice.
+salazar	living-scene	M	C	Floor lamps by the TV	Desktop shows the globe floor lamps. Mobile shows the sofa and rug. Include the existing wall TV and lamps in both views.
+salazar	living-timelapse	C	C	Painting time-lapse on TV	Both show the blue TV above the fireplace. Add a visible painting frame to distinguish the time-lapse.
+salazar	kitchen-pantry	C	X	Olive oil bottle and lemons	Desktop shows an empty sink counter. Mobile faces cabinet doors. Raise the camera to show the existing pair of oil bottles and add the lemons.
+salazar	kitchen-chores	C	C	Recycling and compost rota	Fridge visible in both, without bins or assignments. Attach a recycling and compost chart to its door.
+salazar	loft-lines	C	C	Pencil sketch on easel	Both show an easel with finished coloured shapes. Replace the canvas with pencil linework before tracing.
+salazar	loft-photos	C	X	Canvas photographs at desk	Wide desk holds a book, cup and lamp. Phone sees legs and floor. Raise framing and display photos.
+salazar	loft-shop	C	X	Print catalogue preview	Wide shows an easel and desk. Phone crops to chair legs. Centre a screen showing the print grid.
+salazar	loft-hazel	C	X	Framer’s order form	Wide shows a writing desk. Phone looks underneath it. Put a visible order form beside a sample frame.
+salazar	loft-notes	M	M	Green paint and easel	Both clearly show a green stripe on the canvas and a matching paint pot on the easel.
+salazar	garden-statement	C	C	Proposal document by deck planter	Both show white flowers behind railings. Move onto the deck and show a proposal beside the planter.
+salazar	garden-ride	C	C	Lake route map at bench	Both show the bench end and roadside verge. Place an open route map with the boathouse marked.
+salazar	outro-street	E	E	Treehouse exterior recap	Wide establishes the elevated house and tree. Phone shows the deck and garden for the closing recap.
+adler	ftue-delivery	C	X	Parcel at front door	Wide looks through the doorway toward the lounge. Phone shows stairs and flooring. Stage a parcel at entry.
+adler	ftue-unbox	C	C	Open box and setup kit	Both show the white Core on the credenza. Lay out the guide, cable and recovery drive too.
+adler	ftue-plug-in	M	M	Core and power button	White vented Core and top button are visible on the dark credenza in both views.
+adler	ftue-join	C	C	Phone beside Core	Both frame the Core against brick. Add a phone showing Wi-Fi settings beside it.
+adler	ftue-pick	C	C	App picker on a device	Both isolate the white Core on the credenza. The setup hardware is clear. Show the selected apps on a device beside it.
+adler	ftue-hello	C	C	First chat on a device	Both show the powered Core with its illuminated front edge against the brick wall. Show the agent’s reply on a nearby screen.
+adler	living-music	C	C	Phone playing ripped CDs	Lounge seating and rug appear in both. Add a phone playing music and a CD case.
+adler	living-dns	C	C	Router or weather page	Both show lounge seating without networking gear. Place a router or weather screen beside the sofa.
+adler	ruth-pipeline	C	C	Client enquiry and quote records	Books and a cup sit on the coffee table. Add a tablet showing the two enquiries.
+adler	ruth-clients	C	C	Bakery label artwork	Abstract wall prints and lounge seating appear. Put identifiable bakery label proofs on the coffee table.
+adler	ruth-flow	C	C	Client brief and matching folder	Wide includes a work surface, phone centers lounge chairs. Show the brief beside a matching folder.
+adler	ruth-draft	C	C	Bakery delay message	Both show the sofa without correspondence. Add an open device displaying the print delay draft.
+adler	ruth-vault	C	C	Client portal password vault	Both isolate the Core. Show a masked vault entry on a nearby screen to illustrate password generation.
+adler	ruth-print	C	C	Label proof and specification sheet	The trestle table holds place settings in both. Replace two plates with the label and specifications.
+adler	kitchen-lemons	M	C	Pot on the stove	Desktop shows the pot on the stove. Mobile crops to the oven doors. Raise the camera and include the pair of oil bottles already in the kitchen.
+adler	kitchen-receipts	C	X	Printing receipt on counter	Wide shows utensils and counter, phone mostly cabinets and floor. Place a receipt on the worktop and tilt up.
+adler	kitchen-visit	X	X	Household calendar with Saturday visit	Both show the stove and refrigerator without scheduling cues. Put a dated visit calendar on the fridge.
+adler	landing-notebook	C	X	Rover or wheel speed plot	Wide catches a workstation edge. Phone shows boxes and railing. Frame a rover beside a wheel speed graph.
+adler	landing-repo	C	X	Rover steering code at standing desk	Wide shows a blank monitor. Phone looks through railing at a chair. Raise camera and display steering code.
+adler	landing-lupin	X	X	Motor parts order form	Sofa and chairs fill both views. Move to the workstation and show the parts order.
+adler	garden-deck	C	C	Laptop on deck table	Both look through glass at table and chairs. Add an open laptop with the bakery logo.
+adler	garden-border	M	M	Orange daisies on front lawn	Both clearly show clusters of orange flowers beside green shrubs along the front path.
+adler	garden-rover	C	C	Rover wiring photo by daisies	Both show the orange flower border. Add a phone displaying the rover connector close-up.
+adler	outro-street	E	E	House exterior for closing recap	Wide shows the whole home and phone shows the frontage. Both establish the household for the recap.
+banerjee	ftue-delivery	X	X	Parcel at top of steps	Both look into the kitchen. Reframe the entrance steps and place a delivery box on the landing.
+banerjee	ftue-unbox	M	M	Unpacked Companion Core	The white Core sits on the desk in both. Add visible packaging, guide and recovery drive.
+banerjee	ftue-plug-in	M	M	Core with power button	Both show the Core’s top button and a cable running across the desktop.
+banerjee	ftue-join	C	C	Phone joining Core Wi-Fi	Core is clear on the brown desk in both. Place a phone showing network selection beside it.
+banerjee	ftue-pick	C	C	App picker on a device	Both show the powered Core on the desk. Only wide includes much of the monitor. Show the selected apps on a device beside it.
+banerjee	ftue-hello	C	C	First chat on a device	White Core is clearly visible beside the monitor in both views, including its front light. Show the agent’s reply on a nearby screen.
+banerjee	study-tag	C	C	Rain gauge release on laptop	Wide shows a dark laptop, phone mostly desk legs and chair. Display the tagged release and tilt up.
+banerjee	study-notes	C	C	Release notes on laptop	Both show an open laptop with a blank blue screen. Display the drafted release notes.
+banerjee	study-notebook	M	M	Grand piano	The raised white grand piano lid, curved body and pedals are recognizable in both views.
+banerjee	living-quiet	C	C	Thursday and Friday calendar	Both include screens but no readable calendar. Show the moved review on a weekly schedule.
+banerjee	living-film	C	C	TV showing strap prototype	Both catch the dark TV from behind. Face the screen and show the loose stitch close-up.
+banerjee	living-brief	C	C	Client brief and drawings	Living room and TV appear in both. Lay out a printed brief and drawings on the table.
+banerjee	living-watch	C	C	Router or studio status display	Both show electronics without identifiable board status. Frame a router and a readable uptime indicator.
+banerjee	living-strap	C	C	Strap joint sketch and buckle	Both show orange seating and a coffee table. Add a tablet displaying the buckle sketch.
+banerjee	living-board	C	C	Strap card on prototype board	Core and screens appear, but no recognizable project board. Show the strap card in a prototype column.
+banerjee	living-sample	C	C	Leather samples or supplier form	Both show the TV and desk area. Add swatches and display the supplier quantity form.
+banerjee	kitchen-pantry	M	X	Coffee maker	Wide shows a coffee machine and cup beside the sink. Phone shows lower cabinets. Tilt up.
+banerjee	kitchen-receipts	C	C	Printing invoices on island	Both show the island and stools. Place itemized invoices or an invoice screen on the island.
+banerjee	kitchen-vault	C	C	Domain renewal and vault screen	Glass dining table and chairs appear without a device. Add a laptop showing the domain vault entry.
+banerjee	laundry-bedding	M	M	Front-loading washer	Front-loading washer clearly visible in both. Add a detergent scoop and bedding to clarify the stock update.
+banerjee	garden-swatches	C	C	Leather swatches and phone	Both show the pool and lawn. Arrange leather samples on a poolside table with a phone.
+banerjee	garden-court	M	M	Flowers in planted court	White blossoms above the steps and orange blooms along the planting edge appear in both views.
+banerjee	outro-street	E	E	House exterior for closing recap	Both show the front of the house and garden as the shared household story closes.
+jankowski	ftue-delivery	X	X	Parcel beside double doors	Both face an indoor staircase and kitchen. Return to the exterior timber steps and add the parcel.
+jankowski	ftue-unbox	M	M	Unpacked Companion Core	Both show the white Core between books on the shelf. Add the recovery drive and guide.
+jankowski	ftue-plug-in	M	M	Core power button	Both show the Core’s vented lid and top button on the wooden shelf.
+jankowski	ftue-join	C	C	Phone showing network settings	Both show the Core and books. Place a phone on the shelf with Wi-Fi settings visible.
+jankowski	ftue-pick	C	C	App picker on a device	The white Core remains clearly visible between upright books and a small stack in both views. Show the selected apps on a device beside it.
+jankowski	ftue-hello	C	C	First chat on a device	Both show the powered Core on its wooden shelf with a visible glow beneath it. Show the agent’s reply on a nearby screen.
+jankowski	living-read	C	C	Ebook reader on sectional	Both show the green sectional and coffee table. Place an open biography on a reading tablet.
+jankowski	table-repo	C	C	Sensor code on laptop	The octagonal table holds a small plant in both views. Add a laptop showing the sensor branch.
+jankowski	table-notebook	C	C	Sensor readings with gaps	Both show a coffee table and rug. Add a notebook screen with a visibly interrupted data plot.
+jankowski	table-gadget	C	C	Installation notes and handover	Both frame the octagonal table without papers or screens. Stage installation notes beside a draft handover.
+jankowski	kitchen-deck-oil	C	X	Deck oil or chore board	Wide shows kettle and counter. Phone shows cabinet fronts. Add an oil tin and tilt toward the counter.
+jankowski	kitchen-mackerel	C	C	Dated bags of mackerel	Both show kitchen appliances and island seating. Place dated fish bags on the island.
+jankowski	kitchen-sensors	C	C	Kitchen temperature sensor	White refrigerator and cupboards appear in both. Mount a visible digital temperature sensor above the counter.
+jankowski	dining-sign	C	C	Phone signing engagement letter	Both show dining furniture, with place settings clearer wide. Add a phone displaying the signature line.
+jankowski	dining-budget	X	X	Van service bill and budget	Both show an unrelated round dining set. Stage a service estimate beside a monthly budget screen.
+jankowski	desk-payroll	C	C	Payroll report in client folder	Both show the bare brown desk and chair. Add a laptop displaying the monthly payroll report.
+jankowski	desk-deal	C	C	Signed letter and deal record	Wide shows an empty desk. Phone emphasizes chair and legs. Frame the signed letter beside a deal screen.
+jankowski	desk-flow	C	C	Friday device reports	Bare desk in wide, mostly furniture legs on phone. Stage printed device reports and raise the phone view.
+jankowski	desk-invoice	C	C	Boatyard invoice	The brown desktop is bare in both views. Add a clearly headed invoice and frame it above the card.
+jankowski	desk-handbook	C	X	Handbook draft on computer	Wide catches a desk edge. Phone shows the bed and dresser. Center a laptop with the handbook draft.
+jankowski	garden-music	C	C	Phone playing album on bench	Both show the empty deck bench. Put a phone with album artwork on its seat.
+jankowski	garden-zone	C	C	Driveway camera or marked zone	Driveway and lane are visible in both. Add a visible camera or delineate the recording zone.
+jankowski	outro-street	E	E	Home exterior for closing recap	Wide shows the coastal home, phone the garage and entrance. Both establish the shared business location.
+tuala	ftue-delivery	X	X	Parcel at cottage entrance	Both look toward dining chairs and windows. Frame the front door with a parcel on the threshold.
+tuala	ftue-unbox	M	M	Unpacked Companion Core	The white Core is visible on the writing desk in both. Separate the guide from the stacked books.
+tuala	ftue-plug-in	M	M	Core with power cable	Both show the Core’s vented top, circular button and dark lead behind the unit.
+tuala	ftue-join	C	C	Phone joining Core network	Both show the Core on the desk without a handset. Add a phone showing network selection.
+tuala	ftue-pick	C	C	App picker on a device	The powered white Core is clearly visible beside the books under the study window in both. Show the selected apps on a device beside it.
+tuala	ftue-hello	C	C	First chat on a device	Both show the Core and its front glow on the writing desk beside stacked books. Show the agent’s reply on a nearby screen.
+tuala	study-site	C	C	Cheesemaker website drafts	Both frame the Core and books. Add a screen showing the cheesemaker’s draft pages and photographs.
+tuala	study-model	X	X	Price list with incorrect total	Both face an empty corner with a floor lamp. Reframe a spreadsheet showing the highlighted total.
+tuala	study-chai	C	C	Draft pictures missing descriptions	Both show the Core alone up close. Add a display with image thumbnails and empty description fields.
+tuala	study-renewals	C	C	Font licence renewal reminder	Both show the lit fireplace. Place a tablet nearby showing a font sample and renewal date.
+tuala	living-lights	M	C	Living room floor lamp	Wide clearly shows the shaded floor lamp. Phone catches only its base and stem. Include the shade.
+tuala	living-notes	C	C	Tea cup and fern notes	Both show a cup and closed book. Open the journal to a dated fern sketch or note.
+tuala	living-film	C	C	TV playing rowboat video	Both show a blank dark TV facing the sofa. Display a recognizable rowboat scene on it.
+tuala	kitchen-stock	C	X	Jasmine tea tin	Wide shows an unmarked box and utensils. Phone shows cupboard fronts. Add a labeled tea tin and tilt up.
+tuala	kitchen-dinner	C	C	Flour and coconut bun recipe	Wide shows a stove and phone shows the oven. Add a flour bag beside an open recipe.
+tuala	dining-plan	C	C	Studio planning board	Both show farmhouse dining furniture. Put a Saturday task board on the table and raise phone framing.
+tuala	dining-orders	C	C	Print packing list	Place settings fill the wide table view. Phone emphasizes chairs. Stage a checklist beside stacked prints.
+tuala	sunroom-line	C	C	Pencil fern and narrow frame	Both show a house drawing on the easel. Replace it with a pencil fern and narrow frame.
+tuala	sunroom-shop	C	C	Columbine catalogue page	Wide shows a bare bistro table, phone its base. Add a laptop showing flower images and captions.
+tuala	sunroom-reply	C	C	Narrow print and customer reply	Both show the studio easel and seating. Stage a narrow print beside the draft reply.
+tuala	garden-alliums	M	M	Planted garden beds	Both show rows of plants in raised beds beyond the black fence, clearly depicting the photographic subject.
+tuala	outro-street	E	E	Cottage exterior for closing recap	Both show the cottage amid flowering borders and water, establishing the home for the closing summary.
+gill	ftue-delivery	C	X	Parcel on front steps	Wide looks through the doorway, phone shows interior flooring and stools. Frame the front steps with a parcel.
+gill	ftue-unbox	M	M	Unpacked Companion Core	Both show the white Core and trailing cable beside a turntable. Add a guide and recovery drive.
+gill	ftue-plug-in	M	M	Core and power cable	Both clearly show the vented Core with the black lead curving across the credenza.
+gill	ftue-join	C	C	Phone joining Core network	Both show the Core and cable alone. Place a phone with Wi-Fi settings beside the Core.
+gill	ftue-pick	C	C	App picker on a device	Both show the powered Core facing the camera on the wooden credenza. Show the selected apps on a device beside it.
+gill	ftue-hello	C	C	First chat on a device	Both clearly show the powered white Core on the credenza, with a glow underneath. Show the agent’s reply on a nearby screen.
+gill	living-parade	C	C	Tablet playing parade video	Both show a sofa and succulent tray. Stage a tablet showing the parade on the round table.
+gill	reading-contacts	C	C	Three anniversary cards	Armchairs and coffee table appear in both. Place three open cards and envelopes beside the plants.
+gill	reading-papers	C	C	Apprenticeship certificate	Both show colored boxes on shelving behind a chair. Prop a certificate with a seal on the shelf.
+gill	reading-lamp	C	C	Floor lamp beside reading chair	Both show a chaise beside a tall plant. Include the floor lamp already in the Reading Lounge.
+gill	reading-cumin	C	C	River path council letter	The chaise and side tables are bare in both. Stage the council letter beside a draft reply.
+gill	reading-vault	C	C	Phone with plumber login	Both show books on a tray beside the white sofa. Add a phone displaying a masked login.
+gill	living-week	C	C	Weekly task schedule	Both show the white sectional without a planning device. Put a tablet showing the week on the ottoman.
+gill	dining-ledger	C	C	Monthly water bill	Both show an oval dining table and chairs. Lay a water bill beside the centerpiece.
+gill	kitchen-list	C	C	Mint and shopping list	Breakfast bar and stools are visible in both. Stage fresh mint beside an open shopping list.
+gill	kitchen-recipe	C	X	Measured spices and dal recipe	Wide shows sink and plain box, phone mostly cabinet doors. Frame measuring spoons and spices beside the recipe.
+gill	kitchen-fridge	C	C	Calendars on refrigerator	Both show a bare gray refrigerator. Attach paper calendar grids or show the replacement schedule alongside.
+gill	kitchen-range	M	C	Stovetop pot and stirring spoon	Wide catches a black pot and wooden spoon beside the fridge. Raise phone framing above the oven door.
+gill	garden-planters	M	X	Planters on terrace	Wide shows planted boxes behind the glass railing. Phone frames a wall and bench. Aim higher toward planters.
+gill	garden-cabana	C	X	Garlic and audiobook on garden bench	Wide shows the terrace, phone an empty corner. Frame a garden bench with garlic and headphones.
+gill	bedroom-trip	C	C	Flight records at vanity	Both show the vanity with small containers. Place boarding passes beside a tablet with flight records.
+gill	bedroom-prints	X	X	Open wedding photo album	Both focus on a bed and bedside lamp. Lay an open wedding album across the bed.
+gill	outro-street	E	E	House exterior for closing recap	Both show the villa and sports court from outside as the family story closes.
+mbatha	ftue-delivery	X	X	Parcel on front step	Both look across the lounge toward an interior library doorway. Frame the exterior step with a delivery box.
+mbatha	ftue-unbox	M	M	Unpacked Companion Core	The white Core is clear against the black desk in both. Add the guide and recovery drive.
+mbatha	ftue-plug-in	M	M	Core power button	Both show the vented white Core with a circular button and visible glow beside the bookshelves.
+mbatha	ftue-join	C	C	Phone with Wi-Fi settings	Both show the Core on the desk without a handset. Add a phone displaying network selection.
+mbatha	ftue-pick	C	C	App picker on a device	Both show the powered Core. The wide monitor displays unrelated kitchen notes. Switch it to app selection.
+mbatha	ftue-hello	C	C	First chat on a device	Both show the lit Core clearly on the library desk. Wide also includes the monitor. Show the agent’s reply on a nearby screen.
+mbatha	lib-repo	C	C	Postcode fix on code screen	Wide shows a generic dashboard. Phone emphasizes a chair. Frame the monitor displaying a postcode code change.
+mbatha	lib-issue	C	C	Plant page with pot sizes	Both show black club chairs and a floor lamp. Place a tablet showing pot sizes on the chair.
+mbatha	lib-late	C	X	Overdue parcel tracking list	Wide includes storage cubbies, phone shows an empty chair and wall. Frame a tracking screen with late shipments.
+mbatha	lib-crm	X	X	Customer delivery address list	Both face chairs and a lamp without any customer records. Reframe the workstation showing an address list.
+mbatha	green-journal	C	C	Jade plant for repotting	Both center on a tall plant with pointed leaves. Frame one of the greenhouse’s two jade plants and place an empty pot beside it.
+mbatha	green-buyer	C	C	Garden centre order and note	Both show potted plants without any order record. Add a tablet with last spring’s order and note.
+mbatha	green-lamps	C	C	Greenhouse light fixtures	Wide barely catches the shade and ceiling spots. Phone shows plants alone. Frame illuminated lamps over the bench.
+mbatha	green-courier	C	C	Wrapped aloes and courier booking	Small potted succulents sit unwrapped on the console in both. Add packing paper and a courier form.
+mbatha	living-week	C	C	Market task board and labels	Both show the white sectional and tables. Put a task board and crate labels beside the sofa.
+mbatha	living-film	C	C	TV showing greenhouse construction	Both show a blank white screen over the fireplace. Display a recognizable frame of the greenhouse under construction.
+mbatha	dining-books	C	C	Garden centre invoice	Wide shows a green bowl, phone emphasizes a chair. Place an invoice on the table and raise framing.
+mbatha	dining-photos	C	C	Plant photo selection	Both show dining furniture with no photos. Frame a tablet displaying plant thumbnails above the chair backs.
+mbatha	kitchen-meals	C	X	Fresh chives on breakfast bar	Wide shows a lamp on the bar. Phone frames its end panel. Add bundled chives and aim higher.
+mbatha	kitchen-ping	C	C	Phone with order alert beside pot	Wide shows the pot and spoon, phone crops to the oven. Frame a handset displaying an order alert.
+mbatha	garden-beds	M	M	Purple lavender beside pool	Both show purple flower spikes in the poolside bed, partly under the top controls on phone.
+mbatha	garden-deck	C	C	Stock figures on lounger laptop	Both clearly show empty loungers beside the pool. Add an open laptop showing a stock discrepancy.
+mbatha	outro-street	E	E	House exterior for closing recap	Wide shows the whole property and phone shows the garden and house as the story closes.
+tehrani	ftue-delivery	X	X	Courier parcel on stairs	Both cameras face a white ceiling. Show a labeled parcel on the landing.
+tehrani	ftue-unbox	C	C	Open box and setup kit	The small black Core is visible on the right desk. Add the opened package beside it.
+tehrani	ftue-plug-in	M	M	Core and power lead	The Core and its attached black cord are visible on the desk.
+tehrani	ftue-join	C	C	Phone with Wi-Fi settings	The monitor and Core appear. A phone would connect the network instructions to the desk.
+tehrani	ftue-pick	C	C	App picker on a device	Both frames include the host device and its monitor, though the app choices are confined to the card.
+tehrani	ftue-hello	C	C	First chat on a device	The Core beside the monitor supports the local reply. Display the greeting on that monitor.
+tehrani	nook-start	C	C	Laptops with Homarr dashboard	One laptop has a blank screen. Show a second laptop and matching start pages.
+tehrani	nook-backup	C	C	Backup disk on ladder shelf	The ladder shelf is visible. The small dark object lacks a connector or label to identify the disk.
+tehrani	nook-vault	C	C	Reporting notes with sources	A laptop and notebook suggest research. Show a flagged citation in an open notebook.
+tehrani	nook-archive	C	C	Saved grant notice	The monitor displays the Core status. Replace it with a dated council notice.
+tehrani	nook-merge	C	C	Two invoices or timesheet	Laptop and stationery on desktop, mostly chair on phone. Add two distinct client sheets.
+tehrani	nook-board	C	C	Three-committee diagram	The monitor shows system status or leaves the phone frame. Bring the diagram forward.
+tehrani	nook-photos	C	C	Article in a text editor	The laptop screen is dark. Put a single edited column on screen.
+tehrani	living-invoice	C	C	School notebooks and invoice	The sofa is empty. Stage a bundled notebook order and invoice on the seat.
+tehrani	living-sign	C	C	Stock table on a device	The sofa fills both shots. Add a tablet with a new row highlighted.
+tehrani	living-customers	C	C	Customer callback card	No customer record in view. Put a dated contact card beside the sofa.
+tehrani	living-visits	C	C	Notebook traffic chart	Neither frame shows analytics. Add a two-series chart on a tablet.
+tehrani	living-news	C	C	Shop newsletter	Both frames center the sofa. Add a newsletter proof with the new range pictured.
+tehrani	living-podcast	C	C	Podcast player or headphones	The living room lacks a recognizable listening device. Put headphones on the armrest.
+tehrani	laundry-receipt	M	M	Washing machine	The washer and dryer are clear in both frames. Folded linens reinforce the chore.
+tehrani	balcony-stamp	C	C	Stamp design on balcony table	The doorway splits the frame. Move in on a stamp, ink pad and vector sketch.
+tehrani	kitchen-feeds	C	C	Morning news feed	The camera favors the kitchen counter and cabinets. Put a tablet with news columns beside a mug.
+tehrani	kitchen-subs	C	C	Newspaper subscriptions	The sink and cabinets have no reading material. Stage papers and a renewal reminder.
+tehrani	kitchen-calendar	C	C	Shared calendar	The refrigerator and cactus dominate. Show a weekly calendar on the fridge door.
+tehrani	kitchen-list	M	M	Refrigerator for meal planning	The fridge is the named meeting point. Adding a meal plan would strengthen the shot.
+tehrani	entry-stock	C	C	Stock list and delivered goods	The hallway has a lamp but no stock. Add a labeled box with a checklist.
+tehrani	front-event	C	C	Event guest list	The entrance has no event cues. Add a lettering poster and sign-in sheet.
+tehrani	front-ride	C	C	Bicycle or ride tracker	The front door and planter give the location. The site plan lists three bicycles. Frame one of those bikes or move it next to the door.
+tehrani	outro-street	E	E	Exterior of upstairs flat	The wider exterior ends the tour. A higher phone angle would better show the flat.
+steyn	ftue-delivery	C	C	Staircase and parcel	Only the landing edge and rail are clear. Bring the parcel and stair treads into view.
+steyn	ftue-unbox	M	M	Unpacked Companion Core	The Core is clear on the desk. The loose kit is missing.
+steyn	ftue-plug-in	M	M	Core power cable	Both views show the power cable running from the device.
+steyn	ftue-join	C	C	Phone pairing with Core	The black Core sits alone. Place a phone displaying available networks alongside.
+steyn	ftue-pick	C	C	App picker on a device	Both views show the Core on the writing desk as setup continues. Show the selected apps on a device beside it.
+steyn	ftue-hello	C	C	First chat on a device	The Core is distinct. A chat preview on the adjacent screen could personalize the greeting.
+steyn	living-dns	C	C	Tablet or router	The Core is here, but neither the tablet nor the router is visible.
+steyn	living-story	C	C	Audiobook player	The sofa and books suggest reading. Add headphones and a playback marker.
+steyn	living-note	C	C	One-time note on phone	There is an idle monitor at a distance. Show an expiring note on a handset.
+steyn	living-page	C	C	Campaign poster and test page	The coffee table holds books. Put the printed poster next to a phone preview.
+steyn	dining-clip	C	C	Saved council minutes	A bowl on a glass table replaces the expected reading material. Show two dated copies.
+steyn	dining-pages	C	C	PDF report and selected pages	The table has decorative ceramics. Add a stack of papers with six pages tabbed.
+steyn	dining-tape	C	C	Interview recorder	Only the table and bowl are apparent. Add a small recorder or headphones.
+steyn	dining-draft	C	C	Records request and draft	The glass tabletop has no files or laptop. Show a letter in progress.
+steyn	dining-write	C	C	Feature draft	A chair and bowl fill the view. Add an open laptop showing a draft.
+steyn	kitchen-board	M	M	Stove for dinner planning	The oven and stovetop mark the named location. Place the weekly plan on the wall.
+steyn	kitchen-pitch	C	C	Story board with paper cards	The stove and counter have no task board. Attach three labeled cards to the backsplash.
+steyn	kitchen-poster	C	C	Printed winter poster	The window and cabinets have no poster. Hang a legible print at eye level.
+steyn	kitchen-papers	C	C	Tenancy documents	The counter has cookware only. Add a folder with a lease and certificate.
+steyn	kids-paint	M	M	Finished painting	The painted canvas on the easel is clear. It is close to the edge on the phone.
+steyn	kids-send	C	C	Drawing on tablet and laptop	The desk has no tablet or laptop. Place the drawing on both screens.
+steyn	kids-plan	M	C	Painting on the easel	The easel supports painting day on desktop. The phone crops it. Pin Thursday above the canvas.
+steyn	alcove-plan	C	C	Handwritten task list	The desktop shows a dark monitor. The phone favors the chair. Add a three-item note.
+steyn	alcove-list	C	C	Supporter list on screen	The dark monitor shows no names or rows. Display an anonymized import preview.
+steyn	alcove-icon	C	C	Photographs for leaflet	The desk holds a mug and closed book. Place photo proofs beside them.
+steyn	alcove-tracker	C	C	Bookshelf and leaflet tally	The bookshelf appears but no leaflet or count is visible. Add labeled stacks.
+steyn	court-call	C	C	Phone with notes	The bench is empty. Place a phone showing a note on the seat.
+steyn	court-read	C	C	Reading device on bench	No reading material on the bench. Add a tablet displaying a saved article.
+steyn	outro-street	E	E	Exterior recap	The facade closes the tour. A brief return to the easel would echo the final line.
+voss	ftue-delivery	C	C	Parcel at foot of stair	The entrance faces a study. Reframe to the lower landing and put a box beside the first step.
+voss	ftue-unbox	C	C	Open box and setup kit	The small white Core sits beside the books. Add the opened carton and loose accessories.
+voss	ftue-plug-in	M	M	Core on console	Power lead and Core appear together on the light console.
+voss	ftue-join	C	C	Phone joining Wi-Fi	The Core is clear. A phone with the network picker would show Takumi’s action.
+voss	ftue-pick	C	C	App picker on a device	Both frames show the white Core on the console. App names appear only in the card.
+voss	ftue-hello	C	C	First chat on a device	The Core is recognizable. A greeting screen could accompany the device.
+voss	living-start	C	C	Website status monitor	The Core is visible. A status panel showing the bike shop site would explain the alert.
+voss	living-house-book	C	C	Shop delivery directions	Bookcases and a fireplace give context only. Add a yard map with a wheel icon.
+voss	living-playlist	C	C	Three character sketches	The hearth is visible but there are no sketches. Stage three prints beside the fireplace.
+voss	living-game	C	C	Laptop running a game	An empty sofa dominates. Add an open laptop and controller on the cushion.
+voss	living-sunday	C	C	Bike service reminder	No bike or reminder appears. Put a service card and spring date on the coffee table.
+voss	kitchen-pantry	C	C	Named dinner rota	The refrigerator and stove suggest meals. Attach a weekly menu with names.
+voss	kitchen-stock	C	C	Parts count or bike spares	The kitchen has no parts list. Show the count alongside a boxed inner tube.
+voss	kitchen-translate	C	C	Spanish paragraph at breakfast bar	The bar is empty apart from decor. Show a tablet comparing the two passages.
+voss	kitchen-draft	C	C	Client letters and summary	The sink and cabinets distract from the task. Bring a document folder into view.
+voss	nook-invoice	C	C	Repair tags and printed invoices	The desk has a clock and closed book. Reframe the phone and lay out tags and invoices.
+voss	nook-tags	C	C	Pick-up dates on task board	The bookcase fills the view. Add a repair queue with dated tags at eye level.
+voss	nook-warranty	C	C	Warranty card	The camera is too far from the desk. Frame a bike warranty and receipt together.
+voss	nook-order	C	C	Product photo proofs	The clock is visible but no photos. Put a thumbnail grid above the desk.
+voss	room-quests	C	C	Exam checklist or quest screen	The bed is empty. Add a quest screen with checked revision topics.
+voss	room-subscriptions	C	C	Renewal notices	Only the made bed and lamp are visible. Show a renewal reminder on a bedside phone.
+voss	office-letter	C	C	Supplier letter on monitor	The monitor is blank on desktop and partly cropped on mobile. Display the letter on screen.
+voss	office-bundle	C	C	Paper exhibit index	The standing desk is visible, but no index. Clear space for numbered pages and tabs.
+voss	office-folders	C	C	Two sets of labeled folders	A narrow bookcase lacks separate file sets. Add two clearly distinguished binders.
+voss	yara-essay	X	X	Board of history notes	Both views center the bed. Mount an essay board with grouped notes on the wall.
+voss	yara-slides	X	X	Two laptops showing slides	The camera returns to the bed with no devices. Stage two laptops with matching slides.
+voss	terrace-read	C	C	E-reader on terrace	The bare lounge cushions provide location only. Place an open reader on a cushion.
+voss	outro-street	E	E	Penthouse exterior	The exterior closes the tour. The phone angle could be higher to show more terrace.
+penhallow	ftue-delivery	C	C	Parcel at the front door	The passage is clear but no delivery appears. Place the parcel near the door.
+penhallow	ftue-unbox	C	C	Open box and setup kit	The Core sits beside the monitor. The other three items are missing.
+penhallow	ftue-plug-in	M	M	Core and power lead	The black unit, cable and lights are identifiable in both shots.
+penhallow	ftue-join	C	C	Wi-Fi phone	The computer and Core appear. A handset showing the network list is missing.
+penhallow	ftue-pick	C	C	App picker on a device	Both frames isolate the Core on Wilfred’s desk. The choices appear in the card.
+penhallow	ftue-hello	C	C	First chat on a device	The Core is visible next to the monitor. Add the agent’s first reply on screen.
+penhallow	study-summary	C	C	Lease summary	The doorway frames a distant desk. Move closer to a lease and its summary.
+penhallow	study-folders	C	C	Two client folders	A ladder shelf and chair appear. Use two distinct file holders to mark the separate clients.
+penhallow	study-backup	C	C	USB backup drive	The shelf is present but no drive is identifiable. Label one and show the USB connector.
+penhallow	kids-reader	M	C	Book or reader	Three small books sit above Petra’s desk. The phone crops them. Put an open reader near the chair.
+penhallow	kids-record	C	C	Recording tablet	The desk is empty. Add a tablet with a waveform and recording controls.
+penhallow	dining-merge	C	C	Outline on a tablet	The round table has a bowl only. Lay out an outline and tablet.
+penhallow	dining-sign	C	C	Tablet awaiting a signature	The round table is clear but the tablet is missing. Show a signature line.
+penhallow	living-note	C	C	Tablet with a private note	The side table has a lamp. Add a masked one-time note on a tablet.
+penhallow	living-quiz	C	C	Quiz display	The sofa is visible but the game is absent. Put a question and answers on the television.
+penhallow	living-dns	C	C	Fox clip on television	The dark television faces the camera. Show the fox passing the terrace planters.
+penhallow	living-listen	C	C	Flight map	The fireplace is visible but no route. Display the flight to Wales above it.
+penhallow	living-pair	C	C	School trip photo on two devices	The wide view shows an inactive television and sofa. Frame a phone and tablet with a matching photograph.
+penhallow	kitchen-list	C	C	Shared shopping list	Kitchen cabinets and microwave have no list. Place the checked items on a fridge display.
+penhallow	kitchen-recipes	C	C	Rhubarb and recipe	The range is visible but the ingredient is absent. Stage rhubarb stalks and an open recipe.
+penhallow	kitchen-text	C	C	Plant swap invitation	A small plant is visible on desktop. Add a seedling and invitation where the phone can see them.
+penhallow	kitchen-schedule	C	C	Family calendar	The fridge is blank. Pin the three appointments to a weekly calendar.
+penhallow	kitchen-receipt	C	C	Password note or vault	The counter shows no note or device. Show a discarded folded note and a locked vault.
+penhallow	terrace-seasons	C	C	Thyme patch and seasonal photographs	The garden has greenery but the three seasons are indistinguishable. Show dated prints beside the herb bed.
+penhallow	terrace-music	C	C	Terrace music player	Outdoor furniture appears without a listening device. Add a speaker beside the lunch setting.
+penhallow	terrace-rota	M	C	Planter on the terrace	The planter is clear on desktop and cropped on mobile. Add the tagged can and reframe.
+penhallow	terrace-sources	C	C	Bill schedule on bench	The bench is empty. A dated service bill would identify Wilfred’s task.
+penhallow	terrace-sketch	C	X	Garden layout sketch	The wide view shows the actual garden. The phone faces pavement. Bring an illustrated plan into view.
+penhallow	outro-street	E	E	Garden flat exterior	The flat and planting close the story.
+rademaker	ftue-delivery	C	C	Parcel at gallery door	The entrance is visible in both frames. Put a sealed box just outside the door.
+rademaker	ftue-unbox	C	C	Open box and setup kit	The white Core sits beside the monitor. The guide and drive are missing.
+rademaker	ftue-plug-in	M	M	Core and power cable	The Core is lit and connected. The monitor shows its status on desktop.
+rademaker	ftue-join	C	C	Phone on the Core network	The Core is present but no phone. Place a handset beside the unit.
+rademaker	ftue-pick	C	C	App picker on a device	Both views show the Core on the desk. The app choices appear in the card.
+rademaker	ftue-hello	C	C	First chat on a device	The Core is clearly visible, and the wide shot includes its status monitor. Show the agent’s reply on a nearby screen.
+rademaker	living-session	C	C	Two gaming laptops	A desktop monitor and Core are visible. Place two laptops showing the same game in front.
+rademaker	living-notes	C	C	Lesson notebooks	The shelf establishes a library but no school notes are identifiable. Add labeled lesson binders.
+rademaker	living-audiobook	C	C	Playlist or headphones	The sofa has no music device. Place headphones on the side table.
+rademaker	living-model	C	C	Boat model on screen	The desktop shows status text. The phone centers a chair. Show the block boat in the browser.
+rademaker	living-dns	C	C	Router	The monitor and Core appear. Add the new router beside them with a visible connection.
+rademaker	kitchen-handout	C	C	Lesson handout	The shot shows a small oval table and bowl rather than a long work surface. Add printed handouts.
+rademaker	kitchen-diagram	C	C	Water cycle sketch	The table is bare apart from a bowl. Display the cycle on a tabletop sketchpad.
+rademaker	kitchen-merge	C	C	Essays and timer	The breakfast bar lacks both. Move onto the countertop and show five papers beside a timer.
+rademaker	kitchen-draft	C	C	Trip reminder letter	The empty table provides context only. Show last year’s letter beside the new draft.
+rademaker	kitchen-shop	M	M	Fridge for stock check	The refrigerator is clear in both shots. A pantry list would reinforce the check.
+rademaker	kitchen-chores	C	C	Bin rota	Kitchen cupboards are visible. Put four names on a rota beside the bins.
+rademaker	balcony-papers	C	C	Bus timetable status	The balcony table is empty. Place a device showing a bus icon and uptime indicator.
+rademaker	balcony-settext	C	C	Open book or e-reader	The table and chairs show the balcony setting. Add an e-reader with a bookmark.
+rademaker	study-repos	C	C	Timetable code on laptop	The screen is dark and cropped on mobile. Show the updated timetable and code.
+rademaker	study-flow	C	C	Automation diagram	The laptop is visible but blank. Show three linked workflows on screen.
+rademaker	study-permit	C	C	Parking renewal form	The screen is blank. Put a permit form on the laptop and a parking pass alongside.
+rademaker	bedroom-sources	C	C	Essay source with marked quote	The bedroom supplies location only. Put a highlighted article on the bed.
+rademaker	bedroom-german	C	C	German textbook	The bed is empty and the bedside items are indistinct. Open a bilingual textbook.
+rademaker	bedroom-aloud	C	C	Headphones and essay	The door frame dominates the bed view. Reframe onto headphones and an essay.
+rademaker	three-split	X	X	Birthday gift	The checked duvet has no present. Place a wrapped gift and receipt beside the pillow.
+rademaker	outro-street	E	E	Duplex exterior	The final exterior shows the duplex and gallery steps.

@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Explore the homes · Companion Intelligence</title>
-  <meta name="description" content="Step inside virtual homes and meet the fictional families using Companion Core for everyday life. Explore their rooms, stories and software in interactive 3D.">
+  <title>UnCloud your life · Companion Homes</title>
+  <meta name="description" content="Explore 3D homes to see how families use alternatives to Google Photos, Ring and Google Drive. Compare app prices and privacy labels on Companion Hub.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Companion Intelligence">
-  <meta property="og:title" content="Explore the homes · Companion Intelligence">
-  <meta property="og:description" content="Step inside virtual homes and meet the fictional families using Companion Core for everyday life. Explore their rooms, stories and software in interactive 3D.">
+  <meta property="og:title" content="UnCloud your life · Companion Homes">
+  <meta property="og:description" content="Explore 3D homes to see how families use alternatives to Google Photos, Ring and Google Drive. Compare app prices and privacy labels on Companion Hub.">
   <meta property="og:image" content="./portal/hero.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
@@ -36,7 +36,8 @@
       <span>Companion <span class="brand-divider" aria-hidden="true">/</span> <strong>Homes</strong></span>
     </a>
     <p>Explore in 3D</p>
-    <span class="gallery-count"><!-- gallery-count: --></span>
+    <span class="sr-only"><!-- gallery-count: --></span>
+    <!-- uncloud-header -->
   </header>
   <main id="homes" class="homes-gallery" tabindex="-1">
     <h1 class="sr-only">Explore the homes</h1>
@@ -50,19 +51,27 @@
     <form method="dialog" class="dialog-close-form"><button class="dialog-close" aria-label="Close home details" autofocus>×</button></form>
     <div class="detail-image">
       <img id="detail-image" alt="" width="640" height="360">
-      <button id="watch-story" type="button" hidden>
-        <svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path fill="#82f6d4" d="M1 1v12l10-6z"/></svg>
-        Watch story <span>12s</span>
-      </button>
     </div>
     <div class="detail-body">
       <p class="detail-family" id="detail-family"></p>
       <h2 id="detail-title"></h2>
+      <p id="detail-question" hidden></p>
+      <div class="detail-actions">
+        <a class="step-inside" id="detail-tour" data-campaign><span>Step inside</span> <svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a>
+        <button id="watch-story" type="button" aria-haspopup="dialog" hidden>
+          <svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path fill="currentColor" d="M1 1v12l10-6z"/></svg>
+          Watch story
+        </button>
+      </div>
       <p class="detail-description" id="detail-description"></p>
+      <div class="detail-compare" hidden>
+        <p><a id="detail-app" target="_blank" rel="noopener noreferrer"></a><span id="detail-alternative"></span></p>
+        <!-- uncloud-detail -->
+      </div>
       <p class="detail-facts" id="detail-facts"></p>
       <p class="fiction-label">Fictional family. Real software.</p>
-      <div class="detail-actions">
-        <a class="step-inside" id="detail-tour" data-campaign>Step inside <svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a>
+      <div class="detail-links">
+        <!-- directory-link -->
         <a id="detail-full" data-campaign hidden>Full tour</a>
         <a id="detail-story" data-campaign>Meet the family</a>
         <a id="detail-home" data-campaign>About the home</a>
@@ -84,9 +93,12 @@
   <dialog id="story-player" aria-labelledby="story-title">
     <h2 class="sr-only" id="story-title"></h2>
     <form method="dialog" class="dialog-close-form"><button class="dialog-close" aria-label="Close video" autofocus>×</button></form>
-    <video playsinline controls preload="none" aria-describedby="detail-description"></video>
+    <video playsinline controls preload="none" aria-labelledby="story-title" aria-describedby="detail-description"></video>
     <p role="status" hidden>Video unavailable. You can still step inside the home.</p>
-    <a class="step-inside" id="story-tour" data-campaign>Try it in 3D <svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a>
+    <div class="story-actions">
+      <a class="step-inside" id="story-tour" data-campaign><span>Try it in 3D</span> <svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a>
+      <!-- uncloud-video -->
+    </div>
   </dialog>
 </body>
 </html>

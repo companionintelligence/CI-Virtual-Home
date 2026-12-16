@@ -26,6 +26,7 @@
 import { Math } from './detmath.js';
 import { BEATS, type Beat, SPEC_SPEED, SPEC_YAW, SPEC_PITCH, BEAT_FLOOR, DOOR_PLANE_SPEED, DOOR_ZONE_M, DOORWAY_SPEED, LENS_RATE, LENS_HERO, LENS_HERO_MAX, LENS_INTERIOR } from './shot-spec.js';
 import { planDoors } from './shot-doors.js';
+import { cameraMotion, motionCache } from './camera-motion.js';
 import { K, DEG, clamp, inRect, inFootprint, indoors, levelAt, mulberry32, fnv1a, wrapPi, createWorldIndex, type ShotWorld, type WLevel, type WStair, type WRoom } from './shot-world.js';
 import { createNav, roomInterest, CELL, type Nav } from './shot-nav.js';
 import { createProbe, camera, project, projectBox, boxFrameShare, type V3, type Probe } from './shot-probe.js';
@@ -1821,6 +1822,18 @@ export function sampleTrack(track: Track, t: number, aspect = 16 / 9) {
   return { eye, target, fov, roofAlpha, s: clamp(t, 0, 1), beat: BEATS[track.beat[f < 0.5 ? i : i + 1]] };
 }
 
+// The planner still measures the unfiltered samples for clearance and speed
+// violations. Only build a continuous camera after all its channels are final.
+const playback = motionCache();
+export function playbackFrame(track: Track, t: number, aspect = 16/9) {
+  const motion = playback(track, aspect, () =>
+    cameraMotion(track.duration, u => sampleTrack(track, u, aspect), 'shot'));
+  const s = clamp(t,0,1), v = s*(track.samples-1);
+  const i = Math.min(track.samples-2,Math.floor(v));
+  const roofAlpha = track.roofAlpha[i] + (v-i)*(track.roofAlpha[i+1]-track.roofAlpha[i]);
+  return { ...motion(s), s, roofAlpha, beat: BEATS[track.beat[Math.round(v)]] };
+}
+
 /** a stable hash of a track: FNV-1a over the bytes of everything that decides the film — the arrays (eye, look, lens, roof,
  *  the Core's compose weight, every door channel, the wanted look, the beat of each sample), the compose target, the events
  *  (the press drives the Core's LED and fan, the entry the roof fade) and the beat list with its subjects. The harness compares
@@ -1851,8 +1864,8 @@ export function presetFromTrack(THREE: any, track: Track, meta: { type: string; 
   const V = (p: number[]) => new THREE.Vector3(p[0], p[1], p[2]);
   const eyePoints: any[] = [], targetPoints: any[] = [];
   const step = Math.max(1, Math.round(track.fps * 0.25));
-  for (let i = 0; i < track.samples; i += step) { const f = sampleTrack(track, i / (track.samples - 1)); eyePoints.push(V(f.eye)); targetPoints.push(V(f.target)); }
-  if ((track.samples - 1) % step) { const f = sampleTrack(track, 1); eyePoints.push(V(f.eye)); targetPoints.push(V(f.target)); }
+  for (let i = 0; i < track.samples; i += step) { const f = playbackFrame(track, i / (track.samples - 1)); eyePoints.push(V(f.eye)); targetPoints.push(V(f.target)); }
+  if ((track.samples - 1) % step) { const f = playbackFrame(track, 1); eyePoints.push(V(f.eye)); targetPoints.push(V(f.target)); }
   const ev = track.events, o = track.plan && track.plan.orbit, T = track.duration;
   const preset: any = {
     type: meta.type, planner: 'v2', dressing: meta.dressing || { walls: 'up', roof: 'auto' }, name: meta.name, duration: T, closed: false,
@@ -1862,6 +1875,6 @@ export function presetFromTrack(THREE: any, track: Track, meta: { type: string; 
     orbit: o ? { t0: +(((track.beats.find(b => b.name === 'orbit') || { t0: 0 }).t0) / T).toFixed(4), t1: 1, radius: o.r, from: o.from, to: o.to, arc: o.arc, dir: o.dir, run: o.run } : null,
   };
   Object.defineProperty(preset, 'world', { value: meta.world, enumerable: false });
-  preset.frameAt = (t: number, aspect = 16 / 9) => { const f = sampleTrack(track, t, aspect); return { s: f.s, u: f.s, eye: V(f.eye), target: V(f.target), fov: f.fov, roofAlpha: f.roofAlpha, beat: f.beat }; };
+  preset.frameAt = (t: number, aspect = 16 / 9) => { const f = playbackFrame(track, t, aspect); return { s: f.s, u: f.s, eye: V(f.eye), target: V(f.target), fov: f.fov, roofAlpha: f.roofAlpha, beat: f.beat }; };
   return preset;
 }

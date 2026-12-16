@@ -162,11 +162,14 @@ registerProps({
       // (the unit stands against a wall liner, whose face the back panel's front is flush with: a depth bias makes the panel win the plane)
       g.add(box(w - 2 * T, h - 2 * T, 0.012, std(relief(mix, body), { roughness: 0.6, polygonOffset: true, polygonOffsetFactor: 0, polygonOffsetUnits: -8 }), 0, h / 2, -d / 2 + 0.006));   // (stronger than the liner's own bias, which it has to beat)
       for (let c = 1; c < cols; c++) g.add(box(T, h - 2 * T, d - 0.012, mat, -w / 2 + c * P + T / 2, h / 2, 0.006));
-      for (let r = 1; r < rows; r++) g.add(box(w - 2 * T, T, d - 0.012, mat, 0, r * P + T / 2, 0.006));
-      const bins = [colors.fabric, colors.fabric2, colors.accent, colors.linen], bz = d / 2 - 0.155 - 0.03;
+      // Each shelf fits between two continuous uprights.
+      for (let r = 1; r < rows; r++) for (let c = 0; c < cols; c++) g.add(box(CELL, T, d - 0.012, mat, -w / 2 + T + c * P + CELL / 2, r * P + T / 2, 0.006));
+      // Shallow wall units still need room for the back panel and the front reveal.
+      const bins = [colors.fabric, colors.fabric2, colors.accent, colors.linen];
+      const binDepth = Math.min(0.31, d - 0.012 - 0.03), bz = d / 2 - binDepth / 2 - 0.03;
       for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
         const x = -w / 2 + T + c * P + CELL / 2, y = T + r * P, u = rng();
-        if (u < 0.6) g.add(box(0.31, 0.31, 0.31, std(pick(rng, bins), { roughness: 0.9 }), x, y + 0.155, bz));
+        if (u < 0.6) g.add(box(0.31, 0.31, binDepth, std(pick(rng, bins), { roughness: 0.9 }), x, y + 0.155, bz));
         else if (u < 0.85) books(g, ctx, x - 0.15, y, bz, 0.3, Math.min(0.2, d - 0.1), 3);
       }
       return g;
@@ -280,7 +283,8 @@ registerProps({
       g.add(box(w + 0.03, 0.06, d + 0.03, wood, 0, 0.47, 0));
       for (const sx of [-1, 1]) { g.add(box(0.03, 0.38, 0.006, strap, sx * w * 0.3, 0.25, d / 2 + 0.003)); g.add(box(0.03, 0.006, d + 0.03, strap, sx * w * 0.3, 0.503, 0)); }
       g.add(box(0.05, 0.06, 0.012, std(contrast(colors.wood), { metalness: 0.7, roughness: 0.3 }), 0, 0.4, d / 2 + 0.006));
-      const bl = box(0.42, 0.06, 0.3, std(rng() < 0.5 ? colors.fabric2 : colors.fabric, { roughness: 0.95 }), w * 0.2, 0.53, 0); bl.rotation.y = (rng() - 0.5) * 0.25; g.add(bl);
+      const bl = box(Math.min(0.42, w * 0.6 - 0.08), 0.06, 0.3, std(rng() < 0.5 ? colors.fabric2 : colors.fabric, { roughness: 0.95 }), 0, 0.53, 0); // between the straps
+      bl.rotation.y = (rng() - 0.5) * 0.25; g.add(bl);
       return g;
     },
     iso: [{ shape: 'box', box: [-0.5, 0, -0.225, 0.5, 0.5, 0.225], color: 'role:wood' }, { shape: 'box', box: [-0.01, 0.5, -0.15, 0.41, 0.56, 0.15], color: 'role:fabric2' }],
@@ -384,7 +388,7 @@ registerProps({
       for (const [sx, sz] of CORNERS) { const l = cyl(THREE, 0.018, 0.012, 0.26, mat, sx * (w / 2 - 0.05), 0.13, sz * (d / 2 - 0.05), 8); l.rotation.set(-sz * 0.1, 0, sx * 0.1); g.add(l); }
       g.add(box(w, 0.02, d, mat, 0, 0.27, 0));                                 // bottom
       g.add(box(w, 0.02, d, mat, 0, 0.55, 0));                                 // top
-      for (const s of [-1, 1]) g.add(box(0.02, 0.28, d, mat, s * (w / 2 - 0.01), 0.41, 0));
+      for (const s of [-1, 1]) g.add(box(0.02, 0.26, d, mat, s * (w / 2 - 0.01), 0.41, 0));
       g.add(box(w - 0.04, 0.12, 0.02, std(relief(mix, body), { roughness: 0.5 }), 0, 0.47, d / 2 - 0.01));   // drawer
       g.add(box(0.06, 0.012, 0.015, std(contrast(body), { metalness: 0.6, roughness: 0.35 }), 0, 0.47, d / 2 + 0.005));
       return g;
@@ -474,12 +478,12 @@ registerProps({
     create(it, { THREE, std, box, group, colors, hex, mix }) {
       const w = it.w || 1.4, d = it.d || 0.36, g = group('Sofa Table'), body = it.color ? hex(it.color) : colors.wood, wood = std(body, { roughness: 0.5 });
       g.add(box(w, 0.035, d, wood, 0, 0.7625, 0));
-      g.add(box(w - 0.12, 0.1, d - 0.06, std(mix(body, colors.cabinet, 0.2), { roughness: 0.5 }), 0, 0.68, 0));            // the drawer box
-      g.add(box(0.16, 0.035, 0.012, std(colors.metal, { metalness: 0.7, roughness: 0.3 }), 0, 0.68, d / 2 - 0.02));
+      g.add(box(w - 0.12, 0.115, d - 0.06, std(mix(body, colors.cabinet, 0.2), { roughness: 0.5 }), 0, 0.6875, 0));            // the drawer box
+      g.add(box(0.16, 0.035, 0.012, std(colors.metal, { metalness: 0.7, roughness: 0.3 }), 0, 0.68, d / 2 - 0.024));
       g.add(box(w - 0.1, 0.02, d - 0.05, wood, 0, 0.2, 0));                                                              // the lower shelf
       for (const [sx, sz] of CORNERS) {
-        const x = sx * (w / 2 - 0.05), z = sz * (d / 2 - 0.05);
-        g.add(cyl(THREE, 0.016, 0.02, 0.73, wood, x, 0.365, z, 10)); g.add(ball(THREE, 0.024, wood, x, 0.45, z));
+        const x = sx * (w / 2 - 0.08), z = sz * (d / 2 - 0.05);
+        g.add(cyl(THREE, 0.016, 0.02, 0.63, wood, x, 0.315, z, 10)); g.add(ball(THREE, 0.024, wood, x, 0.45, z));
       }
       return g;
     },

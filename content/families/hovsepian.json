@@ -116,6 +116,7 @@
     {
       "id": "ftue-delivery",
       "chapter": "ftue",
+      "member": "hagop",
       "category": "setup",
       "segment": "consumer",
       "anchor": {
@@ -139,6 +140,7 @@
     {
       "id": "ftue-unbox",
       "chapter": "ftue",
+      "member": "araxi",
       "category": "setup",
       "segment": "consumer",
       "anchor": {
@@ -168,7 +170,7 @@
         "wake": true
       },
       "popup": {
-        "title": "Plug it in",
+        "title": "Nare wakes the Core",
         "body": "Hagop plugs in the cable and steps back. Nare presses the button, and the Core wakes with a Wi-Fi network of its own."
       },
       "film": true
@@ -176,6 +178,7 @@
     {
       "id": "ftue-join",
       "chapter": "ftue",
+      "member": "hagop",
       "category": "setup",
       "segment": "consumer",
       "anchor": {
@@ -264,13 +267,14 @@
       "chapter": "office",
       "member": "araxi",
       "category": "privacy",
-      "segment": "consumer",
+      "segment": "small-business",
       "app": {
         "id": "joplin",
         "replaces": [
           "Evernote"
         ]
       },
+      "service": "evernote",
       "capability": "take notes and keep to-dos that sync across your devices through your own server",
       "anchor": {
         "role": "couch",
@@ -288,11 +292,11 @@
         "side": "right"
       },
       "popup": {
-        "title": "A choir notice joins the notebook",
-        "body": "A call from the choir leader moves Thursday’s practice to the afternoon. Araxi adds it to the parish notebook in Joplin Server, which syncs her devices through the Core.",
+        "title": "A sponsor changes the booking",
+        "body": "A local bakery moves its newsletter advert to June. Araxi updates the booking note on her laptop. Joplin Server syncs it through the Core.",
         "chips": [
           "Joplin Server",
-          "replaces Evernote"
+          "alternative to Evernote"
         ]
       }
     },
@@ -303,7 +307,7 @@
       "agent": "araxi",
       "approval": "araxi",
       "category": "productivity",
-      "segment": "consumer",
+      "segment": "small-business",
       "app": {
         "id": "ci-hermes",
         "replaces": []
@@ -319,8 +323,8 @@
         "side": "left"
       },
       "popup": {
-        "title": "Araxi reads the draft first",
-        "body": "On Friday morning Araxi messages Saffron the week’s notices. Saffron drafts the newsletter on the Core’s local model, and Araxi reads it and sends it herself.",
+        "title": "Five notices for the parish newsletter",
+        "body": "Araxi sends Saffron five public notices for Friday’s issue. Saffron drafts the page using a local model. Araxi checks each sponsor’s name before sending.",
         "chips": [
           "Hermes"
         ]
@@ -342,20 +346,22 @@
           "Google Drive"
         ]
       },
+      "service": "google-drive",
       "capability": "scan and file your paperwork; it reads every page, tags it and makes it searchable",
       "anchor": {
         "role": "core"
       },
       "camera": {
         "framing": "close",
-        "side": "right"
+        "side": "right",
+        "eye": "seated"
       },
       "popup": {
-        "title": "Araxi calls the renewal date down",
-        "body": "Hagop calls up the stairs for a client’s renewal date. Araxi types one word into Paperless-ngx, which read the scanned pages on the Core, and calls it down.",
+        "title": "When does the contract renew?",
+        "body": "Araxi moved the contracts from Google Drive to Paperless-ngx on her Core. Hagop calls upstairs for a renewal date. She searches the scans and calls back.",
         "chips": [
           "Paperless-ngx",
-          "replaces Google Drive"
+          "alternative to Google Drive"
         ]
       },
       "film": true
@@ -372,6 +378,7 @@
           "Microsoft Office"
         ]
       },
+      "service": "microsoft-office",
       "with": [
         "kimai"
       ],
@@ -396,7 +403,7 @@
         "body": "At month’s end Araxi takes the hours from Kimai and writes the invoice in LibreOffice, in her browser. The finished invoice is saved on the Core.",
         "chips": [
           "LibreOffice",
-          "replaces Microsoft Office"
+          "alternative to Microsoft Office"
         ]
       }
     },
@@ -407,10 +414,13 @@
       "category": "food",
       "segment": "consumer",
       "app": {
-        "id": "yuvomi",
-        "replaces": []
+        "id": "baikal",
+        "replaces": [
+          "Google Calendar"
+        ]
       },
-      "capability": "a family planner with a shared calendar, tasks, shopping, meals",
+      "service": "google-calendar",
+      "capability": "a small CalDAV and CardDAV server for your calendars and contacts",
       "anchor": {
         "role": "kitchen-island",
         "fallback": [
@@ -420,14 +430,15 @@
         ]
       },
       "camera": {
-        "framing": "medium",
-        "side": "right"
+        "framing": "wide",
+        "side": "left"
       },
       "popup": {
-        "title": "Dinners fit around Hagop’s calls",
-        "body": "At the kitchen island, Araxi plans the week’s dinners around Hagop’s client calls. Yuvomi keeps the calendar and the meal plan in one database on the Core.",
+        "title": "Dinner between client calls",
+        "body": "At the kitchen counter, Araxi checks the calendar Baikal keeps in sync on both phones. Hagop’s last call ends at six, just in time for dinner.",
         "chips": [
-          "Yuvomi"
+          "Baikal",
+          "alternative to Google Calendar"
         ]
       }
     },
@@ -438,10 +449,13 @@
       "category": "home",
       "segment": "consumer",
       "app": {
-        "id": "yuvomi",
-        "replaces": []
+        "id": "homehub",
+        "replaces": [
+          "Cozi"
+        ]
       },
-      "capability": "a family planner with a shared calendar, tasks, shopping, meals",
+      "service": "cozi",
+      "capability": "a shared household shopping list",
       "anchor": {
         "role": "fridge",
         "fallback": [
@@ -455,9 +469,10 @@
       },
       "popup": {
         "title": "A pudding sends Hagop shopping",
-        "body": "Friday’s pudding needs apricots, so Nare adds them to the household list in Yuvomi. Hagop picks the list up on his way out to the shop.",
+        "body": "Friday’s pudding needs apricots, so Nare adds them to the household list in HomeHub. Hagop picks the list up on his way out to the shop.",
         "chips": [
-          "Yuvomi"
+          "HomeHub",
+          "alternative to Cozi"
         ]
       }
     },
@@ -473,6 +488,7 @@
           "GitHub"
         ]
       },
+      "service": "github",
       "capability": "host your own git repositories, issues and pull requests on your Core",
       "anchor": {
         "role": "couch",
@@ -491,11 +507,11 @@
         "side": "right"
       },
       "popup": {
-        "title": "The loveseat doubles as a desk",
-        "body": "By noon a client wants Hagop’s reporting scripts. He pushes them to Forgejo from the loveseat. The repository sits on the Core, not on a rented code host.",
+        "title": "Reporting scripts due by noon",
+        "body": "A client needs Hagop’s reporting scripts by noon. From the loveseat, he pushes them to Forgejo on the Core upstairs.",
         "chips": [
           "Forgejo",
-          "replaces GitHub"
+          "alternative to GitHub"
         ]
       },
       "film": true
@@ -507,10 +523,16 @@
       "category": "small-business",
       "segment": "small-business",
       "app": {
-        "id": "kimai",
-        "replaces": []
+        "id": "grist",
+        "replaces": [
+          "Airtable"
+        ]
       },
-      "capability": "track time per project and client, with reports",
+      "service": "airtable",
+      "with": [
+        "kimai"
+      ],
+      "capability": "a spreadsheet-database with real Python formulas, stored as a SQLite file you can copy",
       "anchor": {
         "role": "bookshelf",
         "room": "living",
@@ -528,10 +550,11 @@
         "side": "left"
       },
       "popup": {
-        "title": "Hagop counts an hour before lunch",
-        "body": "When a call with his smaller client ends, Hagop adds the hour to Kimai. A hosted timer would hold his client list. Here it stays on the Core.",
+        "title": "An hour for the invoice",
+        "body": "Hagop logs an hour in Kimai after a client call. He compares the total with his estimate in Grist before Araxi prepares the invoice.",
         "chips": [
-          "Kimai"
+          "Grist",
+          "alternative to Airtable"
         ]
       }
     },
@@ -547,6 +570,7 @@
           "Kindle"
         ]
       },
+      "service": "kindle",
       "capability": "manage and read books, comics and PDFs",
       "anchor": {
         "role": "couch",
@@ -566,10 +590,10 @@
       },
       "popup": {
         "title": "Nare reads beside Hagop",
-        "body": "After school Nare reads her class novel in BookLore on the loveseat, while Hagop reads his own book beside her. The family’s shelf of books is served from the Core.",
+        "body": "After school, Nare curls up beside Hagop on the loveseat. She opens her class novel in BookLore while he reads his own book.",
         "chips": [
           "BookLore",
-          "replaces Kindle"
+          "alternative to Kindle"
         ]
       }
     },
@@ -596,8 +620,8 @@
         "side": "right"
       },
       "popup": {
-        "title": "Walnut leaves one date for Hagop",
-        "body": "Hagop messages Walnut three points for a client. Walnut drafts the note on the Core’s local model and leaves one date blank. Hagop fills it in and sends it himself.",
+        "title": "A missing date in the draft",
+        "body": "Hagop sends Walnut three points for a client note. Walnut drafts it using the Core’s local model. Hagop adds the missing date and sends it himself.",
         "chips": [
           "Hermes"
         ]
@@ -605,6 +629,45 @@
       "say": {
         "speaker": "hagop",
         "text": "Three points, three paragraphs. One date is blank, so please fill it in before sending."
+      }
+    },
+    {
+      "id": "living-release",
+      "chapter": "living",
+      "member": "hagop",
+      "category": "small-business",
+      "segment": "small-business",
+      "app": {
+        "id": "planka",
+        "replaces": [
+          "Trello"
+        ]
+      },
+      "service": "trello",
+      "capability": "a real-time Kanban board for a team or a family project",
+      "anchor": {
+        "role": "bookshelf",
+        "room": "living",
+        "nth": 0,
+        "fallback": [
+          {
+            "role": "room",
+            "room": "living",
+            "nth": 1
+          }
+        ]
+      },
+      "camera": {
+        "framing": "close",
+        "side": "left"
+      },
+      "popup": {
+        "title": "Two clients, two release dates",
+        "body": "The same fix goes to both clients. Hagop moves the first card to testing on his Planka board. The second client wants to wait until Monday.",
+        "chips": [
+          "Planka",
+          "alternative to Trello"
+        ]
       }
     },
     {
@@ -619,6 +682,7 @@
           "Plex"
         ]
       },
+      "service": "plex",
       "capability": "stream your own movies, shows and music to every screen in the house",
       "anchor": {
         "role": "tv",
@@ -641,10 +705,49 @@
         "body": "On Saturday morning Nare picks a clip from Hagop’s digitised holiday tapes. Jellyfin plays it from the Core to the family room TV.",
         "chips": [
           "Jellyfin",
-          "replaces Plex"
+          "alternative to Plex"
         ]
       },
       "film": true
+    },
+    {
+      "id": "living-archive",
+      "chapter": "living",
+      "member": "hagop",
+      "category": "privacy",
+      "segment": "consumer",
+      "app": {
+        "id": "duplicati",
+        "replaces": [
+          "Backblaze"
+        ]
+      },
+      "service": "backblaze",
+      "capability": "back up your files with encryption before they leave your Core",
+      "anchor": {
+        "role": "couch",
+        "room": "living",
+        "nth": 1,
+        "fallback": [
+          {
+            "role": "room",
+            "room": "living",
+            "nth": 1
+          }
+        ]
+      },
+      "camera": {
+        "framing": "medium",
+        "side": "right"
+      },
+      "popup": {
+        "title": "A second copy of the tapes",
+        "body": "One of the old tapes snapped during the transfer. Hagop uses Duplicati to back up the finished films to a separate disk beside the Core.",
+        "chips": [
+          "Duplicati",
+          "alternative to Backblaze"
+        ]
+      }
     },
     {
       "id": "nare-lookup",
@@ -670,12 +773,12 @@
         ]
       },
       "camera": {
-        "framing": "medium",
-        "side": "right"
+        "framing": "wide",
+        "eye": "seated"
       },
       "popup": {
-        "title": "Nare quizzes her grandparents",
-        "body": "On her bed, Nare writes a lighthouse quiz in Razzia. The Core runs the game, and Araxi and Hagop answer from their own devices.",
+        "title": "A lighthouse quiz for her grandparents",
+        "body": "From her room, Nare hosts a lighthouse quiz she wrote in Razzia. The Core runs the game. Araxi and Hagop answer on their own devices.",
         "chips": [
           "Razzia"
         ]
@@ -694,6 +797,7 @@
           "ChatGPT"
         ]
       },
+      "service": "chatgpt",
       "with": [
         "obsidian"
       ],
@@ -708,11 +812,11 @@
         "side": "right"
       },
       "popup": {
-        "title": "Araxi reads the ice answer",
-        "body": "Nare asks Open WebUI why ice floats, and the model runs on the Core. Araxi reads the answer with her, and Nare writes it up in Obsidian.",
+        "title": "Why does ice float?",
+        "body": "Araxi asks a local model in Open WebUI why ice floats. She and Nare try it with an ice cube. Nare records the result in Obsidian.",
         "chips": [
           "Open WebUI",
-          "replaces ChatGPT"
+          "alternative to ChatGPT"
         ]
       }
     },
@@ -728,6 +832,7 @@
           "Google Translate"
         ]
       },
+      "service": "google-translate",
       "capability": "translate text and documents on your own Core",
       "anchor": {
         "role": "bed",
@@ -742,15 +847,15 @@
         ]
       },
       "camera": {
-        "framing": "close",
-        "side": "left"
+        "framing": "medium",
+        "eye": "seated"
       },
       "popup": {
-        "title": "Nare writes first and checks after",
-        "body": "Nare writes her Spanish pen-pal letter herself, then checks a few sentences in LibreTranslate. The Core does the translating, not a translation website.",
+        "title": "A letter to a pen pal",
+        "body": "Nare writes her pen pal a letter in Spanish. Then she uses LibreTranslate on the Core to check a few sentences.",
         "chips": [
           "LibreTranslate",
-          "replaces Google Translate"
+          "alternative to Google Translate"
         ],
         "note": "Language models are downloaded once."
       }
@@ -767,6 +872,7 @@
           "Ring"
         ]
       },
+      "service": "ring",
       "capability": "a local video recorder with object detection for your IP cameras",
       "anchor": {
         "role": "driveway",
@@ -781,11 +887,11 @@
         "side": "left"
       },
       "popup": {
-        "title": "Hagop checks whether the lorry came",
-        "body": "Araxi and Hagop disagree about whether the recycling lorry came on Tuesday. Hagop checks the drive camera’s clip in Frigate, which keeps it on the Core.",
+        "title": "Did the recycling lorry come?",
+        "body": "Hagop and Araxi remember Tuesday differently. Hagop checks the driveway footage in Frigate on the Core to see whether the recycling lorry came.",
         "chips": [
           "Frigate",
-          "replaces Ring"
+          "alternative to Ring"
         ]
       }
     },
@@ -803,8 +909,8 @@
         "eye": "aerial"
       },
       "popup": {
-        "title": "Two generations, one Core",
-        "body": "Two grandparents, one grandchild and one Companion Core, behind the periwinkle siding."
+        "title": "Old tapes and new questions",
+        "body": "The study Core holds Hagop’s holiday films and hosts the quiz Nare wrote for her grandparents."
       },
       "film": true
     }

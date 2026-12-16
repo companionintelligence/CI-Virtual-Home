@@ -272,7 +272,7 @@ Every `__house*` hook the gates and the portal use is unchanged; the editor adds
 
 ## The web portal
 
-[`index.html`](index.html) features five homes from [the showcase](assets/showcase.ts). The gallery uses pre-rendered views and loads WebGL when visitors step inside. The public build omits the other homes and their family routes. To restore the entire catalogue, run `pnpm run portal:build -- --all-homes`. The source editor keeps all homes.
+[`index.html`](index.html) features five homes from [the showcase](assets/showcase.ts). The gallery uses pre-rendered views and loads WebGL when visitors step inside. All 36 homes appear in the gallery. Eight interactive offices and the [searchable Hub stories](docs/app-stories.md) have their own tabs. Use `pnpm run portal:build -- --featured-only` to ship just the five original homes and their 50 campaign links.
 
 The plain player accepts these parameters
 

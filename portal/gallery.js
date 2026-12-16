@@ -1,5 +1,9 @@
 // Static family/home links remain usable without this script. On pointer,
 // touch and keyboard activation, show one native detail dialog.
+import { listing } from '../assets/story/app-stories.js';
+import { SIGNOFF } from '../assets/story/types.js';
+import { stories } from '../assets/story/uncloud.js';
+
 const grid = document.getElementById('grid');
 const dialog = document.getElementById('home-dialog');
 const loading = document.getElementById('gallery-loading');
@@ -20,7 +24,26 @@ function preview(link) {
 }
 
 function enhance() {
-  for (const link of grid.querySelectorAll('[data-inside] .home-tile')) {
+  for (const link of grid.querySelectorAll('.home-tile')) {
+    const { id } = link.closest('.home-card').dataset;
+    const story = stories[id];
+    link.id = 'home-' + id;
+    link.setAttribute('aria-haspopup', 'dialog');
+    if (!link.closest('[data-inside]') || !story) {
+      const question = link.querySelector('.tile-hook');
+      if (question) {
+        const prompt = question.cloneNode(true);
+        prompt.className = 'tile-question';
+        link.querySelector('.tile-peek-inner').prepend(prompt);
+      }
+      continue;
+    }
+    link.setAttribute('aria-label', [link.querySelector('h2').textContent, story.question, story.action].join(' · '));
+    const question = document.createElement('span');
+    question.className = 'tile-question';
+    question.textContent = story.question;
+    link.querySelector('.tile-peek-inner').prepend(question);
+    link.querySelector('.tile-invite').textContent = story.action;
     link.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') preview(link); });
     link.addEventListener('focus', () => preview(link));
   }
@@ -28,26 +51,48 @@ function enhance() {
   const player = document.getElementById('story-player');
   const video = player.querySelector('video');
   const failure = player.querySelector('[role="status"]');
+  const tour = document.getElementById('detail-tour');
+  const storyTour = document.getElementById('story-tour');
+  const replay = document.createElement('button');
+  replay.type = 'button';
+  replay.textContent = 'Replay';
+  replay.addEventListener('click', () => {
+    video.currentTime = 0;
+    video.focus();
+    play();
+  });
   function unavailable() {
     if (!player.open) return;
+    replay.remove();
     failure.hidden = false;
     video.hidden = true;
   }
-  watch.addEventListener('click', () => {
-    const card = trigger.closest('.home-card');
-    document.getElementById('story-title').textContent = card.querySelector('h2').textContent + ' · Uncloud story';
-    document.getElementById('story-tour').href = card.dataset.tour;
-    failure.hidden = true;
-    video.hidden = false;
-    player.showModal();
-    video.src = card.dataset.film;
+  function play() {
     video.play().catch(e => {
       // A playback preference can block autoplay. Native controls still work.
       if (e.name === 'NotSupportedError') unavailable();
     });
+  }
+  watch.addEventListener('click', () => {
+    const card = trigger.closest('.home-card');
+    document.getElementById('story-title').textContent = card.querySelector('h2').textContent + ' · ' + SIGNOFF;
+    storyTour.href = tour.getAttribute('href');
+    storyTour.querySelector('span').textContent = stories[card.dataset.id].action;
+    failure.hidden = true;
+    video.hidden = false;
+    player.showModal();
+    video.src = card.dataset.film;
+    play();
   });
+  video.addEventListener('ended', () => {
+    if (!player.open) return;
+    player.querySelector('.story-actions').append(replay);
+    storyTour.focus({ preventScroll: true });
+  });
+  video.addEventListener('play', () => replay.remove());
   video.addEventListener('error', unavailable);
   player.addEventListener('close', () => {
+    replay.remove();
     video.pause();
     video.removeAttribute('src');
     video.load();
@@ -59,11 +104,30 @@ function enhance() {
     event.preventDefault();
     const card = link.closest('.home-card');
     trigger = link;
+    const demo = card.dataset.film && stories[card.dataset.id];
     watch.hidden = !card.dataset.film;
     const text = selector => link.querySelector(selector)?.textContent || '';
     document.getElementById('detail-title').textContent = text('h2');
     document.getElementById('detail-family').textContent = text('.tile-family');
+    const question = document.getElementById('detail-question');
+    const sample = card.dataset.sample;
+    question.hidden = !demo && !sample;
+    question.textContent = demo ? demo.question : text('.tile-hook');
+    const person = demo?.person || card.dataset.person;
+    const app = demo?.app || card.dataset.label;
+    tour.querySelector('span').textContent = person && app ? `See how ${person} uses ${app}` : sample ? 'Try ' + app : 'Step inside';
     document.getElementById('detail-description').textContent = text('.tile-description');
+    const appId = demo?.slug || sample;
+    const alternative = demo?.alternative || card.dataset.alternative;
+    const compare = dialog.querySelector('.detail-compare');
+    compare.hidden = !appId;
+    if (appId) {
+      const listingLink = document.getElementById('detail-app');
+      listingLink.textContent = app;
+      listingLink.href = listing(appId);
+      listingLink.setAttribute('aria-label', app + ' on Companion Hub (opens in a new tab)');
+      document.getElementById('detail-alternative').textContent = alternative ? 'Alternative to ' + alternative : '';
+    }
     document.getElementById('detail-facts').textContent = text('.home-facts');
     const image = document.getElementById('detail-image');
     const exterior = link.querySelector('img').src;
@@ -74,16 +138,19 @@ function enhance() {
     }
     image.src = card.dataset.inside || exterior;
     image.alt = `A 3D view of ${text('h2')}`;
-    document.getElementById('detail-tour').href = card.dataset.tour;
+    tour.href = sample ? './s/' + encodeURIComponent(sample) : card.dataset.tour;
     const full = document.getElementById('detail-full');
     full.hidden = !card.dataset.full;
     if (card.dataset.full) full.href = card.dataset.full;
+    const apps = document.getElementById('detail-apps');
+    if (apps) apps.href = './apps?place=' + encodeURIComponent(card.dataset.id);
     document.getElementById('detail-home').href = card.dataset.home;
     const story = document.getElementById('detail-story');
     story.hidden = !card.dataset.story;
     if (card.dataset.story) story.href = card.dataset.story;
     dialog.querySelector('.scene-notes').open = false;
     dialog.showModal();
+    tour.focus({ preventScroll: true });
     dialog.scrollTop = 0;
   });
   dialog?.addEventListener('click', event => {
@@ -91,6 +158,35 @@ function enhance() {
     if (event.target === dialog && (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom)) dialog.close();
   });
   dialog?.addEventListener('close', () => trigger?.focus({ preventScroll: true }));
+  // Back may restore the entire document, including both dialogs. The player's
+  // All homes link instead makes a fresh visit, with a fragment for the tile.
+  function remember(event) {
+    if (!trigger?.id || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const home = { id: trigger.id, y: window.scrollY };
+    history.replaceState({ ...history.state, home }, '');
+    try { sessionStorage.setItem('ci-home', JSON.stringify(home)); } catch { /* fragment still identifies the home */ }
+    if (player.open) player.close();
+    dialog.close();
+  }
+  for (const link of [tour, storyTour, document.getElementById('detail-full')]) link.addEventListener('click', remember);
+  function restore() {
+    const id = location.hash.slice(1);
+    let home = history.state?.home;
+    if (!home && id.startsWith('home-')) {
+      try { home = JSON.parse(sessionStorage.getItem('ci-home')); } catch { /* storage blocked */ }
+      if (home?.id !== id) home = { id };
+    }
+    const link = home && document.getElementById(home.id);
+    if (!link?.matches('.home-tile')) return;
+    link.focus({ preventScroll: true });
+    if (Number.isFinite(home.y)) window.scrollTo(0, home.y);
+    if (link.getBoundingClientRect().bottom <= 0 || link.getBoundingClientRect().top >= innerHeight) {
+      link.scrollIntoView({ block: 'center' });
+    }
+    history.replaceState({ ...history.state, home: null }, '', location.pathname + location.search);
+  }
+  window.addEventListener('pageshow', restore);
+  if (document.readyState === 'complete') restore();
   loading.hidden = true;
   document.documentElement.dataset.gallery = 'ready';
 }

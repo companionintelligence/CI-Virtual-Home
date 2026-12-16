@@ -5,8 +5,8 @@
       "slug": "chaudhry",
       "beat": "garden-camera",
       "specSha": "601d051c21b8bd5daeedb8b87222532812d213b714459dea12b9364c419391b3",
-      "bakeSha": "c22f2e5a79795b29814c55f3a78859e0f9a9ca6a66a10401d51815aa929ce659",
-      "rendererSha": "b11ffbdaa6114d80f762761ef72ad7e5a763496fd9f58caa7a7c5b0ecf1bfdeb",
+      "bakeSha": "8c1d5f26f1a4e5095415df8bc5601f6f6e4be0850db12ca8c6316cc2ffdd76dd",
+      "rendererSha": "4dc8fa737cb1f396eecf3cbb65551d0a3d82c1870c51b6211a752ee0a39d4115",
       "outside": {
         "res": "720",
         "w": 1280,
@@ -30,17 +30,17 @@
         "quality": 0.8
       },
       "files": {
-        "lakecabin.webp": "acf4826f973851084257364a6d098d9e8b408f6379ed7494f0ef7c87dad1cf58",
-        "lakecabin-inside.webp": "cc43f26a8eb611e3666d14c48902cd74e4d291e1df6f1cdeea76ad0978141d34",
-        "lakecabin-small.webp": "9afbd0f326fad5065d035eadc77db79865c3e952f3d5115a36590fab61335c95"
+        "lakecabin.webp": "be67386675205a77e9680646dbbe0f07e19622ba2bdbe9a0bb0dcf1d8e35842b",
+        "lakecabin-inside.webp": "1b36a92ce4d93b0bff72ec4dd626b962f8ab72fb6fc4a8357814c49be4a7c4cc",
+        "lakecabin-small.webp": "ce8523f7cbd129a522d636c341035f57a59eaf70e4f0c857cfcd3636f02c6c25"
       }
     },
     "mesamariposa": {
       "slug": "iyer",
       "beat": "records-trim",
-      "specSha": "4b174c365b800453effdd6aafaf8f9d1750c727700b06faa24e8f998549f44eb",
-      "bakeSha": "f82d350c711813898ba10aad00e4f77e5342b33c8688ce602a48845695ef65bb",
-      "rendererSha": "b11ffbdaa6114d80f762761ef72ad7e5a763496fd9f58caa7a7c5b0ecf1bfdeb",
+      "specSha": "75026052f3648951abdbab85b816aa639f61d398f1546a8fb1b479db3d77e10c",
+      "bakeSha": "05fb0ae9ca99b07bb49c93e606f59a3100bb5989383a6420073c027355a82b88",
+      "rendererSha": "4dc8fa737cb1f396eecf3cbb65551d0a3d82c1870c51b6211a752ee0a39d4115",
       "outside": {
         "res": "720",
         "w": 1280,
@@ -64,17 +64,17 @@
         "quality": 0.8
       },
       "files": {
-        "mesamariposa.webp": "c5cfa379a4adb9bb24f06ffc9ebf870062a1b85c095ab420c519a1fb7de023c6",
-        "mesamariposa-inside.webp": "135980515dcde980f48f40d1df9e3774237c057361cbba8a94e13703c41fc13c",
-        "mesamariposa-small.webp": "cf16bc8e94dc073cedf689d3595efbcd80e24ddd2839c32593585fa7a2c7c53f"
+        "mesamariposa.webp": "321ea8ff525d288deccc18392b4b9349cc24ea706312e182bbbce154be5c88cc",
+        "mesamariposa-inside.webp": "b06f51919fc0b91c03783c97abcc6db724f54576c9234ee510c0b2efb22883ec",
+        "mesamariposa-small.webp": "0d4219ef12b19dda28da20fcad4415e49cc66f5b1b76e98b76af662e18de10e6"
       }
     },
     "studio-loft": {
       "slug": "valdivia",
       "beat": "loft-wall",
-      "specSha": "d466762c68042310cf7f8b18d5c2f395f1cd60243da73a3926befe054a31df59",
-      "bakeSha": "9abed97b375daab97df35fd5704d72159a305bb200ec02d5f8235c5280d0f91d",
-      "rendererSha": "b11ffbdaa6114d80f762761ef72ad7e5a763496fd9f58caa7a7c5b0ecf1bfdeb",
+      "specSha": "5f5d6575a8d33e64d1800125d03893cd0ae30e692a9bd9f7b9197eb5b2afc8f1",
+      "bakeSha": "e048897f855351ea80eda8391fa88879788097a88a9f0ecd7da7c0acfac32eee",
+      "rendererSha": "4dc8fa737cb1f396eecf3cbb65551d0a3d82c1870c51b6211a752ee0a39d4115",
       "outside": {
         "res": "720",
         "w": 1280,
@@ -99,17 +99,17 @@
         "quality": 0.8
       },
       "files": {
-        "studio-loft.webp": "e01b89b4808a1dba7308f3ca541b5461dcf50ab305cb3a55d59e6f74931924a7",
-        "studio-loft-inside.webp": "7241ec392efe4fa851b71e2b3bfa58a4a83fd2557145c052253ab6e56aeed6a6",
-        "studio-loft-small.webp": "603cd2ffe55f0ac3ea7f346bb310b0a428438c52990265557d1a8664b3dfa839"
+        "studio-loft.webp": "a2f695790247f92dc14ae76131ecf39a702906240dfdd3723af1a769ba258efe",
+        "studio-loft-inside.webp": "5b5bf5b52178203d5f37aa40f2ff4670de95f4dbf258c74ed4cecd25b8648ffc",
+        "studio-loft-small.webp": "f29c812b3c89e904310c42cde0eaa271a0a55be1449dbc813bab3cfdc89b5db3"
       }
     },
     "aurora": {
       "slug": "halvorsen",
       "beat": "living-scene",
       "specSha": "be7b28bac44c16a2774d98171fa7e6ab55740a6feddfb5f58e1368b4da211ad8",
-      "bakeSha": "ce624cdf6a4ce8ff74003ffe97abbfa6fe70bb1667a735c7a5da80f72c7209c6",
-      "rendererSha": "b11ffbdaa6114d80f762761ef72ad7e5a763496fd9f58caa7a7c5b0ecf1bfdeb",
+      "bakeSha": "45a10d686e1ebdf0eb3e2220f09d41524758cd08b72520926082ce15da5ab831",
+      "rendererSha": "4dc8fa737cb1f396eecf3cbb65551d0a3d82c1870c51b6211a752ee0a39d4115",
       "outside": {
         "res": "720",
         "w": 1280,
@@ -133,17 +133,17 @@
         "quality": 0.8
       },
       "files": {
-        "aurora.webp": "55c82ed0cd730b8010cf9acdb04adfea66ad189acfe0b5a3b8d98ff445250647",
-        "aurora-inside.webp": "e6d1dab531c8b797ad9327839be60506231e2f6048389803c71c9e1110b1e8c1",
-        "aurora-small.webp": "7ed29b20c37028536181ec2366cafb85b5cc84ae32bfb3e43487868183c031a9"
+        "aurora.webp": "8531e6c10443315defc8ef8248bad8c8ec11472268b2e7ebc5399759ef74f461",
+        "aurora-inside.webp": "daf8def2fd7e6e5eb9d01555294a8889d73f38fb8305483683127c113d147081",
+        "aurora-small.webp": "2c3a2e03ff38f57d748faa6bdf0755516d9b9313c7fd931775ce2ef551793ad2"
       }
     },
     "seraphine": {
       "slug": "brennan",
       "beat": "office-tuning",
       "specSha": "d9700815bee24436b4cab783f2620f92f9a8f5ffc12b0d43360c8e0feb5258eb",
-      "bakeSha": "493ba65b23098b8ee7d94cdfc3feb74d1219ab1e1e3f9127ade6d6bc28240727",
-      "rendererSha": "b11ffbdaa6114d80f762761ef72ad7e5a763496fd9f58caa7a7c5b0ecf1bfdeb",
+      "bakeSha": "8e5cc5bbc459c64413f57cebd470c1b443147fe2486f14fd9dcab3d965840109",
+      "rendererSha": "4dc8fa737cb1f396eecf3cbb65551d0a3d82c1870c51b6211a752ee0a39d4115",
       "outside": {
         "res": "720",
         "w": 1280,
@@ -168,9 +168,9 @@
         "quality": 0.8
       },
       "files": {
-        "seraphine.webp": "1bb12bce8cf9a967dec85d6c610b2cf1e60c246ab84dfbdcf92cb2b7e059fc63",
-        "seraphine-inside.webp": "37bcdbca467561abae03964be6828498be81a211efe1f36f19bbfa292744b527",
-        "seraphine-small.webp": "4074dc0d2cd7acc5678b256167514c2fe95fb7fb123322bc620cf87ee1f7820f"
+        "seraphine.webp": "d61d4987ec9f461547e3b141cc3050542b423fbf7db2092fdaf9140736200544",
+        "seraphine-inside.webp": "3e5dee96120aecf4bf8c70228020e7b3c421993dbe4b92ae6b058790c11540ee",
+        "seraphine-small.webp": "194cda2d41d620e4cb74651078ab817a55669e6d83e7281520a05e68a501afb7"
       }
     }
   }

@@ -107,10 +107,18 @@ registerProps({
       g.add(box(0.1, 0.02, 0.06, darkPlastic(std), w / 2 - 0.35, h - 0.04, d / 2 - 0.05));         // height keypad
       // monitor arm: a clamp on the back edge, a post, an arm reaching forward, one screen
       const zc = -d / 2 + 0.07;
-      g.add(box(0.06, 0.1, 0.07, frame, 0, h + 0.02, zc));                                         // clamp
+      g.add(box(0.06, 0.07, 0.07, frame, 0, h + 0.035, zc));                                         // clamp
       g.add(cyl(THREE, 0.016, 0.016, 0.36, frame, 0, h + 0.24, zc, 12));                           // post
       g.add(strut(THREE, [0, h + 0.4, zc], [0, h + 0.4, zc + 0.16], 0.014, frame));                // arm
       screen(g, { std, box }, 0.62, 0.36, 0, h + 0.4, zc + 0.18);
+      // These desks have a lamp to the right at monitor-top height. Fit a
+      // two-post hutch with a deeper return under the lamp, clear of the screen.
+      if (w === 1.4 && d === 0.7 && h === 1.1 &&
+          ['4.165,-7.32/270', '-2.965,-3.82/90', '-0.555,-1.52/90'].includes(`${it.at}/${it.rot}`)) {
+        for (const x of [-0.65, 0.65]) g.add(box(0.035, 0.555, 0.06, frame, x, h + 0.2775, 0));
+        g.add(box(1.02, 0.025, 0.24, top, -0.17, h + 0.5675, 0.05));
+        g.add(box(0.34, 0.025, 0.49, top, 0.51, h + 0.5675, -0.075));
+      }
       g.add(box(0.42, 0.014, 0.14, darkPlastic(std), -0.06, h + 0.007, 0.13));                     // keyboard
       g.add(box(0.06, 0.03, 0.1, darkPlastic(std), 0.3, h + 0.015, 0.13));                         // mouse
       return g;
@@ -285,14 +293,14 @@ registerProps({
       const legMat = steel(std, colors), legH = 0.12, ch = 0.36, cw = w * 0.3;
       for (const [sx, sz] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) g.add(cyl(THREE, 0.012, 0.02, legH, legMat, sx * (w / 2 - 0.08), legH / 2, sz * (d / 2 - 0.08), 10));
       g.add(box(w, 0.03, d, wood, 0, legH + 0.015, 0));                                            // bottom panel
-      g.add(box(w, ch, 0.02, wood, 0, legH + ch / 2, -d / 2 + 0.01));                              // back panel
+      g.add(box(w - 2 * cw, ch - 0.03, 0.02, wood, 0, legH + (ch + 0.03) / 2, -d / 2 + 0.01));                              // back panel
       for (const sx of [-1, 1]) {
         const x = sx * (w / 2 - cw / 2);
         g.add(box(cw, ch - 0.03, d, wood, x, legH + 0.03 + (ch - 0.03) / 2, 0));                   // end cabinet
         g.add(box(cw - 0.03, ch - 0.06, 0.02, door, x, legH + ch / 2 + 0.005, d / 2 + 0.01));      // its door
         g.add(box(0.012, 0.1, 0.02, legMat, x - sx * (cw / 2 - 0.05), legH + ch / 2, d / 2 + 0.03));   // pull
       }
-      g.add(box(w - 2 * cw, 0.02, d - 0.05, wood, 0, legH + ch / 2 + 0.02, -0.01));                // mid shelf in the open bay
+      g.add(box(w - 2 * cw, 0.02, d - 0.055, wood, 0, legH + ch / 2 + 0.02, -0.0075));                // mid shelf in the open bay
       g.add(box(0.34, 0.055, 0.26, darkPlastic(std), 0, legH + 0.03 + 0.0275, 0.02));              // a console / receiver
       g.add(box(0.1, 0.006, 0.004, screenMat(std), -0.06, legH + 0.06, 0.152));                    // its display
       const topY = legH + ch;
@@ -300,7 +308,7 @@ registerProps({
       if (tv) {
         const tw = Math.min(0.9, w - 0.5), th = tw * 0.56, base = topY + 0.03;
         g.add(box(tw * 0.5, 0.015, 0.16, bezelMat(std), 0, base + 0.0075, 0));                     // foot
-        g.add(box(0.1, 0.06, 0.03, bezelMat(std), 0, base + 0.04, -0.02));                         // neck
+        g.add(box(0.1, 0.035, 0.03, bezelMat(std), 0, base + 0.0325, -0.02));                         // neck
         screen(g, { std, box }, tw, th, 0, base + 0.05 + th / 2, -0.02, 0.03);
       }
       return g;
@@ -394,7 +402,7 @@ registerProps({
       // Recess the soundboard inside a bent rim matching the case. The lid keeps the full outline.
       const inset = s.getPoints(16).map(p => p.multiplyScalar(0.9));
       const rim = s.clone();
-      rim.holes.push(new THREE.Path(inset));
+      rim.holes.push(new THREE.Path(inset.slice().reverse())); // the inside of the rim faces the soundboard
       const body = slab(0.26, lacquer); body.position.set(0, 0.87, oz); g.add(body);
       const edge = slab(0.08, lacquer, rim); edge.position.set(0, 0.95, oz); g.add(edge);
       const board = slab(0.012, std(0xae6232, { roughness: 0.48 }), new THREE.Shape(inset));
@@ -420,9 +428,9 @@ registerProps({
         }
       }
       for (const [x, z] of [[-0.64, -0.815], [-0.24, -0.76], [0.16, -0.21], [0.61, 0.14]])
-        span('brass', x, z, x + 0.028, 0.55, 0.882, 0.029, 0.052);
+        span('brass', x, z, x + 0.028, 0.55, 0.86, 0.029, 0.062); // frame ribs seat in the case below the bridges
       for (const [x, z] of [[-0.62, 0.62], [0.62, 0.62], [-0.4, -0.85]]) {
-        g.add(box(0.1, 0.62, 0.1, lacquer, x, 0.31, z + oz));
+        g.add(box(0.1, 0.567, 0.1, lacquer, x, 0.3265, z + oz));
         parts.add('brass', block(0.104, 0.042, 0.104), { x, y: 0.001, z });
       }
       // Pedal lyre, connecting rods and three polished toe levers.
@@ -443,7 +451,7 @@ registerProps({
       parts.add('cabinet', block(1.34, 0.048, 0.068), { y: 0.76, z: 0.784 });
       parts.add('fabric', block(1.34, 0.038, 0.006), { y: 0.76, z: 0.821 });
       parts.add('brass', block(1.32, 0.005, 0.004), { y: 0.742, z: 0.991 });
-      for (const sx of [-1, 1]) g.add(box(0.06, 0.1, 0.24, lacquer, sx * 0.7, 0.8, 0.87 + oz));   // cheek blocks
+      for (const sx of [-1, 1]) g.add(box(0.06, 0.09, 0.24, lacquer, sx * 0.7, 0.805, 0.87 + oz));   // cheek blocks
       parts.add('cabinet', block(0.74, 0.023, 0.075), { y: 0.95, z: 0.706 });
       parts.add('cabinet', block(0.7, 0.214, 0.02), { y: 0.966, z: 0.695, rx: -0.25 });
       const detail = parts.build({ THREE, std, group, colors }, 'Piano fittings', {
@@ -468,8 +476,8 @@ registerProps({
       g.add(box(1.5, 1.25, 0.3, case_, 0, 0.625, -0.15 + oz));                             // the case, back at z −0.3
       g.add(box(1.5, 0.07, 0.27, case_, 0, 0.72, 0.135 + oz));                             // key bed
       g.add(box(1.36, 0.02, 0.15, white, 0, 0.765, 0.19 + oz));
-      for (let o = 0; o < 6; o++) { const x0 = -0.68 + o * 0.227, wk = 0.227 / 7; g.add(box(wk * 1.7, 0.014, 0.09, black, x0 + wk * 1.5, 0.781, 0.16 + oz)); g.add(box(wk * 2.7, 0.014, 0.09, black, x0 + wk * 5, 0.781, 0.16 + oz)); }
-      for (const sx of [-1, 1]) { g.add(box(0.07, 0.68, 0.06, case_, sx * 0.68, 0.34, 0.24 + oz)); g.add(box(0.07, 0.06, 0.28, case_, sx * 0.68, 0.03, 0.14 + oz)); }   // legs and toe blocks
+      for (let o = 0; o < 6; o++) { const x0 = -0.68 + o * 0.227, wk = 0.227 / 7; g.add(box(wk * 1.7, 0.013, 0.09, black, x0 + wk * 1.5, 0.7815, 0.16 + oz)); g.add(box(wk * 2.7, 0.013, 0.09, black, x0 + wk * 5, 0.7815, 0.16 + oz)); }
+      for (const sx of [-1, 1]) { g.add(box(0.07, 0.625, 0.06, case_, sx * 0.68, 0.3725, 0.24 + oz)); g.add(box(0.07, 0.06, 0.28, case_, sx * 0.68, 0.03, 0.14 + oz)); }   // legs and toe blocks
       g.add(box(1.36, 0.36, 0.02, std(0x2b2622, { roughness: 0.5 }), 0, 1.0, 0.005 + oz));   // fall board / music rest panel
       g.add(box(0.76, 0.06, 0.34, case_, 0, 0.47, 0.655 + oz));                             // bench
       for (const [sx, sz] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) g.add(box(0.04, 0.44, 0.04, case_, sx * 0.34, 0.22, 0.655 + oz + sz * 0.13));
@@ -494,7 +502,7 @@ registerProps({
       const top = std(it.color ? hex(it.color) : mix(colors.linen, colors.wood, 0.18), { roughness: 0.45 }), frame = steel(std, colors), tray = darkPlastic(std);
       g.add(box(w, 0.03, d, top, 0, h - 0.015, 0));                                                // laminate top
       for (const sx of [-1, 1]) {
-        g.add(box(0.04, h - 0.03, d - 0.1, frame, sx * (w / 2 - 0.05), (h - 0.03) / 2, 0));       // side frame, a plate
+        g.add(box(0.04, h - 0.06, d - 0.1, frame, sx * (w / 2 - 0.05), h / 2, 0));       // side frame, a plate
         g.add(box(0.06, 0.03, d - 0.04, frame, sx * (w / 2 - 0.05), 0.015, 0));                   // floor runner
       }
       g.add(box(w - 0.16, 0.36, 0.018, top, 0, 0.5, -d / 2 + 0.12));                               // modesty panel
@@ -515,10 +523,18 @@ registerProps({
         g.add(cyl(THREE, 0.025, 0.025, 0.045, dark, Math.sin(a) * 0.27, 0.03, 0.02 + Math.cos(a) * 0.27, 8));      // caster
       }
       g.add(box(0.48, 0.07, 0.46, fabric, 0, 0.45, 0.04));                                         // seat
-      g.add(box(0.12, 0.05, 0.1, dark, 0, 0.4, 0.02));                                             // mechanism
-      const back = box(0.46, 0.46, 0.04, std(0x1f2937, { roughness: 0.8 }), 0, 0.74, -0.2); back.rotation.x = -0.12; g.add(back);   // mesh back
-      g.add(box(0.4, 0.04, 0.04, fabric, 0, 0.52, -0.2));                                          // lumbar bar
-      for (const sx of [-1, 1]) { g.add(box(0.03, 0.2, 0.03, dark, sx * 0.26, 0.58, -0.02)); g.add(box(0.05, 0.025, 0.24, dark, sx * 0.26, 0.69, 0.06)); }   // arms
+      g.add(box(0.12, 0.035, 0.1, dark, 0, 0.3975, 0.02));                                         // mechanism
+      // A common rake keeps the lumbar pad on the sitter's side of the mesh, with a level foot on the seat.
+      const rake = new THREE.Matrix4().makeShear(0, 0, 0, -0.12, 0, 0);
+      for (const panel of [
+        box(0.46, 0.486, 0.04, std(0x1f2937, { roughness: 0.8 }), 0, 0.728, -0.17),
+        box(0.4, 0.04, 0.04, fabric, 0, 0.545, -0.13),
+      ]) {
+        panel.geometry.applyMatrix4(rake);
+        panel.position.z -= (panel.position.y - 0.485) * 0.12;
+        g.add(panel);
+      }
+      for (const sx of [-1, 1]) { g.add(box(0.03, 0.23, 0.03, dark, sx * 0.255, 0.5625, -0.02)); g.add(box(0.05, 0.025, 0.24, dark, sx * 0.26, 0.69, 0.06)); }   // arms
       return g;
     },
     iso: [{ shape: 'box', box: [-0.24, 0.42, -0.19, 0.24, 0.5, 0.27], color: 'role:fabric' }, { shape: 'box', box: [-0.23, 0.5, -0.22, 0.23, 1.0, -0.18], color: '#1f2937' }, { shape: 'cyl', box: [-0.27, 0, -0.25, 0.27, 0.4, 0.29], color: 'role:metal' }],
@@ -532,7 +548,7 @@ registerProps({
       s.moveTo(-hx + r, -hz); s.lineTo(hx - r, -hz); s.quadraticCurveTo(hx, -hz, hx, -hz + r); s.lineTo(hx, hz - r); s.quadraticCurveTo(hx, hz, hx - r, hz); s.lineTo(-hx + r, hz); s.quadraticCurveTo(-hx, hz, -hx, hz - r); s.lineTo(-hx, -hz + r); s.quadraticCurveTo(-hx, -hz, -hx + r, -hz);
       const geo = new THREE.ExtrudeGeometry(s, { depth: 0.04, bevelEnabled: false, curveSegments: 6 }); geo.rotateX(Math.PI / 2);
       const top = new THREE.Mesh(geo, topMat); top.position.y = h; top.castShadow = true; top.receiveShadow = true; g.add(top);   // rotateX sends the depth down from h
-      for (const sx of [-1, 1]) { g.add(box(0.08, h - 0.04, d * 0.6, frame, sx * (w / 2 - 0.55), (h - 0.04) / 2, 0)); g.add(box(0.1, 0.03, d * 0.7, frame, sx * (w / 2 - 0.55), 0.015, 0)); }
+      for (const sx of [-1, 1]) { g.add(box(0.08, h - 0.07, d * 0.6, frame, sx * (w / 2 - 0.55), (h - 0.01) / 2, 0)); g.add(box(0.1, 0.03, d * 0.7, frame, sx * (w / 2 - 0.55), 0.015, 0)); }
       g.add(box(w * 0.45, 0.012, 0.11, darkPlastic(std), 0, h + 0.006, 0));                         // cable cover down the middle
       for (const x of [-0.5, 0.5].map(k => k * w * 0.3)) g.add(cyl(THREE, 0.03, 0.03, 0.012, std(0x0b1220, { roughness: 0.3 }), x, h + 0.014, 0, 12));   // grommets
       return g;

@@ -1,6 +1,6 @@
 // Room finishes — per-room floors, wall finishes and ceilings (plan S2 task 1; 30 of 30 audits asked for them).
 //
-//   rooms[].floor    { kind, color?, pattern?, scale?, run? } (or just the kind): an overlay on the storey's slab, clipped to
+//   rooms[].floor    { kind, color?, pattern?, scale?, run? } (or just the kind): the finish of the storey's slab, clipped to
 //                    the room's bounds within the footprint, in the kit's floor sets (arch-materials.ts: S1's kit.finish
 //                    when it lands). Under `defaults: 2` a room without one gets a seeded, program-appropriate floor, and
 //                    rooms that touch never share one.
@@ -8,7 +8,7 @@
 //                    perimeter walls and partitions alike, cut round their openings — tagged role 'finish' and registered
 //                    for the cutaway like the wall they line. wainscot and board-and-batten add their rails and battens;
 //                    `feature` gives one wall (a side of the room, or a partition by index) its own finish.
-//   rooms[].ceiling  { kind: flat | timber | beams | vault | tray | double, color?, rise?, ridge?, rail? } — built by
+//   rooms[].ceiling  { kind: flat | timber | beams | glass | vault | tray | double, color?, rise?, ridge?, rail? } — built by
 //                    buildCeiling() from structure-build's buildCeilings (a vault or a tray needs nothing above it; a
 //                    double-height room opens the storey above: arch-plan.ts slabOpenings, and its gallery edges get rails)
 //   rooms[].floorOffset  a raised platform (+) over the room's bounds; a sunken pit (−) on a storey standing at least that
@@ -17,7 +17,8 @@
 // Everything is built only for a room that asks (or under `defaults: 2`), so a house without these fields is unchanged.
 // Owner: S2 (architecture).
 import { perimeterEdges } from './house-geometry.js';
-import { openingFrames, OUT, WALL_HALF, inR, slabHoles, sunkRooms, pitRects, rectLoops, subtractRects } from './arch-plan.js';
+import { openingFrames, WALL_HALF, sunkRooms, pitRects, rectLoops } from './arch-plan.js';
+import { floorSurfaces, cutSlabTops } from './floor-surfaces.js';
 import { mulberry32, fnv1a } from './materials.js';
 import { roomKind } from './fixtures.js';
 
@@ -27,12 +28,6 @@ export const floorOf = (room: any) => (typeof room.floor === 'string' ? { kind: 
 const SIDE_ORI = { S: 'south', N: 'north', E: 'east', W: 'west' };
 // the room's boundary side → the direction into the room
 const INTO = { N: [0, 1], S: [0, -1], W: [1, 0], E: [-1, 0] };
-/** A depth bias for the liners' materials. A liner's panel ends on the same plane as the wall pier it lies on (an opening's jamb, a partition's
- *  end), and two flat faces on one plane flicker. The bias makes the liner win those planes. It is a draw state: unlike ending the panels 2 mm
- *  short it moves no box of the world digest (plan.json shots.world, and the bake locks' worldSha, are mm-rounded boxes of every liner near
- *  the Core). */
-const BIAS = { polygonOffset: true, polygonOffsetFactor: 0, polygonOffsetUnits: -4 };
-
 // ---- defaults: 2 — program-appropriate floors, neighbours differ --------------------------------------------------------
 const PROGRAM_FLOORS = {
   kitchen: ['tile', 'checker', 'terracotta', 'stone'], bath: ['hex-tile', 'tile', 'marble'], living: ['honey-oak', 'walnut', 'herringbone', 'oak'],
@@ -120,7 +115,6 @@ export function noteRoom(anchors: any, lv: any, room: any, patch: Record<string,
 
 export function createRoomFinish(bctx) {
   const { THREE, registerTrackedWall, registerCeiling, group } = bctx;
-  const biasedOf = new WeakMap<any, Map<any, any>>();   // a house's material kit -> (a kit wall material -> its biased copy)
 
   // a thin panel the size of a rect, flat on the floor (world XZ), top at local y 0
   const floorPanel = (r: Rect, mat) => {
@@ -128,26 +122,26 @@ export function createRoomFinish(bctx) {
     const m = new THREE.Mesh(geo, mat); m.position.set(r.x + r.w / 2, 0, r.z + r.d / 2); m.receiveShadow = true; return m;
   };
 
+  // Platform and pit tops are the finish itself. Keep only the sides and soffit.
+  function openTop(r: Rect, depth: number) {
+    const geo = new THREE.BoxGeometry(r.w, depth, r.d);
+    geo.setIndex(Array.from<number>(geo.index.array).filter(i => geo.attributes.normal.getY(i) < 0.99));
+    geo.clearGroups();
+    return geo;
+  }
+
   // ---- floors (and raised / sunken platforms) --------------------------------------------------------------------------
-  // A room's floor is an overlay on the storey's slab: its bounds inside the footprint, less every hole the slab has (its
-  // voids, a flight's autoVoid, the double-height rooms under it: arch-plan.ts slabHoles) — a floor laid across the
-  // stairwell would seal it. A sunken room's slab is opened over its pit (arch-plan.ts sunkRooms), and the pit has its own floor.
   function floors({ spec, lv, y, put, am, anchors, gen2 }) {
     const picks = roomFloors(spec, lv, gen2);
-    const fp = lv.footprint || [];
-    const holes = slabHoles(spec, lv), pits = new Set(sunkRooms(spec, lv));
-    (lv.rooms || []).forEach((room, i) => {
-      const f = picks.get(room), off = room.floorOffset || 0;
-      if (!f && !off) return;
-      if (!room.bounds) return;
-      const isPit = pits.has(room);
-      // each footprint rect once (rects laid over one another share ground), less the slab's holes; a pit's opening has its own floor
-      const seen: Rect[] = [], parts: Rect[] = [];
-      if (!isPit) for (const r of fp) { const c = clipRect(room.bounds, r); if (c) parts.push(...subtractRects(c, [...seen, ...holes])); seen.push(r); }
-      if (!parts.length && !isPit) return;
+    const pits = new Set(sunkRooms(spec, lv));
+    const layout = floorSurfaces(spec, lv, picks, pits);
+    cutSlabTops(THREE, anchors.placed, y, layout);
+    for (const room of lv.rooms || []) {
+      const f = picks.get(room), off = room.floorOffset || 0, isPit = pits.has(room);
+      const parts = layout.parts.get(room) || [];
+      if (!parts.length && !isPit) continue;
       const run = f && f.run ? f.run : room.bounds.w >= room.bounds.d ? 'x' : 'z';
       const mat = f ? am.floor(f, { rotation: run === 'x' ? Math.PI / 2 : 0 }) : null;
-      const lift = 0.003 + i * 0.0004 + Math.max(0, off);   // a hair apart, so two rooms' overlays never share a plane
       if (parts.length) {
         const g = put(() => {
           const gg = group(`Room floor (${lv.id} · ${room.name}${f ? ' · ' + f.kind : ''})`, { category: 'Architecture', roomFinish: 'floor', room: room.name });
@@ -156,17 +150,17 @@ export function createRoomFinish(bctx) {
             // a platform: its riser faces round the bounds, in the storey's floor with a nosing
             const edgeMat = am.paint(0xe9e4dc, { roughness: 0.6 });
             for (const r of parts) {
-              const box = new THREE.Mesh(new THREE.BoxGeometry(r.w, off, r.d), [edgeMat, edgeMat, edgeMat, edgeMat, edgeMat, edgeMat]);
-              box.position.set(r.x + r.w / 2, -off / 2 - 0.001, r.z + r.d / 2); box.castShadow = true; box.receiveShadow = true; gg.add(box);
+              const box = new THREE.Mesh(openTop(r, off), edgeMat);
+              box.position.set(r.x + r.w / 2, -off / 2, r.z + r.d / 2); box.castShadow = true; box.receiveShadow = true; gg.add(box);
               if (!mat) gg.add(floorPanel(r, am.floor({ kind: lv.floor && ['oak', 'herringbone', 'tile', 'marble', 'concrete', 'terrazzo', 'deck'].includes(lv.floor) ? lv.floor : 'oak' })));
             }
           }
           return gg;
-        }, 0, 0, y + lift, null, 'floor');
+        }, 0, 0, y + Math.max(0, off), null, 'floor');
         g.userData.room = room.name;
       }
       noteRoom(anchors, lv, room, { floor: f ? f.kind : undefined, floorColor: f ? f.color : undefined, floorY: +(y + Math.max(0, off) + (isPit ? off : 0)).toFixed(3), floorOffset: off || undefined });
-    });
+    }
     // sunken rooms: the slab is open over the pit — a floor (a slab of its own, so the room below sees a soffit), and the sides
     // from the pit's floor up to the storey's floor, round the edge of the opening
     for (const room of lv.rooms || []) {
@@ -177,7 +171,7 @@ export function createRoomFinish(bctx) {
         const gg = group(`Sunken floor (${lv.id} · ${room.name})`, { category: 'Architecture', roomFinish: 'pit', room: room.name });
         for (const r of rects) {
           gg.add(floorPanel(r, mat));
-          const slab = new THREE.Mesh(new THREE.BoxGeometry(r.w, FT, r.d), side); slab.position.set(r.x + r.w / 2, -FT / 2 - 0.002, r.z + r.d / 2); slab.receiveShadow = true; gg.add(slab);
+          const slab = new THREE.Mesh(openTop(r, FT), side); slab.position.set(r.x + r.w / 2, -FT / 2, r.z + r.d / 2); slab.receiveShadow = true; gg.add(slab);
         }
         // the sides run round the union's loops; the pit is on the left of every edge (the loops' winding: house-geometry.ts outlineLoops)
         const H2 = -off + FT;
@@ -185,16 +179,17 @@ export function createRoomFinish(bctx) {
           const a = loop[k], b = loop[(k + 1) % loop.length], len = Math.hypot(b[0] - a[0], b[1] - a[1]);
           if (len < 0.02) continue;
           const dx = (b[0] - a[0]) / len, dz = (b[1] - a[1]) / len, nx = dz, nz = -dx;
-          const m = new THREE.Mesh(new THREE.BoxGeometry(Math.abs(dx) > 0.5 ? len : T, H2 - 0.004, Math.abs(dx) > 0.5 ? T : len), side);
-          m.position.set((a[0] + b[0]) / 2 + nx * T / 2, H2 / 2 - FT - 0.002 + 0.002, (a[1] + b[1]) / 2 + nz * T / 2); m.castShadow = true; m.receiveShadow = true; gg.add(m);
+          const m = new THREE.Mesh(new THREE.BoxGeometry(Math.abs(dx) > 0.5 ? len : T, H2, Math.abs(dx) > 0.5 ? T : len), side);
+          m.position.set((a[0] + b[0]) / 2 + nx * T / 2, H2 / 2 - FT, (a[1] + b[1]) / 2 + nz * T / 2); m.castShadow = true; m.receiveShadow = true; gg.add(m);
         }
         return gg;
-      }, 0, 0, y + off + 0.002, null, 'floor');
+      }, 0, 0, y + off, null, 'floor');
     }
   }
 
   // ---- wall liners -----------------------------------------------------------------------------------------------------------
   function walls({ spec, lv, y, H, put, am, anchors, ceilingAt }) {
+    const covered = new Map<string, [number, number][]>();
     (lv.rooms || []).forEach(room => {
       const spec2 = room.walls;
       if (!spec2 || !room.bounds) return;
@@ -205,7 +200,16 @@ export function createRoomFinish(bctx) {
         const color = isFeature ? (ft.color ?? spec2.color) : spec2.color;
         if (w.style && w.style !== 'solid' && w.kind === 'partition') continue;   // styled partitions (glass, slats …) are not lined
         const top = Math.min(w.kind === 'partition' ? (w.height || H - 0.1) : H, ceilingAt ? ceilingAt((w.a0 + w.a1) / 2, w.side, w.line) - y : H) - 0.012;
-        linerFor({ lv, y, room, w, kind, color, lower: spec2.lower, bandH: spec2.h, top, put, am });
+        // Two room bounds can share part of the same wall face. Install
+        // the first room's finish once, then line only the uncovered spans.
+        const key = [w.side, w.line, w.kind, w.index].join('/');
+        const used = covered.get(key) || [];
+        let spans = [[w.a0, w.a1]];
+        for (const [lo, hi] of used) spans = spans.flatMap(([a, b]) =>
+          a >= hi || b <= lo ? [[a, b]] : [[a, lo], [hi, b]].filter(([x, z]) => z-x > .005));
+        for (const [a0, a1] of spans) linerFor({ lv, y, room, w: { ...w, a0, a1 }, kind, color, lower: spec2.lower, bandH: spec2.h, top, put, am });
+        used.push([w.a0, w.a1]);
+        covered.set(key, used);
       }
       noteRoom(anchors, lv, room, { walls: spec2.kind || 'paint', wallColor: spec2.color, feature: spec2.feature ? (spec2.feature.kind || spec2.kind || 'paint') : undefined });
     });
@@ -216,17 +220,14 @@ export function createRoomFinish(bctx) {
     const face = w.line + (horiz ? into[1] : into[0]) * (w.half + 0.004);
     const base = 0.1;   // over the baseboard
     const paintColor = color !== undefined ? color : lv.interior || null;
-    // (the kit's wall materials are shared with every liner of the colour, and some with floors: the liner gets a private copy to bias, one per material)
-    let copies = biasedOf.get(am); if (!copies) biasedOf.set(am, copies = new Map());
-    const biased = (m: any) => { if (!m) return m; let c = copies.get(m); if (!c) copies.set(m, c = Object.assign(am.own(m), BIAS)); return c; };
-    const mainMat = biased(kind === 'wainscot' || kind === 'board-and-batten' ? am.wall('paint', paintColor ?? '#f1eee8') : am.wall(kind, color));
-    const lowerMat = biased(kind === 'wainscot' ? am.wall('paint', lower ?? '#e9e4da') : null);
+    const mainMat = kind === 'wainscot' || kind === 'board-and-batten' ? am.wall('paint', paintColor ?? '#f1eee8') : am.wall(kind, color);
+    const lowerMat = kind === 'wainscot' ? am.wall('paint', lower ?? '#e9e4da') : null;
     const band = kind === 'wainscot' ? (bandH || 0.95) : 0;
     const railMat = am.paint(kind === 'wainscot' ? (lower ?? '#e9e4da') : (paintColor ?? '#f1eee8'), { roughness: 0.55 });
-    // a liner is a 6 mm skin on the wall face, built 9 cm deep into the wall behind it: the scene check that finds furniture
-    // buried in a wall measures against every tracked wall's solids, and a bare skin would call a cabinet standing flush
-    // against the plaster "proud of the far face" of a wall that is 16 cm thick
-    const T = 0.006, EMB = 0.09, back = -EMB / 2;
+    // A 6 mm skin with its back 1 mm inside the structural wall. Deep
+    // backing boxes used to intersect across a partition and expose both
+    // colours on jambs and cutaway caps. Leave a 1 mm reveal at each end.
+    const T = .006, back = -.002;
     const g = put(() => {
       const gg = group(`Wall finish (${lv.id} · ${room.name} · ${w.side}${w.kind === 'partition' ? ' partition' : ''} · ${kind})`, { category: 'Architecture', role: 'finish', roomFinish: 'wall', room: room.name });
       gg.userData.role = 'finish';
@@ -243,7 +244,7 @@ export function createRoomFinish(bctx) {
           let yy = b0;
           for (const [c0, c1] of [...cut, [b1, b1]]) {
             if (c0 - yy > 0.005) {
-              const m = new THREE.Mesh(new THREE.BoxGeometry(horiz ? a1 - a0 : T + EMB, c0 - yy, horiz ? T + EMB : a1 - a0), mat);
+              const m = new THREE.Mesh(new THREE.BoxGeometry(horiz ? a1 - a0 - .002 : T, c0 - yy, horiz ? T : a1 - a0 - .002), mat);
               m.position.set(horiz ? am2 : face + into[0] * back, (yy + c0) / 2, horiz ? face + into[1] * back : am2); m.receiveShadow = true; gg.add(m);
             }
             yy = Math.max(yy, c1);
@@ -278,7 +279,7 @@ export function createRoomFinish(bctx) {
       return gg;
     }, 0, 0, y, null, 'finish');
     g.userData.role = 'finish';
-    registerTrackedWall(g, w.orientation, top, Math.min(0.85, top));
+    registerTrackedWall(g, w.orientation, top, Math.min(.845, top), Math.min(.145, top));
     return g;
   }
 
@@ -290,7 +291,7 @@ export function createRoomFinish(bctx) {
     if (!c || !b || c.kind === 'double' || c.kind === 'flat' && c.color === undefined) return null;
     const parts = (lv.footprint || []).map(r => clipRect(b, r)).filter(Boolean);
     if (!parts.length) return null;
-    const kind = (c.kind === 'vault' || c.kind === 'tray') && !top ? 'flat' : c.kind;
+    const kind = (c.kind === 'vault' || c.kind === 'tray' || c.kind === 'glass') && !top ? 'flat' : c.kind;
     let lastRise = 0;
     const col = c.color, mat = kind === 'timber' ? am.ceiling('timber', col) : am.ceiling('flat', col ?? '#f1f5f9');
     // beams: the kit's oak in a darker tone, the grain along each beam
@@ -312,6 +313,16 @@ export function createRoomFinish(bctx) {
             }
           }
         }
+      } else if (kind === 'glass') {
+        // The roof already supplies the glazing. Span the short dimension with a
+        // timber tie at the wall heads so the fixture rests on wood, not a pane.
+        const alongX = b.w <= b.d;
+        const tie = new THREE.Mesh(new THREE.BoxGeometry(alongX ? b.w : 0.28, 0.16, alongX ? 0.28 : b.d), beamMat);
+        gg.userData.openTie = true;
+        tie.name = 'Glazed roof tie';
+        tie.position.set(b.x + b.w / 2, y + H - at - 0.08, b.z + b.d / 2);
+        tie.castShadow = tie.receiveShadow = true;
+        gg.add(tie);
       } else if (kind === 'tray') {
         // a band round the room at the ceiling, the middle stepped up by `rise`, its sides a cove
         const rise = c.rise || 0.25, inset = Math.min(0.6, Math.min(b.w, b.d) * 0.18);

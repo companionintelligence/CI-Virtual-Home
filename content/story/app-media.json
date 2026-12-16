@@ -257,7 +257,14 @@
         "w": 128
       },
       "name": "Code Server",
-      "shot": null
+      "shot": {
+        "alt": "Code Server welcome screen with four color theme previews in a browser",
+        "caption": "Real screenshot of Code Server from its software listing. Not a recording of this family.",
+        "file": "portal/apps/code-server/shot.7a0745645a.webp",
+        "h": 600,
+        "source": "CI-Marketplace apps/code-server/metadata/screenshots/01-overview.png@e94772196695",
+        "w": 960
+      }
     },
     "collabora-online": {
       "logo": {
@@ -4073,8 +4080,8 @@
     {
       "id": "code-server",
       "kind": "shot",
-      "reason": "The source has none: e2e/screenshots/code-server.png does not exist.",
-      "source": "CI-Marketplace e2e/screenshots/code-server.png@e94772196695"
+      "reason": "Same welcome screen and theme picker as the gallery overview. The overview has the standard gallery framing.",
+      "source": "CI-Marketplace apps/code-server/metadata/screenshot-1.jpg@e94772196695"
     },
     {
       "id": "collabora-online",

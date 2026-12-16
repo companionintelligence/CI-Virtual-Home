@@ -1,6 +1,6 @@
 .ci-demo-loft {
   color: var(--foreground);
-  font: 400 var(--st-min)/1.2 var(--vh-font);
+  font: inherit;
   text-wrap: pretty;
 }
 
@@ -44,12 +44,22 @@
 }
 
 .ci-demo-loft button[aria-pressed="true"]::after {
-  content: "";
+  content: "✓";
   position: absolute;
-  top: 2px;
-  right: 2px;
-  width: 20px;
-  height: 20px;
+  top: 5px;
+  right: 5px;
+  width: 22px;
+  line-height: 22px;
+  border-radius: 50%;
   background: var(--primary);
-  clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
+.loft-comparison { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 4px; }
+.loft-comparison button {
+  font: inherit; font-weight: 650; cursor: pointer; color: var(--primary); min-height: 44px;
+  background: var(--st-paper); border: 1px solid currentColor; border-radius: var(--st-r-ctl);
+}
+.loft-comparison button:hover { background: var(--vh-on); }
+.loft-comparison p { margin: 0; grid-column: 1 / -1; color: var(--muted-foreground); font-size: .92rem; }
+@media (forced-colors: active) {
+  .ci-demo-loft button[aria-pressed="true"] { outline: 2px solid Highlight; }
 }

@@ -1,6 +1,6 @@
 #!/usr/bin/env -S node --experimental-strip-types
 // Run from an already compiled checkout. See docs/showcase-geometry.md.
-// PORTAL_GL=egl node --experimental-strip-types scripts/audit-showcase-geometry.mts [--house id,id] [--json] [--strict]
+// PORTAL_GL=egl node --experimental-strip-types scripts/audit-showcase-geometry.mts [--all | --house id,id] [--json] [--strict]
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -24,7 +24,29 @@ const standing = new Set(['chair', 'seating', 'storage', 'desk', 'table', 'bed',
 const outdoorFurniture = new Set(['outdoor-sofa', 'outdoor-table', 'patio-set', 'lounger-set', 'sun-lounger', 'picnic-table', 'umbrella-table']);
 type Hero = { device: number; host: number; coreBox: number[]; surface: string };
 type Shot = { key: string; frame: TrackFrame };
-type Entry = typeof showcase[number];
+type Entry = { id: string; slug: string; beat: string };
+
+// Bakes are named for families, not houses. Preserve the five gallery stops and
+// use the first ordinary app stop on each other family's actual camera track.
+function fleet(): Entry[] {
+  const dir = path.join(ROOT, 'content/families');
+  const homes = new Map<string, Entry>();
+  for (const file of fs.readdirSync(dir).filter(f => f.endsWith('.bake.json')).sort()) {
+    const slug = file.slice(0, -'.bake.json'.length);
+    const family = JSON.parse(fs.readFileSync(path.join(dir, slug + '.json'), 'utf8'));
+    const id = family.house;
+    assert(id && family.slug === slug && !homes.has(id), 'Invalid or duplicate family mapping for ' + file);
+    const featured = showcase.find(h => h.id === id);
+    assert(!featured || featured.slug === slug, 'Wrong showcase bake for ' + id);
+    const beat = featured?.beat ?? family.beats.find(b =>
+      b.app?.id && b.chapter !== 'ftue' && b.chapter !== 'outro' && b.category !== 'setup')?.id;
+    assert(beat, 'Missing app beat for ' + slug);
+    homes.set(id, { id, slug, beat });
+  }
+  const { houses } = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/houses/index.json'), 'utf8'));
+  assert.deepEqual([...homes.keys()].sort(), houses.map(h => h.id).sort(), 'Bake coverage differs from house index');
+  return houses.map(h => homes.get(h.id));
+}
 
 // The actual low face matters. For example a desk lamp's origin is 60 mm off the centre of
 // its foot. Probe each foot independently, including its outer vertices, never the shade's box.
@@ -64,28 +86,41 @@ function supportProbes(dump: SceneDump, hero: Hero) {
       (standing.has(group(e)) || outdoorFurniture.has(e.itemType) || /Task Chair$/.test(e.name))))));
   const hosts = parts.filter(p => p.ent.role === 'item' && !desktop(p.ent) && !p.ent.foliage &&
     !p.ent.mounted && !/Cord|Lead|Cable/.test(p.ent.name));
+  // A lamp can rest on hardbacks. Check their own contact with the table
+  // independently and never allow a stacked prop to support the Core.
+  const books = parts.filter(p => p.ent.itemType === 'side-set' || p.ent.itemType === 'book-stack');
   const probes = targets.flatMap(e => {
     const own = parts.filter(p => p.ent === e && !p.hull.flat);
     if (!own.length) return [];
-    const mode = e.i === hero.device ? 'Core' : hanging(e) ? 'ceiling' : desktop(e) ? 'surface' : 'floor';
+    const shelf = e.i === hero.host && hero.surface === 'shelf';
+    const mode = e.i === hero.device ? 'Core' : shelf ? 'wall' : hanging(e) ? 'ceiling' : desktop(e) ? 'surface' : 'floor';
     const up = mode === 'ceiling';
     const top: Vec3 = [e.at[0], Math.max(...own.map(p => p.hull.max[1])), e.at[2]];
     const feet = up ? [{ centre: top, points: [] }] : bases(own);
+    // The two floating-shelf brackets extend along local +Z from the wall.
+    // Cast backwards at the rear of each bracket instead of down to the floor.
+    const back: Vec3 = shelf ? [-Math.sin(e.rotY), 0, -Math.cos(e.rotY)] : null;
+    if (shelf) for (const f of feet) {
+      const depth = Math.max(...f.points.map(v => dot(sub(v, f.centre), back)));
+      f.centre = [f.centre[0] + depth * back[0], f.centre[1] + 0.01, f.centre[2] + depth * back[2]];
+    }
     const y = feet[0].centre[1];
-    const surfaces = up ? ceilings : mode === 'floor' ? floors : mode === 'Core' ? hosts : hosts.concat(floors);
+    const surfaces = shelf ? parts.filter(p => p.kind === 'body' || p.kind === 'finish') :
+      up ? ceilings : mode === 'floor' ? floors : mode === 'Core' ? hosts : hosts.concat(floors, lamp(e) ? books : []);
     const candidates = surfaces.filter(p => {
       if (mode === 'Core') return p.ent.i === hero.host;
       const { min, max } = p.hull;
+      if (shelf) return min[1] <= y && y <= max[1];
       return p.ent !== e && max[1] >= y - (up ? 0.25 : 1.5) && min[1] <= y + (up ? 1.5 : 0.15) &&
         feet.some(f => f.centre[0] >= min[0] && f.centre[0] <= max[0] && f.centre[2] >= min[2] && f.centre[2] <= max[2]);
     });
-    return [{ e, mode, y, up, feet, candidates }];
+    return [{ e, mode, y, up, back, feet, candidates }];
   });
   return { parts, probes };
 }
 
-type Ray = { at: Vec3; ids: number[]; up: boolean; floor: boolean; rugs: number[] };
-type Hit = { id: number; y: number; hardY?: number; lot?: string } | null;
+type Ray = { at: Vec3; ids: number[]; up: boolean; back: Vec3 | null; floor: boolean; rugs: number[] };
+type Hit = { id: number; y: number; wallGap?: number; hardY?: number; lot?: string } | null;
 function castRays(rays: Ray[]): Hit[] {
   const w = window as any, T = w.__THREE, geo = w.__geo;
   const ray = new T.Raycaster(), dir = new T.Vector3();
@@ -95,9 +130,12 @@ function castRays(rays: Ray[]): Hit[] {
     o.userData.role === 'ground' && o.name.startsWith('Lot ('));
   const ground: any[] = [];
   lot?.traverseVisible((m: any) => { if (m.isMesh) ground.push(m); });
-  return rays.map(({ at, ids, up, floor, rugs }) => {
-    ray.set(new T.Vector3(at[0], at[1] + (up ? -0.25 : floor ? 0.15 : 0.10), at[2]), dir.set(0, up ? 1 : -1, 0));
-    ray.far = 1.75;
+  return rays.map(({ at, ids, up, back, floor, rugs }) => {
+    const offset = back || floor ? 0.15 : up ? 0.25 : 0.10;
+    if (back) dir.set(...back);
+    else dir.set(0, up ? 1 : -1, 0);
+    ray.set(new T.Vector3(...at).addScaledVector(dir, -offset), dir);
+    ray.far = back ? 0.5 : 1.75;
     const targets = ids.map(id => geo.meshes[id - 1]);
     if (floor) targets.push(...ground);
     // A single-sided upper floor may only face upwards. For a ceiling mount,
@@ -112,6 +150,7 @@ function castRays(rays: Ray[]): Hit[] {
     finally { for (const [m, side] of sides) m.side = side; }
     if (!hits.length) return null;
     const hit = hits[0], result: Hit = { id: geo.ids.get(hit.object), y: hit.point.y };
+    if (back) result.wallGap = hit.distance - offset;
     if (ground.includes(hit.object)) result.lot = lot.name;
     if (floor && rugs.includes(result.id)) {
       const hard = hits.find((x: any) => !rugs.includes(geo.ids.get(x.object)));
@@ -124,25 +163,25 @@ function castRays(rays: Ray[]): Hit[] {
 async function support(page: any, dump: SceneDump, hero: Hero) {
   const { parts, probes } = supportProbes(dump, hero);
   const rays = probes.flatMap(p => p.feet.map(f => ({ at: f.centre, ids: p.candidates.map(c => c.id),
-    up: p.up, floor: p.mode === 'floor', rugs: p.candidates.filter(c => group(c.ent) === 'rug').map(c => c.id) })));
+    up: p.up, back: p.back, floor: p.mode === 'floor', rugs: p.candidates.filter(c => group(c.ent) === 'rug').map(c => c.id) })));
   const hits: Hit[] = await page.evaluate(castRays, rays);
   let index = 0;
-  const rows = probes.map(({ e, mode, y, up, feet }) => {
+  const rows = probes.map(({ e, mode, y, up, back, feet }) => {
     const samples = feet.map(f => {
       const hit = hits[index++];
       const host = hit && parts.find(p => p.id === hit.id);
       return { xz_m: [mm(f.centre[0]) / 1000, mm(f.centre[2]) / 1000],
         host: hit?.lot ?? (host ? entId(host.ent) : null),
-        gap_mm: !hit ? null : mm((y - hit.y) * (up ? -1 : 1)),
+        gap_mm: !hit ? null : mm(hit.wallGap ?? (y - hit.y) * (up ? -1 : 1)),
         hard_gap_mm: hit?.hardY == null ? null : mm(y - hit.hardY),
-        overhang_mm: host && !up && mode !== 'floor' ? overhang(host, f.points) : null };
+        overhang_mm: host && !up && !back && mode !== 'floor' ? overhang(host, f.points) : null };
     });
     const tol = mode === 'floor' ? 15 : 5;
     const issues: string[] = [];
     if (samples.some(s => s.gap_mm === null)) issues.push('missing support');
     if (samples.some(s => s.gap_mm > tol)) issues.push('gap');
     // A foot can compress a rug. Retain both depths and still flag a foot through the hard floor.
-    if (!up && samples.some(s => s.gap_mm < -tol && (s.hard_gap_mm == null || s.hard_gap_mm < -tol))) issues.push('embedded');
+    if (!up && !back && samples.some(s => s.gap_mm < -tol && (s.hard_gap_mm == null || s.hard_gap_mm < -tol))) issues.push('embedded');
     if (samples.some(s => s.overhang_mm > 5)) issues.push('overhang');
     return { id: entId(e), entity: e.i, mode, contactY_mm: mm(y), samples, issues };
   });
@@ -217,6 +256,7 @@ function snapshot(homes: Entry[]) {
 function shotsFor(home: Entry, files: Map<string, Buffer>) {
   const specSha = sha256(files.get('/content/houses/' + home.id + '.json'));
   const bake = JSON.parse(files.get('/content/families/' + home.slug + '.bake.json').toString());
+  assert.equal(bake.slug, home.slug, 'Wrong family camera track for ' + home.id);
   const shots = [home.beat, 'ftue-plug-in'].map(key => {
     const frame = beatRestFrame(bake.track, key, 16 / 9);
     assert(frame, 'No baked rest frame for ' + key);
@@ -318,12 +358,15 @@ function report(r: Result) {
 }
 
 const { values: args } = parseArgs({ options: {
-  house: { type: 'string' }, json: { type: 'boolean' }, strict: { type: 'boolean' },
+  all: { type: 'boolean' }, house: { type: 'string' }, json: { type: 'boolean' }, strict: { type: 'boolean' },
 } });
-const ids = args.house === undefined ? showcase.map(s => s.id) : args.house.split(',');
+assert(!args.all || args.house === undefined, 'Choose either --all or --house');
+const selected = args.house?.split(',');
+const entries: readonly Entry[] = args.all || selected?.some(id => !showcase.some(h => h.id === id)) ? fleet() : showcase;
+const ids = selected ?? entries.map(h => h.id);
 const homes = [...new Set(ids)].map(id => {
-  const home = showcase.find(h => h.id === id);
-  assert(home, 'Unknown showcase house ' + id);
+  const home = entries.find(h => h.id === id);
+  assert(home, 'Unknown house ' + id);
   return home;
 });
 const results: Result[] = [];
@@ -337,7 +380,8 @@ try {
     for (const home of homes) {
       const result = await inspect(browser, server.origin, home, files);
       results.push(result);
-      if (args.json) console.error('Measured ' + home.id);
+      if (args.json) console.error('Measured ' + home.id, result.collisions.length, 'candidates,',
+        result.supports.filter(s => s.issues.length).length, 'support exceptions');
       else report(result);
     }
     if (args.json) process.stdout.write(stableJson({ schema: 1, build, chromium: browser.version(), results }));

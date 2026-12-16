@@ -11,7 +11,7 @@ const args = parseArgs(process.argv.slice(2));
 const dir = path.resolve(ROOT, args.dir || 'dist');
 const layouts = { mobile: [390, 844], desktop: [1440, 900], compact: [320, 568], landscape: [844, 390] };
 const gallery = fs.readFileSync(path.join(dir, 'index.html'), 'utf8');
-const links = Array.from(gallery.matchAll(/data-tour="([^"]+)"/g), m => m[1].replaceAll('&amp;', '&'));
+const links = Array.from(gallery.matchAll(/data-tour="([^"]+)"/g), m => m[1].replaceAll('&amp;', '&')).filter(link => link.includes('entry=gallery'));
 assert.equal(links.length, showcase.length);
 const shots = args.shots && path.resolve(args.shots);
 if (shots) fs.mkdirSync(shots, { recursive: true });
@@ -83,7 +83,7 @@ try {
         const hook = loc('.st-uncloud-pair');
         assert.ok((await hook.textContent()).includes(story.alternative));
         assert.equal(await hook.locator('strong').textContent(), story.app);
-        assert.equal(await hook.locator('b').textContent(), 'Uncloud');
+        assert.equal(await hook.locator('b').textContent(), 'UnCloud');
         assert.equal(await loc('.st-try').getAttribute('aria-describedby'), await loc('.st-uncloud').getAttribute('id'));
         await fits('.st-demo-pin');
         await hit(touch ? '.st-demo-pin' : '.st-try');
@@ -100,8 +100,13 @@ try {
         assert.equal(await shell.locator('a[target="_blank"][rel~="noopener"][rel~="noreferrer"]').count(), 4);
         assert.equal(await loc('.st-uncloud-app').getAttribute('href'), 'https://hub.ci.computer/store/' + story.slug);
         assert.equal(await loc('.st-uncloud-alternatives').getAttribute('href'), hubAlternatives);
+        assert.match(await loc('.st-uncloud-alternatives').textContent(), /UnCloud your life/);
         const shop = new URL(await loc('.st-uncloud-shop').getAttribute('href'));
-        assert.equal(shop.origin + shop.pathname, 'https://ci.computer/core');
+        assert.equal(shop.origin + shop.pathname, id === 'seraphine'
+          ? 'https://ci.computer/store/p/server-on-a-stick' : 'https://ci.computer/core');
+        const firstOffer = loc('.st-demo-footer a');
+        assert.equal((await firstOffer.textContent())!.trim().toLowerCase(), (id === 'seraphine'
+          ? 'Explore Server on a Stick' : id === 'mesamariposa' ? 'Download Hub' : 'Shop Core').toLowerCase());
         assert.deepEqual([...shop.searchParams].sort(), Object.entries({ ...defaults, ...incoming }).sort());
         const download = new URL(await loc('.st-uncloud-download').getAttribute('href'));
         assert.equal(download.origin + download.pathname, 'https://ci.computer/download');
@@ -113,7 +118,8 @@ try {
             const button = '.demo-aurora button';
             await hit(button);
             assert.equal(await loc(button).getAttribute('aria-pressed'), 'true');
-            await page.waitForTimeout(reduced ? 150 : 1550);
+            if (!reduced) await page.waitForFunction(() => /TV on/i.test(document.querySelector('.demo-aurora small')?.textContent || ''), undefined, {timeout: 20000});
+            assert.match(await loc('.demo-aurora small').innerText(),/10%/);
             break;
           }
           case 'mesamariposa': {
@@ -124,6 +130,12 @@ try {
             await hit('.vinyl-controls button');
             await page.waitForSelector('.vinyl-head:not([hidden])');
             await hit('.vinyl-controls button');
+            await hit('.vinyl-controls button:nth-child(2)');
+            await page.waitForSelector('.vinyl-head:not([hidden])');
+            await hit('.vinyl-controls button:nth-child(3)');
+            assert.equal(await slider.inputValue(), '0');
+            await hit('.vinyl-controls button:nth-child(3)');
+            assert.equal(await slider.inputValue(), '0.1');
             break;
           }
           case 'studio-loft':
@@ -132,6 +144,11 @@ try {
               await hit(button);
               assert.equal(await loc(button).getAttribute('aria-pressed'), 'true');
             }
+            await loc('.ci-demo-loft button:has-text("Linen")').focus();
+            await page.keyboard.press('ArrowLeft');
+            await hit('.loft-comparison button');
+            await hit('.loft-comparison button:nth-child(2)');
+            assert.match(await loc('#loft-stock').innerText(), /Kraft.*Linen/);
             break;
           case 'seraphine': {
             const input = loc('.receipt-query input');
@@ -145,10 +162,20 @@ try {
             break;
           }
           case 'lakecabin':
-            await hit('.ci-demo-lake button:last-child');
+            assert.equal(await page.locator('.ci-demo-lake input').count(), reduced ? 0 : 1);
+            if (!reduced) {
+              await loc('.ci-demo-lake input').focus();
+              await page.keyboard.press('End');
+              assert.equal(await loc('.ci-demo-lake [data-step]').innerText(), '3 of 3');
+              await page.keyboard.press('Home');
+              await expectQuestion();
+            }
+            await hit('.ci-demo-lake [data-next]');
             await expectQuestion();
-            await hit('.ci-demo-lake button:last-child');
-            assert.match(await loc('.ci-demo-lake-caption').innerText(), /Core/);
+            await hit('.ci-demo-lake [data-next]');
+            assert.equal(await loc('.ci-demo-lake-caption').isVisible(), false);
+            assert.match(await loc('.st-uncloud-outcome').innerText(), /7:14 AM.*Core/);
+            assert.ok((await shell.locator('[role="status"]').textContent()).includes(story.payoff));
             break;
         }
         await page.waitForTimeout(240);
@@ -167,6 +194,16 @@ try {
           assert.ok(reachable, selector + ' is obscured');
         }
         await shot('links');
+        await hit('.st-demo-replay');
+        await page.waitForFunction(() => {
+          const v = document.querySelector<HTMLVideoElement>('.st-demo-movie video');
+          return v && v.currentTime>0 && Math.abs(v.duration - 18) < 0.025;
+        });
+        assert.equal(await loc('.st-demo-movie video').getAttribute('src'), './portal/uncloud/'+id+'.mp4');
+        await shot('replay');
+        await hit('.st-demo-movie button');
+        await page.waitForSelector('.st-demo-movie', {state:'detached'});
+        assert.ok(await loc('.st-demo-replay').evaluate(e => e === document.activeElement));
         if (id === 'seraphine') {
           const input = loc('.receipt-query input');
           await input.fill('bench');
@@ -177,6 +214,12 @@ try {
           await input.fill('');
           await expectQuestion();
           assert.equal(await shell.locator('[role="status"]').textContent(), '');
+        }
+        if (id !== 'seraphine') {
+          await hit('.st-demo-replay');
+          await hit('.st-demo-movie button:last-child');
+          await page.waitForSelector('.st-demo-movie', {state:'detached'});
+          await expectQuestion();
         }
         assert.equal(await loc('.vh').getAttribute('data-beat'), entry.beat);
         if (touch) await hit('.st-demo-close');

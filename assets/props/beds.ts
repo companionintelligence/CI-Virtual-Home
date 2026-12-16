@@ -55,9 +55,9 @@ registerProps({
       const wood = std(colors.wood, { roughness: 0.5 });
       legs(g, ctx, { w, d, h: 0.3, mat: wood });
       g.add(box(w, 0.12, d, wood, 0, 0.3, 0));                              // rails + slat deck
-      g.add(box(w, 0.5, 0.05, wood, 0, 0.65, -d / 2 + 0.025));             // headboard
+      g.add(box(w, 0.54, 0.05, wood, 0, 0.63, -d / 2 + 0.025));             // headboard
       g.add(box(w, 0.14, 0.05, wood, 0, 0.43, d / 2 - 0.025));             // footboard
-      bedding(g, ctx, { w: w - 0.06, d: d - 0.1, y: 0.36, duvet: duvetColor(it, ctx), pillows: w > 1.3 ? 2 : 1 });
+      bedding(g, ctx, { w: w - 0.06, d: d - 0.13, y: 0.36, duvet: duvetColor(it, ctx), pillows: w > 1.3 ? 2 : 1 });
       return g;
     },
     iso: [
@@ -79,15 +79,16 @@ registerProps({
       const duvet = duvetColor(it, ctx), other = duvet === colors.accent ? colors.fabric : colors.accent;
       const swap = rng() < 0.5;
       for (const [i, y] of [[0, 0.25], [1, 1.2]]) {
-        g.add(box(w, 0.12, d, wood, 0, y + 0.06, 0));                                          // tier frame
-        g.add(box(w, 0.3, 0.04, wood, 0, y + 0.12 + 0.15, -d / 2 + 0.02));                     // head panel
-        g.add(box(w, 0.18, 0.04, wood, 0, y + 0.12 + 0.09, d / 2 - 0.02));                     // foot panel
-        bedding(g, ctx, { w: w - 0.1, d: d - 0.1, y: y + 0.12, duvet: (i === 0) === swap ? duvet : other, pillows: 1, thick: 0.16 });
+        g.add(box(w, 0.12, d - 0.14, wood, 0, y + 0.06, 0));                                          // tier frame
+        g.add(box(w - 0.14, 0.42, 0.07, wood, 0, y + 0.21, -d / 2 + 0.035));                     // head panel
+        g.add(box(w - 0.14, 0.3, 0.07, wood, 0, y + 0.15, d / 2 - 0.035));                     // foot panel
+        bedding(g, ctx, { w: w - 0.11, d: d - 0.17, y: y + 0.12, duvet: (i === 0) === swap ? duvet : other, pillows: 1, thick: 0.16 });
       }
       guardRail(g, ctx, { x: -w / 2 + 0.02, z0: -d / 2 + 0.07, len: d - 0.14, y: 1.62, yBase: 1.32, mat: wood });          // full rail, far side
       guardRail(g, ctx, { x: w / 2 - 0.02, z0: -d / 2 + 0.07, len: (d - 0.14) * 0.55, y: 1.62, yBase: 1.32, mat: wood });   // near side stops for the ladder
       const l = ladder(ctx, { y0: 0, y1: 1.64, width: 0.4, mat: wood, rungs: 5 });         // near side, foot end, standing on the floor
       l.position.set(w / 2 + 0.06, 0, d / 2 - 0.45); l.rotation.y = Math.PI / 2; g.add(l);
+      for (const s of [-1, 1]) g.add(box(0.0425, 0.04, 0.03, wood, w / 2 + 0.02125, 1.26, l.position.z + s * 0.2)); // ladder brackets
       return g;
     },
     iso: [
@@ -110,7 +111,7 @@ registerProps({
       legs(g, ctx, { w, d, h: 0.18, size: 0.05, mat: wood });
       g.add(box(w, 0.1, d, wood, 0, 0.2, 0));                                       // platform
       g.add(box(w, 0.55, 0.06, wood, 0, 0.25 + 0.275, -d / 2 + 0.03));               // back panel to 0.8
-      for (const s of [-1, 1]) g.add(box(0.06, 0.4, d, wood, s * (w / 2 - 0.03), 0.45, 0));   // arms to 0.65
+      for (const s of [-1, 1]) g.add(box(0.06, 0.4, d - 0.06, wood, s * (w / 2 - 0.03), 0.45, 0.03));   // arms to 0.65
       g.add(box(w - 0.12, 0.18, d - 0.06, fab, 0, 0.34, 0.03));                     // mattress 0.25..0.43
       const bolsterR = 0.11;
       for (const s of [-1, 1]) {                                                    // bolsters along z at each end
@@ -120,7 +121,10 @@ registerProps({
       const n = 3, cw = (w - 0.12 - 2 * (bolsterR * 2 + 0.06)) / n - 0.04;         // back cushions between the bolsters
       for (let i = 0; i < n; i++) {
         const c = box(cw, 0.34, 0.1, std(rng() < 0.4 ? colors.accent : mix(colors.fabric2, colors.linen, 0.3), { roughness: 0.9 }), (i - (n - 1) / 2) * (cw + 0.04), 0.43 + 0.17, -d / 2 + 0.06 + 0.06);
-        c.rotation.x = -0.12; g.add(c);
+        c.rotation.x = -0.12;
+        c.position.y = 0.43 + 0.17 * Math.cos(0.12) + 0.05 * Math.sin(0.12);
+        c.position.z += 0.012;
+        g.add(c);
       }
       return g;
     },
@@ -148,7 +152,7 @@ registerProps({
       }
       for (const s of [-1, 1]) {                                                        // top rails
         g.add(box(w - 2 * pi, 0.05, 0.05, wood, 0, H - 0.12, s * (d / 2 - pi)));
-        g.add(box(0.05, 0.05, d - 2 * pi, wood, s * (w / 2 - pi), H - 0.12, 0));
+        g.add(box(0.05, 0.05, d - 2 * pi - 0.05, wood, s * (w / 2 - pi), H - 0.12, 0));
       }
       g.add(box(w - 2 * pi, 0.2, d - 2 * pi, wood, 0, 0.36, 0));                        // frame 0.26..0.46
       g.add(box(w - 2 * pi, 0.62, 0.05, wood, 0, 0.46 + 0.31, -d / 2 + pi));             // headboard to 1.08
@@ -172,7 +176,7 @@ registerProps({
       const w = it.w || 1.6, d = it.d || 2.1, H = it.h || 2.2, g = group('Canopy Bed');
       const wood = std(colors.wood, { roughness: 0.5 });
       const metal = std(colors.metal, { metalness: 0.75, roughness: 0.35 });
-      const linen = std(colors.linen, { roughness: 0.95, side: THREE.DoubleSide });
+      const linen = std(colors.linen, { roughness: 0.95 });  // closed sheet and valance boxes
       const pr = 0.02;
       for (const [sx, sz] of CORNERS) {
         const p = new THREE.Mesh(new THREE.CylinderGeometry(pr, pr, H - 0.02, 8), metal);
@@ -180,18 +184,18 @@ registerProps({
       }
       for (const s of [-1, 1]) {                                                        // top frame
         g.add(box(w, 0.03, 0.03, metal, 0, H - 0.06, s * (d / 2 - pr)));
-        g.add(box(0.03, 0.03, d, metal, s * (w / 2 - pr), H - 0.06, 0));
+        g.add(box(0.03, 0.03, d - 2 * pr - 0.03, metal, s * (w / 2 - pr), H - 0.06, 0));
       }
       g.add(box(w + 0.1, 0.02, d + 0.1, linen, 0, H - 0.01, 0));                        // the canopy sheet, overhanging
       for (const s of [-1, 1]) g.add(box(w + 0.1, 0.08, 0.02, linen, 0, H - 0.06, s * (d / 2 + 0.04)));   // valance
       for (const s of [-1, 1]) {                                                        // gathered drapes at the head posts
-        const dr = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.09, H - 0.35, 9), std(mix(colors.linen, colors.fabric2, 0.3), { roughness: 0.95 }));
-        dr.position.set(s * (w / 2 - 0.1), (H - 0.35) / 2 + 0.05, -d / 2 + 0.1); dr.castShadow = true; g.add(dr);
+        const dr = new THREE.Mesh(new THREE.CylinderGeometry(0.038, 0.055, H - 0.38, 9), std(mix(colors.linen, colors.fabric2, 0.3), { roughness: 0.95 }));
+        dr.position.set(s * (w / 2 - 0.01), (H - 0.38) / 2 + 0.36, -d / 2 + 0.12); dr.castShadow = true; g.add(dr);
       }
       legs(g, ctx, { w: w - 0.1, d: d - 0.1, h: 0.22, size: 0.05, mat: wood });
       g.add(box(w - 0.06, 0.16, d - 0.06, wood, 0, 0.28, 0));                            // frame 0.2..0.36
       g.add(box(w - 0.06, 0.55, 0.06, std(colors.fabric2, { roughness: 0.9 }), 0, 0.36 + 0.275, -d / 2 + 0.03));   // upholstered headboard to 0.91
-      bedding(g, ctx, { w: w - 0.16, d: d - 0.16, y: 0.36, duvet: duvetColor(it, ctx), pillows: 2 });
+      bedding(g, ctx, { w: w - 0.16, d: d - 0.16, y: 0.36, headboard: 0.91, duvet: duvetColor(it, ctx), pillows: 2 });
       return g;
     },
     iso: [
@@ -215,7 +219,7 @@ registerProps({
       const bl = d * 0.62;
       const dv = box(w + 0.04, 0.06, bl, duvet, 0.03, 0.25, d / 2 - bl / 2 + 0.02); dv.rotation.y = (rng() - 0.5) * 0.08; g.add(dv);   // thrown back, a little askew
       const fold = box(w * 0.7, 0.05, 0.22, duvet, w * 0.12, 0.305, d / 2 - bl + 0.1); fold.rotation.y = (rng() - 0.5) * 0.2; g.add(fold);
-      for (const s of [-1, 1]) { const p = box(Math.min(0.6, w / 2 - 0.06), 0.1, 0.42, linen, s * (w / 4 + 0.02), 0.27, -d / 2 + 0.28); p.rotation.x = 0.08; p.rotation.y = s * (rng() - 0.5) * 0.15; g.add(p); }
+      for (const s of [-1, 1]) { const p = box(Math.min(0.6, w / 2 - 0.06), 0.1, 0.42, linen, s * w / 4, 0.27, -d / 2 + 0.28); p.rotation.y = s * (rng() - 0.5) * 0.15; g.add(p); }
       return g;
     },
     iso: [
@@ -234,7 +238,7 @@ registerProps({
       const pastel = mix(rng() < 0.5 ? colors.accent : colors.fabric2, 0xffffff, 0.5);   // a nursery pastel, still the house's own colour
       const duvet = it.color ? hex(it.color) : rng() < 0.5 ? colors.accent : pastel;
       legs(g, ctx, { w, d, h: 0.14, size: 0.05, mat: wood });
-      g.add(box(w, 0.08, d, wood, 0, 0.16, 0));                                  // frame 0.12..0.2
+      g.add(box(w, 0.08, d - 0.08, wood, 0, 0.16, 0));                                  // frame 0.12..0.2
       g.add(box(w, 0.43, 0.04, wood, 0, 0.12 + 0.215, -d / 2 + 0.02));           // head panel to 0.55
       g.add(box(w, 0.3, 0.04, wood, 0, 0.12 + 0.15, d / 2 - 0.02));              // foot panel to 0.42
       const rl = d * 0.55;
@@ -243,7 +247,7 @@ registerProps({
         g.add(box(0.03, 0.03, rl, wood, x, 0.5, -d / 2 + 0.04 + rl / 2));
         for (let i = 0; i <= 3; i++) g.add(box(0.02, 0.3, 0.02, wood, x, 0.35, -d / 2 + 0.08 + (rl - 0.08) * (i / 3)));
       }
-      bedding(g, ctx, { w: w - 0.08, d: d - 0.1, y: 0.2, duvet, pillows: 1, thick: 0.13, pillowD: 0.28, cover: 0.55 });
+      bedding(g, ctx, { w: w - 0.1, d: d - 0.11, y: 0.2, duvet, pillows: 1, thick: 0.13, pillowD: 0.28, cover: 0.55 });
       return g;
     },
     iso: [
@@ -265,16 +269,11 @@ registerProps({
       const metal = std(colors.metal, { metalness: 0.7, roughness: 0.35 });
       const hw = w + 0.2, hz = -d / 2 + 0.06;
       g.add(box(hw, H - 0.1, 0.08, fab, 0, 0.1 + (H - 0.1) / 2, hz - 0.02));                // headboard slab
-      const n = 5, cw = (hw - 0.1) / n - 0.03;
-      for (let i = 0; i < n; i++) g.add(box(cw, H - 0.24, 0.05, std(mix(fabric, 0xffffff, 0.06), { roughness: 0.92 }), (i - (n - 1) / 2) * (cw + 0.03), 0.17 + (H - 0.24) / 2, hz + 0.045));   // channels
+      const n = 5, cw = (hw - 0.1) / n - 0.03, channelH = H - 0.07 - 0.36;
+      for (let i = 0; i < n; i++) g.add(box(cw, channelH, 0.05, std(mix(fabric, 0xffffff, 0.06), { roughness: 0.92 }), (i - (n - 1) / 2) * (cw + 0.03), 0.36 + channelH / 2, hz + 0.045));   // channels
       legs(g, ctx, { w: w - 0.1, d: d - 0.2, h: 0.1, size: 0.05, mat: metal });
       g.add(box(w, 0.26, d - 0.08, fab, 0, 0.1 + 0.13, 0.04));                             // upholstered base 0.1..0.36
-      bedding(g, ctx, { w: w - 0.1, d: d - 0.2, y: 0.36, z: 0.04, duvet: duvetColor(it, ctx), pillows: 2 });
-      const flip = rng() < 0.5;
-      for (const s of [-1, 1]) {                                                            // two cushions in front of the pillows, one accent, one fabric2
-        const c = box(0.42, 0.1, 0.3, std((s < 0) === flip ? colors.accent : colors.fabric2, { roughness: 0.95 }), s * (w / 4 - 0.02), 0.56 + 0.05, -d / 2 + 0.6);
-        c.rotation.x = 0.3; g.add(c);
-      }
+      bedding(g, ctx, { w: w - 0.1, d: d - 0.2, y: 0.36, z: 0.04, headboard: H, duvet: duvetColor(it, ctx), pillows: 2, pair: rng() < 0.5 ? -1 : 1 });
       return g;
     },
     iso: [
@@ -336,13 +335,14 @@ registerProps({
       const wood = std(colors.wood, { roughness: 0.5 });
       for (const [sx, sz] of CORNERS) g.add(box(0.07, H, 0.07, wood, sx * (w / 2 - 0.035), H / 2, sz * (d / 2 - 0.035)));
       const y = 1.2;
-      g.add(box(w, 0.12, d, wood, 0, y + 0.06, 0));                                             // bed frame
-      g.add(box(w, 0.32, 0.04, wood, 0, y + 0.12 + 0.16, -d / 2 + 0.02));                        // head panel
-      bedding(g, ctx, { w: w - 0.1, d: d - 0.1, y: y + 0.12, duvet: duvetColor(it, ctx), pillows: 1, thick: 0.16 });
+      g.add(box(w, 0.12, d - 0.14, wood, 0, y + 0.06, 0));                                             // bed frame
+      g.add(box(w - 0.14, 0.44, 0.07, wood, 0, y + 0.22, -d / 2 + 0.035));                        // head panel
+      bedding(g, ctx, { w: w - 0.11, d: d - 0.17, y: y + 0.12, duvet: duvetColor(it, ctx), pillows: 1, thick: 0.16 });
       for (const s of [-1, 1]) guardRail(g, ctx, { x: s * (w / 2 - 0.02), z0: -d / 2 + 0.07, len: d - 0.14, y: H - 0.13, yBase: y + 0.12, mat: wood });
       const l = ladder(ctx, { y0: 0, y1: y + 0.4, width: 0.42, mat: wood, rungs: 4 }); l.position.z = d / 2 + 0.03; g.add(l);      // at the foot, standing on the floor
-      g.add(box(w - 0.14, 0.04, 0.6, wood, 0, 0.74, -d / 2 + 0.07 + 0.3));                       // desk slab under the head end
-      g.add(box(w - 0.14, 0.03, 0.22, wood, 0, 1.0, -d / 2 + 0.07 + 0.11));                      // a shelf above it
+      for (const s of [-1, 1]) g.add(box(0.03, 0.04, 0.0825, wood, s * 0.21, y + 0.06, d / 2 - 0.02875)); // ladder brackets
+      g.add(box(w - 0.14, 0.04, 0.67, wood, 0, 0.74, -d / 2 + 0.335));                       // desk slab under the head end
+      g.add(box(w - 0.14, 0.03, 0.29, wood, 0, 1.0, -d / 2 + 0.145));                      // a shelf above it
       return g;
     },
     iso: [
@@ -362,7 +362,7 @@ registerProps({
       const fab = std(it.color ? hex(it.color) : colors.fabric2, { roughness: 0.95 });
       const r = 0.08;
       g.add(box(w, 0.06, d, fab, 0, 0.03, 0));                                                     // base
-      g.add(box(w - 2 * r, 0.03, d - 2 * r, std(mix(colors.linen, colors.fabric2, 0.15), { roughness: 0.95 }), 0, 0.075, 0));   // cushion
+      g.add(box(w - 3 * r, 0.03, d - 2.5 * r, std(mix(colors.linen, colors.fabric2, 0.15), { roughness: 0.95 }), 0, 0.075, r / 8));   // cushion
       const ry = 0.06 + r * 0.75;
       const back = new THREE.Mesh(new THREE.CylinderGeometry(r, r, w - 2 * r, 10), fab); back.rotation.z = Math.PI / 2; back.position.set(0, ry, -d / 2 + r); back.castShadow = true; g.add(back);
       for (const s of [-1, 1]) {
@@ -408,14 +408,14 @@ registerProps({
       const w = it.w || 1.6, d = it.d || 2.3, g = group('Sleigh Bed'), wood = std(colors.wood, { roughness: 0.45 });
       const scroll = (y0, h, z, dir) => {   // a board curling outward at its top: a slab and a half-cylinder roll
         g.add(box(w + 0.16, h, 0.06, wood, 0, y0 + h / 2, z));
-        const roll = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, w + 0.16, 16, 1, false, 0, Math.PI), wood);
+        const roll = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, w + 0.14, 16, 1, false, 0, Math.PI), wood);
         roll.rotation.z = Math.PI / 2; roll.rotation.x = dir > 0 ? 0 : Math.PI; roll.position.set(0, y0 + h, z + dir * 0.03); roll.castShadow = true; g.add(roll);
       };
       scroll(0, 1.05, -d / 2 + 0.03, -1);
       scroll(0, 0.62, d / 2 - 0.03, 1);
       for (const s of [-1, 1]) g.add(box(0.06, 0.22, d - 0.12, wood, s * (w / 2 + 0.02), 0.3, 0));   // side rails
-      g.add(box(w, 0.08, d - 0.12, std(colors.wood, { roughness: 0.7 }), 0, 0.3, 0));                     // deck
-      beddingQuilt(g, ctx, it, { w: w - 0.04, d: d - 0.24, y: 0.34, duvet: duvetColor(it, ctx), pillows: 2 });
+      g.add(box(w - 0.02, 0.08, d - 0.12, std(colors.wood, { roughness: 0.7 }), 0, 0.3, 0));                     // deck
+      beddingQuilt(g, ctx, it, { w: w - 0.065, d: d - 0.24, y: 0.34, duvet: duvetColor(it, ctx), pillows: 2 });
       return g;
     },
     iso: [
@@ -434,11 +434,11 @@ registerProps({
       const up = it.color ? hex(it.color) : colors.fabric2, fab = std(up, { roughness: 0.9 }), seam = std(mix(up, 0x000000, 0.18), { roughness: 0.9 });
       const hw = w + 0.24, hz = -d / 2 + 0.04;
       g.add(box(hw, 1.25, 0.1, fab, 0, 0.1 + 0.625, hz));                                  // headboard
-      g.add(box(hw - 0.12, 1.13, 0.012, seam, 0, 0.1 + 0.625, hz + 0.056));                 // its stitched panel
-      g.add(box(hw - 0.16, 1.09, 0.02, fab, 0, 0.1 + 0.625, hz + 0.066));
-      for (const s of [-1, 1]) g.add(box(0.12, 1.2, 0.3, fab, s * (hw / 2 - 0.06), 0.1 + 0.6, hz + 0.1));   // wings
+      g.add(box(w, 1.13, 0.012, seam, 0, 0.1 + 0.625, hz + 0.056));                 // its stitched panel
+      g.add(box(w - 0.04, 1.09, 0.02, fab, 0, 0.1 + 0.625, hz + 0.072));
+      for (const s of [-1, 1]) g.add(box(0.1, 1.2, 0.2, fab, s * (hw / 2 - 0.05), 0.1 + 0.6, hz + 0.15));   // wings
       legs(g, ctx, { w: w - 0.1, d: d - 0.2, h: 0.1, size: 0.04, mat: std(colors.wood, { roughness: 0.5 }) });
-      g.add(box(w + 0.04, 0.26, d - 0.1, fab, 0, 0.23, 0.05));
+      g.add(box(w + 0.04, 0.26, d - 0.13, fab, 0, 0.23, 0.065));
       const duvet = rng() < 0.5 ? colors.linen : mix(colors.accent, colors.linen, 0.45);
       beddingQuilt(g, ctx, it, { w: w - 0.06, d: d - 0.22, y: 0.36, z: 0.06, duvet: it.quilt ? colors.accent : duvet, pillows: 2 });
       return g;
@@ -457,14 +457,22 @@ registerProps({
       const { std, box, group, colors } = ctx;
       const w = it.w || 0.96, d = it.d || 2.0, g = group('House Bed'), wood = std(colors.wood, { roughness: 0.5 });
       const t = 0.045, H = 1.6;
-      g.add(box(w, 0.1, d, wood, 0, 0.12, 0));
-      for (const s of [-1, 1]) g.add(box(t, 0.14, d, wood, s * (w / 2 - t / 2), 0.13, 0));
+      g.add(box(w - 2 * t, 0.1, d, wood, 0, 0.12, 0));
+      for (const s of [-1, 1]) g.add(box(t, 0.14, d - 2 * t, wood, s * (w / 2 - t / 2), 0.13, 0));
       for (const z of [-d / 2 + t / 2, d / 2 - t / 2]) {
         for (const s of [-1, 1]) g.add(box(t, 1.1, t, wood, s * (w / 2 - t / 2), 0.55, z));   // posts
-        for (const s of [-1, 1]) { const r = box(t, Math.hypot(w / 2, H - 1.1) + 0.03, t, wood, s * w / 4, (1.1 + H) / 2, z); r.rotation.z = s * Math.atan2(w / 2, H - 1.1); g.add(r); }   // rafters
+        // Cut the rafter ends vertically against the ridge. The eaves project past the thinner posts.
+        for (const s of [-1, 1]) {
+          const run = w / 2, rise = H - 1.1;
+          const r = box(run, t, t * 0.8, wood, s * (run + t) / 2, (1.1 + H) / 2, z);
+          const p = r.geometry.attributes.position;
+          for (let i = 0; i < p.count; i++) p.setY(i, p.getY(i) - s * p.getX(i) * rise / run);
+          r.geometry.computeVertexNormals();
+          g.add(r);
+        }
       }
-      g.add(box(t, t, d, wood, 0, H - t / 2, 0));                                                    // ridge
-      beddingQuilt(g, ctx, it, { w: w - 0.1, d: d - 0.1, y: 0.17, duvet: duvetColor(it, ctx), pillows: 1, thick: 0.16 });
+      g.add(box(t, t, d, wood, 0, H, 0));                                                    // ridge
+      beddingQuilt(g, ctx, it, { w: w - 0.12, d: d - 0.1, y: 0.17, duvet: duvetColor(it, ctx), pillows: 1, thick: 0.16 });
       return g;
     },
     iso: [

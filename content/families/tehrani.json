@@ -207,8 +207,8 @@
         "from": "front"
       },
       "popup": {
-        "title": "The courier stops at the shop",
-        "body": "The courier leaves the Core with Nasrin at the shop door. Saeed carries the package up the stairs to the flat."
+        "title": "A delivery for the upstairs flat",
+        "body": "Nasrin meets the courier at the building entrance. Saeed carries their Companion Core up the stairs to the flat above her stationery shop."
       }
     },
     {
@@ -374,8 +374,8 @@
         "side": "right"
       },
       "popup": {
-        "title": "One start page for the Core",
-        "body": "Homarr puts the apps on the Core on one start page. The laptops open it first, so nobody has to remember an address.",
+        "title": "One shared start page",
+        "body": "Both laptops open Homarr first. The couple can find their apps on the Core without looking up a separate address for each one.",
         "chips": [
           "Homarr"
         ]
@@ -470,8 +470,8 @@
         "eye": "seated"
       },
       "popup": {
-        "title": "Barberry lists what is unchecked",
-        "body": "A long investigation's notes sit in Obsidian as plain files. Barberry lists the claims with no source, and Saeed checks each one.",
+        "title": "Checking the sources",
+        "body": "Saeed moved his reporting notes from Evernote to plain files in Obsidian on his Core. Barberry flags missing sources. Saeed checks each one.",
         "chips": [
           "Obsidian",
           "alternative to Evernote"
@@ -494,7 +494,7 @@
       "chapter": "nook",
       "member": "saeed",
       "category": "productivity",
-      "segment": "consumer",
+      "segment": "small-business",
       "app": {
         "id": "archivebox",
         "replaces": [
@@ -512,8 +512,8 @@
         "from": "left"
       },
       "popup": {
-        "title": "The page was gone that week",
-        "body": "A council page Saeed quoted is taken down the week the story runs. ArchiveBox kept a dated copy on the Core, so he can show what it said.",
+        "title": "The editor wants the original wording",
+        "body": "The council takes down the grant notice just as Saeed’s editor queries a quote. Saeed opens the dated copy in ArchiveBox on the Core and checks the wording.",
         "chips": [
           "ArchiveBox",
           "alternative to Instapaper"
@@ -521,11 +521,11 @@
       },
       "detail": {
         "before": "Saeed saved pages to read later in Instapaper, and a page he cited had no copy beside his draft.",
-        "after": "ArchiveBox saves a searchable, dated copy of each page he cites on the Core. The copy opens when the live page no longer does.",
+        "after": "ArchiveBox keeps a dated copy on the Core. Saeed can check a disputed quote against the notice he read when he took the assignment.",
         "steps": [
-          "Paste the page's address into ArchiveBox",
-          "Let it save a dated copy",
-          "Open the copy if the page changes"
+          "Save the grant notice in ArchiveBox",
+          "Check the date on the copy",
+          "Read the original wording back to the editor"
         ],
         "fact": "ArchiveBox keeps your own searchable archive of web pages."
       }
@@ -535,7 +535,7 @@
       "chapter": "nook",
       "member": "saeed",
       "category": "productivity",
-      "segment": "consumer",
+      "segment": "small-business",
       "app": {
         "id": "kimai",
         "replaces": []
@@ -556,19 +556,19 @@
         "side": "left"
       },
       "popup": {
-        "title": "Hours per piece, summed weekly",
-        "body": "Saeed times each commission in Kimai on the Core. On Friday the hours for each piece are already added up for the invoice.",
+        "title": "Two papers, two invoices",
+        "body": "Saeed spends the morning on the grant story and the afternoon covering a match. On Friday he uses Kimai’s hours per client to bill each paper.",
         "chips": [
           "Kimai"
         ]
       },
       "detail": {
         "before": "Saeed guessed his hours for each commission on Friday evening and invoiced from memory.",
-        "after": "Kimai times each piece as he works and reports the hours per client on the Core.",
+        "after": "Saeed gives each commission its own project in Kimai on the Core. The client reports show how many hours to bill each paper.",
         "steps": [
-          "Start the timer on a piece",
-          "Stop it when he leaves the desk",
-          "Read the hours per client on Friday"
+          "Start the timer for the grant story",
+          "Switch projects before covering the match",
+          "Check each paper’s hours before invoicing"
         ],
         "fact": "Kimai tracks time per project and client, with reports."
       }
@@ -578,7 +578,7 @@
       "chapter": "nook",
       "member": "saeed",
       "category": "creative",
-      "segment": "consumer",
+      "segment": "small-business",
       "app": {
         "id": "drawio",
         "replaces": [
@@ -596,8 +596,8 @@
         "side": "right"
       },
       "popup": {
-        "title": "A decision drawn as a flowchart",
-        "body": "Saeed draws how a funding decision passed through three committees in draw.io on the Core. Each shape is a committee, and each arrow is a vote.",
+        "title": "Who approved the grant?",
+        "body": "The paper wants a diagram beside Saeed’s story. In draw.io on the Core he draws three committees and marks the one that approved the grant.",
         "chips": [
           "draw.io",
           "alternative to Lucidchart"
@@ -605,11 +605,11 @@
       },
       "detail": {
         "before": "His flowcharts lived in Lucidchart, away from the notes they explained.",
-        "after": "draw.io opens in a browser tab from the Core, and the chart is a file beside the story's notes.",
+        "after": "Saeed keeps the draw.io file beside his reporting notes on the Core. He checks the diagram against the minutes before it goes to the paper.",
         "steps": [
           "Draw a shape for each committee",
-          "Join the shapes with arrows for the votes",
-          "Save the chart with the story's notes"
+          "Mark the vote that released the funds",
+          "Check the dates against the minutes"
         ],
         "fact": "draw.io draws flowcharts, floor plans and network maps in the browser."
       }
@@ -619,7 +619,7 @@
       "chapter": "nook",
       "member": "saeed",
       "category": "productivity",
-      "segment": "consumer",
+      "segment": "small-business",
       "app": {
         "id": "cryptpad",
         "replaces": [
@@ -649,20 +649,20 @@
         "from": "right"
       },
       "popup": {
-        "title": "A sensitive draft in one pad",
-        "body": "Saeed drafts a long piece about a source in CryptPad on the Core. The pad stays on the Core until he decides to share it.",
+        "title": "A shorter piece for print",
+        "body": "The editor has room for half the story. Saeed opens a fresh pad in CryptPad on the Core and cuts the grant piece down to one column.",
         "chips": [
           "CryptPad",
           "alternative to Google Workspace"
         ]
       },
       "detail": {
-        "before": "Saeed drafted sensitive pieces in a Google Workspace document, and every revision stayed in that account.",
-        "after": "CryptPad keeps the draft as one pad on the Core, and Saeed shares it only when he chooses.",
+        "before": "In Google Workspace, Saeed kept writing over the long draft as the space in the paper shrank.",
+        "after": "Saeed keeps the full article and the print version in separate pads on the Core. He can still use the longer piece for the weekend edition.",
         "steps": [
-          "Start a pad for the piece",
-          "Write the draft in it",
-          "Share the pad when the piece is ready"
+          "Start a second pad for the print edition",
+          "Copy the full draft into it",
+          "Trim the copy to one column"
         ],
         "fact": "CryptPad lets you write, draw and plan together."
       }
@@ -797,8 +797,8 @@
         "from": "left"
       },
       "popup": {
-        "title": "Every customer in one record",
-        "body": "Schools and offices reorder every term. Twenty keeps each customer, last term's order and a call-back date in one record.",
+        "title": "When to call the school",
+        "body": "Schools and offices reorder every term. Nasrin keeps a record for each customer in Twenty, with the last order and a date to call back.",
         "chips": [
           "Twenty",
           "alternative to Salesforce"
@@ -838,8 +838,8 @@
         "side": "left"
       },
       "popup": {
-        "title": "Counting visits to the order page",
-        "body": "Nasrin checks how many people looked at the new notebook range. Umami keeps those visit counts on the Core, so the order page's visitor data stays in her hands.",
+        "title": "Notebook page visits",
+        "body": "From the sofa, Nasrin checks the weekly visits to the order page in Umami. She compares the new notebook range with the old one.",
         "chips": [
           "Umami",
           "alternative to Google Analytics"
@@ -983,8 +983,8 @@
         "eye": "seated"
       },
       "popup": {
-        "title": "The bedding wash repeats itself",
-        "body": "Nasrin sets the bedding wash as a recurring job in Vikunja on the Core. A reminder comes every second Sunday, and she ticks it off at the machine.",
+        "title": "A reminder to wash the bedding",
+        "body": "Every other Sunday, Vikunja reminds Nasrin to wash the bedding. She ticks it off at the machine, and the task repeats in a fortnight.",
         "chips": [
           "Vikunja",
           "alternative to Todoist"
@@ -1195,8 +1195,8 @@
         "side": "left"
       },
       "popup": {
-        "title": "Dinner and delivery days together",
-        "body": "HomeHub keeps the shopping list, the dinners and the shop's delivery days together on the Core, read at the fridge.",
+        "title": "Dinner on delivery days",
+        "body": "At the fridge, the couple plan quick dinners for late delivery days. HomeHub keeps the shopping list beside the week's meal plan.",
         "chips": [
           "HomeHub",
           "alternative to Cozi"
@@ -1236,8 +1236,8 @@
         "side": "left"
       },
       "popup": {
-        "title": "One stock table for the shop",
-        "body": "Deliveries for the shop come through the hall before they go downstairs. Nasrin logs each one in a single Baserow table on the Core, a row for each item.",
+        "title": "What came in today's delivery?",
+        "body": "Before heading downstairs, Nasrin updates the shop's stock in Baserow. Each item has its own row in the table on the Core.",
         "chips": [
           "Baserow",
           "alternative to Airtable"
@@ -1283,8 +1283,8 @@
         "from": "front"
       },
       "popup": {
-        "title": "A lettering evening at the shop",
-        "body": "Nasrin plans a hand-lettering evening for her regulars. Hi.Events keeps the guest list on the Core and checks guests in at the door.",
+        "title": "A lettering evening for regulars",
+        "body": "Nasrin invites regulars to a lettering evening at the shop. She uses Hi.Events to check arrivals against the guest list on the Core.",
         "chips": [
           "Hi.Events",
           "alternative to Eventbrite"
@@ -1331,8 +1331,8 @@
         "from": "front"
       },
       "popup": {
-        "title": "Rides kept on the Core",
-        "body": "Saeed cycles to most of his interviews from the street door. Endurain keeps each ride and the bike's gear on the Core, and syncing out is optional.",
+        "title": "Saeed cycles to interviews",
+        "body": "Back at the front door, Saeed adds his ride to Endurain. He keeps his routes and gear list on the Core with syncing switched off.",
         "chips": [
           "Endurain",
           "alternative to Strava"
@@ -1370,8 +1370,8 @@
         "eye": "aerial"
       },
       "popup": {
-        "title": "One Core above the shopfronts",
-        "body": "Invoices, event lists, reporting notes and morning feeds run on one Companion Core, in a flat above the shops."
+        "title": "Above the shop",
+        "body": "The Companion Core in the flat holds Nasrin's notebook orders and the sources behind Saeed's grant story."
       }
     }
   ],

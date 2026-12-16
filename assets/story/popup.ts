@@ -19,11 +19,13 @@
 // the beat has a `detail` (at the right of the kicker, where it takes no height; it opens the beat's `before` and `after` in the card, and the
 // director solves the card's place again for the taller card; no screenshot is ever in the tour), the agent's scripted line when it comes, the note and a "Fictional" footer. The bottom sheet is
 // the same card re-laid-out, not a second component. The words on it are aria-hidden: a screen reader gets the beat from the live region
-// (a11y.ts) and the transcript (chapters.ts), once. The "More" button and what it opens are controls, so they are not hidden.
+// (a11y.ts) and the transcript (chapters.ts), once. App links, comparisons and "More" stay accessible.
 import type { RuntimeStory, RuntimeBeat, RuntimeLogo } from './runtime.js';
 import type { Member } from './types.js';
-import { FICTIONAL_LINE, SIGNOFF } from './types.js';
+import { ALTERNATIVE_CHIP_PREFIX, FICTIONAL_LINE, SIGNOFF } from './types.js';
+import { alternativesLink } from './uncloud.js';
 import { Karaoke } from './captions.js';
+import { costNote, listing } from './app-stories.js';
 import type { Rect } from './place.js';
 
 export const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls = '', text?: string): HTMLElementTagNameMap[K] => {
@@ -48,6 +50,73 @@ export const FINE_PRINT = [
 export const SYNTHETIC_VOICE_LINE = FINE_PRINT[1];
 /** Where the end card sends a visitor besides the story's own call to action (the same address as assets/viewer.ts's DOWNLOAD_URL and the site's LINKS.download). */
 export const DOWNLOAD_URL = 'https://ci.computer/download';
+
+/** Use the published ID, never a display name, comparison, campaign tag or room's app. */
+export const HUB_ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+export function hubListing(id: string): string {
+  if (!HUB_ID.test(id)) throw new Error('Invalid Hub app ID');
+  return listing(id);
+}
+
+export function hubLink(id: string, name: string, cls: string, alternative?: string): HTMLAnchorElement {
+  const link = el('a', cls);
+  link.href = hubListing(id);
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  const comparison = alternative ? `, alternative to ${alternative}` : '';
+  link.setAttribute('aria-label', `${name} on Companion Hub${comparison} (opens in a new tab)`);
+  return link;
+}
+
+// Checked against hub-listings.json for every film in test-story-pages.
+export function trackingNote(ids: readonly string[]): string {
+  return ids.includes('stirling-pdf') ? 'Stirling-PDF’s label reports tracking involving usage data. ' : '';
+}
+
+export function hubDetails(ids: readonly string[], onToggle?: (open: boolean) => void): HTMLElement {
+  const tracking = trackingNote(ids);
+  const price = el('strong', '', onToggle ? 'Hub app ' : 'Hub app price ');
+  price.append(el('span', 'st-hub-price', '$0'));
+  if (onToggle) {
+    const details = el('details', 'st-hub-details');
+    const summary = el('summary');
+    summary.append(price, ' · ', el('span', '', 'Privacy & costs'));
+    details.append(summary, el('p', '', tracking + 'Check the privacy label in each Hub listing for the data the app collects. ' + costNote));
+    details.ontoggle = () => { if (details.isConnected) onToggle(details.open); };
+    return details;
+  }
+  const note = el('p', 'st-hub-details');
+  // Every filmed app lists user content. Other tour apps have different labels.
+  note.append(price, ' · The privacy label lists user content. ', tracking, costNote);
+  return note;
+}
+
+/** App IDs are authoritative even on setup beats with no chips or no primary app. */
+export function beatApps(beat: Pick<RuntimeBeat, 'app' | 'with'>): string[] {
+  return [...new Set([...(beat.app ? [beat.app.id] : []), ...(beat.with || [])])];
+}
+
+/** The tour and static family page share the same app order and short labels. */
+export function beatChips(beat: Pick<RuntimeBeat, 'app' | 'with' | 'popup'>, nameOf: (id: string) => string | undefined) {
+  const remaining = [...(beat.popup.chips || [])];
+  const chips = beatApps(beat).map(id => {
+    const name = nameOf(id);
+    // A shortened first chip (OpenClaw) and a logo-less app (Razzia) still have a real ID.
+    const index = remaining.findIndex((label, i) => !isComparison(label) &&
+      (name?.toLowerCase() === label.trim().toLowerCase() ||
+       (id === beat.app?.id && i === 0 && (!name || name.startsWith(label + ' ')))));
+    const text = index >= 0 ? remaining.splice(index, 1)[0] : name || id;
+    return { id, text };
+  });
+  // Older tours strip the categorical “replaces” chip when they ship. Use
+  // the beat's own service, preserving any more specific authored comparison.
+  const labels = remaining.map(t => t.replace(/^replaces /i, ALTERNATIVE_CHIP_PREFIX));
+  if (beat.app?.replaces.length && !labels.some(isComparison)) {
+    labels.push(ALTERNATIVE_CHIP_PREFIX + beat.app.replaces.join(', '));
+  }
+  return { apps: chips, labels };
+}
+export const isComparison = (chip: string): boolean => /^(replaces|alternative to) /i.test(chip);
 
 /** the boxes a reader sees as content besides the text: their right edges count toward a card's widest line */
 export const FIT_BOXES = '.st-chip, .st-btn, .st-more-btn, .st-disc, .st-logo, .st-member';
@@ -154,6 +223,7 @@ export class BeatCard {
   private more: HTMLButtonElement | null = null;
   private morePanel: HTMLElement | null = null;
   private touched = 0;                     // the last time a person scrolled or pressed in the card (the card then stops following the lit word for a while)
+  private pausedAt: number | null = null;
   private litNow: Element | null = null;
   beatId: string | null = null;
   /** the "More" toggle was pressed (or Esc closed it): the director solves the card's place again and, on opening, pauses the tour */
@@ -181,7 +251,7 @@ export class BeatCard {
     this.beatId = b.id;
     c.textContent = '';
     c.classList.remove('st-open');
-    c.scrollTop = 0; this.litNow = null; c.dataset.scrolled = '0'; c.dataset.chips = '0';
+    c.scrollTop = 0; this.pausedAt = null; this.litNow = null; c.dataset.scrolled = '0'; c.dataset.chips = '0';
     this.more = null; this.morePanel = null;
     c.dataset.kind = b.popup.kind === 'phone' ? 'phone' : 'card';
     c.dataset.beat = b.id;
@@ -200,17 +270,24 @@ export class BeatCard {
     this.narration = new Karaoke(this.body, b.popup.body, timings.narration, durMs.narration);
     c.append(head, title, this.body);
     if (b.popup.kind === 'phone' && b.popup.phone) c.append(hide(phoneDrawing(b.popup.phone.header, b.popup.phone.rows)));
-    // the chips
     const row = el('div', 'st-row');
-    if (b.popup.chips && b.popup.chips.length) {
-      const ul = hide(el('ul', 'st-chips'));
-      for (const t of b.popup.chips) {
-        // the pair chip is the quiet one: story v3 writes "alternative to <Service>" (reference/story/story-v3.md), pass 1 wrote "replaces <X>"
-        const replaces = /^(replaces|alternative to) /i.test(t), logo = replaces ? null : logoOf(rs, b, t);
-        const li = el('li', replaces ? 'st-chip st-chip-replaces' : logo ? 'st-chip st-chip-app' : 'st-chip');
-        if (logo) li.append(logoImg(logo));
-        li.append(t);
+    const { apps, labels } = beatChips(b, id => rs.media?.[id]?.name);
+    if (apps.length || labels.length) {
+      const ul = el('ul', 'st-chips');
+      for (const { id, text } of apps) {
+        const logo = rs.media?.[id]?.logo;
+        const li = el('li', 'st-chip st-chip-app');
+        const link = hubLink(id, text, 'st-chip-link');
+        if (logo) link.append(logoImg(logo));
+        link.append(text);
+        li.append(link);
         ul.append(li);
+      }
+      for (const t of labels) {
+        if (!isComparison(t)) { ul.append(el('li', 'st-chip', t)); continue; }
+        const comparison = el('li', 'st-chip st-chip-replaces');
+        comparison.append(alternativesLink('st-compare', t));
+        ul.append(comparison);
       }
       // (a phone's sheet shows the apps as one row that scrolls sideways; it fades at the right edge while there are more beyond it)
       ul.addEventListener('scroll', () => this.markChips(), { passive: true });
@@ -232,6 +309,7 @@ export class BeatCard {
       head.append(btn);
     }
     if (row.childNodes.length) c.append(row);
+    if (apps.length) c.append(hubDetails(apps.map(a => a.id), open => this.onMore(open)));
     if (this.morePanel) c.append(this.morePanel);
     this.say = hide(el('div', 'st-say'));
     this.sayText = el('p', 'st-say-text');
@@ -283,7 +361,16 @@ export class BeatCard {
    */
   follow(frac: number): void {
     const c = this.el;
-    if (c.hidden || c.dataset.mode !== 'sheet' || c.classList.contains('st-open') || Date.now() - this.touched < 4000) return;
+    if (c.hidden || c.dataset.mode !== 'sheet' || c.classList.contains('st-open')) return;
+    // The director also ticks while paused. A seek can land near the end of
+    // this same beat. Show the title once, then leave manual scrolling alone.
+    if (c.closest('.vh[data-playing="0"]')) {
+      if (this.pausedAt !== frac && !c.querySelector('details[open]')) c.scrollTop = 0;
+      this.pausedAt = frac;
+      return;
+    }
+    this.pausedAt = null;
+    if (Date.now() - this.touched < 4000) return;
     const max = c.scrollHeight - c.clientHeight;
     if (max <= 1) return;
     const want = Math.max(0, Math.min(1, (frac - 0.3) / 0.5)) * max;
@@ -415,15 +502,6 @@ export function minTypePx(root: HTMLElement): number {
 }
 /** a part of the card that is only for the eye: a screen reader has the beat from the live region */
 function hide<T extends HTMLElement>(e: T): T { e.setAttribute('aria-hidden', 'true'); return e; }
-/** the real logo of the app a chip names (the beat's `app` or one of its `with`), when the shipped story carries one */
-function logoOf(rs: RuntimeStory, b: RuntimeBeat, chip: string): RuntimeLogo | null {
-  const want = chip.trim().toLowerCase();
-  for (const id of [b.app?.id, ...(b.with || [])]) {
-    const m = id && rs.media ? rs.media[id] : null;
-    if (m && m.logo && m.name.toLowerCase() === want) return m.logo;
-  }
-  return null;
-}
 function logoImg(l: RuntimeLogo): HTMLImageElement {
   const i = document.createElement('img');
   i.className = 'st-logo'; i.alt = l.alt; i.width = l.w; i.height = l.h; i.decoding = 'async';
@@ -636,18 +714,18 @@ export class EndCard {
     const c = (this.el = el('div', 'st-end'));
     c.hidden = true;
     c.setAttribute('role', 'group'); c.setAttribute('aria-labelledby', 'st-end-h');
-    const h = el('h2', '', 'Meet the Companion Core.'); h.id = 'st-end-h';
+    const h = el('h2', '', 'Which app would you switch?'); h.id = 'st-end-h';
     c.append(h, el('p', 'st-end-lead', 'This family is fictional. The software is real.'));
     this.body = el('p', 'st-body st-end-body');
     this.karaoke = new Karaoke(this.body, `${rs.closing.body} ${SIGNOFF}`, opts.timings, opts.durMs);
     const acts = el('div', 'st-actions');
     const link = (label: string, href: string, cls: string) => { const a = el('a', cls, label) as HTMLAnchorElement; a.href = href; a.target = '_blank'; a.rel = 'noopener'; return a; };
-    const cta = link(rs.closing.cta.label, rs.closing.cta.url, 'st-btn st-primary');
+    const cta = alternativesLink('st-btn st-primary');
     this.cta = cta; this.acts = acts;
     const mk = (label: string, fn: () => void) => { const b = el('button', 'st-btn', label); b.type = 'button'; b.addEventListener('click', fn); return b; };
-    // (the one story call to action, the one download link, then the ways on inside the site. At this size the buttons are tall, so they come before the closing words: a card
+    // (compare apps, then hardware, download and the ways on inside the site. At this size the buttons are tall, so they come before the closing words: a card
     // that scrolls shows the way on first and the words, which the voice also says, after them)
-    acts.append(cta, link('Download Companion', DOWNLOAD_URL, 'st-btn'), mk('Replay', opts.onReplay));
+    acts.append(cta, link(rs.closing.cta.label, rs.closing.cta.url, 'st-btn'), link('Download Companion', DOWNLOAD_URL, 'st-btn'), mk('Replay', opts.onReplay));
     if (opts.hasNext) acts.append(mk('Next family', opts.onNext));
     acts.append(mk('Share this family', opts.onShare));
     c.append(acts, this.body);
@@ -659,7 +737,7 @@ export class EndCard {
   /**
    * A phone on its side: the panel is at most 45 % of the width and 250 px or so tall, which the heading alone (three lines at the heading's size) all but fills, so the story's call to
    * action, which is the point of the card, may not be left to the end of a scroll. It is moved out of the row of buttons into a bar at the END of the card (`.st-go`), which sticks to
-   * the bottom edge of the panel for as long as the words above it are read, as a sheet's action bar does on the start sheet; the other buttons (Download Companion, Replay, Next family,
+   * the bottom edge of the panel for as long as the words above it are read, as a sheet's action bar does on the start sheet; the other buttons (See Companion Core, Download Companion, Replay, Next family,
    * Share this family) are the stack above it, reached by scrolling. In every other window it is the first button of the row, as it always was. The same node moves: a focused call to
    * action keeps its focus, and nothing is rebuilt.
    */

@@ -1,0 +1,336 @@
+# UnCloud your life · Companion Homes
+
+[Index](../README.md) · [Shared copy](../shared.md)
+
+[Open page](https://codex-five-home-showcase.ci-virtual-home.pages.dev/) · `/index.html`
+
+[Edit the modal buttons](../shared.md#buttons-and-templates)
+
+[Dynamic labels and interactions](../README.md#interface)
+
+## Page copy
+
+- **[Link](../shared.md#skip-to-the-homes-b0dfd360)** Skip to the homes
+- **[Link](../shared.md#companion-1dadb328)** Companion
+- **[Link](../shared.md#homes-a42d39db)** Homes
+- **[Link](../shared.md#homes-a42d39db)** Homes
+- **[Link](../shared.md#offices-11e36f72)** Offices
+- **[Link](../shared.md#apps-89dd7484)** Apps
+- **Text** Thirty-six homes to explore
+- **[Link](../shared.md#signoff-text)** UnCloud your life.
+- **[H1](../shared.md#explore-the-homes-c7e55e5f)** Explore the homes
+- **[Text](../shared.md#the-chaudhry-family-42747f6c)** The Chaudhry family
+- **[H2](../shared.md#lake-cabin-5303c18d)** Lake Cabin
+- **[Text](../shared.md#a-deck-camera-that-records-at-home-d4cd3890)** A deck camera that records at home
+- **[Text](../shared.md#noor-wants-to-show-zara-the-wildlife-w-063d114f)** Noor wants to show Zara the wildlife without sharing a live view of the deck. Play the clip from her Companion Core.
+- **Text** 2 storeys · 228 m²
+- **[Link](../shared.md#explore-home-97ea498e)** Explore home
+- **[Text](../shared.md#the-iyer-family-520fa245)** The Iyer family
+- **[H2](../shared.md#villa-mesa-mariposa-2b973d28)** Villa Mesa Mariposa
+- **[Text](../shared.md#a-vinyl-recording-with-two-taps-too-ma-512afc77)** A vinyl recording with two taps too many
+- **[Text](../shared.md#ravi-hears-two-taps-at-the-start-of-hi-774a94c7)** Ravi hears two taps at the start of his favourite record. Open the editor from his Core and trim the recording right in the browser.
+- **Text** 2 storeys · 280 m²
+- **[Link](../shared.md#explore-home-97ea498e)** Explore home
+- **[Text](../shared.md#the-valdivia-family-22b8e0f7)** The Valdivia family
+- **[H2](../shared.md#warehouse-loft-a17eaab7)** Warehouse Loft
+- **[Text](../shared.md#three-papers-one-shade-of-red-9a4ee77a)** Three papers, one shade of red
+- **[Text](../shared.md#ximena-is-picking-paper-for-a-poster-s-bcdbbf10)** Ximena is picking paper for a poster she hasn’t released yet. She makes the proofs on her own Core. Which would you print?
+- **Text** 2 storeys · 52 m²
+- **[Link](../shared.md#explore-home-97ea498e)** Explore home
+- **[Text](../shared.md#the-halvorsen-family-8b392011)** The Halvorsen family
+- **[H2](../shared.md#aurora-e9de098c)** Aurora
+- **[Text](../shared.md#movie-night-without-a-cloud-account-4438054e)** Movie night without a cloud account
+- **[Text](../shared.md#the-opening-credits-are-about-to-roll-9780bc73)** The opening credits are about to roll. Try the scene Mats set up on his Core to close the curtains and dim the lights in one tap.
+- **Text** 3 storeys · 336 m²
+- **[Link](../shared.md#explore-home-97ea498e)** Explore home
+- **[Text](../shared.md#the-brennan-family-of-wrenfield-b4004064)** The Brennan family of Wrenfield
+- **[H2](../shared.md#seraphine-adc01c21)** Seraphine
+- **[Text](../shared.md#a-piano-two-receipts-and-a-missing-dat-a70fdbfc)** A piano, two receipts and a missing date
+- **[Text](../shared.md#the-piano-sounds-a-little-flat-sally-k-f0454b8a)** The piano sounds a little flat. Sally keeps the tuner’s receipts on her Core in the library. Try searching for “tuning”.
+- **Text** 2 storeys · 331 m²
+- **[Link](../shared.md#explore-home-97ea498e)** Explore home
+- **[Text](../shared.md#the-brennan-family-of-hollin-cross-518e3be4)** The Brennan family of Hollin Cross
+- **[H2](../shared.md#stone-gable-house-590159b9)** Stone Gable House
+- **Text** Will three tables be enough for the potluck?
+- **Text** Two studies, a wisteria porch and one Companion Core.
+- **Text** 2 storeys · 256 m²
+- **Link** Try EtherCalc
+- **[Text](../shared.md#the-brennan-family-of-merrow-ford-a79b427d)** The Brennan family of Merrow Ford
+- **[H2](../shared.md#split-level-family-house-77aa5e08)** Split-Level Family House
+- **Text** How can I get my cardboard castle photo onto the laptop?
+- **Text** One Companion Core, one kitchen whiteboard, and two teens sharing a room.
+- **Text** 2 storeys · 371 m²
+- **Link** Try PairDrop
+- **[Text](../shared.md#the-adeniran-family-5b38323c)** The Adeniran family
+- **[H2](../shared.md#modern-asymmetry-house-c55e8aba)** Modern Asymmetry House
+- **Text** Why is there an empty ad slot on the family tablet?
+- **Text** A tall lakeside house, four people and one Companion Core on a credenza.
+- **Text** 4 storeys · 432 m²
+- **Link** Try AdGuard Home
+- **[Text](../shared.md#the-kovacs-family-b5efac68)** The Kovacs family
+- **[H2](../shared.md#mediterranean-villa-2fd4a42f)** Mediterranean Villa
+- **Text** Where’s the star chart for tonight’s clear sky?
+- **Text** Four rooms of their own, one Companion Core, and a fountain out front.
+- **Text** 2 storeys · 396 m²
+- **Link** Try OxiCloud
+- **[Text](../shared.md#the-haddad-family-fb0ca3c4)** The Haddad family
+- **[H2](../shared.md#epiphany-58b1ff23)** Epiphany
+- **Text** What keeps slipping my mind on recycling day?
+- **Text** A visualisation studio, three people and one Companion Core in the Den.
+- **Text** 2 storeys · 377 m²
+- **Link** Try OpenTodo
+- **[Text](../shared.md#the-tesfaye-family-a62c4f85)** The Tesfaye family
+- **[H2](../shared.md#the-mirage-270cb1f2)** The Mirage
+- **Text** What did I change in the last batch of oat biscuits?
+- **Text** A lake house, four people, and one Companion Core in the kitchen.
+- **Text** 4 storeys · 412 m²
+- **Link** Try Joplin Server
+- **[Text](../shared.md#the-moreau-family-51084182)** The Moreau family
+- **[H2](../shared.md#modern-studio-house-9c24da30)** Modern Studio House
+- **Text** Can we find out why the moon looks lopsided offline?
+- **Text** One Companion Core in the library lounge, and four people who use it.
+- **Text** 2 storeys · 245 m²
+- **Link** Try Kiwix
+- **[Text](../shared.md#the-quintero-family-90d5796f)** The Quintero family
+- **[H2](../shared.md#cocoon-d7214f62)** Cocoon
+- **Text** What’s left to pack for the picnic?
+- **Text** Two parents, two children and one Companion Core on the living room mantel.
+- **Text** 2 storeys · 263 m²
+- **Link** Try Jotty
+- **[Text](../shared.md#the-nguyen-family-53f5fcf2)** The Nguyen family
+- **[H2](../shared.md#black-tower-modern-a3b1b5f4)** Black Tower Modern
+- **Text** Can the little rover reach the top of our maze?
+- **Text** Two parents, two children, and one Companion Core on the credenza.
+- **Text** 2 storeys · 218 m²
+- **Link** Try EmulatorJS
+- **[Text](../shared.md#the-hwang-family-d9f04c19)** The Hwang family
+- **[H2](../shared.md#palm-knoll-d8e71e8a)** Palm Knoll
+- **Text** Why is the ad space blank on the family weather page?
+- **Text** Three people, one Companion Core, and a house on a knoll above the water.
+- **[Text](../shared.md#3-storeys-331-m-04658da9)** 3 storeys · 331 m²
+- **Link** Try Pi-hole
+- **[Text](../shared.md#the-kamau-family-868c8943)** The Kamau family
+- **[H2](../shared.md#garden-nook-2efdfd21)** Garden Nook
+- **Text** What colour yarn did the knitting channel choose?
+- **Text** A baby, two parents and one Companion Core in a cottage with a garden nook.
+- **Text** 1 storey · 136 m²
+- **Link** Try The Lounge
+- **[Text](../shared.md#the-petrov-family-aed28afd)** The Petrov family
+- **[H2](../shared.md#newcrest-house-fafe5847)** Newcrest House
+- **Text** Did anyone catch my last-second goal off the post?
+- **Text** A loft desk, a busy kitchen and a nursery, run from one Companion Core.
+- **[Text](../shared.md#3-storeys-331-m-04658da9)** 3 storeys · 331 m²
+- **Link** Try Fireshare
+- **[Text](../shared.md#the-cardoso-family-d73e8b61)** The Cardoso family
+- **[H2](../shared.md#grey-starter-cottage-e23be43e)** Grey Starter Cottage
+- **Text** Where was that lovely line about the first frost?
+- **Text** Two parents, a six-year-old and one Companion Core in a small cottage.
+- **Text** 1 storey · 115 m²
+- **Link** Try Koodo Reader
+- **[Text](../shared.md#the-whitaker-family-d0676781)** The Whitaker family
+- **[H2](../shared.md#yellow-family-home-41ccf6d3)** Yellow Family Home
+- **Text** Can I pass along the toast without spoiling the surprise?
+- **Text** Two parents, two small children and one Companion Core in a yellow house.
+- **Text** 2 storeys · 177 m²
+- **Link** Try PrivateBin
+- **[Text](../shared.md#the-hovsepian-family-3c7b3205)** The Hovsepian family
+- **[H2](../shared.md#twin-gable-house-7f7a0ed6)** Twin Gable House
+- **Text** What does the faded line on this recipe card say?
+- **Text** Two grandparents, one grandchild and a Companion Core in the study.
+- **Text** 2 storeys · 225 m²
+- **Link** Try DeepSeek-OCR-WebUI
+- **[Text](../shared.md#the-nwachukwu-family-0ed7a20d)** The Nwachukwu family
+- **[H2](../shared.md#cute-starter-cottage-2bcce6ed)** Cute Starter Cottage
+- **Text** Where can I find a drawing of a fan-trained pear tree?
+- **Text** Two grandparents, one grandchild and one Companion Core in a small cottage.
+- **Text** 1 storey · 78 m²
+- **Link** Try Degoog
+- **[Text](../shared.md#the-dekker-family-0d0ac0db)** The Dekker family
+- **[H2](../shared.md#blue-dormer-cottage-5acf6000)** Blue Dormer Cottage
+- **Text** Which book has the map of the floating islands?
+- **Text** Two grandparents, a grandson and one Companion Core on a living-room shelf.
+- **Text** 1 storey · 149 m²
+- **Link** Try Calibre-Web
+- **[Text](../shared.md#the-watanabe-family-9da06491)** The Watanabe family
+- **[H2](../shared.md#riverbend-drive-b07591ce)** Riverbend Drive
+- **Text** Who’s bringing what for pancake morning?
+- **Text** Three generations, one Companion Core and a river behind the house.
+- **Text** 2 storeys · 494 m²
+- **Link** Try DumbPad
+- **[Text](../shared.md#the-rahimi-family-3bb5c7ae)** The Rahimi family
+- **[H2](../shared.md#modern-pavilion-b2a3ea3f)** Modern Pavilion
+- **Text** Has the spare computer caught up with the chain yet?
+- **Text** Two teachers, one guitar and a Companion Core in the hall.
+- **Text** 2 storeys · 190 m²
+- **Link** Try Bitcoin
+- **[Text](../shared.md#the-salazar-family-5f49ba01)** The Salazar family
+- **[H2](../shared.md#payorote-2105eb76)** Payorote
+- **Text** How many people signed up for the seed swap bulletin?
+- **Text** A painter, a developer and one Companion Core in a treehouse.
+- **Text** 2 storeys · 82 m²
+- **Link** Try Listmonk
+- **[Text](../shared.md#the-adler-family-43e9c407)** The Adler family
+- **[H2](../shared.md#sunny-home-241aa7eb)** Sunny Home
+- **Text** Is the open map collection ready for the walking club?
+- **Text** A design agency, a rover in progress and one Companion Core.
+- **Text** 2 storeys · 201 m²
+- **Link** Try Transmission
+- **[Text](../shared.md#the-banerjee-family-60049e88)** The Banerjee family
+- **[H2](../shared.md#the-palms-bbdc06f5)** The Palms
+- **Text** Where else did I mention the white climbing rose?
+- **Text** A product design studio and an indie app share one Companion Core.
+- **Text** 2 storeys · 169 m²
+- **Link** Try Logseq
+- **[Text](../shared.md#the-jankowski-family-791020eb)** The Jankowski family
+- **[H2](../shared.md#new-eco-house-12b5650a)** New Eco House
+- **Text** What does “à partager” mean on the café menu?
+- **Text** A bookkeeper, a device consultant and one Companion Core by the sea.
+- **Text** 3 storeys · 311 m²
+- **Link** Try Lingva Translate
+- **[Text](../shared.md#the-tuala-family-926e44df)** The Tuala family
+- **[H2](../shared.md#flowery-cottage-ed591ce4)** Flowery Cottage
+- **Text** Which inbox got the pottery class supply list?
+- **Text** Two people, one Companion Core, and a cottage full of drawings.
+- **Text** 2 storeys · 150 m²
+- **Link** Try MailFlow
+- **[Text](../shared.md#the-gill-family-9bbf59d8)** The Gill family
+- **[H2](../shared.md#valley-view-villa-9509f313)** Valley-View Villa
+- **Text** Where did we stop in the train documentary?
+- **Text** A retired couple, one Companion Core, and a table that fills most weekends.
+- **Text** 2 storeys · 215 m²
+- **Link** Try Emby
+- **[Text](../shared.md#the-mbatha-family-e05507e7)** The Mbatha family
+- **[H2](../shared.md#vanilla-house-487319a0)** Vanilla House
+- **Text** What can I make with one leek and yesterday’s rice?
+- **Text** A plant nursery, a web shop and one Companion Core.
+- **Text** 2 storeys · 272 m²
+- **Link** Try Ollama
+- **[Text](../shared.md#the-tehrani-family-dfd43707)** The Tehrani family
+- **[H2](../shared.md#city-one-bedroom-11f8c7e8)** City One-Bedroom
+- **Text** Can I play the whole rehearsal while I make soup?
+- **Text** A stationery shop below, a reporter's desk above, one Companion Core.
+- **Text** 1 storey · 58 m²
+- **Link** Try Swing Music
+- **[Text](../shared.md#the-steyn-family-6f583042)** The Steyn family
+- **[H2](../shared.md#two-bedroom-flat-f621bff4)** Two-Bedroom Flat
+- **Text** How many tables do we need for 43 people?
+- **Text** A rented walk-up flat, an easel and one Companion Core.
+- **Text** 1 storey · 84 m²
+- **Link** Try LibreOffice
+- **[Text](../shared.md#the-voss-family-a1e7a843)** The Voss family
+- **[H2](../shared.md#corner-penthouse-2961778c)** Corner Penthouse
+- **Text** Where did I put that blank checklist for my next visit?
+- **Text** One Companion Core for a solicitor, a bike shop owner and two teens.
+- **Text** 1 storey · 134 m²
+- **Link** Try MediKeep
+- **[Text](../shared.md#the-penhallow-family-a7fa14ff)** The Penhallow family
+- **[H2](../shared.md#garden-flat-af59ab73)** Garden Flat
+- **Text** Can we write the anniversary toast together in secret?
+- **Text** A level flat, a quiet terrace and one Companion Core.
+- **Text** 1 storey · 96 m²
+- **Link** Try CryptPad
+- **[Text](../shared.md#the-rademaker-family-c0e1a91b)** The Rademaker family
+- **[H2](../shared.md#walk-up-duplex-8393ff28)** Walk-up Duplex
+- **Text** Can we cut the shaky start off the dog’s first swim?
+- **Text** Four people, one long table, one stair and one Companion Core.
+- **Text** 2 storeys · 110 m²
+- **Link** Try OpenCut
+- **[Text](../shared.md#opening-the-homes-80959c2e)** Opening the homes
+- **[Text](../shared.md#choose-a-home-to-read-its-story-intera-78cf5e0d)** Choose a home to read its story. Interactive tours need JavaScript.
+- **[Link](../shared.md#gallery-enter)** Step inside
+- **[Button](../shared.md#gallery-watch)** Watch story
+- **[Text](../shared.md#signoff-text)** UnCloud your life.
+- **[Link](../shared.md#compare-alternatives)** Compare alternatives
+- **Text** Free on Hub.
+- **[Text](../shared.md#hardware-hosting-licenses-and-connecte-3b0d1c9c)** Hardware, hosting, licenses and connected services can cost extra.
+- **[Text](../shared.md#fictional-family-text)** Fictional family. Real software.
+- **Link** App stories
+- **[Link](../shared.md#gallery-full)** Full tour
+- **[Link](../shared.md#gallery-family)** Meet the family
+- **[Link](../shared.md#gallery-about)** About the home
+- **[Link](../shared.md#buy-companion-core-93138143)** Buy Companion Core
+- **[Link](../shared.md#download-companion-hub-eb40d9eb)** Download Companion Hub
+- **[Summary](../shared.md#about-these-experiences-4f065bba)** About these experiences
+- **[Text](../shared.md#explore-how-a-companion-core-brings-a-db7ea25d)** Explore how a Companion Core brings a household’s apps and local AI home.
+- **[Link](../shared.md#docs-7af023c4)** Docs
+- **[Text](../shared.md#launch-not-offer-text)** This site is not an offer for sale. See ci.computer for current Companion Core models and product details.
+- **[Text](../shared.md#scripted-scenes-text)** Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.
+- **[Text](../shared.md#names-logos-owners-text)** Product names, logos and brands are the property of their owners. Naming them does not imply endorsement.
+- **[Text](../shared.md#third-party-apps-text)** The other apps in these stories are made by other people, most of them open-source projects. Companion Intelligence did not make them.
+- **[Text](../shared.md#not-frontier-text)** A Core runs capable open models, not the largest frontier models. If you need the best model in the world this month, a subscription buys that.
+- **[Text](../shared.md#stylised-art-text)** The Companion Core is drawn as a stylised illustration, not a photograph.
+- **[Link](../shared.md#privacy-54a57c31)** Privacy
+- **[Link](../shared.md#terms-ede54899)** Terms
+- **[Text](../shared.md#video-unavailable-you-can-still-step-i-eabece3c)** Video unavailable. You can still step inside the home.
+- **[Link](../shared.md#gallery-try)** Try it in 3D
+- **[Link](../shared.md#compare-alternatives)** Compare alternatives
+
+## Metadata
+
+- **[Title](../shared.md#uncloud-your-life-companion-homes-693c461a)** UnCloud your life · Companion Homes
+- **[description](../shared.md#explore-3d-homes-to-see-how-families-u-dca35c90)** Explore 3D homes to see how families use alternatives to Google Photos, Ring and Google Drive. Compare app prices and privacy labels on Companion Hub.
+- **[og:title](../shared.md#uncloud-your-life-companion-homes-693c461a)** UnCloud your life · Companion Homes
+- **[og:description](../shared.md#explore-3d-homes-to-see-how-families-u-dca35c90)** Explore 3D homes to see how families use alternatives to Google Photos, Ring and Google Drive. Compare app prices and privacy labels on Companion Hub.
+- **[og:image:alt](../shared.md#an-aerial-view-of-a-two-storey-white-m-888e668a)** An aerial view of a two-storey white modern villa with a plunge pool, rendered in the browser.
+- **[twitter:title](../shared.md#uncloud-your-life-companion-homes-693c461a)** UnCloud your life · Companion Homes
+- **[twitter:description](../shared.md#explore-3d-homes-to-see-how-families-u-dca35c90)** Explore 3D homes to see how families use alternatives to Google Photos, Ring and Google Drive. Compare app prices and privacy labels on Companion Hub.
+
+## Accessibility and tooltips
+
+- **[aria-label](../shared.md#companion-intelligence-1b68ac15)** Companion Intelligence
+- **[aria-label](../shared.md#explore-3b73900b)** Explore
+- **aria-label** UnCloud your life. Browse alternatives in the Companion Hub store (opens in a new tab)
+- **aria-label** Homes to explore
+- **aria-label** Explore Lake Cabin, A deck camera that records at home
+- **aria-label** Explore Villa Mesa Mariposa, A vinyl recording with two taps too many
+- **aria-label** Explore Warehouse Loft, Three papers, one shade of red
+- **aria-label** Explore Aurora, Movie night without a cloud account
+- **aria-label** Explore Seraphine, A piano, two receipts and a missing date
+- **aria-label** Explore Stone Gable House
+- **aria-label** Explore Split-Level Family House
+- **aria-label** Explore Modern Asymmetry House
+- **aria-label** Explore Mediterranean Villa
+- **aria-label** Explore Epiphany
+- **aria-label** Explore The Mirage
+- **aria-label** Explore Modern Studio House
+- **aria-label** Explore Cocoon
+- **aria-label** Explore Black Tower Modern
+- **aria-label** Explore Palm Knoll
+- **aria-label** Explore Garden Nook
+- **aria-label** Explore Newcrest House
+- **aria-label** Explore Grey Starter Cottage
+- **aria-label** Explore Yellow Family Home
+- **aria-label** Explore Twin Gable House
+- **aria-label** Explore Cute Starter Cottage
+- **aria-label** Explore Blue Dormer Cottage
+- **aria-label** Explore Riverbend Drive
+- **aria-label** Explore Modern Pavilion
+- **aria-label** Explore Payorote
+- **aria-label** Explore Sunny Home
+- **aria-label** Explore The Palms
+- **aria-label** Explore New Eco House
+- **aria-label** Explore Flowery Cottage
+- **aria-label** Explore Valley-View Villa
+- **aria-label** Explore Vanilla House
+- **aria-label** Explore City One-Bedroom
+- **aria-label** Explore Two-Bedroom Flat
+- **aria-label** Explore Corner Penthouse
+- **aria-label** Explore Garden Flat
+- **aria-label** Explore Walk-up Duplex
+- **aria-label** Close home details
+- **[aria-label](../shared.md#compare-alternatives-browse-alternativ-0b655a51)** Compare alternatives. Browse alternatives in the Companion Hub store (opens in a new tab)
+- **[aria-label](../shared.md#companion-1dadb328)** Companion
+- **aria-label** Close video
+- **[aria-label](../shared.md#compare-alternatives-browse-alternativ-0b655a51)** Compare alternatives. Browse alternatives in the Companion Hub store (opens in a new tab)
+
+## Modal controls
+
+- **[Button](../shared.md#gallery-person-app)** See how {person} uses {app}
+- **[Button](../shared.md#compare-alternatives)** Compare alternatives
+- **[Button](../shared.md#compare-store)** Browse alternatives in the Companion Hub store
+- **[Button](../shared.md#gallery-watch)** Watch story
+- **[Button](../shared.md#gallery-enter)** Step inside
+- **[Button](../shared.md#gallery-family)** Meet the family
+- **[Button](../shared.md#gallery-about)** About the home
+- **[Button](../shared.md#gallery-full)** Full tour
+- **[Button](../shared.md#gallery-try)** Try it in 3D

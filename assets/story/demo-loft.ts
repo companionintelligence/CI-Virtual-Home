@@ -1,4 +1,5 @@
 import type { Demo, DemoContext } from './demo-types.js';
+import { el } from './popup.js';
 
 const papers = [
   { name: 'Ivory', base: '#fff2cd', detail: 'smooth, warm white paper' },
@@ -6,6 +7,8 @@ const papers = [
   { name: 'Linen', base: '#a9deda', detail: 'cool blue paper with a woven grain' },
 ] as const;
 type Paper = typeof papers[number];
+let pinned: Paper | undefined;
+const ximena = papers[2];
 
 // Original three-ink screen print of Hoist Yard. Keep the plates registered
 // across all three proofs so the paper is the only thing that changes.
@@ -93,6 +96,20 @@ function proof(paper: Paper): HTMLCanvasElement {
   }
   c.fillStyle = c.createPattern(tile, 'repeat')!;
   c.fillRect(0, 0, 768, 512);
+  // Raking light along the lifted edge and four short pin shadows.
+  const rim = c.createLinearGradient(0, 486, 0, 512);
+  rim.addColorStop(0, 'transparent');
+  rim.addColorStop(.65, '#4a331323');
+  rim.addColorStop(1, '#ffffff55');
+  c.fillStyle = rim;
+  c.fillRect(0, 486, 768, 26);
+  for (const x of [15, 753]) for (const y of [15, 497]) {
+    const shade = c.createRadialGradient(x + 2, y + 3, 3, x + 3, y + 4, 12);
+    shade.addColorStop(0, '#25180fb8');
+    shade.addColorStop(1, '#25180f00');
+    c.fillStyle = shade;
+    c.fillRect(x - 10, y - 9, 26, 26);
+  }
   return canvas;
 }
 
@@ -146,7 +163,20 @@ export function loftProp(ctx: DemoContext): Demo {
     }
     return maps.get(paper);
   }
-  const face = new THREE.PlaneGeometry(1.47, 0.98);
+  const pinHead = new THREE.SphereGeometry(.014, 16, 10);
+  const gold = new THREE.MeshStandardMaterial({ color: 0xf0b554, metalness: .5, roughness: .32 });
+  for (const x of [-.706, .706]) for (const y of [-.461, .461]) {
+    const pin = new THREE.Mesh(pinHead, gold);
+    pin.position.set(x, 1.03 + y, .041);
+    pin.scale.z = .7;
+    easel.add(pin);
+  }
+  const face = new THREE.PlaneGeometry(1.47, .98, 24, 16);
+  const positions = face.attributes.position;
+  for (let i = 0; i < positions.count; i++) {
+    const x = positions.getX(i) / .735, y = positions.getY(i) / .49;
+    positions.setZ(i, .015 * (1 - x * x) * Math.max(0, -y) ** 6);
+  }
   const material = new THREE.MeshBasicMaterial({ map: texture(papers[0]), toneMapped: false });
   const poster = new THREE.Mesh(face, material);
   poster.name = 'loft-print';
@@ -171,7 +201,7 @@ export function loftProp(ctx: DemoContext): Demo {
     scene.remove(easel);
     for (const map of maps.values()) map.dispose();
     maps.clear();
-    for (const part of [cube, oak, frame, face, material]) part.dispose();
+    for (const part of [cube, oak, frame, face, material, pinHead, gold]) part.dispose();
     ctx.draw();
   });
 }
@@ -179,12 +209,36 @@ export function loftProp(ctx: DemoContext): Demo {
 export function loft(ctx: DemoContext): Demo {
   if (ctx.signal.aborted) return { dispose() {} };
   const print = prints.get(ctx.api.scene);
-  const panel = document.createElement('div');
-  panel.className = 'ci-demo-loft';
-  panel.textContent = 'Pre-made samples for a ComfyUI workflow.';
+  const panel = el('div', 'ci-demo-loft', 'Prepared ComfyUI proofs · Same red ink');
+  // The three buttons double as the renderer's indexed paper controls.
+  // Keep the visitor's favourites separate from that ordered set.
+  const comparison = el('div', 'loft-comparison');
+  const pin = el('button');
+  const compare = el('button');
+  pin.type = compare.type = 'button';
+  const description = el('p');
+  description.id = 'loft-stock';
+  comparison.append(pin, compare, description);
+  let selected: Paper = papers[0];
+  function describe() {
+    pin.textContent = pinned === selected ? 'Unpin ' + selected.name : 'Pin ' + selected.name;
+    compare.textContent = selected === ximena && pinned && pinned !== ximena ? 'My pick' : 'Ximena’s pick';
+    description.textContent = pinned
+      ? (pinned === ximena ? 'You both picked Linen.' : `You picked ${pinned.name}. Ximena picked Linen.`)
+      : `${selected.name} · ${selected.detail}`;
+  }
   const choices = document.createElement('div');
   choices.setAttribute('role', 'group');
   choices.setAttribute('aria-label', 'Paper for the Open Studios print');
+  choices.setAttribute('aria-describedby', description.id);
+  function select(paper: Paper) {
+    selected = paper;
+    panel.dataset.choice = paper.name;
+    buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(paper === papers[i])));
+    print?.show(paper);
+    describe();
+    ctx.status(`${paper.name} selected, ${paper.detail}.`);
+  }
   const buttons = papers.map(paper => {
     const button = document.createElement('button');
     button.type = 'button';
@@ -195,19 +249,32 @@ export function loft(ctx: DemoContext): Demo {
     crop.setAttribute('aria-hidden', 'true');
     crop.getContext('2d')!.drawImage(print?.sample(paper) ?? proof(paper), 306, 59, 184, 92, 0, 0, 184, 92);
     button.append(crop, paper.name);
-    button.onclick = () => {
-      for (const b of buttons) b.setAttribute('aria-pressed', String(b === button));
-      print?.show(paper);
-      ctx.status(`${paper.name} selected, ${paper.detail}.`);
+    button.onclick = () => select(paper);
+    button.onkeydown = e => {
+      const i = papers.indexOf(paper);
+      const next = { ArrowLeft: (i + 2) % 3, ArrowRight: (i + 1) % 3, Home: 0, End: 2 }[e.key];
+      if (next === undefined) return;
+      e.preventDefault();
+      buttons[next].focus();
+      select(papers[next]);
     };
     choices.append(button);
     return button;
   });
+  pin.onclick = () => {
+    pinned = pinned === selected ? undefined : selected;
+    panel.dataset.choice = selected.name;
+    describe();
+    ctx.status(pinned ? description.textContent : 'Pin removed.');
+  };
+  compare.onclick = () => select(selected === ximena && pinned ? pinned : ximena);
+  describe();
   panel.append(choices);
-  ctx.body.append(panel);
+  ctx.body.append(panel, comparison);
   return onExit(ctx.signal, () => {
-    for (const button of buttons) button.onclick = null;
+    for (const button of [...buttons, pin, compare]) button.onclick = button.onkeydown = null;
     panel.remove();
+    comparison.remove();
     print?.show(papers[0]);
   });
 }

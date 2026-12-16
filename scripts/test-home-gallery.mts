@@ -62,6 +62,11 @@ export async function testHomeGallery(ctx: Ctx, viewport: { width: number; heigh
     await page.mouse.move(0, 0);
     const before = await page.evaluate(() => scrollY);
     await last.click();
+    const sample = await last.evaluate((a: HTMLElement) => a.closest('li')?.dataset.sample);
+    if (sample) {
+      ok(await page.locator('#detail-tour').getAttribute('href') === './s/'+sample, `${label}: gallery opens the sample shown`);
+      ok(await page.locator('#detail-full').isVisible() && await page.locator('#detail-apps').isVisible(), `${label}: full tour and stories in this home available`);
+    }
     await closeDetails.click();
     ok(Math.abs(await page.evaluate(() => scrollY) - before) < 2, `${label}: closing details preserves the gallery scroll position`);
     ok(!requests.some(u => /assets\/(vendor\/three|viewer\.js|house-builder\.js)/.test(u)), `${label}: browsing and details load no 3D engine`);

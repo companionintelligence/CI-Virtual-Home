@@ -140,8 +140,8 @@
         "from": "front"
       },
       "popup": {
-        "title": "Duc carries the parcel in",
-        "body": "A parcel waits on the timber steps. Inside is a Companion Core, and Duc carries it past the kitchen to the credenza."
+        "title": "Duc brings the parcel inside",
+        "body": "Duc picks up the parcel at the front door and carries it to the living room credenza."
       },
       "film": true
     },
@@ -177,8 +177,8 @@
         "wake": true
       },
       "popup": {
-        "title": "Plug it in",
-        "body": "At the credenza, Bao presses the button while Duc steadies the cable. The Core wakes and opens its own Wi-Fi network."
+        "title": "Bao gets to press the button",
+        "body": "Duc plugs in the Companion Core. Bao presses the button and the Core opens its own Wi-Fi network."
       },
       "film": true
     },
@@ -260,7 +260,7 @@
       },
       "popup": {
         "title": "Cricket says good morning",
-        "body": "Cricket, the agent Linh named, answers her first greeting from the credenza. The Core is running."
+        "body": "Linh greets her new agent, Cricket. The reply comes from the Core on the credenza."
       },
       "say": {
         "speaker": "linh",
@@ -280,6 +280,7 @@
           "Spotify"
         ]
       },
+      "service": "spotify",
       "capability": "stream your own music collection to any device",
       "anchor": {
         "role": "couch",
@@ -292,11 +293,11 @@
         "side": "left"
       },
       "popup": {
-        "title": "Duc picks the afternoon's music",
-        "body": "Afternoon light crosses the west glass. Duc picks an album from the family's own music files, and Navidrome plays it from the Core to his phone.",
+        "title": "An album for the afternoon",
+        "body": "From the sofa, Duc picks an album from his own collection. Navidrome streams it from the Core to his phone.",
         "chips": [
           "Navidrome",
-          "replaces Spotify"
+          "alternative to Spotify"
         ]
       }
     },
@@ -312,6 +313,7 @@
           "Google Photos"
         ]
       },
+      "service": "google-photos",
       "capability": "back up, search and organise your family photos and videos",
       "anchor": {
         "role": "couch",
@@ -329,11 +331,11 @@
         "side": "right"
       },
       "popup": {
-        "title": "Bao finds the best ferry picture",
-        "body": "Bao finds last summer's best ferry picture. The family's photos sit in Immich on the Core, not in a photo cloud. The first start took a while.",
+        "title": "Bao finds the ferry photo",
+        "body": "Immich took a while to start the first time. Now Bao browses the family photos on the Core and picks his favourite from last summer’s ferry trip.",
         "chips": [
           "Immich",
-          "replaces Google Photos"
+          "alternative to Google Photos"
         ]
       }
     },
@@ -349,28 +351,28 @@
           "GitHub"
         ]
       },
+      "service": "github",
       "capability": "host private Git repositories, pull requests and issues on your Core",
       "anchor": {
-        "role": "bicycle",
-        "room": "garage",
+        "role": "driveway",
         "fallback": [
           {
-            "role": "room",
-            "room": "garage"
+            "role": "front-door"
           }
         ]
       },
       "camera": {
         "framing": "medium",
-        "from": "left",
-        "side": "right"
+        "from": "front",
+        "side": "left",
+        "eye": "seated"
       },
       "popup": {
-        "title": "Duc pushes the bike script",
-        "body": "Duc builds cloud systems by day. On Saturday he pushes his bike script to Gitea. The repository sits on the Core, not on a rented code host.",
+        "title": "A weekend project for Duc",
+        "body": "Duc spends the week building cloud systems. On Saturday, beside his bike, he pushes his cycling script to Gitea on the Core.",
         "chips": [
           "Gitea",
-          "replaces GitHub"
+          "alternative to GitHub"
         ]
       },
       "film": true
@@ -389,13 +391,17 @@
       },
       "capability": "talks to you through the messaging platform you pick, from one self-hosted app",
       "anchor": {
-        "role": "room",
-        "room": "garage"
+        "role": "driveway",
+        "fallback": [
+          {
+            "role": "front-door"
+          }
+        ]
       },
       "camera": {
-        "framing": "wide",
-        "from": "front",
-        "side": "left"
+        "framing": "close",
+        "from": "right",
+        "side": "right"
       },
       "popup": {
         "title": "Ember drafts the landlord note",
@@ -417,27 +423,35 @@
       "category": "iot",
       "segment": "consumer",
       "app": {
-        "id": "ntfy",
-        "replaces": []
+        "id": "n8n",
+        "replaces": [
+          "Zapier"
+        ]
       },
+      "service": "zapier",
       "with": [
-        "n8n"
+        "ntfy"
       ],
-      "capability": "send a push notification to your phone from any script or automation",
+      "capability": "connect your apps with workflows",
       "anchor": {
-        "role": "room",
-        "room": "garage"
+        "role": "front-door",
+        "fallback": [
+          {
+            "role": "street"
+          }
+        ]
       },
       "camera": {
-        "framing": "close",
-        "from": "behind",
-        "side": "left"
+        "framing": "medium",
+        "from": "right",
+        "side": "right"
       },
       "popup": {
-        "title": "Duc stops forgetting the bins",
-        "body": "Duc forgets the bins every Thursday morning. Now an n8n workflow on the Core sends a ntfy message to his phone the afternoon before.",
+        "title": "A reminder before bin day",
+        "body": "Duc keeps forgetting the bins on Thursday mornings. He sets up an n8n workflow on the Core to send a reminder through ntfy the afternoon before.",
         "chips": [
-          "ntfy"
+          "n8n",
+          "alternative to Zapier"
         ]
       }
     },
@@ -448,12 +462,13 @@
       "category": "home",
       "segment": "consumer",
       "app": {
-        "id": "homehub",
+        "id": "donetick",
         "replaces": [
-          "Cozi"
+          "Tody"
         ]
       },
-      "capability": "a shared household hub for shopping, chores and a recipe book",
+      "service": "tody",
+      "capability": "assign and track household chores and recurring tasks, with NFC tag completion",
       "anchor": {
         "role": "fridge",
         "fallback": [
@@ -466,11 +481,11 @@
         "framing": "close"
       },
       "popup": {
-        "title": "Mai trades dishes for the table",
-        "body": "Beside the fridge, Mai swaps her dish-drying chore with Bao's table-laying one. The shared chore list in HomeHub lives on the Core, where both parents can read it.",
+        "title": "Mai sets the table tonight",
+        "body": "Mai swaps chores with Bao by the fridge. She’ll set the table and he’ll dry the dishes. Their parents can check the swap in Donetick.",
         "chips": [
-          "HomeHub",
-          "replaces Cozi"
+          "Donetick",
+          "alternative to Tody"
         ]
       }
     },
@@ -486,6 +501,7 @@
           "Cozi"
         ]
       },
+      "service": "cozi",
       "capability": "a shared household hub for shopping, chores and a recipe book",
       "anchor": {
         "role": "kitchen-island",
@@ -501,10 +517,10 @@
       },
       "popup": {
         "title": "Bao adds eggs to the list",
-        "body": "The eggs have run out. At the breakfast bar, Bao adds them to the HomeHub shopping list, and Mai adds oranges. The list is served from the Core.",
+        "body": "At the breakfast bar, Bao adds eggs to the HomeHub shopping list. Mai adds oranges. Both appear on the same list on the Core.",
         "chips": [
           "HomeHub",
-          "replaces Cozi"
+          "alternative to Cozi"
         ]
       }
     },
@@ -534,8 +550,8 @@
         "side": "left"
       },
       "popup": {
-        "title": "Linh's shifts move the whole week",
-        "body": "A new hospital rota lands on Monday. At the oval table, Linh fits the school concert around it in Companion Planning, one local file on the Core.",
+        "title": "Linh makes time for the concert",
+        "body": "At the oval table, Linh fits the school concert around her new hospital shifts. Companion Planning keeps the week in one local file on the Core.",
         "chips": [
           "Companion Planning"
         ]
@@ -593,6 +609,7 @@
           "LastPass"
         ]
       },
+      "service": "lastpass",
       "capability": "store every password in a vault you host",
       "anchor": {
         "role": "dining-table",
@@ -613,7 +630,7 @@
         "body": "Mai forgets her reading-site password. Linh finds it in VaultWarden, a vault the family hosts on the Core. It works with the Bitwarden apps.",
         "chips": [
           "VaultWarden",
-          "replaces LastPass"
+          "alternative to LastPass"
         ]
       },
       "film": true
@@ -630,11 +647,12 @@
           "Amazon Kindle"
         ]
       },
+      "service": "kindle",
       "capability": "read ebooks in your browser, with bookmarks and notes, from a library on your Core",
       "anchor": {
         "role": "desk",
         "room": "kids",
-        "nth": 0,
+        "nth": 1,
         "fallback": [
           {
             "role": "room",
@@ -644,7 +662,7 @@
       },
       "camera": {
         "framing": "medium",
-        "from": "behind",
+        "from": "front",
         "side": "right"
       },
       "popup": {
@@ -652,7 +670,7 @@
         "body": "Mai reads the tides chapter of a sea book in Koodo Reader and bookmarks the page for class. The book comes from the family's library on the Core.",
         "chips": [
           "Koodo Reader",
-          "replaces Amazon Kindle"
+          "alternative to Kindle"
         ]
       }
     },
@@ -668,11 +686,12 @@
           "Miro"
         ]
       },
+      "service": "miro",
       "capability": "a whiteboard with a hand-drawn look to sketch ideas together",
       "anchor": {
         "role": "desk",
         "room": "kids",
-        "nth": 0,
+        "nth": 1,
         "fallback": [
           {
             "role": "room",
@@ -681,16 +700,16 @@
         ]
       },
       "camera": {
-        "framing": "medium",
+        "framing": "close",
         "from": "front",
         "side": "right"
       },
       "popup": {
-        "title": "Bao draws the marble run first",
-        "body": "For the school fair, Bao draws his marble run, ramps first. Mai adds the labels, and the whiteboard runs on the Core.",
+        "title": "Bao sketches the marble run",
+        "body": "At their desk, Bao sketches ramps in Excalidraw for the school fair. Mai adds labels so visitors can follow the marble’s path.",
         "chips": [
           "Excalidraw",
-          "replaces Miro"
+          "alternative to Miro"
         ]
       },
       "film": true
@@ -707,6 +726,7 @@
           "Google Translate"
         ]
       },
+      "service": "google-translate",
       "capability": "translate text and documents on your own Core",
       "anchor": {
         "role": "desk",
@@ -729,11 +749,11 @@
         "side": "left"
       },
       "popup": {
-        "title": "Mai checks a welcome sign",
-        "body": "A new classmate speaks Portuguese. Mai writes a welcome sign and checks it in LibreTranslate on the Core, whose language models were downloaded once.",
+        "title": "A welcome for a new classmate",
+        "body": "Mai wants the welcome sign in Portuguese. She tries LibreTranslate in place of Google Translate. The downloaded language model runs on the Core.",
         "chips": [
           "LibreTranslate",
-          "replaces Google Translate"
+          "alternative to Google Translate"
         ]
       },
       "film": true
@@ -750,6 +770,7 @@
           "AirDrop"
         ]
       },
+      "service": "airdrop",
       "capability": "send files between phones and laptops on the same Wi-Fi",
       "anchor": {
         "role": "room",
@@ -761,18 +782,18 @@
         "side": "right"
       },
       "popup": {
-        "title": "The marble run crosses the Wi-Fi",
-        "body": "The cardboard marble run is finished. Bao takes its picture on Linh's phone, then sends it to the family laptop with PairDrop, across the home Wi-Fi.",
+        "title": "Bao shares the finished marble run",
+        "body": "The cardboard marble run is ready for the fair. Bao uses PairDrop to send its picture from Linh’s phone to the family laptop over home Wi-Fi.",
         "chips": [
           "PairDrop",
-          "replaces AirDrop"
+          "alternative to AirDrop"
         ]
       }
     },
     {
       "id": "kids-fractions",
       "chapter": "kids",
-      "member": "mai",
+      "member": "linh",
       "category": "kids",
       "segment": "consumer",
       "app": {
@@ -781,6 +802,7 @@
           "ChatGPT"
         ]
       },
+      "service": "chatgpt",
       "capability": "chat with models running on your own Core, from any browser",
       "anchor": {
         "role": "desk",
@@ -804,11 +826,11 @@
         "side": "left"
       },
       "popup": {
-        "title": "Mai learns it to teach Bao",
-        "body": "Bao asks why volcanoes erupt, and Mai is not sure. She asks the model on the Core, through Open WebUI, then explains it in her own words.",
+        "title": "Why do volcanoes erupt?",
+        "body": "Bao asks why volcanoes erupt. Linh asks a local model through Open WebUI and checks the answer against a science book. Mai explains it to Bao.",
         "chips": [
           "Open WebUI",
-          "replaces ChatGPT"
+          "alternative to ChatGPT"
         ]
       }
     },
@@ -824,6 +846,7 @@
           "Notion"
         ]
       },
+      "service": "notion",
       "capability": "the Obsidian note app in your browser; notes stay as local Markdown files",
       "anchor": {
         "role": "desk",
@@ -842,16 +865,16 @@
         ]
       },
       "camera": {
-        "framing": "medium",
-        "from": "above",
+        "framing": "close",
+        "from": "right",
         "side": "left"
       },
       "popup": {
-        "title": "The reading log gets a line",
-        "body": "At the laptop, Mai adds a line to her reading log: one note for each book she finishes. Obsidian saves each note as a plain Markdown file on the Core.",
+        "title": "One note for each book",
+        "body": "Mai finishes another book and opens her reading log on the laptop. Obsidian saves her notes as plain Markdown files on the Core.",
         "chips": [
           "Obsidian",
-          "replaces Notion"
+          "alternative to Notion"
         ]
       }
     },
@@ -862,10 +885,13 @@
       "category": "home",
       "segment": "consumer",
       "app": {
-        "id": "hortusfox",
-        "replaces": []
+        "id": "joplin",
+        "replaces": [
+          "Evernote"
+        ]
       },
-      "capability": "track your plants, watering and care history with photos and a garden journal",
+      "service": "evernote",
+      "capability": "Sync notes between devices through the Core.",
       "anchor": {
         "role": "garden"
       },
@@ -874,10 +900,11 @@
         "eye": "standing"
       },
       "popup": {
-        "title": "Linh finds last year's trim date",
-        "body": "Last year's journal note says the low front hedge was trimmed in spring. Linh checks it in HortusFox, trims the hedge again and adds a picture.",
+        "title": "Linh checks last spring’s growth",
+        "body": "By the planter, Linh opens last spring’s garden note on her phone and adds a picture of the new growth. Joplin Server syncs it to her laptop.",
         "chips": [
-          "HortusFox"
+          "Joplin Server",
+          "alternative to Evernote"
         ]
       }
     },
@@ -895,8 +922,8 @@
         "eye": "aerial"
       },
       "popup": {
-        "title": "Four people, one Companion Core",
-        "body": "Passwords, code, forms and homework find a place on one Companion Core. It sits on the credenza, and the family walks past it."
+        "title": "A bike and a marble run",
+        "body": "Duc’s cycling code and the children’s marble run sketch share the Companion Core on the living room credenza."
       },
       "film": true
     }
@@ -909,12 +936,12 @@
     }
   },
   "notes": [
-    "This home has no TV, bookshelf or office. The media beat sits at the couch with Navidrome and Immich on phones; Linh works at the dining table and Duc in the garage, anchored on the bicycle and the room.",
+    "This home has no TV, bookshelf or office. The media beat sits at the couch with Navidrome and LibrePhotos on phones; Linh works at the dining table and Duc in the garage, anchored on the bicycle and the room.",
     "Duc's garage has a workbench, cube storage and a bicycle but no laptop or desk (the only laptop is on the bunk room desk), so no beat puts a laptop in the garage.",
     "OpenClaw (Cricket) prepares the trip form in its own browser; Linh reads it and presses send. The OpenClaw website note rides on dining-form.",
     "Ember is Hermes: the first Hermes beat is garage-roller and carries the chat-service note. Duc sends the landlord note himself.",
     "Companion Planning, OpenClaw and Hermes send crash reports to Companion Intelligence unless switched off. No beat says nothing leaves the Core.",
-    "LibreTranslate carries downloaded once. Koodo Reader (kids-tides): reading and a bookmark only; no look-up claim. Immich carries the slow first start. VaultWarden works with the Bitwarden apps.",
+    "LibreTranslate carries downloaded once. Koodo Reader (kids-tides): reading and a bookmark only; no look-up claim. VaultWarden works with the Bitwarden apps.",
     "ntfy: iOS push can use an upstream relay, so garage-ping makes no claim about where the message travels."
   ]
 }

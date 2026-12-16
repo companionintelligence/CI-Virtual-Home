@@ -1,0 +1,273 @@
+# Virtual homes player · Companion Intelligence
+
+[Index](../README.md) · [Shared copy](../shared.md)
+
+[Open page](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator) · `/room-creator.html`
+
+[Dynamic labels and interactions](../README.md#interface)
+
+## Page copy
+
+- **[Text](../shared.md#the-virtual-homes-need-javascript-2dbf2643)** The virtual homes need JavaScript.
+- **[Text](../shared.md#turn-it-on-to-fly-through-a-home-in-3d-efcab09e)** Turn it on to fly through a home in 3D, or go on from here.
+- **[Link](../shared.md#see-all-homes-3192ddc3)** See all homes
+- **[Link](../shared.md#companion-intelligence-1b68ac15)** Companion Intelligence
+- **[Link](../shared.md#buy-companion-core-93138143)** Buy Companion Core
+- **[Link](../shared.md#download-companion-9135e363)** Download Companion
+- **[Link](../shared.md#docs-7af023c4)** Docs
+- **[H1](../shared.md#virtual-homes-editor-eaaeea8e)** Virtual homes editor
+- **[Text](../shared.md#virtual-homes-93705c23)** Virtual homes
+- **[Text](../shared.md#companion-intelligence-1b68ac15)** Companion Intelligence
+- **[Button](../shared.md#home-3a786953)** Home
+- **[Button](../shared.md#loading-dc380888)** Loading
+- **[Button](../shared.md#review-aff0766a)** Review
+- **[Button](../shared.md#edit-464c4ffd)** Edit
+- **[Button](../shared.md#checks-de07d072)** Checks
+- **[Button](../shared.md#0-5feceb66)** 0
+- **[Button](../shared.md#0-5feceb66)** 0
+- **[Link](../shared.md#all-homes-eb92ecb4)** All homes
+- **[Button](../shared.md#still-70bcb5a4)** Still
+- **[Button](../shared.md#record-bfdd5106)** Record
+- **[Button](../shared.md#devices-4ba5121d)** Devices
+- **[Button](../shared.md#plants-b81ce6bd)** Plants
+- **[Button](../shared.md#furniture-c50440e0)** Furniture
+- **[Button](../shared.md#build-bdd254b6)** Build
+- **[Button](../shared.md#props-cb7141a2)** Props
+- **[Text](../shared.md#catalog-3877d148)** Catalog
+- **[Text](../shared.md#nothing-in-the-catalog-matches-that-a09317f7)** Nothing in the catalog matches that.
+- **[Label](../shared.md#opacity-6062652e)** Opacity
+- **[Label](../shared.md#wipe-3404644e)** Wipe
+- **[Button](../shared.md#change-c0bf75bd)** Change
+- **[Button](../shared.md#iso-3401e028)** Iso
+- **[Button](../shared.md#orbit-29ac7e56)** Orbit
+- **[Button](../shared.md#plan-fa8ed0bd)** Plan
+- **[Text](../shared.md#isometric-d7cde03d)** Isometric
+- **[Text](../shared.md#0-items-336a1459)** 0 items
+- **[Button](../shared.md#w-fcb5f40d)** W
+- **[Button](../shared.md#e-a9f51566)** E
+- **[Button](../shared.md#r-8c257489)** R
+- **Button** 0.5 m
+- **[Button](../shared.md#cutaway-7fc9b39f)** Cutaway
+- **[Button](../shared.md#down-b86d11af)** Down
+- **[Button](../shared.md#up-55490a4b)** Up
+- **[Button](../shared.md#all-a52ace42)** All
+- **[Button](../shared.md#ne-d539cd97)** NE
+- **[Button](../shared.md#nw-c1fcf83e)** NW
+- **[Button](../shared.md#se-f031b70a)** SE
+- **[Button](../shared.md#sw-072f005f)** SW
+- **[Text](../shared.md#plan-fa8ed0bd)** Plan
+- **[Text](../shared.md#building-the-home-a99250bc)** Building the home
+- **[Button](../shared.md#path-62fa5a5b)** Path
+- **[Button](../shared.md#plan-fa8ed0bd)** Plan
+- **[Option](../shared.md#frame-off-94991218)** Frame off
+- **[Option](../shared.md#16-9-cb140f95)** 16:9
+- **[Option](../shared.md#9-16-1ac6f39e)** 9:16
+- **[Option](../shared.md#1-1-d6b5915c)** 1:1
+- **[Button](../shared.md#photo-d84eebad)** Photo
+- **[Button](../shared.md#preview-324b134f)** Preview
+- **[Button](../shared.md#waypoint-d7cfab3c)** Waypoint
+- **Text** 0:00.00 / 0:00.00
+- **[Text](../shared.md#speed-c372fee9)** Speed
+- **[Text](../shared.md#turn-b823d5f9)** Turn
+- **[Text](../shared.md#inspector-da188e3b)** Inspector
+- **[H2](../shared.md#selection-ca406707)** Selection
+- **[Text](../shared.md#nothing-selected-click-something-in-th-7b2bacd1)** Nothing selected. Click something in the scene, or pick from the catalog.
+- **[H2](../shared.md#material-and-finish-9cf3c1f3)** Material and finish
+- **[Text](../shared.md#colour-3a9dfa58)** Colour
+- **[Label](../shared.md#roughness-dd1d5242)** Roughness
+- **Text** 0.30
+- **[Label](../shared.md#metalness-5af02eb6)** Metalness
+- **Text** 0.20
+- **[Label](../shared.md#glow-f534ed97)** Glow
+- **Text** 0.0
+- **[H2](../shared.md#scene-477e5af2)** Scene
+- **[Button](../shared.md#clear-added-49996b58)** Clear added
+- **[H2](../shared.md#shots-2bce1f4a)** Shots
+- **[H2](../shared.md#checks-de07d072)** Checks
+- **[Button](../shared.md#run-again-3e310b75)** Run again
+- **[H2](../shared.md#time-of-day-318fb174)** Time of day
+- **[Label](../shared.md#sun-turn-f90280af)** Sun turn
+- **Text** 0°
+- **[H2](../shared.md#keyboard-2316810a)** Keyboard
+- **[Label](../shared.md#single-key-shortcuts-c50ee535)** Single-key shortcuts
+- **[Text](../shared.md#space-plays-arrows-step-a-frame-shift-6a940fd5)** Space plays. Arrows step a frame (Shift: a second). Home and End jump. G homes, C compare, P path, M plan, F fit, L loop, B loop the beat, I O T cameras, W E R move, rotate, scale. Esc takes the camera back. Turned off, the letters do nothing; Space, the arrows, Esc, Delete and the Ctrl or Cmd keys still work.
+- **[H2](../shared.md#export-a-still-c278914e)** Export a still
+- **[Text](../shared.md#drawing-the-preview-dfa66abd)** Drawing the preview
+- **[Text](../shared.md#aspect-0d608d98)** Aspect
+- **[Button](../shared.md#16-9-cb140f95)** 16:9
+- **[Button](../shared.md#9-16-1ac6f39e)** 9:16
+- **[Button](../shared.md#1-1-d6b5915c)** 1:1
+- **Button** 4:3
+- **[Label](../shared.md#size-1af85190)** Size
+- **[Option](../shared.md#1080p-39614a47)** 1080p
+- **[Option](../shared.md#1440p-42408db4)** 1440p
+- **[Option](../shared.md#4k-cc1e5d5a)** 4K
+- **[Label](../shared.md#background-ea2b8a87)** Background
+- **[Option](../shared.md#the-scene-s-own-sky-e8c36d5c)** The scene's own sky
+- **[Option](../shared.md#transparent-cutout-no-ground-world-or-31faff78)** Transparent cutout (no ground, world or sky)
+- **[Option](../shared.md#studio-dark-d95603ae)** Studio, dark
+- **[Option](../shared.md#studio-light-25a112ad)** Studio, light
+- **[Button](../shared.md#download-housespec-842d68a0)** Download HouseSpec
+- **[Button](../shared.md#close-7d9eb7ac)** Close
+- **[Button](../shared.md#download-png-c61867c5)** Download PNG
+- **[H2](../shared.md#record-a-video-98a8ff31)** Record a video
+- **[Text](../shared.md#the-film-is-rendered-frame-by-frame-so-462dc3b1)** The film is rendered frame by frame, so it plays exactly as the checks and the stills see it.
+- **[Label](../shared.md#shot-068ce7be)** Shot
+- **[Label](../shared.md#size-1af85190)** Size
+- **Option** 720p
+- **[Option](../shared.md#1080p-39614a47)** 1080p
+- **[Option](../shared.md#1440p-42408db4)** 1440p
+- **[Option](../shared.md#4k-cc1e5d5a)** 4K
+- **[Label](../shared.md#aspect-0d608d98)** Aspect
+- **[Option](../shared.md#16-9-landscape-93423862)** 16:9, landscape
+- **[Option](../shared.md#9-16-portrait-7d7287fe)** 9:16, portrait
+- **[Option](../shared.md#1-1-square-19283276)** 1:1, square
+- **[Option](../shared.md#21-9-wide-7a99e23b)** 21:9, wide
+- **[Label](../shared.md#frame-rate-68e19e4c)** Frame rate
+- **[Option](../shared.md#30-fps-5e119b23)** 30 fps
+- **[Option](../shared.md#60-fps-225e1c6a)** 60 fps
+- **[Text](../shared.md#rendering-takes-longer-than-the-film-e-4bd67005)** Rendering takes longer than the film: every frame goes through the film's renderer. While it renders, a note in the corner shows the progress and has a Cancel button.
+- **[Button](../shared.md#close-7d9eb7ac)** Close
+- **[Link](../shared.md#download-the-last-film-adcd3ea5)** Download the last film
+- **[Button](../shared.md#record-bfdd5106)** Record
+
+## Metadata
+
+- **[Title](../shared.md#virtual-homes-player-companion-intelli-ca3b0326)** Virtual homes player · Companion Intelligence
+- **[description](../shared.md#fly-through-one-of-thirty-six-virtual-35d31518)** Fly through one of thirty-six virtual homes in 3D in your browser and meet the Companion Core.
+- **[og:title](../shared.md#virtual-homes-player-companion-intelli-ca3b0326)** Virtual homes player · Companion Intelligence
+- **[og:description](../shared.md#fly-through-one-of-thirty-six-virtual-35d31518)** Fly through one of thirty-six virtual homes in 3D in your browser and meet the Companion Core.
+- **[og:image:alt](../shared.md#an-aerial-view-of-a-two-storey-white-m-888e668a)** An aerial view of a two-storey white modern villa with a plunge pool, rendered in the browser.
+- **[twitter:title](../shared.md#virtual-homes-player-companion-intelli-ca3b0326)** Virtual homes player · Companion Intelligence
+- **[twitter:description](../shared.md#fly-through-one-of-thirty-six-virtual-35d31518)** Fly through one of thirty-six virtual homes in 3D in your browser and meet the Companion Core.
+
+## Accessibility and tooltips
+
+- **[aria-label](../shared.md#companion-intelligence-1b68ac15)** Companion Intelligence
+- **title** Choose a home (G)
+- **aria-label** Mode
+- **title** Review: the film, its checks and the time of day
+- **title** Edit: the catalog, the inspector and the transform tools
+- **title** The home's checks: scene and shots
+- **[title](../shared.md#undo-ctrl-or-cmd-z-49a07e57)** Undo (Ctrl or Cmd Z)
+- **[aria-label](../shared.md#undo-a8283ade)** Undo
+- **[title](../shared.md#redo-shift-ctrl-or-cmd-z-8110e5cb)** Redo (Shift Ctrl or Cmd Z)
+- **aria-label** Redo
+- **title** Catalog: what you can add
+- **[aria-label](../shared.md#catalog-3877d148)** Catalog
+- **title** Inspector: shots, checks, time of day
+- **[aria-label](../shared.md#inspector-da188e3b)** Inspector
+- **title** All homes: the portal's gallery
+- **title** Export a still image
+- **title** Record the shot as a video
+- **[aria-label](../shared.md#catalog-3877d148)** Catalog
+- **aria-label** Catalog categories
+- **[title](../shared.md#devices-4ba5121d)** Devices
+- **[title](../shared.md#plants-b81ce6bd)** Plants
+- **[title](../shared.md#furniture-c50440e0)** Furniture
+- **title** Slabs, walls and outdoor builds
+- **title** Every prop a home's spec can place (the house catalog)
+- **aria-label** Close the catalog
+- **title** Search the catalog (every tab, and the house props)
+- **[aria-label](../shared.md#search-the-catalog-f30a59fd)** Search the catalog
+- **[placeholder](../shared.md#search-the-catalog-f30a59fd)** Search the catalog
+- **aria-label** Reference photo
+- **title** How much of the photo shows through
+- **title** Wipe the photo away from the right: 100 % shows all of it
+- **title** Choose another photo
+- **title** Remove the photo
+- **aria-label** Remove the reference photo
+- **aria-label** Camera
+- **title** Isometric: orthographic, 35.3° down (I)
+- **title** Orbit: perspective, free (O)
+- **title** Plan: straight down, roofs off (T)
+- **title** Fit the lot (F)
+- **aria-label** Fit the lot
+- **aria-label** Transform
+- **title** Move (W)
+- **aria-label** Move
+- **title** Rotate (E)
+- **aria-label** Rotate
+- **title** Scale (R)
+- **aria-label** Scale
+- **title** Snap moves to a 0.5 m grid
+- **aria-label** Walls and floors
+- **aria-label** Walls
+- **title** Cutaway: the front and east walls drop to 0.85 m
+- **title** Walls down: every wall at skirting height, a floor plan
+- **title** Walls up: every wall full height, the roofs on
+- **[aria-label](../shared.md#floors-f20080f9)** Floors
+- **title** Every storey
+- **aria-label** Isometric angle
+- **title** Isometric from the north-east
+- **title** Isometric from the north-west
+- **title** Isometric from the south-east
+- **title** Isometric from the south-west
+- **[title](../shared.md#shot-068ce7be)** Shot
+- **title** The shot to play (this home's own)
+- **[aria-label](../shared.md#shot-068ce7be)** Shot
+- **title** The shot's authored length (read-only)
+- **aria-label** Overlays
+- **title** The camera path, drawn over the scene (P)
+- **[title](../shared.md#the-plan-inset-the-route-the-camera-an-e50028b9)** The plan inset: the route, the camera and its view (M)
+- **[title](../shared.md#safe-frame-186bddb5)** Safe frame
+- **title** Show what a 16:9, 9:16 or 1:1 film of this view takes in
+- **[aria-label](../shared.md#safe-frame-186bddb5)** Safe frame
+- **title** Lay a photo over the view to match it against: drop one on the view or choose a file. It is never saved.
+- **title** Render preview: the live view through the film's renderer (ambient occlusion, antialiasing, grade)
+- **title** Add the current view to the custom path
+- **aria-label** Transport
+- **title** Previous frame (Left arrow; Shift: 1 s)
+- **aria-label** Previous frame
+- **[title](../shared.md#play-space-580b67aa)** Play (Space)
+- **[aria-label](../shared.md#play-436e6101)** Play
+- **title** Next frame (Right arrow; Shift: 1 s)
+- **aria-label** Next frame
+- **[aria-label](../shared.md#shot-time-1316bdc1)** Shot time
+- **aria-label** Loop
+- **title** Loop the shot (L)
+- **aria-label** Loop the shot
+- **title** Loop the current beat (B)
+- **aria-label** Loop the current beat
+- **[aria-label](../shared.md#inspector-da188e3b)** Inspector
+- **aria-label** Close the inspector
+- **title** Duplicate (Ctrl or Cmd D)
+- **aria-label** Duplicate the selection
+- **[title](../shared.md#delete-delete-c2d1348a)** Delete (Delete)
+- **aria-label** Delete the selection
+- **title** How matte the selection is
+- **title** How metallic the selection is
+- **title** How much the selection glows
+- **title** Remove everything you added
+- **title** Search the scene by name, room or kind
+- **[aria-label](../shared.md#search-the-scene-0f6542b9)** Search the scene
+- **[placeholder](../shared.md#search-the-scene-0f6542b9)** Search the scene
+- **title** Run the checks again
+- **[aria-label](../shared.md#time-of-day-318fb174)** Time of day
+- **title** Turn the sun round the home from where the time of day puts it
+- **title** Turn the single-letter shortcuts off (speech input and switch devices can set them off by accident)
+- **[title](../shared.md#close-esc-961b2a04)** Close (Esc)
+- **[aria-label](../shared.md#close-7d9eb7ac)** Close
+- **alt** Preview of the still
+- **title** A wide film or still
+- **title** A tall one, for a phone
+- **title** A square
+- **title** A four by three
+- **title** The short side of the still; the long side is capped at 3840
+- **title** What is behind the home in the still
+- **title** Save the spec this home is built from
+- **title** Close without saving (Esc)
+- **title** Draw the still at this size and save it
+- **[title](../shared.md#close-esc-961b2a04)** Close (Esc)
+- **[aria-label](../shared.md#close-7d9eb7ac)** Close
+- **title** The shot to record
+- **title** The short side of the film
+- **title** The film's shape
+- **title** Frames a second: every frame is drawn, so the length is the shot's own
+- **title** Close (a film being recorded goes on; Cancel is in its note)
+- **title** Save the last film
+- **title** Step the shot through the film's renderer and save it as a video
+
+## App story controls
+
+- **[Button](../shared.md#home-use-case)** You could use it to {action}.

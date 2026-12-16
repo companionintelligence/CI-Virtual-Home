@@ -961,13 +961,13 @@
       "status": "ok"
     },
     {
-      "id": "launch-month",
-      "text": "Companion Core launches on Kickstarter in October 2026.",
-      "source": "CAMPAIGN.md 2",
+      "id": "core-hardware-page",
+      "text": "See ci.computer for current Companion Core models and product details.",
+      "source": "https://ci.computer/hardware",
       "tag": "V",
       "status": "ok",
       "volatile": true,
-      "note": "Re-check on publish day. The founder letter says Tuesday 6 October but that is unconfirmed (COPY.md 12.3). Say \"October 2026\" only."
+      "note": "The October 2026 announcement has elapsed. Check the hardware page before publishing product details."
     }
   ],
   "forbiddenClaims": [
@@ -1206,7 +1206,7 @@
     },
     {
       "id": "launch-not-offer",
-      "text": "Companion Core launches on Kickstarter in October 2026. This site is not an offer for sale. Campaign terms are on the campaign page.",
+      "text": "This site is not an offer for sale. See ci.computer for current Companion Core models and product details.",
       "where": [
         "footer",
         "About"

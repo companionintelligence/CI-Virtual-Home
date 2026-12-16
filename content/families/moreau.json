@@ -146,8 +146,8 @@
         "from": "front"
       },
       "popup": {
-        "title": "Etienne carries the parcel in",
-        "body": "A parcel waits on the tiled porch. Etienne carries the Companion Core to the Library Lounge, where Claire clears a shelf."
+        "title": "A delivery for the library lounge",
+        "body": "Etienne carries the parcel in from the porch. Claire clears the console in the Library Lounge for the Companion Core."
       },
       "film": true
     },
@@ -232,8 +232,8 @@
       },
       "popup": {
         "kind": "phone",
-        "title": "Pick the first agent and apps",
-        "body": "In the Companion Hub store, Claire picks Hermes, and the family adds Paperless-ngx and Forgejo. Then they walk away.",
+        "title": "Paperwork for Claire, code for Etienne",
+        "body": "Claire picks Hermes in the Companion Hub store. The family adds Paperless-ngx for the post and Forgejo for Etienne’s game.",
         "note": "Installing apps uses the internet.",
         "phone": {
           "header": "Companion Hub",
@@ -264,8 +264,8 @@
         "framing": "medium"
       },
       "popup": {
-        "title": "Claire’s agent answers to Tansy",
-        "body": "Claire messages the agent she named Tansy. The reply comes back from the Core on its shelf.",
+        "title": "Claire names her agent Tansy",
+        "body": "Claire sends Tansy a first message. Her new agent replies from the Core on the console.",
         "note": "Messages pass through the chat service you choose."
       },
       "say": {
@@ -286,6 +286,7 @@
           "Google Drive"
         ]
       },
+      "service": "google-drive",
       "capability": "scan and file your paperwork; it reads every page, tags it and makes it searchable",
       "anchor": {
         "role": "core"
@@ -295,11 +296,11 @@
         "side": "left"
       },
       "popup": {
-        "title": "The morning post gets scanned",
-        "body": "Claire scans the morning post. Paperless-ngx reads and tags every page on the Core, not in a rented drive, so one word finds the invoice.",
+        "title": "Claire finds an invoice",
+        "body": "Claire used Google Drive for scans. Now Paperless-ngx reads and tags the morning post on her Core. She searches for the invoice.",
         "chips": [
           "Paperless-ngx",
-          "replaces Google Drive"
+          "alternative to Google Drive"
         ]
       },
       "film": true
@@ -316,6 +317,7 @@
           "Amazon Kindle"
         ]
       },
+      "service": "kindle",
       "capability": "read ebooks in your browser, with notes and highlights; your library lives on your Core",
       "anchor": {
         "role": "couch",
@@ -338,7 +340,7 @@
         "body": "After school, Lea and Claire share the chesterfield and one novel. Koodo Reader opens the family’s ebooks in a browser, from a library that sits on the Core.",
         "chips": [
           "Koodo Reader",
-          "replaces Amazon Kindle"
+          "alternative to Kindle"
         ]
       }
     },
@@ -391,10 +393,13 @@
       "category": "productivity",
       "segment": "consumer",
       "app": {
-        "id": "ci-planning",
-        "replaces": []
+        "id": "super-productivity",
+        "replaces": [
+          "Todoist"
+        ]
       },
-      "capability": "plan tasks and time blocks in one local file on your Core",
+      "service": "todoist",
+      "capability": "plan your day, track time and run a Pomodoro timer",
       "anchor": {
         "role": "room",
         "room": "office",
@@ -405,10 +410,11 @@
         "side": "right"
       },
       "popup": {
-        "title": "The plan bends around a meeting",
-        "body": "When the staff rota meeting moves to Monday, Claire gives the review a new block in Companion Planning. The plan is one local file on the Core.",
+        "title": "Claire reschedules her rota review",
+        "body": "The staff meeting moves to Monday. Claire shifts her review time in Super Productivity and leaves the rest of the morning free for the meeting.",
         "chips": [
-          "Companion Planning"
+          "Super Productivity",
+          "alternative to Todoist"
         ]
       }
     },
@@ -424,6 +430,7 @@
           "YNAB"
         ]
       },
+      "service": "ynab",
       "capability": "track accounts, budgets, bills and savings goals, with rules that sort your transactions",
       "anchor": {
         "role": "kitchen-island",
@@ -438,11 +445,11 @@
         "side": "right"
       },
       "popup": {
-        "title": "Claire teaches the ledger a rule",
-        "body": "On Sunday morning at the kitchen island, Claire writes one rule in Firefly III. Lunch transactions now sort into the lunches budget, in a ledger Claire keeps on the Core.",
+        "title": "A rule for lunch spending",
+        "body": "At the island, Claire sets a rule in Firefly III. It sorts lunch transactions into the right budget in her ledger on the Core.",
         "chips": [
           "Firefly III",
-          "replaces YNAB"
+          "alternative to YNAB"
         ]
       }
     },
@@ -458,6 +465,7 @@
           "NextDNS"
         ]
       },
+      "service": "nextdns",
       "capability": "block ads, trackers and bad domains at the DNS level for devices on your network",
       "anchor": {
         "role": "counter",
@@ -476,11 +484,11 @@
         "side": "left"
       },
       "popup": {
-        "title": "Etienne explains the quieter recipe page",
-        "body": "Lea asks why her tablet’s cake recipe shows fewer ads. Etienne says the tablet asks Pi-hole on the Core first, and domains on its block lists get no answer.",
+        "title": "Fewer ads beside the cake recipe",
+        "body": "Lea spots fewer ads on her recipe page. Etienne explains that her tablet uses Pi-hole on the Core for DNS. It blocks domains on its lists.",
         "chips": [
           "Pi-hole",
-          "replaces NextDNS"
+          "alternative to NextDNS"
         ]
       }
     },
@@ -491,10 +499,13 @@
       "category": "food",
       "segment": "consumer",
       "app": {
-        "id": "kitchenowl",
-        "replaces": []
+        "id": "jotty",
+        "replaces": [
+          "Trello"
+        ]
       },
-      "capability": "a shared grocery list, recipe book and meal planner for the household",
+      "service": "trello",
+      "capability": "lightweight checklists and notes with Kanban boards and sharing",
       "anchor": {
         "role": "fridge",
         "fallback": [
@@ -508,9 +519,10 @@
       },
       "popup": {
         "title": "The pesto jar joins the list",
-        "body": "The pesto jar is empty again. Hugo adds it to the family’s KitchenOwl list, and Claire sees the new line before she leaves for the shops.",
+        "body": "The pesto jar is empty again. Hugo adds it to the family’s Jotty list, and Claire sees the new line before she leaves for the shops.",
         "chips": [
-          "KitchenOwl"
+          "Jotty",
+          "alternative to Trello"
         ]
       }
     },
@@ -526,6 +538,7 @@
           "GitHub"
         ]
       },
+      "service": "github",
       "capability": "host your own git repositories, issues and pull requests on your Core",
       "anchor": {
         "role": "couch",
@@ -544,11 +557,11 @@
         "side": "right"
       },
       "popup": {
-        "title": "The chaise is Etienne’s desk",
-        "body": "On the chaise, Etienne opens an issue for the stuck door a playtester found. Forgejo keeps the issue and the fix on the Core, not on a rented code host.",
+        "title": "A door sticks in Etienne’s game",
+        "body": "A playtester finds a door that won’t open. From the chaise, Etienne logs the bug in Forgejo and keeps the fix alongside it on the Core.",
         "chips": [
           "Forgejo",
-          "replaces GitHub"
+          "alternative to GitHub"
         ]
       },
       "film": true
@@ -573,11 +586,11 @@
       },
       "camera": {
         "framing": "medium",
-        "side": "left"
+        "side": "right"
       },
       "popup": {
-        "title": "Sparrow’s draft needs one change",
-        "body": "At the potting bench, Etienne leaves Sparrow two lines for playtesters. Sparrow drafts it on the Core’s local model, and Etienne reads it, fixes a line, then sends it himself.",
+        "title": "A note for the playtesters",
+        "body": "By the potting bench, Etienne sends Sparrow two lines of notes. Sparrow drafts a message using the Core’s local model. Etienne reads, edits and sends it himself.",
         "chips": [
           "Hermes"
         ],
@@ -609,8 +622,8 @@
         "side": "right"
       },
       "popup": {
-        "title": "Etienne finds three seeds for Hugo",
-        "body": "Etienne tries a cave generator in a JupyterLab notebook, and three seeds come out worth showing Hugo. The notebook runs its code on the Core.",
+        "title": "Three caves to show Hugo",
+        "body": "Etienne tests his cave generator in a JupyterLab notebook on the Core. He picks three seeds so Hugo can try the same caves.",
         "chips": [
           "JupyterLab"
         ]
@@ -623,10 +636,13 @@
       "category": "home",
       "segment": "consumer",
       "app": {
-        "id": "yuvomi",
-        "replaces": []
+        "id": "donetick",
+        "replaces": [
+          "Tody"
+        ]
       },
-      "capability": "a family planner with a shared calendar, tasks, shopping, meals",
+      "service": "tody",
+      "capability": "assign and track household chores and recurring tasks, with NFC tag completion",
       "anchor": {
         "role": "garden",
         "nth": 0
@@ -637,9 +653,10 @@
       },
       "popup": {
         "title": "Watering joins the household board",
-        "body": "In the front garden, Etienne adds the planters to the household board in Yuvomi. Hugo ticks off the watering after school, and Claire sees it done.",
+        "body": "In the front garden, Etienne sets a recurring watering job in Donetick. Hugo ticks it off after school, and Claire sees it done.",
         "chips": [
-          "Yuvomi"
+          "Donetick",
+          "alternative to Tody"
         ]
       }
     },
@@ -655,6 +672,7 @@
           "GeForce Now"
         ]
       },
+      "service": "geforce-now",
       "capability": "run Steam on your Core and play it in a browser on a screen in the house",
       "anchor": {
         "role": "bed",
@@ -673,11 +691,11 @@
         "from": "behind"
       },
       "popup": {
-        "title": "The games live on the Core",
-        "body": "Saturday morning on his bed, Hugo opens his Steam library in a browser. Steam Headless runs the session on the Core, and the games install there.",
+        "title": "Hugo opens his Steam library",
+        "body": "From his bed, Hugo opens Steam in a browser. Steam Headless runs the session on the Core, where his games are installed.",
         "chips": [
           "Steam Headless",
-          "replaces GeForce Now"
+          "alternative to GeForce Now"
         ],
         "note": "Steam needs a Valve account. A Core may lack the graphics power a game wants."
       },
@@ -695,6 +713,7 @@
           "MagicaVoxel"
         ]
       },
+      "service": "magicavoxel",
       "capability": "model low-poly 3D art in your browser",
       "anchor": {
         "role": "room",
@@ -710,7 +729,7 @@
         "body": "Cross-legged on the platform bed, Hugo shapes a low-poly lantern in Blockbench for his father’s game. The Core serves the editor, which opens in his browser.",
         "chips": [
           "Blockbench",
-          "replaces MagicaVoxel"
+          "alternative to MagicaVoxel"
         ]
       }
     },
@@ -723,9 +742,10 @@
       "app": {
         "id": "forgejo",
         "replaces": [
-          "GitHub"
+          "GitLab (SaaS)"
         ]
       },
+      "service": "gitlab",
       "capability": "host your own git repositories, issues and pull requests on your Core",
       "anchor": {
         "role": "bed",
@@ -744,11 +764,11 @@
         "side": "right"
       },
       "popup": {
-        "title": "The lantern goes to his father",
-        "body": "Hugo exports the lantern and opens a pull request in Forgejo. Etienne reviews it from the Garden Room, then merges it before lunch.",
+        "title": "Hugo sends his father the lantern",
+        "body": "Hugo exports his lantern and opens a pull request in Forgejo. Etienne reviews the model and merges the change before lunch.",
         "chips": [
           "Forgejo",
-          "replaces GitHub"
+          "alternative to GitLab"
         ]
       }
     },
@@ -764,6 +784,7 @@
           "Notion"
         ]
       },
+      "service": "notion",
       "capability": "the Obsidian note app in your browser; notes stay as local Markdown files",
       "anchor": {
         "role": "desk",
@@ -786,7 +807,7 @@
         "body": "Stuck on a poem’s last line, Lea tries three endings in Obsidian and keeps the one that rhymes. Her notes are plain Markdown files on the Core.",
         "chips": [
           "Obsidian",
-          "replaces Notion"
+          "alternative to Notion"
         ]
       }
     },
@@ -802,6 +823,7 @@
           "Instapaper"
         ]
       },
+      "service": "instapaper",
       "capability": "save articles to read later; the saved copies live on your Core, not in a hosted bookmarking service",
       "anchor": {
         "role": "bookshelf",
@@ -820,11 +842,11 @@
         "side": "left"
       },
       "popup": {
-        "title": "Lea finds the article she saved",
-        "body": "Lea’s science homework asks how a hot-air balloon rises. Readeck kept the readable text of the article she saved earlier, and the copy sits on the Core.",
+        "title": "What makes a balloon rise?",
+        "body": "Lea remembers an article about hot-air balloons. For her science homework, she opens the copy Readeck saved on the Core.",
         "chips": [
           "Readeck",
-          "replaces Instapaper"
+          "alternative to Instapaper"
         ]
       },
       "film": true
@@ -841,6 +863,7 @@
           "Google Translate"
         ]
       },
+      "service": "google-translate",
       "capability": "translate text and documents on your own Core",
       "anchor": {
         "role": "bed",
@@ -863,7 +886,7 @@
         "body": "On her bed, Lea writes Saturday’s dinner menu in Italian for the family, then checks it in LibreTranslate. Its language models were downloaded once, and the Core does the work.",
         "chips": [
           "LibreTranslate",
-          "replaces Google Translate"
+          "alternative to Google Translate"
         ]
       }
     },
@@ -881,14 +904,14 @@
         "eye": "aerial"
       },
       "popup": {
-        "title": "Four people share one Core",
-        "body": "Letters, code, games and schoolwork share one Companion Core in the Library Lounge."
+        "title": "A game and a science project",
+        "body": "Etienne has a door to fix. Lea has a balloon to explain. His code and her article are both on the Companion Core downstairs."
       },
       "film": true
     }
   ],
   "closing": {
-    "body": "Your paperwork, code and homework reading can sit on a Companion Core at home. Browse the Companion Hub store and pick your first apps.",
+    "body": "Keep paperwork, game projects and articles for school on a Companion Core at home. Browse the Companion Hub store and pick your first apps.",
     "cta": {
       "label": "See Companion Core",
       "url": "https://ci.computer/core"

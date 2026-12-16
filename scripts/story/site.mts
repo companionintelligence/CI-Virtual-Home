@@ -36,6 +36,7 @@
 // A family's page is the landing page of an ad (pages.mts). Three homes carry one family name, so the page's title and its neighbours' links
 // use the name no other family shares (`uniqueLabels`, "The Brennan family of Wrenfield"); the build fails on two pages with one title.
 import fs from 'node:fs';
+import { showcase } from '../../assets/showcase.ts';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import type { FamiliesIndex, SiteManifest, Story } from '../../assets/story/types.ts';
@@ -140,7 +141,10 @@ export async function buildStorySite(o: { ROOT: string; OUT: string; SITE: strin
   }
 
   // ---- the order (the casting's, flagship families first) and the pictures
-  const rank = (slug: string): number => (casting[slug] as any)?.flagship ? 0 : 1;
+  const rank = (slug: string): number => {
+    const i = showcase.findIndex(h => h.slug === slug);
+    return i < 0 ? showcase.length + ((casting[slug] as any)?.flagship ? 0 : 1) : i;
+  };
   // Keep the strict checks above for every authored family, then publish only
   // selected pairs. The same order drives the manifest, pages and next family.
   const order = o.publication ? o.publication.flatMap(({ id, slug, beat }) => {

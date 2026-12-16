@@ -1,0 +1,600 @@
+# Explore the offices · Companion Intelligence
+
+[Index](../README.md) · [Shared copy](../shared.md)
+
+[Open page](https://codex-five-home-showcase.ci-virtual-home.pages.dev/workplace) · `/workplace.html`
+
+[Dynamic labels and interactions](../README.md#interface)
+
+## Page copy
+
+- **[Link](../shared.md#companion-1dadb328)** Companion
+- **[Link](../shared.md#offices-11e36f72)** Offices
+- **[Link](../shared.md#homes-a42d39db)** Homes
+- **[Link](../shared.md#offices-11e36f72)** Offices
+- **[Link](../shared.md#apps-89dd7484)** Apps
+- **H1** Explore the offices
+- **[Label](../shared.md#fictional-workplace-3d-2a73e592)** Fictional workplace · 3D
+- **[Option](../shared.md#cinema-software-loft-8fd6ae66)** Cinema software loft
+- **[Option](../shared.md#cargo-bike-lab-8053b1f2)** Cargo bike lab
+- **[Option](../shared.md#museum-guide-studio-e766223d)** Museum guide studio
+- **[Option](../shared.md#print-workshop-f277acbd)** Print workshop
+- **Option** Architecture practice
+- **[Option](../shared.md#wedding-florist-3a43c453)** Wedding florist
+- **[Option](../shared.md#joinery-yard-07fadc3c)** Joinery yard
+- **[Option](../shared.md#soil-sensor-lab-bcbc02c4)** Soil sensor lab
+- **[Button](../shared.md#desk-210e51e0)** Desk
+- **[Button](../shared.md#team-table-272a41ea)** Team table
+- **[Button](../shared.md#workshop-c0086f23)** Workshop
+- **[Button](../shared.md#server-aef7de28)** Server
+- **[Button](../shared.md#copy-scene-link-47ea476e)** Copy scene link
+- **[Link](../shared.md#all-stories-23e05ace)** All stories
+- **[Text](../shared.md#fictional-company-real-software-script-203a7e31)** Fictional company. Real software. Scripted example.
+- **[Summary](../shared.md#about-these-stories-8003bbd9)** About these stories
+- **[Text](../shared.md#fictional-families-and-companies-real-9d922404)** Fictional families and companies. Real software. Each example shows a scripted task. Features can differ from the services named.
+- **[Text](../shared.md#prices-and-privacy-labels-come-from-th-838c5f07)** Prices and privacy labels come from the
+- **[Link](../shared.md#companion-hub-store-12568a5a)** Companion Hub store
+- **[Text](../shared.md#checked-2026-12-16-hardware-hosting-li-0a6d5778)** , checked 2026-12-16. Hardware, hosting, licenses and connected services can cost extra. Some apps use external providers. Review the listing and your settings before you use real data.
+- **[Text](../shared.md#launch-not-offer-text)** This site is not an offer for sale. See ci.computer for current Companion Core models and product details.
+- **[Text](../shared.md#scripted-scenes-text)** Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.
+- **[Text](../shared.md#names-logos-owners-text)** Product names, logos and brands are the property of their owners. Naming them does not imply endorsement.
+- **[Text](../shared.md#third-party-apps-text)** The other apps in these stories are made by other people, most of them open-source projects. Companion Intelligence did not make them.
+- **[Text](../shared.md#apps-availability-text)** Apps shown are in the Companion Hub store at the time of writing. Availability can change.
+- **[Text](../shared.md#attribution-agents-text)** Hermes is from Nous Research. OpenClaw is from the OpenClaw Foundation. Companion Hub packages both.
+- **[Link](../shared.md#download-all-story-and-store-links-tsv-e8bea51a)** Download all story and store links (TSV)
+- **[Link](../shared.md#buy-companion-core-93138143)** Buy Companion Core
+- **[Link](../shared.md#download-companion-hub-eb40d9eb)** Download Companion Hub
+- **[Link](../shared.md#docs-7af023c4)** Docs
+- **[Link](../shared.md#privacy-54a57c31)** Privacy
+- **[Link](../shared.md#terms-ede54899)** Terms
+- **[Text](../shared.md#3d-stories-need-javascript-open-a-list-530da5d4)** 3D stories need JavaScript. Open a listing in the Companion Hub store.
+- **[Link](../shared.md#activepieces-5421e62f)** Activepieces
+- **[Item](../shared.md#can-a-new-wedding-enquiry-start-a-task-ccc16bf5)** · Can a new wedding enquiry start a task for the team?
+- **[Link](../shared.md#affine-500ecc61)** Affine
+- **[Item](../shared.md#how-could-we-get-daylight-into-that-na-b237c9eb)** · How could we get daylight into that narrow hall?
+- **[Link](../shared.md#agent-zero-493f5906)** Agent Zero
+- **[Item](../shared.md#can-we-make-sense-of-this-pile-of-pape-ed534fdc)** · Can we make sense of this pile of paper samples?
+- **[Link](../shared.md#akaunting-37444b68)** Akaunting
+- **[Item](../shared.md#did-we-include-the-extra-shelf-on-the-2e9703a0)** · Did we include the extra shelf on the bookcase invoice?
+- **[Link](../shared.md#answer-b2a3aa60)** Answer
+- **[Item](../shared.md#which-end-of-the-phone-chart-shows-the-89b27fac)** · Which end of the phone chart shows the latest reading?
+- **[Link](../shared.md#anythingllm-fc9085f7)** AnythingLLM
+- **[Item](../shared.md#what-s-the-little-leaf-on-the-bike-dis-44c2aa60)** · What’s the little leaf on the bike display for?
+- **[Link](../shared.md#appflowy-41cb7aac)** AppFlowy
+- **[Item](../shared.md#how-many-centrepieces-still-need-ribbo-ae0aa614)** · How many centrepieces still need ribbon?
+- **[Link](../shared.md#appsmith-e9e7ab08)** Appsmith
+- **[Item](../shared.md#can-a-manager-spot-a-sold-out-matinee-6e07a59d)** · Can a manager spot a sold-out matinee at a glance?
+- **[Link](../shared.md#appwrite-2a1d8957)** Appwrite
+- **[Item](../shared.md#can-our-prototype-save-a-visitor-s-fav-539b733a)** · Can our prototype save a visitor’s favourite object?
+- **[Link](../shared.md#arkanum-f2b15f23)** Arkanum
+- **[Item](../shared.md#can-we-make-the-tiny-rain-labels-easie-b2ccc1d6)** · Can we make the tiny rain labels easier to read?
+- **[Link](../shared.md#asciiflow-2a7bca17)** ASCIIFlow
+- **[Item](../shared.md#how-do-we-show-left-and-right-drawers-ece23b2d)** · How do we show left and right drawers in a plain note?
+- **[Link](../shared.md#astrbot-8544e9bc)** AstrBot
+- **[Item](../shared.md#can-our-chat-agent-explain-a-ticket-ho-d7644aa3)** · Can our chat agent explain a ticket hold in one line?
+- **[Link](../shared.md#awesome-digital-human-e40f2bbd)** Awesome Digital Human
+- **[Item](../shared.md#can-the-animated-guide-say-hello-in-tw-72a9256e)** · Can the animated guide say hello in two languages?
+- **[Link](../shared.md#bentopdf-7d7e8a31)** BentoPDF
+- **[Item](../shared.md#can-the-builder-have-just-the-two-stai-0591ec6a)** · Can the builder have just the two staircase sheets?
+- **[Link](../shared.md#bifrost-77cf2962)** Bifrost
+- **[Item](../shared.md#will-our-film-quiz-still-work-if-one-m-8d38f12e)** · Will our film quiz still work if one model is busy?
+- **[Link](../shared.md#bisheng-d0c70ad0)** BISHENG
+- **[Item](../shared.md#can-we-catch-missing-bleed-dimensions-8e2101cd)** · Can we catch missing bleed dimensions before proofing?
+- **[Link](../shared.md#blender-mcp-4356a63b)** Blender MCP
+- **[Item](../shared.md#would-the-reading-nook-look-better-wit-dbffee76)** · Would the reading nook look better with a round window?
+- **[Link](../shared.md#budibase-86ea78cb)** Budibase
+- **[Item](../shared.md#can-we-reserve-the-cargo-bike-for-frid-8506ef80)** · Can we reserve the cargo bike for Friday’s demo?
+- **[Link](../shared.md#bytebase-b5e47a89)** Bytebase
+- **[Item](../shared.md#will-the-chart-know-whether-a-reading-a068c55a)** · Will the chart know whether a reading is in mm or cm?
+- **[Link](../shared.md#cal-diy-108061eb)** Cal.diy
+- **[Item](../shared.md#can-two-couples-book-separate-fittings-d5657036)** · Can two couples book separate fittings on Saturday?
+- **[Link](../shared.md#campfire-bf3fac40)** Campfire
+- **[Item](../shared.md#has-anyone-seen-the-sample-of-pale-oak-c5282b2d)** · Has anyone seen the sample of pale oak?
+- **[Link](../shared.md#charlotte-mcp-a3e58d9f)** Charlotte MCP
+- **[Item](../shared.md#where-did-we-put-the-audio-tour-on-the-f66f93a2)** · Where did we put the audio tour on the visitor page?
+- **[Link](../shared.md#chatgpt-web-midjourney-proxy-d893e34a)** ChatGPT Web Midjourney Proxy
+- **[Item](../shared.md#what-would-a-night-market-poster-look-28323a50)** · What would a night market poster look like in two inks?
+- **[Link](../shared.md#chatwoot-9aff1a2b)** Chatwoot
+- **[Item](../shared.md#did-we-answer-the-question-about-the-c-804ed6f0)** · Did we answer the question about the centre aisle?
+- **[Link](../shared.md#chrony-5fdc7e38)** chrony
+- **[Item](../shared.md#why-is-the-rain-gauge-a-minute-ahead-o-07419277)** · Why is the rain gauge a minute ahead of the display?
+- **[Link](../shared.md#cloudreve-30c85567)** Cloudreve
+- **[Item](../shared.md#can-i-keep-the-paper-textures-with-the-27ec54bd)** · Can I keep the paper textures with the festival artwork?
+- **[Link](../shared.md#code-server-b2338833)** Code Server
+- **[Item](../shared.md#can-we-fit-a-long-film-title-on-the-ti-e8eabdee)** · Can we fit a long film title on the ticket stub?
+- **[Link](../shared.md#codegraphcontext-mcp-f66e2671)** CodeGraphContext MCP
+- **[Item](../shared.md#what-else-uses-the-chart-s-date-format-8dd84ba2)** · What else uses the chart’s date formatter?
+- **[Link](../shared.md#colanode-7b4dd7bf)** Colanode
+- **[Item](../shared.md#where-did-we-land-on-the-entrance-cano-bf848671)** · Where did we land on the entrance canopy?
+- **[Link](../shared.md#collabora-online-7540b096)** Collabora Online
+- **[Item](../shared.md#can-we-mark-the-tall-arrangements-on-t-34314bd1)** · Can we mark the tall arrangements on the floor plan?
+- **[Link](../shared.md#context7-466f6a2b)** Context7
+- **[Item](../shared.md#how-does-our-version-of-the-map-librar-19a93dc9)** · How does our version of the map library label a pin?
+- **[Link](../shared.md#convertx-29cdf95d)** ConvertX
+- **[Item](../shared.md#can-the-print-desk-open-this-stack-of-188bdf73)** · Can the print desk open this stack of web images?
+- **[Link](../shared.md#coolify-df9a9413)** Coolify
+- **[Item](../shared.md#can-the-team-see-the-new-guide-before-793dc77e)** · Can the team see the new guide before opening day?
+- **[Link](../shared.md#cosyvoice-0ac33d39)** CosyVoice
+- **[Item](../shared.md#how-would-the-lift-announcement-sound-f2705698)** · How would the lift announcement sound in Spanish?
+- **[Link](../shared.md#crawl4ai-76eddbc1)** Crawl4AI
+- **[Item](../shared.md#can-we-turn-our-public-setup-pages-int-3eb63d21)** · Can we turn our public setup pages into a reading list?
+- **[Link](../shared.md#cyberchef-99ba1625)** CyberChef
+- **[Item](../shared.md#why-does-the-printed-caption-say-caf-c-c577db84)** · Why does the printed caption say “caf%C3%A9”?
+- **[Link](../shared.md#deerflow-ca506e40)** DeerFlow
+- **[Item](../shared.md#how-do-small-libraries-make-room-for-w-ccaca131)** · How do small libraries make room for wet coats?
+- **[Link](../shared.md#dify-d18aca33)** Dify
+- **[Item](../shared.md#can-our-help-chat-tell-the-two-bike-di-7a6131cf)** · Can our help chat tell the two bike displays apart?
+- **[Link](../shared.md#directus-ba739360)** Directus
+- **[Item](../shared.md#which-exhibit-captions-still-need-a-sh-35fa1097)** · Which exhibit captions still need a short version?
+- **[Link](../shared.md#docker-android-48862466)** Docker-Android
+- **[Item](../shared.md#does-the-seating-plan-fit-on-a-small-a-c5e54425)** · Does the seating plan fit on a small Android phone?
+- **[Link](../shared.md#docmost-1e893a34)** Docmost
+- **[Item](../shared.md#how-did-we-pack-the-last-set-of-curved-b0cb2852)** · How did we pack the last set of curved shelves?
+- **[Link](../shared.md#documenso-7d6d3c02)** Documenso
+- **[Item](../shared.md#has-the-venue-signed-off-on-the-arch-d-2b56318a)** · Has the venue signed off on the arch design?
+- **[Link](../shared.md#domain-locker-673be680)** Domain Locker
+- **[Item](../shared.md#which-of-our-festival-web-addresses-co-7d33e950)** · Which of our festival web addresses comes up for renewal?
+- **[Link](../shared.md#doordash-mcp-server-0fc8cf00)** DoorDash MCP Server
+- **[Item](../shared.md#can-the-table-flowers-reach-the-hall-b-914f416e)** · Can the table flowers reach the hall before lunch?
+- **[Link](../shared.md#draw-io-ee7c2980)** draw.io
+- **[Item](../shared.md#what-happens-if-two-people-pick-g7-at-c287dcc9)** · What happens if two people pick G7 at once?
+- **[Link](../shared.md#drawdb-f481d529)** drawDB
+- **[Item](../shared.md#can-one-vase-have-a-story-in-three-lan-ce023512)** · Can one vase have a story in three languages?
+- **[Link](../shared.md#dropgate-bff735d4)** Dropgate
+- **[Item](../shared.md#how-do-we-get-this-huge-poster-proof-t-17600a53)** · How do we get this huge poster proof to the printer?
+- **[Link](../shared.md#duix-avatar-5416d1bf)** Duix Avatar
+- **[Item](../shared.md#can-i-redo-my-gallery-welcome-without-1caf6db5)** · Can I redo my gallery welcome without another shoot?
+- **[Link](../shared.md#element-4e5b548d)** Element
+- **[Item](../shared.md#did-we-settle-on-ivory-or-white-for-th-04efe6ce)** · Did we settle on ivory or white for the aisle bows?
+- **[Link](../shared.md#embeddinggemma-4d79e05c)** EmbeddingGemma
+- **[Item](../shared.md#where-s-that-note-about-a-drawer-that-4c81abf1)** · Where’s that note about a drawer that won’t close?
+- **[Link](../shared.md#espocrm-cb6a2a84)** EspoCRM
+- **[Item](../shared.md#which-bouquet-samples-did-we-promise-f-0835d9c4)** · Which bouquet samples did we promise for Thursday?
+- **[Link](../shared.md#etherpad-036f414b)** Etherpad
+- **[Item](../shared.md#how-did-we-describe-the-reading-nook-i-da2045ed)** · How did we describe the reading nook in the first draft?
+- **[Link](../shared.md#everything-mcp-371951ae)** Everything MCP
+- **[Item](../shared.md#can-our-ticket-agent-call-a-tool-and-r-646e55e0)** · Can our ticket agent call a tool and read the reply?
+- **[Link](../shared.md#excalidraw-mcp-f6328634)** Excalidraw MCP
+- **[Item](../shared.md#can-we-show-growers-how-a-reading-gets-241c591d)** · Can we show growers how a reading gets to the chart?
+- **[Link](../shared.md#falco-6e7cb839)** Falco
+- **[Item](../shared.md#which-demo-service-raised-that-notice-c9aac618)** · Which demo service raised that notice during rehearsal?
+- **[Link](../shared.md#fast-note-sync-a1c0c647)** Fast Note Sync
+- **[Item](../shared.md#did-my-pencil-sketch-make-it-from-the-c63d9df9)** · Did my pencil sketch make it from the shop to my desk?
+- **[Link](../shared.md#fastgpt-18326ce5)** FastGPT
+- **[Item](../shared.md#where-can-visitors-park-a-pushchair-ne-d4ec27d7)** · Where can visitors park a pushchair near the gallery?
+- **[Link](../shared.md#filebrowser-quantum-19a5cc6b)** FileBrowser Quantum
+- **[Item](../shared.md#which-of-these-proofs-has-the-correcte-6ea780c2)** · Which of these proofs has the corrected spine?
+- **[Link](../shared.md#firecrawl-181e35a9)** Firecrawl
+- **[Item](../shared.md#which-vases-in-our-catalogue-still-nee-8ca3030c)** · Which vases in our catalogue still need dimensions?
+- **[Link](../shared.md#fizzy-378bc866)** Fizzy
+- **[Item](../shared.md#which-bike-packs-still-need-a-label-ph-3282b3ab)** · Which bike packs still need a label photo?
+- **[Link](../shared.md#flaresolverr-fdf54770)** FlareSolverr
+- **[Item](../shared.md#how-does-our-public-matinee-page-look-b82e990f)** · How does our public matinee page look in the preview?
+- **[Link](../shared.md#flowise-42282fc8)** Flowise
+- **[Item](../shared.md#can-we-turn-a-rambling-print-request-i-aaca9fab)** · Can we turn a rambling print request into a job slip?
+- **[Link](../shared.md#fluxer-78f3378d)** Fluxer
+- **[Item](../shared.md#can-the-ticket-desk-team-hear-the-new-c89f1344)** · Can the ticket desk team hear the new chime?
+- **[Link](../shared.md#focalboard-57433f13)** Focalboard
+- **[Item](../shared.md#which-drawings-were-still-open-at-frid-0861ea6e)** · Which drawings were still open at Friday’s review?
+- **[Link](../shared.md#formbricks-3321c0f9)** Formbricks
+- **[Item](../shared.md#where-do-visitors-lose-their-place-in-dac5c7b8)** · Where do visitors lose their place in the audio tour?
+- **[Link](../shared.md#fossflow-9f505275)** FossFLOW
+- **[Item](../shared.md#which-bench-sends-ride-data-to-both-di-23c17a20)** · Which bench sends ride data to both displays?
+- **[Link](../shared.md#freepbx-2d37021e)** FreePBX
+- **[Item](../shared.md#who-picks-up-a-delivery-call-while-we-607c78e4)** · Who picks up a delivery call while we’re at the bench?
+- **[Link](../shared.md#freeter-47443bad)** Freeter
+- **[Item](../shared.md#where-are-all-the-tabs-for-the-library-bd17157b)** · Where are all the tabs for the library extension?
+- **[Link](../shared.md#funclip-2c302a6a)** FunClip
+- **[Item](../shared.md#where-in-the-long-workshop-film-does-t-962b3793)** · Where in the long workshop film does the drawer glide shut?
+- **[Link](../shared.md#gigapipe-d6378850)** Gigapipe
+- **[Item](../shared.md#why-was-the-demo-chart-late-after-the-a30d768a)** · Why was the demo chart late after the rain shower?
+- **[Link](../shared.md#git-mcp-cbef1f59)** Git MCP
+- **[Item](../shared.md#which-edit-changed-the-word-exit-to-wa-f68450fa)** · Which edit changed the word “Exit” to “Way out”?
+- **[Link](../shared.md#gitea-mirror-284e1400)** Gitea Mirror
+- **[Item](../shared.md#did-our-copy-of-the-booking-app-get-th-ec4fc92b)** · Did our copy of the booking app get the new aisle icons?
+- **[Link](../shared.md#github-mcp-408b0618)** GitHub MCP
+- **[Item](../shared.md#has-anyone-reported-upside-down-labels-79f5ad5a)** · Has anyone reported upside-down labels on the rain chart?
+- **[Link](../shared.md#gitingest-26622f96)** Gitingest
+- **[Item](../shared.md#where-does-the-ride-viewer-turn-second-9036f561)** · Where does the ride viewer turn seconds into minutes?
+- **[Link](../shared.md#gitlab-ce-9ac31403)** GitLab CE
+- **[Item](../shared.md#did-bigger-row-labels-break-the-layout-da557583)** · Did bigger row labels break the layout on small screens?
+- **[Link](../shared.md#gitlab-mcp-8a4e2cf1)** GitLab MCP
+- **[Item](../shared.md#why-did-the-old-guide-use-a-bell-for-t-48599564)** · Why did the old guide use a bell for the audio stops?
+- **[Link](../shared.md#google-maps-mcp-1b3effe2)** Google Maps MCP
+- **[Item](../shared.md#which-route-did-we-sketch-for-last-spr-df0d635e)** · Which route did we sketch for last spring’s flower show?
+- **[Link](../shared.md#grafana-0642a7b0)** Grafana
+- **[Item](../shared.md#do-both-test-bikes-finish-the-hill-at-c7f5d859)** · Do both test bikes finish the hill at the same pace?
+- **[Link](../shared.md#graylog-165715b4)** Graylog
+- **[Item](../shared.md#when-did-the-lobby-screen-stop-showing-f7370c22)** · When did the lobby screen stop showing yesterday’s films?
+- **[Link](../shared.md#grist-05e7a904)** Grist
+- **[Item](../shared.md#do-we-have-enough-oak-handles-for-both-d517ecd2)** · Do we have enough oak handles for both cabinets?
+- **[Link](../shared.md#hasura-80041ddb)** Hasura
+- **[Item](../shared.md#can-the-guide-show-only-the-objects-in-49327960)** · Can the guide show only the objects in the blue room?
+- **[Link](../shared.md#hermes-agent-873e989a)** Hermes Agent
+- **[Item](../shared.md#can-we-turn-these-setup-notes-into-a-p-585a18d4)** · Can we turn these setup notes into a packing list?
+- **[Link](../shared.md#hermitstash-6dc472d5)** HermitStash
+- **[Item](../shared.md#can-the-binder-get-the-cover-and-endpa-abf512b4)** · Can the binder get the cover and endpapers together?
+- **[Link](../shared.md#hindsight-311f044b)** Hindsight
+- **[Item](../shared.md#what-did-we-decide-about-the-courtyard-81626156)** · What did we decide about the courtyard shade in June?
+- **[Link](../shared.md#hoppscotch-fec4e2b5)** Hoppscotch
+- **[Item](../shared.md#does-the-matinee-show-up-in-our-new-li-a2b47699)** · Does the matinee show up in our new listings feed?
+- **[Link](../shared.md#hunyuan3d-88929db4)** Hunyuan3D
+- **[Item](../shared.md#can-visitors-turn-our-little-clay-owl-cd465bd3)** · Can visitors turn our little clay owl around on screen?
+- **[Link](../shared.md#hunyuan3d-rocm-e7c61555)** Hunyuan3D ROCm
+- **[Item](../shared.md#would-that-curved-bench-suit-the-court-9567fa73)** · Would that curved bench suit the courtyard model?
+- **[Link](../shared.md#indextts2-0236556b)** IndexTTS2
+- **[Item](../shared.md#can-the-last-line-finish-before-the-be-d2625b25)** · Can the last line finish before the bell rings?
+- **[Link](../shared.md#indico-379a74d7)** Indico
+- **[Item](../shared.md#do-the-field-demo-and-the-soil-talk-ov-3fe64916)** · Do the field demo and the soil talk overlap?
+- **[Link](../shared.md#influxdb-951fea4d)** InfluxDB
+- **[Item](../shared.md#where-on-the-test-ride-did-the-motor-w-d7a75b67)** · Where on the test ride did the motor work hardest?
+- **[Link](../shared.md#influxdb-2-613a276c)** InfluxDB 2
+- **[Item](../shared.md#which-planter-dried-out-first-over-the-3e3bf14e)** · Which planter dried out first over the weekend?
+- **[Link](../shared.md#invio-da5a7d8c)** Invio
+- **[Item](../shared.md#did-we-count-the-little-vases-on-the-w-f656f191)** · Did we count the little vases on the windowsills?
+- **[Link](../shared.md#ipfs-0448df49)** IPFS
+- **[Item](../shared.md#which-copy-of-the-trail-map-has-the-ne-afde751d)** · Which copy of the trail map has the new ramp?
+- **[Link](../shared.md#isso-18201507)** Isso
+- **[Item](../shared.md#did-anyone-try-the-stool-plan-with-a-l-85ffb01c)** · Did anyone try the stool plan with a lower seat?
+- **[Link](../shared.md#it-tools-05bd19eb)** IT-Tools
+- **[Item](../shared.md#what-s-the-web-color-for-our-tangerine-3a9e7fc9)** · What’s the web color for our tangerine ink sample?
+- **[Link](../shared.md#jaeger-c9a941e8)** Jaeger
+- **[Item](../shared.md#why-does-the-seat-map-take-so-long-to-264c8f71)** · Why does the seat map take so long to appear?
+- **[Link](../shared.md#jdownloader-2-60fd907a)** JDownloader 2
+- **[Item](../shared.md#can-we-get-all-six-paper-samples-befor-0db8148e)** · Can we get all six paper samples before the demo?
+- **[Link](../shared.md#json-hero-f9467acf)** JSON Hero
+- **[Item](../shared.md#where-did-the-spanish-caption-for-the-7536561a)** · Where did the Spanish caption for the sundial go?
+- **[Link](../shared.md#jupyter-notebook-c98b6019)** Jupyter Notebook
+- **[Item](../shared.md#how-far-did-the-cargo-bike-go-on-each-ef6e52d2)** · How far did the cargo bike go on each test lap?
+- **[Link](../shared.md#jupyterhub-666fb801)** JupyterHub
+- **[Item](../shared.md#can-both-interns-try-a-different-rain-3362b2b3)** · Can both interns try a different rain chart?
+- **[Link](../shared.md#jupyterlab-52187420)** JupyterLab
+- **[Item](../shared.md#why-does-the-winter-roof-study-show-a-e34ac56a)** · Why does the winter roof study show a midsummer peak?
+- **[Link](../shared.md#kan-a2f45baa)** kan
+- **[Item](../shared.md#which-bouquets-still-need-their-traili-61cd3cf8)** · Which bouquets still need their trailing ribbons?
+- **[Link](../shared.md#kanban-mcp-c5e6bd17)** Kanban MCP
+- **[Item](../shared.md#what-s-holding-up-the-large-print-tick-21a46586)** · What’s holding up the large print ticket layout?
+- **[Link](../shared.md#keila-9db9bf1b)** Keila
+- **[Item](../shared.md#will-subscribers-see-the-dovetail-clas-fd903f90)** · Will subscribers see the dovetail class date first?
+- **[Link](../shared.md#kimai-ceb4ca59)** Kimai
+- **[Item](../shared.md#how-long-did-we-spend-matching-that-tr-66243b5a)** · How long did we spend matching that tricky green?
+- **[Link](../shared.md#langbot-39187f43)** LangBot
+- **[Item](../shared.md#can-the-lobby-chat-tell-us-when-the-do-fcd88c32)** · Can the lobby chat tell us when the doors open?
+- **[Link](../shared.md#langflow-e6c6c573)** Langflow
+- **[Item](../shared.md#can-a-few-stem-names-turn-into-a-bouqu-e1c94f56)** · Can a few stem names turn into a bouquet tag?
+- **[Link](../shared.md#langfuse-5ec2f13c)** Langfuse
+- **[Item](../shared.md#why-did-the-guide-call-the-brass-compa-14776a33)** · Why did the guide call the brass compass a clock?
+- **[Link](../shared.md#laudspeaker-6fa70cfd)** Laudspeaker
+- **[Item](../shared.md#what-comes-after-a-venue-tries-its-fir-20a4f187)** · What comes after a venue tries its first seating chart?
+- **[Link](../shared.md#leafwiki-ec0ddf71)** LeafWiki
+- **[Item](../shared.md#how-did-we-get-that-satin-finish-on-th-d8678e9c)** · How did we get that satin finish on the sample door?
+- **[Link](../shared.md#leantime-e36377d7)** Leantime
+- **[Item](../shared.md#can-we-show-the-courtyard-model-at-fri-5bb8e3c9)** · Can we show the courtyard model at Friday’s review?
+- **[Link](../shared.md#linkstack-d024431b)** LinkStack
+- **[Item](../shared.md#can-one-link-show-both-the-bouquet-boo-3e63e1cf)** · Can one link show both the bouquet book and our hours?
+- **[Link](../shared.md#litellm-3d7d5271)** LiteLLM
+- **[Item](../shared.md#can-the-same-caption-idea-work-with-tw-93327028)** · Can the same caption idea work with two models?
+- **[Link](../shared.md#llama-factory-7e386716)** LLaMA Factory
+- **[Item](../shared.md#can-we-teach-a-model-our-short-label-s-2306de14)** · Can we teach a model our short label style?
+- **[Link](../shared.md#lobe-chat-f84f7da3)** Lobe Chat
+- **[Item](../shared.md#what-would-make-this-poster-easier-to-7a9158f2)** · What would make this poster easier to read at a glance?
+- **[Link](../shared.md#logto-19f4c591)** Logto
+- **[Item](../shared.md#what-will-volunteers-see-when-they-ope-4ee3767a)** · What will volunteers see when they open the guide editor?
+- **[Link](../shared.md#louter-95036dbd)** Louter
+- **[Item](../shared.md#which-model-handled-our-one-line-field-25244eb8)** · Which model handled our one-line field summaries?
+- **[Link](../shared.md#lunalytics-576359ed)** Lunalytics
+- **[Item](../shared.md#was-the-audio-guide-slow-when-the-door-637ab2d6)** · Was the audio guide slow when the doors opened?
+- **[Link](../shared.md#mail-archiver-9bdc18a0)** Mail Archiver
+- **[Item](../shared.md#which-drawer-pulls-did-we-agree-on-las-3b36341a)** · Which drawer pulls did we agree on last autumn?
+- **[Link](../shared.md#mailu-6ba27b14)** Mailu
+- **[Item](../shared.md#can-rental-returns-have-their-own-shop-ef2a2d40)** · Can rental returns have their own shop address?
+- **[Link](../shared.md#mainsail-d7269e06)** Mainsail
+- **[Item](../shared.md#will-the-tiny-spiral-staircase-be-read-e0b065f1)** · Will the tiny spiral staircase be ready by lunch?
+- **[Link](../shared.md#matomo-bf8cee3c)** Matomo
+- **[Item](../shared.md#did-our-new-trailer-bring-people-to-th-95a1de2a)** · Did our new trailer bring people to the showtimes page?
+- **[Link](../shared.md#mattermost-b1ff7bd1)** Mattermost
+- **[Item](../shared.md#who-has-the-blue-cargo-bike-booked-aft-f132ea09)** · Who has the blue cargo bike booked after lunch?
+- **[Link](../shared.md#maxkb-b8bfb988)** MaxKB
+- **[Item](../shared.md#which-way-up-does-the-rain-cover-go-in-7d1f001a)** · Which way up does the rain cover go in the display?
+- **[Link](../shared.md#mazanoke-e88a36e5)** Mazanoke
+- **[Item](../shared.md#will-the-peony-photo-fit-the-gallery-s-636fe249)** · Will the peony photo fit the gallery’s upload limit?
+- **[Link](../shared.md#mbin-a7ffef0f)** Mbin
+- **[Item](../shared.md#has-anyone-tried-silver-ink-on-brown-p-76f5c402)** · Has anyone tried silver ink on brown paper?
+- **[Link](../shared.md#medusa-7def2d5c)** Medusa
+- **[Item](../shared.md#can-the-same-little-stool-come-in-oak-d57d1558)** · Can the same little stool come in oak and ash?
+- **[Link](../shared.md#memory-mcp-bb178b56)** Memory MCP
+- **[Item](../shared.md#which-ink-did-we-pair-with-the-gull-pr-432763c2)** · Which ink did we pair with the gull print last time?
+- **[Link](../shared.md#mermaid-live-ceb90512)** Mermaid Live
+- **[Item](../shared.md#where-does-a-sold-out-show-lead-in-the-37bcb711)** · Where does a sold-out show lead in the booking flow?
+- **[Link](../shared.md#mesh-llm-1a18704a)** Mesh LLM
+- **[Item](../shared.md#can-two-studio-machines-share-one-long-da103e47)** · Can two studio machines share one long guide draft?
+- **[Link](../shared.md#metabase-361189c4)** Metabase
+- **[Item](../shared.md#which-bouquet-size-do-people-pick-on-f-9015ee2f)** · Which bouquet size do people pick on Fridays?
+- **[Link](../shared.md#minio-fb97d5d9)** MinIO
+- **[Item](../shared.md#which-old-model-export-still-has-the-c-74e3a34f)** · Which old model export still has the clock tower?
+- **[Link](../shared.md#mixpost-775bc6fa)** Mixpost
+- **[Item](../shared.md#will-the-print-fair-reminder-go-out-be-d12d0e2a)** · Will the print fair reminder go out before doors open?
+- **[Link](../shared.md#mobilerun-a1d58b0d)** Mobilerun
+- **[Item](../shared.md#can-a-visitor-reach-the-audio-tour-in-3d8a2de1)** · Can a visitor reach the audio tour in three taps?
+- **[Link](../shared.md#modoboa-1b9f6209)** Modoboa
+- **[Item](../shared.md#who-ll-answer-bouquet-enquiries-while-7c0335bc)** · Who’ll answer bouquet enquiries while we’re at the wedding?
+- **[Link](../shared.md#mongodb-91231ff9)** MongoDB
+- **[Item](../shared.md#which-guide-stop-has-a-sound-clip-but-2d564b4a)** · Which guide stop has a sound clip but no transcript?
+- **[Link](../shared.md#morphos-server-33cb494e)** Morphos server
+- **[Item](../shared.md#can-the-printer-open-our-folded-menu-o-3b8b5347)** · Can the printer open our folded menu on any machine?
+- **[Link](../shared.md#mqttx-web-13f1fa31)** MQTTX Web
+- **[Item](../shared.md#did-the-window-box-sensor-notice-the-w-09d732f2)** · Did the window box sensor notice the watering can?
+- **[Link](../shared.md#munin-e37a3db2)** Munin
+- **[Item](../shared.md#does-the-proof-server-get-busy-every-f-dcfc0e80)** · Does the proof server get busy every Friday afternoon?
+- **[Link](../shared.md#mysql-211906c1)** MySQL
+- **[Item](../shared.md#have-we-got-enough-brass-pulls-for-six-71332a21)** · Have we got enough brass pulls for six pairs of drawers?
+- **[Link](../shared.md#n8n-mcp-0d2d4835)** n8n MCP
+- **[Item](../shared.md#will-the-weekly-listings-email-go-out-96118af2)** · Will the weekly listings email go out on the wrong day?
+- **[Link](../shared.md#netbird-93115f68)** NetBird
+- **[Item](../shared.md#can-the-laptop-at-the-model-table-reac-fef9c001)** · Can the laptop at the model table reach the studio files?
+- **[Link](../shared.md#netcable-266725bd)** NetCable
+- **[Item](../shared.md#which-bench-is-the-little-grey-switch-c9431e9b)** · Which bench is the little grey switch on our map serving?
+- **[Link](../shared.md#netdata-0be5e329)** Netdata
+- **[Item](../shared.md#was-the-demo-dashboard-slow-for-the-wh-8968e0b9)** · Was the demo dashboard slow for the whole afternoon?
+- **[Link](../shared.md#nocobase-bdc19a30)** NocoBase
+- **[Item](../shared.md#which-hired-wedding-arches-still-need-433f882b)** · Which hired wedding arches still need a return date?
+- **[Link](../shared.md#nocodb-8464c6d8)** NocoDB
+- **[Item](../shared.md#which-paper-swatches-look-good-with-co-b69928da)** · Which paper swatches look good with copper ink?
+- **[Link](../shared.md#nostream-fe6cf4bf)** Nostream
+- **[Item](../shared.md#can-both-festival-apps-see-the-revised-dcd9e7df)** · Can both festival apps see the revised short film lineup?
+- **[Link](../shared.md#notion-mcp-d5839593)** Notion MCP
+- **[Item](../shared.md#where-did-we-agree-to-put-the-courtyar-6527dc2e)** · Where did we agree to put the courtyard bench?
+- **[Link](../shared.md#obsidian-mcp-69bbcbde)** Obsidian MCP
+- **[Item](../shared.md#why-did-we-rename-the-blue-bike-in-the-e894d6a7)** · Why did we rename the blue bike in the demo chart?
+- **[Link](../shared.md#odoo-d7922173)** Odoo
+- **[Item](../shared.md#can-we-promise-four-more-oak-stools-fo-a5584bb1)** · Can we promise four more oak stools for the café?
+- **[Link](../shared.md#odysseus-371e1c49)** Odysseus
+- **[Item](../shared.md#what-changed-between-the-two-library-b-c6561d98)** · What changed between the two library briefs?
+- **[Link](../shared.md#olmocr-1a6a5885)** olmOCR
+- **[Item](../shared.md#can-we-quote-a-line-from-that-faded-tw-dd290abb)** · Can we quote a line from that faded two-column catalogue?
+- **[Link](../shared.md#oneuptime-98e136f4)** OneUptime
+- **[Item](../shared.md#is-the-showtimes-page-back-before-the-8970fe5e)** · Is the showtimes page back before the lunchtime rush?
+- **[Link](../shared.md#onlyoffice-docspace-mcp-2b214e3e)** ONLYOFFICE DocSpace MCP
+- **[Item](../shared.md#which-festival-poster-did-we-put-in-th-bf42f636)** · Which festival poster did we put in the proofing room?
+- **[Link](../shared.md#onlyoffice-document-server-b0160c0e)** ONLYOFFICE Document Server
+- **[Item](../shared.md#can-we-finish-the-bouquet-list-while-t-7988f39b)** · Can we finish the bouquet list while the vans are loading?
+- **[Link](../shared.md#open-notebook-6ffb5aac)** Open Notebook
+- **[Item](../shared.md#which-ride-report-mentions-a-headwind-73e97627)** · Which ride report mentions a headwind on the return leg?
+- **[Link](../shared.md#opencode-3af0e55c)** OpenCode
+- **[Item](../shared.md#why-does-the-guide-skip-stop-ten-after-c0eb80c2)** · Why does the guide skip stop ten after stop nine?
+- **[Link](../shared.md#opencode-web-04d3dfc5)** OpenCode Web
+- **[Item](../shared.md#how-did-the-old-ticket-page-handle-a-s-983fd0ae)** · How did the old ticket page handle a sold-out show?
+- **[Link](../shared.md#openedai-speech-2d00cd06)** OpenedAI Speech
+- **[Item](../shared.md#how-did-the-old-audio-guide-pronounce-278a4790)** · How did the old audio guide pronounce “quay”?
+- **[Link](../shared.md#opengist-53664a1e)** Opengist
+- **[Item](../shared.md#what-was-the-print-rule-that-kept-capt-9716f865)** · What was the print rule that kept captions with photos?
+- **[Link](../shared.md#openproject-39dc08d9)** OpenProject
+- **[Item](../shared.md#what-has-to-happen-before-the-pavilion-6d82d6ff)** · What has to happen before the pavilion model review?
+- **[Link](../shared.md#openshell-sandbox-3223d123)** OpenShell Sandbox
+- **[Item](../shared.md#can-the-coding-agent-chart-a-whole-wee-e38d104c)** · Can the coding agent chart a whole week of rain?
+- **[Link](../shared.md#opensourcepos-9f69c7d0)** OpenSourcePOS
+- **[Item](../shared.md#are-there-enough-bud-vases-left-for-a-09649f41)** · Are there enough bud vases left for a table of twelve?
+- **[Link](../shared.md#operately-4a2f148c)** Operately
+- **[Item](../shared.md#how-close-are-we-to-testing-all-ten-de-0f981f1f)** · How close are we to testing all ten demo planters?
+- **[Link](../shared.md#opnform-7df2cf8e)** OpnForm
+- **[Item](../shared.md#can-poster-buyers-skip-the-delivery-qu-a744a207)** · Can poster buyers skip the delivery questions at pickup?
+- **[Link](../shared.md#osticket-8a834871)** osTicket
+- **[Item](../shared.md#has-anyone-picked-up-the-missing-subti-70247792)** · Has anyone picked up the missing subtitles report?
+- **[Link](../shared.md#outline-eabbf3ab)** Outline
+- **[Item](../shared.md#where-s-the-shop-guide-to-matching-oak-7629ff89)** · Where’s the shop guide to matching oak drawer fronts?
+- **[Link](../shared.md#owncloud-64e3425c)** ownCloud
+- **[Item](../shared.md#does-the-site-tablet-have-the-new-cour-d03635d5)** · Does the site tablet have the new courtyard drawing?
+- **[Link](../shared.md#paddleocr-8e56ed3e)** PaddleOCR
+- **[Item](../shared.md#can-we-rescue-the-model-codes-from-a-f-7a586737)** · Can we rescue the model codes from a faded parts list?
+- **[Link](../shared.md#paperclip-c34c3f73)** Paperclip
+- **[Item](../shared.md#are-two-agents-writing-the-same-releas-e4fd94ca)** · Are two agents writing the same release notes?
+- **[Link](../shared.md#papercups-a3a6087d)** Papercups
+- **[Item](../shared.md#did-the-bride-ask-for-ivory-ribbon-or-4c91b506)** · Did the bride ask for ivory ribbon or pale blue?
+- **[Link](../shared.md#passbolt-00f742db)** Passbolt
+- **[Item](../shared.md#who-on-the-team-has-the-print-supplier-fd826ef0)** · Who on the team has the print supplier entry?
+- **[Link](../shared.md#pdfmathtranslate-732ddc80)** PDFMathTranslate
+- **[Item](../shared.md#what-does-the-caption-under-this-dayli-8bfb8375)** · What does the caption under this daylight formula say?
+- **[Link](../shared.md#pg-back-web-27b76407)** PG Back Web
+- **[Item](../shared.md#did-we-save-the-guide-database-before-fbb1f9ce)** · Did we save the guide database before changing the tour?
+- **[Link](../shared.md#pi-web-99353be8)** Pi Web
+- **[Item](../shared.md#could-our-rain-chart-use-dots-instead-07611b6c)** · Could our rain chart use dots instead of bars?
+- **[Link](../shared.md#picsur-c58544cf)** Picsur
+- **[Item](../shared.md#can-we-show-the-dovetail-detail-in-a-s-c58749d6)** · Can we show the dovetail detail in a smaller image?
+- **[Link](../shared.md#pinchflat-c6ea03e0)** Pinchflat
+- **[Item](../shared.md#did-we-save-our-latest-gallery-walk-be-1293cc22)** · Did we save our latest gallery walk before the refit?
+- **[Link](../shared.md#pingvin-share-6df1f7a9)** Pingvin Share
+- **[Item](../shared.md#can-the-printer-collect-the-artwork-be-300d9647)** · Can the printer collect the artwork before Friday?
+- **[Link](../shared.md#plane-c66523fc)** Plane
+- **[Item](../shared.md#which-ticket-bug-is-holding-up-the-mat-f9f24267)** · Which ticket bug is holding up the matinée release?
+- **[Link](../shared.md#planka-d750bbf1)** Planka
+- **[Item](../shared.md#are-the-meadow-centrepieces-ready-for-0a87be5e)** · Are the meadow centrepieces ready for the van?
+- **[Link](../shared.md#plausible-analytics-6a135c91)** Plausible Analytics
+- **[Item](../shared.md#did-the-new-lobby-sign-bring-more-peop-1104ec64)** · Did the new lobby sign bring more people to the map?
+- **[Link](../shared.md#playwright-mcp-1bec7443)** Playwright MCP
+- **[Item](../shared.md#can-a-visitor-find-a-captioned-film-in-1278fc6d)** · Can a visitor find a captioned film in three clicks?
+- **[Link](../shared.md#plugnmeet-f1f7ec22)** plugNmeet
+- **[Item](../shared.md#which-way-should-the-reading-nook-face-6a52ffc7)** · Which way should the reading nook face?
+- **[Link](../shared.md#pocketbase-7353fb18)** PocketBase
+- **[Item](../shared.md#will-the-guide-notice-a-change-to-the-3bf7a02f)** · Will the guide notice a change to the pottery trail?
+- **[Link](../shared.md#postgres-mcp-7d7fe95e)** Postgres MCP
+- **[Item](../shared.md#how-many-amber-bud-vases-are-back-on-t-63f4bd32)** · How many amber bud vases are back on the shelf?
+- **[Link](../shared.md#poznote-d21a8b74)** Poznote
+- **[Item](../shared.md#where-did-i-sketch-that-handle-shaped-d6aaa2c6)** · Where did I sketch that handle shaped like a wave?
+- **[Link](../shared.md#prestashop-d43565a7)** PrestaShop
+- **[Item](../shared.md#can-buyers-pick-a-print-to-fit-a-squar-196c5992)** · Can buyers pick a print to fit a square frame?
+- **[Link](../shared.md#prometheus-bfa97cfb)** Prometheus
+- **[Item](../shared.md#how-busy-was-our-listings-app-when-the-4a57821c)** · How busy was our listings app when the festival opened?
+- **[Link](../shared.md#prometheus-pve-exporter-629814fe)** Prometheus-PVE-Exporter
+- **[Item](../shared.md#which-virtual-machine-worked-hardest-o-5ff53a0f)** · Which virtual machine worked hardest on the ride replay?
+- **[Link](../shared.md#proxmox-backup-server-6731bdae)** Proxmox Backup Server
+- **[Item](../shared.md#do-we-have-a-copy-from-before-the-roof-c5da0388)** · Do we have a copy from before the roof redesign?
+- **[Link](../shared.md#proxmox-mail-gateway-a966cf69)** Proxmox Mail Gateway
+- **[Item](../shared.md#did-the-wholesaler-s-tulip-bulletin-ge-33e681cb)** · Did the wholesaler’s tulip bulletin get held up?
+- **[Link](../shared.md#pyload-ng-1698003d)** pyLoad-ng
+- **[Item](../shared.md#which-of-the-paper-mill-s-sample-books-eb7ea4ee)** · Which of the paper mill’s sample books is still missing?
+- **[Link](../shared.md#qinglong-35f93dc3)** Qinglong
+- **[Item](../shared.md#did-the-daily-rainfall-summary-run-bef-83c721e5)** · Did the daily rainfall summary run before breakfast?
+- **[Link](../shared.md#quarkdown-423efcdb)** Quarkdown
+- **[Item](../shared.md#will-the-hinge-drawing-fit-beside-step-53ea13dd)** · Will the hinge drawing fit beside step three?
+- **[Link](../shared.md#rabbitmq-694032b7)** RabbitMQ
+- **[Item](../shared.md#how-many-seat-previews-are-waiting-to-2692bcbe)** · How many seat previews are waiting to be drawn?
+- **[Link](../shared.md#ragflow-f3196511)** RAGFlow
+- **[Item](../shared.md#which-page-mentions-the-yellow-bricks-5a954ccb)** · Which page mentions the yellow bricks in the old hall?
+- **[Link](../shared.md#reddit-mcp-6400e2cc)** Reddit MCP
+- **[Item](../shared.md#did-anyone-reply-about-the-ripples-in-ccf41078)** · Did anyone reply about the ripples in our maple board?
+- **[Link](../shared.md#refly-45b08b68)** Refly
+- **[Item](../shared.md#can-we-reuse-friday-s-proof-summary-fo-24502f31)** · Can we reuse Friday’s proof summary for the next job?
+- **[Link](../shared.md#rei3-4822cd75)** REI3
+- **[Item](../shared.md#how-many-tall-stands-are-due-back-on-m-a48ed783)** · How many tall stands are due back on Monday?
+- **[Link](../shared.md#rembg-400e136d)** Rembg
+- **[Item](../shared.md#can-the-sweet-pea-bouquet-lose-its-clu-13e9c663)** · Can the sweet pea bouquet lose its cluttered backdrop?
+- **[Link](../shared.md#remmina-1f5bfc29)** Remmina
+- **[Item](../shared.md#did-the-long-courtyard-render-finish-u-ffbba78a)** · Did the long courtyard render finish upstairs?
+- **[Link](../shared.md#remotion-studio-c8e73877)** Remotion Studio
+- **[Item](../shared.md#does-the-festival-title-land-on-the-fi-247ec7e0)** · Does the festival title land on the first piano note?
+- **[Link](../shared.md#repowise-82cb4a18)** Repowise
+- **[Item](../shared.md#where-does-the-guide-choose-a-language-452c468c)** · Where does the guide choose a language for captions?
+- **[Link](../shared.md#rms-mail-ae6fb4d0)** RMS Mail
+- **[Item](../shared.md#what-did-we-settle-on-after-18-emails-5b244093)** · What did we settle on after 18 emails about ribbon?
+- **[Link](../shared.md#rocket-chat-65626778)** Rocket.Chat
+- **[Item](../shared.md#has-the-field-team-picked-a-color-for-08552c44)** · Has the field team picked a color for the display pots?
+- **[Link](../shared.md#route96-4788e3ae)** Route96
+- **[Item](../shared.md#how-will-the-paper-cutout-look-in-a-ti-38e7b238)** · How will the paper cutout look in a tiny feed preview?
+- **[Link](../shared.md#rsshub-ae5fa4f9)** RSSHub
+- **[Item](../shared.md#can-the-team-follow-new-guide-releases-d7e41f89)** · Can the team follow new guide releases in a feed?
+- **[Link](../shared.md#safebucket-f963e3ef)** Safebucket
+- **[Item](../shared.md#can-the-model-maker-collect-the-roof-d-92911633)** · Can the model maker collect the roof drawings by Friday?
+- **[Link](../shared.md#samba-a056c183)** Samba
+- **[Item](../shared.md#can-the-workshop-laptop-see-the-new-dr-86e38937)** · Can the workshop laptop see the new drawer template?
+- **[Link](../shared.md#sd-webui-forge-neo-12abd7ce)** SD WebUI Forge Neo
+- **[Item](../shared.md#what-would-a-railway-poster-for-the-mo-eb756f14)** · What would a railway poster for the moon look like?
+- **[Link](../shared.md#seafile-72f966ac)** Seafile
+- **[Item](../shared.md#did-the-workshop-get-the-revised-bike-743600d4)** · Did the workshop get the revised bike rack drawing?
+- **[Link](../shared.md#seatable-7c6679d2)** SeaTable
+- **[Item](../shared.md#which-demo-pots-need-new-labels-before-e3d419fc)** · Which demo pots need new labels before the show?
+- **[Link](../shared.md#seelf-8a481712)** seelf
+- **[Item](../shared.md#which-version-of-the-demo-lobby-is-on-6a1baccc)** · Which version of the demo lobby is on display?
+- **[Link](../shared.md#sentry-5ece526b)** Sentry
+- **[Item](../shared.md#why-did-the-guide-freeze-on-the-last-g-bb5aa00a)** · Why did the guide freeze on the last gallery?
+- **[Link](../shared.md#showdoc-086d16af)** ShowDoc
+- **[Item](../shared.md#does-the-moisture-field-use-a-fraction-45b4b055)** · Does the moisture field use a fraction or a percentage?
+- **[Link](../shared.md#skysend-b1a9a4a8)** SkySend
+- **[Item](../shared.md#can-the-typesetter-get-just-the-correc-414f91e9)** · Can the typesetter get just the corrected verse?
+- **[Link](../shared.md#slack-mcp-e2844bc4)** Slack MCP
+- **[Item](../shared.md#what-did-the-team-agree-to-call-the-ne-e5c60095)** · What did the team agree to call the new test loop?
+- **[Link](../shared.md#slink-dc9c9b90)** Slink
+- **[Item](../shared.md#can-the-curator-compare-the-two-map-ic-772503b1)** · Can the curator compare the two map icons side by side?
+- **[Link](../shared.md#snapify-c0f65f6f)** Snapify
+- **[Item](../shared.md#can-the-new-venue-see-how-to-add-a-lat-6db40403)** · Can the new venue see how to add a late show?
+- **[Link](../shared.md#snipe-it-608dcd97)** Snipe-IT
+- **[Item](../shared.md#which-tablet-went-out-with-the-orange-04b0fab7)** · Which tablet went out with the orange cargo bike?
+- **[Link](../shared.md#snort-64471de0)** Snort
+- **[Item](../shared.md#did-anyone-try-folding-our-paper-boats-430ee129)** · Did anyone try folding our paper boats in tracing paper?
+- **[Link](../shared.md#spacebot-f459115a)** Spacebot
+- **[Item](../shared.md#does-the-workshop-agent-remember-our-s-abee6769)** · Does the workshop agent remember our sample board plan?
+- **[Link](../shared.md#speaches-307723df)** Speaches
+- **[Item](../shared.md#what-did-i-call-that-mix-of-peach-and-9587cbed)** · What did I call that mix of peach and apricot roses?
+- **[Link](../shared.md#sqlite-mcp-b38ff44a)** SQLite MCP
+- **[Item](../shared.md#how-many-stops-were-on-the-original-ch-177856da)** · How many stops were on the original children’s tour?
+- **[Link](../shared.md#stable-diffusion-webui-8c7dadef)** Stable Diffusion WebUI
+- **[Item](../shared.md#can-the-fox-on-our-winter-card-wear-a-bb5c8531)** · Can the fox on our winter card wear a knitted scarf?
+- **[Link](../shared.md#stackstorm-e853249f)** StackStorm
+- **[Item](../shared.md#did-friday-s-film-list-trigger-the-lob-40691820)** · Did Friday’s film list trigger the lobby screen update?
+- **[Link](../shared.md#stalwart-mail-5f31336c)** Stalwart Mail
+- **[Item](../shared.md#did-the-timber-yard-reply-about-the-wi-09f8b333)** · Did the timber yard reply about the wide ash boards?
+- **[Link](../shared.md#stoat-d6f63135)** Stoat
+- **[Item](../shared.md#which-ribbon-looks-best-in-the-candlel-0633ddcb)** · Which ribbon looks best in the candlelight?
+- **[Link](../shared.md#stunnel-1a6d65e1)** stunnel
+- **[Item](../shared.md#can-the-old-pot-display-still-receive-6e837b71)** · Can the old pot display still receive the demo reading?
+- **[Link](../shared.md#subatic-d99c488b)** Subatic
+- **[Item](../shared.md#can-the-apprentice-replay-the-marquetr-5d5970eb)** · Can the apprentice replay the marquetry demonstration?
+- **[Link](../shared.md#surfsense-7f7cbbce)** SurfSense
+- **[Item](../shared.md#which-survey-mentions-afternoon-glare-17acdff2)** · Which survey mentions afternoon glare in the reading room?
+- **[Link](../shared.md#synapse-8ede85f8)** Synapse
+- **[Item](../shared.md#did-the-audio-team-in-the-other-city-h-277dc460)** · Did the audio team in the other city hear the new ending?
+- **[Link](../shared.md#taiga-796a5feb)** Taiga
+- **[Item](../shared.md#can-we-fit-a-bigger-subtitles-button-i-db29a4cc)** · Can we fit a bigger subtitles button into this sprint?
+- **[Link](../shared.md#taxhacker-51da739d)** TaxHacker
+- **[Item](../shared.md#did-the-receipt-reader-mistake-tracing-99612e78)** · Did the receipt reader mistake tracing paper for tissue?
+- **[Link](../shared.md#teable-4057abe1)** Teable
+- **[Item](../shared.md#how-many-low-bowls-do-we-need-for-the-9cfae662)** · How many low bowls do we need for the round tables?
+- **[Link](../shared.md#teampass-009c3c55)** TeamPass
+- **[Item](../shared.md#does-the-model-shop-share-the-material-ae5b5a5f)** · Does the model shop share the materials library entry?
+- **[Link](../shared.md#tensorzero-7f782e37)** TensorZero
+- **[Item](../shared.md#which-guide-prompt-gives-the-clearest-ecc610d8)** · Which guide prompt gives the clearest answer for a child?
+- **[Link](../shared.md#termix-0b2fed65)** Termix
+- **[Item](../shared.md#did-yesterday-s-range-chart-make-it-to-a3084202)** · Did yesterday’s range chart make it to the lab computer?
+- **[Link](../shared.md#tooljet-e9f76d0c)** ToolJet
+- **[Item](../shared.md#could-the-front-desk-find-offcuts-with-c335f0ac)** · Could the front desk find offcuts without calling the shop?
+- **[Link](../shared.md#tools-cache-mount-50a23b9b)** Tools Cache Mount
+- **[Item](../shared.md#where-s-the-guide-to-reusing-model-dow-794f8399)** · Where’s the guide to reusing model downloads in the lab?
+- **[Link](../shared.md#transmute-0e85b768)** Transmute
+- **[Item](../shared.md#can-we-use-this-looping-animation-as-a-74dee9c2)** · Can we use this looping animation as a short video?
+- **[Link](../shared.md#triliumnext-0a817c90)** TriliumNext
+- **[Item](../shared.md#can-one-finish-chart-live-under-both-o-87cf82d8)** · Can one finish chart live under both oak and ash?
+- **[Link](../shared.md#tweakcad-741e4668)** TweakCAD
+- **[Item](../shared.md#will-the-pencil-tray-fit-six-chunky-pe-208d3a90)** · Will the pencil tray fit six chunky pencils side by side?
+- **[Link](../shared.md#umami-35ba3eba)** Umami
+- **[Item](../shared.md#do-people-tap-the-bouquet-gallery-on-p-3667cf55)** · Do people tap the bouquet gallery on phones?
+- **[Link](../shared.md#unity-mcp-ivan-murzak-454595cf)** Unity MCP (Ivan Murzak)
+- **[Item](../shared.md#why-are-there-two-shadows-under-the-vi-ab18b77a)** · Why are there two shadows under the virtual sundial?
+- **[Link](../shared.md#unreal-engine-mcp-bb060d16)** Unreal Engine MCP
+- **[Item](../shared.md#would-the-reading-nook-get-more-light-bb6a6efc)** · Would the reading nook get more light by the other window?
+- **[Link](../shared.md#uptime-kuma-69dadfc0)** Uptime Kuma
+- **[Item](../shared.md#did-the-public-moisture-chart-stay-up-0408332f)** · Did the public moisture chart stay up through the fair?
+- **[Link](../shared.md#vikunja-7359a444)** Vikunja
+- **[Item](../shared.md#can-we-finish-the-model-pavilion-befor-a2590f6d)** · Can we finish the model pavilion before Friday’s review?
+- **[Link](../shared.md#voidauth-37c2713a)** VoidAuth
+- **[Item](../shared.md#can-one-staff-account-open-both-cinema-6dcc90a6)** · Can one staff account open both cinema demo apps?
+- **[Link](../shared.md#webcheck-8c14f3e7)** WebCheck
+- **[Item](../shared.md#did-our-new-masthead-push-the-print-fa-1f0bb4fa)** · Did our new masthead push the print fair date off screen?
+- **[Link](../shared.md#wechat-markdown-editor-781fda96)** WeChat Markdown Editor
+- **[Item](../shared.md#can-we-make-the-walking-tour-stops-eas-8d314d04)** · Can we make the walking tour stops easier to skim?
+- **[Link](../shared.md#wewe-rss-9a96fbbc)** WeWe RSS
+- **[Item](../shared.md#which-old-studio-bulletin-featured-the-7548417e)** · Which old studio bulletin featured the paper lanterns?
+- **[Link](../shared.md#whisper-webui-9589da5e)** Whisper-WebUI
+- **[Item](../shared.md#can-we-caption-the-director-s-welcome-5c4522f1)** · Can we caption the director’s welcome before the première?
+- **[Link](../shared.md#whisperx-fastapi-3c3f2083)** WhisperX FastAPI
+- **[Item](../shared.md#when-exactly-does-the-clockmaker-say-e-def23110)** · When exactly does the clockmaker say “escapement”?
+- **[Link](../shared.md#wikijs-b64dbeee)** WikiJS
+- **[Item](../shared.md#where-did-we-put-the-guide-to-reading-7206a352)** · Where did we put the guide to reading the planter lights?
+- **[Link](../shared.md#windows-d598026a)** Windows
+- **[Item](../shared.md#will-the-festival-flyer-open-on-a-diff-be0e89b2)** · Will the festival flyer open on a different desktop?
+- **[Link](../shared.md#windows-arm-8b3bce07)** Windows ARM
+- **[Item](../shared.md#do-all-six-columns-fit-in-the-arm-edit-3721c191)** · Do all six columns fit in the ARM edition of our ride viewer?
+- **[Link](../shared.md#woodpecker-ci-b3b46f7a)** Woodpecker CI
+- **[Item](../shared.md#did-the-new-row-labels-pass-the-ticket-9cb6a3df)** · Did the new row labels pass the ticket layout tests?
+- **[Link](../shared.md#xinference-4c873a11)** Xinference
+- **[Item](../shared.md#can-a-small-local-model-explain-our-so-eefc129d)** · Can a small local model explain our soil chart in a line?
+- **[Link](../shared.md#xyops-54db0ca1)** xyOps
+- **[Item](../shared.md#did-the-weekly-range-report-finish-bef-81f41f5c)** · Did the weekly range report finish before the lab meeting?
+- **[Link](../shared.md#yt-navigator-3eaef67f)** YT Navigator
+- **[Item](../shared.md#which-workshop-video-showed-the-curved-a94c6cc9)** · Which workshop video showed the curved bookcase mockup?
+- **[Link](../shared.md#yt-dlp-manager-2f55ab63)** yt-dlp-manager
+- **[Item](../shared.md#can-our-signed-gallery-tour-download-b-d2c9f38c)** · Can our signed gallery tour download before the trailers?
+- **[Link](../shared.md#zensical-3071b1fc)** Zensical
+- **[Item](../shared.md#can-the-field-team-find-the-rain-cover-09c96820)** · Can the field team find the rain cover diagram in one click?
+- **[Link](../shared.md#zerobyte-70c235a6)** Zerobyte
+- **[Item](../shared.md#did-last-night-s-backup-include-the-ne-d33fc957)** · Did last night’s backup include the new type specimens?
+- **[Link](../shared.md#zitadel-d9356eae)** ZITADEL
+- **[Item](../shared.md#what-does-the-demo-rider-see-after-sig-977ab07a)** · What does the demo rider see after signing in?
+- **[Link](../shared.md#task-093dbc41)** µTask
+- **[Item](../shared.md#did-the-flower-order-reach-the-packing-894a32b5)** · Did the flower order reach the packing list after approval?
+
+## Metadata
+
+- **[Title](../shared.md#explore-the-offices-companion-intellig-801e734b)** Explore the offices · Companion Intelligence
+- **[description](../shared.md#explore-fictional-workplaces-in-3d-cho-222e65e2)** Explore fictional workplaces in 3D. Choose a workstation to see how a team uses Companion Hub apps.
+- **[og:title](../shared.md#explore-the-offices-companion-intellig-801e734b)** Explore the offices · Companion Intelligence
+- **[og:description](../shared.md#explore-fictional-workplaces-in-3d-cho-222e65e2)** Explore fictional workplaces in 3D. Choose a workstation to see how a team uses Companion Hub apps.
+
+## Accessibility and tooltips
+
+- **[aria-label](../shared.md#companion-homes-476ba043)** Companion homes
+- **[aria-label](../shared.md#explore-3b73900b)** Explore
+- **aria-label** Choose an office
+- **aria-label** Workstations
+
+## App story controls
+
+- **[Button](../shared.md#office-use-case)** Use case example

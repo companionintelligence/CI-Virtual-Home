@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { LAUNCH_ARGS, loadPlaywright, parseArgs, ROOT, serve } from './portal-lib.mts';
 import { showcase } from '../assets/showcase.ts';
+import { hubAlternatives, stories } from '../assets/story/uncloud.ts';
 
 const args = parseArgs(process.argv.slice(2));
 const dir = path.resolve(ROOT, args.dir || 'dist');
@@ -27,12 +28,41 @@ try {
       await page.goto(server.url());
       await page.waitForSelector('html[data-gallery="ready"]');
       assert.deepEqual(requests, []);
+      assert.ok(await page.locator('#header-compare').isVisible());
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      if (width === 390) {
+        const samples = page.locator('.home-card[data-sample]');
+        for (const card of await samples.all()) {
+          const { sample, alternative } = await card.evaluate((el: HTMLElement) => el.dataset);
+          await card.locator('.home-tile').click();
+          assert.equal(await page.locator('#detail-app').getAttribute('href'), 'https://hub.ci.computer/store/' + sample);
+          assert.equal(await page.locator('#detail-alternative').textContent(), alternative ? 'Alternative to ' + alternative : '');
+          assert.equal(await page.locator('#detail-compare').getAttribute('href'), hubAlternatives);
+          await page.locator('#home-dialog').evaluate((el: HTMLDialogElement) => el.close());
+        }
+        console.log(await samples.count(), 'additional gallery samples checked');
+      }
       for (const { id, slug, beat } of showcase) {
         const start = requests.length;
         await hit('.home-card[data-id="' + id + '"] a');
         await page.waitForSelector('#watch-story');
+        const { person, app, slug: appId, alternative } = stories[id];
+        assert.equal(await page.locator('#detail-app').getAttribute('href'), 'https://hub.ci.computer/store/' + appId);
+        assert.ok((await page.locator('#detail-alternative').textContent()).includes(alternative));
+        assert.match(await page.locator('.detail-cost').textContent(), /Free on Hub.*Hardware.*cost extra/);
+        for (const target of ['header', 'detail', 'video']) {
+          const anchor = page.locator('#' + target + '-compare');
+          assert.equal(await anchor.getAttribute('href'), hubAlternatives);
+          assert.equal(await anchor.getAttribute('rel'), 'noopener noreferrer');
+        }
+        const label = `See how ${person} uses ${app}`;
+        const tour = page.getByRole('link', { name: label, exact: true });
+        assert.equal((await tour.textContent())?.trim(), label);
+        assert.ok(await tour.evaluate(el => el.scrollWidth <= el.clientWidth && el.closest('dialog')!.scrollWidth <= innerWidth));
         assert.equal(requests.length, start, 'Opening a card fetched a video');
         await page.locator('#detail-image').evaluate((image: HTMLImageElement) => image.decode());
+        if (height > width) assert.ok(await page.locator('#detail-compare').evaluate(
+          a => a.getBoundingClientRect().bottom <= innerHeight), id + ' comparison below the fold at ' + width);
         if (id === 'aurora') await snap('detail');
         await hit('#watch-story');
         await page.waitForFunction(() => {
@@ -44,11 +74,20 @@ try {
         const cta = await page.locator('#story-tour').getAttribute('href');
         assert.equal(cta, await page.locator('#detail-tour').getAttribute('href'));
         assert.ok(cta.includes('family=' + slug + '&beat=' + beat));
-        for (const s of ['#story-player', '#story-player video', '#story-tour', '#story-player button']) {
+        for (const s of ['#story-player', '#story-player video', '#story-tour', '#video-compare', '#story-player button']) {
           const box = await page.locator(s).boundingBox();
           assert.ok(box && box.x >= -1 && box.y >= -1 && box.x + box.width <= width + 1 && box.y + box.height <= height + 1, s + ' outside viewport at ' + width);
         }
         if (id === 'aurora') await snap('player');
+        // The local server streams the MP4 without byte ranges. Speed through to a real ended event.
+        await page.locator('video').evaluate((video: HTMLVideoElement) => { video.playbackRate = 16; });
+        await page.getByRole('button', { name: 'Replay' }).waitFor();
+        for (const selector of ['#story-tour', '#video-compare', '.story-actions button']) {
+          const box = await page.locator(selector).boundingBox();
+          assert.ok(box && box.x >= -1 && box.y >= -1 && box.x + box.width <= width + 1 && box.y + box.height <= height + 1,
+            selector + ' outside ended player at ' + width);
+        }
+        if (id === 'aurora') await snap('ended');
         if (touch) await hit('#story-player button');
         else await page.keyboard.press('Escape');
         await page.waitForFunction(() => !document.querySelector('video')!.hasAttribute('src'));

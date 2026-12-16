@@ -781,8 +781,9 @@ async function campaign() {
     ok(Object.keys(stored).join() === 'utm_source,utm_campaign,fbclid' && stored.fbclid === 'AbC_123-xyz+', `sessionStorage "ci-campaign" holds only the listed tags (${Object.keys(stored).join(', ')})`);
     ok((await page.evaluate(() => location.search)).includes(tags), 'opening the gallery preserves the campaign address');
     await page.locator('.home-tile').first().click();
-    const actions = await hrefs('#home-dialog .detail-actions a:not([hidden])');
-    ok(actions.length >= 3 && actions.every(tagged), `the selected home's tour, family and home links carry the campaign and click ID (${actions.length} links)`);
+    const actions = await hrefs('#home-dialog :is(#detail-tour, #detail-story, #detail-home):not([hidden])');
+    const tours = await hrefs('#home-dialog #detail-full:not([hidden])');
+    ok(actions.length === 3 && [...actions, ...tours].every(tagged), `the selected home's tour, family and home links carry the campaign and click ID (${actions.length + tours.length} links)`);
     await page.locator('#home-dialog #detail-story').click();
     await page.waitForURL(/\/family\/[a-z-]+\?/, { waitUntil: 'commit', timeout: 30000 });
     await sleep(500);

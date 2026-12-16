@@ -1,18 +1,18 @@
 # Interactive homes
 
-The public build starts with the five entries in [showcase.ts](../assets/showcase.ts). The other 31 houses remain available in the editor and the optional `--all-homes` build. Select a gallery card to open its featured stop. Choose the plus sign or the named button. The examples run in the browser with no app credentials, customer data, external inference or live camera stream.
+The public build starts with the five entries in [showcase.ts](../assets/showcase.ts). The other 31 follow them in the gallery. The [app directory](app-stories.md) covers all 36 homes and eight offices. Use `--featured-only` to restrict a build to the five. Select a gallery card to open its featured stop. Choose the plus sign or the named button. The examples run in the browser with no app credentials, customer data, external inference or live camera stream.
 
 | Home | Stop | Action | Local example |
 | --- | --- | --- | --- |
-| Aurora | `living-scene` | Start movie night | Toggle the living room lights, curtains and TV in a Home Assistant scene. |
-| Lake Cabin | `garden-camera` | Check the camera | Step through an illustrated Frigate wildlife event and see where the clip is stored. |
-| Villa Mesa Mariposa | `records-trim` | Trim the record | Adjust the in and out points on an original sample, then play it at the turntable. |
-| Warehouse Loft | `loft-wall` | Compare three proofs | Compare three prepared poster textures for a ComfyUI workflow. |
+| Aurora | `living-scene` | Start movie night | Start one Home Assistant scene, watch the curtains close and the lights dim, then bring daylight back. |
+| Lake Cabin | `garden-camera` | Check the camera | Scrub the two swans through a saved Frigate event and see where the clip lives. |
+| Villa Mesa Mariposa | `records-trim` | Trim the record | Trim the count-in on a digitised take. Compare the original with the new start, with sound or silently. |
+| Warehouse Loft | `loft-wall` | Compare three proofs | Pin a favourite from three prepared ComfyUI proofs and compare it with Ximena’s choice. |
 | Seraphine | `office-tuning` | Search for “tuning” | Search fictional Paperless-ngx receipts for “tuning” and expand the results. |
 
 ## Uncloud stories
 
-Visitors can watch the [12-second films](uncloud-stories.md) from the detail view or enter the matching 3D stop directly. The comparison links lead to each app on Companion Hub. Shop Core leads to the hardware page and Download Hub to the free software.
+Visitors can watch the [18-second films](uncloud-stories.md) from the detail view or enter the matching 3D stop directly. The comparison links lead to each app on Companion Hub. After the action visitors can replay the film or take the matching next step. Lake Cabin, Aurora and the loft lead to Core. Villa Mesa Mariposa leads to Hub. Seraphine leads to the Server on a Stick USB installer.
 
 ## Player
 
@@ -21,6 +21,29 @@ Visitors can watch the [12-second films](uncloud-stories.md) from the detail vie
 - [The demo registry](../assets/story/demos.ts) binds an exact house, family and stop to a single scene target. Each demo owns its temporary meshes, materials, input handlers and audio. Closing, playing, seeking, changing lighting or leaving the home restores the scene. Use **Look around → Map** to jump to named stops. The first stop returns to the demo.
 - Preview inputs and bytes are recorded in [the manifest](../portal/showcase/manifest.json). A strict five-home build rejects stale previews. Regenerate with `pnpm run portal:thumbs -- --showcase`. The renderer fingerprint covers selected source files. Bump `rendererRevision` in [showcase-manifest.mts](../scripts/showcase-manifest.mts) when the capture recipe or rendering code outside that set changes.
 - Brand Studio export validates the selected homes and campaign destinations before publication. Match the `--all-homes` flag to the target site. [Seraphine’s optional portrait shot](core-reveal.md) is a separate render.
+
+## Live graphics
+
+The full gallery has 36 home tours and eight office cutaways. The renderer uses Three.js r169 and WebGL2. Opening a home bakes a small lighting texture for each storey using its windows, doorways, partitions and furniture. The live materials also use a repeating, mipmapped tile for wood grain and cloth. Offices have room-specific signage, textiles, finishes and fixtures.
+
+The sky uses two WebGPU compute passes when an adapter is available. A single readback supplies the WebGL sky texture, then the compute device is released. A missing adapter, a compute error or a four-second timeout selects the lower-resolution CPU bake. The original backdrop stays visible until the new sky is ready. Tagged water uses sky reflections during movement and a cached view of the reflected scene at rest.
+
+The depth pass adds contact shadows and highlight spill. Touch devices use fewer samples and smaller render targets. Very low memory devices use direct rendering. The phone's Best quality option keeps SMAA with a single sample per pixel. These settings apply to the interactive player. The editor, offline exports and existing videos keep their own render settings.
+
+**Enter VR** appears in the home tools or above the office when a secure browser reports immersive VR support. The headset needs local-floor tracking. A home starts at the current camera location with level head tracking. An office appears as a tabletop model. The regular viewer pauses during the session and resumes on exit. This is a viewing mode. Story cards and buttons stay on the regular page.
+
+For diagnosis, inspect `window.__houseViewer` in a home. It reports `sky`, `finish`, `litMaterials`, `detailMaterials`, `pixelRatio` and `fps`. The URL parameter `no=sky,water,bounce,finish` disables those features individually or together. The office viewer supports `no=finish`.
+
+### Graphics checks
+
+After building the full portal, run the following from the repository root. The browser test follows each gallery link at 1200×750 and 390×844. Use `--cpu` to simulate a missing WebGPU API or `--places lakecabin,agency-printworks` for a smaller run.
+
+```sh
+node --experimental-strip-types --test scripts/test-immersive.mts scripts/test-viewer-daylight.mts
+node --experimental-strip-types scripts/test-live-graphics.mts --shots test/qa/graphics
+```
+
+For headset QA, enter from a home and an office, turn and lean, then end the session and rotate the desktop camera. Check alignment of the sky between eyes, readable scale, comfort and frame pacing on the target device. Automated pose and lifecycle checks cover the transforms and recovery path. Physical headset comfort and sustained phone performance still need device testing.
 
 ## Repeat the audit
 

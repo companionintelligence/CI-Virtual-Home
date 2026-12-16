@@ -14,5 +14,6 @@ export type DemoContext = {
 
 export type Demo = {
   dispose: () => void;
+  pause?: () => void;
   tick?: (dt: number) => void;
 };

@@ -3,27 +3,27 @@
 export const showcase = [
   {
     id: 'lakecabin', slug: 'chaudhry', beat: 'garden-camera',
-    hook: 'Wildlife footage that stays at home',
-    description: 'Noor points a camera across the lake. When swans glide past, Frigate saves the clip on the family’s Companion Core. Join her on the deck.',
+    hook: 'A deck camera that records at home',
+    description: 'Noor wants to show Zara the wildlife without sharing a live view of the deck. Play the clip from her Companion Core.',
   },
   {
     id: 'mesamariposa', slug: 'iyer', beat: 'records-trim',
-    hook: 'A second life for a vinyl record',
-    description: 'Ravi has digitised a record. At the turntable, see how he trims the recording in his browser with AudioMass, served from Companion Core.',
+    hook: 'A vinyl recording with two taps too many',
+    description: 'Ravi hears two taps at the start of his favourite record. Open the editor from his Core and trim the recording right in the browser.',
   },
   {
     id: 'studio-loft', slug: 'valdivia', beat: 'loft-wall',
-    hook: 'A print studio with its own AI',
-    description: 'Ximena needs the right paper texture for a poster. In the loft, she tries variations with ComfyUI running on her own Companion Core.',
+    hook: 'Three papers, one shade of red',
+    description: 'Ximena is picking paper for a poster she hasn’t released yet. She makes the proofs on her own Core. Which would you print?',
   },
   {
     id: 'aurora', slug: 'halvorsen', beat: 'living-scene',
-    hook: 'One tap dims the lights for movie night',
-    description: 'The film is about to start. Mats taps once and the pendant lights dim. See how Home Assistant runs the scene on Companion Core without a cloud account.',
+    hook: 'Movie night without a cloud account',
+    description: 'The opening credits are about to roll. Try the scene Mats set up on his Core to close the curtains and dim the lights in one tap.',
   },
   {
     id: 'seraphine', slug: 'brennan', beat: 'office-tuning',
-    hook: 'One word finds the piano receipts',
-    description: 'When did the piano last get tuned? In the library, a search for “tuning” finds the receipts that Paperless-ngx has indexed on Companion Core.',
+    hook: 'A piano, two receipts and a missing date',
+    description: 'The piano sounds a little flat. Sally keeps the tuner’s receipts on her Core in the library. Try searching for “tuning”.',
   },
 ] as const;

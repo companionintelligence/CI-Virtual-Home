@@ -309,7 +309,7 @@ export const GL_MODES: GlMode[] = ['default', 'software'];
  * on the NVIDIA it gives blank frames (and renderFrames would not know), which is why the renderer also checks the first and last frame for a spread.
  */
 export function glArgs(mode: GlMode, platform: string = process.platform): string[] {
-  if (mode === 'default' && platform === 'linux') return ['--use-gl=angle', '--use-angle=default', '--ignore-gpu-blocklist', '--enable-gpu-rasterization', '--disable-gpu-watchdog', '--no-sandbox'];
+  if (mode === 'default' && platform === 'linux' && process.env.PORTAL_GL !== 'egl') return ['--use-gl=angle', '--use-angle=default', '--ignore-gpu-blocklist', '--enable-gpu-rasterization', '--disable-gpu-watchdog', '--no-sandbox'];
   return LAUNCH_ARGS.slice();
 }
 /** the mode from a flag or PERSONA_CUT_GL; `default` where nothing says */

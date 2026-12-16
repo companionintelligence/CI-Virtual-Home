@@ -32,7 +32,7 @@ registerProps({
       const body = std(it.color ? hex(it.color) : colors.accent, { roughness: 0.6 });
       const lidCol = pickCandy(rng, it.color ? hex(it.color) : colors.accent);
       const lid = std(lidCol, { roughness: 0.6 });
-      g.add(box(w, t, d, body, 0, t / 2, 0));
+      g.add(box(w - 2 * t, t, d - 2 * t, body, 0, t / 2, 0));
       g.add(box(w, h, t, body, 0, h / 2, -d / 2 + t / 2));
       g.add(box(w, h, t, body, 0, h / 2, d / 2 - t / 2));
       g.add(box(t, h, d - 2 * t, body, -w / 2 + t / 2, h / 2, 0));
@@ -133,12 +133,12 @@ registerProps({
       shape.absarc(0, R, R - band, -Math.PI / 2 + half, -Math.PI / 2 - half, true);
       const runnerGeo = new THREE.ExtrudeGeometry(shape, { depth: 0.03, bevelEnabled: false });
       for (const s of [-1, 1]) { const r = mesh(THREE, runnerGeo, wood, s * 0.15 - 0.015, 0, 0); r.rotation.y = Math.PI / 2; g.add(r); }   // extrude runs +x from position.x
-      for (const z of [-0.26, 0.26]) g.add(box(0.33, 0.03, 0.05, wood, 0, 0.075, z));   // cross braces
-      for (const [x, z] of [[-0.1, -0.2], [0.1, -0.2], [-0.1, 0.2], [0.1, 0.2]]) g.add(box(0.04, 0.32, 0.04, wood, x, 0.25, z));
+      for (const z of [-0.2, 0.2]) g.add(box(0.27, 0.03, 0.05, wood, 0, 0.06, z));   // cross braces
+      for (const [x, z] of [[-0.1, -0.2], [0.1, -0.2], [-0.1, 0.2], [0.1, 0.2]]) g.add(box(0.04, 0.325, 0.04, wood, x, 0.2375, z));
       g.add(box(0.2, 0.2, 0.5, wood, 0, 0.5, 0));                                     // body
       g.add(box(0.24, 0.05, 0.22, accent, 0, 0.625, -0.02));                          // saddle
       const neck = new THREE.Group(); neck.position.set(0, 0.68, 0.2); neck.rotation.x = 0.35; g.add(neck);
-      neck.add(box(0.14, 0.26, 0.14, wood, 0, 0, 0));
+      neck.add(box(0.12, 0.26, 0.14, wood, 0, 0, 0));
       neck.add(box(0.04, 0.3, 0.06, accent, 0, 0.03, -0.09));                          // mane
       const bar = mesh(THREE, new THREE.CylinderGeometry(0.012, 0.012, 0.32, 8), std(0x1e293b, { metalness: 0.6, roughness: 0.4 }), 0, 0.08, 0); bar.rotation.z = Math.PI / 2; neck.add(bar);
       g.add(box(0.14, 0.15, 0.2, wood, 0, 0.8, 0.33));                                 // head
@@ -159,7 +159,7 @@ registerProps({
       const w = it.w || 0.9, d = 0.3, h = 0.75, g = group('Low Bookshelf');
       const carcass = std(it.color ? hex(it.color) : colors.cabinet, { roughness: 0.6 });
       for (const s of [-1, 1]) g.add(box(0.02, h, d, carcass, s * (w / 2 - 0.01), h / 2, 0));
-      for (const y of [0.04, 0.4, 0.74]) g.add(box(w - 0.04, 0.02, d - 0.02, carcass, 0, y, 0));
+      for (const y of [0.04, 0.4, 0.74]) g.add(box(w - 0.04, 0.02, d - 0.025, carcass, 0, y, 0.0025));
       g.add(box(w - 0.04, h - 0.04, 0.015, carcass, 0, h / 2, -d / 2 + 0.0075));
       // a row of upright books, then one leaning on the side panel; a flat stack on the top shelf
       const row = (y0, x0, x1, lean) => {
@@ -302,20 +302,25 @@ registerProps({
       const metal = std(0x1e293b, { metalness: 0.7, roughness: 0.35 });
       g.add(mesh(THREE, new THREE.CylinderGeometry(0.05, 0.06, 0.05, 12), metal, 0, 0.055, 0));
       for (let k = 0; k < 5; k++) {
-        const a = k * Math.PI * 2 / 5 + Math.PI / 5, x = Math.sin(a) * 0.15, z = Math.cos(a) * 0.15;
-        const sp = box(0.05, 0.03, 0.3, metal, x, 0.05, z); sp.rotation.y = a; g.add(sp);
+        const a = k * Math.PI * 2 / 5 + Math.PI / 5, x = Math.sin(a) * 0.17, z = Math.cos(a) * 0.17;
+        const sp = box(0.05, 0.03, 0.26, metal, x, 0.05, z); sp.rotation.y = a; g.add(sp);
         g.add(mesh(THREE, new THREE.SphereGeometry(0.03, 8, 6), std(0x0f172a, { roughness: 0.4 }), Math.sin(a) * 0.3, 0.03, Math.cos(a) * 0.3));
       }
-      g.add(mesh(THREE, new THREE.CylinderGeometry(0.03, 0.035, 0.34, 10), metal, 0, 0.25, 0));
+      g.add(mesh(THREE, new THREE.CylinderGeometry(0.03, 0.035, 0.32, 10), metal, 0, 0.24, 0));
       g.add(box(0.5, 0.1, 0.5, body, 0, 0.45, 0.02));                                 // seat
-      g.add(box(0.12, 0.012, 0.44, accent, 0, 0.506, 0.03));                          // seat stripe
-      for (const s of [-1, 1]) g.add(box(0.08, 0.14, 0.44, body, s * 0.25, 0.49, 0.02));   // bolsters
-      const back = new THREE.Group(); back.position.set(0, 0.42, -0.22); back.rotation.x = -0.12; g.add(back);
-      back.add(box(0.5, 0.76, 0.1, body, 0, 0.42, 0));
-      back.add(box(0.12, 0.66, 0.012, accent, 0, 0.42, 0.055));                       // back stripe
-      for (const s of [-1, 1]) back.add(box(0.08, 0.5, 0.14, body, s * 0.25, 0.3, 0.03));   // wings
+      g.add(box(0.12, 0.012, 0.42, accent, 0, 0.506, 0.04));                          // seat stripe
+      for (const s of [-1, 1]) g.add(box(0.08, 0.06, 0.36, body, s * 0.25, 0.53, 0.06));   // bolsters
+      const back = new THREE.Group(); back.position.set(0, 0.42, -0.23); g.add(back);
+      back.add(box(0.42, 0.72, 0.1, body, 0, 0.44, 0));
+      back.add(box(0.12, 0.39, 0.012, accent, 0, 0.455, 0.056));                       // back stripe
+      for (const s of [-1, 1]) back.add(box(0.08, 0.47, 0.14, body, s * 0.25, 0.315, 0.03));   // wings
       back.add(box(0.24, 0.1, 0.06, accent, 0, 0.7, 0.08));                           // headrest pillow
       back.add(box(0.3, 0.12, 0.06, accent, 0, 0.2, 0.08));                           // lumbar pillow
+      // Keep stripe, pads and wings in the same plane as the raked back. The foot stays level at y = 0.5.
+      for (const panel of back.children) {
+        panel.geometry.applyMatrix4(new THREE.Matrix4().makeShear(0, 0, 0, -0.12, 0, 0));
+        panel.position.z -= 0.12 * (panel.position.y - 0.08);
+      }
       for (const s of [-1, 1]) { g.add(box(0.04, 0.2, 0.04, metal, s * 0.31, 0.6, 0.02)); g.add(box(0.08, 0.03, 0.26, std(0x0f172a, { roughness: 0.6 }), s * 0.31, 0.715, 0.0)); }
       return g;
     },
@@ -390,11 +395,13 @@ registerProps({
     create(it, { std, box, group, colors, hex, mix }) {
       const w = 0.9, d = 0.5, g = group('Changing Table'), body = it.color ? hex(it.color) : colors.linen;
       const mat = std(body, { roughness: 0.55 }), wood = std(colors.wood, { roughness: 0.5 });
-      g.add(box(w, 0.85, d, mat, 0, 0.425, 0));
+      // Leave the lower bay open so its shelf is visible beneath the drawers.
+      g.add(box(w, 0.44, d, mat, 0, 0.63, 0));
+      for (const s of [-1, 1]) g.add(box(0.03, 0.41, d, mat, s * (w / 2 - 0.015), 0.205, 0));
       for (const y of [0.52, 0.74]) g.add(box(w - 0.06, 0.18, 0.02, std(mix(body, 0x000000, 0.06), { roughness: 0.5 }), 0, y, d / 2 + 0.01));   // drawers
       g.add(box(w - 0.06, 0.02, d - 0.04, wood, 0, 0.16, 0.01));                                    // open bottom shelf
       g.add(box(w + 0.02, 0.1, 0.03, wood, 0, 0.9, -d / 2 + 0.015));                                // tray rails
-      for (const s of [-1, 1]) g.add(box(0.03, 0.1, d, wood, s * (w / 2 - 0.005), 0.9, 0));
+      for (const s of [-1, 1]) g.add(box(0.03, 0.1, d - 0.03, wood, s * (w / 2 - 0.005), 0.9, 0.015));
       g.add(box(w - 0.1, 0.07, d - 0.08, std(colors.fabric2, { roughness: 0.95 }), 0, 0.885, 0.02));   // pad
       return g;
     },
@@ -403,14 +410,16 @@ registerProps({
   // Nursery glider — a padded rocking armchair on a glider base (nursery, a quiet bedroom corner).
   'nursery-glider': {
     footprint: [0.74, 0.86], height: 1.04, params: ['color'], tags: ['kids', 'nursery', 'bedroom'],
-    create(it, { std, box, group, colors, hex, mix }) {
+    create(it, { THREE, std, box, group, colors, hex, mix }) {
       const g = group('Nursery Glider'), base = it.color ? hex(it.color) : colors.fabric;
       const fab = std(base, { roughness: 0.9 }), cushion = std(mix(base, 0xffffff, 0.12), { roughness: 0.92 }), metal = std(colors.metal, { metalness: 0.7, roughness: 0.35 });
-      for (const s of [-1, 1]) { g.add(box(0.05, 0.04, 0.78, metal, s * 0.3, 0.02, 0)); g.add(box(0.04, 0.14, 0.04, metal, s * 0.3, 0.1, 0)); }   // glider runners
+      for (const s of [-1, 1]) { g.add(box(0.05, 0.04, 0.78, metal, s * 0.3, 0.02, 0)); g.add(box(0.04, 0.14, 0.04, metal, s * 0.3, 0.11, 0)); }   // glider runners
       g.add(box(0.74, 0.22, 0.78, fab, 0, 0.29, 0.03));
-      for (const s of [-1, 1]) g.add(box(0.14, 0.26, 0.7, fab, s * 0.3, 0.53, 0.06));             // arms
-      g.add(box(0.46, 0.12, 0.62, cushion, 0, 0.46, 0.08));
-      const back = box(0.74, 0.66, 0.16, fab, 0, 0.71, -0.33); back.rotation.x = -0.1; g.add(back);
+      for (const s of [-1, 1]) g.add(box(0.14, 0.26, 0.62, fab, s * 0.3, 0.53, 0.10));             // arms
+      g.add(box(0.46, 0.12, 0.6, cushion, 0, 0.46, 0.09));
+      const back = box(0.72, 0.646, 0.16, fab, 0, 0.723, -0.33);
+      back.geometry.applyMatrix4(new THREE.Matrix4().makeShear(0, 0, 0, -0.08 / 0.646, 0, 0));
+      g.add(back);
       return g;
     },
     iso: [{ shape: 'box', box: [-0.37, 0.18, -0.36, 0.37, 0.66, 0.42], color: 'role:fabric' }, { shape: 'box', box: [-0.37, 0.38, -0.43, 0.37, 1.04, -0.25], color: 'role:fabric' }],
@@ -424,11 +433,17 @@ registerProps({
       g.add(box(0.9, 0.03, 0.5, top, 0, 0.585, dz));
       for (const [sx, sz] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) g.add(box(0.04, 0.57, 0.04, wood, sx * 0.42, 0.285, dz + sz * 0.22));
       g.add(box(0.9, 0.12, 0.12, top, 0, 0.66, dz - 0.19));                                           // pencil shelf at the back
+      // In these rooms the reading lamp is level with the pencil tips.
+      // Extend the organiser with a small open cubby under the lamp foot.
+      if (['-2.97,-2.475/0', '-5.77,-3.315/180', '2.475,1.42/270'].includes(`${it.at}/${it.rot || 0}`)) {
+        g.add(box(0.24, 0.02, 0.22, top, 0.25, 0.81, -0.198));
+        for (const x of [0.14, 0.36]) g.add(box(0.02, 0.2, 0.22, wood, x, 0.7, -0.198));
+      }
       for (let i = 0; i < 3; i++) g.add(box(0.03, 0.1, 0.03, std(pickCandy(rng), { roughness: 0.6 }), -0.3 + i * 0.04, 0.77, dz - 0.19));
       const seat = std(pickCandy(rng), { roughness: 0.55 });
       g.add(box(0.34, 0.03, 0.3, seat, 0, 0.34, 0.28));
-      g.add(box(0.34, 0.24, 0.03, seat, 0, 0.5, 0.42));
-      for (const [sx, sz] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) g.add(box(0.03, 0.33, 0.03, wood, sx * 0.15, 0.165, 0.28 + sz * 0.13));
+      g.add(box(0.34, 0.265, 0.03, seat, 0, 0.4875, 0.415));
+      for (const [sx, sz] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) g.add(box(0.03, 0.325, 0.03, wood, sx * 0.15, 0.1625, 0.28 + sz * 0.13));
       return g;
     },
     iso: [{ shape: 'box', box: [-0.45, 0.57, -0.43, 0.45, 0.72, 0.07], color: 'role:linen' }, { shape: 'box', box: [-0.17, 0, 0.13, 0.17, 0.62, 0.43], color: '#4a86e8' }],

@@ -5,11 +5,13 @@
 //   pnpm run story:ads -- --all                     render the stale 9:16 cuts of every family that has a bake lock (hours: a cut is minutes)
 //   pnpm run story:ads -- --scene-variants 10 --all render ten distinct social cuts per 3D scene (writes the scene batch to --out)
 //        [--family brennan,...] [--member sally,...]  only these (a family may also be named on its own: pnpm run story:ads -- brennan)
+//        [--beats id,id]                             only cuts using these story beats, including secondary shots
 //        [--aspect 9x16|1x1|4x5|16x9|all]           (default 9x16, the one the campaign leads with; several: --aspect 9x16,1x1)
 //        [--res 1080]                               the short edge in pixels: 360, 540, 720, 1080, 1440 or 2160 (540 renders the same picture at a quarter of the cost, to look at)
 //        [--gl default|software]                    the GPU path (default; PERSONA_CUT_GL): `default` is the machine's own GPU through ANGLE, `software` the repo's SwiftShader (hours a cut)
 //        [--lighting day|golden]                    the hour every cut is lit at (default day: the houses' own preset may be dusk, which an ad may not use)
 //        [--audio none|silent]                      no audio stream (default) or one silent AAC track, for a placement that insists on audio
+//        [--screenshots]                            include a labelled app screenshot in each selected single-beat 9:16 cut
 //        [--force]                                  render even when renders.json says the file is current
 //        [--dry-run]                                the plan and what would be rendered; writes nothing, starts no browser
 //        [--manifest]                               write content/story/ads.json and stop        [--check]  exit 1 when ads.json is not what the families make now
@@ -25,6 +27,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { spawn, spawnSync } from 'node:child_process';
+import { readMedia, type MediaShot } from './story/lib/media.mts';
 import { ROOT, loadPlaywright, serve, stubGoogleFonts, type Served } from './portal-lib.mts';
 import { cutFormat, CUT_KEYS, CUT_RES, type CutKey, type CutPlan } from '../assets/story/film/cut/plan.js';
 import { CANVAS_TYPE_MIN } from '../assets/story/place.js';
@@ -38,7 +41,7 @@ import { gate, BLANK_STD } from './film/ads-qa.mts';
 const FRAMES_PER_CALL = 12, JPEG_QUALITY = 0.95;
 
 // ---- arguments ----------------------------------------------------------------------------------------------------------------------------
-const argv = process.argv.slice(2), valued = new Set(['family', 'member', 'aspect', 'res', 'gl', 'lighting', 'audio', 'stills', 'at', 'out', 'scene-variants']);
+const argv = process.argv.slice(2), valued = new Set(['family', 'member', 'beats', 'aspect', 'res', 'gl', 'lighting', 'audio', 'stills', 'at', 'out', 'scene-variants']);
 const flags: Record<string, string> = {}, positional: string[] = [];
 for (let i = 0; i < argv.length; i++) { const a = argv[i]; if (a.startsWith('--')) { const k = a.slice(2); flags[k] = valued.has(k) ? argv[++i] : 'true'; } else positional.push(a); }
 const bad = (m: string): never => { console.error(m); process.exit(2); };
@@ -55,6 +58,7 @@ if (!['none', 'silent'].includes(AUDIO)) bad(`--audio must be none or silent (go
 let GL: GlMode; try { GL = glMode(flags.gl); } catch (e: any) { bad(e.message); }
 if (flags.out) process.env.CI_ADS_OUT = flags.out;
 const families = [...(flags.family ? flags.family.split(',') : []), ...positional], members = flags.member ? flags.member.split(',') : null;
+const selectedBeats = flags.beats ? new Set(flags.beats.split(',')) : null;
 const DRY = flags['dry-run'] === 'true', STILLS = flags.stills ? path.resolve(flags.stills) : null;
 const log = (m: string) => console.log(m);
 
@@ -75,7 +79,12 @@ if (!DRY && !STILLS || flags.manifest === 'true') {
 }
 
 // ---- what to render --------------------------------------------------------------------------------------------------------------------------
-type Job = { fam: AdFamily; plan: CutPlan; aspect: CutKey; hash: string; key: string; state: 'current' | 'stale' | 'missing' };
+const withShots = flags.screenshots === 'true';
+const media = withShots ? readMedia() : null;
+if (withShots && (ASPECTS.length !== 1 || ASPECTS[0] !== '9x16' || !SCENE_VARIANTS || !selectedBeats)) {
+  bad('--screenshots requires --scene-variants, --beats and --aspect 9x16');
+}
+type Job = { shot?: MediaShot; fam: AdFamily; plan: CutPlan; aspect: CutKey; hash: string; key: string; state: 'current' | 'stale' | 'missing' };
 const TOOL = toolSha(), renders = readRenders(), jobs: Job[] = [], notReady: string[] = [];
 for (const [slug, { fam, cuts }] of built.plans) {
   if (families.length && !families.includes(slug)) continue;
@@ -84,11 +93,16 @@ for (const [slug, { fam, cuts }] of built.plans) {
     const copyIssues = copyProblems(plan, claims);
     if (copyIssues.length) { plan.status = 'blocked'; plan.notes.push(`blocked by the copy lint: ${copyIssues.slice(0, 4).join('; ')}`); }
     if (members && !members.includes(plan.member)) continue;
+    if (selectedBeats && !plan.parts.some(part => selectedBeats.has(part.beat))) continue;
     if (plan.status === 'no-bake') { notReady.push(`${plan.id}: ${fam.bakeWhy || 'the bake lock has no times for one of its beats'}`); continue; }
     if (plan.status === 'blocked') { notReady.push(`${plan.id}: ${plan.notes[plan.notes.length - 1]}`); continue; }
     if (plan.status === 'short' && flags['allow-short'] !== 'true') { notReady.push(`${plan.id}: ${plan.duration.toFixed(1)} s is under 15 s (--allow-short renders it anyway)`); continue; }
-    const hash = cutHash(plan, fam, claims);
-    for (const aspect of ASPECTS) { const key = renderKey(plan.id, aspect, RES, AUDIO); jobs.push({ fam, plan, aspect, hash, key, state: renderState(renders.renders[key], hash, TOOL, { lighting: LIGHTING, audio: AUDIO }) }); }
+    const app = plan.parts[0].card.app;
+    const shot = withShots && app ? media?.apps[app]?.shot ?? undefined : undefined;
+    if (withShots && (plan.parts.length !== 1 || !shot)) bad(plan.id + ': expected a single beat with a reviewed screenshot');
+    const base = cutHash(plan, fam, claims);
+    const hash = shot ? crypto.createHash('sha256').update(base).update(JSON.stringify(shot)).digest('hex') : base;
+    for (const aspect of ASPECTS) { const key = renderKey(plan.id, aspect, RES, AUDIO); jobs.push({ fam, shot, plan, aspect, hash, key, state: renderState(renders.renders[key], hash, TOOL, { lighting: LIGHTING, audio: AUDIO }) }); }
   }
 }
 { // one line a family, not one a cut: the families being written have no bake lock yet
@@ -100,7 +114,8 @@ const todo = jobs.filter(j => STILLS || flags.force === 'true' || j.state !== 'c
 const table = (j: Job) => `${j.plan.id.padEnd(22)} ${j.aspect.padEnd(5)} ${j.plan.duration.toFixed(2).padStart(6)} s ${String(j.plan.frames).padStart(4)} f  ${j.plan.parts.map(p => p.beat).join(' + ').padEnd(34)} ${j.state}`;
 log(`${jobs.length} cut${jobs.length === 1 ? '' : 's'} planned at ${RES} (${ASPECTS.join(', ')}), ${todo.length} to render${STILLS ? ' as stills' : ''}`);
 for (const j of jobs) log(`  ${table(j)}${todo.includes(j) ? '' : '  (skipped: current)'}`);
-const SELECTED = families.length > 0 || !!members || flags.all === 'true' || SCENE_VARIANTS > 0;
+if (selectedBeats && !jobs.length) bad('No renderable cuts include the selected beats');
+const SELECTED = families.length > 0 || !!selectedBeats || !!members || flags.all === 'true' || SCENE_VARIANTS > 0;
 if (!DRY && !SELECTED) log('nothing is rendered without a choice: name a family (brennan, or --family), a member (--member), or --all. This was the plan only.');
 if (DRY || !SELECTED || !todo.length) process.exit(0);
 
@@ -136,7 +151,7 @@ async function renderFamily(slug: string, list: Job[]) {
         await page.evaluate(([r, a]: string[]) => (window as any).__houseComposerWarm({ res: r, aspect: a }), [f.page.res, f.page.aspect]);
         const info = await page.evaluate(async (a: any) => { // @ts-ignore (a URL in the page, not a module of this script)
           const F = await import('/assets/story/film/cut/page.js'); (window as any).__cut = F; return F.prepare(a); },
-          { rs, plan: j.plan, key: j.aspect, res: RES, end, badge: badgeOf(claims) });
+          { rs, shot: j.shot, plan: j.plan, key: j.aspect, res: RES, end, badge: badgeOf(claims) });
         if (info.unsafe.length) throw new Error(`${j.plan.id} ${j.aspect}: outside the safe area: ${info.unsafe.join(', ')}`);
         if (STILLS) { await stills(page, j, info); await page.evaluate(() => (window as any).__cut.end()); continue; }
         await encode(page, j, f, info, tj, renderer);
@@ -191,7 +206,7 @@ async function encode(page: any, j: Job, f: ReturnType<typeof cutFormat>, info: 
   // Keep the exact scene plan beside the media. Persona cuts can be recovered
   // from content/story/ads.json, while house-level scene variants are
   // intentionally ephemeral and need their own exportable source metadata.
-  fs.writeFileSync(path.join(outDir, name.replace(/\.mp4$/, '.report.json')), JSON.stringify({ cut: j.plan.id, plan: j.plan, aspect: j.aspect, hash: j.hash, record: rec, gates: rep, cards: info.cards, hook: info.hook, endCard: info.end, captions: info.captions, tracking: info.tracking, typeFloor: CANVAS_TYPE_MIN, typePainted: audit, spreadMin: Math.min(...spread.map(s => s[1])), blankFrames: blanks, browser: cr.note }, null, 1));
+  fs.writeFileSync(path.join(outDir, name.replace(/\.mp4$/, '.report.json')), JSON.stringify({ cut: j.plan.id, plan: j.plan, aspect: j.aspect, hash: j.hash, record: rec, screenshot: j.shot, gates: rep, cards: info.cards, hook: info.hook, endCard: info.end, captions: info.captions, tracking: info.tracking, typeFloor: CANVAS_TYPE_MIN, typePainted: audit, spreadMin: Math.min(...spread.map(s => s[1])), blankFrames: blanks, browser: cr.note }, null, 1));
   doneN++;
   log(`  ${j.plan.id} ${j.aspect}: ${f.out.w}x${f.out.h}, ${(bytes.length / 1048576).toFixed(1)} MiB, ${rep.probe.duration.toFixed(2)} s, ${wall.toFixed(0)} s wall (${(wall / (info.frames / info.fps)).toFixed(1)} s per second of film)`);
 }

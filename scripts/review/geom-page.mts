@@ -15,7 +15,7 @@
 // Determinism: ids follow scene.traverse order, the render path is the golden one (composer warmed by the session), the camera is the
 // caller's, the clock is not read.
 import path from 'node:path';
-import { ROOT, serve, loadPlaywright, stubGoogleFonts } from '../portal-lib.mts';
+import { ROOT, serve, loadPlaywright, stubGoogleFonts, LAUNCH_ARGS } from '../portal-lib.mts';
 
 export function installGeo() {
   const W: any = window;
@@ -628,6 +628,7 @@ export interface GeoPage { page: any; ctx: any; errors: string[]; house: string;
 /** Chromium's flags on this machine: the GPU through ANGLE's default backend (the Intel iGPU on the dev laptop); `software` is SwiftShader.
  *  macOS keeps the goldens' Metal flags. Never ANGLE-over-Vulkan: it draws blank frames here. */
 export function launchArgs(gl: 'default' | 'software' = 'default'): string[] {
+  if (gl === 'default' && process.env.PORTAL_GL === 'egl') return LAUNCH_ARGS;
   if (process.platform === 'darwin') return ['--use-angle=metal', '--ignore-gpu-blocklist', '--enable-gpu-rasterization'];
   return gl === 'software'
     ? ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--disable-gpu-watchdog']

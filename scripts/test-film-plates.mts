@@ -416,13 +416,15 @@ test('every family\'s kit film fits the cap with the beats the plan keeps, and t
     for (const d of s.dropped) { given++; assert.ok(['close', 'room', 'pair'].includes(d.rank), `${slug} ${d.id}`); assert.ok(plan.notes.some(n => n.includes(d.id)), `${slug}: the plan names ${d.id}`); }
     for (const aspect of Object.keys(plan.jobs)) assert.deepEqual(plan.jobs[aspect].map(j => j.seg.id), plan.segs.map(x => x.id), `${slug}: a plate is planned for what is kept and for nothing else`);
   }
-  assert.ok(over > 0 && given > 0, 'some family is over the cap with every flagged beat (the Hollins and the Merrows are): the selection is not a no-op');
-  // the Brennans fit as they are; the Hollins give up their closing
-  const brennan = await planFamily('brennan', opts(), 'chromium-test'), hollin = await planFamily('brennan-hollin', opts(), 'chromium-test');
-  assert.deepEqual(brennan.selection.dropped, []); assert.deepEqual(hollin.selection.dropped.map(d => d.id), ['outro-street']); assert.ok(hollin.selection.fullS > FILM.maxS && hollin.selection.keptS <= FILM.maxS);
+  assert.ok(over > 0 && given > 0, 'at least one full film exceeds the cap and exercises selection');
+  // After the furniture rebake the Hollin edit fits. The Merrow edit still needs the closing trimmed.
+  const brennan = await planFamily('brennan', opts(), 'chromium-test'), merrow = await planFamily('brennan-merrow', opts(), 'chromium-test');
+  assert.deepEqual(brennan.selection.dropped, []);
+  assert.deepEqual(merrow.selection.dropped.map(d => d.id), ['outro-street']);
+  assert.ok(merrow.selection.fullS > FILM.maxS && merrow.selection.keptS <= FILM.maxS);
   // the camera path the doors depend on is the whole film's, the beats given up included: giving one up moves no other plate's key
-  const full = hollin.jobs['16x9'], keys = new Map(full.map(j => [j.seg.id, j.key]));
-  assert.ok(!keys.has('outro-street')); assert.ok(full.length === hollin.allSegs.length - 1);
+  const full = merrow.jobs['16x9'], keys = new Map(full.map(j => [j.seg.id, j.key]));
+  assert.ok(!keys.has('outro-street')); assert.ok(full.length === merrow.allSegs.length - 1);
 });
 test('a first-party app\'s screenshot is a screenshot too: the film takes the CI-Docs one with its own caption (sample data), and a changed caption is refused', async () => {
   const dir = tmp('docs-inserts');

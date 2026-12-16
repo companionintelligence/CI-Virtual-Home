@@ -712,11 +712,11 @@ html[data-interior] .vh-loading::before { inset: 0; filter: none; }
 @media (max-width: 900px) {
   .vh .vh-flybar-hint.vh-hide-coarse { display: none; }
 }
-/* Below about 1010 px the full dock has no room for five shots and the time of day side by side (an iPad held
-   upright, 768 px, would hide the last shots past the fade): the time of day takes a row of its own */
-@media (min-width: 761px) and (max-width: 1011px) and (min-height: 501px) {
+/* Move the time controls below the shots when the actual labels, gaps and
+   fade padding no longer fit. Font metrics vary across browsers. */
+@media (min-width: 761px) and (min-height: 501px) {
   .vh-row-chips { flex-wrap: wrap; row-gap: 6px; }
-  .vh-shots { flex: 1 1 100%; }
+  .vh-shots { flex: 1 1 max-content; }
 }
 
 /* ---------------- compact: phones (390 px), small tablets, and short landscape screens ----------------

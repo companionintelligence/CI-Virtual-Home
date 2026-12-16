@@ -45,7 +45,7 @@ export const LAUNCH_ARGS: string[] = process.platform === 'darwin'
 
 const MIME: Record<string, string> = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json',
-  '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8',
+  '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8', '.tsv': 'text/tab-separated-values; charset=utf-8',
   '.glb': 'model/gltf-binary', '.ico': 'image/x-icon', '.md': 'text/markdown; charset=utf-8',
   '.xml': 'application/xml', '.webmanifest': 'application/manifest+json',
   '.m4a': 'audio/mp4', '.mp4': 'video/mp4', '.vtt': 'text/vtt; charset=utf-8',   // (the family tour's voice-over, film and captions)
@@ -65,10 +65,20 @@ export type Served = { port: number; origin: string; base: string; url: (p?: str
 export async function serve(dir: string, base = '/', listenPort = 0, extraHosts: string[] = []): Promise<Served> {
   const root = path.resolve(dir);
   if (!base.endsWith('/')) base += '/';
+  // Reproduce the static scene redirects on Pages, including subpath previews.
+  const redirects = new Map<string, string>();
+  if (fs.existsSync(path.join(root,'_redirects'))) {
+    for (const line of fs.readFileSync(path.join(root,'_redirects'),'utf8').split('\n')) {
+      const m = line.match(/^\/s\/([a-z0-9-]+) \/((?:room-creator|workplace)\?[^\s]+) 302$/);
+      if (m) redirects.set(base + 's/' + m[1], base + m[2]);
+    }
+  }
   const requests: string[] = [];
   const server = http.createServer((req, res) => {
     const pathname = decodeURIComponent(new URL(req.url || '/', 'http://x').pathname);
     requests.push(pathname);
+    const target = redirects.get(pathname);
+    if (target) { res.writeHead(302, { Location: target }); res.end(); return; }
     const font = pathname.startsWith('/__fonts/') && FONT_FILES[pathname.slice('/__fonts/'.length)];
     let file: string | null = null;
     if (font) file = path.join(ROOT, 'assets', 'fonts', font);

@@ -71,11 +71,25 @@ export default async function playerMore(ctx: TestCtx): Promise<void> {
     ok(pictures === 0, `${label}: no screenshot is in the tour (${pictures})`);
 
     // ---- the toggle and the placement, for every beat that has a detail (and none for a beat that has not)
-    const bad: string[] = [];
+    const bad: string[] = [], linkErrors: string[] = [];
     let worstOpen = 0, worstClosed = 0, tallest = 0;
     for (const b of rs.beats.map((x: any, i: number) => ({ ...x, i }))) {
       const closed = await page.evaluate((i: number) => (window as any).__houseStory.measure(i), b.i);
       await sleep(40);
+      const links = await page.evaluate(() => {
+        const card = document.querySelector('.st-card')!;
+        const apps = Array.from(card.querySelectorAll<HTMLAnchorElement>('a[href^="https://hub.ci.computer/store/"]'));
+        return {
+          urls: apps.map(a => a.getAttribute('href')),
+          reachable: apps.every(a => a.target === '_blank' && a.relList.contains('noopener') && a.relList.contains('noreferrer') &&
+            a.getAttribute('aria-label')?.includes('Companion Hub') && !a.closest('[aria-hidden="true"]') &&
+            a.getBoundingClientRect().height >= 43.5 && getComputedStyle(a).pointerEvents !== 'none'),
+          terms: card.querySelector('.st-hub-details')?.textContent || '',
+        };
+      });
+      const expected = [...new Set([b.app, ...b.with].filter(Boolean))].map(id => 'https://hub.ci.computer/store/' + id);
+      if (expected.join() !== links.urls.join() || !links.reachable ||
+          (expected.length && !/Hub app \$0.*Privacy.*Hardware.*licenses.*services/i.test(links.terms))) linkErrors.push(b.id);
       if (!b.detail) { if (closed.hasMore) bad.push(`${b.id}: a toggle on a beat with no detail`); continue; }
       if (!closed.hasMore || closed.expanded) { bad.push(`${b.id}: no closed toggle`); continue; }
       worstClosed = Math.max(worstClosed, closed.overlapLive);
@@ -95,6 +109,7 @@ export default async function playerMore(ctx: TestCtx): Promise<void> {
       if (!text.includes(b.detail.before) || !text.includes(b.detail.after)) bad.push(`${b.id}: the panel is not the detail's before and after`);
       await page.evaluate(async () => { await (window as any).__houseStory.setMore(false); });
     }
+    ok(!linkErrors.length, `${label}: direct, accessible listing links and app terms for every primary and supporting app ${linkErrors.join(', ')}`);
     ok(bad.length === 0, `${label}: all ${detailed.length} beats with a detail have the toggle, open to their before and after and close again, and a beat with none has no toggle${bad.length ? ': ' + bad.slice(0, 4).join(' | ') : ''}`);
     ok(mobile ? tallest <= SHEET_MAX + 0.003 : worstOpen <= MAX_OVERLAP, mobile ? `${label}: the open sheet is never above 55 % of the height (tallest ${(tallest * 100).toFixed(1)} %) and covers no more of the subject than it did closed (closed worst ${(worstClosed * 100).toFixed(1)} %, open worst ${(worstOpen * 100).toFixed(1)} %)` : `${label}: the open card, placed again for its size, covers ${(worstOpen * 100).toFixed(2)} % of what the beat is about at worst (under 2 %)`);
     if (!mobile) ok(worstClosed <= MAX_OVERLAP, `${label}: and the closed card as ever ${(worstClosed * 100).toFixed(2)} %`);
@@ -102,10 +117,9 @@ export default async function playerMore(ctx: TestCtx): Promise<void> {
     // ---- the control: a 44 px button, outside the aria-hidden words, aria-expanded and aria-controls; click, Enter, Space and Esc; it pauses the tour
     const probe = detailed[Math.min(2, detailed.length - 1)];
     await page.evaluate((i: number) => (window as any).__houseStory.goBeat(i), probe.i);
-    await sleep(900);
-    await page.evaluate(() => (window as any).__houseStory.start && 0);
     const btn = '.st-card .st-more-btn';
-    const info = await page.evaluate((sel: string) => { const b = document.querySelector<HTMLElement>(sel); if (!b) return null; const r = b.getBoundingClientRect(), id = b.getAttribute('aria-controls') || ''; return { w: Math.round(r.width), h: Math.round(r.height), exp: b.getAttribute('aria-expanded'), ctl: !!id && !!document.getElementById(id), hidden: !!b.closest('[aria-hidden="true"]'), name: b.getAttribute('aria-label') || b.textContent, panelHidden: (document.getElementById(id) as HTMLElement).hidden, textHidden: Array.from(document.querySelectorAll('.st-card .st-title, .st-card .st-body, .st-card .st-chips')).every(e => e.closest('[aria-hidden="true"]')), cardHidden: !!document.querySelector('.st-card')!.closest('[aria-hidden="true"]') }; }, btn);
+    await page.locator(`.st-card[data-beat="${probe.id}"] .st-more-btn`).waitFor({ state: 'visible' });
+    const info = await page.evaluate((sel: string) => { const b = document.querySelector<HTMLElement>(sel); if (!b) return null; const r = b.getBoundingClientRect(), id = b.getAttribute('aria-controls') || ''; return { w: Math.round(r.width), h: Math.round(r.height), exp: b.getAttribute('aria-expanded'), ctl: !!id && !!document.getElementById(id), hidden: !!b.closest('[aria-hidden="true"]'), name: b.getAttribute('aria-label') || b.textContent, panelHidden: (document.getElementById(id) as HTMLElement).hidden, textHidden: Array.from(document.querySelectorAll('.st-card .st-title, .st-card .st-body, .st-card .st-kicker')).every(e => e.closest('[aria-hidden="true"]')), cardHidden: !!document.querySelector('.st-card')!.closest('[aria-hidden="true"]') }; }, btn);
     ok(!!info && info.w >= 44 && info.h >= 44 && info.exp === 'false' && info.ctl && info.panelHidden && !info.hidden && info.textHidden && !info.cardHidden && /More/.test(info.name), `${label}: "More" is a ${info ? `${info.w} x ${info.h}` : '?'} button with aria-expanded="false" and aria-controls, outside the words that are aria-hidden for the live region`);
     await page.evaluate(() => { const s = (window as any).__houseViewer; s.control && s.control.setPlaying(true); });
     await sleep(300);

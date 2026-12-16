@@ -77,7 +77,7 @@ export function tourHref(page: string, house: string, family: string, search: st
   const q = new URLSearchParams();
   q.set('mode', 'view'); q.set('house', house); q.set('family', family);
   for (const [k, v] of Object.entries(extra)) q.set(k, v);
-  for (const [k, v] of foreignParams(search)) q.append(k, v);
+  for (const [k, v] of foreignParams(search)) if (k !== 'app') q.append(k, v);
   return `./${page}?${q.toString()}`;
 }
 
@@ -91,11 +91,18 @@ export function nextTour(byFamily: Record<string, { house?: string; story?: stri
 
 // ---- the address bar (browser only) ------------------------------------------------------------------------------------------
 /** Write `beat` into the address bar, keeping everything else, without adding a history entry. Returns whether it changed anything. */
-export function writeBeat(id: string | null): boolean {
+export function writeBeat(id: string | null, film = false): boolean {
   try {
     const u = new URL(location.href);
     const cur = u.searchParams.get('beat');
-    if ((id || null) === cur) return false;
+    if ((id || null) === cur && film === (u.searchParams.get('entry') === 'gallery')) return false;
+    // Refreshing a film's address restores the interactive card. Once the
+    // visitor joins the regular tour, a shared beat behaves as usual.
+    if (film) u.searchParams.set('entry', 'gallery');
+    else {
+      if (u.searchParams.get('entry') === 'gallery') u.searchParams.delete('entry');
+      u.searchParams.delete('app');
+    }
     if (id) u.searchParams.set('beat', id); else u.searchParams.delete('beat');
     history.replaceState(null, '', u.pathname + u.search + u.hash);
     return true;

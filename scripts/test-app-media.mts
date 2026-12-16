@@ -68,7 +68,7 @@ ok(Math.max(...[...shots.map(([, a]) => a.shot!), ...m.ci.hub, ...m.ci.portal].m
 const total = sizes.reduce((a, b) => a + b, 0);
 ok(total < 9 * 1024 * 1024, `${all.length} files, ${(total / 1024).toFixed(0)} KB in all (under 9 MB)`);
 ok(logos.filter(([, a]) => webpHasAlpha(fs.readFileSync(path.join(ROOT, a.logo!.file)))).length >= 10, 'logos whose source is transparent are still transparent (an alpha channel in at least ten of them)');
-ok(shots.every(([id, a]) => a.shot!.caption === shotCaption(a.name, a.shot!.source)), `every app screenshot's caption is exactly "${appCaption('<Name>')}" (a QA capture) or "${docsCaption('<Name>')}" (a CI-Docs capture)`);
+ok(shots.every(([, a]) => a.shot!.caption === shotCaption(a.name, a.shot!.source)), 'every screenshot carries the exact caption for its source (Hub QA, Marketplace gallery or CI-Docs)');
 const docsShots = shots.filter(([, a]) => /^CI-Docs /.test(a.shot!.source));
 ok(docsShots.every(([id]) => /^ci-/.test(id)) && Object.keys(DOCS_SHOTS).every(id => !m.apps[id] || m.apps[id].shot?.source.startsWith('CI-Docs ')), `the CI-Docs captures are first-party apps' screens (${docsShots.map(([id]) => id).join(', ') || 'none'}), each the one DOCS_SHOTS names`);
 ok(m.ci.hub.every(s => s.caption.startsWith(HUB_CAPTION_HEAD) && s.caption.endsWith(CAPTION_TAIL)), `every Companion Hub caption begins "${HUB_CAPTION_HEAD}" and ends "${CAPTION_TAIL}"`);
@@ -110,6 +110,22 @@ caught('a missing file', x => { x.apps[firstId].shot!.file = `portal/apps/${firs
 caught('a wrong size', x => { x.apps[firstId].shot!.h += 1; }, /the file is/);
 caught('a source that is not pinned', x => { x.apps[firstId].shot!.source = 'CI-Marketplace e2e/screenshots/x.png@000000000000'; }, /source/);
 caught('an entry with neither a logo nor a screenshot', x => { x.apps[firstId].logo = null; x.apps[firstId].shot = null; }, /neither a logo nor a screenshot/);
+{
+  const id = 'code-server';
+  const shot = m.apps[id]?.shot;
+  const catalog = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/story/catalog-apps.json'), 'utf8'));
+  const app = catalog.apps.find((a: { id: string }) => a.id === id);
+  const source = `CI-Marketplace apps/code-server/metadata/screenshots/01-overview.png@${m.sources.marketplace.slice(0, 12)}`;
+  ok(app?.qa === 'screenshot' && app.qaSource === source && shot?.source === source, 'the Code Server catalog and media manifest cite the same pinned gallery overview');
+  ok(shot?.caption === `Real screenshot of Code Server from its software listing. ${CAPTION_TAIL}`, 'Code Server credits the Marketplace listing without claiming a Hub QA run');
+  ok(m.rejected.some(r => r.id === id && r.kind === 'shot' && r.source.startsWith('CI-Marketplace apps/code-server/metadata/screenshot-1.jpg@')), 'the duplicate Code Server capture is accounted for');
+  caught('a missing Code Server gallery screenshot', x => { x.apps[id].shot = null; }, /reviewed Marketplace gallery/);
+  if (shot) {
+    caught('a gallery screenshot with a Hub QA caption', x => { x.apps[id].shot!.caption = appCaption(x.apps[id].name); }, /caption is not exactly/);
+    caught('a different Code Server gallery file', x => { x.apps[id].shot!.source = source.replace('screenshots/01-overview.png', 'screenshot-1.jpg'); }, /reviewed Marketplace gallery/);
+    caught('Code Server gallery evidence reused for another app', x => { x.apps[firstId].shot!.source = source; }, /reviewed Marketplace gallery/);
+  }
+}
 {
   const docsId = Object.keys(DOCS_SHOTS).find(id => m.apps[id]?.shot);
   if (docsId) caught('a CI-Docs capture with the QA run caption', x => { x.apps[docsId].shot!.caption = appCaption(x.apps[docsId].name); }, /caption is not exactly/);

@@ -73,6 +73,13 @@ export async function prepare(api: any, house: any): Promise<number | void> {
   const stats = (window as any).__houseViewer, control: Control | undefined = stats && stats.control;
   const root = document.querySelector<HTMLElement>('.vh');
   if (!houseId || !control || !root) return;
+  // Keep the return destination tied to the home selected in the gallery,
+  // even after exploring other stops. The gallery restores its own scroll.
+  const back = root.querySelector<HTMLAnchorElement>('.vh-back');
+  if (back && !opened && BOOT_QUERY.get('house') === houseId && (BOOT_QUERY.get('entry') === 'gallery'
+    || document.referrer.split('?')[0] === new URL('./', location.href).href)) {
+    back.href = './#home-' + encodeURIComponent(houseId);
+  }
   try {
     const m = await manifest();
     const slug = familyOf(m, houseId);

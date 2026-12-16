@@ -113,6 +113,7 @@
     {
       "id": "ftue-delivery",
       "chapter": "ftue",
+      "member": "sione",
       "category": "setup",
       "segment": "consumer",
       "anchor": {
@@ -128,14 +129,15 @@
         "from": "front"
       },
       "popup": {
-        "title": "Malia clears the writing desk",
-        "body": "The Companion Core arrives as a parcel on the stone steps. Sione carries it to the Study, where Malia clears the writing desk."
+        "title": "A parcel at the cottage door",
+        "body": "Sione brings the Companion Core in through the front door. In the study, Malia clears a space on the writing desk."
       },
       "film": true
     },
     {
       "id": "ftue-unbox",
       "chapter": "ftue",
+      "member": "malia",
       "category": "setup",
       "segment": "consumer",
       "anchor": {
@@ -173,6 +175,7 @@
     {
       "id": "ftue-join",
       "chapter": "ftue",
+      "member": "sione",
       "category": "setup",
       "segment": "consumer",
       "anchor": {
@@ -199,6 +202,7 @@
     {
       "id": "ftue-pick",
       "chapter": "ftue",
+      "member": "malia",
       "category": "setup",
       "segment": "consumer",
       "with": [
@@ -267,20 +271,22 @@
           "Squarespace"
         ]
       },
+      "service": "squarespace",
       "capability": "run a website or blog on your own Core",
       "anchor": {
         "role": "core"
       },
       "camera": {
-        "framing": "medium",
-        "side": "left"
+        "framing": "close",
+        "side": "left",
+        "eye": "seated"
       },
       "popup": {
-        "title": "Sione shapes a cheesemaker’s pages",
-        "body": "A cheesemaker wants new pages by Friday, so Sione builds them in WordPress on the Core. Pictures and drafts sit there while he works.",
+        "title": "New pages for a cheesemaker",
+        "body": "A cheesemaker needs new pages by Friday. Sione used to build them in Squarespace. Now WordPress keeps drafts and pictures together on his Core.",
         "chips": [
           "WordPress",
-          "replaces Squarespace"
+          "alternative to Squarespace"
         ]
       },
       "film": true
@@ -297,6 +303,7 @@
           "ChatGPT"
         ]
       },
+      "service": "chatgpt",
       "with": [
         "grist"
       ],
@@ -310,11 +317,11 @@
         "side": "right"
       },
       "popup": {
-        "title": "Sione asks the model for help",
-        "body": "One Grist formula in a client’s price list will not add up. Sione asks a model on the Core, through Open WebUI, and the question stays there by default.",
+        "title": "Why is the total wrong?",
+        "body": "A client’s price list in Grist doesn’t add up. Sione uses Open WebUI to ask a model on the Core about the formula.",
         "chips": [
           "Open WebUI",
-          "replaces ChatGPT"
+          "alternative to ChatGPT"
         ]
       }
     },
@@ -327,13 +334,16 @@
       "category": "small-business",
       "segment": "small-business",
       "app": {
-        "id": "ci-openclaw",
-        "replaces": []
+        "id": "wordpress",
+        "replaces": [
+          "Medium"
+        ]
       },
+      "service": "medium",
       "with": [
-        "wordpress"
+        "ci-openclaw"
       ],
-      "capability": "an agent with browser automation and tool use, running in a sandboxed app on your Core",
+      "capability": "run a website or blog on your own Core",
       "anchor": {
         "role": "core"
       },
@@ -342,10 +352,11 @@
         "side": "right"
       },
       "popup": {
-        "title": "Chai finds the loose ends",
-        "body": "Pictures without a description turn up on the cheesemaker’s draft pages. Chai walks them in WordPress and lists the gaps, and Sione reads the list before he changes anything.",
+        "title": "Which pictures need descriptions?",
+        "body": "Chai checks the cheesemaker’s draft pages in WordPress and lists pictures without descriptions. Sione checks the list before editing the pages.",
         "chips": [
-          "OpenClaw"
+          "WordPress",
+          "alternative to Medium"
         ]
       },
       "say": {
@@ -365,6 +376,7 @@
           "Rocket Money"
         ]
       },
+      "service": "rocket-money",
       "capability": "track every subscription you pay for and get a reminder before it renews",
       "anchor": {
         "role": "fireplace",
@@ -384,7 +396,7 @@
         "body": "Malia asks when the font licence renews. Sione looks it up in Wallos by the fireplace. The date sits on the Core, with a reminder before it.",
         "chips": [
           "Wallos",
-          "replaces Rocket Money"
+          "alternative to Rocket Money"
         ]
       }
     },
@@ -395,10 +407,16 @@
       "category": "iot",
       "segment": "consumer",
       "app": {
-        "id": "glasshome",
-        "replaces": []
+        "id": "drawio",
+        "replaces": [
+          "Lucidchart"
+        ]
       },
-      "capability": "design a Home Assistant dashboard by dragging widgets, with no YAML",
+      "service": "lucidchart",
+      "with": [
+        "glasshome"
+      ],
+      "capability": "draw flowcharts, floor plans and network maps in the browser",
       "anchor": {
         "role": "couch",
         "room": "living",
@@ -409,10 +427,11 @@
         "from": "front"
       },
       "popup": {
-        "title": "Sione joins two rooms of lights",
-        "body": "Rain sends Sione to the sofa. He drags the sunroom lights and the living-room floor lamp onto one GlassHome dashboard. The data stays on the home network.",
+        "title": "Two rooms on one dashboard",
+        "body": "From the sofa, Sione sketches both rooms in draw.io. He uses the plan to arrange the lights on his GlassHome dashboard, with the sunroom lamps together.",
         "chips": [
-          "GlassHome"
+          "draw.io",
+          "alternative to Lucidchart"
         ]
       }
     },
@@ -428,6 +447,7 @@
           "Evernote"
         ]
       },
+      "service": "evernote",
       "capability": "take notes and keep to-dos that sync across your devices through your own server",
       "anchor": {
         "role": "couch",
@@ -443,7 +463,7 @@
         "body": "Tea beside her, Malia writes down when the ferns unfurled. The notes sync to Joplin Server on the Core, so her other devices find them there.",
         "chips": [
           "Joplin Server",
-          "replaces Evernote"
+          "alternative to Evernote"
         ]
       }
     },
@@ -459,6 +479,7 @@
           "Plex"
         ]
       },
+      "service": "plex",
       "capability": "stream your own movies, shows and music to every screen in the house",
       "anchor": {
         "role": "tv",
@@ -479,7 +500,7 @@
         "body": "Last summer’s rowboat videos fill the TV while Malia and Sione share the sofa. Jellyfin plays them from a folder on the Core.",
         "chips": [
           "Jellyfin",
-          "replaces Plex"
+          "alternative to Plex"
         ]
       }
     },
@@ -495,6 +516,7 @@
           "AnyList"
         ]
       },
+      "service": "anylist",
       "capability": "track the pantry, shopping lists, recipes, chores and household habits in one place",
       "anchor": {
         "role": "counter",
@@ -504,11 +526,11 @@
         "framing": "close"
       },
       "popup": {
-        "title": "Malia adds jasmine to the list",
-        "body": "The tea canister is nearly empty, so Malia adds jasmine tea to the list in Grocy. The pantry count stays on the Core by default.",
+        "title": "Jasmine tea for the next shop",
+        "body": "At the counter, Malia checks how much jasmine tea is left. She updates the pantry count in Grocy and adds tea to the shopping list.",
         "chips": [
           "Grocy",
-          "replaces AnyList"
+          "alternative to AnyList"
         ]
       },
       "film": true
@@ -520,12 +542,16 @@
       "category": "home",
       "segment": "consumer",
       "app": {
-        "id": "grocy",
+        "id": "bookstack",
         "replaces": [
-          "AnyList"
+          "Confluence"
         ]
       },
-      "capability": "track the pantry, shopping lists, recipes, chores and household habits in one place",
+      "service": "confluence",
+      "with": [
+        "grocy"
+      ],
+      "capability": "write a wiki or a set of manuals in books, chapters and pages, with search and history",
       "anchor": {
         "role": "range",
         "fallback": [
@@ -539,11 +565,11 @@
         "side": "left"
       },
       "popup": {
-        "title": "Sione checks the flour first",
-        "body": "Before he bakes coconut buns at the range, Sione checks the flour count in Grocy. The count lives on the Core, next to the recipe.",
+        "title": "Enough flour for coconut buns?",
+        "body": "Before he starts baking, Sione opens his coconut bun recipe in BookStack. He compares the flour it calls for with the pantry count in Grocy.",
         "chips": [
-          "Grocy",
-          "replaces AnyList"
+          "BookStack",
+          "alternative to Confluence"
         ]
       }
     },
@@ -559,6 +585,7 @@
           "Todoist"
         ]
       },
+      "service": "todoist",
       "capability": "lists, boards and calendars for tasks, with reminders and recurring jobs",
       "anchor": {
         "role": "dining-table",
@@ -578,7 +605,7 @@
         "body": "The open studio is Saturday, so Malia and Sione plan it on a Vikunja board at the farmhouse table. Vikunja keeps the jobs and their reminders on the Core.",
         "chips": [
           "Vikunja",
-          "replaces Todoist"
+          "alternative to Todoist"
         ]
       }
     },
@@ -594,6 +621,7 @@
           "Zapier"
         ]
       },
+      "service": "zapier",
       "capability": "connect your apps with workflows, with the data staying on your Core",
       "anchor": {
         "role": "dining-table",
@@ -609,11 +637,11 @@
         "side": "right"
       },
       "popup": {
-        "title": "Sione’s workflow writes the packing list",
-        "body": "Prints wait on the farmhouse table, and the packing list is already written. Sione’s n8n workflow turns order emails into lines on the Core, with no connector service between.",
+        "title": "A packing list from order emails",
+        "body": "At the farmhouse table, Sione checks which prints to pack. His n8n workflow on the Core adds a line to the packing list for each order email.",
         "chips": [
           "n8n",
-          "replaces Zapier"
+          "alternative to Zapier"
         ]
       }
     },
@@ -622,13 +650,14 @@
       "chapter": "sunroom",
       "member": "malia",
       "category": "creative",
-      "segment": "consumer",
+      "segment": "small-business",
       "app": {
         "id": "inkscape",
         "replaces": [
           "Adobe Illustrator"
         ]
       },
+      "service": "adobe-illustrator",
       "capability": "draw logos, diagrams and line art as vector graphics, in your browser",
       "anchor": {
         "role": "easel",
@@ -645,11 +674,11 @@
         "side": "right"
       },
       "popup": {
-        "title": "Malia inks a pencil fern",
-        "body": "A pencil fern on the easel becomes clean lines in Inkscape. Malia saves the file to a folder on the Core, beside her earlier prints.",
+        "title": "A fern to fit",
+        "body": "A customer sends the measurements of a narrow frame. Malia traces her pencil fern in Inkscape and sizes the print to fit.",
         "chips": [
           "Inkscape",
-          "replaces Adobe Illustrator"
+          "alternative to Adobe Illustrator"
         ]
       },
       "film": true
@@ -666,6 +695,7 @@
           "Wix"
         ]
       },
+      "service": "wix",
       "capability": "run a website or blog on your own Core",
       "anchor": {
         "role": "patio-seat",
@@ -687,7 +717,7 @@
         "body": "The columbines on the catalogue page still need captions. Malia types them at the bistro table in WordPress, and the draft waits on the Core until she is happy.",
         "chips": [
           "WordPress",
-          "replaces Wix"
+          "alternative to Wix"
         ]
       }
     },
@@ -717,8 +747,8 @@
         "side": "left"
       },
       "popup": {
-        "title": "Marigold drafts, Malia sends",
-        "body": "A customer asks which print suits a narrow hall. Marigold drafts a reply from the notes Malia connected to Companion Memory. Malia reads it and sends it herself.",
+        "title": "Which print fits a narrow hall?",
+        "body": "A customer needs a print for a narrow hall. Marigold drafts a reply using notes Malia connected to Companion Memory. Malia checks it and sends it herself.",
         "chips": [
           "Hermes"
         ],
@@ -738,6 +768,7 @@
           "Google Photos"
         ]
       },
+      "service": "google-photos",
       "capability": "back up, search and organise your family photos and videos",
       "anchor": {
         "role": "garden"
@@ -747,11 +778,11 @@
         "eye": "standing"
       },
       "popup": {
-        "title": "Malia photographs the garden beds",
-        "body": "A new planting fills the garden beds, and Malia photographs it for her next print. Immich backs the pictures up to the Core and sorts them, slowly at first.",
+        "title": "Reference pictures for the next print",
+        "body": "Malia photographs the garden beds for her next print. Over home Wi-Fi, Immich backs up the pictures to the Core. Indexing can take a while.",
         "chips": [
           "Immich",
-          "replaces Google Photos"
+          "alternative to Google Photos"
         ]
       }
     },
@@ -769,8 +800,8 @@
         "eye": "aerial"
       },
       "popup": {
-        "title": "The cottage shares one Companion Core",
-        "body": "Drawings, draft sites and the pantry list sit on one Companion Core in the cottage."
+        "title": "From the study to the sunroom",
+        "body": "One Companion Core in the cottage holds Sione’s draft websites, Malia’s drawings and their shared shopping list."
       },
       "film": true
     }

@@ -42,7 +42,8 @@
 .demo-vinyl .vinyl-head {
   position: absolute;
   inset-block: 0;
-  width: 2px;
+  width: 3px;
+  box-shadow: 0 0 0 1px var(--foreground);
   background: var(--st-paper);
 }
 
@@ -89,18 +90,21 @@
 .demo-vinyl input:focus-visible { outline: none; }
 .demo-vinyl input:focus-visible::-webkit-slider-thumb { outline: 3px solid var(--ring); outline-offset: 1px; }
 .demo-vinyl input:focus-visible::-moz-range-thumb { outline: 3px solid var(--ring); outline-offset: 1px; }
-.demo-vinyl .vinyl-controls { display: grid; grid-template-columns: 2fr 1fr; gap: 7px; }
+.demo-vinyl .vinyl-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
 .demo-vinyl button {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: .5rem;
   min-height: 44px;
+  font: inherit;
+  cursor: pointer;
+  border: 1px solid var(--vh-ring);
   border-radius: var(--st-r-ctl);
   background: var(--vh-hover);
   font-weight: 700;
 }
 .demo-vinyl button:first-child { background: var(--primary); color: var(--primary-foreground); }
-.demo-vinyl button svg { width: 1em; height: 1em; fill: currentColor; }
+.demo-vinyl button:nth-child(3) { color: var(--primary); background: var(--st-paper); border-color: currentColor; }
 .demo-vinyl button:hover { filter: brightness(.9); }
 .demo-vinyl .vinyl-note { font-size: .9rem; color: var(--muted-foreground); }

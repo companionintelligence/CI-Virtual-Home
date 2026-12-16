@@ -2,6 +2,13 @@
 import { registerDress, dressType, variantOf, pickOf, between, box, cylinder } from './dress-kit.js';
 import { tray, bookStack, candle, candlestick, bowl, book, tumbler, vase, frame, lump } from './tableware.js';
 
+// In these two houses the 600 mm lamp slot is over a 500 mm nesting
+// table. Stack the hardbacks under the foot and keep the glass beside it.
+const lampBooks = new Set([
+  'l1.04:side:0/7.324,2.18', 'l1.10:side:0/-3.52,-7.143', 'l1.10:side:1/-3.52,-4.886', // cocoon
+  'l0.04:side:0/4.12,-3.871', 'l0.04:side:1/4.12,-1.085', // familyhouse-nora
+]);
+
 registerDress({
   // A tray with a short stack of books and a candle or a bowl: a wood, a metal or a ceramic tray.
   'tray-vignette': dressType({
@@ -20,6 +27,15 @@ registerDress({
   'side-set': dressType({
     name: 'side-set', footprint: [0.28, 0.24], height: 0.11, rolls: 4, tags: ['living', 'bedroom'],
     build(k, it, u) {
+      if (it.src === 'dress@1' && it.y === 0.5 && lampBooks.has(`${it.dk}/${it.at}`)) {
+        bookStack(k, { x: 0.021, z: 0.1 }, {
+          covers: ['fabric2'], sizes: [[0.20, 0.036, 0.22], [0.19, 0.034, 0.21], [0.18, 0.03, 0.2]],
+          turns: [0, (u[0] - 0.5) * 0.12, 0],
+        });
+        k.add('paper', cylinder(0.045, 0.045, 0.008, 16), { x: -0.105, z: -0.075 });
+        tumbler(k, { x: -0.105, y: 0.008, z: -0.075 }, { r: 0.034, h: 0.09 });
+        return;
+      }
       book(k, { x: -0.04, ry: (u[0] - 0.5) * 0.5 }, { w: 0.15, h: 0.03, d: 0.21 });
       k.add('paper', cylinder(0.045, 0.045, 0.008, 16), { x: 0.09, z: 0.04 });
       tumbler(k, { x: 0.09, y: 0.008, z: 0.04 }, { r: 0.034, h: 0.1 });

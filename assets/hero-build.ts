@@ -15,6 +15,7 @@
 // unless hero.surfaceColor gives it a colour.
 //
 // Seam module (plan S0): moved out of house-builder.ts. Owner: S1 (kit).
+import { fitCasters } from './props/page-upholstery.js';
 import { DEG, hex } from './build-context.js';
 import { PROPS } from './props/index.js';
 import { SURFACE_ALIASES, createItemMap } from './item-map.js';
@@ -80,23 +81,12 @@ export function createHeroBuild(bctx, { DESK_TOP }: any = {}) {
         const pull = cpose === 'tucked' ? 0.5 : cpose === 'turned' ? 1.0 : 0.8, off = cpose === 'turned' ? -0.25 : 0;
         const make = kind === 'lounge' ? () => AssetFactory.createClubChair() : () => AssetFactory.createTaskChair();
         const ch = put(make, hx + fwd[0] * pull + side[0] * off, hz + fwd[1] * pull + side[1] * off, y);
-        ch.rotation.y = rot + Math.PI + (cpose === 'turned' ? -35 * DEG : 0);
-        if (staged && kind === 'task') {
-          // The five-sided chair base starts 65 mm off the floor. Add the missing casters.
-          const wheel = new THREE.CylinderGeometry(.0325, .0325, .035, 16);
-          const tyre = std(0x151922, { roughness: .74 });
-          for (let i = 0; i < 5; i++) {
-            const angle = 2 * Math.PI * i / 5;
-            const caster = new THREE.Mesh(wheel, tyre);
-            caster.position.set(.23 * Math.sin(angle), .0325, .23 * Math.cos(angle));
-            caster.rotation.set(0, angle, Math.PI / 2, 'YXZ');
-            caster.castShadow = true;
-            ch.add(caster);
-          }
-        }
+        // Both chairs face local +Z. The desk rotation already points the
+        // seat toward the monitor. Another half-turn swung its back into
+        // the product orbit and across the portrait camera's near plane.
+        ch.rotation.y = rot + (cpose === 'turned' ? -35 * DEG : 0);
+        if (kind === 'task') fitCasters(THREE, ch);
         if (staged && kind === 'task' && cpose === 'tucked') {
-          // The task chair's back is local -Z. Face the seat toward the monitor.
-          ch.rotation.y = rot;
           tuckedChair = ch;
         }
         if (kind === 'lounge') ch.name = 'Hero Lounge Chair';

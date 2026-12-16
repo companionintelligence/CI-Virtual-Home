@@ -1,0 +1,508 @@
+# The Tuala family · Virtual homes · Companion Intelligence
+
+[Index](../README.md) · [Shared copy](../shared.md)
+
+[Open page](https://codex-five-home-showcase.ci-virtual-home.pages.dev/family/tuala) · `/family/tuala.html`
+
+[Edit the house script](../houses/flowerycottage.md)
+
+## Page copy
+
+- **[Link](../shared.md#skip-to-the-family-9ab848d3)** Skip to the family
+- **[Link](../shared.md#virtual-homes-93705c23)** Virtual homes
+- **[Link](../shared.md#homes-a42d39db)** Homes
+- **[Link](../shared.md#docs-7af023c4)** Docs
+- **[Link](../shared.md#download-companion-9135e363)** Download Companion
+- **[Link](../shared.md#download-d6eafe82)** Download
+- **[Link](../shared.md#buy-companion-core-93138143)** Buy Companion Core
+- **[Link](../shared.md#buy-core-13d98e3f)** Buy Core
+- **[Text](../shared.md#fictional-family-text)** Fictional family. Real software.
+- **[H1](../shared.md#the-tuala-family-926e44df)** The Tuala family
+- **Text** Two people, one Companion Core, and a cottage full of drawings.
+- **Text** 6 Millrace Lane, Rookbeck
+- **[Link](../shared.md#interactive-3d-tour-9373b78b)** Interactive 3D tour
+- **[Link](../shared.md#take-tour)** Take the tour
+- **[Link](../shared.md#core-cta)** See Companion Core
+- **[Text](../shared.md#the-tour-draws-the-home-in-3d-in-your-55667faf)** The tour draws the home in 3D in your browser.
+- **[H2](../shared.md#gallery-family)** Meet the family
+- **Text** Malia draws botanical prints in the sunroom, and Sione builds websites for clients from the study. The print shop and the web work share one Companion Core in a cottage at Rookbeck.
+- **[Link](../shared.md#m-08f27188)** M
+- **[Link](../shared.md#malia-6322bf93)** Malia
+- **[Link](../shared.md#maker-287f4955)** Maker
+- **[Link](../shared.md#s-8de0b3c4)** S
+- **[Link](../shared.md#sione-145e57ac)** Sione
+- **[Link](../shared.md#builder-090940e7)** Builder
+- **[Text](../shared.md#m-08f27188)** M
+- **[H2](../shared.md#malia-6322bf93)** Malia
+- **[Text](../shared.md#maker-287f4955)** Maker
+- **[Text](../shared.md#age-44-83602ed3)** Age 44
+- **Text** Sunroom
+- **[Link](../shared.md#start-with-a78c1dbf)** Start with
+- **[Link](../shared.md#malia-6322bf93)** Malia
+- **Text** Botanical illustrator.
+- **Text** Marigold
+- **Text** is Malia’s Hermes agent. Drafts replies to print customers from the notes Malia sends it.
+- **Text** Drafts only. Malia reads and sends every message.
+- **[H3](../shared.md#rented-before-on-the-core-now-9ba6aabf)** Rented before, on the Core now
+- **[Text](../shared.md#rented-before-984cc25e)** Rented before
+- **[Item](../shared.md#evernote-5213036e)** Evernote
+- **[Item](../shared.md#plex-f9624fd5)** Plex
+- **[Item](../shared.md#anylist-0525075e)** AnyList
+- **[Item](../shared.md#todoist-764d4c6d)** Todoist
+- **[Item](../shared.md#adobe-illustrator-bebcb311)** Adobe Illustrator
+- **Item** Wix
+- **[Item](../shared.md#google-photos-d6ef7b56)** Google Photos
+- **[Text](../shared.md#on-the-core-now-2ab07625)** On the Core now
+- **[Link](../shared.md#joplin-server-879a6f6a)** Joplin Server
+- **[Link](../shared.md#jellyfin-8e03b3c2)** Jellyfin
+- **[Link](../shared.md#grocy-7a4e73fc)** Grocy
+- **[Link](../shared.md#vikunja-7359a444)** Vikunja
+- **[Link](../shared.md#inkscape-8c27d11d)** Inkscape
+- **[Link](../shared.md#wordpress-71229789)** WordPress
+- **[Link](../shared.md#hermes-66e0988d)** Hermes
+- **[Link](../shared.md#immich-9412e72e)** Immich
+- **[Text](../shared.md#the-living-room-82bbccbc)** The living room
+- **H3** Malia notes when the ferns unfurl
+- **Text** Tea beside her, Malia writes down when the ferns unfurled. The notes sync to Joplin Server on the Core, so her other devices find them there.
+- **[Link](../shared.md#joplin-server-879a6f6a)** Joplin Server
+- **[Text](../shared.md#alternative-to-evernote-ca75ad69)** alternative to Evernote
+- **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
+- **[Text](../shared.md#the-living-room-82bbccbc)** The living room
+- **H3** Malia puts summer on the TV
+- **Text** Last summer’s rowboat videos fill the TV while Malia and Sione share the sofa. Jellyfin plays them from a folder on the Core.
+- **[Link](../shared.md#jellyfin-8e03b3c2)** Jellyfin
+- **[Text](../shared.md#alternative-to-plex-cade3e94)** alternative to Plex
+- **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
+- **[Text](../shared.md#the-kitchen-c1fe1d9c)** The kitchen
+- **H3** Jasmine tea for the next shop
+- **Text** At the counter, Malia checks how much jasmine tea is left. She updates the pantry count in Grocy and adds tea to the shopping list.
+- **[Link](../shared.md#grocy-7a4e73fc)** Grocy
+- **[Text](../shared.md#alternative-to-anylist-ac1d2f41)** alternative to AnyList
+- **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
+- **Text** Around the farmhouse table
+- **H3** Malia and Sione plan studio day
+- **Text** The open studio is Saturday, so Malia and Sione plan it on a Vikunja board at the farmhouse table. Vikunja keeps the jobs and their reminders on the Core.
+- **[Link](../shared.md#vikunja-7359a444)** Vikunja
+- **[Text](../shared.md#alternative-to-todoist-1aaf6431)** alternative to Todoist
+- **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
+- **H3** A fern to fit
+- **Text** A customer sends the measurements of a narrow frame. Malia traces her pencil fern in Inkscape and sizes the print to fit.
+- **[Link](../shared.md#inkscape-8c27d11d)** Inkscape
+- **[Text](../shared.md#alternative-to-adobe-illustrator-eca44534)** alternative to Adobe Illustrator
+- **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
+- **H3** Malia captions the columbines
+- **Text** The columbines on the catalogue page still need captions. Malia types them at the bistro table in WordPress, and the draft waits on the Core until she is happy.
+- **[Link](../shared.md#wordpress-71229789)** WordPress
+- **[Text](../shared.md#alternative-to-wix-00357c58)** alternative to Wix
+- **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
+- **H3** Which print fits a narrow hall?
+- **Text** A customer needs a print for a narrow hall. Marigold drafts a reply using notes Malia connected to Companion Memory. Malia checks it and sends it herself.
+- **[Link](../shared.md#hermes-66e0988d)** Hermes
+- **[Link](../shared.md#companion-memory-007f97ae)** Companion Memory
+- **[Text](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
+- **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
+- **[Text](../shared.md#out-in-the-garden-6b5c7622)** Out in the garden
+- **H3** Reference pictures for the next print
+- **Text** Malia photographs the garden beds for her next print. Over home Wi-Fi, Immich backs up the pictures to the Core. Indexing can take a while.
+- **[Link](../shared.md#immich-9412e72e)** Immich
+- **[Text](../shared.md#alternative-to-google-photos-492bd6b0)** alternative to Google Photos
+- **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
+- **[H3](../shared.md#real-screenshots-of-6bc05d3b)** Real screenshots of
+- **[H3](../shared.md#malia-6322bf93)** Malia
+- **[H3](../shared.md#s-apps-407ec3ce)** ’s apps
+- **[Item](../shared.md#real-screenshot-of-inkscape-from-a-com-9c8a30f1)** Real screenshot of Inkscape from a Companion Hub QA run. Not a recording of this family.
+- **[Item](../shared.md#real-screenshot-of-immich-from-a-compa-be610d17)** Real screenshot of Immich from a Companion Hub QA run. Not a recording of this family.
+- **[Text](../shared.md#s-8de0b3c4)** S
+- **[H2](../shared.md#sione-145e57ac)** Sione
+- **[Text](../shared.md#builder-090940e7)** Builder
+- **[Text](../shared.md#age-46-83971ca1)** Age 46
+- **[Text](../shared.md#study-3ff5620b)** Study
+- **[Link](../shared.md#start-with-a78c1dbf)** Start with
+- **[Link](../shared.md#sione-145e57ac)** Sione
+- **Text** Freelance web developer.
+- **Text** Chai
+- **Text** is Sione’s OpenClaw agent. Walks the pages of Sione’s draft sites and lists what needs fixing.
+- **Text** Lists only. Sione reads every list and makes the changes.
+- **[H3](../shared.md#rented-before-on-the-core-now-9ba6aabf)** Rented before, on the Core now
+- **[Text](../shared.md#rented-before-984cc25e)** Rented before
+- **[Item](../shared.md#squarespace-a783da6f)** Squarespace
+- **Item** Medium
+- **[Item](../shared.md#rocket-money-f4b050b4)** Rocket Money
+- **[Item](../shared.md#lucidchart-3860df9f)** Lucidchart
+- **[Item](../shared.md#confluence-44582e0d)** Confluence
+- **[Item](../shared.md#zapier-e39202c3)** Zapier
+- **[Text](../shared.md#on-the-core-now-2ab07625)** On the Core now
+- **[Link](../shared.md#openclaw-webcli-4ada925d)** OpenClaw WebCLI
+- **[Link](../shared.md#wordpress-71229789)** WordPress
+- **[Link](../shared.md#open-webui-771dded9)** Open WebUI
+- **[Link](../shared.md#wallos-f7e32d46)** Wallos
+- **[Link](../shared.md#draw-io-ee7c2980)** draw.io
+- **[Link](../shared.md#bookstack-4b62ec52)** BookStack
+- **[Link](../shared.md#n8n-636396f0)** n8n
+- **H3** New pages for a cheesemaker
+- **Text** A cheesemaker needs new pages by Friday. Sione used to build them in Squarespace. Now WordPress keeps drafts and pictures together on his Core.
+- **[Link](../shared.md#wordpress-71229789)** WordPress
+- **[Text](../shared.md#alternative-to-squarespace-6bfa7650)** alternative to Squarespace
+- **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
+- **H3** Why is the total wrong?
+- **Text** A client’s price list in Grist doesn’t add up. Sione uses Open WebUI to ask a model on the Core about the formula.
+- **[Link](../shared.md#open-webui-771dded9)** Open WebUI
+- **[Link](../shared.md#grist-05e7a904)** Grist
+- **[Text](../shared.md#alternative-to-chatgpt-b513be6c)** alternative to ChatGPT
+- **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
+- **H3** Which pictures need descriptions?
+- **Text** Chai checks the cheesemaker’s draft pages in WordPress and lists pictures without descriptions. Sione checks the list before editing the pages.
+- **[Link](../shared.md#wordpress-71229789)** WordPress
+- **[Link](../shared.md#openclaw-webcli-4ada925d)** OpenClaw WebCLI
+- **[Text](../shared.md#alternative-to-medium-628f43c9)** alternative to Medium
+- **[Text](../shared.md#scripted-fd4f9ff2)** Scripted
+- **Text** Chai: “Here is the list. Please read it before you change a page.”
+- **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
+- **H3** Malia asks about the font licence
+- **Text** Malia asks when the font licence renews. Sione looks it up in Wallos by the fireplace. The date sits on the Core, with a reminder before it.
+- **[Link](../shared.md#wallos-f7e32d46)** Wallos
+- **[Text](../shared.md#alternative-to-rocket-money-1d61c4e9)** alternative to Rocket Money
+- **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
+- **[Text](../shared.md#the-living-room-82bbccbc)** The living room
+- **H3** Two rooms on one dashboard
+- **Text** From the sofa, Sione sketches both rooms in draw.io. He uses the plan to arrange the lights on his GlassHome dashboard, with the sunroom lamps together.
+- **[Link](../shared.md#draw-io-ee7c2980)** draw.io
+- **[Link](../shared.md#glasshome-a8e69876)** GlassHome
+- **[Text](../shared.md#alternative-to-lucidchart-06d8b2a9)** alternative to Lucidchart
+- **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
+- **[Text](../shared.md#the-kitchen-c1fe1d9c)** The kitchen
+- **H3** Enough flour for coconut buns?
+- **Text** Before he starts baking, Sione opens his coconut bun recipe in BookStack. He compares the flour it calls for with the pantry count in Grocy.
+- **[Link](../shared.md#bookstack-4b62ec52)** BookStack
+- **[Link](../shared.md#grocy-7a4e73fc)** Grocy
+- **[Text](../shared.md#alternative-to-confluence-99e5f649)** alternative to Confluence
+- **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
+- **Text** Around the farmhouse table
+- **H3** A packing list from order emails
+- **Text** At the farmhouse table, Sione checks which prints to pack. His n8n workflow on the Core adds a line to the packing list for each order email.
+- **[Link](../shared.md#n8n-636396f0)** n8n
+- **[Text](../shared.md#alternative-to-zapier-e076ea1f)** alternative to Zapier
+- **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
+- **[H3](../shared.md#real-screenshots-of-6bc05d3b)** Real screenshots of
+- **[H3](../shared.md#sione-145e57ac)** Sione
+- **[H3](../shared.md#s-apps-407ec3ce)** ’s apps
+- **[Item](../shared.md#real-screenshot-of-draw-io-from-a-comp-e8c78591)** Real screenshot of draw.io from a Companion Hub QA run. Not a recording of this family.
+- **[H2](../shared.md#the-home-36476585)** The home
+- **[Item](../shared.md#2-storeys-9c1a3a41)** 2 storeys
+- **[Item](../shared.md#150-m-415ff263)** 150 m²
+- **[Item](../shared.md#8-rooms-8aa9af77)** 8 rooms
+- **[Link](../shared.md#living-level-cf864759)** Living level
+- **[Link](../shared.md#entry-landing-2cc7cd01)** Entry landing
+- **[Text](../shared.md#living-level-cf864759)** Living level
+- **Text** Malia in the sunroom, Sione in the study
+- **[Text](../shared.md#scroll-the-plan-sideways-to-see-all-of-1718f6ba)** Scroll the plan sideways to see all of it.
+- **[Link](../shared.md#m-08f27188)** M
+- **[Link](../shared.md#s-8de0b3c4)** S
+- **[Text](../shared.md#entry-landing-2cc7cd01)** Entry landing
+- **[Text](../shared.md#scroll-the-plan-sideways-to-see-all-of-1718f6ba)** Scroll the plan sideways to see all of it.
+- **[Text](../shared.md#a-diagram-of-the-rooms-drawn-from-the-fdbe33c4)** A diagram of the rooms, drawn from the home’s layout. It leaves out walls, doors and stairs. The pins show the room each person uses, and a square marks the Companion Core.
+- **[H2](../shared.md#what-runs-on-the-core-2929fee1)** What runs on the Core
+- **[Text](../shared.md#which-service-do-you-use-today-find-it-695238e6)** Which service do you use today? Find it below, then open the app’s Hub listing to check its privacy label.
+- **[Text](../shared.md#companion-hub-lists-these-apps-at-no-c-1f4a63d3)** Companion Hub lists these apps at no charge. Hardware, hosting, licenses and connected services can cost extra. Listings checked 2026-12-16.
+- **[Link](../shared.md#openclaw-webcli-4ada925d)** OpenClaw WebCLI
+- **[Item](../shared.md#from-the-openclaw-foundation-7d3a719e)** From the OpenClaw Foundation
+- **[Summary](../shared.md#privacy-label-cd25bcbe)** Privacy label
+- **[Text](../shared.md#data-categories-on-the-hub-label-inclu-3a9c663b)** Data categories on the Hub label include user content, browsing history, app performance and error data.
+- **[Link](../shared.md#wordpress-71229789)** WordPress
+- **[Item](../shared.md#alternative-to-squarespace-5f6863c3)** Alternative to Squarespace
+- **[Summary](../shared.md#privacy-label-cd25bcbe)** Privacy label
+- **[Text](../shared.md#data-categories-on-the-hub-label-inclu-16be3416)** Data categories on the Hub label include user content, contact details, identifiers, usage data. The label also reports tracking involving identifiers.
+- **[Link](../shared.md#open-webui-771dded9)** Open WebUI
+- **[Item](../shared.md#alternative-to-chatgpt-7ccb037e)** Alternative to ChatGPT
+- **[Summary](../shared.md#privacy-label-cd25bcbe)** Privacy label
+- **[Text](../shared.md#data-categories-on-the-hub-label-inclu-d17faab4)** Data categories on the Hub label include identifiers, user content, usage data.
+- **[Link](../shared.md#wallos-f7e32d46)** Wallos
+- **[Item](../shared.md#alternative-to-rocket-money-fe88928d)** Alternative to Rocket Money
+- **[Summary](../shared.md#privacy-label-cd25bcbe)** Privacy label
+- **[Text](../shared.md#data-categories-on-the-hub-label-inclu-140df2f4)** Data categories on the Hub label include financial information, identifiers, user content.
+- **[Link](../shared.md#draw-io-ee7c2980)** draw.io
+- **[Item](../shared.md#alternative-to-lucidchart-a70c53c7)** Alternative to Lucidchart
+- **[Summary](../shared.md#privacy-label-cd25bcbe)** Privacy label
+- **[Text](../shared.md#data-categories-on-the-hub-label-inclu-a0384b72)** Data categories on the Hub label include user content.
+- **[Link](../shared.md#joplin-server-879a6f6a)** Joplin Server
+- **[Item](../shared.md#alternative-to-evernote-b089724c)** Alternative to Evernote
+- **[Summary](../shared.md#privacy-label-cd25bcbe)** Privacy label
+- **[Text](../shared.md#data-categories-on-the-hub-label-inclu-394825b2)** Data categories on the Hub label include contact details, identifiers, user content, sensitive information.
+- **[Link](../shared.md#jellyfin-8e03b3c2)** Jellyfin
+- **[Item](../shared.md#alternative-to-plex-1d6d0a33)** Alternative to Plex
+- **[Summary](../shared.md#privacy-label-cd25bcbe)** Privacy label
+- **[Text](../shared.md#data-categories-on-the-hub-label-inclu-d17faab4)** Data categories on the Hub label include identifiers, user content, usage data.
+- **[Link](../shared.md#grocy-7a4e73fc)** Grocy
+- **[Item](../shared.md#alternative-to-anylist-8fadc8bd)** Alternative to AnyList
+- **[Summary](../shared.md#privacy-label-cd25bcbe)** Privacy label
+- **[Text](../shared.md#data-categories-on-the-hub-label-inclu-15bbe1eb)** Data categories on the Hub label include user content, identifiers.
+- **[Link](../shared.md#bookstack-4b62ec52)** BookStack
+- **[Item](../shared.md#alternative-to-confluence-37f44bd5)** Alternative to Confluence
+- **[Summary](../shared.md#privacy-label-cd25bcbe)** Privacy label
+- **[Text](../shared.md#data-categories-on-the-hub-label-inclu-9e0dbf69)** Data categories on the Hub label include user content, contact details.
+- **[Link](../shared.md#vikunja-7359a444)** Vikunja
+- **[Item](../shared.md#alternative-to-todoist-365d31e2)** Alternative to Todoist
+- **[Summary](../shared.md#privacy-label-cd25bcbe)** Privacy label
+- **[Text](../shared.md#data-categories-on-the-hub-label-inclu-1002c8f7)** Data categories on the Hub label include user content, identifiers, contact details.
+- **[Link](../shared.md#n8n-636396f0)** n8n
+- **[Item](../shared.md#alternative-to-zapier-9898c81a)** Alternative to Zapier
+- **[Summary](../shared.md#privacy-label-cd25bcbe)** Privacy label
+- **[Text](../shared.md#data-categories-on-the-hub-label-inclu-a34588f7)** Data categories on the Hub label include contact details, identifiers, user content, sensitive information, app performance and error data, usage data.
+- **[Link](../shared.md#inkscape-8c27d11d)** Inkscape
+- **[Item](../shared.md#alternative-to-adobe-illustrator-42730fc8)** Alternative to Adobe Illustrator
+- **[Summary](../shared.md#privacy-label-cd25bcbe)** Privacy label
+- **[Text](../shared.md#data-categories-on-the-hub-label-inclu-1ebe8586)** Data categories on the Hub label include sensitive information, user content.
+- **[Link](../shared.md#hermes-66e0988d)** Hermes
+- **[Item](../shared.md#from-nous-research-c619b4a6)** From Nous Research
+- **[Summary](../shared.md#privacy-label-cd25bcbe)** Privacy label
+- **[Text](../shared.md#data-categories-on-the-hub-label-inclu-3d795b98)** Data categories on the Hub label include user content, identifiers, app performance and error data.
+- **[Link](../shared.md#immich-9412e72e)** Immich
+- **[Item](../shared.md#alternative-to-google-photos-aa27cf4f)** Alternative to Google Photos
+- **[Summary](../shared.md#privacy-label-cd25bcbe)** Privacy label
+- **[Text](../shared.md#data-categories-on-the-hub-label-inclu-bcff18e2)** Data categories on the Hub label include identifiers, user content, sensitive information, location.
+- **[Link](../shared.md#grist-05e7a904)** Grist
+- **[Summary](../shared.md#privacy-label-cd25bcbe)** Privacy label
+- **[Text](../shared.md#data-categories-on-the-hub-label-inclu-9783c791)** Data categories on the Hub label include user content, contact details, identifiers.
+- **[Link](../shared.md#glasshome-a8e69876)** GlassHome
+- **[Summary](../shared.md#privacy-label-cd25bcbe)** Privacy label
+- **[Text](../shared.md#data-categories-on-the-hub-label-inclu-2a8060ea)** Data categories on the Hub label include user content, identifiers, sensitive information.
+- **[Link](../shared.md#companion-memory-007f97ae)** Companion Memory
+- **[Item](../shared.md#first-party-25439cc1)** First party
+- **[Summary](../shared.md#privacy-label-cd25bcbe)** Privacy label
+- **[Text](../shared.md#data-categories-on-the-hub-label-inclu-70164c1d)** Data categories on the Hub label include user content, app performance and error data.
+- **[Text](../shared.md#the-other-apps-in-these-stories-are-ma-a08556b9)** The other apps in these stories are made by other people, most of them open-source projects. Companion Intelligence did not make them. A logo belongs to its project. It shows which app is named beside it.
+- **[H2](../shared.md#how-it-runs-934baec2)** How it runs
+- **[Text](../shared.md#two-pieces-do-the-work-one-runs-on-the-7fb99b20)** Two pieces do the work. One runs on the Core. The other keeps track of your devices.
+- **[H3](../shared.md#companion-hub-31815573)** Companion Hub
+- **[Text](../shared.md#companion-hub-is-where-you-install-app-b2c8f73b)** Companion Hub is where you install apps on the Core. Pick one in the Companion Hub store and Hub sets it up. Installing apps uses the internet.
+- **[Item](../shared.md#real-screenshot-of-companion-hub-from-b7dc3acb)** Real screenshot of Companion Hub from a product tutorial capture. Not a recording of this family.
+- **[Item](../shared.md#real-screenshot-of-companion-hub-from-09564aa9)** Real screenshot of Companion Hub from a product tutorial capture, with sample data. The disk, CPU and memory figures are the capture machine's, not a Companion Core spec. Not a recording of this family.
+- **[H3](../shared.md#companion-account-8e331b8d)** Companion account
+- **[Text](../shared.md#your-companion-account-pairs-your-devi-fb9fa02f)** Your Companion account pairs your devices with the Hub and lists them. The apps and their files stay on the Core.
+- **[Item](../shared.md#real-screenshot-of-the-companion-accou-bfc622cc)** Real screenshot of the Companion account page from a product tutorial capture, with sample data. Not a recording of this family.
+- **[Item](../shared.md#real-screenshot-of-the-companion-accou-bfc622cc)** Real screenshot of the Companion account page from a product tutorial capture, with sample data. Not a recording of this family.
+- **[H2](../shared.md#how-the-core-starts-ccfdd1c1)** How the Core starts
+- **[Item](../shared.md#1-6b86b273)** 1
+- **[H3](../shared.md#plug-it-in-1afed767)** Plug it in.
+- **[Text](../shared.md#the-parcel-holds-the-companion-core-a-04829dfe)** The parcel holds the Companion Core, a power cable, a quick-start guide and a recovery USB drive. Companion OS is already on its drive. Plug it in and press the button.
+- **[Item](../shared.md#2-d4735e3a)** 2
+- **[H3](../shared.md#join-its-wi-fi-7ec6b2ef)** Join its Wi-Fi.
+- **[Text](../shared.md#the-core-opens-its-own-wi-fi-network-j-ea545501)** The Core opens its own Wi-Fi network. Join it from a phone, choose your home network from the list and enter its password.
+- **[Item](../shared.md#3-4e074085)** 3
+- **[H3](../shared.md#pick-your-apps-and-run-a439eea5)** Pick your apps and run.
+- **[Text](../shared.md#in-the-companion-hub-store-pick-your-f-10abb153)** In the Companion Hub store, pick your first agents and apps. Then walk away. Installing apps uses the internet.
+- **[Text](../shared.md#internet-steps-text)** Some steps use the internet: installing apps from the Companion Hub store, and any website or messaging service your agent talks to.
+- **[Link](../shared.md#previous-family-1bf2f121)** Previous family
+- **[Link](../shared.md#the-jankowski-family-791020eb)** The Jankowski family
+- **[Link](../shared.md#next-family-540b4600)** Next family
+- **[Link](../shared.md#the-gill-family-9bbf59d8)** The Gill family
+- **[H2](../shared.md#signoff-text)** UnCloud your life.
+- **Text** Your drawings, draft sites and shopping list can run on a Companion Core at home. Browse the Companion Hub store and pick your first apps.
+- **[Link](../shared.md#compare-alternatives)** Compare alternatives
+- **[Link](../shared.md#core-cta)** See Companion Core
+- **[Link](../shared.md#open-the-picture-at-full-size-f0d3b002)** Open the picture at full size
+- **[Button](../shared.md#close-7d9eb7ac)** Close
+- **[Link](../shared.md#take-tour)** Take the tour
+- **[Text](../shared.md#companion-intelligence-1b68ac15)** Companion Intelligence
+- **[Link](../shared.md#virtual-homes-93705c23)** Virtual homes
+- **[Link](../shared.md#ci-computer-d66bf7ec)** ci.computer
+- **[Link](../shared.md#buy-companion-core-93138143)** Buy Companion Core
+- **[Link](../shared.md#download-companion-9135e363)** Download Companion
+- **[Link](../shared.md#docs-7af023c4)** Docs
+- **[Link](../shared.md#companion-hub-store-12568a5a)** Companion Hub store
+- **[Link](../shared.md#privacy-54a57c31)** Privacy
+- **[Link](../shared.md#terms-ede54899)** Terms
+- **[Text](../shared.md#fictional-family-text)** Fictional family. Real software.
+- **[Text](../shared.md#the-families-on-this-site-are-made-up-4c39c65d)** The families on this site are made up. They are not customers.
+- **[Text](../shared.md#launch-not-offer-text)** This site is not an offer for sale. See ci.computer for current Companion Core models and product details.
+- **[Text](../shared.md#scripted-scenes-text)** Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.
+- **[Text](../shared.md#stylised-art-text)** The Companion Core is drawn as a stylised illustration, not a photograph.
+- **[Text](../shared.md#attribution-agents-text)** Hermes is from Nous Research. OpenClaw is from the OpenClaw Foundation. Companion Hub packages both.
+- **[Text](../shared.md#not-frontier-text)** A Core runs capable open models, not the largest frontier models. If you need the best model in the world this month, a subscription buys that.
+- **[Text](../shared.md#apps-availability-text)** Apps shown are in the Companion Hub store at the time of writing. Availability can change.
+- **[Text](../shared.md#names-owners-text)** Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied.
+- **[Text](../shared.md#names-logos-owners-text)** Product names, logos and brands are the property of their owners. Naming them does not imply endorsement.
+- **[Text](../shared.md#the-home-is-4fd2f4a6)** The home is
+- **[Link](../shared.md#flowery-cottage-ed591ce4)** Flowery Cottage
+- **[Text](../shared.md#2026-lifescope-inc-dba-companion-intel-3d9cef2e)** © 2026 LifeScope Inc., DBA Companion Intelligence.
+
+## Metadata
+
+- **[Title](../shared.md#the-tuala-family-virtual-homes-compani-b1e07706)** The Tuala family · Virtual homes · Companion Intelligence
+- **[description](../shared.md#two-people-one-companion-core-and-a-co-b4b7c3d3)** Two people, one Companion Core, and a cottage full of drawings. Fictional family. Real software.
+- **[og:title](../shared.md#the-tuala-family-virtual-homes-compani-b1e07706)** The Tuala family · Virtual homes · Companion Intelligence
+- **[og:description](../shared.md#two-people-one-companion-core-and-a-co-b4b7c3d3)** Two people, one Companion Core, and a cottage full of drawings. Fictional family. Real software.
+- **[og:image:alt](../shared.md#an-aerial-view-of-the-tuala-family-hom-02dc7709)** An aerial view of the Tuala family home, rendered in the browser. Fictional family. Real software.
+- **[twitter:title](../shared.md#the-tuala-family-virtual-homes-compani-b1e07706)** The Tuala family · Virtual homes · Companion Intelligence
+- **[twitter:description](../shared.md#two-people-one-companion-core-and-a-co-b4b7c3d3)** Two people, one Companion Core, and a cottage full of drawings. Fictional family. Real software.
+
+## Accessibility and tooltips
+
+- **[aria-label](../shared.md#companion-intelligence-1b68ac15)** Companion Intelligence
+- **[aria-label](../shared.md#site-fa795581)** Site
+- **aria-label** Take the tour of the Tuala family home, in 3D
+- **[alt](../shared.md#an-aerial-view-of-the-tuala-family-hom-02dc7709)** An aerial view of the Tuala family home, rendered in the browser. Fictional family. Real software.
+- **[aria-label](../shared.md#the-family-55bb6cb1)** The family
+- **aria-label** Malia, Maker
+- **aria-label** Sione, Builder
+- **[aria-label](../shared.md#joplin-server-on-companion-hub-opens-i-eba00b43)** Joplin Server on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#joplin-server-logo-5f01d1b1)** Joplin Server logo
+- **[aria-label](../shared.md#jellyfin-on-companion-hub-opens-in-a-n-697211cb)** Jellyfin on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#jellyfin-logo-44ed2196)** Jellyfin logo
+- **[aria-label](../shared.md#grocy-on-companion-hub-opens-in-a-new-da1e6fc6)** Grocy on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#grocy-logo-8a233540)** Grocy logo
+- **[aria-label](../shared.md#vikunja-on-companion-hub-opens-in-a-ne-873ab56a)** Vikunja on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#vikunja-logo-3d47acd4)** Vikunja logo
+- **[aria-label](../shared.md#inkscape-on-companion-hub-opens-in-a-n-b91eba58)** Inkscape on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#inkscape-logo-2505a6a5)** Inkscape logo
+- **[aria-label](../shared.md#wordpress-on-companion-hub-opens-in-a-1bc652c9)** WordPress on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#wordpress-logo-e8deafda)** WordPress logo
+- **[aria-label](../shared.md#hermes-on-companion-hub-opens-in-a-new-c80a0ba2)** Hermes on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#hermes-logo-e05baf22)** Hermes logo
+- **[aria-label](../shared.md#immich-on-companion-hub-opens-in-a-new-810b2ba4)** Immich on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#immich-logo-701a3f75)** Immich logo
+- **[aria-label](../shared.md#joplin-server-on-companion-hub-opens-i-eba00b43)** Joplin Server on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#joplin-server-logo-5f01d1b1)** Joplin Server logo
+- **aria-label** Watch this moment, Malia notes when the ferns unfurl
+- **[aria-label](../shared.md#jellyfin-on-companion-hub-opens-in-a-n-697211cb)** Jellyfin on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#jellyfin-logo-44ed2196)** Jellyfin logo
+- **aria-label** Watch this moment, Malia puts summer on the TV
+- **[aria-label](../shared.md#grocy-on-companion-hub-opens-in-a-new-da1e6fc6)** Grocy on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#grocy-logo-8a233540)** Grocy logo
+- **aria-label** Watch this moment, Jasmine tea for the next shop
+- **[aria-label](../shared.md#vikunja-on-companion-hub-opens-in-a-ne-873ab56a)** Vikunja on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#vikunja-logo-3d47acd4)** Vikunja logo
+- **aria-label** Watch this moment, Malia and Sione plan studio day
+- **[aria-label](../shared.md#inkscape-on-companion-hub-opens-in-a-n-b91eba58)** Inkscape on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#inkscape-logo-2505a6a5)** Inkscape logo
+- **aria-label** Watch this moment, A fern to fit
+- **[aria-label](../shared.md#wordpress-on-companion-hub-opens-in-a-1bc652c9)** WordPress on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#wordpress-logo-e8deafda)** WordPress logo
+- **aria-label** Watch this moment, Malia captions the columbines
+- **[aria-label](../shared.md#hermes-on-companion-hub-opens-in-a-new-c80a0ba2)** Hermes on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#hermes-logo-e05baf22)** Hermes logo
+- **[aria-label](../shared.md#companion-memory-on-companion-hub-open-2b5b826f)** Companion Memory on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#companion-memory-logo-faef91d9)** Companion Memory logo
+- **aria-label** Watch this moment, Which print fits a narrow hall?
+- **[aria-label](../shared.md#immich-on-companion-hub-opens-in-a-new-810b2ba4)** Immich on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#immich-logo-701a3f75)** Immich logo
+- **aria-label** Watch this moment, Reference pictures for the next print
+- **[aria-label](../shared.md#open-a-larger-screenshot-inkscape-baf7888a)** Open a larger screenshot, Inkscape
+- **[alt](../shared.md#inkscape-welcome-dialog-in-a-browser-ee71aefe)** Inkscape welcome dialog in a browser
+- **[aria-label](../shared.md#open-a-larger-screenshot-immich-8d7e4891)** Open a larger screenshot, Immich
+- **[alt](../shared.md#immich-photo-library-welcome-page-in-a-35393987)** Immich photo library welcome page in a browser
+- **[aria-label](../shared.md#openclaw-webcli-on-companion-hub-opens-aa6e2595)** OpenClaw WebCLI on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#openclaw-webcli-logo-5f77201f)** OpenClaw WebCLI logo
+- **[aria-label](../shared.md#wordpress-on-companion-hub-opens-in-a-1bc652c9)** WordPress on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#wordpress-logo-e8deafda)** WordPress logo
+- **[aria-label](../shared.md#open-webui-on-companion-hub-opens-in-a-2ee7c78b)** Open WebUI on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#open-webui-logo-d631d0e3)** Open WebUI logo
+- **[aria-label](../shared.md#wallos-on-companion-hub-opens-in-a-new-f17a48b2)** Wallos on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#wallos-logo-ee34f471)** Wallos logo
+- **[aria-label](../shared.md#draw-io-on-companion-hub-opens-in-a-ne-39ea4388)** draw.io on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#draw-io-logo-ad80ddd6)** draw.io logo
+- **[aria-label](../shared.md#bookstack-on-companion-hub-opens-in-a-5350718b)** BookStack on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#bookstack-logo-325c8a00)** BookStack logo
+- **[aria-label](../shared.md#n8n-on-companion-hub-opens-in-a-new-ta-3c9f50e5)** n8n on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#n8n-logo-a121c610)** n8n logo
+- **[aria-label](../shared.md#wordpress-on-companion-hub-opens-in-a-1bc652c9)** WordPress on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#wordpress-logo-e8deafda)** WordPress logo
+- **aria-label** Watch this moment, New pages for a cheesemaker
+- **[aria-label](../shared.md#open-webui-on-companion-hub-opens-in-a-2ee7c78b)** Open WebUI on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#open-webui-logo-d631d0e3)** Open WebUI logo
+- **[aria-label](../shared.md#grist-on-companion-hub-opens-in-a-new-5ca34e37)** Grist on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#grist-logo-a69ce8ab)** Grist logo
+- **aria-label** Watch this moment, Why is the total wrong?
+- **[aria-label](../shared.md#wordpress-on-companion-hub-opens-in-a-1bc652c9)** WordPress on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#wordpress-logo-e8deafda)** WordPress logo
+- **[aria-label](../shared.md#openclaw-webcli-on-companion-hub-opens-aa6e2595)** OpenClaw WebCLI on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#openclaw-webcli-logo-5f77201f)** OpenClaw WebCLI logo
+- **aria-label** Watch this moment, Which pictures need descriptions?
+- **[aria-label](../shared.md#wallos-on-companion-hub-opens-in-a-new-f17a48b2)** Wallos on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#wallos-logo-ee34f471)** Wallos logo
+- **aria-label** Watch this moment, Malia asks about the font licence
+- **[aria-label](../shared.md#draw-io-on-companion-hub-opens-in-a-ne-39ea4388)** draw.io on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#draw-io-logo-ad80ddd6)** draw.io logo
+- **[aria-label](../shared.md#glasshome-on-companion-hub-opens-in-a-f701147f)** GlassHome on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#glasshome-logo-c17967b6)** GlassHome logo
+- **aria-label** Watch this moment, Two rooms on one dashboard
+- **[aria-label](../shared.md#bookstack-on-companion-hub-opens-in-a-5350718b)** BookStack on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#bookstack-logo-325c8a00)** BookStack logo
+- **[aria-label](../shared.md#grocy-on-companion-hub-opens-in-a-new-da1e6fc6)** Grocy on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#grocy-logo-8a233540)** Grocy logo
+- **aria-label** Watch this moment, Enough flour for coconut buns?
+- **[aria-label](../shared.md#n8n-on-companion-hub-opens-in-a-new-ta-3c9f50e5)** n8n on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#n8n-logo-a121c610)** n8n logo
+- **aria-label** Watch this moment, A packing list from order emails
+- **[aria-label](../shared.md#open-a-larger-screenshot-draw-io-34c940aa)** Open a larger screenshot, draw.io
+- **[alt](../shared.md#draw-io-empty-diagram-editor-in-a-brow-a10ecd1d)** draw.io empty diagram editor in a browser
+- **[aria-label](../shared.md#the-home-in-numbers-ec5771c9)** The home in numbers
+- **[aria-label](../shared.md#floors-f20080f9)** Floors
+- **aria-label** Living level plan. It scrolls sideways on a small screen.
+- **title** Malia, Sunroom
+- **aria-label** Malia, in the sunroom. Go to Malia’s story
+- **title** Sione, Study
+- **aria-label** Sione, in the study. Go to Sione’s story
+- **aria-label** Entry landing plan. It scrolls sideways on a small screen.
+- **[aria-label](../shared.md#openclaw-webcli-on-companion-hub-opens-aa6e2595)** OpenClaw WebCLI on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#openclaw-webcli-logo-5f77201f)** OpenClaw WebCLI logo
+- **[aria-label](../shared.md#privacy-label-for-openclaw-webcli-2c7e320b)** Privacy label for OpenClaw WebCLI
+- **[aria-label](../shared.md#wordpress-on-companion-hub-opens-in-a-1bc652c9)** WordPress on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#wordpress-logo-e8deafda)** WordPress logo
+- **[aria-label](../shared.md#privacy-label-for-wordpress-a8cfa14a)** Privacy label for WordPress
+- **[aria-label](../shared.md#open-webui-on-companion-hub-opens-in-a-2ee7c78b)** Open WebUI on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#open-webui-logo-d631d0e3)** Open WebUI logo
+- **[aria-label](../shared.md#privacy-label-for-open-webui-86c30c22)** Privacy label for Open WebUI
+- **[aria-label](../shared.md#wallos-on-companion-hub-opens-in-a-new-f17a48b2)** Wallos on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#wallos-logo-ee34f471)** Wallos logo
+- **[aria-label](../shared.md#privacy-label-for-wallos-d696ce04)** Privacy label for Wallos
+- **[aria-label](../shared.md#draw-io-on-companion-hub-opens-in-a-ne-39ea4388)** draw.io on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#draw-io-logo-ad80ddd6)** draw.io logo
+- **[aria-label](../shared.md#privacy-label-for-draw-io-57c21cca)** Privacy label for draw.io
+- **[aria-label](../shared.md#joplin-server-on-companion-hub-opens-i-eba00b43)** Joplin Server on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#joplin-server-logo-5f01d1b1)** Joplin Server logo
+- **[aria-label](../shared.md#privacy-label-for-joplin-server-88217a38)** Privacy label for Joplin Server
+- **[aria-label](../shared.md#jellyfin-on-companion-hub-opens-in-a-n-697211cb)** Jellyfin on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#jellyfin-logo-44ed2196)** Jellyfin logo
+- **[aria-label](../shared.md#privacy-label-for-jellyfin-7bde40ce)** Privacy label for Jellyfin
+- **[aria-label](../shared.md#grocy-on-companion-hub-opens-in-a-new-da1e6fc6)** Grocy on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#grocy-logo-8a233540)** Grocy logo
+- **[aria-label](../shared.md#privacy-label-for-grocy-d09cace8)** Privacy label for Grocy
+- **[aria-label](../shared.md#bookstack-on-companion-hub-opens-in-a-5350718b)** BookStack on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#bookstack-logo-325c8a00)** BookStack logo
+- **[aria-label](../shared.md#privacy-label-for-bookstack-ddb1eb40)** Privacy label for BookStack
+- **[aria-label](../shared.md#vikunja-on-companion-hub-opens-in-a-ne-873ab56a)** Vikunja on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#vikunja-logo-3d47acd4)** Vikunja logo
+- **[aria-label](../shared.md#privacy-label-for-vikunja-fcfb4ce3)** Privacy label for Vikunja
+- **[aria-label](../shared.md#n8n-on-companion-hub-opens-in-a-new-ta-3c9f50e5)** n8n on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#n8n-logo-a121c610)** n8n logo
+- **[aria-label](../shared.md#privacy-label-for-n8n-cdedd53d)** Privacy label for n8n
+- **[aria-label](../shared.md#inkscape-on-companion-hub-opens-in-a-n-b91eba58)** Inkscape on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#inkscape-logo-2505a6a5)** Inkscape logo
+- **[aria-label](../shared.md#privacy-label-for-inkscape-407b82ae)** Privacy label for Inkscape
+- **[aria-label](../shared.md#hermes-on-companion-hub-opens-in-a-new-c80a0ba2)** Hermes on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#hermes-logo-e05baf22)** Hermes logo
+- **[aria-label](../shared.md#privacy-label-for-hermes-d5108544)** Privacy label for Hermes
+- **[aria-label](../shared.md#immich-on-companion-hub-opens-in-a-new-810b2ba4)** Immich on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#immich-logo-701a3f75)** Immich logo
+- **[aria-label](../shared.md#privacy-label-for-immich-cc746351)** Privacy label for Immich
+- **[aria-label](../shared.md#grist-on-companion-hub-opens-in-a-new-5ca34e37)** Grist on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#grist-logo-a69ce8ab)** Grist logo
+- **[aria-label](../shared.md#privacy-label-for-grist-cdff1892)** Privacy label for Grist
+- **[aria-label](../shared.md#glasshome-on-companion-hub-opens-in-a-f701147f)** GlassHome on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#glasshome-logo-c17967b6)** GlassHome logo
+- **[aria-label](../shared.md#privacy-label-for-glasshome-5709e64a)** Privacy label for GlassHome
+- **[aria-label](../shared.md#companion-memory-on-companion-hub-open-2b5b826f)** Companion Memory on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#companion-memory-logo-faef91d9)** Companion Memory logo
+- **[aria-label](../shared.md#privacy-label-for-companion-memory-f0271305)** Privacy label for Companion Memory
+- **[aria-label](../shared.md#open-a-larger-screenshot-companion-hub-b2484afa)** Open a larger screenshot, Companion Hub
+- **[alt](../shared.md#companion-hub-store-showing-the-featur-de86cf2e)** Companion Hub store showing the Featured apps
+- **[aria-label](../shared.md#open-a-larger-screenshot-companion-hub-b2484afa)** Open a larger screenshot, Companion Hub
+- **[alt](../shared.md#companion-hub-home-with-five-installed-40ae3f0e)** Companion Hub home with five installed apps and three system meters
+- **[aria-label](../shared.md#open-a-larger-screenshot-the-companion-83a4a30a)** Open a larger screenshot, the Companion account page
+- **[alt](../shared.md#companion-account-home-with-one-device-c94acd49)** Companion account home with one device and one app
+- **[aria-label](../shared.md#open-a-larger-screenshot-the-companion-83a4a30a)** Open a larger screenshot, the Companion account page
+- **[alt](../shared.md#companion-account-dialog-that-names-a-0d93159b)** Companion account dialog that names a new device
+- **[aria-label](../shared.md#other-families-f900e04e)** Other families
+- **[aria-label](../shared.md#screenshot-larger-26618002)** Screenshot, larger
+- **[aria-label](../shared.md#companion-intelligence-1b68ac15)** Companion Intelligence

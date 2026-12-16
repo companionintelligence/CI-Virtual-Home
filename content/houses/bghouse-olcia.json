@@ -1695,9 +1695,10 @@
               ],
               "rot": 0,
               "w": 0.8,
-              "y": 1.5,
+              "y": 1.84,
               "color": "#e6dccb",
-              "glass": true
+              "glass": true,
+              "h": 0.36
             },
             {
               "type": "range",
