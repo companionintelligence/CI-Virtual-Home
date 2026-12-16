@@ -694,7 +694,9 @@ test('the GPU path: --gl is the cut renderer\'s choice, default on Linux, never 
   const { glArgs, glMode } = await import('./film/ads-lib.mts');
   assert.equal(glMode(undefined, {}), 'default'); assert.equal(glMode('software', {}), 'software'); assert.equal(glMode(undefined, { PERSONA_CUT_GL: 'software' }), 'software');
   assert.throws(() => glMode('vulkan', {}), /must be one of/);
-  const g = glArgs('default', 'linux'); assert.ok(g.includes('--use-angle=default')); assert.ok(!g.some(a => /vulkan|swiftshader/.test(a)));
+  const g = glArgs('default', 'linux', 'default'); assert.ok(g.includes('--use-angle=default')); assert.ok(!g.some(a => /vulkan|swiftshader/.test(a)));
+  assert.ok(glArgs('default', 'linux', 'egl').includes('--use-angle=gl-egl'));
+  assert.ok(glArgs('software', 'linux', 'egl').includes('--use-angle=swiftshader'));
   assert.ok(glArgs('software', 'linux').some(a => /swiftshader/.test(a)), 'software is the repo\'s own SwiftShader flags');
   // the film script reads the same choice: --gl, FILM_GL, and says so in its header
   const src = fs.readFileSync(path.resolve(import.meta.dirname, 'render-family-film.mts'), 'utf8');

@@ -30,6 +30,7 @@
 // Owner: S3 (compose). Kitchen and bath packers: room-units.ts.
 import { mulberry32, fnv1a } from './materials.js';
 import { PROPS } from './props/index.js';
+import { kidsDeskTop } from './props/kids.js';
 import { PLACEMENT } from './props/placement.js';
 import { STYLES, styleOf, type StyleBundle } from './house-styles.js';
 import { BEDROOMS, isComposed, inferProgram } from './room-programs.js';
@@ -244,7 +245,11 @@ export class Composer {
   }
   /** a surface item on top of a base item, at the base's local (lx, lz) */
   on(type: string, base: CItem, lx = 0, lz = 0, params: any = {}, rot = base.rot): CItem {
-    const [dx, dz] = turn(lx, lz, base.rot), top = this.topOf(base);
+    const [dx, dz] = turn(lx, lz, base.rot);
+    const [ox, oz] = turn(base.ox, base.oz, base.rot);
+    const top = base.type === 'kids-desk'
+      ? kidsDeskTop({ at: [mm(base.cx - ox), mm(base.cz - oz)], rot: base.rot }, lx + base.ox, lz + base.oz)
+      : this.topOf(base);
     const it = this.item(type, base.cx + dx, base.cz + dz, rot, params, { layer: 'surface', base, opt: true });
     it.y = top; it.params.y = mm(top); return it;
   }
@@ -1551,11 +1556,15 @@ export function stackOnSurface(it: any, items: any[]): any | null {
   if (!under.length) return null;
   // A table on a raised patio carries its accessories up with it.
   const top = Math.max(...under.map(({ o }) => {
+    if (o.type === 'kids-desk') {
+      const [x, z] = turn(it.at[0] - o.at[0], it.at[1] - o.at[1], -(o.rot || 0));
+      return (o.y ?? 0) + kidsDeskTop(o, x, z);
+    }
     const pl = PLACEMENT[o.type];
     return (o.y ?? 0) + (pl?.top ?? sizeOf(o.type, o)!.h);
   }));
   const y = it.y ?? 0.77;
-  return Math.abs(y - top) > 0.02 ? { ...it, y: mm(top) } : null;
+  return Math.abs(y - top) > 0.02 + 1e-9 ? { ...it, y: mm(top) } : null;
 }
 export { inferProgram, isComposed };
 /** the group builders, for tests and the fixture tooling */

@@ -4,7 +4,7 @@
 
 [Play tour](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=mesamariposa&family=iyer) · [Family page](../pages/family-iyer.md) · [Home page](../pages/homes-mesamariposa.md) · [App stories](#app-stories)
 
-25 stops · 5:47 estimated. Times include the camera move. The subject is the camera target. Dialogue is marked separately.
+25 stops · 5:43 estimated. Times include the camera move. The subject is the camera target. Dialogue is marked separately.
 
 Script source `content/families/iyer.json`
 
@@ -261,18 +261,18 @@ Script source `content/families/iyer.json`
 
 - **Chapter title** ✎ Ravi and the record player
 
-#### 21 · Ravi · 4:36–4:55
+#### 21 · Ravi · 4:36–4:54
 
-`records-trim` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=mesamariposa&family=iyer&beat=records-trim) · Camera on record player · Caption at 4:47 · Arrives at 4:47 · Bedroom · Film cut
+`records-trim` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=mesamariposa&family=iyer&beat=records-trim) · Camera on record player · Caption at 4:46 · Arrives at 4:46 · Bedroom · Film cut
 
 - **Headline** ✎ Keep the music, lose the count-in
 - **Caption** ✎ Two taps before the music starts. Ravi trims them with AudioMass in his browser. For this edit, Adobe Audition can stay closed.
 - **[Chip 1](../shared.md#audiomass-1ea23e04)** AudioMass
 - **[Chip 2](../shared.md#alternative-to-adobe-audition-0fa789ec)** alternative to Adobe Audition
 
-#### 22 · Ravi · 4:55–5:10
+#### 22 · Ravi · 4:54–5:06
 
-`records-week` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=mesamariposa&family=iyer&beat=records-week) · Camera on room · Caption at 5:01 · Arrives at 5:02 · Bedroom
+`records-week` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=mesamariposa&family=iyer&beat=records-week) · Camera on room · Caption at 4:57 · Arrives at 4:58 · Bedroom
 
 - **Headline** ✎ A gap for retakes
 - **Caption** ✎ Ravi leaves Thursday free for retakes in Companion Planning. He tracks each session in Super Productivity to see which recordings need another day.
@@ -280,9 +280,9 @@ Script source `content/families/iyer.json`
 - **[Chip 2](../shared.md#companion-planning-7916aff5)** Companion Planning
 - **[Chip 3](../shared.md#alternative-to-todoist-1aaf6431)** alternative to Todoist
 
-#### 23 · Ravi · 5:10–5:26
+#### 23 · Ravi · 5:06–5:22
 
-`records-delivery` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=mesamariposa&family=iyer&beat=records-delivery) · Camera on canopy bed · Caption at 5:12 · Arrives at 5:12 · Bedroom
+`records-delivery` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=mesamariposa&family=iyer&beat=records-delivery) · Camera on canopy bed · Caption at 5:07 · Arrives at 5:08 · Bedroom
 
 - **Headline** ✎ A door for every scene
 - **Caption** ✎ A studio needs door sounds. Ravi gives Maple his file list. The local model drafts a delivery note, which Ravi checks and sends.
@@ -294,9 +294,9 @@ Script source `content/families/iyer.json`
 
 - **[Chapter title](../shared.md#out-by-the-pool-4beb53f4)** Out by the pool
 
-#### 24 · Kavya · 5:26–5:37
+#### 24 · Kavya · 5:22–5:33
 
-`garden-planter` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=mesamariposa&family=iyer&beat=garden-planter) · Camera on planter · Caption at 5:26
+`garden-planter` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=mesamariposa&family=iyer&beat=garden-planter) · Camera on planter · Caption at 5:22
 
 - **Headline** ✎ Did anyone water this one?
 - **Caption** ✎ Kavya waters the planter by the pool and writes the date in Memos. She shows Ravi the note just as he picks up the watering can.
@@ -307,9 +307,9 @@ Script source `content/families/iyer.json`
 
 - **[Chapter title](../shared.md#your-turn-f2d14573)** Your turn
 
-#### 25 · Family · 5:37–5:47
+#### 25 · Family · 5:33–5:43
 
-`outro-street` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=mesamariposa&family=iyer&beat=outro-street) · Camera on street · Caption at 5:37 · Film cut
+`outro-street` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=mesamariposa&family=iyer&beat=outro-street) · Camera on street · Caption at 5:33 · Film cut
 
 - **Headline** ✎ What would you keep at home?
 - **Caption** ✎ A client’s glossary, a favourite record, Kavya’s painted frog. The Iyers keep all three in their own collection on Companion Core.

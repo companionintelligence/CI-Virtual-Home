@@ -3,6 +3,17 @@
 // from ctx.colors roles (or it.color), small details from a candy palette picked with the seeded rng.
 import { registerProps } from './registry.js';
 
+// Only these existing room layouts have the raised organiser under the lamp.
+type DeskPose = { at?: readonly number[]; rot?: number };
+const hasCubby = (it: DeskPose) => ['-2.97,-2.475/0', '-5.77,-3.315/180', '2.475,1.42/270'].includes(`${it.at}/${it.rot || 0}`);
+
+/** Heights of the supporting surfaces in desk-local coordinates. */
+export function kidsDeskTop(desk: DeskPose, x: number, z: number): number {
+  if (hasCubby(desk) && Math.abs(x - 0.25) <= 0.12 && Math.abs(z + 0.198) <= 0.11) return 0.82;
+  if (Math.abs(x) <= 0.45 && Math.abs(z + 0.37) <= 0.06) return 0.72;
+  return 0.60;
+}
+
 // muted primaries — saturated enough to read as "kids", dull enough for a product render
 const CANDY = [0xe05252, 0xf2a93b, 0xf5d547, 0x4cae5b, 0x4a86e8, 0x9b6bd9, 0xf08a3e, 0xe66aa4, 0x2fb5a3];
 const pickCandy = (rng, not = -1) => { let c = CANDY[Math.floor(rng() * CANDY.length)]; if (c === not) c = CANDY[(CANDY.indexOf(c) + 1) % CANDY.length]; return c; };
@@ -435,7 +446,7 @@ registerProps({
       g.add(box(0.9, 0.12, 0.12, top, 0, 0.66, dz - 0.19));                                           // pencil shelf at the back
       // In these rooms the reading lamp is level with the pencil tips.
       // Extend the organiser with a small open cubby under the lamp foot.
-      if (['-2.97,-2.475/0', '-5.77,-3.315/180', '2.475,1.42/270'].includes(`${it.at}/${it.rot || 0}`)) {
+      if (hasCubby(it)) {
         g.add(box(0.24, 0.02, 0.22, top, 0.25, 0.81, -0.198));
         for (const x of [0.14, 0.36]) g.add(box(0.02, 0.2, 0.22, wood, x, 0.7, -0.198));
       }

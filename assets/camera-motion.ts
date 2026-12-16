@@ -87,7 +87,10 @@ export function cameraMotion(seconds: number, at: (t: number) => Pose, kind: 'sh
   const curve = (v: Float64Array, sigma: number) => channel(v, sigma*hz-.5, kind==='walk', kind!=='shot');
   const px = curve(x,.132), py = curve(y,.132), pz = curve(z,.132);
   const pan = curve(yaw,.345), tilt = curve(pitch,.345), reach = curve(range,.132);
-  const zoom = curve(lens,kind==='walk' ? .16 : .32);
+  // Story walks interpolate FOV with smoothstep, whose peak acceleration is
+  // 6 |ΔFOV| / duration². Use the wider lens filter for steep zooms only.
+  const gentleWalk = kind === 'walk' && 6 * Math.abs(lens[n] - lens[0]) / (seconds * seconds) < 140;
+  const zoom = curve(lens, gentleWalk ? .16 : .32);
   return (t: number): Pose => {
     const f = Math.max(0,Math.min(1,t))*n;
     const i = Math.min(n-1,Math.floor(f)), u = f-i;

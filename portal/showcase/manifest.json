@@ -38,8 +38,8 @@
     "mesamariposa": {
       "slug": "iyer",
       "beat": "records-trim",
-      "specSha": "75026052f3648951abdbab85b816aa639f61d398f1546a8fb1b479db3d77e10c",
-      "bakeSha": "05fb0ae9ca99b07bb49c93e606f59a3100bb5989383a6420073c027355a82b88",
+      "specSha": "4d96df9bd03bef3f095635527f5c95a5898e43e7d1a92bd93e2ccf8da4f26125",
+      "bakeSha": "aa5a354d90e5df38e23240f9951f11218e6081a4ceebf995a713a5aefa0fcada",
       "rendererSha": "4dc8fa737cb1f396eecf3cbb65551d0a3d82c1870c51b6211a752ee0a39d4115",
       "outside": {
         "res": "720",
@@ -64,9 +64,9 @@
         "quality": 0.8
       },
       "files": {
-        "mesamariposa.webp": "321ea8ff525d288deccc18392b4b9349cc24ea706312e182bbbce154be5c88cc",
-        "mesamariposa-inside.webp": "b06f51919fc0b91c03783c97abcc6db724f54576c9234ee510c0b2efb22883ec",
-        "mesamariposa-small.webp": "0d4219ef12b19dda28da20fcad4415e49cc66f5b1b76e98b76af662e18de10e6"
+        "mesamariposa.webp": "3f404ecbab969f4e6a8761f9ef3e8fd6a9a4579dca6792c7085b2039ab40f2e4",
+        "mesamariposa-inside.webp": "bed1a45023a77c2d1c9dc2d7a5c3aa0f88e8c4597d4e8686bd63b882f0409191",
+        "mesamariposa-small.webp": "819d19869cb471a1c9920a8ae590781ee81e35f27fd80f356e1e214c35f5a915"
       }
     },
     "studio-loft": {

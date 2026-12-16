@@ -14,6 +14,15 @@
       }
     }
   },
+  "epiphany": {
+    "l1.05": {
+      "input": "edecb5bfc8c2230279babd15",
+      "changes": {
+        "counters:5": {"at": [2.056, -5.747]},
+        "island:0": {"at": [2.875, -3.356]}
+      }
+    }
+  },
   "lakecabin": {
     "l1.02": {
       "input": "230867ac67549d023be28730",
@@ -59,27 +68,58 @@
   },
   "mesamariposa": {
     "l1.03": {
-      "input": "728cff8d6783e1a1947fc0b1",
+      "input": "60577c0c328ec51222ee2e6c",
       "order": ["hob:0", "lamp:0", "counters:0", "counters:1", "counters:2", "windows:0", "windows:1"],
       "changes": {
         "hob:0": {"y": 0.912},
-        "counters:1": {"type": "kettle-and-mug", "at": [-1.718, 5.955], "rot": 180, "y": 0.9, "variant": 1},
-        "counters:2": {"type": "canister-trio", "at": [-2.186, 5.995], "rot": 180, "y": 0.9, "variant": 0},
+        "counters:1": {"type": "kettle-and-mug", "at": [-1.718, 6.21], "rot": 180, "y": 0.9, "variant": 1},
+        "counters:2": {"type": "canister-trio", "at": [-2.186, 6.21], "rot": 180, "y": 0.9, "variant": 0},
         "windows:0": {"at": [-3.668, 6.416], "w": 0.433},
         "windows:1": {"type": "cafe-curtain", "at": [-2.506, 6.416], "rot": 180, "w": 0.683, "h": 0.914, "y": 0.512, "color": "#e0c8b4"}
       }
     },
     "l1.05": {
-      "input": "6a2434cc6b302077d9acce74",
+      "input": "2c3f7c0a2f464df6615e2d73",
       "order": ["entry:0", "entry:1"],
       "changes": {
         "entry:1": {"type": "shoe-row", "at": [3.1, 5.1], "rot": 270}
       }
     },
+    "l1.06": {
+      "input": "c397fde3b1c631c226f7d0fe",
+      "order": ["lamp:0", "lamp:1", "art:0"],
+      "changes": {
+        "art:0": {"type": "wall-art", "at": [-1.327, 0.98], "rot": 90, "w": 0.56, "h": 0.64, "y": 1.5}
+      }
+    },
     "l2.11": {
-      "input": "da74f1d1f221cce5cb7e617d",
+      "input": "c17a06a0cc7b00a1e7f4162f",
       "changes": {
         "dresser:0": {"type": "dresser-set", "at": [-6.21, -1.72], "y": 0.72, "variant": 0}
+      }
+    },
+    "l2.14": {
+      "input": "f50e9a779bb1d281c6baa95a",
+      "order": ["tank:0", "roll:0", "robe:0"],
+      "changes": {
+        "robe:0": {"type": "robe-hook", "at": [-2.37, -0.117], "y": 0.55}
+      }
+    }
+  },
+  "modernhome-nora": {
+    "l2.09": {
+      "input": "263d9cc82ef5d1a4efdb5ed5",
+      "order": ["lamp:0"],
+      "changes": {
+        "lamp:0": {"type": "floor-lamp", "at": [-5.816, -0.201]}
+      }
+    }
+  },
+  "modernhouse1": {
+    "l1.05": {
+      "input": "dcfee1d40453928ea6c3fb38",
+      "changes": {
+        "island:0": {"at": [4.895, -3.086]}
       }
     }
   },

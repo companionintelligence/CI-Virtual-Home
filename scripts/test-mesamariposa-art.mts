@@ -5,6 +5,8 @@ import { bakeFamily } from './story-bake.mts';
 import { camera, projectBox } from '../assets/shot-probe.js';
 import type { Box6 } from '../assets/shot-world.js';
 import { trackFrameAt, type StoryTrack } from '../assets/story/track.js';
+import { lintLayout } from '../assets/layout-lint.js';
+import { stackOnSurface } from '../assets/room-composer.js';
 import spec from '../content/houses/mesamariposa.json' with { type: 'json' };
 
 // Read the compiled player's offset without pulling its DOM modules into the Node project.
@@ -88,4 +90,23 @@ test('guest-session shows the whole racing display above the story card', () => 
       }
     }
   }
+});
+
+test('the Villa layout keeps its 0.8 m through lane, clear surfaces and varied dressing', () => {
+  assert.deepEqual(lintLayout(spec), []);
+});
+
+test('desk lamps sit on their actual worktop, pencil shelf or raised cubby', () => {
+  const kids = upstairs.rooms.find(r => r.name === "Kids' Room")!;
+  const lamps = kids.items.filter(i => i.type === 'desk-lamp');
+  assert.equal(lamps.length, 2);
+  for (const lamp of lamps) {
+    assert.equal(stackOnSurface(lamp, kids.items), null);
+    assert.equal(stackOnSurface({ ...lamp, y: 0.82 }, kids.items)?.y, 0.60);
+  }
+  const desk = { type: 'kids-desk', at: [-5.77, -3.315], rot: 180 };
+  const height = (at: number[]) => stackOnSurface({ type: 'desk-lamp', at, y: 0 }, [desk])?.y;
+  assert.equal(height([-6.02, -3.177]), 0.82);
+  assert.equal(height([-5.77, -2.945]), 0.72);
+  assert.equal(height([-5.77, -3.135]), 0.60);
 });

@@ -7165,7 +7165,7 @@
      "craftsman",
      "traditional"
     ],
-    "top": 0.62
+    "top": 0.6
    }
   },
   "drum-table": {
@@ -16773,6 +16773,7 @@
     ],
     "styles": [
      "modern",
+     "scandi",
      "industrial",
      "mid-century"
     ]

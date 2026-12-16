@@ -13,7 +13,7 @@ import { CUT, CUT_KEYS, DESIGN, planFamilyCuts, type CutPlan, type CutKey, type 
 import { CANVAS_TYPE_MIN } from '../../assets/story/place.js';
 import os from 'node:os';
 import { ROOT, familiesDir, sha256, readJson, loadClaims, type Claims } from './lib.mts';
-import { LAUNCH_ARGS } from '../portal-lib.mts';
+import { EGL_ARGS, LAUNCH_ARGS, SOFTWARE_ARGS } from '../portal-lib.mts';
 
 export { ROOT, sha256, loadClaims, type Claims };
 export const MANIFEST_V = 1;
@@ -308,8 +308,10 @@ export const GL_MODES: GlMode[] = ['default', 'software'];
  * `default` lets ANGLE choose the machine's own GPU: on Linux the Intel iGPU here (about 46 s for a 12 s 9:16 clip at 1080 wide). NEVER `--use-angle=vulkan`:
  * on the NVIDIA it gives blank frames (and renderFrames would not know), which is why the renderer also checks the first and last frame for a spread.
  */
-export function glArgs(mode: GlMode, platform: string = process.platform): string[] {
-  if (mode === 'default' && platform === 'linux' && process.env.PORTAL_GL !== 'egl') return ['--use-gl=angle', '--use-angle=default', '--ignore-gpu-blocklist', '--enable-gpu-rasterization', '--disable-gpu-watchdog', '--no-sandbox'];
+export function glArgs(mode: GlMode, platform: string = process.platform, backend = process.env.PORTAL_GL): string[] {
+  if (mode === 'software') return SOFTWARE_ARGS.slice();
+  if (platform === 'linux' && backend === 'egl') return EGL_ARGS.slice();
+  if (platform === 'linux') return ['--use-gl=angle', '--use-angle=default', '--ignore-gpu-blocklist', '--enable-gpu-rasterization', '--disable-gpu-watchdog', '--no-sandbox'];
   return LAUNCH_ARGS.slice();
 }
 /** the mode from a flag or PERSONA_CUT_GL; `default` where nothing says */
