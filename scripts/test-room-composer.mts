@@ -284,6 +284,11 @@ console.log('── the helpers and the focus fields');
   const onConsole = stackOnSurface(lamp, untidy.items), onNight = stackOnSurface(nightLamp, untidy.items);
   check(!!onConsole && Math.abs(onConsole.y - 0.8) < 0.011, `stackOnSurface lifts a lamp authored at the 0.77 m desk default onto the console's 0.8 m top (y ${onConsole && onConsole.y})`);
   check(!!onNight && Math.abs(onNight.y - 0.55) < 0.011, `… and lowers one onto a nightstand's 0.55 m top (y ${onNight && onNight.y})`);
+  // The player applies this correction to hand-placed props before rendering.
+  for (const [host, prop, y, top] of [['nesting-tables', 'table-lamp', 0.52, 0.50], ['console-table', 'vase', 0.78, 0.80]] as const) {
+    const item = { type: prop, at: [0, 0], y };
+    check(stackOnSurface(item, [item, { type: host, at: [0, 0] }])?.y === top, `${prop} snaps to ${host} across a 2 cm gap or overlap`);
+  }
   const patio = { type: 'round-coffee-table', at: [0, 0], y: 0.10 };
   const candle = { type: 'candle-set', at: [0, 0], y: 0.42 };
   check(stackOnSurface(candle, [candle, patio])?.y === 0.52, 'a raised table lifts the candle clear of the patio');

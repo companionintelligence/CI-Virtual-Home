@@ -1564,7 +1564,7 @@ export function stackOnSurface(it: any, items: any[]): any | null {
     return (o.y ?? 0) + (pl?.top ?? sizeOf(o.type, o)!.h);
   }));
   const y = it.y ?? 0.77;
-  return Math.abs(y - top) > 0.02 + 1e-9 ? { ...it, y: mm(top) } : null;
+  return Math.abs(y - top) > 0.02 ? { ...it, y: mm(top) } : null;
 }
 export { inferProgram, isComposed };
 /** the group builders, for tests and the fixture tooling */
