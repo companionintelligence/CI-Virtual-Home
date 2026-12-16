@@ -214,6 +214,7 @@ html:has(.home-dialog[open]) { overflow: hidden; }
 #detail-apps { color: #006456; font-weight: 800; }
 @media (max-width: 820px) {
   .gallery-header:has(.places-nav) { flex-wrap: nowrap; gap: 4px; padding-inline: 12px; }
+  .gallery-header:has(.places-nav) .gallery-brand { min-width: 44px; justify-content: center; }
   .gallery-header:has(.places-nav) .gallery-brand span { display: none; }
   .places-nav a { padding: 0 clamp(10px, 3.4vw, 18px); }
   .places-nav { font-size: 14px; gap: 1px; }

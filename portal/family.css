@@ -102,7 +102,7 @@
 .app-privacy { font-size: 14px; }
 .app-privacy summary { min-height: 44px; padding: 10px 0; cursor: pointer; color: var(--link); font-weight: 600; }
 .app-privacy summary:hover { text-decoration: underline; text-underline-offset: 0.18em; }
-.app-privacy p { margin: 0; text-wrap: pretty; }
+.app-privacy p { font-size: 16px; margin: 0; text-wrap: pretty; }
 .instead { font-size: 13px; font-weight: 600; color: var(--muted-foreground); }
 
 /* ---------------- how the Core starts ---------------- */
