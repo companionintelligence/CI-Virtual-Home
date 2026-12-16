@@ -521,16 +521,17 @@ on your own hardware. The contract for the writers, the validator and the film i
 
 The site is the Cloudflare Pages project `ci-virtual-home`, a direct-upload project (Cloudflare does not watch
 the repository), served at <https://homes.ci.computer/> and <https://ci-virtual-home.pages.dev/>.
-[`ci.yml`](.github/workflows/ci.yml) assembles the site on every push and pull request (`pnpm install`, `build`,
-`portal:build`) and keeps it as an artifact; [`deploy.yml`](.github/workflows/deploy.yml) uploads that artifact with a
-pinned Wrangler once `ci` has passed. Nothing in `deploy.yml` builds, installs or runs repository code.
+[`ci.yml`](.github/workflows/ci.yml) assembles the site (`pnpm install`, `build`, `portal:build`) and keeps it as an
+artifact; [`deploy.yml`](.github/workflows/deploy.yml) uploads that artifact with a pinned Wrangler once `ci` has
+passed. Both workflows are currently gated to manual dispatch. Run `ci` on `main`, wait for it to pass, then run
+`deploy` on `main`. Nothing in `deploy.yml` builds, installs or runs repository code.
 
 | When | Where it goes |
 |---|---|
-| `ci` passes on a push to `main` (or **Run workflow** on `main`, which needs `ci` to have passed on its head) | Production: <https://homes.ci.computer/> |
-| `ci` passes on a pull request from a branch of this repository | A preview at `https://pr-<number>.ci-virtual-home.pages.dev/`, replaced on every push to the PR. The PR gets a `preview` status linking it, and the run's summary lists the addresses. |
+| Manually run `ci` on the current `main`, then manually run `deploy` on `main` | Production: <https://homes.ci.computer/> |
+| After the automatic triggers are restored: `ci` passes on a pull request from a branch of this repository | A preview at `https://pr-<number>.ci-virtual-home.pages.dev/`, replaced on every push to the PR. The PR gets a `preview` status linking it, and the run's summary lists the addresses. |
 
-A red `main` does not go live; it stays on the last commit that passed. A preview is the pull request as `ci` checked
+A red `main` does not go live; it stays on the last commit that passed. With automatic triggers restored, a preview is the pull request as `ci` checked
 it out (merged with `main`; a PR that conflicts with `main` gets no `ci` run, so no preview), labelled with the PR's
 head commit, and its link previews point at the preview, never at production. A run only ever publishes the current
 head of `main`, or of its open pull request: re-running an old run, or one that lost the race to a newer push, skips
@@ -597,7 +598,7 @@ code owner of `.github/`), and `deploy.yml` does not deploy until it does.
 Until `main` is protected and an environment exists, is limited to `main` and holds the secret, deploys to it are
 skipped with a notice, never failed, so `main` stays green. The account ID is set in the workflow
 (`PAGES_ACCOUNT_ID`); a `CLOUDFLARE_ACCOUNT_ID` repository variable overrides it. The deploy for a commit is skipped
-too when `ci`'s artifact has expired (after 14 days): re-run `ci` on that commit and that run deploys it.
+too when `ci`'s artifact has expired (after 14 days): re-run `ci` on the current `main`, then run `deploy` on `main`.
 
 Previews are public, and nobody approves them: anyone who can open a pull request from a branch of this repository
 publishes static files at `pr-<number>`, and PR numbers are easy to guess. Nothing removes a closed PR's preview. If that

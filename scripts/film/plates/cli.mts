@@ -21,6 +21,7 @@
 // whose key has not moved is never drawn again), report.json, and plates.json, written last. reference/story/film.md ("Plates and the home-tour wrap") is the contract.
 import fs from 'node:fs';
 import path from 'node:path';
+import os from 'node:os';
 import { spawnSync } from 'node:child_process';
 import { FILM, filmClock, audioPlacements, captionCues, type FilmClock } from '../../../assets/story/film/layout.js';
 import { plateSize, KIT_NAME, PLATE_KEYS, type PlateKey } from '../../../assets/story/film/plates/format.js';
@@ -411,7 +412,7 @@ export async function probe(slug: string, gls: PlateGl[], o: Opts, seconds: numb
         const r = await renderRange(home.page, f0, f0 + n, tmp, { fps: plan.clock.fps, label: `probe ${gl}` });
         const total = plan.segs.reduce((a, s) => a + s.frames, 0) * o.aspects.length;
         const spf = r.wallSeconds / r.frames;
-        out.push({ gl, renderer: home.renderer, aspect, res: o.res, frames: r.frames, seconds: +r.wallSeconds.toFixed(2), spf: +spf.toFixed(3), plateFramesPerFamily: total, projectedMinutes: +(total * spf / 60).toFixed(1), load: fs.readFileSync('/proc/loadavg', 'utf8').trim() });
+        out.push({ gl, renderer: home.renderer, aspect, res: o.res, frames: r.frames, seconds: +r.wallSeconds.toFixed(2), spf: +spf.toFixed(3), plateFramesPerFamily: total, projectedMinutes: +(total * spf / 60).toFixed(1), load: os.loadavg().map(v => v.toFixed(2)).join(' ') });
         o.log(`probe ${gl}: ${home.renderer}: ${spf.toFixed(3)} s a frame at ${size.w}x${size.h}; ${total} plate frames for ${o.aspects.join(' + ')} is about ${(total * spf / 60).toFixed(0)} min`);
         await home.page.evaluate(() => (window as any).__plates.end());
       } finally { await home.ctx.close().catch(() => {}); }

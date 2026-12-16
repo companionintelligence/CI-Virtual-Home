@@ -101,13 +101,13 @@ jobs:
       # not only on the push to main. It also assembles the site deploy.yml publishes. A pull request's is assembled
       # for its own preview address (the same one deploy.yml uses: pr-<number>.ci-virtual-home.pages.dev), so its link
       # previews name the preview; every other run takes build-portal.mts's default, the live site.
-      # On a push (to main: the push trigger is main alone) the build is strict (CI_STORY_STRICT, README → Deploying): a family that is stale
+      # On main (including a manual run) the build is strict (CI_STORY_STRICT, README → Deploying): a family that is stale
       # or fails the validator, a casting family with no file, or a note from a ship step fails the build instead of dropping the family's page,
       # tour and sitemap entry in silence. A pull request keeps the lenient build, so a draft family can still be previewed.
       - name: Assemble the portal (link and staleness checks)
         env:
           SITE_URL: ${{ github.event_name == 'pull_request' && format('https://pr-{0}.ci-virtual-home.pages.dev/', github.event.pull_request.number) || '' }}
-          CI_STORY_STRICT: ${{ github.event_name == 'push' && '1' || '' }}
+          CI_STORY_STRICT: ${{ github.ref == 'refs/heads/main' && '1' || '' }}
         run: pnpm run portal:build
 
       # every word of the built site against content/story/claims.json: the front page, each home's page, each family's page, the 404, the
@@ -120,7 +120,7 @@ jobs:
       # Kept for deploy.yml, which runs after this workflow and treats it as files to upload, never as anything to run.
       # A fork's pull request is never published, so it keeps nothing. overwrite: a re-run of this job replaces it.
       - name: Keep the site for deploy.yml
-        if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
+        if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: site

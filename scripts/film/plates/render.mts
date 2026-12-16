@@ -146,4 +146,4 @@ export async function sampleShot(page: any, frames: number, n: number): Promise<
 }
 
 /** The host the numbers were made on, for the report (never for a key). */
-export const machine = (): string => `${os.cpus()[0]?.model?.trim() || 'cpu'} x${os.cpus().length}, load ${fs.readFileSync('/proc/loadavg', 'utf8').trim().split(' ').slice(0, 3).join(' ')}`;
+export const machine = (): string => `${os.cpus()[0]?.model?.trim() || 'cpu'} x${os.cpus().length}, load ${os.loadavg().map(v => v.toFixed(2)).join(' ')}`;

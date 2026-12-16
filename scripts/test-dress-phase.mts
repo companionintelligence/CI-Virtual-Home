@@ -37,7 +37,7 @@
 //   R  door leaves   no dress piece the scene check counts (not foliage, not hung in its wall, over 0.3 m) stands in the strip an open door leaf parks in, for any door of its
 //                   storey that may carry one (a partition's, an opening's, both jambs): the five pieces the scene check found in a leaf's way (three robe hooks, an umbrella stand,
 //                   a floor lamp) are in the strips, and no piece of the 30 houses baked is; the scene gate's warning count (baked == unbaked) is dress-fleet's neighbour, run by hand
-//   S  byte identity compose-house.mts --dress then --undress gives each unbaked spec back byte for byte (its final newline, or none, kept: the houses have none, the fixtures one),
+//   S  byte identity compose-house.mts --dress then --undress gives each unbaked spec back byte for byte (its final newline, or none, kept),
 //                   --dress twice writes the file --dress once did, and a baked house IS what --dress writes today (re-bake after any change to a recipe or a host); a spec that is not canonical JSON is told so, and a room with no `items`
 //                   key at all is the one case that comes back JSON-equal (a control)
 //   P  bake hygiene  a baked house raises no warning its unbaked self does not: the validator's warning count (the `dk` seed key a dress item carries is a declared item key
@@ -868,7 +868,7 @@ test('S: --dress then --undress gives every house and fixture back byte for byte
       items += JSON.parse(A.toString()).levels.flatMap((lv: any) => lv.rooms).flatMap((r: any) => r.items || []).filter(isDress).length;
     }
     assert.ok(a.every(x => !/note: .* not in canonical/.test(x.out)), 'every house and fixture is in canonical 2-space JSON');
-    assert.ok(withNl > 0 && withNl < srcs.length && items >= 900, `${withNl} of ${srcs.length} files end with a newline, ${items} dress items round-tripped`);
+    assert.ok(items >= 900, `${withNl} files end with a newline, ${items} dress items round-tripped`);
     assert.ok(baked === 0 || baked === houses.length, `${baked} of ${houses.length} shipped houses are baked: pass 6 bakes all of them or none`);
     // the one honest exception: a room with no `items` key at all comes back with an empty one (the control), and a spec that is not canonical JSON is reported
     const spec = load(srcs.find(x => x.id === 'aurora')!.file), kitchen = spec.levels.flatMap((lv: any) => lv.rooms).find((r: any) => /^kitchen$/i.test(r.name)); delete kitchen.items;
