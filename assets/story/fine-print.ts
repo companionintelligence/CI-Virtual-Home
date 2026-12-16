@@ -102,7 +102,7 @@ export const CLAIMS_SNAPSHOT: ClaimsDoc = {
     },
     {
       "id": "launch-not-offer",
-      "text": "Companion Core launches on Kickstarter in October 2026. This site is not an offer for sale. Campaign terms are on the campaign page.",
+      "text": "This site is not an offer for sale. See ci.computer for current Companion Core models and product details.",
       "required": true
     },
     {

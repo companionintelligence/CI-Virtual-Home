@@ -1,0 +1,140 @@
+# Home viewer
+
+[Index](../README.md) · [Shared copy](../shared.md)
+
+## assets/immersive.ts
+
+- **[Line 74](../shared.md#enter-vr-6e741bdf)** Enter VR
+- **[Line 101](../shared.md#enter-vr-6e741bdf)** Enter VR
+- **[Line 162](../shared.md#exit-vr-9f5e1d75)** Exit VR
+- **[Line 166](../shared.md#vr-could-not-start-try-again-f3c7d20a)** VR could not start. Try again.
+
+## assets/showcase.ts
+
+- **[Line 6](../shared.md#a-deck-camera-that-records-at-home-d4cd3890)** A deck camera that records at home
+- **[Line 7](../shared.md#noor-wants-to-show-zara-the-wildlife-w-063d114f)** Noor wants to show Zara the wildlife without sharing a live view of the deck. Play the clip from her Companion Core.
+- **[Line 11](../shared.md#a-vinyl-recording-with-two-taps-too-ma-512afc77)** A vinyl recording with two taps too many
+- **[Line 12](../shared.md#ravi-hears-two-taps-at-the-start-of-hi-774a94c7)** Ravi hears two taps at the start of his favourite record. Open the editor from his Core and trim the recording right in the browser.
+- **[Line 16](../shared.md#three-papers-one-shade-of-red-9a4ee77a)** Three papers, one shade of red
+- **[Line 17](../shared.md#ximena-is-picking-paper-for-a-poster-s-bcdbbf10)** Ximena is picking paper for a poster she hasn’t released yet. She makes the proofs on her own Core. Which would you print?
+- **[Line 21](../shared.md#movie-night-without-a-cloud-account-4438054e)** Movie night without a cloud account
+- **[Line 22](../shared.md#the-opening-credits-are-about-to-roll-9780bc73)** The opening credits are about to roll. Try the scene Mats set up on his Core to close the curtains and dim the lights in one tap.
+- **[Line 26](../shared.md#a-piano-two-receipts-and-a-missing-dat-a70fdbfc)** A piano, two receipts and a missing date
+- **[Line 27](../shared.md#the-piano-sounds-a-little-flat-sally-k-f0454b8a)** The piano sounds a little flat. Sally keeps the tuner’s receipts on her Core in the library. Try searching for “tuning”.
+
+## assets/viewer.ts
+
+- **[Line 102](../shared.md#core-orbit-ef8be4b4)** Core orbit
+- **[Line 102](../shared.md#door-to-core-936a783f)** Door to Core
+- **[Line 102](../shared.md#hero-reveal-9b5d9e3b)** Hero reveal
+- **[Line 102](../shared.md#orbit-29ac7e56)** Orbit
+- **[Line 102](../shared.md#walkthrough-b463b316)** Walkthrough
+- **[Line 105](../shared.md#in-through-the-front-door-to-the-compa-20e2736f)** In through the front door to the Companion Core on the desk, then round it
+- **[Line 106](../shared.md#round-the-whole-house-from-above-f575fc52)** Round the whole house from above
+- **[Line 107](../shared.md#down-onto-the-desk-and-the-companion-c-7eb2a8aa)** Down onto the desk and the Companion Core
+- **[Line 108](../shared.md#through-each-room-ending-at-the-compan-a806fef1)** Through each room, ending at the Companion Core
+- **[Line 109](../shared.md#close-round-the-companion-core-b4193b1a)** Close round the Companion Core
+- **Line 126** (opens in a new tab)
+- **[Line 176](../shared.md#about-4efca0d1)** About
+- **[Line 176](../shared.md#about-and-keyboard-shortcuts-7989e089)** About and keyboard shortcuts
+- **[Line 190](../shared.md#loading-dc380888)** Loading
+- **Line 193** Building the house
+- **[Line 197](../shared.md#we-could-not-open-this-home-f190e202)** We could not open this home.
+- **Line 198** Check the link, or pick a home from the gallery.
+- **[Line 199](../shared.md#see-all-homes-3192ddc3)** See all homes
+- **[Line 205](../shared.md#all-homes-eb92ecb4)** All homes
+- **[Line 211](../shared.md#previous-home-82c04293)** Previous home
+- **[Line 211](../shared.md#previous-home-e2fea4e9)** Previous home [
+- **[Line 212](../shared.md#next-home-97c1d783)** Next home
+- **[Line 212](../shared.md#next-home-74652511)** Next home ]
+- **[Line 214](../shared.md#copy-a-link-to-this-moment-bbc5cb20)** Copy a link to this moment
+- **[Line 215](../shared.md#full-screen-674fe2ac)** Full screen
+- **Line 215** Full screen Shift F
+- **[Line 220](../shared.md#free-camera-a78ef31f)** Free camera
+- **[Line 221](../shared.md#free-camera-a78ef31f)** Free camera
+- **Line 222** Drag to look. WASD to move, Q and E to sink and rise.
+- **Line 223** Drag to look. Pinch to move closer.
+- **Line 224** Cut the roof and the walls you look through C
+- **[Line 224](../shared.md#cutaway-7fc9b39f)** Cutaway
+- **Line 225** Overview
+- **Line 225** See the whole path from above O
+- **Line 226** Back to shot
+- **[Line 226](../shared.md#esc-52f878ed)** Esc
+- **Line 229** Player
+- **[Line 231](../shared.md#meet-the-companion-core-dee2959b)** Meet the Companion Core.
+- **[Line 233](../shared.md#buy-companion-core-93138143)** Buy Companion Core
+- **[Line 233](../shared.md#buy-core-13d98e3f)** Buy Core
+- **[Line 233](../shared.md#download-companion-9135e363)** Download Companion
+- **[Line 235](../shared.md#replay-c8dae637)** Replay
+- **[Line 237](../shared.md#next-home-97c1d783)** Next home
+- **[Line 241](../shared.md#camera-shot-7c90013b)** Camera shot
+- **[Line 242](../shared.md#time-of-day-318fb174)** Time of day
+- **[Line 245](../shared.md#play-436e6101)** Play
+- **Line 247** Seek
+- **[Line 251](../shared.md#more-controls-83097505)** More controls
+- **[Line 251](../shared.md#speed-path-fly-quality-688dc6cc)** Speed, path, fly, quality
+- **Line 252** Playback
+- **[Line 253](../shared.md#playback-speed-afec2b22)** Playback speed
+- **[Line 253](../shared.md#speed-c372fee9)** Speed
+- **[Line 255](../shared.md#path-62fa5a5b)** Path
+- **Line 255** Show the camera path P
+- **Line 256** Fly
+- **Line 256** Fly the camera yourself F
+- **Line 257** Best quality
+- **[Line 257](../shared.md#best-quality-ambient-occlusion-bloom-a-6262b001)** Best quality: ambient occlusion, bloom and colour grading. Slower on most devices.
+- **[Line 258](../shared.md#previous-home-82c04293)** Previous home
+- **[Line 258](../shared.md#previous-home-e2fea4e9)** Previous home [
+- **[Line 259](../shared.md#next-home-97c1d783)** Next home
+- **[Line 259](../shared.md#next-home-74652511)** Next home ]
+- **[Line 260](../shared.md#full-screen-674fe2ac)** Full screen
+- **[Line 261](../shared.md#about-4efca0d1)** About
+- **[Line 261](../shared.md#about-and-what-the-companion-core-is-6482cb53)** About, and what the Companion Core is
+- **[Line 269](../shared.md#about-4efca0d1)** About
+- **[Line 269](../shared.md#close-7d9eb7ac)** Close
+- **[Line 271](../shared.md#buy-companion-core-93138143)** Buy Companion Core
+- **[Line 271](../shared.md#companion-intelligence-1b68ac15)** Companion Intelligence
+- **[Line 271](../shared.md#download-companion-9135e363)** Download Companion
+- **[Line 274](../shared.md#keyboard-2316810a)** Keyboard
+- **[Line 276](../shared.md#play-or-pause-a78afaff)** Play or pause
+- **[Line 276](../shared.md#space-20eac5aa)** Space
+- **Line 277** Back or forward 1 s (Shift: 5 s)
+- **Line 278** End
+- **[Line 278](../shared.md#home-3a786953)** Home
+- **Line 278** Start or end of the shot
+- **Line 279** Pick a shot
+- **Line 280** Next time of day
+- **Line 281** Show the camera path
+- **[Line 282](../shared.md#fly-the-camera-yourself-2bd58e79)** Fly the camera yourself
+- **[Line 283](../shared.md#move-while-flying-shift-faster-71f85b7a)** Move while flying (Shift: faster)
+- **Line 284** Sink and rise while flying
+- **Line 285** Overview of the whole path
+- **Line 286** Cutaway: open the house while flying
+- **Line 287** Back to the shot
+- **[Line 287](../shared.md#esc-52f878ed)** Esc
+- **Line 288** Previous or next home
+- **[Line 289](../shared.md#full-screen-674fe2ac)** Full screen
+- **[Line 289](../shared.md#shift-2e544a29)** Shift
+- **Line 292** The orange tick on the timeline is where the Companion Core wakes.
+- **Line 559** Lighting · …
+- **Line 561** … Tap for the next time of day
+- **[Line 577](../shared.md#pause-858e4ba7)** Pause
+- **[Line 577](../shared.md#play-436e6101)** Play
+- **[Line 577](../shared.md#play-again-5ef30d27)** Play again
+- **Line 578** Pause Space
+- **Line 578** Play Space
+- **Line 578** Play again Space
+- **Line 610** Play the … shot
+- **Line 699** Playback speed, …×
+- **[Line 782](../shared.md#changing-the-lighting-7a0b0418)** Changing the lighting
+- **[Line 825](../shared.md#best-quality-is-on-playback-may-be-slo-793fc0ed)** Best quality is on. Playback may be slower.
+- **[Line 1103](../shared.md#best-quality-is-on-playback-may-be-slo-793fc0ed)** Best quality is on. Playback may be slower.
+- **[Line 1214](../shared.md#read-the-family-s-story-68f8f699)** Read the family’s story
+- **[Line 1221](../shared.md#loading-dc380888)** Loading
+- **[Line 1235](../shared.md#still-loading-this-home-f43eab55)** Still loading this home
+- **[Line 1235](../shared.md#we-could-not-open-this-home-f190e202)** We could not open this home.
+- **[Line 1307](../shared.md#virtual-homes-2d005740)** … · Virtual homes
+- **Line 1331** …, 3D view
+- **[Line 1350](../shared.md#that-home-could-not-be-opened-a2be2f0a)** That home could not be opened.
+- **[Line 1417](../shared.md#companion-virtual-home-bf45892b)** Companion virtual home
+- **[Line 1419](../shared.md#link-copied-it-opens-at-this-moment-78db9fcb)** Link copied. It opens at this moment.
+- **[Line 1424](../shared.md#link-copied-it-opens-at-this-moment-78db9fcb)** Link copied. It opens at this moment.

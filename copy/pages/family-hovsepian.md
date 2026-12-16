@@ -1,0 +1,544 @@
+# The Hovsepian family · Virtual homes
+
+[Index](../README.md) · [Shared copy](../shared.md)
+
+[Open page](https://codex-five-home-showcase.ci-virtual-home.pages.dev/family/hovsepian) · `/family/hovsepian.html`
+
+[Edit the house script](../houses/bghouse-olcia.md)
+
+## Page copy
+
+- **[Link](../shared.md#skip-to-the-family-9ab848d3)** Skip to the family
+- **[Link](../shared.md#virtual-homes-93705c23)** Virtual homes
+- **[Link](../shared.md#homes-a42d39db)** Homes
+- **[Link](../shared.md#docs-7af023c4)** Docs
+- **[Link](../shared.md#download-companion-9135e363)** Download Companion
+- **[Link](../shared.md#download-d6eafe82)** Download
+- **[Link](../shared.md#buy-companion-core-93138143)** Buy Companion Core
+- **[Link](../shared.md#buy-core-13d98e3f)** Buy Core
+- **[Text](../shared.md#fictional-family-text)** Fictional family. Real software.
+- **[H1](../shared.md#the-hovsepian-family-3c7b3205)** The Hovsepian family
+- **Text** Two grandparents, one grandchild and a Companion Core in the study.
+- **Text** 14 Marlpit Lane, Alderwick
+- **[Link](../shared.md#interactive-3d-tour-9373b78b)** Interactive 3D tour
+- **[Link](../shared.md#take-tour)** Take the tour
+- **[Link](../shared.md#core-cta)** See Companion Core
+- **[Text](../shared.md#the-tour-draws-the-home-in-3d-in-your-55667faf)** The tour draws the home in 3D in your browser.
+- **[H2](../shared.md#gallery-family)** Meet the family
+- **Text** Araxi, a retired teacher, writes the parish newsletter from the study. Hagop, a retired developer, still keeps two consulting clients. Nare, eleven, studies in the small guest bedroom, and one Companion Core in the study serves the household.
+- **[Link](../shared.md#a-559aead0)** A
+- **[Link](../shared.md#araxi-863544fd)** Araxi
+- **[Link](../shared.md#organiser-ed385c36)** Organiser
+- **[Link](../shared.md#h-44bd7ae6)** H
+- **[Link](../shared.md#hagop-a3a6a428)** Hagop
+- **[Link](../shared.md#builder-090940e7)** Builder
+- **[Link](../shared.md#n-8ce86a6a)** N
+- **[Link](../shared.md#nare-af454685)** Nare
+- **[Link](../shared.md#learner-0815286c)** Learner
+- **[Text](../shared.md#a-559aead0)** A
+- **[H2](../shared.md#araxi-863544fd)** Araxi
+- **[Text](../shared.md#organiser-ed385c36)** Organiser
+- **[Text](../shared.md#age-67-032ac908)** Age 67
+- **[Text](../shared.md#study-3ff5620b)** Study
+- **[Link](../shared.md#start-with-a78c1dbf)** Start with
+- **[Link](../shared.md#araxi-863544fd)** Araxi
+- **Text** Retired teacher, runs the parish newsletter.
+- **Text** Saffron
+- **Text** is Araxi’s Hermes agent. Drafts the parish newsletter from the notices Araxi messages to it.
+- **Text** Drafts only. Araxi reads every line and sends the newsletter herself.
+- **[H3](../shared.md#rented-before-on-the-core-now-9ba6aabf)** Rented before, on the Core now
+- **[Text](../shared.md#rented-before-984cc25e)** Rented before
+- **[Item](../shared.md#evernote-5213036e)** Evernote
+- **[Item](../shared.md#google-drive-915ef4ba)** Google Drive
+- **[Item](../shared.md#microsoft-office-033b4ae8)** Microsoft Office
+- **[Item](../shared.md#google-calendar-b074310e)** Google Calendar
+- **[Text](../shared.md#on-the-core-now-2ab07625)** On the Core now
+- **[Link](../shared.md#hermes-66e0988d)** Hermes
+- **[Link](../shared.md#joplin-server-879a6f6a)** Joplin Server
+- **[Link](../shared.md#paperless-ngx-e38793a5)** Paperless-ngx
+- **[Link](../shared.md#libreoffice-4aa3f3b3)** LibreOffice
+- **[Link](../shared.md#baikal-80f2c434)** Baikal
+- **[Link](../shared.md#open-webui-771dded9)** Open WebUI
+- **H3** A sponsor changes the booking
+- **Text** A local bakery moves its newsletter advert to June. Araxi updates the booking note on her laptop. Joplin Server syncs it through the Core.
+- **[Link](../shared.md#joplin-server-879a6f6a)** Joplin Server
+- **[Text](../shared.md#alternative-to-evernote-ca75ad69)** alternative to Evernote
+- **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
+- **H3** Five notices for the parish newsletter
+- **Text** Araxi sends Saffron five public notices for Friday’s issue. Saffron drafts the page using a local model. Araxi checks each sponsor’s name before sending.
+- **[Link](../shared.md#hermes-66e0988d)** Hermes
+- **[Text](../shared.md#scripted-fd4f9ff2)** Scripted
+- **Text** Saffron: “Your five notices are in, in order. Please read them before you send the newsletter.”
+- **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
+- **H3** When does the contract renew?
+- **Text** Araxi moved the contracts from Google Drive to Paperless-ngx on her Core. Hagop calls upstairs for a renewal date. She searches the scans and calls back.
+- **[Link](../shared.md#paperless-ngx-e38793a5)** Paperless-ngx
+- **[Text](../shared.md#alternative-to-google-drive-c6055f0d)** alternative to Google Drive
+- **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
+- **H3** The month’s hours become an invoice
+- **Text** At month’s end Araxi takes the hours from Kimai and writes the invoice in LibreOffice, in her browser. The finished invoice is saved on the Core.
+- **[Link](../shared.md#libreoffice-4aa3f3b3)** LibreOffice
+- **[Link](../shared.md#kimai-ceb4ca59)** Kimai
+- **[Text](../shared.md#alternative-to-microsoft-office-0bca5616)** alternative to Microsoft Office
+- **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
+- **Text** Beside the bread bin
+- **H3** Dinner between client calls
+- **Text** At the kitchen counter, Araxi checks the calendar Baikal keeps in sync on both phones. Hagop’s last call ends at six, just in time for dinner.
+- **[Link](../shared.md#baikal-80f2c434)** Baikal
+- **[Text](../shared.md#alternative-to-google-calendar-6ba3f604)** alternative to Google Calendar
+- **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
+- **Text** Nare’s room
+- **H3** Why does ice float?
+- **Text** Araxi asks a local model in Open WebUI why ice floats. She and Nare try it with an ice cube. Nare records the result in Obsidian.
+- **[Link](../shared.md#open-webui-771dded9)** Open WebUI
+- **[Link](../shared.md#obsidian-9db22d41)** Obsidian
+- **[Text](../shared.md#alternative-to-chatgpt-b513be6c)** alternative to ChatGPT
+- **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
+- **[H3](../shared.md#real-screenshots-of-6bc05d3b)** Real screenshots of
+- **[H3](../shared.md#araxi-863544fd)** Araxi
+- **[H3](../shared.md#s-apps-407ec3ce)** ’s apps
+- **[Item](../shared.md#real-screenshot-of-libreoffice-from-a-c642220f)** Real screenshot of LibreOffice from a Companion Hub QA run. Not a recording of this family.
+- **[Text](../shared.md#h-44bd7ae6)** H
+- **[H2](../shared.md#hagop-a3a6a428)** Hagop
+- **[Text](../shared.md#builder-090940e7)** Builder
+- **[Text](../shared.md#age-70-416f94d4)** Age 70
+- **[Text](../shared.md#family-room-32e160f9)** Family room
+- **[Link](../shared.md#start-with-a78c1dbf)** Start with
+- **[Link](../shared.md#hagop-a3a6a428)** Hagop
+- **Text** Retired developer, two consulting clients.
+- **Text** Walnut
+- **Text** is Hagop’s Hermes agent. Drafts progress notes for Hagop’s two clients from the points he sends.
+- **Text** Drafts only. Hagop reads each note and sends it himself.
+- **[H3](../shared.md#rented-before-on-the-core-now-9ba6aabf)** Rented before, on the Core now
+- **[Text](../shared.md#rented-before-984cc25e)** Rented before
+- **[Item](../shared.md#github-f911e414)** GitHub
+- **[Item](../shared.md#airtable-61a463ae)** Airtable
+- **[Item](../shared.md#trello-bd81ba4e)** Trello
+- **[Item](../shared.md#backblaze-6f63bdc4)** Backblaze
+- **[Item](../shared.md#ring-b3f952e8)** Ring
+- **[Text](../shared.md#on-the-core-now-2ab07625)** On the Core now
+- **[Link](../shared.md#forgejo-f4e62146)** Forgejo
+- **[Link](../shared.md#grist-05e7a904)** Grist
+- **[Link](../shared.md#hermes-66e0988d)** Hermes
+- **[Link](../shared.md#planka-d750bbf1)** Planka
+- **[Link](../shared.md#duplicati-def890a2)** Duplicati
+- **[Link](../shared.md#frigate-744634a2)** Frigate
+- **H3** Reporting scripts due by noon
+- **Text** A client needs Hagop’s reporting scripts by noon. From the loveseat, he pushes them to Forgejo on the Core upstairs.
+- **[Link](../shared.md#forgejo-f4e62146)** Forgejo
+- **[Text](../shared.md#alternative-to-github-723cea80)** alternative to GitHub
+- **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
+- **H3** An hour for the invoice
+- **Text** Hagop logs an hour in Kimai after a client call. He compares the total with his estimate in Grist before Araxi prepares the invoice.
+- **[Link](../shared.md#grist-05e7a904)** Grist
+- **[Link](../shared.md#kimai-ceb4ca59)** Kimai
+- **[Text](../shared.md#alternative-to-airtable-c1af3c42)** alternative to Airtable
+- **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
+- **H3** A missing date in the draft
+- **Text** Hagop sends Walnut three points for a client note. Walnut drafts it using the Core’s local model. Hagop adds the missing date and sends it himself.
+- **[Link](../shared.md#hermes-66e0988d)** Hermes
+- **[Text](../shared.md#scripted-fd4f9ff2)** Scripted
+- **Text** Walnut: “Three points, three paragraphs. One date is blank, so please fill it in before sending.”
+- **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
+- **H3** Two clients, two release dates
+- **Text** The same fix goes to both clients. Hagop moves the first card to testing on his Planka board. The second client wants to wait until Monday.
+- **[Link](../shared.md#planka-d750bbf1)** Planka
+- **[Text](../shared.md#alternative-to-trello-53846213)** alternative to Trello
+- **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
+- **H3** A second copy of the tapes
+- **Text** One of the old tapes snapped during the transfer. Hagop uses Duplicati to back up the finished films to a separate disk beside the Core.
+- **[Link](../shared.md#duplicati-def890a2)** Duplicati
+- **[Text](../shared.md#alternative-to-backblaze-2d4ce8ce)** alternative to Backblaze
+- **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
+- **Text** Out by the drive
+- **H3** Did the recycling lorry come?
+- **Text** Hagop and Araxi remember Tuesday differently. Hagop checks the driveway footage in Frigate on the Core to see whether the recycling lorry came.
+- **[Link](../shared.md#frigate-744634a2)** Frigate
+- **[Text](../shared.md#alternative-to-ring-3d4a4c1e)** alternative to Ring
+- **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
+- **[H3](../shared.md#real-screenshots-of-6bc05d3b)** Real screenshots of
+- **[H3](../shared.md#hagop-a3a6a428)** Hagop
+- **[H3](../shared.md#s-apps-407ec3ce)** ’s apps
+- **[Item](../shared.md#real-screenshot-of-forgejo-from-a-comp-d0917fb9)** Real screenshot of Forgejo from a Companion Hub QA run. Not a recording of this family.
+- **[Item](../shared.md#real-screenshot-of-grist-from-a-compan-9a8a12d1)** Real screenshot of Grist from a Companion Hub QA run. Not a recording of this family.
+- **[Text](../shared.md#n-8ce86a6a)** N
+- **[H2](../shared.md#nare-af454685)** Nare
+- **[Text](../shared.md#learner-0815286c)** Learner
+- **[Text](../shared.md#age-11-4f9939d3)** Age 11
+- **[Text](../shared.md#guest-bedroom-3d216585)** Guest bedroom
+- **[Link](../shared.md#start-with-a78c1dbf)** Start with
+- **[Link](../shared.md#nare-af454685)** Nare
+- **[Text](../shared.md#primary-school-a5983501)** Primary school.
+- **[H3](../shared.md#rented-before-on-the-core-now-9ba6aabf)** Rented before, on the Core now
+- **[Text](../shared.md#rented-before-984cc25e)** Rented before
+- **[Item](../shared.md#cozi-daa1146d)** Cozi
+- **[Item](../shared.md#kindle-b1bc5645)** Kindle
+- **[Item](../shared.md#plex-f9624fd5)** Plex
+- **[Item](../shared.md#google-translate-47a414e6)** Google Translate
+- **[Text](../shared.md#on-the-core-now-2ab07625)** On the Core now
+- **[Link](../shared.md#homehub-666510a5)** HomeHub
+- **[Link](../shared.md#booklore-c484f328)** BookLore
+- **[Link](../shared.md#jellyfin-8e03b3c2)** Jellyfin
+- **[Link](../shared.md#razzia-fe1e44e9)** Razzia
+- **[Link](../shared.md#libretranslate-3c04e287)** LibreTranslate
+- **Text** Beside the bread bin
+- **H3** A pudding sends Hagop shopping
+- **Text** Friday’s pudding needs apricots, so Nare adds them to the household list in HomeHub. Hagop picks the list up on his way out to the shop.
+- **[Link](../shared.md#homehub-666510a5)** HomeHub
+- **[Text](../shared.md#alternative-to-cozi-829991a6)** alternative to Cozi
+- **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
+- **H3** Nare reads beside Hagop
+- **Text** After school, Nare curls up beside Hagop on the loveseat. She opens her class novel in BookLore while he reads his own book.
+- **[Link](../shared.md#booklore-c484f328)** BookLore
+- **[Text](../shared.md#alternative-to-kindle-8c86e5ad)** alternative to Kindle
+- **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
+- **H3** Nare picks the next clip
+- **Text** On Saturday morning Nare picks a clip from Hagop’s digitised holiday tapes. Jellyfin plays it from the Core to the family room TV.
+- **[Link](../shared.md#jellyfin-8e03b3c2)** Jellyfin
+- **[Text](../shared.md#alternative-to-plex-cade3e94)** alternative to Plex
+- **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
+- **Text** Nare’s room
+- **H3** A lighthouse quiz for her grandparents
+- **Text** From her room, Nare hosts a lighthouse quiz she wrote in Razzia. The Core runs the game. Araxi and Hagop answer on their own devices.
+- **[Link](../shared.md#razzia-fe1e44e9)** Razzia
+- **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
+- **Text** Nare’s room
+- **H3** A letter to a pen pal
+- **Text** Nare writes her pen pal a letter in Spanish. Then she uses LibreTranslate on the Core to check a few sentences.
+- **[Link](../shared.md#libretranslate-3c04e287)** LibreTranslate
+- **[Text](../shared.md#alternative-to-google-translate-b2fab1a7)** alternative to Google Translate
+- **[Text](../shared.md#language-models-are-downloaded-once-e73f74ff)** Language models are downloaded once.
+- **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
+- **[H2](../shared.md#the-home-36476585)** The home
+- **[Item](../shared.md#2-storeys-9c1a3a41)** 2 storeys
+- **[Item](../shared.md#225-m-34ec208e)** 225 m²
+- **[Item](../shared.md#14-rooms-a4950a55)** 14 rooms
+- **[Link](../shared.md#garage-level-db0830fb)** Garage level
+- **[Link](../shared.md#main-floor-1e18a5a3)** Main floor
+- **[Text](../shared.md#garage-level-db0830fb)** Garage level
+- **Text** Hagop in the family room, Nare in the guest bedroom
+- **[Text](../shared.md#scroll-the-plan-sideways-to-see-all-of-1718f6ba)** Scroll the plan sideways to see all of it.
+- **[Link](../shared.md#h-44bd7ae6)** H
+- **[Link](../shared.md#n-8ce86a6a)** N
+- **[Text](../shared.md#main-floor-1e18a5a3)** Main floor
+- **Text** Araxi in the study
+- **[Text](../shared.md#scroll-the-plan-sideways-to-see-all-of-1718f6ba)** Scroll the plan sideways to see all of it.
+- **[Link](../shared.md#a-559aead0)** A
+- **[Text](../shared.md#a-diagram-of-the-rooms-drawn-from-the-fdbe33c4)** A diagram of the rooms, drawn from the home’s layout. It leaves out walls, doors and stairs. The pins show the room each person uses, and a square marks the Companion Core.
+- **[H2](../shared.md#what-runs-on-the-core-2929fee1)** What runs on the Core
+- **[Text](../shared.md#which-service-do-you-use-today-find-it-695238e6)** Which service do you use today? Find it below, then open the app’s Hub listing to check its privacy label.
+- **[Text](../shared.md#companion-hub-lists-these-apps-at-no-c-1f4a63d3)** Companion Hub lists these apps at no charge. Hardware, hosting, licenses and connected services can cost extra. Listings checked 2026-12-16.
+- **[Link](../shared.md#hermes-66e0988d)** Hermes
+- **[Item](../shared.md#from-nous-research-c619b4a6)** From Nous Research
+- **[Summary](../shared.md#privacy-label-cd25bcbe)** Privacy label
+- **[Text](../shared.md#data-categories-on-the-hub-label-inclu-3d795b98)** Data categories on the Hub label include user content, identifiers, app performance and error data.
+- **[Link](../shared.md#joplin-server-879a6f6a)** Joplin Server
+- **[Item](../shared.md#alternative-to-evernote-b089724c)** Alternative to Evernote
+- **[Summary](../shared.md#privacy-label-cd25bcbe)** Privacy label
+- **[Text](../shared.md#data-categories-on-the-hub-label-inclu-394825b2)** Data categories on the Hub label include contact details, identifiers, user content, sensitive information.
+- **[Link](../shared.md#paperless-ngx-e38793a5)** Paperless-ngx
+- **[Item](../shared.md#alternative-to-google-drive-5d824b8a)** Alternative to Google Drive
+- **[Summary](../shared.md#privacy-label-cd25bcbe)** Privacy label
+- **[Text](../shared.md#data-categories-on-the-hub-label-inclu-394825b2)** Data categories on the Hub label include contact details, identifiers, user content, sensitive information.
+- **[Link](../shared.md#libreoffice-4aa3f3b3)** LibreOffice
+- **[Item](../shared.md#alternative-to-microsoft-office-500dc487)** Alternative to Microsoft Office
+- **[Summary](../shared.md#privacy-label-cd25bcbe)** Privacy label
+- **[Text](../shared.md#data-categories-on-the-hub-label-inclu-a0384b72)** Data categories on the Hub label include user content.
+- **[Link](../shared.md#baikal-80f2c434)** Baikal
+- **[Item](../shared.md#alternative-to-google-calendar-6eba4d72)** Alternative to Google Calendar
+- **[Summary](../shared.md#privacy-label-cd25bcbe)** Privacy label
+- **[Text](../shared.md#data-categories-on-the-hub-label-inclu-fbf1ec1d)** Data categories on the Hub label include contact details, contacts, identifiers, user content.
+- **[Link](../shared.md#homehub-666510a5)** HomeHub
+- **[Item](../shared.md#alternative-to-cozi-d6e740c6)** Alternative to Cozi
+- **[Summary](../shared.md#privacy-label-cd25bcbe)** Privacy label
+- **[Text](../shared.md#data-categories-on-the-hub-label-inclu-3b91463b)** Data categories on the Hub label include identifiers, user content, financial information, location.
+- **[Link](../shared.md#forgejo-f4e62146)** Forgejo
+- **[Item](../shared.md#alternative-to-github-965363d5)** Alternative to GitHub
+- **[Summary](../shared.md#privacy-label-cd25bcbe)** Privacy label
+- **[Text](../shared.md#data-categories-on-the-hub-label-inclu-40115636)** Data categories on the Hub label include contact details, identifiers, user content, usage data.
+- **[Link](../shared.md#grist-05e7a904)** Grist
+- **[Item](../shared.md#alternative-to-airtable-355205f7)** Alternative to Airtable
+- **[Summary](../shared.md#privacy-label-cd25bcbe)** Privacy label
+- **[Text](../shared.md#data-categories-on-the-hub-label-inclu-9783c791)** Data categories on the Hub label include user content, contact details, identifiers.
+- **[Link](../shared.md#booklore-c484f328)** BookLore
+- **[Item](../shared.md#alternative-to-kindle-a56b0b82)** Alternative to Kindle
+- **[Summary](../shared.md#privacy-label-cd25bcbe)** Privacy label
+- **[Text](../shared.md#data-categories-on-the-hub-label-inclu-1002c8f7)** Data categories on the Hub label include user content, identifiers, contact details.
+- **[Link](../shared.md#planka-d750bbf1)** Planka
+- **[Item](../shared.md#alternative-to-trello-d8736cfe)** Alternative to Trello
+- **[Summary](../shared.md#privacy-label-cd25bcbe)** Privacy label
+- **[Text](../shared.md#data-categories-on-the-hub-label-inclu-5840f409)** Data categories on the Hub label include user content, identifiers, usage data, contact details.
+- **[Link](../shared.md#jellyfin-8e03b3c2)** Jellyfin
+- **[Item](../shared.md#alternative-to-plex-1d6d0a33)** Alternative to Plex
+- **[Summary](../shared.md#privacy-label-cd25bcbe)** Privacy label
+- **[Text](../shared.md#data-categories-on-the-hub-label-inclu-d17faab4)** Data categories on the Hub label include identifiers, user content, usage data.
+- **[Link](../shared.md#duplicati-def890a2)** Duplicati
+- **[Item](../shared.md#alternative-to-backblaze-bb14e0fa)** Alternative to Backblaze
+- **[Summary](../shared.md#privacy-label-cd25bcbe)** Privacy label
+- **[Text](../shared.md#data-categories-on-the-hub-label-inclu-9ac11d31)** Data categories on the Hub label include user content, sensitive information.
+- **[Link](../shared.md#razzia-fe1e44e9)** Razzia
+- **[Summary](../shared.md#privacy-label-cd25bcbe)** Privacy label
+- **[Text](../shared.md#data-categories-on-the-hub-label-inclu-429b8fff)** Data categories on the Hub label include identifiers, user content.
+- **[Link](../shared.md#open-webui-771dded9)** Open WebUI
+- **[Item](../shared.md#alternative-to-chatgpt-7ccb037e)** Alternative to ChatGPT
+- **[Summary](../shared.md#privacy-label-cd25bcbe)** Privacy label
+- **[Text](../shared.md#data-categories-on-the-hub-label-inclu-d17faab4)** Data categories on the Hub label include identifiers, user content, usage data.
+- **[Link](../shared.md#libretranslate-3c04e287)** LibreTranslate
+- **[Item](../shared.md#alternative-to-google-translate-ddcb58ee)** Alternative to Google Translate
+- **[Summary](../shared.md#privacy-label-cd25bcbe)** Privacy label
+- **[Text](../shared.md#data-categories-on-the-hub-label-inclu-429b8fff)** Data categories on the Hub label include identifiers, user content.
+- **[Link](../shared.md#frigate-744634a2)** Frigate
+- **[Item](../shared.md#alternative-to-ring-0bc7cbd1)** Alternative to Ring
+- **[Summary](../shared.md#privacy-label-cd25bcbe)** Privacy label
+- **[Text](../shared.md#data-categories-on-the-hub-label-inclu-1a73a256)** Data categories on the Hub label include identifiers, sensitive information, user content.
+- **[Link](../shared.md#kimai-ceb4ca59)** Kimai
+- **[Summary](../shared.md#privacy-label-cd25bcbe)** Privacy label
+- **[Text](../shared.md#data-categories-on-the-hub-label-inclu-1888f119)** Data categories on the Hub label include contact details, financial information, user content, identifiers, usage data.
+- **[Link](../shared.md#obsidian-9db22d41)** Obsidian
+- **[Summary](../shared.md#privacy-label-cd25bcbe)** Privacy label
+- **[Text](../shared.md#data-categories-on-the-hub-label-inclu-a0384b72)** Data categories on the Hub label include user content.
+- **[Text](../shared.md#the-other-apps-in-these-stories-are-ma-a08556b9)** The other apps in these stories are made by other people, most of them open-source projects. Companion Intelligence did not make them. A logo belongs to its project. It shows which app is named beside it.
+- **[H2](../shared.md#how-it-runs-934baec2)** How it runs
+- **[Text](../shared.md#two-pieces-do-the-work-one-runs-on-the-7fb99b20)** Two pieces do the work. One runs on the Core. The other keeps track of your devices.
+- **[H3](../shared.md#companion-hub-31815573)** Companion Hub
+- **[Text](../shared.md#companion-hub-is-where-you-install-app-b2c8f73b)** Companion Hub is where you install apps on the Core. Pick one in the Companion Hub store and Hub sets it up. Installing apps uses the internet.
+- **[Item](../shared.md#real-screenshot-of-companion-hub-from-b7dc3acb)** Real screenshot of Companion Hub from a product tutorial capture. Not a recording of this family.
+- **[Item](../shared.md#real-screenshot-of-companion-hub-from-09564aa9)** Real screenshot of Companion Hub from a product tutorial capture, with sample data. The disk, CPU and memory figures are the capture machine's, not a Companion Core spec. Not a recording of this family.
+- **[H3](../shared.md#companion-account-8e331b8d)** Companion account
+- **[Text](../shared.md#your-companion-account-pairs-your-devi-fb9fa02f)** Your Companion account pairs your devices with the Hub and lists them. The apps and their files stay on the Core.
+- **[Item](../shared.md#real-screenshot-of-the-companion-accou-bfc622cc)** Real screenshot of the Companion account page from a product tutorial capture, with sample data. Not a recording of this family.
+- **[Item](../shared.md#real-screenshot-of-the-companion-accou-bfc622cc)** Real screenshot of the Companion account page from a product tutorial capture, with sample data. Not a recording of this family.
+- **[H2](../shared.md#how-the-core-starts-ccfdd1c1)** How the Core starts
+- **[Item](../shared.md#1-6b86b273)** 1
+- **[H3](../shared.md#plug-it-in-1afed767)** Plug it in.
+- **[Text](../shared.md#the-parcel-holds-the-companion-core-a-04829dfe)** The parcel holds the Companion Core, a power cable, a quick-start guide and a recovery USB drive. Companion OS is already on its drive. Plug it in and press the button.
+- **[Item](../shared.md#2-d4735e3a)** 2
+- **[H3](../shared.md#join-its-wi-fi-7ec6b2ef)** Join its Wi-Fi.
+- **[Text](../shared.md#the-core-opens-its-own-wi-fi-network-j-ea545501)** The Core opens its own Wi-Fi network. Join it from a phone, choose your home network from the list and enter its password.
+- **[Item](../shared.md#3-4e074085)** 3
+- **[H3](../shared.md#pick-your-apps-and-run-a439eea5)** Pick your apps and run.
+- **[Text](../shared.md#in-the-companion-hub-store-pick-your-f-10abb153)** In the Companion Hub store, pick your first agents and apps. Then walk away. Installing apps uses the internet.
+- **[Text](../shared.md#internet-steps-text)** Some steps use the internet: installing apps from the Companion Hub store, and any website or messaging service your agent talks to.
+- **[Link](../shared.md#previous-family-1bf2f121)** Previous family
+- **[Link](../shared.md#the-whitaker-family-d0676781)** The Whitaker family
+- **[Link](../shared.md#next-family-540b4600)** Next family
+- **[Link](../shared.md#the-nwachukwu-family-0ed7a20d)** The Nwachukwu family
+- **[H2](../shared.md#signoff-text)** UnCloud your life.
+- **Text** Your newsletter, client files, old films and homework can sit on a Companion Core at home. Browse the Companion Hub store and pick your first apps.
+- **[Link](../shared.md#compare-alternatives)** Compare alternatives
+- **[Link](../shared.md#core-cta)** See Companion Core
+- **[Link](../shared.md#open-the-picture-at-full-size-f0d3b002)** Open the picture at full size
+- **[Button](../shared.md#close-7d9eb7ac)** Close
+- **[Link](../shared.md#take-tour)** Take the tour
+- **[Text](../shared.md#companion-intelligence-1b68ac15)** Companion Intelligence
+- **[Link](../shared.md#virtual-homes-93705c23)** Virtual homes
+- **[Link](../shared.md#ci-computer-d66bf7ec)** ci.computer
+- **[Link](../shared.md#buy-companion-core-93138143)** Buy Companion Core
+- **[Link](../shared.md#download-companion-9135e363)** Download Companion
+- **[Link](../shared.md#docs-7af023c4)** Docs
+- **[Link](../shared.md#companion-hub-store-12568a5a)** Companion Hub store
+- **[Link](../shared.md#privacy-54a57c31)** Privacy
+- **[Link](../shared.md#terms-ede54899)** Terms
+- **[Text](../shared.md#fictional-family-text)** Fictional family. Real software.
+- **[Text](../shared.md#the-families-on-this-site-are-made-up-4c39c65d)** The families on this site are made up. They are not customers.
+- **[Text](../shared.md#launch-not-offer-text)** This site is not an offer for sale. See ci.computer for current Companion Core models and product details.
+- **[Text](../shared.md#scripted-scenes-text)** Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.
+- **[Text](../shared.md#stylised-art-text)** The Companion Core is drawn as a stylised illustration, not a photograph.
+- **[Text](../shared.md#attribution-agents-text)** Hermes is from Nous Research. OpenClaw is from the OpenClaw Foundation. Companion Hub packages both.
+- **[Text](../shared.md#not-frontier-text)** A Core runs capable open models, not the largest frontier models. If you need the best model in the world this month, a subscription buys that.
+- **[Text](../shared.md#apps-availability-text)** Apps shown are in the Companion Hub store at the time of writing. Availability can change.
+- **[Text](../shared.md#names-owners-text)** Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied.
+- **[Text](../shared.md#names-logos-owners-text)** Product names, logos and brands are the property of their owners. Naming them does not imply endorsement.
+- **[Text](../shared.md#the-home-is-4fd2f4a6)** The home is
+- **[Link](../shared.md#twin-gable-house-7f7a0ed6)** Twin Gable House
+- **[Text](../shared.md#2026-lifescope-inc-dba-companion-intel-3d9cef2e)** © 2026 LifeScope Inc., DBA Companion Intelligence.
+
+## Metadata
+
+- **[Title](../shared.md#the-hovsepian-family-virtual-homes-b59ccac3)** The Hovsepian family · Virtual homes
+- **[description](../shared.md#two-grandparents-one-grandchild-and-a-ba5ab2be)** Two grandparents, one grandchild and a Companion Core in the study. Fictional family. Real software.
+- **[og:title](../shared.md#the-hovsepian-family-virtual-homes-b59ccac3)** The Hovsepian family · Virtual homes
+- **[og:description](../shared.md#two-grandparents-one-grandchild-and-a-ba5ab2be)** Two grandparents, one grandchild and a Companion Core in the study. Fictional family. Real software.
+- **[og:image:alt](../shared.md#an-aerial-view-of-the-hovsepian-family-af6e0d54)** An aerial view of the Hovsepian family home, rendered in the browser. Fictional family. Real software.
+- **[twitter:title](../shared.md#the-hovsepian-family-virtual-homes-b59ccac3)** The Hovsepian family · Virtual homes
+- **[twitter:description](../shared.md#two-grandparents-one-grandchild-and-a-ba5ab2be)** Two grandparents, one grandchild and a Companion Core in the study. Fictional family. Real software.
+
+## Accessibility and tooltips
+
+- **[aria-label](../shared.md#companion-intelligence-1b68ac15)** Companion Intelligence
+- **[aria-label](../shared.md#site-fa795581)** Site
+- **aria-label** Take the tour of the Hovsepian family home, in 3D
+- **[alt](../shared.md#an-aerial-view-of-the-hovsepian-family-af6e0d54)** An aerial view of the Hovsepian family home, rendered in the browser. Fictional family. Real software.
+- **[aria-label](../shared.md#the-family-55bb6cb1)** The family
+- **aria-label** Araxi, Organiser
+- **aria-label** Hagop, Builder
+- **aria-label** Nare, Learner
+- **[aria-label](../shared.md#hermes-on-companion-hub-opens-in-a-new-c80a0ba2)** Hermes on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#hermes-logo-e05baf22)** Hermes logo
+- **[aria-label](../shared.md#joplin-server-on-companion-hub-opens-i-eba00b43)** Joplin Server on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#joplin-server-logo-5f01d1b1)** Joplin Server logo
+- **[aria-label](../shared.md#paperless-ngx-on-companion-hub-opens-i-f9dfcb45)** Paperless-ngx on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#paperless-ngx-logo-b4eaf696)** Paperless-ngx logo
+- **[aria-label](../shared.md#libreoffice-on-companion-hub-opens-in-6fcb61ad)** LibreOffice on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#libreoffice-logo-64fde1e2)** LibreOffice logo
+- **[aria-label](../shared.md#baikal-on-companion-hub-opens-in-a-new-ed54b178)** Baikal on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#baikal-logo-c4526032)** Baikal logo
+- **[aria-label](../shared.md#open-webui-on-companion-hub-opens-in-a-2ee7c78b)** Open WebUI on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#open-webui-logo-d631d0e3)** Open WebUI logo
+- **[aria-label](../shared.md#joplin-server-on-companion-hub-opens-i-eba00b43)** Joplin Server on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#joplin-server-logo-5f01d1b1)** Joplin Server logo
+- **aria-label** Watch this moment, A sponsor changes the booking
+- **[aria-label](../shared.md#hermes-on-companion-hub-opens-in-a-new-c80a0ba2)** Hermes on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#hermes-logo-e05baf22)** Hermes logo
+- **aria-label** Watch this moment, Five notices for the parish newsletter
+- **[aria-label](../shared.md#paperless-ngx-on-companion-hub-opens-i-f9dfcb45)** Paperless-ngx on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#paperless-ngx-logo-b4eaf696)** Paperless-ngx logo
+- **aria-label** Watch this moment, When does the contract renew?
+- **[aria-label](../shared.md#libreoffice-on-companion-hub-opens-in-6fcb61ad)** LibreOffice on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#libreoffice-logo-64fde1e2)** LibreOffice logo
+- **[aria-label](../shared.md#kimai-on-companion-hub-opens-in-a-new-bb283387)** Kimai on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#kimai-logo-5c5720a8)** Kimai logo
+- **aria-label** Watch this moment, The month’s hours become an invoice
+- **[aria-label](../shared.md#baikal-on-companion-hub-opens-in-a-new-ed54b178)** Baikal on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#baikal-logo-c4526032)** Baikal logo
+- **aria-label** Watch this moment, Dinner between client calls
+- **[aria-label](../shared.md#open-webui-on-companion-hub-opens-in-a-2ee7c78b)** Open WebUI on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#open-webui-logo-d631d0e3)** Open WebUI logo
+- **[aria-label](../shared.md#obsidian-on-companion-hub-opens-in-a-n-294a517f)** Obsidian on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#obsidian-logo-9ab3e5eb)** Obsidian logo
+- **aria-label** Watch this moment, Why does ice float?
+- **[aria-label](../shared.md#open-a-larger-screenshot-libreoffice-6d1fde39)** Open a larger screenshot, LibreOffice
+- **[alt](../shared.md#libreoffice-start-centre-in-a-browser-4eeb2bfe)** LibreOffice start centre in a browser
+- **[aria-label](../shared.md#forgejo-on-companion-hub-opens-in-a-ne-d071d74c)** Forgejo on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#forgejo-logo-80a39994)** Forgejo logo
+- **[aria-label](../shared.md#grist-on-companion-hub-opens-in-a-new-5ca34e37)** Grist on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#grist-logo-a69ce8ab)** Grist logo
+- **[aria-label](../shared.md#hermes-on-companion-hub-opens-in-a-new-c80a0ba2)** Hermes on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#hermes-logo-e05baf22)** Hermes logo
+- **[aria-label](../shared.md#planka-on-companion-hub-opens-in-a-new-edc6eca5)** Planka on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#planka-logo-fe61e557)** Planka logo
+- **[aria-label](../shared.md#duplicati-on-companion-hub-opens-in-a-977c6a23)** Duplicati on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#duplicati-logo-7c27d534)** Duplicati logo
+- **[aria-label](../shared.md#frigate-on-companion-hub-opens-in-a-ne-935ac490)** Frigate on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#frigate-logo-604f5db4)** Frigate logo
+- **[aria-label](../shared.md#forgejo-on-companion-hub-opens-in-a-ne-d071d74c)** Forgejo on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#forgejo-logo-80a39994)** Forgejo logo
+- **aria-label** Watch this moment, Reporting scripts due by noon
+- **[aria-label](../shared.md#grist-on-companion-hub-opens-in-a-new-5ca34e37)** Grist on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#grist-logo-a69ce8ab)** Grist logo
+- **[aria-label](../shared.md#kimai-on-companion-hub-opens-in-a-new-bb283387)** Kimai on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#kimai-logo-5c5720a8)** Kimai logo
+- **aria-label** Watch this moment, An hour for the invoice
+- **[aria-label](../shared.md#hermes-on-companion-hub-opens-in-a-new-c80a0ba2)** Hermes on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#hermes-logo-e05baf22)** Hermes logo
+- **aria-label** Watch this moment, A missing date in the draft
+- **[aria-label](../shared.md#planka-on-companion-hub-opens-in-a-new-edc6eca5)** Planka on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#planka-logo-fe61e557)** Planka logo
+- **aria-label** Watch this moment, Two clients, two release dates
+- **[aria-label](../shared.md#duplicati-on-companion-hub-opens-in-a-977c6a23)** Duplicati on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#duplicati-logo-7c27d534)** Duplicati logo
+- **aria-label** Watch this moment, A second copy of the tapes
+- **[aria-label](../shared.md#frigate-on-companion-hub-opens-in-a-ne-935ac490)** Frigate on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#frigate-logo-604f5db4)** Frigate logo
+- **aria-label** Watch this moment, Did the recycling lorry come?
+- **[aria-label](../shared.md#open-a-larger-screenshot-forgejo-9bb63c9e)** Open a larger screenshot, Forgejo
+- **[alt](../shared.md#forgejo-home-page-in-a-browser-630e9233)** Forgejo home page in a browser
+- **[aria-label](../shared.md#open-a-larger-screenshot-grist-75e3d28f)** Open a larger screenshot, Grist
+- **[alt](../shared.md#grist-welcome-page-in-a-browser-814b29f3)** Grist welcome page in a browser
+- **[aria-label](../shared.md#homehub-on-companion-hub-opens-in-a-ne-6192342d)** HomeHub on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#homehub-logo-a7f3f2f0)** HomeHub logo
+- **[aria-label](../shared.md#booklore-on-companion-hub-opens-in-a-n-13779292)** BookLore on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#booklore-logo-a9e3b7b9)** BookLore logo
+- **[aria-label](../shared.md#jellyfin-on-companion-hub-opens-in-a-n-697211cb)** Jellyfin on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#jellyfin-logo-44ed2196)** Jellyfin logo
+- **[aria-label](../shared.md#razzia-on-companion-hub-opens-in-a-new-542d700a)** Razzia on Companion Hub (opens in a new tab)
+- **[aria-label](../shared.md#libretranslate-on-companion-hub-opens-fb976125)** LibreTranslate on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#libretranslate-logo-4580d185)** LibreTranslate logo
+- **[aria-label](../shared.md#homehub-on-companion-hub-opens-in-a-ne-6192342d)** HomeHub on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#homehub-logo-a7f3f2f0)** HomeHub logo
+- **aria-label** Watch this moment, A pudding sends Hagop shopping
+- **[aria-label](../shared.md#booklore-on-companion-hub-opens-in-a-n-13779292)** BookLore on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#booklore-logo-a9e3b7b9)** BookLore logo
+- **aria-label** Watch this moment, Nare reads beside Hagop
+- **[aria-label](../shared.md#jellyfin-on-companion-hub-opens-in-a-n-697211cb)** Jellyfin on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#jellyfin-logo-44ed2196)** Jellyfin logo
+- **aria-label** Watch this moment, Nare picks the next clip
+- **[aria-label](../shared.md#razzia-on-companion-hub-opens-in-a-new-542d700a)** Razzia on Companion Hub (opens in a new tab)
+- **aria-label** Watch this moment, A lighthouse quiz for her grandparents
+- **[aria-label](../shared.md#libretranslate-on-companion-hub-opens-fb976125)** LibreTranslate on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#libretranslate-logo-4580d185)** LibreTranslate logo
+- **aria-label** Watch this moment, A letter to a pen pal
+- **[aria-label](../shared.md#the-home-in-numbers-ec5771c9)** The home in numbers
+- **[aria-label](../shared.md#floors-f20080f9)** Floors
+- **aria-label** Garage level plan. It scrolls sideways on a small screen.
+- **title** Hagop, Family room
+- **aria-label** Hagop, in the family room. Go to Hagop’s story
+- **title** Nare, Guest bedroom
+- **aria-label** Nare, in the guest bedroom. Go to Nare’s story
+- **[aria-label](../shared.md#main-floor-plan-it-scrolls-sideways-on-36d9119c)** Main floor plan. It scrolls sideways on a small screen.
+- **title** Araxi, Study
+- **aria-label** Araxi, in the study. Go to Araxi’s story
+- **[aria-label](../shared.md#hermes-on-companion-hub-opens-in-a-new-c80a0ba2)** Hermes on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#hermes-logo-e05baf22)** Hermes logo
+- **[aria-label](../shared.md#privacy-label-for-hermes-d5108544)** Privacy label for Hermes
+- **[aria-label](../shared.md#joplin-server-on-companion-hub-opens-i-eba00b43)** Joplin Server on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#joplin-server-logo-5f01d1b1)** Joplin Server logo
+- **[aria-label](../shared.md#privacy-label-for-joplin-server-88217a38)** Privacy label for Joplin Server
+- **[aria-label](../shared.md#paperless-ngx-on-companion-hub-opens-i-f9dfcb45)** Paperless-ngx on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#paperless-ngx-logo-b4eaf696)** Paperless-ngx logo
+- **[aria-label](../shared.md#privacy-label-for-paperless-ngx-0b0cc9d4)** Privacy label for Paperless-ngx
+- **[aria-label](../shared.md#libreoffice-on-companion-hub-opens-in-6fcb61ad)** LibreOffice on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#libreoffice-logo-64fde1e2)** LibreOffice logo
+- **[aria-label](../shared.md#privacy-label-for-libreoffice-acd6fb01)** Privacy label for LibreOffice
+- **[aria-label](../shared.md#baikal-on-companion-hub-opens-in-a-new-ed54b178)** Baikal on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#baikal-logo-c4526032)** Baikal logo
+- **[aria-label](../shared.md#privacy-label-for-baikal-5357618e)** Privacy label for Baikal
+- **[aria-label](../shared.md#homehub-on-companion-hub-opens-in-a-ne-6192342d)** HomeHub on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#homehub-logo-a7f3f2f0)** HomeHub logo
+- **[aria-label](../shared.md#privacy-label-for-homehub-cee529d0)** Privacy label for HomeHub
+- **[aria-label](../shared.md#forgejo-on-companion-hub-opens-in-a-ne-d071d74c)** Forgejo on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#forgejo-logo-80a39994)** Forgejo logo
+- **[aria-label](../shared.md#privacy-label-for-forgejo-5396eafb)** Privacy label for Forgejo
+- **[aria-label](../shared.md#grist-on-companion-hub-opens-in-a-new-5ca34e37)** Grist on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#grist-logo-a69ce8ab)** Grist logo
+- **[aria-label](../shared.md#privacy-label-for-grist-cdff1892)** Privacy label for Grist
+- **[aria-label](../shared.md#booklore-on-companion-hub-opens-in-a-n-13779292)** BookLore on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#booklore-logo-a9e3b7b9)** BookLore logo
+- **[aria-label](../shared.md#privacy-label-for-booklore-ac2daaaa)** Privacy label for BookLore
+- **[aria-label](../shared.md#planka-on-companion-hub-opens-in-a-new-edc6eca5)** Planka on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#planka-logo-fe61e557)** Planka logo
+- **[aria-label](../shared.md#privacy-label-for-planka-3d750be5)** Privacy label for Planka
+- **[aria-label](../shared.md#jellyfin-on-companion-hub-opens-in-a-n-697211cb)** Jellyfin on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#jellyfin-logo-44ed2196)** Jellyfin logo
+- **[aria-label](../shared.md#privacy-label-for-jellyfin-7bde40ce)** Privacy label for Jellyfin
+- **[aria-label](../shared.md#duplicati-on-companion-hub-opens-in-a-977c6a23)** Duplicati on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#duplicati-logo-7c27d534)** Duplicati logo
+- **[aria-label](../shared.md#privacy-label-for-duplicati-08399e39)** Privacy label for Duplicati
+- **[aria-label](../shared.md#razzia-on-companion-hub-opens-in-a-new-542d700a)** Razzia on Companion Hub (opens in a new tab)
+- **[aria-label](../shared.md#privacy-label-for-razzia-a13e6061)** Privacy label for Razzia
+- **[aria-label](../shared.md#open-webui-on-companion-hub-opens-in-a-2ee7c78b)** Open WebUI on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#open-webui-logo-d631d0e3)** Open WebUI logo
+- **[aria-label](../shared.md#privacy-label-for-open-webui-86c30c22)** Privacy label for Open WebUI
+- **[aria-label](../shared.md#libretranslate-on-companion-hub-opens-fb976125)** LibreTranslate on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#libretranslate-logo-4580d185)** LibreTranslate logo
+- **[aria-label](../shared.md#privacy-label-for-libretranslate-02b889a6)** Privacy label for LibreTranslate
+- **[aria-label](../shared.md#frigate-on-companion-hub-opens-in-a-ne-935ac490)** Frigate on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#frigate-logo-604f5db4)** Frigate logo
+- **[aria-label](../shared.md#privacy-label-for-frigate-959b40c9)** Privacy label for Frigate
+- **[aria-label](../shared.md#kimai-on-companion-hub-opens-in-a-new-bb283387)** Kimai on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#kimai-logo-5c5720a8)** Kimai logo
+- **[aria-label](../shared.md#privacy-label-for-kimai-90a77ecb)** Privacy label for Kimai
+- **[aria-label](../shared.md#obsidian-on-companion-hub-opens-in-a-n-294a517f)** Obsidian on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#obsidian-logo-9ab3e5eb)** Obsidian logo
+- **[aria-label](../shared.md#privacy-label-for-obsidian-02b74fd1)** Privacy label for Obsidian
+- **[aria-label](../shared.md#open-a-larger-screenshot-companion-hub-b2484afa)** Open a larger screenshot, Companion Hub
+- **[alt](../shared.md#companion-hub-store-showing-the-featur-de86cf2e)** Companion Hub store showing the Featured apps
+- **[aria-label](../shared.md#open-a-larger-screenshot-companion-hub-b2484afa)** Open a larger screenshot, Companion Hub
+- **[alt](../shared.md#companion-hub-home-with-five-installed-40ae3f0e)** Companion Hub home with five installed apps and three system meters
+- **[aria-label](../shared.md#open-a-larger-screenshot-the-companion-83a4a30a)** Open a larger screenshot, the Companion account page
+- **[alt](../shared.md#companion-account-home-with-one-device-c94acd49)** Companion account home with one device and one app
+- **[aria-label](../shared.md#open-a-larger-screenshot-the-companion-83a4a30a)** Open a larger screenshot, the Companion account page
+- **[alt](../shared.md#companion-account-dialog-that-names-a-0d93159b)** Companion account dialog that names a new device
+- **[aria-label](../shared.md#other-families-f900e04e)** Other families
+- **[aria-label](../shared.md#screenshot-larger-26618002)** Screenshot, larger
+- **[aria-label](../shared.md#companion-intelligence-1b68ac15)** Companion Intelligence

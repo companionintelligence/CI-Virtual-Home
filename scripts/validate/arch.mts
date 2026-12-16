@@ -37,7 +37,7 @@ const SIDES = ['S', 'N', 'E', 'W'];
 const CLAD = ['stucco', 'siding', 'brick', 'stone', 'timber', 'corrugated', 'board-and-batten', 'concrete', 'shingle'];
 const FLOOR_KINDS = ['oak', 'honey-oak', 'walnut', 'cherry', 'white-oak', 'grey-wash', 'herringbone', 'chevron', 'tile', 'hex-tile', 'checker', 'terracotta', 'stone', 'pavers', 'slate', 'concrete', 'carpet', 'marble', 'terrazzo', 'phthalo-terrazzo', 'charcoal-terrazzo', 'deck'];
 const WALL_KINDS = ['paint', 'plaster', 'painted-brick', 'brick', 'stone', 'concrete', 'wallpaper', 'wainscot', 'board-and-batten', 'shiplap', 'timber', 'tile'];
-const CEILING_KINDS = ['flat', 'timber', 'beams', 'vault', 'tray', 'double'];
+const CEILING_KINDS = ['flat', 'timber', 'beams', 'glass', 'vault', 'tray', 'double'];
 const ROOF_FINISH = ['shingle', 'seam', 'tile', 'slate', 'shake', 'membrane'];
 const ROOF_ENDS = ['gable', 'hip', 'open', 'abut'];
 const PART_STYLES = ['solid', 'half', 'posts', 'slats', 'glass', 'arch', 'bookcase'];
@@ -401,6 +401,13 @@ const check: Check = (spec, ctx) => {
         oneOf(room.ceiling.kind, CEILING_KINDS, `${R}: ceiling.kind`);
         const above = levels.filter(l => (l.y || 0) > (lv.y || 0) + 0.5 && (l.footprint || []).some(r => r.x < room.bounds.x + room.bounds.w - 0.2 && r.x + r.w > room.bounds.x + 0.2 && r.z < room.bounds.z + room.bounds.d - 0.2 && r.z + r.d > room.bounds.z + 0.2));
         if ((room.ceiling.kind === 'vault' || room.ceiling.kind === 'tray') && above.length) warn(`${R}: a ${room.ceiling.kind} ceiling needs nothing above it, and ${above.map(l => l.id).join(', ')} stands over it — built flat`, 'ceiling');
+        if (room.ceiling.kind === 'glass') {
+          const b = room.bounds;
+          const glazed = (spec.roofs || []).some(({type, over, y}) => type === 'aframe-glass' && over &&
+            Math.abs(y - ((lv.y || 0) + lv.height)) < 0.05 && over.x <= b.x + 1e-6 && over.z <= b.z + 1e-6 &&
+            over.x + over.w >= b.x + b.w - 1e-6 && over.z + over.d >= b.z + b.d - 1e-6);
+          if (above.length || !glazed) err(`${R}: an open glass ceiling requires a covering glass roof and no upper storey`, 'ceiling');
+        }
         if (room.ceiling.kind === 'double' && !above.length) warn(`${R}: a double-height ceiling opens the storey above, and there is none over it`, 'ceiling');
       }
       if (room.floorOffset !== undefined && !(Math.abs(room.floorOffset) <= 1.2)) err(`${R}: floorOffset ${room.floorOffset} (metres, −1.2 … 1.2)`, 'vocab');

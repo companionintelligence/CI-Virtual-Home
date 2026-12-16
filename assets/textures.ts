@@ -3,7 +3,7 @@
 // Every set is drawn from one seeded stream into three maps of the same size:
 //   map          — sRGB albedo
 //   normalMap    — tangent space, derived from a height field in metres (central differences, wrapped)
-//   roughnessMap — linear, in G (where three reads it)
+//   roughnessMap — linear RG8, in G (where three reads it). This saves two bytes per texel at every mip.
 // and carries its physical period in metres, so worldUV() can map a material in world units: a 0.18 m oak
 // board is 0.18 m in a 3 m bath and in a 12 m great room alike, and a shingle course is 143 mm on every roof.
 //
@@ -57,7 +57,7 @@ function fbm(rng: () => number, fx: number, fy: number, octaves = 4, gain = 0.5)
 // ---------------------------------------------------------------------------------------------------------
 function raster(gen: Gen) {
   const { W, H } = gen, [pu, pv] = gen.period;
-  const alb = new Uint8Array(W * H * 4), rgh = new Uint8Array(W * H * 4), nrm = new Uint8Array(W * H * 4), hgt = new Float32Array(W * H);
+  const alb = new Uint8Array(W * H * 4), rgh = new Uint8Array(W * H * 2), nrm = new Uint8Array(W * H * 4), hgt = new Float32Array(W * H);
   const o: Px = { r: 0, g: 0, b: 0, h: 0, ro: 0.5 };
   let lumSum = 0, rSum = 0, gSum = 0, bSum = 0;
   for (let y = 0; y < H; y++) {
@@ -70,7 +70,7 @@ function raster(gen: Gen) {
       alb[j] = r; alb[j + 1] = g; alb[j + 2] = b; alb[j + 3] = 255;
       lumSum += (r + g + b) / 765; rSum += r; gSum += g; bSum += b;
       hgt[i] = o.h;
-      const ro = clamp(Math.round(o.ro * 255), 0, 255); rgh[j] = ro; rgh[j + 1] = ro; rgh[j + 2] = ro; rgh[j + 3] = 255;
+      rgh[i * 2 + 1] = clamp(Math.round(o.ro * 255), 0, 255);
     }
   }
   const du = pu / W, dv = pv / H;
@@ -756,8 +756,8 @@ export const TEXTURE_KINDS = Object.keys(GEN);
 // ---------------------------------------------------------------------------------------------------------
 export function createTextureLibrary({ THREE, rngFor }: { THREE: any; rngFor: (key: string) => () => number }) {
   const cache = new Map();
-  const tex = (data: Uint8Array, W: number, H: number, srgb: boolean) => {
-    const t = new THREE.DataTexture(data, W, H, THREE.RGBAFormat, THREE.UnsignedByteType);
+  const tex = (data: Uint8Array, W: number, H: number, srgb: boolean, format = THREE.RGBAFormat) => {
+    const t = new THREE.DataTexture(data, W, H, format, THREE.UnsignedByteType);
     t.wrapS = t.wrapT = THREE.RepeatWrapping; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter;
     t.generateMipmaps = true; t.anisotropy = 8; t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.needsUpdate = true;
     return t;
@@ -772,7 +772,7 @@ export function createTextureLibrary({ THREE, rngFor }: { THREE: any; rngFor: (k
     const { alb, rgh, nrm, mean, meanHex } = raster(gen);
     const out = {
       kind, period: gen.period, normalScale: gen.normalScale ?? 1, metalness: gen.metalness ?? 0, mean, meanHex,
-      map: tex(alb, gen.W, gen.H, true), normalMap: tex(nrm, gen.W, gen.H, false), roughnessMap: tex(rgh, gen.W, gen.H, false)
+      map: tex(alb, gen.W, gen.H, true), normalMap: tex(nrm, gen.W, gen.H, false), roughnessMap: tex(rgh, gen.W, gen.H, false, THREE.RGFormat)
     };
     for (const k of ['map', 'normalMap', 'roughnessMap']) { out[k].name = `${kind}.${k}`; out[k].userData.period = gen.period; }
     cache.set(key, out);

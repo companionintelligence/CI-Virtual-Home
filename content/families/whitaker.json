@@ -138,8 +138,8 @@
         "from": "front"
       },
       "popup": {
-        "title": "Callum brings the Core inside",
-        "body": "Callum climbs the front steps with a parcel under one arm and Alfie on the other. It holds the new Companion Core."
+        "title": "Callum has both arms full",
+        "body": "Callum carries Alfie on one hip as he comes through the front door. Under his other arm is the new Companion Core."
       },
       "film": true
     },
@@ -271,12 +271,15 @@
       "chapter": "living",
       "member": "hannah",
       "category": "home",
-      "segment": "consumer",
+      "segment": "small-business",
       "app": {
-        "id": "yuvomi",
-        "replaces": []
+        "id": "baikal",
+        "replaces": [
+          "Google Calendar"
+        ]
       },
-      "capability": "a family planner with a shared calendar, tasks, shopping, meals",
+      "service": "google-calendar",
+      "capability": "a small CalDAV and CardDAV server for your calendars and contacts",
       "anchor": {
         "role": "couch",
         "room": "living",
@@ -293,10 +296,11 @@
         "from": "front"
       },
       "popup": {
-        "title": "Monday coffee settles the week",
-        "body": "Over Monday coffee on the sofa, Hannah and Callum sort the week. Yuvomi gives the household one calendar and one task board, so both parents see the same plans.",
+        "title": "The school run comes first",
+        "body": "Over coffee, Hannah blocks out a morning for the bakery’s books. Baikal syncs the calendar to Callum’s phone. He spots the school run, so she starts at nine.",
         "chips": [
-          "Yuvomi"
+          "Baikal",
+          "alternative to Google Calendar"
         ]
       }
     },
@@ -312,6 +316,7 @@
           "Google Photos"
         ]
       },
+      "service": "google-photos",
       "capability": "back up, search and organise your family photos and videos",
       "anchor": {
         "role": "couch",
@@ -334,11 +339,11 @@
         "side": "left"
       },
       "popup": {
-        "title": "Alfie walks to the loveseat",
-        "body": "Alfie takes his first steps across the rug while Callum films. The clip backs up to Immich on the Core, not to a photo cloud.",
+        "title": "Alfie's first steps",
+        "body": "Alfie takes his first steps towards the loveseat. Callum films them. He chose Immich over Google Photos to back up family videos on his Core.",
         "chips": [
           "Immich",
-          "replaces Google Photos"
+          "alternative to Google Photos"
         ]
       },
       "film": true
@@ -355,6 +360,7 @@
           "Adobe Acrobat"
         ]
       },
+      "service": "adobe-acrobat",
       "capability": "merge, split, compress and convert PDFs on your own Core",
       "anchor": {
         "role": "crib",
@@ -377,11 +383,11 @@
         "side": "right"
       },
       "popup": {
-        "title": "Hannah splits a year into months",
-        "body": "While Alfie naps in the crib, Hannah splits a client's bank statements into months. Stirling-PDF cuts the file on the Core, so she can send just one month.",
+        "title": "One month of bank statements",
+        "body": "Beside Alfie's crib, Hannah opens a year's bank statements in Stirling-PDF. She splits them into monthly files so she can send just the month requested.",
         "chips": [
           "Stirling-PDF",
-          "replaces Adobe Acrobat"
+          "alternative to Adobe Acrobat"
         ]
       }
     },
@@ -424,13 +430,14 @@
       "chapter": "kitchen",
       "member": "hannah",
       "category": "privacy",
-      "segment": "consumer",
+      "segment": "small-business",
       "app": {
         "id": "vaultwarden",
         "replaces": [
           "LastPass"
         ]
       },
+      "service": "lastpass",
       "capability": "store every password in a vault you host; works with the Bitwarden apps",
       "anchor": {
         "role": "counter",
@@ -442,11 +449,11 @@
         "side": "left"
       },
       "popup": {
-        "title": "Hannah finds the dentist's password",
-        "body": "Callum cannot remember the password for the dentist's website. Hannah finds it in the family's VaultWarden vault on the Core, through the Bitwarden apps on her phone.",
+        "title": "Hannah checks the card fees",
+        "body": "The bakery's deposit looks a few pounds short. Hannah fetches her password from VaultWarden on the Core and opens the card statement. The fees explain it.",
         "chips": [
           "VaultWarden",
-          "replaces LastPass"
+          "alternative to LastPass"
         ]
       }
     },
@@ -478,8 +485,8 @@
         "side": "left"
       },
       "popup": {
-        "title": "Mallow drafts, Callum sends",
-        "body": "While the pasta water heats, Callum tells Mallow the plan for Sunday lunch. Mallow drafts the invitation to his parents, and Callum reads it and sends it himself.",
+        "title": "Sunday lunch with Callum's parents",
+        "body": "While the pasta water heats, Callum tells Mallow about Sunday lunch. Mallow drafts an invitation to his parents. Callum checks it and sends it himself.",
         "chips": [
           "Hermes"
         ]
@@ -496,10 +503,16 @@
       "category": "food",
       "segment": "consumer",
       "app": {
-        "id": "kitchenowl",
-        "replaces": []
+        "id": "bookstack",
+        "replaces": [
+          "Confluence"
+        ]
       },
-      "capability": "a shared grocery list, recipe book, meal planner for the household",
+      "service": "confluence",
+      "with": [
+        "kitchenowl"
+      ],
+      "capability": "write a wiki or a set of manuals in books, chapters and pages, with search and history",
       "anchor": {
         "role": "fridge",
         "room": "kitchen",
@@ -515,10 +528,11 @@
         "side": "right"
       },
       "popup": {
-        "title": "Alfie's first foods get a page",
-        "body": "Callum saves a mashed carrot recipe for Alfie in KitchenOwl and adds it to the week's meals. Then he adds the carrots to the shared list for whoever shops next.",
+        "title": "Carrots for Alfie",
+        "body": "By the fridge, Callum adds mashed carrots to Alfie’s page in the family cookbook in BookStack. He puts carrots on the KitchenOwl list.",
         "chips": [
-          "KitchenOwl"
+          "BookStack",
+          "alternative to Confluence"
         ]
       }
     },
@@ -534,6 +548,7 @@
           "QuickBooks"
         ]
       },
+      "service": "quickbooks",
       "capability": "invoicing, expenses, customers and profit and loss for a small business",
       "anchor": {
         "role": "dining-table",
@@ -551,11 +566,11 @@
         "side": "right"
       },
       "popup": {
-        "title": "Hannah invoices the bakery",
-        "body": "Hannah keeps books for small shops. At the trestle table she raises her invoice to a bakery client, in Akaunting on the Core.",
+        "title": "Hannah bills the bakery",
+        "body": "Hannah has finished balancing the bakery's books. At the trestle table, she prepares her invoice in Akaunting on the Core.",
         "chips": [
           "Akaunting",
-          "replaces QuickBooks"
+          "alternative to QuickBooks"
         ]
       },
       "film": true
@@ -569,10 +584,16 @@
       "category": "small-business",
       "segment": "small-business",
       "app": {
-        "id": "ci-hermes",
-        "replaces": []
+        "id": "n8n",
+        "replaces": [
+          "Zapier"
+        ]
       },
-      "capability": "an agent that runs on your Core and talks to you through the messaging platform you pick",
+      "service": "zapier",
+      "with": [
+        "ci-hermes"
+      ],
+      "capability": "connect your apps with workflows",
       "anchor": {
         "role": "dining-table",
         "room": "dining",
@@ -590,9 +611,10 @@
       },
       "popup": {
         "title": "Biscotti drafts three reminders",
-        "body": "Three clients are late paying. Hannah gives Biscotti the amounts, and Biscotti drafts a reminder for each. Hannah reads them and sends each herself.",
+        "body": "Hannah’s n8n workflow lists three overdue invoices. She gives Biscotti the amounts, checks each draft against the list and sends the reminders herself.",
         "chips": [
-          "Hermes"
+          "n8n",
+          "alternative to Zapier"
         ],
         "note": "Messages pass through the chat service you choose."
       },
@@ -613,6 +635,7 @@
           "Evernote"
         ]
       },
+      "service": "evernote",
       "capability": "scan and file your paperwork; it reads every page, tags it and makes it searchable",
       "anchor": {
         "role": "room",
@@ -623,11 +646,11 @@
         "from": "left"
       },
       "popup": {
-        "title": "The missing receipt turns up",
-        "body": "Hannah needs a florist's receipt, and Callum finds it by searching the shop's name in Paperless-ngx. He scanned it on Tuesday, and the scans stay on the Core by default.",
+        "title": "Callum finds the florist's receipt",
+        "body": "Hannah needs the receipt Callum scanned on Tuesday. He searches Paperless-ngx for the florist's name and finds the scan on the Core.",
         "chips": [
           "Paperless-ngx",
-          "replaces Evernote"
+          "alternative to Evernote"
         ]
       }
     },
@@ -643,6 +666,7 @@
           "Google Drive"
         ]
       },
+      "service": "google-drive",
       "capability": "your files, calendar and contacts on your own Core, synced to your devices",
       "anchor": {
         "role": "room",
@@ -653,11 +677,11 @@
         "from": "right"
       },
       "popup": {
-        "title": "A client asks for a month",
-        "body": "A client asks for last March's statements again. Hannah opens the client's Nextcloud folder. The split months sit in order on the Core, not in a rented drive.",
+        "title": "March is already on file",
+        "body": "A client asks for the March statement again. Hannah finds it in the Nextcloud folder where she saved each month separately.",
         "chips": [
           "Nextcloud",
-          "replaces Google Drive"
+          "alternative to Google Drive"
         ]
       }
     },
@@ -673,6 +697,7 @@
           "Microsoft Office"
         ]
       },
+      "service": "microsoft-office",
       "capability": "the LibreOffice suite in your browser",
       "anchor": {
         "role": "dining-table",
@@ -694,7 +719,7 @@
         "body": "Nell colours at the trestle table while Hannah writes a client's quarterly summary in LibreOffice. The draft is a file on the Core until Hannah sends it.",
         "chips": [
           "LibreOffice",
-          "replaces Microsoft Office"
+          "alternative to Microsoft Office"
         ]
       }
     },
@@ -705,10 +730,13 @@
       "category": "home",
       "segment": "consumer",
       "app": {
-        "id": "hortusfox",
-        "replaces": []
+        "id": "memos",
+        "replaces": [
+          "Google Keep"
+        ]
       },
-      "capability": "track your plants, watering and care history across rooms and beds, with photos and a garden journal",
+      "service": "google-keep",
+      "capability": "capture quick notes and journal entries in Markdown",
       "anchor": {
         "role": "garden",
         "nth": 1
@@ -719,9 +747,10 @@
       },
       "popup": {
         "title": "Nell finds the first strawberry",
-        "body": "On Saturday, Nell finds the first strawberry in the raised bed. Callum photographs it and dates it in HortusFox, whose plant journal sits on the Core.",
+        "body": "On Saturday, Nell finds the first strawberry in the raised bed. Callum takes a picture. Nell writes the date in Memos so they can compare next year.",
         "chips": [
-          "HortusFox"
+          "Memos",
+          "alternative to Google Keep"
         ]
       }
     },
@@ -737,6 +766,7 @@
           "Google Home"
         ]
       },
+      "service": "google-home",
       "capability": "control and automate your smart home from one place, locally",
       "anchor": {
         "role": "garden",
@@ -747,11 +777,11 @@
         "side": "right"
       },
       "popup": {
-        "title": "Callum gives the greenhouse a rule",
-        "body": "On warm mornings the greenhouse heats up, so Callum sets a rule: its fan starts at ten. Home Assistant runs the rule from the Core and needs no cloud account.",
+        "title": "A morning timer for the fan",
+        "body": "The greenhouse beside the beds gets warm in the morning. Callum sets Home Assistant on the Core to start the fan at ten. The app needs no cloud account.",
         "chips": [
           "Home Assistant",
-          "replaces Google Home"
+          "alternative to Google Home"
         ]
       }
     },
@@ -783,8 +813,8 @@
         "side": "left"
       },
       "popup": {
-        "title": "Nell hears her spelling words",
-        "body": "Nell has a card of spelling words for Friday. Callum types each into Kokoro, which makes the speech on the Core, and Nell says every word back.",
+        "title": "Nell practises for her spelling test",
+        "body": "At Nell's desk, Callum types Friday's spelling words into Kokoro. Nell listens as the Core reads each word aloud, then says it back.",
         "chips": [
           "Kokoro"
         ]
@@ -803,6 +833,7 @@
           "Amazon Kindle"
         ]
       },
+      "service": "kindle",
       "capability": "read ebooks in your browser; your library lives on your Core",
       "anchor": {
         "role": "bed",
@@ -822,15 +853,15 @@
         ]
       },
       "camera": {
-        "framing": "medium",
-        "side": "right"
+        "framing": "wide",
+        "eye": "seated"
       },
       "popup": {
-        "title": "Nell reads to her teddy bear",
-        "body": "On Sunday morning, Nell reads a chapter to her teddy bear. Koodo Reader keeps the family's ebooks on the Core, and it saves her place in the chapter.",
+        "title": "A chapter for the teddy bear",
+        "body": "From her desk, Nell reads a chapter aloud to her teddy bear. Koodo Reader keeps the family library on the Core and saves her place.",
         "chips": [
           "Koodo Reader",
-          "replaces Amazon Kindle"
+          "alternative to Kindle"
         ]
       }
     },
@@ -846,6 +877,7 @@
           "Spotify"
         ]
       },
+      "service": "spotify",
       "capability": "stream your own music collection to any device",
       "anchor": {
         "role": "crib",
@@ -868,7 +900,7 @@
         "body": "Before Alfie's nap, Nell picks a song and Callum plays it beside the crib. Navidrome sends the family's own music from the Core to Callum's phone.",
         "chips": [
           "Navidrome",
-          "replaces Spotify"
+          "alternative to Spotify"
         ]
       }
     },
@@ -886,8 +918,8 @@
         "eye": "aerial"
       },
       "popup": {
-        "title": "A yellow house with one Core",
-        "body": "Hannah's books, Nell's questions and Alfie's first steps share one Companion Core in the yellow house."
+        "title": "First steps in the yellow house",
+        "body": "Hannah's invoices and Nell's books share a Companion Core with the family film of Alfie's first steps."
       },
       "film": true
     }
@@ -905,6 +937,6 @@
     "Alfie is a baby with no archetype and no companion. The validator wants one beat for any member under 13, so kids-lullaby carries member alfie; Callum acts in it.",
     "The Living Room has a crib, a sofa and a loveseat (couch nth 0 and 1). The Nursery crib is crib in kids nth 0; Playroom is also a kids room, so rooms in kids nth 2 is the Nursery.",
     "Both companions are Hermes. The chat-service note rides on ftue-hello. Hannah and Callum read and send every message themselves. Companion Memory is not named.",
-    "The greenhouse has no anchor role of its own; garden-fan uses the garden bed nearest it (nth 4). HortusFox and Home Assistant both have QA screenshots; no review items expected."
+    "The greenhouse has no anchor role of its own; garden-fan uses the garden bed nearest it (nth 4). Memos and Home Assistant both have QA screenshots; no review items expected."
   ]
 }

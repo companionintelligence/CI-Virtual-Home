@@ -106,13 +106,19 @@ registerProps({
       const metal = chrome(std, colors.metal), glass = glassMat(THREE), t = 0.012;
       g.add(box(w, 0.06, d, std(mix(colors.linen, 0x64748b, 0.25), { roughness: 0.4 }), 0, 0.03, 0));   // tray
       g.add(cyl(THREE, 0.045, 0.045, 0.006, metal, 0, 0.063, 0.1, 16));                                  // drain
-      g.add(box(w, h, 0.02, std(colors.rug, { roughness: 0.35 }), 0, h / 2, -d / 2 + 0.01));            // tiled back panel
-      const gh = h - 0.06, gy = 0.06 + gh / 2;
+      // The panes are closed boxes. Only draw their exterior so the contact faces
+      // against the tray, tiled back and top rail cannot show through the glass.
+      glass.side = THREE.FrontSide;
+      glass.opacity = 1 - (1 - glass.opacity) ** 2;
+      const gh = h - 0.06 - 0.03, gy = 0.06 + gh / 2;
+      g.add(box(w, h - 0.06, 0.02, std(colors.rug, { roughness: 0.35 }), 0, (h + 0.06) / 2, -d / 2 + 0.01));   // tiled back above tray
       for (const s of [-1, 1]) g.add(box(t, gh, d - 0.02 - t, glass, s * (w / 2 - t / 2), gy, (0.02 - t) / 2, false));   // side panes
       g.add(box(w * 0.45, gh, t, glass, -w / 2 + w * 0.225, gy, d / 2 - t / 2, false));                 // fixed front pane
       g.add(box(w * 0.55, gh, t, glass, w / 2 - w * 0.275, gy, d / 2 + t / 2, false));                  // sliding door, proud of the fixed pane
       g.add(box(w, 0.03, 0.03, metal, 0, h - 0.015, d / 2));                                            // top rail
-      g.add(cyl(THREE, 0.01, 0.01, 0.3, metal, -w / 2 + w * 0.45 + 0.06, 1.1, d / 2 + t + 0.03, 10));   // door handle
+      const handleX = -w / 2 + w * 0.45 + 0.06;
+      g.add(cyl(THREE, 0.01, 0.01, 0.3, metal, handleX, 1.1, d / 2 + t + 0.03, 10));
+      for (const y of [0.98, 1.22]) g.add(bar(THREE, 0.008, 0.03, metal, handleX, y, d / 2 + t + 0.015, 'z')); // handle mounts
       const bz = -d / 2 + 0.05;                                                                          // fittings on the back wall
       g.add(cyl(THREE, 0.012, 0.012, h - 0.2 - 1.05, metal, 0, (h - 0.2 + 1.05) / 2, bz, 10));          // riser
       g.add(box(0.16, 0.08, 0.05, metal, 0, 1.1, bz - 0.015));                                          // mixer
@@ -153,9 +159,13 @@ registerProps({
       g.add(cyl(THREE, 0.01, 0.01, 0.05, metal, 0, 1.165, bz + 0.27, 10));
       g.add(box(w * 0.8 + 0.04, 0.74, 0.015, cabMat, 0, 1.53, bz + 0.0075));                            // mirror frame on the wall, top at 1.9
       g.add(box(w * 0.8, 0.7, 0.012, mirrorMat(std), 0, 1.53, bz + 0.021));
-      if (w >= 0.8) g.add(box(0.22, 0.05, 0.15, std(towelColor(colors, rng), { roughness: 0.95 }), w / 2 - 0.14, 0.915, 0.08));   // hand towel
-      g.add(cyl(THREE, 0.028, 0.028, 0.12, std(colors.accent, { roughness: 0.4 }), -w / 2 + 0.14, 0.95, 0.04, 14));   // soap bottle
-      g.add(cyl(THREE, 0.008, 0.008, 0.03, metal, -w / 2 + 0.14, 1.025, 0.04, 8));
+      if (w >= 0.8) {
+        const towelW = Math.min(0.22, w / 2 - 0.25); // clear the vessel on the narrow vanities
+        g.add(box(towelW, 0.05, 0.15, std(towelColor(colors, rng), { roughness: 0.95 }), w / 2 - 0.03 - towelW / 2, 0.915, 0.08));
+      }
+      const soapX = Math.min(-0.245, -w / 2 + 0.14);
+      g.add(cyl(THREE, 0.028, 0.028, 0.12, std(colors.accent, { roughness: 0.4 }), soapX, 0.95, 0.04, 14));   // soap bottle
+      g.add(cyl(THREE, 0.008, 0.008, 0.03, metal, soapX, 1.025, 0.04, 8));
       return g;
     },
     iso: [
@@ -238,9 +248,9 @@ registerProps({
     create(it, { std, box, group, colors, hex }) {
       const w = it.w || 0.6, h = it.h || 0.7, g = group('Mirror Cabinet');
       const y0 = mountY(it, 1.15), cab = std(it.color ? hex(it.color) : colors.cabinet, { roughness: 0.55 }), metal = chrome(std, colors.metal);
-      g.add(box(w, h, 0.12, cab, 0, y0 + h / 2, 0.06));
+      g.add(box(w, h - 0.016, 0.12, cab, 0, y0 + (h + 0.016) / 2, 0.06));
       const dw = w / 2 - 0.008;
-      for (const s of [-1, 1]) g.add(box(dw, h - 0.03, 0.014, mirrorMat(std), s * (dw / 2 + 0.004), y0 + h / 2, 0.127));
+      for (const s of [-1, 1]) g.add(box(dw, h - 0.039, 0.014, mirrorMat(std), s * (dw / 2 + 0.004), y0 + (h + 0.009) / 2, 0.127));
       g.add(box(w, 0.016, 0.14, metal, 0, y0 + 0.008, 0.07));                                            // light ledge
       return g;
     },
@@ -370,14 +380,14 @@ registerProps({
       const cabMat = std(cab, { roughness: 0.55 }), inner = std(mix(cab, 0xffffff, 0.12), { roughness: 0.6 }), metal = chrome(std, colors.metal);
       for (const s of [-1, 1]) g.add(box(t, h, d, cabMat, s * (w / 2 - t / 2), h / 2, 0));               // sides
       g.add(box(w - 2 * t, t, d, cabMat, 0, h - t / 2, 0));                                               // top
-      g.add(box(w - 2 * t, h - t, 0.012, inner, 0, (h - t) / 2, -d / 2 + 0.006));                         // back
+      g.add(box(w - 2 * t, h - t - 0.06, 0.012, inner, 0, (h - t + 0.06) / 2, -d / 2 + 0.006));                         // back
       g.add(box(w - 2 * t, 0.06, d - 0.02, cabMat, 0, 0.03, -0.01));                                      // plinth
       g.add(box(w - 2 * t - 0.006, 0.66, t, std(mix(cab, 0xffffff, 0.08), { roughness: 0.5 }), 0, 0.41, d / 2 - t / 2));   // cupboard door 0.08–0.74
       g.add(box(0.012, 0.16, 0.012, metal, w / 2 - 0.08, 0.41, d / 2 + 0.006));                           // bar pull
       const shelves = [0.76]; for (let y = 0.76 + 0.34; y < h - 0.2; y += 0.34) shelves.push(y);
       const picks = [colors.linen, colors.accent, colors.fabric2, colors.linen];
       for (const y of shelves) {
-        g.add(box(w - 2 * t, t, d - 0.01, cabMat, 0, y, 0));
+        g.add(box(w - 2 * t, t, d - 0.017, cabMat, 0, y, 0.0035));
         for (let k = 0; k < 2; k++) g.add(box(w - 0.12, 0.05, d - 0.12, std(picks[Math.floor(rng() * picks.length)], { roughness: 0.95 }), 0, y + t / 2 + 0.025 + k * 0.05, 0.01));
       }
       return g;
@@ -445,7 +455,7 @@ registerProps({
     footprint: [0.56, 0.46], height: 1.8, params: ['color'], tags: ['bathroom'],
     create(it, { THREE, std, box, group, colors, hex, mix }) {
       const g = group('Pedestal Sink'), por = ceramic(std, it.color ? hex(it.color) : colors.linen), metal = chrome(std, colors.metal), bz = -0.23;
-      const profile = [[0.0, 0.0], [0.13, 0.0], [0.1, 0.06], [0.075, 0.3], [0.08, 0.62], [0.12, 0.72], [0.0, 0.72]].map(([x, y]) => new THREE.Vector2(x, y));
+      const profile = [[0.0, 0.0], [0.13, 0.0], [0.1, 0.06], [0.075, 0.3], [0.08, 0.62], [0.12, 0.74], [0.0, 0.74]].map(([x, y]) => new THREE.Vector2(x, y));
       const col = new THREE.Mesh(new THREE.LatheGeometry(profile, 20), por); col.position.z = -0.05; col.castShadow = true; g.add(col);
       g.add(box(0.56, 0.12, 0.44, por, 0, 0.8, 0));                                                  // basin block
       g.add(oval(THREE, 0.2, 0.14, 0.012, std(mix(colors.linen, 0x334155, 0.2), { roughness: 0.3 }), 0, 0.862, 0.03));

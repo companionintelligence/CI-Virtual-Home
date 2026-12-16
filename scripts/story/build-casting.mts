@@ -313,7 +313,7 @@ function homeFlags(h: HouseInfo, roles: RolesFile): { no: string; status: string
   if ((rc['tv'] || 0) === 0) out.push({ no: 'tv', status: 'none', say: NO_TV });
   else {
     const tvRooms = h.rooms.filter((r) => (roles.items['tv'] ?? []).some((t) => r.types[t]));
-    if (!tvRooms.some((r) => r.roles.includes('living'))) out.push({ no: 'tv', status: tvRooms.some((r) => r.roles.includes('bedroom')) ? 'bedroom-only' : 'hall-only', say: NO_TV });
+    if (!tvRooms.some((r) => r.roles.includes('living'))) out.push({ no: 'tv', status: tvRooms.some((r) => r.roles.includes('bedroom')) ? 'bedroom-only' : 'hall-only', say: 'Keep the screen in the room where it is installed. Use the couch or music player for the living room media stop.' });
   }
   if ((rc['kitchen-island'] || 0) === 0) out.push({ no: 'kitchen-island', status: 'none', say: NO_ISLAND });
   if ((rc['dining-table'] || 0) === 0) out.push({ no: 'dining-table', status: 'none', say: NO_TABLE });

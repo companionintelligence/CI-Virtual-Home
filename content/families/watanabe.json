@@ -167,7 +167,7 @@
       },
       "popup": {
         "title": "Kenji holds the door for Haruo",
-        "body": "A Companion Core arrives in a parcel at the top of three stone steps. Haruo carries it inside, and Kenji holds the door."
+        "body": "Kenji holds the door open while Haruo carries in the parcel. Their new Companion Core is going in the family room."
       },
       "film": true
     },
@@ -306,6 +306,7 @@
           "Spotify"
         ]
       },
+      "service": "spotify",
       "capability": "stream your own music collection to any device",
       "anchor": {
         "role": "music",
@@ -328,11 +329,11 @@
         "side": "right"
       },
       "popup": {
-        "title": "Haruo plays the clean copy",
-        "body": "Side two of his favourite record skips. Haruo plays the copy he digitised himself, served by Navidrome from his own collection on the Core.",
+        "title": "Side two without the skip",
+        "body": "Side two skips again. Haruo skips the Spotify search. Navidrome plays his own digital copy from the Core, right through the scratch.",
         "chips": [
           "Navidrome",
-          "replaces Spotify"
+          "alternative to Spotify"
         ]
       },
       "film": true
@@ -349,6 +350,7 @@
           "Audible"
         ]
       },
+      "service": "audible",
       "capability": "listen to your audiobooks and podcasts, and pick up where you left off",
       "anchor": {
         "role": "couch",
@@ -370,7 +372,7 @@
         "body": "After school Kenji settles on the sofa and presses play. The family’s own audiobooks come from the Core, and Audiobookshelf keeps his place.",
         "chips": [
           "Audiobookshelf",
-          "replaces Audible"
+          "alternative to Audible"
         ]
       }
     },
@@ -386,6 +388,7 @@
           "Notion"
         ]
       },
+      "service": "notion",
       "capability": "write a wiki or a set of manuals in books, chapters and pages, with search and history",
       "anchor": {
         "role": "bookshelf",
@@ -403,11 +406,11 @@
         "side": "left"
       },
       "popup": {
-        "title": "Haruo types up the field books",
-        "body": "Old survey field books fill the low shelf. Haruo types them into BookStack, one book for each survey, and the wiki sits on the Core, with search.",
+        "title": "Haruo can search old surveys",
+        "body": "Haruo takes a field book from the low shelf and types up his notes in BookStack. He can search the wiki by survey.",
         "chips": [
           "BookStack",
-          "replaces Notion"
+          "alternative to Notion"
         ]
       }
     },
@@ -440,8 +443,8 @@
         "side": "right"
       },
       "popup": {
-        "title": "Haruo corrects Sesame’s caption",
-        "body": "The willow photograph has no caption yet. Haruo messages Sesame the date and light, and Sesame drafts one on the Core. Haruo corrects the lens and adds it himself.",
+        "title": "A date for the willow picture",
+        "body": "Kenji asks when Haruo took the willow picture. Haruo sends Sesame the date and lighting notes. He corrects the lens in Sesame’s draft and saves the caption himself.",
         "chips": [
           "Hermes"
         ],
@@ -479,8 +482,8 @@
         "side": "right"
       },
       "popup": {
-        "title": "Kenji hears his river line",
-        "body": "Haruo says rivers meander, so Kenji writes a line about one. He types it into Kokoro, hears the Core turn it into speech, then reads it to Haruo.",
+        "title": "Kenji tries the word “meander”",
+        "body": "Haruo says a river meanders. At his desk, Kenji writes a sentence with the new word. He listens to Kokoro read it, then tries it aloud.",
         "chips": [
           "Kokoro"
         ]
@@ -499,6 +502,7 @@
           "Miro"
         ]
       },
+      "service": "miro",
       "capability": "a whiteboard with a hand-drawn look; sketch ideas together",
       "anchor": {
         "role": "toys",
@@ -525,7 +529,7 @@
         "body": "Beside the toy box, Kenji sketches a school water wheel in Excalidraw. Haruo, a retired surveyor, adds the measurements, and the board is served from the Core.",
         "chips": [
           "Excalidraw",
-          "replaces Miro"
+          "alternative to Miro"
         ]
       }
     },
@@ -541,6 +545,7 @@
           "Google Home"
         ]
       },
+      "service": "google-home",
       "capability": "control and automate your smart home from one place, locally",
       "anchor": {
         "role": "crib",
@@ -560,7 +565,7 @@
         "body": "Yoshiko sets the nursery globe lamp to come up warm at seven each morning. Home Assistant runs the rule from the Core, and the app needs no cloud account.",
         "chips": [
           "Home Assistant",
-          "replaces Google Home"
+          "alternative to Google Home"
         ]
       }
     },
@@ -571,12 +576,13 @@
       "category": "home",
       "segment": "consumer",
       "app": {
-        "id": "homehub",
+        "id": "jotty",
         "replaces": [
-          "Cozi"
+          "Trello"
         ]
       },
-      "capability": "a shared household hub for notes, shopping, chores and expenses, with a recipe book",
+      "service": "trello",
+      "capability": "lightweight checklists and notes with Kanban boards and sharing",
       "anchor": {
         "role": "room",
         "room": "kids",
@@ -588,10 +594,10 @@
       },
       "popup": {
         "title": "Emi adds nappies to the list",
-        "body": "Nappies run low on the changing table. Emi adds them to the HomeHub shopping list, and Yoshiko sees the line before her market run.",
+        "body": "Nappies run low on Sora’s changing table. Emi adds them to the nursery checklist in Jotty, and Yoshiko sees the change before her market run.",
         "chips": [
-          "HomeHub",
-          "replaces Cozi"
+          "Jotty",
+          "alternative to Trello"
         ]
       }
     },
@@ -602,10 +608,13 @@
       "category": "productivity",
       "segment": "consumer",
       "app": {
-        "id": "ci-planning",
-        "replaces": []
+        "id": "super-productivity",
+        "replaces": [
+          "Todoist"
+        ]
       },
-      "capability": "plan tasks and time blocks in one local file on your Core",
+      "service": "todoist",
+      "capability": "plan your day, track time and run a Pomodoro timer",
       "anchor": {
         "role": "room",
         "room": "bedroom",
@@ -617,9 +626,10 @@
       },
       "popup": {
         "title": "Emi plans around the nap",
-        "body": "Between calls, Emi blocks Tuesday’s quiet work hours around Sora’s nap. Companion Planning stores the week as a local file on the Core.",
+        "body": "Between calls, Emi plans Tuesday in Super Productivity. She puts the quiz tests first, while Sora naps.",
         "chips": [
-          "Companion Planning"
+          "Super Productivity",
+          "alternative to Todoist"
         ]
       }
     },
@@ -635,6 +645,7 @@
           "GitHub"
         ]
       },
+      "service": "github",
       "capability": "host private Git repositories, pull requests and issues on your Core",
       "anchor": {
         "role": "bed",
@@ -657,11 +668,11 @@
         "side": "right"
       },
       "popup": {
-        "title": "Emi commits Kenji’s first quiz",
-        "body": "Emi and Kenji code a river quiz on her bed, and she commits it to Gitea. The history sits on the Core, not on a rented code host.",
+        "title": "Kenji’s river becomes a quiz",
+        "body": "Sitting on the bed, Emi and Kenji write a river quiz together. Emi saves the code in Gitea so they can look back at earlier versions.",
         "chips": [
           "Gitea",
-          "replaces GitHub"
+          "alternative to GitHub"
         ]
       },
       "film": true
@@ -675,10 +686,16 @@
       "category": "productivity",
       "segment": "consumer",
       "app": {
-        "id": "ci-hermes",
-        "replaces": []
+        "id": "n8n",
+        "replaces": [
+          "Zapier"
+        ]
       },
-      "capability": "talks to you through the messaging platform you pick, on your Core",
+      "service": "zapier",
+      "with": [
+        "ci-hermes"
+      ],
+      "capability": "connect your apps with workflows",
       "anchor": {
         "role": "desk",
         "room": "bedroom",
@@ -696,15 +713,48 @@
       },
       "popup": {
         "title": "Emi files the issue herself",
-        "body": "At her writing desk, Emi sends Chestnut an error and her notes. Chestnut drafts the write-up on the Core’s local model. Emi reads it, then files it herself.",
+        "body": "When a quiz test fails, Emi’s n8n workflow collects the error. She sends it to Chestnut for a draft, then reads and files the issue herself.",
         "chips": [
-          "Hermes"
+          "n8n",
+          "alternative to Zapier"
         ],
         "note": "Messages pass through the chat service you choose."
       },
       "say": {
         "speaker": "emi",
         "text": "Here is the issue. Please read it before you file it."
+      }
+    },
+    {
+      "id": "emi-copies",
+      "chapter": "emi",
+      "member": "emi",
+      "category": "privacy",
+      "segment": "consumer",
+      "app": {
+        "id": "duplicati",
+        "replaces": [
+          "Backblaze"
+        ]
+      },
+      "service": "backblaze",
+      "capability": "back up your files with encryption before they leave your Core",
+      "anchor": {
+        "role": "room",
+        "room": "bedroom",
+        "nth": 2
+      },
+      "camera": {
+        "framing": "wide",
+        "side": "left"
+      },
+      "popup": {
+        "title": "Kenji wants the first version",
+        "body": "Kenji misses the river sounds from their first quiz. Emi restores the original recordings from a Duplicati backup on a separate disk.",
+        "chips": [
+          "Duplicati",
+          "alternative to Backblaze"
+        ]
       }
     },
     {
@@ -765,6 +815,7 @@
           "Cozi"
         ]
       },
+      "service": "cozi",
       "capability": "a shared household hub for notes, shopping, chores and expenses, with a recipe book",
       "anchor": {
         "role": "counter",
@@ -782,11 +833,11 @@
         "side": "right"
       },
       "popup": {
-        "title": "Yoshiko enters the market bill",
-        "body": "The week’s market receipt lands on the counter. Yoshiko enters it in the HomeHub expense tracker, and Emi reads the spending on the Core.",
+        "title": "This week’s market bill",
+        "body": "At the counter, Yoshiko enters the market receipt in HomeHub. Emi can check the week’s spending in the shared expense tracker.",
         "chips": [
           "HomeHub",
-          "replaces Cozi"
+          "alternative to Cozi"
         ]
       },
       "film": true
@@ -798,12 +849,13 @@
       "category": "home",
       "segment": "consumer",
       "app": {
-        "id": "homehub",
+        "id": "memos",
         "replaces": [
-          "Cozi"
+          "Google Keep"
         ]
       },
-      "capability": "a shared household hub for notes, shopping, chores and expenses, with a recipe book",
+      "service": "google-keep",
+      "capability": "capture quick notes and journal entries in Markdown",
       "anchor": {
         "role": "fridge",
         "room": "kitchen",
@@ -825,11 +877,11 @@
         "side": "left"
       },
       "popup": {
-        "title": "Haruo finds the boiler steps",
-        "body": "The boiler stops one cold morning, and Haruo finds the reset steps in the HomeHub notes. Yoshiko typed them from the curling paper note by the fridge.",
+        "title": "The boiler stops one cold morning",
+        "body": "Yoshiko copied the boiler instructions into Memos. When the heating stops, Haruo finds the steps in her notes instead of hunting for the paper.",
         "chips": [
-          "HomeHub",
-          "replaces Cozi"
+          "Memos",
+          "alternative to Google Keep"
         ]
       }
     },
@@ -845,6 +897,7 @@
           "Google Photos"
         ]
       },
+      "service": "google-photos",
       "capability": "back up, search and organise your family photos and videos on your own Core",
       "anchor": {
         "role": "garden",
@@ -855,13 +908,13 @@
         "eye": "standing"
       },
       "popup": {
-        "title": "Haruo photographs the willow again",
-        "body": "Each month Haruo photographs the same willow from the same spot, like a survey. Immich keeps each month’s picture in one timeline, from a library on the Core.",
+        "title": "The willow through the seasons",
+        "body": "Haruo returns to the same spot by the flowers each month to photograph the willow. He compares the pictures on the Immich timeline.",
         "chips": [
           "Immich",
-          "replaces Google Photos"
+          "alternative to Google Photos"
         ],
-        "note": "Immich sorts the pictures, so its first start takes a while."
+        "note": "Immich can take a while to index a new library."
       }
     },
     {
@@ -876,6 +929,7 @@
           "Ring"
         ]
       },
+      "service": "ring",
       "capability": "a local video recorder with object detection for your IP cameras",
       "anchor": {
         "role": "garden",
@@ -883,15 +937,16 @@
       },
       "camera": {
         "framing": "wide",
-        "from": "right",
+        "from": "behind",
+        "side": "right",
         "eye": "low"
       },
       "popup": {
-        "title": "Yoshiko checks when the geese came",
-        "body": "On Wednesday morning, Yoshiko scrolls the lawn camera’s Frigate clips to see when the geese came back. The camera is the family’s own, and the clips sit on the Core.",
+        "title": "When did the geese return?",
+        "body": "Yoshiko checks the lawn by the flower beds for geese. She looks back through clips from the family’s own camera, saved by Frigate on the Core.",
         "chips": [
           "Frigate",
-          "replaces Ring"
+          "alternative to Ring"
         ]
       }
     },

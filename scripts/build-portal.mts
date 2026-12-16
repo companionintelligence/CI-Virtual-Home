@@ -1,7 +1,7 @@
 #!/usr/bin/env -S node --experimental-strip-types
 // Assembles the web portal for Cloudflare Pages: exactly the files the site loads, nothing else.
 //
-//   pnpm run build && pnpm run portal:build [--out dist] [--site-url https://homes.ci.computer/] [--families <dir>] [--strict-families] [--stale-report] [--offices]
+//   pnpm run build && pnpm run portal:build [--out dist] [--site-url https://homes.ci.computer/] [--families <dir>] [--strict-families] [--stale-report] [--offices] [--featured-only]
 //   pnpm run portal:preview [--port 8081] [--tailscale | --host <ipv4>]   build, then serve <out> at http://127.0.0.1:8081/ci-virtual-home/
 //                                         (--tailscale: also on this machine's Tailscale address, so other devices on the tailnet can open it; never 0.0.0.0)
 //
@@ -56,7 +56,7 @@
 // (step 5c2) and held to the same checks (step 7). Where the story is told is up to the homes' own front page: see FRONT PAGE HOOK below.
 //
 // Everything the site references is relative, so the same tree works at / and under /ci-virtual-home/. No
-// goldens, scripts, scenes, videos or TypeScript sources go out. The build refuses to run on stale or missing
+// goldens, scripts, scenes, master renders or TypeScript sources go out. The build refuses to run on stale or missing
 // compiled assets (a .ts newer than its .js), and checks that every house in index.json has a spec and a
 // thumbnail, that nothing the HTML links is missing from the output, and that the gallery's static hero figures
 // (what a crawler or a visitor without JavaScript reads) are the ones gallery.js computes from index.json, that the hand-written
@@ -76,10 +76,18 @@ import {
   type House, LINKS, SITE_NAME, PLAYER_TITLE, HERO_ALT, TITLE_MAX, TWITTER_SITE, esc, numberWord, capital, galleryLd, homeDescription, homeLd, homePage, homeTitle, homeUrl, notFoundPage, playerLd,
 } from './portal-pages.mts';
 import { buildStorySite } from './story/site.mts';
+import { sceneLinks } from './scene-links.mts';
+import { storeScenes } from './store-scenes.mts';
+import { costNote, priceLine, type AppStory } from '../assets/story/app-stories.ts';
+import { hubAlternatives, compareLabel, compareDestination } from '../assets/story/uncloud.ts';
+import { SIGNOFF } from '../assets/story/types.ts';
+import { directoryPage, placesNav } from './directory-pages.mts';
 // ---- front page ----
 import { readFamilies, meetFamily, homesWithoutFamily } from './portal-front.mts';
 import { MEET_MARKER } from './portal-pages.mts';
 import { finePrint, missingFinePrint } from './story/lib/fine-print.mts';
+import { showcase } from '../assets/showcase.js';
+import { checkShowcaseManifest } from './showcase-manifest.mts';
 import { homeGalleryCards, homeGalleryChecks } from './portal-gallery.mts';
 import { displayName } from '../assets/home-names.js';
 
@@ -117,7 +125,7 @@ if (stale.length) { console.error(`compiled assets are missing or older than the
 
 // 1. start from a clean copy of what this script owns (.nojekyll: an older build wrote it for GitHub Pages; now it is only
 //    cleared out of a dist/ that still has one)
-const OWNED = ['index.html', 'room-creator.html', 'assets', 'content', 'portal', 'homes', 'family', 'story', 'audio', 'film', '_headers', '.nojekyll', '404.html', 'robots.txt', 'sitemap.xml', 'favicon.ico', 'apple-touch-icon.png', 'office.html', 'company'];
+const OWNED = ['index.html', 'room-creator.html', 'assets', 'content', 'portal', 'homes', 'family', 'story', 'audio', 'film', '_headers', '_redirects', 'apps.html', 'workplace.html', 'app-links.tsv', '.nojekyll', '404.html', 'robots.txt', 'sitemap.xml', 'favicon.ico', 'apple-touch-icon.png', 'office.html', 'company'];
 fs.mkdirSync(OUT, { recursive: true });
 for (const o of OWNED) fs.rmSync(path.join(OUT, o), { recursive: true, force: true });
 
@@ -130,9 +138,34 @@ copy(path.join('portal', '_headers'), '_headers');
 copy(path.join('portal', 'icons', 'favicon.ico'), 'favicon.ico');
 copy(path.join('portal', 'icons', 'apple-touch-icon.png'), 'apple-touch-icon.png');
 
+// The full collection is the default. --featured-only rolls back to five before publishing any
+// specs, images, pages, search metadata or story navigation. The source editor
+// and strict validation still have the complete library.
+const index = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'houses', 'index.json'), 'utf8'));
+const library: House[] = index.houses;
+const curated = args['featured-only'] === 'true';
+if (curated) {
+  index.houses = showcase.map(({ id }) => {
+    const home = library.find(h => h.id === id);
+    if (!home) throw new Error(`Unknown featured home: ${id}`);
+    return home;
+  });
+}
+const houses: House[] = index.houses;
+const published = new Set(houses.map(h => h.id));
+// Only the reviewed gallery encodes ship. No discovery of raw renders or drafts.
+for (const { id } of showcase) copy(`portal/uncloud/${id}.mp4`);
+if (published.size !== houses.length || !published.has('aurora')) throw new Error('The gallery needs distinct homes including the default player home, Aurora');
+
 // 3. portal: styles, script, the hero, the thumbnails, the icons and the manifest. (portal/og/ and portal/fonts/ are the story's:
 //    scripts/story/site.mts ships them under a hash of their content, which _headers lets a cache keep for a year)
-for (const f of walk('portal', f => /\.(css|js|webp|jpg|png|ico|webmanifest)$/.test(f) && !f.startsWith(path.join('portal', 'og') + path.sep))) copy(f);
+for (const f of walk('portal', f => /\.(css|js|webp|jpg|png|ico|webmanifest)$/.test(f) && !f.startsWith(path.join('portal', 'og') + path.sep))) {
+  const [, folder, file] = f.split(path.sep);
+  if (folder === 'stage' && !published.has(file)) continue;
+  if (['thumbs', 'previews'].includes(folder) && !published.has(path.parse(file).name)) continue;
+  if (folder === 'showcase' && !published.has(path.parse(file).name.replace(/-(inside|small)$/, ''))) continue;
+  copy(f);
+}
 
 // ---- campaign link rules ---- portal/campaign.json (portal/campaign.js reads it at run time; README -> Campaign link rules): a short authored list of
 // {match, to, from, until} mappings for the sanctioned ci.computer links, EMPTY by default. It is copied as it is (it is not a script or a style, so
@@ -189,7 +222,6 @@ for (const f of walk(path.join('assets', 'brand'), () => true)) copy(f);
 // 5. the specs, redacted (scripts/portal-redact.mts): the repository's `author`, `source` and filed title stay in the repository; what is
 // shipped carries the portal's name for each home and no builder. `index` below stays the repository's own (the pages written here
 // take names from it through displayName, and nothing of it is written out as it is).
-const index = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'houses', 'index.json'), 'utf8'));
 const ship = (toRel: string, text: string): void => {
   const to = path.join(OUT, toRel);
   fs.mkdirSync(path.dirname(to), { recursive: true });
@@ -213,7 +245,6 @@ if (!fs.existsSync(path.join(ROOT, 'portal', 'hero.jpg'))) problems.push('no por
 
 // 5b. the front page's numbers are words the build writes from the data (the families word in the hero and the description, the count line above the
 // families), never typed in index.html: a spelled number or a figure in the source would go stale when a home is added, so the build refuses one.
-const houses: House[] = index.houses || [];
 const COUNT_WORD = numberWord(houses.length);
 {
   const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
@@ -234,7 +265,8 @@ const SITE = ((args['site-url'] && args['site-url'] !== 'true' ? args['site-url'
     files++; bytes += page.length;
   }
   const rc = path.join(OUT, 'room-creator.html');
-  const text = fs.readFileSync(rc, 'utf8');
+  const text = fs.readFileSync(rc, 'utf8').replace('/* SHOWCASE_ENTRIES */ []',
+    JSON.stringify(showcase.map(({ id, slug, beat }) => ({ id, slug, beat }))));
   if (!text.includes('</head>')) problems.push('room-creator.html has no </head> for the share tag');
   else fs.writeFileSync(rc, text.replace('</head>', () => [
     '  <meta name="vh-share" content="homes/">',
@@ -256,14 +288,63 @@ const SITE = ((args['site-url'] && args['site-url'] !== 'true' ? args['site-url'
 // after them. `story.cards` is the cards (type FamiliesIndex, also written to story/families.<hash>.json and named by
 // story/manifest.json) and `story.built` the pages; the block below turns them into what the front page and the homes' pages need,
 // step 5d writes the cards into index.html and step 7 holds the result to the same rules as the homes' own pages (scripts/portal-front.mts).
-const story = await buildStorySite({ ROOT, OUT, SITE, args, problems, houses });
+const story = await buildStorySite({ ROOT, OUT, SITE, args, problems, houses: library, publication: curated ? showcase : undefined });
 files += story.files; bytes += story.bytes;
 const familyPages = story.built.map(b => b.file);
+// A local, partial cast can still be previewed without advertising missing stops.
+const directoryPages: string[] = [];
+const roomHooks = new Map<string, AppStory>();
+if (showcase.every(h => story.built.some(b => b.house === h.id && b.hasTour))) {
+  const films = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts/film/uncloud-series.json'), 'utf8'));
+  const { episodes, redirects } = sceneLinks(OUT, films);
+  ship('story/episodes.json', JSON.stringify(episodes));
+  let additional = '';
+  if (!curated && story.built.length === library.length && story.built.every(b => b.hasTour)) {
+    const catalog = storeScenes(OUT, episodes, SITE);
+    additional = catalog.redirects;
+    ship('story/directory.json', JSON.stringify(catalog.directory));
+    ship('app-links.tsv', catalog.links);
+    for (const office of [false, true]) {
+      const page = office ? 'workplace.html' : 'apps.html';
+      ship(page, directoryPage(catalog.directory, office, SITE));
+      directoryPages.push(page);
+    }
+    // Gallery only. Match both the app and the camera stop reviewed with its card
+    // open. If the catalog moves a story, fall back to the usual cloud comparison.
+    const openings = new Map([
+      ['familyhouse-nora', { app: 'pairdrop', beat: 'kids-clip' }],
+      ['asymmetry', { app: 'adguardhome', beat: 'living-books' }],
+      ['mediterranean', { app: 'jellyseerr', beat: 'tv-steam' }],
+      ['epiphany', { app: 'joplin', beat: 'kitchen-supper' }],
+      ['palnknoll', { app: 'pi-hole', beat: 'living-dns' }],
+      ['newcrest', { app: 'fireshare', beat: 'living-film' }],
+      ['cutestarter', { app: 'dumbpad', beat: 'kitchen-list' }],
+      ['onestory', { app: 'calibre-web', beat: 'living-album' }],
+      ['payorote', { app: 'listmonk', beat: 'garden-statement' }],
+      ['sunnyhome', { app: 'transmission', beat: 'landing-notebook' }],
+      ['walkup-duplex', { app: 'steam-headless', beat: 'living-session' }],
+    ]);
+    const priority = (app: AppStory) => {
+      const opening = openings.get(app.place);
+      if (app.alternatives.length && opening?.app === app.id && opening.beat === app.beat) return -Infinity;
+      return app.hook.length - (app.alternatives.length ? 100 : 0)
+        - (app.alternatives.some(a => /Google|Microsoft|Amazon|iCloud|Dropbox|Slack|Netflix|YouTube|Spotify|Adobe/.test(a)) ? 100 : 0);
+    };
+    for (const app of catalog.directory.stories) {
+      if (!app.family || app.deprecated) continue;
+      const previous = roomHooks.get(app.place);
+      if (!previous || priority(app) < priority(previous)) roomHooks.set(app.place, app);
+    }
+    console.log('Hub stories', catalog.directory.stories.length, 'across', catalog.directory.places.length, 'places');
+  } else if (story.strict && !curated) throw new Error('A full build requires every tour');
+  ship('_redirects', redirects + additional);
+}
 
 // ---- front page ----
 // The families the front page tells (static HTML in index.html, at step 5d), the hero's tour, and "Meet the family" on the home each
 // one lives in. Only current families are here (story.built); a home with none keeps its plain card and its page without the block.
-const front = readFamilies({ ROOT, dir: path.resolve(ROOT, args.families && args.families !== 'true' ? args.families : path.join('content', 'families')), built: story.built, cards: story.cards });
+const familyDir = path.resolve(ROOT, args.families && args.families !== 'true' ? args.families : path.join('content', 'families'));
+const front = readFamilies({ ROOT, dir: familyDir, built: story.built, cards: story.cards });
 for (const h of houses) {
   const file = path.join(OUT, 'homes', `${h.id}.html`);
   if (!fs.existsSync(file)) continue;
@@ -300,14 +381,38 @@ for (const h of houses) {
   gallery = gallery.replace(rel, `<meta property="og:image" content="${esc(hero)}">\n  <meta property="og:url" content="${esc(SITE)}">`);
 
   // Every home is visible from the first paint. No hero, chooser or hidden list.
-  const cards = homeGalleryCards(houses, front);
+  if (directoryPages.length) {
+    gallery = gallery.replace('<p>Explore in 3D</p>', placesNav('Homes'));
+    gallery = gallery.replace('<!-- directory-link -->', '<a id="detail-apps" href="./apps">App stories</a>');
+  }
+  {
+    gallery = gallery.replace('id="grid"', 'id="grid" data-showcase');
+    const stale = checkShowcaseManifest(path.join(ROOT, 'portal', 'showcase'), path.join(OUT, 'portal', 'showcase'), familyDir);
+    if (stale.length) {
+      const message = `Stale showcase previews (portal/showcase/manifest.json): ${stale.join('; ')}. Run pnpm run portal:thumbs -- --showcase`;
+      if (story.strict) problems.push(message);
+      else console.warn(message);
+    }
+    for (const { id, slug } of showcase) {
+      for (const suffix of ['', '-small', '-inside']) {
+        if (!fs.existsSync(path.join(OUT, 'portal', 'showcase', id + suffix + '.webp'))) problems.push(`Missing ${id}${suffix}.webp. Run pnpm run portal:thumbs -- --showcase`);
+      }
+      if (story.strict && !front.some(f => f.house === id && f.slug === slug && f.hasTour)) problems.push(`Missing featured tour for ${id}`);
+    }
+  }
+  const compare = (id: string, label: string) => `<a id="${id}" class="compare-link" href="${esc(hubAlternatives)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(label.replace(/\.$/, ''))}. ${esc(compareDestination)} (opens in a new tab)">${esc(label)}<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a>`;
+  gallery = gallery.replace('<!-- uncloud-header -->', () => compare('header-compare', SIGNOFF))
+    .replace('<!-- uncloud-detail -->', () => `<div class="detail-cta"><strong>${esc(SIGNOFF)}</strong>${compare('detail-compare', compareLabel)}</div>
+        <p class="detail-cost"><strong>${esc(priceLine)}.</strong> ${esc(costNote)}</p>`)
+    .replace('<!-- uncloud-video -->', () => compare('video-compare', compareLabel));
+  const cards = homeGalleryCards(houses, front, true, roomHooks);
   if (!gallery.includes('<!-- gallery-cards: -->')) problems.push('index.html: missing gallery-cards marker');
   gallery = gallery.replace('<!-- gallery-cards: -->', () => cards);
   gallery = gallery.replace('<!-- gallery-count: -->', () => `${capital(numberWord(houses.length))} homes to explore`);
   gallery = gallery.replace('<!-- fine-foot: -->', () => finePrint('lander-footer').html);
   gallery = gallery.replace('<!-- fine-core: -->', () => finePrint('lander-core').html);
   // links without ".html", and the mark gallery.js reads to do the same for the cards it draws
-  gallery = gallery.replace(/((?:href|data-tour)="\.\/room-creator)\.html\?/g, '$1?');
+  gallery = gallery.replace(/((?:href|data-tour|data-full)="\.\/room-creator)\.html\?/g, '$1?');
   gallery = gallery.replace('<meta name="viewport" content="width=device-width, initial-scale=1">', m => `${m}\n  <meta name="vh-clean-urls" content="1">`);
   fs.writeFileSync(ix, gallery);
 
@@ -469,6 +574,12 @@ for (const h of houses) {
     }
     fs.writeFileSync(ix, retag(page, 'index.html'));
   }
+  for (const name of directoryPages) {
+    const file = path.join(OUT, name);
+    const html = fs.readFileSync(file,'utf8').replace('<!-- directory-map -->', () => importMapBlock({
+      three: './assets/vendor/three/three.module.min.js', 'three/addons/': './assets/vendor/three/', ...moduleMap }));
+    fs.writeFileSync(file, retag(html, name));
+  }
   // the pages in homes/ and family/ sit one level down: their stylesheet is ../portal/gallery.css (a family's, ../portal/site.css)
   for (const f of [...walkOut('homes', f => f.endsWith('.html')), ...walkOut('family', f => f.endsWith('.html'))]) {
     const fp = path.join(OUT, f);
@@ -520,14 +631,14 @@ const scan = (fileRel: string, re: RegExp): void => {
     refs.add(path.normalize(path.join(path.dirname(fileRel), clean)));
   }
 };
-for (const p of ['index.html', 'room-creator.html', ...(fs.existsSync(path.join(OUT, 'homes')) ? fs.readdirSync(path.join(OUT, 'homes')).map(f => path.join('homes', f)) : []), ...familyPages]) scan(p, /(?:href|src)="([^"]+)"/g);
+for (const p of ['index.html', 'room-creator.html', ...directoryPages, ...(fs.existsSync(path.join(OUT, 'homes')) ? fs.readdirSync(path.join(OUT, 'homes')).map(f => path.join('homes', f)) : []), ...familyPages]) scan(p, /(?:href|src)="([^"]+)"/g);
 for (const p of ['index.html', 'room-creator.html']) scan(p, /from '(\.[^']+)'/g);
 for (const p of walk('portal', f => f.endsWith('.css'))) scan(p, /url\("?(\.[^")]+)"?\)/g);
 // (an address without an extension is a page, as Cloudflare Pages serves them: ./homes/aurora is homes/aurora.html)
 for (const r of refs) if (!fs.existsSync(path.join(OUT, r)) && !fs.existsSync(path.join(OUT, `${r}.html`))) problems.push(`${r} is linked but not in ${rel(OUT)}`);
 // a root-relative URL would escape the /ci-virtual-home/ sub-path
 const homePages = fs.existsSync(path.join(OUT, 'homes')) ? fs.readdirSync(path.join(OUT, 'homes')).map(f => path.join('homes', f)) : [];
-for (const p of ['index.html', 'room-creator.html', ...homePages, ...familyPages, ...walk('portal', f => /\.(css|js)$/.test(f))]) {
+for (const p of ['index.html', 'room-creator.html', ...directoryPages, ...homePages, ...familyPages, ...walk('portal', f => /\.(css|js)$/.test(f))]) {
   const text = fs.readFileSync(path.join(OUT, p), 'utf8');
   const bad = text.match(/(?:href|src)="\/(?!\/)[^"]*"|url\("?\/(?!\/)[^")]*"?\)|fetch\(['"`]\/(?!\/)/);
   if (bad) problems.push(`${p}: root-relative URL ${bad[0]} breaks under a sub-path`);

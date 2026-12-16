@@ -16,9 +16,9 @@
 // track that does not build. ?no=story is the kill switch (viewer.ts never imports this file then).
 import { presetFromStory, type RuntimeStory } from './runtime.js';
 import { Director, type Control } from './director.js';
-import { nextTour } from './url.js';
+import { nextTour, beatFromQuery } from './url.js';
 
-type Shipped = RuntimeStory & { css?: string };
+type Shipped = RuntimeStory & { css?: string; demoCss?: string };
 // The address as the page was opened. The player rewrites the address bar as soon as it has a shot (it keeps its own parameters and drops
 // ours), so the beat a shared link asks for is read here, when this module is first evaluated, which is at boot.
 const BOOT_QUERY = new URLSearchParams(typeof location !== 'undefined' ? location.search : '');
@@ -66,13 +66,20 @@ export function teardown(): void {
   for (const l of Array.from(document.querySelectorAll('link[data-story]'))) l.remove();
 }
 
-export async function prepare(api: any, house: any): Promise<void> {
+export async function prepare(api: any, house: any): Promise<number | void> {
   const houseId: string = house && house.id;
   if (current && current.house === houseId) return;          // the player opens the same house twice when a load fails once
   teardown();
   const stats = (window as any).__houseViewer, control: Control | undefined = stats && stats.control;
   const root = document.querySelector<HTMLElement>('.vh');
   if (!houseId || !control || !root) return;
+  // Keep the return destination tied to the home selected in the gallery,
+  // even after exploring other stops. The gallery restores its own scroll.
+  const back = root.querySelector<HTMLAnchorElement>('.vh-back');
+  if (back && !opened && BOOT_QUERY.get('house') === houseId && (BOOT_QUERY.get('entry') === 'gallery'
+    || document.referrer.split('?')[0] === new URL('./', location.href).href)) {
+    back.href = './#home-' + encodeURIComponent(houseId);
+  }
   try {
     const m = await manifest();
     const slug = familyOf(m, houseId);
@@ -80,7 +87,7 @@ export async function prepare(api: any, house: any): Promise<void> {
     if (!entry || !entry.story) return;                      // a house with no family tour plays as the player always has
     const rs = await fetchStory(entry.story);
     if (!rs || !rs.track || !Array.isArray(rs.beats)) { control.toast('The narrated tour could not load. Here is the house tour instead.', 5000); return; }
-    if (rs.css) await loadCss(rs.css);
+    await Promise.all([rs.css, rs.demoCss].filter(Boolean).map(href => loadCss(href!)));
     // A family tour opens in daylight (the ad rules: daylight and warm light only, never night). A home whose own hour is dusk or night
     // opens in the day unless the link asks for an hour itself (?tod=); the hour chips stay the visitor's to change.
     if (!BOOT_QUERY.get('tod') && typeof api.setLighting === 'function') { try { api.setLighting('day'); } catch { /* the house keeps its own hour */ } }
@@ -92,12 +99,15 @@ export async function prepare(api: any, house: any): Promise<void> {
     if (dbg && dbg.presets) dbg.presets[`house:${house.id}:story`] = preset;
     document.documentElement.dataset.story = '1';
     document.documentElement.dataset.storyFamily = slug;      // the player writes it into its address and its share link (assets/viewer.ts)
+    const query = !opened && BOOT_QUERY.get('family') === slug ? BOOT_QUERY : new URLSearchParams();
+    const target = beatFromQuery(query, rs.beats);
     void whenReady(root).then(() => {
       if (current && current.house === houseId) return;
-      const director = new Director({ api, stats, root, rs, control, slug, reduced: matchMedia('(prefers-reduced-motion: reduce)').matches, next: nextTour(m.byFamily, slug), query: !opened && BOOT_QUERY.get('family') === slug ? BOOT_QUERY : new URLSearchParams(), audioBase: '' });
+      const director = new Director({ api, stats, root, rs, control, slug, reduced: matchMedia('(prefers-reduced-motion: reduce)').matches, next: nextTour(m.byFamily, slug), query, audioBase: '' });
       current = { slug, house: houseId, director }; opened = true;
       (window as any).__houseStory = director.api();
     });
+    if (target >= 0) return rs.beats[target].rest / rs.duration;
   } catch (err) {
     console.warn('story: the tour could not start', err);
     delete document.documentElement.dataset.story; delete document.documentElement.dataset.storyFamily;

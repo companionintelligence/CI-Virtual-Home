@@ -223,18 +223,23 @@ export default async function mobileSite(ctx: TestCtx): Promise<void> {
     await page.goto(ctx.url(pg.path)); await sleep(500);
     await page.evaluate(() => { document.documentElement.style.scrollBehavior = 'auto'; (document.activeElement as HTMLElement | null)?.blur(); });
     const stops: { id: string; ring: boolean; on: boolean }[] = [];
-    for (let i = 0; i < 12; i++) {
+    const limit = pg.name === 'front' ? Math.min(12, 6 + await page.locator('.home-tile').count()) : 12;
+    for (let i = 0; i < limit; i++) {
       await page.keyboard.press('Tab');
       await sleep(60);
       stops.push(await page.evaluate(() => {
         const e = document.activeElement as HTMLElement; if (!e || e === document.body) return { id: '', ring: false, on: false };
         const ring = (x: Element | null): boolean => { if (!x) return false; const c = getComputedStyle(x); return c.outlineStyle !== 'none' && parseFloat(c.outlineWidth) >= 2 || (c.boxShadow !== 'none' && /\s[2-9]px/.test(c.boxShadow)); };
         const r = e.getBoundingClientRect();
-        return { id: e.className.split(' ')[0] || e.tagName.toLowerCase(), ring: ring(e) || ring(e.closest('.card-family, .who-nav li, .plan-scroll')), on: r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth };
+        const id = e.matches('.places-nav a') ? e.textContent!.trim() : e.className.split(' ')[0] || e.tagName.toLowerCase();
+        return { id, ring: ring(e) || ring(e.closest('.card-family, .who-nav li, .plan-scroll')), on: r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth };
       }));
     }
     const ids = stops.map(s => s.id);
-    ok(pg.name === 'front' ? ids[0] === 'skip' && ids[1] === 'gallery-brand' && ids[2] === 'home-tile' : ids[0] === 'skip' && ids[1] === 'brand-ci' && ids[2] === 'nav-download' && ids[3] === 'nav-buy', `${pg.name}: the tab order starts at the skip link and brand, then the primary content (${ids.slice(0, 6).join(', ')})`);
+    const order = pg.name === 'front'
+      ? ['skip', 'gallery-brand', 'Homes', 'Offices', 'Apps', 'compare-link', 'home-tile']
+      : ['skip', 'brand-ci', 'nav-download', 'nav-buy'];
+    ok(order.every((id, index) => ids[index] === id), `${pg.name}: keyboard order through the header to the first action (${ids.slice(0, order.length).join(', ')})`);
     ok(stops.every(s => s.ring) && stops.every(s => s.on), `${pg.name}: each of the first ${stops.length} stops has a ring of 2 px or more and is on the screen${stops.filter(s => !s.ring || !s.on).length ? ' (not: ' + stops.filter(s => !s.ring || !s.on).map(s => s.id).join(', ') + ')' : ''}`);
     await close();
   }
@@ -256,8 +261,8 @@ export default async function mobileSite(ctx: TestCtx): Promise<void> {
     if (can) {
       for (const pg of [PAGES[0], PAGES[1]]) {
         await page.goto(ctx.url(pg.path)); await sleep(500);
-        const v = await page.evaluate(() => { const r = (s: string) => { const e = document.querySelector(s); return e ? e.getBoundingClientRect() : null; }; const probe = getComputedStyle(document.body).paddingLeft; const brand = r('.gallery-brand, .site-head .brand-ci'), buy = r('.gallery-header > p, .site-head .nav-buy'); return { inset: probe, brandLeft: brand ? brand.left : -1, buyRight: buy ? innerWidth - buy.right : -1, vw: innerWidth }; });
-        ok(parseFloat(v.inset) >= 46 && v.brandLeft >= 46 && v.buyRight >= 46, `${pg.name} on its side with 47 px cut-outs: the lockup starts ${Math.round(v.brandLeft)} px in and Buy ends ${Math.round(v.buyRight)} px from the right edge (the page's own side padding is ${v.inset})`);
+        const v = await page.evaluate(() => { const r = (s: string) => { const e = document.querySelector(s); return e ? e.getBoundingClientRect() : null; }; const probe = getComputedStyle(document.body).paddingLeft; const brand = r('.gallery-brand, .site-head .brand-ci'), buy = r('.gallery-header #header-compare, .site-head .nav-buy'); return { inset: probe, brandLeft: brand ? brand.left : -1, buyRight: buy ? innerWidth - buy.right : -1, vw: innerWidth }; });
+        ok(parseFloat(v.inset) >= 46 && v.brandLeft >= 46 && v.buyRight >= 46, `${pg.name} on its side with 47 px cut-outs: the lockup starts ${Math.round(v.brandLeft)} px in and the last action ends ${Math.round(v.buyRight)} px from the right edge (the page's own side padding is ${v.inset})`);
       }
       // the skip link, focused, and the narrow family page's tour bar
       await page.goto(ctx.url(PAGES[0].path)); await sleep(300);

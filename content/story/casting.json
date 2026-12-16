@@ -93,7 +93,6 @@
     "iot": "home-assistant",
     "food": "yuvomi"
    },
-   "reviewNeeded": ["code-server"],
    "coreRoom": "Library",
    "coreSpot": {
     "room": "Library",
@@ -233,7 +232,6 @@
    "beatApps": {
     "iot": "frigate"
    },
-   "reviewNeeded": ["code-server"],
    "coreRoom": "Study",
    "coreSpot": {
     "room": "Study",
@@ -362,7 +360,6 @@
     "iot": "pi-hole",
     "food": "yuvomi"
    },
-   "reviewNeeded": ["code-server"],
    "coreRoom": "Kitchen & Dining",
    "coreSpot": {
     "room": "Kitchen & Dining",
@@ -732,7 +729,7 @@
     "aboveGround": false
    },
    "coreWalk": {
-    "metres": 14.8,
+    "metres": 14.7,
     "roomsPassed": ["Foyer","Stair Hall","Hall","Bath","Kitchen","Den"],
     "seenFromDoor": false,
     "awkwardScore": 1,
@@ -838,7 +835,7 @@
      "sleepsIn": "Primary Bedroom",
      "companion": "Maple"
     },
-    {"id":"arjun","name":"Arjun","age":15,"role":"teen","archetype":"gamer","work":"secondary school","room":"Guest Bedroom","level":"l2","roomRoles":["bedroom"],"anchors":["bed","room:bedroom"],"sleepsIn":"Guest Bedroom"},
+    {"id":"arjun","name":"Arjun","age":15,"role":"teen","archetype":"gamer","work":"secondary school","room":"Guest Bedroom","level":"l2","roomRoles":["bedroom"],"anchors":["tv","bed","room:bedroom"],"sleepsIn":"Guest Bedroom"},
     {"id":"kavya","name":"Kavya","age":10,"role":"child","archetype":"learner","work":"primary school","room":"Kids' Room","level":"l2","roomRoles":["bedroom","kids"],"anchors":["desk","room:kids"],"sleepsIn":"Kids' Room"}
    ],
    "signatureApps": ["ci-hermes","onlyoffice","libretranslate","navidrome","audiomass","steam-headless","razzia"],
@@ -861,9 +858,9 @@
    },
    "coreWalk": {
     "metres": 12.4,
-    "roomsPassed": ["Entry Hall","Kitchen","Utility","Living Room"],
+    "roomsPassed": ["Porch","Entry Hall","Kitchen","Utility","Living Room"],
     "seenFromDoor": false,
-    "awkwardScore": 0,
+    "awkwardScore": 1,
     "approx": true
    },
    "rooms": [
@@ -875,8 +872,9 @@
     {"name":"Stair Hall","level":"l1","kinds":["circulation"],"areaSqm":16.8},
     {"name":"Garage","level":"l1","kinds":["garage"],"areaSqm":33.8},
     {"name":"Sun Room","level":"l1","kinds":[],"areaSqm":33.8},
-    {"name":"Porch","level":"l1","kinds":[],"areaSqm":1},
-    {"name":"Covered Lounge","level":"l1","kinds":["living","lounge"],"areaSqm":1},
+    {"name":"Porch","level":"l1","kinds":[],"areaSqm":7},
+    {"name":"Garage Apron","level":"l1","kinds":["garage"],"areaSqm":6.2},
+    {"name":"Covered Lounge","level":"l1","kinds":["living","lounge"],"areaSqm":10.1},
     {"name":"Primary Bedroom","level":"l2","kinds":["bedroom"],"areaSqm":17.6},
     {"name":"Primary Bath","level":"l2","kinds":["bath"],"areaSqm":12.6},
     {"name":"Upper Passage","level":"l2","kinds":["circulation"],"areaSqm":6.5},
@@ -887,7 +885,7 @@
    ],
    "roles": {
     "couch": 3,
-    "tv": 0,
+    "tv": 1,
     "fireplace": 1,
     "bookshelf": 0,
     "fridge": 1,
@@ -911,15 +909,11 @@
     "deck": 3
    },
    "homeFlags": [
-    {
-     "no": "tv",
-     "status": "none",
-     "say": "Do not write a TV or a screen in this home. Tell the media beat at the couch or the music item (a record player, a piano, speakers on the shelf), with Navidrome, Audiobookshelf, Koodo Reader or Immich on a phone. A TV only in a bedroom or hall is not the living-room TV."
-    },
+    {"no":"tv","status":"bedroom-only","say":"Keep the screen in the room where it is installed. Use the couch or music player for the living room media stop."},
     {"no":"kitchen-island","status":"none","say":"No island or breakfast bar: anchor the kitchen beat on the counter, range or fridge (roles counter, range, fridge) and say \"the counter\", never \"the island\"."}
    ],
    "categoryHints": ["home","food","iot","productivity","privacy","kids","media","creative","small-business"],
-   "anchorsToUse": ["trestle-table/conservatory-dining/1","record-player/primary-bedroom/1","upholstered-bed/guest-bedroom/1","kids-desk/kids-room/1"],
+   "anchorsToUse": ["trestle-table/conservatory-dining/1","record-player/primary-bedroom/1","wall-tv/guest-bedroom/1","upholstered-bed/guest-bedroom/1","kids-desk/kids-room/1"],
    "eyelessAnchors": []
   },
   {
@@ -1575,7 +1569,7 @@
     },
     {"id":"zuri","name":"Zuri","age":0,"role":"baby","archetype":null,"room":"Bedroom & Nursery","level":"l1","roomRoles":["bedroom","kids"],"anchors":["room:bedroom"],"sleepsIn":"Bedroom & Nursery"}
    ],
-   "signatureApps": ["ci-hermes","hortusfox","home-assistant","n8n","immich","audiobookshelf","kitchenowl"],
+   "signatureApps": ["ci-hermes","hortusfox","home-assistant","n8n","librephotos","audiobookshelf","kitchenowl"],
    "beatApps": {
     "privacy": "duplicati"
    },
@@ -1613,7 +1607,7 @@
     "couch": 1,
     "tv": 0,
     "fireplace": 0,
-    "bookshelf": 2,
+    "bookshelf": 1,
     "fridge": 1,
     "range": 2,
     "kitchen-island": 0,
@@ -1722,7 +1716,7 @@
     {"name":"Dining","level":"l1","kinds":["dining"],"areaSqm":16.8},
     {"name":"Kitchen","level":"l1","kinds":["kitchen"],"areaSqm":18.7},
     {"name":"Lake Passage","level":"l1","kinds":["circulation"],"areaSqm":8.5},
-    {"name":"Lake Deck","level":"l1","kinds":[],"areaSqm":1.2},
+    {"name":"Lake Deck","level":"l1","kinds":[],"areaSqm":21.3},
     {"name":"Lake Hall","level":"l1","kinds":["circulation"],"areaSqm":23.7},
     {"name":"Study","level":"l1","kinds":["office"],"areaSqm":19.3},
     {"name":"Stair Hall","level":"l1","kinds":["circulation"],"areaSqm":10.7},
@@ -1932,7 +1926,7 @@
     },
     {"id":"leo","name":"Leo","age":6,"role":"child","archetype":"learner","work":"infant school","room":"Kids Zone","level":"l1","roomRoles":["bedroom","kids"],"anchors":["room:kids"],"sleepsIn":"Family Bedroom"}
    ],
-   "signatureApps": ["ci-hermes","yuvomi","wallos","kitchenowl","audiobookshelf","immich","bentopdf"],
+   "signatureApps": ["ci-hermes","yuvomi","wallos","kitchenowl","audiobookshelf","photoprism","bentopdf"],
    "beatApps": {
     "iot": "pi-hole",
     "privacy": "vaultwarden"
@@ -2291,7 +2285,7 @@
     },
     {"id":"chidi","name":"Chidi","age":8,"role":"child","archetype":"learner","work":"primary school","room":"Kids Corner","level":"l1","roomRoles":["bedroom","kids"],"anchors":["bookshelf","room:kids"],"sleepsIn":"Kids Corner"}
    ],
-   "signatureApps": ["ci-hermes","papra","firefly-iii","kitchenowl","hortusfox","jellyfin","audiobookshelf"],
+   "signatureApps": ["ci-hermes","papra","firefly-iii","kitchenowl","grist","jellyfin","audiobookshelf"],
    "beatApps": {
     "iot": "frigate",
     "privacy": "duplicati"
@@ -2351,11 +2345,7 @@
     "deck": 1
    },
    "homeFlags": [
-    {
-     "no": "tv",
-     "status": "bedroom-only",
-     "say": "Do not write a TV or a screen in this home. Tell the media beat at the couch or the music item (a record player, a piano, speakers on the shelf), with Navidrome, Audiobookshelf, Koodo Reader or Immich on a phone. A TV only in a bedroom or hall is not the living-room TV."
-    },
+    {"no":"tv","status":"bedroom-only","say":"Keep the screen in the room where it is installed. Use the couch or music player for the living room media stop."},
     {"no":"kitchen-island","status":"none","say":"No island or breakfast bar: anchor the kitchen beat on the counter, range or fridge (roles counter, range, fridge) and say \"the counter\", never \"the island\"."},
     {"no":"desk","status":"core-shelf-only","say":"The only desk is the shelf the Core stands on: office beats use the nearest desk-like surface or the couch group; do not invent a desk."}
    ],
@@ -2429,7 +2419,7 @@
     "aboveGround": false
    },
    "coreWalk": {
-    "metres": 9.6,
+    "metres": 9.5,
     "roomsPassed": ["Vestibule","Living Room"],
     "seenFromDoor": true,
     "awkwardScore": 0,
@@ -2709,8 +2699,8 @@
     {"name":"Laundry","level":"l1","kinds":["utility"],"areaSqm":12},
     {"name":"Mudroom","level":"l1","kinds":["utility"],"areaSqm":9.4},
     {"name":"Guest Bath","level":"l1","kinds":["bath"],"areaSqm":11.4},
-    {"name":"Covered Patio","level":"l1","kinds":[],"areaSqm":1},
-    {"name":"Carport","level":"l1","kinds":[],"areaSqm":1},
+    {"name":"Covered Patio","level":"l1","kinds":[],"areaSqm":9.6},
+    {"name":"Carport","level":"l1","kinds":[],"areaSqm":25.5},
     {"name":"Garden Lounge","level":"l1","kinds":["living","lounge"],"areaSqm":18.7},
     {"name":"Hall","level":"l2","kinds":["circulation"],"areaSqm":31.2},
     {"name":"Landing","level":"l2","kinds":["circulation"],"areaSqm":8.3},
@@ -2719,8 +2709,8 @@
     {"name":"Dressing Room","level":"l2","kinds":["bedroom"],"areaSqm":14.7},
     {"name":"Primary Bedroom","level":"l2","kinds":["bedroom"],"areaSqm":19.3},
     {"name":"Bath","level":"l2","kinds":["bath"],"areaSqm":17.5},
-    {"name":"Balcony","level":"l2","kinds":[],"areaSqm":1.2},
-    {"name":"Roof Terrace","level":"l2","kinds":[],"areaSqm":1.1},
+    {"name":"Balcony","level":"l2","kinds":[],"areaSqm":19.8},
+    {"name":"Roof Terrace","level":"l2","kinds":[],"areaSqm":25.5},
     {"name":"Roof Store","level":"l3","kinds":[],"areaSqm":8},
     {"name":"Sky Lounge","level":"l3","kinds":["living","lounge"],"areaSqm":27.5}
    ],
@@ -3559,11 +3549,7 @@
     "deck": 3
    },
    "homeFlags": [
-    {
-     "no": "tv",
-     "status": "hall-only",
-     "say": "Do not write a TV or a screen in this home. Tell the media beat at the couch or the music item (a record player, a piano, speakers on the shelf), with Navidrome, Audiobookshelf, Koodo Reader or Immich on a phone. A TV only in a bedroom or hall is not the living-room TV."
-    }
+    {"no":"tv","status":"hall-only","say":"Keep the screen in the room where it is installed. Use the couch or music player for the living room media stop."}
    ],
    "categoryHints": ["home","food","iot","productivity","money","privacy","media"],
    "anchorsToUse": ["breakfast-bar/kitchen/1","fridge/kitchen/1","range/kitchen/1","chaise-lounge/reading-lounge/1"],

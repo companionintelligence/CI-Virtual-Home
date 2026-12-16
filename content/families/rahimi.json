@@ -107,6 +107,7 @@
     {
       "id": "ftue-delivery",
       "chapter": "ftue",
+      "member": "kian",
       "category": "setup",
       "segment": "consumer",
       "anchor": {
@@ -122,14 +123,15 @@
         "from": "front"
       },
       "popup": {
-        "title": "Kian carries the parcel inside",
-        "body": "A parcel waits on the porch steps. Kian carries the Companion Core to the Desk Hall, where Parisa clears the desk."
+        "title": "A delivery for the music school",
+        "body": "Kian brings the Companion Core through the front door. Parisa clears a space for it on the hall desk."
       },
       "film": true
     },
     {
       "id": "ftue-unbox",
       "chapter": "ftue",
+      "member": "kian",
       "category": "setup",
       "segment": "consumer",
       "anchor": {
@@ -146,6 +148,7 @@
     {
       "id": "ftue-plug-in",
       "chapter": "ftue",
+      "member": "kian",
       "category": "setup",
       "segment": "consumer",
       "anchor": {
@@ -262,11 +265,10 @@
           "Google Calendar"
         ]
       },
+      "service": "google-calendar",
       "capability": "a small CalDAV and CardDAV server for your calendars and contacts",
       "anchor": {
-        "role": "desk",
-        "room": "office",
-        "nth": 0,
+        "role": "core",
         "fallback": [
           {
             "role": "room",
@@ -276,6 +278,7 @@
       },
       "camera": {
         "framing": "medium",
+        "from": "right",
         "side": "right"
       },
       "popup": {
@@ -283,7 +286,7 @@
         "body": "Two students swap their Thursday slots, and Parisa moves both lessons in her calendar app. Baikal serves the timetable and contacts from the Core.",
         "chips": [
           "Baikal",
-          "replaces Google Calendar"
+          "alternative to Google Calendar"
         ]
       },
       "film": true
@@ -333,6 +336,7 @@
           "LastPass"
         ]
       },
+      "service": "lastpass",
       "capability": "store every password in a vault you host",
       "anchor": {
         "role": "room",
@@ -343,11 +347,11 @@
         "side": "right"
       },
       "popup": {
-        "title": "Sign-ins leave the paper notebook",
-        "body": "While Kian reads the sign-ins aloud from a paper notebook, Parisa saves each one in VaultWarden. The vault runs on the Core and works with the Bitwarden apps.",
+        "title": "The school's passwords in one vault",
+        "body": "Parisa copies the school's sign-ins from the paper notebook into VaultWarden on the Core. She can look them up with the Bitwarden apps.",
         "chips": [
           "VaultWarden",
-          "replaces LastPass"
+          "alternative to LastPass"
         ]
       }
     },
@@ -363,6 +367,7 @@
           "Google Photos"
         ]
       },
+      "service": "google-photos",
       "capability": "back up, search and organise your family photos and videos",
       "anchor": {
         "role": "couch",
@@ -374,13 +379,13 @@
         "from": "front"
       },
       "popup": {
-        "title": "Parisa searches for the sea",
-        "body": "On the couch after lunch, Parisa searches Immich for the sea, and the holiday appears. Immich sorted the pictures on the Core, where both their phones back them up.",
+        "title": "The holiday by the sea",
+        "body": "Both phones back up photos to Immich on the Core over home Wi-Fi. On the sofa, Parisa searches for the sea and finds their holiday pictures.",
         "chips": [
           "Immich",
-          "replaces Google Photos"
+          "alternative to Google Photos"
         ],
-        "note": "The first start takes a while, because Immich sorts the photos."
+        "note": "The first start can take a while as Immich indexes the library."
       }
     },
     {
@@ -395,6 +400,7 @@
           "Plex"
         ]
       },
+      "service": "plex",
       "capability": "stream your own movies, shows and music to every screen in the house",
       "anchor": {
         "role": "tv",
@@ -412,10 +418,10 @@
       },
       "popup": {
         "title": "Kian picks a concert film",
-        "body": "On a slow Sunday afternoon, Kian picks a concert film from their own collection. Jellyfin plays it from the Core to the living-room TV.",
+        "body": "Kian used Plex for the family’s concert films. This Sunday he streams one from his Core to the living room TV with Jellyfin.",
         "chips": [
           "Jellyfin",
-          "replaces Plex"
+          "alternative to Plex"
         ]
       },
       "film": true
@@ -432,6 +438,7 @@
           "Typeform"
         ]
       },
+      "service": "typeform",
       "capability": "build forms with logic and file uploads, then collect the answers",
       "anchor": {
         "role": "counter",
@@ -452,7 +459,7 @@
         "body": "At the kitchen counter, Parisa builds a trial lesson form in OpnForm, with a question for each instrument. The answers are collected on the Core.",
         "chips": [
           "OpnForm",
-          "replaces Typeform"
+          "alternative to Typeform"
         ],
         "note": "A form shared with the public needs outside access to the Core."
       }
@@ -469,6 +476,7 @@
           "Cozi"
         ]
       },
+      "service": "cozi",
       "capability": "a shared household hub with a recipe book and an expiry tracker",
       "anchor": {
         "role": "range",
@@ -483,11 +491,11 @@
         "side": "right"
       },
       "popup": {
-        "title": "Kian writes down his aunt's stew",
-        "body": "His aunt never wrote the herb stew down. Kian types it into the HomeHub recipe book. The Core keeps it beside the shopping list.",
+        "title": "Kian saves a family recipe",
+        "body": "Kian's aunt never wrote down her herb stew recipe. At the stove, he adds it to the HomeHub recipe book beside the shopping list.",
         "chips": [
           "HomeHub",
-          "replaces Cozi"
+          "alternative to Cozi"
         ]
       },
       "film": true
@@ -497,13 +505,14 @@
       "chapter": "kitchen",
       "member": "parisa",
       "category": "money",
-      "segment": "consumer",
+      "segment": "small-business",
       "app": {
         "id": "paperless",
         "replaces": [
           "Google Drive"
         ]
       },
+      "service": "google-drive",
       "capability": "scan and file your paperwork; it reads every page, tags it and makes it searchable",
       "anchor": {
         "role": "dining-table",
@@ -518,11 +527,11 @@
         "side": "left"
       },
       "popup": {
-        "title": "Parisa files the insurer's letter",
-        "body": "At the round table, Parisa scans the insurer's letter and a repair receipt into Paperless-ngx. The Core reads and tags both, so next year one word finds them.",
+        "title": "Parisa finds the guitar repair bill",
+        "body": "The school’s insurer wants the bill for a cracked guitar neck. At the round table, Parisa searches Paperless-ngx on the Core for the repairer’s name and finds the scan.",
         "chips": [
           "Paperless-ngx",
-          "replaces Google Drive"
+          "alternative to Google Drive"
         ]
       }
     },
@@ -533,12 +542,13 @@
       "category": "home",
       "segment": "consumer",
       "app": {
-        "id": "homehub",
+        "id": "grocy",
         "replaces": [
-          "Cozi"
+          "AnyList"
         ]
       },
-      "capability": "a shared household hub with a recipe book and an expiry tracker",
+      "service": "anylist",
+      "capability": "track the pantry, shopping lists, recipes, chores and household habits in one place",
       "anchor": {
         "role": "fridge",
         "fallback": [
@@ -548,15 +558,15 @@
         ]
       },
       "camera": {
-        "framing": "close",
-        "side": "left"
+        "framing": "medium",
+        "side": "right"
       },
       "popup": {
-        "title": "Parisa plans meals around spinach",
-        "body": "Spinach and two tubs of yoghurt are nearly out of date. Parisa spots them on the HomeHub expiry list, kept on the Core, and plans the week's meals around them.",
+        "title": "What needs using up first?",
+        "body": "At the counter, Parisa checks the fridge against her stock list in Grocy. Spinach and two tubs of yoghurt go into this week’s meal plan.",
         "chips": [
-          "HomeHub",
-          "replaces Cozi"
+          "Grocy",
+          "alternative to AnyList"
         ]
       }
     },
@@ -565,12 +575,18 @@
       "chapter": "garden",
       "member": "parisa",
       "category": "iot",
-      "segment": "consumer",
+      "segment": "small-business",
       "app": {
-        "id": "ntfy",
-        "replaces": []
+        "id": "activepieces",
+        "replaces": [
+          "Zapier"
+        ]
       },
-      "capability": "send a push notification to your phone from any script or automation",
+      "service": "zapier",
+      "with": [
+        "ntfy"
+      ],
+      "capability": "connect your apps with visual automations",
       "anchor": {
         "role": "deck",
         "nth": 0,
@@ -586,10 +602,11 @@
         "eye": "standing"
       },
       "popup": {
-        "title": "A note arrives before the lesson",
-        "body": "Coffee in hand on the deck, Parisa feels her phone buzz with a ntfy note. A small script on the Core sends one ahead of each lesson.",
+        "title": "A sound check before class",
+        "body": "On the deck, Parisa gets a reminder to test the microphone before class. Her Activepieces workflow on the Core sends it through ntfy before each trial lesson.",
         "chips": [
-          "ntfy"
+          "Activepieces",
+          "alternative to Zapier"
         ],
         "note": "On an iPhone, ntfy relays the push through an upstream server."
       }
@@ -601,10 +618,13 @@
       "category": "home",
       "segment": "consumer",
       "app": {
-        "id": "hortusfox",
-        "replaces": []
+        "id": "memos",
+        "replaces": [
+          "Google Keep"
+        ]
       },
-      "capability": "track your plants, watering and care history, with a garden journal",
+      "service": "google-keep",
+      "capability": "capture quick notes and journal entries in Markdown",
       "anchor": {
         "role": "garden",
         "nth": 2,
@@ -615,14 +635,15 @@
         ]
       },
       "camera": {
-        "framing": "wide",
+        "framing": "medium",
         "side": "right"
       },
       "popup": {
-        "title": "Kian keeps a flower journal",
-        "body": "Between two Saturday lessons, Kian waters the orange flowers by the back deck and notes it in HortusFox. Each watering goes into a journal on the Core.",
+        "title": "Watering between lessons",
+        "body": "Kian waters the flower bed between two Saturday lessons. He puts the date in Memos so he can check when he last watered it.",
         "chips": [
-          "HortusFox"
+          "Memos",
+          "alternative to Google Keep"
         ]
       }
     },
@@ -638,6 +659,7 @@
           "Adobe Audition"
         ]
       },
+      "service": "adobe-audition",
       "capability": "edit audio in a browser tab: cut, fade, normalise, export",
       "anchor": {
         "role": "music",
@@ -654,11 +676,11 @@
         "side": "right"
       },
       "popup": {
-        "title": "Kian trims the chord change",
-        "body": "Morning light reaches the guitar stand. Kian records a chord change for Friday's lesson. He trims it in AudioMass, served from the Core in a browser tab.",
+        "title": "A tricky chord change",
+        "body": "Beside the guitar stand, Kian records a tricky chord change for Friday's lesson. He opens AudioMass from the Core and trims the clip in his browser.",
         "chips": [
           "AudioMass",
-          "replaces Adobe Audition"
+          "alternative to Adobe Audition"
         ]
       },
       "film": true
@@ -675,6 +697,7 @@
           "Notion"
         ]
       },
+      "service": "notion",
       "capability": "the Obsidian note app in your browser; notes stay as local Markdown files",
       "anchor": {
         "role": "room",
@@ -689,7 +712,7 @@
         "body": "From the lounge chair, Kian writes next week's lesson plan in Obsidian. It runs in a browser session, and the notes are plain Markdown files on the Core.",
         "chips": [
           "Obsidian",
-          "replaces Notion"
+          "alternative to Notion"
         ]
       }
     },
@@ -700,10 +723,16 @@
       "category": "productivity",
       "segment": "small-business",
       "app": {
-        "id": "ci-planning",
-        "replaces": []
+        "id": "vikunja",
+        "replaces": [
+          "Todoist"
+        ]
       },
-      "capability": "plan tasks and time blocks in one local file on your Core",
+      "service": "todoist",
+      "with": [
+        "ci-planning"
+      ],
+      "capability": "lists, boards and calendars for tasks, with reminders and recurring jobs",
       "anchor": {
         "role": "room",
         "room": "bedroom"
@@ -713,10 +742,11 @@
         "side": "right"
       },
       "popup": {
-        "title": "Parisa gives admin its own blocks",
-        "body": "Seated on the cushioned bench, Parisa blocks out the term's admin hours in Companion Planning. It is one local file on the Core. Reports and enrolment each get a slot.",
+        "title": "Time for reports and enrolment",
+        "body": "Parisa sets aside time for reports and enrolment in Companion Planning. She lists the forms in Vikunja and ticks them off as they come in.",
         "chips": [
-          "Companion Planning"
+          "Vikunja",
+          "alternative to Todoist"
         ],
         "note": "Crash reports go to Companion Intelligence unless switched off."
       }
@@ -726,13 +756,14 @@
       "chapter": "bedroom",
       "member": "kian",
       "category": "media",
-      "segment": "consumer",
+      "segment": "small-business",
       "app": {
         "id": "navidrome",
         "replaces": [
           "Spotify"
         ]
       },
+      "service": "spotify",
       "capability": "stream your own music collection to any device",
       "anchor": {
         "role": "bed",
@@ -750,11 +781,11 @@
         "side": "right"
       },
       "popup": {
-        "title": "Kian warms up on the bed",
-        "body": "Before the first student, Kian sits on the bed and plays along to a backing track. Navidrome streams his own music folder from the Core to his phone.",
+        "title": "Kian tries the slower take",
+        "body": "Navidrome streams two backing tracks from the Core to Kian’s phone. Sitting on the bed, he picks the slower take for Friday’s class. There’s time for that chord change.",
         "chips": [
           "Navidrome",
-          "replaces Spotify"
+          "alternative to Spotify"
         ]
       }
     },
@@ -812,8 +843,8 @@
         "eye": "aerial"
       },
       "popup": {
-        "title": "One Core, one small school",
-        "body": "Timetable, forms, drafts and music run on one Companion Core, in the hall of a modern house."
+        "title": "The music school in the hall",
+        "body": "From the hall desk, one Companion Core serves Parisa's lesson calendar and Kian's collection of backing tracks."
       },
       "film": true
     }
@@ -829,8 +860,8 @@
     "The Core stands on the only desk, in the Desk Hall. Parisa's office beats anchor on the Core or the hall; no second desk is named. Kian's room has a guitar stand, bed, cushioned bench and lounge chair; no screen, so no beat names one.",
     "kitchen-intake: OpnForm carries the public-access caveat as a note. The beat never says how students reach the form, and no remote access is claimed.",
     "Hermes (Quince) is Parisa's; OpenClaw (Plum) is Kian's. Every agent beat has the person read and send. The OpenClaw website note rides on bed-strings.",
-    "Companion Planning and the two agents send crash reports to Companion Intelligence unless switched off; office-term carries that note and nothing says that nothing leaves the Core.",
-    "garden-ntfy: the iPhone relay caveat from the ntfy listing is in the note. The reminder script is a small script on the Core, not an app feature the listing promises.",
+    "Companion Planning and the two agents send crash reports to Companion Intelligence unless switched off; bed-term carries that note and nothing says that nothing leaves the Core.",
+    "garden-ntfy: the iPhone relay caveat from the ntfy listing is in the note. Parisa schedules the reminders in Activepieces on the Core.",
     "No Companion Memory, no Steam, no code host. AudioMass is described only as a browser-tab editor served from the Core; no beat says recordings are stored on the Core. Film: eight beats, both members, six chapters, one small-business beat."
   ]
 }

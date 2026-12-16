@@ -1,9 +1,9 @@
 // The tour's part of the address bar: ?family=<slug>&beat=<id or number> and ?family=<slug>&member=<id>.
 //
-// The player (assets/viewer.ts) already owns family, shot, t and tod and rewrites them with replaceState; the tour adds two
-// parameters. `beat` it keeps current as the tour moves (when the player rewrites the address without it, a time-of-day change does, the
+// The player (assets/viewer.ts) already owns family, shot, t and tod and rewrites them with replaceState; the tour adds the parameters below.
+// `beat` it keeps current as the tour moves (when the player rewrites the address without it, a time-of-day change does, the
 // director writes it back on its next tick: `sync`). `member` only says where a tour opens (the family's page links "Start with Sally"
-// to it); it is read once, at boot, and is not kept in the address.
+// to it). Like the gallery's entry marker, it is read once at boot and dropped from outgoing links.
 //
 // A beat is named by its id (a link that survives a story edit that reorders the beats) or, in a hand-made link, by its
 // 1-based number. The id of an unknown beat is ignored: the tour opens at the start. So does the id of an unknown member.
@@ -16,7 +16,7 @@
 import type { RuntimeBeat } from './runtime.js';
 
 /** The parameters of the player and the tour. The same list is in assets/viewer.ts (url()); the test keeps the two equal. */
-export const OWN_PARAMS: readonly string[] = ['mode', 'house', 'family', 'shot', 't', 'tod', 'play', 'beat', 'member'];
+export const OWN_PARAMS: readonly string[] = ['mode', 'house', 'family', 'shot', 't', 'tod', 'play', 'beat', 'member', 'entry'];
 
 /** The beat a link asks for, as an index into `beats`, or -1. */
 export function beatFromQuery(q: URLSearchParams, beats: Array<Pick<RuntimeBeat, 'id'>>): number {
@@ -77,7 +77,7 @@ export function tourHref(page: string, house: string, family: string, search: st
   const q = new URLSearchParams();
   q.set('mode', 'view'); q.set('house', house); q.set('family', family);
   for (const [k, v] of Object.entries(extra)) q.set(k, v);
-  for (const [k, v] of foreignParams(search)) q.append(k, v);
+  for (const [k, v] of foreignParams(search)) if (k !== 'app') q.append(k, v);
   return `./${page}?${q.toString()}`;
 }
 
@@ -91,11 +91,18 @@ export function nextTour(byFamily: Record<string, { house?: string; story?: stri
 
 // ---- the address bar (browser only) ------------------------------------------------------------------------------------------
 /** Write `beat` into the address bar, keeping everything else, without adding a history entry. Returns whether it changed anything. */
-export function writeBeat(id: string | null): boolean {
+export function writeBeat(id: string | null, film = false): boolean {
   try {
     const u = new URL(location.href);
     const cur = u.searchParams.get('beat');
-    if ((id || null) === cur) return false;
+    if ((id || null) === cur && film === (u.searchParams.get('entry') === 'gallery')) return false;
+    // Refreshing a film's address restores the interactive card. Once the
+    // visitor joins the regular tour, a shared beat behaves as usual.
+    if (film) u.searchParams.set('entry', 'gallery');
+    else {
+      if (u.searchParams.get('entry') === 'gallery') u.searchParams.delete('entry');
+      u.searchParams.delete('app');
+    }
     if (id) u.searchParams.set('beat', id); else u.searchParams.delete('beat');
     history.replaceState(null, '', u.pathname + u.search + u.hash);
     return true;

@@ -2,10 +2,9 @@
 // applySplineFrame); it watches the player's clock, and decides what the person sees and hears on top of it: which beat is on, its card
 // and where the card goes, the narration, the captions, the chapters, the end card, the address bar, and what the keys do.
 //
-// The clock. `stats.t` (0 to 1 of the track) is the player's; one tour second is `t * duration`. While narration is audible the clock is
-// the audio's: if the voice and the picture drift more than DRIFT_S the picture is moved to the voice (a clip that buffered late, a
-// tab that slept). Muted, or with no recording, it is the wall clock the player already runs, and the durations are the voice lock's
-// either way, so a tour with sound and one without take the same time and land on the same frames.
+// The track clock is continuous. Small narration drift adjusts the playback
+// rate gradually. After a long stall, rejoin the voice at the current frame.
+// A late audio decode must never rewind the camera.
 //
 // Reduced motion. Nothing auto-advances and nothing glides: the tour opens paused, a step is a cut (a 250 ms cross-fade, below), the
 // camera rests at the beat's pose and the beat's narration plays once on request. `stepClock` is that beat's own small clock.
@@ -13,19 +12,23 @@
 // Cross-fades. Anything that is not a continuous move (a step, a chapter jump, the tour's own cuts across a house, reduced motion) fades from
 // the old picture to the new: the canvas is drawn into an overlay canvas in the same task as a render, then the overlay fades out over 250 ms.
 import type { RuntimeStory, RuntimeBeat } from './runtime.js';
+import { SIGNOFF } from './types.js';
 import { beatIndexAt } from './runtime.js';
 import { trackFrameAt } from './track.js';
+import { composeAt } from './poses.js';
 import { focusRect, placePopup, placeSheet, placeEndCard, leaderTo, panelWidths, sheetLayout, typeFloor, SHEET_MAX_FRAC, type Rect, type CardSize, type SheetVariant, type SheetOut } from './place.js';
 import { placePhoneSheet, PHONE_SHEET_FRAC } from './sheet.js';
 import { Narrator } from './audio.js';
 import { BeatCard, StartCard, EndCard, el, type StartChoice, type StartMember } from './popup.js';
 import { Chapters } from './chapters.js';
 import { Announcer, beatAnnouncement, labelCanvas, focusEl, hasFocus } from './a11y.js';
+import { featuredDemo } from './demos.js';
+import { tourMap } from './demo-map.js';
 import { bindKeys } from './keys.js';
 import { writeBeat, beatInUrl, familyPageUrl, beatFromQuery, memberFromQuery, memberBeat, tourHref } from './url.js';
 
 export type Control = {
-  seek(t: number): void; setPlaying(on: boolean): void; selectShot(s: any, o?: any): void;
+  syncVoice?(drift: number): void; requestDraw(): void; seek(t: number): void; setPlaying(on: boolean): void; selectShot(s: any, o?: any): void;
   toast(msg: string, ms?: number): void; enterFly(o?: any): void; exitFly(): void;
 };
 export type Env = {
@@ -45,7 +48,7 @@ export const SIDE_MAX_H = 500;
 export const PHONE_SHIFT = 0.17;
 /** is this window a phone on its side: short and wider than tall (a width under 768 px is still the phone's type scale, but the layout is the side panel's) */
 export const sidePhone = (w: number, h: number): boolean => h <= SIDE_MAX_H && w > h;
-const DRIFT_S = 0.12;           // the picture follows the voice when they are further apart than this
+const RESYNC_AUDIO_S = .55;
 const FADE_MS = 250;
 const END_EPS = 0.9995;
 const ICON = {
@@ -54,6 +57,21 @@ const ICON = {
   off: '<path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="m22 9-6 6"/><path d="m16 9 6 6"/>',
 };
 const icon = (p: string, cls = '') => `<svg class="vh-i ${cls}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${p}</svg>`;
+
+// Only the original, explicitly tagged gallery entry can request a series card.
+// In particular, don't infer an episode from campaign tags retained on later tours.
+function episodeEntry(q: URLSearchParams, house: string, family: string, beat: string): boolean {
+  if (q.has('app')) {
+    return ['mode','house','family','beat','entry','app'].every(k => q.getAll(k).length === 1)
+      && q.get('mode') === 'view' && q.get('family') === family && q.get('house') === house
+      && q.get('beat') === beat && q.get('entry') === 'gallery' && /^[a-z0-9-]+$/.test(q.get('app') || '');
+  }
+  const required = { mode: 'view', house, family, beat, entry: 'gallery',
+    utm_source: 'uncloud', utm_medium: 'social', utm_campaign: 'uncloud' };
+  if (!Object.entries(required).every(([k, v]) => q.getAll(k).length === 1 && q.get(k) === v)) return false;
+  const ids = q.getAll('utm_content'), prefix = house + '-';
+  return ids.length === 1 && ids[0].startsWith(prefix) && /^(0[2-9]|10)-[a-z0-9]+(?:-[a-z0-9]+)*$/.test(ids[0].slice(prefix.length));
+}
 
 export class Director {
   private env: Env;
@@ -95,9 +113,15 @@ export class Director {
   private resizeObs: ResizeObserver | null = null;
   private resizeTimer = 0;
   private initial = -1;
+  private galleryBeat = -1;
+  private episode: AbortController | null = null;
+  private demo: ReturnType<typeof featuredDemo> = null;
+  private map: ReturnType<typeof tourMap> | null = null;
+  private mapButton?: HTMLButtonElement;
   private ticks = 0;
   private shift = 0;                 // px the picture is shifted up (syncShift)
   private shiftKey = '';
+  private shiftMove?: { from: number; start: number };
   private noShift = (new URLSearchParams(location.search).get('no') || '').split(',').includes('shift');
 
   constructor(env: Env) {
@@ -146,6 +170,7 @@ export class Director {
     // (the player seeks to it itself; the card names the moment). A beat is a shared moment; a member is a way in, and the card says whose.
     const q = env.query || new URLSearchParams();
     let at = beatFromQuery(q, rs.beats), who: { name: string } | null = null;
+    const preview = at >= 0 && q.get('entry') === 'gallery';
     if (at < 0) {
       const m = memberFromQuery(q, rs.members, rs.chapters, rs.beats);
       if (m >= 0) { at = m; who = rs.members.find(x => x.id === q.get('member')) || null; }
@@ -155,19 +180,29 @@ export class Director {
     if (at >= 0) env.control.seek(rs.beats[at].rest / this.T);
     env.control.setPlaying(false);
 
-    // the family on the start card: each person who has a beat in their own room, in the story's order
-    const members: StartMember[] = rs.members.map(m => ({ id: m.id, name: m.name, archetype: m.archetype || '', colour: m.colour, beat: memberBeat(rs.chapters, rs.beats, m.id) })).filter(m => m.beat >= 0);
-    this.start = new StartCard(host, rs, {
-      shared: at >= 0 && !who ? rs.beats[at] : null, member: who, members, audio: !!this.narrator,
-      onChoose: (c, to) => this.begin(c, to),
-    });
-    this.start.focus();
+    // Visitors have already chosen a scene in the gallery. Hold at its rest
+    // pose without a second prompt, audio or automatic camera movement.
+    if (preview) {
+      this.galleryBeat = at;
+      if (rs.slug === env.slug && episodeEntry(q, env.api.house().id, env.slug, rs.beats[at].id)) {
+        this.episode = new AbortController();
+      }
+      this.begin('preview');
+    } else {
+      // the family on the start card: each person who has a beat in their own room, in the story's order
+      const members: StartMember[] = rs.members.map(m => ({ id: m.id, name: m.name, archetype: m.archetype || '', colour: m.colour, beat: memberBeat(rs.chapters, rs.beats, m.id) })).filter(m => m.beat >= 0);
+      this.start = new StartCard(host, rs, {
+        shared: at >= 0 && !who ? rs.beats[at] : null, member: who, members, audio: !!this.narrator,
+        onChoose: (c, to) => this.begin(c, to),
+      });
+      this.start.focus();
+    }
     this.unbind = bindKeys({
       startCardOpen: () => !!this.start, startFromKey: () => this.begin(this.narrator ? 'sound' : 'silent'),
       togglePlay: () => this.togglePlay(), step: (d, ch) => this.step(d, ch), toggleMute: () => this.toggleSound(),
       chapter: n => this.userGoChapter(n), toggleChapters: () => this.chapters.toggle(this.btnChapters, true),
       chaptersOpen: () => this.chapters.isOpen, closeChapters: () => this.chapters.close(true),
-      moreOpen: () => this.card.expanded, closeMore: () => { const had = hasFocus(this.card.el); this.card.setMore(false); if (had) this.card.focusMore(); },
+      moreOpen: () => !!this.demo?.isOpen || this.card.expanded, closeMore: () => { if (this.demo?.isOpen) { this.demo.close(true); return; } const had = hasFocus(this.card.el); this.card.setMore(false); if (had) this.card.focusMore(); },
       helpOpen: () => { const h = env.root.querySelector<HTMLElement>('.vh-help'); return !!h && !h.hidden; },
       flying: () => this.flying, leaveFreeLook: () => this.leaveFreeLook(),
     });
@@ -214,6 +249,19 @@ export class Director {
       if (!this.narrator) this.btnSound.hidden = true;
       actions.prepend(this.btnChapters, this.btnSound, Object.assign(el('span', 'vh-sep'), { ariaHidden: 'true' }));
     } else { this.btnChapters = el('button') as HTMLButtonElement; this.btnSound = el('button') as HTMLButtonElement; }
+    const flybar = root.querySelector('.vh-flybar');
+    if (flybar && typeof HTMLDialogElement !== 'undefined') {
+      const button = this.mapButton = el('button', 'vh-pill vh-pill-quiet st-map-btn', 'Map');
+      button.type = 'button';
+      button.setAttribute('aria-haspopup', 'dialog');
+      button.onclick = () => {
+        if (!this.flying || this.map) return;
+        const close = () => { this.map?.dispose(); this.map = null; };
+        this.map = tourMap({ api: this.env.api, root, rs: this.rs, beat: this.beat, close,
+          seek: i => { close(); this.userGoBeat(i); } });
+      };
+      flybar.querySelector('[data-act="cutaway"]')?.before(button);
+    }
     // the shortcuts panel says what the keys do in the tour
     const dl = root.querySelector('.vh-help dl');
     if (dl) {
@@ -253,7 +301,7 @@ export class Director {
 
   // ------------------------------------------------------------------ starting
   /** The first gesture. Narration is only ever turned on from here, from M, or from the sound button: each is a click or a key press. */
-  private begin(choice: StartChoice, at = -1): void {
+  private begin(choice: StartChoice | 'preview', at = -1): void {
     if (this.started) return;
     this.started = true;
     if (at >= 0 && at < this.rs.beats.length) this.initial = at;       // "Start with Sally": her room's first beat
@@ -266,6 +314,11 @@ export class Director {
     this.syncSoundUi();
     focusEl(this.env.root.querySelector<HTMLElement>('.vh-play'));
     const first = this.initial >= 0 ? this.initial : 0;
+    if (choice === 'preview') {
+      this.stepBeat = first;
+      this.stepClock = Number.MAX_SAFE_INTEGER;
+      return;
+    }
     if (this.stepMode) this.goBeat(first, true);
     else {
       if (this.initial >= 0) this.jump(this.rs.beats[first].speechAt, true);
@@ -457,21 +510,46 @@ export class Director {
    */
   private shiftFor(o: { w: number; h: number }): number {
     if (this.noShift || this.flying || !sheetLayout(o.w, o.h) || sidePhone(o.w, o.h)) return 0;
-    return Math.round(o.h * PHONE_SHIFT);
+    // The portrait track already raises the subject. Count that lift once
+    // when centring the app example between the header and the bottom sheet.
+    if (this.episode && !this.playing && this.env.query?.has('app')) {
+      const pose = this.rs.track.beats[this.rs.beats[this.galleryBeat]?.id];
+      if (pose?.compose.length) {
+        const lift = composeAt(pose.compose, o.w / o.h).ny / 2;
+        return Math.round(o.h * Math.max(0, Math.min(PHONE_SHIFT, .21 - lift)));
+      }
+    }
+    const preview = this.demo && !this.playing && this.env.root.dataset.demo !== 'aurora';
+    if (preview) return Math.round(o.h * this.demo!.shift);
+    // A fitted hold can already use the space above the sheet. Only lift
+    // it as far as its highest corner permits throughout the closing push.
+    const frame = this.rs.track.beats[this.rs.beats[this.beat]?.id];
+    const limit = frame?.compose.length ? composeAt(frame.compose, o.w / o.h).liftLimit : undefined;
+    return Math.round(o.h * Math.min(PHONE_SHIFT, limit ?? PHONE_SHIFT));
   }
   private syncShift(): void {
     const o = this.rect();
     if (o.w < 50 || o.h < 50) return;
     const want = this.shiftFor(o), key = `${want}:${Math.round(o.w)}x${Math.round(o.h)}`;
-    if (key === this.shiftKey) return;
-    this.shiftKey = key;
+    if (key !== this.shiftKey) {
+      // Only animate the release of the phone's preview framing into
+      // playback. A deep link, resize or reduced-motion step is immediate.
+      this.shiftMove = this.playing && !this.stepMode && this.shiftKey.endsWith(key.slice(key.indexOf(':'))) && want !== this.shift
+        ? { from: this.shift, start: performance.now() } : undefined;
+      this.shiftKey = key;
+    } else if (!this.shiftMove) return;
+    let shift = want;
+    if (this.shiftMove) {
+      const t = Math.min(1, (performance.now()-this.shiftMove.start)/440);
+      shift = this.shiftMove.from + (want-this.shiftMove.from)*t*t*(3-2*t);
+      if (t >= 1) this.shiftMove = undefined;
+    }
     const cam = this.env.api.camera;
-    if (want > 0) cam.setViewOffset(o.w, o.h, 0, want, o.w, o.h);
+    if (shift > 0) cam.setViewOffset(o.w, o.h, 0, shift, o.w, o.h);
     else if (cam.view && cam.view.enabled) cam.clearViewOffset();
-    cam.updateProjectionMatrix();
-    this.shift = want;
-    this.placedFor = '';                                      // the cards are solved again for the new framing
-    try { this.env.control.seek(this.t); } catch { /* the player draws the next frame anyway */ }   // (a paused player draws a frame when it is asked to seek: the shift shows at once)
+    this.shift = shift;
+    if (!this.shiftMove) this.placedFor = '';
+    this.env.control.requestDraw();
   }
   private subjectIn(cam: { eye: [number, number, number]; target: [number, number, number]; fov: number }, sp: Subject, w: number, h: number): Rect | null {
     const bx = sp.box, f = sp.focus;
@@ -507,6 +585,13 @@ export class Director {
     // a phone on its side takes the side panel (whatever its width: 740 px is the phone's type scale but not a layout for a sheet), a phone upright the sheet
     const side = sidePhone(o.w, o.h);
     const out: ReturnType<typeof placePopup> & { type: number } | SheetOut & { type: number } = !side && sheetLayout(o.w, o.h) ? this.placeSheetFor(o, focus, core, bars) : this.placePanelFor(o, focus, core, bars, side);
+    // An interactive panel stays on an edge. In particular, the movie demo
+    // reframes around the panel, so a centred card would obscure the screen.
+    if (this.demo && out.mode === 'card' && !this.chapters.isOpen) {
+      const ins = this.insets();
+      const left = focus && focus.x + focus.w / 2 > o.w / 2;
+      out.rect.x = left ? 12 + ins.left : o.w - out.rect.w - 12 - ins.right;
+    }
     this.card.put(out.rect, out.mode, 'where' in out ? (out as SheetOut).where : undefined);
     this.place_ = { rect: out.rect, mode: out.mode, subject: focus, ok: out.ok, overlapFocus: out.overlapFocus, slot: out.slot, variant: out.variant, scrolls: out.scrolls, type: out.type, refused: out.refused };
   }
@@ -547,15 +632,16 @@ export class Director {
     const flags = [{ compact: false, tight: false }, { compact: true, tight: false }, { compact: false, tight: true }, { compact: true, tight: true }];
     const x = 8 + ins.left, width = o.w - 16 - ins.left - ins.right;
     this.card.setMode('sheet');
+    const frac = (this.demo?.isOpen || this.episode) && o.h < 700 ? .5 : PHONE_SHEET_FRAC;
     const variants: SheetVariant[] = [];
     let type = 0;
     for (const f of flags) {
       this.card.setCompact(f.compact); this.card.setTight(f.tight);
-      const m = this.card.measure(width, o.h * PHONE_SHEET_FRAC);
+      const m = this.card.measure(width, o.h * frac);
       variants.push({ full: m.full, type: m.type, tag: `${f.compact ? 'compact ' : ''}${f.tight ? 'tight' : ''}`.trim() || 'full' });
       if (!type || m.type < type) type = m.type;
     }
-    const out = placePhoneSheet({ vw: o.w, vh: o.h, x, width, focus, core, bars, variants, floor: typeFloor(o.w) });
+    const out = placePhoneSheet({ vw: o.w, vh: o.h, frac, x, width, focus, core, bars, variants, floor: typeFloor(o.w) });
     const f = flags[out.variant]; this.card.setCompact(f.compact); this.card.setTight(f.tight);
     return { ...out, type: variants[out.variant].type ?? type };
   }
@@ -570,21 +656,81 @@ export class Director {
   }
 
   // ------------------------------------------------------------------ a beat begins
+  private async openEpisode(signal: AbortSignal): Promise<void> {
+    try {
+      if (this.env.query?.has('app')) {
+        const { openStory } = await import('./library.js');
+        if (signal.aborted) return;
+        const app = await openStory(this.card.el, this.env.query, signal, message => {
+          this.placedFor = ''; this.replace(); this.live.say(message, 100);
+        });
+        if (signal.aborted) return;
+        if (!app) throw new Error('Scene unavailable');
+        this.env.root.dataset.film = app;
+        return;
+      }
+      const { loadEpisode, showEpisode } = await import('./episode.js');
+      if (signal.aborted) return;
+      const episode = await loadEpisode(this.env.query!, signal);
+      if (signal.aborted) return;
+      if (episode) {
+        this.env.root.dataset.film = episode.app;
+        showEpisode(this.card.el, episode, message => {
+          this.placedFor = ''; this.replace();
+          this.live.say(message, 100);
+        });
+        return;
+      }
+    } catch {
+      if (signal.aborted) return;
+    }
+    this.env.control.toast('This episode is unavailable. You can still explore the room.');
+    this.episode?.abort();
+  }
+
   private enterBeat(i: number): void {
+    delete this.env.root.dataset.film;
+    this.demo?.dispose();
+    this.demo = null;
     this.beat = i;
     const b = this.rs.beats[i];
-    const ch = this.rs.chapters.find(c => c.id === b.chapter)!;
-    const w = (id: string) => this.rs.audio?.[id];
-    this.card.fill(this.rs, b, ch.title, { narration: w(b.id)?.words ?? null, say: w(`${b.id}.say`)?.words ?? null }, { narration: Math.max(1500, (b.sayAt ?? b.t1) * 1000 - b.speechAt * 1000), say: 3000 });
+    if (this.episode) {
+      // Reserve the first card immediately. A filmed room can also be a
+      // featured stop, whose prop, pin and narration belong to another app.
+      this.card.el.dataset.beat = b.id;
+      const head = el('div', 'st-head');
+      head.append(el('span', 'st-episode-label', 'Loading scene'));
+      this.card.el.replaceChildren(head);
+      void this.openEpisode(this.episode.signal);
+    } else {
+      const ch = this.rs.chapters.find(c => c.id === b.chapter)!;
+      const w = (id: string) => this.rs.audio?.[id];
+      this.card.fill(this.rs, b, ch.title, { narration: w(b.id)?.words ?? null, say: w(`${b.id}.say`)?.words ?? null }, { narration: Math.max(1500, (b.sayAt ?? b.t1) * 1000 - b.speechAt * 1000), say: 3000 });
+      this.demo = featuredDemo(this.env, b, this.host, this.card.el, () => {
+        if (this.card.expanded) this.card.setMore(false);
+        this.placedFor = ''; this.replace();
+      });
+    }
+    if (this.demo || i === this.galleryBeat) {
+      this.card.addLookAround(() => {
+        this.env.control.enterFly();
+        focusEl(this.env.root.querySelector<HTMLElement>('[data-act="exit-fly"]'));
+      });
+    }
+    this.syncShift();
     this.placedFor = ''; this.replace();
     this.chapters.setCurrent(i);
     this.env.root.dataset.beat = b.id;
     this.announce(i);
-    writeBeat(b.id);
+    const app = this.demo?.app;
+    if (app && i === this.galleryBeat && this.env.query?.get('utm_content') === `${this.env.api.house().id}-01-${app}`) {
+      this.env.root.dataset.film = app;
+    }
+    writeBeat(b.id, !!(this.episode || this.env.root.dataset.film));
     if (this.soundOn) { this.narrator?.prefetch(this.clipsFor(i, 3)); this.narrator?.warm(this.clipsFor(i, 2)); }
     this.prevClock = this.clock;
   }
-  private announce(i: number): void { this.live.say(beatAnnouncement(this.rs, i)); }
+  private announce(i: number): void { if (!this.episode) this.live.say(beatAnnouncement(this.rs, i)); }
 
   // ------------------------------------------------------------------ the frame loop
   private tick = (): void => {
@@ -608,7 +754,17 @@ export class Director {
     if (this.stepMode && this.stepBeat >= 0 && !this.scrubbed()) bi = this.stepBeat;          // stepping: the beat a person asked for
     else { bi = beatIndexAt(rs.beats, this.playerClock); if (this.stepMode) this.stepBeat = bi; }   // playing, or a drag of the timeline: wherever the player is
     if (this.endMode) bi = rs.beats.length - 1;
-    if (bi !== this.beat) this.enterBeat(bi);
+    // Looking around keeps progress. Resuming or seeking returns control to
+    // the authored tour, even if the clock is still within the same beat.
+    const leaveEpisode = this.episode && (this.episode.signal.aborted || bi !== this.galleryBeat ||
+      this.playing || this.stepSpeaking || this.endMode || this.scrubbed());
+    if (leaveEpisode) {
+      this.episode!.abort();
+      this.episode = null;
+      delete this.card.el.dataset.episode;
+      delete this.card.el.dataset.library;
+    }
+    if (bi !== this.beat || leaveEpisode) this.enterBeat(bi);
 
     // time inside the step clock
     if (this.stepMode && this.stepSpeaking && !this.endMode) {
@@ -626,9 +782,13 @@ export class Director {
     // ---- the card
     const b = rs.beats[bi];
     const showFrom = Math.min(b.popupAt, b.speechAt);
-    const cardOn = !this.endMode && (this.stepMode ? true : clock >= showFrom && clock < b.t1 + 0.001);
+    const cardOn = !flying && !this.endMode && (this.stepMode ? true : clock >= showFrom && clock < b.t1 + 0.001);
+    if (!flying && this.map) { this.map.dispose(); this.map = null; }
     this.card.show(cardOn);
-    if (cardOn) {
+    this.demo?.tick(cardOn && !playing && !this.scrubbed());
+    if (this.demo?.isOpen) this.card.aim(null, null, 'sheet');
+    else if (cardOn && this.episode) this.aimLeader();
+    else if (cardOn) {
       const sayOn = !b.say ? false : this.stepMode && !this.soundOn ? true : b.sayAt !== null && clock >= b.sayAt;
       this.card.setSayVisible(sayOn);
       this.captions(b, clock);
@@ -640,7 +800,10 @@ export class Director {
     if (this.endMode) this.endCaptions();
 
     // ---- the address bar keeps the beat the player may have dropped
-    if (this.ticks % 30 === 0) { const cur = rs.beats[bi].id; if (beatInUrl() !== cur) writeBeat(cur); }
+    if (this.ticks % 30 === 0) {
+      const cur = rs.beats[bi].id;
+      if (beatInUrl() !== cur) writeBeat(cur, !!(this.episode || this.env.root.dataset.film));
+    }
     this.lastPlaying = playing;
     this.prevClock = clock;
   };
@@ -657,6 +820,7 @@ export class Director {
 
   private audioTick(bi: number, clock: number, playing: boolean, flying: boolean): void {
     const n = this.narrator;
+    this.env.control.syncVoice?.(0);
     if (!n || !n.created) return;
     const wantSound = this.soundOn && !flying;
     const running = this.stepMode ? this.stepSpeaking : playing;
@@ -676,9 +840,14 @@ export class Director {
       const pos = n.position();
       if (pos !== null && !this.stepMode) {
         const drift = (want.start + pos) - clock;
-        if (Math.abs(drift) > DRIFT_S && Math.abs(drift) < 2) this.env.control.seek(Math.max(0, Math.min(1, (want.start + pos) / this.T)));
+        if (Math.abs(drift) < RESYNC_AUDIO_S) {
+          this.env.control.syncVoice?.(drift);
+          return;
+        }
+        // Restart just the audio below, using the same offset as on a seek.
+      } else {
+        return;
       }
-      return;
     }
     if (this.pendingClip === want.id || n.hasFailed(want.id)) return;
     this.pendingClip = want.id;
@@ -705,7 +874,12 @@ export class Director {
   private aimLeader(): void {
     const p = this.place_; if (!p || !this.card.visible) return;
     const live = this.liveSubject();
-    if (!live) { this.card.aim(null, null, p.mode); return; }
+    if (!live || this.chapters.isOpen) { this.demo?.hidePin(); this.card.aim(null, null, p.mode); return; }
+    if (this.demo && !this.playing && !this.chapters.isOpen) {
+      this.demo.aim(live.x + live.w / 2, live.y + live.h / 2);
+      this.card.aim(null, null, 'sheet');
+      return;
+    }
     if (p.mode === 'card') this.card.aim(leaderTo(this.card.box, live), null, 'card');
     else this.card.aim(null, [live.x + live.w / 2, live.y + live.h / 2], 'sheet');
   }
@@ -744,7 +918,7 @@ export class Director {
     const first = this.end.el.querySelector<HTMLElement>('a, button');
     // (focus is not moved: the end card appears when the tour finishes, not when the person asked for it)
     void first;
-    this.live.say('Meet the Companion Core. This family is fictional. The software is real.', 100);
+    this.live.say(SIGNOFF + ' This family is fictional. The software is real.', 100);
   }
 
   // ------------------------------------------------------------------ for tests and the console
@@ -791,11 +965,15 @@ export class Director {
   }
 
   destroy(): void {
+    delete this.env.root.dataset.film;
     this.destroyed = true;
+    this.episode?.abort();
     cancelAnimationFrame(this.raf);
     this.unbind();
     this.resizeObs?.disconnect();
     clearTimeout(this.resizeTimer); clearTimeout(this.fadeTimer);
+    this.demo?.dispose();
+    this.map?.dispose(); this.mapButton?.remove();
     this.narrator?.destroy();
     this.card.destroy(); this.end.destroy(); this.chapters.destroy(); this.live.destroy(); this.start?.destroy();
     // (the picture is the player's again: no shift)

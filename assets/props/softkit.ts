@@ -330,107 +330,107 @@ export function layBedding(g: any, ctx: any, o: any) {
   const rM = Math.min(0.05, thick / 2.2);
   shell(linenA, { cy: y + thick / 2, cz: z, w, h: thick, d, r: rM, faces: ['py', 'px', 'nx', 'pz', 'nz'], kx: lin(w / 2, 4), kz: lin(d / 2, 4), ky: [-thick / 2, -thick / 2 + rM, thick / 2 - rM, thick / 2],
     shade: (x: number, yy: number, zz: number, nx: number, ny: number) => SHADE.mattress * (0.93 + 0.07 * smooth(-thick / 2, thick / 2, yy)) * (ny > 0.5 ? 1 : 0.94) });
-  // ---- the duvet: puffed channelled top, a skirt hanging over both sides and the foot, folded back at the head
-  const bl = d * (cover + r() * 0.05), cl = bl + 0.02, cz = zf - cl / 2 + 0.008, headEdge = zf - cl;
-  const W2 = w + 0.02, hh = loft + drop, ph = r() * 6.28, nxk = Math.max(8, Math.round(W2 / 0.2) * 2 - 2);
-  const sideK = (nx: number, nz: number) => Math.abs(nx) > 0.4 || nz > 0.4;
-  shell(duvetA, {
-    cy: matTop + loft - hh / 2, cz, w: W2, h: hh, d: cl, r: 0.05, faces: ['py', 'px', 'nx', 'pz'], puff: 0.018,
-    kx: lin(W2 / 2, nxk), kz: lin(cl / 2, 4), ky: [-hh / 2, -hh / 2 + 0.05, hh / 2 - 0.07, hh / 2 - 0.04, hh / 2],
-    wave: (x: number, yy: number, zz: number, nx: number, ny: number, nz: number) => {
-      const sag = Math.max(0, hh / 2 - 0.06 - yy) / 0.14;
-      let dx = 0, dy = 0, dz = 0;
-      if (ny > 0.5) dy = 0.008 * Math.cos((x / W2) * Math.PI * 2 * Math.round(W2 / 0.3)) + 0.004 * Math.sin(zz * 11 + ph);
-      if (Math.abs(nx) > 0.5) dx = Math.sign(x) * (0.007 * Math.sin(zz * 8 + ph)) * Math.min(1, sag + 0.2);
-      if (nz > 0.5) dz = 0.007 * Math.sin(x * 8 + ph) * Math.min(1, sag + 0.2);
-      return [dx, dy, dz];
-    },
-    shade: (x: number, yy: number, zz: number, nx: number, ny: number, nz: number) => {
-      const fold = sideK(nx, nz) ? 0.9 + 0.1 * Math.sin((Math.abs(nx) > 0.4 ? zz : x) * 14 + ph + 1.4) : 1;
-      return (0.8 + 0.2 * smooth(-hh / 2, hh / 2 - 0.05, yy)) * (ny > 0.5 ? 0.94 + 0.06 * (0.5 + 0.5 * Math.cos((x / W2) * Math.PI * 2 * Math.round(W2 / 0.3))) : fold);
-    },
-  });
-  // the fold-back: a roll of duvet at the fold line and the linen lining lying toward the head
-  const flap = Math.min(0.24, bl * 0.28);
-  // (wave 3 fix, lakecabin master bedroom SE: the first roll was a 7 cm log lying ACROSS the whole duvet with pill-shaped ends at its sides, which read as an odd striped tube once a
-  // quilt pattern ran over it. It is now a lower, wider, softer fold that stops short of the duvet's sides, sunk into the crown, so it reads as the cloth turned over)
-  shell(duvetA, { cy: matTop + loft + 0.004, cz: headEdge + flap + 0.02, w: W2 - 0.1, h: 0.05, d: 0.12, r: 0.024, faces: ['py', 'px', 'nx', 'pz', 'nz'], kx: lin((W2 - 0.1) / 2, 6), ky: [-0.025, 0, 0.025], kz: [-0.06, 0, 0.06], puff: 0.006,
-    shade: (x: number, _y: number, zz: number, _nx: number, ny: number) => (ny > 0.5 ? 0.97 - 0.06 * smooth(0.7, 1, Math.abs(x) / ((W2 - 0.1) / 2)) - 0.04 * smooth(0.3, 1, Math.abs(zz) / 0.06) : 0.84) });
-  // the lining lies toward the head, rippled, its ends drooping over the duvet's sides like cloth, not a board
-  const fw = W2 - 0.03, fd = flap + 0.01;
-  shell(linenA, { cy: matTop + loft + 0.014, cz: headEdge + flap / 2, w: fw, h: 0.03, d: fd, r: 0.014, faces: ['py', 'px', 'nx', 'nz'], kx: lin(fw / 2, 6), kz: [-fd / 2, 0, fd / 2],
-    wave: (x: number, _y: number, zz: number, _nx: number, ny: number) => (ny > 0.5 ? [0, -0.035 * smooth(0.55, 1, Math.abs(x) / (fw / 2)) + 0.005 * Math.sin(x * 17 + ph) * Math.cos(zz * 12), 0] : [0, -0.02 * smooth(0.55, 1, Math.abs(x) / (fw / 2)), 0]),
-    shade: (x: number, _y: number, _z: number, _nx: number, ny: number) => (ny > 0.5 ? 0.97 - 0.05 * smooth(0.6, 1, Math.abs(x) / (fw / 2)) : 0.85) });
-  // ---- a throw tossed across the foot (not on a kid's bed): ONE cloth that follows the duvet's cross-section — down one side, over the crest, down the other —
-  // with an unequal hang at each end, a turned-back near edge, a hem that waves, diagonal creases across the top and a darker woven stripe near each hem. Never a band.
+  // Build the turn-down and duvet as successive rows of ONE surface. The two
+  // colours meet on a shared edge. No buried roll or lining under the crown.
+  const euro = w > 1.4 && pillows > 1 && (o.headboard ?? Infinity) >= matTop + 0.50, front = euro || o.pair;
+  const reserve = (euro ? 0.245 : 0.06) + (front ? 0.17 : 0) + Math.min(0.35, pillowD);
+  const half = w / 2, cl = Math.min(d - reserve, d * (cover + r() * 0.05) + 0.02), headEdge = zf - cl;
+  const W2 = w + 0.016, ph = r() * 6.28, channels = Math.max(3, Math.min(6, Math.round(w / 0.3)));
   const throwOn = r() < 0.6 && !kid, altCol = duvet === colors.accent ? colors.fabric2 : colors.accent;
-  const tph = r() * 6.28;
-  if (throwOn) {
-    const td = 0.38, tz = zf - 0.21 - 0.02, yaw = (r() - 0.5) * 0.1, side = r() < 0.5 ? 1 : -1;
-    const hangA = 0.2 + 0.1 * r(), hangB = 0.08 + 0.08 * r();                 // the long end hangs 20-30 cm, the short one 8-16
-    const hx = W2 / 2 + 0.003, topY = matTop + loft + 0.05, rc = 0.04;        // the cloth stands 3 mm off the duvet's side (the old throw's width) and 5 cm over its crest line, settling 2 cm toward the edges
-    // the path across the bed as a polyline in (x, y) by arclength, from the long end up, over and down the short end
-    const run = W2 - 2 * rc, arc = Math.PI * rc / 2, tot = hangA + arc + run + arc + hangB;
-    const pathAt = (s0: number): [number, number, number] => {                // -> [x, y, outward-bulge scale]
-      let s1 = s0 * tot;
-      if (s1 < hangA) return [-side * hx, topY - rc - (hangA - s1), 1];
-      s1 -= hangA; if (s1 < arc) { const a = (s1 / arc) * Math.PI / 2; return [-side * (hx - rc + Math.cos(a) * rc), topY - rc + Math.sin(a) * rc, 1]; }
-      s1 -= arc; if (s1 < run) return [-side * (hx - rc) + side * s1, topY, 0.2];
-      s1 -= run; if (s1 < arc) { const a = (s1 / arc) * Math.PI / 2; return [side * (hx - rc + Math.sin(a) * rc), topY - rc + Math.cos(a) * rc, 1]; }
-      s1 -= arc; return [side * hx, topY - rc - s1, 1];
-    };
-    const Un = 16, Vr = [0, 0.2, 0.8, 1], Us = Array.from({ length: Un + 1 }, (_, i) => i / Un);
-    const cy = Math.cos(yaw), sy = Math.sin(yaw);
-    K.sheet(altA, {
-      U: Us, Vn: Vr, th: 0, want: [0, 1, 0],
-      pos: (u: number, v: number) => {
-        const [px, py, bulge] = pathAt(u), vz = (v - 0.5) * td, onTop = bulge < 0.5 ? 1 : 0;
-        const hemDroop = py < topY - rc ? 1 : 0;                                // on a hang, the hem edge waves and the near edge curls out
-        const crease = 0.008 * Math.sin(px * 16 + vz * 7 + tph) * (0.4 + 0.6 * onTop) + 0.004 * Math.sin(px * 31 + tph * 2) * onTop;
-        const lip = 0.008 * smooth(0.72, 1, v) * (1 - hemDroop);
-        const out = Math.sign(px) * (hemDroop ? 0.004 * Math.sin(vz * 19 + tph) : 0);
-        const dy = onTop ? crease + 0.008 * Math.exp(-(((vz - 0.05) / 0.09) ** 2)) + lip : hemDroop ? 0.01 * Math.sin(vz * 21 + tph + py * 9) * smooth(topY - rc - 0.12, topY - rc - hangA, py) : crease * 0.3;
-        const settle = 0.024 * smooth(0.35, 1, Math.abs(px) / hx) * smooth(topY - rc, topY, py);
-        const x = px + out, y = py + dy - settle, z = vz;
-        return [x * cy + z * sy, y, tz - x * sy + z * cy];
-      },
-      shade: (u: number, v: number, _x: number, y: number) => {
-        const stripe = (v > 0.1 && v < 0.2) || (v > 0.8 && v < 0.9) ? 0.86 : 1, hang = y < topY - rc - 0.02 ? 0.88 - 0.1 * smooth(0, 0.3, topY - rc - y) : 1;
-        return clamp(stripe * hang * (0.93 + 0.07 * Math.sin(u * 61 + v * 9 + tph)), 0.6, 1);
-      },
-    });
+  const tph = r() * 6.28, skew = throwOn ? (r() - 0.5) * 0.055 : 0;
+  const longSide = throwOn && r() < 0.5 ? 1 : -1;
+  const longDrop = throwOn ? drop * (0.78 + r() * 0.2) : 0, shortDrop = throwOn ? drop * (0.25 + r() * 0.28) : 0;
+  const xs = [-half - 0.008, ...lin(half - 0.028, 2 * channels), half + 0.008];
+  type Row = number[][]; // x, y, z, shade
+  const strip = (a: any, first: Row, last: Row, normal: number[]) => {
+    const ids = [...first, ...last].map(([x, y, z, shade]) => a.v(x, y, z, shade));
+    a.grid(ids, first.length - 1, 1, normal);
+  };
+  const up = [0, 1, 0], flap = Math.min(0.18, cl * 0.18), runner = Math.min(0.36, cl * 0.32);
+  // The runner uses the same knots and diagonals as the crown, including its
+  // skew. Rotating a separate rectangular sheet cuts through the sides.
+  const start = zf - 0.09 - runner;
+  // z, loft, runner fraction (if present)
+  const rows = [
+    [headEdge, 0.003], [headEdge + 0.012, 0.047], [headEdge + 0.04, 0.062],
+    [headEdge + flap, 0.061], [headEdge + flap + 0.028, 0.066], [headEdge + flap + 0.065, 0.049],
+    [(headEdge + flap + 0.065 + start) / 2, 0.056],
+    [start, 0.054, 0], [start + 0.16 * runner, 0.054, 0.16], [start + 0.84 * runner, 0.051, 0.84],
+    [start + runner, 0.05, 1], [zf - 0.028, 0.043], [zf + 0.008, 0.019],
+  ];
+  const top = rows.map(([zz, h, v], j) => xs.map((x, i) => {
+    const edge = i === 0 || i === xs.length - 1, end = j === rows.length - 1;
+    const z = zz + (v === undefined ? 0 : x * skew);
+    const ridge = Math.cos(Math.PI * (i - 1 - channels));
+    const wave = 0.004 * ridge + 0.003 * Math.sin(x * 12 + z * 13 + ph);
+    const height = !j ? h : edge || end ? 0.019 : h + wave * (j <= 4 ? 0.45 : 1)
+      + 0.004 * (1 - (x / half) ** 2);
+    return [x, matTop + height, z, edge || end ? 0.9 : 0.96 + 0.035 * ridge];
+  }));
+  for (let j = 1; j < top.length; j++) strip(j <= 3 ? linenA : duvetA, top[j - 1], top[j], up);
+
+  // Fit the skirt outside the mattress, with a single shared corner at each
+  // foot post. Keep the hem above the deck even on the low nursery frames.
+  const hem = ([x, , z]: number[]) => {
+    const ripple = Math.sin(z * 15 + x * 13 + ph);
+    return [x + (Math.abs(x) > half ? Math.sign(x) * 0.003 * ripple : 0),
+      matTop - drop + 0.005 * ripple, z + (z > zf ? 0.003 * ripple : 0), 0.8 + 0.08 * ripple];
+  };
+  const foot = top[top.length - 1];
+  strip(duvetA, foot, foot.map(hem), [0, 0, 1]);
+  for (const s of [-1, 1]) {
+    const edge = top.map(row => row[s < 0 ? 0 : xs.length - 1]);
+    strip(duvetA, edge, edge.map(hem), [s, 0, 0]);
   }
-  // ---- the pillows: the sleeping pair (or one) of linen, behind them euro shams for a wide bed, a lumbar in front
-  const pw = Math.min(0.62, pillows > 1 ? w / 2 - 0.1 : w - 0.2), euro = w > 1.4 && pillows > 1, yawJ = (r() - 0.5) * 0.06;
-  const euroJ = [(r() - 0.5) * 0.08, (r() - 0.5) * 0.08], lumJ = [(r() - 0.5) * 0.18, (r() - 0.5) * 0.2];
-  const pz = zh + (euro ? 0.4 : 0.31) + (pillowD - 0.4) * 0.2;
-  const lean = kid ? 0.2 : 0.3;
+  if (throwOn) {
+    const cloth: Row[] = [];
+    rows.forEach(([, , v], j) => {
+      if (v === undefined) return;
+      cloth.push(top[j].map(([x, y, z], i) => {
+        const side = i === 0 ? -1 : i === xs.length - 1 ? 1 : 0;
+        const crease = Math.sin(x * 15 + v * 3 + tph);
+        return [x + side * 0.009, y + 0.009 + 0.003 * crease, z, (v === 0 || v === 1 ? 0.87 : 0.96) + 0.04 * crease];
+      }));
+    });
+    for (let j = 1; j < cloth.length; j++) strip(altA, cloth[j - 1], cloth[j], up);
+    for (const s of [-1, 1]) {
+      const edge = cloth.map(row => row[s < 0 ? 0 : xs.length - 1]);
+      strip(altA, edge, edge.map(([x, , z]) => {
+        const ripple = Math.sin(z * 20 + tph);
+        return [x + s * 0.002 * ripple, matTop - (s === longSide ? longDrop : shortDrop) + 0.006 * ripple, z, 0.81 + 0.06 * ripple];
+      }), [s, 0, 0]);
+    }
+  }
+  // Each row owns a depth interval on the uncovered mattress. Leave room
+  // for the ears and yaw of the sleeping pillows even on the shortest double.
+  const yawJ = (r() - 0.5) * 0.04, euroJ = [r(), r()], lumJ = [r(), r()];
+  const back = zh + (euro ? 0.245 : 0.06), end = headEdge - (front ? 0.17 : 0.01);
+  const pw = Math.min(0.62, w / pillows - 0.1), pd = Math.min(pillowD, (end - back - 0.02) / 1.035);
   for (let i = 0; i < pillows; i++) {
-    const px = pillows > 1 ? (i - (pillows - 1) / 2) * (w / pillows) : 0;
-    pillow(linenA, { x: px, y: matTop + 0.01 + (euro ? 0.03 : 0), z: pz, w: pw, d: pillowD, t: kid ? 0.11 : 0.14, rotX: lean, rotY: yawJ * (i % 2 ? -1 : 1), nu: 7, nv: 5, floorY: matTop });
+    pillow(linenA, { x: (i - (pillows - 1) / 2) * w / pillows, y: matTop + 0.018, z: (back + end) / 2,
+      w: pw, d: pd, t: kid ? 0.11 : 0.14, rotX: 0.17, rotY: yawJ * (i % 2 ? -1 : 1), floorY: matTop });
   }
   if (euro) {
-    // euro shams: a square, fat, rounded cushion standing against the headboard and leaning back on it. A closed shell (it is seen from the side, where a one-sided
-    // pillow would be hollow), puffed front and back, the top corners drooping and the crown dipping between them; the base sinks into the mattress and has no underside
-    const SW = 0.56, SH = 0.5, SD = 0.13, rr = 0.055, hx = SW / 2, hy = SH / 2, hz = SD / 2, leanE = -0.34;
+    // Shear the upright shams back, keeping the whole bottom seam on the
+    // sheet. A rigidly rotated box digs its rear edge through the mattress.
     for (const s of [-1, 1]) {
-      const yawS = s * 0.04 + euroJ[(s + 1) / 2], lift = SH / 2 * Math.cos(leanE) - 0.012;
-      const xf = new THREE.Matrix4().makeTranslation(s * (w / 4) + euroJ[0] * 0.2, matTop + lift, zh + 0.17).multiply(new THREE.Matrix4().makeRotationY(yawS)).multiply(new THREE.Matrix4().makeRotationX(leanE));
-      shell(altA, { w: SW, h: SH, d: SD, r: rr, faces: ['py', 'px', 'nx', 'pz', 'nz'], kx: [-hx, -hx + rr, hx - rr, hx], ky: [-hy, -hy + rr, 0, hy - rr, hy], kz: [-hz, 0, hz], xf,
-        wave: (x: number, y: number, z: number, nx: number, ny: number, nz: number) => {
-          const fx = Math.max(0, 1 - (x / hx) ** 2), fy = Math.max(0, 1 - (y / hy) ** 2);
-          const bulge = 0.032 * fx * fy * Math.sign(z || 1) * (Math.abs(nz) > 0.3 ? 1 : 0.3);   // puffed front and back
-          const droop = -0.05 * smooth(0.45, 1, Math.abs(x) / hx) * smooth(0.2, 1, y / hy);       // the top corners fall
-          const dip = -0.022 * Math.exp(-(x * x) / 0.012) * smooth(0.3, 1, y / hy);              // the crown dips between them
-          const dish = -0.012 * Math.exp(-(x * x + y * y) / 0.02) * Math.sign(z || 1);           // a soft dent in each face
-          return [0, droop + dip, bulge + dish];
-        },
-        shade: (x: number, y: number, _z: number, nx: number, ny: number, nz: number) => clamp((0.88 + 0.12 * Math.max(0, 1 - (x / hx) ** 2) * Math.max(0, 1 - (y / hy) ** 2) * 1.2) * (ny > 0.5 ? 0.95 : 1) * (nz < -0.5 ? 0.9 : 1), 0.55, 1) });
+      const lean = 0.15 + 0.03 * euroJ[(s + 1) / 2];
+      shell(altA, { cx: s * w / 4, cy: matTop + 0.25, cz: zh + 0.125, w: 0.56, h: 0.5, d: 0.12, r: 0.05,
+        faces: ['py', 'px', 'nx', 'pz', 'nz'], kx: [-0.28, -0.23, 0, 0.23, 0.28], kz: [-0.06, 0, 0.06],
+        wave: (x: number, y: number, z: number, _nx: number, ny: number) => {
+          const bulge = 0.019 * (1 - (x / 0.28) ** 2) * (1 - (y / 0.25) ** 2);
+          const droop = 0.04 * smooth(0.45, 1, Math.abs(x) / 0.28) * smooth(0.05, 0.25, y);
+          return [0, ny < -0.2 ? -0.248 - y : -droop, -lean * y + Math.sign(z) * bulge];
+        } });
     }
-    // a lumbar cushion lying against the pillows' feet: a rounded, puffed bolster, not a plank
-    const lxf = new THREE.Matrix4().makeTranslation(lumJ[0] * 0.4, matTop + loft + 0.045, pz + pillowD / 2 + 0.2).multiply(new THREE.Matrix4().makeRotationY(lumJ[1])).multiply(new THREE.Matrix4().makeRotationX(-0.3));
-    shell(altA, { w: 0.5, h: 0.11, d: 0.17, r: 0.05, faces: ['py', 'px', 'nx', 'pz', 'nz'], kx: lin(0.25, 4), ky: [-0.055, -0.005, 0.055], kz: [-0.085, 0, 0.085], puff: 0.012, xf: lxf,
-      shade: (x: number, _y: number, _z: number, _nx: number, ny: number) => (ny > 0.5 ? 0.97 - 0.1 * smooth(0.6, 1, Math.abs(x) / 0.25) : 0.86) });
+  }
+  if (front) {
+    // The headboard bed's contrasting pair takes the lumbar's place.
+    for (const s of o.pair ? [-1, 1] : [0]) {
+      pillow(s && s === o.pair ? linenA : altA, { x: s ? s * w / 4 : (lumJ[0] - 0.5) * 0.065,
+        y: matTop + 0.012, z: headEdge - 0.085, w: s ? Math.min(0.41, w / 2 - 0.07) : 0.5,
+        d: 0.14, t: 0.108, rotY: (lumJ[1] - 0.5) * 0.05, nu: 6, nv: 4, floorY: matTop });
+    }
   }
   // the quilt's planar UVs, UNFOLDED over the edge: a plain top-down projection gave every vertex of a side or foot skirt the same u (or v), so the plaid smeared into long streaks
   // down the skirt and the rounded edge read as an odd striped tube (lakecabin master bedroom SE). Past the start of the rounded edge a vertex is mapped by its distance ALONG the cloth

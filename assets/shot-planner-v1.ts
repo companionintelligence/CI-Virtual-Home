@@ -7,13 +7,41 @@
 // and the timing (assets/shot-path.ts) it calls. Owner: S5 (shot). v1 stays the default planner until the
 // integration flips it to v2.
 import { perimeterEdges, unionBounds, rectCentre, inRect } from './house-geometry.js';
+import { planRoofModels } from './roofs.js';
 import { createOrbitProbe, planOrbit, arcWaypoints, orbitPoint, sweepFrom } from './core-orbit.js';
-import { attachFrameAt, knotArcLengths, monotoneCubic } from './shot-path.js';
+import { attachFrameAt, knotArcLengths, smoothLook } from './shot-path.js';
 import { DEG } from './build-context.js';
 import { digestWorld } from './shot-world.js';
 import { planDoorToCore, presetFromTrack, shotOptions } from './shot-planner.js';
 import { planHeroReveal, planWalkthrough } from './shot-planner-tour.js';
 import { navAnchor } from './shot-nav.js';
+
+// Give the product orbit room to ease in and out. Uniform key times forced the
+// camera to make up the entire slow start within the first 15° of the sweep.
+// Integrate a smoothly rising speed over the first fifth, cruise, then mirror.
+function productTiming(legs: number) {
+  const ramp = 0.2, start = 0.3, cruise = (1 - start * ramp) / (1 - ramp);
+  const timeAt = (s: number): number => {
+    if (s > 0.5) return 1 - timeAt(1 - s);
+    if (!s) return 0;
+    if (s >= (start + cruise) * ramp / 2) return 0.5 - (0.5 - s) / cruise;
+    let lo = 0, hi = 1;
+    for (let i = 0; i < 32; i++) {
+      const u = (lo + hi) / 2;
+      if (ramp * (start * u + (cruise - start) * u ** 3 * (1 - u / 2)) < s) lo = u; else hi = u;
+    }
+    return ramp * (lo + hi) / 2;
+  };
+  const times = Array.from({ length: legs + 1 }, (_, i) => timeAt(i / legs));
+  const scale = start * times[1] * legs; // relative to the first leg's mean speed
+  // Keep the derivative of the ramp too. Estimating it from the cruise and
+  // the slower first leg otherwise adds a small pulse just after take-off.
+  const rates = times.map(t => {
+    const u = Math.min(1, t / ramp, (1 - t) / ramp);
+    return start + (cruise - start) * u * u * (3 - 2 * u);
+  });
+  return { times, rates, startSpeed: scale, endSpeed: scale };
+}
 
 export function createShotPlannerV1(bctx) {
   const { THREE } = bctx;
@@ -534,10 +562,10 @@ export function createShotPlannerV1(bctx) {
         }
       }
       const iA = kind.indexOf('approach'), lastDoor = kind.lastIndexOf('door');
-      // 12 s, or what the spec pins (the timing below is in seconds, so it is laid out for the duration the shot
-      // will actually play at — the spec's override is applied after shotsFor has built every shot). A long walk
-      // (three storeys, 45 m of travel) is pinned at 14 s.
-      const pinnedDur = (spec.shots || []).filter(s => s && s.type === 'door-to-core' && typeof s.duration === 'number' && s.duration > 0).map(s => s.duration).pop();   // 'auto' is planner v2's: a v1 shot (or a v2 shot that fell back) keeps the number
+      // Resolve the duration before solving the timing in seconds. Numerical spec overrides
+      // are also applied below after all the shots have been built.
+      const doors = (spec.shots || []).filter(s => s?.type === 'door-to-core');
+      const pinnedDur = doors.filter(s => typeof s.duration === 'number' && s.duration > 0).map(s => s.duration).pop();
       const shot: Record<string, any> = { type: 'door-to-core', dressing: { walls: 'up', roof: 'auto' }, name: `${spec.emoji || '🏠'} ${spec.name}: Front Door → Companion Core`, duration: pinnedDur || 12, closed: false, eyePoints: eye, targetPoints: tgt, clearance: clearanceMoves };
       if (fin) {
         // push in to the orbit, then arc round the Core at a steady angular speed, ending on its front. The
@@ -558,22 +586,26 @@ export function createShotPlannerV1(bctx) {
         // doorway and the stairs a little under it — and the shot moves from its first frame. The look turns
         // against time (shot-path.ts), and no leg may turn it faster than TURN°/s at any moment: a leg over which it
         // swings round (the turn just inside a door, the U-turn at the foot of a switchback stair) is given the
-        // seconds that keep its PEAK rate — yaw and pitch together, as the monotone cubic through the waypoints'
+        // seconds that keep its PEAK rate — yaw and pitch together, as the smooth pan through the waypoints'
         // looks actually turns it — under TURN, and the straight legs make them up, at no more than VMAX. A shot
         // too short for all of that (asymmetry's two switchbacks in 14 s, or a spec that pins 8 s) first runs its
         // orbit at 40°/s, then raises the budget 10 % at a time, every turning leg alike, until it fits — a quicker
         // pan everywhere rather than one whip, or a walk left no time (the times always strictly increase).
         // validate-house-spec refuses a door-to-core under 8 s, and the gate warns over 125°/s (look-whip).
-        const DUR = shot.duration;
         const knots = knotArcLengths(new THREE.CatmullRomCurve3(eye, false, 'centripetal'), eye.length);
+        // For auto allow 3 m/s of travel plus time to turn, brake and orbit.
+        // Numeric pins and the default 12 s for unspecified shots still apply.
+        if (!pinnedDur && doors.some(s => s.duration === 'auto')) shot.duration = Math.max(12, Math.ceil(7 + knots[iA] / 3));
+        const DUR = shot.duration;
         const len = k => Math.max(1e-3, knots[k + 1] - knots[k]);
         const PACE = { fly: 2.2, street: 1.5, door: 0.8, stair: 0.85 };
         const cost = []; for (let k = 0; k < iA; k++) cost.push(len(k) / (PACE[kind[k + 1]] ?? 1));   // the segment arriving at eye[k + 1]
-        const TURN = 110, VMAX = 9, m = fin.pts.length - 1;
+        const TURN = 75, VMAX = 9, m = fin.pts.length - 1;
         // the shot's fractions at orbit rate w: the orbit, the push-in, the walk — which keeps at least half the
         // shot (at 5 s the orbit and the push-in share 2.5 s and the orbit runs over 40°/s: the gate's orbit-yaw-rate)
         const lay = w => {
-          let fo = fin.arc / (w * DUR), fp = clamp(len(iA) / 1.2 / DUR, 0.05, 0.1);
+          // Even a short push-in has to turn the framing off-centre.
+          let fo = fin.arc / (w * DUR), fp = clamp(len(iA) / 1.2, 1.1, 1.5) / DUR;
           if (fo + fp > 0.5) { const sq = 0.5 / (fo + fp); fo *= sq; fp *= sq; }
           return { w: fin.arc / (fo * DUR), fo, fp, ft: 1 - fo - fp };
         };
@@ -591,9 +623,9 @@ export function createShotPlannerV1(bctx) {
           times[times.length - 1] = 1;
           return times;
         };
-        // the fastest the look turns over walk leg k (°/s), sampled along the cubics shot-path.ts builds
+        // The fastest the look turns over walk leg k (°/s).
         const peakRates = times => {
-          const hAt = monotoneCubic(times, heads), pAt = monotoneCubic(times, pitches);
+          const hAt = smoothLook(times, heads), pAt = smoothLook(times, pitches);
           return cost.map((_, k) => {
             let peak = 0; const a = times[k], b = times[k + 1], N = 16;
             for (let i = 0; i < N; i++) {
@@ -604,13 +636,16 @@ export function createShotPlannerV1(bctx) {
             return peak;
           });
         };
-        // the degrees each leg turns the look, × 1.5 (a turn between two held looks peaks at 1.5× its mean rate)
+        // the degrees each leg turns the look, × 1.5 (an initial estimate before measuring the actual peak)
         const turnDeg = cost.map((_, k) => 1.5 * Math.hypot((heads[k + 1] - heads[k]) * Math.cos((pitches[k] + pitches[k + 1]) / 2), pitches[k + 1] - pitches[k]) / DEG);
         // the seconds per leg at budget R°/s, or null when they do not fit: start every turning leg at its mean
         // rate, then pin each leg that still peaks over R at the seconds that scale its peak down to it, and lay the
         // rest out by distance again
         const solve = (L, R) => {
           const secs = L.ft * DUR, need = turnDeg.map(d => d / R), pinned = new Set<number>();
+          // A short last corner may already look at the Core, yet still has to brake
+          // from the walking pace into the push-in. Reserve time for that change.
+          need[iA - 1] = Math.max(need[iA - 1], Math.min(0.5, Math.sqrt(len(iA - 1) / 2)));
           let tau = cost.slice();
           for (let pass = 0; pass < 24; pass++) {
             const pinnedSecs = [...pinned].reduce((a, k) => a + need[k], 0), freeCost = cost.reduce((a, c, k) => a + (pinned.has(k) ? 0 : c), 0);
@@ -631,7 +666,7 @@ export function createShotPlannerV1(bctx) {
         if (!tau) { const sc = cost.reduce((a, c) => a + c, 0) || 1; tau = cost.map(c => L.ft * DUR * c / sc); }
         const { w, fo, fp, ft } = L;
         const times = layout(tau, L);
-        shot.timing = { times: times.map(t => +t.toFixed(5)), startSpeed: 0.5, endSpeed: 1, stats: { travel: +(knots[iA] - knots[0]).toFixed(1), indoorSpeed: +((knots[iA] - knots[lastDoor]) / ((ft - times[lastDoor]) * DUR)).toFixed(2), orbitDegPerSec: +w.toFixed(1), lookBudgetDegPerSec: +R.toFixed(0), lookPeakDegPerSec: +Math.max(0, ...peakRates(times)).toFixed(0), approachDeg: +heroAngle(approach).toFixed(0), ...(finChoice ? { walkWrongDeg: finChoice.wrong, walkNear: finChoice.near } : {}) } };
+        shot.timing = { smoothLook: true, times: times.map(t => +t.toFixed(5)), startSpeed: 0.7, endSpeed: 1, stats: { travel: +(knots[iA] - knots[0]).toFixed(1), indoorSpeed: +((knots[iA] - knots[lastDoor]) / ((ft - times[lastDoor]) * DUR)).toFixed(2), orbitDegPerSec: +w.toFixed(1), lookBudgetDegPerSec: +R.toFixed(0), lookPeakDegPerSec: +Math.max(0, ...peakRates(times)).toFixed(0), approachDeg: +heroAngle(approach).toFixed(0), ...(finChoice ? { walkWrongDeg: finChoice.wrong, walkNear: finChoice.near } : {}) } };
         // the Core is framed off-centre (the room it is heading into on the other side) from the orbit's first
         // point: the turn that puts it there is made over the push-in, not on top of the last walk leg's
         shot.compose = { subject, ndcX: -fin.dir * 0.26, fov: 40, weights: eye.map((_, k) => (k > iA ? 1 : 0)) };
@@ -643,7 +678,6 @@ export function createShotPlannerV1(bctx) {
         let at = frontAt <= 0 ? ft + fp : (() => { const a = fin.pts[frontAt - 1], b = fin.pts[frontAt], f = (Math.abs(a.deg) - 55) / (Math.abs(a.deg) - Math.abs(b.deg)); return ft + fp + fo * (frontAt - 1 + f) / m; })();
         at = Math.min(at, 1 - 1.8 / DUR);
         shot.power = { at: +at.toFixed(4), ramp: 0.08 };
-        attachFrameAt(THREE, shot);
       } else {
         // the Core is dark until the camera comes round the desk, then the button is pressed and it wakes
         shot.power = { at: 0.74, ramp: 0.08 };
@@ -653,8 +687,28 @@ export function createShotPlannerV1(bctx) {
     // --- orbit
     {
       const r = span * 0.95 + 4, h = span * 0.45 + 3, eye = [], tgt = [];
-      for (let i = 0; i < 8; i++) { const a = Math.PI / 4 + i * Math.PI / 4; eye.push(V(cx + Math.cos(a) * r, h, cz + Math.sin(a) * r)); tgt.push(V(cx, 1.2, cz)); }
-      shots['orbit'] = { type: 'orbit', dressing: { walls: 'up', roof: 'on' }, name: `${spec.emoji || '🏠'} ${spec.name}: 360° Orbit`, duration: 10, closed: true, eyePoints: eye, targetPoints: tgt, power: { at: -1 } };
+      // Use a single framing for the whole turn. A fixed eye-level aim crops
+      // steep ridges on the far side, while per-frame fitting pumps the zoom.
+      const radius = (x, z) => Math.hypot(x - cx, z - cz);
+      const near = r * 0.99 - radius(b.maxX, b.maxZ);
+      const bottom = Math.atan2(h, near);
+      let top = Math.atan2(h - 3, r + radius(b.maxX, b.maxZ));
+      const include = (x, z, y) => {
+        const dy = h - y;
+        top = Math.min(top, Math.atan2(dy, dy >= 0 ? r + radius(x, z) : r * 0.99 - radius(x, z)));
+      };
+      for (const { o, topAt } of planRoofModels(spec)) {
+        for (const x of [o.x0, (o.x0 + o.x1) / 2, o.x1]) for (const z of [o.z0, (o.z0 + o.z1) / 2, o.z1]) {
+          include(x, z, topAt(x, z));
+        }
+      }
+      for (const feature of anchors.arch?.features || []) {
+        if (feature.type === 'chimney') include(feature.at[0], feature.at[1], feature.top + 0.3);
+      }
+      const aim = h - r * Math.tan((top + bottom) / 2);
+      const fov = Math.max(42, (bottom - top) / DEG + 6);
+      for (let i = 0; i < 8; i++) { const a = Math.PI / 4 + i * Math.PI / 4; eye.push(V(cx + Math.cos(a) * r, h, cz + Math.sin(a) * r)); tgt.push(V(cx, aim, cz)); }
+      shots['orbit'] = { type: 'orbit', dressing: { walls: 'up', roof: 'on' }, name: `${spec.emoji || '🏠'} ${spec.name}: 360° Orbit`, duration: 10, closed: true, eyePoints: eye, targetPoints: tgt, fov, power: { at: -1 } };
     }
     // --- core orbit: a slow product orbit round the Core alone, powered on throughout — the same free-arc search
     //     as door-to-core's finale, a little wider, the whole free run up to 200°, easing in and out and ending
@@ -665,9 +719,9 @@ export function createShotPlannerV1(bctx) {
         const subject = V(co.centre.x, co.centre.y + 0.03, co.centre.z), m = co.pts.length - 1;
         const shot = { type: 'core-orbit', dressing: { walls: 'up', roof: 'auto' }, name: `${spec.emoji || '🏠'} ${spec.name}: Companion Core Orbit`, duration: 8, closed: false,
           eyePoints: co.pts.map(w => w.p), targetPoints: co.pts.map(() => subject.clone()), power: { at: -1 },
-          timing: { times: co.pts.map((_, i) => i / m), startSpeed: 0.3, endSpeed: 0.3 },
+          timing: productTiming(m),
           compose: { subject, ndcX: -co.dir * 0.12, fov: 42 }, orbit: orbitMeta(co, 0) };
-        shots['core-orbit'] = attachFrameAt(THREE, shot);
+        shots['core-orbit'] = shot;
       } else {
         // Nothing round the Core is free at any radius (a desk in a corner, the Core a hand's width off both
         // walls): a slow push-in on its front instead — door-to-core's close-up, from a little further out — so
@@ -681,9 +735,9 @@ export function createShotPlannerV1(bctx) {
         const eye = desk ? [at(1.9, 0.35, 0.85, 0.5), at(1.55, 0.2, 0.7, 0.4), at(1.2, 0.08, 0.55, 0.3)]
           : [at(1.5, -0.45, lift + 0.22, 0.4), at(1.1, -0.34, lift + 0.1, 0.35), at(0.7, -0.24, lift, 0.3)];
         const aim = V(hero.x, cY, hero.z);
-        shots['core-orbit'] = attachFrameAt(THREE, { type: 'core-orbit', dressing: { walls: 'up', roof: 'auto' }, name: `${spec.emoji || '🏠'} ${spec.name}: Companion Core Close-up`, duration: 8, closed: false,
+        shots['core-orbit'] = { type: 'core-orbit', dressing: { walls: 'up', roof: 'auto' }, name: `${spec.emoji || '🏠'} ${spec.name}: Companion Core Close-up`, duration: 8, closed: false,
           eyePoints: eye, targetPoints: eye.map(() => aim.clone()), power: { at: -1 }, timing: { times: [0, 0.5, 1], startSpeed: 0.3, endSpeed: 0.3 }, clearance: clearanceMoves,
-          note: 'no free arc round the Core at any radius (walls or furniture within reach on every side): a slow push-in on its front instead of an orbit' });
+          note: 'no free arc round the Core at any radius (walls or furniture within reach on every side): a slow push-in on its front instead of an orbit' };
       }
     }
     // --- hero reveal: descend from above onto the core — or, when there is a storey over the desk, pull in
@@ -721,8 +775,12 @@ export function createShotPlannerV1(bctx) {
       const eye = [V(entry.x + entry.out[0] * 2, entry.y + 1.5, entry.z + entry.out[1] * 2)], tgt = [V(entry.x, entry.y + 1.3, entry.z)];
       for (const [rx, rz] of rooms) { eye.push(V(rx, lv.y + 1.5, rz)); tgt.push(V(rx + 0.01, lv.y + 1.1, rz - 2)); }
       eye.push(V(hero.x + (hero.fwd ? hero.fwd[0] : 0) * 1.2, (hero.centreY ?? hero.y) + 0.45, hero.z + (hero.fwd ? hero.fwd[1] : 1) * 1.2)); tgt.push(V(hero.x, hero.centreY ?? hero.y + 0.05, hero.z));
-      shots['walkthrough'] = { type: 'walkthrough', dressing: { walls: 'up', roof: 'auto' }, name: `${spec.emoji || '🏠'} ${spec.name}: Walkthrough`, duration: 14, closed: false, eyePoints: eye, targetPoints: tgt, power: { at: 0.8, ramp: 0.08 } };
+      // The legacy room order can cover over 100 m. Keep the original 14 s minimum
+      // and budget 2.5 m/s on long tours unless the spec pins its own duration below.
+      const duration = Math.max(14, Math.ceil(new THREE.CatmullRomCurve3(eye, false, 'centripetal').getLength() / 2.5));
+      shots['walkthrough'] = { type: 'walkthrough', dressing: { walls: 'up', roof: 'auto' }, name: `${spec.emoji || '🏠'} ${spec.name}: Walkthrough`, duration, closed: false, eyePoints: eye, targetPoints: tgt, power: { at: 0.8, ramp: 0.08 } };
     }
+    for (const shot of Object.values(shots)) attachFrameAt(THREE, shot);
     // Spec overrides: duration, and the dressing the shot records with — `walls` up (full height, the eye
     // uses the doorways), `cutaway` (the editor's dollhouse: south/east walls cut to 0.85 m) or `sims`
     // (cut only the exterior walls the eye is actually looking through, per frame); `roof` on, off, or

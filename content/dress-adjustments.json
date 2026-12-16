@@ -1,0 +1,163 @@
+{
+  "aurora": {
+    "l1.01": {
+      "input": "fbb505798608d463689596db",
+      "changes": {
+        "hob:0": {"y": 0.912}
+      }
+    },
+    "l1.03": {
+      "input": "43cd3068c0aaf0aaf1b56289",
+      "changes": {
+        "entry:0": {"at": [2, 4.13]},
+        "entry:1": {"at": [-0.03, 4.33]}
+      }
+    }
+  },
+  "epiphany": {
+    "l1.05": {
+      "input": "edecb5bfc8c2230279babd15",
+      "changes": {
+        "counters:5": {"at": [2.056, -5.747]},
+        "island:0": {"at": [2.875, -3.356]}
+      }
+    }
+  },
+  "lakecabin": {
+    "l1.02": {
+      "input": "230867ac67549d023be28730",
+      "changes": {
+        "tank:0": {"at": [1.464, 2.005], "y": 0.8}
+      }
+    },
+    "l1.04": {
+      "input": "de445b79bc964ee518c157f7",
+      "changes": {
+        "hob:0": {"y": 0.912},
+        "counters:2": {"at": [-4.294, -4.14]}
+      }
+    },
+    "l1.05": {
+      "input": "329dbbb96fc0f7f98d7e93dd",
+      "order": ["entry:0"],
+      "changes": {
+        "entry:0": {"type": "umbrella-stand", "at": [-0.491, -3.11]}
+      }
+    },
+    "l2.13": {
+      "input": "dc5d5fd21521be0fcc72122a",
+      "changes": {
+        "lamp:0": {"at": [1.35, -2.255]},
+        "lamp:1": {"at": [1.35, -2.325]}
+      }
+    },
+    "l2.14": {
+      "input": "03f9b7d5db9811cd50897a06",
+      "order": ["hook:0", "roll:0"],
+      "changes": {
+        "hook:0": {"type": "robe-hook", "at": [-1.927, 1.83], "rot": 90, "y": 0.55},
+        "roll:0": {"type": "roll-holder", "at": [-1.889, 1.35], "rot": 90, "y": 0.75}
+      }
+    },
+    "l2.15": {
+      "input": "41d01783c50592bfeef9b5f2",
+      "changes": {
+        "dresser:0": {"at": [-7.04, -0.165]}
+      }
+    }
+  },
+  "mesamariposa": {
+    "l1.03": {
+      "input": "60577c0c328ec51222ee2e6c",
+      "order": ["hob:0", "lamp:0", "counters:0", "counters:1", "counters:2", "windows:0", "windows:1"],
+      "changes": {
+        "hob:0": {"y": 0.912},
+        "counters:1": {"type": "kettle-and-mug", "at": [-1.718, 6.21], "rot": 180, "y": 0.9, "variant": 1},
+        "counters:2": {"type": "canister-trio", "at": [-2.186, 6.21], "rot": 180, "y": 0.9, "variant": 0},
+        "windows:0": {"at": [-3.668, 6.416], "w": 0.433},
+        "windows:1": {"type": "cafe-curtain", "at": [-2.506, 6.416], "rot": 180, "w": 0.683, "h": 0.914, "y": 0.512, "color": "#e0c8b4"}
+      }
+    },
+    "l1.05": {
+      "input": "2c3f7c0a2f464df6615e2d73",
+      "order": ["entry:0", "entry:1"],
+      "changes": {
+        "entry:1": {"type": "shoe-row", "at": [3.1, 5.1], "rot": 270}
+      }
+    },
+    "l1.06": {
+      "input": "c397fde3b1c631c226f7d0fe",
+      "order": ["lamp:0", "lamp:1", "art:0"],
+      "changes": {
+        "art:0": {"type": "wall-art", "at": [-1.327, 0.98], "rot": 90, "w": 0.56, "h": 0.64, "y": 1.5}
+      }
+    },
+    "l2.11": {
+      "input": "c17a06a0cc7b00a1e7f4162f",
+      "changes": {
+        "dresser:0": {"type": "dresser-set", "at": [-6.21, -1.72], "y": 0.72, "variant": 0}
+      }
+    },
+    "l2.14": {
+      "input": "f50e9a779bb1d281c6baa95a",
+      "order": ["tank:0", "roll:0", "robe:0"],
+      "changes": {
+        "robe:0": {"type": "robe-hook", "at": [-2.37, -0.117], "y": 0.55}
+      }
+    }
+  },
+  "modernhome-nora": {
+    "l2.09": {
+      "input": "263d9cc82ef5d1a4efdb5ed5",
+      "order": ["lamp:0"],
+      "changes": {
+        "lamp:0": {"type": "floor-lamp", "at": [-5.816, -0.201]}
+      }
+    }
+  },
+  "modernhouse1": {
+    "l1.05": {
+      "input": "dcfee1d40453928ea6c3fb38",
+      "changes": {
+        "island:0": {"at": [4.895, -3.086]}
+      }
+    }
+  },
+  "seraphine": {
+    "l1.01": {
+      "input": "b4d63ec4b9e73c4ceafd71a1",
+      "changes": {
+        "entry:0": {"at": [1.9, 5.16]}
+      }
+    },
+    "l1.02": {
+      "input": "b9437a433dda0ba12c2b8f28",
+      "changes": {
+        "dresser:0": {"at": [6.201, -0.88]}
+      }
+    },
+    "l1.03": {
+      "input": "25f781a8733217bbd342bc3a",
+      "changes": {
+        "hob:0": {"y": 0.912}
+      }
+    },
+    "l2.12": {
+      "input": "6f9068714d422d4f9aa564f6",
+      "order": ["towels:0", "hook:0", "roll:0"],
+      "changes": {
+        "towels:0": {"at": [-8.354, 2.827]},
+        "hook:0": {"type": "robe-hook", "at": [-7.76, 1.073], "y": 0.55},
+        "roll:0": {"at": [-8.24, 2.789]}
+      }
+    }
+  },
+  "studio-loft": {
+    "l1.03": {
+      "input": "9f8415a26c3a56719e14ddea",
+      "changes": {
+        "hob:0": {"y": 0.912}
+      }
+    }
+  }
+}

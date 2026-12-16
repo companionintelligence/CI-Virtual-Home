@@ -1,0 +1,373 @@
+# Editor and shot controls
+
+[Index](../README.md) · [Shared copy](../shared.md)
+
+## assets/ui/compare.ts
+
+- **Line 45** Compare homes
+- **[Line 46](../shared.md#close-7d9eb7ac)** Close
+- **[Line 46](../shared.md#close-esc-961b2a04)** Close (Esc)
+- **[Line 49](../shared.md#shot-068ce7be)** Shot
+- **Line 50** Moment
+- **Line 51** Light
+- **Line 53** Save sheet
+- **[Line 54](../shared.md#stop-cae7d57b)** Stop
+- **Line 55** Render the homes
+- **[Line 59](../shared.md#homes-at-the-same-shot-3b3cf556)** Homes at the same shot
+- **[Line 77](../shared.md#no-such-shot-3add1128)** No such shot
+- **Line 78** …: open it at this moment
+- **[Line 89](../shared.md#render-again-253b6984)** Render again
+- **Line 89** Render the other …
+- **Line 89** Render … homes
+- **Line 92** Rendering rebuilds each home in turn, and then yours. The … thing… you added to it will not be kept.
+- **Line 93** Each home is built and drawn through the film's renderer at the same shot, moment and light. It takes about two seconds a home.
+- **Line 93** … of … rendered.
+- **[Line 100](../shared.md#no-such-shot-3add1128)** No such shot
+- **Line 118** Rendering …, … of …
+- **[Line 135](../shared.md#putting-your-home-back-07ce457b)** Putting your home back…
+- **Line 136** Your home could not be put back: …
+- **Line 140** … home… could not be drawn. See the console.
+- **Line 141** Stopped after … …
+- **Line 163** Saved the sheet of … homes.
+- **[Line 173](../shared.md#stopping-after-this-home-f1865a22)** Stopping after this home…
+- **Line 174** The sheet could not be saved: …
+
+## assets/ui/format.ts
+
+- **[Line 7](../shared.md#core-orbit-ef8be4b4)** Core orbit
+- **[Line 7](../shared.md#door-to-core-936a783f)** Door to Core
+- **[Line 7](../shared.md#orbit-29ac7e56)** Orbit
+- **[Line 7](../shared.md#reveal-36b830bd)** Reveal
+- **[Line 7](../shared.md#walkthrough-b463b316)** Walkthrough
+- **[Line 10](../shared.md#in-through-the-front-door-to-the-compa-584b72f5)** In through the front door to the Companion Core, then round it
+- **[Line 11](../shared.md#round-the-whole-home-from-above-7ce4e837)** Round the whole home from above
+- **[Line 12](../shared.md#down-onto-the-desk-and-the-companion-c-7eb2a8aa)** Down onto the desk and the Companion Core
+- **[Line 13](../shared.md#through-each-room-ending-at-the-compan-a806fef1)** Through each room, ending at the Companion Core
+- **[Line 14](../shared.md#close-round-the-companion-core-b4193b1a)** Close round the Companion Core
+
+## assets/ui/gallery.ts
+
+- **Line 43** Choose a home
+- **[Line 44](../shared.md#search-homes-67bc55af)** Search homes
+- **[Line 44](../shared.md#search-homes-or-styles-7fae93f8)** Search homes or styles
+- **Line 45** Compare
+- **[Line 45](../shared.md#every-home-at-the-same-shot-side-by-si-cae7a473)** Every home at the same shot, side by side (C)
+- **[Line 46](../shared.md#close-7d9eb7ac)** Close
+- **[Line 46](../shared.md#close-esc-961b2a04)** Close (Esc)
+- **[Line 49](../shared.md#homes-a42d39db)** Homes
+- **Line 51** No home matches that search.
+- **Line 52** Studio scenes
+
+## assets/ui/plan-inset.ts
+
+- **[Line 55](../shared.md#a-studio-scene-has-no-plan-c12a414f)** A studio scene has no plan
+- **[Line 146](../shared.md#level-c3868ed8)** Level …
+
+## assets/ui/qa.ts
+
+- **Line 35** Checking the home…
+- **Line 36** No issues: every shot and the scene pass.
+- **Line 52** Error
+- **Line 52** Warning
+- **Line 52** … … in … at …: jump there
+
+## assets/ui/recorder.ts
+
+- **Line 74** H.264 in MP4
+- **[Line 78](../shared.md#vp9-in-webm-0a0a0dd3)** VP9 in WebM
+
+## assets/ui/timeline.ts
+
+- **[Line 25](../shared.md#camera-settles-cf164eff)** Camera settles
+- **[Line 25](../shared.md#core-button-pressed-4b58e407)** Core button pressed
+- **[Line 25](../shared.md#in-the-door-a0042c31)** In the door
+- **[Line 25](../shared.md#on-the-stairs-916da7a2)** On the stairs
+- **[Line 31](../shared.md#events-and-qa-findings-ef2da400)** Events and QA findings
+- **[Line 33](../shared.md#shot-time-1316bdc1)** Shot time
+
+## assets/ui/toast.ts
+
+- **Line 23** Notifications
+- **Line 46** Dismiss
+- **Line 89** Cancel
+- **Line 98** …: … percent
+
+## room-creator.html
+
+- **[Line 47](../shared.md#virtual-homes-companion-intelligence-d507bed7)** Virtual homes · Companion Intelligence
+- **[Line 75](../shared.md#virtual-homes-2d005740)** … · Virtual homes
+- **[Line 85](../shared.md#all-homes-eb92ecb4)** All homes
+- **[Line 104](../shared.md#see-all-homes-3192ddc3)** See all homes
+- **[Line 104](../shared.md#try-again-d8b8392e)** Try again
+- **Line 107** Read the family's story
+- **Line 116** This home could not be opened.
+- **Line 126** This browser cannot draw 3D.
+- **Line 126** WebGL 2 is off or missing. Try a recent Chrome, Edge, Firefox or Safari, with hardware acceleration on.
+- **[Line 136](../shared.md#part-of-the-player-did-not-download-ch-176deaef)** Part of the player did not download. Check the connection and try again.
+- **Line 138** This browser could not start 3D (WebGL 2 would not open). Try a recent Chrome, Edge, Firefox or Safari, with hardware acceleration on.
+- **[Line 139](../shared.md#the-player-stopped-while-starting-try-1d31e17c)** The player stopped while starting. Try again, or pick another home.
+- **Line 150** The 3D view stopped.
+- **Line 150** The browser took back the graphics this page draws with. Try again to load the home.
+- **Line 2312** 11 Sep
+- **Line 2312** 12 Aug
+- **Line 2312** 14 Aug
+- **Line 2312** 21 Aug
+- **Line 2312** 28 Aug
+- **Line 2312** 3 Sep
+- **Line 2312** 6 Sep
+- **Line 2312** 9 Sep
+- **Line 2312** Dal, the good recipe
+- **Line 2312** Hale Joinery quote
+- **Line 2312** Kitchen: go ahead
+- **Line 2312** Lease renewal signed
+- **Line 2312** Oak samples arrive
+- **Line 2312** Taps: matte black
+- **Line 2312** Tile samples
+- **Line 2312** Trail run, 8 km
+- **Line 2313** What did we decide about the kitchen?
+- **Line 2314** Hale Joinery quoted on 12 Aug; you said yes on the 14th.
+- **Line 2314** Oak counters, matte black taps.
+- **Line 2314** Samples are on the bench. Nothing left the house.
+- **[Line 2329](../shared.md#companion-core-3565b461)** Companion Core
+- **Line 2334** Everything stays here.
+- **[Line 2339](../shared.md#companion-memory-007f97ae)** Companion Memory
+- **Line 2378** COMPANION CORE OS · AI CLUSTER
+- **Line 2410** STRIX HALO AI MAX · 128GB LPDDR5X · 98% TENSOR OPS
+- **[Line 6326](../shared.md#undo-ctrl-or-cmd-z-49a07e57)** Undo (Ctrl or Cmd Z)
+- **Line 6326** Undo … (Ctrl or Cmd Z)
+- **[Line 6327](../shared.md#redo-shift-ctrl-or-cmd-z-8110e5cb)** Redo (Shift Ctrl or Cmd Z)
+- **Line 6327** Redo … (Shift Ctrl or Cmd Z)
+- **Line 6331** Undid …
+- **Line 6332** Redid …
+- **[Line 6341](../shared.md#4-3-l-232-205-90-mm-5e068bc0)** 4.3 L · 232 × 205 × 90 mm
+- **Line 6341** Companion Core, chalk
+- **[Line 6342](../shared.md#4-3-l-232-205-90-mm-5e068bc0)** 4.3 L · 232 × 205 × 90 mm
+- **Line 6342** Companion Core, charcoal
+- **Line 6343** 128 GB
+- **Line 6343** AMD Strix Halo mini PC
+- **Line 6344** 34" curved monitor
+- **Line 6344** OLED display
+- **Line 6345** Studio monitor speakers
+- **Line 6346** Ambient halo lamp
+- **Line 6349** Fiddle leaf fig
+- **Line 6349** Large fluted pot
+- **Line 6350** Monstera
+- **Line 6350** Terracotta saucer
+- **Line 6351** Juniper bonsai
+- **Line 6351** Slate tray
+- **Line 6352** Indoor bamboo
+- **Line 6355** 3 pieces
+- **Line 6355** Linen sectional
+- **Line 6356** Solid timber, 1.8 m
+- **Line 6356** Walnut desk
+- **Line 6357** Mesh back
+- **Line 6357** Task chair
+- **Line 6358** Floating fireplace
+- **Line 6358** Hearth glow
+- **Line 6359** Kitchen island
+- **Line 6359** Stone waterfall
+- **Line 6360** Platform bed
+- **Line 6360** With globe lamps
+- **Line 6361** 4 seats
+- **Line 6361** Dining table
+- **Line 6362** Low table
+- **Line 6362** Travertine coffee table
+- **Line 6363** Walnut credenza
+- **Line 6363** With turntable
+- **Line 6364** Sun lounger
+- **Line 6365** Club chair
+- **Line 6366** Lattice side table
+- **Line 6366** Octagonal fretwork
+- **Line 6367** Crib
+- **Line 6368** On a tripod
+- **Line 6368** Telescope
+- **Line 6371** 6 × 6 m herringbone
+- **Line 6371** Oak floor slab
+- **Line 6372** 6 × 6 m charcoal
+- **Line 6372** Terrazzo floor slab
+- **Line 6373** 6 m, solid
+- **Line 6373** Partition wall
+- **Line 6374** 6 m curtain wall
+- **Line 6374** Glass wall
+- **Line 6375** Mosaic pool
+- **Line 6376** Fire pit lounge
+- **Line 6376** Flagstone, 4 chairs
+- **Line 6377** Gazebo
+- **Line 6377** Octagonal, on a boardwalk
+- **[Line 6378](../shared.md#greenhouse-d5150bb6)** Greenhouse
+- **Line 6379** 4 cedar plots
+- **Line 6379** Raised beds
+- **Line 6380** Climbing frame
+- **Line 6380** Monkey bars
+- **Line 6381** Columnar evergreen
+- **Line 6381** Cypress
+- **Line 6382** 4 × 3 m basin
+- **Line 6382** Pool
+- **Line 6383** 0.85 m divider
+- **Line 6383** Low partition
+- **Line 6384** 6 × 4 m grass
+- **Line 6384** Turf pitch
+- **Line 6385** 6 m, columns
+- **Line 6385** Colonnade porch
+- **Line 6505** delete …
+- **Line 6518** duplicate …
+- **Line 6584** Warm oak
+- **[Line 6589](../shared.md#delete-delete-c2d1348a)** Delete (Delete)
+- **Line 6589** Part of the home: change it in the spec
+- **[Line 6591](../shared.md#name-dcd1d522)** Name
+- **[Line 6592](../shared.md#position-6d031af1)** Position
+- **[Line 6593](../shared.md#turn-b823d5f9)** Turn
+- **[Line 6594](../shared.md#part-of-the-home-built-from-its-spec-i-3712c0a8)** Part of the home, built from its spec: it can be moved here to try things (undo puts it back) but not deleted. Change it in the spec.
+- **Line 6599** Parametric wall
+- **[Line 6600](../shared.md#length-adc95605)** Length
+- **[Line 6601](../shared.md#height-bfe2eca4)** Height
+- **[Line 6602](../shared.md#finish-a6c7a84b)** Finish
+- **Line 6602** Wall finish
+- **Line 6603** A home's walls come from its spec (levels, footprint, openings): their length and height are set there, so these are off.
+- **Line 6614** wall …
+- **Line 6624** wall finish
+- **[Line 6634](../shared.md#nothing-selected-click-something-in-th-7b2bacd1)** Nothing selected. Click something in the scene, or pick from the catalog.
+- **[Line 6644](../shared.md#companion-core-3565b461)** Companion Core
+- **Line 6644** Floors and structure
+- **Line 6644** Roofs and ceilings
+- **[Line 6645](../shared.md#ground-floor-18c409c5)** Ground floor
+- **[Line 6645](../shared.md#level-c3868ed8)** Level …
+- **[Line 6645](../shared.md#upper-floor-af3c8028)** Upper floor
+- **Line 6661** Lot and world
+- **Line 6701** Hide
+- **Line 6701** Show
+- **Line 6702** Delete
+- **Line 6702** Delete …
+- **Line 6702** Locked: part of the home
+- **Line 6702** Part of the home (from its spec)
+- **Line 6732** and … more: search to narrow the list
+- **Line 6733** No part matches that.
+- **Line 6733** Nothing in the scene.
+- **Line 6766** … item…
+- **[Line 6769](../shared.md#isometric-d7cde03d)** Isometric
+- **Line 6769** Perspective
+- **[Line 6769](../shared.md#plan-fa8ed0bd)** Plan
+- **Line 6769** Shot: … · … s
+- **Line 6775** Brushed steel
+- **Line 6775** Chalk white
+- **Line 6876** Home's own
+- **Line 6879** The home's own time of day, from its spec
+- **Line 6879** … for every home
+- **Line 6882** The home's own time of day
+- **Line 6895** Preparing the room lights…
+- **Line 6895** The home's own:
+- **Line 6895** from …° (…),
+- **Line 6895** … Sun …° up.…
+- **Line 6971** … m · … m high
+- **[Line 7007](../shared.md#add-b1a1f874)** Add …
+- **Line 7024** Reading the house catalog…
+- **Line 7024** The house catalog could not be read.
+- **Line 7079** add …
+- **Line 7090** Garden house
+- **Line 7091** Penthouse duplex
+- **Line 7092** Industrial loft
+- **Line 7093** Nordic compound
+- **Line 7094** Machiya
+- **Line 7095** Companion lab
+- **Line 7096** Garden lounge
+- **Line 7102** A film is rendering. Cancel it (or wait) before opening another home.
+- **Line 7107** The … thing… you added … not kept: a home is rebuilt from its spec.
+- **Line 7108** That home could not be built: …
+- **Line 7744** Building …
+- **Line 7745** Reading its spec
+- **[Line 7745](../shared.md#storey-a0515b06)** … storey…
+- **[Line 7796](../shared.md#storey-a0515b06)** … storey…
+- **Line 7813** Each home's own
+- **Line 7853** Studio
+- **Line 7858** Home: … Choose another
+- **Line 7862** … · Virtual homes editor
+- **[Line 7875](../shared.md#download-housespec-842d68a0)** Download HouseSpec
+- **Line 7875** Download scene JSON
+- **[Line 7887](../shared.md#ground-floor-18c409c5)** Ground floor
+- **[Line 7887](../shared.md#upper-floor-af3c8028)** Upper floor
+- **[Line 7893](../shared.md#level-c3868ed8)** Level …
+- **Line 7893** … and below, with the lot
+- **Line 7948** All clear
+- **Line 7948** Checking
+- **[Line 7948](../shared.md#checks-de07d072)** Checks
+- **Line 7949** Checks running
+- **Line 7949** Checks: not run
+- **Line 7949** Checks: … error…, … warning…
+- **Line 7950** A studio scene has no checks: open a home.
+- **Line 7950** Not run yet.
+- **Line 7950** The checks run when the shot stops.
+- **[Line 7987](../shared.md#clear-83b12c22)** Clear
+- **[Line 7988](../shared.md#not-part-of-the-checks-9b7c0626)** Not part of the checks
+- **Line 8015** No home "…" could be built (…). Showing the studio garden house.
+- **Line 8140** move
+- **Line 8140** scale
+- **Line 8140** turn
+- **Line 8151** Free
+- **Line 8152** Snap moves to a 0.5 m grid (off: free moves)
+- **Line 8152** Snap moves to a 0.5 m grid (on)
+- **Line 8160** Nothing added: the home itself stays (it comes from its spec).
+- **Line 8160** Nothing to clear.
+- **Line 8163** clear … item…
+- **Line 8165** Cleared … item… you added.
+- **[Line 8165](../shared.md#undo-a8283ade)** Undo
+- **Line 8303** isometric
+- **Line 8303** perspective
+- **Line 8303** plan
+- **Line 8303** … × … PNG · … view · … · through the film's renderer
+- **Line 8304** Download PNG (… × …)
+- **Line 8321** The preview could not be drawn.
+- **Line 8401** Rendering a … × … still
+- **Line 8407** Saved …
+- **Line 8410** The still could not be made: …
+- **Line 8421** Saved …json, the HouseSpec this home is built from.
+- **[Line 8448](../shared.md#plan-fa8ed0bd)** Plan
+- **Line 8448** Plan · …
+- **Line 8458** Garden house: door to Core
+- **Line 8481** Penthouse: terrace to the mezzanine Core
+- **Line 8508** Loft: entrance to the mezzanine Core
+- **Line 8535** Garden house tour
+- **Line 8562** Six-room tour
+- **Line 8587** Waterfront flight
+- **Line 8610** Sunken salon sweep
+- **Line 8633** Turf and pool glide
+- **Line 8656** Solarium sweep
+- **Line 8679** Orbit, 360°
+- **[Line 8699](../shared.md#walkthrough-b463b316)** Walkthrough
+- **[Line 8723](../shared.md#reveal-36b830bd)** Reveal
+- **Line 8743** Sunset timelapse
+- **Line 8758** Custom path
+- **[Line 8852](../shared.md#speed-c372fee9)** Speed
+- **Line 8852** Speed, to … m/s
+- **[Line 8853](../shared.md#turn-b823d5f9)** Turn
+- **Line 8853** Turn, to …°/s
+- **Line 8854** Phases (v1: no beats yet)
+- **Line 8870** …: … of … seconds
+- **Line 9377** … is … m in front of the Core
+- **Line 9453** … is … m in front of the Core (ray … m of … m)
+- **[Line 9720](../shared.md#pause-858e4ba7)** Pause
+- **[Line 9720](../shared.md#play-436e6101)** Play
+- **Line 9721** Pause (Space)
+- **[Line 9721](../shared.md#play-space-580b67aa)** Play (Space)
+- **Line 9785** Looping "…" (…–… s).
+- **Line 9785** This shot has no beats to loop yet.
+- **Line 9809** The plan inset needs a home: a studio scene has no plan
+- **[Line 9809](../shared.md#the-plan-inset-the-route-the-camera-an-e50028b9)** The plan inset: the route, the camera and its view (M)
+- **Line 9841** That is not an image. Drop a photo (JPEG, PNG or WebP).
+- **Line 9844** Reference photo: …
+- **Line 9863** Waypoint … added to the custom path.
+- **Line 9878** Frame …
+- **Line 9991** … × … · … fps · … s · … frames · checking the encoder…
+- **Line 9994** this browser has no video encoder for this size
+- **Line 9994** … (…), up to about … Mb/s
+- **Line 9994** … × … · … fps · … s · … frames · …
+- **Line 10019** Pick a shot to record.
+- **Line 10022** Recording …
+- **Line 10036** … × … · … fps · … frames · …
+- **Line 10037** Frame … of … · … s
+- **Line 10045** Download …
+- **Line 10050** Saved …: … s, … frames at … fps, …
+- **Line 10050** Watch
+- **Line 10054** Recording cancelled.
+- **Line 10055** The recording stopped: …
+- **[Line 10116](../shared.md#part-of-the-player-did-not-download-ch-176deaef)** Part of the player did not download. Check the connection and try again.
+- **[Line 10116](../shared.md#the-player-stopped-while-starting-try-1d31e17c)** The player stopped while starting. Try again, or pick another home.

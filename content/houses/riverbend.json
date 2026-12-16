@@ -3937,6 +3937,11 @@
       "id": "orbit",
       "type": "orbit",
       "duration": 10
+    },
+    {
+      "id": "walkthrough",
+      "type": "walkthrough",
+      "planner": "v2"
     }
   ],
   "defaults": 2,

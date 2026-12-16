@@ -18,7 +18,7 @@
       "incumbentNameList": true,
       "apps": ["affine", "appflowy", "blinko", "bookstack", "colanode", "docmost", "dumbpad", "focalboard", "leafwiki", "logseq", "novel", "obsidian", "operately", "outline", "poznote", "wikijs"],
       "storyApps": ["affine", "appflowy", "blinko", "bookstack", "docmost", "logseq", "obsidian"],
-      "fleetHomes": ["adeniran", "brennan", "brennan-hollin", "dekker", "hwang", "iyer", "kovacs", "moreau", "nguyen", "penhallow", "quintero", "rahimi", "salazar", "tesfaye", "valdivia", "watanabe"],
+      "fleetHomes": ["adeniran", "banerjee", "brennan", "brennan-hollin", "cardoso", "dekker", "gill", "hwang", "iyer", "kovacs", "mbatha", "moreau", "nguyen", "penhallow", "quintero", "rahimi", "salazar", "tesfaye", "valdivia", "watanabe"],
       "rank": 1,
       "top80": true
     },
@@ -37,7 +37,7 @@
       "incumbentNameList": true,
       "apps": ["agent-zero", "agentzero", "anything-llm", "cmproxy", "fastgpt", "librechat", "lobe-chat", "maxkb", "odysseus", "ollama", "open-webui", "openclaw", "ragflow", "sillytavern"],
       "storyApps": ["anything-llm", "ollama", "open-webui"],
-      "fleetHomes": ["brennan", "chaudhry", "hovsepian", "jankowski", "kovacs", "mbatha", "nguyen", "tuala"],
+      "fleetHomes": ["adler", "brennan", "chaudhry", "halvorsen", "hovsepian", "hwang", "jankowski", "kovacs", "mbatha", "nguyen", "salazar", "tesfaye", "tuala"],
       "rank": 2,
       "top80": true
     },
@@ -75,7 +75,7 @@
       "incumbentNameList": true,
       "apps": ["cloudreve", "copyparty", "file-browser", "mydrive", "nextcloud", "owncloud", "oxicloud", "paperless", "papra", "seafile"],
       "storyApps": ["copyparty", "nextcloud", "paperless", "papra"],
-      "fleetHomes": ["adeniran", "adler", "banerjee", "brennan-merrow", "dekker", "hovsepian", "iyer", "jankowski", "moreau", "nwachukwu", "petrov", "rahimi", "steyn", "tesfaye", "whitaker"],
+      "fleetHomes": ["adeniran", "adler", "banerjee", "brennan", "brennan-merrow", "dekker", "hovsepian", "iyer", "jankowski", "moreau", "nwachukwu", "petrov", "rahimi", "steyn", "tesfaye", "whitaker"],
       "rank": 4,
       "top80": true
     },
@@ -113,7 +113,7 @@
       "incumbentNameList": false,
       "apps": ["agent-zero", "agentzero", "anything-llm", "librechat", "lobe-chat", "localai", "odysseus", "open-webui", "openclaw", "sillytavern"],
       "storyApps": ["anything-llm", "open-webui"],
-      "fleetHomes": [],
+      "fleetHomes": ["chaudhry"],
       "rank": 6,
       "top80": true
     },
@@ -132,7 +132,7 @@
       "incumbentNameList": false,
       "apps": ["fizzy", "focalboard", "jotty", "kan", "openproject", "plane", "planka", "taiga"],
       "storyApps": ["jotty", "planka"],
-      "fleetHomes": ["banerjee", "brennan-hollin", "steyn", "valdivia"],
+      "fleetHomes": ["banerjee", "brennan-hollin", "cardoso", "chaudhry", "hovsepian", "mbatha", "moreau", "petrov", "steyn", "valdivia", "watanabe"],
       "rank": 7,
       "top80": true
     },
@@ -189,7 +189,7 @@
       "incumbentNameList": false,
       "apps": ["focalboard", "leantime", "openproject", "plane", "super-productivity", "taiga", "vikunja"],
       "storyApps": ["super-productivity", "vikunja"],
-      "fleetHomes": ["steyn"],
+      "fleetHomes": ["mbatha", "steyn"],
       "rank": 10,
       "top80": true
     },
@@ -208,7 +208,7 @@
       "incumbentNameList": false,
       "apps": ["bookstack", "docmost", "leafwiki", "novel", "outline", "showdoc", "wikijs"],
       "storyApps": ["bookstack", "docmost"],
-      "fleetHomes": ["valdivia", "voss"],
+      "fleetHomes": ["gill", "petrov", "tuala", "valdivia", "voss", "whitaker"],
       "rank": 11,
       "top80": true
     },
@@ -227,7 +227,7 @@
       "incumbentNameList": true,
       "apps": ["joplin", "obsidian", "paperless", "papra", "poznote", "standard-notes"],
       "storyApps": ["joplin", "obsidian", "paperless", "papra", "standard-notes"],
-      "fleetHomes": ["adler", "banerjee", "brennan", "brennan-merrow", "gill", "hovsepian", "hwang", "kamau", "kovacs", "petrov", "quintero", "rademaker", "tehrani", "tuala", "voss", "whitaker"],
+      "fleetHomes": ["adler", "banerjee", "brennan-merrow", "cardoso", "gill", "hovsepian", "hwang", "kamau", "kovacs", "nguyen", "petrov", "quintero", "rademaker", "tehrani", "tuala", "voss", "whitaker"],
       "rank": 12,
       "top80": true
     },
@@ -265,7 +265,7 @@
       "incumbentNameList": false,
       "apps": ["baserow", "grist", "nocobase", "nocodb", "seatable", "teable"],
       "storyApps": ["baserow", "grist", "nocodb"],
-      "fleetHomes": ["brennan-hollin", "steyn", "tehrani", "valdivia", "voss"],
+      "fleetHomes": ["banerjee", "brennan-hollin", "haddad", "halvorsen", "hovsepian", "kamau", "kovacs", "mbatha", "nwachukwu", "quintero", "steyn", "tehrani", "tesfaye", "valdivia", "voss"],
       "rank": 14,
       "top80": true
     },
@@ -379,7 +379,7 @@
       "incumbentNameList": false,
       "apps": ["habitica", "jotty", "super-productivity", "vikunja"],
       "storyApps": ["habitica", "jotty", "super-productivity", "vikunja"],
-      "fleetHomes": ["brennan", "rademaker", "tehrani", "tesfaye", "tuala", "voss"],
+      "fleetHomes": ["brennan", "dekker", "gill", "halvorsen", "iyer", "mbatha", "moreau", "nwachukwu", "rademaker", "rahimi", "tehrani", "tesfaye", "tuala", "voss", "watanabe"],
       "rank": 19,
       "top80": true
     },
@@ -436,7 +436,7 @@
       "incumbentNameList": false,
       "apps": ["firefly-iii", "fireflyiii", "monetr", "sparkybudget", "wallos"],
       "storyApps": ["firefly-iii", "monetr", "wallos"],
-      "fleetHomes": ["dekker", "jankowski", "moreau", "nwachukwu", "penhallow"],
+      "fleetHomes": ["chaudhry", "dekker", "gill", "jankowski", "kovacs", "moreau", "nwachukwu", "penhallow", "quintero"],
       "rank": 23,
       "top80": true
     },
@@ -683,7 +683,7 @@
       "incumbentNameList": false,
       "apps": ["grocy", "mealie", "tandoor"],
       "storyApps": ["grocy", "mealie", "tandoor"],
-      "fleetHomes": ["banerjee", "hwang", "salazar", "tuala"],
+      "fleetHomes": ["adeniran", "banerjee", "cardoso", "dekker", "halvorsen", "hwang", "kamau", "mbatha", "petrov", "rahimi", "salazar", "tuala"],
       "rank": 28,
       "top80": true
     },
@@ -702,7 +702,7 @@
       "incumbentNameList": false,
       "apps": ["akaunting", "invio", "invoice-ninja"],
       "storyApps": ["akaunting", "invio", "invoice-ninja"],
-      "fleetHomes": ["brennan-merrow", "valdivia", "voss"],
+      "fleetHomes": ["brennan-merrow", "halvorsen", "valdivia", "voss"],
       "rank": 30,
       "top80": true
     },
@@ -759,7 +759,7 @@
       "incumbentNameList": false,
       "apps": ["forgejo", "gitea", "gitlab"],
       "storyApps": ["forgejo", "gitea"],
-      "fleetHomes": ["rademaker"],
+      "fleetHomes": ["chaudhry", "halvorsen", "moreau", "rademaker"],
       "rank": 42,
       "top80": true
     },
@@ -835,7 +835,7 @@
       "incumbentNameList": false,
       "apps": ["excalidraw", "mindmap", "tldraw"],
       "storyApps": ["excalidraw", "tldraw"],
-      "fleetHomes": ["banerjee", "nguyen", "penhallow", "rademaker", "valdivia", "voss", "watanabe"],
+      "fleetHomes": ["banerjee", "chaudhry", "haddad", "kamau", "nguyen", "penhallow", "rademaker", "valdivia", "voss", "watanabe"],
       "rank": 45,
       "top80": true
     },
@@ -873,7 +873,7 @@
       "incumbentNameList": false,
       "apps": ["activepieces", "flowise", "n8n"],
       "storyApps": ["activepieces", "n8n"],
-      "fleetHomes": ["adler", "brennan-hollin", "jankowski", "kamau", "rademaker", "salazar", "tehrani", "tuala", "valdivia"],
+      "fleetHomes": ["adler", "brennan-hollin", "chaudhry", "dekker", "iyer", "jankowski", "kamau", "mbatha", "nguyen", "rademaker", "rahimi", "salazar", "tehrani", "tuala", "valdivia", "watanabe", "whitaker"],
       "rank": 48,
       "top80": true
     },
@@ -892,7 +892,7 @@
       "incumbentNameList": true,
       "apps": ["mstream", "navidrome", "swingmusic"],
       "storyApps": ["mstream", "navidrome"],
-      "fleetHomes": ["brennan-hollin", "penhallow", "rademaker", "valdivia"],
+      "fleetHomes": ["brennan-hollin", "chaudhry", "nwachukwu", "penhallow", "rademaker", "valdivia"],
       "rank": 39,
       "top80": true
     },
@@ -930,7 +930,7 @@
       "incumbentNameList": false,
       "apps": ["firefly-iii", "fireflyiii", "monetr", "sparkybudget"],
       "storyApps": ["firefly-iii", "monetr"],
-      "fleetHomes": ["gill"],
+      "fleetHomes": [],
       "rank": 49,
       "top80": true
     },
@@ -949,7 +949,7 @@
       "incumbentNameList": true,
       "apps": ["mstream", "navidrome", "swingmusic"],
       "storyApps": ["mstream", "navidrome"],
-      "fleetHomes": ["adeniran", "adler", "brennan-merrow", "chaudhry", "hwang", "iyer", "jankowski", "nguyen", "rahimi", "tesfaye", "watanabe", "whitaker"],
+      "fleetHomes": ["adeniran", "adler", "brennan-merrow", "chaudhry", "dekker", "hwang", "iyer", "jankowski", "nguyen", "petrov", "rahimi", "tesfaye", "watanabe", "whitaker"],
       "rank": 47,
       "top80": true
     },
@@ -987,7 +987,7 @@
       "incumbentNameList": false,
       "apps": ["asciiflow", "drawio", "mermaid-live"],
       "storyApps": ["drawio"],
-      "fleetHomes": ["brennan-merrow", "haddad", "tehrani"],
+      "fleetHomes": ["brennan-merrow", "haddad", "tehrani", "tuala"],
       "rank": 52,
       "top80": true
     },
@@ -1101,7 +1101,7 @@
       "incumbentNameList": false,
       "apps": ["emby", "jellyfin", "jellyseerr"],
       "storyApps": ["jellyfin"],
-      "fleetHomes": ["banerjee", "brennan", "cardoso", "gill", "hovsepian", "kovacs", "mbatha", "nwachukwu", "petrov", "quintero", "rahimi", "salazar", "tuala"],
+      "fleetHomes": ["banerjee", "brennan", "cardoso", "chaudhry", "gill", "hovsepian", "kovacs", "mbatha", "nwachukwu", "petrov", "quintero", "rahimi", "salazar", "tuala"],
       "rank": 57,
       "top80": true
     },
@@ -1234,7 +1234,7 @@
       "incumbentNameList": true,
       "apps": ["bentopdf", "stirling-pdf"],
       "storyApps": ["bentopdf", "stirling-pdf"],
-      "fleetHomes": ["adler", "cardoso", "halvorsen", "salazar", "whitaker"],
+      "fleetHomes": ["adler", "cardoso", "haddad", "halvorsen", "nwachukwu", "salazar", "whitaker"],
       "rank": 65,
       "top80": true
     },
@@ -1329,7 +1329,7 @@
       "incumbentNameList": false,
       "apps": ["ghost", "wordpress"],
       "storyApps": ["ghost", "wordpress"],
-      "fleetHomes": [],
+      "fleetHomes": ["tuala"],
       "rank": 75,
       "top80": true
     },
@@ -1481,7 +1481,7 @@
       "incumbentNameList": true,
       "apps": ["baikal", "radicale"],
       "storyApps": ["baikal", "radicale"],
-      "fleetHomes": ["penhallow", "rahimi", "tehrani"],
+      "fleetHomes": ["adler", "banerjee", "dekker", "gill", "halvorsen", "hovsepian", "hwang", "nwachukwu", "penhallow", "rahimi", "tehrani", "whitaker"],
       "rank": 70,
       "top80": true
     },
@@ -1500,7 +1500,7 @@
       "incumbentNameList": true,
       "apps": ["blinko", "memos"],
       "storyApps": ["blinko", "memos"],
-      "fleetHomes": ["brennan-merrow", "steyn"],
+      "fleetHomes": ["brennan-merrow", "cardoso", "chaudhry", "dekker", "iyer", "kamau", "petrov", "rahimi", "steyn", "watanabe", "whitaker"],
       "rank": 71,
       "top80": true
     },
@@ -1576,7 +1576,7 @@
       "incumbentNameList": false,
       "apps": ["donetick", "homehub"],
       "storyApps": ["donetick", "homehub"],
-      "fleetHomes": ["adeniran", "haddad", "hwang", "iyer", "jankowski"],
+      "fleetHomes": [],
       "rank": 87,
       "top80": false
     },
@@ -1614,7 +1614,7 @@
       "incumbentNameList": false,
       "apps": ["karakeep", "linkwarden"],
       "storyApps": ["karakeep", "linkwarden"],
-      "fleetHomes": ["brennan", "haddad", "quintero", "steyn", "valdivia"],
+      "fleetHomes": ["brennan", "gill", "haddad", "quintero", "steyn", "valdivia"],
       "rank": 80,
       "top80": true
     },
@@ -1633,7 +1633,7 @@
       "incumbentNameList": false,
       "apps": ["endurain", "sparkyfitness"],
       "storyApps": ["endurain", "sparkyfitness"],
-      "fleetHomes": ["brennan-hollin", "tehrani"],
+      "fleetHomes": ["adeniran", "brennan-hollin", "salazar", "tehrani"],
       "rank": 83,
       "top80": false
     },
@@ -2108,7 +2108,7 @@
       "incumbentNameList": true,
       "apps": ["audiomass"],
       "storyApps": ["audiomass"],
-      "fleetHomes": ["iyer", "rahimi"],
+      "fleetHomes": ["cardoso", "iyer", "kamau", "rahimi"],
       "rank": 112,
       "top80": false
     },
@@ -2146,7 +2146,7 @@
       "incumbentNameList": false,
       "apps": ["pairdrop"],
       "storyApps": ["pairdrop"],
-      "fleetHomes": ["brennan-merrow", "nguyen", "penhallow", "steyn"],
+      "fleetHomes": ["brennan-merrow", "chaudhry", "nguyen", "penhallow", "salazar", "steyn"],
       "rank": 114,
       "top80": false
     },
@@ -2165,7 +2165,7 @@
       "incumbentNameList": true,
       "apps": ["home-assistant"],
       "storyApps": ["home-assistant"],
-      "fleetHomes": [],
+      "fleetHomes": ["halvorsen"],
       "rank": 115,
       "top80": false
     },
@@ -2317,7 +2317,7 @@
       "incumbentNameList": true,
       "apps": ["steam-headless"],
       "storyApps": ["steam-headless"],
-      "fleetHomes": ["adeniran", "brennan", "brennan-hollin", "brennan-merrow", "iyer", "kovacs", "moreau"],
+      "fleetHomes": ["adeniran", "brennan", "brennan-hollin", "brennan-merrow", "iyer", "kovacs", "moreau", "rademaker", "voss"],
       "rank": 140,
       "top80": false
     },
@@ -2412,7 +2412,7 @@
       "incumbentNameList": true,
       "apps": ["frigate"],
       "storyApps": ["frigate"],
-      "fleetHomes": ["chaudhry", "penhallow"],
+      "fleetHomes": ["penhallow"],
       "rank": 152,
       "top80": false
     },
@@ -2431,7 +2431,7 @@
       "incumbentNameList": true,
       "apps": ["frigate"],
       "storyApps": ["frigate"],
-      "fleetHomes": ["adeniran", "brennan-hollin", "hovsepian", "hwang", "jankowski", "nwachukwu", "watanabe"],
+      "fleetHomes": ["adeniran", "brennan-hollin", "chaudhry", "hovsepian", "hwang", "jankowski", "nwachukwu", "watanabe"],
       "rank": 160,
       "top80": false
     },
@@ -2716,7 +2716,7 @@
       "incumbentNameList": false,
       "apps": ["duplicati"],
       "storyApps": ["duplicati"],
-      "fleetHomes": ["hwang", "kamau", "nwachukwu"],
+      "fleetHomes": ["hovsepian", "hwang", "kamau", "nwachukwu", "watanabe"],
       "rank": 124,
       "top80": false
     },
@@ -2773,7 +2773,7 @@
       "incumbentNameList": false,
       "apps": ["homehub"],
       "storyApps": ["homehub"],
-      "fleetHomes": ["adeniran", "haddad", "iyer", "jankowski", "nguyen", "rahimi", "steyn", "tehrani", "watanabe"],
+      "fleetHomes": ["adeniran", "adler", "haddad", "hovsepian", "iyer", "jankowski", "nguyen", "quintero", "rahimi", "steyn", "tehrani", "tesfaye", "watanabe"],
       "rank": 129,
       "top80": false
     },
@@ -3343,7 +3343,7 @@
       "incumbentNameList": false,
       "apps": ["donetick"],
       "storyApps": ["donetick"],
-      "fleetHomes": ["penhallow", "rademaker"],
+      "fleetHomes": ["banerjee", "halvorsen", "hwang", "iyer", "moreau", "nguyen", "penhallow", "rademaker", "salazar", "tesfaye"],
       "rank": 167,
       "top80": false
     },
@@ -3438,7 +3438,7 @@
       "incumbentNameList": false,
       "apps": ["akaunting"],
       "storyApps": ["akaunting"],
-      "fleetHomes": [],
+      "fleetHomes": ["adeniran"],
       "rank": 176,
       "top80": false
     },

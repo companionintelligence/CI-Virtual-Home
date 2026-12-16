@@ -90,7 +90,7 @@ test("every person of every family file that has beats opens in a room that is n
 
 test("the address's other parameters are the campaign's and anything a link carried: they are kept, in order, and the player's and the tour's are not", () => {
   const tags = 'utm_source=meta&utm_medium=paid&utm_campaign=uncloud&utm_content=brennan&utm_term=home&fbclid=A1b2&ttclid=T3&gclid=G4&msclkid=M5';
-  assert.deepEqual(foreignParams(`mode=view&house=seraphine&family=brennan&shot=story&t=0.5&tod=day&play=1&beat=suite-code&member=john&${tags}`).map(([k]) => k),
+  assert.deepEqual(foreignParams(`mode=view&house=seraphine&family=brennan&shot=story&t=0.5&tod=day&play=1&beat=suite-code&member=john&entry=gallery&${tags}`).map(([k]) => k),
     ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid', 'ttclid', 'gclid', 'msclkid']);
   assert.deepEqual(foreignParams('mode=view&house=x&ref=a&ref=b&no=story'), [['ref', 'a'], ['ref', 'b'], ['no', 'story']]);
   assert.deepEqual(foreignParams(''), []);

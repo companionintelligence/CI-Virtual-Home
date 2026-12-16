@@ -20,9 +20,10 @@
 // THREE-free, deterministic (fixed grids, fixed rounding: every number is stored to 1 mm or 0.01 degree, so a lock re-bakes byte for byte).
 // Owner: story-bake.
 import { planDoorToCore, sampleTrack, hann, type Track as PlannerTrack } from '../shot-planner.js';
+import { cameraMotion, motionCache } from '../camera-motion.js';
 import { indoors, levelAt, type ShotWorld, type Box6 } from '../shot-world.js';
 import type { V3 } from '../shot-probe.js';
-import { composeAt, composeTarget, type Compose, type PoseCtx, type Solved } from './poses.js';
+import { composeAt, composeTarget, dwellEnd, type Compose, type PoseCtx, type Solved } from './poses.js';
 import { routeBetween, smoothRoute, failed, type Route } from './route.js';
 import { canon, sha256Hex } from './roles.js';
 
@@ -106,8 +107,14 @@ function frameOf(track: StoryTrack, idx: number, t: number, aspect: number): Raw
     let target = f.target;
     // a phone: the planner puts the Core where a wide frame wants it; on a tall one it goes above the bottom sheet, by the weight the planner gives the Core's composition
     if (aspect < 0.8 && track.core) {
-      const w = lin1(seg.cw, u * (seg.n - 1)) * smooth((0.8 - aspect) / 0.3);
-      if (w > 1e-3) { const c = track.core, centre: V3 = [(c[0] + c[3]) / 2, (c[1] + c[4]) / 2, (c[2] + c[5]) / 2]; target = lerp3(target, composeTarget(f.eye, centre, 0, 0.34, f.fov, aspect), w); }
+      // On portrait screens the room reveal can leave the Core outside
+      // the narrow crop until the following power-on shot. Ease the aim
+      // towards the product before the unboxing settles. Keep the walk
+      // and the planner's landscape framing unchanged.
+      const rest = track.beats['ftue-unbox']?.rest;
+      const reveal = rest == null ? 0 : smooth((t - rest + 4.5) / 3.5);
+      const w = Math.max(lin1(seg.cw, u * (seg.n - 1)), reveal) * smooth((0.8 - aspect) / 0.3);
+      if (w > 1e-3) { const c = track.core, centre: V3 = [(c[0] + c[3]) / 2, (c[1] + c[4]) / 2, (c[2] + c[5]) / 2]; target = lerp3(target, composeTarget(f.eye, centre, 0, 0.15, f.fov, aspect), w); }
     }
     return { eye: f.eye, target, fov: f.fov, roof: f.roofAlpha };
   }
@@ -149,12 +156,22 @@ function segAt(track: StoryTrack, t: number): number {
   return lo;
 }
 
+const motions = motionCache();
 /** The camera at time t (seconds into the tour) for a frame of this aspect (width / height). Pure: the same (t, aspect) always gives the same frame. */
 export function trackFrameAt(track: StoryTrack, t: number, aspect = ASPECT_REF): TrackFrame {
   const tt = Math.max(0, Math.min(track.duration, t)), idx = segAt(track, tt), seg = track.segs[idx];
-  const f = frameOf(track, idx, Math.min(tt, seg.t1), aspect);
-  const beat = seg.k === 'hold' ? seg.beat : seg.k === 'move' ? seg.to : ftueBeat(seg, tt);
-  return { s: track.duration > 0 ? tt / track.duration : 0, eye: f.eye, target: f.target, fov: f.fov, roofAlpha: f.roof, beat, seg: idx };
+  const s = track.duration > 0 ? tt / track.duration : 0;
+  if (seg.k === 'hold') {
+    const f = frameOf(track, idx, Math.min(tt, seg.t1), aspect);
+    return { s, eye:f.eye, target:f.target, fov:f.fov, roofAlpha:f.roof, beat:seg.beat, seg:idx };
+  }
+  // Smooth one routed move at a time. Holds, planned cuts, the narration
+  // timeline and door/roof events stay anchored to the same frames.
+  const duration = seg.t1-seg.t0, u = clamp01((tt-seg.t0)/duration);
+  const path = motions(seg, aspect, () => cameraMotion(duration,
+    k => frameOf(track, idx, seg.t0+k*duration, aspect), seg.k==='move' ? 'walk' : 'intro'));
+  const beat = seg.k === 'move' ? seg.to : ftueBeat(seg, tt);
+  return { s, ...path(u), roofAlpha:lin1(seg.roof,u*(seg.n-1)), beat, seg:idx };
 }
 const ftueBeat = (seg: FtueSeg, t: number): string | null => seg.beats.length ? seg.beats[Math.min(seg.beats.length - 1, Math.floor(((t - seg.t0) / Math.max(1e-6, seg.t1 - seg.t0)) * seg.beats.length))] : null;
 
@@ -247,11 +264,7 @@ export function bakeTrack(ctx: PoseCtx, beats: BakeBeat[], opts: BakeOpts = {}):
       bt.push({ id: b.id, t0: R3(t), t1: R3(t + L), travel: null }); t += L; continue;
     }
     const pose = s.pose, fr = frameFor(s), standing = { eye: pose.eye as V3, level: pose.level };
-    const aim = s.focus, d = Math.hypot(aim[0] - pose.eye[0], aim[1] - pose.eye[1], aim[2] - pose.eye[2]);
-    // the dwell's drift: toward the anchor, never closer than 0.3 m to its box in plan, at most 20 cm or 5 %
-    const bx = Math.max(s.box[0] - pose.eye[0], 0, pose.eye[0] - s.box[3]), bz = Math.max(s.box[2] - pose.eye[2], 0, pose.eye[2] - s.box[5]), clearTo = Math.hypot(bx, bz);
-    const drift = Math.max(0, Math.min(0.2, 0.05 * d, clearTo - 0.3)), k = d > 1e-6 ? drift / d : 0;
-    const eye1: V3 = [pose.eye[0] + (aim[0] - pose.eye[0]) * k, pose.eye[1] + (aim[1] - pose.eye[1]) * k * 0.5, pose.eye[2] + (aim[2] - pose.eye[2]) * k];
+    const eye1 = dwellEnd(pose.eye, s.focus, s.box);
     const roof = levelOfEye(pose.eye as V3) === null ? 1 : 0;
     let travel: number | null = null;
     if (prev) {
@@ -365,21 +378,31 @@ const inRoof = (world: ShotWorld, p: V3) => (indoors(world, p[0], p[1], p[2]) ? 
 function turns(before: StoryTrack, hold: HoldSeg, d: Dense) {
   let a = 0, c = 0, ac = 0;
   const e0 = d.P[0], e1 = d.P[d.P.length - 1], hStart = d.yaw[0], hEnd = d.yaw[d.yaw.length - 1];
-  for (const asp of [ASPECT_REF, 0.5]) {
+  // When a tight room needs an elevated view, pitch can take longer
+  // than yaw. Reserve enough time on both sides of that transition.
+  const last = before.segs.at(-1);
+  const fitted = (id: string) => before.beats[id]?.compose.some(r => r.liftLimit !== undefined);
+  const reframe = fitted(hold.beat) || (last?.k === 'hold' && fitted(last.beat));
+  for (const asp of reframe ? [ASPECT_REF, 1, 9 / 16, .5] : [ASPECT_REF, .5]) {
     const prev = before.segs.length ? frameOf(before, before.segs.length - 1, before.segs[before.segs.length - 1].t1, asp) : null;
     const next = frameOf({ segs: [hold], beats: before.beats } as unknown as StoryTrack, 0, hold.t0, asp);
     if (!prev) continue;
-    const yA = angles(e0, prev.target)[0], yC = angles(e1, next.target)[0];
+    const [yA, pA] = angles(e0, prev.target), [yC, pC] = angles(e1, next.target);
+    if (reframe) {
+      a = Math.max(a, Math.abs(pA - d.pitch[0]) / DEG);
+      c = Math.max(c, Math.abs(pC - d.pitch[d.pitch.length - 1]) / DEG);
+      ac = Math.max(ac, Math.abs(pC - pA) / DEG);
+    }
     ac = Math.max(ac, Math.abs(wrapPi(angles(e0, next.target)[0] - yA)) / DEG);
     a = Math.max(a, Math.abs(wrapPi(yA - hStart)) / DEG); c = Math.max(c, Math.abs(wrapPi(yC - hEnd)) / DEG);
   }
   return { a, c, ac };
 }
 
-/** the highest rates the look turns at over a move, in degrees a second over 0.1 s, at three aspects */
+/** the highest rates the look turns at over a move, in degrees a second over 0.1 s, at landscape, square and both portrait aspects */
 function measureRates(track: StoryTrack, idx: number) {
   const seg = track.segs[idx], step = 1 / 30; let yaw = 0, pitch = 0;
-  for (const a of [ASPECT_REF, 1, 0.5]) {
+  for (const a of [ASPECT_REF, 1, 9 / 16, 0.5]) {
     const ys: number[] = [], ps: number[] = [];
     for (let tt = seg.t0; tt <= seg.t1 + 1e-9; tt += step) { const f = frameOf(track, idx, Math.min(tt, seg.t1), a), [y, p] = angles(f.eye, f.target); ys.push(y); ps.push(p); }
     for (let i = 3; i < ys.length; i++) { yaw = Math.max(yaw, Math.abs(wrapPi(ys[i] - ys[i - 3])) / DEG / (3 * step)); pitch = Math.max(pitch, Math.abs(ps[i] - ps[i - 3]) / DEG / (3 * step)); }

@@ -113,7 +113,7 @@ A home is not touched by any of it.
   "rooms": [
     {
       "no": "01", "name": "Living Salon",
-      "bounds": { "x": -6, "z": -4, "w": 6, "d": 8 },   // used for CAD labels + area; must lie inside the footprint
+      "bounds": { "x": -6, "z": -4, "w": 6, "d": 8 },   // used for CAD labels + area; indoor rooms lie inside the footprint
       "items": [
         { "type": "sectional",    "at": [-3, 0],   "rot": 0 },
         { "type": "coffee-table", "at": [-3, 1.4] },
@@ -227,9 +227,11 @@ Any item may pass `"w"`, `"d"`, `"color"` overrides where the underlying builder
   foyer …) — first match in that order, so "Library & Bar" is a living room. Every room of 1.2 m² or more gets
   recessed cans and may get the storey's warm light; living, bed, work and unnamed rooms of 8 m² or more, at
   least 2.6 m across under a 2.45 m ceiling, get a ceiling fan; islands and dining tables get pendants.
-- **Keep an outdoor room under 1.2 m².** A room whose bounds lie outside the walls (a forecourt, a patio, a
-  terrace named for the plan) is dressed like any other: at 1.2 m² or more it gets cans, a fan and a light
-  hanging in the open air.
+- **Use the actual outdoor area.** Give an open-air room `"program": "outdoor"` so it skips automatic indoor
+  fixtures. Add `"lock": true` to preserve a furnished layout. At grade the bounds must stay on the lot.
+  Raised outdoor rooms must fit a supporting site deck at the storey height or a porch, balcony, loggia
+  or terrace on that storey. Use the exterior wall face for projecting balconies. Give separate zones
+  their own bounds and keep the item anchors inside each one. Indoor rooms still use the wall footprint.
 - **A hung fixture you place wins.** A `pendant-lamp`, `chandelier` or `ceiling-light` item keeps the automatic
   pendants off the table under it (within 1.3 m) and holds the fan away from it, so a room lit from its own
   pendants often gets no fan.
@@ -576,6 +578,8 @@ report them either way.
 | no `dress` field | not dressed by the build: **every shipped house builds as it always did** (a `dress@1` item already in `items` builds either way) |
 | `?dress=0` on the page | leaves every dress item out, baked or live: the exact BEFORE of a dressed house (`scripts/test-dress-neutral.mts` proves it object for object and frame for frame) |
 | `compose-house.mts --house <id> --dress [--level n] [--rooms a,b] --write` | bakes the live phase's items into `items` (idempotent: every `dress@1` item is stripped first); `--undress` strips them. Dress items build last in their room, so a baked room builds what the live phase builds |
+
+**Reviewed placements.** For locked rooms at the default level, the bake tool replays the hand adjustments in [dress-adjustments.json](../content/dress-adjustments.json). Each key names the level and room, then the recipe slot and index. A change with a `type` supplies the whole prop. Other changes replace individual fields. An optional `order` lists the final slots when the review added or removed a prop. The hash covers the room bounds, undressed hosts and generated items. A mismatch skips those adjustments and prints a warning. Recheck the new positions with the [showcase geometry audit](../docs/showcase-geometry.md) before accepting a layout change. Only the resulting house specs ship to the player.
 
 A **host** (`assets/room-dress-hosts.ts`) is a catalog type with a top the page builds as declared: the height, and the flat clear *rects* of it (so a dress
 footprint fitting its host is the contract; `scripts/test-dress-hosts.mts` samples every rect at 2 cm and fails past 1 cm). Coffee, side and dining tables,

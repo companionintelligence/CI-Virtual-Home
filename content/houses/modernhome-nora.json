@@ -1665,10 +1665,10 @@
             {
               "type": "task-chair",
               "at": [
-                -6.35,
-                -0.02
+                -6.27,
+                0.52
               ],
-              "rot": 90
+              "rot": 230
             },
             {
               "type": "patterned-rug",

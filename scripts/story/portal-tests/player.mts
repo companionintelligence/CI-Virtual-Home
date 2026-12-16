@@ -15,6 +15,8 @@
 //       frosted glass, audited as its floor colour over pure white and over pure black, the worst the scene could put behind it); reduced motion (opens paused, nothing advances, a step
 //       is a cut, no pulsing ring); a shared ?beat= link; the failure paths (story file 404, audio 404); next family
 //   (T9, the way in at a person, and T10, the captions-only tour, are scripts/story/portal-tests/player-start.mts)
+import { hubAlternatives } from '../../../assets/story/uncloud.ts';
+import { SIGNOFF } from '../../../assets/story/types.ts';
 import type { TestCtx } from '../hooks.ts';
 
 type Page = any;
@@ -169,7 +171,8 @@ export default async function player(ctx: TestCtx): Promise<void> {
     // the end card: words, and how much of the Core it covers
     const e = await page.evaluate(() => (window as any).__houseStory.measureEnd());
     const t: string = await page.$eval('.st-end', (el: HTMLElement) => el.textContent || '');
-    ok(e.visible && t.includes('Meet the Companion Core.') && t.includes('This family is fictional. The software is real.'), 'the end card says "Meet the Companion Core." and "This family is fictional. The software is real."');
+    ok(e.visible && t.includes(SIGNOFF) && t.includes('This family is fictional. The software is real.'), 'the end card carries the campaign sign-off and fiction disclosure');
+    ok(await page.getAttribute('.st-end .st-primary', 'href') === hubAlternatives, 'the primary action opens Hub alternatives');
     const names = await page.$$eval('.st-end .st-btn', (els: HTMLElement[]) => els.map(x => (x.textContent || '').trim()));
     ok(names.includes('Replay') && names.includes('Share this family') && names.includes('Download Companion') && names.some(n => /^See /.test(n)), `the end card offers ${names.join(', ')}`);
     ok(e.overlapCore < CORE_MAX, `the end card covers ${(e.overlapCore * 100).toFixed(1)} % of the Core (under 5 %)`);
@@ -309,8 +312,8 @@ export default async function player(ctx: TestCtx): Promise<void> {
     const story = await rs(page);
     const tr = await page.evaluate(() => ({ summary: document.querySelector('.st-transcript summary')?.textContent, h3: document.querySelectorAll('.st-tr-body h3').length }));
     ok(tr.summary === 'Transcript' && tr.h3 === story.chapters.length, `the Transcript lists every chapter as a heading (${tr.h3})`);
-    // (story v2: the card itself is not hidden, because it can hold the "More" control, which is a control and must not be; its WORDS are: the kicker, the title, the karaoke body and the chips. player-more.mts holds the control.)
-    ok(await page.evaluate(() => document.querySelector('.st-leader')!.getAttribute('aria-hidden') === 'true' && ['.st-kicker', '.st-title', '.st-body', '.st-chips'].every(sel => { const e = document.querySelector(`.st-card ${sel}`); return !e || e.closest('[aria-hidden="true"]'); })), 'the pins, the leader and the karaoke card\'s words are aria-hidden (the live region and the transcript carry the words once)');
+    // The app links and More button are controls. Only the duplicate narration is hidden.
+    ok(await page.evaluate(() => document.querySelector('.st-leader')!.getAttribute('aria-hidden') === 'true' && ['.st-kicker', '.st-title', '.st-body'].every(sel => { const e = document.querySelector(`.st-card ${sel}`); return !e || e.closest('[aria-hidden="true"]'); }) && !document.querySelector('.st-card [aria-hidden="true"] a')), 'the pins, leader and duplicate narration are aria-hidden, and app links remain accessible');
     ok(await page.evaluate(() => { const i = document.querySelector('.vh-scrub input'); return !!i && getComputedStyle(i).display !== 'none'; }) && (await page.$$eval('.st-tick', (e: Element[]) => e.length)) === story.chapters.length - 1, 'the timeline carries a tick for each chapter');
     await close();
   }

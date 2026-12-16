@@ -9,8 +9,8 @@
 //     events: { enterT, stairT: [], pressT, settleT, doneT },   // seconds (null where the shot has none)
 //     metrics: { … } }
 //
-// Until S5's planner v2 lands, trackFromV1 samples a v1 shot exactly the way room-creator.html's applySplineFrame
-// flies it — the preset's own frameAt (a timed shot) or its Catmull-Rom pair under the page's ease, the dolly-zoom
+// trackFromV1 samples a v1 shot exactly the way room-creator.html's applySplineFrame
+// flies it — the same preset sampler for timed and raw shots, the dolly-zoom
 // field of view, and the roof fade applyShotCutaway computes — at 120 Hz, with no beats. It reads the preset and
 // never writes it (unlike the page's shotEnterT, it does not cache enterT), touches no scene object, and is a pure
 // function of its inputs, so asking for a track never changes a frame.
@@ -23,9 +23,9 @@
 // from events.enterT over 0.35 s), which shotRoofAlpha samples. trackView (below) is what __houseShotTrack hands out
 // for a v2 shot: the baked track itself, in the same shape as trackFromV1's.
 
+import { createPresetSampler } from './shot-path.js';
+
 const DEG = Math.PI / 180;
-// room-creator.html's easeInOutCubic: door-to-core without timing plays under it
-const easeInOutCubic = x => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
 
 export type ShotTrack = {
   version: 2;
@@ -77,27 +77,26 @@ export function shotRoofAlpha(frame: { preset: any; s: number; enter: () => numb
   return enter === Infinity ? 1 : sv <= fadeStart ? 1 : sv >= enter ? 0 : 1 - ((sv - fadeStart) / 0.05) ** 2;
 }
 
-export function trackFromV1(THREE, preset, { type = '', duration = 10, fps = 120, aspect = 16 / 9, houseInside = null as null | ((p: any) => boolean) } = {}): ShotTrack {
+export function trackFromV1(THREE, preset, { type = preset.type || '', duration = preset.duration > 0 ? preset.duration : 10, fps = 120, aspect = 16 / 9, houseInside = null as null | ((p: any) => boolean) } = {}): ShotTrack {
   const n = Math.max(2, Math.round(duration * fps) + 1), dt = duration / (n - 1);
-  const flythrough = type === 'door-to-core' || type === 'sunset-timelapse';
-  const eyeC = preset.frameAt ? null : new THREE.CatmullRomCurve3(preset.eyePoints, preset.closed, 'centripetal');
-  const tgtC = preset.frameAt ? null : new THREE.CatmullRomCurve3(preset.targetPoints, preset.closed, 'centripetal');
+  const frameAt = createPresetSampler(THREE, preset, type);
   // the roof fade, by the same rule the page applies (shotRoofAlpha above); enter computed once, never cached
   let enterS = preset.enterT;
-  if (shotRoofMode(preset.dressing) === 'auto' && enterS === undefined) enterS = shotEnterS(new THREE.CatmullRomCurve3(preset.eyePoints, preset.closed, 'centripetal'), houseInside);
+  if (shotRoofMode(preset.dressing) === 'auto' && enterS === undefined) {
+    enterS = preset.eyePoints?.length === 1 ? (houseInside?.(preset.eyePoints[0]) ? 0 : Infinity)
+      : shotEnterS(new THREE.CatmullRomCurve3(preset.eyePoints, preset.closed, 'centripetal'), houseInside);
+  }
   const roofAt = sv => shotRoofAlpha({ preset, s: sv, enter: () => enterS });
 
   const S = new Float32Array(n), pos = new Float32Array(3 * n), look = new Float32Array(3 * n), fov = new Float32Array(n), roofAlpha = new Float32Array(n);
   let enterT = null, outside = 0, length = 0, maxSpeed = 0, maxYawRate = 0, firstSecond = 0, prevYaw = null;
   for (let i = 0; i < n; i++) {
     const t = i / (n - 1);
-    const fr = preset.frameAt ? preset.frameAt(t, aspect) : null;
-    const sv = fr ? fr.s : flythrough ? easeInOutCubic(t) : t;
-    const e = fr ? fr.eye : eyeC.getPointAt(sv), g = fr ? fr.target : tgtC.getPointAt(sv);
+    const { s: sv, eye: e, target: g, fov: lens } = frameAt(t, aspect);
     S[i] = sv;
     pos[3 * i] = e.x; pos[3 * i + 1] = e.y; pos[3 * i + 2] = e.z;
     look[3 * i] = g.x; look[3 * i + 1] = g.y; look[3 * i + 2] = g.z;
-    fov[i] = type === 'door-to-core' ? 46 - sv * 6 : 42;
+    fov[i] = lens ?? (type === 'door-to-core' ? 46 - sv * 6 : 42);
     roofAlpha[i] = roofAt(sv);
     const inside = houseInside ? houseInside(e) : false;
     if (!inside) outside++;

@@ -182,7 +182,11 @@ export function canister(k: Kit, at: Xf, o: { role?: string; lid?: string; r?: n
 /** A picture frame leaning back a little: a wood frame and a paper panel set 2 mm proud of it, pivoting on the bottom of its back face. */
 export function frame(k: Kit, at: Xf, o: { role?: string; w?: number; h?: number; paper?: string } = {}): void {
   const w = o.w ?? 0.15, h = o.h ?? 0.2, t = 0.02;
-  k.with(at, () => k.with({ rx: -0.1 }, () => { k.add(o.role || 'wood', box(w, h, t), { z: t / 2 }); k.add(o.paper || 'paper', box(w - 0.036, h - 0.036, t + 0.002), { y: 0.018, z: t / 2 + 0.001 }); }));   // pivot at the bottom of the back face: nothing dips under the host
+  k.with(at, () => k.with({ rx: -0.1 }, () => {
+    // The backing owns the rear face. The print sits on the front of the board.
+    k.add(o.role || 'wood', box(w, h, t - 0.004), { z: (t - 0.004) / 2 });
+    k.add(o.paper || 'paper', box(w - 0.036, h - 0.036, 0.006), { y: 0.018, z: t - 0.001 });
+  }));
 }
 
 // ---- wave 1 pieces: kitchen, bedroom, bath, hall ---------------------------------------------------------------------------------------

@@ -23,6 +23,9 @@ import { spawnSync } from 'node:child_process';
 import os from 'node:os';
 import { pathToFileURL } from 'node:url';
 import { perimeterEdges } from '../assets/house-geometry.js';
+import { featureLevel, offWallRect, porchPlan } from '../assets/arch-plan.js';
+import { createSiteContext } from '../assets/site-planting.js';
+import { turn } from '../assets/site-geom.js';
 import type { Check, ValidateContext } from './validate/_types.mts';
 export { perimeterEdges };
 
@@ -65,6 +68,39 @@ const rectInside = (a, rects) => {
   const pts = [[a.x, a.z], [a.x + a.w, a.z], [a.x, a.z + a.d], [a.x + a.w, a.z + a.d], [a.x + a.w / 2, a.z + a.d / 2]];
   return pts.every(([px, pz]) => rects.some(r => inRect(px, pz, r, 0.05)));
 };
+
+// Outdoor rooms have real plan bounds but no enclosing walls. At grade the
+// lot is their limit. Above grade all four corners need one supporting slab.
+function outdoorBoundary(spec, lv, bounds): string | null {
+  const lot = spec.lot;
+  const fits = r => isRect(r) && bounds.x >= r.x - 0.001 && bounds.z >= r.z - 0.001 &&
+    bounds.x + bounds.w <= r.x + r.w + 0.001 && bounds.z + bounds.d <= r.z + r.d + 0.001;
+  if (!lot || !fits({ x: -lot.w / 2, z: -lot.d / 2, w: lot.w, d: lot.d })) return 'lot';
+  if (lv.y === 0) return null;
+  for (const f of spec.features || []) {
+    if (!['balcony', 'terrace', 'loggia', 'porch'].includes(f?.type) || featureLevel(spec, f) !== lv) continue;
+    if (f.type === 'porch') {
+      if (fits(porchPlan(spec, f)?.ow.rect)) return null;
+    } else if (f.rect) {
+      if (fits(f.rect)) return null;
+    } else if (f.type === 'balcony' && f.depth > 0) {
+      const slab = offWallRect(lv, f.side, f.from, f.to, f.depth);
+      if (slab && fits(slab.rect)) return null;
+    }
+  }
+  const { x, z, w, d } = bounds;
+  const { groundAt } = createSiteContext(spec);
+  for (const deck of spec.site || []) {
+    if (deck?.type !== 'deck' || !Array.isArray(deck.at)) continue;
+    const [cx, cz] = deck.at;
+    const top = (deck.y ?? groundAt(cx, cz)) + (deck.h || 0.12);
+    if (Math.abs(top - lv.y) > 0.05) continue;
+    const corners = turn([[x, z], [x + w, z], [x, z + d], [x + w, z + d]], -(deck.rot || 0), deck.at);
+    if (corners.every(([px, pz]) => Math.abs(px - cx) <= (deck.w || 4) / 2 + 0.001 &&
+                                    Math.abs(pz - cz) <= (deck.d || 3) / 2 + 0.001)) return null;
+  }
+  return 'supporting deck or feature';
+}
 
 // ---- plugins: scripts/validate/*.mts --------------------------------------------------------------------------
 type Plugin = { name: string; check: Check; flag: string | null };
@@ -114,6 +150,7 @@ export function validate(spec, file = '<spec>', { flags = new Set<string>() }: {
     if (lv.floor && !FLOORS.includes(lv.floor)) err(`${L}: floor "${lv.floor}"`);
     if (!Array.isArray(lv.footprint) || !lv.footprint.length || !lv.footprint.every(isRect)) { if (core('footprint-rects')) err(`${L}: footprint must be a non-empty array of rects`); continue; }
     const edges = perimeterEdges(lv.footprint);
+    const ops = [];
     for (const op of lv.openings || []) {
       const O = `${L} opening ${op.type}@${op.side}:${op.at}`;
       if (!SIDES.includes(op.side)) err(`${O}: bad side`);
@@ -125,13 +162,12 @@ export function validate(spec, file = '<spec>', { flags = new Set<string>() }: {
       const e = cand[0];
       const lo = horiz ? e.a[0] : e.a[1], hi = horiz ? e.b[0] : e.b[1];
       if (op.at - op.w / 2 < lo + 0.15 || op.at + op.w / 2 > hi - 0.15) err(`${O}: opening (w=${op.w}) runs past edge [${lo.toFixed(2)}, ${hi.toFixed(2)}]`);
-      if (op.edgeZ === undefined) Object.defineProperty(op, '_edge', { value: e, enumerable: false });
+      if (op.edgeZ === undefined) ops.push({ ...op, edge: e });
     }
     // overlaps on the same side
-    const ops = (lv.openings || []).filter(o => o._edge);
     for (let i = 0; i < ops.length; i++) for (let j = i + 1; j < ops.length; j++) {
       const a = ops[i], b = ops[j];
-      if (a._edge === b._edge && Math.abs(a.at - b.at) < (a.w + b.w) / 2 + 0.1) err(`${L}: openings ${a.type}@${a.at} and ${b.type}@${b.at} overlap on side ${a.side}`);
+      if (a.edge === b.edge && Math.abs(a.at - b.at) < (a.w + b.w) / 2 + 0.1) err(`${L}: openings ${a.type}@${a.at} and ${b.type}@${b.at} overlap on side ${a.side}`);
     }
     for (const p of lv.partitions || []) {
       if (!Array.isArray(p.from) || !Array.isArray(p.to)) { err(`${L}: partition needs from/to`); continue; }
@@ -144,7 +180,9 @@ export function validate(spec, file = '<spec>', { flags = new Set<string>() }: {
     }
     for (const r of lv.rooms || []) {
       if (!isRect(r.bounds)) { err(`${L}: room "${r.name}" needs bounds rect`); continue; }
-      if (!rectInside(r.bounds, lv.footprint)) warn(`${L}: room "${r.name}" bounds extend outside footprint`);
+      const boundary = r.program === 'outdoor' ? outdoorBoundary(spec, lv, r.bounds)
+        : rectInside(r.bounds, lv.footprint) ? null : 'footprint';
+      if (boundary) warn(`${L}: room "${r.name}" bounds extend outside ${boundary}`);
       for (const it of r.items || []) {
         if (!ITEM_TYPES.includes(it.type)) err(`${L}: room "${r.name}" item type "${it.type}" unknown`);
         if (!Array.isArray(it.at)) err(`${L}: item ${it.type} needs at`);

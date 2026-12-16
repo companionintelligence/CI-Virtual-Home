@@ -22,7 +22,7 @@ export interface PartIn { id: number; e: number; unit: string | null; wp: string
 export interface DoorIn { id: string; level: string; kind: string; leaf: string; hinge: [number, number]; y0: number; h: number; w: number; open: boolean; closed: number; openA: number; poses: { m: number[]; c: Vec3; h: Vec3 }[][] }
 export interface RoomIn { level: number; levelId: string; name: string; bounds: { x: number; z: number; w: number; d: number }; program: string | null; floorOffset: number; y: number; height: number }
 export interface VoidIn { level: number; rect: { x: number; z: number; w: number; d: number }; kind: string }
-export interface SceneDump { entities: Ent[]; parts: PartIn[]; doors: DoorIn[]; levels: { id: string; y: number; height: number }[]; rooms: RoomIn[]; voids: VoidIn[] }
+export interface SceneDump { entities: Ent[]; parts: PartIn[]; doors: DoorIn[]; levels: { id: string; y: number; height: number; footprint?: RoomIn['bounds'][] }[]; rooms: RoomIn[]; voids: VoidIn[] }
 /** the catalog's `place` block of an item type (content/house-catalog.json) */
 export interface Meta { group?: string; against?: string; hangs?: string | null; mountY?: number; onSurface?: boolean; surfaces?: string[]; tucks?: boolean; top?: number }
 export type Catalog = Record<string, Meta>;
@@ -207,7 +207,7 @@ export function findCollisions(dump: SceneDump, cat: Catalog, opt: Opts = {}): {
   }
   const findings: Finding[] = [];
   for (const g of acc.values()) findings.push({ kind: g.kind, depth_cm: Math.round(g.depth * 1000) / 10, volume_cm3: Math.round(g.vol * 1e6), at: r3(g.at), size: r3(g.size), a: refOf(g.a), b: refOf(g.b), parts: { a: g.la, b: g.lb, n: g.n }, rule: g.rule, ...severity(g.kind, g.depth, g.thick) });
-  findings.push(...structural(dump, parts, o));
+  findings.push(...structural(dump, parts, cat));
   const merged = mergeWallFindings(findings);
   findings.length = 0; findings.push(...merged);
   findings.sort((x, y) => y.depth_cm - x.depth_cm || y.volume_cm3 - x.volume_cm3 || (x.a.id < y.a.id ? -1 : 1));
@@ -257,7 +257,7 @@ export function pairKind(p: Part, q: Part): string | null {
 // ---------------------------------------------------------------------------------------------------------------------------------
 // what no pair of meshes shows
 // ---------------------------------------------------------------------------------------------------------------------------------
-function structural(dump: SceneDump, parts: Part[], o: typeof DEFAULTS): Finding[] {
+function structural(dump: SceneDump, parts: Part[], cat: Catalog): Finding[] {
   const out: Finding[] = [];
   const props = parts.filter(p => p.kind === 'prop' && p.ent.role === 'item');
   const byEnt = new Map<number, Part[]>();
@@ -286,7 +286,18 @@ function structural(dump: SceneDump, parts: Part[], o: typeof DEFAULTS): Finding
     const lv = dump.levels[ent.level];
     // the footprint of the parts that stand on the floor: those whose underside is within 8 cm of the lowest point
     const lo = Math.min(...ps.map(p => p.hull.min[1]));
-    const floorTop = lv ? lv.y + (room ? room.floorOffset : 0) : null;
+    // A high roof can put the canopy at the next storey's height outside
+    // its footprint. Keep checking the lowest point against the actual room.
+    let floorTop = lv ? lv.y + (room ? room.floorOffset : 0) : null;
+    if (!room && lv?.footprint?.length && cat[ent.itemType!]?.hangs === 'ceiling') {
+      const [x, , z] = ent.at;
+      const contains = (r: RoomIn['bounds']) => r.x <= x && x <= r.x + r.w && r.z <= z && z <= r.z + r.d;
+      const below = dump.rooms.filter(r => r.level < ent.level && r.name === ent.room && contains(r.bounds));
+      if (below.length === 1 && dump.levels.slice(below[0].level + 1, ent.level + 1)
+        .every(l => l.footprint?.length && !l.footprint.some(contains))) {
+        floorTop = below[0].y + below[0].floorOffset;
+      }
+    }
     const feet = ps.filter(p => p.hull.min[1] < lo + 0.08 && p.hull.max[1] - p.hull.min[1] > 0.005);
     const box = feet.reduce((b, p) => ({ x0: Math.min(b.x0, p.hull.min[0]), x1: Math.max(b.x1, p.hull.max[0]), z0: Math.min(b.z0, p.hull.min[2]), z1: Math.max(b.z1, p.hull.max[2]) }), { x0: Infinity, x1: -Infinity, z0: Infinity, z1: -Infinity });
     const standing = !ent.onSurface && !ent.mounted && ent.role === 'item' && floorTop !== null && lo < floorTop + 0.2;
@@ -311,6 +322,5 @@ function structural(dump: SceneDump, parts: Part[], o: typeof DEFAULTS): Finding
       if (top > ceil + 0.03) out.push({ kind: 'ceiling', depth_cm: Math.round((top - ceil) * 1000) / 10, volume_cm3: 0, at: r3([ent.at[0], top, ent.at[2]]), a: refOf(ent), b: null, parts: null, rule: `its top is ${Math.round((top - ceil) * 1000) / 10} cm above the ceiling of its storey (${ceil.toFixed(3)})` });
     }
   }
-  void o;
   return out;
 }

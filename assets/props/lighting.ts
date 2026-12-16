@@ -8,8 +8,8 @@
 //              height; 0 is a valid anchor, not "no y")
 //   no y     → the origin is the floor and the fixture hangs from ctx.H (the level's ceiling — house-builder's
 //              propCtx threads it through) or else a 2.5 m ceiling (the sheet, the catalog, quick specs)
-// Either way the measured box is the drop, which is what `height` declares. The iso hints are written for the
-// floor-origin case (canopy at 2.5).
+// The catalog measures that nominal drop. Once the house has its ceiling meshes, fixtures.ts seats
+// the canopy on the finish and adjusts the suspension, keeping the shade at its designed height.
 // Wall-mounted props (wall-sconce, neon-sign) keep their back at z = 0 and extend into +z. Same y rule as
 // bathroom.js's mountY: with y set the bottom edge sits at local y = 0 and the spec's y is the mounting height of
 // that edge; without it the prop mounts itself at its natural height above the floor origin (sconce 1.5, sign 1.3),
@@ -20,6 +20,14 @@ import { registerProps } from './registry.js';
 const CEILING = 2.5;
 const ceilingTop = (it, ctx) => (it.y !== undefined ? 0 : (ctx && ctx.H > 0 ? ctx.H : CEILING));
 const mountY = (it, natural) => (it.y !== undefined ? 0 : natural);
+
+// The ceiling closes the back of the fitting. Only the lip touches it, with no extra face
+// on the plaster. A stem can be shortened independently of the chandelier or pendant below it.
+const canopy = (THREE, g, top, r, depth, material) => {
+  const profile = [[0, -depth], [r - 0.003, -depth], [r, -depth + 0.003], [r, 0]];
+  const m = new THREE.Mesh(new THREE.LatheGeometry(profile.map(([x, y]) => new THREE.Vector2(x, y)), 16), material);
+  m.name = 'Canopy'; m.position.y = top; m.castShadow = true; m.receiveShadow = true; g.add(m);
+};
 
 // ---- small builders shared by the props below
 const cyl = (THREE, rt, rb, h, mat, x = 0, y = 0, z = 0, seg = 16, open = false) => {
@@ -49,7 +57,13 @@ const linenShade = (mix, colors) => mix(colors.linen, 0xfde68a, 0.12);
 const headOf = (m, what: true | 'shade' = true) => { m.userData.lampHead = what; return m; };
 const drum = (THREE, std, g, r, h, y, z, shade, metal, seg = 24) => {
   g.add(headOf(cyl(THREE, r, r, h, shade, 0, y, z, seg, true), 'shade'));
-  g.add(headOf(cyl(THREE, r, r, 0.01, shade, 0, y + h / 2 - 0.005, z, seg)));
+  // A closed cylinder duplicates the top 10 mm of the shade wall.
+  // Keep only its circular caps, including the inward-facing diffuser.
+  const lid = cyl(THREE, r, r, 0.01, shade, 0, y + h / 2 - 0.005, z, seg);
+  const side = lid.geometry.groups[0];
+  lid.geometry.setIndex(Array.from(lid.geometry.index.array.slice(side.count)));
+  lid.geometry.clearGroups();
+  g.add(headOf(lid));
   const rim = metalMat(std, metal, { side: THREE.DoubleSide });
   g.add(headOf(cyl(THREE, r + 0.004, r + 0.004, 0.012, rim, 0, y + h / 2 - 0.006, z, seg, true)));
   g.add(headOf(cyl(THREE, r + 0.004, r + 0.004, 0.012, rim, 0, y - h / 2 + 0.006, z, seg, true)));
@@ -157,8 +171,9 @@ registerProps(switchedByGain({
       const { THREE, std, group, colors, hex } = ctx;
       const g = group('Pendant Lamp'), top = ceilingTop(it, ctx), drop = it.drop || 0.75, w = it.w || 0.4, metal = metalMat(std, colors.metal);
       const shadeH = 0.22, shadeTop = top - drop + shadeH;
-      g.add(cyl(THREE, 0.06, 0.06, 0.02, metal, 0, top - 0.01, 0, 16));
-      g.add(cyl(THREE, 0.006, 0.006, top - 0.02 - shadeTop, std(CABLE), 0, (top - 0.02 + shadeTop) / 2, 0, 6));
+      canopy(THREE, g, top, 0.06, 0.02, metal);
+      const cord = cyl(THREE, 0.006, 0.006, top - 0.02 - shadeTop, std(CABLE), 0, (top - 0.02 + shadeTop) / 2, 0, 6, true);
+      cord.name = 'Suspension'; g.add(cord);
       const c = it.color ? hex(it.color) : colors.accent;
       g.add(cyl(THREE, 0.06, w / 2, shadeH, shadeMat(THREE, std, c, { roughness: 0.6, emissive: c, emissiveIntensity: 0.3 }), 0, top - drop + shadeH / 2, 0, 24, true));
       g.add(ball(THREE, 0.035, bulbMat(std), 0, top - drop + 0.07, 0, 10));
@@ -178,8 +193,9 @@ registerProps(switchedByGain({
       const g = group('Chandelier'), top = ceilingTop(it, ctx), drop = it.drop || 0.9, w = it.w || 0.8;
       const metal = metalMat(std, it.color ? hex(it.color) : colors.metal), wax = std(colors.linen, { roughness: 0.8 }), bulb = bulbMat(std);
       const hubY = top - drop + 0.25;
-      g.add(cyl(THREE, 0.07, 0.07, 0.025, metal, 0, top - 0.0125, 0, 16));
-      g.add(cyl(THREE, 0.01, 0.01, top - 0.025 - hubY, metal, 0, (top - 0.025 + hubY) / 2, 0, 8));
+      canopy(THREE, g, top, 0.07, 0.025, metal);
+      const stem = cyl(THREE, 0.01, 0.01, top - 0.025 - hubY, metal, 0, (top - 0.025 + hubY) / 2, 0, 8, true);
+      stem.name = 'Suspension'; g.add(stem);
       g.add(ball(THREE, 0.07, metal, 0, hubY, 0, 14));
       g.add(cyl(THREE, 0.012, 0.012, 0.16, metal, 0, hubY - 0.13, 0, 8));
       g.add(ball(THREE, 0.045, metal, 0, hubY - 0.205, 0, 12));
@@ -206,8 +222,10 @@ registerProps(switchedByGain({
     create(it, ctx) {
       const { THREE, std, group, colors, hex, mix } = ctx;
       const g = group('Ceiling Light'), top = ceilingTop(it, ctx), r = (it.w || 0.38) / 2;
-      g.add(cyl(THREE, r - 0.004, r - 0.03, 0.1, shadeMat(THREE, std, it.color ? hex(it.color) : linenShade(mix, colors), { emissiveIntensity: 0.4 }), 0, top - 0.05, 0, 24));
-      g.add(cyl(THREE, r, r - 0.01, 0.025, metalMat(std, colors.metal, { side: THREE.DoubleSide }), 0, top - 0.02, 0, 24, true));
+      // The rim and the drum meet at a seam. Overlapping tapered shells crossed each
+      // other near the lower edge of the metal, especially under a low slab.
+      g.add(cyl(THREE, r - 0.01, r - 0.03, 0.075, shadeMat(THREE, std, it.color ? hex(it.color) : linenShade(mix, colors), { emissiveIntensity: 0.4 }), 0, top - 0.0625, 0, 24));
+      g.add(cyl(THREE, r, r - 0.01, 0.025, metalMat(std, colors.metal, { side: THREE.DoubleSide }), 0, top - 0.0125, 0, 24, true));
       return g;
     },
     iso: [{ shape: 'cyl', box: [-0.19, 2.4, -0.19, 0.19, 2.5, 0.19], color: 'role:linen' }],

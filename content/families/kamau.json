@@ -8,7 +8,7 @@
     "tagline": "A baby, two parents and one Companion Core in a cottage with a garden nook.",
     "household": "young-family",
     "business": false,
-    "story": "Wanjiru writes software from the glass garden nook beside the living room. Juma stays home with baby Zuri and grows vegetables outside. One Companion Core on the living-room shelf keeps their code, lists, pictures and plants.",
+    "story": "Wanjiru writes software in the glass garden nook. Juma looks after baby Zuri and grows vegetables outside. The Companion Core on the living room console holds Wanjiru’s code, Juma’s garden journal and their family photos.",
     "address": {
       "line": "8 Lanterwick Close",
       "place": "Orrin Vale"
@@ -120,6 +120,7 @@
     {
       "id": "ftue-delivery",
       "chapter": "ftue",
+      "member": "wanjiru",
       "category": "setup",
       "segment": "consumer",
       "anchor": {
@@ -135,8 +136,8 @@
         "from": "front"
       },
       "popup": {
-        "title": "Wanjiru carries the parcel in",
-        "body": "A parcel with a Companion Core waits at the foot of the porch steps. Wanjiru carries it in, and Juma clears the living-room shelf."
+        "title": "Juma makes room for the Core",
+        "body": "Wanjiru carries the parcel in from the porch. Juma clears a spot for the Companion Core on the living room console."
       },
       "film": true
     },
@@ -152,8 +153,8 @@
         "framing": "medium"
       },
       "popup": {
-        "title": "Unbox the Companion Core",
-        "body": "Inside: the Companion Core, a power cable, a quick-start guide and a recovery USB drive. Juma reads the guide aloud while Zuri crumples the packing paper."
+        "title": "Zuri gets the packing paper",
+        "body": "Juma finds the Companion Core, a power cable, a quick-start guide and a recovery USB drive. He reads the guide aloud while Zuri crumples the paper."
       }
     },
     {
@@ -221,8 +222,8 @@
       },
       "popup": {
         "kind": "phone",
-        "title": "Pick the first agents and apps",
-        "body": "In the Companion Hub store, Juma picks Hermes. Wanjiru adds Gitea and Home Assistant. Wanjiru and Juma name the agents Rowan and Biscuit, then walk away.",
+        "title": "Two agents for the family",
+        "body": "Juma picks Hermes in the Companion Hub store. Wanjiru adds Gitea and Home Assistant. They name their agents Rowan and Biscuit.",
         "note": "Installing apps uses the internet.",
         "phone": {
           "header": "Companion Hub",
@@ -254,7 +255,7 @@
       },
       "popup": {
         "title": "Juma says hello to Biscuit",
-        "body": "From the loveseat, Juma messages the agent he named Biscuit. It answers from the Core, and the first job is seeds.",
+        "body": "Juma sends Biscuit a first message from the loveseat. His new agent replies from the Core with a question about the garden.",
         "note": "Messages pass through the chat service you choose."
       },
       "say": {
@@ -270,12 +271,13 @@
       "category": "media",
       "segment": "consumer",
       "app": {
-        "id": "immich",
+        "id": "librephotos",
         "replaces": [
           "Google Photos"
         ]
       },
-      "capability": "back up, search and organise your family photos and videos on your own Core",
+      "service": "google-photos",
+      "capability": "Browse pictures on the Core by date and album.",
       "anchor": {
         "role": "couch",
         "room": "living",
@@ -286,13 +288,12 @@
         "side": "left"
       },
       "popup": {
-        "title": "Both camera rolls become one album",
-        "body": "Zuri’s first months sit on two phones. On the loveseat, Juma and Wanjiru gather them into one Immich album on the Core.",
+        "title": "Zuri’s first month in pictures",
+        "body": "Juma chose LibrePhotos over Google Photos for the family album on the Core. Wanjiru opens Zuri’s first month. Same tiny socks in every picture.",
         "chips": [
-          "Immich",
-          "replaces Google Photos"
-        ],
-        "note": "The first start takes a while."
+          "LibrePhotos",
+          "alternative to Google Photos"
+        ]
       },
       "film": true
     },
@@ -308,6 +309,7 @@
           "Backblaze"
         ]
       },
+      "service": "backblaze",
       "capability": "back up your files with encryption, to a local disk beside your Core",
       "anchor": {
         "role": "core"
@@ -317,11 +319,11 @@
         "side": "right"
       },
       "popup": {
-        "title": "A deleted folder comes back",
-        "body": "Wanjiru deletes the wrong folder by mistake. The encrypted copy Duplicati keeps on a disk beside the Core brings it back.",
+        "title": "Wanjiru restores a deleted folder",
+        "body": "Wanjiru deletes the wrong folder. She restores it from the encrypted backup Duplicati made on a disk beside the Core.",
         "chips": [
           "Duplicati",
-          "replaces Backblaze"
+          "alternative to Backblaze"
         ]
       }
     },
@@ -337,6 +339,7 @@
           "Google Home"
         ]
       },
+      "service": "google-home",
       "capability": "control and automate your smart home from one place, locally",
       "anchor": {
         "role": "room",
@@ -351,7 +354,7 @@
         "body": "Pram ready, Juma taps one scene. The lamps and the kettle plug go off together. Home Assistant, which needs no cloud account, runs the scene from the Core.",
         "chips": [
           "Home Assistant",
-          "replaces Google Home"
+          "alternative to Google Home"
         ]
       }
     },
@@ -367,6 +370,7 @@
           "GitHub"
         ]
       },
+      "service": "github",
       "capability": "host private Git repositories, pull requests and issues on your Core",
       "anchor": {
         "role": "room",
@@ -378,11 +382,11 @@
         "eye": "seated"
       },
       "popup": {
-        "title": "Naptime is code time",
-        "body": "While Zuri naps, Wanjiru merges her talk demo branch in Gitea. Its issues and pull requests sit with the code on the Core.",
+        "title": "A code change during naptime",
+        "body": "While Zuri naps, Wanjiru settles into the rattan chair and updates her demo for a talk. Gitea keeps the code and pull requests together on the Core.",
         "chips": [
           "Gitea",
-          "replaces GitHub"
+          "alternative to GitHub"
         ]
       },
       "film": true
@@ -399,6 +403,7 @@
           "Zapier"
         ]
       },
+      "service": "zapier",
       "with": [
         "home-assistant"
       ],
@@ -413,10 +418,10 @@
       },
       "popup": {
         "title": "The nook lamp keeps office hours",
-        "body": "Each weekday at nine, Wanjiru’s n8n workflow lights the nook lamp through Home Assistant. It runs on the Core, so the data does not pass through a connector service.",
+        "body": "At nine each weekday, the lamp beside Wanjiru’s chair comes on. Her n8n workflow on the Core switches it on through Home Assistant.",
         "chips": [
           "n8n",
-          "replaces Zapier"
+          "alternative to Zapier"
         ]
       }
     },
@@ -429,10 +434,16 @@
       "category": "productivity",
       "segment": "consumer",
       "app": {
-        "id": "ci-hermes",
-        "replaces": []
+        "id": "excalidraw",
+        "replaces": [
+          "Miro"
+        ]
       },
-      "capability": "an agent that talks to you through the messaging platform you pick",
+      "service": "miro",
+      "with": [
+        "ci-hermes"
+      ],
+      "capability": "a whiteboard with a hand-drawn look",
       "anchor": {
         "role": "room",
         "room": "office"
@@ -443,15 +454,48 @@
       },
       "popup": {
         "title": "Wanjiru rewrites Rowan’s outline",
-        "body": "Wanjiru messages Rowan her bullet notes for a meetup talk. Rowan drafts an outline on the Core’s local model, and Wanjiru rewrites it in her own words.",
+        "body": "Wanjiru sketches her idea for a meetup talk in Excalidraw. She sends Rowan three points from the sketch, then rewrites the draft outline in her own words.",
         "chips": [
-          "Hermes"
+          "Excalidraw",
+          "alternative to Miro"
         ],
         "note": "Messages pass through the chat service you choose."
       },
       "say": {
         "speaker": "wanjiru",
         "text": "Outline done. Cut what you like, then write it your way."
+      }
+    },
+    {
+      "id": "nook-rehearsal",
+      "chapter": "nook",
+      "member": "wanjiru",
+      "category": "creative",
+      "segment": "consumer",
+      "app": {
+        "id": "audiomass",
+        "replaces": [
+          "Adobe Audition"
+        ]
+      },
+      "service": "adobe-audition",
+      "capability": "edit audio in a browser tab",
+      "anchor": {
+        "role": "room",
+        "room": "office"
+      },
+      "camera": {
+        "framing": "medium",
+        "side": "right",
+        "eye": "seated"
+      },
+      "popup": {
+        "title": "A shorter opening for the talk",
+        "body": "Wanjiru records a practice run. She cuts the long introduction in AudioMass and downloads both versions to compare them on her afternoon walk.",
+        "chips": [
+          "AudioMass",
+          "alternative to Adobe Audition"
+        ]
       }
     },
     {
@@ -466,6 +510,7 @@
           "Evernote"
         ]
       },
+      "service": "evernote",
       "capability": "take notes and keep to-dos that sync across your devices through your own server",
       "anchor": {
         "role": "dining-table",
@@ -481,11 +526,11 @@
         "side": "left"
       },
       "popup": {
-        "title": "A note holds the colour code",
-        "body": "A scuff in the hall needs touch-up paint. Wanjiru finds the colour code in an old note at the trestle table. Her notes sync to Joplin Server on the Core.",
+        "title": "Which paint matches the hall?",
+        "body": "The hall needs a touch-up. At the trestle table, Wanjiru finds the paint code in an old note synced through Joplin Server on the Core.",
         "chips": [
           "Joplin Server",
-          "replaces Evernote"
+          "alternative to Evernote"
         ]
       }
     },
@@ -496,10 +541,13 @@
       "category": "home",
       "segment": "consumer",
       "app": {
-        "id": "hortusfox",
-        "replaces": []
+        "id": "memos",
+        "replaces": [
+          "Google Keep"
+        ]
       },
-      "capability": "track your plants, watering and care history, with photos and a garden journal",
+      "service": "google-keep",
+      "capability": "capture quick notes and journal entries in Markdown",
       "anchor": {
         "role": "room",
         "room": "dining"
@@ -510,10 +558,11 @@
         "eye": "low"
       },
       "popup": {
-        "title": "The brown leaf has a history",
-        "body": "A leaf on the peace lily has browned. Juma checks its HortusFox page: last watered ten days ago. He fills the can and logs the date.",
+        "title": "When was the lily watered?",
+        "body": "Juma spots a brown leaf on the peace lily. He checks the last watering date in Memos. Ten days already. He waters it and adds today’s date.",
         "chips": [
-          "HortusFox"
+          "Memos",
+          "alternative to Google Keep"
         ]
       }
     },
@@ -541,8 +590,8 @@
         "side": "right"
       },
       "popup": {
-        "title": "The paper list leaves the fridge",
-        "body": "Juma copies the paper list from the fridge door into KitchenOwl: rice, cardamom, nappies. The same list reaches Wanjiru’s phone from the Core.",
+        "title": "From fridge to shopping list",
+        "body": "Juma copies rice, cardamom and nappies from the fridge list into KitchenOwl. Wanjiru sees the same list on her phone.",
         "chips": [
           "KitchenOwl"
         ]
@@ -556,10 +605,16 @@
       "category": "food",
       "segment": "consumer",
       "app": {
-        "id": "kitchenowl",
-        "replaces": []
+        "id": "grocy",
+        "replaces": [
+          "AnyList"
+        ]
       },
-      "capability": "a shared grocery list, recipe book and meal planner for the household",
+      "service": "anylist",
+      "with": [
+        "kitchenowl"
+      ],
+      "capability": "track the pantry, shopping lists, recipes, chores and household habits in one place",
       "anchor": {
         "role": "range",
         "fallback": [
@@ -574,9 +629,10 @@
       },
       "popup": {
         "title": "Wednesday’s greens come from the garden",
-        "body": "For Wednesday, Juma puts sukuma wiki on the meal plan in KitchenOwl. The greens come from the garden, so he leaves them off the shopping list.",
+        "body": "Juma checks the sukuma wiki recipe in Grocy against the pantry stock. He adds maize flour to KitchenOwl. The greens are growing outside.",
         "chips": [
-          "KitchenOwl"
+          "Grocy",
+          "alternative to AnyList"
         ]
       }
     },
@@ -592,6 +648,7 @@
           "iCloud"
         ]
       },
+      "service": "icloud",
       "capability": "your files, calendar and contacts on your own Core, synced to your devices",
       "anchor": {
         "role": "counter",
@@ -602,11 +659,11 @@
         "side": "left"
       },
       "popup": {
-        "title": "Thursday’s call moves lunch to Juma",
-        "body": "Wanjiru adds a Thursday call to the family calendar in Nextcloud. Juma sees it on his phone, served from the Core, and takes over the lunch job.",
+        "title": "Juma takes lunch duty",
+        "body": "Wanjiru adds a Thursday call to their shared Nextcloud calendar. At the counter, Juma sees it on his phone and takes over lunch.",
         "chips": [
           "Nextcloud",
-          "replaces iCloud"
+          "alternative to iCloud"
         ]
       }
     },
@@ -622,6 +679,7 @@
           "Apple Podcasts"
         ]
       },
+      "service": "apple-podcasts",
       "capability": "listen to your audiobooks and podcasts, and pick up where you left off",
       "anchor": {
         "role": "crib",
@@ -640,11 +698,11 @@
         "side": "right"
       },
       "popup": {
-        "title": "Zuri sleeps halfway through a rhyme",
-        "body": "After the morning feed, Zuri falls asleep in the glider halfway through a rhyme podcast. Audiobookshelf keeps the place, and the episodes are downloaded to the Core.",
+        "title": "Zuri falls asleep mid-rhyme",
+        "body": "Zuri is asleep in her cot before the rhyme ends. Audiobookshelf saves their place in the podcast episode Juma downloaded to the Core.",
         "chips": [
           "Audiobookshelf",
-          "replaces Apple Podcasts"
+          "alternative to Apple Podcasts"
         ]
       }
     },
@@ -674,8 +732,8 @@
         "eye": "standing"
       },
       "popup": {
-        "title": "Last year’s journal picks the spot",
-        "body": "Beside the pergola deck, Juma checks last year’s HortusFox journal to choose where the beans climb. The journal stays on the Core.",
+        "title": "Where should the beans climb?",
+        "body": "By the pergola, Juma opens last year’s garden journal in HortusFox. He checks his notes on the Core before choosing a spot for the beans.",
         "chips": [
           "HortusFox"
         ]
@@ -694,6 +752,7 @@
           "Amazon Kindle"
         ]
       },
+      "service": "kindle",
       "capability": "read ebooks in your browser, with notes and highlights; your library lives on your Core",
       "anchor": {
         "role": "deck",
@@ -715,7 +774,7 @@
         "body": "At lunch on a patio lounger, Wanjiru reads a programming book from her own library in Koodo Reader. The library is stored on the Core.",
         "chips": [
           "Koodo Reader",
-          "replaces Amazon Kindle"
+          "alternative to Kindle"
         ]
       }
     },
@@ -754,6 +813,38 @@
       }
     },
     {
+      "id": "garden-swap",
+      "chapter": "garden",
+      "member": "juma",
+      "category": "home",
+      "segment": "consumer",
+      "app": {
+        "id": "baserow",
+        "replaces": [
+          "Airtable"
+        ]
+      },
+      "service": "airtable",
+      "capability": "build a no-code database for orders, inventory or projects",
+      "anchor": {
+        "role": "garden",
+        "nth": 1
+      },
+      "camera": {
+        "framing": "medium",
+        "side": "right",
+        "eye": "standing"
+      },
+      "popup": {
+        "title": "Which seedlings still need homes?",
+        "body": "Two neighbours ask for the last tomato seedling. Juma checks his Baserow list. The first neighbour wanted peppers, so there’s a tomato to spare.",
+        "chips": [
+          "Baserow",
+          "alternative to Airtable"
+        ]
+      }
+    },
+    {
       "id": "outro-street",
       "chapter": "outro",
       "category": "setup",
@@ -767,14 +858,14 @@
         "eye": "aerial"
       },
       "popup": {
-        "title": "One Core in the garden cottage",
-        "body": "Code, lists, plants and a baby’s first months sit on one Companion Core in a small garden cottage."
+        "title": "Zuri’s album and Juma’s journal",
+        "body": "One Companion Core holds Zuri’s first month in pictures and a year of Juma’s garden notes."
       },
       "film": true
     }
   ],
   "closing": {
-    "body": "Your code, shopping lists, pictures and plants can sit on one Companion Core at home. Browse the Companion Hub store, and pick the first apps for your house.",
+    "body": "Keep your family photos, code and garden notes on a Companion Core at home. Browse the Companion Hub store and pick your first apps.",
     "cta": {
       "label": "See Companion Core",
       "url": "https://ci.computer/core"
@@ -782,7 +873,7 @@
   },
   "notes": [
     "The Garden Nook has no desk item. Wanjiru's beats anchor on room:office and the text names what the nook has: a rattan armchair, a lamp, a bird of paradise.",
-    "No TV and no kitchen island in this home. The couch media beat is the Immich album on the loveseat; the kitchen beats anchor on the fridge, the range and the counter.",
+    "No TV and no kitchen island in this home. The couch media beat is the LibrePhotos album on the loveseat; the kitchen beats anchor on the fridge, the range and the counter.",
     "The validator wants one beat for a member under thirteen, so Zuri owns nursery-rhymes; she is otherwise seen through her parents' beats.",
     "Duplicati names a disk beside the Core (catalog cloud-link caveat: name a local disk). The restore is told as the point of a backup, with no reliability claim.",
     "Both companions are Hermes. All three Hermes beats carry the chat-service note.",

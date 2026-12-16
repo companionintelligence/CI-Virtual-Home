@@ -97,10 +97,11 @@ export function softSofa(ctx: any, it: any, name: string, o: any, base: number) 
   rbox(shellA, { cy: (y0 + deckY) / 2, w, h: deckY - y0, d, r: 0.035, seg: [Math.max(1, Math.round(w / 0.9)), 1, 1], faces: ['py', 'px', 'nx', 'pz', 'nz'] });
   if (skirt) rbox(shellA, { cy: 0.0915, w: w + 0.01, h: 0.16, d: d + 0.01, r: 0.012, seg: [Math.max(1, Math.round(w / 0.9)), 1, 1], faces: ['px', 'nx', 'pz', 'nz'] });
   rbox(shellA, { cy: (deckY + o.backH) / 2, cz: -d / 2 + backD / 2, w, h: o.backH - deckY, d: backD, r: Math.min(0.05, backD * 0.4), seg: [Math.max(1, Math.round(w / 0.9)), 1, 1], faces: ['py', 'px', 'nx', 'pz', 'nz'] });
-  const armD = o.arm === 'tux' ? d : d - backD, armZ = o.arm === 'tux' ? 0 : backD / 2, roll = o.arm === 'roll';
+  const roll = o.arm === 'roll';
   // a rolled arm bulges 1.7 cm past the base block on its outside (the old roll cylinder did), so the envelope keeps its x
   const aw = roll ? armW + 0.034 : armW;
-  for (const s of [-1, 1]) S.arm(shellA, { x: s * (roll ? w / 2 + 0.017 - aw / 2 : w / 2 - armW / 2), z0: armZ - armD / 2, z1: armZ + armD / 2, w: aw, y0: Math.min(y0, deckY - 0.02), y1: roll ? o.armTop + 0.02 : o.armTop, round: roll, r: o.arm === 'thin' ? 0.025 : 0.035 });
+  // The deck owns the lower side and front faces. Even a full-height tuxedo arm ends at the back panel.
+  for (const s of [-1, 1]) S.arm(shellA, { x: s * (w / 2 - armW / 2), z0: -d / 2 + backD, z1: d / 2, w: aw, y0: deckY, y1: roll ? o.armTop + 0.02 : o.armTop, round: roll, r: o.arm === 'thin' ? 0.025 : 0.035 });
   // ---- loose cushions across the well between the arms
   const inner = w - 2 * armW - 0.02, n = o.seats || Math.max(2, Math.min(3, Math.round(inner / 0.62))), cw = inner / n - 0.015, cd = d - backD - 0.04;
   for (let i = 0; i < n; i++) {
@@ -147,7 +148,7 @@ export function softSectional(ctx: any, it: any, name: string, sp: SectionalSpec
   // (a probe with d > l makes the chaise's length negative: the old box was mirrored, the same extent; zero-length ones had no geometry)
   if (Math.abs(chL) > 0.02) for (const s of chaises) rbox(shellA, { cx: s * (w / 2 - cw / 2), cy: (legH + deckY) / 2, cz: z0 + d + chL / 2, w: cw, h: deckY - legH, d: Math.abs(chL), r: 0.03, seg: [1, 1, segs(Math.abs(chL))] });
   rbox(shellA, { cy: (deckY + backH) / 2, cz: z0 + backD / 2, w, h: backH - deckY, d: backD, r: 0.045, seg: [segs(w), 1, 1] });
-  if (kind === 'L') S.arm(shellA, { x: -side * (w / 2 - sp.armW! / 2), z0: z0 + backD, z1: z0 + d, w: sp.armW!, y0: legH, y1: 0.62, r: 0.035 });
+  if (kind === 'L') S.arm(shellA, { x: -side * (w / 2 - sp.armW! / 2), z0: z0 + backD, z1: z0 + d, w: sp.armW!, y0: deckY, y1: 0.62, r: 0.035 });
   // seats along the run, between the arm (or the far chaise) and the chaise(s)
   const lo = kind === 'L' ? -side * (w / 2 - sp.armW! - 0.01) : -(w / 2 - cw), runIn = kind === 'L' ? w - sp.armW! - cw - 0.02 : w - 2 * cw - 0.02;
   const n = Math.max(1, Math.round(runIn / (kind === 'L' ? 0.65 : 0.7))), sw = Math.abs(runIn / n - 0.015), sdp = d - backD - 0.04;   // (|sw|: a probe with a huge d gives a negative run, and the old boxes were mirrored)
@@ -216,13 +217,15 @@ export function softWingback(ctx: any, it: any, base: number) {
   const w = 0.8, d = 0.85, bt = 0.16, legH = 0.12, seatY = 0.38, zi = bt / 2, g = group('Wingback Armchair');
   const sh = new K.Acc(), cu = new K.Acc(), lg = new K.Acc();
   rbox(sh, { cy: (legH + seatY) / 2, cz: zi, w, h: seatY - legH, d: d - bt, r: 0.03, seg: [1, 1, 1] });                                 // plinth
-  rbox(sh, { cy: (seatY + 1.1) / 2, cz: -d / 2 + bt / 2, w, h: 1.1 - seatY, d: bt, r: 0.05, seg: [2, 1, 1] });                          // the tall back, a crowned top
+  rbox(sh, { cy: (legH + 1.1) / 2, cz: -d / 2 + bt / 2, w, h: 1.1 - legH, d: bt, r: 0.05, seg: [2, 1, 1] });                          // full-depth support behind the plinth
   for (const s of [-1, 1]) {
-    rbox(sh, { cx: s * (w / 2 - 0.06), cy: 0.85, cz: -d / 2 + bt + 0.15 * Math.cos(0.18), w: 0.08, h: 0.5, d: 0.3, r: 0.03, seg: [1, 1, 1], yaw: -s * 0.18 });   // a wing, hinged at the back, wrapping in
-    S.arm(sh, { x: s * (w / 2 - 0.07), z0: zi - (d - bt) / 2, z1: zi + (d - bt) / 2, w: 0.14, y0: legH, y1: seatY + 0.26 + 0.07, round: true, seg: [1, 1, 2] });   // a rolled arm
+    // Sweep the wing inward above the arm. Its rear edge stays flush with the back panel.
+    rbox(sh, { cx: s * 0.35, cy: 0.905, cz: -d / 2 + bt + 0.15, w: 0.08, h: 0.39, d: 0.3, r: 0.03,
+      wave: (_x: number, _y: number, z: number) => [-s * 0.18 * (z + 0.15), 0, 0] });
+    S.arm(sh, { x: s * (w / 2 - 0.07), z0: zi - (d - bt) / 2, z1: zi + (d - bt) / 2, w: 0.14, y0: seatY, y1: seatY + 0.26 + 0.07, round: true, seg: [1, 1, 2] });   // a rolled arm
   }
   S.seatCushion(cu, { x: 0, z: zi + 0.01, w: w - 0.3, d: d - bt - 0.04, y0: seatY, y1: seatY + 0.12, r: 0.045, puff: 0.02 });
-  S.backCushion(cu, { x: 0, z: -d / 2 + bt + 0.04, w: w - 0.3, h: 0.4, t: 0.09, y0: seatY + 0.12, lean: -0.08 });
+  S.backCushion(cu, { x: 0, z: -d / 2 + bt + 0.058, w: w - 0.3, h: 0.4, t: 0.09, y0: seatY + 0.12, lean: -0.08 });
   S.legs(lg, 'block', [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([sx, sz]) => [sx * (w / 2 - 0.08), zi + sz * ((d - bt) / 2 - 0.08)]), legH);
   return finish(ctx, g, [[sh, base, 'upholstery'], [cu, mix(base, 0xffffff, 0.12), 'cushion'], [lg, colors.wood, 'legs', { roughness: 0.5 }]]);
 }
@@ -234,7 +237,7 @@ export function softSlipper(ctx: any, it: any, base: number) {
   S.legs(lg, 'taper', [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([sx, sz]) => [sx * (w / 2 - 0.08), sz * (d / 2 - 0.08)]), 0.15, -0.004);
   rbox(sh, { cy: 0.25, w, h: 0.2, d, r: 0.04, seg: [1, 1, 1] });
   rbox(sh, { cx: 0, cy: 0.35 + 0.2574, cz: -d / 2 + 0.07 - 0.0363, w, h: 0.53, d: 0.14, r: 0.05, seg: [2, 1, 1], lean: -0.14, faces: ['py', 'px', 'nx', 'pz', 'nz'] });   // the raked back: pivot at its foot
-  S.seatCushion(cu, { x: 0, z: 0.05, w: w - 0.04, d: d - 0.14, y0: 0.35, y1: 0.43, r: 0.035, puff: 0.014 });
+  S.seatCushion(cu, { x: 0, z: 0.06, w: w - 0.04, d: d - 0.16, y0: 0.35, y1: 0.43, r: 0.035, puff: 0.014 });
   return finish(ctx, g, [[sh, base, 'upholstery'], [cu, mix(base, 0xffffff, 0.1), 'cushion'], [lg, colors.wood, 'legs', { roughness: 0.5 }]]);
 }
 
@@ -245,15 +248,16 @@ export function softMission(ctx: any, it: any, base: number) {
   const post = 0.05, armY = 0.62, slab = (x: number, y: number, z: number, sw: number, sh: number, sd: number) => K.slab(wd, x, y, z, sw, sh, sd, 0.95);
   for (const [sx, sz] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { const hh = sz < 0 ? 0.95 : armY; slab(sx * (w / 2 - post / 2), hh / 2, sz * (d / 2 - post / 2), post, hh, post); }
   for (const s of [-1, 1]) {
-    slab(s * (w / 2 - 0.03), armY + 0.015, 0.02, 0.11, 0.03, d + 0.04);                          // the flat arm
+    slab(s * (w / 2 - 0.03), armY + 0.015, 0.02 + post / 2, 0.11, 0.03, d + 0.04 - post);                          // the flat arm
     slab(s * (w / 2 - post / 2), 0.22, 0, 0.03, 0.05, d - 2 * post);                              // a low side rail
     for (let k = 0; k < 3; k++) slab(s * (w / 2 - post / 2), 0.25 + (armY - 0.25) / 2, -0.2 + k * 0.2, 0.012, armY - 0.25, 0.05);   // side slats
   }
   slab(0, 0.33, 0, w - 2 * post, 0.05, d - 2 * post);                                             // the seat frame
-  for (let k = 0; k < 5; k++) slab(-0.24 + k * 0.12, 0.62, -d / 2 + post / 2, 0.05, 0.48, 0.012);   // back slats
+  slab(0, 0.33, -d / 2 + post / 2, w - 2 * post, 0.05, post);
+  for (let k = 0; k < 5; k++) slab(-0.24 + k * 0.12, 0.615, -d / 2 + post / 2, 0.05, 0.52, 0.012);   // back slats
   slab(0, 0.91, -d / 2 + post / 2, w - 2 * post, 0.07, 0.03);                                     // the crest rail
   S.seatCushion(cu, { x: 0, z: 0.03, w: w - 2 * post - 0.02, d: d - 2 * post - 0.06, y0: 0.355, y1: 0.475, r: 0.04, puff: 0.02 });
-  S.backCushion(fa, { x: 0, z: -d / 2 + post + 0.07, w: w - 2 * post - 0.04, h: 0.44, t: 0.1, y0: 0.475, lean: -0.12 });
+  S.backCushion(fa, { x: 0, z: -d / 2 + post + 0.07, w: 0.6, h: 0.44, t: 0.1, y0: 0.475, lean: -0.12 });
   return finish(ctx, g, [[wd, colors.wood, 'frame', { roughness: 0.55 }], [cu, base, 'cushion'], [fa, mix(base, 0xffffff, 0.08), 'backpad']]);
 }
 
@@ -261,13 +265,14 @@ export function softMission(ctx: any, it: any, base: number) {
 export function softBarrel(ctx: any, it: any, base: number) {
   const { THREE, group, colors, mix } = ctx, S = seatKit(THREE), { K } = S;
   const R = 0.39, g = group('Barrel Chair'), sh = new K.Acc(), cu = new K.Acc(), pl = new K.Acc();
-  K.lathe(pl, [[0.001, 0, 0.7], [R - 0.06, 0, 0.8], [R - 0.04, 0.08, 1], [0.001, 0.08, 1]], 28);
+  K.lathe(pl, [[0.001, 0, 0.7], [R - 0.06, 0, 0.8], [R - 0.04, 0.08, 1]], 28);
   K.lathe(sh, [[0.001, 0.08, 0.8], [R - 0.02, 0.08, 0.85], [R - 0.02, 0.2, 1], [R - 0.02, 0.38, 1], [R - 0.05, 0.4, 0.95], [0.001, 0.4, 0.9]], 28);                       // the seat drum
-  K.lathe(cu, [[0.001, 0.36, 0.9], [R - 0.1, 0.38, 0.92], [R - 0.08, 0.43, 1], [R - 0.14, 0.475, 1], [0.15, 0.49, 1], [0.001, 0.485, 0.95]], 28, 0, 1, (x: number, y: number, z: number) => [x, y, z + 0.03]);   // a domed pad
+  K.lathe(cu, [[0.28, 0.4, 0.92], [0.3, 0.43, 1], [R - 0.14, 0.475, 1], [0.15, 0.49, 1], [0.001, 0.485, 0.95]], 28);   // concentric with the wrap, open against the drum
   // the wrap: a grid over (angle, height) for the outer wall, the inner wall one wall-thickness in, and a rolled top joining them, plus the two end faces
-  const arc = Math.PI * 4 / 3, a0 = Math.PI - arc / 2, N = 16, wallT = 0.08, ho = [0.26, 0.5, 0.76], hi = [0.4, 0.58, 0.76];
+  const arc = Math.PI * 4 / 3, a0 = Math.PI - arc / 2, N = 16, wallT = 0.08, hi = [0.4, 0.58, 0.76];
   const ring = (r: number, hs: number[], sK: number) => hs.map(y => Array.from({ length: N + 1 }, (_, i) => { const a = a0 + (arc * i) / N; return sh.v(Math.sin(a) * r, y, Math.cos(a) * r, sK * (0.9 + 0.1 * Math.cos(a * 5))); }));
-  const outer = ring(R, ho, 1), inner = ring(R - wallT, hi, 0.82);
+  // Return the outer wall to the seat drum so the overhang has an underside.
+  const outer = [...ring(R - 0.055, [0.4], 0.9), ...ring(R, [0.5, 0.76], 1)], inner = ring(R - wallT, hi, 0.82);
   const ids = (rows: number[][]) => rows.flat();
   sh.grid(ids(outer), N, 2, [0, 0, -1]);                                  // outer wall: the arc is centred on −z, so its mean outward normal is −z
   sh.grid(ids(inner), N, 2, [0, 0, 1]);                                   // inner wall faces the sitter
@@ -284,17 +289,23 @@ export function softRattan(ctx: any, it: any, base: number) {
   const { THREE, group, colors, mix } = ctx, S = seatKit(THREE), { K, rbox } = S;
   const R = 0.38, g = group('Rattan Armchair'), cane = new K.Acc(), cu = new K.Acc();
   const caneC = mix(colors.wood, 0xc9a26b, 0.5);
-  S.legs(cane, 'block', [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([sx, sz]) => [sx * 0.26, sz * 0.26]), 0.12);
+  S.legs(cane, 'block', [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([sx, sz]) => [sx * 0.21, sz * 0.21]), 0.14); // tenons inside the seat drum
   const weave = (a: number, y: number) => 0.84 + 0.16 * (0.5 + 0.5 * Math.sin(a * 22 + y * 60)) * (0.5 + 0.5 * Math.cos(a * 22 - y * 60));
   K.lathe(cane, [[0.001, 0.12, 0.8], [R - 0.04, 0.12, 0.88], [R - 0.04, 0.2, 1], [0.001, 0.2, 0.94]], 24, 0, 1, null, (ph: number, j: number) => weave(ph, j * 0.05));
-  const arc = Math.PI * 11 / 9, a0 = Math.PI - arc / 2, N = 14, rows = [0.2, 0.45, 0.7], Rt = [R - 0.02, R, R - 0.005];
+  const arc = Math.PI * 11 / 9, a0 = Math.PI - arc / 2, N = 14, rows = [0.2, 0.45, 0.65], Rt = [R - 0.02, R, R - 0.005];
   const outer = rows.map((y, j) => Array.from({ length: N + 1 }, (_, i) => { const a = a0 + (arc * i) / N; return cane.v(Math.sin(a) * Rt[j], y, Math.cos(a) * Rt[j], weave(a, y)); }));
   const inner = rows.map((y, j) => Array.from({ length: N + 1 }, (_, i) => { const a = a0 + (arc * i) / N; return cane.v(Math.sin(a) * (Rt[j] - 0.035), y + 0.0, Math.cos(a) * (Rt[j] - 0.035), 0.8 * weave(a, y + 0.3)); }));
   cane.grid(outer.flat(), N, 2, [0, 0, -1]); cane.grid(inner.flat(), N, 2, [0, 0, 1]);
-  cane.grid([inner[2], outer[2]].flat(), N, 1, [0, 1, 0]);                     // the rim: a flat band over the top (the rolled tube below sits on it)
-  // the rolled rim: a tube along the top edge of the wrap (struts between the arc's top points)
-  for (let i = 0; i < N; i++) { const a = a0 + (arc * i) / N, b = a0 + (arc * (i + 1)) / N, r2 = R - 0.03; K.strut(cane, [Math.sin(a) * r2, 0.67, Math.cos(a) * r2], [Math.sin(b) * r2, 0.67, Math.cos(b) * r2], 0.03, 0.03, 6, 0.95, 0.95, false); }
-  rbox(cu, { cy: 0.25, cz: 0.04, w: 0.56, h: 0.1, d: 0.5, r: 0.04, seg: [2, 1, 2], puff: 0.012, faces: ['py', 'px', 'nx', 'pz', 'nz'] });
+  // Roll the wall itself over the top, sharing its edges instead of passing a tube through it.
+  const rim = [[0.325, 0.67], [0.34, 0.7], [0.37, 0.7], [0.38, 0.67]].map(([r, y]) =>
+    Array.from({ length: N + 1 }, (_, i) => { const a = a0 + arc * i / N; return cane.v(Math.sin(a) * r, y, Math.cos(a) * r, 0.95); }));
+  cane.grid([inner[2], ...rim, outer[2]].flat(), N, rim.length + 1, [0, 1, 0]);
+  for (const i of [0, N]) {
+    const a = a0 + arc * i / N, sign = i ? 1 : -1;
+    const end = [...rows.flatMap((_, j) => [inner[j][i], outer[j][i]]), rim[0][i], rim[3][i], rim[1][i], rim[2][i]];
+    cane.grid(end, 1, 4, [sign * Math.cos(a), 0, -sign * Math.sin(a)]);
+  }
+  rbox(cu, { cy: 0.25, cz: 0.04, w: 0.53, h: 0.1, d: 0.49, r: 0.04, seg: [2, 1, 2], puff: 0.012, faces: ['py', 'px', 'nx', 'pz', 'nz'] });
   return finish(ctx, g, [[cane, caneC, 'cane', { roughness: 0.8, side: THREE.DoubleSide }], [cu, it.color ? ctx.hex(it.color) : colors.linen, 'cushion', { roughness: 0.95 }]]);
 }
 
@@ -308,15 +319,17 @@ export function softRocking(ctx: any, it: any, base: number) {
     // a rocker: a tube of 6 sides along an arc in the yz plane, centred under the axle (the old torus), the lowest point on the floor
     const pt = (k: number) => { const a = -arc / 2 + (arc * k) / NS; return [s * 0.27, R + tube - R * Math.cos(a), R * Math.sin(a)]; };
     for (let k = 0; k < NS; k++) K.strut(wd, pt(k), pt(k + 1), tube, tube, 6, 0.9, 0.9, k === 0 || k === NS - 1);
-    for (const sz of [-1, 1]) slab(s * 0.27, 0.04 + (seatY - 0.04) / 2, sz * 0.22, 0.035, seatY - 0.04, 0.035);   // posts
+    for (const sz of [-1, 1]) slab(s * 0.27, 0.04 + (seatY - 0.09) / 2, sz * 0.22, 0.035, seatY - 0.09, 0.035);   // posts
   }
   slab(0, seatY - 0.025, 0, 0.6, 0.05, 0.55);                                                                      // the seat
-  const lean = -0.15, cy = Math.cos(lean), sy = Math.sin(lean), bz = -0.24;                                      // the back group: pivot (0, seatY, -0.24), leaning back 0.15
-  const bk = (x: number, y: number, w: number, h: number, d: number) => { const Y = seatY + y * cy - 0 * sy, Z = bz + y * sy; K.slab(wd, x, Y, Z, w, h * cy + d * Math.abs(sy), d * cy + h * Math.abs(sy), 0.95); };
-  for (const s of [-1, 1]) bk(s * 0.27, 0.29, 0.04, 0.58, 0.04);                                                  // back posts
-  for (let i = 0; i < 5; i++) bk(-0.18 + i * 0.09, 0.27, 0.02, 0.54, 0.02);                                         // spindles
-  bk(0, 0.555, 0.6, 0.07, 0.04);                                                                                   // the top rail
-  for (const s of [-1, 1]) { slab(s * 0.3, seatY + 0.26, -0.02, 0.06, 0.035, 0.5); slab(s * 0.3, seatY + 0.12, 0.2, 0.03, 0.24, 0.03); }   // arms and front arm posts
+  // Rake the actual posts and spindles, not their bounding boxes. All stop under the crest.
+  const rake = S.move(0, seatY, -0.24).multiply(new THREE.Matrix4().makeShear(0, 0, 0, -0.15, 0, 0));
+  const bk = (x: number, cy: number, w: number, h: number, d: number) =>
+    K.shell(wd, { cx: x, cy, w, h, d, r: 0, xf: rake, kx: [-w/2,w/2], ky: [-h/2,h/2], kz: [-d/2,d/2], shade: () => 0.95 });
+  for (const s of [-1, 1]) bk(s * 0.27, 0.258, 0.04, 0.516, 0.04);
+  for (let i = 0; i < 5; i++) bk(-0.18 + i * 0.09, 0.258, 0.02, 0.516, 0.02);
+  bk(0, 0.551, 0.6, 0.07, 0.04);
+  for (const s of [-1, 1]) { slab(s * 0.3, seatY + 0.26, -0.013, 0.06, 0.035, 0.486); slab(s * 0.285, seatY + 0.12125, 0.2, 0.03, 0.2425, 0.03); }
   rbox(cu, { cy: seatY + 0.025, cz: 0.02, w: 0.5, h: 0.05, d: 0.46, r: 0.02, seg: [2, 1, 2], puff: 0.012, faces: ['py', 'px', 'nx', 'pz', 'nz'] });
   return finish(ctx, g, [[wd, colors.wood, 'frame', { roughness: 0.55 }], [cu, it.color ? ctx.hex(it.color) : colors.fabric, 'cushion']]);
 }

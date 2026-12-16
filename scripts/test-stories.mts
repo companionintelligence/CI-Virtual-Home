@@ -654,7 +654,7 @@ test('ok-9-story-v3.json: a whole v3 family that reports nothing, by the library
   assert.ok(isV3Story(s));
   const r = validateStory(s, fx);
   assert.deepEqual([...r.errors, ...r.review, ...r.warn].map((f) => r.line(f)), []);
-  assert.equal(r.allowed.length, 1, 'one beat is on the allow-list, as in ok-6');
+  assert.equal(r.allowed.length, 0, 'Code Server now has screenshot evidence');
   const pairs = s.beats.filter((b) => b.service !== undefined);
   assert.equal(pairs.length, 16);
   assert.ok(pairs.every((b) => fx.services.byId.has(b.service!) && b.popup.chips!.length === 2 && b.popup.chips![1] === `alternative to ${fx.services.byId.get(b.service!)!.name}`));

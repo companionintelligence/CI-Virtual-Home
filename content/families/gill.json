@@ -107,6 +107,7 @@
     {
       "id": "ftue-delivery",
       "chapter": "ftue",
+      "member": "harpreet",
       "category": "setup",
       "segment": "consumer",
       "anchor": {
@@ -130,6 +131,7 @@
     {
       "id": "ftue-unbox",
       "chapter": "ftue",
+      "member": "harpreet",
       "category": "setup",
       "segment": "consumer",
       "anchor": {
@@ -167,6 +169,7 @@
     {
       "id": "ftue-join",
       "chapter": "ftue",
+      "member": "jaswinder",
       "category": "setup",
       "segment": "consumer",
       "anchor": {
@@ -241,7 +244,7 @@
       },
       "popup": {
         "title": "Cumin says hello",
-        "body": "Jaswinder messages the agent she named Cumin. The answer comes back through her chat, worked out on the Core.",
+        "body": "Jaswinder sends a greeting to Cumin, the agent she named. Cumin replies from the Core through her chat service.",
         "note": "Messages pass through the chat service you choose."
       },
       "say": {
@@ -262,6 +265,7 @@
           "Plex"
         ]
       },
+      "service": "plex",
       "capability": "stream your own movies, shows and music to every screen in the house",
       "anchor": {
         "role": "couch",
@@ -285,7 +289,7 @@
         "body": "A visiting friend missed the spring parade, so Harpreet plays his own video. Jellyfin serves it from the Core to the tablet in his hand.",
         "chips": [
           "Jellyfin",
-          "replaces Plex"
+          "alternative to Plex"
         ]
       }
     },
@@ -301,6 +305,7 @@
           "iCloud"
         ]
       },
+      "service": "icloud",
       "capability": "your files, calendar and contacts on your own Core, synced to your devices",
       "anchor": {
         "role": "room",
@@ -313,11 +318,11 @@
         "side": "left"
       },
       "popup": {
-        "title": "Harpreet looks up three addresses",
-        "body": "Cards for three autumn anniversaries need addresses. At the coffee table, Harpreet looks them up in the shared Nextcloud contacts Jaswinder keeps. The Core serves them to his phone.",
+        "title": "Three anniversary cards to address",
+        "body": "Harpreet has three anniversary cards to post. At the coffee table, he looks up each address in the Nextcloud contacts he shares with Jaswinder.",
         "chips": [
           "Nextcloud",
-          "replaces iCloud"
+          "alternative to iCloud"
         ]
       }
     },
@@ -333,6 +338,7 @@
           "Evernote"
         ]
       },
+      "service": "evernote",
       "capability": "scan and file your paperwork; it reads every page, tags it and makes it searchable",
       "anchor": {
         "role": "bookshelf",
@@ -351,11 +357,11 @@
         "side": "left"
       },
       "popup": {
-        "title": "Jaswinder scans the certificate",
-        "body": "Jaswinder takes Harpreet’s apprenticeship certificate off the shelf and scans it. Paperless-ngx reads and tags the scan on the Core, so she finds it later by a word on it.",
+        "title": "Harpreet’s apprenticeship certificate",
+        "body": "Jaswinder scans Harpreet’s old certificate into Paperless-ngx. It reads and tags the scan on the Core so she can search the text.",
         "chips": [
           "Paperless-ngx",
-          "replaces Evernote"
+          "alternative to Evernote"
         ]
       }
     },
@@ -371,6 +377,7 @@
           "Google Home"
         ]
       },
+      "service": "google-home",
       "capability": "control and automate your smart home from one place, locally",
       "anchor": {
         "role": "room",
@@ -383,11 +390,11 @@
         "side": "left"
       },
       "popup": {
-        "title": "A lamp warms before she reads",
-        "body": "Jaswinder reads at nine each morning. Harpreet sets a Home Assistant rule on the Core, so the floor lamp’s Wi-Fi bulb comes on before she sits.",
+        "title": "Reading light by nine",
+        "body": "Jaswinder reads at nine every morning. Harpreet sets Home Assistant to switch on the floor lamp’s Wi-Fi bulb just before she sits down.",
         "chips": [
           "Home Assistant",
-          "replaces Google Home"
+          "alternative to Google Home"
         ]
       }
     },
@@ -434,6 +441,45 @@
       }
     },
     {
+      "id": "reading-map",
+      "chapter": "living",
+      "member": "jaswinder",
+      "category": "home",
+      "segment": "consumer",
+      "app": {
+        "id": "linkwarden",
+        "replaces": [
+          "Raindrop.io"
+        ]
+      },
+      "service": "raindrop-io",
+      "capability": "save web pages with a screenshot and PDF so they survive link rot",
+      "anchor": {
+        "role": "bookshelf",
+        "room": "living",
+        "nth": 0,
+        "fallback": [
+          {
+            "role": "room",
+            "room": "living",
+            "nth": 2
+          }
+        ]
+      },
+      "camera": {
+        "framing": "close",
+        "side": "left"
+      },
+      "popup": {
+        "title": "Where will the footpath go?",
+        "body": "Jaswinder saves the council’s route map in Linkwarden. When the revised plan arrives, she can check where the old path crossed the river.",
+        "chips": [
+          "Linkwarden",
+          "alternative to Raindrop.io"
+        ]
+      }
+    },
+    {
       "id": "reading-vault",
       "chapter": "living",
       "member": "jaswinder",
@@ -445,6 +491,7 @@
           "LastPass"
         ]
       },
+      "service": "lastpass",
       "capability": "store every password in a vault you host; works with the Bitwarden apps",
       "anchor": {
         "role": "room",
@@ -457,11 +504,11 @@
         "side": "right"
       },
       "popup": {
-        "title": "One sign-in reaches both phones",
-        "body": "Jaswinder saves the plumber’s sign-in in VaultWarden. Harpreet finds it on his phone through the Bitwarden apps. The vault runs on the Core.",
+        "title": "A sign-in for the plumber’s site",
+        "body": "Jaswinder saves their sign-in for the plumber’s website in VaultWarden on the Core. Harpreet finds it through the Bitwarden apps on his phone.",
         "chips": [
           "VaultWarden",
-          "replaces LastPass"
+          "alternative to LastPass"
         ]
       },
       "film": true
@@ -473,10 +520,13 @@
       "category": "productivity",
       "segment": "consumer",
       "app": {
-        "id": "ci-planning",
-        "replaces": []
+        "id": "super-productivity",
+        "replaces": [
+          "Todoist"
+        ]
       },
-      "capability": "plan tasks and time blocks in one local file on your Core",
+      "service": "todoist",
+      "capability": "plan your day, track time and run a Pomodoro timer",
       "anchor": {
         "role": "couch",
         "room": "living",
@@ -495,10 +545,11 @@
         "side": "right"
       },
       "popup": {
-        "title": "Jaswinder blocks out her week",
-        "body": "Morning light fills the Garden Room while Jaswinder sets time aside for each of the week’s tasks in Companion Planning. The plan is one local file on the Core.",
+        "title": "A quiet morning to plan",
+        "body": "On the Garden Room sofa, Jaswinder plans her morning in Super Productivity. She leaves half an hour between the council letter and the club accounts.",
         "chips": [
-          "Companion Planning"
+          "Super Productivity",
+          "alternative to Todoist"
         ]
       }
     },
@@ -511,9 +562,10 @@
       "app": {
         "id": "firefly-iii",
         "replaces": [
-          "Mint"
+          "YNAB"
         ]
       },
+      "service": "ynab",
       "capability": "track accounts, budgets, bills and savings goals, with rules that sort your transactions",
       "anchor": {
         "role": "dining-table",
@@ -533,11 +585,11 @@
         "side": "left"
       },
       "popup": {
-        "title": "The water bill finds its line",
-        "body": "On the first of the month, bills cover the oval table. Jaswinder types the water bill into Firefly III on the Core, and a rule sorts it.",
+        "title": "Sorting the monthly water bill",
+        "body": "At the oval table, Jaswinder enters the water bill in Firefly III. A rule she set sorts the payment for her.",
         "chips": [
           "Firefly III",
-          "replaces Mint"
+          "alternative to YNAB"
         ]
       },
       "film": true
@@ -573,8 +625,8 @@
         "side": "right"
       },
       "popup": {
-        "title": "Eight for lunch needs one list",
-        "body": "Eight friends are coming on Sunday. KitchenOwl on the Core holds the list: Harpreet writes it at the breakfast bar, and Jaswinder adds mint.",
+        "title": "Mint for lunch with friends",
+        "body": "Eight friends are coming for Sunday lunch. Harpreet starts a KitchenOwl shopping list at the breakfast bar. Jaswinder adds mint.",
         "chips": [
           "KitchenOwl"
         ]
@@ -588,10 +640,13 @@
       "category": "food",
       "segment": "consumer",
       "app": {
-        "id": "kitchenowl",
-        "replaces": []
+        "id": "bookstack",
+        "replaces": [
+          "Confluence"
+        ]
       },
-      "capability": "a shared grocery list, recipe book, meal planner and expense tracker for the household",
+      "service": "confluence",
+      "capability": "write a wiki or a set of manuals in books, chapters and pages, with search and history",
       "anchor": {
         "role": "counter",
         "fallback": [
@@ -609,9 +664,10 @@
       },
       "popup": {
         "title": "The dal he never wrote down",
-        "body": "Harpreet has cooked his dal by feel for decades. At the counter he measures each spice and types the steps into the KitchenOwl recipe book. Now Jaswinder can cook it.",
+        "body": "Harpreet has cooked his dal by feel for decades. At the counter he measures each spice and writes the steps in BookStack. Now Jaswinder can cook it.",
         "chips": [
-          "KitchenOwl"
+          "BookStack",
+          "alternative to Confluence"
         ]
       }
     },
@@ -622,10 +678,13 @@
       "category": "home",
       "segment": "consumer",
       "app": {
-        "id": "yuvomi",
-        "replaces": []
+        "id": "baikal",
+        "replaces": [
+          "Google Calendar"
+        ]
       },
-      "capability": "a family planner with a shared calendar, tasks, shopping, meals",
+      "service": "google-calendar",
+      "capability": "a small CalDAV and CardDAV server for your calendars and contacts",
       "anchor": {
         "role": "fridge",
         "fallback": [
@@ -643,10 +702,11 @@
         "framing": "close"
       },
       "popup": {
-        "title": "Jaswinder clears the fridge door",
-        "body": "Jaswinder retires three paper calendars from the fridge door. One Yuvomi calendar now holds the window cleaner and the weekend guests, in a database on the Core.",
+        "title": "One calendar replaces three",
+        "body": "Jaswinder takes three calendars off the fridge. Baikal syncs the window cleaner’s next visit and the weekend lunch date to both phones.",
         "chips": [
-          "Yuvomi"
+          "Baikal",
+          "alternative to Google Calendar"
         ]
       }
     },
@@ -703,23 +763,31 @@
       "category": "home",
       "segment": "consumer",
       "app": {
-        "id": "hortusfox",
-        "replaces": []
+        "id": "logseq",
+        "replaces": [
+          "Notion"
+        ]
       },
-      "capability": "track your plants, watering and care history across rooms and beds, with photos and a garden journal",
+      "service": "notion",
+      "with": [
+        "hortusfox"
+      ],
+      "capability": "write a private knowledge base and daily journal in plain Markdown files",
       "anchor": {
         "role": "garden",
         "nth": 0
       },
       "camera": {
-        "framing": "medium",
-        "eye": "standing"
+        "framing": "close",
+        "side": "left",
+        "eye": "aerial"
       },
       "popup": {
-        "title": "Harpreet writes down the watering",
-        "body": "Tuesday morning, Harpreet waters the planters. In the HortusFox journal on the Core, he adds the date and a photo.",
+        "title": "Rain after the watering",
+        "body": "Rain starts just as Harpreet finishes watering the planters. He logs the watering in HortusFox and records the rainfall in his Logseq journal.",
         "chips": [
-          "HortusFox"
+          "Logseq",
+          "alternative to Notion"
         ]
       }
     },
@@ -735,6 +803,7 @@
           "Audible"
         ]
       },
+      "service": "audible",
       "capability": "listen to your audiobooks and podcasts, and pick up where you left off on any device",
       "anchor": {
         "role": "patio-seat",
@@ -752,11 +821,11 @@
         "side": "right"
       },
       "popup": {
-        "title": "Harpreet peels while she listens",
-        "body": "On the cabana sofa, Jaswinder follows the book club novel while Harpreet peels garlic beside her. Audiobookshelf, running on the Core, remembers her place.",
+        "title": "Garlic and a book club novel",
+        "body": "On the garden bench, Harpreet peels garlic beside Jaswinder. She listens to her book club novel in Audiobookshelf, which saves her place.",
         "chips": [
           "Audiobookshelf",
-          "replaces Audible"
+          "alternative to Audible"
         ]
       }
     },
@@ -772,6 +841,7 @@
           "Flighty"
         ]
       },
+      "service": "flighty",
       "capability": "log your flights and see your whole travel history on a world map",
       "anchor": {
         "role": "desk",
@@ -794,7 +864,7 @@
         "body": "At the Dressing Room vanity, Jaswinder logs last year’s flights to her sister. Each one joins the travel history AirTrail keeps on the Core.",
         "chips": [
           "AirTrail",
-          "replaces Flighty"
+          "alternative to Flighty"
         ]
       }
     },
@@ -810,6 +880,7 @@
           "Google Photos"
         ]
       },
+      "service": "google-photos",
       "capability": "back up, search and organise your family photos and videos",
       "anchor": {
         "role": "bed",
@@ -829,11 +900,11 @@
         "side": "left"
       },
       "popup": {
-        "title": "The wedding album goes in once",
-        "body": "The wedding album is coming apart at the spine, so Harpreet scans its pages into Immich. The scans sit on the Core, where he can search them.",
+        "title": "The wedding album is coming apart",
+        "body": "The wedding album is falling apart. Harpreet chooses Immich over Google Photos for the scans. He can search every page on the Core.",
         "chips": [
           "Immich",
-          "replaces Google Photos"
+          "alternative to Google Photos"
         ],
         "note": "The first start takes a while."
       },
@@ -853,8 +924,8 @@
         "eye": "aerial"
       },
       "popup": {
-        "title": "One Core runs a river house",
-        "body": "Photographs, passwords, plans and recipes run on one Companion Core, in a villa beside the river."
+        "title": "A recipe worth keeping",
+        "body": "The Companion Core in the salon holds the wedding photos and Harpreet’s first written recipe for dal."
       },
       "film": true
     }
@@ -870,7 +941,7 @@
     "No TV or screen is written: the house is flagged hall-only. The media beat at the couch is living-parade, Jellyfin to a tablet in Harpreet’s hand, no TV implied. Audiobookshelf sits at the cabana sofa (patio-seat nth 5).",
     "Anchors: couch nth 0 Hearth Salon sofa, nth 1 Garden Room sectional, nth 2 Reading Lounge chaise; room living nth 1 Hearth Salon, nth 2 Reading Lounge, nth 3 Bay Seat; desk bedroom nth 0 Dressing Room vanity.",
     "Both companions are Hermes. Chat note rides on ftue-hello, reading-cumin and kitchen-range; people read and send every message. No Companion Memory is named.",
-    "Firefly III: bookkeeping only, no bank import named, no advice. AirTrail and Firefly III chips use catalog replaces names (Flighty, Mint).",
+    "Firefly III: bookkeeping only, no bank import named, no advice. AirTrail and Firefly III chips use catalog replaces names (Flighty, YNAB).",
     "Immich beat names the Core and no photo cloud; the first-start caveat rides as a note on bedroom-prints and ftue-pick.",
     "No beat is a small-business beat; no QA-screenshot gap: every app named has a screenshot, nothing is added to reviewed.json."
   ]

@@ -65,7 +65,7 @@ export type OfficeRoleId = (typeof OFFICE_ROLE_IDS)[number];
 // ---- the authored file: content/families/<slug>.json -------------------------------------------------------------------
 export interface AnchorLeaf { role: RoleId; room?: RoomRole; nth?: number }
 export interface AnchorRef extends AnchorLeaf { fallback?: AnchorLeaf[] }
-export interface CameraHint { framing?: 'wide' | 'medium' | 'close'; from?: 'front' | 'left' | 'right' | 'behind' | 'above'; side?: 'left' | 'right' | 'auto'; eye?: 'standing' | 'seated' | 'low' | 'aerial' }
+export interface CameraHint { fit?: 'subject'; framing?: 'wide' | 'medium' | 'close'; from?: 'front' | 'left' | 'right' | 'behind' | 'above'; side?: 'left' | 'right' | 'auto'; eye?: 'standing' | 'seated' | 'low' | 'aerial' }
 
 export interface Companion {
   name: string; runtime: Runtime; job: string; personality: [string, string, string]; voice: VoiceKey; memory: boolean; limits: string;

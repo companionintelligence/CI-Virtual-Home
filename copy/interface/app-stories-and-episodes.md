@@ -1,0 +1,124 @@
+# App stories and episodes
+
+[Index](../README.md) · [Shared copy](../shared.md)
+
+## assets/story/app-stories.ts
+
+- **[Line 18](../shared.md#free-on-hub-182c36f7)** Free on Hub
+- **[Line 19](../shared.md#hardware-hosting-licenses-and-connecte-3b0d1c9c)** Hardware, hosting, licenses and connected services can cost extra.
+- **[Line 21](../shared.md#other-data-87351795)** other data
+- **[Line 21](../shared.md#sensitive-information-7380ef71)** sensitive information
+- **[Line 21](../shared.md#user-content-0432dda4)** user content
+- **[Line 22](../shared.md#browsing-history-3d100b15)** browsing history
+- **Line 22** identifiers
+- **Line 22** location
+- **[Line 23](../shared.md#contact-details-7284e7b5)** contact details
+- **[Line 23](../shared.md#financial-information-bf00c72a)** financial information
+- **Line 23** searches
+- **Line 24** contacts
+- **Line 24** diagnostics
+- **[Line 24](../shared.md#health-and-fitness-5ccba5b4)** health and fitness
+- **[Line 24](../shared.md#usage-data-3e680107)** usage data
+- **[Line 30](../shared.md#no-privacy-label-was-supplied-check-th-63bc3e8e)** No privacy label was supplied. Check the listing before connecting your data.
+- **Line 31** Data categories on the Hub label include
+- **[Line 32](../shared.md#the-hub-label-lists-no-data-categories-887254e5)** The Hub label lists no data categories. Check your configuration before sharing.
+- **Line 33** The label also reports tracking involving
+- **[Line 47](../shared.md#view-in-hub-store-2be6e898)** View in Hub store
+- **Line 52** Open … in the Companion Hub store
+- **[Line 56](../shared.md#legacy-listing-see-opencode-for-new-in-ba2368dd)** Legacy listing · See OpenCode for new installs
+- **[Line 57](../shared.md#alternative-to-199e62ed)** Alternative to
+- **[Line 61](../shared.md#privacy-costs-79929c45)** Privacy & costs
+- **Line 63** License · …
+- **Line 64** Hub compares this task with … Features can differ.
+- **[Line 76](../shared.md#home-use-case)** You could use it to {action}.
+- **[Line 77](../shared.md#office-use-case)** Use case example
+- **[Line 81](../shared.md#try-again-d8b8392e)** Try again
+- **[Line 88](../shared.md#privacy-costs-tracking-listed-cbf8e66d)** Privacy & costs · Tracking listed
+- **[Line 89](../shared.md#privacy-and-costs-31d1aa99)** Privacy and costs
+
+## assets/story/episode.ts
+
+- **[Line 13](../shared.md#shop-core-dd894008)** Shop Core
+- **[Line 14](../shared.md#download-hub-f9728470)** Download Hub
+- **[Line 15](../shared.md#explore-server-on-a-stick-2856291b)** Explore Server on a Stick
+- **[Line 55](../shared.md#add-b1a1f874)** Add …
+- **Line 55** Merge with …
+- **[Line 56](../shared.md#open-recipe-ea2e9c34)** Open recipe
+- **[Line 56](../shared.md#scale-recipe-e1541d76)** Scale recipe
+- **[Line 57](../shared.md#add-b1a1f874)** Add …
+- **[Line 57](../shared.md#split-four-ways-29ac0649)** Split four ways
+- **Line 58** Log …
+- **[Line 58](../shared.md#total-hours-db67c5f8)** Total hours
+- **[Line 59](../shared.md#check-party-date-d81d4e8f)** Check party date
+- **[Line 59](../shared.md#mark-rain-delay-f9c4cc88)** Mark rain delay
+- **[Line 59](../shared.md#reschedule-party-0f14667f)** Reschedule party
+- **[Line 60](../shared.md#receive-rsvp-93ecd2e6)** Receive RSVP
+- **[Line 61](../shared.md#count-friday-votes-ecdec30e)** Count Friday votes
+- **[Line 61](../shared.md#count-saturday-votes-0a60d1b1)** Count Saturday votes
+- **[Line 61](../shared.md#count-sunday-votes-8dc272ba)** Count Sunday votes
+- **[Line 62](../shared.md#add-b1a1f874)** Add …
+- **Line 62** Back up with …
+- **[Line 63](../shared.md#count-bags-3307b18d)** Count bags
+- **[Line 64](../shared.md#check-history-09178050)** Check history
+- **[Line 64](../shared.md#commit-trail-fix-7da4fd29)** Commit trail fix
+- **[Line 64](../shared.md#open-map-ea488d26)** Open map
+- **Line 65** Sync …
+- **[Line 66](../shared.md#show-an-idea-2b0512e6)** Show an idea
+- **[Line 66](../shared.md#show-another-idea-c32afc9e)** Show another idea
+- **[Line 67](../shared.md#browse-movies-8e0d5734)** Browse movies
+- **[Line 67](../shared.md#open-3dde7972)** Open …
+- **[Line 67](../shared.md#play-989fab12)** Play …
+- **[Line 68](../shared.md#check-next-outing-c1fc7da6)** Check next outing
+- **[Line 68](../shared.md#find-the-cove-109330f1)** Find the cove
+- **[Line 68](../shared.md#open-friday-log-60e2a05a)** Open Friday log
+- **Line 69** Enter “…”
+- **[Line 69](../shared.md#read-in-spanish-7f61afb2)** Read in Spanish
+- **[Line 70](../shared.md#apply-vegan-edit-f45ec247)** Apply vegan edit
+- **[Line 70](../shared.md#open-3dde7972)** Open …
+- **[Line 70](../shared.md#share-new-version-98663646)** Share new version
+- **Line 71** Preview …
+- **[Line 72](../shared.md#hear-the-reply-4c1dd358)** Hear the reply
+- **[Line 72](../shared.md#say-hello-6d995dba)** Say hello
+- **[Line 73](../shared.md#open-3dde7972)** Open …
+- **[Line 74](../shared.md#export-vector-9fdd7d2f)** Export vector
+- **[Line 74](../shared.md#scale-up-95bcb469)** Scale up
+- **[Line 74](../shared.md#trace-sketch-11a951b8)** Trace sketch
+- **[Line 75](../shared.md#try-f8d88c28)** Try …
+- **[Line 76](../shared.md#check-stock-7c2fd2e7)** Check stock
+- **[Line 76](../shared.md#count-prints-2dd7b497)** Count prints
+- **[Line 76](../shared.md#subtract-sales-bf061f33)** Subtract sales
+- **Line 77** Schedule …
+- **[Line 78](../shared.md#add-b1a1f874)** Add …
+- **Line 78** Bill …
+- **[Line 78](../shared.md#calculate-total-14c0c61e)** Calculate total
+- **[Line 79](../shared.md#check-signature-b37be7e6)** Check signature
+- **[Line 80](../shared.md#add-preview-link-1b217ac0)** Add preview link
+- **[Line 80](../shared.md#draft-new-edition-bbce03f2)** Draft new edition
+- **[Line 81](../shared.md#check-warranty-f4eb1fc8)** Check warranty
+- **[Line 81](../shared.md#open-3dde7972)** Open …
+- **[Line 81](../shared.md#select-b331b58a)** Select …
+- **[Line 82](../shared.md#browse-9ab73a2c)** Browse …
+- **[Line 82](../shared.md#select-b331b58a)** Select …
+- **[Line 82](../shared.md#show-title-f19b94a5)** Show title
+- **[Line 83](../shared.md#find-bookmark-6295d726)** Find bookmark
+- **[Line 83](../shared.md#open-3dde7972)** Open …
+- **Line 84** Save “…”
+- **[Line 85](../shared.md#browse-9ab73a2c)** Browse …
+- **[Line 85](../shared.md#open-3dde7972)** Open …
+- **[Line 86](../shared.md#check-for-changes-5da755d1)** Check for changes
+- **[Line 86](../shared.md#open-recital-e1f7c7b0)** Open recital
+- **[Line 86](../shared.md#sync-calendar-00638ed1)** Sync calendar
+- **[Line 88](../shared.md#check-password-65a176de)** Check password
+- **[Line 88](../shared.md#open-3dde7972)** Open …
+- **Line 88** Search for “…”
+- **[Line 88](../shared.md#show-result-743bfed8)** Show result
+- **[Line 89](../shared.md#play-989fab12)** Play …
+- **[Line 100](../shared.md#alternative-to-43fa53f6)** Alternative to …
+- **[Line 103](../shared.md#demo-bb04f253)** … demo
+- **[Line 117](../shared.md#try-again-d8b8392e)** Try again
+
+## assets/story/library.ts
+
+- **Line 12** … · Example
+- **[Line 15](../shared.md#more-in-this-home-7ac293db)** More in this home
+- **[Line 17](../shared.md#download-hub-f9728470)** Download Hub

@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Story prop review · Companion Homes</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172f32;--muted:#506567;--teal:#005e5a;--paper:#f5f5f0;--rule:#d6ddd9;--panel:#fff}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 system-ui,sans-serif}
+header,main,footer{max-width:1470px;margin:auto;padding:0 clamp(14px,3.4vw,56px)}
+h1,h2,h3,p,figure{margin:0}
+h1,h2{font:normal clamp(28px,2.65vw,40px)/1.13 Georgia,serif;letter-spacing:-.03em}
+h2{font-size:clamp(24px,2.2vw,34px)}
+h3{font-size:17px;line-height:1.25;margin-bottom:7px}
+header{padding-top:24px}
+.bar,.line,.nav,.tools,figcaption{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.eyebrow,small{color:var(--muted);font-weight:650;font-size:12px}
+.eyebrow{color:var(--teal);text-transform:uppercase;font-size:11px;letter-spacing:.125em;margin-bottom:6px}
+a{color:var(--teal);text-underline-offset:3px;font-weight:600}
+button,input,select{color:inherit;background:white;border:1px solid #c8d2cd;border-radius:9px;font:inherit;min-height:42px;padding:8px 12px;min-width:0}
+button,select,summary{cursor:pointer}
+button:disabled{opacity:.42;cursor:default}
+:focus-visible{outline:3px solid #167aad;outline-offset:2px}
+button:hover:enabled{border-color:var(--teal)}
+button[aria-pressed=true]{background:#124f4e;color:white;border-color:#124f4e}
+#filters{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin:20px 0 12px}
+#filters button{text-align:left;line-height:1.24;font-size:13px;font-weight:550}
+#filters strong{font-size:22px;display:block;font-variant-numeric:tabular-nums;margin-bottom:2px}
+.tools{gap:8px;padding-bottom:16px}
+select{max-width:290px;width:29%}
+input{flex:1}
+#jump{width:33%;max-width:none}
+#reset{background:none;border-color:transparent;color:var(--teal);font-weight:600}
+.nav{border-top:1px solid var(--rule);margin-bottom:12px;padding-top:14px}
+.line{gap:8px}
+#position{font-size:13px;font-weight:650;font-variant-numeric:tabular-nums}
+#home{font-size:18px;letter-spacing:-.025em}
+#time{margin-top:2px;color:var(--muted);font-size:13px}
+#content{display:grid;grid-template-columns:minmax(0,1.68fr) minmax(290px,1fr);gap:clamp(16px,2vw,30px);align-items:start}
+#stills{display:grid;grid-template-columns:minmax(0,3.846fr) minmax(0,1fr);gap:12px}
+figure a{display:block;cursor:zoom-in}
+img{display:block;width:100%;height:auto;border-radius:9px;background:#e1e6df}
+figcaption{flex-wrap:wrap;font-weight:600;gap:4px;font-size:13px;margin-bottom:8px}
+.pill{padding:3px 8px;border-radius:6px;font-size:12px}
+.M{background:#d0eade;color:#125440}
+.C{background:#f8e6c7;color:#824508}
+.X{background:#f8dacf;color:#902f14}
+.E{background:#dde2ec;color:#475267}
+article,details{background:white;padding:clamp(15px,1.6vw,24px);border:1px solid var(--rule);border-radius:12px}
+#copy{font-size:16px;line-height:1.52;margin:12px 0 18px}
+#finding{margin-top:6px}
+.result{border-top:1px solid var(--rule);padding-top:16px}
+article .line{flex-wrap:wrap;margin-top:16px;font-size:13px}
+details{font-size:14px;margin-top:14px;padding:12px 15px}
+summary{font-weight:650;color:var(--teal)}
+details p{margin:10px 0 2px}
+#inventory{font:13px/1.5 ui-monospace,monospace;overflow-wrap:anywhere}
+#extra{font-size:13px;margin-top:10px}
+#empty{text-align:center;margin:40px 0}
+footer{padding-top:20px;padding-bottom:32px;font-size:13px;color:var(--muted)}
+footer p{max-width:90ch}
+footer details{background:none}
+#table{overflow:auto}
+table{margin-top:12px;border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:6px 8px;border-bottom:1px solid var(--rule);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+td button{font-size:14px;min-height:34px;border:0;background:none;padding:0;color:var(--teal);text-decoration:underline;text-underline-offset:3px}
+[hidden]{display:none!important}
+@media(max-width:1130px){#stills figcaption{flex-direction:column;align-items:start}#filters button{padding:8px}#content{grid-template-columns:minmax(0,1.7fr) minmax(285px,1fr)}}
+@media(max-width:860px){
+#content{display:flex;flex-direction:column;gap:16px;align-items:stretch}
+#filters{grid-template-columns:repeat(4,1fr)}
+#filters button:first-child{grid-row:span 2}
+#filters button{padding:7px 9px}
+.tools{display:grid;grid-template-columns:1fr 1fr auto}
+#jump{width:100%;grid-column:span 3;grid-row:2}
+#house{width:100%;max-width:none}
+#reset{padding:6px}
+header{padding-top:14px}
+#stills{gap:8px}
+}
+@media(max-width:540px){
+#filters{margin-top:14px;gap:5px;grid-template-columns:repeat(3,1fr)}
+#filters button{font-size:12px;display:flex;flex-direction:column;justify-content:center;gap:1px;padding:6px}
+#filters button:first-child{grid-column:span 3;grid-row:auto;flex-direction:row;align-items:center;gap:6px;min-height:30px;padding:4px}
+#filters strong{font-size:16px;margin:0}
+#filters button:first-child strong{font-size:13px}
+#position{white-space:nowrap;text-align:center}
+.line button{padding:6px 10px;min-height:38px}
+.nav .line{flex-wrap:wrap;max-width:102px;justify-content:space-between;gap:4px}
+#position{width:100%;order:-1}
+.nav{padding-top:10px;margin-bottom:8px}
+.bar{align-items:end}
+.bar a{font-size:13px}
+.tools{padding-bottom:10px}
+input,select{font-size:16px;padding:6px}
+.pill{font-size:11px;padding:3px 4px;white-space:nowrap}
+#stills{grid-template-columns:minmax(0,2.8fr) minmax(0,1fr)}
+#stills figcaption{margin-bottom:6px}
+#stills figure:first-child img{aspect-ratio:16/9}
+#stills figure:first-child a{display:flex;align-items:center;aspect-ratio:1.294;background:#e3e7e1;border-radius:10px}
+#stills figure:first-child a img{border-radius:0}
+}
+</style>
+<header>
+ <div class="bar"><div><p class="eyebrow">Companion Homes · Editorial</p><h1>Story prop review</h1></div><a href="#summary" id="overview">All homes ↓</a></div>
+ <div id="filters" role="group" aria-label="Filter by visibility"></div>
+ <div class="tools">
+  <select id="house" aria-label="Home"></select>
+  <input id="query" type="search" aria-label="Search copy, prop, app or room" placeholder="Search stops">
+  <select id="jump" aria-label="Jump to a stop"></select>
+  <button id="reset">Reset</button>
+ </div>
+</header>
+<main>
+ <p id="empty" hidden>No stops match these filters. Try a different phrase or reset the filters.</p>
+ <section id="review">
+  <div class="nav">
+   <div><h3 id="home"></h3><p id="time"></p></div>
+   <div class="line"><button aria-label="Previous stop" id="prev">←</button><span aria-live="polite" id="position"></span><button aria-label="Next stop" id="next">→</button></div>
+  </div>
+  <div id="content">
+   <div>
+    <div id="stills">
+     <figure><figcaption>Desktop <span class="pill" id="desktop"></span></figcaption><a target="_blank" rel="noopener"><img id="wide" width="1280" height="720" alt="Desktop view"></a></figure>
+     <figure><figcaption>Mobile <span class="pill" id="mobile"></span></figcaption><a target="_blank" rel="noopener"><img id="phone" width="390" height="844" alt="Mobile view"></a></figure>
+    </div>
+    <p id="extra" hidden>Also checked at 3:55 · <a id="extrawide" target="_blank" rel="noopener">Desktop</a> · <a id="extraphone" target="_blank" rel="noopener">Mobile</a></p>
+    <details><summary id="target"></summary><p id="inventory"></p><p>These are the items listed in the room plan at the camera target, or across the lot for exterior shots. The list can include objects outside the frame and omit details the player adds.</p></details>
+   </div>
+   <article>
+    <p class="eyebrow" id="app"></p><h2 id="title"></h2><p id="copy"></p>
+    <div class="result"><p class="eyebrow">Look for</p><h3 id="prop"></h3><p id="finding"></p></div>
+    <div class="line"><a target="_blank" rel="noopener" id="preview">Open in preview ↗</a><a id="notes" target="_blank" rel="noopener">House notes ↗</a></div>
+   </article>
+  </div>
+ </section>
+</main>
+<footer>
+ <p>Select an image for full resolution. Use ← and → to step through the results. The screenshots preserve the reviewed build. Preview links open the current branch online. <a href="priorities.md" target="_blank" rel="noopener">Read the priorities ↗</a></p>
+ <details><summary>What counts as a match?</summary>
+ <p><b>Match</b> means one recognizable prop in the scene supports the copy. A blank TV can illustrate a TV, but cannot show a particular photo. Text and icons on the caption card do not count.</p>
+ <p><b>Context only</b> means the space or equipment fits but the detail is missing. <b>No cue</b> means the shot gives no useful visual reference. An object may be off camera or obscured. <b>Recap</b> covers general exterior endings that need no specific prop.</p>
+ <p>Each pair was captured at the settled camera position in the local web player, with captions visible at 1280 × 720 and 390 × 844. The review covers the home stories. It does not assess later motion, separate demos, office experiences or exported videos.</p></details>
+ <details id="summary"><summary>Results by home</summary><p>Select a home to review its stops.</p><div id="table"><table><thead></thead><tbody></tbody></table></div></details>
+</footer>
+<script type="application/json" id="data">/*REPORT*/</script>
+<script>
+const $ = id => document.getElementById(id);
+const {rows, labels, groups} = JSON.parse($('data').textContent);
+const text = (id, value) => $(id).textContent = value;
+const all = [...new Set(rows.map(r => r.name))].sort();
+const key = r => r.family+'/'+r.beat;
+let scope='all', position=0, visible=[];
+for (const r of rows) r.search = [r.name,r.family,r.beat,r.room,r.role,r.app,r.prop,r.title,r.body,r.observation,r.time].join(' ').toLowerCase();
+$('house').add(new Option('All '+all.length+' homes',''));
+const tr=document.querySelector('thead').insertRow();
+for (const label of ['Home','Stops',...Object.values(groups)]) {
+ const th=document.createElement('th');th.textContent=label;tr.append(th);
+}
+for (const name of all) {
+ const set=rows.filter(r=>r.name===name);
+ $('house').add(new Option(name,name));
+ const tr=document.querySelector('tbody').insertRow();
+ const link=document.createElement('button');
+ link.textContent=name;
+ link.onclick=()=>{reset(name);window.scrollTo(0,0)};
+ tr.insertCell().append(link);
+ tr.insertCell().textContent=set.length;
+ for(const g of Object.keys(groups)) tr.insertCell().textContent=set.filter(r=>r.group===g).length;
+}
+$('overview').onclick=e=>{e.preventDefault();$('summary').open=true;$('summary').scrollIntoView()};
+const choices={all:'All stops',...groups};
+for(const [g,label] of Object.entries(choices)){
+ const b=document.createElement('button');
+ b.id='filter-'+g;b.append(document.createElement('strong'),label);
+ b.onclick=()=>{scope=g;filter()};
+ $('filters').append(b);
+}
+function filter(preferred=''){
+ const search=$('query').value.trim().toLowerCase().split(/\s+/);
+ const list=rows.filter(r=>(!$('house').value||r.name===$('house').value)&&search.every(s=>r.search.includes(s)));
+ for(const g of Object.keys(choices)){
+  const button=$('filter-'+g);
+  const total=g==='all'?list.length:list.filter(r=>r.group===g).length;
+  button.firstChild.textContent=total;
+  button.setAttribute('aria-pressed',g===scope);
+  button.disabled=total===0&&scope!==g;
+ }
+ visible=scope==='all'?list:list.filter(r=>r.group===scope);
+ $('jump').replaceChildren(...visible.map((r,i)=>new Option((!$('house').value?r.name+' · ':'')+r.number+' · '+r.title,i)));
+ $('review').hidden=!visible.length;
+ $('empty').hidden=!!visible.length;
+ $('jump').disabled=!visible.length;
+ if(visible.length) show(Math.max(0,visible.findIndex(r=>key(r)===preferred)));
+}
+function show(index){
+ if(index<0||index>=visible.length)return;
+ position=index;
+ const r=visible[position];
+ $('jump').selectedIndex=index;
+ $('prev').disabled=!index;
+ $('next').disabled=index===visible.length-1;
+ text('position',(index+1)+' of '+visible.length);
+ text('home',r.name);
+ text('time','Stop '+r.number+' · '+r.time+' – '+r.end+' · '+r.room);
+ text('app',r.app?'Caption · '+r.app:'Caption');
+ text('title',r.title); text('copy',r.body); text('prop',r.prop);text('finding',r.observation);
+ text('target','Camera target · '+r.role+' in '+r.room);
+ text('inventory',r.items||'No items listed in the plan.');
+ for(const field of ['desktop','mobile']){
+  text(field,labels[r[field]]);$(field).className='pill '+r[field];
+ }
+ for(const id of ['wide','phone']){
+  $(id).src=r[id]; $(id).parentElement.href=r[id];
+  $(id).alt=(id==='wide'?'Desktop':'Mobile')+' · '+r.title;
+  if(r.extrawide)$('extra'+id).href=r['extra'+id];
+ }
+ $('extra').hidden=!r.extrawide;
+ $('preview').href=r.url;
+ $('notes').href='houses/'+r.house+'.md';
+ if(location.hash!=='#'+key(r))history.replaceState(null,'','#'+key(r));
+}
+function reset(home=''){
+ scope='all';$('query').value='';$('house').value=home;filter();
+}
+$('reset').onclick=()=>reset();
+$('query').oninput=()=>filter();
+$('house').onchange=()=>filter();
+$('jump').onchange=()=>show($('jump').selectedIndex);
+$('next').onclick=()=>show(position+1);
+$('prev').onclick=()=>show(position-1);
+window.addEventListener('keydown',e=>{
+ if(e.target.matches('input,select')||e.altKey||e.metaKey||e.ctrlKey)return;
+ if(e.key==='ArrowRight')show(position+1);
+ if(e.key==='ArrowLeft')show(position-1);
+});
+function openLink(){
+ scope='all';$('query').value='';$('house').value='';
+ filter(location.hash.slice(1)||'iyer/guest-match');
+}
+window.addEventListener('hashchange',openLink);
+openLink();
+</script>
+</html>

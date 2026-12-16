@@ -1,0 +1,562 @@
+# The Adeniran family · Virtual homes · Companion Intelligence
+
+[Index](../README.md) · [Shared copy](../shared.md)
+
+[Open page](https://codex-five-home-showcase.ci-virtual-home.pages.dev/family/adeniran) · `/family/adeniran.html`
+
+[Edit the house script](../houses/asymmetry.md)
+
+## Page copy
+
+- **[Link](../shared.md#skip-to-the-family-9ab848d3)** Skip to the family
+- **[Link](../shared.md#virtual-homes-93705c23)** Virtual homes
+- **[Link](../shared.md#homes-a42d39db)** Homes
+- **[Link](../shared.md#docs-7af023c4)** Docs
+- **[Link](../shared.md#download-companion-9135e363)** Download Companion
+- **[Link](../shared.md#download-d6eafe82)** Download
+- **[Link](../shared.md#buy-companion-core-93138143)** Buy Companion Core
+- **[Link](../shared.md#buy-core-13d98e3f)** Buy Core
+- **[Text](../shared.md#fictional-family-text)** Fictional family. Real software.
+- **[H1](../shared.md#the-adeniran-family-5b38323c)** The Adeniran family
+- **Text** A tall lakeside house, four people and one Companion Core on a credenza.
+- **Text** 14 Sedgewater Row, Kestrel Bay
+- **[Link](../shared.md#interactive-3d-tour-9373b78b)** Interactive 3D tour
+- **[Link](../shared.md#take-tour)** Take the tour
+- **[Link](../shared.md#core-cta)** See Companion Core
+- **[Text](../shared.md#the-tour-draws-the-home-in-3d-in-your-55667faf)** The tour draws the home in 3D in your browser.
+- **[H2](../shared.md#gallery-family)** Meet the family
+- **Text** Folake keeps her clients’ books from the living room. Kunle writes firmware at his bench in the garage. Tobi, seventeen, has the loft at the top of the house. Ife, fifteen, has the green bedroom on the main floor. One Companion Core on a credenza is shared by the household.
+- **[Link](../shared.md#f-f67ab10a)** F
+- **[Link](../shared.md#folake-5f8ad723)** Folake
+- **[Link](../shared.md#organiser-ed385c36)** Organiser
+- **[Link](../shared.md#k-86be9a55)** K
+- **[Link](../shared.md#kunle-bb4931ec)** Kunle
+- **[Link](../shared.md#builder-090940e7)** Builder
+- **[Link](../shared.md#t-e632b709)** T
+- **[Link](../shared.md#tobi-57169a9c)** Tobi
+- **[Link](../shared.md#gamer-f5dea2a5)** Gamer
+- **[Link](../shared.md#i-a83dd0cc)** I
+- **[Link](../shared.md#ife-a7af161b)** Ife
+- **[Link](../shared.md#learner-0815286c)** Learner
+- **[Text](../shared.md#f-f67ab10a)** F
+- **[H2](../shared.md#folake-5f8ad723)** Folake
+- **[Text](../shared.md#organiser-ed385c36)** Organiser
+- **[Text](../shared.md#age-47-1591767a)** Age 47
+- **Text** Living room
+- **[Link](../shared.md#start-with-a78c1dbf)** Start with
+- **[Link](../shared.md#folake-5f8ad723)** Folake
+- **Text** Bookkeeper with her own practice.
+- **Text** Marlow
+- **Text** is Folake’s Hermes agent. Drafts reminders and replies to Folake’s clients from the notes she sends.
+- **Text** Folake asks for drafts, reads each one and sends it herself.
+- **[H3](../shared.md#rented-before-on-the-core-now-9ba6aabf)** Rented before, on the Core now
+- **[Text](../shared.md#rented-before-984cc25e)** Rented before
+- **[Item](../shared.md#quickbooks-b478028e)** QuickBooks
+- **[Item](../shared.md#google-drive-915ef4ba)** Google Drive
+- **[Item](../shared.md#notion-73bcfe98)** Notion
+- **Item** Xero
+- **[Text](../shared.md#on-the-core-now-2ab07625)** On the Core now
+- **[Link](../shared.md#hermes-66e0988d)** Hermes
+- **[Link](../shared.md#akaunting-37444b68)** Akaunting
+- **[Link](../shared.md#paperless-ngx-e38793a5)** Paperless-ngx
+- **[Link](../shared.md#obsidian-9db22d41)** Obsidian
+- **H3** Thursday’s invoice deadline
+- **Text** Folake used to invoice clients in QuickBooks. From the couch, she opens Akaunting. The books sit on her living room Core.
+- **[Link](../shared.md#akaunting-37444b68)** Akaunting
+- **[Text](../shared.md#alternative-to-quickbooks-0b31ffdc)** alternative to QuickBooks
+- **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
+- **H3** A shoebox of till receipts
+- **Text** Folake scans a client’s receipts into Paperless-ngx. It reads and tags each page on the Core. She can search by shop name.
+- **[Link](../shared.md#paperless-ngx-e38793a5)** Paperless-ngx
+- **[Text](../shared.md#alternative-to-google-drive-c6055f0d)** alternative to Google Drive
+- **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
+- **H3** Marlow drafts a client reply
+- **Text** A client asks when the year end figures will be ready. Folake tells Marlow the date, and Marlow drafts the reply. Folake reads it and sends it herself.
+- **[Link](../shared.md#hermes-66e0988d)** Hermes
+- **[Text](../shared.md#scripted-fd4f9ff2)** Scripted
+- **Text** Marlow: “Here is the reply. Please read it, then send it yourself.”
+- **[Text](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
+- **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
+- **Text** Ife’s green bedroom
+- **H3** Ife gets unstuck in chemistry
+- **Text** Ife keeps chemistry notes in Obsidian. Folake asks a local model in AnythingLLM about moles, then they check the answer against the textbook.
+- **[Link](../shared.md#obsidian-9db22d41)** Obsidian
+- **[Link](../shared.md#anythingllm-fc9085f7)** AnythingLLM
+- **[Text](../shared.md#alternative-to-notion-a122890a)** alternative to Notion
+- **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
+- **[Text](../shared.md#the-kitchen-c1fe1d9c)** The kitchen
+- **H3** A receipt for the new probe
+- **Text** Over breakfast at the island, Kunle hands Folake the receipt for an oscilloscope probe. She records it in Akaunting as a contract expense.
+- **[Link](../shared.md#akaunting-37444b68)** Akaunting
+- **[Text](../shared.md#alternative-to-xero-4056bcaf)** alternative to Xero
+- **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
+- **[Text](../shared.md#k-86be9a55)** K
+- **[H2](../shared.md#kunle-bb4931ec)** Kunle
+- **[Text](../shared.md#builder-090940e7)** Builder
+- **[Text](../shared.md#age-49-ed9029bc)** Age 49
+- **[Text](../shared.md#garage-b15f6253)** Garage
+- **[Link](../shared.md#start-with-a78c1dbf)** Start with
+- **[Link](../shared.md#kunle-bb4931ec)** Kunle
+- **Text** Firmware contractor.
+- **Text** Tilly
+- **Text** is Kunle’s Hermes agent. Drafts Kunle’s questions and notes to his client from what he types.
+- **Text** Kunle asks for drafts, reads every line and sends it himself.
+- **[H3](../shared.md#rented-before-on-the-core-now-9ba6aabf)** Rented before, on the Core now
+- **[Text](../shared.md#rented-before-984cc25e)** Rented before
+- **[Item](../shared.md#spotify-7005c006)** Spotify
+- **[Item](../shared.md#github-f911e414)** GitHub
+- **[Item](../shared.md#strava-e9aa6f76)** Strava
+- **[Item](../shared.md#ring-b3f952e8)** Ring
+- **[Text](../shared.md#on-the-core-now-2ab07625)** On the Core now
+- **[Link](../shared.md#navidrome-247ec43d)** Navidrome
+- **[Link](../shared.md#gitea-94cb5764)** Gitea
+- **[Link](../shared.md#hermes-66e0988d)** Hermes
+- **[Link](../shared.md#endurain-5a987420)** Endurain
+- **[Link](../shared.md#frigate-744634a2)** Frigate
+- **[Text](../shared.md#the-living-room-82bbccbc)** The living room
+- **H3** Kunle plays the choir album
+- **Text** Kunle stretches out on the couch. Navidrome streams an old recording of Folake’s choir from the Core to his phone.
+- **[Link](../shared.md#navidrome-247ec43d)** Navidrome
+- **[Text](../shared.md#alternative-to-spotify-e10fc78e)** alternative to Spotify
+- **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
+- **H3** Kunle files a bug against himself
+- **Text** Kunle spots a bug in his test script at the garage bench. He opens a Gitea issue alongside the code on the Core.
+- **[Link](../shared.md#gitea-94cb5764)** Gitea
+- **[Text](../shared.md#alternative-to-github-723cea80)** alternative to GitHub
+- **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
+- **H3** The same test fails twice
+- **Text** Kunle describes the failed test to Tilly. Tilly drafts a question for the client. Kunle reads it and sends it himself.
+- **[Link](../shared.md#hermes-66e0988d)** Hermes
+- **[Text](../shared.md#scripted-fd4f9ff2)** Scripted
+- **Text** Tilly: “The question is drafted. Read it first, then send it yourself.”
+- **[Text](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
+- **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
+- **H3** How far was the ride?
+- **Text** Kunle logs the distance in Wingfit back in the garage. In Endurain he compares today’s ride with his last lap of the lake.
+- **[Link](../shared.md#endurain-5a987420)** Endurain
+- **[Link](../shared.md#wingfit-94443602)** Wingfit
+- **[Text](../shared.md#alternative-to-strava-4d0e14dd)** alternative to Strava
+- **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
+- **[Text](../shared.md#out-front-e53b5157)** Out front
+- **H3** Did the parts arrive?
+- **Text** Kunle checks the driveway footage in Frigate for a parts delivery. He sees the courier leave the parcel behind a planter.
+- **[Link](../shared.md#frigate-744634a2)** Frigate
+- **[Text](../shared.md#alternative-to-ring-3d4a4c1e)** alternative to Ring
+- **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
+- **[Text](../shared.md#t-e632b709)** T
+- **[H2](../shared.md#tobi-57169a9c)** Tobi
+- **[Text](../shared.md#gamer-f5dea2a5)** Gamer
+- **[Text](../shared.md#age-17-043b87e2)** Age 17
+- **Text** Loft bedroom
+- **[Link](../shared.md#start-with-a78c1dbf)** Start with
+- **[Link](../shared.md#tobi-57169a9c)** Tobi
+- **[Text](../shared.md#sixth-form-cd5bc2c4)** Sixth form.
+- **[H3](../shared.md#rented-before-on-the-core-now-9ba6aabf)** Rented before, on the Core now
+- **[Text](../shared.md#rented-before-984cc25e)** Rented before
+- **[Item](../shared.md#anylist-0525075e)** AnyList
+- **[Item](../shared.md#geforce-now-ca115ad4)** GeForce Now
+- **[Item](../shared.md#google-photos-d6ef7b56)** Google Photos
+- **[Text](../shared.md#on-the-core-now-2ab07625)** On the Core now
+- **[Link](../shared.md#grocy-7a4e73fc)** Grocy
+- **[Link](../shared.md#steam-headless-c8535ac6)** Steam Headless
+- **[Link](../shared.md#immich-9412e72e)** Immich
+- **[Text](../shared.md#the-kitchen-c1fe1d9c)** The kitchen
+- **H3** Melon seeds for gran’s egusi
+- **Text** At the island, Tobi checks his gran’s egusi recipe in Grocy. He adds melon seeds to the family shopping list.
+- **[Link](../shared.md#grocy-7a4e73fc)** Grocy
+- **[Text](../shared.md#alternative-to-anylist-ac1d2f41)** alternative to AnyList
+- **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
+- **H3** Tobi opens Steam on the Core
+- **Text** After lessons, Tobi opens Steam in a browser on his laptop. Steam Headless runs the session on the Core, and his Valve account keeps the library.
+- **[Link](../shared.md#steam-headless-c8535ac6)** Steam Headless
+- **[Text](../shared.md#alternative-to-geforce-now-1f225b21)** alternative to GeForce Now
+- **[Text](../shared.md#steam-needs-a-valve-account-588d62f9)** Steam needs a Valve account.
+- **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
+- **H3** Tobi finds the lake pictures
+- **Text** His aunt asks to see last summer at the lake. Tobi finds the pictures by searching Immich, which sorted them on the Core.
+- **[Link](../shared.md#immich-9412e72e)** Immich
+- **[Text](../shared.md#alternative-to-google-photos-492bd6b0)** alternative to Google Photos
+- **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
+- **[H3](../shared.md#real-screenshots-of-6bc05d3b)** Real screenshots of
+- **[H3](../shared.md#tobi-57169a9c)** Tobi
+- **[H3](../shared.md#s-apps-407ec3ce)** ’s apps
+- **[Item](../shared.md#real-screenshot-of-immich-from-a-compa-be610d17)** Real screenshot of Immich from a Companion Hub QA run. Not a recording of this family.
+- **[Text](../shared.md#i-a83dd0cc)** I
+- **[H2](../shared.md#ife-a7af161b)** Ife
+- **[Text](../shared.md#learner-0815286c)** Learner
+- **[Text](../shared.md#age-15-0b596b6c)** Age 15
+- **Text** Green bedroom
+- **[Link](../shared.md#start-with-a78c1dbf)** Start with
+- **[Link](../shared.md#ife-a7af161b)** Ife
+- **[Text](../shared.md#secondary-school-43e816f6)** Secondary school.
+- **[H3](../shared.md#rented-before-on-the-core-now-9ba6aabf)** Rented before, on the Core now
+- **[Text](../shared.md#rented-before-984cc25e)** Rented before
+- **[Item](../shared.md#instapaper-c89981c6)** Instapaper
+- **[Item](../shared.md#google-translate-47a414e6)** Google Translate
+- **[Item](../shared.md#cozi-daa1146d)** Cozi
+- **[Text](../shared.md#on-the-core-now-2ab07625)** On the Core now
+- **[Link](../shared.md#readeck-ea3f6f5a)** Readeck
+- **[Link](../shared.md#libretranslate-3c04e287)** LibreTranslate
+- **[Link](../shared.md#homehub-666510a5)** HomeHub
+- **[Link](../shared.md#hortusfox-eccaa0ab)** HortusFox
+- **H3** Why does the lake rise?
+- **Text** At her desk, Ife opens Readeck. She reads an article she saved on the Core about what happens to the lake after rain.
+- **[Link](../shared.md#readeck-ea3f6f5a)** Readeck
+- **[Text](../shared.md#alternative-to-instapaper-f402501b)** alternative to Instapaper
+- **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
+- **H3** Does the postcard still make sense?
+- **Text** Ife writes her postcard in German. With the language models downloaded, she uses LibreTranslate on the Core to check what it says in English.
+- **[Link](../shared.md#libretranslate-3c04e287)** LibreTranslate
+- **[Text](../shared.md#alternative-to-google-translate-b2fab1a7)** alternative to Google Translate
+- **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
+- **[Text](../shared.md#the-kitchen-c1fe1d9c)** The kitchen
+- **H3** Ife dates the leftover chicken
+- **Text** A tray of baked chicken goes into the fridge on Tuesday. Ife enters it in the HomeHub expiry tracker, so Wednesday’s lunch gets eaten before it turns.
+- **[Link](../shared.md#homehub-666510a5)** HomeHub
+- **[Text](../shared.md#alternative-to-cozi-829991a6)** alternative to Cozi
+- **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
+- **[Text](../shared.md#out-front-e53b5157)** Out front
+- **H3** Ife waters the lavender
+- **Text** Ife waters the lavender before school. She logs Wednesday’s watering in HortusFox so she can check the date next time.
+- **[Link](../shared.md#hortusfox-eccaa0ab)** HortusFox
+- **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
+- **[H3](../shared.md#real-screenshots-of-6bc05d3b)** Real screenshots of
+- **[H3](../shared.md#ife-a7af161b)** Ife
+- **[H3](../shared.md#s-apps-407ec3ce)** ’s apps
+- **[Item](../shared.md#real-screenshot-of-hortusfox-from-a-co-7be7c0c6)** Real screenshot of HortusFox from a Companion Hub QA run. Not a recording of this family.
+- **[H2](../shared.md#the-home-36476585)** The home
+- **[Item](../shared.md#4-storeys-25ca05e9)** 4 storeys
+- **[Item](../shared.md#432-m-fbaa6dd6)** 432 m²
+- **[Item](../shared.md#22-rooms-98bbe6c5)** 22 rooms
+- **[Link](../shared.md#podium-5f7572d4)** Podium
+- **[Link](../shared.md#main-floor-1e18a5a3)** Main floor
+- **[Link](../shared.md#upper-floor-af3c8028)** Upper floor
+- **[Link](../shared.md#penthouse-e25d47b2)** Penthouse
+- **[Text](../shared.md#podium-5f7572d4)** Podium
+- **Text** Kunle in the garage
+- **[Text](../shared.md#scroll-the-plan-sideways-to-see-all-of-1718f6ba)** Scroll the plan sideways to see all of it.
+- **[Link](../shared.md#k-86be9a55)** K
+- **[Text](../shared.md#main-floor-1e18a5a3)** Main floor
+- **Text** Folake in the living room, Ife in the green bedroom
+- **[Text](../shared.md#scroll-the-plan-sideways-to-see-all-of-1718f6ba)** Scroll the plan sideways to see all of it.
+- **[Link](../shared.md#f-f67ab10a)** F
+- **[Link](../shared.md#i-a83dd0cc)** I
+- **[Text](../shared.md#upper-floor-af3c8028)** Upper floor
+- **[Text](../shared.md#scroll-the-plan-sideways-to-see-all-of-1718f6ba)** Scroll the plan sideways to see all of it.
+- **[Text](../shared.md#penthouse-e25d47b2)** Penthouse
+- **Text** Tobi in the loft bedroom
+- **[Text](../shared.md#scroll-the-plan-sideways-to-see-all-of-1718f6ba)** Scroll the plan sideways to see all of it.
+- **[Link](../shared.md#t-e632b709)** T
+- **[Text](../shared.md#a-diagram-of-the-rooms-drawn-from-the-fdbe33c4)** A diagram of the rooms, drawn from the home’s layout. It leaves out walls, doors and stairs. The pins show the room each person uses, and a square marks the Companion Core.
+- **[H2](../shared.md#what-runs-on-the-core-2929fee1)** What runs on the Core
+- **[Text](../shared.md#which-service-do-you-use-today-find-it-695238e6)** Which service do you use today? Find it below, then open the app’s Hub listing to check its privacy label.
+- **[Text](../shared.md#companion-hub-lists-these-apps-at-no-c-1f4a63d3)** Companion Hub lists these apps at no charge. Hardware, hosting, licenses and connected services can cost extra. Listings checked 2026-12-16.
+- **[Link](../shared.md#hermes-66e0988d)** Hermes
+- **[Item](../shared.md#from-nous-research-c619b4a6)** From Nous Research
+- **[Summary](../shared.md#privacy-label-cd25bcbe)** Privacy label
+- **[Text](../shared.md#data-categories-on-the-hub-label-inclu-3d795b98)** Data categories on the Hub label include user content, identifiers, app performance and error data.
+- **[Link](../shared.md#akaunting-37444b68)** Akaunting
+- **[Item](../shared.md#alternative-to-quickbooks-ee5fe81c)** Alternative to QuickBooks
+- **[Summary](../shared.md#privacy-label-cd25bcbe)** Privacy label
+- **[Text](../shared.md#data-categories-on-the-hub-label-inclu-17df0c4b)** Data categories on the Hub label include financial information, contact details, sensitive information.
+- **[Link](../shared.md#navidrome-247ec43d)** Navidrome
+- **[Item](../shared.md#alternative-to-spotify-dd5b20a6)** Alternative to Spotify
+- **[Summary](../shared.md#privacy-label-cd25bcbe)** Privacy label
+- **[Text](../shared.md#data-categories-on-the-hub-label-inclu-ddff2148)** Data categories on the Hub label include user content, identifiers, usage data.
+- **[Link](../shared.md#paperless-ngx-e38793a5)** Paperless-ngx
+- **[Item](../shared.md#alternative-to-google-drive-5d824b8a)** Alternative to Google Drive
+- **[Summary](../shared.md#privacy-label-cd25bcbe)** Privacy label
+- **[Text](../shared.md#data-categories-on-the-hub-label-inclu-394825b2)** Data categories on the Hub label include contact details, identifiers, user content, sensitive information.
+- **[Link](../shared.md#obsidian-9db22d41)** Obsidian
+- **[Item](../shared.md#alternative-to-notion-52d210d1)** Alternative to Notion
+- **[Summary](../shared.md#privacy-label-cd25bcbe)** Privacy label
+- **[Text](../shared.md#data-categories-on-the-hub-label-inclu-a0384b72)** Data categories on the Hub label include user content.
+- **[Link](../shared.md#readeck-ea3f6f5a)** Readeck
+- **[Item](../shared.md#alternative-to-instapaper-f534c677)** Alternative to Instapaper
+- **[Summary](../shared.md#privacy-label-cd25bcbe)** Privacy label
+- **[Text](../shared.md#data-categories-on-the-hub-label-inclu-51171858)** Data categories on the Hub label include browsing history, user content, identifiers.
+- **[Link](../shared.md#libretranslate-3c04e287)** LibreTranslate
+- **[Item](../shared.md#alternative-to-google-translate-ddcb58ee)** Alternative to Google Translate
+- **[Summary](../shared.md#privacy-label-cd25bcbe)** Privacy label
+- **[Text](../shared.md#data-categories-on-the-hub-label-inclu-429b8fff)** Data categories on the Hub label include identifiers, user content.
+- **[Link](../shared.md#homehub-666510a5)** HomeHub
+- **[Item](../shared.md#alternative-to-cozi-d6e740c6)** Alternative to Cozi
+- **[Summary](../shared.md#privacy-label-cd25bcbe)** Privacy label
+- **[Text](../shared.md#data-categories-on-the-hub-label-inclu-3b91463b)** Data categories on the Hub label include identifiers, user content, financial information, location.
+- **[Link](../shared.md#grocy-7a4e73fc)** Grocy
+- **[Item](../shared.md#alternative-to-anylist-8fadc8bd)** Alternative to AnyList
+- **[Summary](../shared.md#privacy-label-cd25bcbe)** Privacy label
+- **[Text](../shared.md#data-categories-on-the-hub-label-inclu-15bbe1eb)** Data categories on the Hub label include user content, identifiers.
+- **[Link](../shared.md#gitea-94cb5764)** Gitea
+- **[Item](../shared.md#alternative-to-github-965363d5)** Alternative to GitHub
+- **[Summary](../shared.md#privacy-label-cd25bcbe)** Privacy label
+- **[Text](../shared.md#data-categories-on-the-hub-label-inclu-87204a0f)** Data categories on the Hub label include contact details, identifiers, sensitive information, user content.
+- **[Link](../shared.md#endurain-5a987420)** Endurain
+- **[Item](../shared.md#alternative-to-strava-496805f8)** Alternative to Strava
+- **[Summary](../shared.md#privacy-label-cd25bcbe)** Privacy label
+- **[Text](../shared.md#data-categories-on-the-hub-label-inclu-922add87)** Data categories on the Hub label include contact details, health and fitness, location, identifiers, sensitive information, user content.
+- **[Link](../shared.md#steam-headless-c8535ac6)** Steam Headless
+- **[Item](../shared.md#alternative-to-geforce-now-f8d0a0f8)** Alternative to GeForce Now
+- **[Summary](../shared.md#privacy-label-cd25bcbe)** Privacy label
+- **[Text](../shared.md#data-categories-on-the-hub-label-inclu-06d4cc82)** Data categories on the Hub label include identifiers, usage data.
+- **[Link](../shared.md#immich-9412e72e)** Immich
+- **[Item](../shared.md#alternative-to-google-photos-aa27cf4f)** Alternative to Google Photos
+- **[Summary](../shared.md#privacy-label-cd25bcbe)** Privacy label
+- **[Text](../shared.md#data-categories-on-the-hub-label-inclu-bcff18e2)** Data categories on the Hub label include identifiers, user content, sensitive information, location.
+- **[Link](../shared.md#frigate-744634a2)** Frigate
+- **[Item](../shared.md#alternative-to-ring-0bc7cbd1)** Alternative to Ring
+- **[Summary](../shared.md#privacy-label-cd25bcbe)** Privacy label
+- **[Text](../shared.md#data-categories-on-the-hub-label-inclu-1a73a256)** Data categories on the Hub label include identifiers, sensitive information, user content.
+- **[Link](../shared.md#hortusfox-eccaa0ab)** HortusFox
+- **[Summary](../shared.md#privacy-label-cd25bcbe)** Privacy label
+- **[Text](../shared.md#data-categories-on-the-hub-label-inclu-9357c6b9)** Data categories on the Hub label include identifiers, contact details, user content, location.
+- **[Link](../shared.md#anythingllm-fc9085f7)** AnythingLLM
+- **[Summary](../shared.md#privacy-label-cd25bcbe)** Privacy label
+- **[Text](../shared.md#data-categories-on-the-hub-label-inclu-15bbe1eb)** Data categories on the Hub label include user content, identifiers.
+- **[Link](../shared.md#wingfit-94443602)** Wingfit
+- **[Summary](../shared.md#privacy-label-cd25bcbe)** Privacy label
+- **[Text](../shared.md#data-categories-on-the-hub-label-inclu-28dc0543)** Data categories on the Hub label include health and fitness, user content.
+- **[Text](../shared.md#the-other-apps-in-these-stories-are-ma-a08556b9)** The other apps in these stories are made by other people, most of them open-source projects. Companion Intelligence did not make them. A logo belongs to its project. It shows which app is named beside it.
+- **[H2](../shared.md#how-it-runs-934baec2)** How it runs
+- **[Text](../shared.md#two-pieces-do-the-work-one-runs-on-the-7fb99b20)** Two pieces do the work. One runs on the Core. The other keeps track of your devices.
+- **[H3](../shared.md#companion-hub-31815573)** Companion Hub
+- **[Text](../shared.md#companion-hub-is-where-you-install-app-b2c8f73b)** Companion Hub is where you install apps on the Core. Pick one in the Companion Hub store and Hub sets it up. Installing apps uses the internet.
+- **[Item](../shared.md#real-screenshot-of-companion-hub-from-b7dc3acb)** Real screenshot of Companion Hub from a product tutorial capture. Not a recording of this family.
+- **[Item](../shared.md#real-screenshot-of-companion-hub-from-09564aa9)** Real screenshot of Companion Hub from a product tutorial capture, with sample data. The disk, CPU and memory figures are the capture machine's, not a Companion Core spec. Not a recording of this family.
+- **[H3](../shared.md#companion-account-8e331b8d)** Companion account
+- **[Text](../shared.md#your-companion-account-pairs-your-devi-fb9fa02f)** Your Companion account pairs your devices with the Hub and lists them. The apps and their files stay on the Core.
+- **[Item](../shared.md#real-screenshot-of-the-companion-accou-bfc622cc)** Real screenshot of the Companion account page from a product tutorial capture, with sample data. Not a recording of this family.
+- **[Item](../shared.md#real-screenshot-of-the-companion-accou-bfc622cc)** Real screenshot of the Companion account page from a product tutorial capture, with sample data. Not a recording of this family.
+- **[H2](../shared.md#how-the-core-starts-ccfdd1c1)** How the Core starts
+- **[Item](../shared.md#1-6b86b273)** 1
+- **[H3](../shared.md#plug-it-in-1afed767)** Plug it in.
+- **[Text](../shared.md#the-parcel-holds-the-companion-core-a-04829dfe)** The parcel holds the Companion Core, a power cable, a quick-start guide and a recovery USB drive. Companion OS is already on its drive. Plug it in and press the button.
+- **[Item](../shared.md#2-d4735e3a)** 2
+- **[H3](../shared.md#join-its-wi-fi-7ec6b2ef)** Join its Wi-Fi.
+- **[Text](../shared.md#the-core-opens-its-own-wi-fi-network-j-ea545501)** The Core opens its own Wi-Fi network. Join it from a phone, choose your home network from the list and enter its password.
+- **[Item](../shared.md#3-4e074085)** 3
+- **[H3](../shared.md#pick-your-apps-and-run-a439eea5)** Pick your apps and run.
+- **[Text](../shared.md#in-the-companion-hub-store-pick-your-f-10abb153)** In the Companion Hub store, pick your first agents and apps. Then walk away. Installing apps uses the internet.
+- **[Text](../shared.md#internet-steps-text)** Some steps use the internet: installing apps from the Companion Hub store, and any website or messaging service your agent talks to.
+- **[Link](../shared.md#previous-family-1bf2f121)** Previous family
+- **[Link](../shared.md#the-brennan-family-of-merrow-ford-a79b427d)** The Brennan family of Merrow Ford
+- **[Link](../shared.md#next-family-540b4600)** Next family
+- **[Link](../shared.md#the-kovacs-family-b5efac68)** The Kovacs family
+- **[H2](../shared.md#signoff-text)** UnCloud your life.
+- **Text** Your invoices, code and homework can live on a Companion Core in your own home. Start in the Companion Hub store, and pick your first apps.
+- **[Link](../shared.md#compare-alternatives)** Compare alternatives
+- **[Link](../shared.md#core-cta)** See Companion Core
+- **[Link](../shared.md#open-the-picture-at-full-size-f0d3b002)** Open the picture at full size
+- **[Button](../shared.md#close-7d9eb7ac)** Close
+- **[Link](../shared.md#take-tour)** Take the tour
+- **[Text](../shared.md#companion-intelligence-1b68ac15)** Companion Intelligence
+- **[Link](../shared.md#virtual-homes-93705c23)** Virtual homes
+- **[Link](../shared.md#ci-computer-d66bf7ec)** ci.computer
+- **[Link](../shared.md#buy-companion-core-93138143)** Buy Companion Core
+- **[Link](../shared.md#download-companion-9135e363)** Download Companion
+- **[Link](../shared.md#docs-7af023c4)** Docs
+- **[Link](../shared.md#companion-hub-store-12568a5a)** Companion Hub store
+- **[Link](../shared.md#privacy-54a57c31)** Privacy
+- **[Link](../shared.md#terms-ede54899)** Terms
+- **[Text](../shared.md#fictional-family-text)** Fictional family. Real software.
+- **[Text](../shared.md#the-families-on-this-site-are-made-up-4c39c65d)** The families on this site are made up. They are not customers.
+- **[Text](../shared.md#launch-not-offer-text)** This site is not an offer for sale. See ci.computer for current Companion Core models and product details.
+- **[Text](../shared.md#scripted-scenes-text)** Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.
+- **[Text](../shared.md#stylised-art-text)** The Companion Core is drawn as a stylised illustration, not a photograph.
+- **[Text](../shared.md#attribution-agents-text)** Hermes is from Nous Research. OpenClaw is from the OpenClaw Foundation. Companion Hub packages both.
+- **[Text](../shared.md#not-frontier-text)** A Core runs capable open models, not the largest frontier models. If you need the best model in the world this month, a subscription buys that.
+- **[Text](../shared.md#apps-availability-text)** Apps shown are in the Companion Hub store at the time of writing. Availability can change.
+- **[Text](../shared.md#names-owners-text)** Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied.
+- **[Text](../shared.md#names-logos-owners-text)** Product names, logos and brands are the property of their owners. Naming them does not imply endorsement.
+- **[Text](../shared.md#the-home-is-4fd2f4a6)** The home is
+- **[Link](../shared.md#modern-asymmetry-house-c55e8aba)** Modern Asymmetry House
+- **[Text](../shared.md#2026-lifescope-inc-dba-companion-intel-3d9cef2e)** © 2026 LifeScope Inc., DBA Companion Intelligence.
+
+## Metadata
+
+- **[Title](../shared.md#the-adeniran-family-virtual-homes-comp-7cf58885)** The Adeniran family · Virtual homes · Companion Intelligence
+- **[description](../shared.md#a-tall-lakeside-house-four-people-and-05f5a8b2)** A tall lakeside house, four people and one Companion Core on a credenza. Fictional family. Real software.
+- **[og:title](../shared.md#the-adeniran-family-virtual-homes-comp-7cf58885)** The Adeniran family · Virtual homes · Companion Intelligence
+- **[og:description](../shared.md#a-tall-lakeside-house-four-people-and-05f5a8b2)** A tall lakeside house, four people and one Companion Core on a credenza. Fictional family. Real software.
+- **[og:image:alt](../shared.md#an-aerial-view-of-the-adeniran-family-6cb24096)** An aerial view of the Adeniran family home, rendered in the browser. Fictional family. Real software.
+- **[twitter:title](../shared.md#the-adeniran-family-virtual-homes-comp-7cf58885)** The Adeniran family · Virtual homes · Companion Intelligence
+- **[twitter:description](../shared.md#a-tall-lakeside-house-four-people-and-05f5a8b2)** A tall lakeside house, four people and one Companion Core on a credenza. Fictional family. Real software.
+
+## Accessibility and tooltips
+
+- **[aria-label](../shared.md#companion-intelligence-1b68ac15)** Companion Intelligence
+- **[aria-label](../shared.md#site-fa795581)** Site
+- **aria-label** Take the tour of the Adeniran family home, in 3D
+- **[alt](../shared.md#an-aerial-view-of-the-adeniran-family-6cb24096)** An aerial view of the Adeniran family home, rendered in the browser. Fictional family. Real software.
+- **[aria-label](../shared.md#the-family-55bb6cb1)** The family
+- **aria-label** Folake, Organiser
+- **aria-label** Kunle, Builder
+- **aria-label** Tobi, Gamer
+- **aria-label** Ife, Learner
+- **[aria-label](../shared.md#hermes-on-companion-hub-opens-in-a-new-c80a0ba2)** Hermes on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#hermes-logo-e05baf22)** Hermes logo
+- **[aria-label](../shared.md#akaunting-on-companion-hub-opens-in-a-b9147553)** Akaunting on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#akaunting-logo-a5065d39)** Akaunting logo
+- **[aria-label](../shared.md#paperless-ngx-on-companion-hub-opens-i-f9dfcb45)** Paperless-ngx on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#paperless-ngx-logo-b4eaf696)** Paperless-ngx logo
+- **[aria-label](../shared.md#obsidian-on-companion-hub-opens-in-a-n-294a517f)** Obsidian on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#obsidian-logo-9ab3e5eb)** Obsidian logo
+- **[aria-label](../shared.md#akaunting-on-companion-hub-opens-in-a-b9147553)** Akaunting on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#akaunting-logo-a5065d39)** Akaunting logo
+- **aria-label** Watch this moment, Thursday’s invoice deadline
+- **[aria-label](../shared.md#paperless-ngx-on-companion-hub-opens-i-f9dfcb45)** Paperless-ngx on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#paperless-ngx-logo-b4eaf696)** Paperless-ngx logo
+- **aria-label** Watch this moment, A shoebox of till receipts
+- **[aria-label](../shared.md#hermes-on-companion-hub-opens-in-a-new-c80a0ba2)** Hermes on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#hermes-logo-e05baf22)** Hermes logo
+- **aria-label** Watch this moment, Marlow drafts a client reply
+- **[aria-label](../shared.md#obsidian-on-companion-hub-opens-in-a-n-294a517f)** Obsidian on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#obsidian-logo-9ab3e5eb)** Obsidian logo
+- **[aria-label](../shared.md#anythingllm-on-companion-hub-opens-in-ef9f3e69)** AnythingLLM on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#anythingllm-logo-d9c1bb2a)** AnythingLLM logo
+- **aria-label** Watch this moment, Ife gets unstuck in chemistry
+- **[aria-label](../shared.md#akaunting-on-companion-hub-opens-in-a-b9147553)** Akaunting on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#akaunting-logo-a5065d39)** Akaunting logo
+- **aria-label** Watch this moment, A receipt for the new probe
+- **[aria-label](../shared.md#navidrome-on-companion-hub-opens-in-a-b5f550dc)** Navidrome on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#navidrome-logo-329a92c0)** Navidrome logo
+- **[aria-label](../shared.md#gitea-on-companion-hub-opens-in-a-new-282e97f1)** Gitea on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#gitea-logo-dee6f135)** Gitea logo
+- **[aria-label](../shared.md#hermes-on-companion-hub-opens-in-a-new-c80a0ba2)** Hermes on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#hermes-logo-e05baf22)** Hermes logo
+- **[aria-label](../shared.md#endurain-on-companion-hub-opens-in-a-n-4e76c8ad)** Endurain on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#endurain-logo-abc6673d)** Endurain logo
+- **[aria-label](../shared.md#frigate-on-companion-hub-opens-in-a-ne-935ac490)** Frigate on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#frigate-logo-604f5db4)** Frigate logo
+- **[aria-label](../shared.md#navidrome-on-companion-hub-opens-in-a-b5f550dc)** Navidrome on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#navidrome-logo-329a92c0)** Navidrome logo
+- **aria-label** Watch this moment, Kunle plays the choir album
+- **[aria-label](../shared.md#gitea-on-companion-hub-opens-in-a-new-282e97f1)** Gitea on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#gitea-logo-dee6f135)** Gitea logo
+- **aria-label** Watch this moment, Kunle files a bug against himself
+- **[aria-label](../shared.md#hermes-on-companion-hub-opens-in-a-new-c80a0ba2)** Hermes on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#hermes-logo-e05baf22)** Hermes logo
+- **aria-label** Watch this moment, The same test fails twice
+- **[aria-label](../shared.md#endurain-on-companion-hub-opens-in-a-n-4e76c8ad)** Endurain on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#endurain-logo-abc6673d)** Endurain logo
+- **[aria-label](../shared.md#wingfit-on-companion-hub-opens-in-a-ne-acecade1)** Wingfit on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#wingfit-logo-9f3babb4)** Wingfit logo
+- **aria-label** Watch this moment, How far was the ride?
+- **[aria-label](../shared.md#frigate-on-companion-hub-opens-in-a-ne-935ac490)** Frigate on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#frigate-logo-604f5db4)** Frigate logo
+- **aria-label** Watch this moment, Did the parts arrive?
+- **[aria-label](../shared.md#grocy-on-companion-hub-opens-in-a-new-da1e6fc6)** Grocy on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#grocy-logo-8a233540)** Grocy logo
+- **[aria-label](../shared.md#steam-headless-on-companion-hub-opens-79718ff7)** Steam Headless on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#steam-headless-logo-3b4d354f)** Steam Headless logo
+- **[aria-label](../shared.md#immich-on-companion-hub-opens-in-a-new-810b2ba4)** Immich on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#immich-logo-701a3f75)** Immich logo
+- **[aria-label](../shared.md#grocy-on-companion-hub-opens-in-a-new-da1e6fc6)** Grocy on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#grocy-logo-8a233540)** Grocy logo
+- **aria-label** Watch this moment, Melon seeds for gran’s egusi
+- **[aria-label](../shared.md#steam-headless-on-companion-hub-opens-79718ff7)** Steam Headless on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#steam-headless-logo-3b4d354f)** Steam Headless logo
+- **aria-label** Watch this moment, Tobi opens Steam on the Core
+- **[aria-label](../shared.md#immich-on-companion-hub-opens-in-a-new-810b2ba4)** Immich on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#immich-logo-701a3f75)** Immich logo
+- **aria-label** Watch this moment, Tobi finds the lake pictures
+- **[aria-label](../shared.md#open-a-larger-screenshot-immich-8d7e4891)** Open a larger screenshot, Immich
+- **[alt](../shared.md#immich-photo-library-welcome-page-in-a-35393987)** Immich photo library welcome page in a browser
+- **[aria-label](../shared.md#readeck-on-companion-hub-opens-in-a-ne-273741f6)** Readeck on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#readeck-logo-d8c7b870)** Readeck logo
+- **[aria-label](../shared.md#libretranslate-on-companion-hub-opens-fb976125)** LibreTranslate on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#libretranslate-logo-4580d185)** LibreTranslate logo
+- **[aria-label](../shared.md#homehub-on-companion-hub-opens-in-a-ne-6192342d)** HomeHub on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#homehub-logo-a7f3f2f0)** HomeHub logo
+- **[aria-label](../shared.md#hortusfox-on-companion-hub-opens-in-a-22d4e36f)** HortusFox on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#hortusfox-logo-38cfbc8a)** HortusFox logo
+- **[aria-label](../shared.md#readeck-on-companion-hub-opens-in-a-ne-273741f6)** Readeck on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#readeck-logo-d8c7b870)** Readeck logo
+- **aria-label** Watch this moment, Why does the lake rise?
+- **[aria-label](../shared.md#libretranslate-on-companion-hub-opens-fb976125)** LibreTranslate on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#libretranslate-logo-4580d185)** LibreTranslate logo
+- **aria-label** Watch this moment, Does the postcard still make sense?
+- **[aria-label](../shared.md#homehub-on-companion-hub-opens-in-a-ne-6192342d)** HomeHub on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#homehub-logo-a7f3f2f0)** HomeHub logo
+- **aria-label** Watch this moment, Ife dates the leftover chicken
+- **[aria-label](../shared.md#hortusfox-on-companion-hub-opens-in-a-22d4e36f)** HortusFox on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#hortusfox-logo-38cfbc8a)** HortusFox logo
+- **aria-label** Watch this moment, Ife waters the lavender
+- **[aria-label](../shared.md#open-a-larger-screenshot-hortusfox-9098f15b)** Open a larger screenshot, HortusFox
+- **[alt](../shared.md#hortusfox-dashboard-in-a-browser-8b087cc9)** HortusFox dashboard in a browser
+- **[aria-label](../shared.md#the-home-in-numbers-ec5771c9)** The home in numbers
+- **[aria-label](../shared.md#floors-f20080f9)** Floors
+- **aria-label** Podium plan. It scrolls sideways on a small screen.
+- **title** Kunle, Garage
+- **aria-label** Kunle, in the garage. Go to Kunle’s story
+- **[aria-label](../shared.md#main-floor-plan-it-scrolls-sideways-on-36d9119c)** Main floor plan. It scrolls sideways on a small screen.
+- **title** Folake, Living room
+- **aria-label** Folake, in the living room. Go to Folake’s story
+- **title** Ife, Green bedroom
+- **aria-label** Ife, in the green bedroom. Go to Ife’s story
+- **[aria-label](../shared.md#upper-floor-plan-it-scrolls-sideways-o-339bc0da)** Upper floor plan. It scrolls sideways on a small screen.
+- **[aria-label](../shared.md#penthouse-plan-it-scrolls-sideways-on-336d9b60)** Penthouse plan. It scrolls sideways on a small screen.
+- **title** Tobi, Loft bedroom
+- **aria-label** Tobi, in the loft bedroom. Go to Tobi’s story
+- **[aria-label](../shared.md#hermes-on-companion-hub-opens-in-a-new-c80a0ba2)** Hermes on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#hermes-logo-e05baf22)** Hermes logo
+- **[aria-label](../shared.md#privacy-label-for-hermes-d5108544)** Privacy label for Hermes
+- **[aria-label](../shared.md#akaunting-on-companion-hub-opens-in-a-b9147553)** Akaunting on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#akaunting-logo-a5065d39)** Akaunting logo
+- **[aria-label](../shared.md#privacy-label-for-akaunting-f4416531)** Privacy label for Akaunting
+- **[aria-label](../shared.md#navidrome-on-companion-hub-opens-in-a-b5f550dc)** Navidrome on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#navidrome-logo-329a92c0)** Navidrome logo
+- **[aria-label](../shared.md#privacy-label-for-navidrome-b57f2049)** Privacy label for Navidrome
+- **[aria-label](../shared.md#paperless-ngx-on-companion-hub-opens-i-f9dfcb45)** Paperless-ngx on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#paperless-ngx-logo-b4eaf696)** Paperless-ngx logo
+- **[aria-label](../shared.md#privacy-label-for-paperless-ngx-0b0cc9d4)** Privacy label for Paperless-ngx
+- **[aria-label](../shared.md#obsidian-on-companion-hub-opens-in-a-n-294a517f)** Obsidian on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#obsidian-logo-9ab3e5eb)** Obsidian logo
+- **[aria-label](../shared.md#privacy-label-for-obsidian-02b74fd1)** Privacy label for Obsidian
+- **[aria-label](../shared.md#readeck-on-companion-hub-opens-in-a-ne-273741f6)** Readeck on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#readeck-logo-d8c7b870)** Readeck logo
+- **[aria-label](../shared.md#privacy-label-for-readeck-b1030ceb)** Privacy label for Readeck
+- **[aria-label](../shared.md#libretranslate-on-companion-hub-opens-fb976125)** LibreTranslate on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#libretranslate-logo-4580d185)** LibreTranslate logo
+- **[aria-label](../shared.md#privacy-label-for-libretranslate-02b889a6)** Privacy label for LibreTranslate
+- **[aria-label](../shared.md#homehub-on-companion-hub-opens-in-a-ne-6192342d)** HomeHub on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#homehub-logo-a7f3f2f0)** HomeHub logo
+- **[aria-label](../shared.md#privacy-label-for-homehub-cee529d0)** Privacy label for HomeHub
+- **[aria-label](../shared.md#grocy-on-companion-hub-opens-in-a-new-da1e6fc6)** Grocy on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#grocy-logo-8a233540)** Grocy logo
+- **[aria-label](../shared.md#privacy-label-for-grocy-d09cace8)** Privacy label for Grocy
+- **[aria-label](../shared.md#gitea-on-companion-hub-opens-in-a-new-282e97f1)** Gitea on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#gitea-logo-dee6f135)** Gitea logo
+- **[aria-label](../shared.md#privacy-label-for-gitea-e03b6d8e)** Privacy label for Gitea
+- **[aria-label](../shared.md#endurain-on-companion-hub-opens-in-a-n-4e76c8ad)** Endurain on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#endurain-logo-abc6673d)** Endurain logo
+- **[aria-label](../shared.md#privacy-label-for-endurain-f9ec6068)** Privacy label for Endurain
+- **[aria-label](../shared.md#steam-headless-on-companion-hub-opens-79718ff7)** Steam Headless on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#steam-headless-logo-3b4d354f)** Steam Headless logo
+- **[aria-label](../shared.md#privacy-label-for-steam-headless-ac79cd62)** Privacy label for Steam Headless
+- **[aria-label](../shared.md#immich-on-companion-hub-opens-in-a-new-810b2ba4)** Immich on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#immich-logo-701a3f75)** Immich logo
+- **[aria-label](../shared.md#privacy-label-for-immich-cc746351)** Privacy label for Immich
+- **[aria-label](../shared.md#frigate-on-companion-hub-opens-in-a-ne-935ac490)** Frigate on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#frigate-logo-604f5db4)** Frigate logo
+- **[aria-label](../shared.md#privacy-label-for-frigate-959b40c9)** Privacy label for Frigate
+- **[aria-label](../shared.md#hortusfox-on-companion-hub-opens-in-a-22d4e36f)** HortusFox on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#hortusfox-logo-38cfbc8a)** HortusFox logo
+- **[aria-label](../shared.md#privacy-label-for-hortusfox-11c519a6)** Privacy label for HortusFox
+- **[aria-label](../shared.md#anythingllm-on-companion-hub-opens-in-ef9f3e69)** AnythingLLM on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#anythingllm-logo-d9c1bb2a)** AnythingLLM logo
+- **[aria-label](../shared.md#privacy-label-for-anythingllm-1aa1bbed)** Privacy label for AnythingLLM
+- **[aria-label](../shared.md#wingfit-on-companion-hub-opens-in-a-ne-acecade1)** Wingfit on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#wingfit-logo-9f3babb4)** Wingfit logo
+- **aria-label** Privacy label for Wingfit
+- **[aria-label](../shared.md#open-a-larger-screenshot-companion-hub-b2484afa)** Open a larger screenshot, Companion Hub
+- **[alt](../shared.md#companion-hub-store-showing-the-featur-de86cf2e)** Companion Hub store showing the Featured apps
+- **[aria-label](../shared.md#open-a-larger-screenshot-companion-hub-b2484afa)** Open a larger screenshot, Companion Hub
+- **[alt](../shared.md#companion-hub-home-with-five-installed-40ae3f0e)** Companion Hub home with five installed apps and three system meters
+- **[aria-label](../shared.md#open-a-larger-screenshot-the-companion-83a4a30a)** Open a larger screenshot, the Companion account page
+- **[alt](../shared.md#companion-account-home-with-one-device-c94acd49)** Companion account home with one device and one app
+- **[aria-label](../shared.md#open-a-larger-screenshot-the-companion-83a4a30a)** Open a larger screenshot, the Companion account page
+- **[alt](../shared.md#companion-account-dialog-that-names-a-0d93159b)** Companion account dialog that names a new device
+- **[aria-label](../shared.md#other-families-f900e04e)** Other families
+- **[aria-label](../shared.md#screenshot-larger-26618002)** Screenshot, larger
+- **[aria-label](../shared.md#companion-intelligence-1b68ac15)** Companion Intelligence

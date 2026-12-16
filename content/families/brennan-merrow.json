@@ -402,8 +402,8 @@
         "side": "left"
       },
       "popup": {
-        "title": "Thursday survives the sleeve",
-        "body": "A sleeve wipes Thursday off the whiteboard. Its twin in Yuvomi on the Core still has the dentist and the dinner.",
+        "title": "Thursday disappears from the whiteboard",
+        "body": "A sleeve wipes Thursday off the kitchen whiteboard. The family checks Yuvomi for the dental appointment and dinner plans.",
         "chips": [
           "Yuvomi"
         ]
@@ -452,8 +452,8 @@
         "side": "left"
       },
       "popup": {
-        "title": "The range hood hums its last",
-        "body": "When the range hood stops humming, the warranty is in Papra, added from the old Drive folder. The family's receipts, warranties and contracts are archived there, on the Core.",
+        "title": "Is the hood under warranty?",
+        "body": "The range hood stops working. The family finds its warranty in Papra, alongside the receipts and contracts they moved to the Core.",
         "chips": [
           "Papra",
           "alternative to Google Drive"
@@ -498,8 +498,8 @@
         "side": "left"
       },
       "popup": {
-        "title": "A note for every vocab test",
-        "body": "At the glass table, Jean writes a note for each French test, with the words she missed. Memos keeps them as Markdown on the Core, not in a notes service.",
+        "title": "Which words did Jean miss?",
+        "body": "At the glass table, Jean lists the words she missed on her French test. She revisits her notes in Memos before the next one.",
         "chips": [
           "Memos",
           "alternative to Google Keep"
@@ -541,8 +541,8 @@
         "side": "left"
       },
       "popup": {
-        "title": "The homework site comes back",
-        "body": "Jean's vocabulary site stops loading on the sofa. John adds it to the Pi-hole allow list, and the page opens.",
+        "title": "Jean’s vocabulary site reopens",
+        "body": "Jean settles on the sofa to study, but her vocabulary site won’t load. John adds it to the Pi-hole allow list. The page opens.",
         "chips": [
           "Pi-hole",
           "alternative to NextDNS"
@@ -641,8 +641,8 @@
         "side": "left"
       },
       "popup": {
-        "title": "Three paces from bed to desk",
-        "body": "Jean's school concert video is too big for the family chat. Steve sends it past the old rocking horse with PairDrop, served by the Core, over the home Wi-Fi.",
+        "title": "Too big for the family chat",
+        "body": "Jean needs the concert video on her school laptop. At the desk, Steve sends it from his phone with PairDrop over the home Wi-Fi.",
         "chips": [
           "PairDrop",
           "alternative to AirDrop"
@@ -691,7 +691,7 @@
       },
       "popup": {
         "title": "The shared room, drawn to scale",
-        "body": "Jean measures her shared room for a maths scale drawing. draw.io opens from the Core, and she draws the beds, the desk and the shelf.",
+        "body": "Jean usually draws diagrams in Lucidchart. Today she opens draw.io from the Core and draws her bedroom to scale. Will the shelf fit?",
         "chips": [
           "draw.io",
           "alternative to Lucidchart"
@@ -738,7 +738,7 @@
         "side": "right"
       },
       "popup": {
-        "title": "Three names for John",
+        "title": "Three tools for computing club",
         "body": "Jean searches Spellbook on the Core for a computing club project. She copies three tool names onto a card for John to read at dinner.",
         "chips": [
           "Spellbook"
@@ -793,8 +793,8 @@
         "side": "left"
       },
       "popup": {
-        "title": "The set text joins the library",
-        "body": "The school sends the set text as a file. Jean keeps it in a Koodo Reader library on the Core. She reads it on the beanbag by the shelf.",
+        "title": "Jean marks a passage for class",
+        "body": "At the desk, Jean opens the school ebook in Koodo Reader. She highlights the lines she wants to discuss in class.",
         "chips": [
           "Koodo Reader",
           "alternative to Apple Books"
@@ -942,8 +942,8 @@
         "side": "auto"
       },
       "popup": {
-        "title": "The old account closes last",
-        "body": "Before Sally closes her old password account, she opens every client sign-in from the new vault. VaultWarden runs on the Core and works with the Bitwarden apps.",
+        "title": "Sally tests the new vault",
+        "body": "Sally checks each client sign-in in the Bitwarden apps before closing her old account. VaultWarden keeps the new vault on the Core.",
         "chips": [
           "VaultWarden",
           "alternative to LastPass"
@@ -996,8 +996,8 @@
         "side": "right"
       },
       "popup": {
-        "title": "Invoice day reuses an old quote",
-        "body": "On the last Friday, Sally turns her tracked hours into invoices in Invoice Ninja. March's quote is there too, so she copies its rate into the new one.",
+        "title": "What rate did Sally quote?",
+        "body": "Sally checks the rate in March's quote. In Invoice Ninja, she uses that rate and her tracked hours to prepare this month's invoice.",
         "chips": [
           "Invoice Ninja",
           "alternative to FreshBooks"
@@ -1069,7 +1069,7 @@
       "chapter": "garage",
       "member": "john",
       "category": "productivity",
-      "segment": "consumer",
+      "segment": "small-business",
       "app": {
         "id": "code-server",
         "replaces": [
@@ -1088,20 +1088,20 @@
         "side": "right"
       },
       "popup": {
-        "title": "One extension comes from outside",
-        "body": "John writes a cut-list script in Code Server at the workbench, and its folder sits on the Core. The one extension he adds comes from an outside registry.",
+        "title": "The joiner needs shorter shelves",
+        "body": "A joiner needs shorter shelves for a shop fitting. John adjusts the cut-list script in Code Server on the Core. His extension comes from an outside registry.",
         "chips": [
           "Code Server",
           "alternative to Cursor"
         ]
       },
       "detail": {
-        "before": "John coded in Cursor on the laptop, and the project folder lived on that one machine.",
-        "after": "Code Server gives John the editor in a browser tab. The editor and his files are on the Core, and extensions are fetched from an outside registry.",
+        "before": "John kept the joiner’s script on the laptop where he wrote it in Cursor. He needed that laptop for every change to the order.",
+        "after": "Code Server keeps the editor and the cut-list files on the Core. John opens the project in a browser at the workbench.",
         "steps": [
-          "Open the editor in a browser",
-          "Open the cut-list folder",
-          "Add the one extension he needs"
+          "Open the joiner’s project in the browser",
+          "Enter the new shelf lengths",
+          "Check the cut list against the order"
         ],
         "fact": "Code Server runs VS Code in your browser, with the editor and your files on your Core."
       }
@@ -1135,8 +1135,8 @@
         "side": "left"
       },
       "popup": {
-        "title": "Shelf-jig lands in Gitea",
-        "body": "John's last push today, a branch called shelf-jig, lands in Gitea on the Core, issues and pull requests beside it.",
+        "title": "John pushes the shelf-jig branch",
+        "body": "Before leaving the garage, John pushes his shelf-jig branch to Gitea. The Core holds the code, issues and pull requests.",
         "chips": [
           "Gitea",
           "alternative to GitHub"
@@ -1182,8 +1182,8 @@
         "side": "auto"
       },
       "popup": {
-        "title": "Quill fills in the order form",
-        "body": "Quill opens the supplier's order form and fills it in for the shelf brackets John needs. John checks every field, then sends it himself.",
+        "title": "Brackets for the new shelves",
+        "body": "While the washing machine runs, Quill fills in the supplier's form for shelf brackets. John checks each field and sends the order himself.",
         "chips": [
           "OpenClaw"
         ],
@@ -1209,7 +1209,7 @@
       "chapter": "garage",
       "member": "john",
       "category": "home",
-      "segment": "consumer",
+      "segment": "small-business",
       "app": {
         "id": "duplicati",
         "replaces": [
@@ -1233,20 +1233,20 @@
         "side": "left"
       },
       "popup": {
-        "title": "The spare lives in the garage",
-        "body": "Duplicati backs up the Core's folders, with encryption, to a local disk John has labelled. He keeps the disk in the garage cube storage, a floor away from the Core.",
+        "title": "A second copy of the invoices",
+        "body": "John backs up Sally’s invoice folder with Duplicati. He checks the copy before returning the labelled drive to the garage.",
         "chips": [
           "Duplicati",
           "alternative to Carbonite"
         ]
       },
       "detail": {
-        "before": "Backups went to a Carbonite account, and the second copy lived with that service.",
-        "after": "Duplicati backs up the Core's folders with encryption to a local drive that John labels. The Core keeps the files, and the drive keeps the second copy.",
+        "before": "The practice kept its second copy of the invoices in a Carbonite account.",
+        "after": "Duplicati encrypts the practice’s invoice files as it backs them up from the Core to a local drive. John keeps the drive downstairs.",
         "steps": [
           "Plug the labelled drive into the Core",
-          "Set the backup in Duplicati",
-          "Carry the drive down to the garage"
+          "Back up the invoice folder in Duplicati",
+          "Check the backup before putting the drive away"
         ],
         "fact": "Duplicati backs up your files with encryption before they leave your Core."
       }
@@ -1281,8 +1281,8 @@
         "side": "left"
       },
       "popup": {
-        "title": "The game runs by the whiteboard",
-        "body": "Steve's game runs on the Core, beside the kitchen whiteboard. He signs in with his own Valve account, and the den TV shows it.",
+        "title": "Steve plays on the den TV",
+        "body": "Steve signs into his Valve account. Steam Headless runs his game on the kitchen Core. He plays in the browser on the den TV.",
         "chips": [
           "Steam Headless",
           "alternative to GeForce Now"
@@ -1331,8 +1331,8 @@
         "side": "right"
       },
       "popup": {
-        "title": "The take loses its count-in",
-        "body": "The count-in comes off Steve's drum take in AudioMass, in a browser tab. The Core serves the editor, and he saves the file where he chooses.",
+        "title": "Steve trims the drum track",
+        "body": "Steve opens AudioMass in his browser and cuts the count-in from his drum track. He chooses where to save the finished take.",
         "chips": [
           "AudioMass",
           "alternative to TwistedWave"
@@ -1372,8 +1372,8 @@
         "eye": "standing"
       },
       "popup": {
-        "title": "Same stone, same lavender, three summers",
-        "body": "Every August Jean takes one picture of the lavender from the same stepping stone. PhotoPrism lines the three summers up on the Core, and adding the next one uploads nothing.",
+        "title": "Three summers of lavender",
+        "body": "Every August, Jean photographs the lavender from the same stepping stone. In PhotoPrism, she compares three summers of pictures from the family library.",
         "chips": [
           "PhotoPrism",
           "alternative to iCloud Photos"
@@ -1405,8 +1405,8 @@
         "from": "left"
       },
       "popup": {
-        "title": "One Core, four different days",
-        "body": "A craft room, a workbench, a den and a shared bedroom, on one Companion Core."
+        "title": "Upstairs by the whiteboard",
+        "body": "The kitchen Core holds the family calendar and John’s code. Downstairs, Steve uses it for games."
       },
       "film": true
     }
@@ -1419,7 +1419,6 @@
     }
   },
   "notes": [
-    "garage-code uses Code Server, which has no QA screenshot: the owner has signed it off in content/story/reviewed.json (slug brennan-merrow, at garage-code, app-qa-screenshot). Not edited here.",
     "Told in the v3 shape: 17 of 21 room beats are pair beats naming a service from content/story/services.json; the four pair-less ones are the Yuvomi whiteboard twin, Spellbook, the Companion Memory draft and Quill's order form.",
     "Age rule 16: Jean (14) and Steve (16) use no chat model or agent in their own beats; Juniper and Quill work only for Sally and John, who approve every result.",
     "Honest edges carried: Steam needs a Valve account; Pi-hole forwards unblocked lookups to the family's DNS provider; Listmonk sends through an outside mail provider; a photo library is not a backup, so John copies to a local drive.",

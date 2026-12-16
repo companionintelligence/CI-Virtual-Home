@@ -251,7 +251,8 @@ test('without --offices: no office file, no switcher; with it: five files more, 
   const changed = A.filter((f) => sha(path.join(off, f)) !== sha(path.join(on, f)));
   const injected = A.filter((f) => f === 'index.html' || f === '404.html' || /^(homes|family)\/[^/]+\.html$/.test(f));
   assert.deepEqual(changed, injected, 'only the pages that carry a header changed');
-  assert.ok(injected.length >= 70, `${injected.length} pages`);
+  const published = JSON.parse(fs.readFileSync(path.join(off, 'content/houses/index.json'), 'utf8')).houses;
+  assert.equal(injected.length, 2 + published.length * 2, 'gallery, 404, a page per published home and family');
   for (const f of ['sitemap.xml', 'robots.txt', '_headers', 'room-creator.html']) assert.equal(sha(path.join(off, f)), sha(path.join(on, f)), `${f} is the same bytes with the flag`);
   assert.ok(!/office|company/i.test(fs.readFileSync(path.join(on, 'sitemap.xml'), 'utf8') + fs.readFileSync(path.join(on, 'robots.txt'), 'utf8')), 'nothing of the office is in the sitemap or robots.txt');
   for (const f of injected) {

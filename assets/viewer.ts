@@ -36,9 +36,15 @@
 // (fitFov: halfway, in log terms, between keeping the vertical and keeping the horizontal field), after the page's
 // applySplineFrame has set the shot's own. The eye path is the shot's; only how much of it the lens takes in
 // changes, so a phone sees the house at the door and the Core with its desk at the end.
+import { cameraClock } from './camera-clock.js';
 import { displayName } from './home-names.js';
 import { createGlassSwap } from './viewer-glass.js';
 import { bakeStatic, restoreStatic } from './viewer-batch.js';
+import { createFinish } from './viewer-finish.js';
+import { createViewerSky } from './viewer-sky.js';
+import { createViewerWater } from './viewer-water.js';
+import { daylight } from './viewer-daylight.js';
+import { mountImmersive } from './immersive.js';
 // the fine print each panel owes, from claims.json's words (assets/story/fine-print.ts: one rule table for the page writers and the player)
 import { CLAIMS_SNAPSHOT, coreLine, disclosureText, finePrintHtml, finePrintItems } from './story/fine-print.js';
 
@@ -56,6 +62,7 @@ type Api = {
   lighting: () => string;
   setLighting: (name: string) => void;
   hideEditorHelpers: () => void;
+  resize: () => void;
   render: (hq: boolean) => void;
 };
 
@@ -136,14 +143,14 @@ const fmtWhole = (s: number): string => clock(Math.round(s));
 // A shot's vertical field of view, widened for a window narrower than the 16:9 it was framed for: the geometric
 // mean of keeping the vertical field (a 9:19.5 phone would see a 19° sliver across) and keeping the horizontal
 // one (a 108° fisheye), so a phone held upright takes in about twice the width it would, capped at 80°.
-function fitFov(fov: number, aspect: number): number {
+export function fitFov(fov: number, aspect: number): number {
   if (!(aspect > 0) || aspect >= REF_ASPECT) return fov;
   const k = Math.sqrt(REF_ASPECT / aspect);
   return Math.min(80, (2 * Math.atan(Math.tan((fov * Math.PI) / 360) * k) * 180) / Math.PI);
 }
 const FLY_KEYS = new Set(['w', 'a', 's', 'd', 'q', 'e', 'arrowup', 'arrowdown']);
 // the parameters the player and the tour write themselves; any other one in the address is kept by url() (assets/story/url.ts OWN_PARAMS is the same list)
-const OWN_PARAMS = new Set(['mode', 'house', 'family', 'shot', 't', 'tod', 'play', 'beat', 'member']);
+const OWN_PARAMS = new Set(['mode', 'house', 'family', 'shot', 't', 'tod', 'play', 'beat', 'member', 'entry']);
 const titleCase = (k: string): string => k.replace(/[-_]+/g, ' ').replace(/^\w/, c => c.toUpperCase());
 function shotLabel(key: string, preset: any): string {
   const type = preset.type || key;
@@ -244,6 +251,7 @@ export function mountViewer(api: Api) {
         <button class="vh-iconbtn vh-more" data-act="more" aria-label="More controls" aria-expanded="false" aria-controls="vh-tools" title="Speed, path, fly, quality">${icon('more')}</button>
         <div class="vh-tools" id="vh-tools" role="group" aria-label="Playback">
           <button class="vh-tool" data-act="speed" aria-label="Playback speed" title="Playback speed">${icon('gauge', 'vh-show-compact')}<span class="vh-show-compact">Speed</span><b class="vh-speed-val">1×</b></button>
+          <button class="vh-tool vh-hour" data-act="hour" hidden></button>
           <button class="vh-tool" data-act="path" aria-pressed="false" title="Show the camera path  P">${icon('route')}<span>Path</span></button>
           <button class="vh-tool" data-act="fly" aria-pressed="false" title="Fly the camera yourself  F">${icon('fly')}<span>Fly</span></button>
           <button class="vh-tool" data-act="hq" aria-pressed="false" title="Best quality: ambient occlusion, bloom and colour grading. Slower on most devices.">${icon('sparkles', 'vh-i-hq')}${icon('loader', 'vh-i-busy')}<span>Best quality</span></button>
@@ -320,6 +328,8 @@ export function mountViewer(api: Api) {
   const glass = createGlassSwap(THREE, api.scene, !no.has('glass'));
   let tod: string | null = null;   // the viewer's choice; null = the house's own hour
   let ready = false;
+  let demoDirty = false;     // local prop changes don't reapply the underlying camera track
+  const dismissDemo = () => { if (root.hasAttribute('data-demo')) root.dispatchEvent(new Event('vh-dismiss-demo')); };
   let dirty = true;          // something changed: draw a frame even while paused
   let loadToken = 0;
   let scrubbing = false;
@@ -390,10 +400,10 @@ export function mountViewer(api: Api) {
   // frame function (frameAt(t, aspect) → { eye, target }, a shot with per-waypoint timing) is sampled through
   // it, so the drawn path is the one the camera flies; otherwise the page's eye and target splines are.
   function tracePath(): { eyes: any[]; targets: any[]; rays: any[] } {
-    const p = shot!.preset;
-    const { eye, target } = api.splines();
-    const at = typeof p.frameAt === 'function'
-      ? (t: number) => { const f = p.frameAt(t, camera.aspect); return [f.eye.clone(), f.target.clone()]; }
+    const { eye, target, shot: active } = api.splines();
+    const frameAt = active?.frameAt ?? shot!.preset.frameAt;
+    const at = frameAt
+      ? (t: number) => { const f = frameAt(t, camera.aspect); return [f.eye.clone(), f.target.clone()]; }
       : eye && target ? (t: number) => [eye.getPointAt(t), target.getPointAt(t)] : null;
     if (!at) return { eyes: [], targets: [], rays: [] };
     const N = 480, eyes: any[] = [], targets: any[] = [], rays: any[] = [];
@@ -498,6 +508,8 @@ export function mountViewer(api: Api) {
   const sharePages = (document.querySelector('meta[name="vh-share"]') as HTMLMetaElement | null)?.content || '';
   function shareUrl(): string {
     const fam = storyFamily();
+    // Link to the film's public route, without forwarding visitor-specific click IDs.
+    if (fam && root.dataset.film) return new URL('./s/' + encodeURIComponent(root.dataset.film), location.href).href;
     if (fam) {   // a tour goes out by the family's own page (link previews read it; it forwards a moment to the tour)
       const q = new URLSearchParams(new URL(url(true), location.href).search);
       q.delete('mode'); q.delete('house'); q.delete('family');
@@ -535,10 +547,19 @@ export function mountViewer(api: Api) {
     }));
   }
   renderTods();
+  const hour = root.querySelector<HTMLButtonElement>('.vh-hour')!;
+  if (storyP) hour.hidden = false;
 
   function syncChips() {
     for (const b of el.shots.querySelectorAll<HTMLElement>('.vh-chip')) { const on = !!shot && b.dataset.shot === shot.key; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); }
     const cur = api.lighting();
+    if (storyP) {
+      hour.innerHTML = icon(TOD_ICONS[cur] || 'sun');
+      const label = document.createElement('span');
+      label.textContent = 'Lighting · ' + (api.TIME_OF_DAY[cur]?.label || cur);
+      hour.append(label);
+      hour.setAttribute('aria-label', label.textContent + '. Tap for the next time of day');
+    }
     for (const b of el.tods.querySelectorAll<HTMLElement>('.vh-chip')) { const on = b.dataset.tod === cur; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); }
     const active = el.shots.querySelector<HTMLElement>('.vh-chip.on');
     if (active) active.scrollIntoView({ block: 'nearest', inline: 'nearest' });
@@ -656,7 +677,12 @@ export function mountViewer(api: Api) {
     }
     set(...best);
   }
+  const playbackClock = cameraClock();
+  let voiceRate = 1;
   function setPlaying(on: boolean) {
+    if (on !== playing) { playbackClock.reset(); voiceRate = 1; }
+    if (on) dismissDemo();
+    if (on && flying && storyFamily()) exitFly();
     if (on && t >= 1 && !(shot && shot.preset.closed)) t = 0;   // play at the end starts over
     playing = on;
     dirty = true;
@@ -664,6 +690,8 @@ export function mountViewer(api: Api) {
     poke();
   }
   function seek(nt: number) {
+    playbackClock.reset(); voiceRate = 1;
+    dismissDemo();
     t = shot && shot.preset.closed ? ((nt % 1) + 1) % 1 : clamp01(nt);
     dirty = true;
     syncTransport();
@@ -672,6 +700,7 @@ export function mountViewer(api: Api) {
 
   function selectShot(s: Shot, { play = true, at = 0 }: { play?: boolean; at?: number } = {}) {
     shot = s;
+    playbackClock.reset(); voiceRate = 1;
     api.useShot(`house:${houseId}:${s.key}`);   // SplinePresets key: the page registers a house's shots under it
     t = clamp01(at);
     el.dur.textContent = ` / ${fmtWhole(shotDuration())}`;
@@ -690,7 +719,79 @@ export function mountViewer(api: Api) {
     syncChips(); syncTransport(true); syncUrl();
   }
 
+  // Compile only on lighting intent. On desktop this is entering the chips,
+  // on phones opening the menu that contains Lighting. Never use the editor
+  // prewarm loop. It walks all children including glass and hidden originals.
+  let cancelLighting = () => {};
+  let lightsPrepared = false;
+  function prepareLights() {
+    if (!ready || playing || flying || hq || lightsPrepared || api.lighting() !== 'day' ||
+        !window.requestIdleCallback || (window as any).__fillNoWarm === true) return;
+    const lamps: any[] = [], meshes: any[] = [], seen = new Set();
+    api.scene.traverse((o: any) => {
+      if (o.userData.fixtureLight && !o.visible) lamps.push(o);
+      if (o.isMesh && o.visible && o.material && !seen.has(o.material)) {
+        seen.add(o.material);
+        meshes.push(o);
+      }
+    });
+    if (!lamps.length) return;
+    lightsPrepared = true;
+    let index = 0, job = 0;
+    const timing = stats.lightingPrep = { slices: 0, longestMs: 0, totalMs: 0, complete: false };
+    cancelLighting = () => { window.cancelIdleCallback(job); cancelLighting = () => {}; };
+    function slice(budget: IdleDeadline) {
+      if (playing || flying || hq || root.dataset.demo || !ready || api.lighting() !== 'day' ||
+          lamps.some(l => l.visible)) { lightsPrepared = false; return; }
+      if (budget.timeRemaining() < 5) { job = requestIdleCallback(slice); return; }
+      const start = performance.now();
+      try {
+        for (const l of lamps) l.visible = true;
+        // compile() visits the scene for its lights, then just the supplied meshes.
+        const batch = new THREE.Group();
+        batch.children = meshes.slice(index, index + 12);
+        renderer.compile(batch, camera, api.scene);
+        index += batch.children.length;
+      } catch { return; } // first use compiles the remainder
+      finally { for (const l of lamps) l.visible = false; }
+      const ms = performance.now() - start;
+      timing.slices++; timing.totalMs += ms; timing.longestMs = Math.max(timing.longestMs, ms);
+      if (index >= meshes.length) timing.complete = true;
+      else if (ms < 25) job = requestIdleCallback(slice); // yield on a slow driver
+    }
+    job = requestIdleCallback(slice);
+  }
+  el.tods.addEventListener('pointerenter', prepareLights);
+  el.tods.addEventListener('focusin', prepareLights);
+  // The first switch can still block on GPU compilation. Paint feedback
+  // before submitting that frame, including when a touch skips the prewarm.
+  let lightingFrame = 0, litOnce = false;
+  function clearLightingNotice() {
+    cancelAnimationFrame(lightingFrame);
+    lightingFrame = 0;
+    root.querySelector('.vh-lighting-status')?.remove();
+  }
   function setTod(key: string) {
+    cancelLighting();
+    dismissDemo();
+    clearLightingNotice();
+    if (storyP && !litOnce && api.lighting() === 'day' && key !== 'day') {
+      const notice = document.createElement('div');
+      notice.className = 'vh-toast on vh-lighting-status';
+      notice.setAttribute('role', 'status');
+      notice.textContent = 'Changing the lighting';
+      root.append(notice);
+      lightingFrame = requestAnimationFrame(() => {
+        lightingFrame = requestAnimationFrame(() => {
+          lightingFrame = 0;
+          applyTod(key);
+        });
+      });
+      return;
+    }
+    applyTod(key);
+  }
+  function applyTod(key: string) {
     tod = key;
     api.setLighting(key);
     glass.sync();   // the window glow's twins are cloned from the panes as they are now
@@ -740,6 +841,7 @@ export function mountViewer(api: Api) {
     if ('_scale' in controls) controls._scale = 1;
   }
   function enterFly({ keepDrag = false } = {}) {
+    dismissDemo();
     if (flying || !ready) return;
     if (!keepDrag) clearControlDeltas();
     flying = true;
@@ -748,7 +850,7 @@ export function mountViewer(api: Api) {
     root.dataset.fly = '1';
     el.flybar.inert = false;
     el.fly.classList.add('on'); el.fly.setAttribute('aria-pressed', 'true');
-    if (!pathTouched) setPath(true, false);
+    if (!pathTouched && !storyFamily()) setPath(true, false);
     ghost.visible = ghostRay.visible = true;
     ghostDirty = true; dirty = true;
     flyAspect = camera.aspect;
@@ -763,13 +865,20 @@ export function mountViewer(api: Api) {
   function exitFly() {
     if (!flying) return;
     flying = false;
+    el.toast.classList.remove('on');
     tween = null;
     setCutaway(false);
     keys.clear();
     clearControlDeltas();
     root.dataset.fly = '0';
     el.flybar.inert = true;
-    if (el.flybar.contains(document.activeElement)) el.fly.focus();
+    if (el.flybar.contains(document.activeElement)) {
+      // A phone tucks Fly into its closed tools menu. Restore the visible
+      // control once the story card has reappeared.
+      const look = root.querySelector<HTMLButtonElement>('.st-look');
+      if (look) requestAnimationFrame(() => look.isConnected && look.offsetWidth ? look.focus() : el.play.focus());
+      else (el.fly.offsetWidth ? el.fly : el.play).focus();
+    }
     el.fly.classList.remove('on'); el.fly.setAttribute('aria-pressed', 'false');
     ghost.visible = ghostRay.visible = false;
     dirty = true;
@@ -824,6 +933,7 @@ export function mountViewer(api: Api) {
   let tween: { t: number; dur: number; p0: any; p1: any; q0: any; q1: any } | null = null;
   function overview() {
     if (!flying) enterFly();
+    if (!pathTouched) setPath(true, false);
     const pts = pathGroup ? pathGroup.children[0].geometry.attributes.position : null;
     const box = new THREE.Box3();
     const h = api.house();
@@ -841,7 +951,14 @@ export function mountViewer(api: Api) {
     const p1 = sphere.center.clone().add(new THREE.Vector3(Math.sin(az) * Math.cos(elev), Math.sin(elev), Math.cos(az) * Math.cos(elev)).multiplyScalar(d));
     // aim a little below the centre: the dock covers the bottom of the frame, so the path sits above it
     const q1 = sphere.center.clone(); q1.y -= Math.tan(vHalf) * d * 0.12;
-    tween = { t: 0, dur: 0.9, p0: camera.position.clone(), p1, q0: controls.target.clone(), q1 };
+    // Interpolate the viewing direction on its shortest turn. A straight
+    // target interpolation can pass through the eye on a reverse view.
+    const q0 = new THREE.Spherical().setFromVector3(controls.target.clone().sub(camera.position));
+    const dest = new THREE.Spherical().setFromVector3(q1.sub(p1));
+    const turn = dest.theta-q0.theta;
+    dest.theta = q0.theta+Math.atan2(Math.sin(turn), Math.cos(turn));
+    const dur = Math.max(1.15, Math.hypot(dest.theta-q0.theta, dest.phi-q0.phi)*.85);
+    tween = { t: 0, dur, p0: camera.position.clone(), p1, q0, q1: dest };
     clearControlDeltas();
     setCutaway(true);   // from above, the path is inside: open the house
     dirty = true;
@@ -849,9 +966,12 @@ export function mountViewer(api: Api) {
   function stepTween(delta: number): boolean {
     if (!tween) return false;
     tween.t = Math.min(1, tween.t + delta / tween.dur);
-    const k = tween.t < 0.5 ? 4 * tween.t ** 3 : 1 - (-2 * tween.t + 2) ** 3 / 2;
+    const {t: u, q0, q1} = tween;
+    const k = u*u*u*(10+u*(-15+6*u));
     camera.position.lerpVectors(tween.p0, tween.p1, k);
-    controls.target.lerpVectors(tween.q0, tween.q1, k);
+    controls.target.setFromSphericalCoords(
+      q0.radius + k*(q1.radius-q0.radius), q0.phi + k*(q1.phi-q0.phi), q0.theta + k*(q1.theta-q0.theta)
+    ).add(camera.position);
     camera.lookAt(controls.target);
     if (tween.t >= 1) tween = null;
     return true;
@@ -894,22 +1014,49 @@ export function mountViewer(api: Api) {
     ? { window: 1.5, frames: 0, low: 28, gain: 1.15, upAfter: Infinity, upFps: 58 }
     : { window: 0.75, frames: 30, low: 42, gain: 1.10, upAfter: 6, upFps: 58 };
   const renderer = api.renderer;
+  const sky = no.has('sky') ? null : createViewerSky(THREE, api.scene, () => { demoDirty = true; });
+  const finish = no.has('finish') ? null : createFinish(renderer);
+  const water = no.has('water') ? null : createViewerWater(THREE, renderer, api.scene);
+  let bounce: ReturnType<typeof daylight>;
+  const vr = mountImmersive({
+    host: el.tools, renderer, scene: api.scene, camera, mode: 'home', className: 'vh-tool vh-vr',
+    onChange(active) {
+      if (active) {
+        setPlaying(false);
+        stats.playing = false;
+        keys.clear();
+        sky?.apply();
+        water?.update(camera, true, false);
+      } else {
+        sky?.restore();
+        api.resize();
+        dirty = true;
+      }
+    },
+  });
+  window.addEventListener('pagehide', e => {
+    if (!e.persisted) { vr.dispose(); bounce?.dispose(); water?.dispose(); sky?.dispose(); finish?.dispose(); }
+  });
   let pixelRatio = renderer.getPixelRatio(), perfTime = 0, perfFrames = 0, trial: { fps: number; pr: number } | null = null, settled = false;
   let stepped: number | null = null, upSpent = 0, upTrial: number | null = null, upDone = false;   // the ratio left by the accepted step down; seconds at ≥ upFps; the ratio being tried again
   const stats: Record<string, any> = { fps: 0, pixelRatio, settled };
   (window as any).__houseViewer = stats;
-  stats.control = { seek, setPlaying, selectShot, toast, enterFly, exitFly };   // what the tour drives (assets/story/director.ts)
+  stats.control = { syncVoice: (drift: number) => { voiceRate = 1 + Math.max(-.1, Math.min(.1, drift*.65)); }, requestDraw: () => { demoDirty = true; }, seek, setPlaying, selectShot, toast, enterFly, exitFly };   // what the tour drives (assets/story/director.ts)
   function setPixelRatio(pr: number) {
     pixelRatio = pr; stats.pixelRatio = pr;
     renderer.setPixelRatio(pr);
     renderer.setSize(canvas.clientWidth, canvas.clientHeight);
     dirty = true;
   }
+  let fastMotion = false;
   function adapt(delta: number) {
     perfTime += delta; perfFrames++;
     if (perfTime < ADAPT.window || perfFrames < ADAPT.frames) return;
     const fps = perfFrames / perfTime, span = perfTime;
     stats.fps = Math.round(fps);
+    // Avoid alternating between post-processing and direct output near 30 fps.
+    if (fps < 30) fastMotion = true;
+    else if (fps > 48) fastMotion = false;
     perfTime = 0; perfFrames = 0;
     if (upTrial !== null) {   // the step back up: keep it if it still holds, else go down again for good
       if (fps < ADAPT.low) setPixelRatio(upTrial);
@@ -937,11 +1084,22 @@ export function mountViewer(api: Api) {
   // a house moves but the camera, the roof's fade and the Core's fan); a still frame always redraws it. The
   // renderer's own setting is put back after every frame, so the page's __house* hooks render exactly as before.
   let shadowTick = 0;
-  function render() {
-    const moving = playing || flying;
+  function render(moving = playing || flying) {
     const auto = renderer.shadowMap.autoUpdate;
     renderer.shadowMap.autoUpdate = !moving || shadowTick++ % 3 === 0;
-    try { api.render(hq); } finally { renderer.shadowMap.autoUpdate = auto; }
+    try {
+      sky?.apply();
+      stats.sky = sky?.backend;
+      bounce?.update(api.lighting());
+      water?.update(camera, moving || scrubbing, hq);
+      const enhanced = !hq && !(moving && fastMotion)
+        && finish?.draw(api.scene, camera, api.lighting());
+      if (!enhanced) api.render(hq);
+      stats.finish = hq ? 'cinema' : enhanced ? 'depth' : 'direct';
+    } finally {
+      sky?.restore();
+      renderer.shadowMap.autoUpdate = auto;
+    }
     if (hqFirst) { hqFirst = false; hqWarm = true; hqDone(); toast('Best quality is on. Playback may be slower.'); }
   }
   // the shot's field of view, widened for a narrow window (fitFov); applySplineFrame puts the shot's own back
@@ -957,21 +1115,21 @@ export function mountViewer(api: Api) {
   function fadeGhost() {
     const d = camera.position.distanceTo(ghost.position);
     const k = Math.max(0, Math.min(1, (d - 0.4) / 1.2));
-    ghost.visible = ghostRay.visible = k > 0.01;
+    ghost.visible = ghostRay.visible = k > 0.01 && (!storyFamily() || showPath);
     ghostFrustum.material.opacity = GHOST_OPACITY[0] * k;
     ghostEye.material.opacity = GHOST_OPACITY[1] * k;
     ghostRay.material.opacity = GHOST_OPACITY[2] * k;
   }
 
-  let wasFlying = false;
+  let wasFlying = false, flyMotion = false;
   function frame(delta: number) {
-    if (!ready) return;
-    delta = Math.min(delta, 0.25);   // a tab that slept a minute does not skip the shot
-    if (playing || flying) adapt(delta); else { perfTime = 0; perfFrames = 0; }
+    if (!ready || vr.active) return;
+    if ((playing || flyMotion) && delta < .5) adapt(delta); else { perfTime = 0; perfFrames = 0; }
+    delta = playbackClock.step(delta);
     let moved = false;
     if (playing) {
       const d = shotDuration(), t0 = t, pw = shot && shot.preset.power;
-      t += (delta * rate) / d;
+      t += (delta * rate * voiceRate) / d;
       if (pw && t0 < pw.at && t >= pw.at) sayMark();
       if (t >= 1) {
         if (shot && shot.preset.closed) t %= 1;
@@ -997,37 +1155,85 @@ export function mountViewer(api: Api) {
       const walked = flyMove(delta) || stepTween(delta);
       const turned = controls.update();
       const floored = keepAboveGround();
+      // Draw once more at rest to restore the full reflection and shadows.
+      const inMotion = !!(walked || turned || floored);
+      if (flyMotion && !inMotion) dirty = true;
+      flyMotion = inMotion;
       if (walked || turned || floored || !wasFlying || dirty || moved) { flyDress(); fadeGhost(); dirty = true; }
-    } else if (moved || dirty || wasFlying) {
+    } else if (moved || (dirty && !root.hasAttribute('data-demo')) || wasFlying) {
       api.applyFrame(t);
       fitCamera();
       dirty = true;
     }
     wasFlying = flying;
+    if (!flying) flyMotion = false;
     // with the path showing, a ring marks what the shot is looking at right now (flying, the ghost's ray does)
     nowTarget.visible = showPath && !flying;
     if (nowTarget.visible && dirty) { const p = nowTarget.geometry.attributes.position; p.setXYZ(0, controls.target.x, controls.target.y, controls.target.z); p.needsUpdate = true; }
     stats.t = t; stats.playing = playing;   // the tour reads the clock from here
-    if (dirty) { render(); dirty = false; }
+    if (dirty || demoDirty) {
+      render(playing || flyMotion); dirty = demoDirty = false;
+      if (!litOnce && api.lighting() !== 'day') {
+        litOnce = true;
+        clearLightingNotice();
+      }
+      if (root.hasAttribute('data-demo-pending')) {
+        delete root.dataset.demoPending;
+        performance.mark('vh-demo-frame');
+      }
+      if (root.dataset.presenting === 'pending') {
+        performance.mark('vh-first-draw');
+        root.dataset.presenting = 'drawn';
+      }
+    }
+    if (root.dataset.presenting === 'drawn' && root.dataset.beat === params.get('beat') &&
+        root.querySelector<HTMLElement>('.st-card:not([hidden]) .st-look')?.getClientRects().length) {
+      performance.mark('vh-feature-visible');
+      delete root.dataset.presenting;
+    }
     if (shownEndCard && !endPlaced) placeEndCard();
   }
 
   // ------------------------------------------------------------------ loading a house
+  let slowTour = 0;
   function showLoading(id: string) {
+    dismissDemo();
+    cancelLighting();
+    clearLightingNotice();
+    litOnce = false;
+    lightsPrepared = false;
+    delete root.dataset.presenting;
+    if (id !== html.dataset.interior) delete html.dataset.interior;
+    clearTimeout(slowTour);
+    el.error.querySelector('.vh-family-fallback')?.remove();
+    const family = params.get('family') || '';
+    if (html.dataset.interior === id && /^[a-z-]+$/.test(family)) {
+      const story = document.createElement('a');
+      story.className = 'vh-btn vh-family-fallback';
+      story.href = './family/' + family;
+      story.textContent = 'Read the family’s story';
+      el.error.querySelector('a')!.before(story);
+      slowTour = window.setTimeout(() => {
+        if (root.dataset.state === 'loading') showError('You can read the family’s story while you wait.', true);
+      }, 30000);
+    }
     const e = houseEntry(id);
     el.loadingName.textContent = e ? displayName(e) : 'Loading';
     el.loadingMeta.textContent = e ? metaLine(e) : '';
     // the poster: the head script set it on <html> for the first home (the root inherits it); a home the index
     // lists gets its own here, and an id it does not list asks for no picture at all
-    if (e) root.style.setProperty('--vh-poster', `url("${new URL(`./portal/thumbs/${encodeURIComponent(id)}.webp`, location.href).href}")`);
+    if (html.dataset.interior === id) root.style.removeProperty('--vh-poster');
+    else if (e) root.style.setProperty('--vh-poster', `url("${new URL(`./portal/thumbs/${encodeURIComponent(id)}.webp`, location.href).href}")`);
     el.error.hidden = true; el.loadingCard.hidden = false;
     el.end.hidden = true; shownEndCard = false; root.dataset.endcard = '0';
     setMore(false);
     root.dataset.state = 'loading';
     html.dataset.viewer = 'mounted';
   }
-  function showError(message: string) {
+  function showError(message: string, slow = false) {
     el.loadingCard.hidden = true; el.error.hidden = false;
+    el.error.querySelector('h2')!.textContent = slow ? 'Still loading this home' : 'We could not open this home.';
+    el.error.classList.toggle('vh-slow', slow);
     el.errorMsg.textContent = message;
     root.dataset.state = 'error';
   }
@@ -1073,7 +1279,8 @@ export function mountViewer(api: Api) {
       api.applyFrame(clamp01(at));
       fitCamera();
       // (its own catch: a compile that fails after the wait has ended must not become an unhandled rejection)
-      const p: Promise<void> = Promise.resolve(renderer.compileAsync(api.scene, camera)).then(() => {}, err => { console.warn('viewer: precompile skipped', err); });
+      const work = hq ? undefined : finish?.compile(api.scene, camera);
+      const p: Promise<void> = Promise.resolve(work ?? renderer.compileAsync(api.scene, camera)).then(() => {}, err => { console.warn('viewer: precompile skipped', err); });
       compiling = p;
       await Promise.race([p, new Promise(r => { timer = window.setTimeout(r, COMPILE_WAIT_MS); })]);
     } catch (err) {
@@ -1083,8 +1290,13 @@ export function mountViewer(api: Api) {
   async function onHouse({ shotKey = null as string | null, at = 0, play = true } = {}) {
     const token = loadToken;
     const h = api.house();
+    bounce?.dispose();
     batchHouse(h);
-    if (storyP) await (await storyP)?.prepare(api, h);   // registers the tour's shot before the shots are listed
+    if (!no.has('bounce')) bounce = daylight(api.scene,h.spec,h.anchors.kit?.colors);
+    stats.litMaterials = bounce?.count;
+    stats.detailMaterials = bounce?.detailed;
+    water?.prepare(h);
+    const entryTime = storyP && await (await storyP)?.prepare(api, h);   // registers the tour's shot before the shots are listed
     houseId = h.id;
     const e = houseEntry(h.id);
     // the portal's name for the home (home-names.ts), then its facts
@@ -1101,11 +1313,19 @@ export function mountViewer(api: Api) {
     // middle in doorways and stairwells, framed a metre from a wall, and is one tap away (and a link can ask for it).
     const s = findShot(shotKey) || (storyP && findShot('story')) || findShot(DEFAULT_SHOT) || findShot('door-to-core') || shots[0];
     if (!s) { showError('This home has no camera shots.'); return; }
+    if (s.key === 'story' && typeof entryTime === 'number') at = entryTime;
     await precompile(s, at);
     if (token !== loadToken) return;   // another home was asked for meanwhile: its own onHouse takes over
     ready = true;
     if (flying) exitFly();
     selectShot(s, { play: play && s.key !== 'story', at });   // (the tour waits for its start card)
+    if (html.dataset.interior === h.id && s.key === 'story' && typeof entryTime === 'number') {
+      root.dataset.presenting = 'pending';
+      performance.mark('vh-player-ready');
+      // A missing card must never trap visitors behind the poster.
+      setTimeout(() => { if (token === loadToken) delete root.dataset.presenting; }, 4000);
+    }
+    clearTimeout(slowTour);
     root.dataset.state = 'ready';
     html.dataset.viewer = 'ready';
     canvas.setAttribute('aria-label', `${name}, 3D view`);
@@ -1177,6 +1397,7 @@ export function mountViewer(api: Api) {
     moreOpen = on;
     root.dataset.more = on ? '1' : '0';
     el.more.setAttribute('aria-expanded', String(on));
+    if (on && hour.offsetWidth) prepareLights();
     if (on) { root.classList.remove('vh-idle'); clearTimeout(idleTimer); } else poke();
   }
   window.addEventListener('pointerdown', (e) => {
@@ -1220,6 +1441,7 @@ export function mountViewer(api: Api) {
     else if (act === 'more') setMore(!moreOpen);
     else if (act === 'replay') { seek(0); setPlaying(true); }
     else if (act === 'try-shot') { const n = shots.find(x => x.key === b.dataset.shot); if (n) { selectShot(n, { play: true }); poke(); } }
+    else if (act === 'hour') cycleTod(1);
     else if (act === 'speed') setRate(SPEEDS[(SPEEDS.indexOf(rate) + 1) % SPEEDS.length]);
     else if (act === 'path') setPath(!showPath);
     else if (act === 'fly') { setMore(false); flying ? exitFly() : enterFly(); }
@@ -1276,6 +1498,7 @@ export function mountViewer(api: Api) {
   }, { capture: true, passive: false });
 
   window.addEventListener('keydown', (e) => {
+    if ((e.target as Element)?.closest?.('.st-demo, dialog')) return;
     const tag = (e.target as HTMLElement).tagName;
     if (tag === 'TEXTAREA' || (tag === 'INPUT' && (e.target as HTMLInputElement).type !== 'range')) return;
     if (e.metaKey || e.ctrlKey || e.altKey) return;

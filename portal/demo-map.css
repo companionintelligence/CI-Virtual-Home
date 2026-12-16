@@ -1,0 +1,108 @@
+/* Native modal above the viewer. Keep the floor controls in reach while the stops scroll. */
+.vh .vh-flybar .st-map-btn { min-width: 44px; }
+.vh dialog.demo-map {
+  width: min(810px, 100% - 24px);
+  max-width: calc(100% - 24px - env(safe-area-inset-left) - env(safe-area-inset-right));
+  max-height: calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  margin: auto;
+  padding: clamp(14px, 2.5vw, 24px);
+  border: 0;
+  border-radius: var(--st-r-card);
+  color: var(--st-ink);
+  font: 500 16px/1.35 var(--vh-font);
+  background: var(--st-glass-sheen), var(--st-glass);
+  -webkit-backdrop-filter: var(--st-glass-blur);
+  backdrop-filter: var(--st-glass-blur);
+  box-shadow: var(--st-glass-shadow);
+  pointer-events: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+}
+.vh .demo-map[open] { display: flex; flex-direction: column; gap: 16px; }
+.vh .demo-map::backdrop { background: rgb(2 16 24 / .55); pointer-events: auto; }
+.demo-map button { min-height: 44px; border-radius: var(--st-r-ctl); touch-action: manipulation; }
+.demo-map .dm-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.demo-map .dm-head > div { flex: 1; min-width: 0; }
+.demo-map .dm-home { color: var(--st-accent); font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: .14em; }
+.demo-map h2 { margin: 2px 0 0; font-size: 28px; font-weight: 650; letter-spacing: -.035em; line-height: 1.1; }
+.demo-map .dm-close { width: 44px; flex: none; font-size: 30px; line-height: 1; }
+.demo-map .dm-feature {
+  display: inline-flex; flex: none; align-items: center; gap: 6px; padding: 5px 8px;
+  background: var(--vh-on); color: var(--st-accent); font-size: 14px; font-weight: 750;
+}
+.demo-map .dm-feature:hover { background: var(--vh-hover); }
+.demo-map .dm-badge {
+  margin-left: 8px; padding: 1px 5px; border-radius: var(--st-r-ctl);
+  background: var(--st-paper); color: var(--st-accent); font-size: 13px; font-weight: 700;
+}
+.demo-map .dm-floors { display: flex; flex-wrap: wrap; gap: 6px; }
+.demo-map .dm-floors button { padding: 6px 14px; font-weight: 700; background: var(--vh-hover); }
+.demo-map .dm-floors [aria-pressed="true"] { background: var(--st-accent); color: var(--st-accent-fg); }
+.demo-map .dm-floors [aria-current]::before, .demo-map .dm-key::before {
+  content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 8px;
+  border-radius: 50%; background: var(--st-c4); box-shadow: 0 0 0 1.5px var(--st-ink);
+}
+.demo-map .dm-body { display: grid; grid-template-columns: 1.1fr 1fr; gap: 16px; min-height: 0; }
+.demo-map .dm-figure {
+  display: grid; position: relative; place-items: center;
+  background: radial-gradient(var(--vh-ring) .8px, transparent 1px) center / 14px 14px, var(--st-paper);
+  border: 1px solid var(--vh-ring); border-radius: var(--st-r-ctl);
+  padding: 8px 0 32px;
+}
+.demo-map .dm-key {
+  position: absolute; bottom: 8px; left: 12px; font-size: 14px; font-weight: 700;
+  background: var(--st-paper); padding: 1px 4px;
+}
+.demo-map .dm-figure svg { display: block; width: 100%; max-height: 270px; touch-action: manipulation; }
+.demo-map .dm-floor { fill: #e2ede9; stroke: var(--st-ink-2); stroke-width: 1.5; }
+.demo-map .dm-room { fill: white; stroke: #819891; }
+.demo-map .dm-figure line { stroke: var(--st-ink-2); stroke-width: 1.6; }
+.demo-map .dm-area { fill: var(--st-c2); fill-opacity: .17; cursor: pointer; }
+.demo-map .dm-area.dm-lit { fill-opacity: .4; stroke: var(--st-accent); stroke-width: 2; }
+.demo-map .dm-pin { cursor: pointer; fill: white; font: 700 16px var(--vh-mono); }
+.demo-map .dm-disc { fill: var(--st-accent); stroke: white; stroke-width: 1.5; }
+.demo-map .dm-current .dm-disc, .demo-map .dm-pin.dm-lit .dm-disc { fill: var(--st-ink); }
+.demo-map .dm-current .dm-disc { stroke: var(--st-c2); stroke-width: 2.5; }
+.demo-map .dm-eye { pointer-events: none; fill: var(--st-c4); stroke: var(--st-ink); stroke-width: 2; }
+.demo-map .dm-stops {
+  min-height: 0; max-height: 365px; padding: 4px; overflow-y: auto;
+  overscroll-behavior: contain; scrollbar-width: thin;
+}
+.demo-map .dm-stop {
+  display: flex; align-items: center; gap: 12px;
+  width: 100%; padding: 10px 8px; text-align: left; scroll-margin-block: 4px;
+}
+.demo-map .dm-stop + .dm-stop { border-top: 1px solid var(--vh-ring); }
+.demo-map .dm-stop::after {
+  content: ""; flex: none; width: 7px; height: 7px; margin: 0 4px 0 auto;
+  border: solid var(--st-accent); border-width: 2px 2px 0 0; transform: rotate(45deg);
+}
+.demo-map .dm-stop[aria-current] { background: var(--vh-on); }
+.demo-map .dm-stop.dm-lit, .demo-map .dm-close:hover, .demo-map [aria-pressed="false"]:hover { background: var(--vh-hover); }
+.demo-map .dm-number {
+  flex: none; min-width: 28px; background: var(--st-accent); color: var(--st-accent-fg);
+  font: 700 15px/28px var(--vh-mono); text-align: center; border-radius: var(--st-r-ctl);
+}
+.demo-map .dm-stop[aria-current] .dm-number { background: var(--st-ink); box-shadow: 0 0 0 2px var(--st-c2); }
+.demo-map .dm-title { display: block; margin-top: 2px; color: var(--st-ink-2); font-size: 14px; }
+
+@media (max-width: 660px) {
+  .vh .demo-map[open] { gap: 10px; }
+  .demo-map .dm-floors button { flex: 1; padding-inline: 6px; font-size: 15px; }
+  .demo-map .dm-body { grid-template-columns: 1fr; grid-template-rows: auto minmax(72px, 1fr); gap: 6px; }
+  .demo-map .dm-figure svg { max-height: min(28dvh, 235px); }
+  .demo-map .dm-stop { padding: 8px 4px; }
+}
+@media (max-width: 360px) {
+  .demo-map .dm-head { gap: 4px; }
+  .demo-map .dm-home { font-size: 12px; letter-spacing: .08em; }
+  .demo-map h2 { font-size: 24px; }
+}
+@media (max-height: 490px) and (min-width: 500px) {
+  .vh dialog.demo-map[open] { padding: 12px; gap: 6px; }
+  .demo-map .dm-head > div { display: flex; flex-direction: row-reverse; justify-content: flex-end; align-items: center; gap: 16px; }
+  .demo-map h2 { font-size: 21px; }
+  .demo-map .dm-body { grid-template-columns: 1fr 1fr; grid-template-rows: minmax(100px, 1fr); gap: 8px; }
+  .demo-map .dm-figure { padding-top: 0; }
+  .demo-map .dm-figure svg { max-height: max(95px, 100dvh - 190px); }
+}

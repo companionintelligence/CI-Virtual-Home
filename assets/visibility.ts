@@ -236,7 +236,9 @@ export function createVisibility({ THREE, placedItems, FLOOR2_THRESHOLD, wallMod
       shotCutaway.walls = d.walls;
     }
     setRoofOpacity(shotRoofAlpha({ preset, s: sampleT, t: clock.t, seconds: clock.seconds, enter: () => shotEnterT(preset) }));
-    for (const c of trackedCeilings) c.obj.visible = !eye || eye.y < c.y - 0.1;
+    // A timber tie is visible through the glass from above too. Hiding it
+    // like a solid ceiling would leave the hanging light unsupported.
+    for (const c of trackedCeilings) c.obj.visible = c.obj.userData.openTie || !eye || eye.y < c.y - 0.1;
     const frame = { preset, s: sampleT, t: clock.t, seconds: clock.seconds, eye, target };
     applyShotHidden(frame);
     applyShotPose(frame);

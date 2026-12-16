@@ -14,7 +14,8 @@
 // fails on that grid is retried, and only then, on a walker's grid built from the same boxes (`walkGrid`): rung 1 opens the doorways (a header over a
 // door is not a wall at the camera's eye) and climbs a spiral round its column the way the planner's own film does; rung 2 also lets the eye pass
 // over a hard piece up to 1.4 m tall (the eye is 1.55 m up). A walk that works on the planner's grid and keeps clear of solids is not touched (one that goes
-// more than 2 cm into a wall or a hard piece is asked again on the ladder, `crossesSolid`), so a tour that had no cut and no such crossing keeps its bytes. `Route.rescued` says which rung made a walk.
+// more than 2 cm into a wall or a hard piece is asked again on the ladder, `crossesSolid`), so a tour that had no cut and no such crossing keeps its bytes.
+// If a storey is still disconnected, rung 3 tries a higher eye and the individual solids of stepped furniture. It checks the climb and descent too.
 //
 // Pure and deterministic (fixed grids, fixed tie-breaks). Owner: story-bake. THREE-free.
 import type { V3 } from '../shot-probe.js';
@@ -35,7 +36,7 @@ export type Route = {
   levels: Array<string | null>;
   /** the greatest clearance tier any leg needed (0 = comfortable) */
   tier: number;
-  /** the rung of the rescue ladder that made this walk (absent: the planner's own grid did; 1: doorways opened and spirals walked; 2: and low furniture passed over) */
+  /** the rung of the rescue ladder that made this walk (1: doorways and spirals, 2: low furniture, 3: raised eye with mesh clearance) */
   rescued?: number;
 };
 export type NoRoute = { ok: false; reason: string };
@@ -55,9 +56,23 @@ const WALL_KINDS = new Set<number>([K.wall, K.glass, K.rail]);
 const ITEM_KINDS = new Set<number>([K.item, K.hull, K.fixture, K.surface, K.monitor, K.chair, K.heroSet, K.core]);
 /** the eye's own height over the floor is 1.55 m: a hard piece (rung 2) is one whose top is above this less 15 cm */
 export const PASS_OVER_M = 1.4;
+const HIGH_EYE = 1.8;
+const HEADROOM = EYE_IN - PASS_OVER_M;
 const MAXD = 1.5;
 const rectDist = (x: number, z: number, b0: number, b2: number, b3: number, b5: number) => Math.hypot(Math.max(b0 - x, 0, x - b3), Math.max(b2 - z, 0, z - b5));
 const walkGrids = new WeakMap<object, Map<string, Grid>>();
+
+// The digest writes a hull followed by the boxes of its meshes. A hearth, for
+// example, projects much further than the chimney at eye height. Only use the
+// parts if they account for the entire hull, including all six extrema.
+function hasAllParts(world: PoseCtx['world'], n: number): boolean {
+  const B = world.boxes, bounds = [Infinity, Infinity, Infinity, -Infinity, -Infinity, -Infinity];
+  for (let i = n + 1; world.kinds[i] === K.item && world.names[i] === world.names[n]; i++) {
+    for (let k = 0; k < 6; k++) bounds[k] = (k < 3 ? Math.min : Math.max)(bounds[k], B[6 * i + k]);
+    if (bounds.every((v, k) => v === B[6 * n + k])) return true;
+  }
+  return false;
+}
 
 /** The planner's grid of a storey with its doorways opened. A doorway of the plan's partitions (`nav.doorsOn`) is a gap `w` wide in a wall; the digest draws what
  *  closes it over the gap as boxes whose underside is at least 1.2 m over the floor (a header; an arch's spandrels before `archRise`: 1.4 to 1.5 m up) and the planner's grid, which reads the
@@ -69,9 +84,9 @@ export function walkGrid(ctx: PoseCtx, level: string | null, rung: number): Grid
   const { nav, world } = ctx;
   if (!level || rung <= 0) return level ? nav.grid(nav.levelOf(level)) : nav.grid(null, 0);
   let m = walkGrids.get(nav); if (!m) walkGrids.set(nav, m = new Map());
-  const key = `${level}|${Math.min(2, rung)}`, hit = m.get(key); if (hit) return hit;
+  const key = `${level}|${rung}`, hit = m.get(key); if (hit) return hit;
   const lv = nav.levelOf(level), base = nav.grid(lv), y = lv.y, eyeLo = y + 1.2, eyeHi = y + 1.8, B = world.boxes;
-  const g: Grid = { key: `${base.key}+walk${Math.min(2, rung)}`, x0: base.x0, z0: base.z0, W: base.W, H: base.H, y: base.y, outside: base.outside, free: base.free.slice(), dW: base.dW.slice(), dI: base.dI.slice(), dS: base.dS.slice() };
+  const g: Grid = { key: `${base.key}+walk${rung}`, x0: base.x0, z0: base.z0, W: base.W, H: base.H, y: base.y, outside: base.outside, free: base.free.slice(), dW: base.dW.slice(), dI: base.dI.slice(), dS: base.dS.slice() };
   const at = (x: number, z: number) => { const i = Math.round((x - g.x0) / CELL), j = Math.round((z - g.z0) / CELL); return i >= 0 && j >= 0 && i < g.W && j < g.H ? j * g.W + i : -1; };
 
   // (a) the doorways
@@ -112,11 +127,13 @@ export function walkGrid(ctx: PoseCtx, level: string | null, rung: number): Grid
       const j0 = Math.max(0, Math.floor((bz0 - MAXD - g.z0) / CELL)), j1 = Math.min(g.H - 1, Math.ceil((bz1 + MAXD - g.z0) / CELL));
       for (let j = j0; j <= j1; j++) { const z = g.z0 + j * CELL; for (let i = i0; i <= i1; i++) { const d = rectDist(g.x0 + i * CELL, z, bx0, bz0, bx1, bz1), c = j * g.W + i; if (d < D[c]) D[c] = d; } }
     };
+    const passOver = rung === 3 ? HIGH_EYE - HEADROOM : PASS_OVER_M;
     for (let n = 0; n < world.kinds.length; n++) {
       if (!ITEM_KINDS.has(world.kinds[n])) continue;
       const by0 = B[6 * n + 1], by1 = B[6 * n + 4];
       if (B[6 * n + 3] < g.x0 - MAXD || B[6 * n] > g.x0 + g.W * CELL + MAXD || B[6 * n + 5] < g.z0 - MAXD || B[6 * n + 2] > g.z0 + g.H * CELL + MAXD) continue;
-      if (by1 >= y + PASS_OVER_M && by0 <= y + 2.0) splat(g.dI, B[6 * n], B[6 * n + 2], B[6 * n + 3], B[6 * n + 5]);
+      const detailed = rung === 3 && world.kinds[n] === K.hull && hasAllParts(world, n);
+      if (!detailed && by1 >= y + passOver && by0 <= y + 2.0) splat(g.dI, B[6 * n], B[6 * n + 2], B[6 * n + 3], B[6 * n + 5]);
       else if (world.kinds[n] !== K.fixture && by1 >= y + 0.3 && by0 <= y + 2.0) splat(g.dS, B[6 * n], B[6 * n + 2], B[6 * n + 3], B[6 * n + 5]);
     }
     for (let c = 0; c < g.W * g.H; c++) if (!g.free[c]) { g.dI[c] = 0; g.dS[c] = 0; }
@@ -125,8 +142,45 @@ export function walkGrid(ctx: PoseCtx, level: string | null, rung: number): Grid
   return g;
 }
 
+// Rise and settle over a metre at each end. Check the whole approach against
+// the actual vertical span of the solids, including overhangs and lintels.
+function raisedLeg(ctx: PoseCtx, path: [number, number][], y0: number, y1: number, floor: number, total: number): V3[] | null {
+  const { world } = ctx, B = world.boxes, high = floor + HIGH_EYE;
+  const solids: number[] = [];
+  for (let n = 0; n < world.kinds.length; n++) {
+    const k = world.kinds[n];
+    if (!WALL_KINDS.has(k) && !ITEM_KINDS.has(k)) continue;
+    if (B[6*n+4] < Math.min(y0, y1, high) - HEADROOM || B[6*n+1] > Math.max(y0, y1, high) + HEADROOM) continue;
+    if (k === K.hull && hasAllParts(world, n)) continue;
+    solids.push(n);
+  }
+  let run = 0;
+  const out: V3[] = [[path[0][0], y0, path[0][1]]];
+  for (let i = 1; i < path.length; i++) {
+    const [x, z] = path[i - 1], dx = path[i][0] - x, dz = path[i][1] - z;
+    const length = Math.hypot(dx, dz), steps = Math.max(1, Math.ceil(length / 0.05));
+    for (let j = 1; j <= steps; j++) {
+      const u = j / steps, d = run + length * u, px = x + dx * u, pz = z + dz * u;
+      const base = y0 + (y1 - y0) * smooth(d / total);
+      const py = base + (high - base) * smooth(Math.min(d, total - d));
+      for (const n of solids) {
+        const b = 6 * n;
+        if (py < B[b+1] - HEADROOM || py > B[b+4] + HEADROOM) continue;
+        if (rectDist(px, pz, B[b], B[b+2], B[b+3], B[b+5]) < (WALL_KINDS.has(world.kinds[n]) ? 0.18 : 0.06)) return null;
+      }
+      if (j === steps || d < 1.1 || total - d < 1.1) out.push([px, py, pz]);
+    }
+    run += length;
+  }
+  return out;
+}
+
 /** one leg on one grid, the eye's height moving from y0 to y1 over the first `ease` share of the way */
 function leg(ctx: PoseCtx, level: string | null, p: [number, number], q: [number, number], y0: number, y1: number, ease = 1, rung = 0, snap = 1.0): Route | NoRoute {
+  if (rung === 3) {
+    const normal = leg(ctx, level, p, q, y0, y1, ease, 2, snap);
+    if (normal.ok || !level || !y0 || !y1) return normal;
+  }
   const { nav } = ctx, g = walkGrid(ctx, level, rung);
   // (A rescued walk is walked to where it is going: the planner's leg tries the tiers in turn and snaps an end to the nearest passable cell within `snap`, so a pose over a sofa,
   //  which the first three tiers call blocked, is "reached" at a cell a metre away and the last hop to the true end is a straight line nobody checked. Here the first tier at which
@@ -136,6 +190,12 @@ function leg(ctx: PoseCtx, level: string | null, p: [number, number], q: [number
   if (!l) l = nav.leg(g, p, q, { snap });
   if (!l) return { ok: false, reason: `no walkable leg on ${level ?? 'the lot'}` };
   let total = 0; for (let i = 1; i < l.pts.length; i++) total += Math.hypot(l.pts[i][0] - l.pts[i - 1][0], l.pts[i][1] - l.pts[i - 1][1]);
+  if (rung === 3 && total > 0) {
+    const pts = raisedLeg(ctx, l.pts, y0, y1, g.y, total);
+    if (!pts) return { ok: false, reason: `no walkable leg on ${level}` };
+    const length = pts.slice(1).reduce((sum, v, i) => sum + dist3(pts[i], v), 0);
+    return { ok: true, pts, length, mode: pts.map(() => 'walk'), levels: pts.map(() => level), tier: l.tier };
+  }
   let run = 0;
   const pts: V3[] = l.pts.map((xy, i) => {
     if (i) run += Math.hypot(xy[0] - l.pts[i - 1][0], xy[1] - l.pts[i - 1][1]);
@@ -277,6 +337,10 @@ export function routeBetween(ctx: PoseCtx, a: Standing, b: Standing): Route | No
     if (failed(r)) last = r; else return { ...r, rescued: rung };
   }
   if (!failed(plain)) return plain;
+  if (a.level && b.level && last.reason.includes('no walkable leg')) {
+    const high = attempt(ctx, a, b, 3);
+    if (!failed(high)) return { ...high, rescued: 3 };
+  }
   // (a cut for length, or an entry above the ground, is the same whatever the grid: its reason is kept as it was. A cut because a grid has no way through says what is in the way on the best grid)
   return /no walkable leg|no way on or off/.test(plain.reason) ? last : plain;
 }

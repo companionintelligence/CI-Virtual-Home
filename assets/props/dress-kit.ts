@@ -396,12 +396,44 @@ export interface DressSpec {
   build(k: Kit, it: any, u: number[], ctx: any): void;
   [k: string]: any;
 }
+// Local offsets for small goods baked into locked rooms. Match both the slot
+// and original site, so a replacement or a relayout never inherits a nudge.
+// +Z points away from the back wall, including on a turned counter.
+const surfaceFits: Record<string, Xf> = {
+  // bgfamily: clear the kitchen glazing, laundry lining and bedroom curtain.
+  'oil-pair/l1.07:counters:1/4.795,-3.9': { z: 0.04 },
+  'kettle-and-mug/l1.07:counters:3/1.618,-3.84': { z: 0.05 },
+  'canister-trio/l1.07:counters:4/1.696,-3.657': { z: 0.06 },
+  'bread-bin/l1.07:counters:5/-0.812,-2.24': { z: 0.04 },
+  'utensil-crock/l1.07:counters:6/-0.875,-2.613': { z: 0.04 },
+  'canister-trio/l1.09:counters:0/5.38,1.616': { z: 0.04 },
+  'dresser-set/l2.22:dresser:0/-2.248,-3.81': { z: 0.08 },
+  'canister-trio/l1.01:counters:0/-3.254,-3.39': { z: 0.05 }, // cutestarter
+  // Epiphany: the trunk has two proud straps. Fit a smaller tray on the left panel.
+  'tray-vignette/l1.08:coffee:0/-7.424,-3.29': { x: -0.17, s: 0.62 },
+  // Narrow lids alongside the bathroom lining. Keep the bases inside the front lip.
+  'tissue-candle/l1.10:tank:0/5.36,5.566': { z: 0.015 },
+  'tissue-candle/l1.05:tank:0/6.76,0.466': { z: 0.025, s: [1, 1, 0.8] },
+  'tissue-candle/l1.06:tank:0/-2.96,5.484': { z: 0.061, y: -0.005, s: 0.32 },
+  'tissue-candle/l1.04:tank:0/-2.81,-1.351': { z: 0.055, y: -0.005, s: 0.4 },
+  'tissue-candle/l1.04:tank:0/4.59,3.284': { z: 0.038, s: [1, 1, 0.6] },
+  'tissue-candle/l2.12:tank:0/4.016,4.29': { z: 0.038, s: [1, 1, 0.6] },
+  'tissue-candle/l3.05:tank:0/-2.334,-1.31': { z: 0.038, s: [1, 1, 0.6] },
+  'tissue-candle/l1.06:tank:0/5.966,-1.99': { z: 0.034, s: [1, 1, 0.65] },
+};
+
 /** Turn a spec into a registry definition: create() draws its rolls, builds a Kit, and returns the merged group (one mesh per role). */
 export function dressType(spec: DressSpec): DressDef {
   const { name, rolls: nRolls, paint, build, params, bias, ...def } = spec;
   const title = name.split('-').map(w => w[0].toUpperCase() + w.slice(1)).join(' ');
   return {
     ...def, params: params || (paint ? ['color', 'variant'] : ['variant']),
-    create(it: any, ctx: any) { const u = rolls(ctx.rng, nRolls ?? 6), k = new Kit(); build(k, it, u, ctx); return k.build(ctx, title, paint ? paintOf(it, ctx, paint) : {}, bias || {}); },
+    create(it: any, ctx: any) {
+      const u = rolls(ctx.rng, nRolls ?? 6), k = new Kit();
+      const fit = it.src === 'dress@1' && surfaceFits[`${name}/${it.dk}/${it.at}`];
+      if (fit) k.with(fit, () => build(k, it, u, ctx));
+      else build(k, it, u, ctx);
+      return k.build(ctx, title, paint ? paintOf(it, ctx, paint) : {}, bias || {});
+    },
   } as DressDef;
 }

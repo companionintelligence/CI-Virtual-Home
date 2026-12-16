@@ -30,7 +30,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { parseArgs } from '../portal-lib.mts';
 import {
-  ROOT, MANIFEST, LOGO_BUDGET, SHOT_BUDGET, LOGO_PX, SHOT_PX, CAPTION_TAIL, UNLOOKED, appCaption, docsCaption, hash10, imageSize, webpHasAlpha, usedAppIds, checkManifest, stable,
+  ROOT, MANIFEST, LOGO_BUDGET, SHOT_BUDGET, LOGO_PX, SHOT_PX, CAPTION_TAIL, UNLOOKED, GALLERY_SHOTS, shotCaption, docsCaption, hash10, imageSize, webpHasAlpha, usedAppIds, checkManifest, stable,
   type MediaManifest, type MediaImage, type MediaShot, type CiShot, type Rejected, type AppMedia,
 } from './lib/media.mts';
 import { DOCS_SHOTS, SUPERSEDED_QA, DOCS_APP_REJECT, docsRejections } from './lib/media-docs.mts';
@@ -45,13 +45,14 @@ const REPOS: Repo[] = ['marketplace', 'hub', 'portal', 'docs'];
 const REVIEWED = { marketplace: 'e947721966952d762deec382e64fd55a8f2db3fb', hub: '860b47a7a84c53d305be8b7696fc390463fcbb96', portal: 'ff8777c623760ca471ebd89a7881b0aa0f6018e7', docs: '6773705a5754e506c3f5d0e8a004ca2b0e616f17' };
 
 /**
- * What an app's QA-run screenshot shows, for its alt text ("<Name> <what> in a browser"): every one of these is a first-run or sign-in page of the real app.
+ * What a Marketplace screenshot shows, for its alt text ("<Name> <what> in a browser"). GALLERY_SHOTS identifies upstream captures separately from QA runs.
  * (A first-party app's screen from the product's own documentation is chosen in scripts/story/lib/media-docs.mts, DOCS_SHOTS, and takes the slot first.)
  */
 const SHOT_SHOWS: Record<string, string> = {
   'activepieces': 'sign-up page', 'airtrail': 'owner account setup page', 'akaunting': 'sign-in page', 'anything-llm': 'empty chat page', 'audiobookshelf': 'initial server setup page',
   'audiomass': 'waveform editor with its welcome dialog', 'baikal': 'initialization wizard', 'booklore': 'admin account setup page', 'bookstack': 'sign-in page',
   'ci-spellbook': 'prompt library home', 'donetick': 'sign-in page', 'drawio': 'empty diagram editor',
+  'code-server': 'welcome screen with four color theme previews',
   'duplicati': 'sign-in page', 'espocrm': 'sign-in page', 'excalidraw': 'empty whiteboard', 'firefly-iii': 'registration page', 'foldergram': 'photo library start page',
   'forgejo': 'home page', 'glasshome': 'dashboard welcome screen', 'grist': 'welcome page', 'grocy': 'sign-in page', 'home-assistant': 'welcome page',
   'hortusfox': 'dashboard', 'immich': 'photo library welcome page', 'inkscape': 'welcome dialog', 'joplin': 'sign-in page', 'kimai': 'sign-in page',
@@ -67,7 +68,7 @@ const VETTED: Record<string, string> = {
   'activepieces': '64dcc3ed38c1', 'airtrail': 'd61060ac696d', 'akaunting': '8cd356b171bb',
   'anything-llm': '49b40b6cff72', 'audiobookshelf': 'ed992477f135', 'audiomass': '7fc4298c4661',
   'baikal': 'df9b4184c7a5', 'booklore': '490c7d4915b5', 'bookstack': '33dd72817842',
-  'ci-spellbook': '1fd18e2d9466', 'comfyui': '906653ecbf5e', 'convert': 'c3cd95ba9d53',
+  'ci-spellbook': '1fd18e2d9466', 'code-server': 'a2fb54a4ee6a', 'comfyui': '906653ecbf5e', 'convert': 'c3cd95ba9d53',
   'donetick': 'db7411cc9354', 'drawio': '02bb35b443b9', 'duplicati': '7e438facd6ce',
   'espocrm': '17fb561972fc', 'excalidraw': 'c973046321fd', 'firefly-iii': 'ca2c0f16507e',
   'foldergram': 'b6f37a310412', 'forgejo': '6ce0f2738350', 'glasshome': 'b56ac0881d40',
@@ -396,10 +397,14 @@ function build(): Built {
       logo = { file: rel, w: size.w, h: size.h, alt: `${name} logo`, source: `CI-Marketplace ${logoFile}@${sha12('marketplace')}` };
       note(`  ${id} logo ${webp.length} B`);
     } else log.push(`${id}: the Marketplace has no logo for it`);
-    // the screenshot: the QA run's capture, unless it was rejected by eye or does not exist
+    // A gallery source must be explicitly chosen and pass the same blob check as an e2e capture.
     let shot: MediaShot | null = null;
-    const shotPath = `e2e/screenshots/${id}.png`;
+    const shotPath = GALLERY_SHOTS[id] ?? `e2e/screenshots/${id}.png`;
     const source = `CI-Marketplace ${shotPath}@${sha12('marketplace')}`;
+    if (id === 'code-server') {
+      rejected.push({ kind: 'shot', id, source: `CI-Marketplace apps/code-server/metadata/screenshot-1.jpg@${REVIEWED.marketplace.slice(0, 12)}`,
+        reason: 'Same welcome screen and theme picker as the gallery overview. The overview has the standard gallery framing.' });
+    }
     const docs = DOCS_SHOTS[id];
     if (docs) {
       // a first-party app's screen from the product's own documentation (CI-Docs, sample data): it takes the slot, and the QA run's capture, if any, is left out for it
@@ -414,7 +419,10 @@ function build(): Built {
       if (hasBlob('marketplace', SOURCES.marketplace, shotPath)) rejected.push({ kind: 'shot', id, source, reason: REJECT_SHOT[id] || SUPERSEDED_QA[id] || 'Replaced by the CI-Docs capture of the same app.' });
     }
     else if (REJECT_SHOT[id]) rejected.push({ kind: 'shot', id, source, reason: REJECT_SHOT[id] });
-    else if (!hasBlob('marketplace', SOURCES.marketplace, shotPath)) rejected.push({ kind: 'shot', id, source, reason: `The source has none: ${shotPath} does not exist.` });
+    else if (!hasBlob('marketplace', SOURCES.marketplace, shotPath)) {
+      if (GALLERY_SHOTS[id]) die(`${id}: reviewed gallery capture missing at ${source}`);
+      rejected.push({ kind: 'shot', id, source, reason: `The source has none: ${shotPath} does not exist.` });
+    }
     else if (!SHOT_SHOWS[id] || !VETTED[id]) {
       // a capture nobody has looked at is never shipped, and the manifest says so (the test notes it as a warning: someone should look)
       log.push(`${id}: ${shotPath} exists but nobody has looked at it (no entry in SHOT_SHOWS and VETTED): not used`);
@@ -427,7 +435,7 @@ function build(): Built {
       const size = imageSize(bytes)!;
       const rel = named(`portal/apps/${id}`, 'shot', bytes);
       put(rel, bytes);
-      shot = { file: rel, w: size.w, h: size.h, alt: `${name} ${SHOT_SHOWS[id]} in a browser`, caption: appCaption(name), source };
+      shot = { file: rel, w: size.w, h: size.h, alt: `${name} ${SHOT_SHOWS[id]} in a browser`, caption: shotCaption(name, source), source };
       note(`  ${id} shot ${(bytes.length / 1024).toFixed(1)} KB q${quality}`);
     }
     if (!logo && !shot) noMedia.push(id); else apps[id] = { name, logo, shot };

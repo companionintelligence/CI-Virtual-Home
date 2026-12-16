@@ -148,10 +148,12 @@ export function createFeatures(bctx) {
   // shelving between a and b (along local x), `depth` deep centred on z 0 (both faces) or backed on z = −depth/2
   function shelving(parent, { a, b, top, depth, carcass, r, both = false, back = null }) {
     const len = b - a, bays = Math.max(1, Math.round(len / 0.85)), bw = len / bays;
-    for (let i = 0; i <= bays; i++) box(parent, 0.025, top, depth, a + i * bw, top / 2, 0, carcass);
+    const panel = back ? .012 : 0;
+    for (let i = 0; i <= bays; i++) box(parent, 0.025, top, depth - panel, a + i * bw, top / 2, panel/2, carcass);
     const rows = Math.max(3, Math.round((top - 0.1) / 0.36));
-    for (let k = 0; k <= rows; k++) box(parent, len, 0.025, depth, (a + b) / 2, 0.05 + (top - 0.1) * k / rows, 0, carcass, false);
-    if (back) box(parent, len, top, 0.012, (a + b) / 2, top / 2, -depth / 2 + 0.006, back, false);
+    for (let i = 0; i < bays; i++) for (let k = 0; k <= rows; k++)
+      box(parent, bw - .025, .025, depth - panel, a + (i+.5)*bw, .05 + (top-.1)*k/rows, panel/2, carcass, false);
+    if (back) box(parent, len, top, panel, (a + b) / 2, top / 2, (panel-depth) / 2, back, false);
     const spines = [0x6b3e2e, 0x2f4858, 0x8c6a3e, 0x3d5a45, 0xb7a58a, 0x7a2f2f, 0x2b2b2b, 0xc9b99a].map(c => new THREE.MeshStandardMaterial({ color: c, roughness: 0.8 }));
     for (const face of both ? [-1, 1] : [1]) for (let i = 0; i < bays; i++) for (let k = 0; k < rows; k++) {
       if (r() < 0.18) continue;
@@ -367,14 +369,14 @@ export function createFeatures(bctx) {
       const a = -len / 2, b = len / 2;
       if (kind === 'bookcase-wall') shelving(gg, { a, b, top, depth, carcass, r, back: carcass });
       else if (kind === 'niche') {
-        box(gg, len, top, 0.05, 0, top / 2, -depth / 2 + 0.025, am.paint(0x6b5a4a, { roughness: 0.8 }));
+        box(gg, len - 0.16, top - 0.16, 0.05, 0, top / 2, -depth / 2 + 0.025, am.paint(0x6b5a4a, { roughness: 0.8 }));
         for (const x of [a + 0.04, b - 0.04]) box(gg, 0.08, top, depth, x, top / 2, 0, carcass);
-        box(gg, len, 0.08, depth, 0, top - 0.04, 0, carcass); box(gg, len, 0.08, depth, 0, 0.04, 0, carcass);
-        for (let k = 1; k < 4; k++) box(gg, len - 0.16, 0.03, depth - 0.05, 0, top * k / 4, 0.02, carcass, false);
+        box(gg, len - 0.16, 0.08, depth, 0, top - 0.04, 0, carcass); box(gg, len - 0.16, 0.08, depth, 0, 0.04, 0, carcass);
+        for (let k = 1; k < 4; k++) box(gg, len - 0.16, 0.03, depth - 0.06, 0, top * k / 4, 0.02, carcass, false);
       } else if (kind === 'wine-wall') {
         const cell = 0.25, nx = Math.max(1, Math.floor(len / cell)), ny = Math.max(1, Math.floor(top / cell)), wood = am.paint(hexOf(f.color, 0x4a3426), { roughness: 0.6 });
         for (let ix = 0; ix <= nx; ix++) box(gg, 0.02, top, depth, a + (len * ix) / nx, top / 2, 0, wood);
-        for (let iy = 0; iy <= ny; iy++) box(gg, len, 0.02, depth, 0, top * iy / ny, 0, wood, false);
+        for (let iy = 0; iy <= ny; iy++) box(gg, len, 0.02, depth - .008, 0, top * iy / ny, 0, wood, false);
         const glassB = new THREE.MeshStandardMaterial({ color: 0x1e3b2a, roughness: 0.2, metalness: 0.2 });
         for (let ix = 0; ix < nx; ix++) for (let iy = 0; iy < ny; iy++) if (r() < 0.7) { const bt = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, depth * 0.8, 8), glassB); bt.rotation.x = Math.PI / 2; bt.position.set(a + len * (ix + 0.5) / nx, top * (iy + 0.3) / ny, 0.02); gg.add(bt); }
       } else if (kind === 'window-seat') {

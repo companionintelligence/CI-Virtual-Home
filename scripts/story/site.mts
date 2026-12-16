@@ -36,6 +36,7 @@
 // A family's page is the landing page of an ad (pages.mts). Three homes carry one family name, so the page's title and its neighbours' links
 // use the name no other family shares (`uniqueLabels`, "The Brennan family of Wrenfield"); the build fails on two pages with one title.
 import fs from 'node:fs';
+import { showcase } from '../../assets/showcase.ts';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import type { FamiliesIndex, SiteManifest, Story } from '../../assets/story/types.ts';
@@ -75,7 +76,7 @@ async function loadValidator(): Promise<{ run: (story: unknown) => string[]; why
   } catch (err) { return { run: null, why: (err as Error).message.split('\n')[0] }; }
 }
 
-export async function buildStorySite(o: { ROOT: string; OUT: string; SITE: string; args: BuildArgs; problems: string[]; houses: House[] }): Promise<StoryResult> {
+export async function buildStorySite(o: { ROOT: string; OUT: string; SITE: string; args: BuildArgs; problems: string[]; houses: House[]; publication?: readonly { id: string; slug: string; beat: string }[] }): Promise<StoryResult> {
   const { ROOT, OUT, SITE, args, problems, houses } = o;
   let files = 0, bytes = 0;
   const strict = args['strict-families'] === 'true' || process.env.CI_STORY_STRICT === '1';
@@ -140,8 +141,18 @@ export async function buildStorySite(o: { ROOT: string; OUT: string; SITE: strin
   }
 
   // ---- the order (the casting's, flagship families first) and the pictures
-  const rank = (slug: string): number => (casting[slug] as any)?.flagship ? 0 : 1;
-  const order = fresh.map(s => s.slug).sort((a, b) => rank(a) - rank(b) || castingSlugs.indexOf(a) - castingSlugs.indexOf(b));
+  const rank = (slug: string): number => {
+    const i = showcase.findIndex(h => h.slug === slug);
+    return i < 0 ? showcase.length + ((casting[slug] as any)?.flagship ? 0 : 1) : i;
+  };
+  // Keep the strict checks above for every authored family, then publish only
+  // selected pairs. The same order drives the manifest, pages and next family.
+  const order = o.publication ? o.publication.flatMap(({ id, slug, beat }) => {
+    const story = fresh.find(s => s.slug === slug && s.house === id);
+    if (!story) return [];
+    if (!story.beats.some(b => b.id === beat)) problems.push(`Missing gallery stop ${slug}/${beat}`);
+    return [slug];
+  }) : fresh.map(s => s.slug).sort((a, b) => rank(a) - rank(b) || castingSlugs.indexOf(a) - castingSlugs.indexOf(b));
   const sorted = order.map(slug => fresh.find(s => s.slug === slug)!);
   const ogManifestPath = pic(path.join('portal', 'og', 'manifest.json'));
   const ogManifest: Record<string, { key: string; file: string }> = fs.existsSync(ogManifestPath) ? readJson(ogManifestPath) : {};
