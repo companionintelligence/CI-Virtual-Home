@@ -793,6 +793,9 @@ export function createTextureLibrary({ THREE, rngFor }: { THREE: any; rngFor: (k
 // ---------------------------------------------------------------------------------------------------------
 const WUV_VERT_DECL = `
 uniform vec2 uWuvPeriod; uniform vec2 uWuvRot; uniform vec2 uWuvOffset;
+#if WUV_MODE == 3
+attribute vec2 surfaceUv;
+#endif
 #ifdef WUV_MACRO
 varying vec2 vWuvMacro;
 #endif
@@ -806,7 +809,9 @@ const WUV_VERT = `
   wuvW = modelMatrix * wuvW;
   vec3 wuvN = normalize( mat3( modelMatrix ) * objectNormal );
   vec2 wuv;
-  #if WUV_MODE == 1
+  #if WUV_MODE == 3
+    wuv = surfaceUv;
+  #elif WUV_MODE == 1
     if ( abs( wuvN.y ) > 0.999 ) wuv = vec2( wuvW.x, - wuvW.z );
     else { vec3 wT = normalize( cross( vec3( 0.0, 1.0, 0.0 ), wuvN ) ); vec3 wB = cross( wuvN, wT ); wuv = vec2( dot( wuvW.xyz, wT ), dot( wuvW.xyz, wB ) ); }
   #elif WUV_MODE == 2
@@ -852,15 +857,31 @@ const WUV_FRAG = `
 // copy. Material.copy() resets a MeshStandardMaterial's defines to { STANDARD }, and a `#if WUV_MODE` left
 // without its define is a compile error in GLSL ES 3 (an undefined identifier in #if does not default to 0):
 // that is how a cloned kit roof used to vanish.
+const worldUVControls = new WeakMap<any, any>();
+export function updateWorldUV(mat: any, patch: { period?: number[]; rotation?: number; offset?: number[] }) {
+  const state = worldUVControls.get(mat); if (!state) return false;
+  if (patch.period) {
+    if (patch.period.length !== 2 || !patch.period.every(n => Number.isFinite(n) && n > 0)) throw new RangeError('Invalid texture period');
+    state.uniforms.uWuvPeriod.value.set(...patch.period); state.opts.period = [...patch.period];
+  }
+  if (patch.rotation !== undefined) {
+    if (!Number.isFinite(patch.rotation)) throw new RangeError('Invalid texture rotation');
+    state.uniforms.uWuvRot.value.set(Math.cos(patch.rotation), Math.sin(patch.rotation)); state.opts.rotation = patch.rotation;
+  }
+  if (patch.offset) { state.uniforms.uWuvOffset.value.set(...patch.offset); state.opts.offset = [...patch.offset]; }
+  mat.userData.worldUV = { ...mat.userData.worldUV, period: [...state.uniforms.uWuvPeriod.value.toArray()], rotation: state.opts.rotation || 0 };
+  return true;
+}
 export function worldUV(THREE: any, mat: any, opts: any = {}) {
-  const { period = [1, 1], mode = 'auto', rotation = 0, offset = [0, 0], macro = 0, macroMean = 0.25 } = opts;
+  opts = { ...opts };
+  const { period = [1, 1], mode = 'auto', rotation = 0, offset = [0, 0], macro = 0, macroMean = 0.25, packedNormalRoughness = false } = opts;
   const uniforms = {
     uWuvPeriod: { value: new THREE.Vector2(period[0], period[1]) },
     uWuvRot: { value: new THREE.Vector2(Math.cos(rotation), Math.sin(rotation)) },
     uWuvOffset: { value: new THREE.Vector2(offset[0], offset[1]) },
     uWuvMacro: { value: macro }, uWuvMacroMean: { value: macroMean }
   };
-  const modeId = mode === 'slope' ? 1 : mode === 'plan' ? 2 : 0;
+  const modeId = mode === 'physical' ? 3 : mode === 'slope' ? 1 : mode === 'plan' ? 2 : 0;
   const defs = `#define WUV_MODE ${modeId}\n${macro > 0 ? '#define WUV_MACRO 1\n' : ''}`;
   mat.onBeforeCompile = shader => {
     Object.assign(shader.uniforms, uniforms);
@@ -870,9 +891,17 @@ export function worldUV(THREE: any, mat: any, opts: any = {}) {
     if (macro > 0) shader.fragmentShader = shader.fragmentShader
       .replace('#include <common>', '#include <common>\n' + defs + WUV_FRAG_DECL)
       .replace('#include <map_fragment>', '#include <map_fragment>\n' + WUV_FRAG);
+    // Coupled maps carry the same roughness in normal alpha and roughness G.
+    // Reuse one texel for both PBR channels; keep the separate map available to
+    // exporters and the review inspector. This does not change either signal.
+    if (packedNormalRoughness) shader.fragmentShader = shader.fragmentShader
+      .replace('#include <roughnessmap_fragment>', 'vec4 coupledSurfaceTexel = texture2D( normalMap, vNormalMapUv );\nfloat roughnessFactor = roughness * coupledSurfaceTexel.a;')
+      .replace('#include <normal_fragment_maps>', THREE.ShaderChunk.normal_fragment_maps.replaceAll('texture2D( normalMap, vNormalMapUv ).xyz', 'coupledSurfaceTexel.xyz'));
   };
-  mat.customProgramCacheKey = () => `wuv${modeId}${macro > 0 ? 'm' : ''}`;
+  mat.customProgramCacheKey = () => `wuv${modeId}${macro > 0 ? 'm' : ''}${packedNormalRoughness ? 'p' : ''}`;
   mat.clone = function () { return worldUV(THREE, new this.constructor().copy(this), opts); };
   mat.userData.worldUV = { period: [...period], mode, rotation };
+  if (packedNormalRoughness) mat.userData.worldUV.packedNormalRoughness = true;
+  worldUVControls.set(mat, { uniforms, opts });
   return mat;
 }

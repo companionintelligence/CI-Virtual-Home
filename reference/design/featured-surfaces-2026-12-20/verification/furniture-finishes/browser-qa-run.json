@@ -1,0 +1,23 @@
+{
+  "status": "passed",
+  "steps": [
+    {
+      "step": "material-review",
+      "artifactPassed": true,
+      "browserClosed": true,
+      "cleanupVerified": true,
+      "log": "/tmp/ci-furniture-bevel-expansion/material-review-final.log",
+      "supervisorExit": 143
+    },
+    {
+      "step": "tour-interactions",
+      "exitCode": 0,
+      "persistentJob": true
+    },
+    {
+      "step": "furniture-details",
+      "exitCode": 0,
+      "persistentJob": true
+    }
+  ]
+}

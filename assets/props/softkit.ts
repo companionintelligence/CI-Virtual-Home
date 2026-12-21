@@ -41,15 +41,70 @@ export const lin = (H: number, n: number) => Array.from({ length: n + 1 }, (_, i
 /** n+1 evenly spaced values from 0 to 1 */
 export const unit = (n: number) => Array.from({ length: n + 1 }, (_, i) => i / n);
 
+/** Authoring provenance, not a bevel verdict for an entire merged mesh.
+ * `indexStart`/`indexCount` address ENTRIES of geometry.index, in multiples of three.
+ * Vertex IDs (including rings) address the actual welded position attribute. They remain
+ * valid after envelope fitting/baked transforms; source parameters and source normals
+ * describe the authoring space only. In particular, a strut/lathe/band is not a fillet.
+ */
+export interface SurfacePrimitive {
+  version: 1;
+  source: string;
+  kind: 'rounded-box' | 'box' | 'strut' | 'rounded-surface' | 'lathe' | 'band' | 'sheet' | 'leaf' | 'triangles';
+  indexStart: number;
+  indexCount: number;
+  authoredRound: boolean;
+  closed: boolean;
+  /** Nominal source-space fillet radius; zero where no edge arc was sampled. */
+  radius?: number;
+  curvatureEvidence?: string;
+  params?: Record<string, any>;
+  faces?: Array<{ face: string; indexStart: number; indexCount: number; vertexIds: number[]; sourceNormal: number[]; nu: number; nv: number; curved: boolean; sampledArc: boolean }>;
+  /** Start and end ring IDs, in angular order, NOT contiguous vertex ranges. */
+  rings?: [number[], number[]];
+  radii?: [number, number];
+  capped?: boolean;
+  mapping?: Record<string, any>;
+}
+
 const kits = new WeakMap<object, any>();
 /** the grammar for one THREE (built once per THREE: it holds functions only, no geometry, no material) */
 export function softkit(THREE: any) {
   const hit = kits.get(THREE);
   if (hit) return hit;
 
+  // Inspect already emitted points, never re-evaluate a wave/cloth callback (it may
+  // consume the caller's stream). A bent grid is evidence of a soft surface; a flat
+  // slab with smoothed vertex normals is not evidence of geometric rounding.
+  const curvedGrid = (acc: any, ids: number[]) => {
+    if (ids.length < 6) return false;
+    const P = acc.pos, origin = ids[0] * 3;
+    const delta = (id: number) => [P[id * 3] - P[origin], P[id * 3 + 1] - P[origin + 1], P[id * 3 + 2] - P[origin + 2]];
+    let edge = [0, 0, 0], extent2 = 0;
+    for (const id of ids) { const v = delta(id), l2 = v[0] ** 2 + v[1] ** 2 + v[2] ** 2; if (l2 > extent2) { edge = v; extent2 = l2; } }
+    if (!extent2) return false;
+    let normal = [0, 0, 0], area2 = 0;
+    for (const id of ids) {
+      const v = delta(id), n = [edge[1] * v[2] - edge[2] * v[1], edge[2] * v[0] - edge[0] * v[2], edge[0] * v[1] - edge[1] * v[0]], l2 = n[0] ** 2 + n[1] ** 2 + n[2] ** 2;
+      if (l2 > area2) { normal = n; area2 = l2; }
+    }
+    if (area2 <= extent2 ** 2 * 1e-16) return false;
+    const tolerance = Math.sqrt(area2) * (Math.sqrt(extent2) * 1e-7 + 1e-10);
+    return ids.some(id => { const v = delta(id); return Math.abs(v[0] * normal[0] + v[1] * normal[1] + v[2] * normal[2]) > tolerance; });
+  };
+
   // ---- the accumulator: welded positions + a neutral shade, indexed triangles ---------------------------------------------
   class Acc {
     pos: number[] = []; col: number[] = []; idx: number[] = []; map = new Map<string, number>();
+    private surfacePrimitives: SurfacePrimitive[] = [];
+    private primitiveDepth = 0;
+    beginPrimitive() { return { indexStart: this.idx.length, outer: this.primitiveDepth++ === 0 }; }
+    endPrimitive(span: { indexStart: number; outer: boolean }, info?: Omit<SurfacePrimitive, 'version' | 'indexStart' | 'indexCount'>) {
+      this.primitiveDepth--;
+      const indexCount = this.idx.length - span.indexStart;
+      if (span.outer && indexCount && info) this.surfacePrimitives.push({ ...info, version: 1, indexStart: span.indexStart, indexCount });
+    }
+    isCurvedGrid(ids: number[]) { return curvedGrid(this, ids); }
     /** a vertex at (x, y, z) with shade s; a vertex within 0.05 mm of an earlier one IS that one (computeVertexNormals then smooths across the seam) */
     v(x: number, y: number, z: number, s = 1): number {
       const key = `${Math.round(x * 2e4)},${Math.round(y * 2e4)},${Math.round(z * 2e4)}`;
@@ -64,6 +119,7 @@ export function softkit(THREE: any) {
     get verts() { return this.pos.length / 3; }
     /** a (nu+1) × (nv+1) grid of vertex ids as triangles, flipped as a whole so its mean normal agrees with `want` */
     grid(ids: number[], nu: number, nv: number, want: number[]) {
+      const span = this.beginPrimitive();
       const p = (i: number) => [this.pos[i * 3], this.pos[i * 3 + 1], this.pos[i * 3 + 2]];
       const t: number[][] = [];
       for (let j = 0; j < nv; j++) for (let i = 0; i < nu; i++) {
@@ -76,6 +132,11 @@ export function softkit(THREE: any) {
         dot += (u[1] * v[2] - u[2] * v[1]) * want[0] + (u[2] * v[0] - u[0] * v[2]) * want[1] + (u[0] * v[1] - u[1] * v[0]) * want[2];
       }
       for (const [a, b, c] of t) dot >= 0 ? this.tri(a, b, c) : this.tri(a, c, b);
+      const curved = span.outer && curvedGrid(this, ids);
+      // A generic grid can also describe a hard polyhedron. Its nonplanarity alone
+      // is not an authored-rounding claim; explicit cloth builders provide that.
+      this.endPrimitive(span, span.outer ? { source: 'grid', kind: 'sheet', closed: false, authoredRound: false,
+        mapping: { type: 'grid', vertexIds: ids.slice(), nu, nv, sourceNormal: want.slice(), nonplanar: curved } } : undefined);
     }
     /** the BufferGeometry: position, normal (smooth across welds), `color` (the neutral shade), and `uv` only when `uv(x,y,z)` is given (a quilt) */
     geometry(uv?: (x: number, y: number, z: number) => [number, number]) {
@@ -83,7 +144,18 @@ export function softkit(THREE: any) {
       g.setAttribute('position', new THREE.Float32BufferAttribute(this.pos, 3));
       g.setAttribute('color', new THREE.Float32BufferAttribute(this.col, 3));
       if (uv) { const t: number[] = []; for (let i = 0; i < this.pos.length; i += 3) t.push(...uv(this.pos[i], this.pos[i + 1], this.pos[i + 2])); g.setAttribute('uv', new THREE.Float32BufferAttribute(t, 2)); }
-      g.setIndex(this.idx); g.computeVertexNormals(); g.computeBoundingSphere(); g.computeBoundingBox(); return g;
+      g.setIndex(this.idx); g.computeVertexNormals(); g.computeBoundingSphere(); g.computeBoundingBox();
+      // Snapshot at geometry creation, after any fitting. Unscoped hand-authored
+      // triangles remain explicit unknown/sharp provenance, never guessed rounded.
+      const records: SurfacePrimitive[] = [], gap = (indexStart: number, indexCount: number) => records.push({ version: 1, source: 'tri', kind: 'triangles', indexStart, indexCount, closed: false, authoredRound: false });
+      let cursor = 0;
+      for (const primitive of this.surfacePrimitives) {
+        if (primitive.indexStart > cursor) gap(cursor, primitive.indexStart - cursor);
+        records.push(primitive); cursor = primitive.indexStart + primitive.indexCount;
+      }
+      if (cursor < this.idx.length) gap(cursor, this.idx.length - cursor);
+      g.userData.surfacePrimitives = JSON.parse(JSON.stringify(records));
+      return g;
     }
     mesh(mat: any, { cast = true, receive = true, uv }: { cast?: boolean; receive?: boolean; uv?: (x: number, y: number, z: number) => [number, number] } = {}) {
       const m = new THREE.Mesh(this.geometry(uv), mat); m.castShadow = cast; m.receiveShadow = receive; return m;
@@ -95,20 +167,26 @@ export function softkit(THREE: any) {
   // ---- a rounded box (cushion, mattress, duvet, throw, arm, pouf): optionally puffed, waved, shaded -----------------------
   // faces: which of py ny px nx pz nz to emit. kx/ky/kz: knot positions (−half..+half) on each axis, more knots = more folds.
   // wave(x,y,z,nx,ny,nz) → [dx,dy,dz] is a pure function of the point (so welded seams stay closed); shade(...) → multiplier.
-  function shell(acc: any, o: any) {
+  function shell(acc: any, o: any, source = 'shell') {
+    const span = acc.beginPrimitive();
     const { cx = 0, cy = 0, cz = 0, w, h, d, r = 0.02, faces = ['py', 'ny', 'px', 'nx', 'pz', 'nz'], puff = 0, wave = null, shade = null, xf = null } = o;
     const hx = w / 2, hy = h / 2, hz = d / 2, rr = Math.min(r, hx * 0.95, hy * 0.95, hz * 0.95);
     const K = (H: number, k?: number[]) => k || [-H, -H + rr, 0, H - rr, H];
     const KX = K(hx, o.kx), KY = K(hy, o.ky), KZ = K(hz, o.kz);
+    const faceRanges: NonNullable<SurfacePrimitive['faces']> = [];
     const proj = (qx: number, qy: number, qz: number) => {
       const ix = clamp(qx, -(hx - rr), hx - rr), iy = clamp(qy, -(hy - rr), hy - rr), iz = clamp(qz, -(hz - rr), hz - rr);
       let nx = qx - ix, ny = qy - iy, nz = qz - iz; const l = Math.hypot(nx, ny, nz) || 1; nx /= l; ny /= l; nz /= l;
       return [ix + nx * rr, iy + ny * rr, iz + nz * rr, nx, ny, nz];
     };
-    const emit = (U: number[], W: number[], q: (u: number, v: number) => number[], want: number[]) => {
+    const emit = (face: string, U: number[], W: number[], q: (u: number, v: number) => number[], want: number[]) => {
+      const indexStart = acc.idx.length;
       const ids: number[] = [];
+      let flatSample = false, edgeSample = false, cornerSample = false;
       for (const b of W) for (const a of U) {
         const [qx, qy, qz] = q(a, b); let [x, y, z, nx, ny, nz] = proj(qx, qy, qz);
+        const components = Number(Math.abs(nx) > 1e-9) + Number(Math.abs(ny) > 1e-9) + Number(Math.abs(nz) > 1e-9);
+        flatSample ||= components === 1; edgeSample ||= components === 2; cornerSample ||= components === 3;
         if (puff && ny > 0.2) y += puff * Math.max(0, 1 - (x / hx) ** 2) * Math.max(0, 1 - (z / hz) ** 2) * ny;
         if (wave) { const dv = wave(x, y, z, nx, ny, nz); x += dv[0]; y += dv[1]; z += dv[2]; }
         const mx = Math.max(Math.abs(nx), Math.abs(ny), Math.abs(nz));
@@ -118,19 +196,30 @@ export function softkit(THREE: any) {
         ids.push(acc.v(X, Y, Z, clamp(s, 0.3, 1)));
       }
       acc.grid(ids, U.length - 1, W.length - 1, want);
+      faceRanges.push({ face, indexStart, indexCount: acc.idx.length - indexStart, vertexIds: ids, sourceNormal: want.slice(), nu: U.length - 1, nv: W.length - 1, curved: curvedGrid(acc, ids), sampledArc: rr > 0 && edgeSample && (flatSample || cornerSample) });
     };
-    if (faces.includes('py')) emit(KX, KZ, (u, v) => [u, hy, v], [0, 1, 0]);
-    if (faces.includes('ny')) emit(KX, KZ, (u, v) => [u, -hy, v], [0, -1, 0]);
-    if (faces.includes('px')) emit(KZ, KY, (u, v) => [hx, v, u], [1, 0, 0]);
-    if (faces.includes('nx')) emit(KZ, KY, (u, v) => [-hx, v, u], [-1, 0, 0]);
-    if (faces.includes('pz')) emit(KX, KY, (u, v) => [u, v, hz], [0, 0, 1]);
-    if (faces.includes('nz')) emit(KX, KY, (u, v) => [u, v, -hz], [0, 0, -1]);
+    if (faces.includes('py')) emit('py', KX, KZ, (u, v) => [u, hy, v], [0, 1, 0]);
+    if (faces.includes('ny')) emit('ny', KX, KZ, (u, v) => [u, -hy, v], [0, -1, 0]);
+    if (faces.includes('px')) emit('px', KZ, KY, (u, v) => [hx, v, u], [1, 0, 0]);
+    if (faces.includes('nx')) emit('nx', KZ, KY, (u, v) => [-hx, v, u], [-1, 0, 0]);
+    if (faces.includes('pz')) emit('pz', KX, KY, (u, v) => [u, v, hz], [0, 0, 1]);
+    if (faces.includes('nz')) emit('nz', KX, KY, (u, v) => [u, v, -hz], [0, 0, -1]);
+    // Two knots on every axis only emit eight projected corners (slab): no
+    // intermediate edge arc exists, even with a nonzero radius argument.
+    const arcKnots = faceRanges.some(f => f.curved && f.sampledArc);
+    const softCurve = !!(puff || wave) && faceRanges.some(f => f.curved);
+    acc.endPrimitive(span, { source, kind: arcKnots ? 'rounded-box' : softCurve ? 'rounded-surface' : 'box',
+      authoredRound: arcKnots || softCurve, radius: arcKnots ? rr : 0,
+      ...(arcKnots || softCurve ? { curvatureEvidence: arcKnots ? 'sampled-rounded-box-projection' : 'nonplanar-soft-grid' } : {}),
+      closed: ['py', 'ny', 'px', 'nx', 'pz', 'nz'].every(face => faces.includes(face)), faces: faceRanges,
+      params: { center: [cx, cy, cz], size: [w, h, d], requestedRadius: r, kx: KX.slice(), ky: KY.slice(), kz: KZ.slice(), puff, waved: !!wave, transform: xf ? Array.from(xf.elements) : null } });
   }
 
   // ---- a pillow: the thickness vanishes at the seam, the corners pulled into ears, leaning by rotX ---------------------------
   // The top surface is a lens over the pillow's middle plane (its thickness vanishes at the seam); every vertex is clamped up to
   // `floorY` (the mattress) so a leaning pillow's low edge lies ON the mattress instead of sinking into it.
   function pillow(acc: any, o: any) {
+    const span = acc.beginPrimitive();
     const { x = 0, y = 0, z = 0, w = 0.6, d = 0.4, t = 0.13, rotX = 0, rotY = 0, rotZ = 0, nu = 7, nv = 5, floorY = null, seamShade = 0.84 } = o;
     const m = new THREE.Matrix4().makeTranslation(x, y, z).multiply(new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(rotX, rotY, rotZ, 'YXZ')));
     const top: number[] = [];
@@ -147,6 +236,9 @@ export function softkit(THREE: any) {
       top.push(acc.v(V.x, yy, V.z, seamShade + (1 - seamShade) * k));
     }
     acc.grid(top, nu, nv, [0, 1, 0]);
+    const curved = curvedGrid(acc, top);
+    acc.endPrimitive(span, { source: 'pillow', kind: curved ? 'rounded-surface' : 'sheet', authoredRound: curved, closed: false,
+      ...(curved ? { curvatureEvidence: 'nonplanar-pillow-lens' } : {}), mapping: { type: 'grid', vertexIds: top, nu, nv }, params: { w, d, t, floorY } });
     // No underside (and the border is on the floor): a down-facing face lying just over an up-facing one (a pillow on a mattress) is what GTAO's normal/depth pass reads as
     // a solid occluder, and it paints a black halo round the pillow (seen in the first cut). Open underneath, the pillow rests on its seam.
   }
@@ -156,6 +248,7 @@ export function softkit(THREE: any) {
   // (found from the grid itself); the border is pulled to rimK of the thickness and closed by a strip with its own normals,
   // because a border shared by two opposing sheets averages its normals to zero and renders black.
   function sheet(acc: any, o: any) {
+    const span = acc.beginPrimitive();
     const { U, Vn, pos, shade, th = 0, want = [0, 0, 1], rimK = 0.4 } = o;
     const nu = U.length - 1, nv = Vn.length - 1;
     const P: number[][] = [];
@@ -175,7 +268,10 @@ export function softkit(THREE: any) {
       back.push(acc.v(x - n[0] * k, y - n[1] * k, z - n[2] * k, s * 0.92));
     }
     acc.grid(front, nu, nv, want);
-    if (!th) return;
+    const curved = curvedGrid(acc, front);
+    const finish = () => acc.endPrimitive(span, { source: 'sheet', kind: 'sheet', authoredRound: curved, closed: !!th,
+      ...(curved ? { curvatureEvidence: 'nonplanar-soft-grid' } : {}), mapping: { type: 'grid', front, back, nu, nv, u: U.slice(), v: Vn.slice() }, params: { thickness: th, rimK } });
+    if (!th) { finish(); return; }
     acc.grid(back, nu, nv, [-want[0], -want[1], -want[2]]);
     // the rim strip, outward by the sheet's own centroid
     let cx = 0, cy = 0, cz = 0; for (const p of P) { cx += p[0]; cy += p[1]; cz += p[2]; }
@@ -193,10 +289,12 @@ export function softkit(THREE: any) {
       const n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
       if (n[0] * m[0] + n[1] * m[1] + n[2] * m[2] >= 0) { acc.tri(a0, a1, b1); acc.tri(a0, b1, b0); } else { acc.tri(a0, b1, a1); acc.tri(a0, b0, b1); }
     }
+    finish();
   }
 
   // ---- a tapered n-sided strut between two points (a rod, a cane, a stile, a bracket): merged, capped -----------------------
   function strut(acc: any, a: number[], b: number[], r0: number, r1: number, sides = 8, s0 = 1, s1 = 1, cap = true) {
+    const span = acc.beginPrimitive();
     const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b), d = B.clone().sub(A).normalize();
     const up = Math.abs(d.y) > 0.95 ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(0, 1, 0);
     const e1 = new THREE.Vector3().crossVectors(d, up).normalize(), e2 = new THREE.Vector3().crossVectors(d, e1).normalize();
@@ -215,13 +313,16 @@ export function softkit(THREE: any) {
       const ca = acc.v(A.x, A.y, A.z, s0), cb = acc.v(B.x, B.y, B.z, s1);
       for (let k = 0; k < sides; k++) { const k1 = (k + 1) % sides; acc.tri(ca, r0i[k], r0i[k1]); acc.tri(cb, r1i[k1], r1i[k]); }
     }
+    acc.endPrimitive(span, { source: 'strut', kind: 'strut', authoredRound: false, closed: !!cap, capped: !!cap,
+      rings: [r0i, r1i], radii: [r0, r1], params: { a: a.slice(), b: b.slice(), sides } });
   }
 
   // ---- a plain box with square corners (hardware, brackets): 12 triangles, shared by the face normals through the weld ------
-  function slab(acc: any, cx: number, cy: number, cz: number, w: number, h: number, d: number, s = 1) { shell(acc, { cx, cy, cz, w, h, d, r: 0.0005, kx: [-w / 2, w / 2], ky: [-h / 2, h / 2], kz: [-d / 2, d / 2], shade: () => s }); }
+  function slab(acc: any, cx: number, cy: number, cz: number, w: number, h: number, d: number, s = 1) { shell(acc, { cx, cy, cz, w, h, d, r: 0.0005, kx: [-w / 2, w / 2], ky: [-h / 2, h / 2], kz: [-d / 2, d / 2], shade: () => s }, 'slab'); }
 
   // ---- a hoop of short flat band (a curtain ring seen on a rod): a 10-gon band `width` wide, axis along x -------------------
   function band(acc: any, cx: number, cy: number, cz: number, R: number, width: number, seg = 10, t = 0.004, s = 0.9) {
+    const span = acc.beginPrimitive();
     const o: number[] = [], i2: number[] = [], o2: number[] = [], i3: number[] = [];
     for (let k = 0; k < seg; k++) {
       const ph = (k / seg) * Math.PI * 2, c = Math.cos(ph), sn = Math.sin(ph);
@@ -233,10 +334,13 @@ export function softkit(THREE: any) {
       acc.tri(o[k], o2[k1], o2[k]); acc.tri(o[k], o[k1], o2[k1]);          // outside
       acc.tri(i2[k], i3[k], i3[k1]); acc.tri(i2[k], i3[k1], i2[k1]);        // inside (opposite winding)
     }
+    acc.endPrimitive(span, { source: 'band', kind: 'band', authoredRound: false, closed: false,
+      mapping: { type: 'band-rings', outer: [o, o2], inner: [i2, i3] }, params: { center: [cx, cy, cz], R, width, seg, thickness: t } });
   }
 
   // ---- a closed lens leaf (later waves: plants): a real outline, a V fold, a droop; closed so GTAO sees the true silhouette ---
   function leaf(acc: any, o: any) {
+    const span = acc.beginPrimitive();
     const { x = 0, y = 0, z = 0, a = 0, t = 0.3, L = 0.2, W = 0.1, droop = 0.6, fold = 0.18, th = 0.006, rows = 5, profile = (u: number) => Math.sin(Math.PI * Math.pow(u, 0.65)), roll = 0, tipS = 1, baseS = SHADE.floor, under = 0.72, edge = 0.92 } = o;   // under: the shade of the lower face (a leaf seen from below: a palm over eye height); edge: the shade of the two rim vertices
     const sa = Math.sin(a), ca = Math.cos(a), S = [ca, 0, -sa];
     let cx = x, cy = y, cz = z;
@@ -259,12 +363,16 @@ export function softkit(THREE: any) {
       top.push(l, rt, r); bot.push(l2, rb, r2);
     }
     acc.grid(top, 2, rows, [0, 1, 0]); acc.grid(bot, 2, rows, [0, -1, 0]);
+    const curved = curvedGrid(acc, top) || curvedGrid(acc, bot);
+    acc.endPrimitive(span, { source: 'leaf', kind: 'leaf', authoredRound: curved, closed: true,
+      ...(curved ? { curvatureEvidence: 'nonplanar-leaf-lens' } : {}), mapping: { type: 'grid', front: top, back: bot, nu: 2, nv: rows }, params: { thickness: th, L, W } });
   }
 
   // ---- a lathe-turned pot or vase: profile of [r, y, shade], `seg` radial segments (at least 16 in the eye line) --------------
   // `bend(x, y, z) -> [x, y, z]` bends the turned shape afterwards (a slumped bean bag); `rib(phase, rowIndex)` is an extra shade multiplier round the
   // turn (stitched seams, a pouf's gores). The first row is a pole (r ~ 0): its vertices weld, so the cap needs no fan.
   function lathe(acc: any, prof: number[][], seg = 20, flute = 0, s = 1, bend: ((x: number, y: number, z: number) => number[]) | null = null, rib: ((ph: number, j: number) => number) | null = null) {
+    const span = acc.beginPrimitive();
     const rows: number[][] = [];
     prof.forEach(([r, y, sh = 1], j) => {
       const row: number[] = [];
@@ -280,6 +388,10 @@ export function softkit(THREE: any) {
       const k1 = (k + 1) % seg;
       acc.tri(rows[j][k], rows[j + 1][k1], rows[j][k1]); acc.tri(rows[j][k], rows[j + 1][k], rows[j + 1][k1]);
     }
+    const first = rows[0] || [], last = rows[rows.length - 1] || [], pole = (row: number[]) => row.length > 0 && row.every(id => id === row[0]);
+    acc.endPrimitive(span, { source: 'lathe', kind: 'lathe', authoredRound: false,
+      closed: pole(first) && pole(last) || first.length > 0 && first.every((id, i) => id === last[i]),
+      mapping: { type: 'lathe-rows', rows, segments: seg }, params: { profile: prof.map(row => row.slice()), flute, bent: !!bend } });
     return rows[rows.length - 1];
   }
 
@@ -343,8 +455,14 @@ export function layBedding(g: any, ctx: any, o: any) {
   const xs = [-half - 0.008, ...lin(half - 0.028, 2 * channels), half + 0.008];
   type Row = number[][]; // x, y, z, shade
   const strip = (a: any, first: Row, last: Row, normal: number[]) => {
+    const span = a.beginPrimitive();
     const ids = [...first, ...last].map(([x, y, z, shade]) => a.v(x, y, z, shade));
     a.grid(ids, first.length - 1, 1, normal);
+    // A strip is explicitly cloth, whereas Acc.grid itself has no material intent.
+    // The two rows may be flat (a hem) or nonplanar (folded crown/skirt).
+    const curved = a.isCurvedGrid(ids);
+    a.endPrimitive(span, { source: 'bedding-strip', kind: 'sheet', closed: false, authoredRound: curved,
+      ...(curved ? { curvatureEvidence: 'nonplanar-soft-grid' } : {}), mapping: { type: 'grid', vertexIds: ids, nu: first.length - 1, nv: 1, sourceNormal: normal.slice() } });
   };
   const up = [0, 1, 0], flap = Math.min(0.18, cl * 0.18), runner = Math.min(0.36, cl * 0.32);
   // The runner uses the same knots and diagonals as the crown, including its

@@ -1,0 +1,37 @@
+{
+  "algorithm": "sha256",
+  "sourceFiles": {
+    "assets/featured-surfaces.ts": "fbc7290cf025485d02ecce5ac2d418a75f472fcdbe4480f1b188aed02bced3c3",
+    "assets/surface-bevel.ts": "4411d08ee18c0b792aa36d044508d4f287486d5396f4f9131bdadca5816c70a1",
+    "assets/surface-bevel-cylinder.ts": "5ce544771925b7a395a1b72d2e32052fdd9dd8741fa81f752fc99ff0c863118e",
+    "assets/surface-bevel-tube.ts": "8460b1145c626244ef2e7c98774a9eae7f51218578f23b1b91073e23aabcec8b",
+    "assets/surface-bevel-compound.ts": "fb6a89231e032919c4fff13f47fe3fa3d044e97b65e09e7b4bfdf3c95b66682e",
+    "assets/surface-bevel-sweep.ts": "8b4e4bbae976dd2f1632498a94c821491cd978f04b61ac0995478775a1c4a0b1",
+    "assets/surface-bevel-lathe.ts": "b0690054f506d5d6e08dd150ac403e378010f604835c0af4b73e25fead9dacbc",
+    "assets/surface-bevel-tray.ts": "18c109b5ba32368e5b6cd9ba7ef36df6788620052e3370716f29263e5160784a",
+    "assets/surface-bevel-partial.ts": "6d4f7095092cddb33d8a7aad0e016994b48a36d6213f188a8bc2192c6108e567",
+    "assets/surface-tangents.ts": "0cd5975c17097a8b740fe25ad78ae0fb8d9edb66f19c7851af406c534d5d6d51",
+    "assets/surface-coupled.ts": "56cd7ecba7e51bf646ffb105174a984080433db27abd163b31024d63f039d4ba",
+    "assets/surface-noise.ts": "3f0e438e872accc522f32d35f2bec3638101628bd62b2820ad2256ba9342307f",
+    "assets/props/softkit.ts": "58894e07fae59449157588428d442376b5b2004089c953b8f3b94c297418ed8c",
+    "assets/props/dress-kit.ts": "4a5322b7f397e8159794c50ede9034e0b60554a28470b5edbf75c9f358541b87",
+    "assets/props/outdoor.ts": "41518a0a8ea561b14e028b3a1363be1c79d88c32c47df8413e693ca69e841add"
+  },
+  "siteFiles": {
+    "assets/featured-surfaces.js": "5383f3d715fb3883152506d563c42d2ce8201939126e2f763ed71b2ad4125b23",
+    "assets/surface-bevel.js": "84f8b76954e578c52028d324aff9350445cbe726c9cd17f632b0e3159e176c0d",
+    "assets/surface-bevel-cylinder.js": "f21f67cb62b72fbae4da237e431807ce491d974dd045ad8848c4db41266d2c79",
+    "assets/surface-bevel-tube.js": "5d356b9e78edd02dc473aa0fadcd49087e9dd55e16705d22993a6b665491a1be",
+    "assets/surface-bevel-compound.js": "8e59ecd127a5eb93ade3f3e5e13e854b713de101a8a3ab9e7bb71bd5a8502bbd",
+    "assets/surface-bevel-sweep.js": "377d5562b69a9cac564fd4dc168b6ee9ea3ef65172e2feb3ff3c32bdef5079c6",
+    "assets/surface-bevel-lathe.js": "9b51bd4798d2d3b2b4b44b5d82c31e6fd3acc65ed391bf93ee9780e74acbddb5",
+    "assets/surface-bevel-tray.js": "504d2821aaf7227cc82c25f4c68c65e9aa8aed17ffc77d098b4a4efcb7dbd0c6",
+    "assets/surface-bevel-partial.js": "ef08f04c4e45201a18ee5c64a66e3dc8e9e7055125a3f1702b622bc5f1604281",
+    "assets/surface-tangents.js": "58972299a1e3741fa1c1b5016763e4737933d191264197ac13bf4fa5f41c052c",
+    "assets/surface-coupled.js": "d658508ed2c4cdd6990abe088f4c6be8fb1d10c79e4b3ae6c20e377ebdb1675c",
+    "assets/surface-noise.js": "58a3712b5f93f7a11c8b6e08141f692dc2191fb4e519dc16730faf028777d6c9",
+    "assets/props/softkit.js": "f9c1ff8af1dac7a3edf36f2291f2a19088f97c91185537a8b0a1be2cca4e7305",
+    "assets/props/dress-kit.js": "012f4bd3314f6043943c37df22aa055e64a7f882e172e72ac2213331ece32853",
+    "assets/props/outdoor.js": "f434eeed62123267eeabe0d839938a826e21785dd267d398f7e2e927709de425"
+  }
+}

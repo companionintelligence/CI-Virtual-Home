@@ -1084,6 +1084,8 @@ export function mountViewer(api: Api) {
   // a house moves but the camera, the roof's fade and the Core's fan); a still frame always redraws it. The
   // renderer's own setting is put back after every frame, so the page's __house* hooks render exactly as before.
   let shadowTick = 0;
+  let surfaceAuditFrozen = false;
+  let surfaceAuditFullFrame = false;
   function render(moving = playing || flying) {
     const auto = renderer.shadowMap.autoUpdate;
     renderer.shadowMap.autoUpdate = !moving || shadowTick++ % 3 === 0;
@@ -1109,10 +1111,48 @@ export function mountViewer(api: Api) {
     const f = fitFov(camera.fov, camera.aspect);
     if (Math.abs(f - camera.fov) > 0.01) { camera.fov = f; camera.updateProjectionMatrix(); }
   }
+  // Explicit QA mode measures the actual viewer pipeline at fixed resolution.
+  // The normal animation loop stays idle while a harness submits timed frames.
+  if (params.has('surfaceAudit')) {
+    const metrics = () => {
+      const meshes = new Set<any>(), materials = new Set<any>(), geometries = new Set<any>(), textures = new Set<any>();
+      let triangles = 0, geometryBytes = 0, surfaceUvBytes = 0, surfaceTangentBytes = 0;
+      api.scene.traverseVisible((o: any) => {
+        if (!o.isMesh) return;
+        meshes.add(o); const g = o.geometry;
+        triangles += (g.index?.count ?? g.attributes.position.count) / 3;
+        if (!geometries.has(g)) { geometries.add(g); if (g.index) geometryBytes += g.index.array.byteLength; for (const a of Object.values<any>(g.attributes)) geometryBytes += a.array.byteLength; surfaceUvBytes += g.attributes.surfaceUv?.array.byteLength || 0; surfaceTangentBytes += g.attributes.surfaceTangent?.array.byteLength || 0; }
+        for (const m of Array.isArray(o.material) ? o.material : [o.material]) { materials.add(m); for (const v of Object.values<any>(m)) if (v?.isTexture) textures.add(v); }
+      });
+      const buffer = renderer.getDrawingBufferSize(new THREE.Vector2());
+      return { meshes: meshes.size, meshCount: meshes.size, materials: materials.size, materialCount: materials.size, triangles, geometryBytes, surfaceUvBytes, surfaceTangentBytes, textureCount: textures.size,
+        drawCalls: renderer.info.render.calls, renderTriangles: renderer.info.render.triangles,
+        pixelRatio: renderer.getPixelRatio(), bufferWidth: buffer.x, bufferHeight: buffer.y,
+        geometries: geometries.size, geometryCount: geometries.size,
+        memory: { ...renderer.info.memory, geometryBytes }, info: { autoReset: !surfaceAuditFullFrame, memory: { ...renderer.info.memory } },
+        camera: { position: camera.position.toArray(), quaternion: camera.quaternion.toArray(), matrixWorld: camera.matrixWorld.toArray(), matrixWorldInverse: camera.matrixWorldInverse.toArray(), projectionMatrix: camera.projectionMatrix.toArray() },
+        batch: stats.batch, report: (window as any).__houseSurfaceReport, surfaceReport: (window as any).__houseSurfaceReport, finish: stats.finish };
+    };
+    stats.surfaceAudit = {
+      freeze(value: boolean) { surfaceAuditFrozen = value; },
+      setPixelRatio(value: number) { setPixelRatio(value); },
+      setView({ shot: key, t: at = .45 }: { shot: string; t?: number }) {
+        const s = shots.find(s => s.key === key); if (!s) throw new Error(`No shot ${key}`);
+        surfaceAuditFrozen = false; selectShot(s, { play: false, at }); frame(0); surfaceAuditFrozen = true;
+        render(false); return metrics();
+      },
+      render() {
+        const auto = renderer.info.autoReset; renderer.info.autoReset = false; renderer.info.reset();
+        try { render(false); surfaceAuditFullFrame = true; } finally { renderer.info.autoReset = auto; }
+      },
+      metrics,
+    };
+  }
   // The ghost fades in as the free camera leaves it: at the shot's own pose its frustum's far rectangle lies
   // exactly on the edges of the screen, and would draw a thin orange frame round the window.
   const GHOST_OPACITY = [ghostFrustum.material.opacity, ghostEye.material.opacity, ghostRay.material.opacity];
   function fadeGhost() {
+    if (params.has('materialReview')) { ghost.visible = ghostRay.visible = false; return; }
     const d = camera.position.distanceTo(ghost.position);
     const k = Math.max(0, Math.min(1, (d - 0.4) / 1.2));
     ghost.visible = ghostRay.visible = k > 0.01 && (!storyFamily() || showPath);
@@ -1123,7 +1163,7 @@ export function mountViewer(api: Api) {
 
   let wasFlying = false, flyMotion = false;
   function frame(delta: number) {
-    if (!ready || vr.active) return;
+    if (!ready || vr.active || surfaceAuditFrozen) return;
     if ((playing || flyMotion) && delta < .5) adapt(delta); else { perfTime = 0; perfFrames = 0; }
     delta = playbackClock.step(delta);
     let moved = false;
@@ -1319,6 +1359,121 @@ export function mountViewer(api: Api) {
     ready = true;
     if (flying) exitFly();
     selectShot(s, { play: play && s.key !== 'story', at });   // (the tour waits for its start card)
+    if (params.has('materialReview') && (window as any).__houseSurfaceReport?.enabled) {
+      const { createMaterialReview } = await import('./material-review.js');
+      const reviewStyle = document.createElement('style');
+      reviewStyle.textContent = '.vh-top,.vh-dock,.vh-flybar,.vh-toast{display:none!important}';
+      document.head.appendChild(reviewStyle);
+      window.addEventListener('keydown', event => {
+        if (event.key === '[' || event.key === ']') { event.preventDefault(); event.stopImmediatePropagation(); }
+      }, true);
+      // Material review preview callbacks: CPU-testable without mounting a renderer.
+      // A house switch must not keep the previous preview's optional lights.
+      for (const child of [...api.scene.children]) if (child.userData.materialReviewLighting) api.scene.remove(child);
+      const inspectionNear = camera.userData.materialReviewNear ?? camera.near;
+      const inspectionMinDistance = camera.userData.materialReviewMinDistance ?? controls.minDistance;
+      camera.userData.materialReviewNear = inspectionNear;
+      camera.userData.materialReviewMinDistance = inspectionMinDistance;
+      if (camera.near !== inspectionNear) { camera.near = inspectionNear; camera.updateProjectionMatrix(); }
+      controls.minDistance = inspectionMinDistance;
+      let inspectionRig: any = null, inspectionPoint: any = null, inspectionNormal: any = null;
+      function updateInspectionLight(box?: any) {
+        if (!inspectionRig?.visible) return;
+        const target = inspectionPoint || (box ? box.getCenter(new THREE.Vector3()) : controls.target);
+        const normal = inspectionNormal?.clone() || camera.position.clone().sub(target).normalize();
+        if (normal.lengthSq() < .001) normal.set(0, 1, 0);
+        const view = camera.position.clone().sub(target).normalize();
+        const tangent = new THREE.Vector3().crossVectors(normal, view);
+        if (tangent.lengthSq() < .001) tangent.crossVectors(normal, Math.abs(normal.y) < .9 ? new THREE.Vector3(0, 1, 0) : new THREE.Vector3(1, 0, 0));
+        tangent.normalize();
+        const [key, keyTarget, fill, fillTarget] = inspectionRig.children;
+        keyTarget.position.copy(target); fillTarget.position.copy(target);
+        // About 15 degrees above the surface: grain and rounded edges catch a highlight.
+        key.position.copy(target).addScaledVector(tangent, 2).addScaledVector(normal, .55);
+        fill.position.copy(target).addScaledVector(tangent, -.75).addScaledVector(normal, 1.2);
+      }
+      const inspectionBlocker = (hit: any) => {
+        for (let node = hit.object; node; node = node.parent) if (!node.visible || node.userData?.isHelper) return false;
+        return hit.object.isMesh && ![].concat(hit.object.material).every((m: any) => m.transparent || m.opacity < .5);
+      };
+      (window as any).__houseMaterialReview = createMaterialReview({
+        THREE, scene: api.scene, requestDraw: () => { dirty = true; demoDirty = true; },
+        inspectLight(enabled: boolean, box?: any) {
+          // No extra lights enter the normal tour or the default review shader programs.
+          if (enabled && !inspectionRig) {
+            inspectionRig = new THREE.Group(); inspectionRig.name = 'viewer: material inspection';
+            inspectionRig.userData.materialReviewLighting = true; inspectionRig.userData.isHelper = true;
+            const key = new THREE.DirectionalLight(0xffffff, 3), fill = new THREE.DirectionalLight(0xe8f0ff, .45);
+            key.name = 'viewer: surface raking light'; fill.name = 'viewer: surface fill light';
+            key.castShadow = fill.castShadow = false;
+            for (const helper of [key, key.target, fill, fill.target]) helper.userData.isHelper = true;
+            inspectionRig.add(key, key.target, fill, fill.target); api.scene.add(inspectionRig);
+          }
+          if (inspectionRig) inspectionRig.visible = enabled;
+          updateInspectionLight(box); dirty = true; demoDirty = true;
+        },
+        focus(box: any, options: any = {}) {
+          enterFly(); setPath(false, false); setCutaway(true);
+          const center = box.getCenter(new THREE.Vector3()), size = box.getSize(new THREE.Vector3());
+          const distance = Math.max(.35, size.length() * 1.1), targetInside = api.houseInside(center);
+          const ray = new THREE.Raycaster(), candidates: any[] = [];
+          for (let i = 0; i < 12; i++) {
+            const angle = Math.PI * 2 * i / 12;
+            const position = center.clone().addScaledVector(new THREE.Vector3(Math.sin(angle), .65, Math.cos(angle)).normalize(), distance);
+            ray.set(position, center.clone().sub(position).normalize()); ray.far = Math.max(.05, distance - size.length() * .4);
+            const blocked = ray.intersectObjects(api.scene.children, true).filter(inspectionBlocker);
+            candidates.push({ position, score: (targetInside && !api.houseInside(position) ? 100 : 0) + blocked.length + i * .001 });
+          }
+          candidates.sort((a, b) => a.score - b.score);
+          let target = center, position = candidates[0].position, normal = position.clone().sub(center).normalize(), macro = false;
+          const mesh = options.mesh, geometry = mesh?.geometry;
+          if (options.detail === true && geometry?.attributes.position?.count) {
+            // Batching detaches the source mesh and disposes only its GPU buffers.
+            // Its CPU triangles and saved matrixWorld are still the real surface;
+            // updateMatrixWorld() here would erase its former parent transform.
+            const targets = [], vertices = geometry.attributes.position, index = geometry.index;
+            const triangles = Math.floor((index ? index.count : vertices.count) / 3);
+            // Triangle centres also reach open frames / rings whose bounds centre is air.
+            for (let sample = 0; sample < Math.min(8, triangles); sample++) {
+              const triangle = Math.floor(sample * triangles / Math.min(8, triangles)), point = new THREE.Vector3();
+              for (let corner = 0; corner < 3; corner++) point.add(new THREE.Vector3().fromBufferAttribute(vertices, index ? index.getX(triangle * 3 + corner) : triangle * 3 + corner));
+              targets.push(point.multiplyScalar(1 / 3).applyMatrix4(mesh.matrixWorld));
+            }
+            // Corner triangles on filleted boxes show an edge as well as grain.
+            // The broad centre remains a fallback for obstructed/irregular parts.
+            targets.push(center);
+            const normalMatrix = new THREE.Matrix3().getNormalMatrix(mesh.matrixWorld);
+            // Review-only macro: sub-mm powder grain needs enough projected pixels
+            // to survive the normal shader's footprint filter. Never alter tour LOD.
+            const fineGrain = options.normalSource === 'fine' || Number.isFinite(options.grainMetres) && options.grainMetres > 0;
+            const standoff = fineGrain ? .09 : .22;
+            detail: for (const candidate of candidates) for (const aim of targets) {
+              ray.set(candidate.position, aim.clone().sub(candidate.position).normalize()); ray.near = 0; ray.far = Infinity;
+              const hit = ray.intersectObject(mesh, false)[0];
+              if (!hit?.face || ![hit.point.x, hit.point.y, hit.point.z].every(Number.isFinite)) continue;
+              const outward = candidate.position.clone().sub(hit.point).normalize();
+              const surfaceNormal = hit.face.normal.clone().applyMatrix3(normalMatrix).normalize();
+              if (surfaceNormal.dot(outward) < 0) surfaceNormal.negate();
+              if (surfaceNormal.dot(outward) < .25) continue;
+              const close = hit.point.clone().addScaledVector(outward, standoff);
+              ray.set(close, outward.clone().negate()); ray.far = standoff - .01;
+              if (ray.intersectObjects(api.scene.children, true).some(inspectionBlocker)) continue;
+              // A front-sided occluder can hide its exit face when the proposed
+              // camera is inside it; the reverse approach still catches its entry.
+              ray.set(hit.point.clone().addScaledVector(outward, .005), outward); ray.far = standoff - .005;
+              if (ray.intersectObjects(api.scene.children, true).some(inspectionBlocker)) continue;
+              target = hit.point.clone(); position = close; normal = surfaceNormal; macro = true; break detail;
+            }
+          }
+          controls.target.copy(target); camera.position.copy(position);
+          camera.near = macro ? Math.min(inspectionNear, .01) : inspectionNear;
+          controls.minDistance = macro ? Math.min(inspectionMinDistance, .05) : inspectionMinDistance;
+          camera.lookAt(target); camera.updateProjectionMatrix(); controls.update(); dirty = true; demoDirty = true;
+          inspectionPoint = target.clone(); inspectionNormal = normal; updateInspectionLight();
+        },
+      });
+      // End material review preview callbacks.
+    }
     if (html.dataset.interior === h.id && s.key === 'story' && typeof entryTime === 'number') {
       root.dataset.presenting = 'pending';
       performance.mark('vh-player-ready');

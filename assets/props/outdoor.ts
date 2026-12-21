@@ -245,8 +245,10 @@ const OUTDOOR = {
       K.cyl(g, 0.24, 0.29, 0.04, frame, 0, 0.02, 0, 28);
       K.cyl(g, 0.02, 0.02, 1.68, frame, 0, 0.74 + 0.84, 0, 10);                                          // pole above the table
       const R = 1.1, rimY = 2.06;
-      K.add(g, new THREE.Mesh(new THREE.ConeGeometry(R, 0.36, 8), canvas), 0, rimY + 0.18, 0);           // canopy
-      K.add(g, new THREE.Mesh(new THREE.CylinderGeometry(R, R, 0.1, 8, 1, true), canvas), 0, rimY - 0.05, 0);   // valance
+      const canopy=new THREE.Mesh(new THREE.ConeGeometry(R, 0.36, 8), canvas),valance=new THREE.Mesh(new THREE.CylinderGeometry(R, R, 0.1, 8, 1, true), canvas);
+      canopy.userData.surfaceRole=valance.userData.surfaceRole='cloth-sheet';
+      K.add(g, canopy, 0, rimY + 0.18, 0);           // flexible canopy
+      K.add(g, valance, 0, rimY - 0.05, 0);         // flexible valance
       // ribs run under the seams (the octagon's corners, radius R — a panel's centre is only R·cos(π/8) out) and end
       // below the canvas (its surface at radius ρ is rimY + 0.36·(1 − ρ/R)), so nothing pokes through the canopy or valance
       for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; K.strut(g, [0, rimY + 0.03, 0], [Math.cos(a) * (R - 0.06), rimY - 0.008, Math.sin(a) * (R - 0.06)], 0.008, frame, 6); }

@@ -1,0 +1,330 @@
+{
+  "note": "These are generator fields, not albedo. Normal previews have opaque alpha; live normal alpha packs roughness. Height is contrast-normalized for inspection. Images repeat 2×2 in the review.",
+  "presets": [
+    {
+      "kind": "wood-grain",
+      "parameters": {
+        "seed": 1,
+        "resolution": 128,
+        "period": [
+          0.12,
+          0.48
+        ],
+        "grainScale": 0.004,
+        "heightScale": 0.000025,
+        "normalStrength": 0.35,
+        "roughnessVariation": 0.35,
+        "microOnly": false,
+        "joints": true
+      },
+      "normal": "swatches/wood-grain-normal.png",
+      "height": "swatches/wood-grain-height.png",
+      "mask": "swatches/wood-grain-mask.png",
+      "roughness": "swatches/wood-grain-roughness.png",
+      "heightDisplayRangeMicrons": [
+        -24.611383196315728,
+        24.54142850183416
+      ]
+    },
+    {
+      "kind": "wood-planks",
+      "parameters": {
+        "seed": 1,
+        "resolution": 128,
+        "period": [
+          0.36,
+          0.72
+        ],
+        "grainScale": 0.009,
+        "heightScale": 0.00025,
+        "normalStrength": 0.35,
+        "roughnessVariation": 0.45,
+        "microOnly": false,
+        "joints": true
+      },
+      "normal": "swatches/wood-planks-normal.png",
+      "height": "swatches/wood-planks-height.png",
+      "mask": "swatches/wood-planks-mask.png",
+      "roughness": "swatches/wood-planks-roughness.png",
+      "heightDisplayRangeMicrons": [
+        -249.94663544930518,
+        33.3438474626746
+      ]
+    },
+    {
+      "kind": "brushed-metal",
+      "parameters": {
+        "seed": 1,
+        "resolution": 128,
+        "period": [
+          0.04,
+          0.04
+        ],
+        "grainScale": 0.0009,
+        "heightScale": 0.000006,
+        "normalStrength": 0.3,
+        "roughnessVariation": 0.3,
+        "microOnly": false,
+        "joints": true
+      },
+      "normal": "swatches/brushed-metal-normal.png",
+      "height": "swatches/brushed-metal-height.png",
+      "mask": "swatches/brushed-metal-mask.png",
+      "roughness": "swatches/brushed-metal-roughness.png",
+      "heightDisplayRangeMicrons": [
+        -5.8329792409494985,
+        5.711783160222694
+      ]
+    },
+    {
+      "kind": "fabric-smooth",
+      "parameters": {
+        "seed": 1,
+        "resolution": 128,
+        "period": [
+          0.024,
+          0.024
+        ],
+        "grainScale": 0.0012,
+        "heightScale": 0.000025,
+        "normalStrength": 0.3,
+        "roughnessVariation": 0.35,
+        "microOnly": false,
+        "joints": true
+      },
+      "normal": "swatches/fabric-smooth-normal.png",
+      "height": "swatches/fabric-smooth-height.png",
+      "mask": "swatches/fabric-smooth-mask.png",
+      "roughness": "swatches/fabric-smooth-roughness.png",
+      "heightDisplayRangeMicrons": [
+        -20.661584130721167,
+        20.896763089695014
+      ]
+    },
+    {
+      "kind": "fabric-rough",
+      "parameters": {
+        "seed": 1,
+        "resolution": 128,
+        "period": [
+          0.048,
+          0.048
+        ],
+        "grainScale": 0.0024,
+        "heightScale": 0.00009,
+        "normalStrength": 0.45,
+        "roughnessVariation": 0.5,
+        "microOnly": false,
+        "joints": true
+      },
+      "normal": "swatches/fabric-rough-normal.png",
+      "height": "swatches/fabric-rough-height.png",
+      "mask": "swatches/fabric-rough-mask.png",
+      "roughness": "swatches/fabric-rough-roughness.png",
+      "heightDisplayRangeMicrons": [
+        -67.48957093805075,
+        76.822834671475
+      ]
+    },
+    {
+      "kind": "plastic",
+      "parameters": {
+        "seed": 1,
+        "resolution": 128,
+        "period": [
+          0.02,
+          0.02
+        ],
+        "grainScale": 0.001,
+        "heightScale": 0.000004,
+        "normalStrength": 0.25,
+        "roughnessVariation": 0.2,
+        "microOnly": false,
+        "joints": true
+      },
+      "normal": "swatches/plastic-normal.png",
+      "height": "swatches/plastic-height.png",
+      "mask": "swatches/plastic-mask.png",
+      "roughness": "swatches/plastic-roughness.png",
+      "heightDisplayRangeMicrons": [
+        -2.947285338450456,
+        3.762638016269193
+      ]
+    },
+    {
+      "kind": "powder-coat",
+      "parameters": {
+        "seed": 1,
+        "resolution": 128,
+        "period": [
+          0.012,
+          0.012
+        ],
+        "grainScale": 0.00035,
+        "heightScale": 0.000018,
+        "normalStrength": 0.3,
+        "roughnessVariation": 0.35,
+        "microOnly": false,
+        "joints": true
+      },
+      "normal": "swatches/powder-coat-normal.png",
+      "height": "swatches/powder-coat-height.png",
+      "mask": "swatches/powder-coat-mask.png",
+      "roughness": "swatches/powder-coat-roughness.png",
+      "heightDisplayRangeMicrons": [
+        -15.758834706502967,
+        17.913233023136854
+      ]
+    },
+    {
+      "kind": "brick",
+      "parameters": {
+        "seed": 1,
+        "resolution": 128,
+        "period": [
+          0.46,
+          0.3
+        ],
+        "grainScale": 0.009,
+        "heightScale": 0.0007,
+        "normalStrength": 0.45,
+        "roughnessVariation": 0.55,
+        "microOnly": false,
+        "joints": true
+      },
+      "normal": "swatches/brick-normal.png",
+      "height": "swatches/brick-height.png",
+      "mask": "swatches/brick-mask.png",
+      "roughness": "swatches/brick-roughness.png",
+      "heightDisplayRangeMicrons": [
+        -699.999975040555,
+        96.05200466467068
+      ]
+    },
+    {
+      "kind": "stone",
+      "parameters": {
+        "seed": 1,
+        "resolution": 128,
+        "period": [
+          0.24,
+          0.24
+        ],
+        "grainScale": 0.008,
+        "heightScale": 0.00025,
+        "normalStrength": 0.45,
+        "roughnessVariation": 0.5,
+        "microOnly": false,
+        "joints": true
+      },
+      "normal": "swatches/stone-normal.png",
+      "height": "swatches/stone-height.png",
+      "mask": "swatches/stone-mask.png",
+      "roughness": "swatches/stone-roughness.png",
+      "heightDisplayRangeMicrons": [
+        -174.39482326153666,
+        173.91491564922035
+      ]
+    },
+    {
+      "kind": "siding",
+      "parameters": {
+        "seed": 1,
+        "resolution": 128,
+        "period": [
+          0.6,
+          0.48
+        ],
+        "grainScale": 0.013,
+        "heightScale": 0.0003,
+        "normalStrength": 0.35,
+        "roughnessVariation": 0.4,
+        "microOnly": false,
+        "joints": true
+      },
+      "normal": "swatches/siding-normal.png",
+      "height": "swatches/siding-height.png",
+      "mask": "swatches/siding-mask.png",
+      "roughness": "swatches/siding-roughness.png",
+      "heightDisplayRangeMicrons": [
+        -209.9999983329326,
+        106.5804754034616
+      ]
+    },
+    {
+      "kind": "paint",
+      "parameters": {
+        "seed": 1,
+        "resolution": 128,
+        "period": [
+          0.06,
+          0.06
+        ],
+        "grainScale": 0.0025,
+        "heightScale": 0.000008,
+        "normalStrength": 0.25,
+        "roughnessVariation": 0.25,
+        "microOnly": false,
+        "joints": true
+      },
+      "normal": "swatches/paint-normal.png",
+      "height": "swatches/paint-height.png",
+      "mask": "swatches/paint-mask.png",
+      "roughness": "swatches/paint-roughness.png",
+      "heightDisplayRangeMicrons": [
+        -7.800057574058883,
+        6.706165549985599
+      ]
+    },
+    {
+      "kind": "ceramic",
+      "parameters": {
+        "seed": 1,
+        "resolution": 128,
+        "period": [
+          0.06,
+          0.06
+        ],
+        "grainScale": 0.003,
+        "heightScale": 0.000003,
+        "normalStrength": 0.2,
+        "roughnessVariation": 0.15,
+        "microOnly": false,
+        "joints": true
+      },
+      "normal": "swatches/ceramic-normal.png",
+      "height": "swatches/ceramic-height.png",
+      "mask": "swatches/ceramic-mask.png",
+      "roughness": "swatches/ceramic-roughness.png",
+      "heightDisplayRangeMicrons": [
+        -2.068202320515411,
+        1.8304746163266827
+      ]
+    },
+    {
+      "kind": "leather",
+      "parameters": {
+        "seed": 1,
+        "resolution": 128,
+        "period": [
+          0.04,
+          0.04
+        ],
+        "grainScale": 0.0012,
+        "heightScale": 0.00002,
+        "normalStrength": 0.3,
+        "roughnessVariation": 0.3,
+        "microOnly": false,
+        "joints": true
+      },
+      "normal": "swatches/leather-normal.png",
+      "height": "swatches/leather-height.png",
+      "mask": "swatches/leather-mask.png",
+      "roughness": "swatches/leather-roughness.png",
+      "heightDisplayRangeMicrons": [
+        -19.283912479295395,
+        5.993016202410217
+      ]
+    }
+  ]
+}
