@@ -12,7 +12,8 @@
     "Current render-engine fingerprints match verification/furniture-finishes/source-fingerprints.json.",
     "Captures and GPU results were recorded in the Desktop review checkout; this PR omits pending family copy and the Seraphine/Winthrop naming edits. House geometry is identical.",
     "Raw benchmark/render reports are gzip-compressed losslessly; measurements and failed-sample history are preserved.",
-    "Mobile is emulated on the host GPU, not a physical phone."
+    "Mobile is emulated on the host GPU, not a physical phone.",
+    "house-builder.ts adds documentation-only ownership entries required by the builder-seams gate."
   ],
   "sourceSha256": {
     "assets/props/dress-kit.ts": "4a5322b7f397e8159794c50ede9034e0b60554a28470b5edbf75c9f358541b87",
@@ -55,7 +56,8 @@
     "scripts/test-surface-noise.mts": "04a27cae2694be3ecffac4daa0e8f5f2d95c1dea255830e6d4f537cd20c66ff4",
     "scripts/test-surface-primitives.mts": "fd476f68d8adfb60626356d046fac8c7af07bcf4e576d6ac198f267b6468707d",
     "scripts/test-surface-tangents.mts": "7aebb43dd58e92a8c362453f5b25ed163be8fe2f0942a4515a684ce04ce7652e",
-    "scripts/material-review-server.py": "52c40b4be3ba0457f7660dd73f785b6bc3e269408dec0aa04b3e1a72ae1d1ef2"
+    "scripts/material-review-server.py": "52c40b4be3ba0457f7660dd73f785b6bc3e269408dec0aa04b3e1a72ae1d1ef2",
+    "assets/house-builder.ts": "2e759dd44e84bdd11957ffb544470b5f18dee3936a72c13e8b4b3760644fdf01"
   },
   "rawReportSha256": {
     "benchmark-furniture-final.json": "4ade448d1fd5d04af3be0597faff11a81e97190a9d1cf8ace3894f1b7bab0266",
