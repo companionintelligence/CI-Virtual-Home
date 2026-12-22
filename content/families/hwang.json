@@ -122,6 +122,7 @@
     {
       "id": "ftue-delivery",
       "chapter": "ftue",
+      "member": "jiho",
       "category": "setup",
       "segment": "consumer",
       "anchor": {
@@ -137,8 +138,8 @@
         "from": "front"
       },
       "popup": {
-        "title": "Jiho and Yuna carry it in",
-        "body": "A courier leaves the parcel on the stone stoop. Jiho and Yuna carry it in to the credenza in the living room."
+        "title": "A parcel on the front step",
+        "body": "Jiho and Yuna pick up the parcel at the front door. Together they carry it to the living room credenza."
       },
       "film": true
     },
@@ -154,8 +155,8 @@
         "framing": "medium"
       },
       "popup": {
-        "title": "Yuna lays out the contents",
-        "body": "Inside: the Companion Core, a power cable, a quick-start guide and a recovery USB drive. Yuna lays the pieces out in a row."
+        "title": "Yuna lines up the pieces",
+        "body": "Yuna unpacks the Companion Core, a power cable, a quick-start guide and a recovery USB drive. She lines them up on the credenza."
       },
       "film": true
     },
@@ -183,6 +184,7 @@
     {
       "id": "ftue-join",
       "chapter": "ftue",
+      "member": "minjung",
       "category": "setup",
       "segment": "consumer",
       "anchor": {
@@ -224,8 +226,8 @@
       },
       "popup": {
         "kind": "phone",
-        "title": "Minjung picks the first agent",
-        "body": "In the Companion Hub store, Minjung picks Hermes. The family adds Forgejo and BookStack, and then they walk away.",
+        "title": "Minjung chooses Hermes",
+        "body": "Minjung picks Hermes in the Companion Hub store. The family adds Forgejo for Jiho’s code and BookStack for the house manual.",
         "note": "Installing apps uses the internet.",
         "phone": {
           "header": "Companion Hub",
@@ -277,6 +279,7 @@
           "Spotify"
         ]
       },
+      "service": "spotify",
       "capability": "stream your own music collection from your Core",
       "anchor": {
         "role": "couch",
@@ -293,7 +296,7 @@
         "body": "Saturday morning light crosses the grand piano as Jiho chooses the weekend playlist from the sofa. Navidrome plays the family’s own music files from the Core.",
         "chips": [
           "Navidrome",
-          "replaces Spotify"
+          "alternative to Spotify"
         ]
       }
     },
@@ -309,6 +312,7 @@
           "AdGuard"
         ]
       },
+      "service": "adguard",
       "capability": "block ads, trackers and bad domains at the DNS level",
       "anchor": {
         "role": "couch",
@@ -327,11 +331,11 @@
         "side": "left"
       },
       "popup": {
-        "title": "Jiho points the router at Pi-hole",
-        "body": "From the loveseat, Jiho sets the router to ask Pi-hole for web addresses. Pi-hole on the Core blocks ad and tracker domains for devices that use it for DNS.",
+        "title": "Fewer ads on the home network",
+        "body": "From the loveseat, Jiho sets the router to use Pi-hole on the Core. It blocks ad and tracker domains for devices using it for DNS.",
         "chips": [
           "Pi-hole",
-          "replaces AdGuard"
+          "alternative to AdGuard"
         ]
       }
     },
@@ -347,6 +351,7 @@
           "AnyList"
         ]
       },
+      "service": "anylist",
       "capability": "track the pantry, shopping lists, recipes and chores",
       "anchor": {
         "role": "kitchen-island",
@@ -362,10 +367,10 @@
       },
       "popup": {
         "title": "Minjung adds rice to the list",
-        "body": "Tuesday afternoon, the rice runs low. Minjung marks it at the breakfast bar in Grocy, which keeps the pantry stock and shopping list on the Core.",
+        "body": "At the breakfast bar, Minjung notices the rice is running low. She updates the pantry count in Grocy and adds rice to the shopping list.",
         "chips": [
           "Grocy",
-          "replaces AnyList"
+          "alternative to AnyList"
         ]
       }
     },
@@ -378,9 +383,10 @@
       "app": {
         "id": "donetick",
         "replaces": [
-          "OurHome"
+          "Tody"
         ]
       },
+      "service": "tody",
       "capability": "assign and track household chores, with NFC tag completion",
       "anchor": {
         "role": "fridge",
@@ -394,11 +400,11 @@
         "framing": "close"
       },
       "popup": {
-        "title": "Yuna ticks off the fruit bowl",
-        "body": "Setting out the fruit bowl is Yuna’s Wednesday job. She holds the family phone to a tag on the fridge. The Donetick rota on the Core marks it done.",
+        "title": "Yuna’s turn to set out fruit",
+        "body": "Yuna sets out the fruit bowl every Wednesday. She taps the tag on the fridge with the family phone to mark the job done in Donetick.",
         "chips": [
           "Donetick",
-          "replaces OurHome"
+          "alternative to Tody"
         ]
       }
     },
@@ -414,6 +420,7 @@
           "Notion"
         ]
       },
+      "service": "notion",
       "capability": "write a wiki or a set of manuals in books, chapters and pages",
       "anchor": {
         "role": "dining-table",
@@ -431,11 +438,11 @@
         "side": "right"
       },
       "popup": {
-        "title": "Minjung starts with the pump",
-        "body": "For the guests, the water shutoff and pool pump restart go on page one. Minjung writes the manual in BookStack, which keeps it on the Core.",
+        "title": "A pool guide for guests",
+        "body": "At the glass table, Minjung writes a guest manual in BookStack. Page one covers the water shutoff and restarting the pool pump.",
         "chips": [
           "BookStack",
-          "replaces Notion"
+          "alternative to Notion"
         ]
       },
       "film": true
@@ -481,12 +488,13 @@
       "category": "money",
       "segment": "consumer",
       "app": {
-        "id": "paperless",
+        "id": "papra",
         "replaces": [
           "Evernote"
         ]
       },
-      "capability": "scan and file your paperwork; it reads every page, tags it and makes it searchable",
+      "service": "evernote",
+      "capability": "Archive scans and retrieve them by name on the Core.",
       "anchor": {
         "role": "dining-table",
         "room": "dining",
@@ -504,10 +512,10 @@
       },
       "popup": {
         "title": "Minjung scans the mooring letter",
-        "body": "A mooring fee letter and a swimming form get scanned at the dining table. Paperless-ngx reads them on the Core, and Minjung finds the letter later by a word.",
+        "body": "Minjung scans a mooring letter at the table and files it in Papra on the Core. When the next bill comes, she pulls up last year’s fee.",
         "chips": [
-          "Paperless-ngx",
-          "replaces Evernote"
+          "Papra",
+          "alternative to Evernote"
         ]
       }
     },
@@ -523,6 +531,7 @@
           "Backblaze"
         ]
       },
+      "service": "backblaze",
       "capability": "back up your files with encryption before they leave your Core",
       "anchor": {
         "role": "room",
@@ -534,10 +543,48 @@
       },
       "popup": {
         "title": "Jiho backs up the manual",
-        "body": "Jiho sets a weekly backup of Minjung’s manual and scans. Duplicati encrypts them before they leave the Core, and the copy lands on a disk plugged into it.",
+        "body": "Jiho schedules a weekly backup of the manual and scans. Duplicati encrypts the files before copying them to a disk plugged into the Core.",
         "chips": [
           "Duplicati",
-          "replaces Backblaze"
+          "alternative to Backblaze"
+        ]
+      }
+    },
+    {
+      "id": "dining-lesson",
+      "chapter": "dining",
+      "member": "minjung",
+      "category": "home",
+      "segment": "consumer",
+      "app": {
+        "id": "baikal",
+        "replaces": [
+          "Google Calendar"
+        ]
+      },
+      "service": "google-calendar",
+      "capability": "a small CalDAV and CardDAV server for your calendars and contacts",
+      "anchor": {
+        "role": "dining-table",
+        "room": "dining",
+        "nth": 0,
+        "fallback": [
+          {
+            "role": "room",
+            "room": "dining"
+          }
+        ]
+      },
+      "camera": {
+        "framing": "medium",
+        "side": "right"
+      },
+      "popup": {
+        "title": "A new time for piano",
+        "body": "The teacher confirms Friday. Minjung moves Yuna’s lesson on the family calendar. Baikal syncs the change to Jiho’s phone before he plans the school run.",
+        "chips": [
+          "Baikal",
+          "alternative to Google Calendar"
         ]
       }
     },
@@ -553,6 +600,7 @@
           "Ring"
         ]
       },
+      "service": "ring",
       "capability": "a local video recorder with object detection for your IP cameras",
       "anchor": {
         "role": "pool",
@@ -568,11 +616,11 @@
         "eye": "standing"
       },
       "popup": {
-        "title": "Jiho checks the terrace camera",
-        "body": "A cushion keeps ending up in the upper pool, so Jiho checks the terrace camera. Frigate recorded an otter, and the clip stays on the Core.",
+        "title": "Who moved the cushion?",
+        "body": "Another cushion in the pool. Jiho chose Frigate over Ring to record terrace footage on his Core. He replays the clip. An otter.",
         "chips": [
           "Frigate",
-          "replaces Ring"
+          "alternative to Ring"
         ]
       },
       "film": true
@@ -589,6 +637,7 @@
           "Google Home"
         ]
       },
+      "service": "google-home",
       "capability": "control and automate your smart home from one place, locally",
       "anchor": {
         "role": "garden",
@@ -601,10 +650,10 @@
       },
       "popup": {
         "title": "Minjung sets the pump timer",
-        "body": "Friday morning, Minjung plugs the pool pump into a smart plug. Home Assistant on the Core runs the timer, and Home Assistant itself needs no cloud account.",
+        "body": "Minjung connects the pool pump to a smart plug and sets its timer in Home Assistant. The app works locally without a cloud account of its own.",
         "chips": [
           "Home Assistant",
-          "replaces Google Home"
+          "alternative to Google Home"
         ]
       }
     },
@@ -620,6 +669,7 @@
           "GitHub"
         ]
       },
+      "service": "github",
       "capability": "host your own git repositories, issues and pull requests on your Core",
       "anchor": {
         "role": "desk",
@@ -637,11 +687,11 @@
         "side": "right"
       },
       "popup": {
-        "title": "One bug left before lunch",
-        "body": "One tide table bug is left, so Jiho pushes the fix before lunch. Forgejo keeps the code and issues on the Core, not on a rented code host.",
+        "title": "Jiho fixes his tide table app",
+        "body": "Upstairs, Jiho pushes a fix for his tide table app. Forgejo keeps the code beside the original bug report on the Core.",
         "chips": [
           "Forgejo",
-          "replaces GitHub"
+          "alternative to GitHub"
         ]
       },
       "film": true
@@ -695,13 +745,16 @@
       "category": "productivity",
       "segment": "consumer",
       "app": {
-        "id": "jupyterlab",
-        "replaces": []
+        "id": "open-webui",
+        "replaces": [
+          "ChatGPT"
+        ]
       },
+      "service": "chatgpt",
       "with": [
-        "open-webui"
+        "jupyterlab"
       ],
-      "capability": "write and run notebooks, code and data in a browser, on your Core",
+      "capability": "chat with models running on your own Core, from any browser",
       "anchor": {
         "role": "desk",
         "room": "office",
@@ -719,10 +772,11 @@
         "side": "left"
       },
       "popup": {
-        "title": "Jiho hunts a late tide table",
-        "body": "One tide table comes out an hour late. Jiho reruns the sums in JupyterLab, then asks a model on the Core, through Open WebUI, what he missed.",
+        "title": "Why is high tide late?",
+        "body": "One prediction is still an hour late. Jiho reruns the calculations in JupyterLab. Through Open WebUI, he asks a local model to check his reasoning.",
         "chips": [
-          "JupyterLab"
+          "Open WebUI",
+          "alternative to ChatGPT"
         ]
       }
     },
@@ -754,7 +808,7 @@
       },
       "popup": {
         "title": "Yuna hears her otter story",
-        "body": "Yuna types three lines about the otter on the terrace. Kokoro on the Core speaks them back, and she fixes the funniest sentence.",
+        "body": "Yuna writes three lines about the otter and the cushion. Kokoro reads them aloud from the Core. She changes the last line to make it funnier.",
         "chips": [
           "Kokoro"
         ]
@@ -773,6 +827,7 @@
           "Google Translate"
         ]
       },
+      "service": "google-translate",
       "capability": "translate text and documents on your own Core",
       "anchor": {
         "role": "room",
@@ -783,11 +838,11 @@
         "side": "left"
       },
       "popup": {
-        "title": "Yuna writes the card first",
-        "body": "For her grandmother’s birthday, Yuna writes a card in Korean, then checks it in LibreTranslate. Its language models were downloaded once, and the Core does the translating.",
+        "title": "A card for her grandmother",
+        "body": "Yuna writes a birthday card in Korean, then checks it with LibreTranslate. The language models were downloaded once. The Core does the translation.",
         "chips": [
           "LibreTranslate",
-          "replaces Google Translate"
+          "alternative to Google Translate"
         ]
       }
     },
@@ -803,6 +858,7 @@
           "Amazon Kindle"
         ]
       },
+      "service": "kindle",
       "capability": "read ebooks in your browser, with notes, highlights and text-to-speech",
       "anchor": {
         "role": "bookshelf",
@@ -824,7 +880,7 @@
         "body": "Beside the low bookshelf, Yuna opens the family’s own ebooks in Koodo Reader and has it read the page aloud. The library lives on the Core.",
         "chips": [
           "Koodo Reader",
-          "replaces Amazon Kindle"
+          "alternative to Kindle"
         ]
       }
     },
@@ -842,8 +898,8 @@
         "eye": "aerial"
       },
       "popup": {
-        "title": "One Core on the knoll",
-        "body": "A manual, a camera, code and an otter story read aloud, on one Companion Core on the knoll."
+        "title": "The otter gets a story",
+        "body": "Jiho found the otter in a clip on the Companion Core. Yuna gave it a story of its own."
       },
       "film": true
     }
@@ -862,7 +918,7 @@
     "Both companions are Hermes. Memory is not connected, so Companion Memory is never named. Poppy and Linnet only draft; Minjung sends, Jiho pastes.",
     "Pi-hole covers only the devices that use it for DNS; the beat says so and is not parental control. Frigate: the camera is the family's own, over their own terrace.",
     "The LibreTranslate beat carries downloaded once. Donetick is told without its Telegram or Pushover notifications. Home Assistant needs a network smart plug for the pump; no Zigbee stick is implied.",
-    "Duplicati names a local disk as the destination. Paperless-ngx is scans only. Kokoro speaks only the text typed into it; it answers no questions and no voice or language is named.",
+    "Duplicati names a local disk as the destination. Papra is scans only. Kokoro speaks only the text typed into it; it answers no questions and no voice or language is named.",
     "Jiho's tide table app is a personal project: no employer code is implied."
   ]
 }

@@ -207,11 +207,16 @@ export function homePage(h: House, site: string): string {
   <link rel="apple-touch-icon" href="../portal/icons/apple-touch-icon.png">
   <link rel="manifest" href="../portal/site.webmanifest">
   <link rel="stylesheet" href="../portal/gallery.css">
-  <!-- portal/campaign.js: an ad's utm_ and click-id tags, kept for the visit and put back on the links that leave for ci.computer and on links marked data-campaign -->
-  <script src="../portal/campaign.js" defer data-cfasync="false"></script>
-  <!-- a shared moment (the player's share button adds shot, t and tod) opens in the player; the page itself is for everyone else.
-       data-cfasync="false": Cloudflare's Rocket Loader would otherwise run this late, after the page had painted -->
-  <script data-cfasync="false">if (/[?&](shot|t|tod|play)=/.test(location.search)) location.replace(${JSON.stringify(player)} + '&' + location.search.slice(1) + location.hash);</script>
+  <!-- A shared moment carries the full query into the player, which loads its
+       own campaign script. Keep the home-page copy inert during the redirect. -->
+  <template id="home-campaign"><script src="../portal/campaign.js" defer data-cfasync="false"></script></template>
+  <script data-cfasync="false">
+    if (/[?&](shot|t|tod|play)=/.test(location.search)) {
+      location.replace(${JSON.stringify(player)} + '&' + location.search.slice(1) + location.hash);
+    } else {
+      document.head.append(document.getElementById('home-campaign').content.cloneNode(true));
+    }
+  </script>
 </head>
 <body>
   ${SPRITE}

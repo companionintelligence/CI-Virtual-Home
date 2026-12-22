@@ -32,9 +32,12 @@ export function createPoseCtx(world: ShotWorld): PoseCtx {
 
 // ---- composition: where the anchor sits in the frame, per aspect --------------------------------------------------------
 const DEG = Math.PI / 180;
+// Vertical degrees. On a 1:2 phone even the overhead lens covers less
+// than 84 degrees horizontally. Only use it above beds in small rooms.
+const PHONE_LENS = 102, ROOM_LENS = 116, OVERHEAD_LENS = 121;
 export const ASPECT_WIDE = 16 / 9, ASPECT_SQUARE = 1, ASPECT_TALL = 0.5;
 /** one row of a pose's compose table: at this aspect the anchor's aim point is at (nx, ny) in NDC and the lens is `fov` (vertical, degrees) */
-export type Compose = { a: number; nx: number; ny: number; fov: number };
+export type Compose = { a: number; nx: number; ny: number; fov: number; /** maximum extra vertical lift as a fraction of viewport height */ liftLimit?: number };
 
 /** the point to look at so that `focus` lands at (nx, ny) in NDC for a camera at `eye` with this lens and aspect (roll 0) */
 export function composeTarget(eye: V3, focus: V3, nx: number, ny: number, fovDeg: number, aspect: number): V3 {
@@ -42,14 +45,29 @@ export function composeTarget(eye: V3, focus: V3, nx: number, ny: number, fovDeg
   const tv = Math.tan(fovDeg * DEG / 2), yaw = Math.atan2(dx, dz) + Math.atan(nx * tv * aspect), pitch = Math.atan2(dy, dh) - Math.atan(ny * tv);
   return [eye[0] + Math.sin(yaw) * Math.cos(pitch) * d, eye[1] + Math.sin(pitch) * d, eye[2] + Math.cos(yaw) * Math.cos(pitch) * d];
 }
-/** the table's row for an aspect: linear in the aspect between the rows (clamped at the ends) */
+/** the table's row for an aspect: linear between rows, constant horizontal coverage on tall phones */
 export function composeAt(table: Compose[], aspect: number): Compose {
   const rows = table.slice().sort((p, q) => q.a - p.a);   // widest first
   if (aspect >= rows[0].a) return rows[0];
-  if (aspect <= rows[rows.length - 1].a) return rows[rows.length - 1];
+  const last = rows[rows.length - 1];
+  if (aspect < last.a && aspect > 0 && last.liftLimit !== undefined) {
+    // Preserve horizontal coverage and aim on phones narrower than 1:2.
+    const scale = aspect / last.a;
+    return { ...last, a: aspect, ny: last.ny * scale, fov: 2 * Math.atan(Math.tan(last.fov * DEG / 2) / scale) / DEG };
+  }
+  if (aspect <= last.a) return last;
   for (let i = 0; i + 1 < rows.length; i++) {
     const p = rows[i], q = rows[i + 1];
-    if (aspect <= p.a && aspect >= q.a) { const u = (p.a - aspect) / (p.a - q.a); return { a: aspect, nx: p.nx + (q.nx - p.nx) * u, ny: p.ny + (q.ny - p.ny) * u, fov: p.fov + (q.fov - p.fov) * u }; }
+    if (aspect <= p.a && aspect >= q.a) {
+      // Hold the portrait composition through tablet widths so the bottom
+      // sheet does not cover the subject as it interpolates toward square.
+      const tablet = q.liftLimit !== undefined && p.a === ASPECT_SQUARE;
+      const u = Math.min(1, (p.a - aspect) / (p.a - (tablet ? .8 : q.a)));
+      const row: Compose = { a: aspect, nx: p.nx + (q.nx - p.nx) * u, ny: p.ny + (q.ny - p.ny) * u, fov: p.fov + (q.fov - p.fov) * u };
+      if (tablet) row.nx = q.nx * q.a / aspect * u;
+      if (q.liftLimit !== undefined && aspect < .8) row.liftLimit = Math.min(p.liftLimit ?? 1, q.liftLimit);
+      return row;
+    }
   }
   return rows[0];
 }
@@ -105,7 +123,7 @@ export type Solved = {
   /** the anchor's own boxes (for the sight line) and the way it faces */
   fwd: [number, number] | null;
   compose: Compose[];
-  /** every row fit its frame (false: the anchor is bigger than the phone frame can hold even at an 88 degree lens) */
+  /** every row fit its frame (false: the anchor is bigger than the phone frame can hold at the widest available lens) */
   fitsAll: boolean;
   /** a narrow row holds only the essential part of the anchor (see completeTable) */
   partial: boolean;
@@ -138,7 +156,15 @@ export function houseBox(world: ShotWorld): Box6 {
   return [x0, 0, z0, x1, y1 + 1.2, z1];
 }
 
-type Opts = { hint?: CameraHint; avoid?: Array<{ eye: V3; yaw: number; level: string | null }>; aspect?: number };
+type Opts = {
+  hint?: CameraHint;
+  avoid?: Array<{ eye: V3; yaw: number; level: string | null }>;
+  aspect?: number;
+  /** Intro cameras are supplied by the door-to-Core planner. */
+  plannedIntro?: boolean;
+  /** Check the entire push on repeat views of a reframed anchor. */
+  dwellFit?: boolean;
+};
 
 /** Solve one resolved anchor. null when nothing works (the caller tries the next instance or fallback). */
 export function solvePose(ctx: PoseCtx, r: Resolved, opts: Opts = {}): Solved | null {
@@ -160,24 +186,59 @@ export function solvePose(ctx: PoseCtx, r: Resolved, opts: Opts = {}): Solved | 
   const own = ownBoxes(ctx.world, frame, r.boxes);
   const skip = (q: number) => own.has(q);
   const rungs: Array<{ aerial: boolean; scale: number }> = outside ? (hint.eye === 'aerial' ? [{ aerial: true, scale: 1 }, { aerial: false, scale: 1 }] : [{ aerial: false, scale: 1 }, { aerial: true, scale: 1.6 }]) : [{ aerial: false, scale: 1 }];
+  let original: Solved | null = null;
   for (const rung of rungs) {
-    const res = searchEye(ctx, r, { frame, essential, aim, sight, sz, own, skip, band: { ...band0, dMax: Math.max(band0.dMax, sz * 2.4) * rung.scale, dMin: Math.max(band0.dMin, sz * 0.35) }, outside, aerial: rung.aerial, hint, framing, avoid: opts.avoid || [], notes });
-    if (res) return res;
+    const options = { frame, essential, aim, sight, sz, own, skip, band: { ...band0, dMax: Math.max(band0.dMax, sz * 2.4) * rung.scale, dMin: Math.max(band0.dMin, sz * 0.35) }, outside, aerial: rung.aerial, hint, framing, avoid: opts.avoid || [], notes };
+    const first = searchEye(ctx, r, options);
+    if (!first) continue;
+    original ??= first;
+    if (opts.plannedIntro || (first.fitsAll && !first.partial && !opts.dwellFit && hint.fit !== 'subject')) return first;
+    const [x, , z] = first.pose.eye;
+    // Through a doorway the centre can be visible while the jamb hides
+    // half the furniture. Try an in-room camera before widening that view.
+    const throughDoor = r.room && !outside && !inRect(x, z, r.room.b);
+    // Keep the open dining and pantry sightlines. Their closer angles
+    // put the camera directly above the tabletop or appliance.
+    if (throughDoor && r.level && r.role !== 'fridge' && r.role !== 'dining-table') {
+      const lv = ctx.nav.levelOf(r.level);
+      if (r.role === 'patio-seat') {
+        const exterior = searchEye(ctx, r, { ...options, outside: true }, { full: true });
+        if (exterior) return exterior;
+      }
+      for (const height of [0, Math.min(lv.h - .35, 2.3), lv.h - .25, lv.h - .18]) {
+        const indoor = searchEye(ctx, r, { ...options, band: { ...options.band, dMin: .45 } }, { full: true, height, inside: true });
+        if (indoor) return indoor;
+      }
+    }
+    // Keep the original eye and route if adjusting the lens is enough.
+    const rows = fullTable(first.pose.eye, aim, frame, first.compose[0]);
+    if (rows) return reframed(first, rows);
+    // Retry the whole subject before accepting a tight view. Keep the original
+    // grid, visibility, room, lens obstruction and safety constraints.
+    const heights = r.role === 'street' && rung.aerial ? [0, 3, 6, 9, 12, 15] : outside ? [0] : [0, 2.12];
+    for (const h of heights) {
+      const full = searchEye(ctx, r, options, { full: true, height: h });
+      if (full) return full;
+    }
+    // Last resort in a confined room: widen only the portrait lens.
+    const widest = fullTable(first.pose.eye, aim, frame, first.compose[0], 112);
+    if (widest) return reframed(first, widest);
   }
-  return null;
+  return original;
 }
 
 function searchEye(ctx: PoseCtx, r: Resolved, s: {
   frame: Box6; essential: Box6; aim: V3; sight: V3; sz: number; own: Set<number>; skip: (q: number) => boolean; band: Band; outside: boolean; aerial: boolean; hint: CameraHint; framing: string;
   avoid: Array<{ eye: V3; yaw: number; level: string | null }>; notes: string[];
-}): Solved | null {
+}, retry?: { full: true; height?: number; inside?: boolean }): Solved | null {
+  const { full, height: h = 0, inside } = retry ?? {};
   const { world, nav, probe } = ctx;
   const { frame, aim, band, hint, outside, aerial } = s;
   const lv = !outside && r.level ? nav.levelOf(r.level) : null;
   const g: Grid = outside ? nav.grid(null, r.y > 0.4 ? r.y : 0) : nav.grid(lv);
   const baseY = outside ? (r.y > 0.4 ? r.y : 0) : (lv ? lv.y : 0);
   const eyeH = hint.eye === 'seated' ? 1.1 : hint.eye === 'low' ? 0.75 : outside ? 1.7 : 1.5;
-  const eyeY = aerial ? baseY + 6.2 : baseY + eyeH;
+  const eyeY = aerial ? baseY + 6.2 + h : baseY + (h || eyeH);
   const fov0 = aerial ? band.fov + 4 : band.fov;
   const cx = aim[0], cz = aim[2], R = band.dMax;
   const fwd = r.fwd, side0 = hint.side === 'left' ? -1 : hint.side === 'right' ? 1 : 0;
@@ -190,7 +251,7 @@ function searchEye(ctx: PoseCtx, r: Resolved, s: {
   const j0 = Math.max(0, Math.floor((cz - R - g.z0) / CELL)), j1 = Math.min(g.H - 1, Math.ceil((cz + R - g.z0) / CELL));
   const roofs = outside, stride = R > 24 ? 3 : R > 12 ? 2 : 1;   // (a house seen from the street has tens of thousands of cells to try)
   let found: Solved | null = null;
-  for (let ti = 0; ti < TIERS.length && !found; ti++) {
+  for (let ti = 0; ti < (full ? 2 : TIERS.length) && !found; ti++) {
     const T = TIERS[ti];
     let best: Solved | null = null, bestScore = -Infinity;
     const dbg = ctx.debug, rej = (k: string) => { if (dbg) dbg[k] = (dbg[k] || 0) + 1; };
@@ -199,21 +260,21 @@ function searchEye(ctx: PoseCtx, r: Resolved, s: {
       if (g.dW[c] < T.wall || g.dI[c] < T.item) { rej('too close to a wall or furniture'); continue; }
       const x = g.x0 + i * CELL, z = g.z0 + j * CELL, d = Math.hypot(x - cx, z - cz);
       if (d < band.dMin || d > band.dMax) { rej('distance out of range'); continue; }
-      if (room && !inRect(x, z, room.b, 1.2)) { rej('outside the anchor\'s room'); continue; }
+      if (room && !inRect(x, z, room.b, inside ? 0 : 1.2)) { rej('outside the anchor\'s room'); continue; }
       const eye: V3 = [x, eyeY, z];
       const vis = probe.visibility(eye, s.sight, 0.18, roofs, s.skip);
       if (vis < T.vis) { rej('sight line blocked'); continue; }
       // the compose table at every aspect: the anchor has to fit them all (the phone's is the tightest)
-      const sides = side0 !== 0 ? [side0] : [-1, 1, 0];   // (a subject too wide for a third of the frame, a whole house, takes the middle)
+      const sides = inside ? [0] : side0 === 0 ? [-1, 1, 0] : full ? [side0, 0] : [side0];   // (a subject too wide for a third of the frame, a whole house, takes the middle)
       let bestSide: { side: number; table: Compose[]; fits: boolean; sc: number; tgt: V3; comp: ReturnType<Probe['composition']>; size: number } | null = null;
       for (const side of sides) {
-        const wide = fitAt(eye, aim, frame, fov0, ASPECT_WIDE, side);
+        const wide = fitAt(eye, aim, frame, inside ? Math.max(fov0, 66) : fov0, ASPECT_WIDE, side);
         if (!wide.ok) { rej('does not fit the 16:9 frame'); continue; }
         const tgt = composeTarget(eye, aim, wide.row.nx, wide.row.ny, wide.fov, ASPECT_WIDE);
         const cam = camera(eye, tgt, wide.fov, ASPECT_WIDE);
         const pb = projectBox(cam, frame); if (!pb) continue;
         const pitch = Math.atan2(tgt[1] - eye[1], Math.hypot(tgt[0] - eye[0], tgt[2] - eye[2])) / DEG;
-        if (pitch < -52 || pitch > 30) { rej('pitch'); continue; }
+        if (pitch < (inside ? -84 : -52) || pitch > 30) { rej('pitch'); continue; }
         const comp = probe.composition(cam, roofs);
         if (comp.fore > 0.12 || comp.share(1.5) > 0.5) { rej('lens blocked'); continue; }                       // nothing in the lens, no blank wall filling the frame
         // a plant or a chair filling a fifth of the frame within two metres of the lens is clutter, even where it is not within 0.8 m (comp.fore)
@@ -251,12 +312,18 @@ function searchEye(ctx: PoseCtx, r: Resolved, s: {
         } else if (back) score -= 0.6; else score -= 1.2;
       }
       if (score > bestScore + 1e-9) {
+        const wide = bestSide.table[0];
+        const overhead = h > 2.4 && r.role === 'bed';
+        const limit = inside ? (overhead ? OVERHEAD_LENS : ROOM_LENS) : PHONE_LENS;
+        const rows = full && fullTable(eye, aim, frame, wide, limit);
+        if (full && !rows) continue;
+        const table = rows ? { rows, ok: true, partial: false } : completeTable(eye, aim, frame, s.essential, wide, bestSide.side);
         bestScore = score;
-        const table = completeTable(eye, aim, frame, s.essential, bestSide.table[0], bestSide.side);
         best = {
           pose: { eye: round3(eye), target: round3(bestSide.tgt), fov: bestSide.table[0].fov, level: outside ? null : r.level, tier: ti as 0 | 1 | 2, resolved: { role: r.role as RoleId, type: r.type, viaFallback: r.viaFallback } },
           focus: [aim[0], aim[1], aim[2]], sight: [s.sight[0], s.sight[1], s.sight[2]], box: frame, fwd: r.fwd, compose: table.rows, fitsAll: table.ok, partial: table.partial, score, distance: +d.toFixed(2), instance: r.nth, aerial, notes: s.notes.slice(),
         };
+        if (rows) best = reframed(best, rows);
       }
     }
     if (best) found = best;
@@ -277,6 +344,65 @@ function completeTable(eye: V3, aim: V3, box: Box6, essential: Box6, wide: Compo
     rows.push(f.row);
   }
   return { rows, ok, partial };
+}
+
+/** End of the slow push. Use the same move for projection checks and playback. */
+export function dwellEnd(eye: V3, aim: V3, box: Box6): V3 {
+  const d = Math.hypot(aim[0] - eye[0], aim[1] - eye[1], aim[2] - eye[2]);
+  const bx = Math.max(box[0] - eye[0], 0, eye[0] - box[3]), bz = Math.max(box[2] - eye[2], 0, eye[2] - box[5]);
+  const drift = Math.max(0, Math.min(0.2, 0.05 * d, Math.hypot(bx, bz) - 0.3)), k = d > 1e-6 ? drift / d : 0;
+  return [eye[0] + (aim[0] - eye[0]) * k, eye[1] + (aim[1] - eye[1]) * k * 0.5, eye[2] + (aim[2] - eye[2]) * k];
+}
+
+function reframed(s: Solved, rows: Compose[]): Solved {
+  const { nx, ny, fov, a } = rows[0];
+  const target = round3(composeTarget(s.pose.eye, s.focus, nx, ny, fov, a));
+  return { ...s, pose: { ...s.pose, target, fov }, compose: rows, fitsAll: true, partial: false };
+}
+
+function fullTable(eye: V3, aim: V3, box: Box6, wide: Compose, phoneLimit = PHONE_LENS): Compose[] | null {
+  const end = round3(dwellEnd(eye, aim, box));
+  const phone = balancedFit(end, aim, box, wide.fov, ASPECT_TALL, phoneLimit);
+  if (!phone) return null;
+  const square = balancedFit(end, aim, box, wide.fov, ASPECT_SQUARE, maxFov(wide.fov, ASPECT_SQUARE));
+  const portrait = balancedFit(end, aim, box, wide.fov, 9 / 16, phoneLimit);
+  if (!square || !portrait) return null;
+  // Keep the original landscape composition, allowing for the closing push.
+  for (let fov = wide.fov; fov <= wide.fov + 6; fov++) {
+    const target = composeTarget(end, aim, wide.nx, wide.ny, fov, wide.a);
+    const b = projectBox(camera(end, target, fov, wide.a), box);
+    if (b && b.minX >= -.9 && b.maxX <= .9 && b.minY >= -.88 && b.maxY <= .88)
+      return [{ ...wide, fov }, square, portrait, phone];
+  }
+  return null;
+}
+
+// Centre the *projected* bounds, not the model origin. A nearby corner
+// or a monitor beside a Core can make these very different. Leave space
+// for the phone sheet and the slow push during the hold.
+function balancedFit(eye: V3, aim: V3, box: Box6, base: number, a: number, top: number): Compose | null {
+  const margin = top === OVERHEAD_LENS ? .88 : .84;
+  const [lo, hi] = usableY(a), cy = a < .8 ? .15 : 0;
+  function fit(fov: number) {
+    let nx = 0, ny = cy;
+    for (let i = 0; i < 6; i++) {
+      const pb = projectBox(camera(eye, composeTarget(eye, aim, nx, ny, fov, a), fov, a), box);
+      if (!pb) break;
+      if (pb.minX >= -margin && pb.maxX <= margin && pb.minY >= lo + .04 && pb.maxY <= hi - .04)
+        return a < .8 ? { a, nx, ny, fov, liftLimit: (.86 - pb.maxY) / 2 } : { a, nx, ny, fov };
+      nx -= .38 * (pb.maxX + pb.minX);
+      const centre = Math.max(cy, lo + .055 + (pb.maxY - pb.minY) / 2);
+      ny += .7 * (centre - (pb.maxY + pb.minY) / 2);
+    }
+    return null;
+  }
+  const widest = fit(top);
+  if (!widest) return null;
+  for (let fov = base; fov < top; fov += 3) {
+    const row = fit(fov);
+    if (row) return row;
+  }
+  return widest;
 }
 
 // ---- a room (the centre of it, wide) -------------------------------------------------------------------------------------

@@ -1,0 +1,65 @@
+.ci-demo-loft {
+  color: var(--foreground);
+  font: inherit;
+  text-wrap: pretty;
+}
+
+.ci-demo-loft [role="group"] {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding: 4px;
+  margin-top: 4px;
+}
+
+.ci-demo-loft button {
+  position: relative;
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+  padding: 2px 2px 5px;
+  border: 0;
+  border-radius: var(--st-r-ctl);
+  background: var(--st-paper);
+  color: var(--foreground);
+  box-shadow: inset 0 0 0 1px var(--vh-ring);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.ci-demo-loft canvas {
+  display: block;
+  width: 100%;
+  height: 44px;
+  object-fit: cover;
+}
+
+.ci-demo-loft button:hover { box-shadow: inset 0 0 0 2px var(--primary); }
+.ci-demo-loft button:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.ci-demo-loft button[aria-pressed="true"] {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.ci-demo-loft button[aria-pressed="true"]::after {
+  content: "✓";
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 22px;
+  line-height: 22px;
+  border-radius: 50%;
+  background: var(--primary);
+}
+.loft-comparison { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 4px; }
+.loft-comparison button {
+  font: inherit; font-weight: 650; cursor: pointer; color: var(--primary); min-height: 44px;
+  background: var(--st-paper); border: 1px solid currentColor; border-radius: var(--st-r-ctl);
+}
+.loft-comparison button:hover { background: var(--vh-on); }
+.loft-comparison p { margin: 0; grid-column: 1 / -1; color: var(--muted-foreground); font-size: .92rem; }
+@media (forced-colors: active) {
+  .ci-demo-loft button[aria-pressed="true"] { outline: 2px solid Highlight; }
+}

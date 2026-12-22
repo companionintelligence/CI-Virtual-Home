@@ -130,8 +130,8 @@
         "from": "front"
       },
       "popup": {
-        "title": "The parcel climbs the front steps",
-        "body": "A parcel waits at the top of the front steps. Noor carries it in, and Imran holds the door, Zara on his hip."
+        "title": "A delivery at the lake",
+        "body": "Imran answers the door with Zara on his hip. Noor picks up the parcel and carries it through to the study."
       }
     },
     {
@@ -146,8 +146,8 @@
         "framing": "medium"
       },
       "popup": {
-        "title": "Unbox the Companion Core",
-        "body": "Inside: the Companion Core, a power cable, a quick-start guide and a recovery USB drive. Noor sets the Core on the study desk, and Zara takes the empty carton."
+        "title": "Unpacking the Core with Zara",
+        "body": "Noor lifts out the Companion Core, power cable, quick-start guide and recovery USB drive. The Core goes on her desk. Zara claims the empty carton."
       }
     },
     {
@@ -167,8 +167,8 @@
         "wake": true
       },
       "popup": {
-        "title": "Plug it in",
-        "body": "Noor plugs the cable in, and Imran presses the button. The Core wakes and opens its own Wi-Fi network."
+        "title": "Powering up in the study",
+        "body": "Noor plugs in the power cable. Imran presses the button, and the Companion Core starts its own Wi-Fi network."
       }
     },
     {
@@ -185,8 +185,8 @@
       },
       "popup": {
         "kind": "phone",
-        "title": "Join it from a phone",
-        "body": "On his phone, Imran joins the Core's own network, then chooses the home network.",
+        "title": "Imran connects the Core to Wi-Fi",
+        "body": "Imran joins the Core's network on his phone. Then he chooses the family's home Wi-Fi.",
         "phone": {
           "header": "Wi-Fi",
           "rows": [
@@ -215,8 +215,8 @@
       ],
       "popup": {
         "kind": "phone",
-        "title": "Pick the first agents and apps",
-        "body": "In the Companion Hub store, Noor picks OpenClaw and Gitea, and Imran adds KitchenOwl. The agents are Sparrowhawk and Pebble. Imran connects Companion Memory to Pebble.",
+        "title": "Code for Noor, groceries for Imran",
+        "body": "Noor picks OpenClaw and Gitea in the Companion Hub store. Imran adds KitchenOwl and connects Companion Memory to his agent, Pebble.",
         "note": "Installing apps uses the internet.",
         "phone": {
           "header": "Companion Hub",
@@ -250,11 +250,11 @@
       },
       "popup": {
         "title": "Sparrowhawk says hello",
-        "body": "Noor greets the agent she named Sparrowhawk, and it answers from the Core on her desk."
+        "body": "Noor names her agent Sparrowhawk and sends a first message from her study."
       },
       "say": {
         "speaker": "noor",
-        "text": "Hello, Noor. I am Sparrowhawk. What is the first job?"
+        "text": "Hello, Noor. Which issues need labels today?"
       }
     },
     {
@@ -270,6 +270,7 @@
           "GitHub"
         ]
       },
+      "service": "github",
       "capability": "host private Git repositories, pull requests and issues on your Core",
       "anchor": {
         "role": "core"
@@ -279,11 +280,11 @@
         "side": "left"
       },
       "popup": {
-        "title": "Zara waves as Noor merges",
-        "body": "Zara waves from the doorway as Noor reads her own pull request in Gitea, then merges it. The repository and its history sit on the Core.",
+        "title": "Noor merges a pull request",
+        "body": "Zara waves from the doorway. Noor waves back and merges her fix in Gitea. She’s moved this project from GitHub to the Core on her desk.",
         "chips": [
           "Gitea",
-          "replaces GitHub"
+          "alternative to GitHub"
         ]
       }
     },
@@ -299,6 +300,7 @@
           "ChatGPT"
         ]
       },
+      "service": "chatgpt",
       "with": [
         "gitea"
       ],
@@ -317,11 +319,11 @@
         "side": "right"
       },
       "popup": {
-        "title": "Noor asks about a slow query",
-        "body": "A query drags, so Noor asks a model on the Core through Open WebUI. The chat stays on the Core by default, and the fix goes into Gitea.",
+        "title": "Noor investigates a slow query",
+        "body": "Why is this query so slow? Noor asks a local model through Open WebUI. The chat stays on her Core by default. She commits the fix to Gitea.",
         "chips": [
           "Open WebUI",
-          "replaces ChatGPT"
+          "alternative to ChatGPT"
         ]
       }
     },
@@ -332,13 +334,16 @@
       "segment": "consumer",
       "member": "imran",
       "app": {
-        "id": "foldergram",
-        "replaces": []
+        "id": "n8n",
+        "replaces": [
+          "Zapier"
+        ]
       },
+      "service": "zapier",
       "with": [
-        "gitea"
+        "foldergram"
       ],
-      "capability": "turn a folder of photos and videos into a feed with albums and a timeline",
+      "capability": "connect your apps with workflows",
       "anchor": {
         "role": "room",
         "room": "office"
@@ -348,10 +353,11 @@
         "side": "right"
       },
       "popup": {
-        "title": "Noor writes Imran a sorting script",
-        "body": "On a rainy Saturday, Imran asks Noor for a way to sort Zara's pictures. Noor writes a script, commits it to Gitea and sorts the folders for Foldergram.",
+        "title": "A folder for each month",
+        "body": "Imran wants to browse Zara’s pictures by month in Foldergram. With Noor’s help, he builds an n8n workflow that saves each photo in the right folder.",
         "chips": [
-          "Foldergram"
+          "n8n",
+          "alternative to Zapier"
         ]
       }
     },
@@ -362,12 +368,16 @@
       "segment": "consumer",
       "member": "noor",
       "app": {
-        "id": "gitea",
+        "id": "excalidraw",
         "replaces": [
-          "GitHub"
+          "Miro"
         ]
       },
-      "capability": "host private Git repositories, pull requests and issues on your Core",
+      "service": "miro",
+      "with": [
+        "gitea"
+      ],
+      "capability": "a whiteboard with a hand-drawn look",
       "anchor": {
         "role": "easel",
         "room": "office",
@@ -383,11 +393,11 @@
         "side": "left"
       },
       "popup": {
-        "title": "Thursday's design starts on the easel",
-        "body": "Thursday's design for her own project starts as boxes and arrows on the study easel. Then Noor types it into a Gitea issue, so the plan sits with the code.",
+        "title": "From the easel to an issue",
+        "body": "Noor draws boxes and arrows on the easel. She redraws the flow in Excalidraw and attaches the sketch to a Gitea issue.",
         "chips": [
-          "Gitea",
-          "replaces GitHub"
+          "Excalidraw",
+          "alternative to Miro"
         ]
       }
     },
@@ -403,23 +413,24 @@
       "app": {
         "id": "gitea",
         "replaces": [
-          "GitHub"
+          "GitLab (SaaS)"
         ]
       },
+      "service": "gitlab",
       "capability": "host private Git repositories, pull requests and issues on your Core",
       "anchor": {
         "role": "core"
       },
       "camera": {
-        "framing": "medium",
+        "framing": "wide",
         "side": "right"
       },
       "popup": {
-        "title": "Sparrowhawk labels, Noor decides",
-        "body": "Monday morning, Noor lists the stale issues. Sparrowhawk opens Gitea in its own browser and labels them. Noor reads every label before it stays.",
+        "title": "Noor reviews Sparrowhawk's labels",
+        "body": "Noor picks out the issues with no recent replies. Sparrowhawk labels them in Gitea using its own browser. Noor checks each label before keeping it.",
         "chips": [
           "Gitea",
-          "replaces GitHub"
+          "alternative to GitLab"
         ]
       }
     },
@@ -432,9 +443,10 @@
       "app": {
         "id": "frigate",
         "replaces": [
-          "Nest Cam"
+          "Ring"
         ]
       },
+      "service": "ring",
       "capability": "a local video recorder with object detection for your IP cameras",
       "anchor": {
         "role": "deck",
@@ -449,11 +461,11 @@
         "side": "left"
       },
       "popup": {
-        "title": "A camera faces the water",
-        "body": "Noor sets an IP camera beside the telescope, aimed at the water. Frigate records its clips on the Core, in the house.",
+        "title": "Two swans on the deck camera",
+        "body": "Two swans slip past the reeds. Noor chose Frigate over Ring so her deck camera could record straight to the Core in her study.",
         "chips": [
           "Frigate",
-          "replaces Nest Cam"
+          "alternative to Ring"
         ]
       }
     },
@@ -464,12 +476,16 @@
       "segment": "consumer",
       "member": "imran",
       "app": {
-        "id": "frigate",
+        "id": "pairdrop",
         "replaces": [
-          "Nest Cam"
+          "AirDrop"
         ]
       },
-      "capability": "a local video recorder with object detection for your IP cameras",
+      "service": "airdrop",
+      "with": [
+        "frigate"
+      ],
+      "capability": "send files between phones and laptops on the same Wi-Fi",
       "anchor": {
         "role": "telescope",
         "fallback": [
@@ -484,10 +500,10 @@
       },
       "popup": {
         "title": "Imran shows Zara the swans",
-        "body": "Swans crossed the water this morning, and Frigate kept the deck camera's clip on the Core. Imran plays it for Zara, then points the telescope at the real swans.",
+        "body": "Imran sends the Frigate clip from his laptop to his phone over Wi-Fi with PairDrop. He shows Zara the swans, then checks the lake through the telescope.",
         "chips": [
-          "Frigate",
-          "replaces Nest Cam"
+          "PairDrop",
+          "alternative to AirDrop"
         ]
       }
     },
@@ -498,10 +514,13 @@
       "segment": "consumer",
       "member": "imran",
       "app": {
-        "id": "foldergram",
-        "replaces": []
+        "id": "jellyfin",
+        "replaces": [
+          "Plex"
+        ]
       },
-      "capability": "turn a folder of photos and videos into a feed with albums and a timeline",
+      "service": "plex",
+      "capability": "stream your own movies, shows and music to every screen in the house",
       "anchor": {
         "role": "tv",
         "fallback": [
@@ -515,10 +534,11 @@
         "side": "left"
       },
       "popup": {
-        "title": "Imran opens Zara's year on TV",
-        "body": "On Sunday afternoon, Imran opens Zara's folder in Foldergram in the TV's browser. He and Noor scroll the timeline from the sofa, and the Core serves the pictures.",
+        "title": "Zara's first year on TV",
+        "body": "From the sofa, Imran opens Jellyfin on the TV. He and Noor watch home videos from Zara’s first year, starting with her first morning at the lake.",
         "chips": [
-          "Foldergram"
+          "Jellyfin",
+          "alternative to Plex"
         ]
       }
     },
@@ -529,10 +549,16 @@
       "segment": "consumer",
       "member": "noor",
       "app": {
-        "id": "kitchenowl",
-        "replaces": []
+        "id": "memos",
+        "replaces": [
+          "Google Keep"
+        ]
       },
-      "capability": "a shared grocery list, recipe book, meal planner and expense tracker for the household",
+      "service": "google-keep",
+      "with": [
+        "kitchenowl"
+      ],
+      "capability": "capture quick notes and journal entries in Markdown",
       "anchor": {
         "role": "couch"
       },
@@ -541,10 +567,11 @@
         "from": "front"
       },
       "popup": {
-        "title": "Coffee beans join the list",
-        "body": "Noor finishes early on Friday and settles on the sofa with her laptop. She adds coffee beans to the KitchenOwl list, and Imran reads the same list in the kitchen.",
+        "title": "The name of that coffee",
+        "body": "From the sofa, Noor finds the name of last month’s coffee blend in Memos. She copies it to the KitchenOwl list for Imran’s next shop.",
         "chips": [
-          "KitchenOwl"
+          "Memos",
+          "alternative to Google Keep"
         ]
       }
     },
@@ -555,10 +582,16 @@
       "segment": "consumer",
       "member": "imran",
       "app": {
-        "id": "kitchenowl",
-        "replaces": []
+        "id": "jotty",
+        "replaces": [
+          "Trello"
+        ]
       },
-      "capability": "a shared grocery list, recipe book, meal planner and expense tracker for the household",
+      "service": "trello",
+      "with": [
+        "kitchenowl"
+      ],
+      "capability": "lightweight checklists and notes with Kanban boards and sharing",
       "anchor": {
         "role": "fridge",
         "fallback": [
@@ -572,10 +605,11 @@
         "side": "right"
       },
       "popup": {
-        "title": "Dinners are planned a day ahead",
-        "body": "Tuesday's order is a day away, so Imran plans the week's dinners in KitchenOwl. Noor opens the same plan from the study, and the shopping list sits beside it.",
+        "title": "Dinners for the week",
+        "body": "Imran checks the fridge and plans the week on a Jotty board. He moves soup to Monday and adds the missing ingredients to KitchenOwl.",
         "chips": [
-          "KitchenOwl"
+          "Jotty",
+          "alternative to Trello"
         ]
       }
     },
@@ -586,13 +620,16 @@
       "segment": "consumer",
       "member": "imran",
       "app": {
-        "id": "kitchenowl",
-        "replaces": []
+        "id": "open-webui",
+        "replaces": [
+          "Claude"
+        ]
       },
+      "service": "claude",
       "with": [
-        "open-webui"
+        "kitchenowl"
       ],
-      "capability": "a shared grocery list, recipe book, meal planner and expense tracker for the household",
+      "capability": "chat with models running on your own Core, from any browser",
       "anchor": {
         "role": "range",
         "fallback": [
@@ -606,10 +643,11 @@
         "side": "left"
       },
       "popup": {
-        "title": "Imran finds a buttermilk swap",
-        "body": "Halfway through the pancakes, the buttermilk is gone. Imran asks Open WebUI, and a model on the Core suggests yoghurt. He adds buttermilk to KitchenOwl for next time.",
+        "title": "Pancakes without buttermilk",
+        "body": "Imran runs out of buttermilk halfway through making pancakes. A local model in Open WebUI suggests yoghurt. He adds buttermilk to KitchenOwl for next time.",
         "chips": [
-          "KitchenOwl"
+          "Open WebUI",
+          "alternative to Claude"
         ]
       }
     },
@@ -622,9 +660,10 @@
       "app": {
         "id": "navidrome",
         "replaces": [
-          "Spotify"
+          "Apple Music"
         ]
       },
+      "service": "apple-music",
       "capability": "stream your own music collection to any device",
       "anchor": {
         "role": "counter"
@@ -634,11 +673,11 @@
         "side": "right"
       },
       "popup": {
-        "title": "Noor starts lunch with a playlist",
-        "body": "On her lunch break, Noor starts a playlist in Navidrome at the kitchen counter. The tracks come from the family's own collection, served from the Core.",
+        "title": "Lunch with the family's music",
+        "body": "At the kitchen counter, Noor picks a playlist for lunch. Navidrome streams the tracks from the family's music folder on the Core.",
         "chips": [
           "Navidrome",
-          "replaces Spotify"
+          "alternative to Apple Music"
         ]
       }
     },
@@ -669,8 +708,8 @@
         "side": "left"
       },
       "popup": {
-        "title": "Imran checks the basket before ordering",
-        "body": "A long list waits, so Pebble opens the grocer's website and fills a basket from KitchenOwl. Imran checks every line, then places the order himself.",
+        "title": "Imran checks the basket",
+        "body": "Pebble uses the KitchenOwl list to fill a basket on the grocer's website. At the breakfast bar, Imran checks each item before he places the order himself.",
         "chips": [
           "KitchenOwl"
         ],
@@ -684,10 +723,13 @@
       "segment": "consumer",
       "member": "imran",
       "app": {
-        "id": "kitchenowl",
-        "replaces": []
+        "id": "firefly-iii",
+        "replaces": [
+          "YNAB"
+        ]
       },
-      "capability": "a shared grocery list, recipe book, meal planner and expense tracker for the household",
+      "service": "ynab",
+      "capability": "track accounts, budgets, bills and savings goals, with rules that sort your transactions",
       "anchor": {
         "role": "kitchen-island",
         "fallback": [
@@ -701,10 +743,11 @@
         "side": "right"
       },
       "popup": {
-        "title": "The delivery arrives a tin short",
-        "body": "The grocery delivery arrives a tin short. Imran enters the total at the breakfast bar, and KitchenOwl adds it to the household's expenses beside the lists.",
+        "title": "The grocery total",
+        "body": "When the delivery arrives, one tin is missing. Imran checks the refund against the receipt and records the final cost in Firefly III.",
         "chips": [
-          "KitchenOwl"
+          "Firefly III",
+          "alternative to YNAB"
         ]
       }
     },
@@ -721,6 +764,7 @@
           "Spotify"
         ]
       },
+      "service": "spotify",
       "capability": "stream your own music collection to any device",
       "anchor": {
         "role": "crib",
@@ -736,11 +780,11 @@
         "side": "left"
       },
       "popup": {
-        "title": "Imran picks the nap lullaby",
-        "body": "Before the afternoon nap, Imran picks a lullaby from the family's own collection. Navidrome serves it from the Core, not from a music service.",
+        "title": "A lullaby by the crib",
+        "body": "Imran’s favourite lullaby is a family recording. He puts Spotify aside and opens Navidrome. Upstairs by the crib, he plays it from Noor’s Core.",
         "chips": [
           "Navidrome",
-          "replaces Spotify"
+          "alternative to Spotify"
         ]
       }
     },
@@ -769,8 +813,8 @@
         "side": "right"
       },
       "popup": {
-        "title": "Imran gives each month its album",
-        "body": "Imran drops a month of pictures into Zara's folder on the Core. Foldergram turns the folder into albums and a timeline, so each month has its place.",
+        "title": "Zara's blocks, month by month",
+        "body": "Imran adds this month's pictures to Zara's folder on the Core. In Foldergram he can see how much taller her block towers have grown.",
         "chips": [
           "Foldergram"
         ]
@@ -791,13 +835,13 @@
         "eye": "aerial"
       },
       "popup": {
-        "title": "One Core beside the water",
-        "body": "A pull request, a playlist and a grocery basket share one Companion Core, by the lake."
+        "title": "A year by the lake",
+        "body": "Noor and Imran can replay the morning the swans came by. The clip is in the study with Zara's pictures."
       }
     }
   ],
   "closing": {
-    "body": "Your repositories, your family's music and a baby's first year can sit on a Companion Core at home. Browse the Companion Hub store and pick your first apps.",
+    "body": "What would you keep at home? Find a camera app in Companion Hub and check its price and privacy label.",
     "cta": {
       "label": "See Companion Core",
       "url": "https://ci.computer/core"

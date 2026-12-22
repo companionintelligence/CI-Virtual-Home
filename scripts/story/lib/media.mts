@@ -64,12 +64,19 @@ export const SHOT_PX = 960;
 export const CAPTION_TAIL = 'Not a recording of this family.';
 /** The reason recorded for a capture that exists at the pin and has no entry in SHOT_SHOWS and VETTED yet: it is not used until someone looks at it (the test warns). */
 export const UNLOOKED = 'Not looked at by eye yet, so not used: the capture exists at the pinned commit; it ships only after someone vets it (SHOT_SHOWS and VETTED).';
-/** The caption of an app's screenshot, exactly (story-v2.md): the owner's wording, never edited per app. */
+/** The caption for a Companion Hub QA capture. */
 export const appCaption = (name: string): string => `Real screenshot of ${name} from a Companion Hub QA run. ${CAPTION_TAIL}`;
 /** The caption of a first-party app's screenshot taken from the product's own documentation (CI-Docs): the capture is of sample data, not of a QA run. */
 export const docsCaption = (name: string): string => `Real screenshot of ${name} with sample data. ${CAPTION_TAIL}`;
-/** The caption an app's screenshot must carry, by where it came from (its `source`): the QA run's wording, or the documentation's for a CI-Docs capture. */
-export const shotCaption = (name: string, source: string): string => (/^CI-Docs /.test(source) ? docsCaption(name) : appCaption(name));
+/** Reviewed upstream UI evidence in the Marketplace gallery. Only these paths may fill an app's screenshot slot from store metadata. */
+export const GALLERY_SHOTS: Record<string, string> = {
+  'code-server': 'apps/code-server/metadata/screenshots/01-overview.png',
+};
+export function shotCaption(name: string, source: string): string {
+  if (source.startsWith('CI-Docs ')) return docsCaption(name);
+  if (source.startsWith('CI-Marketplace apps/')) return `Real screenshot of ${name} from its software listing. ${CAPTION_TAIL}`;
+  return appCaption(name);
+}
 export const HUB_CAPTION_HEAD = 'Real screenshot of Companion Hub';
 export const PORTAL_CAPTION_HEAD = 'Real screenshot of the Companion account page';
 
@@ -271,6 +278,10 @@ export function checkManifest(m: MediaManifest, root: string = ROOT): string[] {
     image(`${where}.shot`, a.shot, 'shot', SHOT_BUDGET);
     if (a.logo && !a.logo.file.startsWith(`portal/apps/${id}/logo.`)) bad(`${where}.logo: file is not under portal/apps/${id}/`);
     if (a.shot && !a.shot.file.startsWith(`portal/apps/${id}/shot.`)) bad(`${where}.shot: file is not under portal/apps/${id}/`);
+    const gallery = GALLERY_SHOTS[id];
+    if (gallery || a.shot?.source?.startsWith('CI-Marketplace apps/')) {
+      if (!gallery || a.shot?.source !== `CI-Marketplace ${gallery}@${m.sources?.marketplace?.slice(0, 12)}`) bad(`${where}.shot: expected the reviewed Marketplace gallery source for this app at the pinned commit`);
+    }
     if (a.shot) {
       const want = shotCaption(a.name, a.shot.source || '');
       caption(`${where}.shot`, a.shot, c => c === want, `exactly "${want}"`);

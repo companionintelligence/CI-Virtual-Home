@@ -9,12 +9,51 @@ const corners = (w, d, inset) => [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([sx, 
 const cyl = (THREE, r0, r1, h, mat, x, y, z, seg = 16) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(r0, r1, h, seg), mat); m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true; return m; };
 // a pale metallic disc that reads as glass — the IBL gives it its reflections
 const mirrorMat = (std, THREE) => std(0xdbe7ee, { metalness: 0.95, roughness: 0.04 });
+
+// The older locked layouts have different console heights. Only fit the
+// reviewed instances, identified by their original centre and orientation.
+// The bowl goes at the free end. Its rim stays at the original 850 mm,
+// so the overall furniture bounds used by the tour planner do not move.
+const consoleTops: Record<string, number> = {
+  '-3.665,-1.07/270': 0.78, '-7.695,-2.32/90': 0.82, '1.77,-5.225/0': 0.78, '-0.2,-0.905/0': 0.82, // asymmetry
+  '-6.195,5.2/90': 0.82, // bgfamily
+  '0.695,3.37/270': 0.82, '5.195,-0.23/270': 0.82, // bghouse-olcia
+  '0.26,3.9/90': 0.8, '2.2,0.65/0': 0.8, '5.36,-2.5/90': 0.8, // city-one-bed, cocoon, corner-penthouse
+  '7,-0.36/0': 0.8, '5.85,-0.36/0': 0.8, // epiphany
+  '-1.595,2.92/90': 0.82, // gardennook
+  '5.2,7.595/180': 0.82, '-1.305,2.87/90': 0.82, // mediterranean
+  '-4.275,-4.32/270': 0.78, '-7.3,3.3/270': 0.8, // mirage
+  '-4.55,-2.14/0': 0.8, // modernhouse-nora
+  '1.06,0.85/90': 0.8, '1.06,3.125/90': 0.8, // neweco
+  '2.44,2.9/270': 0.8, '-1,9.72/180': 0.8, '2.57,-6.725/0': 0.78, // onestory, palms, palnknoll
+  '-3.43,-1.295/180': 0.82, '2.77,-5.695/0': 0.82, '4.735,-2.1/270': 0.78, // riverbend
+  '1.72,-0.2/270': 0.82, // starter18k
+  '-3.26,3.9/270': 0.8, '0.17,2.725/180': 0.78, '12.35,-0.535/0': 0.78, '-2.725,-4.2/90': 0.78, // vanilla
+};
+const tableKey = it => `${it.at}/${it.rot || 0}`;
+// These composed side-table slots have only 275–297 mm to the adjacent
+// upholstery or bed frame. Fit the narrower set without moving the lamp.
+const compactNests = new Set([
+  '7.32,2.08/180', '-3.62,-4.883/270', '4.22,-3.874/90', // cocoon, familyhouse-nora
+  '0.13,1.75/180', '9.079,-7.006/180', // mesamariposa, valleyview
+  '6.635,-3.62/270', '6.635,-1/270', '-1.91,-1.845/0', '0.71,-1.845/0', // mirage, palnknoll
+  '8.274,1.98/180', '6.28,2.82/0', '-7.81,-0.635/0', '-4.05,-0.635/0', // seraphine, vanilla
+]);
+const bedsideBooks = new Set([
+  '0.05,-1.05/270', '-4.675,2.884/90', // bgfamily, cocoon
+  '5.78,-5.6/0', '8.1,-5.6/0', '9.675,-1.4/270', '9.675,1.04/270', // epiphany
+  '2.9,0.95/270', '6.77,-1.315/180', // payorote, riverbend
+]);
+const raisedBedsides = new Set([
+  '2.3,-3.27/0', '4.62,-3.27/0', '-3.74,-0.05/0', // cutestarter, familyhome
+  '-5.22,-4.1/90', '-5.22,-1.6/90', '5.72,1.05/270', // modernhouse1, starter18k
+]);
 // a small dining chair whose seat opens toward +z: seat, back, one pedestal leg on a disc (4 meshes)
 function diningChair({ THREE, std, box, group, colors }, fabricMat, legMat) {
   const c = group('Chair');
   c.add(box(0.42, 0.04, 0.4, fabricMat, 0, 0.45, 0));
-  c.add(box(0.42, 0.4, 0.04, fabricMat, 0, 0.66, -0.18));
-  c.add(cyl(THREE, 0.015, 0.015, 0.43, legMat, 0, 0.215, 0, 8));
+  c.add(box(0.42, 0.39, 0.04, fabricMat, 0, 0.665, -0.18));
+  c.add(cyl(THREE, 0.015, 0.015, 0.415, legMat, 0, 0.2225, 0, 8));
   c.add(cyl(THREE, 0.16, 0.18, 0.015, legMat, 0, 0.0075, 0, 16));
   return c;
 }
@@ -57,12 +96,18 @@ registerProps({
       const w = it.w || 1.2, d = 0.35, g = group('Console Table');
       const wood = std(it.color ? hex(it.color) : colors.wood, { roughness: 0.45 });
       const metal = std(colors.metal, { metalness: 0.8, roughness: 0.3 });
-      g.add(box(w, 0.035, d, wood, 0, 0.7825, 0));                              // top
+      const key = tableKey(it), fitted = consoleTops[key], top = fitted ?? 0.8;
+      const leg = fitted ? top - 0.035 : 0.765;
+      g.add(box(w, 0.035, d, wood, 0, fitted ? top - 0.0175 : 0.7825, 0));       // top
       g.add(box(w - 0.12, 0.02, d - 0.1, wood, 0, 0.16, 0));                    // low shelf
-      for (const [x, z] of corners(w, d, 0.04)) g.add(box(0.03, 0.765, 0.03, metal, x, 0.3825, z));
+      for (const [x, z] of corners(w, d, 0.04)) g.add(box(0.03, leg, 0.03, metal, x, leg / 2, z));
       for (const z of [-1, 1]) g.add(box(w - 0.08, 0.02, 0.02, metal, 0, 0.16, z * (d / 2 - 0.04)));   // shelf rails
       // a bowl toward one end, where the rng puts it
-      const bowl = cyl(THREE, 0.11, 0.07, 0.05, std(colors.accent, { roughness: 0.35 }), (rng() - 0.5) * (w - 0.5), 0.825, 0, 24);
+      const roll = rng(), left = key === '2.2,0.65/0';
+      const centre = key === '-4.55,-2.14/0' || key === '-3.26,3.9/270' || key === '1.72,-0.2/270';
+      const x = centre ? 0 : fitted ? (left ? -1 : 1) * (w / 2 - 0.14) : (roll - 0.5) * (w - 0.5);
+      const bowl = cyl(THREE, 0.11, 0.07, fitted ? 0.85 - top : 0.05,
+        std(colors.accent, { roughness: 0.35 }), x, fitted ? (0.85 + top) / 2 : 0.825, 0, 24);
       g.add(bowl);
       return g;
     },
@@ -92,7 +137,16 @@ registerProps({
       // a paperback, colour drawn from a small seeded set
       const bookColors = [0xb45309, 0x1e3a5f, 0x8a9a5b, 0xb5654a, 0xf1f5f9];
       const book = box(0.13, 0.025, 0.18, std(bookColors[Math.floor(rng() * bookColors.length)], { roughness: 0.85 }), (rng() - 0.5) * 0.2, 0.5625, (rng() - 0.5) * 0.1);
-      book.rotation.y = (rng() - 0.5) * 0.5; g.add(book);
+      book.rotation.y = (rng() - 0.5) * 0.5;
+      // Leave the centre for the lamp. At the higher sockets a 20 mm timber
+      // plinth supports the entire base, including the splayed tripod feet.
+      const key = tableKey(it), raised = raisedBedsides.has(key);
+      if (raised || bedsideBooks.has(key)) {
+        book.position.set(0.187, 0.5625, 0);
+        book.rotation.y = 0;
+        if (raised) g.add(box(0.29, 0.02, 0.3, wood, -0.03, 0.56, 0));
+      }
+      g.add(book);
       return g;
     },
     iso: [
@@ -111,7 +165,9 @@ registerProps({
       // [w, d, h, centre z] — footprint runs z −0.325 … 0.325
       const sizes = [[0.6, 0.45, 0.5, -0.1], [0.5, 0.4, 0.44, 0.025], [0.4, 0.35, 0.38, 0.15]];
       const graded = rng() < 0.5;                                              // sometimes a graded set, lighter toward the front
-      sizes.forEach(([w, d, h, cz], i) => {
+      const compact = it.src === 'compose@1' && compactNests.has(tableKey(it));
+      sizes.forEach(([width, d, h, cz], i) => {
+        const w = compact ? width - 0.06 : width;
         const top = std(mix(base, 0xffffff, graded ? i * 0.1 : 0), { roughness: 0.45 });
         g.add(box(w, 0.03, d, top, 0, h - 0.015, cz));
         for (const sx of [-1, 1]) g.add(box(0.025, h - 0.03, d, metal, sx * (w / 2 - 0.0125), (h - 0.03) / 2, cz));   // side slabs
@@ -138,7 +194,7 @@ registerProps({
       g.add(box(w - 0.12, 0.08, d - 0.12, apron, 0, 0.675, 0));                 // apron
       g.add(box(w * 0.4, 0.06, 0.012, wood, 0, 0.675, d / 2 - 0.06 + 0.006));  // pencil drawer front
       g.add(box(0.08, 0.012, 0.012, metal, 0, 0.675, d / 2 - 0.06 + 0.018));   // its pull
-      for (const [x, z] of corners(w, d, 0.06)) g.add(cyl(THREE, 0.028, 0.018, 0.715, wood, x, 0.3575, z, 10));   // tapered legs, thick at the apron
+      for (const [x, z] of corners(w, d, 0.09)) g.add(cyl(THREE, 0.028, 0.018, 0.635, wood, x, 0.3175, z, 10));   // legs under the apron
       return g;
     },
     iso: [
@@ -165,7 +221,7 @@ registerProps({
         g.add(box(dw, 0.07, 0.012, drawer, sx * (dw / 2 + 0.02), 0.665, d / 2 - 0.05 + 0.006));
         const knob = cyl(THREE, 0.012, 0.012, 0.02, metal, sx * (dw / 2 + 0.02), 0.665, d / 2 - 0.05 + 0.02, 10); knob.rotation.x = Math.PI / 2; g.add(knob);
       }
-      for (const [x, z] of corners(w, d, 0.06)) g.add(cyl(THREE, 0.028, 0.018, 0.715, wood, x, 0.3575, z, 10));   // tapered legs, thick at the apron
+      for (const [x, z] of corners(w, d, 0.08)) g.add(cyl(THREE, 0.028, 0.018, 0.615, wood, x, 0.3075, z, 10));   // legs under the drawer band
       // mirror: a stem from the top, a wood ring, a pale mirror disc facing +z
       const mz = -d / 2 + 0.08;
       g.add(cyl(THREE, 0.014, 0.018, 0.12, metal, 0, 0.81, mz, 10));
@@ -199,9 +255,9 @@ registerProps({
         g.add(box(w, 0.06, pw, std(mix(base, j > 0 ? 0xffffff : 0x000000, Math.abs(j)), { roughness: 0.5 }), 0, 0.73, -d / 2 + pw / 2 + i * (pw + gap)));
       }
       g.add(box(w - 0.3, 0.1, d - 0.24, legMat, 0, 0.65, 0));                  // apron
-      for (const [x, z] of corners(w, d, 0.16)) g.add(box(0.09, 0.7, 0.09, legMat, x, 0.35, z));
-      g.add(box(w - 0.32, 0.06, 0.06, legMat, 0, 0.18, 0));                     // long stretcher
-      for (const sx of [-1, 1]) g.add(box(0.06, 0.06, d - 0.32, legMat, sx * (w / 2 - 0.16), 0.18, 0));   // end stretchers
+      for (const [x, z] of corners(w, d, 0.2)) g.add(box(0.09, 0.6, 0.09, legMat, x, 0.3, z));
+      g.add(box(w - 0.46, 0.06, 0.06, legMat, 0, 0.18, 0));                     // long stretcher
+      for (const sx of [-1, 1]) g.add(box(0.06, 0.06, d - 0.49, legMat, sx * (w / 2 - 0.2), 0.18, 0));   // end stretchers
       return g;
     },
     iso: [
@@ -223,7 +279,11 @@ registerProps({
       g.add(cyl(THREE, r * 0.7, r * 0.8, 0.02, metal, 0, 0.01, 0, 36));       // base
       const rr = Math.min(r * 0.6, 0.2), ring = new THREE.Mesh(new THREE.TorusGeometry(rr, 0.011, 8, 32), metal);
       ring.rotation.x = Math.PI / 2; ring.position.y = 0.28; ring.castShadow = true; g.add(ring);
-      for (const rot of [0, Math.PI / 2]) { const spoke = box(rr * 2, 0.012, 0.012, metal, 0, 0.28, 0); spoke.rotation.y = rot; g.add(spoke); }   // four spokes tie it to the column
+      for (const s of [-1, 1]) {
+        const centre = s * (rr + 0.02) / 2; // socket the four spokes into the column
+        g.add(box(rr - 0.02, 0.012, 0.012, metal, centre, 0.28, 0));
+        g.add(box(0.012, 0.012, rr - 0.02, metal, 0, 0.28, centre));
+      }
       return g;
     },
     iso: [
@@ -244,8 +304,8 @@ registerProps({
         const j = (rng() - 0.5) * 0.12;
         g.add(box(w, 0.03, sw, std(mix(base, j > 0 ? 0xffffff : 0x000000, Math.abs(j)), { roughness: 0.65 }), 0, 0.725, -d / 2 + sw / 2 + i * (sw + gap)));
       }
-      for (const sz of [-1, 1]) g.add(box(w - 0.1, 0.06, 0.035, metal, 0, 0.68, sz * (d / 2 - 0.05)));   // long rails
-      for (const sx of [-1, 1]) g.add(box(0.035, 0.06, d - 0.1, metal, sx * (w / 2 - 0.05), 0.68, 0));   // end rails
+      for (const sz of [-1, 1]) g.add(box(w - 0.145, 0.06, 0.035, metal, 0, 0.68, sz * (d / 2 - 0.05)));   // long rails
+      for (const sx of [-1, 1]) g.add(box(0.035, 0.06, d - 0.145, metal, sx * (w / 2 - 0.05), 0.68, 0));   // end rails
       for (const [x, z] of corners(w, d, 0.05)) g.add(box(0.045, 0.71, 0.045, metal, x, 0.355, z));
       return g;
     },
@@ -283,10 +343,11 @@ registerProps({
       const metal = std(colors.metal, { metalness: 0.7, roughness: 0.4 });
       g.add(cyl(THREE, r, r, 0.03, top, 0, 0.705, 0, 36));
       g.add(cyl(THREE, r - 0.01, r - 0.01, 0.02, metal, 0, 0.68, 0, 36));      // rim band under the top
-      g.add(cyl(THREE, 0.022, 0.022, 0.67, metal, 0, 0.335, 0, 14));           // column
-      for (const rot of [0, Math.PI / 2]) {                                    // cross foot
-        const bar = box(r * 1.6, 0.03, 0.04, metal, 0, 0.015, 0); bar.rotation.y = rot; g.add(bar);
-      }
+      g.add(cyl(THREE, 0.022, 0.022, 0.64, metal, 0, 0.35, 0, 14));
+      // One continuous foot, with two returns meeting its sides.
+      const len = r * 0.8 - 0.02;
+      g.add(box(r * 1.6, 0.03, 0.04, metal, 0, 0.015, 0));
+      for (const s of [-1, 1]) g.add(box(0.04, 0.03, len, metal, 0, 0.015, s * (0.02 + len / 2)));
       return g;
     },
     iso: [
@@ -312,7 +373,7 @@ registerProps({
       g.add(box(w, 0.055, d, wood, 0, 0.7325, 0));
       for (const s of [-1, 1]) {
         const x = s * (w / 2 - 0.3);
-        g.add(box(0.1, 0.61, 0.12, wood, x, 0.395, 0));          // post
+        g.add(box(0.1, 0.575, 0.12, wood, x, 0.3575, 0));          // post
         g.add(box(0.1, 0.07, d - 0.1, wood, x, 0.035, 0));       // foot
         g.add(box(0.08, 0.06, d - 0.16, wood, x, 0.675, 0));     // cleat under the top
       }
@@ -332,7 +393,7 @@ registerProps({
         const x = s * (w / 2 - 0.2);
         g.add(box(0.04, 0.04, d - 0.08, metal, x, 0.718, 0));                     // top rail
         g.add(box(0.04, 0.04, d - 0.08, metal, x, 0.02, 0));                      // floor rail
-        for (const z of [-1, 1]) g.add(box(0.04, 0.66, 0.04, metal, x, 0.37, z * (d / 2 - 0.06)));
+        for (const z of [-1, 1]) g.add(box(0.04, 0.658, 0.04, metal, x, 0.369, z * (d / 2 - 0.06)));
       }
       return g;
     },
@@ -345,9 +406,15 @@ registerProps({
     create(it, { THREE, std, box, group, colors, hex }) {
       const r = it.r || 0.6, g = group('Pedestal Dining Table'), wood = std(it.color ? hex(it.color) : colors.wood, { roughness: 0.5 });
       g.add(cyl(THREE, r, r, 0.045, wood, 0, 0.7375, 0, 48));
-      const profile = [[0.0, 0.1], [0.14, 0.1], [0.11, 0.2], [0.07, 0.32], [0.085, 0.5], [0.06, 0.64], [0.1, 0.715], [0.0, 0.715]].map(([x, y]) => new THREE.Vector2(x, y));
+      const profile = [[0.0, 0.015], [0.14, 0.015], [0.14, 0.1], [0.11, 0.2], [0.07, 0.32], [0.085, 0.5], [0.06, 0.64], [0.1, 0.715], [0.0, 0.715]].map(([x, y]) => new THREE.Vector2(x, y));
       const col = new THREE.Mesh(new THREE.LatheGeometry(profile, 20), wood); col.castShadow = true; g.add(col);
-      for (let k = 0; k < 4; k++) { const f = box(Math.min(0.9, r * 1.4), 0.06, 0.09, wood, 0, 0.05, 0); f.position.set(Math.cos(k * Math.PI / 2 + Math.PI / 4) * r * 0.33, 0.05, Math.sin(k * Math.PI / 2 + Math.PI / 4) * r * 0.33); f.rotation.y = -(k * Math.PI / 2 + Math.PI / 4); g.add(f); }
+      // Four radial feet run from inside the hub to just short of the top's edge.
+      const start = 0.1, end = Math.max(start + 0.05, r * 0.9);
+      for (let k = 0; k < 4; k++) {
+        const angle = k * Math.PI / 2 + Math.PI / 4, mid = (start + end) / 2;
+        const foot = box(end - start, 0.07, 0.09, wood, mid * Math.cos(angle), 0.045, mid * Math.sin(angle));
+        foot.rotation.y = -angle; g.add(foot);
+      }
       return g;
     },
     iso: [{ shape: 'cyl', box: [-0.6, 0.715, -0.6, 0.6, 0.76, 0.6], color: 'role:wood' }, { shape: 'cyl', box: [-0.1, 0, -0.1, 0.1, 0.715, 0.1], color: 'role:wood' }],
@@ -388,7 +455,7 @@ registerProps({
       g.add(box(w, 0.4, d, wood, 0, 0.22, 0));
       g.add(box(w + 0.01, 0.06, d + 0.01, std(mix(it.color ? hex(it.color) : colors.wood, 0x000000, 0.2), { roughness: 0.6 }), 0, 0.43, 0));   // lid
       for (const s of [-1, 1]) g.add(box(0.05, 0.47, d + 0.02, iron, s * w * 0.28, 0.235, 0));   // straps
-      for (const [sx, sz] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) g.add(box(0.04, 0.04, 0.04, iron, sx * (w / 2 - 0.015), 0.04, sz * (d / 2 - 0.015)));   // corner caps
+      for (const [sx, sz] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) g.add(box(0.04, 0.06, 0.04, iron, sx * (w / 2 - 0.015), 0.03, sz * (d / 2 - 0.015)));   // corner caps
       g.add(box(0.12, 0.05, 0.02, iron, 0, 0.36, d / 2 + 0.01));   // hasp
       return g;
     },

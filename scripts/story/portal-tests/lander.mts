@@ -10,6 +10,10 @@ export default async function galleryEntry(ctx: TestCtx): Promise<void> {
     await ctx.sleep(100);
     const href = await page.locator('#detail-tour').getAttribute('href');
     ctx.check(href.includes('utm_campaign=homes') && href.includes('fbclid=ABC%2B'), 'the detail sheet preserves the campaign on its dynamically assigned tour link');
+    if (await page.isVisible('#detail-full')) {
+      const full = new URL(await page.locator('#detail-full').getAttribute('href'), ctx.url(''));
+      ctx.check(full.searchParams.get('utm_campaign') === 'homes' && !full.searchParams.has('beat') && !full.searchParams.has('entry'), 'the full tour keeps the campaign and opens at the beginning');
+    }
     ctx.check(new URL(page.url()).searchParams.get('service') === 'old-filter', 'old filter links still open the complete collection');
     await page.keyboard.press('Escape');
     await page.emulateMedia({ reducedMotion: 'reduce' });

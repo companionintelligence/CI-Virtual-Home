@@ -272,3 +272,34 @@ export function drawCutEnd(g: Ctx, f: CutFormat, m: EndModel, alpha: number): { 
   g.restore();
   return { x, y, w, h, fit: L.mode, lines: L.nLines };
 }
+
+/** Reserve space for the complete listing capture and its attribution between the badge and the story card. */
+export function measureProof(g: Ctx, f: CutFormat, image: HTMLImageElement, caption: string, cardTop: number) {
+  const badge = cutBadgeBox(f, 0), pad = 24 * f.k, line = 46 * f.k, px = FLOOR * f.k;
+  const width = f.w - f.safe.left - f.safe.right;
+  g.save();
+  g.font = font(600, px);
+  const lines = wrap(g, caption, width);
+  const tooWide = lines.some(s => g.measureText(s).width > width);
+  g.restore();
+  const top = badge.y + badge.h + pad, available = cardTop - top - lines.length * line - 2 * pad;
+  const scale = Math.min(width / image.naturalWidth, available / image.naturalHeight);
+  if (tooWide || scale * image.naturalWidth < width * 0.75) throw new Error('Screenshot and attribution do not fit');
+  const w = image.naturalWidth * scale, h = image.naturalHeight * scale;
+  return { image, lines, px, line, x: (f.w - w) / 2, y: top + (available - h) / 2, w, h, pad };
+}
+
+export function drawProof(g: Ctx, f: CutFormat, proof: ReturnType<typeof measureProof>, alpha: number) {
+  const { image, x, y, w, h, lines, line, px, pad } = proof;
+  g.save();
+  g.globalAlpha = alpha;
+  g.fillStyle = PAL.fg;
+  g.fillRect(0, 0, f.w, f.h);
+  g.drawImage(image, x, y, w, h);
+  g.fillStyle = PAL.onPrimary;
+  g.font = font(600, px);
+  g.textAlign = 'center';
+  g.textBaseline = 'middle';
+  lines.forEach((text, i) => g.fillText(text, f.w / 2, y + h + pad + (i + 0.5) * line));
+  g.restore();
+}

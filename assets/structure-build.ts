@@ -11,11 +11,12 @@ import { buildRoofs, planRoofModels, roofUnderAt } from './roofs.js';
 import { DEG, hex, mix } from './build-context.js';
 import { specDefaults } from './spec/index.js';
 import { levelStairs, stairPlan, createStairBuilder, autoVoidsFor } from './stairs.js';
-import { slabOpenings, insideOutline, sunkRooms, pitRects, archEdges, edgeFor, rectOfEdge, edgeHeight, wallPieces, volumeSteps, doubleRoomsUnder, featureOpenings } from './arch-plan.js';
+import { slabOpenings, slabHoles, mergeRects, insideOutline, sunkRooms, pitRects, archEdges, edgeFor, rectOfEdge, edgeHeight, wallPieces, volumeSteps, doubleRoomsUnder, featureOpenings } from './arch-plan.js';
 import { createFacade, facadeWanted } from './facade.js';
 import { createArchMaterials } from './arch-materials.js';
 import { createFeatures } from './features.js';
-import { createRoomFinish, ownCeilingAt, noteRoom } from './room-finish.js';
+import { createRoomFinish, noteRoom } from './room-finish.js';
+import { mountCeilingFixtures } from './fixtures.js';
 
 // kitb (kit-build.ts, S1) turns the spec's doors, colours and finishes into the parameters below; this module
 // keeps the geometry round each call.
@@ -136,7 +137,13 @@ export function createStructureBuild(bctx, { kitb }) {
       const loops = outlineLoops(edges);
       put(() => {
         const g = group(`Upper Floor Slab (${lv.id} @ y=${y})`, { category: 'Architecture' });
-        const shape = new THREE.Shape(loops.outer.map(p => new THREE.Vector2(p[0], p[1])));
+        // Perimeter walls straddle the outline. Recess the slab edge 4 mm
+        // inside them so the end caps of the walls below never share its face.
+        // outlineLoops gives orthogonal turns with the interior to the right.
+        const shape = new THREE.Shape(loops.outer.map(([x, z], i, loop) => {
+          const prev = loop[(i + loop.length - 1) % loop.length], next = loop[(i + 1) % loop.length];
+          return new THREE.Vector2(x + 0.004 * Math.sign(next[1] - prev[1]), z - 0.004 * Math.sign(next[0] - prev[0]));
+        }));
         for (const h of loops.holes) shape.holes.push(new THREE.Path(h.map(p => new THREE.Vector2(p[0], p[1]))));
         const openings = slabOpenings(spec, lv);
         if (!openings) for (const v of lv.voids || []) shape.holes.push(new THREE.Path([[v.x, v.z], [v.x + v.w, v.z], [v.x + v.w, v.z + v.d], [v.x, v.z + v.d]].map(p => new THREE.Vector2(p[0], p[1]))));
@@ -214,11 +221,25 @@ export function createStructureBuild(bctx, { kitb }) {
         }
       }
       // per-rect heights: where a taller volume stands over a lower one, the wall between them above the lower
-      for (const st of volumeSteps(lv, H)) {
+      const steps = volumeSteps(lv, H);
+      for (const st of steps) {
         const horiz = st.side === 'S' || st.side === 'N', m = (horiz ? st.a[0] + st.b[0] : st.a[1] + st.b[1]) / 2;
         const clad = st.rect.material !== undefined || st.rect.color !== undefined ? am().cladding({ kind: st.rect.material || palette.material || 'stucco', color: st.rect.color || lv.wallColor || palette.wall }) : kitb.wallCladding(kit, { spec, defaults, lv, edge: st });
-        const band = put(() => bandWall({ length: st.length + 0.16, h: st.hi - st.lo, holes: [], inside: interior, outside: clad, name: `Volume step (${st.side} ${lv.id} +${+st.lo.toFixed(2)}–${+st.hi.toFixed(2)}m)` }),
-          horiz ? m : st.a[0], horiz ? st.a[1] : m, y + st.lo, null, null);
+        // At a shared corner the horizontal span owns the end square.
+        // In-line spans meet at the seam between their two materials.
+        const extra = p => {
+          for (const v of steps) {
+            if (v === st || v.lo >= st.hi || v.hi <= st.lo) continue;
+            if (![v.a, v.b].some(q => Math.hypot(q[0]-p[0],q[1]-p[1]) < .001)) continue;
+            if ((v.side === 'S' || v.side === 'N') === horiz) return 0;
+            if (!horiz) return -.08;
+          }
+          return .08;
+        };
+        const start = extra(st.a), end = extra(st.b);
+        const centre = m + (end-start)/2;
+        const band = put(() => bandWall({ length: Math.max(.005, st.length + start + end), h: st.hi - st.lo, holes: [], inside: interior, outside: clad, name: `Volume step (${st.side} ${lv.id} +${+st.lo.toFixed(2)}–${+st.hi.toFixed(2)}m)` }),
+          horiz ? centre : st.a[0], horiz ? st.a[1] : centre, y + st.lo, null, null);
         band.rotation.y = SIDE_ROT[st.side];
         registerTrackedWall(band, SIDE_ORI[st.side], st.hi - st.lo, Math.min(0.85, st.hi - st.lo));
       }
@@ -318,100 +339,98 @@ export function createStructureBuild(bctx, { kitb }) {
   function buildCeilings({ spec, put }) {
     const defaults = specDefaults(spec);
     let models = null; const roofModels = () => models || (models = planRoofModels(spec));
-    // ---- ceilings: wherever a storey has no storey above it. With the roofs on they are hidden under the
-    // roof; once a shot fades the roofs out (eye under a ceiling) the storey would otherwise open to the sky.
-    // Built from 0.25 m cells of the storey's footprint not covered by any higher storey — robust for every
-    // footprint shape, and a thin DoubleSide sheet so it reads from below.
-    // S2: a vaulted or trayed room builds its own (its cells are left out), a volume with its own height `h` has its
-    // sheet at that height, and a knee-walled storey's ceiling follows the roof's underside down to the knee walls.
-    for (const lv of spec.levels || []) {
-      const y = lv.y || 0, H = lv.height || 2.8, above = (spec.levels || []).filter(o => (o.y || 0) > y + 0.5);
-      if (!Array.isArray(lv.footprint) || !lv.footprint.length) continue;
-      const own = (lv.rooms || []).filter(r => r.bounds && r.ceiling && (r.ceiling.kind === 'vault' || r.ceiling.kind === 'tray'));
-      const s2 = lv.knee !== undefined || lv.footprint.some(r => r.h !== undefined) || own.length > 0;
-      const b = unionBounds(lv.footprint), C = 0.25, quads = [];
-      for (let x = b.minX; x < b.maxX - 1e-6; x += C) for (let z = b.minZ; z < b.maxZ - 1e-6; z += C) {
-        const mx = x + C / 2, mz = z + C / 2;
-        if (!lv.footprint.some(r => inRect(mx, mz, r, 0))) continue;
-        if (above.some(o => (o.footprint || []).some(r => inRect(mx, mz, r, 0.05)))) continue;
-        if (s2 && own.some(r => inRect(mx, mz, r.bounds, -0.01))) continue;
-        quads.push([x, z, Math.min(x + C, b.maxX), Math.min(z + C, b.maxZ)]);
-      }
-      if (!quads.length) continue;
-      if (!s2) {
-        const pos = new Float32Array(quads.length * 18); let k = 0;
-        for (const [x0, z0, x1, z1] of quads) for (const [px, pz] of [[x0, z0], [x1, z0], [x1, z1], [x0, z0], [x1, z1], [x0, z1]]) { pos[k++] = px; pos[k++] = 0; pos[k++] = pz; }
-        const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.computeVertexNormals();
-        const ceil = put(() => { const g = group(`Ceiling (${lv.id})`, { category: 'Architecture' }); const m = new THREE.Mesh(geo, kitb.ceilingMaterial({ spec, defaults, lv, where: 'ceiling' })); m.receiveShadow = true; g.add(m); return g; }, 0, 0, y + H - 0.02);
-        if (typeof registerCeiling === 'function') registerCeiling(ceil, y + H - 0.02);
-        continue;
-      }
-      // S2: heights per vertex (absolute): a volume's own h, or under a knee-walled storey the roof's underside
-      const hAt = (px: number, pz: number) => {
-        const r = [...lv.footprint].reverse().find(q => q.h !== undefined && inRect(px, pz, q, 0.001));
-        const flat = y + (r ? r.h : H) - 0.02;
-        if (lv.knee === undefined) return flat;
-        const u = roofUnderAt(roofModels(), px, pz);
-        return u === null ? flat : Math.max(y + lv.knee - 0.02, Math.min(flat, u - 0.03));
-      };
-      const pos = new Float32Array(quads.length * 18); let k = 0, hi = -Infinity;
-      for (const [x0, z0, x1, z1] of quads) {
-        // a cell takes its centre's volume (no seam through a cell where two heights meet)
-        const hc = lv.knee === undefined ? hAt((x0 + x1) / 2, (z0 + z1) / 2) : null;
-        for (const [px, pz] of [[x0, z0], [x1, z0], [x1, z1], [x0, z0], [x1, z1], [x0, z1]]) { const h = hc ?? hAt(px, pz); hi = Math.max(hi, h); pos[k++] = px; pos[k++] = h; pos[k++] = pz; }
-      }
-      const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.computeVertexNormals();
-      const ceil = put(() => { const g = group(`Ceiling (${lv.id})`, { category: 'Architecture' }); const m = new THREE.Mesh(geo, kitb.ceilingMaterial({ spec, defaults, lv, where: 'ceiling' })); m.receiveShadow = true; g.add(m); return g; }, 0, 0, 0);
-      if (typeof registerCeiling === 'function') registerCeiling(ceil, hi);
-    }
-    // ---- S2: each room's own ceiling (room-finish.ts): timber, beams, a vault or a tray, a painted colour
-    const kit = kitOf.get(spec);
+    const kit = kitOf.get(spec), anchors = anchorsOf.get(spec);
+    const surfaces = new Map();
     for (const lv of spec.levels || []) {
       const y = lv.y || 0, H = lv.height || 2.8;
-      for (const room of lv.rooms || []) {
-        const c = room.ceiling;
-        if (c && room.bounds && anchorsOf.get(spec)) noteRoom(anchorsOf.get(spec), lv, room, { ceiling: c.kind, ceilingColor: c.color });
-        if (!c || !room.bounds || c.kind === 'double' || (c.kind === 'flat' && c.color === undefined) || !kit) continue;
-        const cx = room.bounds.x + room.bounds.w / 2, cz = room.bounds.z + room.bounds.d / 2;
-        const up = (spec.levels || []).filter(o => (o.y || 0) > y + 0.5 && (o.footprint || []).some(r => inRect(cx, cz, r, 0.05))).sort((p, q) => (p.y || 0) - (q.y || 0))[0];
-        const r = [...lv.footprint].reverse().find(q => q.h !== undefined && inRect(cx, cz, q, 0.001));
-        const at = up ? (up.y || 0) - 0.185 : y + (r ? r.h : H) - 0.02;
-        const cg = finish.ceiling({ spec, lv, room, y, H, at, top: !up, put, am: createArchMaterials(THREE, kit), roofUnder: (x, z) => roofUnderAt(roofModels(), x, z) });
-        // S1's fixtures hang from the flat ceiling (fixtures.ts knows nothing of vaults and trays yet): lift the room's
-        // fans and pendants, and the cans over it, onto the ceiling this room really has
-        if (cg && !up && (c.kind === 'vault' || c.kind === 'tray') && cg.userData.rise > 0) liftFixtures({ spec, lv, room, flat: at, rise: cg.userData.rise });
+      if (!lv.footprint?.length) continue;
+      const meshes = [];
+      surfaces.set(lv, meshes);
+      const collect = (g, cut) => {
+        g.updateWorldMatrix(true, true);
+        g.traverse(m => { if (m.isMesh) meshes.push({ mesh: m, cut }); });
+      };
+      // A storey under a mezzanine can have both an exposed ceiling and a slab
+      // underside. Use the actual ceiling sheet, including its triangulated openings.
+      const above = spec.levels.filter(o => (o.y || 0) > y + 0.5).sort((a, b) => a.y - b.y);
+      for (const o of anchors?.placed || []) {
+        if (o.userData.role !== 'floor' || o.position.y <= y + 0.5 || o.position.y > y + H + 0.5) continue;
+        for (const m of o.children) if (m.isMesh && m.material.userData?.bounce) collect(m, o.position.y + m.position.y);
       }
-    }
-  }
+      const slabHeights = new Map(meshes.map(s => [s.mesh, s.cut]));
+      const undersides = [...slabHeights.keys()];
+      const ray = new THREE.Raycaster(new THREE.Vector3(), new THREE.Vector3(0, 1, 0));
 
-  function liftFixtures({ spec, lv, room, flat, rise }) {
-    const anchors = anchorsOf.get(spec), placed = anchors && anchors.placed;
-    if (!placed) return;
-    const at = (x, z) => ownCeilingAt(room, flat, rise, x, z);
-    for (const o of placed) {
-      const u = o.userData || {};
-      if (u.role !== 'fixture') continue;
-      if (u.room === room.name) {   // a fan or a pendant cluster, placed at its room's centre: it hangs from the ceiling over it
-        const h = at(o.position.x, o.position.z);
-        if (h !== null) o.position.y += h - flat;
-      } else if (u.level === lv.id) {   // the storey's cans, one instanced set per ceiling height
-        o.traverse(m => {
-          if (!m.isInstancedMesh) return;
-          const M = new THREE.Matrix4(), p = new THREE.Vector3(), q = new THREE.Quaternion(), sc = new THREE.Vector3();
-          for (let i = 0; i < m.count; i++) {
-            m.getMatrixAt(i, M); M.decompose(p, q, sc);
-            const h = at(p.x + o.position.x, p.z + o.position.z);
-            if (h === null) continue;
-            // on a vault's slope the can tilts with it
-            const e = 0.05, dx = (at(p.x + o.position.x + e, p.z + o.position.z) ?? h) - (at(p.x + o.position.x - e, p.z + o.position.z) ?? h), dz = (at(p.x + o.position.x, p.z + o.position.z + e) ?? h) - (at(p.x + o.position.x, p.z + o.position.z - e) ?? h);
-            const n = new THREE.Vector3(-dx / (2 * e), 1, -dz / (2 * e)).normalize();
-            q.setFromUnitVectors(new THREE.Vector3(0, 1, 0), n);
-            p.y += h - flat; M.compose(p, q, sc); m.setMatrixAt(i, M);
+      // Split on real edges. Each patch has one owner even where footprint rectangles
+      // or room bounds overlap. The old 25 cm raster could leave plaster across a
+      // vault or behind a room lining, and the lining could close a stair opening.
+      const own = (lv.rooms || []).filter(r => {
+        const c = r.ceiling;
+        if (!c || !r.bounds) return false;
+        if (anchors) noteRoom(anchors, lv, r, { ceiling: c.kind, ceilingColor: c.color });
+        return kit && c.kind !== 'double' && (c.kind !== 'flat' || c.color !== undefined);
+      }).reverse();
+      const holes = new Map<any, ReturnType<typeof slabHoles>>(above.map(o => [o, slabHoles(spec, o)] as const));
+      const rects = [...lv.footprint, ...own.map(r => r.bounds), ...above.flatMap(o => [...o.footprint, ...holes.get(o)])];
+      const cuts = (axis, size) => {
+        const edges: number[] = rects.flatMap(r => [r[axis], r[axis] + r[size]]);
+        // Knee walls follow the roof, so keep the quarter-metre samples on those slopes.
+        if (lv.knee !== undefined) {
+          const b = unionBounds(lv.footprint);
+          for (let v = axis === 'x' ? b.minX : b.minZ; v < (axis === 'x' ? b.maxX : b.maxZ); v += 0.25) edges.push(v);
+        }
+        return [...new Set(edges)].sort((a, b) => a - b);
+      };
+      const xs = cuts('x', 'w'), zs = cuts('z', 'd');
+      const panels = new Map<any, Map<number, any[]>>();
+      const volumes = [...lv.footprint].reverse();
+      for (let i = 1; i < xs.length; i++) for (let j = 1; j < zs.length; j++) {
+        const x = xs[i - 1], z = zs[j - 1], w = xs[i] - x, d = zs[j] - z;
+        if (w < 1e-6 || d < 1e-6) continue;
+        const covers = r => inRect(x + w / 2, z + d / 2, r, 0);
+        if (!volumes.some(covers)) continue;
+        const room = own.find(r => covers(r.bounds));
+        const up = above.find(o => o.footprint.some(covers));
+        if (up && holes.get(up).some(covers)) continue;
+        // An upper footprint can have disconnected pieces without a slab (Aurora).
+        // Keep the lower ceiling there, but never bridge an intentional opening.
+        ray.ray.origin.set(x + w / 2, y + 0.5, z + d / 2);
+        const slab = up && ray.intersectObjects(undersides, false)[0];
+        if (slab && !room) continue;
+        // A lining under a slab is 12 mm plasterboard (finish.ceiling supplies
+        // the last 4 mm). In the open part of the storey it replaces the sheet.
+        const at = slab ? slabHeights.get(slab.object) - 0.008 : y + (volumes.find(r => r.h !== undefined && covers(r))?.h ?? H) - 0.02;
+        if (!panels.has(room)) panels.set(room, new Map());
+        const sheets = panels.get(room);
+        if (!sheets.has(at)) sheets.set(at, []);
+        sheets.get(at).push({ x, z, w, d });
+      }
+      const pos = [];
+      let hi = -Infinity;
+      for (const [room, heights] of panels) for (const [at, patches] of heights) {
+        if (room) {
+          const top = heights.size === 1 && !above.some(o => o.footprint.some(r => inRect(room.bounds.x + room.bounds.w / 2, room.bounds.z + room.bounds.d / 2, r, 0)));
+          const g = finish.ceiling({ spec, lv: { ...lv, footprint: mergeRects(patches) }, room, y, H, at, top, put,
+            am: createArchMaterials(THREE, kit), roofUnder: (x, z) => roofUnderAt(roofModels(), x, z) });
+          if (g) collect(g, at);
+          continue;
+        }
+        for (const { x, z, w, d } of lv.knee === undefined ? mergeRects(patches) : patches) {
+          for (const [px, pz] of [[x, z], [x + w, z], [x + w, z + d], [x, z], [x + w, z + d], [x, z + d]]) {
+            const u = lv.knee === undefined ? null : roofUnderAt(roofModels(), px, pz);
+            const h = u === null ? at : Math.max(y + lv.knee - 0.02, Math.min(at, u - 0.03));
+            hi = Math.max(hi, h); pos.push(px, h, pz);
           }
-          m.instanceMatrix.needsUpdate = true; m.computeBoundingBox(); m.computeBoundingSphere();
-        });
+        }
+      }
+      if (pos.length) {
+        const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.computeVertexNormals();
+        const ceil = put(() => { const g = group(`Ceiling (${lv.id})`, { category: 'Architecture' }); const m = new THREE.Mesh(geo, kitb.ceilingMaterial({ spec, defaults, lv, where: 'ceiling' })); m.receiveShadow = true; g.add(m); return g; }, 0, 0, 0);
+        if (typeof registerCeiling === 'function') registerCeiling(ceil, hi);
+        collect(ceil, hi);
       }
     }
+    mountCeilingFixtures(anchors, surfaces);
   }
 
   function placeRoofs({ spec, kit, palette, put }) {

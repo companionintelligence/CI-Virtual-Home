@@ -237,8 +237,9 @@
         ]
       },
       "camera": {
-        "framing": "wide",
-        "from": "front"
+        "framing": "close",
+        "from": "front",
+        "side": "left"
       },
       "popup": {
         "title": "A package on the porch",
@@ -361,7 +362,8 @@
       },
       "camera": {
         "framing": "medium",
-        "side": "left"
+        "side": "left",
+        "from": "front"
       },
       "popup": {
         "title": "Juniper answers from downstairs",
@@ -405,13 +407,13 @@
         ]
       },
       "camera": {
-        "framing": "medium",
+        "framing": "close",
         "side": "left",
         "from": "right"
       },
       "popup": {
-        "title": "A plan ends, the library stays",
-        "body": "When Steve cancelled his cloud gaming plan, his library stayed put on his Valve account. Steam Headless now runs the session on the Core in the Study.",
+        "title": "Steve’s game on the TV",
+        "body": "Steve signs into Steam to play a game he owns. Steam Headless runs it on the Core downstairs. Steve plays in the TV’s browser.",
         "chips": [
           "Steam Headless",
           "alternative to GeForce Now"
@@ -505,8 +507,8 @@
         "side": "right"
       },
       "popup": {
-        "title": "Jean designs the school fair poster",
-        "body": "Jean is on her third poster draft, made in Penpot at the glass lounge's nesting tables. The family hosts Penpot on the Core, so the poster file sits there.",
+        "title": "A third draft for the fair",
+        "body": "In the glass lounge, Jean opens her school fair poster in Penpot. She saves the third draft on the family Core.",
         "chips": [
           "Penpot",
           "alternative to Figma"
@@ -554,8 +556,8 @@
         "side": "left"
       },
       "popup": {
-        "title": "Three years of notes, as files",
-        "body": "Three years of Jean's school notes leave a hosted notes app for Obsidian. They are plain Markdown files on the Core now.",
+        "title": "Three years of school notes",
+        "body": "Jean’s school notes used to live in Notion. She opens them in Obsidian. Three years in one folder on the Core.",
         "chips": [
           "Obsidian",
           "alternative to Notion"
@@ -639,8 +641,8 @@
         "side": "right"
       },
       "popup": {
-        "title": "John's old demo plays at lunch",
-        "body": "Steve finds a demo disc from John's college band, music no streaming catalogue carried. Ripped, it plays through mStream in the kitchen, and John hears it from the Study.",
+        "title": "John's college band plays at lunch",
+        "body": "Steve finds his dad's old demo disc. He streams a copy from the Core through mStream in the kitchen. John hears it from the study.",
         "chips": [
           "mStream",
           "alternative to Apple Music"
@@ -693,8 +695,8 @@
         "side": "left"
       },
       "popup": {
-        "title": "Two desks, one proposal file",
-        "body": "A proposal lived on two machines, and Sally mailed herself the newer copy. Now both desks open one LibreOffice file, so there is one version to edit.",
+        "title": "One proposal at either desk",
+        "body": "Sally used to email herself the latest proposal. Now she opens the same file on the Core in LibreOffice from either desk.",
         "chips": [
           "LibreOffice",
           "alternative to Microsoft Office"
@@ -750,8 +752,8 @@
         "side": "left"
       },
       "popup": {
-        "title": "Juniper drafts the client's follow-ups",
-        "body": "Juniper drafts three follow-ups in the client's record in Twenty, and Sally reads each one. The record sits on the Core, not in a hosted CRM.",
+        "title": "Three follow-ups after a client call",
+        "body": "Juniper drafts three follow-ups from Sally’s list in Twenty. Sally reads each one before keeping it in the client’s record on the Core.",
         "chips": [
           "Twenty",
           "alternative to Salesforce"
@@ -808,8 +810,8 @@
         "side": "right"
       },
       "popup": {
-        "title": "A checklist becomes a workflow",
-        "body": "The new-client checklist taped to Sally's writing desk is now one n8n workflow Sally built. It runs on the Core, and she starts it for each new client.",
+        "title": "Sally’s checklist for new clients",
+        "body": "Sally turns her new-client checklist into an n8n workflow on the Core. She starts it herself each time a client joins.",
         "chips": [
           "n8n",
           "alternative to Zapier"
@@ -862,7 +864,7 @@
         "side": "left"
       },
       "popup": {
-        "title": "One list of what still renews",
+        "title": "Sally nearly misses a domain renewal",
         "body": "A domain renewal nearly slips past Sally, so she lists every tool her practice still pays for. Wallos holds the list and reminds her before each renewal.",
         "chips": [
           "Wallos",
@@ -910,8 +912,8 @@
         "side": "right"
       },
       "popup": {
-        "title": "Smaller pictures, nothing uploaded",
-        "body": "The school portal rejects Jean's art-project photos as too large, so Mazanoke shrinks them in her browser. No compressor site gets them.",
+        "title": "Photos that fit the school portal",
+        "body": "The school portal rejects Jean's art photos because they're too large. She shrinks them in her browser with Mazanoke before submitting them.",
         "chips": [
           "Mazanoke"
         ]
@@ -949,8 +951,8 @@
         "side": "left"
       },
       "popup": {
-        "title": "The project left the laptop",
-        "body": "John's last laptop died with a side project's only copy on it. Code Server puts VS Code in a browser tab, with the files on the Core.",
+        "title": "Where John keeps his code",
+        "body": "John lost a project when his laptop died. Now he uses Code Server to open VS Code in a browser, with his files on the Core.",
         "chips": [
           "Code Server",
           "alternative to VS Code"
@@ -976,7 +978,7 @@
       "agent": "john",
       "approval": "john",
       "category": "productivity",
-      "segment": "consumer",
+      "segment": "small-business",
       "app": {
         "id": "forgejo",
         "replaces": [
@@ -993,20 +995,20 @@
         "eye": "seated"
       },
       "popup": {
-        "title": "Quill files, John corrects one",
-        "body": "John's bug list once became issues on a hosted code service; now Quill files them in Forgejo on the Core. John fixes the second title before it stands.",
+        "title": "Why two welcome notes?",
+        "body": "Sally tests her enquiry form and gets two welcome notes. Quill drafts three issues in Forgejo from John’s notes. John checks each and corrects the second title.",
         "chips": [
           "Forgejo",
           "alternative to GitHub"
         ]
       },
       "detail": {
-        "before": "After a test pass, John typed every bug into GitHub himself, one issue at a time.",
-        "after": "Quill opens Forgejo in its own browser and files each bug from John's list. John reads every issue, fixes what is wrong and lets the rest stand.",
+        "before": "After each test of Sally’s form, John typed the faults into GitHub one by one.",
+        "after": "Quill drafts issues from John’s test notes in Forgejo on the Core. John checks that the second one says which message arrived twice.",
         "steps": [
-          "List the bugs from the test pass",
-          "Quill files each one in Forgejo",
-          "Read every issue before it stands"
+          "Send a test enquiry to the practice",
+          "Ask Quill to file the faults in Forgejo",
+          "Check the issues against the messages Sally received"
         ],
         "fact": "Forgejo hosts your own Git repositories, issues and pull requests on your Core."
       },
@@ -1020,8 +1022,8 @@
       "id": "study-board",
       "chapter": "study",
       "member": "john",
-      "category": "home",
-      "segment": "consumer",
+      "category": "productivity",
+      "segment": "small-business",
       "app": {
         "id": "planka",
         "replaces": [
@@ -1045,20 +1047,20 @@
         "from": "right"
       },
       "popup": {
-        "title": "House jobs get one board",
-        "body": "House jobs, from the wisteria prune to the fence paint, sat on a Trello board only John opened. One Planka board on the Core holds them now.",
+        "title": "Sally tests the fix",
+        "body": "John fixes the duplicate welcome note and moves its card to Sally’s column in Planka. She tries the enquiry form again. Just one note this time.",
         "chips": [
           "Planka",
           "alternative to Trello"
         ]
       },
       "detail": {
-        "before": "House jobs lived on a Trello board that only John opened, so nobody else knew which were done.",
-        "after": "On the Core, Planka holds the same jobs as cards on a board, and anyone in the house can move one.",
+        "before": "Only John checked the Trello board, so Sally had to ask which fixes were ready to try.",
+        "after": "Their Planka board on the Core has a column for fixes Sally can test. She moves each card to done once the form works.",
         "steps": [
-          "Copy each job to a card",
-          "Sort the cards into jobs to do and jobs done",
-          "Move a card when the job is finished"
+          "Make a card for the duplicate note",
+          "Move the fix to Sally’s column",
+          "Send another enquiry before marking it done"
         ],
         "fact": "Planka is a real-time Kanban board for a team or a family project."
       },
@@ -1085,9 +1087,9 @@
         ]
       },
       "camera": {
-        "framing": "wide",
+        "framing": "close",
         "side": "left",
-        "from": "front"
+        "from": "right"
       },
       "popup": {
         "title": "Jean writes the family quiz",
@@ -1134,8 +1136,8 @@
         "side": "left"
       },
       "popup": {
-        "title": "Runs that start at the door",
-        "body": "Every run of Sally's starts at her front door, so each route is a map of home. Endurain keeps the runs on the Core, and syncing out is optional.",
+        "title": "A run from the front door",
+        "body": "Sally's routes start at home. She saves her runs in Endurain on the Core and chooses whether to sync them elsewhere.",
         "chips": [
           "Endurain",
           "alternative to Strava"
@@ -1180,8 +1182,8 @@
         "side": "left"
       },
       "popup": {
-        "title": "A neighbour's parcel, found on camera",
-        "body": "A neighbour's parcel turns up behind the hydrangea in the porch camera's clip, and John walks it over. Frigate keeps the clip on the Core, not with a camera maker.",
+        "title": "A parcel behind the hydrangea",
+        "body": "John checks the porch footage in Frigate on the Core. The courier left a neighbour’s parcel behind the hydrangea. John walks it over.",
         "chips": [
           "Frigate",
           "alternative to Ring"
@@ -1276,8 +1278,8 @@
         "eye": "seated"
       },
       "popup": {
-        "title": "A tracker that is one file",
-        "body": "In Grist on the Core, Sally reviews the quarter by the pool, with a day-rate formula in Python. The database is one file, and she can copy it.",
+        "title": "Sally checks her day rate",
+        "body": "On the patio, Sally checks the quarter’s figures in Grist. She can copy the whole file, including her Python formula for day rates.",
         "chips": [
           "Grist",
           "alternative to Airtable"
@@ -1311,8 +1313,8 @@
         "eye": "aerial"
       },
       "popup": {
-        "title": "One Core behind the picket fence",
-        "body": "Client records, code, music and homework run on one Companion Core, in a cottage with two studies."
+        "title": "Two studies behind the picket fence",
+        "body": "John keeps his code and Sally keeps her client records on the same Companion Core downstairs."
       }
     }
   ],
@@ -1324,7 +1326,6 @@
     }
   },
   "notes": [
-    "study-code uses Code Server, which has no QA screenshot: its owner entry is already in content/story/reviewed.json (slug brennan-hollin, at study-code). The writer added nothing.",
     "front-camera assumes the family owns an IP camera under the porch roof: cameras are not in the Core box and not in the 3D scene. Frigate is the casting iot app for this home.",
     "The Study has a toddler bed, the Kids Room a crib and a rocking horse. No beat frames them: John anchors on the Core and the Study bookshelf, Jean on the writing desk and the lounge. Sleeping is never told.",
     "Both agents run OpenClaw (casting signature ci-openclaw) and act only in apps on the Core with a web interface; no beat opens an outside site, so the OpenClaw website note is not carried.",

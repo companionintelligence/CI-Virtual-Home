@@ -20,7 +20,7 @@
    "reason": "Native fit for all four: two kids' rooms with a desk each, a Library for the Core, a Master Suite with a laptop desk; the Nursery is a spare room and is never a stage.",
    "household_text": "Two parents and two teens: the flagship family in the house that suits them best.",
    "care": "Jean's schoolwork and reading stay on the Core, in tools that each do one job, told without fear.",
-   "reviewNeeded": ["code-server"],
+   "reviewNeeded": [],
    "signatureApps": ["ci-hermes", "ci-planning", "nextcloud", "code-server", "open-webui", "steam-headless", "libretranslate"],
    "beatApps": {"iot": "home-assistant", "food": "yuvomi"},
    "members": [
@@ -45,7 +45,7 @@
    "household_text": "Two parents and two teens in a family house dressed for smaller children.",
    "care": "Sally's client files sit on the Core, not in a rented drive.",
    "fitNote": "Sleeping is not told: the only beds are a double bed, a toddler bed and a crib. Steve and Jean are never shown asleep.",
-   "reviewNeeded": ["code-server"],
+   "reviewNeeded": [],
    "signatureApps": ["ci-openclaw", "yuvomi", "libreoffice", "forgejo", "code-server", "steam-headless", "obsidian"],
    "beatApps": {"iot": "frigate"},
    "members": [
@@ -69,7 +69,7 @@
    "reason": "Craft Room (standing desk, easel, shelves) is Sally's office; the 60 m2 Den with the TV is Steve's; the Garage workbench is John's; the siblings share the Kids Bedroom with two single beds and a desk; the Core stands in the Kitchen and Dining room beside the whiteboard.",
    "household_text": "Two parents and two teens who share a bedroom: the flagship family in the house with the Den.",
    "care": "The family planner on the Kitchen whiteboard has its twin on the Core, not in a calendar service.",
-   "reviewNeeded": ["code-server"],
+   "reviewNeeded": [],
    "signatureApps": ["ci-memory", "joplin", "vaultwarden", "gitea", "code-server", "steam-headless", "ci-spellbook"],
    "beatApps": {"iot": "pi-hole", "food": "yuvomi"},
    "members": [
@@ -279,7 +279,7 @@
    "reason": "One bedroom shared with the baby, a Playroom and a 4 m2 Garden Nook: a baby, a parent at home who tends the garden, a parent who works in the nook.",
    "household_text": "Two parents and a baby in the small house with the garden nook.",
    "care": "The baby's photographs stay on the Core.",
-   "signatureApps": ["ci-hermes", "hortusfox", "home-assistant", "n8n", "immich", "audiobookshelf", "kitchenowl"],
+   "signatureApps": ["ci-hermes", "hortusfox", "home-assistant", "n8n", "librephotos", "audiobookshelf", "kitchenowl"],
    "beatApps": {"privacy": "duplicati"},
    "members": [
     {"id": "wanjiru", "name": "Wanjiru", "age": 34, "role": "parent", "archetype": "builder", "work": "software developer, remote", "room": "Garden Nook", "sleepsIn": "Bedroom & Nursery", "companion": "Rowan"},
@@ -337,7 +337,7 @@
    "reason": "One bedroom shared by all three (a double bed and a loft bed) and a Kids Zone for play: a six-year-old, a parent at the Core desk in the bedroom and a parent in the Kitchen.",
    "household_text": "Two parents and a six-year-old in the small cottage.",
    "care": "A child's picture books stay on the Core.",
-   "signatureApps": ["ci-hermes", "yuvomi", "wallos", "kitchenowl", "audiobookshelf", "immich", "bentopdf"],
+   "signatureApps": ["ci-hermes", "yuvomi", "wallos", "kitchenowl", "audiobookshelf", "photoprism", "bentopdf"],
    "beatApps": {"iot": "pi-hole", "privacy": "vaultwarden"},
    "members": [
     {"id": "beatriz", "name": "Beatriz", "age": 33, "role": "parent", "archetype": "organiser", "work": "charity coordinator", "room": "Family Bedroom", "sleepsIn": "Family Bedroom", "companion": "Tuppence"},
@@ -399,7 +399,7 @@
    "reason": "A 78 m2 cottage with a Bedroom and a Kids Corner: two grandparents and an eight-year-old grandchild; the Living Room loveseat is the office.",
    "household_text": "Two grandparents and their eight-year-old grandchild in the smallest house.",
    "care": "A child's bedtime stories stay on the Core.",
-   "signatureApps": ["ci-hermes", "papra", "firefly-iii", "kitchenowl", "hortusfox", "jellyfin", "audiobookshelf"],
+   "signatureApps": ["ci-hermes", "papra", "firefly-iii", "kitchenowl", "grist", "jellyfin", "audiobookshelf"],
    "beatApps": {"iot": "frigate", "privacy": "duplicati"},
    "members": [
     {"id": "ngozi", "name": "Ngozi", "age": 67, "role": "grandparent", "archetype": "organiser", "work": "retired church treasurer", "room": "Living Room", "sleepsIn": "Bedroom", "companion": "Gingersnap"},

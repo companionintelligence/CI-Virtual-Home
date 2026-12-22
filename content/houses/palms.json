@@ -642,7 +642,7 @@
               "type": "fireplace",
               "at": [
                 -4.55,
-                2.95
+                2.72
               ],
               "rot": 90,
               "w": 1.1,
@@ -653,7 +653,7 @@
               "type": "column",
               "at": [
                 -4.2,
-                2.95
+                2.72
               ],
               "r": 0.42,
               "h": 2.3,
@@ -3536,7 +3536,7 @@
     "monitor": "flat",
     "chair": {
       "kind": "task",
-      "pose": "tucked"
+      "pose": "turned"
     },
     "view": {
       "azimuth": -25,

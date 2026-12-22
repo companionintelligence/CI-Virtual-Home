@@ -321,6 +321,7 @@
           "Plex"
         ]
       },
+      "service": "plex",
       "capability": "stream your own movies, shows and music to every screen in the house",
       "anchor": {
         "role": "tv",
@@ -338,11 +339,11 @@
         "side": "left"
       },
       "popup": {
-        "title": "Hers before lunch, his after",
-        "body": "Camila and Mateo take turns choosing: hers before lunch, his after. Jellyfin plays both from the family’s own files on the Core to the family room TV.",
+        "title": "Who picks the next film?",
+        "body": "Camila gets to choose a film before lunch. Afterwards it’s Mateo’s turn. Jellyfin streams their picks from the Core to the family room TV.",
         "chips": [
           "Jellyfin",
-          "replaces Plex"
+          "alternative to Plex"
         ]
       }
     },
@@ -353,10 +354,13 @@
       "category": "food",
       "segment": "consumer",
       "app": {
-        "id": "yuvomi",
-        "replaces": []
+        "id": "homehub",
+        "replaces": [
+          "Cozi"
+        ]
       },
-      "capability": "a family planner with a shared calendar, tasks, shopping, meals",
+      "service": "cozi",
+      "capability": "keep a shared household shopping list",
       "anchor": {
         "role": "kitchen-island",
         "fallback": [
@@ -370,10 +374,11 @@
         "side": "right"
       },
       "popup": {
-        "title": "Basil goes on the shopping list",
-        "body": "The herb pots by the window need basil, so Andres adds it to the shopping list in Yuvomi. The family shares that list, and its data sits on the Core.",
+        "title": "Basil for the next shop",
+        "body": "At the breakfast bar, Andres adds basil to the family’s shopping list in HomeHub. Whoever does the shopping can see it there.",
         "chips": [
-          "Yuvomi"
+          "HomeHub",
+          "alternative to Cozi"
         ]
       }
     },
@@ -384,10 +389,13 @@
       "category": "home",
       "segment": "consumer",
       "app": {
-        "id": "yuvomi",
-        "replaces": []
+        "id": "monetr",
+        "replaces": [
+          "YNAB"
+        ]
       },
-      "capability": "a family planner with a shared calendar, tasks, shopping, meals",
+      "service": "ynab",
+      "capability": "budget around recurring expenses by setting money aside for upcoming bills and goals",
       "anchor": {
         "role": "fridge",
         "fallback": [
@@ -400,10 +408,11 @@
         "framing": "close"
       },
       "popup": {
-        "title": "The fee moves off the fridge",
-        "body": "A recorder-lesson fee is due on Friday, pinned to the fridge by a magnet. Marisol enters it in the budget in Yuvomi, and the figures sit on the Core.",
+        "title": "The fee for recorder lessons",
+        "body": "By the fridge, Marisol remembers the recorder lesson fee is due on Friday. She checks how much she’s set aside for it in monetr.",
         "chips": [
-          "Yuvomi"
+          "monetr",
+          "alternative to YNAB"
         ]
       }
     },
@@ -419,6 +428,7 @@
           "Evernote"
         ]
       },
+      "service": "evernote",
       "capability": "scan and file your paperwork; it reads every page, tags it and makes it searchable",
       "anchor": {
         "role": "dining-table",
@@ -434,11 +444,11 @@
         "side": "left"
       },
       "popup": {
-        "title": "Marisol clears the table of forms",
-        "body": "School forms and bills crowd the farmhouse table. Marisol scans each one into Paperless-ngx on the Core, where every page is read and tagged.",
+        "title": "Searchable school forms",
+        "body": "Marisol kept school forms in Evernote. Now Paperless-ngx reads and tags the scans on her Core. She can search them from the table.",
         "chips": [
           "Paperless-ngx",
-          "replaces Evernote"
+          "alternative to Evernote"
         ]
       },
       "film": true
@@ -470,8 +480,8 @@
         "side": "right"
       },
       "popup": {
-        "title": "Three lines become a family note",
-        "body": "Andres types three scrappy lines to Thimble about what changed on the Core. Thimble turns them into a note Marisol can read, and Andres edits it and sends it himself.",
+        "title": "Andres explains what changed",
+        "body": "Andres sends Thimble three lines about this week’s changes to the Core. Thimble drafts a note for the family. Andres edits and sends it himself.",
         "chips": [
           "Hermes"
         ],
@@ -494,6 +504,7 @@
           "LastPass"
         ]
       },
+      "service": "lastpass",
       "capability": "store every password in a vault you host; works with the Bitwarden apps",
       "anchor": {
         "role": "room",
@@ -504,11 +515,11 @@
         "side": "left"
       },
       "popup": {
-        "title": "Where the library password lives",
-        "body": "A password service would have held the school, library and swim club passwords. Marisol keeps them in one VaultWarden vault on the Core. VaultWarden works with the Bitwarden apps.",
+        "title": "One vault for three passwords",
+        "body": "Marisol keeps the school, library and swim club passwords in VaultWarden on the Core. She can use the Bitwarden apps to look them up.",
         "chips": [
           "VaultWarden",
-          "replaces LastPass"
+          "alternative to LastPass"
         ]
       }
     },
@@ -563,6 +574,7 @@
           "Raindrop.io"
         ]
       },
+      "service": "raindrop-io",
       "capability": "save web pages with a screenshot and a PDF so they survive link rot",
       "anchor": {
         "role": "desk",
@@ -581,11 +593,11 @@
         "side": "right"
       },
       "popup": {
-        "title": "Camila tags her bee pages",
-        "body": "For her bee project, Camila saves pages into a Linkwarden collection, tagged hive, queen or flowers. Linkwarden keeps each page on the Core, with a PDF copy beside it.",
+        "title": "Camila sorts her bee research",
+        "body": "At her desk, Camila tags each page in Linkwarden by topic. When she needs the one about the queen, she can open the saved PDF.",
         "chips": [
           "Linkwarden",
-          "replaces Raindrop.io"
+          "alternative to Raindrop.io"
         ]
       },
       "film": true
@@ -602,6 +614,7 @@
           "Google Translate"
         ]
       },
+      "service": "google-translate",
       "capability": "translate text and documents on your own Core",
       "anchor": {
         "role": "desk",
@@ -620,11 +633,11 @@
         "side": "left"
       },
       "popup": {
-        "title": "Camila reads the newsletter aloud",
-        "body": "Grandmother reads Spanish, and the school newsletter is in English. Camila pastes one paragraph into LibreTranslate, which translates on the Core, and reads it out. Its models were downloaded once.",
+        "title": "Camila reads to her grandmother",
+        "body": "Camila’s grandmother reads Spanish. With the language models already downloaded, Camila translates the school news on the Core using LibreTranslate. She reads a paragraph aloud.",
         "chips": [
           "LibreTranslate",
-          "replaces Google Translate"
+          "alternative to Google Translate"
         ]
       }
     },
@@ -640,6 +653,7 @@
           "Notion"
         ]
       },
+      "service": "notion",
       "capability": "the Obsidian note app in your browser; notes stay as local Markdown files",
       "anchor": {
         "role": "bed",
@@ -662,7 +676,7 @@
         "body": "After school, Camila draws the moon’s phases in her Obsidian notes and labels each one. The notes are plain Markdown files on the Core.",
         "chips": [
           "Obsidian",
-          "replaces Notion"
+          "alternative to Notion"
         ]
       }
     },
@@ -678,6 +692,7 @@
           "Google Photos"
         ]
       },
+      "service": "google-photos",
       "capability": "find photos by face, object and place, with albums built by date and location",
       "anchor": {
         "role": "easel",
@@ -694,11 +709,11 @@
         "side": "left"
       },
       "popup": {
-        "title": "Mateo finishes a dragon",
-        "body": "At his easel, Mateo finishes a dragon, and Marisol photographs it. LibrePhotos builds albums by date on the Core, not in a photo cloud.",
+        "title": "A portrait of Mateo’s dragon",
+        "body": "Mateo finishes a dragon at his easel. Marisol takes a photo, and LibrePhotos adds it to an album by date on the Core.",
         "chips": [
           "LibrePhotos",
-          "replaces Google Photos"
+          "alternative to Google Photos"
         ]
       },
       "film": true
@@ -715,6 +730,7 @@
           "MagicaVoxel"
         ]
       },
+      "service": "magicavoxel",
       "capability": "model low-poly 3D art and Minecraft-style models in your browser",
       "anchor": {
         "role": "toys",
@@ -737,7 +753,7 @@
         "body": "On the floor cushion by the toy box, Mateo rebuilds the dragon in Blockbench, block by block. The Core serves the editor, and he saves the model himself.",
         "chips": [
           "Blockbench",
-          "replaces MagicaVoxel"
+          "alternative to MagicaVoxel"
         ]
       }
     },
@@ -753,6 +769,7 @@
           "GitHub"
         ]
       },
+      "service": "github",
       "capability": "host your own git repositories, issues and pull requests on your Core",
       "anchor": {
         "role": "couch",
@@ -770,11 +787,11 @@
         "side": "right"
       },
       "popup": {
-        "title": "The house scripts get a repository",
-        "body": "A devops engineer, Andres gives the house scripts a repository of their own. Forgejo keeps it, with its issues, on the Core, not on a rented code host.",
+        "title": "Andres tracks his script changes",
+        "body": "From the den sofa, Andres saves the scripts he writes for the house in Forgejo. He keeps the code and its issues together on the Core.",
         "chips": [
           "Forgejo",
-          "replaces GitHub"
+          "alternative to GitHub"
         ]
       },
       "film": true
@@ -791,6 +808,7 @@
           "Datadog"
         ]
       },
+      "service": "datadog",
       "capability": "watch your sites and services and get an alert when one goes down",
       "anchor": {
         "role": "room",
@@ -805,7 +823,7 @@
         "body": "On Sunday afternoon, Andres points Uptime Kuma at the family’s apps, and the checks run on the Core. When one stops answering, he gets an alert.",
         "chips": [
           "Uptime Kuma",
-          "replaces Datadog"
+          "alternative to Datadog"
         ]
       }
     },
@@ -821,6 +839,7 @@
           "NextDNS"
         ]
       },
+      "service": "nextdns",
       "capability": "block ads, trackers and bad domains for devices on your network at the DNS level",
       "anchor": {
         "role": "tv",
@@ -838,11 +857,11 @@
         "side": "left"
       },
       "popup": {
-        "title": "Andres changes who the TV asks",
-        "body": "In the den, Andres sets the TV to ask the Core for DNS. Pi-hole then blocks ad and tracker domains for it, and for any device that uses it.",
+        "title": "Filtering ads on the den TV",
+        "body": "Andres sets the den TV to use Pi-hole on the Core for DNS. Pi-hole blocks ad and tracker domains for devices that use it.",
         "chips": [
           "Pi-hole",
-          "replaces NextDNS"
+          "alternative to NextDNS"
         ]
       }
     },
@@ -853,22 +872,26 @@
       "category": "home",
       "segment": "consumer",
       "app": {
-        "id": "hortusfox",
-        "replaces": []
+        "id": "grist",
+        "replaces": [
+          "Airtable"
+        ]
       },
-      "capability": "track your plants, watering and care history, with photos and a garden journal",
+      "service": "airtable",
+      "capability": "a spreadsheet-database with real Python formulas, stored as a SQLite file you can copy",
       "anchor": {
         "role": "garden"
       },
       "camera": {
-        "framing": "medium",
-        "eye": "standing"
+        "framing": "close",
+        "eye": "aerial"
       },
       "popup": {
         "title": "Whose row of beans is winning?",
-        "body": "Each child planted a row of beans in the garden beds. Camila logs the sprouts in HortusFox, a journal on the Core, while Mateo insists his row is winning.",
+        "body": "Each child planted a row of beans in the garden beds. Camila enters both sprout counts in Grist while Mateo insists his row is winning.",
         "chips": [
-          "HortusFox"
+          "Grist",
+          "alternative to Airtable"
         ]
       }
     },
@@ -886,8 +909,8 @@
         "eye": "aerial"
       },
       "popup": {
-        "title": "One Core, a busy house",
-        "body": "Forms, photos, code and one dragon live on a Companion Core, on the living room mantel."
+        "title": "A family archive on the mantel",
+        "body": "Mateo’s dragon has a place in the family album. The Companion Core on the mantel holds their photos, forms and code."
       },
       "film": true
     }
@@ -904,7 +927,7 @@
     "The living chapter spans the Living Room (couch beat, chesterfield is couch nth 2 in living) and the Family Room (tv nth 0, tv-stand); the Den TV (wall-tv) is used only in den-dns.",
     "Mateo (maker) has Jellyfin as his persona-pool app in living-film. LibrePhotos and Blockbench are signature apps outside the maker pool. Blockbench is a static web build: the beat says he saves the model himself.",
     "No code-server, Calibre-Web, Ollama, Open WebUI or Mealie: none needs a reviewed.json entry. Open WebUI was dropped from camila-moon to keep the fleet under its app cap.",
-    "Hermes beats carry the chat-service note. Pi-hole is told as one household instance for devices that use it for DNS. No Companion Memory is named. Companion Planning is told as Marisol's own planner; Yuvomi carries the household planning.",
+    "Hermes beats carry the chat-service note. One Pi-hole instance filters devices that use it for DNS. Marisol keeps her shifts in Companion Planning. The family uses Yuvomi for plans, HomeHub for shopping and monetr for the lesson fee.",
     "Kids rooms: room kids nth 0 is the Kids Room (desk, single bed), nth 1 the Kids Bedroom (easel, house bed, toy box). Nobody is shown asleep.",
     "The hero Core sits at the fireplace mantel in the Living Room, so the copy says mantel; casting's coreSpot says shelf."
   ]

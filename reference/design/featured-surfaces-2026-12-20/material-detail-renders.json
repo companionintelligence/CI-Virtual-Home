@@ -1,0 +1,812 @@
+[
+  {
+    "home": "lakecabin",
+    "profile": "desktop",
+    "subject": "wood",
+    "label": "wood-grain · trestle-table · #3b2b1f",
+    "materialId": "5d58837a",
+    "normalSource": "matched",
+    "geometryCoverage": {
+      "total": 8,
+      "added": 8,
+      "existingBeveled": 0,
+      "existingRounded": 0,
+      "sharp": 0,
+      "unsupported": 0,
+      "unknown": 0,
+      "radiusWorldMin": 0.00494999997317791,
+      "radiusWorldMax": 0.006,
+      "radiusWorldCount": 8,
+      "reasons": [
+        {
+          "status": "added",
+          "reason": "world-radius-fillet",
+          "count": 8
+        }
+      ]
+    },
+    "file": "renders/material-details/desktop-lakecabin-wood.png",
+    "inspectionLight": true,
+    "view": "macro",
+    "lighting": "Raking directional + fill (unshadowed)",
+    "standoffMetres": 0.2200000000000002,
+    "nearMetres": 0.01,
+    "normalPixelProof": null,
+    "dimensions": {
+      "width": 798,
+      "height": 698
+    }
+  },
+  {
+    "home": "lakecabin",
+    "profile": "desktop",
+    "subject": "core",
+    "label": "powder-coat · chalk-tower · #f3f3f1",
+    "materialId": "dd0bcfa1",
+    "normalSource": "fine",
+    "geometryCoverage": {
+      "total": 3,
+      "added": 0,
+      "existingBeveled": 0,
+      "existingRounded": 0,
+      "sharp": 3,
+      "unsupported": 0,
+      "unknown": 0,
+      "radiusWorldMin": null,
+      "radiusWorldMax": null,
+      "radiusWorldCount": 0,
+      "reasons": [
+        {
+          "status": "sharp",
+          "reason": "Core enclosure",
+          "count": 3
+        }
+      ]
+    },
+    "file": "renders/material-details/desktop-lakecabin-core.png",
+    "inspectionLight": true,
+    "view": "macro",
+    "lighting": "Raking directional + fill (unshadowed)",
+    "standoffMetres": 0.08999999999999979,
+    "nearMetres": 0.01,
+    "normalPixelProof": {
+      "pixels": 57344,
+      "changedPixels": 1506,
+      "meanAbsoluteRgb": 0.010009765625,
+      "nonblackPixels": 57344
+    },
+    "dimensions": {
+      "width": 798,
+      "height": 698
+    }
+  },
+  {
+    "home": "aurora",
+    "profile": "desktop",
+    "subject": "wood",
+    "label": "wood-grain · coffee-table · #1d1a18",
+    "materialId": "70c929c5",
+    "normalSource": "matched",
+    "geometryCoverage": {
+      "total": 4,
+      "added": 4,
+      "existingBeveled": 0,
+      "existingRounded": 0,
+      "sharp": 0,
+      "unsupported": 0,
+      "unknown": 0,
+      "radiusWorldMin": 0.0025,
+      "radiusWorldMax": 0.0025,
+      "radiusWorldCount": 4,
+      "reasons": [
+        {
+          "status": "added",
+          "reason": "world-radius-fillet",
+          "count": 4
+        }
+      ]
+    },
+    "file": "renders/material-details/desktop-aurora-wood.png",
+    "inspectionLight": true,
+    "view": "macro",
+    "lighting": "Raking directional + fill (unshadowed)",
+    "standoffMetres": 0.21999999999999983,
+    "nearMetres": 0.01,
+    "normalPixelProof": null,
+    "dimensions": {
+      "width": 798,
+      "height": 698
+    }
+  },
+  {
+    "home": "aurora",
+    "profile": "desktop",
+    "subject": "core",
+    "label": "powder-coat · charcoal-tower · #1a1b1e",
+    "materialId": "df14e8a3",
+    "normalSource": "fine",
+    "geometryCoverage": {
+      "total": 3,
+      "added": 0,
+      "existingBeveled": 0,
+      "existingRounded": 0,
+      "sharp": 3,
+      "unsupported": 0,
+      "unknown": 0,
+      "radiusWorldMin": null,
+      "radiusWorldMax": null,
+      "radiusWorldCount": 0,
+      "reasons": [
+        {
+          "status": "sharp",
+          "reason": "Core enclosure",
+          "count": 3
+        }
+      ]
+    },
+    "file": "renders/material-details/desktop-aurora-core.png",
+    "inspectionLight": true,
+    "view": "macro",
+    "lighting": "Raking directional + fill (unshadowed)",
+    "standoffMetres": 0.09000000000000004,
+    "nearMetres": 0.01,
+    "normalPixelProof": {
+      "pixels": 57344,
+      "changedPixels": 686,
+      "meanAbsoluteRgb": 0.005080450148809524,
+      "nonblackPixels": 57344
+    },
+    "dimensions": {
+      "width": 798,
+      "height": 698
+    }
+  },
+  {
+    "home": "seraphine",
+    "profile": "desktop",
+    "subject": "wood",
+    "label": "wood-grain · bar-stool · #5d4132",
+    "materialId": "a5878f5e",
+    "normalSource": "matched",
+    "geometryCoverage": {
+      "total": 6,
+      "added": 6,
+      "existingBeveled": 0,
+      "existingRounded": 0,
+      "sharp": 0,
+      "unsupported": 0,
+      "unknown": 0,
+      "radiusWorldMin": 0.001778056473880406,
+      "radiusWorldMax": 0.002699999939650297,
+      "radiusWorldCount": 6,
+      "reasons": [
+        {
+          "status": "added",
+          "reason": "world-radius-fillet",
+          "count": 6
+        }
+      ]
+    },
+    "file": "renders/material-details/desktop-seraphine-wood.png",
+    "inspectionLight": true,
+    "view": "macro",
+    "lighting": "Raking directional + fill (unshadowed)",
+    "standoffMetres": 0.21999999999999997,
+    "nearMetres": 0.01,
+    "normalPixelProof": null,
+    "dimensions": {
+      "width": 798,
+      "height": 698
+    }
+  },
+  {
+    "home": "seraphine",
+    "profile": "desktop",
+    "subject": "core",
+    "label": "powder-coat · chalk-tower · #f3f3f1",
+    "materialId": "dd0bcfa1",
+    "normalSource": "fine",
+    "geometryCoverage": {
+      "total": 3,
+      "added": 0,
+      "existingBeveled": 0,
+      "existingRounded": 0,
+      "sharp": 3,
+      "unsupported": 0,
+      "unknown": 0,
+      "radiusWorldMin": null,
+      "radiusWorldMax": null,
+      "radiusWorldCount": 0,
+      "reasons": [
+        {
+          "status": "sharp",
+          "reason": "Core enclosure",
+          "count": 3
+        }
+      ]
+    },
+    "file": "renders/material-details/desktop-seraphine-core.png",
+    "inspectionLight": true,
+    "view": "macro",
+    "lighting": "Raking directional + fill (unshadowed)",
+    "standoffMetres": 0.0900000000000004,
+    "nearMetres": 0.01,
+    "normalPixelProof": {
+      "pixels": 57344,
+      "changedPixels": 1614,
+      "meanAbsoluteRgb": 0.012143089657738096,
+      "nonblackPixels": 57344
+    },
+    "dimensions": {
+      "width": 798,
+      "height": 698
+    }
+  },
+  {
+    "home": "studio-loft",
+    "profile": "desktop",
+    "subject": "wood",
+    "label": "wood-grain · bookshelf · #aa8052",
+    "materialId": "8bec9b1d",
+    "normalSource": "matched",
+    "geometryCoverage": {
+      "total": 1,
+      "added": 1,
+      "existingBeveled": 0,
+      "existingRounded": 0,
+      "sharp": 0,
+      "unsupported": 0,
+      "unknown": 0,
+      "radiusWorldMin": 0.006,
+      "radiusWorldMax": 0.006,
+      "radiusWorldCount": 1,
+      "reasons": [
+        {
+          "status": "added",
+          "reason": "world-radius-fillet",
+          "count": 1
+        }
+      ]
+    },
+    "file": "renders/material-details/desktop-studio-loft-wood.png",
+    "inspectionLight": true,
+    "view": "macro",
+    "lighting": "Raking directional + fill (unshadowed)",
+    "standoffMetres": 0.22000000000000033,
+    "nearMetres": 0.01,
+    "normalPixelProof": null,
+    "dimensions": {
+      "width": 798,
+      "height": 698
+    }
+  },
+  {
+    "home": "studio-loft",
+    "profile": "desktop",
+    "subject": "core",
+    "label": "powder-coat · chalk-tower · #f3f3f1",
+    "materialId": "dd0bcfa1",
+    "normalSource": "fine",
+    "geometryCoverage": {
+      "total": 3,
+      "added": 0,
+      "existingBeveled": 0,
+      "existingRounded": 0,
+      "sharp": 3,
+      "unsupported": 0,
+      "unknown": 0,
+      "radiusWorldMin": null,
+      "radiusWorldMax": null,
+      "radiusWorldCount": 0,
+      "reasons": [
+        {
+          "status": "sharp",
+          "reason": "Core enclosure",
+          "count": 3
+        }
+      ]
+    },
+    "file": "renders/material-details/desktop-studio-loft-core.png",
+    "inspectionLight": true,
+    "view": "macro",
+    "lighting": "Raking directional + fill (unshadowed)",
+    "standoffMetres": 0.09000000000000032,
+    "nearMetres": 0.01,
+    "normalPixelProof": {
+      "pixels": 57344,
+      "changedPixels": 711,
+      "meanAbsoluteRgb": 0.005748930431547619,
+      "nonblackPixels": 57344
+    },
+    "dimensions": {
+      "width": 798,
+      "height": 698
+    }
+  },
+  {
+    "home": "mesamariposa",
+    "profile": "desktop",
+    "subject": "wood",
+    "label": "wood-grain · trestle-table · #3c2b1f",
+    "materialId": "4f27b96e",
+    "normalSource": "matched",
+    "geometryCoverage": {
+      "total": 88,
+      "added": 88,
+      "existingBeveled": 0,
+      "existingRounded": 0,
+      "sharp": 0,
+      "unsupported": 0,
+      "unknown": 0,
+      "radiusWorldMin": 0.0025,
+      "radiusWorldMax": 0.006,
+      "radiusWorldCount": 88,
+      "reasons": [
+        {
+          "status": "added",
+          "reason": "world-radius-fillet",
+          "count": 88
+        }
+      ]
+    },
+    "file": "renders/material-details/desktop-mesamariposa-wood.png",
+    "inspectionLight": true,
+    "view": "macro",
+    "lighting": "Raking directional + fill (unshadowed)",
+    "standoffMetres": 0.21999999999999986,
+    "nearMetres": 0.01,
+    "normalPixelProof": null,
+    "dimensions": {
+      "width": 798,
+      "height": 698
+    }
+  },
+  {
+    "home": "mesamariposa",
+    "profile": "desktop",
+    "subject": "core",
+    "label": "powder-coat · chalk-tower · #f3f3f1",
+    "materialId": "dd0bcfa1",
+    "normalSource": "fine",
+    "geometryCoverage": {
+      "total": 3,
+      "added": 0,
+      "existingBeveled": 0,
+      "existingRounded": 0,
+      "sharp": 3,
+      "unsupported": 0,
+      "unknown": 0,
+      "radiusWorldMin": null,
+      "radiusWorldMax": null,
+      "radiusWorldCount": 0,
+      "reasons": [
+        {
+          "status": "sharp",
+          "reason": "Core enclosure",
+          "count": 3
+        }
+      ]
+    },
+    "file": "renders/material-details/desktop-mesamariposa-core.png",
+    "inspectionLight": true,
+    "view": "macro",
+    "lighting": "Raking directional + fill (unshadowed)",
+    "standoffMetres": 0.08999999999999989,
+    "nearMetres": 0.01,
+    "normalPixelProof": {
+      "pixels": 57344,
+      "changedPixels": 988,
+      "meanAbsoluteRgb": 0.007021949404761905,
+      "nonblackPixels": 57344
+    },
+    "dimensions": {
+      "width": 798,
+      "height": 698
+    }
+  },
+  {
+    "home": "lakecabin",
+    "profile": "mobile",
+    "subject": "wood",
+    "label": "wood-grain · trestle-table · #3b2b1f",
+    "materialId": "5d58837a",
+    "normalSource": "matched",
+    "geometryCoverage": {
+      "total": 8,
+      "added": 8,
+      "existingBeveled": 0,
+      "existingRounded": 0,
+      "sharp": 0,
+      "unsupported": 0,
+      "unknown": 0,
+      "radiusWorldMin": 0.00494999997317791,
+      "radiusWorldMax": 0.006,
+      "radiusWorldCount": 8,
+      "reasons": [
+        {
+          "status": "added",
+          "reason": "world-radius-fillet",
+          "count": 8
+        }
+      ]
+    },
+    "file": "renders/material-details/mobile-lakecabin-wood.png",
+    "inspectionLight": true,
+    "view": "macro",
+    "lighting": "Raking directional + fill (unshadowed)",
+    "standoffMetres": 0.2200000000000002,
+    "nearMetres": 0.01,
+    "normalPixelProof": null,
+    "dimensions": {
+      "width": 744,
+      "height": 496
+    }
+  },
+  {
+    "home": "lakecabin",
+    "profile": "mobile",
+    "subject": "core",
+    "label": "powder-coat · chalk-tower · #f3f3f1",
+    "materialId": "dd0bcfa1",
+    "normalSource": "fine",
+    "geometryCoverage": {
+      "total": 3,
+      "added": 0,
+      "existingBeveled": 0,
+      "existingRounded": 0,
+      "sharp": 3,
+      "unsupported": 0,
+      "unknown": 0,
+      "radiusWorldMin": null,
+      "radiusWorldMax": null,
+      "radiusWorldCount": 0,
+      "reasons": [
+        {
+          "status": "sharp",
+          "reason": "Core enclosure",
+          "count": 3
+        }
+      ]
+    },
+    "file": "renders/material-details/mobile-lakecabin-core.png",
+    "inspectionLight": true,
+    "view": "macro",
+    "lighting": "Raking directional + fill (unshadowed)",
+    "standoffMetres": 0.08999999999999979,
+    "nearMetres": 0.01,
+    "normalPixelProof": {
+      "pixels": 43520,
+      "changedPixels": 647,
+      "meanAbsoluteRgb": 0.005330882352941177,
+      "nonblackPixels": 43520
+    },
+    "dimensions": {
+      "width": 744,
+      "height": 496
+    }
+  },
+  {
+    "home": "aurora",
+    "profile": "mobile",
+    "subject": "wood",
+    "label": "wood-grain · coffee-table · #1d1a18",
+    "materialId": "70c929c5",
+    "normalSource": "matched",
+    "geometryCoverage": {
+      "total": 4,
+      "added": 4,
+      "existingBeveled": 0,
+      "existingRounded": 0,
+      "sharp": 0,
+      "unsupported": 0,
+      "unknown": 0,
+      "radiusWorldMin": 0.0025,
+      "radiusWorldMax": 0.0025,
+      "radiusWorldCount": 4,
+      "reasons": [
+        {
+          "status": "added",
+          "reason": "world-radius-fillet",
+          "count": 4
+        }
+      ]
+    },
+    "file": "renders/material-details/mobile-aurora-wood.png",
+    "inspectionLight": true,
+    "view": "macro",
+    "lighting": "Raking directional + fill (unshadowed)",
+    "standoffMetres": 0.21999999999999983,
+    "nearMetres": 0.01,
+    "normalPixelProof": null,
+    "dimensions": {
+      "width": 744,
+      "height": 496
+    }
+  },
+  {
+    "home": "aurora",
+    "profile": "mobile",
+    "subject": "core",
+    "label": "powder-coat · charcoal-tower · #1a1b1e",
+    "materialId": "df14e8a3",
+    "normalSource": "fine",
+    "geometryCoverage": {
+      "total": 3,
+      "added": 0,
+      "existingBeveled": 0,
+      "existingRounded": 0,
+      "sharp": 3,
+      "unsupported": 0,
+      "unknown": 0,
+      "radiusWorldMin": null,
+      "radiusWorldMax": null,
+      "radiusWorldCount": 0,
+      "reasons": [
+        {
+          "status": "sharp",
+          "reason": "Core enclosure",
+          "count": 3
+        }
+      ]
+    },
+    "file": "renders/material-details/mobile-aurora-core.png",
+    "inspectionLight": true,
+    "view": "macro",
+    "lighting": "Raking directional + fill (unshadowed)",
+    "standoffMetres": 0.09000000000000004,
+    "nearMetres": 0.01,
+    "normalPixelProof": {
+      "pixels": 43520,
+      "changedPixels": 148,
+      "meanAbsoluteRgb": 0.0014169730392156862,
+      "nonblackPixels": 43520
+    },
+    "dimensions": {
+      "width": 744,
+      "height": 496
+    }
+  },
+  {
+    "home": "seraphine",
+    "profile": "mobile",
+    "subject": "wood",
+    "label": "wood-grain · bar-stool · #5d4132",
+    "materialId": "a5878f5e",
+    "normalSource": "matched",
+    "geometryCoverage": {
+      "total": 6,
+      "added": 6,
+      "existingBeveled": 0,
+      "existingRounded": 0,
+      "sharp": 0,
+      "unsupported": 0,
+      "unknown": 0,
+      "radiusWorldMin": 0.001778056473880406,
+      "radiusWorldMax": 0.002699999939650297,
+      "radiusWorldCount": 6,
+      "reasons": [
+        {
+          "status": "added",
+          "reason": "world-radius-fillet",
+          "count": 6
+        }
+      ]
+    },
+    "file": "renders/material-details/mobile-seraphine-wood.png",
+    "inspectionLight": true,
+    "view": "macro",
+    "lighting": "Raking directional + fill (unshadowed)",
+    "standoffMetres": 0.21999999999999997,
+    "nearMetres": 0.01,
+    "normalPixelProof": null,
+    "dimensions": {
+      "width": 744,
+      "height": 496
+    }
+  },
+  {
+    "home": "seraphine",
+    "profile": "mobile",
+    "subject": "core",
+    "label": "powder-coat · chalk-tower · #f3f3f1",
+    "materialId": "dd0bcfa1",
+    "normalSource": "fine",
+    "geometryCoverage": {
+      "total": 3,
+      "added": 0,
+      "existingBeveled": 0,
+      "existingRounded": 0,
+      "sharp": 3,
+      "unsupported": 0,
+      "unknown": 0,
+      "radiusWorldMin": null,
+      "radiusWorldMax": null,
+      "radiusWorldCount": 0,
+      "reasons": [
+        {
+          "status": "sharp",
+          "reason": "Core enclosure",
+          "count": 3
+        }
+      ]
+    },
+    "file": "renders/material-details/mobile-seraphine-core.png",
+    "inspectionLight": true,
+    "view": "macro",
+    "lighting": "Raking directional + fill (unshadowed)",
+    "standoffMetres": 0.0900000000000004,
+    "nearMetres": 0.01,
+    "normalPixelProof": {
+      "pixels": 43520,
+      "changedPixels": 535,
+      "meanAbsoluteRgb": 0.004741115196078431,
+      "nonblackPixels": 43520
+    },
+    "dimensions": {
+      "width": 744,
+      "height": 496
+    }
+  },
+  {
+    "home": "studio-loft",
+    "profile": "mobile",
+    "subject": "wood",
+    "label": "wood-grain · bookshelf · #aa8052",
+    "materialId": "8bec9b1d",
+    "normalSource": "matched",
+    "geometryCoverage": {
+      "total": 1,
+      "added": 1,
+      "existingBeveled": 0,
+      "existingRounded": 0,
+      "sharp": 0,
+      "unsupported": 0,
+      "unknown": 0,
+      "radiusWorldMin": 0.006,
+      "radiusWorldMax": 0.006,
+      "radiusWorldCount": 1,
+      "reasons": [
+        {
+          "status": "added",
+          "reason": "world-radius-fillet",
+          "count": 1
+        }
+      ]
+    },
+    "file": "renders/material-details/mobile-studio-loft-wood.png",
+    "inspectionLight": true,
+    "view": "macro",
+    "lighting": "Raking directional + fill (unshadowed)",
+    "standoffMetres": 0.22000000000000033,
+    "nearMetres": 0.01,
+    "normalPixelProof": null,
+    "dimensions": {
+      "width": 744,
+      "height": 496
+    }
+  },
+  {
+    "home": "studio-loft",
+    "profile": "mobile",
+    "subject": "core",
+    "label": "powder-coat · chalk-tower · #f3f3f1",
+    "materialId": "dd0bcfa1",
+    "normalSource": "fine",
+    "geometryCoverage": {
+      "total": 3,
+      "added": 0,
+      "existingBeveled": 0,
+      "existingRounded": 0,
+      "sharp": 3,
+      "unsupported": 0,
+      "unknown": 0,
+      "radiusWorldMin": null,
+      "radiusWorldMax": null,
+      "radiusWorldCount": 0,
+      "reasons": [
+        {
+          "status": "sharp",
+          "reason": "Core enclosure",
+          "count": 3
+        }
+      ]
+    },
+    "file": "renders/material-details/mobile-studio-loft-core.png",
+    "inspectionLight": true,
+    "view": "macro",
+    "lighting": "Raking directional + fill (unshadowed)",
+    "standoffMetres": 0.09000000000000032,
+    "nearMetres": 0.01,
+    "normalPixelProof": {
+      "pixels": 43520,
+      "changedPixels": 3,
+      "meanAbsoluteRgb": 0.000022977941176470588,
+      "nonblackPixels": 43520
+    },
+    "dimensions": {
+      "width": 744,
+      "height": 496
+    }
+  },
+  {
+    "home": "mesamariposa",
+    "profile": "mobile",
+    "subject": "wood",
+    "label": "wood-grain · trestle-table · #3c2b1f",
+    "materialId": "4f27b96e",
+    "normalSource": "matched",
+    "geometryCoverage": {
+      "total": 88,
+      "added": 88,
+      "existingBeveled": 0,
+      "existingRounded": 0,
+      "sharp": 0,
+      "unsupported": 0,
+      "unknown": 0,
+      "radiusWorldMin": 0.0025,
+      "radiusWorldMax": 0.006,
+      "radiusWorldCount": 88,
+      "reasons": [
+        {
+          "status": "added",
+          "reason": "world-radius-fillet",
+          "count": 88
+        }
+      ]
+    },
+    "file": "renders/material-details/mobile-mesamariposa-wood.png",
+    "inspectionLight": true,
+    "view": "macro",
+    "lighting": "Raking directional + fill (unshadowed)",
+    "standoffMetres": 0.21999999999999986,
+    "nearMetres": 0.01,
+    "normalPixelProof": null,
+    "dimensions": {
+      "width": 744,
+      "height": 496
+    }
+  },
+  {
+    "home": "mesamariposa",
+    "profile": "mobile",
+    "subject": "core",
+    "label": "powder-coat · chalk-tower · #f3f3f1",
+    "materialId": "dd0bcfa1",
+    "normalSource": "fine",
+    "geometryCoverage": {
+      "total": 3,
+      "added": 0,
+      "existingBeveled": 0,
+      "existingRounded": 0,
+      "sharp": 3,
+      "unsupported": 0,
+      "unknown": 0,
+      "radiusWorldMin": null,
+      "radiusWorldMax": null,
+      "radiusWorldCount": 0,
+      "reasons": [
+        {
+          "status": "sharp",
+          "reason": "Core enclosure",
+          "count": 3
+        }
+      ]
+    },
+    "file": "renders/material-details/mobile-mesamariposa-core.png",
+    "inspectionLight": true,
+    "view": "macro",
+    "lighting": "Raking directional + fill (unshadowed)",
+    "standoffMetres": 0.08999999999999989,
+    "nearMetres": 0.01,
+    "normalPixelProof": {
+      "pixels": 43520,
+      "changedPixels": 357,
+      "meanAbsoluteRgb": 0.0032552083333333335,
+      "nonblackPixels": 43520
+    },
+    "dimensions": {
+      "width": 744,
+      "height": 496
+    }
+  }
+]

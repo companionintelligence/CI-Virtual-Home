@@ -3,7 +3,7 @@
 // Every set is drawn from one seeded stream into three maps of the same size:
 //   map          — sRGB albedo
 //   normalMap    — tangent space, derived from a height field in metres (central differences, wrapped)
-//   roughnessMap — linear, in G (where three reads it)
+//   roughnessMap — linear RG8, in G (where three reads it). This saves two bytes per texel at every mip.
 // and carries its physical period in metres, so worldUV() can map a material in world units: a 0.18 m oak
 // board is 0.18 m in a 3 m bath and in a 12 m great room alike, and a shingle course is 143 mm on every roof.
 //
@@ -57,7 +57,7 @@ function fbm(rng: () => number, fx: number, fy: number, octaves = 4, gain = 0.5)
 // ---------------------------------------------------------------------------------------------------------
 function raster(gen: Gen) {
   const { W, H } = gen, [pu, pv] = gen.period;
-  const alb = new Uint8Array(W * H * 4), rgh = new Uint8Array(W * H * 4), nrm = new Uint8Array(W * H * 4), hgt = new Float32Array(W * H);
+  const alb = new Uint8Array(W * H * 4), rgh = new Uint8Array(W * H * 2), nrm = new Uint8Array(W * H * 4), hgt = new Float32Array(W * H);
   const o: Px = { r: 0, g: 0, b: 0, h: 0, ro: 0.5 };
   let lumSum = 0, rSum = 0, gSum = 0, bSum = 0;
   for (let y = 0; y < H; y++) {
@@ -70,7 +70,7 @@ function raster(gen: Gen) {
       alb[j] = r; alb[j + 1] = g; alb[j + 2] = b; alb[j + 3] = 255;
       lumSum += (r + g + b) / 765; rSum += r; gSum += g; bSum += b;
       hgt[i] = o.h;
-      const ro = clamp(Math.round(o.ro * 255), 0, 255); rgh[j] = ro; rgh[j + 1] = ro; rgh[j + 2] = ro; rgh[j + 3] = 255;
+      rgh[i * 2 + 1] = clamp(Math.round(o.ro * 255), 0, 255);
     }
   }
   const du = pu / W, dv = pv / H;
@@ -756,8 +756,8 @@ export const TEXTURE_KINDS = Object.keys(GEN);
 // ---------------------------------------------------------------------------------------------------------
 export function createTextureLibrary({ THREE, rngFor }: { THREE: any; rngFor: (key: string) => () => number }) {
   const cache = new Map();
-  const tex = (data: Uint8Array, W: number, H: number, srgb: boolean) => {
-    const t = new THREE.DataTexture(data, W, H, THREE.RGBAFormat, THREE.UnsignedByteType);
+  const tex = (data: Uint8Array, W: number, H: number, srgb: boolean, format = THREE.RGBAFormat) => {
+    const t = new THREE.DataTexture(data, W, H, format, THREE.UnsignedByteType);
     t.wrapS = t.wrapT = THREE.RepeatWrapping; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter;
     t.generateMipmaps = true; t.anisotropy = 8; t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.needsUpdate = true;
     return t;
@@ -772,7 +772,7 @@ export function createTextureLibrary({ THREE, rngFor }: { THREE: any; rngFor: (k
     const { alb, rgh, nrm, mean, meanHex } = raster(gen);
     const out = {
       kind, period: gen.period, normalScale: gen.normalScale ?? 1, metalness: gen.metalness ?? 0, mean, meanHex,
-      map: tex(alb, gen.W, gen.H, true), normalMap: tex(nrm, gen.W, gen.H, false), roughnessMap: tex(rgh, gen.W, gen.H, false)
+      map: tex(alb, gen.W, gen.H, true), normalMap: tex(nrm, gen.W, gen.H, false), roughnessMap: tex(rgh, gen.W, gen.H, false, THREE.RGFormat)
     };
     for (const k of ['map', 'normalMap', 'roughnessMap']) { out[k].name = `${kind}.${k}`; out[k].userData.period = gen.period; }
     cache.set(key, out);
@@ -793,6 +793,9 @@ export function createTextureLibrary({ THREE, rngFor }: { THREE: any; rngFor: (k
 // ---------------------------------------------------------------------------------------------------------
 const WUV_VERT_DECL = `
 uniform vec2 uWuvPeriod; uniform vec2 uWuvRot; uniform vec2 uWuvOffset;
+#if WUV_MODE == 3
+attribute vec2 surfaceUv;
+#endif
 #ifdef WUV_MACRO
 varying vec2 vWuvMacro;
 #endif
@@ -806,7 +809,9 @@ const WUV_VERT = `
   wuvW = modelMatrix * wuvW;
   vec3 wuvN = normalize( mat3( modelMatrix ) * objectNormal );
   vec2 wuv;
-  #if WUV_MODE == 1
+  #if WUV_MODE == 3
+    wuv = surfaceUv;
+  #elif WUV_MODE == 1
     if ( abs( wuvN.y ) > 0.999 ) wuv = vec2( wuvW.x, - wuvW.z );
     else { vec3 wT = normalize( cross( vec3( 0.0, 1.0, 0.0 ), wuvN ) ); vec3 wB = cross( wuvN, wT ); wuv = vec2( dot( wuvW.xyz, wT ), dot( wuvW.xyz, wB ) ); }
   #elif WUV_MODE == 2
@@ -852,15 +857,31 @@ const WUV_FRAG = `
 // copy. Material.copy() resets a MeshStandardMaterial's defines to { STANDARD }, and a `#if WUV_MODE` left
 // without its define is a compile error in GLSL ES 3 (an undefined identifier in #if does not default to 0):
 // that is how a cloned kit roof used to vanish.
+const worldUVControls = new WeakMap<any, any>();
+export function updateWorldUV(mat: any, patch: { period?: number[]; rotation?: number; offset?: number[] }) {
+  const state = worldUVControls.get(mat); if (!state) return false;
+  if (patch.period) {
+    if (patch.period.length !== 2 || !patch.period.every(n => Number.isFinite(n) && n > 0)) throw new RangeError('Invalid texture period');
+    state.uniforms.uWuvPeriod.value.set(...patch.period); state.opts.period = [...patch.period];
+  }
+  if (patch.rotation !== undefined) {
+    if (!Number.isFinite(patch.rotation)) throw new RangeError('Invalid texture rotation');
+    state.uniforms.uWuvRot.value.set(Math.cos(patch.rotation), Math.sin(patch.rotation)); state.opts.rotation = patch.rotation;
+  }
+  if (patch.offset) { state.uniforms.uWuvOffset.value.set(...patch.offset); state.opts.offset = [...patch.offset]; }
+  mat.userData.worldUV = { ...mat.userData.worldUV, period: [...state.uniforms.uWuvPeriod.value.toArray()], rotation: state.opts.rotation || 0 };
+  return true;
+}
 export function worldUV(THREE: any, mat: any, opts: any = {}) {
-  const { period = [1, 1], mode = 'auto', rotation = 0, offset = [0, 0], macro = 0, macroMean = 0.25 } = opts;
+  opts = { ...opts };
+  const { period = [1, 1], mode = 'auto', rotation = 0, offset = [0, 0], macro = 0, macroMean = 0.25, packedNormalRoughness = false } = opts;
   const uniforms = {
     uWuvPeriod: { value: new THREE.Vector2(period[0], period[1]) },
     uWuvRot: { value: new THREE.Vector2(Math.cos(rotation), Math.sin(rotation)) },
     uWuvOffset: { value: new THREE.Vector2(offset[0], offset[1]) },
     uWuvMacro: { value: macro }, uWuvMacroMean: { value: macroMean }
   };
-  const modeId = mode === 'slope' ? 1 : mode === 'plan' ? 2 : 0;
+  const modeId = mode === 'physical' ? 3 : mode === 'slope' ? 1 : mode === 'plan' ? 2 : 0;
   const defs = `#define WUV_MODE ${modeId}\n${macro > 0 ? '#define WUV_MACRO 1\n' : ''}`;
   mat.onBeforeCompile = shader => {
     Object.assign(shader.uniforms, uniforms);
@@ -870,9 +891,17 @@ export function worldUV(THREE: any, mat: any, opts: any = {}) {
     if (macro > 0) shader.fragmentShader = shader.fragmentShader
       .replace('#include <common>', '#include <common>\n' + defs + WUV_FRAG_DECL)
       .replace('#include <map_fragment>', '#include <map_fragment>\n' + WUV_FRAG);
+    // Coupled maps carry the same roughness in normal alpha and roughness G.
+    // Reuse one texel for both PBR channels; keep the separate map available to
+    // exporters and the review inspector. This does not change either signal.
+    if (packedNormalRoughness) shader.fragmentShader = shader.fragmentShader
+      .replace('#include <roughnessmap_fragment>', 'vec4 coupledSurfaceTexel = texture2D( normalMap, vNormalMapUv );\nfloat roughnessFactor = roughness * coupledSurfaceTexel.a;')
+      .replace('#include <normal_fragment_maps>', THREE.ShaderChunk.normal_fragment_maps.replaceAll('texture2D( normalMap, vNormalMapUv ).xyz', 'coupledSurfaceTexel.xyz'));
   };
-  mat.customProgramCacheKey = () => `wuv${modeId}${macro > 0 ? 'm' : ''}`;
+  mat.customProgramCacheKey = () => `wuv${modeId}${macro > 0 ? 'm' : ''}${packedNormalRoughness ? 'p' : ''}`;
   mat.clone = function () { return worldUV(THREE, new this.constructor().copy(this), opts); };
   mat.userData.worldUV = { period: [...period], mode, rotation };
+  if (packedNormalRoughness) mat.userData.worldUV.packedNormalRoughness = true;
+  worldUVControls.set(mat, { uniforms, opts });
   return mat;
 }

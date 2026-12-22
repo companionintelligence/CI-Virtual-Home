@@ -274,11 +274,11 @@ export const PLACEMENT: Record<string, Place> = {
   'towel-ladder': def('bath', ['towel-rail'], BATHS, ['farmhouse', 'cottage', 'tropical', 'scandi', 'craftsman'], { against: 'wall', clear: C(0.3, 0.1), colorRole: 'wood' }),
   // nightstands, side tables, more art, the bath runner (tables.ts, soft.ts)
   'drum-nightstand': def('storage', ['nightstand'], BEDS, ['mid-century', 'modern', 'tropical', 'mediterranean'], { clear: C(0.3), colorRole: 'cabinet', top: 0.56 }),
-  'bedside-cabinet': def('storage', ['nightstand'], BEDS, ['scandi', 'cottage', 'farmhouse', 'craftsman', 'traditional'], { clear: C(0.3), top: 0.62 }),
+  'bedside-cabinet': def('storage', ['nightstand'], BEDS, ['scandi', 'cottage', 'farmhouse', 'craftsman', 'traditional'], { clear: C(0.3), top: 0.60 }),
   'drum-table': def('table', ['side-table', 'nightstand'], [...LIVING, ...BEDS], ['modern', 'mid-century', 'tropical', 'industrial'], { against: 'free', clear: C(0.1, 0.05, 0.05), top: 0.52 }),
   'c-table': def('table', ['side-table'], [...LIVING, 'bed-primary'], ['modern', 'industrial', 'scandi'], { against: 'free', clear: C(0.1, 0.05, 0.05), top: 0.6 }),
   'framed-print': def('art', ['art'], [...LIVING, ...BEDS, ...DINING, 'hall', 'foyer', 'studio'], ['cottage', 'farmhouse', 'craftsman'], { mountY: 1.5, colorRole: 'metal', pairsWith: ['sofa', 'bed', 'console'] }),
-  'canvas-art': def('art', ['art'], [...LIVING, ...BEDS, ...DINING, 'study', 'studio'], ['modern', 'industrial', 'mid-century'], { mountY: 1.5, colorRole: 'fabric2', pairsWith: ['sofa', 'bed', 'console'] }),
+  'canvas-art': def('art', ['art'], [...LIVING, ...BEDS, ...DINING, 'study', 'studio'], ['modern', 'scandi', 'industrial', 'mid-century'], { mountY: 1.5, colorRole: 'fabric2', pairsWith: ['sofa', 'bed', 'console'] }),
   'plate-set': def('art', ['art', 'art-large'], [...DINING, ...KITCHENS, 'living', 'hall'], ['farmhouse', 'cottage', 'mediterranean', 'craftsman'], { mountY: 1.5, colorRole: 'linen' }),
   'bath-runner': def('rug', ['bath-mat'], ['bath', 'ensuite'], ['modern', 'scandi', 'cottage', 'mediterranean', 'tropical'], { colorRole: 'rug' }),
   'play-rug': def('rug', ['play-rug'], [...KIDS, 'living', 'den'], [], { colorRole: 'rug' }),

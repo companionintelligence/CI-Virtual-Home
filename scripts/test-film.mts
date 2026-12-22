@@ -349,6 +349,9 @@ test('the ship step registers posters and captions, and links films only when FI
     assert.equal(some.reg.find(r => r[1] === 'film.src169')![2], 'https://films.example.test/f/vance-takahashi.16x9.ab12cd34ef.mp4');
     assert.deepEqual(some.reg.map(r => r[1]).sort(), ['film.poster', 'film.src169', 'film.src916', 'film.vtt']); assert.equal(some.films[0][1].durationMs, 93800);
     const insecure = await run('http://films.example.test'); assert.ok(insecure.problems.some(p => /https/.test(p)));
+    // Archived films may still have posters and captions on disk. Only the active catalog can publish them.
+    fs.writeFileSync(path.join(dir, 'films.json'), JSON.stringify({ v: 1, families: {} }));
+    assert.deepEqual(await run('https://films.example.test'), { reg: [], films: [], problems: [] });
     // a family the site is not building is left alone
     fs.writeFileSync(path.join(dir, 'films.json'), JSON.stringify({ v: 1, families: { ...goodFilms().families, 'other-family': goodFilms().families['vance-takahashi'] } }));
     const two = await run('https://films.example.test'); assert.ok(!two.reg.some(r => r[0] === 'other-family'));
@@ -691,7 +694,9 @@ test('the GPU path: --gl is the cut renderer\'s choice, default on Linux, never 
   const { glArgs, glMode } = await import('./film/ads-lib.mts');
   assert.equal(glMode(undefined, {}), 'default'); assert.equal(glMode('software', {}), 'software'); assert.equal(glMode(undefined, { PERSONA_CUT_GL: 'software' }), 'software');
   assert.throws(() => glMode('vulkan', {}), /must be one of/);
-  const g = glArgs('default', 'linux'); assert.ok(g.includes('--use-angle=default')); assert.ok(!g.some(a => /vulkan|swiftshader/.test(a)));
+  const g = glArgs('default', 'linux', 'default'); assert.ok(g.includes('--use-angle=default')); assert.ok(!g.some(a => /vulkan|swiftshader/.test(a)));
+  assert.ok(glArgs('default', 'linux', 'egl').includes('--use-angle=gl-egl'));
+  assert.ok(glArgs('software', 'linux', 'egl').includes('--use-angle=swiftshader'));
   assert.ok(glArgs('software', 'linux').some(a => /swiftshader/.test(a)), 'software is the repo\'s own SwiftShader flags');
   // the film script reads the same choice: --gl, FILM_GL, and says so in its header
   const src = fs.readFileSync(path.resolve(import.meta.dirname, 'render-family-film.mts'), 'utf8');

@@ -157,7 +157,30 @@ Outputs:
 (`filmDisclosureIds`: the fictional line, the end card's lines; the synthetic-voice line only in a film with sound, the attribution line only in a film that names Hermes or OpenClaw), the lighting and the frame size: a changed
 input makes the film stale, and `story:film` renders only the stale ones (`--force` renders anyway). Nothing else of `claims.json` is in it (the lander's `rent-line`, a disclosure's source, status or note, a disclosure only the site prints),
 because none of it can change a frame. The pin has ONE definition, `inputsShaOf` in `scripts/film/lib.mts`: the renderer writes it and the site build's freshness check (`entryIsCurrent`, which accepts either permitted lighting, since an entry
-does not record which it was lit at) reads it, so the build warns "older than its story" only when a film really is. `scripts/test-film.mts` holds both to it, and fails when `filmText` reads a disclosure the pin does not hash.
+does not record which it was lit at) reads it. A warning means the recorded inputs no longer match. A change to a shared script can trigger it even if the camera stayed put.
+`scripts/test-film.mts` holds both to the same definition and fails when `filmText` reads a disclosure the pin does not hash.
+
+### Archived pilot films
+
+[The original catalog](film-archive/6c283e5/films.json) is a byte-for-byte copy of `content/families/films.json` at `6c283e549daa9a5df0fd0371ef39e45a22483625`.
+It preserves all six silent 1080p cuts in landscape and portrait, including the original input pins, filenames, media hashes, sizes, durations and poster and caption paths.
+The MP4s live outside the repository. The six posters and three caption files remain at their original paths. A later render can replace those files, so use the source revision to recover the originals.
+
+At migration, all three pins reproduced with that revision's story, bake, film code and printed disclosures under day lighting. None matched the current renderer under either day or golden lighting.
+Holding the historical tool hash fixed and substituting each current story and bake isolated the effect of the five camera updates.
+
+| Family | Home | Result with original tool hash |
+|---|---|---|
+| `brennan` | `seraphine` | Pin changed. Both the story and the baked camera track changed. |
+| `brennan-hollin` | `bgfamily` | Pin matched. Story and bake were unchanged. |
+| `brennan-merrow` | `familyhouse-nora` | Pin matched. Story and bake were unchanged. |
+
+Only Seraphine had a pilot film among the five updated homes. The two other pins failed because `toolSha` also covers changes to `scripts/film/ads-lib.mts` and new top-level scoring and UnCloud modules.
+Those mismatches alone tell us nothing about changes to the rendered pixels. Replacing the pins would claim that the old MP4s came from today's inputs without verifying that claim.
+
+The ship step warns about stale entries and still links them when `FILM_BASE_URL` is set. Archiving all three records leaves the active v1 catalog empty, so the site offers no long-form film buttons
+even with a host configured. Interactive tours, plates and ads have separate inputs. A future `story:film -- --all` run will treat the archived entries as missing.
+To publish a replacement, use the normal render and QA process and upload the new files before enabling links. Keep the historical snapshot intact.
 
 ## The sound
 
@@ -223,11 +246,10 @@ Plate frame *i* is film frame *i* without the overlay: the same camera (`presetF
 onto a 2D canvas and the same JPEG, so a plate is a function of the tree and of *i* (as a picture: see "Limits that stay", 3, for what the GPU does to its bytes), random access, and a crashed run resumes at the next beat. The page module is `assets/story/film/plates/index.ts`. A plate is H.264 yuv420p BT.709,
 CRF 15, one thread and bit-exact (the same frames make the same bytes: tested), no audio, no metadata.
 
-**The plates never move a film on record.** The film's pin (`toolSha`, `films.json` `inputsSha`) hashes `assets/story/film/*.ts`, `scripts/film/*.mts`, the film script, `track.ts` and `place.ts`. The plates' code is in two
+**Plate code stays outside the film pin.** The film's pin (`toolSha`, `films.json` `inputsSha`) hashes `assets/story/film/*.ts`, `scripts/film/*.mts`, the film script, `track.ts` and `place.ts`. The plates' code is in two
 subfolders that list never walks (`scripts/film/plates/`, `assets/story/film/plates/`), the door `scripts/story-film.mts` is outside it, and `scripts/film/wrap.mts`, which runs after the plates on the kit's output, is the one file of
-`scripts/film/` that `NOT_FRAME_CODE` (lib.mts) tells the pin to skip. `scripts/test-film-plates.mts` holds all of it: every entry of `films.json` is still current under the pin, the pin reads no plates code, no film module
-names the plates, and `story:film` without `--plates` is the film script. (Adding `NOT_FRAME_CODE` edited `lib.mts`, which holds the pin, so the three `inputsSha` values were rewritten once, in their own commit, with the proof:
-every other file the pin hashes is byte-identical to the base, and each stored pin equals what the base code made of the film's inputs. No film was re-rendered.)
+`scripts/film/` that `NOT_FRAME_CODE` (lib.mts) tells the pin to skip. `scripts/test-film-plates.mts` checks every active entry for freshness and exercises the same check on the archived pilots even when the active catalog is empty.
+It also verifies that the pin reads no plates code, no film module names the plates, and `story:film` without `--plates` runs the film script.
 
 ### Segments, keys and the cache
 

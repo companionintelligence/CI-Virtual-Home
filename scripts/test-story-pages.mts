@@ -34,7 +34,7 @@ import { readPlan, placePins, levelSvg, roomLabel, roomNames, labelFor, aspect, 
 import { readFamilies, readStories, landerFamilies, frontCards, cardPairs, appsNamed } from './portal-front.mts';
 import { computeLander } from './story/lib/lander.mts';
 import type { FrontFamily } from './portal-front.mts';
-import { firstSentence } from '../assets/story/popup.ts';
+import { firstSentence, hubListing, trackingNote } from '../assets/story/popup.ts';
 
 const FIXTURES = path.join(ROOT, 'test', 'fixtures', 'site', 'families');
 const L = loadAll(ROOT, FIXTURES);
@@ -131,7 +131,7 @@ for (const s of L.stories) {
         assert.ok(sec.includes(`href="../room-creator?mode=view&amp;house=${s.house}&amp;family=${s.slug}&amp;beat=${b.id}" data-campaign aria-label="Watch this moment, `), `${m.id}/${b.id}: "Watch this moment" opens the tour at the beat`);
         assert.ok(sec.includes(b.popup.title.replace(/&/g, '&amp;')) && sec.includes(b.popup.body.replace(/&/g, '&amp;').replace(/"/g, '&quot;')), `${m.id}/${b.id}: its title and its words`);
         // the apps, with what each replaces (the beat's own chips)
-        for (const c of b.popup.chips || []) assert.ok(q(sec).includes(c), `${m.id}/${b.id}: the chip ${c}`);
+        for (const c of b.popup.chips || []) assert.ok(q(sec).includes(c.replace(/^replaces /i, 'alternative to ')), `${m.id}/${b.id}: the chip ${c}`);
       }
       if (mine.length) assert.ok(sec.includes(`href="../room-creator?mode=view&amp;house=${s.house}&amp;family=${s.slug}&amp;member=${m.id}"`) && sec.includes(`<span>Start with <b class="nm">${m.name}</b></span>`), `${m.id}: "Start with ${m.name}"`);
       else assert.ok(!sec.includes('Start with'), `${m.id} has no moment and no way to start with them`);
@@ -141,11 +141,14 @@ for (const s of L.stories) {
     for (const b of s.beats.filter(x => !told(s).includes(x))) assert.ok(!t.includes(`id="b-${b.id}"`), `${b.id} (first run or closing) is not a moment`);
     // what runs on the Core: each distinct app once, with its store page and what it replaces
     const apps = (t.match(/<section class="block" id="apps"[\s\S]*?<\/section>/) || [''])[0];
-    const ids = [...new Set(s.beats.map(b => b.app?.id).filter(Boolean))] as string[];
+    const ids = [...new Set(s.beats.flatMap(b => [b.app?.id, ...(b.with || [])]).filter(Boolean))] as string[];
     assert.equal((apps.match(/<li class="app">/g) || []).length, ids.length, 'one entry for each distinct app');
-    for (const id of ids) { const a = L.catalog[id]; assert.ok(apps.includes(`href="${a.storeUrl}" target="_blank" rel="noopener"`), `${id}: its Companion Hub store page`); }
+    for (const id of ids) assert.ok(apps.includes(`href="https://hub.ci.computer/store/${id}" target="_blank" rel="noopener noreferrer"`), `${id}: its Companion Hub store page`);
+    assert.match(apps, /privacy label/i);
+    assert.match(apps, /no charge/i);
+    assert.match(apps, /hardware.*services.*licenses|hardware.*licenses.*services/i);
     for (const b of s.beats) if (b.app?.replaces.length) { /* (the first beat that names the app says what it replaces) */ }
-    assert.ok(/Replaces [A-Z]/.test(apps) || ids.every(id => !(s.beats.find(b => b.app?.id === id)?.app?.replaces || []).length), 'what each app replaces is named');
+    assert.ok(/Alternative to [A-Z]/.test(apps) || ids.every(id => !(s.beats.find(b => b.app?.id === id)?.app?.replaces || []).length), 'the cloud alternatives are named');
     // the ad rules: no logo, no screenshot, no price, no customer
     assert.ok(!/<img[^>]+(google|apple|amazon|microsoft|openai|dropbox|slack|zoom|spotify|netflix)/i.test(t), 'no third-party logo');
     assert.equal((t.match(/<img\b/g) || []).length, 3, 'only the two brand marks (header, footer) and the home\'s picture: no screenshot, no mockup, no logo');
@@ -341,7 +344,10 @@ test('the Brennan page, with its media: the sticky nav, the card, the logos, the
     // the chip that names an app wears its logo (24 px class), the replaces chip does not
     for (const b of told(s).filter(x => x.member === m.id && x.app)) {
       const li = block(sec, b.id), a = appMedia(media, b.app!.id);
-      if (a && a.logo && (b.popup.chips || []).some(c => c.toLowerCase() === a.name.toLowerCase())) assert.ok(li.includes(`<span class="chip chip-app"><img class="logo" src="../${a.logo.file}" alt="${a.logo.alt}" width="128" height="128" loading="lazy" decoding="async">${a.name.replace(/&/g, '&amp;')}</span>`), `${b.id}: the chip wears ${a.name}'s logo`);
+      if (a && a.logo && (b.popup.chips || []).some(c => c.toLowerCase() === a.name.toLowerCase())) {
+        const chip = li.match(/<a class="chip chip-app"[^>]*>[\s\S]*?<\/a>/)?.[0] || '';
+        assert.ok(chip.includes(`href="${L.catalog[b.app!.id].storeUrl}"`) && chip.includes(`<img class="logo" src="../${a.logo.file}" alt="${a.logo.alt}" width="128" height="128" loading="lazy" decoding="async">${a.name.replace(/&/g, '&amp;')}`), `${b.id}: the linked chip wears ${a.name}'s logo`);
+      }
       assert.ok(!/chip-quiet">\s*<img/.test(li), 'a replaces chip has no logo');
     }
     // the strip: up to three real screenshots of their apps, a link to the file, lazy, sized, with the exact caption; none for an app without one
@@ -425,6 +431,41 @@ test('the page without media or a spec is the page it was: no image but the thre
   assert.ok(t.includes('<div class="people">') && t.includes('<nav class="who-nav"'));
 });
 
+test('every family moment and app list links the primary and supporting apps, even without logos', () => {
+  const families = loadAll(ROOT, path.join(ROOT, 'content', 'families')).stories;
+  const listings = readJson(path.join(ROOT, 'content', 'story', 'hub-listings.json')).apps;
+  const store = new Map<string, any>(listings.map(a => [a.id, a]));
+  const idsOf = (b: Story['beats'][number]) => [b.app?.id, ...(b.with || [])].filter(Boolean) as string[];
+  const links = (html: string) => [...html.matchAll(/<a [^>]*href="(https:\/\/hub\.ci\.computer\/store\/[^"]+)"[^>]*>/g)].map(([tag, url]) => {
+    assert.match(tag, /aria-label="[^"]+ on Companion Hub \(opens in a new tab\)"/);
+    assert.doesNotMatch(tag, /data-campaign/);
+    return url;
+  });
+  for (const s of families) {
+    const html = pageOf(s);
+    const apps = html.match(/<section class="block" id="apps"[\s\S]*?<\/section>/)![0];
+    const ids = [...new Set(s.beats.flatMap(idsOf))];
+    assert.deepEqual(links(apps).sort(), ids.map(id => `https://hub.ci.computer/store/${id}`).sort(), s.slug);
+    for (const id of ids) {
+      const app = store.get(id);
+      assert.ok(app && app.model === 'free' && app.price === 0 && app.currency === 'USD', id);
+    }
+    for (const b of told(s)) {
+      const moment = html.split(`id="b-${b.id}">`)[1].split('class="play-from"')[0];
+      assert.deepEqual(links(moment), [...new Set(idsOf(b))].map(id => `https://hub.ci.computer/store/${id}`), `${s.slug}/${b.id}`);
+    }
+  }
+  const films = readJson(path.join(ROOT, 'scripts', 'film', 'uncloud-series.json'));
+  for (const { app, alternative } of films) {
+    const row = store.get(app);
+    assert.ok(row && row.price === 0 && row.currency === 'USD' && row.model === 'free' && row.data.includes('user_content'), app);
+    assert.ok(row.alternatives.includes(alternative), app);
+    const tracking = row.tracking.map((field: string) => field.replaceAll('_', ' ')).join(', ');
+    assert.equal(trackingNote([app]).trim(), tracking ? `${row.name}’s label reports tracking involving ${tracking}.` : '', app);
+  }
+  for (const id of ['../bad', 'app?utm_source=x', 'app#fragment', '']) assert.throws(() => hubListing(id));
+});
+
 test('a swap leaves out a pair the copy rules stop, and a chip wears a logo only for an app of its beat', () => {
   const s: Story = fs.existsSync(BRENNAN) ? readJson(BRENNAN) : L.stories[0];
   const b = s.beats.find(x => x.app && x.app.replaces.length)!;
@@ -436,7 +477,7 @@ test('a swap leaves out a pair the copy rules stop, and a chip wears a logo only
   if (media) {
     const chip = pg.chipsHtml({ ...b, popup: { ...b.popup, chips: [L.catalog[b.app!.id].name, 'Somebody Else'] } }, L.catalog, media);
     assert.equal((chip.match(/<img/g) || []).length, appMedia(media, b.app!.id)?.logo ? 1 : 0, 'one logo, on the chip that names the beat’s app');
-    assert.ok(!/Somebody Else<\/span>/.test(chip.replace(/<span class="chip">/, '')) || true);
+    assert.ok(chip.includes('<span class="chip">Somebody Else</span>'));
   }
 });
 

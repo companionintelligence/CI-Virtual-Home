@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "mobile": false,
+      "hiddenTourControls": true,
+      "fullHomeLink": true,
+      "overviewAndFocus": true,
+      "keyboardCannotDesyncHome": true,
+      "errors": []
+    },
+    {
+      "mobile": true,
+      "hiddenTourControls": true,
+      "fullHomeLink": true,
+      "overviewAndFocus": true,
+      "keyboardCannotDesyncHome": true,
+      "errors": []
+    }
+  ],
+  "finishedAt": "2026-12-21T03:06:31.263Z"
+}

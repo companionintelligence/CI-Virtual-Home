@@ -297,11 +297,29 @@ export default async function phone(ctx: TestCtx): Promise<void> {
       const idx = rows.find(r => r.scrolls);
       if (idx) {
         const f = await page.evaluate(async (i: number) => {
-          const api = (window as any).__houseStory; await api.measure(i); const c = document.querySelector('.st-card') as HTMLElement;
-          c.scrollTop = 0; const early = api.follow(0.1), late = api.follow(0.9), max = c.scrollHeight - c.clientHeight;
+          const api = (window as any).__houseStory, control = (window as any).__houseViewer.control;
+          await api.measure(i);
+          const c = document.querySelector('.st-card') as HTMLElement;
+          const titleVisible = () => {
+            const title = c.querySelector('.st-title')!.getBoundingClientRect();
+            return title.height > 0 && title.top >= c.querySelector('.st-head')!.getBoundingClientRect().bottom - 1 &&
+              title.bottom <= c.getBoundingClientRect().bottom + 1;
+          };
+          const atRest = titleVisible();
+          control.setPlaying(true);
+          const early = api.follow(0.1), late = api.follow(0.9), max = c.scrollHeight - c.clientHeight;
           const mb = c.querySelector('.st-more-btn') as HTMLElement | null, mr = mb ? mb.getBoundingClientRect() : null, cr = c.getBoundingClientRect();
-          return { early, late, max, moreIn: !mr || (mr.top >= cr.top - 1 && mr.bottom <= cr.bottom + 1) };
+          control.setPlaying(false);
+          const b = api.rs.beats[i];
+          control.seek((b.speechAt + 0.85 * (b.t1 - b.speechAt)) / api.rs.duration);
+          const frame = () => new Promise(resolve => requestAnimationFrame(resolve));
+          await frame(); await frame();
+          const afterSeek = titleVisible();
+          c.scrollTop = max;
+          await frame();
+          return { early, late, max, atRest, afterSeek, manual: c.scrollTop, moreIn: !mr || (mr.top >= cr.top - 1 && mr.bottom <= cr.bottom + 1) };
         }, idx.i);
+        ok(f.atRest && f.afterSeek && f.manual > 0, `${label}: beat ${idx.id} shows the full title at rest and on a late paused seek, then allows manual scrolling`);
         ok(f.early === 0 && f.late >= f.max - 2 && f.max > 2 && f.moreIn, `${label}: the sheet of beat ${idx.id} follows the beat down its words (at 10 % of the beat at ${Math.round(f.early)} px, at 90 % at ${Math.round(f.late)} of ${Math.round(f.max)} px) and "More" is still in reach`);
       } else ok(true, `${label}: no beat's sheet scrolls here (nothing to follow)`);
     }

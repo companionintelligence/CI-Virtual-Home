@@ -49,9 +49,9 @@ registerProps({
       const legMat = std(colors.wood, { roughness: 0.5 });
       const legH = 0.12, seatY = 0.36;
       g.add(box(w, seatY - legH, d, shell, 0, legH + (seatY - legH) / 2, 0));                       // plinth
-      const back = new THREE.Mesh(new THREE.BoxGeometry(w, 0.46, 0.16).translate(0, 0.23, 0), shell);   // raked back, pivot at its foot
+      const back = new THREE.Mesh(new THREE.BoxGeometry(w - 0.02, 0.46, 0.16).translate(0, 0.23, 0), shell);   // raked back, inset into the plinth
       back.position.set(0, seatY, -d / 2 + 0.25); back.rotation.x = -0.3; back.castShadow = true; g.add(back);
-      g.add(box(0.14, 0.24, 1.15, shell, -w / 2 + 0.07, seatY + 0.12, -0.1));                       // one arm
+      g.add(box(0.14, 0.24, 0.995, shell, -w / 2 + 0.07, seatY + 0.12, -0.0225));                 // arm stops at the backrest
       g.add(box(w - 0.2, 0.12, d - 0.5, cushion, 0.07, seatY + 0.06, 0.2));                         // seat cushion
       const bolster = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, w - 0.2, 12), std(rng() < 0.5 ? colors.accent : colors.fabric2, { roughness: 0.9 }));
       bolster.rotation.z = Math.PI / 2; bolster.position.set(0.02, seatY + 0.2, -d / 2 + 0.4); bolster.castShadow = true; g.add(bolster);
@@ -122,7 +122,7 @@ registerProps({
       const ring = new THREE.Mesh(new THREE.TorusGeometry(0.16, 0.012, 8, 24), metal);
       ring.rotation.x = Math.PI / 2; ring.position.y = 0.26; ring.castShadow = true; g.add(ring);   // footrest
       cyl(0.19, 0.17, 0.06, seatMat, h);                                                            // seat pad (top at h + 0.03)
-      for (const s of [-1, 1]) g.add(box(0.016, 0.21, 0.016, metal, s * 0.115, h + 0.085, -0.118));   // back uprights, rooted in the pad (radial 0.165 < pad radius)
+      for (const s of [-1, 1]) g.add(box(0.016, 0.08, 0.016, metal, s * 0.115, h + 0.07, -0.125));   // seat top to back underside
       g.add(box(0.32, 0.1, 0.03, seatMat, 0, h + 0.16, -0.125));                                    // low back (top at h + 0.21)
       return g;
     },
@@ -142,14 +142,21 @@ registerProps({
     create(it, { THREE, std, box, group, colors, hex }) {
       const g = group('Dining Chair'), w = 0.45, d = 0.46, seatY = 0.45;
       const wood = std(colors.wood, { roughness: 0.55 });
-      for (const [sx, sz] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) g.add(box(0.035, seatY, 0.035, wood, sx * (w / 2 - 0.02), seatY / 2, sz * (d / 2 - 0.02)));   // legs
+      const legH = seatY - 0.035;
+      for (const [sx, sz] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) g.add(box(0.035, legH, 0.035, wood, sx * (w / 2 - 0.02), legH / 2, sz * (d / 2 - 0.02)));
       g.add(box(w, 0.035, d, wood, 0, seatY - 0.0175, 0));                                         // seat board
-      if (it.style !== 'wood') g.add(box(w - 0.05, 0.04, d - 0.05, std(it.color ? hex(it.color) : colors.fabric, { roughness: 0.9 }), 0, seatY + 0.02, 0));   // pad
+      if (it.style !== 'wood') g.add(box(w - 0.05, 0.04, d - 0.07, std(it.color ? hex(it.color) : colors.fabric, { roughness: 0.9 }), 0, seatY + 0.02, 0.01));   // pad clear of both rear posts
       const back = new THREE.Group(); back.position.set(0, seatY, -d / 2 + 0.02); back.rotation.x = -0.1; g.add(back);   // raked back, pivot on the rear rail
-      for (const s of [-1, 1]) back.add(box(0.035, 0.45, 0.035, wood, s * (w / 2 - 0.02), 0.225, 0));   // back uprights
+      for (const s of [-1, 1]) {
+        const post = box(0.035, 0.37, 0.035, wood, s * (w / 2 - 0.02), 0.185, 0);
+        // Cut the foot level in seat space, leaving the shoulder square to the raked rail.
+        const p = post.geometry.attributes.position;
+        for (let i = 0; i < p.count; i++) if (p.getY(i) < 0) p.setY(i, -0.185 + p.getZ(i) * Math.tan(back.rotation.x));
+        post.geometry.computeVertexNormals();
+        back.add(post);
+      }
       back.add(box(w, 0.08, 0.03, wood, 0, 0.41, 0));                                               // top rail
-      back.add(box(w - 0.07, 0.05, 0.02, wood, 0, 0.26, 0));                                        // mid slat
-      back.add(box(w - 0.07, 0.05, 0.02, wood, 0, 0.12, 0));                                        // low slat
+      for (const y of [0.26, 0.12]) back.add(box(w - 0.075, 0.05, 0.02, wood, 0, y, 0));
       return g;
     },
     iso: [
@@ -181,7 +188,7 @@ registerProps({
     create(it, ctx) {
       const { THREE, group, colors, hex } = ctx, K = softkit(THREE);
       const w = it.w || 1.2, d = it.d || 0.4, g = group('Cushioned Bench'), wood = new K.Acc(), fab = new K.Acc();
-      for (const [sx, sz] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) K.slab(wood, sx * (w / 2 - 0.06), 0.2, sz * (d / 2 - 0.06), 0.04, 0.4, 0.04);   // legs
+      for (const [sx, sz] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) K.slab(wood, sx * (w / 2 - 0.06), 0.17, sz * (d / 2 - 0.06), 0.04, 0.34, 0.04);   // legs
       K.slab(wood, 0, 0.37, 0, w, 0.06, d);                                                                                                       // frame
       const cw = w - 0.02, cd = d - 0.02, ch = Math.max(2, Math.round(cw / 0.3));
       K.shell(fab, { cy: 0.432, w: cw, h: 0.07, d: cd, r: 0.02, faces: ['py', 'px', 'nx', 'pz', 'nz'], kx: lin(cw / 2, ch * 4), kz: lin(cd / 2, 3), puff: 0.01,
@@ -208,17 +215,23 @@ registerProps({
       const g = group('Papasan Chair');
       const rattan = std(mix(colors.wood, 0xc9a26b, 0.4), { roughness: 0.8, side: THREE.DoubleSide, flatShading: true });
       const fabric = std(it.color ? hex(it.color) : colors.fabric, { roughness: 0.95, side: THREE.DoubleSide, flatShading: true });
-      const tilt = 0.4, R = 0.56, zb = 0.1;                                                        // bowl radius; the bowl centre sits at z = zb
+      const tilt = 0.4, R = 0.56, zb = 0.085;                                                      // centre the rolled rim in the existing footprint
       const cone = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.3, 0.28, 18, 1, true), rattan);
       cone.position.set(0, 0.14, zb); cone.castShadow = true; g.add(cone);                          // base
       for (const [r, y] of [[0.3, 0.015], [0.2, 0.28]]) { const ring = new THREE.Mesh(new THREE.TorusGeometry(r, 0.015, 6, 24), rattan); ring.rotation.x = Math.PI / 2; ring.position.set(0, y, zb); g.add(ring); }
       const bowl = new THREE.Group(); bowl.position.set(0, 0.28 + R, zb); g.add(bowl);   // the bowl centre; the tilt is baked into each geometry so its lowest point stays on the base
       const tilted = geo => geo.rotateX(tilt);
-      const shell = new THREE.Mesh(tilted(new THREE.SphereGeometry(R, 18, 8, 0, Math.PI * 2, Math.PI * 0.65, Math.PI * 0.35)), rattan);
+      // All three surfaces use the same angular samples. The roll joins the two open edges exactly.
+      const edge = (r, t) => new THREE.Vector2(r * Math.sin(Math.PI * t), r * Math.cos(Math.PI * t));
+      const dish = (r, t) => new THREE.LatheGeometry(Array.from({ length: 9 }, (_, i) => edge(r, 1 - (1 - t) * i / 8)), 24);
+      const shell = new THREE.Mesh(tilted(dish(R, 0.65)), rattan);
       shell.castShadow = true; bowl.add(shell);
-      const pad = new THREE.Mesh(tilted(new THREE.SphereGeometry(R - 0.035, 18, 8, 0, Math.PI * 2, Math.PI * 0.67, Math.PI * 0.33)), fabric);
+      const pad = new THREE.Mesh(tilted(dish(R - 0.035, 0.67)), fabric);
       pad.castShadow = true; bowl.add(pad);
-      const rim = new THREE.Mesh(tilted(new THREE.TorusGeometry((R - 0.035) * Math.sin(Math.PI * 0.67), 0.065, 8, 24).rotateX(Math.PI / 2).translate(0, (R - 0.035) * Math.cos(Math.PI * 0.67), 0)), fabric);
+      const rim = new THREE.Mesh(tilted(new THREE.LatheGeometry([
+        edge(R, 0.65), new THREE.Vector2(0.517, -0.23), new THREE.Vector2(0.49, -0.218),
+        new THREE.Vector2(0.45, -0.215), new THREE.Vector2(0.427, -0.24), edge(R - 0.035, 0.67),
+      ], 24)), fabric);
       rim.castShadow = true; bowl.add(rim);
       return g;
     },
@@ -285,6 +298,23 @@ const legsAt = (THREE, g, mat, pts, h, rTop, rBot, splay = 0, seg = 8) => {
 };
 const quad = (w, d, inset) => [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([sx, sz]) => [sx * (w / 2 - inset), sz * (d / 2 - inset)]);
 
+// Splay the dowels while keeping both ends horizontal against the floor and seat.
+function chairLegs(THREE, g, mat, pts, h, rTop, rBot, splay, openTop = false) {
+  for (const [x, z] of pts) {
+    const geo = new THREE.CylinderGeometry(rTop, rBot, h, 8);
+    if (openTop) { // The double-sided shell already supplies the top cap.
+      const [side, , foot] = geo.groups;
+      const idx = geo.index.array;
+      geo.setIndex([...idx.slice(0, side.count), ...idx.slice(foot.start)]);
+      geo.clearGroups();
+    }
+    geo.applyMatrix4(new THREE.Matrix4().makeShear(0, 0, -Math.sign(x) * splay, -Math.sign(z) * splay, 0, 0));
+    const leg = new THREE.Mesh(geo, mat);
+    leg.position.set(x, h / 2, z);
+    leg.castShadow = true; g.add(leg);
+  }
+}
+
 // One upholstered sofa, parametrised by its arm, its legs and its cushions. deckY is the top of the base (the seat
 // cushions sit on it), backH the top of the back, armTop the top of the arms (a roll adds its radius on top).
 // (T4: the sofa family is built on the softkit grammar — assets/props/softseat.ts. The tufted leather chesterfield is BAKE's (PLAN 2.1): it keeps the box build below,
@@ -306,7 +336,9 @@ function sofaBoxes(ctx, it, name, o) {
   const armD = o.arm === 'tux' ? d : d - backD, armZ = o.arm === 'tux' ? 0 : backD / 2;
   for (const s of [-1, 1]) {
     const top = o.arm === 'roll' ? o.armTop - armW / 2 : o.armTop;
-    g.add(box(armW, top - bodyY0, armD, shell, s * (w / 2 - armW / 2), bodyY0 + (top - bodyY0) / 2, armZ));
+    // The narrower support sockets into the deck and back under the projecting roll.
+    const overhang = o.arm === 'roll' ? 0.02 : 0, bottom = deckY - overhang;
+    g.add(box(armW - overhang, top - bottom, armD, shell, s * (w / 2 - armW / 2), (bottom + top) / 2, armZ - overhang));
     if (o.arm === 'roll') {
       const roll = new THREE.Mesh(new THREE.CylinderGeometry(armW / 2 + 0.02, armW / 2 + 0.02, armD, 14), shell);
       roll.rotation.x = Math.PI / 2; roll.position.set(s * (w / 2 - armW / 2), top, armZ); roll.castShadow = true; g.add(roll);
@@ -339,6 +371,7 @@ function sofaBoxes(ctx, it, name, o) {
     const pillow = box(0.38, 0.38, 0.11, std(rng() < 0.5 ? colors.accent : colors.fabric2, { roughness: 0.9 }), (rng() < 0.5 ? -1 : 1) * (inner / 2 - 0.24), py, -d / 2 + backD + 0.16);
     pillow.rotation.set(-0.18, (rng() - 0.5) * 0.5, 0.08); g.add(pillow);
   }
+  if (o.leather) g.traverse(part => { if (part.isMesh && (part.material === shell || part.material === cushion)) part.userData.surfaceRole = 'leather'; });
   return g;
 }
 const sofaIso = (w, d, backH, armW, backD = 0.2) => [
@@ -428,15 +461,23 @@ registerProps({
     create(it, { THREE, std, box, group, colors, hex, mix }) {
       const g = group('Lounge Chair'), wood = std(colors.wood, { roughness: 0.45 }), metal = std(colors.metal, { metalness: 0.8, roughness: 0.3 });
       const hide = std(it.color ? hex(it.color) : mix(colors.fabric, 0x000000, 0.35), { roughness: 0.5 });
-      for (let k = 0; k < 5; k++) { const a = k * Math.PI * 2 / 5, s = box(0.36, 0.03, 0.05, metal, Math.sin(a) * 0.16, 0.03, Math.cos(a) * 0.16); s.rotation.y = a + Math.PI / 2; g.add(s); }
-      const col = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.035, 0.26, 10), metal); col.position.y = 0.17; g.add(col);
+      // Five separate feet socket into the hub, leaving the centre to the post.
+      for (let k = 0; k < 5; k++) { const a = k * Math.PI * 2 / 5, s = box(0.3, 0.03, 0.05, metal, Math.sin(a) * 0.19, 0.02, Math.cos(a) * 0.19); s.rotation.y = a + Math.PI / 2; g.add(s); }
+      const col = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.055, 0.295, 16), metal); col.position.y = 0.1575; g.add(col);
       const seat = new THREE.Group(); seat.position.set(0, 0.3, 0.06); seat.rotation.x = -0.1; g.add(seat);
       seat.add(box(0.72, 0.04, 0.6, wood, 0, 0.02, 0));
-      seat.add(box(0.62, 0.1, 0.56, hide, 0, 0.09, 0.01));
-      for (const s of [-1, 1]) seat.add(box(0.1, 0.05, 0.4, hide, s * 0.33, 0.2, 0));   // arm pads
-      const back = new THREE.Group(); back.position.set(0, 0.34, -0.22); back.rotation.x = -0.32; g.add(back);
-      back.add(box(0.72, 0.52, 0.04, wood, 0, 0.26, -0.02));
-      back.add(box(0.62, 0.48, 0.1, hide, 0, 0.27, 0.05));
+      seat.add(box(0.62, 0.1, 0.55, hide, 0, 0.09, 0.015));
+      for (const s of [-1, 1]) {
+        seat.add(box(0.025, 0.135, 0.18, wood, s * 0.34, 0.1075, 0));
+        seat.add(box(0.1, 0.05, 0.37, hide, s * 0.33, 0.2, 0.015));   // arm pads
+      }
+      // In seat coordinates the wood begins at the deck and the leather begins atop the seat pad.
+      for (const part of [box(0.72, 0.545, 0.04, wood, 0, 0.3125, -0.28), box(0.6, 0.435, 0.1, hide, 0, 0.3575, -0.21)]) {
+        part.geometry.applyMatrix4(new THREE.Matrix4().makeShear(0, 0, 0, -0.22, 0, 0));
+        part.position.z -= 0.22 * (part.position.y - 0.04);
+        seat.add(part);
+      }
+      g.traverse(part => { if (part.isMesh && part.material === hide) part.userData.surfaceRole = 'leather'; });
       return g;
     },
     iso: [{ shape: 'box', box: [-0.36, 0.28, -0.3, 0.36, 0.46, 0.4], color: 'role:fabric' }, { shape: 'box', box: [-0.36, 0.34, -0.43, 0.36, 0.86, -0.2], color: 'role:wood' }],
@@ -455,15 +496,21 @@ registerProps({
     footprint: [0.5, 0.5], height: 0.96, params: ['color'], tags: ['dining', 'kitchen', 'study'],
     create(it, { THREE, std, box, group, colors, hex }) {
       const g = group('Windsor Chair'), wood = std(it.color ? hex(it.color) : colors.wood, { roughness: 0.55 });
-      legsAt(THREE, g, wood, quad(0.4, 0.38, 0.03), 0.44, 0.02, 0.016, 0.1);
+      chairLegs(THREE, g, wood, quad(0.4, 0.38, 0.03), 0.4325, 0.02, 0.016, 0.1);
       g.add(box(0.46, 0.045, 0.44, wood, 0, 0.455, 0.01));
       // the bowed crest: an arc of 0.8π centred on −z, 0.24 round a point 0.02 in front of the seat's middle
       const arc = Math.PI * 0.8, cz = 0.02, R = 0.23;
       const crest = new THREE.Mesh(new THREE.TorusGeometry(R, 0.022, 8, 20, arc).rotateX(Math.PI / 2), wood);
+      // Plane the underside flat where the spindles land.
+      const p = crest.geometry.attributes.position;
+      for (let i = 0; i < p.count; i++) if (p.getY(i) < -0.015) p.setY(i, -0.015);
+      crest.geometry.computeVertexNormals();
       crest.rotation.y = Math.PI / 2 + arc / 2; crest.position.set(0, 0.93, cz); crest.castShadow = true; g.add(crest);
       for (let k = 0; k < 7; k++) {   // spindles from the seat's back edge up to the crest
         const phi = Math.PI - arc * 0.42 + k * arc * 0.84 / 6;
-        const sp = new THREE.Mesh(new THREE.CylinderGeometry(0.009, 0.011, 0.46, 6), wood); sp.position.set(Math.sin(phi) * R, 0.7, cz + Math.cos(phi) * R); g.add(sp);
+        const sp = new THREE.Mesh(new THREE.CylinderGeometry(0.009, 0.011, 0.4375, 6), wood);
+        sp.geometry.applyMatrix4(new THREE.Matrix4().makeShear(0, 0, 0, -0.014 / 0.4375, 0, 0));
+        sp.position.set(Math.sin(phi) * R, 0.69625, cz + Math.cos(phi) * R + 0.007); g.add(sp);
       }
       return g;
     },
@@ -474,11 +521,19 @@ registerProps({
     footprint: [0.44, 0.5], height: 0.88, params: ['color'], tags: ['dining', 'kitchen', 'study'],
     create(it, { THREE, std, group, colors, hex }) {
       const g = group('Bentwood Chair'), wood = std(it.color ? hex(it.color) : colors.wood, { roughness: 0.5 });
-      legsAt(THREE, g, wood, [[-0.15, 0.12], [0.15, 0.12], [-0.13, -0.13], [0.13, -0.13]], 0.44, 0.016, 0.014, 0.06);
+      chairLegs(THREE, g, wood, [[-0.15, 0.12], [0.15, 0.12], [-0.13, -0.13], [0.13, -0.13]], 0.4375, 0.016, 0.014, 0.06);
       const seat = new THREE.Mesh(new THREE.CylinderGeometry(0.21, 0.21, 0.035, 28), wood); seat.position.set(0, 0.455, 0.01); seat.castShadow = true; g.add(seat);
       const ring = new THREE.Mesh(new THREE.TorusGeometry(0.17, 0.01, 6, 24), wood); ring.rotation.x = Math.PI / 2; ring.position.y = 0.2; g.add(ring);
-      const loop = new THREE.Mesh(new THREE.TorusGeometry(0.17, 0.016, 8, 24, Math.PI), wood); loop.position.set(0, 0.64, -0.2); loop.rotation.x = -0.12; loop.scale.y = 1.4; loop.castShadow = true; g.add(loop);
-      for (const s of [-1, 1]) { const up = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 0.2, 8), wood); up.position.set(s * 0.17, 0.56, -0.19); g.add(up); }
+      // Sweep one continuous loop. Both end rings land flat inside the round seat.
+      const path = new THREE.CatmullRomCurve3([
+        [0.13, 0.4725, -0.126], [0.144, 0.55, -0.158], [0.17, 0.65, -0.2],
+        [0.125, 0.81, -0.22], [0, 0.884, -0.23], [-0.125, 0.81, -0.22],
+        [-0.17, 0.65, -0.2], [-0.144, 0.55, -0.158], [-0.13, 0.4725, -0.126],
+      ].map(p => new THREE.Vector3(...p)));
+      const geo = new THREE.TubeGeometry(path, 32, 0.016, 8);
+      const p = geo.attributes.position;
+      for (let i = 0; i < 9; i++) { p.setY(i, 0.4725); p.setY(p.count - 1 - i, 0.4725); }
+      const loop = new THREE.Mesh(geo, wood); loop.castShadow = true; g.add(loop);
       return g;
     },
     iso: [{ shape: 'cyl', box: [-0.21, 0.42, -0.2, 0.21, 0.47, 0.22], color: 'role:wood' }, { shape: 'box', box: [-0.19, 0.47, -0.25, 0.19, 0.88, -0.17], color: 'role:wood' }],
@@ -490,9 +545,9 @@ registerProps({
       const g = group('Ladder-back Chair'), wood = std(it.color ? hex(it.color) : colors.wood, { roughness: 0.55 });
       const w = 0.46, d = 0.46;
       for (const [x, z] of quad(w, d, 0.02)) g.add(box(0.04, z < 0 ? 1.02 : 0.47, 0.04, wood, x, (z < 0 ? 1.02 : 0.47) / 2, z));
-      g.add(box(w - 0.04, 0.035, d - 0.04, std(mix(colors.wood, 0xd6b98c, 0.6), { roughness: 0.95 }), 0, 0.45, 0));   // rush seat
+      g.add(box(w - 0.08, 0.035, d - 0.04, std(mix(colors.wood, 0xd6b98c, 0.6), { roughness: 0.95 }), 0, 0.45, 0));   // rush seat between the posts
       for (const s of [-1, 1]) g.add(box(0.02, 0.03, d - 0.08, wood, s * (w / 2 - 0.02), 0.18, 0));   // stretchers
-      for (let k = 0; k < 4; k++) g.add(box(w - 0.06, 0.06, 0.018, wood, 0, 0.58 + k * 0.12, -d / 2 + 0.02));   // the ladder
+      for (let k = 0; k < 4; k++) g.add(box(w - 0.08, 0.06, 0.018, wood, 0, 0.58 + k * 0.12, -d / 2 + 0.02));   // the ladder
       return g;
     },
     iso: [{ shape: 'box', box: [-0.23, 0.43, -0.23, 0.23, 0.47, 0.23], color: 'role:wood' }, { shape: 'box', box: [-0.23, 0, -0.23, 0.23, 1.02, -0.19], color: 'role:wood' }],
@@ -502,10 +557,13 @@ registerProps({
     footprint: [0.48, 0.52], height: 0.8, params: ['color'], tags: ['dining', 'kitchen', 'study', 'office'],
     create(it, { THREE, std, box, group, colors, hex }) {
       const g = group('Shell Chair'), shellMat = std(it.color ? hex(it.color) : colors.fabric2, { roughness: 0.45, side: THREE.DoubleSide });
-      legsAt(THREE, g, std(colors.wood, { roughness: 0.5 }), quad(0.4, 0.4, 0.03), 0.42, 0.016, 0.012, 0.12);
+      chairLegs(THREE, g, std(colors.wood, { roughness: 0.5 }), quad(0.4, 0.4, 0.03), 0.425, 0.016, 0.012, 0.12, true);
       g.add(box(0.44, 0.03, 0.4, shellMat, 0, 0.44, 0.03));
-      const back = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.24, 0.36, 20, 1, true, Math.PI * 0.62, Math.PI * 0.76), shellMat);
-      back.position.set(0, 0.62, 0.06); back.rotation.x = -0.14; back.castShadow = true; g.add(back);
+      // Rake only the upper rim. Rotating the whole arc drove the centre through the seat.
+      const geo = new THREE.CylinderGeometry(0.26, 0.23, 0.33, 20, 1, true, Math.PI * 0.62, Math.PI * 0.76);
+      geo.applyMatrix4(new THREE.Matrix4().makeShear(0, 0, 0, -0.08, 0, 0));
+      const back = new THREE.Mesh(geo, shellMat);
+      back.position.set(0, 0.62, 0.05); back.castShadow = true; g.add(back);
       return g;
     },
     iso: [{ shape: 'box', box: [-0.22, 0.42, -0.17, 0.22, 0.46, 0.23], color: 'role:fabric2' }, { shape: 'box', box: [-0.24, 0.44, -0.24, 0.24, 0.8, -0.1], color: 'role:fabric2' }],
@@ -519,10 +577,10 @@ registerProps({
       const h = it.h || 0.7, g = group('Wood Stool'), wood = std(it.color ? hex(it.color) : colors.wood, { roughness: 0.55 });
       const seat = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.16, 0.04, 24), wood); seat.position.y = h + 0.02; seat.castShadow = true; g.add(seat);
       for (const [sx, sz] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) {
-        const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.024, h, 8), wood); leg.position.set(sx * 0.115, h / 2, sz * 0.115); leg.rotation.set(sz * 0.06, 0, -sx * 0.06); leg.castShadow = true; g.add(leg);
+        const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.024, h, 8), wood); leg.position.set(sx * 0.115, h / 2, sz * 0.115); leg.rotation.set(-sz * 0.06, 0, sx * 0.06); leg.castShadow = true; g.add(leg);
       }
       g.add(box(0.26, 0.02, 0.02, wood, 0, h * 0.36, 0.13)); g.add(box(0.26, 0.02, 0.02, wood, 0, h * 0.36, -0.13));
-      g.add(box(0.02, 0.02, 0.26, wood, 0.13, h * 0.36, 0)); g.add(box(0.02, 0.02, 0.26, wood, -0.13, h * 0.36, 0));
+      g.add(box(0.02, 0.02, 0.24, wood, 0.13, h * 0.36, 0)); g.add(box(0.02, 0.02, 0.24, wood, -0.13, h * 0.36, 0));
       return g;
     },
     iso: [{ shape: 'cyl', box: [-0.17, 0.7, -0.17, 0.17, 0.74, 0.17], color: 'role:wood' }, { shape: 'box', box: [-0.13, 0, -0.13, 0.13, 0.7, 0.13], color: 'role:wood' }],
@@ -533,6 +591,7 @@ registerProps({
     create(it, { THREE, std, box, group, colors, hex }) {
       const h = it.h || 0.72, g = group('Saddle Stool'), metal = std(colors.metal, { metalness: 0.85, roughness: 0.3 });
       const seat = new THREE.Mesh(new THREE.SphereGeometry(0.19, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2), std(it.color ? hex(it.color) : colors.fabric2, { roughness: 0.55 }));
+      seat.userData.surfaceRole = 'leather';
       seat.scale.set(1, 0.22, 0.9); seat.position.y = h; seat.castShadow = true; g.add(seat);
       for (const [sx, sz] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, h, 8), metal); leg.position.set(sx * 0.14, h / 2, sz * 0.12); leg.rotation.set(sz * 0.08, 0, -sx * 0.1); leg.castShadow = true; g.add(leg); }
       const ring = new THREE.Mesh(new THREE.TorusGeometry(0.14, 0.009, 6, 24), metal); ring.rotation.x = Math.PI / 2; ring.position.y = h * 0.34; g.add(ring);

@@ -128,6 +128,7 @@
     {
       "id": "ftue-delivery",
       "chapter": "ftue",
+      "member": "samir",
       "category": "setup",
       "segment": "consumer",
       "anchor": {
@@ -151,6 +152,7 @@
     {
       "id": "ftue-unbox",
       "chapter": "ftue",
+      "member": "dalia",
       "category": "setup",
       "segment": "consumer",
       "anchor": {
@@ -167,6 +169,7 @@
     {
       "id": "ftue-plug-in",
       "chapter": "ftue",
+      "member": "samir",
       "category": "setup",
       "segment": "consumer",
       "anchor": {
@@ -188,6 +191,7 @@
     {
       "id": "ftue-join",
       "chapter": "ftue",
+      "member": "yasmin",
       "category": "setup",
       "segment": "consumer",
       "anchor": {
@@ -214,6 +218,7 @@
     {
       "id": "ftue-pick",
       "chapter": "ftue",
+      "member": "dalia",
       "category": "setup",
       "segment": "consumer",
       "with": [
@@ -287,6 +292,7 @@
           "Salesforce"
         ]
       },
+      "service": "salesforce",
       "capability": "keep customers, deals and custom fields in a CRM you host yourself",
       "anchor": {
         "role": "core"
@@ -296,11 +302,11 @@
         "side": "left"
       },
       "popup": {
-        "title": "Dalia checks Pippin’s entries",
-        "body": "An architect writes about a courtyard house. Pippin opens Twenty on the Core and enters the contact and the deal. Dalia checks every field.",
+        "title": "A new courtyard house enquiry",
+        "body": "Dalia switched from Salesforce to Twenty on her Core. An architect asks about a courtyard house. Pippin records the enquiry and Dalia checks it.",
         "chips": [
           "Twenty",
-          "replaces Salesforce"
+          "alternative to Salesforce"
         ]
       },
       "film": true
@@ -317,6 +323,7 @@
           "Lucidchart"
         ]
       },
+      "service": "lucidchart",
       "capability": "draw flowcharts, floor plans and network maps in the browser",
       "anchor": {
         "role": "room",
@@ -327,11 +334,11 @@
         "side": "right"
       },
       "popup": {
-        "title": "The delivery steps get redrawn",
-        "body": "Samir opens draw.io from the Core on his laptop and draws the delivery steps. Dalia moves one box, and he saves the diagram as a file on the laptop.",
+        "title": "How the studio delivers a project",
+        "body": "Samir opens draw.io from the Core and maps the delivery steps. Dalia moves one box. He saves the diagram on his laptop.",
         "chips": [
           "draw.io",
-          "replaces Lucidchart"
+          "alternative to Lucidchart"
         ]
       }
     },
@@ -347,6 +354,7 @@
           "Dropbox"
         ]
       },
+      "service": "dropbox",
       "capability": "your files, calendar and contacts on your own Core, synced to your devices",
       "anchor": {
         "role": "bookshelf",
@@ -363,11 +371,11 @@
         "side": "right"
       },
       "popup": {
-        "title": "The brief gets its own folder",
-        "body": "Beside the bookshelf, Dalia drops the brief and site photographs into a project folder in Nextcloud. A cloud drive would have held them; here they sit on the Core.",
+        "title": "The courtyard brief and site photos",
+        "body": "Dalia files the architect’s brief in Nextcloud with the site photos. She can open both from the same project folder on the Core.",
         "chips": [
           "Nextcloud",
-          "replaces Dropbox"
+          "alternative to Dropbox"
         ]
       }
     },
@@ -383,6 +391,7 @@
           "GitHub"
         ]
       },
+      "service": "github",
       "capability": "host your own git repositories, issues and pull requests on your Core",
       "anchor": {
         "role": "couch",
@@ -404,7 +413,7 @@
         "body": "Friday afternoon, the export script runs clean. Samir tags it and pushes it to Forgejo from the sofa. The history stays on the Core.",
         "chips": [
           "Forgejo",
-          "replaces GitHub"
+          "alternative to GitHub"
         ]
       },
       "film": true
@@ -414,13 +423,14 @@
       "chapter": "lounge",
       "member": "dalia",
       "category": "media",
-      "segment": "consumer",
+      "segment": "small-business",
       "app": {
         "id": "koodo-reader",
         "replaces": [
           "Amazon Kindle"
         ]
       },
+      "service": "kindle",
       "capability": "read ebooks in your browser, with notes and highlights, from a library on your Core",
       "anchor": {
         "role": "couch",
@@ -438,11 +448,11 @@
         "from": "front"
       },
       "popup": {
-        "title": "Dalia finishes her novel",
-        "body": "Saturday afternoon, Dalia curls into the corner of the sofa with a novel from the family’s own library. Koodo Reader serves that library from the Core.",
+        "title": "A roof drawing for the call",
+        "body": "A client asks about a courtyard roof. On the sofa, Dalia opens a reference book in Koodo Reader and bookmarks the drawing for their call.",
         "chips": [
           "Koodo Reader",
-          "replaces Amazon Kindle"
+          "alternative to Kindle"
         ]
       }
     },
@@ -481,6 +491,44 @@
       }
     },
     {
+      "id": "lounge-proof",
+      "chapter": "lounge",
+      "member": "samir",
+      "category": "small-business",
+      "segment": "small-business",
+      "app": {
+        "id": "stirling-pdf",
+        "replaces": [
+          "Adobe Acrobat"
+        ]
+      },
+      "service": "adobe-acrobat",
+      "capability": "merge, split, compress and convert PDFs on your own Core",
+      "anchor": {
+        "role": "couch",
+        "room": "living",
+        "nth": 1,
+        "fallback": [
+          {
+            "role": "room",
+            "room": "living"
+          }
+        ]
+      },
+      "camera": {
+        "framing": "medium",
+        "side": "right"
+      },
+      "popup": {
+        "title": "A proof for the courtyard",
+        "body": "The courtyard looks different in afternoon light. Samir merges the morning and afternoon views into one PDF with Stirling-PDF so Dalia can compare them.",
+        "chips": [
+          "Stirling-PDF",
+          "alternative to Adobe Acrobat"
+        ]
+      }
+    },
+    {
       "id": "garage-plotter",
       "chapter": "garage",
       "member": "samir",
@@ -492,6 +540,7 @@
           "Datadog"
         ]
       },
+      "service": "datadog",
       "capability": "watch your services and get an alert when one goes down",
       "anchor": {
         "role": "room",
@@ -502,11 +551,11 @@
         "side": "right"
       },
       "popup": {
-        "title": "Samir sets up the checks",
-        "body": "Before a client review, Samir stands at the garage workbench and adds the Core’s apps to Uptime Kuma. The checks run from the Core, inside the home network.",
+        "title": "Will the studio apps be ready?",
+        "body": "At the workbench, Samir sets up Uptime Kuma to check the studio apps on the home network. He wants to catch outages before client reviews.",
         "chips": [
           "Uptime Kuma",
-          "replaces Datadog"
+          "alternative to Datadog"
         ]
       }
     },
@@ -522,6 +571,7 @@
           "iCloud"
         ]
       },
+      "service": "icloud",
       "capability": "your files, calendar and contacts on your own Core, synced to your devices",
       "anchor": {
         "role": "dining-table",
@@ -538,10 +588,10 @@
       },
       "popup": {
         "title": "Exam dates join the studio calendar",
-        "body": "Sunday lunch ends at the glass table, and the week gets settled. Yasmin adds her exam dates to the Nextcloud calendar the Core serves, beside the studio’s review days.",
+        "body": "After Sunday lunch, Yasmin adds her exams to the shared Nextcloud calendar. Around the glass table, they check for clashes with studio reviews.",
         "chips": [
           "Nextcloud",
-          "replaces iCloud"
+          "alternative to iCloud"
         ]
       }
     },
@@ -557,6 +607,7 @@
           "Rocket Money"
         ]
       },
+      "service": "rocket-money",
       "capability": "track every subscription you pay for and get a reminder before it renews",
       "anchor": {
         "role": "room",
@@ -567,11 +618,47 @@
         "side": "right"
       },
       "popup": {
-        "title": "Dalia asks Samir about a renewal",
-        "body": "Wallos, running on the Core, reminds Dalia a week before the studio’s texture library renews. She asks Samir whether anyone still opens it, and they decide together.",
+        "title": "Is the texture library worth renewing?",
+        "body": "Wallos reminds Dalia a week before the texture library renews. She asks Samir when they last used it. They decide together.",
         "chips": [
           "Wallos",
-          "replaces Rocket Money"
+          "alternative to Rocket Money"
+        ]
+      }
+    },
+    {
+      "id": "dining-map",
+      "chapter": "dining",
+      "member": "yasmin",
+      "category": "creative",
+      "segment": "consumer",
+      "app": {
+        "id": "excalidraw",
+        "replaces": [
+          "Miro"
+        ]
+      },
+      "service": "miro",
+      "capability": "a whiteboard with a hand-drawn look",
+      "anchor": {
+        "role": "dining-table",
+        "fallback": [
+          {
+            "role": "room",
+            "room": "dining"
+          }
+        ]
+      },
+      "camera": {
+        "framing": "medium",
+        "side": "left"
+      },
+      "popup": {
+        "title": "A map from memory",
+        "body": "Over lunch, Yasmin draws the river bends from memory in Excalidraw. She leaves room to add the old course once she finds her source.",
+        "chips": [
+          "Excalidraw",
+          "alternative to Miro"
         ]
       }
     },
@@ -584,9 +671,10 @@
       "app": {
         "id": "homehub",
         "replaces": [
-          "OurHome"
+          "Cozi"
         ]
       },
+      "service": "cozi",
       "capability": "a shared household hub for notes, shopping, chores and expenses, with a recipe book",
       "anchor": {
         "role": "kitchen-island",
@@ -601,11 +689,11 @@
         "side": "right"
       },
       "popup": {
-        "title": "Yasmin takes the supper shift",
-        "body": "On Thursday Yasmin takes the kitchen island for supper. She opens a squash curry in the HomeHub recipe book on the Core and adds limes to the list.",
+        "title": "Limes for the squash curry",
+        "body": "It’s Yasmin’s turn to cook. At the kitchen island, she checks the squash curry recipe in HomeHub and adds limes to the shopping list.",
         "chips": [
           "HomeHub",
-          "replaces OurHome"
+          "alternative to Cozi"
         ]
       }
     },
@@ -621,6 +709,7 @@
           "Cozi"
         ]
       },
+      "service": "cozi",
       "capability": "a shared household hub with a recipe book and an expiry tracker",
       "anchor": {
         "role": "fridge",
@@ -634,11 +723,11 @@
         "framing": "close"
       },
       "popup": {
-        "title": "Dalia rescues the cream",
-        "body": "At the fridge, Dalia finds the cream a day from its date. She noted it in HomeHub on the Core, and it goes into the lunch sauce.",
+        "title": "The cream goes into lunch",
+        "body": "Dalia checks the date she entered in HomeHub for the cream. There’s a day left, so she uses it in the sauce for lunch.",
         "chips": [
           "HomeHub",
-          "replaces Cozi"
+          "alternative to Cozi"
         ]
       },
       "film": true
@@ -655,6 +744,7 @@
           "Raindrop.io"
         ]
       },
+      "service": "raindrop-io",
       "capability": "save web pages with a screenshot and PDF so they survive link rot",
       "anchor": {
         "role": "bed",
@@ -673,11 +763,11 @@
         "side": "right"
       },
       "popup": {
-        "title": "A cited page goes missing",
-        "body": "Propped against the headboard, Yasmin finds a page her essay cites has vanished. The copy she saved in Linkwarden, a screenshot and a PDF, still opens from the Core.",
+        "title": "Yasmin’s source disappears",
+        "body": "Reading in bed, Yasmin finds a broken link in her essay. She opens the screenshot and PDF she saved earlier in Linkwarden on the Core.",
         "chips": [
           "Linkwarden",
-          "replaces Raindrop.io"
+          "alternative to Raindrop.io"
         ]
       },
       "film": true
@@ -694,6 +784,7 @@
           "Google Translate"
         ]
       },
+      "service": "google-translate",
       "capability": "translate text and documents on your own Core",
       "anchor": {
         "role": "room",
@@ -705,11 +796,11 @@
         "side": "left"
       },
       "popup": {
-        "title": "A planning report gets read",
-        "body": "On the rug beside the bed, Yasmin works through a Dutch planning report. LibreTranslate does the translating on the Core, and its language models were downloaded once.",
+        "title": "Yasmin translates a planning report",
+        "body": "On the bedroom rug, Yasmin works through a Dutch planning report. She translates passages with LibreTranslate on the Core using models downloaded once.",
         "chips": [
           "LibreTranslate",
-          "replaces Google Translate"
+          "alternative to Google Translate"
         ]
       }
     },
@@ -748,6 +839,38 @@
         "body": "A column of dates will not parse in her JupyterLab notebook. Yasmin asks a model on the Core through Open WebUI, then fixes the line herself.",
         "chips": [
           "JupyterLab"
+        ]
+      }
+    },
+    {
+      "id": "bed-river",
+      "chapter": "bedroom",
+      "member": "yasmin",
+      "category": "productivity",
+      "segment": "consumer",
+      "app": {
+        "id": "grist",
+        "replaces": [
+          "Airtable"
+        ]
+      },
+      "service": "airtable",
+      "capability": "a spreadsheet-database with real Python formulas, stored as a SQLite file you can copy",
+      "anchor": {
+        "role": "room",
+        "room": "bedroom",
+        "nth": 0
+      },
+      "camera": {
+        "framing": "wide",
+        "side": "left"
+      },
+      "popup": {
+        "title": "The river moves east",
+        "body": "Yasmin sorts the survey dates in Grist. Two measurements she thought were a year apart came from the same flood.",
+        "chips": [
+          "Grist",
+          "alternative to Airtable"
         ]
       }
     },
@@ -791,8 +914,8 @@
         "eye": "aerial"
       },
       "popup": {
-        "title": "Under one bronze roof",
-        "body": "One Companion Core serves client files, code and coursework for three people."
+        "title": "From the den to the bedroom",
+        "body": "The courtyard brief downstairs and Yasmin’s geography sources upstairs share one Companion Core in the den."
       },
       "film": true
     }

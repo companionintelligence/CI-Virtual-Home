@@ -142,6 +142,7 @@
       "description": "Semantic hints only. The pose solver still picks a collision-free eye with a clear sight line.",
       "properties": {
         "framing": { "enum": ["wide", "medium", "close"] },
+        "fit": { "enum": ["subject"], "description": "Fit the entire subject through the hold, including the portrait view with the phone sheet." },
         "from": { "enum": ["front", "left", "right", "behind", "above"] },
         "side": { "enum": ["left", "right", "auto"], "description": "Which third of the frame the anchor sits on; the popup takes the other." },
         "eye": { "enum": ["standing", "seated", "low", "aerial"] }

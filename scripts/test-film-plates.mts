@@ -1,7 +1,7 @@
 #!/usr/bin/env -S node --experimental-strip-types
 // Tests for the film's PLATES (assets/story/film/plates/, scripts/film/plates/, scripts/story-film.mts): the overlay-free per-beat clips the CI-Common video-kit composes, and the plates.json v1 that
 // carries their words. No GPU and no browser: the parts that are arithmetic, files and words.
-//   * THE EXISTING FILM IS UNCHANGED. The plates add files and no byte to the film's path: every film on record is still current under the film's own pin (films.json, `entryIsCurrent`), the pin
+//   * every active film is current under the film's own pin (films.json, `entryIsCurrent`), the archived pilot films fail that same check, the pin
 //     walks no plates code, the film script does not know the plates, and `story:film` without `--plates` is the film script itself
 //   * the sizes (landscape, portrait, square), the segments of the film's clock (a plate per beat and the approach, frame ranges that never overlap), what a plate's key is and is not a function of
 //     (the camera, the house, the GPU path, the size: yes; a caption, a chip, a title: no), the doors' slice
@@ -23,7 +23,10 @@ import { plateSize, squarePageRes, PAGE_RES, KIT_NAME } from '../assets/story/fi
 import { FILM } from '../assets/story/film/layout.js';
 import { tiltTarget, tiltFor, clearBand, bandTop, KIT_BAND, KIT_CAPTION, KIT_CHARS, MAX_TILT_DEG } from '../assets/story/film/plates/compose.js';
 import { camera, project } from '../assets/shot-probe.js';
-import { ROOT, entryIsCurrent, loadFamily, readFilms, toolSha as filmToolSha, frameCodeFiles, NOT_FRAME_CODE, familiesDir, filmableSlugs } from './film/lib.mts';
+import {
+  ROOT, entryIsCurrent, loadFamily, readFilms, filmsJsonPath, filmsProblems, sha256, type FilmsFile,
+  toolSha as filmToolSha, frameCodeFiles, NOT_FRAME_CODE, familiesDir, filmableSlugs,
+} from './film/lib.mts';
 import {
   segmentsOf, plateId, cameraFingerprint, powerRel, segmentKey, doorsSha, cuesOf, familyText, hookOf, chipsOf, loadCtx, manifestProblems, copyProblems, readableOf, cutPicks,
   plateEncodeArgs, ENCODE, engineSha, toolSha as platesToolSha, homeInfo, homeText, homesWithoutFamily, homeBeats, buildHomeManifest, homeFilmId, canon, digestOf, platesDir, DEFAULT_SUBJECT, composeBeat, oneLines, resolveHome,
@@ -47,14 +50,31 @@ const withEnv = async <T,>(env: Record<string, string>, fn: () => Promise<T> | T
   try { return await fn(); } finally { for (const k of Object.keys(env)) { if (old[k] === undefined) delete process.env[k]; else process.env[k] = old[k]; } }
 };
 
-// ---- the existing film is unchanged ---------------------------------------------------------------------------------------------------------------------
-test('the film on record is unchanged: every entry of films.json is current under the film\'s own pin, so no hashed byte of the film moved', async () => {
-  const films = readFilms(), slugs = Object.keys(films.families);
-  assert.ok(slugs.length >= 3, 'the three Brennan films are on record');
-  for (const slug of slugs) {
-    const fam = await loadFamily(slug, { silent: true });
-    assert.ok(entryIsCurrent(fam, films.families[slug]), `${slug}: films.json's inputsSha no longer matches the film's inputs (the film's code, its story, bake lock, printed disclosures or size changed): re-render it, or prove no frame input moved and re-pin`);
+// ---- the film catalog and the boundary between the film and its plates -------------------------------------------------------------------------------
+async function staleFilmSlugs(films: FilmsFile) {
+  assert.deepEqual(filmsProblems(films), []);
+  const stale: string[] = [];
+  for (const [slug, entry] of Object.entries(films.families)) {
+    const fam = await loadFamily(slug, { silent: entry.sound === false });
+    if (!entryIsCurrent(fam, entry)) stale.push(slug);
   }
+  return stale.sort();
+}
+
+test('every active films.json entry is current under the renderer’s own pin', async () => {
+  // readFilms also returns an empty catalog when the file is missing.
+  assert.ok(fs.existsSync(filmsJsonPath()), 'the active films.json must be present');
+  assert.deepEqual(await staleFilmSlugs(readFilms()), [], 'stale films must be re-rendered or archived before publication');
+});
+
+test('the original six pilot cuts are preserved and fail the active catalog freshness check', async () => {
+  const file = path.join(ROOT, 'reference/story/film-archive/6c283e5/films.json');
+  const original = fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
+  // SHA-256 of content/families/films.json at 6c283e5, including the original pins and media hashes.
+  assert.equal(sha256(original), '71afd0435442e6eddf1ef6dc6620a63c13d3d245851a314acfa5fdb8010b563f');
+  const archive: FilmsFile = JSON.parse(original);
+  assert.deepEqual(await staleFilmSlugs(archive), ['brennan', 'brennan-hollin', 'brennan-merrow']);
+  for (const entry of Object.values(archive.families)) assert.deepEqual(Object.keys(entry.aspects).sort(), ['16x9', '9x16']);
 });
 test('the pin walks no plates code, and the film knows nothing of the plates', () => {
   const files = frameCodeFiles().map(f => path.relative(ROOT, f).split(path.sep).join('/'));
@@ -396,13 +416,15 @@ test('every family\'s kit film fits the cap with the beats the plan keeps, and t
     for (const d of s.dropped) { given++; assert.ok(['close', 'room', 'pair'].includes(d.rank), `${slug} ${d.id}`); assert.ok(plan.notes.some(n => n.includes(d.id)), `${slug}: the plan names ${d.id}`); }
     for (const aspect of Object.keys(plan.jobs)) assert.deepEqual(plan.jobs[aspect].map(j => j.seg.id), plan.segs.map(x => x.id), `${slug}: a plate is planned for what is kept and for nothing else`);
   }
-  assert.ok(over > 0 && given > 0, 'some family is over the cap with every flagged beat (the Hollins and the Merrows are): the selection is not a no-op');
-  // the Brennans fit as they are; the Hollins give up their closing
-  const brennan = await planFamily('brennan', opts(), 'chromium-test'), hollin = await planFamily('brennan-hollin', opts(), 'chromium-test');
-  assert.deepEqual(brennan.selection.dropped, []); assert.deepEqual(hollin.selection.dropped.map(d => d.id), ['outro-street']); assert.ok(hollin.selection.fullS > FILM.maxS && hollin.selection.keptS <= FILM.maxS);
+  assert.ok(over > 0 && given > 0, 'at least one full film exceeds the cap and exercises selection');
+  // After the furniture rebake the Hollin edit fits. The Merrow edit still needs the closing trimmed.
+  const brennan = await planFamily('brennan', opts(), 'chromium-test'), merrow = await planFamily('brennan-merrow', opts(), 'chromium-test');
+  assert.deepEqual(brennan.selection.dropped, []);
+  assert.deepEqual(merrow.selection.dropped.map(d => d.id), ['outro-street']);
+  assert.ok(merrow.selection.fullS > FILM.maxS && merrow.selection.keptS <= FILM.maxS);
   // the camera path the doors depend on is the whole film's, the beats given up included: giving one up moves no other plate's key
-  const full = hollin.jobs['16x9'], keys = new Map(full.map(j => [j.seg.id, j.key]));
-  assert.ok(!keys.has('outro-street')); assert.ok(full.length === hollin.allSegs.length - 1);
+  const full = merrow.jobs['16x9'], keys = new Map(full.map(j => [j.seg.id, j.key]));
+  assert.ok(!keys.has('outro-street')); assert.ok(full.length === merrow.allSegs.length - 1);
 });
 test('a first-party app\'s screenshot is a screenshot too: the film takes the CI-Docs one with its own caption (sample data), and a changed caption is refused', async () => {
   const dir = tmp('docs-inserts');

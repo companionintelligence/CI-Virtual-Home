@@ -92,6 +92,8 @@ check(near(area(cut), 96) && cut.every(r => !(r.x < 5 && r.x + r.w > 3 && r.z < 
   const errs = (mut: (s: any) => void) => { const s = base(); mut(s); return validate(s, 's2-arch-sections.json').errors as string[]; };
   const warns = (mut: (s: any) => void) => { const s = base(); mut(s); return validate(s, 's2-arch-sections.json').warnings as string[]; };
   check(errs(() => {}).length === 0, 'the sections fixture validates clean');
+  check(errs(s => { s.levels[0].rooms[0].ceiling = { kind: 'glass' }; }).some(e => /covering glass roof/.test(e)),
+    'an open glass ceiling cannot leave the room exposed to the sky or cut through a storey');
   check(errs(s => { s.features[3].roof = 'mansard'; }).some(e => /roof "mansard"/.test(e)), 'a porch roof of "mansard" is an error');
   check(errs(s => { s.features[3].posts = { style: 'colonnade' }; }).some(e => /posts\.style/.test(e)), 'a porch posts.style of "colonnade" is an error');
   check(errs(s => { s.features[3].rail = { style: 'picket' }; }).some(e => /rail\.style/.test(e)), 'a porch rail.style of "picket" is an error');

@@ -213,8 +213,8 @@
         "from": "front"
       },
       "popup": {
-        "title": "A parcel waits up the stoop",
-        "body": "Matthias carries the parcel up the stoop and the stairs to the living room. Tamsin counts the steps out loud, all the way up."
+        "title": "Tamsin counts the stairs",
+        "body": "Matthias carries the parcel from the lobby up to the flat. Tamsin counts every step aloud until they reach the living room."
       }
     },
     {
@@ -332,7 +332,7 @@
       },
       "popup": {
         "title": "Lindiwe names her agent Rooibos",
-        "body": "Lindiwe names her agent Rooibos and sends a first message. A reply comes back, the Core beside her."
+        "body": "At the writing desk, Lindiwe names her agent Rooibos and sends a first message. Rooibos replies from the Core."
       },
       "say": {
         "speaker": "lindiwe",
@@ -371,8 +371,8 @@
         "side": "right"
       },
       "popup": {
-        "title": "Banner ads fade on every device",
-        "body": "The router now asks Pi-hole on the Core for every name lookup. Tamsin’s tablet, both phones and the laptop meet fewer banner ads.",
+        "title": "Ad filtering for Tamsin’s tablet",
+        "body": "The router uses Pi-hole on the Core for DNS. It filters requests to ad domains from Tamsin’s tablet and other devices using that setting.",
         "chips": [
           "Pi-hole",
           "alternative to NextDNS"
@@ -380,7 +380,7 @@
       },
       "detail": {
         "before": "Name lookups went to NextDNS, set up one device at a time, so the tablet was often missed.",
-        "after": "Pi-hole answers every name lookup on the Core, and the router sends all the flat’s devices through it.",
+        "after": "The router sends DNS requests to Pi-hole on the Core. The filter covers Tamsin’s tablet when it uses the router’s DNS settings.",
         "steps": [
           "Point the router at Pi-hole",
           "Open a page on the tablet",
@@ -421,7 +421,7 @@
       },
       "popup": {
         "title": "Tamsin’s story waits where she stopped",
-        "body": "Tamsin curls up on the sofa with a story from the family’s own files. Audiobookshelf on the Core remembers where she stopped, so tomorrow starts there.",
+        "body": "Tamsin used Audible for bedtime stories. Tonight she opens a recording she owns in Audiobookshelf on the Core. It remembers her place.",
         "chips": [
           "Audiobookshelf",
           "alternative to Audible"
@@ -664,8 +664,8 @@
         "from": "front"
       },
       "popup": {
-        "title": "One quote cut from the tape",
-        "body": "Matthias listens through headphones and marks one quote. AudioMass cuts it from a copy on the Core, so the whole tape stays as it was.",
+        "title": "A clip for the feature",
+        "body": "Matthias listens for the quote he needs. He opens a copy of the interview in AudioMass and cuts the clip in his browser.",
         "chips": [
           "AudioMass",
           "alternative to TwistedWave"
@@ -713,8 +713,8 @@
         "from": "right"
       },
       "popup": {
-        "title": "Caraway drafts the chase note",
-        "body": "The records office is late with its reply. Matthias texts Caraway three lines, then reads the draft, changes a date and sends the note himself.",
+        "title": "Following up with the records office",
+        "body": "Matthias is waiting for a reply from the records office. Caraway drafts a follow-up from his notes. Matthias checks the date, corrects it and sends the message himself.",
         "chips": [
           "Hermes"
         ],
@@ -815,8 +815,8 @@
         "side": "left"
       },
       "popup": {
-        "title": "One board for the whole week",
-        "body": "Three people share one small kitchen and a crowded week. Dinners, the shopping list and the school dates sit in one HomeHub on the Core.",
+        "title": "What’s for dinner this week?",
+        "body": "At the stove, the family checks the week’s dinners in HomeHub. They keep the shopping list and a note of school dates there too.",
         "chips": [
           "HomeHub",
           "alternative to Cozi"
@@ -864,8 +864,8 @@
         "side": "right"
       },
       "popup": {
-        "title": "Pitches move across the fridge",
-        "body": "Matthias moves paper cards across the fridge door as a pitch goes from idea to filed. The same columns live in Jotty on the Core.",
+        "title": "From pitch to finished story",
+        "body": "At the kitchen counter, Matthias moves a story from idea to filed on his Jotty board. The columns match his paper cards on the fridge.",
         "chips": [
           "Jotty",
           "alternative to Trello"
@@ -914,8 +914,8 @@
         "from": "right"
       },
       "popup": {
-        "title": "The poster proof on the counter",
-        "body": "Lindiwe lays out the winter campaign poster in Penpot on the Core. She prints a proof and props it by the kettle to check the type.",
+        "title": "Can people read the poster?",
+        "body": "Lindiwe designs the winter campaign poster in Penpot on the Core. She prints a proof and steps back across the kitchen to check the lettering.",
         "chips": [
           "Penpot",
           "alternative to Figma"
@@ -1059,8 +1059,8 @@
         "side": "right"
       },
       "popup": {
-        "title": "A drawing crosses the room",
-        "body": "Tamsin finishes a drawing on her tablet and picks Matthias’s laptop in PairDrop. The drawing lands in his folder before she has put the pencil down.",
+        "title": "Tamsin shares her drawing",
+        "body": "At her desk, Tamsin picks Matthias’s laptop in PairDrop. She sends her drawing straight from her tablet over the home Wi-Fi.",
         "chips": [
           "PairDrop",
           "alternative to AirDrop"
@@ -1068,7 +1068,7 @@
       },
       "detail": {
         "before": "A drawing reached the laptop through AirDrop or a message, one picture at a time.",
-        "after": "PairDrop sends the drawing across the home Wi-Fi from the tablet to the laptop, with nothing sent anywhere else.",
+        "after": "Tamsin uses PairDrop to send her drawing from the tablet to Matthias’s laptop over their home Wi-Fi.",
         "steps": [
           "Open PairDrop on the tablet and the laptop",
           "Pick the laptop",
@@ -1308,8 +1308,8 @@
         "from": "front"
       },
       "popup": {
-        "title": "Rooibos fills the drive tracker",
-        "body": "Lindiwe reads out the leaflet drops from the shelf. Rooibos opens Grist in its own browser and fills the tracker. Lindiwe reads every row before it stands.",
+        "title": "Where did the leaflets go?",
+        "body": "By the bookshelf, Lindiwe reads out the week’s leaflet drops. Rooibos enters each one in Grist. She checks each row against her list.",
         "chips": [
           "Grist",
           "alternative to Airtable"
@@ -1321,7 +1321,7 @@
       },
       "detail": {
         "before": "Each drop was typed into an Airtable base by hand, a row at a time, after the leaflets were counted.",
-        "after": "Rooibos opens Grist in its own browser and fills a row for each drop from Lindiwe’s list. Lindiwe reads every row before it stands.",
+        "after": "Rooibos opens Grist in its browser and fills a row for each leaflet drop. Lindiwe checks the rows against her list.",
         "steps": [
           "Read out the week’s leaflet drops",
           "Rooibos fills a row for each one",
@@ -1447,8 +1447,8 @@
         "eye": "aerial"
       },
       "popup": {
-        "title": "One Core up the stairs",
-        "body": "From the alcove to the back court, one Companion Core serves the flat, and the easel is still wet."
+        "title": "A gallery in the flat",
+        "body": "The paint is still wet on Tamsin’s latest picture. The family can already look back through her earlier paintings on the Companion Core."
       },
       "film": true
     }

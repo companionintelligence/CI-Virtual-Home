@@ -191,8 +191,8 @@
         "from": "front"
       },
       "popup": {
-        "title": "A parcel at the street door",
-        "body": "The courier leaves a parcel at the loft's street door. Ximena carries it past the sofa to the desk by the ladder shelf."
+        "title": "A parcel for the loft",
+        "body": "The courier leaves a parcel at the street door. Ximena carries it inside to the workshop desk by the ladder shelf."
       }
     },
     {
@@ -207,8 +207,8 @@
         "framing": "medium"
       },
       "popup": {
-        "title": "What is inside the parcel",
-        "body": "Zaid cuts the tape. Ximena lifts out the Companion Core, a power cable, a quick-start guide and a recovery USB drive."
+        "title": "Unpacking at the workshop desk",
+        "body": "Zaid cuts the tape. Ximena lifts out the Companion Core, then the power cable, quick-start guide and recovery USB drive."
       }
     },
     {
@@ -227,8 +227,8 @@
         "wake": true
       },
       "popup": {
-        "title": "Plugged in on the desk",
-        "body": "Ximena plugs the cable in beside the monitor. The Core wakes and opens its own Wi-Fi network."
+        "title": "Ximena powers up the Core",
+        "body": "Ximena plugs in the Companion Core beside the monitor and presses the power button. The Core starts its own Wi-Fi network."
       },
       "film": true
     },
@@ -246,8 +246,8 @@
       },
       "popup": {
         "kind": "phone",
-        "title": "Join it from Zaid's phone",
-        "body": "Zaid joins the Core's own network from his phone, then picks the home network.",
+        "title": "Zaid sets up Wi-Fi",
+        "body": "Zaid joins the Core's network on his phone. Then he picks the loft's home Wi-Fi.",
         "phone": {
           "header": "Wi-Fi",
           "rows": [
@@ -279,8 +279,8 @@
       },
       "popup": {
         "kind": "phone",
-        "title": "Zaid and Ximena choose their agents",
-        "body": "In the Companion Hub store, Zaid picks Hermes and Ximena picks OpenClaw. Companion Memory comes along, with Ghost, Baserow, Penpot and PhotoPrism. Then they walk away.",
+        "title": "Two agents for the loft",
+        "body": "In the Companion Hub store, Zaid chooses Hermes and Ximena chooses OpenClaw. Zaid connects Companion Memory to his agent. They add Ghost, Baserow, Penpot and PhotoPrism.",
         "note": "Installing apps uses the internet.",
         "phone": {
           "header": "Companion Hub",
@@ -313,7 +313,7 @@
       },
       "popup": {
         "title": "Pomelo says hello",
-        "body": "Zaid messages the agent he named Pomelo from the sofa. The reply comes from the Core, across the loft.",
+        "body": "Zaid names his agent Pomelo and sends a message from the sofa. Pomelo replies from the Core across the loft.",
         "chips": [
           "Hermes"
         ],
@@ -321,7 +321,7 @@
       },
       "say": {
         "speaker": "zaid",
-        "text": "Hello, Zaid. I am Pomelo. What should we start with?"
+        "text": "Hello, Zaid. What are we writing today?"
       },
       "film": true,
       "detail": {
@@ -360,8 +360,8 @@
         "side": "left"
       },
       "popup": {
-        "title": "Three screens from one drawing",
-        "body": "Ximena draws the line art for a three-colour print in Inkscape on the Core. Each colour gets its own layer, saved beside the shoot.",
+        "title": "One layer for each ink",
+        "body": "Ximena used to draw in Adobe Illustrator. In Inkscape she gives each ink its own layer and saves all three on her Core.",
         "chips": [
           "Inkscape",
           "alternative to Adobe Illustrator"
@@ -370,11 +370,11 @@
       "film": true,
       "detail": {
         "before": "The line art lived in Adobe Illustrator, and every revision became another file on one laptop.",
-        "after": "Inkscape runs in the browser on the Core, so the drawing and every layer sit in one folder that either of them can open.",
+        "after": "Ximena opens Inkscape in her browser. She saves a single drawing with all three layers beside the original shoot on the Core.",
         "steps": [
-          "Trace the shoot's outline",
-          "Give each colour its own layer",
-          "Save the file beside the shoot"
+          "Trace the outline of Hoist Yard",
+          "Give each ink its own layer",
+          "Save the drawing beside the shoot"
         ],
         "fact": "Inkscape draws logos, diagrams and line art as vector graphics, in your browser."
       }
@@ -402,8 +402,8 @@
         "side": "left"
       },
       "popup": {
-        "title": "The open weekend poster",
-        "body": "Ximena lays out the open-studios poster in Penpot, the photograph and the type side by side. Zaid reads the copy over her shoulder before it goes to print.",
+        "title": "The open studios poster",
+        "body": "Ximena sets the words “Open Studios” beneath her drawing in Penpot. Zaid checks the address over her shoulder before she exports the poster.",
         "chips": [
           "Penpot",
           "alternative to Figma"
@@ -411,10 +411,10 @@
       },
       "detail": {
         "before": "The poster lived in Figma, and each proof went to the printer as an export from that one file.",
-        "after": "Penpot holds the layout on the Core, so the type, the photograph and the print file are set in the same place.",
+        "after": "Ximena keeps the poster layout on the Core in Penpot. She can adjust the type and export a fresh print file from the same design.",
         "steps": [
-          "Rebuild last year's layout in Penpot",
-          "Set the photograph and the type",
+          "Open the poster layout in Penpot",
+          "Set the title and address below the drawing",
           "Export the print file"
         ],
         "fact": "Penpot is a web-based design tool that you host yourself, for design and prototyping."
@@ -440,8 +440,8 @@
         "side": "right"
       },
       "popup": {
-        "title": "A reel of the press run",
-        "body": "Ximena cuts a short reel of the press run in FreeCut, in the browser on her laptop. The clips come from the shoot folder on the Core.",
+        "title": "Editing the press footage",
+        "body": "Ximena takes the clips of the press run from her shoot folder on the Core. She edits them into a short reel in FreeCut on her laptop.",
         "chips": [
           "FreeCut"
         ],
@@ -449,7 +449,7 @@
       },
       "detail": {
         "before": "A reel meant a desktop editor and a project folder that lived on one laptop.",
-        "after": "FreeCut edits multi-track video in the browser of the laptop she works on, with the clips pulled from the shoot folder on the Core.",
+        "after": "Ximena takes the clips from the shoot folder on the Core. FreeCut uses her laptop to edit the reel in the browser.",
         "steps": [
           "Pull the press clips from the shoot folder",
           "Cut them to a short reel",
@@ -480,8 +480,8 @@
         "side": "auto"
       },
       "popup": {
-        "title": "Cacao finds the paper in stock",
-        "body": "Cacao opens three paper suppliers' stock pages and lists which have the sheet size Ximena wants. Ximena reads the list and places the order herself.",
+        "title": "Two suppliers have Ximena's paper",
+        "body": "Ximena gives Cacao the sheet size she needs. It checks three suppliers' websites one by one. She reviews the list before ordering the paper herself.",
         "chips": [
           "OpenClaw"
         ],
@@ -489,7 +489,7 @@
       },
       "say": {
         "speaker": "ximena",
-        "text": "Two suppliers have the sheets in stock. Please choose which one before I go on."
+        "text": "Two suppliers have that size in stock. Here's the list."
       },
       "detail": {
         "before": "Comparing paper suppliers meant opening each website in turn and keeping the sizes and prices in her head.",
@@ -533,8 +533,8 @@
         "side": "right"
       },
       "popup": {
-        "title": "Paper samples on one board",
-        "body": "Ximena pins photos of paper samples and ink swatches onto one board in tldraw on the Core. The autumn run's palette takes shape beside the files.",
+        "title": "Matching ink to paper",
+        "body": "Ximena gathers pictures of paper samples and ink swatches on a shared tldraw board. She groups them by paper to choose colours for the autumn run.",
         "chips": [
           "tldraw",
           "alternative to Miro"
@@ -542,7 +542,7 @@
       },
       "detail": {
         "before": "The samples lived on a Miro board that held the pictures but none of the files they came from.",
-        "after": "tldraw runs as a shared whiteboard on the Core, so the board sits beside the sample photos and both of them can add to it.",
+        "after": "Ximena and Zaid can both add to the tldraw board on their Core. Grouping samples by paper makes it easier to compare inks.",
         "steps": [
           "Drop in a picture of each sample",
           "Group the samples by paper",
@@ -578,20 +578,20 @@
         "side": "right"
       },
       "popup": {
-        "title": "The pantry list by the fridge",
-        "body": "The loft's shopping list sits in Grocy on the Core, built from what the pantry is running low on. Whoever passes the shop checks it first.",
+        "title": "Checking the pantry",
+        "body": "By the fridge, they check what's running low and update Grocy. Either of them can check the shared shopping list before heading out.",
         "chips": [
           "Grocy",
           "alternative to OurGroceries"
         ]
       },
       "detail": {
-        "before": "The shopping list lived in OurGroceries on two phones, and the pantry lived in nobody in particular.",
+        "before": "They shared a list in OurGroceries. To check how much they already had, one of them still had to look in the cupboard.",
         "after": "Grocy keeps the pantry stock, the shopping list and the recipes together on the Core.",
         "steps": [
-          "Count the pantry shelf",
-          "Set the level that puts an item on the list",
-          "Read the list at the shop"
+          "Check the pantry shelves",
+          "Update the quantities in Grocy",
+          "Check the list before leaving home"
         ],
         "fact": "Grocy tracks the pantry, shopping lists, recipes, chores and household habits in one place."
       }
@@ -624,19 +624,19 @@
         "side": "left"
       },
       "popup": {
-        "title": "Every client's launches in one table",
-        "body": "At the breakfast bar, Zaid keeps every client's launches in one Baserow table on the Core. A filter picks out the weeks with nothing booked.",
+        "title": "Finding room for another launch",
+        "body": "Zaid used to check four Airtable tabs for a free week. Now one Baserow table on his Core shows a gap between two launches.",
         "chips": [
           "Baserow",
           "alternative to Airtable"
         ]
       },
       "detail": {
-        "before": "Each client's launches sat in its own Airtable base, so one empty week took four tabs to find.",
-        "after": "Baserow holds every client's launches in one table on the Core, and a filter on the table lists the weeks with nothing booked.",
+        "before": "Zaid kept each client's launches in a separate Airtable base. Finding a free week meant checking four tabs.",
+        "after": "Zaid filters his Baserow table on the Core by date. He can compare bookings for all his clients and spot gaps between launches.",
         "steps": [
           "Add a row for each planned launch",
-          "Add a filter for the empty weeks",
+          "Filter by date and look for gaps",
           "Share the table with Ximena"
         ],
         "fact": "Baserow lets you build a no-code database for orders, inventory or projects."
@@ -674,8 +674,8 @@
         "side": "auto"
       },
       "popup": {
-        "title": "The weekly report assembles itself",
-        "body": "An n8n workflow gathers the week's numbers into a draft report every Thursday morning. Zaid reads the draft before anything goes to the client.",
+        "title": "Thursday's report over breakfast",
+        "body": "While breakfast cooks, an n8n workflow on the Core gathers the week's figures into a draft. Zaid checks the report before he sends it.",
         "chips": [
           "n8n",
           "alternative to Zapier"
@@ -683,7 +683,7 @@
       },
       "detail": {
         "before": "The weekly report was stitched together by a chain of Zapier steps, one for each tool.",
-        "after": "n8n runs the whole workflow on the Core, so the draft is built where the client's numbers already sit.",
+        "after": "The figures are already on Zaid's Core. A scheduled n8n workflow brings them together each Thursday so he can review the draft before sending it.",
         "steps": [
           "Pick the week's numbers",
           "Build the draft report",
@@ -721,8 +721,8 @@
         "side": "right"
       },
       "popup": {
-        "title": "Friday's posts wait as drafts",
-        "body": "Zaid lines up a client's week of posts in Postiz on the Core. Each one stays a draft until he approves it.",
+        "title": "Zaid approves each post",
+        "body": "At the breakfast bar, Zaid plans next week's posts for a client. Postiz keeps the drafts on his Core. He approves each one before it goes out.",
         "chips": [
           "Postiz",
           "alternative to Buffer"
@@ -732,7 +732,7 @@
       "film": true,
       "detail": {
         "before": "The week's posts were queued inside Buffer, apart from the briefs they came from.",
-        "after": "Postiz keeps the queue on the Core, next to the briefs. The posts go out to the platforms only when Zaid approves them.",
+        "after": "Zaid checks each Postiz draft against the client brief on his Core. He approves the posts before they go to the social platforms.",
         "steps": [
           "Write each post from the brief",
           "Set the day for each draft",
@@ -771,8 +771,8 @@
         "side": "left"
       },
       "popup": {
-        "title": "The gallery's invoice goes out",
-        "body": "Ximena invoices the gallery for the framed set at the kitchen counter. The quote, the invoice and the expenses sit in Invoice Ninja on the Core.",
+        "title": "Framing costs for the gallery",
+        "body": "In the kitchen, Ximena checks the framing costs against her quote. Invoice Ninja keeps both with the invoice she sends to the gallery.",
         "chips": [
           "Invoice Ninja",
           "alternative to FreshBooks"
@@ -818,8 +818,8 @@
         "side": "auto"
       },
       "popup": {
-        "title": "The framer signs at the bar",
-        "body": "The framer from the next bay signs Ximena's commission on a tablet at the breakfast bar. The signed copy lands in a folder on the Core.",
+        "title": "A signature at the breakfast bar",
+        "body": "At the breakfast bar, the framer from the next bay signs Ximena's commission on a tablet using Docuseal. Ximena saves the signed PDF on her Core.",
         "chips": [
           "Docuseal",
           "alternative to DocuSign"
@@ -827,7 +827,7 @@
       },
       "detail": {
         "before": "Each commission went out through DocuSign, and the signed copy waited in an email to be saved.",
-        "after": "Docuseal fills and signs the PDF on the tablet at the bar, and the signed copy goes into a folder on the Core.",
+        "after": "The framer signs the PDF in person on the loft's home network. Ximena saves the signed copy in the commission folder on her Core.",
         "steps": [
           "Fill in the commission PDF",
           "Hand over the tablet",
@@ -861,16 +861,16 @@
         "side": "auto"
       },
       "popup": {
-        "title": "Every client in one pipeline",
-        "body": "Zaid keeps each client, deal and contact note in Twenty on the Core. The kitchen laptop shows the whole pipeline at once.",
+        "title": "Call notes beside each deal",
+        "body": "After a client call in the kitchen, Zaid adds his notes to the deal in Twenty. Next time he'll know exactly where they left off.",
         "chips": [
           "Twenty",
           "alternative to Salesforce"
         ]
       },
       "detail": {
-        "before": "Client contacts sat in Salesforce, and the notes from each call sat somewhere else.",
-        "after": "Twenty keeps customers, deals and custom fields together on the Core, so a client's notes sit beside its deal.",
+        "before": "Zaid kept contacts in Salesforce but had to look elsewhere for his call notes.",
+        "after": "Zaid opens a deal in Twenty to check his notes before a call. His Core holds the contact details and his notes.",
         "steps": [
           "Add the client and the deal",
           "Paste in the notes from the call",
@@ -903,8 +903,8 @@
         "side": "left"
       },
       "popup": {
-        "title": "The client's list comes home",
-        "body": "A client's newsletter list now sits in Ghost on the Core, beside the drafts. Zaid writes the issue on the sofa and sends it through an outside mailer.",
+        "title": "The client newsletter",
+        "body": "From the sofa, Zaid writes the next issue in Ghost. His Core holds the drafts and the client's subscriber list. Sending goes through an outside mailer.",
         "chips": [
           "Ghost",
           "alternative to Mailchimp"
@@ -912,7 +912,7 @@
         "note": "Sending needs an outside mailer."
       },
       "detail": {
-        "before": "The list and its history sat in Mailchimp, apart from the briefs and the drafts they came from.",
+        "before": "Zaid used Mailchimp for the subscriber list and kept his briefs and newsletter drafts separately.",
         "after": "Ghost holds the subscriber list and the issue drafts on the Core. Sending goes through the outside mailer that Zaid connects.",
         "steps": [
           "Import the client list into Ghost",
@@ -945,8 +945,8 @@
         "side": "right"
       },
       "popup": {
-        "title": "Pomelo drafts the quarterly brief",
-        "body": "Pomelo drafts the quarterly brief from last quarter's thread, which Zaid connected to Companion Memory. Zaid checks every figure, then sends it himself.",
+        "title": "Pomelo drafts the brief",
+        "body": "Zaid connects last quarter's messages to Companion Memory. Pomelo uses them to draft the new client brief. Zaid checks every figure and sends the brief himself.",
         "chips": [
           "Companion Memory"
         ],
@@ -955,7 +955,7 @@
       "film": true,
       "detail": {
         "before": "A quarterly brief meant digging out last quarter's thread and rebuilding the figures by hand.",
-        "after": "Pomelo drafts the brief on the Core from the thread Zaid connected in Companion Memory. He checks every figure, then sends it himself.",
+        "after": "Pomelo draws on the thread Zaid chose to share through Companion Memory. Zaid checks the figures against the messages before sending the brief.",
         "steps": [
           "Ask Pomelo for the quarterly brief",
           "Check each figure against the thread",
@@ -995,16 +995,16 @@
         "side": "right"
       },
       "popup": {
-        "title": "The client playbook gets chapters",
-        "body": "Zaid writes each client's playbook in BookStack on the Core, in books, chapters and pages. Search finds last year's launch notes by their words.",
+        "title": "Finding last year's launch notes",
+        "body": "Zaid gives each client a book in BookStack. When a client asks about last year's launch, he searches the chapters for his notes.",
         "chips": [
           "BookStack",
           "alternative to Confluence"
         ]
       },
       "detail": {
-        "before": "Playbooks lived in a Confluence space, one page for each client, with the history of every change kept there.",
-        "after": "BookStack keeps each playbook as a book of chapters and pages on the Core, with search and a history of every edit.",
+        "before": "Zaid kept a page for each client in Confluence, along with the history of each edit.",
+        "after": "Each client has a book on the Core. Zaid can search past launches in BookStack and check the history of a particular page.",
         "steps": [
           "Make a book for each client",
           "Write the launch notes as chapters",
@@ -1045,15 +1045,15 @@
         "side": "auto"
       },
       "popup": {
-        "title": "Notes that find their book",
-        "body": "Zaid keeps his reading notes in Logseq on the Core, one page for each book on the shelf. A link in a client brief jumps to the passage.",
+        "title": "A passage worth keeping",
+        "body": "Each book on the shelf has a page in Zaid's Logseq notes. He links a passage to a client brief so he can find it again.",
         "chips": [
           "Logseq",
           "alternative to Notion"
         ]
       },
       "detail": {
-        "before": "His reading notes lived in a Notion workspace, away from the Markdown files he kept for client work.",
+        "before": "Zaid wrote reading notes in Notion but kept his client work in separate Markdown files.",
         "after": "Logseq writes each page as a Markdown file on the Core, with a daily journal and links between the pages.",
         "steps": [
           "Open a page for each book",
@@ -1087,16 +1087,16 @@
         "side": "auto"
       },
       "popup": {
-        "title": "A chapter and its highlights",
-        "body": "Between calls Zaid reads a chapter of a marketing book on the sofa in Koodo Reader. The highlights he marks are kept with the book on the Core.",
+        "title": "A chapter between calls",
+        "body": "On the sofa, Zaid highlights a passage in Koodo Reader. When he opens the book again, his highlights are there with it.",
         "chips": [
           "Koodo Reader",
           "alternative to Kindle"
         ]
       },
       "detail": {
-        "before": "His ebooks and highlights lived in the Kindle app, and the notes stayed inside it.",
-        "after": "Koodo Reader opens the family's own ebooks in a browser and keeps the notes and highlights with them. The library sits on the Core.",
+        "before": "Zaid had to open the Kindle app to look up passages he had highlighted there.",
+        "after": "Zaid opens his own ebooks from the Core in a browser. Koodo Reader keeps his notes and highlights with the book.",
         "steps": [
           "Add the book to the Core library",
           "Highlight a passage as he reads",
@@ -1130,20 +1130,20 @@
         "side": "auto"
       },
       "popup": {
-        "title": "A paper texture, tried three ways",
-        "body": "Ximena builds a node pipeline in ComfyUI on the Core and tries a paper texture for the poster. She keeps the texture she likes and drops the rest.",
+        "title": "Three papers, the same red",
+        "body": "Ximena used Midjourney to try paper textures. This time she keeps the artwork on her Core. With ComfyUI she compares the same red on ivory, kraft and linen.",
         "chips": [
           "ComfyUI",
           "alternative to Midjourney"
         ]
       },
       "detail": {
-        "before": "Textures came from Midjourney, one prompt at a time, and the results stayed in that service.",
-        "after": "ComfyUI runs the node pipeline on the Core and saves each result beside the poster files.",
+        "before": "Ximena used Midjourney to try paper textures. For this poster, she wants to compare papers with the same artwork and ink.",
+        "after": "Ximena prepares three proofs with ComfyUI on her Core. She compares the red ink on ivory, kraft and linen before choosing a paper.",
         "steps": [
-          "Wire a texture pipeline from nodes",
-          "Run it and compare the results",
-          "Save the best beside the poster files"
+          "Keep the artwork and red ink the same",
+          "Compare the three paper textures",
+          "Save the favourite with the poster files"
         ],
         "fact": "ComfyUI generates images with node-based pipelines on your own AMD GPU."
       }
@@ -1168,8 +1168,8 @@
         "side": "left"
       },
       "popup": {
-        "title": "A lamp dashboard for the loft",
-        "body": "The loft's lamps get one dashboard, built by dragging widgets into place. It stays on the home network, beside the Core.",
+        "title": "One dashboard for the lamps",
+        "body": "From the sofa, they open a GlassHome dashboard on a phone. They built it by dragging a widget into place for each lamp.",
         "chips": [
           "GlassHome"
         ]
@@ -1217,19 +1217,19 @@
       },
       "popup": {
         "title": "Weekday playlists, weekend records",
-        "body": "The record player is for Sundays. On weekdays Ximena plays her music files from the Core through mStream, on a phone beside the turntable.",
+        "body": "On Sundays, Ximena puts a record on the turntable upstairs. During the week, mStream plays her own music files from the Core on her phone.",
         "chips": [
           "mStream",
           "alternative to Apple Music"
         ]
       },
       "detail": {
-        "before": "Her weekday playlists lived in Apple Music, apart from the music files she had collected herself.",
-        "after": "mStream plays the music files she keeps on the Core, in the browser on her phone, with no playlist service in between.",
+        "before": "Ximena used Apple Music for weekday playlists and kept her own collection of music files separately.",
+        "after": "Ximena points mStream at the music folder on her Core. She can listen in the browser on her phone.",
         "steps": [
           "Point mStream at the music folder",
           "Open it on the phone",
-          "Press play at the bench"
+          "Play a track from the collection"
         ],
         "fact": "mStream streams your own music from your Core to a browser or an app."
       }
@@ -1258,8 +1258,8 @@
         "side": "auto"
       },
       "popup": {
-        "title": "The open weekend checklist",
-        "body": "The checklist for the open weekend sits on a Jotty board on the Core. Chairs, posters and sweeping are columns, and both of them move the cards.",
+        "title": "Getting ready for open studios",
+        "body": "From upstairs they check the shared Jotty board for the studio weekend. The chairs are out and the floor is swept. Only the posters are left.",
         "chips": [
           "Jotty",
           "alternative to Trello"
@@ -1305,16 +1305,16 @@
         "side": "left"
       },
       "popup": {
-        "title": "The rival's page, saved in time",
-        "body": "On the court bench Zaid reads a rival's launch page that Linkwarden saved on the Core. By Friday the live page had changed, and the saved copy had not.",
+        "title": "The launch page before it changed",
+        "body": "By Friday, a rival's launch page has changed. On the courtyard bench, Zaid reads the earlier version he saved with Linkwarden on his Core.",
         "chips": [
           "Linkwarden",
           "alternative to Raindrop.io"
         ]
       },
       "detail": {
-        "before": "Saved links sat in Raindrop.io, and a page that changed or vanished left only its address behind.",
-        "after": "Linkwarden saves a screenshot and a PDF of each page on the Core, so the page Zaid read is still the page he reads.",
+        "before": "Zaid bookmarked launch pages in Raindrop.io. When a rival rewrote a page, the bookmark took him to the new wording.",
+        "after": "Linkwarden saves a screenshot and a PDF on the Core. Zaid can check the original wording even after the live page changes.",
         "steps": [
           "Save the rival's launch page",
           "Let Linkwarden keep a copy",
@@ -1355,8 +1355,8 @@
         "eye": "standing"
       },
       "popup": {
-        "title": "Prints against the brick, in daylight",
-        "body": "Ximena props the finished prints against the court wall by the planter and photographs them in daylight. PhotoPrism sorts the set on the Core by the date it was taken.",
+        "title": "Prints in daylight",
+        "body": "Ximena props the finished prints against the brick wall by the planter and photographs them. She adds the pictures to PhotoPrism on her Core to browse by date.",
         "chips": [
           "PhotoPrism",
           "alternative to iCloud Photos"
@@ -1365,8 +1365,8 @@
       },
       "film": true,
       "detail": {
-        "before": "The shoots sat in iCloud Photos, mixed in with everything else on the phone.",
-        "after": "PhotoPrism browses the shoot library on the Core and tags it automatically, so the finished prints sort by the day they were taken.",
+        "before": "Ximena kept her shoots in iCloud Photos with the rest of her phone pictures.",
+        "after": "Ximena adds the pictures to PhotoPrism on her Core. She can browse by date or use the tags PhotoPrism adds.",
         "steps": [
           "Prop the prints against the wall",
           "Add the pictures to the library",
@@ -1394,14 +1394,14 @@
         "from": "front"
       },
       "popup": {
-        "title": "One Core, two kinds of work",
-        "body": "A press bench, a sofa, a breakfast bar and a court out back, on one Companion Core."
+        "title": "Open studios weekend",
+        "body": "The poster is ready for the street door. Inside the loft, Ximena's artwork and Zaid's campaign drafts share one Companion Core."
       },
       "film": true
     }
   ],
   "closing": {
-    "body": "Your clients' lists, your drafts and your finished prints can sit on a Companion Core. Browse the Companion Hub store and pick your first apps.",
+    "body": "Which part of your next project would you keep in the studio? Compare creative apps in Companion Hub.",
     "cta": {
       "label": "See Companion Core",
       "url": "https://ci.computer/core"

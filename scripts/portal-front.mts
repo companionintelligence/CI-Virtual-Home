@@ -85,6 +85,7 @@ export type FrontApp = { id: string; name: string; replaces: string };
 export type FrontUse = { id: string; name: string; by: string[]; also: string[]; replaces: string[] };
 export type FrontFamily = {
   slug: string; house: string; title: string; surname: string; tagline: string; hasTour: boolean;
+  personByBeat?: Map<string, string>;
   members: FrontMember[]; apps: FrontApp[]; /** the archetypes present, in PERSONAS order */ personas: string[];
   /** every app the family's moments name, once each */ use: FrontUse[];
   /** lower-case words the search reads: the family, the people, the jobs, every app and what it replaces */ find: string;
@@ -128,7 +129,7 @@ export function readFamilies(o: { ROOT: string; dir: string; built: BuiltLike[];
     const story = JSON.parse(fs.readFileSync(file, 'utf8')) as {
       family: { surname: string; tagline: string; address?: { place?: string } };
       members: { id: string; name: string; role: string; archetype?: string }[];
-      beats: { member?: string; app?: { id: string; replaces?: string[] }; with?: string[] }[];
+      beats: { id: string; member?: string; app?: { id: string; replaces?: string[] }; with?: string[] }[];
     };
     places[b.slug] = story.family.address?.place || '';
     const cast = casting[b.slug]?.members || [];
@@ -147,8 +148,10 @@ export function readFamilies(o: { ROOT: string; dir: string; built: BuiltLike[];
     }
     // every app the moments name, once, with who uses it
     const use = new Map<string, FrontUse>();
+    const personByBeat = new Map<string, string>();
     story.beats.forEach(bt => {
       const idx = story.members.findIndex(m => m.id === bt.member), arch = idx >= 0 ? members[idx].archetype : '';
+      if (idx >= 0) personByBeat.set(bt.id, members[idx].name);
       const add = (id: string, main: boolean, replaces: string[]): void => {
         const u = use.get(id) || { id, name: appName.get(id) || catalogName[id] || id, by: [], also: [], replaces: [] };
         const list = main ? u.by : u.also;
@@ -162,7 +165,7 @@ export function readFamilies(o: { ROOT: string; dir: string; built: BuiltLike[];
     const jobs = PERSONAS.map(p => p.archetype as string).filter(a => members.some(m => m.archetype === a));
     const find = [card.title, story.family.surname, ...members.flatMap(m => [m.name, m.archetype]), ...card.apps.flatMap(a => [a.name, ...a.replaces])]
       .join(' ').toLowerCase().replace(/\s+/g, ' ').trim();
-    out.push({ slug: b.slug, house: b.house, title: card.title, surname: story.family.surname, tagline: card.tagline, hasTour: b.hasTour, members, apps, personas: jobs, use: [...use.values()], find });
+    out.push({ slug: b.slug, house: b.house, title: card.title, surname: story.family.surname, tagline: card.tagline, hasTour: b.hasTour, members, apps, personas: jobs, use: [...use.values()], find, personByBeat });
   }
   // a name no other family shares: three homes carry "The Brennan family", so each is told apart by the place of its address (scripts/story/pages.mts uniqueLabels)
   const labels = uniqueLabels(out.map(f => ({ slug: f.slug, title: f.title })), places);

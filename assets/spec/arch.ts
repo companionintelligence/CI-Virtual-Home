@@ -25,7 +25,7 @@ export type WallKind =
   | 'paint' | 'plaster' | 'painted-brick' | 'brick' | 'stone' | 'concrete' | 'wallpaper' | 'wainscot'
   | 'board-and-batten' | 'shiplap' | 'timber' | 'tile';
 /** a room's ceiling */
-export type CeilingKind = 'flat' | 'timber' | 'beams' | 'vault' | 'tray' | 'double';
+export type CeilingKind = 'flat' | 'timber' | 'beams' | 'glass' | 'vault' | 'tray' | 'double';
 
 export interface RoomFloor {
   kind: FloorKind;

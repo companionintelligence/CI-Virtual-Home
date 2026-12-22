@@ -17,6 +17,7 @@ import path from 'node:path';
 import type { TestCtx } from '../hooks.ts';
 import { loadAll } from '../site-lib.mts';
 import { readMedia, checkPageImages, shotCaption } from '../lib/media.mts';
+import { unitSpec } from '../../apartment-unit.mts';
 import { readPlan, placePins } from '../lib/plan-map.mts';
 import { builderHandles, guardTerms, scanText } from '../../portal-redact.mts';
 
@@ -62,7 +63,8 @@ export default async function familyV2(ctx: TestCtx): Promise<void> {
     }
     // the plan: one pin for each person the plan can place, each a link to a section that exists; the storeys are plain anchors
     const spec = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'houses', `${s.house}.json`), 'utf8'));
-    const plan = readPlan(spec);
+    // Apartment pages show the family's own floors, excluding shared and neighbouring units.
+    const plan = readPlan(unitSpec(spec));
     need(!!plan && /<section class="block" id="home"/.test(t), 'The home section with a plan');
     if (plan) {
       plans += plan.levels.length;
@@ -72,7 +74,8 @@ export default async function familyV2(ctx: TestCtx): Promise<void> {
       pinsTotal += pins.length;
       need([...pins].sort().join() === want.map(p => p.id).sort().join(), `pins ${pins.join()} are not the placed people ${want.map(p => p.id).join()}`);
       for (const id of pins) need(t.includes(`<section class="who" id="${id}"`), `a pin goes to #${id}, which has no section`);
-      need((t.match(/<figure class="plan" id="plan-/g) || []).length === plan.levels.length, 'a figure for each storey');
+      const floors = [...t.matchAll(/<figure class="plan" id="plan-([^"]+)"/g)].map(m => m[1]);
+      need(floors.join() === plan.levels.map(l => l.id).join(), 'one figure for each storey of the home, in order');
       need(plan.levels.length < 2 || /<nav class="plan-floors"/.test(t), 'the storeys are plain anchors');
     }
     need(scanText(`family/${slug}.html`, t, terms).length === 0, 'a builder or a build is named');

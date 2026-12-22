@@ -74,8 +74,16 @@ registerDress({
   'pot-on-hob': dressType({
     name: 'pot-on-hob', footprint: [0.33, 0.24], height: 0.19, rolls: 3, tags: ['kitchen'],
     build(k, it, u) {
-      pot(k, { ry: (u[0] - 0.5) * 0.8 }, { r: 0.1, h: 0.12 });
-      spoon(k, { y: 0.158, x: 0.12, z: 0.05, ry: (u[1] - 0.5) * 0.5, rz: Math.PI / 2 }, { len: 0.24 });
+      // The old hob slot used the ring centre (918 mm). Between the four
+      // rings the glass is 912 mm high. Keep the spoon with the pot.
+      const oldHob = it.src === 'dress@1' && it.dk?.endsWith(':hob:0') && it.y === 0.918;
+      const curtains = it.dk === 'l1.07:hob:0' && it.at?.[0] === 4.211 && it.at[1] === -3.7;
+      const place = () => {
+        pot(k, { ry: (u[0] - 0.5) * 0.8 }, { r: 0.1, h: 0.12 });
+        spoon(k, { y: 0.158, x: 0.12, z: 0.05, ry: (u[1] - 0.5) * 0.5, rz: Math.PI / 2 }, { len: 0.24 });
+      };
+      if (oldHob) k.with({ y: -0.006, x: -0.011, z: curtains ? 0.055 : 0.01 }, place);
+      else place();
     },
   }),
 }, { group: 'decor' });

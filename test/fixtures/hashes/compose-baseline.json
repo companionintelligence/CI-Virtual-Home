@@ -6,10 +6,10 @@
     "asymmetry": {
       "rooms": 20,
       "items": 135,
-      "sha256": "df0652885ed53d647df7e2ee2aace5816b465aa4523ceded343d58ad22a62e9d",
+      "sha256": "7ee31c1e4ecf3c3ef5d42b26a8c4f17dfe21a2380a5917e0f4fecceac28bf1c5",
       "roomHashes": {
         "l1/Lower Hall": "78ed7aa52770c13e",
-        "l1/Bar Lounge": "9057e2cd236e77aa",
+        "l1/Bar Lounge": "fd4f8b0b8a62321f",
         "l1/Garage": "e26aa505e7c47c4a",
         "l1/Wine Cellar": "4ffcd543fd9abbd8",
         "l1/Laundry": "68190c158f4b674f",
@@ -26,14 +26,14 @@
         "l3/Stair Landing": "8be340b41075c5e2",
         "l3/Primary Bath": "ca68556c7f532912",
         "l3/Upper Hall": "7e088180c4775995",
-        "l4/Loft Bedroom": "4db5339c19c255fe",
+        "l4/Loft Bedroom": "1562fc83834c20b2",
         "l4/Loft Ensuite": "9b5f7e15482c5313"
       }
     },
     "aurora": {
       "rooms": 20,
-      "items": 116,
-      "sha256": "85642b7933eab5d5306e8b6159a3a426be70dbe7e8f621ced8d2dff2e3c233ee",
+      "items": 122,
+      "sha256": "4a52ab13444aa3d7efbdc547cc4a5f27396ceef035a999ae09f41b06feafd19f",
       "roomHashes": {
         "l1/Kitchen": "79a1fdf1a934026e",
         "l1/Dining": "a0020cc6d78f500a",
@@ -43,8 +43,8 @@
         "l1/Laundry": "c0ad5bd610f7788c",
         "l1/Mudroom": "ae3fd2e19b47541d",
         "l1/Guest Bath": "791a2e24e0c7c3fc",
-        "l1/Covered Patio": "e98131c6fbb13204",
-        "l1/Carport": "8812dfbf1dec6ba7",
+        "l1/Covered Patio": "86a5a4c71ce3d23e",
+        "l1/Carport": "0d0d45599e5070fc",
         "l1/Garden Lounge": "bd9b378ab149b139",
         "l2/Hall": "708b0e3af5be9eaa",
         "l2/Landing": "9b5b804ed0ff5dba",
@@ -52,19 +52,19 @@
         "l2/Shower Room": "19a07644202225c0",
         "l2/Primary Bedroom": "ace0dbc59541b778",
         "l2/Bath": "8c9097271d8f6d1a",
-        "l2/Balcony": "ea33556b8a384aed",
-        "l2/Roof Terrace": "4a978444209e31e7",
+        "l2/Balcony": "052b6bb4fe308408",
+        "l2/Roof Terrace": "1132139784bac8fb",
         "l3/Sky Lounge": "96e1706914278992"
       }
     },
     "bgfamily": {
       "rooms": 18,
       "items": 98,
-      "sha256": "2285e1cdfd0d51760dd4c56ff8c37dfe85990ff5dc6ce23218082769b7fa3e61",
+      "sha256": "d4125f9bba4ebe7343af30d2044c88d076c56b04430309d96a98f7323dda2da7",
       "roomHashes": {
         "l1/Sunroom Lounge": "8cc7fc5fede69fd2",
         "l1/Entry Hall": "051f82f50d4d008e",
-        "l1/Living Room": "d8d9c45b3cf8be9c",
+        "l1/Living Room": "62179f26723edc10",
         "l1/Family Corner": "6e7fe840c71b707e",
         "l1/Dining": "3b4f519e345d8ba8",
         "l1/Kitchen": "4ffddd4feb1ec486",
@@ -75,7 +75,7 @@
         "l1/Porch": "a21a4595cf52a2e2",
         "l2/Family Bathroom": "dd1ae44717835d4c",
         "l2/Primary Bedroom": "669711e983f9cffe",
-        "l2/Nursery": "9af23bbb10cd0742",
+        "l2/Nursery": "a69d7c82ba784ce2",
         "l2/Kids Room": "e645e8423165ecaf",
         "l2/Upper Hall": "5120fb0b818ece52",
         "l2/Front Study": "1d2d02cc8267a347",
@@ -85,17 +85,17 @@
     "bghouse-olcia": {
       "rooms": 13,
       "items": 87,
-      "sha256": "8651aa744866a6c36396176a39c3df0589ce69ee3d634c9f0cdaea49e7ddb9bd",
+      "sha256": "e807afc2124ec07051869ba4cc9bbc2531770e0036531a37c8f4d38f6fd308a1",
       "roomHashes": {
         "l1/Garage": "b8635e95eb498c24",
         "l1/Lower Hall": "aa5ee8f050e922f0",
-        "l1/Primary Bedroom": "f734c01908e223f8",
+        "l1/Primary Bedroom": "7e6c7348001a36a7",
         "l1/Primary Bath": "b131cf0615cd3472",
         "l1/Laundry": "eb1806b1471da99d",
         "l1/Family Room": "29f38f0931d2a2b7",
         "l1/Lower Bath": "ebd9b557d7a0d2ae",
         "l1/Guest Bedroom": "2936afec7af09856",
-        "l2/Living & Dining": "553dae5ab18f2396",
+        "l2/Living & Dining": "0e24221ac003554f",
         "l2/Kitchen": "2b552208955315df",
         "l2/Stair Hall": "88034aed4525e953",
         "l2/Entry Hall": "eceb1de892336a46",
@@ -105,10 +105,10 @@
     "city-one-bed": {
       "rooms": 9,
       "items": 44,
-      "sha256": "390c59ba4b372db467e3f879931578d70e31c5268ea63ef541cdc74a8464fa03",
+      "sha256": "ce8c02c8013191e3f3c0cd3a2d614c1c5fa6433ec88ac6d544670a3375a9563a",
       "roomHashes": {
         "l1/Entrance Lobby": "d47a08d2ae19445f",
-        "l2/Bedroom": "ce23a8d3119f13d9",
+        "l2/Bedroom": "7a7153a0e8a3fd2d",
         "l2/Laundry Closet": "dc3458ef87c38d97",
         "l2/Bath": "1be083fee5eb9627",
         "l2/Entry Hall": "96ead2de56e43d54",
@@ -120,8 +120,8 @@
     },
     "cocoon": {
       "rooms": 16,
-      "items": 118,
-      "sha256": "d0e54bc0298436e725bd5c84f26d1b1f26ca23222662e50b130075111f93f900",
+      "items": 117,
+      "sha256": "149a78a5d01a9f799ed66912f3cbf5e193ebe3c7b69ae9af7114131e7e84f0e2",
       "roomHashes": {
         "l1/Living Room": "2d1eee3e92e180e1",
         "l1/Kitchen": "4f53e23fdde25bd6",
@@ -137,14 +137,14 @@
         "l2/Ensuite": "ee46e04835be127f",
         "l2/Gallery Landing": "24d1d0368848a464",
         "l2/Hall Bath": "d3b71440383be76a",
-        "l2/Kids Bedroom": "3b486db93110d640",
-        "l2/Kids Room": "c783a87e656ab577"
+        "l2/Kids Bedroom": "62507f8301077d2a",
+        "l2/Kids Room": "3023e40110872423"
       }
     },
     "corner-penthouse": {
       "rooms": 15,
       "items": 90,
-      "sha256": "c8f9269508ae9bc46b3d6bf1c94d8742be3a67db52e12350fc3626c77118bc87",
+      "sha256": "c51b5949b21329c33e86cafa1713908ee8f16a751b303be4de608534414c08b1",
       "roomHashes": {
         "l1/Entrance Lobby": "db6929f87e97c23e",
         "l2/Upper Stair Hall": "dd6cef484eee676f",
@@ -155,7 +155,7 @@
         "l3/Office": "2622d779b8f748e8",
         "l3/Bedroom Three": "94083fdfa75b3195",
         "l3/Gallery": "a27494b061117fdc",
-        "l3/Living Room": "4f00bd2c2aa7bc1d",
+        "l3/Living Room": "e4f1113e35933868",
         "l3/Library Nook": "d1345ecd21bbf59e",
         "l3/Entry Hall": "a484014dc596bf74",
         "l3/Kitchen": "49795983075a445e",
@@ -166,12 +166,12 @@
     "cutestarter": {
       "rooms": 8,
       "items": 42,
-      "sha256": "c167d31d54db574b1ce31fa9c29f70ca53b52eeb8801115d71def12725025da9",
+      "sha256": "e43207586a40581cfbc65f82db1d929ac16455fbdd15f479541e7db36fe9fc0e",
       "roomHashes": {
         "l1/Kitchen": "abf8a667f69b02eb",
         "l1/Dining": "6a7e961e4538581b",
         "l1/Living Room": "76495ee386438181",
-        "l1/Kids Corner": "279af4c7397b8849",
+        "l1/Kids Corner": "363ce61b766f7943",
         "l1/Bedroom": "002bb35b15155041",
         "l1/Hall": "8643dfd8866ece56",
         "l1/Bath": "70526a709612789c",
@@ -181,7 +181,7 @@
     "epiphany": {
       "rooms": 14,
       "items": 113,
-      "sha256": "ada14a18eb7c2fd3ef602a00320d64cae534e5435cc31ef58732748ba8656b6e",
+      "sha256": "4ee2153ba6c21e5d36becf9689d71b85d51ca475daf29f6ee47b828f49fc4aff",
       "roomHashes": {
         "l1/Foyer": "58ed0c9b6a5b8c96",
         "l1/Stair Hall": "b8ac1a7b6f7130fa",
@@ -189,20 +189,20 @@
         "l1/Bath": "a7625c9ada2d4c01",
         "l1/Dining Room": "bdd263a0d807babc",
         "l1/Kitchen": "b0c0649c29a4b2a5",
-        "l1/Den": "b3b8019aba5f8be4",
+        "l1/Den": "49215b260e7c3228",
         "l1/Bedroom": "5f92c74ec4c19dcd",
-        "l1/Lounge": "b873ce58e1dfc3e7",
+        "l1/Lounge": "b593c93c55e69e54",
         "l1/Garage": "ad7f3927fae4c18a",
         "l1/Link Hall": "39cf264e1036eaad",
         "l2/Stair Gallery": "a1e604dd95bdfd80",
-        "l2/Bedroom Two": "5777d48f59942fd4",
+        "l2/Bedroom Two": "655f83263a8d09f9",
         "l2/Primary Suite": "9426983146539bb4"
       }
     },
     "familyhome": {
       "rooms": 16,
       "items": 90,
-      "sha256": "159ef39eab1bd733dc7e7740ce106c803da005c8d306e97ed8114d98c22bfe6a",
+      "sha256": "4d3eada47a6483d9a056ba2ffe7c9b54ab93b21b8b913f9e996a33a75c4bbc76",
       "roomHashes": {
         "l1/Entry & Stair Hall": "b0d2dbbe7d581de5",
         "l1/Living Room": "4e339bd2a9e393a8",
@@ -214,7 +214,7 @@
         "l1/Veranda": "dd08810e4f15856d",
         "l1/Wrap Porch": "a520e9b94997d0eb",
         "l1/Back Porch": "2dd29be182827f6b",
-        "l2/Kids' Bedroom": "9a821f59324e5793",
+        "l2/Kids' Bedroom": "8c7a41621b6d5dc7",
         "l2/Nursery": "b396c8b356f04fde",
         "l2/Family Bathroom": "a13514da4a1864f3",
         "l2/Upper Hall": "6cbb260a7411d481",
@@ -225,7 +225,7 @@
     "familyhouse-nora": {
       "rooms": 16,
       "items": 121,
-      "sha256": "c360c51f254122cbeef4e241211decb377979e9f32ee4671843a7aa80f042bf8",
+      "sha256": "22e2d8894210720773aaea40a4fa5e6b469a0f38ccb766fee7caed7163052b66",
       "roomHashes": {
         "l0/Garage": "b8e21f7710536802",
         "l0/Laundry": "a78adb545a171d0d",
@@ -233,14 +233,14 @@
         "l0/Den": "f1f1604f88708f19",
         "l0/Playroom": "e16bfcdea76093aa",
         "l1/Foyer": "83afbd700a96c7e0",
-        "l1/Living Room": "6940deca87165efd",
+        "l1/Living Room": "f884d306af1fd674",
         "l1/Kitchen & Dining": "684f543cd697c04f",
         "l1/Pantry": "7316e68dae36061f",
         "l1/Hall": "2f5837ccf9636d59",
         "l1/Primary Bedroom": "c13322d1051b4c4f",
         "l1/Ensuite": "7bce242362d85bf3",
         "l1/Bath": "679cc1be1d7a5c81",
-        "l1/Kids Bedroom": "f2e7180e68779d4f",
+        "l1/Kids Bedroom": "429f174dda0aa0dc",
         "l1/Terrace": "a1e8bcb4d30f84a1",
         "l1/Loggia": "f341b40182004d72"
       }
@@ -248,13 +248,13 @@
     "flowerycottage": {
       "rooms": 8,
       "items": 63,
-      "sha256": "a1d2d0b8d29edd30ee5d39bfc0fd6f87ff253b242f655549ad96fdcd1a9ba3a6",
+      "sha256": "440e3bb5ab8eb518373ec5f8653114b8f28bb371e3c6caac12ed18183fbcb0b9",
       "roomHashes": {
         "l1/Garage": "b180c9408b0b45e6",
-        "l1/Study": "05e14fb55aca5cbf",
+        "l1/Study": "55ff7d456f4fa884",
         "l1/Bathroom": "54300ae97688809f",
         "l1/Living Room": "4beb4a9044e4f0ad",
-        "l1/Dining Room": "9117ace3c6706181",
+        "l1/Dining Room": "c73889884a9da929",
         "l1/Kitchen": "e119ca5f0db10b4d",
         "l1/Sunroom": "e40a22b6cede7595",
         "l2/Entry Landing": "b5036d4d97291d25"
@@ -263,9 +263,9 @@
     "garden-flat": {
       "rooms": 12,
       "items": 74,
-      "sha256": "e6047f1e479eede95477c6b560ef40777ba104e50b2953f192f0a147fbf89a63",
+      "sha256": "520a128e743287e0bb08870cf7b988ae643440c2df413493f64436000cf1b4fa",
       "roomHashes": {
-        "l1/Living & Dining": "5a10dad7610ec22f",
+        "l1/Living & Dining": "25df68b5df9b21a1",
         "l1/Kitchen": "53d85f99e361ec16",
         "l1/Entry Hall": "5e721722f49e409f",
         "l1/Passage": "5ad939390053dda5",
@@ -282,7 +282,7 @@
     "gardennook": {
       "rooms": 9,
       "items": 46,
-      "sha256": "b80531eb063912896043c37f428b45257420b4dd60506169ac35e15ee4a5f6b9",
+      "sha256": "d53a43571f8322392c04af80bfad4fb2a1c0282f605f9f79b6fe5f982f065f80",
       "roomHashes": {
         "l1/Front Porch": "381bb18747f1fe84",
         "l1/Entry": "bdfa96d5d62f3684",
@@ -292,41 +292,41 @@
         "l1/Living Room": "65ea2214b867f426",
         "l1/Bathroom": "be557074110a9750",
         "l1/Playroom": "73dfb39b697457fa",
-        "l1/Bedroom & Nursery": "6d0da65529560e2e"
+        "l1/Bedroom & Nursery": "63b546850a056673"
       }
     },
     "lakecabin": {
       "rooms": 15,
-      "items": 73,
-      "sha256": "cdf8121937a0c75219e718855996d0d4901b5508afb33ac1ba0ae5ca48c0f767",
+      "items": 75,
+      "sha256": "9a2722c7794280d84656c948d70cde7a4e884a22d2a32cc2af4fa0291a1144a9",
       "roomHashes": {
         "l1/Living Room": "e9b986620a5556b9",
         "l1/Bath": "33b1f8fb7ba9f443",
         "l1/Dining": "9bdd56ae6eb3b74d",
         "l1/Kitchen": "7845a374961b2638",
         "l1/Lake Passage": "6d7e20e5c4661890",
-        "l1/Lake Deck": "4a02ec32d499c004",
+        "l1/Lake Deck": "119ee8bd82d58052",
         "l1/Lake Hall": "d5b9022a03114c67",
-        "l1/Study": "0f9bf0fd03750d76",
+        "l1/Study": "8039d940bbb4b6c1",
         "l1/Stair Hall": "683f9831ca2f6b0d",
         "l1/Foyer": "93500443dfdf07f0",
         "l2/Master Bedroom": "aff85cbb7e95eea8",
         "l2/Upper Hall": "bde26c5126d4ada1",
         "l2/Landing": "77486ef60c9263be",
         "l2/Upper Bath": "1552a6f53b97e3ab",
-        "l2/Nursery": "7b45a1c8f311c822"
+        "l2/Nursery": "8f643747c7a636e4"
       }
     },
     "mediterranean": {
       "rooms": 16,
       "items": 146,
-      "sha256": "70982e45f6031fa1c4f1b1746707531e6053769fdc1ca1104ed6fb817e0a724e",
+      "sha256": "07aa1e3c3708b68b3267eb4786ed3787a13ed48b54333399492bbe2f5bed925c",
       "roomHashes": {
         "l1/Stair Hall": "dea4ef029117c79d",
         "l1/TV Room": "6c2c1c7c074e1a9b",
         "l1/Dining Room": "fde9248d3f319959",
         "l1/Salon": "78d98541b7f7fb1a",
-        "l1/Games Den": "d935fbb0a07a1ca5",
+        "l1/Games Den": "dd1f9001570af9e2",
         "l1/Pantry": "9b888f3e4614478d",
         "l1/Kitchen": "01865d2febb08ad0",
         "l1/Scullery": "a309f73aa6f7e6c1",
@@ -336,14 +336,14 @@
         "l2/Upper Hall": "cb8af305759d23cb",
         "l2/West Bedroom": "31677077e8bfb74e",
         "l2/East Bedroom": "c459443bf5d50b5d",
-        "l2/Primary Suite": "215b2baeec42cbef",
+        "l2/Primary Suite": "0d7acd54093d223e",
         "l2/Primary Bath": "f4371af4bc2362d6"
       }
     },
     "mesamariposa": {
-      "rooms": 17,
-      "items": 98,
-      "sha256": "78cfec2aa4bc65326a07b66129f2778e7eca8e973ac46061496947d7b8245391",
+      "rooms": 18,
+      "items": 101,
+      "sha256": "33ee03423934b634dfb793b419b3e46d4aec9ae16060ad032e4fcf0666a420da",
       "roomHashes": {
         "l1/Conservatory Dining": "5f9b9718ef296a26",
         "l1/Living Room": "2ed0be51bc3c1259",
@@ -352,14 +352,15 @@
         "l1/Entry Hall": "830139493a8907f9",
         "l1/Stair Hall": "0f072570da8f78f1",
         "l1/Garage": "435521ca5f594058",
-        "l1/Sun Room": "a087ed6279b75eb1",
+        "l1/Sun Room": "4c76c6cbe3ceae30",
         "l1/Porch": "a21a4595cf52a2e2",
-        "l1/Covered Lounge": "0c99ebb27814cac4",
-        "l2/Primary Bedroom": "bf20756dcb59ec4b",
+        "l1/Garage Apron": "124c057374bdefc0",
+        "l1/Covered Lounge": "bb69726711d6a52b",
+        "l2/Primary Bedroom": "301bb2714a453e83",
         "l2/Primary Bath": "586e951c348894e0",
         "l2/Upper Passage": "daaefe1e7d99e495",
         "l2/Family Bath": "1f7883a5282abca6",
-        "l2/Kids' Room": "92ac7c0ee2547c81",
+        "l2/Kids' Room": "6d19c036831516e5",
         "l2/Upper Lounge": "4c4f3f3a59bbc180",
         "l2/Guest Bedroom": "bf60d3fe350a6154"
       }
@@ -367,7 +368,7 @@
     "mirage": {
       "rooms": 18,
       "items": 131,
-      "sha256": "592bf75d501a8f5ba42225b82084c0c5e1556a1a6bdf9962d89317813719ecdc",
+      "sha256": "b2700db2ebf1e6a3390b44c2415dd76bb84603179e24ee033a44ac232d97732d",
       "roomHashes": {
         "l1/Entry Lobby": "e4a2bd4a83e70974",
         "l1/Entry Gallery": "fffa49e07c93cd62",
@@ -381,26 +382,26 @@
         "l3/Stair Tower": "99841629231f50e7",
         "l3/Stair Landing": "4fe34da113e1e505",
         "l3/Upper Hall": "c2797c1b93165163",
-        "l3/Bedroom Two": "b2cf097d4b2ba4ac",
+        "l3/Bedroom Two": "db04ff55ecac9897",
         "l3/Family Bath": "c623ee94dff16bb0",
         "l3/Primary Bedroom": "39571439e67032dd",
         "l3/Primary Bath": "91d07321fc396209",
-        "l4/Reading Loft": "ffafe353858dd90f",
+        "l4/Reading Loft": "fe38cfad1383d83c",
         "l4/Loft Stair": "8e278107559bf375"
       }
     },
     "modernhome-nora": {
       "rooms": 13,
       "items": 81,
-      "sha256": "c359fb44b55b568030c649cb1a263c9d270291cb5600283a54a81512a9a3243c",
+      "sha256": "1ce8f09715f944d08d9a17f7367e08e86c193e7bb0b871c03000e6409d4ff333",
       "roomHashes": {
         "l1/Living Room": "aa1a4fedf8b30c9f",
-        "l1/Kitchen & Dining": "d7f78ddb0365916d",
+        "l1/Kitchen & Dining": "a28e50a57e1a51e0",
         "l1/Garage & Utility": "95b42b6bd13115c6",
         "l1/Entry & Stair Hall": "999a77ffab056c0d",
         "l1/Primary Bedroom": "eb01efdbb4e95be7",
         "l1/Ensuite": "96a7981b6a35a7fc",
-        "l2/Kids' Room": "f85005ecf08ad7de",
+        "l2/Kids' Room": "e657e83a7c2c4b84",
         "l2/Upper Hall": "fbcd7f295af64d7d",
         "l2/Guest Room": "23cc97c32315403a",
         "l2/Family Bath": "13aaf551f6d1275d",
@@ -434,18 +435,18 @@
     "modernhouse1": {
       "rooms": 13,
       "items": 110,
-      "sha256": "5ec24a8bfddf09f90b487d93d6765e400ed613bd884cf1862e10e98d018adc43",
+      "sha256": "249cb3ae0f82258a6f28e980b07e0d094f6420a4de2ef395215bf62609040a6c",
       "roomHashes": {
         "l1/Entry Gallery": "0c09c7a93d9ec18d",
-        "l1/Library Lounge": "547523817e1374ab",
+        "l1/Library Lounge": "b1365ec5c1861b53",
         "l1/Stair Hall": "6a8a181cd5610ae6",
         "l1/Rear Hall": "2c6860d21fca4702",
-        "l1/Kitchen": "faad279a4590ceba",
+        "l1/Kitchen": "6672ab4b0859b9e8",
         "l1/Dining Room": "18b0788bd78aeb9f",
-        "l1/Garden Room": "a95522f8e6308a12",
+        "l1/Garden Room": "2e6aa3478b95245e",
         "l2/Landing": "19f7f913e6b5349e",
         "l2/Family Bath": "780aa202b153fecf",
-        "l2/Kids Room": "83304d00977cf6c0",
+        "l2/Kids Room": "063c736fb1fede4a",
         "l2/Guest Bedroom": "8a3aad4cb2ee210e",
         "l2/Primary Bedroom": "728f500c16ccbdf6",
         "l2/Primary Ensuite": "2d6d7d5879ba7fd0"
@@ -454,17 +455,17 @@
     "newcrest": {
       "rooms": 14,
       "items": 114,
-      "sha256": "7be9e858dbdc11b8f63db966c202e3c93e8d610cbf203566cdb6e02944dcd96c",
+      "sha256": "214af2d9985dcd44eba87baa89b7939f2dc6ae64689a8ab03b58588da7f553f0",
       "roomHashes": {
-        "l1/Family Room & Kitchenette": "ade94733075a1f01",
+        "l1/Family Room & Kitchenette": "1533ec40eed074b7",
         "l1/Dining": "88294b899e2a67bb",
         "l1/Bath": "abcde944b8ff1fbb",
         "l1/Primary Bedroom": "3a1e2b414e187c9b",
-        "l1/Nursery": "bcc6ea8a4078a61b",
+        "l1/Nursery": "12a1b9f485b4157b",
         "l1/Laundry": "8a084782077c43c6",
         "l1/Garden Lamp": "d15b7d06bd6f1fd3",
         "l2/Living Room": "85f90b192ad5e087",
-        "l2/Kitchen": "2334fad313bec147",
+        "l2/Kitchen": "f50775634e5b3676",
         "l2/Kitchen Steps": "e0973c42b781d3b6",
         "l2/Dining Nook": "fdd8c752df970224",
         "l2/Hall": "cfa4da2c8ce4c2f1",
@@ -475,15 +476,15 @@
     "neweco": {
       "rooms": 11,
       "items": 109,
-      "sha256": "6f27d80687b5a1a44d1d2f2e26f0ef47251a450b5caf858fd907de55192d801c",
+      "sha256": "582e717ac96f6cdfc0f453706e5ac7566094aea16fa211cb43cee69e4de3a11f",
       "roomHashes": {
         "l1/Garage": "acb563dddecb32e1",
         "l2/Entry Hall": "f6a283cceaf4a765",
         "l2/Breakfast Nook": "e51734216622adbf",
-        "l2/Kitchen": "5cb6654af3bdecce",
+        "l2/Kitchen": "a4660726b483c8ff",
         "l2/Dining Room": "f697028322048641",
         "l2/Sunroom Lounge": "e820856dc1283c0c",
-        "l3/Primary Bedroom": "4cb0febf1651ad1a",
+        "l3/Primary Bedroom": "33cf0da4137d9259",
         "l3/Hall Bath": "54f2b66b937cf24a",
         "l3/Primary Bath & Dressing": "2f8a70380bae3e63",
         "l3/Bedroom 2": "4d42c2399d91b738",
@@ -509,10 +510,10 @@
     "palms": {
       "rooms": 11,
       "items": 69,
-      "sha256": "19e0d2a728e64d7e4f4f0a3fd04086f8b82257fbfe87c028bc32915e824b6403",
+      "sha256": "79177bbb440f858e5a533b1ccc59eac67114962b49834296fa44259f0fc8672c",
       "roomHashes": {
         "l1/Stair Study": "3bd6b1f31c4c4fcd",
-        "l1/Living Room": "1cd5065cc7ac110e",
+        "l1/Living Room": "65ebda85559830a0",
         "l1/Kitchen": "f3f04a0b7d802436",
         "l1/Laundry": "ad8dd772c002665e",
         "l1/Mudroom": "764347a0973a7305",
@@ -527,11 +528,11 @@
     "palnknoll": {
       "rooms": 15,
       "items": 100,
-      "sha256": "ba95381a2cb839fea2b83f51b2b98376157c8fb2a0f72797dc83e890a2f4c534",
+      "sha256": "1d305f95c71b21269acb2d2e5eb6b246a22fdd755bd3c15b0d899b82aff431ba",
       "roomHashes": {
         "l0/Garage": "e3d0f1f9bd34c3f0",
         "l0/Garage Front": "7cb4cd38b7033e41",
-        "l1/Living Room": "8a2f7fbe1f1017dc",
+        "l1/Living Room": "e230f5e6abb7b382",
         "l1/Kitchen": "6ba6f159f0ea70a6",
         "l1/Dining": "00aeba34c0567fe2",
         "l1/Foyer": "81d13947aa7e073d",
@@ -543,7 +544,7 @@
         "l2/Guest Bedroom": "d4e4195b73f4fbb8",
         "l2/Hall Bath": "fdbc8b4c5790ccb8",
         "l2/Study": "87cc9888b65a2a89",
-        "l2/Kids Room": "e5918b5a68ab7c6a"
+        "l2/Kids Room": "d95dc6ee76ec02d6"
       }
     },
     "payorote": {
@@ -561,46 +562,46 @@
     "riverbend": {
       "rooms": 17,
       "items": 148,
-      "sha256": "06b31c9ffa0ab87a6caeca2540319358ab4a00d5ab49e518390acc5f1eb4cc5f",
+      "sha256": "9b5dd177853719a76031808b7953621ecc540bba818c054099eecca09b327dc9",
       "roomHashes": {
         "l1/Two-Car Garage": "60f15e0d61421095",
         "l1/Mudroom & Laundry": "b75ef8b2e21096b3",
         "l1/Kitchen": "e1dc2319f12dbfea",
-        "l1/Dining": "dcc02f583d8db7d9",
-        "l1/Formal Living": "cf22deb3ed2c2add",
-        "l1/Foyer & Stair Hall": "e4a3ab06904cebf1",
-        "l1/Family Room": "c2389abd00f280ee",
+        "l1/Dining": "cf4645c8c189d4b6",
+        "l1/Formal Living": "a1b2d923f7d40d16",
+        "l1/Foyer & Stair Hall": "34d35faba9fc849d",
+        "l1/Family Room": "68a86d0bf9fc7cad",
         "l2/Primary Suite": "45c4f682283c3e11",
         "l2/Primary Bath": "8f3781a7b79720c1",
         "l2/Upper Hall": "8e57da989e31ff40",
         "l2/Family Bath": "c6fd688310901280",
         "l2/Landing": "98200fb98c6aae62",
         "l2/East Hall": "bb7b3795091c82df",
-        "l2/Bedroom Two": "cb984e5f7de02581",
-        "l2/Nursery": "b0ce4e66e8d4894b",
+        "l2/Bedroom Two": "8207e82164b051eb",
+        "l2/Nursery": "bbde822e54d1e7fe",
         "l2/Bedroom Three": "842becc584281159",
-        "l2/Guest Bedroom": "a482302937702d25"
+        "l2/Guest Bedroom": "fccf4e47b809ab62"
       }
     },
     "seraphine": {
       "rooms": 16,
       "items": 134,
-      "sha256": "a156793169910658470ad09d33ce9a38ef5bfa041e32a664e1f832022afe1172",
+      "sha256": "b7132b4b4e8801550d0fd556762fd4cc0c38da270c93abbe4aea71b0a8556cc7",
       "roomHashes": {
         "l1/Entry Hall": "58139a21a7c885e3",
         "l1/Master Suite": "a595099ae34e55e5",
         "l1/Kitchen": "2921dcbdfb89d780",
         "l1/Dining": "60d9dd6754609237",
         "l1/Chess Hall": "c3e6d085e64d310d",
-        "l1/Living Room": "c81bea6a48306eff",
+        "l1/Living Room": "6450e6e08876e9ce",
         "l1/Library": "575db74770a48011",
         "l2/Dark Bedroom": "6c715f9b3b107959",
         "l2/Dark Bath": "18753439a8457957",
         "l2/Guest Room": "7b33c82da26b47b4",
         "l2/Family Bath": "1e351912737a944c",
-        "l2/Girl's Room": "209ef9974a9bfbd2",
-        "l2/Boy's Room": "2fd42d8981fca1c6",
-        "l2/Nursery": "b6de0fba89128d05",
+        "l2/Girl's Room": "63bb57ef76289fc7",
+        "l2/Boy's Room": "cf2c8e39579b50c2",
+        "l2/Nursery": "b75229b9071cd088",
         "l2/Landing Lounge": "56cef32e5ecf775b",
         "l2/Stair Landing": "288e6182f3d8c740"
       }
@@ -608,15 +609,15 @@
     "starter18k": {
       "rooms": 7,
       "items": 54,
-      "sha256": "d34ff741468f0efc97d3b56d3dcbcd3cdb3e3ab5eac50681015b852fc915dc55",
+      "sha256": "d3fc89c6d438b5351aa4185ef777b527013682d204d7c03d09b3177a28663747",
       "roomHashes": {
-        "l1/Living Room": "a3fd14d9b0b3e395",
+        "l1/Living Room": "d9e2e71c2bbd30d9",
         "l1/Kitchen": "a5be5320bc198cc4",
-        "l1/Dining": "a02129eebfef147b",
+        "l1/Dining": "36da259ef106ad00",
         "l1/Entry Vestibule": "85475beccd1ad60c",
         "l1/Bathroom": "91aed6fb16726a15",
         "l1/Family Bedroom": "816d2334208aef1a",
-        "l1/Kids Zone": "65c05a1a39e62310"
+        "l1/Kids Zone": "3eaf442867d9249e"
       }
     },
     "studio-loft": {
@@ -638,9 +639,9 @@
     "sunnyhome": {
       "rooms": 9,
       "items": 68,
-      "sha256": "71b28fbe57f2f26a56d47f35bf1f784e273140928434e7211f101da8d280e206",
+      "sha256": "ce19bc5b11d02560e260e1489b120858d9e291228f291f88d2e2ad2a164bcf43",
       "roomHashes": {
-        "l1/Library Lounge": "7cda1ffab3ca490d",
+        "l1/Library Lounge": "5c6153b8184ef52b",
         "l1/Dining": "563ad9ccac7528b5",
         "l1/Kitchen": "5e6ff9ce22e5fce2",
         "l1/Stair Hall": "da1345876f7bafb4",
@@ -654,7 +655,7 @@
     "two-bed-flat": {
       "rooms": 14,
       "items": 64,
-      "sha256": "15315f70003a3ad5a16794bac916857973f4d39bcadb04af114c777d5c69e62d",
+      "sha256": "467db4eda4faccd9002a96075bb2c2964e30254e017136dcb469bee1b32ca3bd",
       "roomHashes": {
         "l1/Stair Lobby": "e64aa1d4ad3b2cf0",
         "l2/Entry Hall": "2b27894c9591bde0",
@@ -664,7 +665,7 @@
         "l2/Dining Room": "5e251cc7ad1a4ba4",
         "l2/Kitchen": "12547e4aa46b890d",
         "l2/Primary Bedroom": "3fa812f08015ccde",
-        "l2/Kids' Room": "fd1a615182a3da37",
+        "l2/Kids' Room": "caaa3aff9d44ef8d",
         "l2/Bathroom": "f2247dd0198a1272",
         "l2/Laundry": "d714a66293c36259",
         "l2/Front Balcony": "182eba0052fa7d50",
@@ -695,7 +696,7 @@
     "vanilla": {
       "rooms": 15,
       "items": 108,
-      "sha256": "059ffd82dce98257ca21f87e046bb490e33fe328716ce7e504f94b10770388f2",
+      "sha256": "7605e4cd2ad85bd87562419f738e83d38bcf7e1c47b2d9f1743c49f8e4e36b72",
       "roomHashes": {
         "l1/Greenhouse": "dda1f060b8343360",
         "l1/Library": "71ef6e0f39ded4be",
@@ -704,7 +705,7 @@
         "l1/Stair Hall": "2b5b5adaffd86a64",
         "l1/Laundry": "20eab86d0d56c709",
         "l1/Powder Room": "c9bc76666f6c68a8",
-        "l1/Living & Dining": "1c0bf2fd641ac707",
+        "l1/Living & Dining": "edc3ea53fcc0641a",
         "l1/Kitchen": "69559cc69bec2659",
         "l1/Foyer": "e17973917715c521",
         "l2/Landing": "bcd7cebdeb1e85f6",
@@ -717,12 +718,12 @@
     "walkup-duplex": {
       "rooms": 16,
       "items": 91,
-      "sha256": "8a9ea48e24f27c0c1f165a6e32e66a4d6ba0863dc33dfc4b47ea3f25b27742bd",
+      "sha256": "26eb884eecba3755ccba70283f5809754afd28c78c2aa14eb60f7f9b71d15d12",
       "roomHashes": {
         "l1/Tower Lobby": "9c77937398a77834",
         "l2/Entry": "1f44de7b89928d2a",
         "l2/Stair Hall": "54909b2ef20e95d0",
-        "l2/Living Room": "d37734bfe529571c",
+        "l2/Living Room": "32ae62b00fc78002",
         "l2/Kitchen & Dining": "5ebf96f298491104",
         "l2/Powder Room": "97c8c4af2c844729",
         "l2/Back Balcony": "94f643842cb9af40",
@@ -740,8 +741,8 @@
   },
   "fleet": {
     "houses": 36,
-    "rooms": 482,
-    "items": 3224,
-    "sha256": "4bffb447f500dc928f595861d6954b9d8dc9ab8dd70df00285339d6c1450780e"
+    "rooms": 483,
+    "items": 3234,
+    "sha256": "4a3200dbc200694c18538fb61303568ef53d12388ae4d3ae16dc16cb747fb82e"
   }
 }

@@ -148,10 +148,16 @@ function planRoofModel(spec, rf) {
       W.z0 = Math.max(O.z0, Math.min(...rs.map(r => r.z))); W.z1 = Math.min(O.z1, Math.max(...rs.map(r => r.z + r.d)));
     }
   }
+  // The cottage's entry and window bay stop at their own eaves, below the rest of the
+  // ground floor. Their footprint supports the deck. Only taller walls should cut it.
+  const ground = spec.id === 'onestory' && clip && (type === 'gable' || type === 'hip') ? levels[0] : null;
+  const support = ground?.footprint?.find(r => r.h !== undefined && Math.abs((ground.y || 0) + r.h - y) < 0.05
+    && inR((W.x0 + W.x1) / 2, (W.z0 + W.z1) / 2, r));
   // A side abuts when a storey whose walls rise past this eave stands just beyond it (a wing roof against the
   // upper floor, a lean-to against the house): no overhang there, and a roof that reaches into that storey
   // stops at its wall. (S2: a volume of any storey with its own height `h` rises too — a tower over its wing.)
-  const rising = levels.filter(l => l !== lv && (l.y || 0) < y + 0.05 && (l.y || 0) + (l.knee !== undefined ? l.knee : (l.height || 2.8)) > y + 0.05).flatMap(l => l.footprint || [])
+  const rising = levels.filter(l => l !== lv && (l.y || 0) < y + 0.05 && (l.y || 0) + (l.knee !== undefined ? l.knee : (l.height || 2.8)) > y + 0.05)
+    .flatMap(l => l.footprint || []).filter(r => r !== support)
     .concat(levels.flatMap(l => (l.footprint || []).filter(r => r.h !== undefined && (l.y || 0) < y + 0.05 && (l.y || 0) + r.h > y + 0.05)));
   const abut: Record<Side, boolean> = { N: false, S: false, E: false, W: false };
   for (const s of SIDES) {
@@ -219,13 +225,15 @@ function planRoofModel(spec, rf) {
   for (const s of SIDES) { drop[s] = sweep.has(s) ? ov[s] * tS[s] : Math.min(ov[s] * tS[s], DROP); heel[s] = ov[s] * tS[s] - drop[s]; }
   // height of a face's underside above the eave elevation: `heel` on its own wall line, rising inward
   const plane = (s: Side, x: number, z: number) => (s === 'S' ? W.z1 - z : s === 'N' ? z - W.z0 : s === 'E' ? W.x1 - x : x - W.x0) * tS[s] + heel[s];
-  const under = (x: number, z: number) => (faces.length ? Math.min(...faces.map(s => plane(s, x, z))) : 0);
+  // A flat-topped hip tucks the bay under the main gutter. The entry keeps its full gable.
+  const crown = support && hip ? heel.S : Infinity;
+  const under = (x: number, z: number) => (faces.length ? Math.min(crown, ...faces.map(s => plane(s, x, z))) : 0);
   const T = type === 'flat' ? 0.22 : type === 'aframe-glass' ? 0.06 : 0.14 / Math.cos(pitch);   // vertical deck thickness
   const topAt = (x: number, z: number) => y + (type === 'flat' ? 0.22 : under(Math.min(o.x1, Math.max(o.x0, x)), Math.min(o.z1, Math.max(o.z0, z))) + T);
   // S2 clip: where a storey stands up through the roof's plan (not just against a side), the deck is cut round it
   const holes: Rect[] = !clip ? [] : rising.map(r => ({ x0: Math.max(o.x0, r.x), x1: Math.min(o.x1, r.x + r.w), z0: Math.max(o.z0, r.z), z1: Math.min(o.z1, r.z + r.d) }))
     .filter(h => h.x1 - h.x0 > 0.3 && h.z1 - h.z0 > 0.3);
-  return { rf, type, y, lv, W, o, ov, abut, pitch, t, tS, T, faces, plane, under, topAt, hip, ridgeX, high, low, heel, ends, rakes, holes, clip };
+  return { rf, type, y, lv, W, o, ov, abut, pitch, t, tS, T, faces, plane, under, topAt, hip, ridgeX, high, low, heel, ends, rakes, holes, clip, crown, insetTrim: !!support };
 }
 
 
@@ -373,6 +381,15 @@ export function buildRoofs(spec, deps) {
       for (const q of faces) if (q !== s) poly = clip(poly, p => plane(s, p[0], p[1]) - plane(q, p[0], p[1]));
       return { s, poly };
     }).filter(r => r.poly.length >= 3);
+    // Keep the existing eave and cap segments (and their shot-world boxes) independent
+    // of the continuous deck and soffit above the cottage's two projections.
+    const edges = m.insetTrim ? regions.flatMap(r => subtractRects(r.poly, [W, ...m.holes]).map(poly => ({ s: r.s, poly }))) : null;
+    if (Number.isFinite(m.crown)) {
+      let flat = rect;
+      for (const s of faces) flat = clip(flat, ([x, z]) => m.crown - plane(s, x, z));
+      regions = regions.map(({ s, poly }) => ({ s, poly: clip(poly, ([x, z]) => plane(s, x, z) - m.crown) }));
+      regions.push({ s: null, poly: flat });
+    }
     // S2 clip: a storey standing up through the roof's plan cuts the deck (convex pieces round each hole)
     if (m.holes.length) regions = regions.flatMap(r => subtractRects(r.poly, m.holes).map(poly => ({ s: r.s, poly })));
     const top: number[] = [], topUV: number[] = [], bot: number[] = [], rim: number[] = [];
@@ -391,12 +408,17 @@ export function buildRoofs(spec, deps) {
     const sinP = Math.sin(m.pitch);
     const sinOf = (s: Side) => (m.tS[s] === t ? sinP : Math.sin(Math.atan(m.tS[s])));
     for (const { s, poly } of regions) {
-      const lift = (p: P2, dy = 0) => V3(p[0], plane(s, p[0], p[1]) + dy, p[1]);
+      const lift = (p: P2, dy = 0) => V3(p[0], (s ? plane(s, p[0], p[1]) : m.crown) + dy, p[1]);
       for (let i = 1; i < poly.length - 1; i++) {
         const tr = tri(top, lift(poly[0], T), lift(poly[i], T), lift(poly[i + 1], T), true);
-        for (const v of tr) topUV.push(along(s) === 0 ? v.x : v.z, (v.y - T - heel[s]) / sinOf(s));   // metres: u along the eave, v up the slope from the wall line
+        for (const v of tr) {
+          if (s) topUV.push(along(s) === 0 ? v.x : v.z, (v.y - T - heel[s]) / sinOf(s));   // metres: u along the eave, v up the slope from the wall line
+          else topUV.push(v.x, W.z1 - v.z);
+        }
         if (!isGlass) tri(bot, lift(poly[0]), lift(poly[i]), lift(poly[i + 1]), false);
       }
+    }
+    for (const { s, poly } of edges ?? regions) {
       for (let i = 0; i < poly.length; i++) {
         const a = poly[i], b = poly[(i + 1) % poly.length];
         if (Math.hypot(b[0] - a[0], b[1] - a[1]) < 1e-4) continue;

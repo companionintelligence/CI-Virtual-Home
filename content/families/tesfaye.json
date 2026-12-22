@@ -146,14 +146,15 @@
         "from": "front"
       },
       "popup": {
-        "title": "A parcel climbs the tower",
-        "body": "A parcel with the Companion Core waits at the front door. Bruk carries it up the glass stair tower to the kitchen counter."
+        "title": "Bruk brings the parcel upstairs",
+        "body": "Bruk collects the Companion Core at the front door. He carries the parcel up the stairs to the kitchen counter."
       },
       "film": true
     },
     {
       "id": "ftue-unbox",
       "chapter": "ftue",
+      "member": "selam",
       "category": "setup",
       "segment": "consumer",
       "anchor": {
@@ -232,8 +233,8 @@
       },
       "popup": {
         "kind": "phone",
-        "title": "Pick the first agents and apps",
-        "body": "In the Companion Hub store, Hana picks Hermes and Dawit picks OpenClaw, and Companion Memory comes along. The family adds Vikunja and Gitea, then walks away.",
+        "title": "Hana and Dawit choose their apps",
+        "body": "In the Companion Hub store, Hana picks Hermes and Dawit chooses OpenClaw. Companion Memory comes with them. The family adds Vikunja and Gitea.",
         "note": "Installing apps uses the internet.",
         "phone": {
           "header": "Companion Hub",
@@ -286,6 +287,7 @@
           "GitHub"
         ]
       },
+      "service": "github",
       "capability": "host private Git repositories, pull requests and issues on your Core",
       "anchor": {
         "role": "dining-table",
@@ -303,11 +305,11 @@
         "side": "right"
       },
       "popup": {
-        "title": "Dawit gives the rota a history",
-        "body": "Dawit pushes the lake club's boat rota to Gitea from the round table. The repository sits on the Core, not on a rented code host.",
+        "title": "Dawit's boat rota",
+        "body": "At the round table, Dawit works on the lake club's boat rota. Gitea keeps the script and its history on the Core.",
         "chips": [
           "Gitea",
-          "replaces GitHub"
+          "alternative to GitHub"
         ]
       },
       "film": true
@@ -324,6 +326,7 @@
           "Google Drive"
         ]
       },
+      "service": "google-drive",
       "capability": "scan and file your paperwork; it reads every page, tags it and makes it searchable",
       "anchor": {
         "role": "counter",
@@ -334,11 +337,11 @@
         "side": "right"
       },
       "popup": {
-        "title": "One word finds the boiler letter",
-        "body": "A boiler service letter and a school trip form go through Paperless-ngx on the Core. Every page is read and tagged, so either turns up by a word on it.",
+        "title": "Hana finds the boiler letter",
+        "body": "Hana scans the boiler letter and a school trip form into Paperless-ngx. It reads and tags the pages. Now she can search for ‘boiler’.",
         "chips": [
           "Paperless-ngx",
-          "replaces Google Drive"
+          "alternative to Google Drive"
         ]
       }
     },
@@ -383,15 +386,16 @@
       "category": "privacy",
       "segment": "consumer",
       "app": {
-        "id": "gitea",
+        "id": "open-webui",
         "replaces": [
-          "GitHub"
+          "ChatGPT"
         ]
       },
+      "service": "chatgpt",
       "with": [
-        "open-webui"
+        "gitea"
       ],
-      "capability": "host private Git repositories, pull requests and issues on your Core",
+      "capability": "chat with models running on your own Core, from any browser",
       "anchor": {
         "role": "dining-table",
         "room": "kitchen",
@@ -408,11 +412,11 @@
         "side": "left"
       },
       "popup": {
-        "title": "The rota slips by a week",
-        "body": "The rota script slips a week at new year. Dawit asks a model on the Core through Open WebUI, where the chat stays by default. The fix goes into Gitea.",
+        "title": "January’s rota slips a week",
+        "body": "The boat rota is out by a week. Dawit asks the Core's model for help through Open WebUI. He saves his fix in Gitea.",
         "chips": [
-          "Gitea",
-          "replaces GitHub"
+          "Open WebUI",
+          "alternative to ChatGPT"
         ]
       }
     },
@@ -423,10 +427,13 @@
       "category": "food",
       "segment": "consumer",
       "app": {
-        "id": "kitchenowl",
-        "replaces": []
+        "id": "homehub",
+        "replaces": [
+          "Cozi"
+        ]
       },
-      "capability": "a shared grocery list, recipe book and meal planner for the household",
+      "service": "cozi",
+      "capability": "keep a shared household shopping list",
       "anchor": {
         "role": "dining-table",
         "room": "dining",
@@ -444,9 +451,10 @@
       },
       "popup": {
         "title": "Teff flour joins the list",
-        "body": "At the long loggia table on Saturday morning, Hana plans the week's dinners in KitchenOwl. Dawit adds teff flour and lentils to the one list, which sits on the Core.",
+        "body": "At the long loggia table on Saturday morning, Hana plans the week’s dinners. Dawit adds teff flour and lentils to their shared HomeHub list on the Core.",
         "chips": [
-          "KitchenOwl"
+          "HomeHub",
+          "alternative to Cozi"
         ]
       }
     },
@@ -457,12 +465,13 @@
       "category": "home",
       "segment": "consumer",
       "app": {
-        "id": "vikunja",
+        "id": "donetick",
         "replaces": [
-          "Todoist"
+          "Tody"
         ]
       },
-      "capability": "lists, boards and calendars for tasks, with reminders and recurring jobs",
+      "service": "tody",
+      "capability": "assign and track household chores and recurring tasks, with NFC tag completion",
       "anchor": {
         "role": "garden"
       },
@@ -472,10 +481,10 @@
       },
       "popup": {
         "title": "Dawit sows the balcony herbs",
-        "body": "On the balcony off the primary bedroom, Dawit sows herbs in the planter. He sets a fortnightly watering job in Vikunja, and it comes back on the family board.",
+        "body": "On the balcony off the primary bedroom, Dawit sows herbs in the planter. He sets a recurring job in Donetick to check the soil every morning.",
         "chips": [
-          "Vikunja",
-          "replaces Todoist"
+          "Donetick",
+          "alternative to Tody"
         ]
       }
     },
@@ -491,6 +500,7 @@
           "Google Photos"
         ]
       },
+      "service": "google-photos",
       "capability": "browse and share your photo library, with automatic tagging, without uploading it anywhere",
       "anchor": {
         "role": "couch",
@@ -509,11 +519,11 @@
         "side": "right"
       },
       "popup": {
-        "title": "Bruk picks his best frame",
-        "body": "Contact sheets cover the coffee table as Bruk picks his best frame. PhotoPrism tags and sorts the originals on the Core, without uploading them anywhere.",
+        "title": "Bruk chooses a portfolio photo",
+        "body": "Bruk chose PhotoPrism over Google Photos for his portfolio. It tags the originals on his Core. From the sofa, he compares his favourites.",
         "chips": [
           "PhotoPrism",
-          "replaces Google Photos"
+          "alternative to Google Photos"
         ]
       },
       "film": true
@@ -530,6 +540,7 @@
           "Google Home"
         ]
       },
+      "service": "google-home",
       "capability": "control and automate your smart home from one place, locally",
       "anchor": {
         "role": "room",
@@ -545,7 +556,7 @@
         "body": "Before Bruk's practice, Dawit saves the pendant lamp and the floor lamp as one scene in Home Assistant. Home Assistant runs on the Core and needs no cloud account.",
         "chips": [
           "Home Assistant",
-          "replaces Google Home"
+          "alternative to Google Home"
         ]
       }
     },
@@ -561,6 +572,7 @@
           "Spotify"
         ]
       },
+      "service": "spotify",
       "capability": "stream your own music collection to any device",
       "anchor": {
         "role": "music",
@@ -583,7 +595,7 @@
         "body": "After Thursday's practice at the upright piano, Bruk saves the takes to the music folder, and Navidrome lists them. Hana plays one back from the kitchen.",
         "chips": [
           "Navidrome",
-          "replaces Spotify"
+          "alternative to Spotify"
         ]
       }
     },
@@ -599,6 +611,7 @@
           "Notion"
         ]
       },
+      "service": "notion",
       "capability": "the Obsidian note app in your browser; notes stay as local Markdown files",
       "anchor": {
         "role": "couch",
@@ -621,7 +634,7 @@
         "body": "After critique day, Bruk types his tutor's comments on the portfolio into Obsidian. It runs in a browser session, and the notes are Markdown files on the Core.",
         "chips": [
           "Obsidian",
-          "replaces Notion"
+          "alternative to Notion"
         ]
       }
     },
@@ -637,6 +650,7 @@
           "Todoist"
         ]
       },
+      "service": "todoist",
       "capability": "lists, boards and calendars for tasks, with reminders and recurring jobs",
       "anchor": {
         "role": "couch",
@@ -654,11 +668,11 @@
         "side": "left"
       },
       "popup": {
-        "title": "The airport run changes hands",
-        "body": "On the den sofa, Hana gives Dawit the airport run for her mother's flight. Vikunja holds the board on the Core, so nothing needs chasing.",
+        "title": "Who's picking up Hana's mother?",
+        "body": "Hana's mother is flying in. From the den sofa, Hana assigns the airport pickup to Dawit on the family's shared Vikunja board.",
         "chips": [
           "Vikunja",
-          "replaces Todoist"
+          "alternative to Todoist"
         ]
       },
       "film": true
@@ -675,6 +689,7 @@
           "Microsoft Office"
         ]
       },
+      "service": "microsoft-office",
       "capability": "write, draw and plan together",
       "anchor": {
         "role": "room",
@@ -685,11 +700,11 @@
         "side": "right"
       },
       "popup": {
-        "title": "Two people, one paragraph",
-        "body": "Hana and Bruk edit one paragraph of his exhibition statement together. The CryptPad pad lives on the Core, so there is only one copy and nothing to send.",
+        "title": "Bruk revises his exhibition statement",
+        "body": "Bruk wants a second opinion on his exhibition statement. He and Hana edit the same paragraph together in CryptPad on the Core.",
         "chips": [
           "CryptPad",
-          "replaces Microsoft Office"
+          "alternative to Microsoft Office"
         ]
       }
     },
@@ -738,10 +753,16 @@
       "category": "kids",
       "segment": "consumer",
       "app": {
-        "id": "jupyterlab",
-        "replaces": []
+        "id": "grist",
+        "replaces": [
+          "Airtable"
+        ]
       },
-      "capability": "write and run notebooks, code and data in a browser, on your Core",
+      "service": "airtable",
+      "with": [
+        "jupyterlab"
+      ],
+      "capability": "a spreadsheet-database with real Python formulas, stored as a SQLite file you can copy",
       "anchor": {
         "role": "telescope",
         "room": "living",
@@ -763,9 +784,10 @@
       },
       "popup": {
         "title": "Selam tallies coots from the loft",
-        "body": "On a holiday morning, Selam trains the telescope on the pond and tallies the coots for biology. Each tally goes into a JupyterLab notebook that runs on the Core.",
+        "body": "On a holiday morning, Selam trains the telescope on the pond. She records the coot count in Grist, then plots the week’s totals in a JupyterLab notebook.",
         "chips": [
-          "JupyterLab"
+          "Grist",
+          "alternative to Airtable"
         ]
       }
     },
@@ -781,6 +803,7 @@
           "Kindle"
         ]
       },
+      "service": "kindle",
       "capability": "manage and read books, comics and PDFs, with covers and details filled in",
       "anchor": {
         "role": "bookshelf",
@@ -799,11 +822,11 @@
         "side": "left"
       },
       "popup": {
-        "title": "Selam opens her poetry book",
-        "body": "Selam's Spanish poem is due on Friday. She opens the poetry collection in BookLore and turns to the poem's page. BookLore keeps the books on the Core.",
+        "title": "Selam's poetry homework",
+        "body": "At the low bookshelf, Selam opens the family's poetry collection in BookLore. She turns to the Spanish poem she needs for Friday.",
         "chips": [
           "BookLore",
-          "replaces Kindle"
+          "alternative to Kindle"
         ],
         "note": "BookLore fetches covers and details from outside."
       },
@@ -821,6 +844,7 @@
           "Google Translate"
         ]
       },
+      "service": "google-translate",
       "capability": "translate text and documents on your own Core",
       "anchor": {
         "role": "bookshelf",
@@ -839,11 +863,11 @@
         "side": "right"
       },
       "popup": {
-        "title": "A line of poetry stumps Selam",
-        "body": "A line of the Spanish poem still stumps Selam. LibreTranslate translates it on the Core, its language models downloaded once, and she writes her own version.",
+        "title": "Translating a tricky line",
+        "body": "Selam tries a tricky line in LibreTranslate before writing her own version. The Core translates it using language models she downloaded once.",
         "chips": [
           "LibreTranslate",
-          "replaces Google Translate"
+          "alternative to Google Translate"
         ]
       }
     },
@@ -861,8 +885,8 @@
         "eye": "aerial"
       },
       "popup": {
-        "title": "One Core above the lily pond",
-        "body": "Tasks, photos, code and questions, all on one Companion Core above the lily pond."
+        "title": "From the kitchen to the loft",
+        "body": "The Companion Core in the kitchen holds the boat rota, Bruk's photos and the poetry collection Selam reads upstairs."
       },
       "film": true
     }
@@ -877,7 +901,7 @@
   "notes": [
     "The house has no TV, no desk and no kitchen island or breakfast bar. The Core stands on the kitchen counter; the media beat is at the sofa, with the piano and the loft daybed beside it.",
     "Chapter order is the walk: kitchen, loggia, the balcony planter off the primary bedroom, then salon, den and the loft. The garden anchor is the bedroom-floor balcony, not the pool terrace.",
-    "Open WebUI sits in with, never as the beat app: its chip replaces ChatGPT trips cap-parity. Gitea carries the replaces chip in kitchen-model.",
+    "Dawit asks the local model about the rota in Open WebUI and saves the fix in Gitea.",
     "Fennel is Hermes with Companion Memory connected; Bramble is OpenClaw. No cloud key anywhere. Dawit's boat rota is a lake club side project, never employer code.",
     "Home Assistant: the lamps are network devices only; no Zigbee, no energy claim. The LibreTranslate beat carries downloaded once. Navidrome scans a music folder; it has no upload.",
     "Film (eight beats): delivery, plug-in, hello, kitchen-gitea, living-photos, den-tasks, loft-lookup, outro. Companion Memory is not named in the film. Obsidian is Bruk's only; Selam's reading-list beat was cut."

@@ -49,6 +49,10 @@ export default async function shipPlayer(ctx: ShipCtx): Promise<void> {
   const cssPath = path.join(ctx.ROOT, CSS_SOURCE);
   if (!fs.existsSync(cssPath)) { ctx.problem(`player: ${CSS_SOURCE} is missing`); return; }
   const css = `portal/story.css?v=${hash10(fs.readFileSync(cssPath))}`;
+  // Bundle the small interaction sheets once, keyed by their actual contents.
+  const dir = path.dirname(cssPath);
+  const demos = fs.readdirSync(dir).filter(f => /^demo-.*\.css$/.test(f)).sort().map(f => fs.readFileSync(path.join(dir, f), 'utf8')).join('\n');
+  const demoCss = demos && ctx.addFile(`story/demos.${hash10(demos)}.css`, demos);
   const table = readJson(path.join(ctx.ROOT, 'content', 'story', 'roles.json'));
   const strict = !ctx.partial;           // the production site: every family has a fresh, voiced tour
   const media = readMedia(ctx.ROOT);     // story v2: the real logos (absent manifest: the card wears none)
@@ -82,6 +86,11 @@ export default async function shipPlayer(ctx: ShipCtx): Promise<void> {
         console.log(`${msg} (a draft tour: fine here, refused on the production site)`);
       }
       const rs: any = joinRuntime(story, voice, bake);
+      // Older stories used categorical comparisons. Keep the app name and
+      // reserve service comparisons for the reviewed “alternative to” copy.
+      for (const beat of rs.beats) {
+        if (beat.popup.chips) beat.popup.chips = beat.popup.chips.filter((chip: string) => !/^replaces /i.test(chip));
+      }
       // the clips, as URLs. audio.mts ships them from content/families (or $CI_STORY_FAMILIES_DIR); a family whose files sit elsewhere (the test
       // families) is shipped here, by the same call: a clip is named by the hash of its bytes, so shipping it twice is the same file.
       for (const [id, c] of Object.entries<any>(rs.audio)) {
@@ -94,6 +103,7 @@ export default async function shipPlayer(ctx: ShipCtx): Promise<void> {
       // (the bake's notes name beats and pose problems: they are for the person baking, not the page)
       if (rs.track && rs.track.stats) rs.track.stats.notes = [];
       rs.css = css;
+      if (demoCss) rs.demoCss = demoCss;
       // story v2: the real logos of the apps this tour names, so the card can wear one beside the chip that names the app (a screenshot is never in the tour)
       if (media) {
         const ids = new Set<string>();

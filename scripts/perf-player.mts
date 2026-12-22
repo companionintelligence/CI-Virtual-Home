@@ -1,7 +1,7 @@
 #!/usr/bin/env -S node --experimental-strip-types
 // Runtime profile of the live player (room-creator.html?mode=view) — a benchmark, not a gate.
 //
-//   node --experimental-strip-types scripts/perf-player.mts [--mode bench|attr|load|raf|profile|census] [options]
+//   node --experimental-strip-types scripts/perf-player.mts [--mode bench|attr|load|story-entry|raf|profile|census] [options]
 //   (from a scratch copy: add --root <repo checkout with node_modules>; --json <file> keeps every row; --headed true to watch)
 //   --query <string>   appended to the player URL, e.g. --query no=glass,lightguard,shadowcache,batch,compile: switches a
 //                      live-only feature off for A/B (the player's ?no= kill switches), or --query 'no=glass&foo=1'.
@@ -9,7 +9,7 @@
 //   --out <file.md>    the run as markdown: a header line (date, commit, uptime, dpr, throttle, query) and the rows as a table
 //
 // It drives the real player in Chromium with the real GPU flags (portal-lib's LAUNCH_ARGS: --use-angle=metal on a Mac),
-// at a fixed 1280 x 720 viewport, served like scripts/test-portal.mts serves it (portal-lib's serve()). Nothing in the
+// at 1280 x 720 (story-entry uses a 390 x 844 phone), served like scripts/test-portal.mts serves it (portal-lib's serve()). Nothing in the
 // repo is edited: every measurement hook is injected from here (an init script wraps requestAnimationFrame; after the
 // house is built, renderer.render is wrapped on the instance). The wrappers are outside the product frame: they read
 // performance.now around it and never feed a value back into what is drawn.
@@ -52,6 +52,10 @@
 //   profile a V8 CPU profile (CDP, 0.2 ms) of the same two loops: top functions by self time, and material.version bumps per frame.
 //   census  no timing: lights by kind, shadow casters, meshes, materials, glass, renderer context attributes, per house x --defaults.
 //   load    time to first frame and to interactive, network cold, plus JS heap, per house (--runs).
+//   story-entry   Open the built gallery's featured links (--dir dist, all homes unless --houses, touch, DPR 1).
+//           Milliseconds from navigation to player ready, first draw, requested beat, featured card and demo control.
+//           inputMs is the demo request to its next animation frame. Neither frame mark measures GPU presentation.
+//           node --experimental-strip-types scripts/perf-player.mts --mode story-entry --runs 3 --json /tmp/tours.json
 //
 // OUTPUT  a table on stdout; --json <file> writes every row. `uptime` is printed at the start and after every row: a
 // timing taken while the load average moved by more than 2x is flagged (~) and should be re-run.
@@ -69,9 +73,10 @@ const ROOT = path.resolve(args.root || (fs.existsSync(path.join(HERE, 'portal-li
 const { loadPlaywright, LAUNCH_ARGS, serve, stubGoogleFonts } = await import(path.join(ROOT, 'scripts', 'portal-lib.mts'));
 
 const MODE = args.mode || 'bench';
-const HOUSES = (args.houses || 'cutestarter').split(',').filter(Boolean);
+const STORY_ENTRY = MODE === 'story-entry';
+const HOUSES = (args.houses || (STORY_ENTRY ? '' : 'cutestarter')).split(',').filter(Boolean);
 const DEFAULTS = (args.defaults || '1').split(',').map(Number);
-const DPRS = (args.dpr || '2').split(',').map(Number);
+const DPRS = (args.dpr || (STORY_ENTRY ? '1' : '2')).split(',').map(Number);
 const THROTTLES = (args.throttle || '1').split(',').map(Number);
 const SCENARIOS = (args.scenarios || 'shot,orbit,idle').split(',').filter(Boolean);
 const RUNS = Number(args.runs || 5);
@@ -79,7 +84,7 @@ const WINDOW = Number(args.window || 5000), FRAMES = Number(args.frames || 240),
 const SHOT = args.shot || 'door-to-core';
 const SYNC = args.sync !== 'false', SYNC_FRAMES = Number(args['sync-frames'] || 40), ADAPT = args.adapt === 'true';
 const W = 1280, H = 720;
-const DIR = path.resolve(args.dir || ROOT), BASE = args.base || '/';
+const DIR = path.resolve(args.dir || (STORY_ENTRY ? path.join(ROOT, 'dist') : ROOT)), BASE = args.base || (STORY_ENTRY ? '/ci-virtual-home/' : '/');
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
 const load1 = () => os.loadavg()[0];
 const out: any[] = [];
@@ -573,6 +578,106 @@ async function loadMode() {
   }
 }
 
+// ------------------------------------------------------------------------------------------ mode: story-entry
+// Use the viewer's own marks. The generic load probe also sees WebGL work done to prepare the sky.
+async function storyEntryMode() {
+  const gallery = fs.readFileSync(path.join(DIR, 'index.html'), 'utf8');
+  const tours = new Map<string, URL>();
+  for (const [, href] of gallery.matchAll(/data-tour="([^"]+)"/g)) {
+    const url = new URL(href.replaceAll('&amp;', '&'), srv.url());
+    const q = url.searchParams, house = q.get('house');
+    if (url.origin !== srv.origin || q.get('entry') !== 'gallery' || !house || !q.get('family') || !q.get('beat')) continue;
+    if (QUERY) url.search += '&' + QUERY;
+    tours.set(house, url);
+  }
+  if (!tours.size) throw new Error(`No featured gallery links in ${DIR}/index.html`);
+  if (!HOUSES.length) HOUSES.push(...tours.keys());
+  for (const id of HOUSES) if (!tours.has(id)) throw new Error(`No featured gallery entry for ${id}`);
+
+  const metrics = ['ready', 'firstDraw', 'beatAt', 'featureVisible', 'controlVisible', 'demoRequest', 'demoFrame', 'inputMs'];
+  log(`# perf-player story-entry  ${new Date().toISOString()}  ${DIR}  390x844 touch, ms, network cold\n# uptime ${execSync('uptime').toString().trim()}`);
+  log(['house', 'dpr', 'cpu', 'run', 'requested beat', 'actual beat', ...metrics, 'status', 'load'].join('\t'));
+  for (const house of HOUSES) for (const dpr of DPRS) for (const throttle of THROTTLES) {
+    const url = tours.get(house)!;
+    const requestedBeat = url.searchParams.get('beat')!;
+    const group = { house, family: url.searchParams.get('family'), requestedBeat, dpr, throttle };
+    const rows: any[] = [];
+    const report = (row: any, label: string) => {
+      out.push(row);
+      log([house, dpr, throttle, label, requestedBeat, row.beat || '-', ...metrics.map(k => f1(row[k])), row.error || 'ok', row.load?.join('->') || '-'].join('\t'));
+    };
+    for (let run = 0; run < RUNS; run++) {
+      const l0 = load1();
+      const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: dpr, isMobile: true, hasTouch: true });
+      const page = await ctx.newPage();
+      const errors: string[] = [];
+      page.on('pageerror', (e: Error) => errors.push(e.message.split('\n')[0]));
+      const row: any = { ...group, run };
+      try {
+        const cdp = await ctx.newCDPSession(page);
+        await cdp.send('Network.setCacheDisabled', { cacheDisabled: true });
+        if (throttle > 1) await cdp.send('Emulation.setCPUThrottlingRate', { rate: throttle });
+        const selector = '.vh .st-card:not([hidden]) .st-try';
+        await page.addInitScript(({ beat, selector }: { beat: string; selector: string }) => {
+          new MutationObserver((_, observer) => {
+            const root = document.querySelector<HTMLElement>('.vh');
+            if (!root || root.dataset.beat !== beat) return;
+            performance.mark('bench-correct-beat');
+            observer.disconnect();
+            // Observe in the page so the round trip to Playwright does not inflate the control time.
+            requestAnimationFrame(function checkControl() {
+              if (!root.isConnected || root.dataset.beat !== beat) return;
+              if (!root.hasAttribute('data-presenting') && document.querySelector(selector)?.checkVisibility({ opacityProperty: true, visibilityProperty: true })) {
+                performance.mark('bench-demo-visible');
+              } else requestAnimationFrame(checkControl);
+            });
+          }).observe(document, { subtree: true, attributes: true, attributeFilter: ['data-beat'] });
+        }, { beat: requestedBeat, selector });
+        await page.goto(url.href, { waitUntil: 'domcontentloaded', timeout: 90000 });
+        // The poster also lifts on a four-second fallback. Only the feature mark confirms the card was ready.
+        await page.waitForFunction(() => {
+          const state = document.documentElement.dataset.viewer;
+          return state === 'failed' || state === 'no-webgl' || document.querySelector('.vh[data-state="error"]') ||
+            (state === 'ready' && document.querySelector('.vh:not([data-presenting])'));
+        }, null, { timeout: 90000 });
+        const entry = await page.evaluate(() => {
+          const mark = (name: string) => performance.getEntriesByName(name, 'mark')[0]?.startTime ?? null;
+          return { ready: mark('vh-player-ready'), firstDraw: mark('vh-first-draw'), featureVisible: mark('vh-feature-visible'),
+            beatAt: mark('bench-correct-beat'), beat: document.querySelector<HTMLElement>('.vh')?.dataset.beat ?? null };
+        });
+        Object.assign(row, entry);
+        row.correctBeat = row.beat === requestedBeat;
+        row.presentationTimeout = row.ready !== null && row.featureVisible === null;
+        if (row.ready === null) throw new Error('Missing story entry ready mark');
+        if (row.presentationTimeout) throw new Error('Poster timeout before feature visibility');
+        if (!row.correctBeat || row.beatAt === null) throw new Error('Requested beat missing');
+        if (row.firstDraw === null) throw new Error('Missing first draw');
+        const waitMark = async (name: string) => {
+          const handle = await page.waitForFunction((key: string) => performance.getEntriesByName(key, 'mark')[0]?.startTime, name, { timeout: 5000 });
+          return handle.jsonValue();
+        };
+        row.controlVisible = await waitMark('bench-demo-visible');
+        await page.locator(selector).click({ timeout: 4000 });
+        row.demoRequest = await waitMark('vh-demo-request');
+        row.demoFrame = await waitMark('vh-demo-frame');
+        if (row.demoFrame < row.demoRequest) throw new Error('Demo frame preceded request');
+        row.inputMs = row.demoFrame - row.demoRequest;
+      } catch (e: any) {
+        errors.push(String(e.message).split('\n')[0]);
+      } finally { await ctx.close(); }
+      row.load = [Math.round(l0), Math.round(load1())];
+      if (errors.length) row.error = errors.join(' / ');
+      else rows.push(row);
+      report(row, String(run));
+    }
+    if (!rows.length) { report({ ...group, error: 'No complete run', median: true }, 'median'); continue; }
+    for (const [label, stat] of [['median', median], ['worst', (values: number[]) => Math.max(...values)]] as const) {
+      const values = Object.fromEntries(metrics.map(k => [k, stat(rows.map(r => r[k]))]));
+      report({ ...group, [label]: true, runs: rows.length, ...values }, label);
+    }
+  }
+}
+
 // ------------------------------------------------------------------------------------------ mode: raf
 // Where the player's frame goes beyond renderer.render in the tight loop: per (page variant x experiment), in the same
 // state (--view fly by default), the frame time of (a) our own requestAnimationFrame loop calling renderer.render once
@@ -733,7 +838,7 @@ function writeMarkdown(file: string) {
 }
 
 try {
-  if (MODE === 'bench') await bench(); else if (MODE === 'attr') await attr(); else if (MODE === 'load') await loadMode(); else if (MODE === 'raf') await rafMode(); else if (MODE === 'profile') await profileMode(); else if (MODE === 'census') await census(); else throw new Error(`--mode ${MODE}`);
+  if (MODE === 'bench') await bench(); else if (MODE === 'attr') await attr(); else if (MODE === 'load') await loadMode(); else if (STORY_ENTRY) await storyEntryMode(); else if (MODE === 'raf') await rafMode(); else if (MODE === 'profile') await profileMode(); else if (MODE === 'census') await census(); else throw new Error(`--mode ${MODE}`);
 } finally {
   if (args.out && args.out !== 'true') writeMarkdown(args.out);
   if (args.json) fs.writeFileSync(path.resolve(args.json), JSON.stringify({ when: new Date().toISOString(), uptime: execSync('uptime').toString().trim(), args, rows: out }, null, 1));

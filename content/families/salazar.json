@@ -107,6 +107,7 @@
     {
       "id": "ftue-delivery",
       "chapter": "ftue",
+      "member": "rafael",
       "category": "setup",
       "segment": "consumer",
       "anchor": {
@@ -130,6 +131,7 @@
     {
       "id": "ftue-unbox",
       "chapter": "ftue",
+      "member": "valeria",
       "category": "setup",
       "segment": "consumer",
       "anchor": {
@@ -193,6 +195,7 @@
     {
       "id": "ftue-pick",
       "chapter": "ftue",
+      "member": "rafael",
       "category": "setup",
       "segment": "consumer",
       "with": [
@@ -241,7 +244,7 @@
       },
       "popup": {
         "title": "Hazel says hello",
-        "body": "A first message goes to the agent Valeria named Hazel. Hazel answers from the Core beside her."
+        "body": "Valeria sends her first message to Hazel, the agent she named. Hazel replies from the Core beside her."
       },
       "say": {
         "speaker": "valeria",
@@ -261,26 +264,21 @@
           "GitHub"
         ]
       },
+      "service": "github",
       "capability": "host your own Git repositories, issues and pull requests on your Core",
       "anchor": {
-        "role": "desk",
-        "room": "office",
-        "fallback": [
-          {
-            "role": "core"
-          }
-        ]
+        "role": "core"
       },
       "camera": {
-        "framing": "medium",
+        "framing": "wide",
         "side": "left"
       },
       "popup": {
-        "title": "The invoice script ships",
-        "body": "A client waits on the invoice script. Rafael tags the release and pushes it to Forgejo. The repository sits on the Core, not on a rented code host.",
+        "title": "Rafael tags the invoice script",
+        "body": "A client needs the latest invoice script. Rafael tags the release in Forgejo, where he keeps the code and its history on the Core.",
         "chips": [
           "Forgejo",
-          "replaces GitHub"
+          "alternative to GitHub"
         ]
       },
       "film": true
@@ -307,8 +305,8 @@
         "side": "right"
       },
       "popup": {
-        "title": "Rafael hands Aspen a reading list",
-        "body": "Three libraries need a look. Aspen reads each release page in its own browser and writes up what changed. Rafael decides which ones to upgrade.",
+        "title": "Which libraries need an upgrade?",
+        "body": "Rafael asks Aspen to check three software libraries. Aspen reads the release notes in its browser and summarises the changes. Rafael decides which upgrades to make.",
         "chips": [
           "OpenClaw"
         ],
@@ -324,27 +322,32 @@
       "chapter": "nook",
       "member": "rafael",
       "category": "privacy",
-      "segment": "consumer",
+      "segment": "small-business",
       "app": {
-        "id": "jupyterlab",
-        "replaces": []
+        "id": "open-webui",
+        "replaces": [
+          "ChatGPT"
+        ]
       },
+      "service": "chatgpt",
       "with": [
-        "open-webui"
+        "jupyterlab"
       ],
-      "capability": "write and run notebooks, code and data in a browser, on your Core",
+      "capability": "chat with models running on your own Core, from any browser",
       "anchor": {
         "role": "core"
       },
       "camera": {
-        "framing": "close",
-        "side": "right"
+        "framing": "medium",
+        "side": "left",
+        "eye": "seated"
       },
       "popup": {
-        "title": "Rafael hunts for a missing row",
-        "body": "A quarterly total comes one row short. Rafael traces it in JupyterLab, then asks the Core’s model through Open WebUI, which answers from the hardware beside him.",
+        "title": "The script skips a day",
+        "body": "The March invoice looks short. Through Open WebUI, Rafael asks the Core’s model for a test. He runs it in JupyterLab and spots the missing day.",
         "chips": [
-          "JupyterLab"
+          "Open WebUI",
+          "alternative to ChatGPT"
         ]
       }
     },
@@ -360,6 +363,7 @@
           "Zapier"
         ]
       },
+      "service": "zapier",
       "capability": "connect your apps with workflows, with the data staying on your Core",
       "anchor": {
         "role": "room",
@@ -374,7 +378,7 @@
         "body": "Valeria adds a print order, and a flow Rafael built in n8n writes the packing slip. It runs on the Core, with no connector service in the middle.",
         "chips": [
           "n8n",
-          "replaces Zapier"
+          "alternative to Zapier"
         ]
       }
     },
@@ -390,6 +394,7 @@
           "Adobe Acrobat"
         ]
       },
+      "service": "adobe-acrobat",
       "capability": "merge, split, compress and convert PDFs on your own Core",
       "anchor": {
         "role": "room",
@@ -400,11 +405,11 @@
         "side": "left"
       },
       "popup": {
-        "title": "Timesheets travel behind the invoice",
-        "body": "A month of timesheets must travel behind one invoice. Rafael merges the pages in Stirling-PDF on the Core, then attaches the single file.",
+        "title": "One file for a month’s work",
+        "body": "Rafael needs to send a month of timesheets with his invoice. He uses Stirling-PDF on the Core to merge them into one attachment.",
         "chips": [
           "Stirling-PDF",
-          "replaces Adobe Acrobat"
+          "alternative to Adobe Acrobat"
         ]
       }
     },
@@ -420,6 +425,7 @@
           "Google Home"
         ]
       },
+      "service": "google-home",
       "capability": "control and automate your smart home from one place, locally",
       "anchor": {
         "role": "couch",
@@ -435,7 +441,7 @@
         "body": "On Saturday afternoon, the floor lamp’s smart bulb and the wall TV switch together in a scene Rafael built. Home Assistant itself needs no cloud account.",
         "chips": [
           "Home Assistant",
-          "replaces Google Home"
+          "alternative to Google Home"
         ]
       }
     },
@@ -451,6 +457,7 @@
           "Plex"
         ]
       },
+      "service": "plex",
       "capability": "stream your own movies, shows and music to every screen in the house",
       "anchor": {
         "role": "tv",
@@ -471,7 +478,7 @@
         "body": "The time-lapse of Valeria’s last canvas plays from Jellyfin on the Core to the wall TV. Rafael asks to see the blue wash again.",
         "chips": [
           "Jellyfin",
-          "replaces Plex"
+          "alternative to Plex"
         ]
       }
     },
@@ -487,6 +494,7 @@
           "AnyList"
         ]
       },
+      "service": "anylist",
       "capability": "track the pantry, shopping lists, recipes, chores and household habits in one place",
       "anchor": {
         "role": "counter",
@@ -498,11 +506,11 @@
         "side": "left"
       },
       "popup": {
-        "title": "The olive oil reaches the list",
-        "body": "The olive oil is nearly gone, so Valeria marks it low in Grocy. The shopping list on the Core gains a line, and Rafael adds lemons.",
+        "title": "Olive oil and lemons",
+        "body": "At the counter, Valeria notices they’re almost out of olive oil. She adds it to their shared list in Grocy. Rafael adds lemons.",
         "chips": [
           "Grocy",
-          "replaces AnyList"
+          "alternative to AnyList"
         ]
       },
       "film": true
@@ -514,12 +522,13 @@
       "category": "home",
       "segment": "consumer",
       "app": {
-        "id": "grocy",
+        "id": "donetick",
         "replaces": [
-          "AnyList"
+          "Tody"
         ]
       },
-      "capability": "track the pantry, shopping lists, recipes, chores and household habits in one place",
+      "service": "tody",
+      "capability": "assign and track household chores and recurring tasks, with NFC tag completion",
       "anchor": {
         "role": "fridge",
         "fallback": [
@@ -534,11 +543,11 @@
         "side": "right"
       },
       "popup": {
-        "title": "Recycling and compost swap hands",
-        "body": "This Sunday, Rafael takes the recycling and Valeria takes the compost. Grocy swaps the two jobs on the chore list, next to the pantry stock.",
+        "title": "Rafael takes the recycling",
+        "body": "By the fridge, Rafael checks their chore list in Donetick. This Sunday he takes the recycling and Valeria takes the compost.",
         "chips": [
-          "Grocy",
-          "replaces AnyList"
+          "Donetick",
+          "alternative to Tody"
         ]
       }
     },
@@ -554,6 +563,7 @@
           "Adobe Illustrator"
         ]
       },
+      "service": "adobe-illustrator",
       "capability": "draw logos, diagrams and line art as vector graphics, in your browser",
       "anchor": {
         "role": "easel",
@@ -574,10 +584,10 @@
       },
       "popup": {
         "title": "Valeria redraws the sketch",
-        "body": "A pencil sketch waits on the easel while Valeria traces it in Inkscape. The vector file for the next print edition is kept on the Core.",
+        "body": "Valeria used Adobe Illustrator for print editions. Today she traces her pencil sketch in Inkscape and saves the vector file on her Core.",
         "chips": [
           "Inkscape",
-          "replaces Adobe Illustrator"
+          "alternative to Adobe Illustrator"
         ]
       },
       "film": true
@@ -589,10 +599,16 @@
       "category": "creative",
       "segment": "small-business",
       "app": {
-        "id": "mazanoke",
-        "replaces": []
+        "id": "pairdrop",
+        "replaces": [
+          "AirDrop"
+        ]
       },
-      "capability": "resize and compress images in the browser",
+      "service": "airdrop",
+      "with": [
+        "mazanoke"
+      ],
+      "capability": "send files between phones and laptops on the same Wi-Fi",
       "anchor": {
         "role": "desk",
         "room": "bedroom",
@@ -608,10 +624,11 @@
         "side": "left"
       },
       "popup": {
-        "title": "Valeria shrinks the canvas photos",
-        "body": "On a bright morning Valeria shoots the finished canvases, then shrinks each photo in Mazanoke. The app resizes and compresses in her browser, and nothing is uploaded.",
+        "title": "Smaller canvas photos",
+        "body": "Valeria sends canvas photos from her phone to her laptop over the same Wi-Fi with PairDrop. She makes smaller copies in her browser with Mazanoke.",
         "chips": [
-          "Mazanoke"
+          "PairDrop",
+          "alternative to AirDrop"
         ]
       }
     },
@@ -627,6 +644,7 @@
           "Squarespace"
         ]
       },
+      "service": "squarespace",
       "capability": "run a website or blog on your own Core",
       "anchor": {
         "role": "desk",
@@ -646,11 +664,11 @@
         "side": "right"
       },
       "popup": {
-        "title": "The print page gets a draft",
-        "body": "At Valeria’s desk, Rafael builds the print page in WordPress and drops in her shrunken photos. The draft stays on the Core while Valeria reads it through.",
+        "title": "The print catalogue",
+        "body": "At Valeria’s desk, Rafael adds the smaller photos to a WordPress page. Valeria checks the draft on the Core to see how the prints look.",
         "chips": [
           "WordPress",
-          "replaces Squarespace"
+          "alternative to Squarespace"
         ]
       }
     },
@@ -703,6 +721,7 @@
           "Notion"
         ]
       },
+      "service": "notion",
       "capability": "the Obsidian note app in your browser; notes stay as local Markdown files",
       "anchor": {
         "role": "easel",
@@ -722,11 +741,11 @@
         "side": "right"
       },
       "popup": {
-        "title": "The green gets written down",
-        "body": "Beside the easel, Valeria writes down the green she mixed, in Obsidian. It runs in a browser session, and the note is a plain Markdown file on the Core.",
+        "title": "How to mix that green",
+        "body": "Valeria wants the same green for her next print. Beside the easel, she records the mix in Obsidian as a Markdown file on the Core.",
         "chips": [
           "Obsidian",
-          "replaces Notion"
+          "alternative to Notion"
         ]
       }
     },
@@ -742,6 +761,7 @@
           "Microsoft Office"
         ]
       },
+      "service": "microsoft-office",
       "capability": "the LibreOffice suite in your browser, saved on your Core",
       "anchor": {
         "role": "garden"
@@ -751,11 +771,11 @@
         "eye": "standing"
       },
       "popup": {
-        "title": "Rafael drafts a client proposal",
-        "body": "Beside the tulip planter, Rafael drafts a client proposal in LibreOffice, in his browser. Valeria reads the first line aloud, and he saves the file to the Core.",
+        "title": "A proposal read aloud",
+        "body": "On the deck by the planter, Rafael drafts a client proposal in LibreOffice. Valeria reads the opening aloud before he saves the file to the Core.",
         "chips": [
           "LibreOffice",
-          "replaces Microsoft Office"
+          "alternative to Microsoft Office"
         ]
       }
     },
@@ -766,10 +786,16 @@
       "category": "home",
       "segment": "consumer",
       "app": {
-        "id": "wanderer",
-        "replaces": []
+        "id": "endurain",
+        "replaces": [
+          "Strava"
+        ]
       },
-      "capability": "plan and map hiking and biking routes from GPX files",
+      "service": "strava",
+      "with": [
+        "wanderer"
+      ],
+      "capability": "track runs, rides and gear and see your fitness stats on your own server",
       "anchor": {
         "role": "patio-seat",
         "fallback": [
@@ -784,9 +810,10 @@
       },
       "popup": {
         "title": "Friday’s ride gets a route",
-        "body": "On the bench in the meadow, Valeria loads the lake path’s GPX file into Wanderer and traces Friday’s ride. Rafael adds a boathouse stop before she saves it.",
+        "body": "From the meadow bench, Valeria compares two lake rides in Endurain. She opens the shorter route in Wanderer and adds a boathouse stop for Friday.",
         "chips": [
-          "Wanderer"
+          "Endurain",
+          "alternative to Strava"
         ]
       }
     },
@@ -804,8 +831,8 @@
         "eye": "aerial"
       },
       "popup": {
-        "title": "One Core up in the branches",
-        "body": "A painter’s prints, a developer’s code and a shared pantry list sit on one Companion Core."
+        "title": "Two treehouse businesses",
+        "body": "Valeria’s print files and Rafael’s code share the Companion Core in the treehouse. So does their shopping list."
       },
       "film": true
     }
@@ -823,7 +850,7 @@
     "Both companions are OpenClaw (the plan's agent app). nook-aspen and loft-hazel open websites and carry the OpenClaw note; Valeria presses send on the framer's form herself.",
     "Walk: front steps, the Nook with the Core, the hearth room and kitchen on the same level, up to the studio loft, then the tulip planter on the deck and the ground-level bench in the meadow. The lot has planters on decks, no ground garden.",
     "Home Assistant switches a bulb and the TV only (network devices); no Zigbee stick and no energy claim. The kitchen has a counter and a bistro table, never an island.",
-    "Extra apps beyond the plan: JupyterLab with Open WebUI in with, n8n, Stirling-PDF, Jellyfin, Obsidian, LibreOffice. Open WebUI is never the beat app, so its ChatGPT chip never appears.",
+    "Extra apps beyond the plan: Open WebUI with JupyterLab, n8n, Stirling-PDF, Jellyfin, Obsidian, LibreOffice. Rafael asks a model on the Core for a test and runs it in JupyterLab.",
     "No Companion Memory, no Hermes: nothing here needs the chat-service note. Hello, Valeria's agent line, is the only say beside Aspen's.",
     "garden-ride anchors on the meadow bench, not the roof-terrace umbrella table. loft-shop anchors on the loft desk, since the bedroom role alone picks the Tree Bedroom. Mazanoke claims no storage."
   ]

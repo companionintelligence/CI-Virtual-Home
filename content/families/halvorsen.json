@@ -107,6 +107,7 @@
     {
       "id": "ftue-delivery",
       "chapter": "ftue",
+      "member": "mats",
       "category": "setup",
       "segment": "consumer",
       "anchor": {
@@ -123,13 +124,14 @@
       },
       "popup": {
         "title": "Mats carries the parcel in",
-        "body": "A parcel waits by the front door. Mats carries it in while Ingrid clears her desk for the Companion Core."
+        "body": "Ingrid clears space on her desk in the study by the front door. Mats carries in the parcel with their Companion Core."
       },
       "film": true
     },
     {
       "id": "ftue-unbox",
       "chapter": "ftue",
+      "member": "ingrid",
       "category": "setup",
       "segment": "consumer",
       "anchor": {
@@ -139,8 +141,8 @@
         "framing": "medium"
       },
       "popup": {
-        "title": "Ingrid lifts out the Core",
-        "body": "Inside: the Companion Core, a power cable, a quick-start guide and a recovery USB drive. Ingrid sets the Core on her desk, in sight of the door."
+        "title": "A place on Ingrid’s desk",
+        "body": "Ingrid lifts the Core onto her desk. Mats unpacks the power cable, the quick-start guide and the recovery USB drive."
       }
     },
     {
@@ -159,14 +161,15 @@
         "wake": true
       },
       "popup": {
-        "title": "Plug it in",
-        "body": "Mats plugs in the cable, and Ingrid presses the button. The Companion Core wakes and opens its own Wi-Fi network."
+        "title": "Ingrid switches on the Core",
+        "body": "Mats connects the power cable. Ingrid presses the button, and the Companion Core opens its own Wi-Fi network."
       },
       "film": true
     },
     {
       "id": "ftue-join",
       "chapter": "ftue",
+      "member": "ingrid",
       "category": "setup",
       "segment": "consumer",
       "anchor": {
@@ -179,7 +182,7 @@
       "popup": {
         "kind": "phone",
         "title": "Ingrid joins from her phone",
-        "body": "On her phone, Ingrid opens the Wi-Fi settings and joins the Core’s own network. Then she chooses the home network.",
+        "body": "Ingrid opens the Wi-Fi settings on her phone. She joins the Core’s network first, then selects their home Wi-Fi.",
         "phone": {
           "header": "Wi-Fi",
           "rows": [
@@ -193,6 +196,7 @@
     {
       "id": "ftue-pick",
       "chapter": "ftue",
+      "member": "mats",
       "category": "setup",
       "segment": "consumer",
       "with": [
@@ -208,8 +212,8 @@
       },
       "popup": {
         "kind": "phone",
-        "title": "Two agents get their names",
-        "body": "In the Companion Hub store, Ingrid and Mats pick OpenClaw, and Ingrid approves its link to Companion Memory. The family names the agents Rosemary and Thyme.",
+        "title": "Rosemary for Ingrid, Thyme for Mats",
+        "body": "They choose OpenClaw, Twenty and Kimai in the Companion Hub store. Ingrid names her agent Rosemary and connects Companion Memory. Mats calls his agent Thyme.",
         "note": "Installing apps uses the internet.",
         "phone": {
           "header": "Companion Hub",
@@ -242,11 +246,11 @@
       },
       "popup": {
         "title": "Rosemary says hello",
-        "body": "Ingrid greets Rosemary, the agent the family named. Rosemary answers from the Core on Ingrid’s desk."
+        "body": "Ingrid has changes to make after a client meeting. She sends her first message to Rosemary, her new agent."
       },
       "say": {
         "speaker": "ingrid",
-        "text": "I am Rosemary. What comes first today?"
+        "text": "Hello, Ingrid. Which booking has changed?"
       },
       "film": true
     },
@@ -264,6 +268,7 @@
           "Salesforce"
         ]
       },
+      "service": "salesforce",
       "capability": "keep customers, deals and custom fields in a CRM you host yourself",
       "anchor": {
         "role": "core"
@@ -273,11 +278,11 @@
         "side": "right"
       },
       "popup": {
-        "title": "A walkthrough changes the deal",
-        "body": "The venue walkthrough moves a client’s date and headcount. Ingrid lists the changes. Rosemary edits the deal in Twenty on the Core, and Ingrid checks each field before it stands.",
+        "title": "The guest count changes",
+        "body": "After the venue visit, Ingrid gives Rosemary a new date and headcount. Rosemary updates the deal in Twenty on Ingrid’s Core. Ingrid checks both fields.",
         "chips": [
           "Twenty",
-          "replaces Salesforce"
+          "alternative to Salesforce"
         ]
       },
       "film": true
@@ -289,10 +294,13 @@
       "category": "productivity",
       "segment": "small-business",
       "app": {
-        "id": "ci-planning",
-        "replaces": []
+        "id": "vikunja",
+        "replaces": [
+          "Todoist"
+        ]
       },
-      "capability": "plan tasks and time blocks in one local file on your Core",
+      "service": "todoist",
+      "capability": "lists, boards and calendars for tasks, with reminders and recurring jobs",
       "anchor": {
         "role": "room",
         "room": "office",
@@ -308,10 +316,11 @@
         "side": "left"
       },
       "popup": {
-        "title": "Ingrid picks which client goes first",
-        "body": "Two clients want the same Saturday. Ingrid gives the morning to the first walkthrough. Companion Planning holds the second client’s follow-ups, in one local file on the Core.",
+        "title": "Two requests for the same morning",
+        "body": "Two clients want Saturday morning. Ingrid books one visit and sets a reminder in Vikunja to call the other before lunch.",
         "chips": [
-          "Companion Planning"
+          "Vikunja",
+          "alternative to Todoist"
         ]
       }
     },
@@ -327,6 +336,7 @@
           "Adobe Acrobat"
         ]
       },
+      "service": "adobe-acrobat",
       "capability": "merge, split, compress and convert PDFs on your own Core",
       "anchor": {
         "role": "bookshelf",
@@ -343,11 +353,11 @@
         "side": "right"
       },
       "popup": {
-        "title": "The venue wants one file",
-        "body": "The venue manager asks for one file. Ingrid merges the run sheet, floor plan and supplier list in Stirling-PDF on her Core. Then she prints a copy.",
+        "title": "One PDF for the venue",
+        "body": "Ingrid combines the schedule, floor plan and supplier list with Stirling-PDF on her Core. The venue gets one file. She prints a copy for herself.",
         "chips": [
           "Stirling-PDF",
-          "replaces Adobe Acrobat"
+          "alternative to Adobe Acrobat"
         ]
       }
     },
@@ -358,12 +368,13 @@
       "category": "privacy",
       "segment": "small-business",
       "app": {
-        "id": "twenty",
+        "id": "baserow",
         "replaces": [
-          "Salesforce"
+          "Airtable"
         ]
       },
-      "capability": "keep customers, deals and custom fields in a CRM you host yourself",
+      "service": "airtable",
+      "capability": "build a no-code database for orders, inventory or projects",
       "anchor": {
         "role": "core"
       },
@@ -372,11 +383,11 @@
         "side": "left"
       },
       "popup": {
-        "title": "Ingrid files the anniversary guest list",
-        "body": "The anniversary guest list holds names, addresses and seating notes. Ingrid keeps it in Twenty, on the Core, where a hosted CRM would have held it.",
+        "title": "Seats for the anniversary dinner",
+        "body": "Who’s sitting together at the anniversary dinner? Ingrid checks her guest list in Baserow. Two cousins have the same name but different table numbers.",
         "chips": [
-          "Twenty",
-          "replaces Salesforce"
+          "Baserow",
+          "alternative to Airtable"
         ]
       }
     },
@@ -387,10 +398,13 @@
       "category": "home",
       "segment": "consumer",
       "app": {
-        "id": "yuvomi",
-        "replaces": []
+        "id": "baikal",
+        "replaces": [
+          "Google Calendar"
+        ]
       },
-      "capability": "a family planner with a shared calendar, tasks, shopping and meals",
+      "service": "google-calendar",
+      "capability": "a small CalDAV and CardDAV server for your calendars and contacts",
       "anchor": {
         "role": "couch"
       },
@@ -399,10 +413,11 @@
         "from": "front"
       },
       "popup": {
-        "title": "The week fits on one calendar",
-        "body": "Sunday morning on the sofa, Ingrid and Mats put her site visits and his client calls into one Yuvomi calendar. The calendar lives in a database on the Core.",
+        "title": "Site visits and client calls",
+        "body": "On Sunday they compare diaries on the sofa. Mats adds his calls to their calendar. Baikal syncs both phones so they can spot clashes with Ingrid’s site visits.",
         "chips": [
-          "Yuvomi"
+          "Baikal",
+          "alternative to Google Calendar"
         ]
       }
     },
@@ -418,6 +433,7 @@
           "Google Home"
         ]
       },
+      "service": "google-home",
       "capability": "control and automate your smart home from one place, locally, without a cloud account",
       "anchor": {
         "role": "tv",
@@ -432,11 +448,11 @@
         "side": "left"
       },
       "popup": {
-        "title": "Mats gives the lamps a scene",
-        "body": "Saturday afternoon, Mats picks one Home Assistant scene before the film, and the pendant lamps by the TV dim. Home Assistant runs it from the Core, with no cloud account.",
+        "title": "One tap for movie night",
+        "body": "Mats used Google Home for movie night. Now one tap in Home Assistant closes the curtains, dims the lights and starts the film. The scene runs locally.",
         "chips": [
           "Home Assistant",
-          "replaces Google Home"
+          "alternative to Google Home"
         ]
       },
       "film": true
@@ -448,10 +464,13 @@
       "category": "food",
       "segment": "consumer",
       "app": {
-        "id": "yuvomi",
-        "replaces": []
+        "id": "grocy",
+        "replaces": [
+          "AnyList"
+        ]
       },
-      "capability": "a family planner with a shared calendar, tasks, shopping and meals",
+      "service": "anylist",
+      "capability": "track the pantry, shopping lists, recipes, chores and household habits in one place",
       "anchor": {
         "role": "range",
         "fallback": [
@@ -465,10 +484,11 @@
         "side": "left"
       },
       "popup": {
-        "title": "Wednesday’s dinner needs dill",
-        "body": "The herb pots hold rosemary and thyme but no dill. Mats, cooking on Wednesday, adds it to the shared Yuvomi list, and Ingrid adds lemons from her study.",
+        "title": "Dill for dinner",
+        "body": "The herb pots hold rosemary and thyme. Mats needs dill for dinner, so he adds it to their Grocy list. Ingrid adds lemons from her study.",
         "chips": [
-          "Yuvomi"
+          "Grocy",
+          "alternative to AnyList"
         ]
       }
     },
@@ -484,6 +504,7 @@
           "Splitwise"
         ]
       },
+      "service": "splitwise",
       "capability": "split shared costs and settle up with the fewest payments",
       "anchor": {
         "role": "kitchen-island",
@@ -498,11 +519,11 @@
         "side": "right"
       },
       "popup": {
-        "title": "Ingrid settles the crew lunch",
-        "body": "Back home after set-up day, Ingrid enters the crew lunch in Spliit at the breakfast bar. It works out the fewest payments to settle up.",
+        "title": "Splitting the crew’s lunch bill",
+        "body": "Who owes what for lunch? Ingrid used to put the bill in Splitwise. Now Spliit on her Core works out who pays whom.",
         "chips": [
           "Spliit",
-          "replaces Splitwise"
+          "alternative to Splitwise"
         ]
       },
       "film": true
@@ -519,6 +540,7 @@
           "GitHub"
         ]
       },
+      "service": "github",
       "capability": "host your own Git repositories, issues and pull requests on your Core",
       "anchor": {
         "role": "desk",
@@ -535,11 +557,11 @@
         "side": "right"
       },
       "popup": {
-        "title": "A fix goes up before lunch",
-        "body": "A bug fix is ready before lunch, so Mats pushes it to Forgejo. The repository and its issues sit on the Core, not on a rented code host.",
+        "title": "A bug fix before lunch",
+        "body": "Mats moves a client project from GitHub to Forgejo. He pushes a fix from upstairs. The code and bug reports sit together on the Core in Ingrid’s study.",
         "chips": [
           "Forgejo",
-          "replaces GitHub"
+          "alternative to GitHub"
         ]
       }
     },
@@ -550,13 +572,16 @@
       "category": "privacy",
       "segment": "consumer",
       "app": {
-        "id": "jupyterlab",
-        "replaces": []
+        "id": "open-webui",
+        "replaces": [
+          "ChatGPT"
+        ]
       },
+      "service": "chatgpt",
       "with": [
-        "open-webui"
+        "jupyterlab"
       ],
-      "capability": "write and run notebooks, code and data in a browser, on your Core",
+      "capability": "chat with models running on your own Core, from any browser",
       "anchor": {
         "role": "desk",
         "room": "office",
@@ -572,10 +597,11 @@
         "side": "left"
       },
       "popup": {
-        "title": "Mats asks about a failing test",
-        "body": "A test fails and Mats cannot see why. He reruns it in JupyterLab, then asks a model on the Core through Open WebUI. The chat stays there by default.",
+        "title": "Mats investigates a failing test",
+        "body": "A test fails in JupyterLab. Mats reruns it on one screen and asks a local model for help through Open WebUI. The chat stays on his Core by default.",
         "chips": [
-          "JupyterLab"
+          "Open WebUI",
+          "alternative to ChatGPT"
         ]
       }
     },
@@ -588,9 +614,10 @@
       "app": {
         "id": "forgejo",
         "replaces": [
-          "GitHub"
+          "GitLab (SaaS)"
         ]
       },
+      "service": "gitlab",
       "capability": "host your own Git repositories, issues and pull requests on your Core",
       "anchor": {
         "role": "bookshelf",
@@ -607,11 +634,11 @@
         "side": "left"
       },
       "popup": {
-        "title": "A request comes up the stairs",
-        "body": "Ingrid calls up the stairs that her seating plans should print on one sheet. Mats opens an issue in Forgejo, and it waits on the Core beside the code.",
+        "title": "A one-page seating plan",
+        "body": "Ingrid calls up the stairs. Can the seating plan fit on one printed page? Mats adds her request to Forgejo alongside the code.",
         "chips": [
           "Forgejo",
-          "replaces GitHub"
+          "alternative to GitLab"
         ]
       },
       "film": true
@@ -623,10 +650,16 @@
       "category": "small-business",
       "segment": "small-business",
       "app": {
-        "id": "kimai",
-        "replaces": []
+        "id": "invoice-ninja",
+        "replaces": [
+          "FreshBooks"
+        ]
       },
-      "capability": "track time per project and client, with reports",
+      "service": "freshbooks",
+      "with": [
+        "kimai"
+      ],
+      "capability": "send invoices and quotes, track expenses and time, and get paid",
       "anchor": {
         "role": "desk",
         "room": "office",
@@ -642,10 +675,11 @@
         "side": "left"
       },
       "popup": {
-        "title": "Monday starts with a timer",
-        "body": "Monday morning, Mats starts a Kimai timer before the first ticket. His hours are grouped by client, so the report is ready when he writes the invoice.",
+        "title": "Hours for the next invoice",
+        "body": "Mats starts a Kimai timer with his first ticket on Monday. On Friday he checks the hours for each client and prepares the bills in Invoice Ninja.",
         "chips": [
-          "Kimai"
+          "Invoice Ninja",
+          "alternative to FreshBooks"
         ]
       }
     },
@@ -677,15 +711,15 @@
         "side": "right"
       },
       "popup": {
-        "title": "Thyme fills in the forgotten hours",
-        "body": "On Thursday Mats forgets the timer. He lists the afternoon’s tasks, and Thyme opens Kimai in its own browser and enters the hours. Mats reads them before he invoices.",
+        "title": "The afternoon without a timer",
+        "body": "Mats forgot to start the timer. He lists Thursday’s hours for Thyme. The agent enters them in Kimai, ready for Mats to check before invoicing.",
         "chips": [
           "Kimai"
         ]
       },
       "say": {
         "speaker": "mats",
-        "text": "The hours are entered. Please read every line."
+        "text": "Thursday’s hours are in. Do they match your notes?"
       }
     },
     {
@@ -697,9 +731,10 @@
       "app": {
         "id": "home-assistant",
         "replaces": [
-          "Google Home"
+          "Amazon Alexa"
         ]
       },
+      "service": "amazon-alexa",
       "capability": "control and automate your smart home from one place, locally, without a cloud account",
       "anchor": {
         "role": "garden",
@@ -710,11 +745,11 @@
         "side": "right"
       },
       "popup": {
-        "title": "The planters get a morning timer",
-        "body": "Beside the front door, a Wi-Fi plug now powers the planters’ drip pump. Ingrid sets a seven o’clock start, and Home Assistant runs it from the Core.",
+        "title": "Watering the planters before work",
+        "body": "Ingrid sets a seven o’clock start in Home Assistant for the planters by the front door. The Core switches on the drip pump through a Wi-Fi plug.",
         "chips": [
           "Home Assistant",
-          "replaces Google Home"
+          "alternative to Amazon Alexa"
         ]
       }
     },
@@ -725,10 +760,13 @@
       "category": "home",
       "segment": "consumer",
       "app": {
-        "id": "yuvomi",
-        "replaces": []
+        "id": "donetick",
+        "replaces": [
+          "Tody"
+        ]
       },
-      "capability": "a family planner with a shared calendar, tasks, shopping and meals",
+      "service": "tody",
+      "capability": "assign and track household chores and recurring tasks, with NFC tag completion",
       "anchor": {
         "role": "pool",
         "fallback": [
@@ -742,10 +780,11 @@
         "from": "front"
       },
       "popup": {
-        "title": "Pool day goes on the board",
-        "body": "Pool day is Saturday, and skimming is the first card on the shared Yuvomi board. Mats ticks it off once the water is clear.",
+        "title": "Before the first swim",
+        "body": "Mats skims the pool on Saturday morning. When the water is clear, he marks the chore done in Donetick. Next Saturday it’s Ingrid’s turn.",
         "chips": [
-          "Yuvomi"
+          "Donetick",
+          "alternative to Tody"
         ]
       }
     },
@@ -763,14 +802,14 @@
         "eye": "aerial"
       },
       "popup": {
-        "title": "One Core serves both studies",
-        "body": "Ingrid works below and Mats above, and both studies share one Companion Core."
+        "title": "Two studies, one household",
+        "body": "The Core on Ingrid’s desk holds her guest lists, Mats’s code and the calendar they plan together every Sunday."
       },
       "film": true
     }
   ],
   "closing": {
-    "body": "Two studies, two businesses and one household can share a Companion Core at home. Start in the Companion Hub store.",
+    "body": "Which routine would you run at home? Compare apps in Companion Hub and check which devices they support.",
     "cta": {
       "label": "See Companion Core",
       "url": "https://ci.computer/core"
@@ -778,7 +817,7 @@
   },
   "notes": [
     "The ground-floor Study has no desk item in the spec: the Core stands on its own desk there. Ingrid's beats anchor on the core, the bookshelf and the room; Mats's use the writing desk and the dual-monitor arm upstairs.",
-    "up-model uses JupyterLab as the beat app with Open WebUI in with: the Open WebUI replaces ChatGPT chip trips cap-parity. No cloud key is mentioned; the model is the one on the Core.",
+    "In up-model Mats reruns the test in JupyterLab and asks a local model for help through Open WebUI. No cloud key is mentioned; the model is the one on the Core.",
     "Both agents are OpenClaw and work only in Twenty and Kimai, apps on the Core with a web interface; no beat opens an outside website, so the OpenClaw website note is not carried.",
     "garden-plants assumes a Wi-Fi plug on a drip line for the forecourt planters; it is not in the 3D scene. Home Assistant is network devices only, no Zigbee stick.",
     "Sleeping is never told. Nobody is shown asleep and no beat frames the bed."

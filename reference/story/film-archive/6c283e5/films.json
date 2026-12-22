@@ -1,0 +1,83 @@
+{
+  "v": 1,
+  "families": {
+    "brennan": {
+      "sound": false,
+      "durationMs": 104500,
+      "inputsSha": "e9e61046a7a55202795a5dee307213cba6ee2b27bb0de6cae98d6b7f17454f57",
+      "vtt": "film/captions.758409b988.vtt",
+      "aspects": {
+        "16x9": {
+          "file": "brennan.16x9.silent.009726c975.mp4",
+          "sha256": "009726c9759f8695f9f8a0eab6e03fd306514bbe981eb50c7155f5e8c606bda4",
+          "bytes": 17548602,
+          "width": 1920,
+          "height": 1080,
+          "durationMs": 104500,
+          "poster": "film/poster.28d97cc8df.jpg"
+        },
+        "9x16": {
+          "file": "brennan.9x16.silent.7f105a6885.mp4",
+          "sha256": "7f105a688551734ef826e5ac772a7b1cf8c5243ce571f69b12a7fc100a1ff9b6",
+          "bytes": 17166026,
+          "width": 1080,
+          "height": 1920,
+          "durationMs": 104500,
+          "poster": "film/poster-9x16.aa4fbc2cf6.jpg"
+        }
+      }
+    },
+    "brennan-hollin": {
+      "sound": false,
+      "durationMs": 106067,
+      "inputsSha": "421c2658feb2cdf6f65bef8f05f74c4e15b88dd7cabc2f52d80f780709fb6c1c",
+      "vtt": "film/captions.6588d764d2.vtt",
+      "aspects": {
+        "16x9": {
+          "file": "brennan-hollin.16x9.silent.b5c26b1f88.mp4",
+          "sha256": "b5c26b1f885e9cfbb7b078d593868f0f6e9805183074c9d22fd4eafb4bc0257b",
+          "bytes": 15747299,
+          "width": 1920,
+          "height": 1080,
+          "durationMs": 106067,
+          "poster": "film/poster.503a1ade2f.jpg"
+        },
+        "9x16": {
+          "file": "brennan-hollin.9x16.silent.ce47b9c0a6.mp4",
+          "sha256": "ce47b9c0a6f0b044ceb80bfcae5596dcadb72a690ca6c97d7ee6eff8cbea36cb",
+          "bytes": 14606446,
+          "width": 1080,
+          "height": 1920,
+          "durationMs": 106067,
+          "poster": "film/poster-9x16.133139b941.jpg"
+        }
+      }
+    },
+    "brennan-merrow": {
+      "sound": false,
+      "durationMs": 106167,
+      "inputsSha": "e600551d9fbc01da92760a35db3f91f729d3ac9a0ab1589ceedb6fcd176e901d",
+      "vtt": "film/captions.cb8b882501.vtt",
+      "aspects": {
+        "16x9": {
+          "file": "brennan-merrow.16x9.silent.a700942560.mp4",
+          "sha256": "a70094256031da37fde2053dc4ec79d9df69f22d79646074192003e86844cff7",
+          "bytes": 15755068,
+          "width": 1920,
+          "height": 1080,
+          "durationMs": 106167,
+          "poster": "film/poster.89637f3236.jpg"
+        },
+        "9x16": {
+          "file": "brennan-merrow.9x16.silent.8ff2fce2ee.mp4",
+          "sha256": "8ff2fce2eec3a333b3059f666d4ad54e85a6562fccf01e5a502b75b97e881c05",
+          "bytes": 15273526,
+          "width": 1080,
+          "height": 1920,
+          "durationMs": 106167,
+          "poster": "film/poster-9x16.3170393928.jpg"
+        }
+      }
+    }
+  }
+}

@@ -45,7 +45,13 @@
       }
       // the player's own title from the start (the static one above is the editor's), then the home's
       document.title = 'Virtual homes · Companion Intelligence';
-      if (/^[a-z0-9-]+$/.test(id)) d.style.setProperty('--vh-poster', 'url("' + new URL('./portal/thumbs/' + id + '.webp', location.href).href + '")');
+      // Filled only in the curated build. Never guess an interior URL from a visitor's query.
+      var featured = /* SHOWCASE_ENTRIES */ [];
+      var inside = q.get('entry') === 'gallery' && featured.some(function (s) {
+        return s.id === id && s.beat === q.get('beat') && s.slug === q.get('family');
+      });
+      if (inside) d.dataset.interior = id;
+      if (/^[a-z0-9-]+$/.test(id)) d.style.setProperty('--vh-poster', 'url("' + new URL(inside ? './portal/showcase/' + id + '-inside.webp' : './portal/thumbs/' + id + '.webp', location.href).href + '")');
       document.write('<link rel="stylesheet" href="./portal/viewer.css">');
       // The list of homes, asked for now, beside three.js and the engine: the loader names the home long before
       // the player mounts, and viewer.ts and the page's first build take this promise instead of fetching again.
@@ -2010,13 +2016,17 @@
     import { TransformControls } from 'three/addons/TransformControls.js';
     import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
     import { createHouseBuilder } from './assets/house-builder.js';
+    import { dressPlatformBed, upholsterChair } from './assets/props/page-upholstery.js';
+    import { joinFloorSurfaces } from './assets/floor-junctions.js';
+    import { applyFeaturedSurfaces } from './assets/featured-surfaces.js';
     import { ensureBaked } from './assets/props/model-kit.js';   // OWNER bake: the lazy-chunk seam of the baked prop layer (a no-op while every family is eager)
     import { createVisibility, ISO_VIEW, placeIsoCamera } from './assets/visibility.js';
     import { trackFromV1, trackView } from './assets/shot-track.js';
     import { qaTrack, qaAspects } from './assets/shot-qa.js';
     import { doorAngleAt } from './assets/shot-doors.js';
     import { registerSceneCheck, runSceneChecks } from './assets/scene-qa/registry.js';   // the registry; the streams' checks load below (sceneChecksLoaded)
-    import { timingValid } from './assets/shot-path.js';
+    import { timingValid, createPresetSampler } from './assets/shot-path.js';
+    import { cameraClock } from './assets/camera-clock.js';
     import { createTextureLibrary } from './assets/textures.js';
     import { TIME_OF_DAY, TONE_EXPOSURE, lightingName, createSkyBaker, installSkyFog, GradeShader, createLighting, interiorWeight, storeysOf, GTAO_THICKNESS } from './assets/environment.js';
     import { installLightGuard } from './assets/light-guard.js';
@@ -2058,8 +2068,10 @@
       logarithmicDepthBuffer: false,
       powerPreference: 'high-performance'
     });
+    const compactViewer = new URLSearchParams(location.search).get('mode') === 'view' &&
+      (matchMedia('(pointer: coarse)').matches || navigator.deviceMemory <= 4);
     renderer.setSize(width, height);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, compactViewer ? Math.max(1, Math.sqrt(1250000 / (width * height))) : 2, 2));
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;   // applyLighting sets mapper and exposure per preset (assets/environment.ts)
@@ -2141,8 +2153,10 @@
     const sunLight = new THREE.DirectionalLight(0xfffaed, 2.2);
     sunLight.position.set(15, 22, 12);
     sunLight.castShadow = true;
-    sunLight.shadow.mapSize.width = 4096;
-    sunLight.shadow.mapSize.height = 4096;
+    const shadowSize = new URLSearchParams(location.search).get('mode') === 'view'
+      ? Math.min(renderer.capabilities.maxTextureSize, compactViewer ? 2048 : 4096)
+      : 4096;
+    sunLight.shadow.mapSize.set(shadowSize, shadowSize);
     sunLight.shadow.camera.near = 0.5;
     sunLight.shadow.camera.far = 60;
     const d = 16;
@@ -3333,8 +3347,9 @@
           tread.receiveShadow = true;
           group.add(tread);
 
-          // Steel mounting bracket under each tread
-          const bkt = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.04, treadD * 0.7), steelMat);
+          // The bracket projects 6 mm past each side of the inclined
+          // spine so the steel faces never coincide along the flight.
+          const bkt = new THREE.Mesh(new THREE.BoxGeometry(0.192, 0.04, treadD * 0.7), steelMat);
           bkt.position.set(0, stepY - 0.065, stepZ);
           group.add(bkt);
         }
@@ -4127,10 +4142,18 @@
         const screenMat = new THREE.MeshStandardMaterial({ map: tex, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 0.85, roughness: 0.55, envMapIntensity: 0.15 });
         group.userData.screen = timeline;
         const bezelMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.6, roughness: 0.35 });
-        const panel = new THREE.Mesh(new THREE.BoxGeometry(0.64, 0.38, 0.03), bezelMat); panel.position.set(0, 0.5, 0.02); panel.castShadow = true; group.add(panel);
-        const screen = new THREE.Mesh(new THREE.PlaneGeometry(0.61, 0.345), screenMat); screen.position.set(0, 0.5, 0.0045); screen.rotation.y = Math.PI; group.add(screen);   // faces −z, the chair's side
+        const panel = new THREE.Mesh(new THREE.BoxGeometry(0.64, 0.38, 0.024), bezelMat); panel.position.set(0, 0.5, 0.023); panel.castShadow = true; group.add(panel);
+        const screen = new THREE.Mesh(new THREE.PlaneGeometry(0.61, 0.345), screenMat); screen.position.set(0, 0.5, 0.007); screen.rotation.y = Math.PI; group.add(screen);   // faces −z, the chair's side
+        // A thin bezel around the display, with the backing 4 mm behind it.
+        for (const k of [-1, 1]) {
+          const side = new THREE.Mesh(new THREE.BoxGeometry(.015, .345, .006), bezelMat);
+          const edge = new THREE.Mesh(new THREE.BoxGeometry(.64, .0175, .006), bezelMat);
+          side.position.set(k*.3125, .5, .008);
+          edge.position.set(0, .5+k*.18125, .008);
+          group.add(side, edge);
+        }
         const standMat = new THREE.MeshStandardMaterial({ color: 0x475569, metalness: 0.9, roughness: 0.2 });
-        const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.4), standMat); pole.position.set(0, 0.2, 0.07); pole.castShadow = true; group.add(pole);
+        const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.438), standMat); pole.position.set(0, 0.231, 0.07); pole.castShadow = true; group.add(pole);
         const neck = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.04, 0.04), standMat); neck.position.set(0, 0.45, 0.05); group.add(neck);
         const base = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.012, 0.18), standMat); base.position.set(0, 0.006, 0.06); base.receiveShadow = true; group.add(base);
         return group;
@@ -4421,8 +4444,8 @@
         const cushionMat = new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.75 });
         cushionMat.userData.colorParam = true;
         [-0.7, 0.0, 0.7].forEach(cx => {
-          const c = new THREE.Mesh(new THREE.BoxGeometry(0.68 * k, 0.12, 0.72), cushionMat);
-          c.position.set(cx * k, 0.38, 0.05);
+          const c = new THREE.Mesh(new THREE.BoxGeometry(0.68 * k, 0.12, 0.68), cushionMat);
+          c.position.set(cx * k, 0.38, 0.07);
           group.add(c);
         });
 
@@ -4476,7 +4499,6 @@
         group.name = "Ergonomic Mesh Task Chair";
         group.userData = { category: "Furniture", tags: "chair, office" };
 
-        const chairMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.5 });
         const metalMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.85, roughness: 0.2 });
 
         // Base & Casters
@@ -4488,19 +4510,7 @@
         piston.position.y = 0.28;
         group.add(piston);
 
-        // Curved seat pan
-        const seat = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.06, 0.46), chairMat);
-        seat.position.set(0, 0.48, 0);
-        seat.castShadow = true;
-        group.add(seat);
-
-        // Mesh backrest
-        const back = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.52, 0.04), chairMat);
-        back.position.set(0, 0.78, -0.22);
-        back.rotation.x = -0.12;
-        back.castShadow = true;
-        group.add(back);
-
+        upholsterChair(THREE, group, 0x1e293b, true);
         return group;
       },
 
@@ -4537,19 +4547,19 @@
           return group;
         }
 
-        const frameGeo = new THREE.BoxGeometry(1.6, 0.65, 0.35);
         const frameMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.4, metalness: 0.6 });
         frameMat.userData.colorParam = true;
-        const frame = new THREE.Mesh(frameGeo, frameMat);
-        frame.position.y = 0.55;
-        frame.castShadow = true;
-        group.add(frame);
-
-        // Firebox cavity
-        const cavityGeo = new THREE.BoxGeometry(1.3, 0.45, 0.25);
-        const cavityMat = new THREE.MeshBasicMaterial({ color: 0x000000 });
-        const cavity = new THREE.Mesh(cavityGeo, cavityMat);
-        cavity.position.set(0, 0.55, 0.06);
+        // Leave the firebox open so the ember bed can be seen.
+        for (const k of [-1, 1]) {
+          const rail = new THREE.Mesh(new THREE.BoxGeometry(1.6, .10, .35), frameMat);
+          const post = new THREE.Mesh(new THREE.BoxGeometry(.15, .45, .35), frameMat);
+          rail.position.y = .55 + k*.275;
+          post.position.set(k*.725, .55, 0);
+          post.castShadow = rail.castShadow = true;
+          group.add(rail, post);
+        }
+        const cavity = new THREE.Mesh(new THREE.BoxGeometry(1.3, .45, .03), new THREE.MeshBasicMaterial({ color: 0x080606 }));
+        cavity.position.set(0, .55, -.16);
         group.add(cavity);
 
         // Ember stone bed with warm glow
@@ -4560,7 +4570,7 @@
           emissiveIntensity: 2.8
         });
         const ember = new THREE.Mesh(emberGeo, emberMat);
-        ember.position.set(0, 0.36, 0.06);
+        ember.position.set(0, 0.345, 0.06);
         group.add(ember);
 
         return group;
@@ -4692,12 +4702,13 @@
       // 19. Monolithic Kitchen Island with Waterfall Stone & Induction Cooktop
       // opts: { stools (default true), faucet (true), cooktop (true) } — the hero island leaves its stools off when the
       // room has its own (hero-build.ts). The top is at 0.94 m (userData.surfaceTop).
-      createKitchenIsland(w = 2.4, d = 0.9, stoneColor = 0xf1f5f9, { stools = true, faucet: withFaucet = true, cooktop: withCooktop = true } = {}) {
+      createKitchenIsland(w = 2.4, d = 0.9, stoneColor = 0xd5d7d8, { stools = true, faucet: withFaucet = true, cooktop: withCooktop = true } = {}) {
         const group = new THREE.Group();
         group.name = `Kitchen Island (${w}m × ${d}m)`;
         group.userData = { category: "Interiors", tags: "kitchen, island, dining", surfaceTop: 0.94 };
 
-        const stoneMat = new THREE.MeshStandardMaterial({ color: stoneColor, roughness: 0.25, metalness: 0.05 });
+        // Honed stone keeps the white worktop legible under the pendant lights.
+        const stoneMat = new THREE.MeshStandardMaterial({ color: stoneColor, roughness: 0.44, metalness: 0 });
         stoneMat.userData.colorParam = true;
         const cabinetMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.6 });
 
@@ -4709,15 +4720,14 @@
         group.add(top);
 
         // Left & Right Waterfall sides
-        // (the sides' front and back faces are the top's own planes: the sides get a copy of the stone with a depth bias, so one of the two wins)
-        const sideMat = stoneMat.clone(); sideMat.polygonOffset = true; sideMat.polygonOffsetFactor = 0; sideMat.polygonOffsetUnits = -4;
-        const leftWaterfall = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.90, d), sideMat);
-        leftWaterfall.position.set(-w / 2 + 0.04, 0.45, 0);
+        // The waterfall meets the underside of the 8 cm top at 86 cm.
+        const leftWaterfall = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.86, d), stoneMat);
+        leftWaterfall.position.set(-w / 2 + 0.04, 0.43, 0);
         leftWaterfall.castShadow = true;
         group.add(leftWaterfall);
 
-        const rightWaterfall = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.90, d), sideMat);
-        rightWaterfall.position.set(w / 2 - 0.04, 0.45, 0);
+        const rightWaterfall = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.86, d), stoneMat);
+        rightWaterfall.position.set(w / 2 - 0.04, 0.43, 0);
         rightWaterfall.castShadow = true;
         group.add(rightWaterfall);
 
@@ -4777,12 +4787,9 @@
         group.userData = { category: "Interiors", tags: "bedroom, bed, sleep" };
 
         const timberMat = new THREE.MeshStandardMaterial({ color: timberColor, roughness: 0.4 });
-        const linenMat = new THREE.MeshStandardMaterial({ color: linenColor, roughness: 0.8 });
-        const blanketMat = new THREE.MeshStandardMaterial({ color: blanketColor, roughness: 0.75 });
-
         // Low Floating Timber Plinth
-        const plinth = new THREE.Mesh(new THREE.BoxGeometry(w, 0.20, l), timberMat);
-        plinth.position.set(0, 0.10, 0);
+        const plinth = new THREE.Mesh(new THREE.BoxGeometry(w, 0.20, l - 0.12), timberMat);
+        plinth.position.set(0, 0.10, 0.06);
         plinth.castShadow = true;
         group.add(plinth);
 
@@ -4792,27 +4799,7 @@
         headboard.castShadow = true;
         group.add(headboard);
 
-        // Mattress & Fitted Linen
-        const mattress = new THREE.Mesh(new THREE.BoxGeometry(w - 0.2, 0.28, l - 0.25), linenMat);
-        mattress.position.set(0, 0.34, 0.08);
-        mattress.castShadow = true;
-        group.add(mattress);
-
-        // Folded Duvet / Blanket
-        const blanket = new THREE.Mesh(new THREE.BoxGeometry(w - 0.18, 0.14, (l - 0.25) * 0.65), blanketMat);
-        blanket.position.set(0, 0.43, 0.36);
-        blanket.castShadow = true;
-        group.add(blanket);
-
-        // Dual Pillows
-        const pillowMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.9 });
-        [-0.5, 0.5].forEach(px => {
-          const pillow = new THREE.Mesh(new THREE.BoxGeometry(0.65, 0.12, 0.42), pillowMat);
-          pillow.position.set(px, 0.52, -l / 2 + 0.52);
-          pillow.rotation.x = 0.2;
-          pillow.castShadow = true;
-          group.add(pillow);
-        });
+        dressPlatformBed(THREE, group, w, l, linenColor, blanketColor);
 
         // Integrated Left & Right Floating Nightstands with Glowing Circadian Lamps
         [-w / 2 - 0.25, w / 2 + 0.25].forEach(nx => {
@@ -4856,8 +4843,8 @@
         // Tapered legs
         [ [-w / 2 + 0.15, -d / 2 + 0.12], [-w / 2 + 0.15, d / 2 - 0.12],
           [w / 2 - 0.15, -d / 2 + 0.12], [w / 2 - 0.15, d / 2 - 0.12] ].forEach(([lx, lz]) => {
-          const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.03, 0.71, 12), legMat);
-          leg.position.set(lx, 0.355, lz);
+          const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.03, 0.715, 12), legMat);
+          leg.position.set(lx, 0.3575, lz);
           leg.castShadow = true;
           group.add(leg);
         });
@@ -4869,34 +4856,14 @@
         const seat = (x, z, ry) => {
           const chair = new THREE.Group();
           const st = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.04, 0.40), chairSeatMat); st.position.y = 0.45; chair.add(st);
-          const bk = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.38, 0.04), chairSeatMat); bk.position.set(0, 0.64, -0.18); chair.add(bk);
+          const bk = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.36, 0.04), chairSeatMat); bk.position.set(0, 0.65, -0.18); chair.add(bk);
           const lg = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.44, 8), legMat); lg.position.set(0, 0.22, 0); chair.add(lg);
           chair.position.set(x, 0, z); chair.rotation.y = ry; group.add(chair);
         };
         for (let e = 0; e < ends; e++) seat((e ? 1 : -1) * (w / 2 + 0.32), 0, (e ? -1 : 1) * Math.PI / 2);
-        if (perSide !== 2) { for (const x of along) { seat(x, -d / 2 - 0.32, 0); seat(x, d / 2 + 0.32, Math.PI); } return group; }
-        [-0.55, 0.55].forEach(cx => {
-          [ -d / 2 - 0.32, d / 2 + 0.32 ].forEach((cz, i) => {
-            const chair = new THREE.Group();
-            const seat = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.04, 0.40), chairSeatMat);
-            seat.position.y = 0.45;
-            chair.add(seat);
-
-            const back = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.38, 0.04), chairSeatMat);
-            back.position.set(0, 0.64, (i === 0 ? -0.18 : 0.18));
-            chair.add(back);
-
-            const cleg = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.44, 8), legMat);
-            cleg.position.set(0, 0.22, 0);
-            chair.add(cleg);
-
-            chair.position.set(cx, 0, cz);
-            if (i === 0) chair.rotation.y = 0;
-            else chair.rotation.y = Math.PI;
-            group.add(chair);
-          });
-        });
-
+        // The chair's local back is always -Z. Only the group rotates on
+        // the far side of the table, otherwise that row faces away.
+        for (const x of along) { seat(x, -d / 2 - 0.32, 0); seat(x, d / 2 + 0.32, Math.PI); }
         return group;
       },
 
@@ -5167,8 +5134,7 @@
         group.name = `Industrial Metal & Wood Bookshelf (${w}m × ${h}m)`;
         group.userData = { category: "Interiors", tags: "bookshelf, storage, shelving" };
 
-        // (the posts' outer faces are the shelves' end faces: a depth bias makes the posts win the plane)
-        const frameMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.8, roughness: 0.3, polygonOffset: true, polygonOffsetFactor: 0, polygonOffsetUnits: -4 });
+        const frameMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.8, roughness: 0.3 });
         const shelfMat = new THREE.MeshStandardMaterial({ color: 0x78350f, roughness: 0.5 });
         shelfMat.userData.colorParam = true;
         const bookMat1 = new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.5 });
@@ -5185,7 +5151,7 @@
         const nShelves = 5;
         for (let s = 0; s < nShelves; s++) {
           const sy = 0.1 + (s / (nShelves - 1)) * (h - 0.2);
-          const shelf = new THREE.Mesh(new THREE.BoxGeometry(w - 0.02, 0.035, d), shelfMat);
+          const shelf = new THREE.Mesh(new THREE.BoxGeometry(w - 0.10, 0.035, d), shelfMat);
           shelf.position.set(0, sy, 0);
           shelf.castShadow = true;
           group.add(shelf);
@@ -5195,7 +5161,7 @@
               new THREE.BoxGeometry(0.4, 0.25, d * 0.7),
               (s % 3 === 0 ? bookMat1 : (s % 3 === 1 ? bookMat2 : bookMat3))
             );
-            bookBlock.position.set(-w/4 + (s % 2) * 0.3, sy + 0.13, 0);
+            bookBlock.position.set(-w/4 + (s % 2) * 0.3, sy + 0.1425, 0);
             bookBlock.castShadow = true;
             group.add(bookBlock);
           }
@@ -6196,7 +6162,7 @@
           group.add(rail);
         });
         [-w/2 + 0.03, w/2 - 0.03].forEach(rx => {
-          const rail = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.04, d), frameMat);
+          const rail = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.04, d - 0.10), frameMat);
           rail.position.set(rx, h, 0);
           group.add(rail);
         });
@@ -6205,8 +6171,8 @@
         for (let s = 1; s < 9; s++) {
           const sx = -w/2 + s * (w / 9);
           [-d/2 + 0.03, d/2 - 0.03].forEach(sz => {
-            const slat = new THREE.Mesh(new THREE.BoxGeometry(0.02, h * 0.65, 0.02), frameMat);
-            slat.position.set(sx, h * 0.6, sz);
+            const slat = new THREE.Mesh(new THREE.BoxGeometry(0.02, h - 0.30, 0.02), frameMat);
+            slat.position.set(sx, (h + 0.26) / 2, sz);
             group.add(slat);
           });
         }
@@ -6217,8 +6183,8 @@
         mattress.castShadow = true;
         group.add(mattress);
 
-        const quilt = new THREE.Mesh(new THREE.BoxGeometry(w * 0.55, 0.16, d - 0.1), quiltMat);
-        quilt.position.set(w * 0.18, 0.36, 0);
+        const quilt = new THREE.Mesh(new THREE.BoxGeometry(w * 0.55, 0.02, d - 0.1), quiltMat);
+        quilt.position.set(w * 0.18, 0.43, 0);
         group.add(quilt);
 
         // Plush Teddy Bear inside
@@ -6303,21 +6269,29 @@
       },
 
       // 52. Wall-Mounted Flat-Screen Entertainment TV
-      createWallTV(w = 1.6, h = 0.9) {
+      createWallTV(w = 1.6, h = 0.9, display = null) {
         const group = new THREE.Group();
         group.name = `Wall TV (${w}m × ${h}m)`;
         group.userData = { category: "Interiors", tags: "tv, screen, wall, entertainment" };
         const frameMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.3 });
         frameMat.userData.colorParam = true;
-        const screenMat = new THREE.MeshBasicMaterial({ color: 0x1e293b });
+        const screenMat = new THREE.MeshBasicMaterial(display ? { map: display, toneMapped: false } : { color: 0x1e293b });
 
-        const frame = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.05), frameMat);
+        const frame = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.04), frameMat);
+        frame.position.z = -.005;
         frame.castShadow = true;
         group.add(frame);
 
         const screen = new THREE.Mesh(new THREE.PlaneGeometry(w - 0.06, h - 0.06), screenMat);
-        screen.position.z = 0.026;
+        screen.position.z = 0.021;
         group.add(screen);
+        for (const k of [-1, 1]) {
+          const side = new THREE.Mesh(new THREE.BoxGeometry(.03, h-.06, .01), frameMat);
+          const edge = new THREE.Mesh(new THREE.BoxGeometry(w, .03, .01), frameMat);
+          side.position.set(k*(w-.03)/2, 0, .02);
+          edge.position.set(0, k*(h-.03)/2, .02);
+          group.add(side, edge);
+        }
         return group;
       },
 
@@ -6327,28 +6301,9 @@
         group.name = "Upholstered Club Chair";
         group.userData = { category: "Furniture", tags: "chair, armchair, club, living" };
 
-        const fabMat = new THREE.MeshStandardMaterial({ color: color, roughness: 0.8 });
         const legMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.7, roughness: 0.3 });
 
-        // Seat cushion
-        const seat = new THREE.Mesh(new THREE.BoxGeometry(0.72, 0.18, 0.68), fabMat);
-        seat.position.y = 0.32;
-        seat.castShadow = true;
-        group.add(seat);
-
-        // Backrest
-        const back = new THREE.Mesh(new THREE.BoxGeometry(0.72, 0.55, 0.16), fabMat);
-        back.position.set(0, 0.62, -0.26);
-        back.castShadow = true;
-        group.add(back);
-
-        // Left & Right Armrests
-        [-0.34, 0.34].forEach(ax => {
-          const arm = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.38, 0.66), fabMat);
-          arm.position.set(ax, 0.46, 0.01);
-          arm.castShadow = true;
-          group.add(arm);
-        });
+        upholsterChair(THREE, group, color, false);
 
         // 4 Tapered Legs
         [ [-0.28, -0.24], [0.28, -0.24], [-0.28, 0.24], [0.28, 0.24] ].forEach(([lx, lz]) => {
@@ -6565,6 +6520,7 @@
     }
 
     function clearScene() {
+      scene.onBeforeRender = THREE.Scene.prototype.onBeforeRender;
       selectObject(null);
       // a shot's dressing belongs to the home it dressed: end it while that home's walls, roofs and hidden parts are still
       // tracked, so the next home's walls are registered clean and its own first frame dresses them (else the new home
@@ -7753,6 +7709,12 @@
         let result;
         try {
           result = houseBuilder.build(spec);
+          const syncFloors = joinFloorSurfaces(THREE, result.placed);
+          if (!VIEW_MODE) scene.onBeforeRender = syncFloors;
+          window.__houseSurfaceReport = applyFeaturedSurfaces({
+            THREE, scene, renderer, roots: result.placed, id,
+            colors: result.anchors.kit?.colors, search: location.search,
+          });
         } finally {
           buildingHouse = false;
           flushWallRegistrations();
@@ -8292,7 +8254,7 @@
       // a film, a still or a poster owns the canvas and the camera's aspect for as long as it renders: a window resize
       // (devtools opening, a tablet turning) must not change the size the frames are drawn at. The viewport's new size
       // is kept, and put back when the render ends (the end of Record, a still or __houseRenderEnd sets the size again).
-      if (recording || headlessRender) return;
+      if (recording || headlessRender || renderer.xr.isPresenting) return;
       const newAspect = width / height;
 
       renderer.setSize(width, height);
@@ -8815,6 +8777,7 @@
     let activeTargetSpline = null;
     let splineLineMesh = null;
     let waypointMarkers = [];
+    const playbackClock = cameraClock();
     let isAnimPlaying = false;
     let animProgress = 0; // 0 to 1
     let animDuration = 10; // seconds
@@ -8838,16 +8801,19 @@
       // A house shot carries its own type; an aliased id ("house:mirage:front-door") points at the same
       // object, so it keeps it. Everything else is its own type.
       activeShot = { key: presetKey, preset, type: preset.type || (presetKey.startsWith('house:') ? presetKey.split(':').pop() : presetKey) };
+      activeShot.frameAt = createPresetSampler(THREE, preset, activeShot.type);
+      playbackClock.reset();
       syncShotDuration(preset, presetKey);
 
       // centripetal: a uniform Catmull-Rom with tension 0.5 overshoots the control polygon at every sharp turn
       // (into the wall beside a doorway, through a partition at a routed corner); the centripetal form stays
       // inside it and never loops
       activeEyeSpline = new THREE.CatmullRomCurve3(preset.eyePoints, preset.closed, 'centripetal');
-      activeTargetSpline = new THREE.CatmullRomCurve3(preset.targetPoints, preset.closed, 'centripetal');
+      const targets = preset.targetPoints;
+      activeTargetSpline = new THREE.CatmullRomCurve3(targets.length === 1 ? [targets[0], targets[0]] : targets, preset.closed, 'centripetal');
 
       // the path as data — 161 points along the eye curve and the waypoints — drawn by the overlay (drawShotPath)
-      drawShotPath(activeEyeSpline.getPoints(160), preset.eyePoints);
+      drawShotPath(Array.from({length:161}, (_,i) => activeShot.frameAt(i/160, persCamera.aspect).eye), preset.eyePoints);
     }
 
     // ---- The shot's overlay (owner: S6 ui — plan Completeness C5: the shot planner hands over path data only; how
@@ -9083,15 +9049,15 @@
     let gradeStoreysOf = null, gradeStoreysCache = null;
     const gradeStoreys = spec => (gradeStoreysOf === spec ? gradeStoreysCache : (gradeStoreysCache = storeysOf(spec.levels), gradeStoreysOf = spec, gradeStoreysCache));
     let frameComposer = null;
-    function composerFor(w, h, camera = persCamera) {
-      const ss = supersample(w, h);
-      if (frameComposer && frameComposer.w === w && frameComposer.h === h && frameComposer.camera === camera && frameComposer.ss === ss) {
+    function composerFor(w, h, camera = persCamera, compact = false) {
+      const ss = compact ? 1 : supersample(w, h);
+      if (frameComposer && frameComposer.w === w && frameComposer.h === h && frameComposer.camera === camera && frameComposer.ss === ss && frameComposer.compact === compact) {
         fitGtaoClipBox(frameComposer.gtao);
         tuneComposerLook(frameComposer);
         return frameComposer.composer;
       }
       if (frameComposer) frameComposer.composer.dispose();
-      const target = new THREE.WebGLRenderTarget(w, h, { samples: 4, type: THREE.HalfFloatType });
+      const target = new THREE.WebGLRenderTarget(w, h, { samples: compact ? 0 : 4, type: THREE.HalfFloatType });
       const composer = new EffectComposer(renderer, target);
       composer.setPixelRatio(ss); composer.setSize(w, h);
       composer.addPass(new RenderPass(scene, camera));
@@ -9124,7 +9090,7 @@
       composer.addPass(grade);
       composer.addPass(new SMAAPass(w, h));
       composer.addPass(new OutputPass());
-      frameComposer = { w, h, camera, ss, composer, gtao, bloom, grade };
+      frameComposer = { w, h, camera, ss, compact, composer, gtao, bloom, grade };
       tuneComposerLook(frameComposer);
       return composer;
     }
@@ -9542,7 +9508,9 @@
         const box = new THREE.Box3();
         const wallSolids = [];
         for (const w of trackedWalls) {
-          if (!shown(w)) continue;
+          // A plaster skin has no far side to poke through. The full wall
+          // directly behind it supplies the actual thickness in this test.
+          if (!shown(w) || w.userData.roomFinish === 'wall') continue;
           w.traverse(o => { if (o.isMesh && shown(o)) { const b = new THREE.Box3().setFromObject(o); if (!b.isEmpty()) wallSolids.push({ b, name: label(w) }); } });
         }
         // Standing against a wall is fine; being threaded THROUGH it is not — the far end pokes out of the
@@ -9654,10 +9622,6 @@
       }
     });
 
-    function easeInOutCubic(x) {
-      return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
-    }
-
     // Every Companion Core in the scene (hero device and room items alike): the shot turns them on and
     // spins their fans. preset.power = { at, ramp } in shot fraction — off until `at`, LED/spill ramp over
     // `ramp`, button pressed for the first 0.3 s, fan spinning up over 1.5 s; { at: -1 } = on throughout.
@@ -9689,13 +9653,9 @@
       const preset = activeShot ? activeShot.preset : SplinePresets[splineSelect.value];
       const shotType = activeShot ? activeShot.type : '';
       driveCoresForShot(preset, clampedT);
-      const isFlythrough = shotType === 'door-to-core' || shotType === 'sunset-timelapse';
-      // A house shot with its own timing (assets/shot-path.ts: per-waypoint time keys, the orbit's framing) is
-      // one pure function of t; sampleT is then its arc-length fraction, which the roof fade and the dolly read.
-      const fr = preset && preset.frameAt ? preset.frameAt(clampedT, persCamera.aspect) : null;
-      const sampleT = fr ? fr.s : isFlythrough ? easeInOutCubic(clampedT) : clampedT;
-      const eyePos = fr ? fr.eye : activeEyeSpline.getPointAt(sampleT);
-      const lookTarget = fr ? fr.target : activeTargetSpline.getPointAt(sampleT);
+      // The editor, viewer, overlay and offline recorder follow the same path.
+      const fr = activeShot.frameAt(clampedT, persCamera.aspect);
+      const { s: sampleT, eye: eyePos, target: lookTarget } = fr;
 
       // Switch to Perspective Camera for smooth cinematic flying
       if (activeCamera !== persCamera) {
@@ -9777,6 +9737,7 @@
       selectObject(null);
       if (activeCamera !== persCamera) setActiveCamera(persCamera, btnCamOrbit);
       if (animProgress >= 1) animProgress = 0;
+      playbackClock.reset();
       isAnimPlaying = true;
       setPlayUi(true);
       updateHUD();
@@ -10118,9 +10079,10 @@
     // Animation & Render Loop
     // -------------------------------------------------------------
     let clock = new THREE.Clock();
+    document.addEventListener('visibilitychange', () => { clock.getDelta(); });
 
-    // ?mode=view — the portal's player (assets/viewer.ts; portal/viewer.css hides the editor chrome). Once it has
-    // mounted it owns the frame: animate() hands it the delta and returns, and it plays the shots through the same
+    // ?mode=view — the portal's player (assets/viewer.ts; portal/viewer.css hides the editor chrome). It owns
+    // every frame, including the first. While the module loads the poster stays up. It plays the shots through the same
     // applySplineFrame the recorder uses. It reaches the page only through this object, so every __house* hook
     // above behaves exactly as it does in the editor; without ?mode=view none of this runs.
     let viewer = null;
@@ -10128,7 +10090,7 @@
       import('./assets/viewer.js').then(({ mountViewer }) => {
         viewer = mountViewer({
           THREE, scene, renderer, canvas, camera: persCamera, controls: orbitControls, TIME_OF_DAY, lightingName,
-          ready: initialLoad,
+          ready: initialLoad, resize: syncViewportSize,
           house: () => activeHouse,
           loadHouse,
           useShot(key) { splineSelect.value = key; if (videoSplineSync) videoSplineSync.value = key; buildSplineFromPreset(key); },
@@ -10145,8 +10107,13 @@
           // at 4K's pixel count, past which the composer's half-float MSAA buffers cost more than they show.
           render(hq) {
             if (!hq) { renderer.render(scene, persCamera); return; }
-            const pr = renderer.getPixelRatio(), k = Math.min(1, Math.sqrt((3840 * 2160) / (width * pr * height * pr)));
-            renderFrame(Math.max(2, Math.round(width * pr * k)), Math.max(2, Math.round(height * pr * k)));
+            // Keep SMAA on touch devices without doubling each dimension or
+            // multisampling every HDR buffer. Offline renders keep their settings.
+            const pixels = compactViewer ? 1250000 : 3840 * 2160;
+            const pr = renderer.getPixelRatio(), k = Math.min(1, Math.sqrt(pixels / (width * pr * height * pr)));
+            const w = Math.max(2, Math.round(width * pr * k)), h = Math.max(2, Math.round(height * pr * k));
+            if (compactViewer && !window.__housePlainRender) composerFor(w, h, persCamera, true).render();
+            else renderFrame(w, h);
           },
         });
       }).catch(err => {
@@ -10159,18 +10126,18 @@
       requestAnimationFrame(animate);
 
       const delta = clock.getDelta();
-      const time = clock.getElapsedTime();
-      if (viewer) { viewer.frame(delta); return; }
+      if (VIEW_MODE) { viewer?.frame(delta); return; }
+      const time = clock.elapsedTime;
       if (recording) return;   // a still or a film owns the canvas (the Record and Still buttons)
 
       // Live playback of camera motion spline (loop-beat: round the beat, or v1 phase, the playhead is in)
       if (isAnimPlaying && !isRecordingVideo) {
         const band = loopBeat ? timeline.bandAt(animProgress) : null;
-        animProgress += delta / animDuration;
+        animProgress += playbackClock.step(delta) / animDuration;
         if (band && animProgress >= band.t1) animProgress = band.t0;
         else if (animProgress >= 1.0) {
           if (isLooping) {
-            animProgress = 0;
+            animProgress %= 1;
           } else {
             animProgress = 1.0;
             pause();
@@ -10195,11 +10162,11 @@
       }
 
       if (width >= 2 && height >= 2) {
-        if (renderPreview && !isRecordingVideo && !VIEW_MODE) { const pr = renderer.getPixelRatio(); renderFrame(Math.max(2, Math.round(width * pr)), Math.max(2, Math.round(height * pr)), activeCamera); }
+        if (renderPreview && !isRecordingVideo) { const pr = renderer.getPixelRatio(); renderFrame(Math.max(2, Math.round(width * pr)), Math.max(2, Math.round(height * pr)), activeCamera); }
         else renderer.render(scene, activeCamera);
       }
       // the overlays (DOM canvases over the view): the path follows the camera, the plan inset the playhead
-      if (!VIEW_MODE && !isRecordingVideo) {
+      if (!isRecordingVideo) {
         if (pathOverlay.visible) { pathOverlay.setPlayhead(activeShot && playhead.eye ? { x: playhead.eye[0], y: playhead.eye[1], z: playhead.eye[2] } : null); pathOverlay.draw(activeCamera); }
         if (!planInsetEl.hidden && playhead.dirty) { playhead.dirty = false; planInset.setView(playhead.t, playhead.eye, playhead.look, playhead.fov, 16 / 9); }
       }

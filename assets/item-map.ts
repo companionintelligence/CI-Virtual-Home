@@ -14,6 +14,7 @@
 // The validator lists the item types by calling createItemMap with a PROBE context (scripts/probe-context.mts: every
 // property of it is a callable stand-in), so the factory may build anything at factory scope but must not depend on
 // what it returns.
+import { racingDisplay } from './props/racing-display.js';
 import { hex } from './build-context.js';
 
 // What each page builder honours, param → the defaults generation from which it does. 1: honoured whatever the spec
@@ -31,7 +32,7 @@ export const ITEM_PARAM_GEN: Record<string, Record<string, 1 | 2>> = {
   'kitchen-island': { w: 1, d: 1, color: 1, stools: 1 },
   'kitchen-cabinetry': { w: 1, d: 1, h: 1, counter: 1, uppers: 1, sink: 1, cooktop: 1, color: 2 },
   'media-credenza': { w: 1, d: 1, turntable: 1, color: 2 },
-  'wall-tv': { w: 1, h: 1, color: 2 },
+  'wall-tv': { w: 1, h: 1, color: 2, display: 1 },
   'fireplace': { style: 1, w: 1, color: 2 },
   'area-rug': { w: 1, d: 1, color: 1 },
   'circular-rug': { r: 1, color: 1 },
@@ -58,6 +59,7 @@ export const ITEM_PARAMS: Readonly<Record<string, readonly string[]>> = Object.f
 export const SURFACE_ITEMS: readonly string[] = ['curved-monitor', 'chalk-tower', 'charcoal-tower', 'strix-mini', 'speakers'];
 /** the style / enum values a page builder takes (scripts/validate/kit.mts: unknown style values) */
 export const ITEM_ENUMS: Record<string, Record<string, readonly (string | number)[]>> = {
+  'wall-tv': { display: ['racing'] },
   'fireplace': { style: ['modern', 'mantel', 'stone', 'painted-brick', 'tv-breast'] },
   'sectional': { handed: ['left', 'right'] },
   'dining-table': { chairs: [0, 2, 4, 6, 8] },
@@ -99,7 +101,7 @@ export function createItemMap(bctx) {
     'kitchen-island':   it => AssetFactory.createKitchenIsland(it.w, it.d, it.color ? hex(it.color) : undefined, { stools: it.stools }),
     'kitchen-cabinetry': it => AssetFactory.createKitchenCabinetry(it.w || 3.6, it.h || 0.9, it.d || 0.65, { counter: it.counter ? hex(it.counter) : undefined, uppers: it.uppers, sink: it.sink, cooktop: it.cooktop }),
     'media-credenza':   it => AssetFactory.createMediaCredenza(it.w, it.d, { turntable: it.turntable }),
-    'wall-tv':          it => AssetFactory.createWallTV(it.w, it.h),
+    'wall-tv':          it => AssetFactory.createWallTV(it.w, it.h, it.display === 'racing' ? racingDisplay(THREE) : null),
     'fireplace':        it => AssetFactory.createFireplace({ style: it.style, w: it.w }),
     'area-rug':         it => AssetFactory.createAreaRug(it.w, it.d, it.color ? hex(it.color) : undefined),
     'circular-rug':     it => AssetFactory.createCircularRug(it.r, it.color ? hex(it.color) : undefined),

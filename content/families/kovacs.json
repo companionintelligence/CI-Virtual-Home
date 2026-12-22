@@ -146,14 +146,15 @@
         "from": "front"
       },
       "popup": {
-        "title": "The parcel reaches the top step",
-        "body": "A Companion Core waits on the top step, under the geranium window boxes. Bence and Reka carry it through the stair hall to the Salon."
+        "title": "Bence and Reka take delivery",
+        "body": "Bence and Reka carry the Companion Core from the front door past the piano to the Salon."
       },
       "film": true
     },
     {
       "id": "ftue-unbox",
       "chapter": "ftue",
+      "member": "reka",
       "category": "setup",
       "segment": "consumer",
       "anchor": {
@@ -232,8 +233,8 @@
       },
       "popup": {
         "kind": "phone",
-        "title": "Pick the first agent and apps",
-        "body": "In the Companion Hub store, Eszter picks Hermes, and the family adds Yuvomi and LibreOffice. Then they walk away.",
+        "title": "Eszter picks the family planner",
+        "body": "Eszter chooses Hermes in the Companion Hub store. The family adds Yuvomi to plan meals and LibreOffice for documents.",
         "note": "Installing apps uses the internet.",
         "phone": {
           "header": "Companion Hub",
@@ -286,6 +287,7 @@
           "Evernote"
         ]
       },
+      "service": "evernote",
       "capability": "scan and file your paperwork; it reads every page, tags it and makes it searchable",
       "anchor": {
         "role": "core"
@@ -296,10 +298,10 @@
       },
       "popup": {
         "title": "Eszter finds the pump invoice",
-        "body": "The pool pump coughs on a warm Tuesday, and the installer’s invoice is somewhere in last year’s paper. One word typed into Paperless-ngx on the Core finds the tagged scan.",
+        "body": "The pool pump starts making a noise. Eszter searches last year’s scans in Paperless-ngx on the Core and finds the installer’s invoice.",
         "chips": [
           "Paperless-ngx",
-          "replaces Evernote"
+          "alternative to Evernote"
         ]
       }
     },
@@ -315,6 +317,7 @@
           "NextDNS"
         ]
       },
+      "service": "nextdns",
       "capability": "block ads, trackers and bad domains at the DNS level for devices that use it",
       "anchor": {
         "role": "couch",
@@ -333,11 +336,11 @@
         "side": "left"
       },
       "popup": {
-        "title": "Gabor stops the banner ads",
-        "body": "Gabor’s tablet loads a weather forum with fewer banner ads. The router now sends lookups to Pi-hole on the Core, which drops ad and tracker domains for devices using it.",
+        "title": "Fewer ads on the weather forum",
+        "body": "Gabor sees fewer banners on his tablet. His router points to Pi-hole on the Core, which blocks listed domains for devices using it for DNS.",
         "chips": [
           "Pi-hole",
-          "replaces NextDNS"
+          "alternative to NextDNS"
         ]
       }
     },
@@ -353,6 +356,7 @@
           "Microsoft Office"
         ]
       },
+      "service": "microsoft-office",
       "capability": "the LibreOffice suite (Writer, Calc and more) in your browser",
       "anchor": {
         "role": "couch",
@@ -371,11 +375,11 @@
         "side": "right"
       },
       "popup": {
-        "title": "Eszter writes up the half-term plan",
-        "body": "Half-term needs a plan, so Eszter writes it in LibreOffice. It runs on the Core, shows in her browser and saves there.",
+        "title": "Half-term plans from the sofa",
+        "body": "Eszter used Microsoft Office to plan half-term. From the sofa, she opens LibreOffice in her browser and saves the schedule on the Core.",
         "chips": [
           "LibreOffice",
-          "replaces Microsoft Office"
+          "alternative to Microsoft Office"
         ]
       },
       "film": true
@@ -403,8 +407,8 @@
         "side": "right"
       },
       "popup": {
-        "title": "Basil drafts the stonemason’s reply",
-        "body": "Eszter asks Basil to answer the stonemason’s quote. Basil drafts it on the Core’s local model, using dates she connected to Companion Memory. Eszter reads and sends it herself.",
+        "title": "A reply to the stonemason",
+        "body": "Eszter asks Basil to reply to a quote. Basil uses the Core’s local model and dates she connected to Companion Memory. Eszter reads and sends the reply herself.",
         "chips": [
           "Hermes"
         ],
@@ -427,6 +431,7 @@
           "GitHub"
         ]
       },
+      "service": "github",
       "capability": "host your own git repositories, issues and pull requests on your Core",
       "anchor": {
         "role": "dining-table",
@@ -446,10 +451,10 @@
       },
       "popup": {
         "title": "A breeze fools the rain gauge",
-        "body": "A breeze fools the rooftop rain gauge, so Gabor opens an issue and merges the fix in Forgejo. The code and issues stay on the Core.",
+        "body": "The rain gauge reports rain on a dry, breezy day. At the trestle table, Gabor logs the bug in Forgejo and merges his fix on the Core.",
         "chips": [
           "Forgejo",
-          "replaces GitHub"
+          "alternative to GitHub"
         ]
       },
       "film": true
@@ -461,10 +466,16 @@
       "category": "productivity",
       "segment": "consumer",
       "app": {
-        "id": "jupyterlab",
-        "replaces": []
+        "id": "grist",
+        "replaces": [
+          "Airtable"
+        ]
       },
-      "capability": "write and run notebooks, code and data in a browser, on your Core",
+      "service": "airtable",
+      "with": [
+        "jupyterlab"
+      ],
+      "capability": "a spreadsheet-database with real Python formulas, stored as a SQLite file you can copy",
       "anchor": {
         "role": "counter",
         "room": "office",
@@ -482,10 +493,11 @@
         "side": "right"
       },
       "popup": {
-        "title": "Gabor plots a drifting sensor",
-        "body": "At the counter with the two stools, Gabor plots a week of rooftop readings and spots a drifting sensor. The JupyterLab notebook runs its code on the Core.",
+        "title": "One sensor drifts off course",
+        "body": "Gabor keeps the rooftop readings in Grist. At the counter he plots a week’s figures in JupyterLab. One sensor drifts away from the others.",
         "chips": [
-          "JupyterLab"
+          "Grist",
+          "alternative to Airtable"
         ]
       }
     },
@@ -542,6 +554,7 @@
           "GeForce Now"
         ]
       },
+      "service": "geforce-now",
       "capability": "run Steam on your Core and play it in a browser on a screen in the house",
       "anchor": {
         "role": "tv",
@@ -563,11 +576,11 @@
         "from": "behind"
       },
       "popup": {
-        "title": "A game starts from the sectional",
-        "body": "After school, Bence signs in with his own Valve account. Steam Headless runs Steam on the Core, and a browser on the TV shows it.",
+        "title": "Bence opens Steam on the TV",
+        "body": "After school, Bence signs in with his own Valve account. With Steam Headless on the Core, he can open Steam in the TV’s browser.",
         "chips": [
           "Steam Headless",
-          "replaces GeForce Now"
+          "alternative to GeForce Now"
         ],
         "note": "Steam needs a Valve account. A Core may lack the graphics power a game wants."
       },
@@ -585,6 +598,7 @@
           "Plex"
         ]
       },
+      "service": "plex",
       "capability": "stream your own movies, shows and music to every screen in the house",
       "anchor": {
         "role": "couch",
@@ -604,10 +618,10 @@
       },
       "popup": {
         "title": "The school concert plays again",
-        "body": "Before lunch, Bence puts on the film Gabor made at Reka’s school concert. Jellyfin plays it from the Core to the TV, from the family’s own files.",
+        "body": "Bence puts on Gabor’s recording of Reka’s school concert. From the sectional, the family watches as Jellyfin streams their video from the Core to the TV.",
         "chips": [
           "Jellyfin",
-          "replaces Plex"
+          "alternative to Plex"
         ]
       }
     },
@@ -618,12 +632,13 @@
       "category": "media",
       "segment": "consumer",
       "app": {
-        "id": "immich",
+        "id": "photoprism",
         "replaces": [
           "Google Photos"
         ]
       },
-      "capability": "back up, search and organise your family photos and videos",
+      "service": "google-photos",
+      "capability": "Browse and tag pictures in a photo library on the Core.",
       "anchor": {
         "role": "room",
         "room": "living",
@@ -634,13 +649,12 @@
         "side": "right"
       },
       "popup": {
-        "title": "Bence clears a full phone",
-        "body": "After the tournament weekend, Bence’s phone says it is full. Immich copies his photos to the Core and sorts them by date, so he can clear space on the phone.",
+        "title": "Bence finds the winning goal",
+        "body": "Bence copies the tournament pictures to a folder on the Core. In PhotoPrism he finds the frame where the ball just crosses the line.",
         "chips": [
-          "Immich",
-          "replaces Google Photos"
-        ],
-        "note": "The first start takes a while."
+          "PhotoPrism",
+          "alternative to Google Photos"
+        ]
       }
     },
     {
@@ -655,6 +669,7 @@
           "Kindle"
         ]
       },
+      "service": "kindle",
       "capability": "manage and read books, comics and PDFs",
       "anchor": {
         "role": "bookshelf",
@@ -673,10 +688,10 @@
       },
       "popup": {
         "title": "Reka opens the history chapter",
-        "body": "Reka’s teacher shared the term’s history reader as a PDF. She reads the next chapter in BookLore, and the file sits on the Core with the family’s books.",
+        "body": "Reka’s teacher shared a history book as a PDF. Upstairs by the bookshelf, Reka opens the family’s copy in BookLore and reads the next chapter.",
         "chips": [
           "BookLore",
-          "replaces Kindle"
+          "alternative to Kindle"
         ],
         "note": "BookLore fetches covers and details from the internet."
       },
@@ -694,6 +709,7 @@
           "Notion"
         ]
       },
+      "service": "notion",
       "capability": "the Obsidian note app in your browser; notes stay as local Markdown files",
       "anchor": {
         "role": "bed",
@@ -716,23 +732,24 @@
         "body": "On Saturday morning, Reka sits on the canopy bed and writes a character note for her class’s play. Obsidian keeps each note as a file on the Core.",
         "chips": [
           "Obsidian",
-          "replaces Notion"
+          "alternative to Notion"
         ]
       }
     },
     {
       "id": "west-homework",
       "chapter": "west",
-      "member": "reka",
+      "member": "eszter",
       "category": "kids",
       "segment": "consumer",
       "app": {
-        "id": "open-webui",
+        "id": "anything-llm",
         "replaces": [
           "ChatGPT"
         ]
       },
-      "capability": "chat with models running on your own Core, from any browser",
+      "service": "chatgpt",
+      "capability": "Ask a local model about your own documents.",
       "anchor": {
         "role": "bookshelf",
         "room": "bedroom",
@@ -749,11 +766,11 @@
         "side": "left"
       },
       "popup": {
-        "title": "Reka checks her own working",
-        "body": "Reka solves a ratio problem herself, then asks a model on the Core to check her working in Open WebUI. The chat stays on the Core by default.",
+        "title": "Two ways to solve a ratio",
+        "body": "Reka works out a ratio on paper. Eszter asks a local model in AnythingLLM for another method using the lesson notes. They compare answers.",
         "chips": [
-          "Open WebUI",
-          "replaces ChatGPT"
+          "AnythingLLM",
+          "alternative to ChatGPT"
         ]
       }
     },
@@ -781,8 +798,8 @@
         "side": "left"
       },
       "popup": {
-        "title": "Goulash moves a day later",
-        "body": "Training moves to Thursday, so Bence slides the goulash to Friday in Yuvomi, and the shopping list follows. One planner on the Core keeps the meal plan and the list.",
+        "title": "Training changes the supper plan",
+        "body": "Training moves to Thursday. By the fridge, Bence moves the goulash to Friday in Yuvomi and updates the family shopping list to match.",
         "chips": [
           "Yuvomi"
         ]
@@ -800,6 +817,7 @@
           "Google Translate"
         ]
       },
+      "service": "google-translate",
       "capability": "translate text and documents on your own Core",
       "anchor": {
         "role": "range",
@@ -818,7 +836,7 @@
         "body": "A card from Reka’s grandmother leans by the range, with a German line Reka cannot place. LibreTranslate translates it on the Core, and Reka writes her reply by hand.",
         "chips": [
           "LibreTranslate",
-          "replaces Google Translate"
+          "alternative to Google Translate"
         ],
         "note": "Language models are downloaded once."
       }
@@ -830,10 +848,13 @@
       "category": "money",
       "segment": "consumer",
       "app": {
-        "id": "yuvomi",
-        "replaces": []
+        "id": "firefly-iii",
+        "replaces": [
+          "YNAB"
+        ]
       },
-      "capability": "a family planner with a shared calendar, tasks, shopping, meals, notes, contacts and budget",
+      "service": "ynab",
+      "capability": "track accounts, budgets, bills and savings goals, with rules that sort your transactions",
       "anchor": {
         "role": "counter",
         "room": "kitchen",
@@ -844,10 +865,11 @@
         "side": "right"
       },
       "popup": {
-        "title": "The month’s budget gets sorted",
-        "body": "On Sunday afternoon Eszter sorts the month’s spending into Yuvomi’s budget. Gabor reads the same budget, because the household shares one planner on the Core.",
+        "title": "Eszter shares the household budget",
+        "body": "At the counter, Eszter sorts the month’s spending in Firefly III. She and Gabor check the grocery total together before they plan next week’s meals.",
         "chips": [
-          "Yuvomi"
+          "Firefly III",
+          "alternative to YNAB"
         ]
       }
     },
@@ -863,6 +885,7 @@
           "Google Home"
         ]
       },
+      "service": "google-home",
       "capability": "control and automate your smart home from one place, locally",
       "anchor": {
         "role": "garden"
@@ -872,11 +895,11 @@
         "eye": "standing"
       },
       "popup": {
-        "title": "Bence builds a welcome for cousins",
-        "body": "Cousins arrive on Saturday, so Bence builds a welcome scene in Home Assistant. One tap starts the fountain and the hall lantern together, and the Core runs it.",
+        "title": "A welcome for the cousins",
+        "body": "Bence wants the fountain running when his cousins arrive. He sets up a Home Assistant scene so one tap starts the fountain and lights the hall lantern.",
         "chips": [
           "Home Assistant",
-          "replaces Google Home"
+          "alternative to Google Home"
         ],
         "note": "Home Assistant needs no cloud account."
       }
@@ -887,22 +910,22 @@
       "category": "setup",
       "segment": "consumer",
       "anchor": {
-        "role": "street"
+        "role": "front-door"
       },
       "camera": {
-        "framing": "wide",
-        "from": "front",
-        "eye": "aerial"
+        "framing": "medium",
+        "eye": "aerial",
+        "from": "front"
       },
       "popup": {
-        "title": "A villa, four rooms, one Core",
-        "body": "One Companion Core on the Salon shelf serves four people, behind a fountain and cypress trees."
+        "title": "From rain gauges to history books",
+        "body": "Gabor’s weather station code and Reka’s history book share a home on the Companion Core downstairs."
       },
       "film": true
     }
   ],
   "closing": {
-    "body": "Your documents, code, films and homework can run on a Companion Core at home. Browse the Companion Hub store and choose your first apps.",
+    "body": "Keep your family’s plans, code and books on a Companion Core at home. Browse the Companion Hub store and choose your first apps.",
     "cta": {
       "label": "See Companion Core",
       "url": "https://ci.computer/core"
@@ -914,7 +937,7 @@
     "In the resolver the Salon, Games Den and TV Room are living rooms by area: room living nth 0 is the Salon, nth 2 the TV Room. Couch nth 0 and 1 are the Salon sofas, nth 2 the sectional.",
     "bed nth 2 with room bedroom is the West Bedroom canopy bed. The garden role resolves to the forecourt fountain, so the garden beat stands at the front after the kitchen.",
     "Both agents run Hermes: the chat note rides on ftue-hello, salon-draft and den-sorrel. The only Companion Memory mention is in salon-draft. In every agent beat the person reads and sends.",
-    "Steam Headless: Valve account named, no frame rate, no title, home network only. west-homework uses the replaces ChatGPT chip; the text names a model on the Core and never a cloud key.",
+    "Steam Headless: Valve account named, no frame rate, no title, home network only. west-homework compares with ChatGPT; the text names a model on the Core and never a cloud key.",
     "Pi-hole covers only devices that use it for DNS, one household instance set up by Gabor. Home Assistant needs no cloud account of its own; the fountain pump and hall lantern sit on network devices.",
     "west-reading carries the BookLore cloud-link note (covers and details come from outside). salon-dns carries the privacy topic."
   ]

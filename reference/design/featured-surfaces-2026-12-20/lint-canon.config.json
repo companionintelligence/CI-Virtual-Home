@@ -1,0 +1,9 @@
+{
+  "tokens": "canon/tokens.json",
+  "ignore": [
+    "canon",
+    "assets",
+    "renders",
+    "swatches"
+  ]
+}

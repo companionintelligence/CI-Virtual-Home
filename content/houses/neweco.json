@@ -112,7 +112,7 @@
       "stairs": {
         "type": "closed",
         "at": [
-          5.25,
+          5.43,
           1
         ],
         "rot": 270,
@@ -1363,16 +1363,8 @@
               "type": "octagonal-table",
               "at": [
                 -5.6,
-                2.45
+                2.15
               ]
-            },
-            {
-              "type": "bird-of-paradise",
-              "at": [
-                -5.6,
-                2.45
-              ],
-              "y": 0.47
             },
             {
               "type": "cube-storage",
@@ -3099,7 +3091,7 @@
     "level": "l2",
     "at": [
       -6,
-      5.6
+      5.513
     ],
     "rot": 180,
     "device": "chalk",

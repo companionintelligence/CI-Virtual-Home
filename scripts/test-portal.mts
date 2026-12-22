@@ -4,17 +4,11 @@
 // @check-house skip — it tests dist/, which `pnpm run portal:build` makes; run `pnpm run portal:test` after portal work
 //
 //   pnpm run build && pnpm run portal:build && pnpm run portal:test [--dir dist] [--base /ci-virtual-home/]
-//        [--house aurora,lakecabin,mirage] [--shots test/portal] [--headed] [--hook <hook files>] [--only gallery,pages,previews,caching,player,motion,failures,editor,campaign,hooks,webkit]
+//        [--house aurora,lakecabin,seraphine] [--shots test/portal] [--headed] [--hook <hook files>] [--only gallery,pages,previews,caching,player,motion,failures,editor,campaign,hooks,webkit]
 //
-//   gallery   a card for every home, every thumbnail decoded, the static hero figures match the data, no link forces
-//             autoplay, card names carry no pack-tag jargon and are distinct, hovering a card warms the player (not
-//             room-creator.html itself), search / storeys / tag filters narrow and clear (and the tag counts follow
-//             the storeys filter), no card or footer credits a builder or names a build (and the footer has only the brand
-//             line, the company links, every home's page and the copyright), a card opens the player; the
-//             built pages' link previews are the site's, with absolute JPEG images; 1440 × 900 and 390 × 844. (Front page: a card is a
-//             family's, with its home, its people as monogram discs with their jobs and the apps that tell the story, and opens the
-//             family's page; the hero's "Take the tour" opens the player; the persona filter (?persona=) and the other filters keep
-//             the address's other parameters; a phone's hero picture is the 640 px thumbnail)
+//   gallery   a continuous grid at 1440 × 900 and 390 × 844, distinct public names, decoded thumbnails and hover previews.
+//             Keyboard and touch open the home details with scene and tour links. Closing restores focus and scroll position.
+//   previews  the built pages' link previews use the site's absolute JPEG images
 //   player    for each --house: builds, opens on the Orbit, lists its shots from the presets, plays (t advances),
 //             pauses (Space),
 //             Space on a focused button presses that button, scrubs (a click on the scrubber lands there),
@@ -46,7 +40,7 @@
 //   editor    room-creator.html without ?mode=view still shows the editor and never mounts the player
 //   campaign  (front page) an ad's tags (utm_source, utm_medium, utm_campaign, utm_content, utm_term, fbclid, ttclid, gclid, msclkid) in the address
 //             are kept for the visit (sessionStorage "ci-campaign") and put, in the browser only, on the links to ci.computer, /core and
-//             /download and on the links marked data-campaign: the hero's tour, the family cards, a family's page, a home's page and the 404;
+//             /download and on the links marked data-campaign in the grid, home details, family pages, home pages and the 404;
 //             not on the docs, privacy or terms; with storage blocked they still ride on the page's links; an organic visit changes nothing
 //   hooks     every scripts/story/portal-tests/*.mts (scripts/story/hooks.ts): the family pages (the four links, the home's name in the fine print and no credit, the
 //             copy lint, the tour link and a shared moment forwarding to the player) and the narrated tour (popup placement,
@@ -79,7 +73,7 @@ import type { TestCtx, TestFn } from './story/hooks.ts';
 const args = parseArgs(process.argv.slice(2));
 const DIR = path.resolve(args.dir || path.join(ROOT, 'dist'));
 const BASE = args.base || '/ci-virtual-home/';
-const HOUSES = (args.house || 'aurora,lakecabin,mirage').split(',').filter(Boolean);
+const HOUSES = (args.house || 'aurora,lakecabin,seraphine').split(',').filter(Boolean);
 const SHOTS = path.resolve(args.shots || path.join(ROOT, 'test', 'portal'));
 // --only <legs>: run just those (the whole run is the default)
 const ONLY = args.only && args.only !== 'true' ? new Set(args.only.split(',').filter(Boolean)) : null;
@@ -104,6 +98,9 @@ async function open(viewport: { width: number; height: number }, mobile = false,
     permissions: ['clipboard-read', 'clipboard-write'], ...extra,
   });
   const page = await ctx.newPage();
+  // Software WebGL can spend longer than Playwright's default 30 s drawing the
+  // first frame. Match the existing 90 s viewer and house readiness budget.
+  if (LAUNCH_ARGS.includes('--use-angle=swiftshader')) page.setDefaultNavigationTimeout(90000);
   const errors: string[] = [], thirdParty: string[] = [], requests: string[] = [];
   page.on('console', (m: any) => { if (m.type() === 'error') errors.push(`console: ${m.text()}`); });
   page.on('pageerror', (e: Error) => errors.push(`page error: ${e.message.split('\n')[0]}`));
@@ -179,7 +176,7 @@ async function pages() {
   {
     const lint = copyReport({ dir: DIR }).errors.filter(e => e.startsWith('index.html'));
     const seen = readable(gallery.text).text;
-    ok(lint.length === 0 && !/[—–]/.test(seen) && !/!/.test(seen), `the whole front page (hero, filters, cards, the Core band and the footer) passes the story's copy rules, with no dash and no exclamation mark${lint.length ? ` (${lint.slice(0, 3).join('; ')})` : ''}`);
+    ok(lint.length === 0 && !/[—–]/.test(seen) && !/!/.test(seen), `the whole gallery, including its dialogs, passes the story's copy rules, with no dash and no exclamation mark${lint.length ? ` (${lint.slice(0, 3).join('; ')})` : ''}`);
   }
   // the family and home pages and the 404 load the campaign script; the family pages' tag is the family build's, held here too
   const camp = /<script src="[^"]*portal\/campaign\.js\?v=[0-9a-f]{10}" defer data-cfasync="false"><\/script>/;
@@ -264,12 +261,12 @@ async function pages() {
   }
   {
     // the player and the editor stay out of the index (each home's own page is what a search engine finds)
-    const { page, errors, close } = await open({ width: 1280, height: 800 });
-    await page.goto(srv.url('room-creator?mode=view&house=aurora'));
+    const { page, errors, close } = await open({ width: 1280, height: 800 }, false, { deviceScaleFactor: 1 });
+    await page.goto(srv.url('room-creator?mode=view&house=aurora'), { waitUntil: 'domcontentloaded' });
     await viewerReady(page);
     await sleep(300);
     ok((await page.$$('meta[name="robots"]')).length === 1 && await page.$eval('meta[name="robots"]', (e: HTMLMetaElement) => e.content) === 'noindex, follow' && await page.$('link[rel="canonical"]') === null, 'the player is out of the index, once, with no canonical (the home\'s page is what a search engine finds)');
-    await page.goto(srv.url('room-creator?house=aurora'));
+    await page.goto(srv.url('room-creator?house=aurora'), { waitUntil: 'domcontentloaded' });
     await page.waitForFunction(() => document.documentElement.dataset.houseReady === 'aurora', null, { timeout: 90000 });
     ok((await page.$$('meta[name="robots"]')).length === 1 && /^noindex/.test(await page.$eval('meta[name="robots"]', (e: HTMLMetaElement) => e.content)), 'the editor is noindex, and its script adds no second tag to the one in the HTML');
     ok(errors.length === 0, `no console errors${errors.length ? ': ' + errors.join(' | ') : ''}`);
@@ -629,12 +626,24 @@ async function motion(id: string) {
   const { page, errors, close } = await open({ width: 1440, height: 900 }, false, { reducedMotion: 'reduce' });
   await page.goto(srv.url('index.html'));
   await page.waitForFunction(() => document.documentElement.dataset.gallery === 'ready', null, { timeout: 20000 });
-  // ---- front page ---- the gallery's way into the player is the hero's tour (a family's card goes to its page first)
+  const featured = await page.locator('[data-showcase]').count() > 0;
   await page.click('.home-tile');
   await page.click('#detail-tour');
   await viewerReady(page);
+  if (featured) {
+    const look = page.locator('.st-look');
+    await look.waitFor();
+    const stop = await page.getAttribute('.vh', 'data-beat');
+    ok(stop === new URL(page.url()).searchParams.get('beat') && !await page.isVisible('.st-start'), 'gallery goes directly to the selected scene');
+    await look.click();
+    await page.waitForSelector('.st-card', { state: 'hidden' });
+    ok(await page.isVisible('.vh-flybar') && await page.getAttribute('[data-act="path"]', 'aria-pressed') !== 'true', 'Look around clears the text and path');
+    await page.keyboard.press('Escape');
+    await look.waitFor();
+    ok(await page.getAttribute('.vh', 'data-beat') === stop, 'returning from the camera keeps the selected scene');
+  }
   const a = await scrubT(page); await sleep(900); const b = await scrubT(page);
-  ok((await page.getAttribute('.vh', 'data-playing')) === '0' && a === 0 && b === 0, 'a tour opened from the gallery holds still');
+  ok((await page.getAttribute('.vh', 'data-playing')) === '0' && a === b && (featured ? a > 0 : a === 0), 'a tour opened from the gallery holds still at its selected stop');
   await page.goto(srv.url(`room-creator.html?mode=view&house=${id}&play=1`));
   await viewerReady(page);
   await sleep(600);
@@ -716,7 +725,7 @@ async function failureCases() {
     const jargon = await page.$$eval('.home-card h2', (els: Element[]) => els.filter(e => /base\s*game|basegame|\bBG\b/i.test(e.textContent || '')).length);
     ok(listed && cards === HOMES && jargon === 0, `home-names.js not downloading: the gallery still lists ${cards} homes (${jargon} with Sims jargon)`);
     await shot(page, 'failure-names-gallery');
-    await page.goto(srv.url('room-creator.html?mode=view&house=cocoon'));
+    await page.goto(srv.url('room-creator.html?mode=view&house=aurora'));
     const card = await page.waitForSelector('.vh-fail', { timeout: 60000 }).catch(() => null);
     await sleep(500);
     const title = await page.title();
@@ -765,16 +774,20 @@ async function campaign() {
     await page.waitForFunction(() => document.documentElement.dataset.gallery === 'ready', null, { timeout: 20000 });
     const hrefs = async (sel: string): Promise<string[]> => page.$$eval(sel, (as: HTMLAnchorElement[]) => as.map(a => a.getAttribute('href') || ''));
     const core = await hrefs('a[href^="https://ci.computer/core"]'), dl = await hrefs('a[href^="https://ci.computer/download"]'), site = await hrefs('a[href^="https://ci.computer?"], a[href="https://ci.computer"]');
-    ok(core.length === 1 && core.every(h => h.startsWith(`https://ci.computer/core?${tags}`)) && dl.length === 1 && dl.every(h => h.startsWith(`https://ci.computer/download?${tags}`)) && site.length === 1 && site.every(h => h.includes(tags)), `the 3 links to /core, the 3 to /download and the 2 to ci.computer carry the tags (${core[0]})`);
+    ok(core.length === 1 && core.every(h => h.startsWith(`https://ci.computer/core?${tags}`)) && dl.length === 1 && dl.every(h => h.startsWith(`https://ci.computer/download?${tags}`)) && site.length === 1 && site.every(h => h.includes(tags)), `the gallery links to /core, /download and ci.computer carry the tags (${core[0]})`);
     const clean = await hrefs('a[href^="https://docs.ci.computer"], a[href*="privacy-policy"], a[href*="terms-of-service"]');
     ok(clean.length >= 3 && clean.every(h => !h.includes('utm_') && !h.includes('fbclid')), 'the docs, privacy and terms links do not');
-    const tour = await hrefs('.home-tile');
-    ok(tour.length > 2 && tour.every(h => h.includes(tags)) && tour[0].includes('&fbclid=AbC_123-xyz%2B'), `the hero's tour and every card carry them into the player and the family pages (${tour[0]})`);
+    const tagged = (href: string) => href.includes(tags) && href.includes('&fbclid=AbC_123-xyz%2B');
+    const tiles = await hrefs('.home-tile');
+    ok(tiles.length === HOMES && tiles.every(tagged), `every home tile carries the campaign and click ID (${tiles.length} links)`);
     const stored = await page.evaluate(() => JSON.parse(sessionStorage.getItem('ci-campaign') || '{}'));
     ok(Object.keys(stored).join() === 'utm_source,utm_campaign,fbclid' && stored.fbclid === 'AbC_123-xyz+', `sessionStorage "ci-campaign" holds only the listed tags (${Object.keys(stored).join(', ')})`);
     ok((await page.evaluate(() => location.search)).includes(tags), 'opening the gallery preserves the campaign address');
-    await page.click('.home-tile');
-    await page.click('#detail-story');
+    await page.locator('.home-tile').first().click();
+    const actions = await hrefs('#home-dialog :is(#detail-tour, #detail-story, #detail-home):not([hidden])');
+    const tours = await hrefs('#home-dialog #detail-full:not([hidden])');
+    ok(actions.length === 3 && [...actions, ...tours].every(tagged), `the selected home's tour, family and home links carry the campaign and click ID (${actions.length + tours.length} links)`);
+    await page.locator('#home-dialog #detail-story').click();
     await page.waitForURL(/\/family\/[a-z-]+\?/, { waitUntil: 'commit', timeout: 30000 });
     await sleep(500);
     const onFamily = await hrefs('a[href^="https://ci.computer/core"], a[href^="https://ci.computer/download"], a[href*="room-creator?mode=view"]');
@@ -872,12 +885,18 @@ async function webkit() {
       await page.goto(srv.url(`room-creator.html?mode=view&house=${HOUSES[0]}&shot=orbit`));
       await viewerReady(page);
       await page.mouse.move(700, 300);
+      // Orbit can already be running on load. Start from the beginning and
+      // exercise both clicks from a known paused state.
+      if ((await page.getAttribute('.vh', 'data-playing')) === '1') await page.click('.vh-play');
+      await page.keyboard.press('Home');
+      const a = await scrubT(page);
       await page.click('.vh-play');
-      const a = await scrubT(page); await sleep(900); const c = await scrubT(page);
-      ok(c > a, `WebKit player: plays (t ${a.toFixed(3)} → ${c.toFixed(3)})`);
+      await sleep(900);
+      const c = await scrubT(page);
+      ok(c > a && (await page.getAttribute('.vh', 'data-playing')) === '1', `WebKit player: plays (t ${a.toFixed(3)} → ${c.toFixed(3)})`);
       await page.click('.vh-play'); await sleep(200);
       const p1 = await scrubT(page); await sleep(500); const p2 = await scrubT(page);
-      ok(Math.abs(p2 - p1) < 1e-6, 'WebKit player: pauses and holds');
+      ok(Math.abs(p2 - p1) < 1e-6 && (await page.getAttribute('.vh', 'data-playing')) === '0', 'WebKit player: pauses and holds');
       await shot(page, 'webkit-player');
       ok(errors.length === 0, `WebKit player: no console errors${errors.length ? ': ' + errors.join(' | ') : ''}`);
       await close();

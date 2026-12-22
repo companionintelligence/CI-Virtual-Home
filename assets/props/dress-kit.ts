@@ -34,7 +34,25 @@ export const DRESS_MAX_TRIS = 600;
 export const SEG = 22;
 
 // ---- geometry accumulators -------------------------------------------------------------------------------------------------------
+/** Source-space authoring evidence. Curved sides do not imply softened rims.
+ * Ranges address index ENTRIES; IDs address actual vertices. Kit.add offsets
+ * them into the merged role geometry, retaining one descriptor per add.
+ * Radius/params remain in source space; placements describe subsequent transforms.
+ */
+export interface DressAuthoring {
+  source: string; kind: string; authoredRound: boolean; authoredCurved?: boolean; closed: boolean;
+  radius?: number; radiusSpace?: 'source'; curvatureEvidence?: string;
+  params?: Record<string, any>; placements?: Xf[];
+  /** Column-major source -> current Geo/merged-role coordinates, before mesh.matrixWorld. */
+  placementMatrix?: number[];
+  faces?: Array<{ face: string; indexStart: number; indexCount: number; vertexIds: number[] }>;
+  regions?: Array<{ kind: 'planar' | 'revolved'; indexStart: number; indexCount: number; profileSegment: number }>;
+  hardEdges?: Array<{ profileIndex: number; sharp: boolean; lo: number[]; hi: number[] }>;
+  mapping?: { type: string; rows: number[][]; rowSides: Array<{ lo: number[]; hi: number[] }>; segments: number };
+  rings?: [number[], number[]]; radii?: [number, number]; capped?: boolean;
+}
 export interface Geo { p: number[]; n: number[]; i: number[]; /** the thinnest dimension this primitive was built with, metres (Infinity when it has no thin part) */ thin: number; /** a part that stands or lies on its own and has to read: held to MIN_FREE, not MIN_PART */ free?: boolean;
+  /** Optional provenance only: never used to generate positions/normals/indices. */ authoring?: DressAuthoring;
   /** a lathe's segment count and its widest radius in metres, across the narrower of its two scaled axes (an elongated sole is not a round body): R-FACET asks 16 segments or more of a round body 6 cm or wider */ seg?: number; rmax?: number }
 export type V3 = [number, number, number];
 /** a placement: translate (x, y, z), rotate (rx, ry, rz radians, applied Y then X then Z), scale (uniform or per axis) */
@@ -42,6 +60,19 @@ export interface Xf { x?: number; y?: number; z?: number; rx?: number; ry?: numb
 
 const TAU = Math.PI * 2;
 const r5 = (v: number) => Math.round(v * 1e5) / 1e5;
+const copyAuthoring = (a: DressAuthoring): DressAuthoring => JSON.parse(JSON.stringify(a));
+const copyPlacement = (t: Xf): Xf => ({ ...t, ...(Array.isArray(t.s) ? { s: t.s.slice() as V3 } : {}) });
+const identityPlacement = () => [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1];
+function placedAuthoring(a: DressAuthoring, t: Xf, m: number[], sc: V3): DressAuthoring {
+  const outer = [m[0] * sc[0], m[3] * sc[0], m[6] * sc[0], 0, m[1] * sc[1], m[4] * sc[1], m[7] * sc[1], 0,
+    m[2] * sc[2], m[5] * sc[2], m[8] * sc[2], 0, t.x || 0, t.y || 0, t.z || 0, 1];
+  const inner = a.placementMatrix || identityPlacement();
+  const placementMatrix = Array.from({ length: 16 }, (_, i) => {
+    const row = i % 4, col = Math.floor(i / 4);
+    return [0, 1, 2, 3].reduce((sum, k) => sum + outer[k * 4 + row] * inner[col * 4 + k], 0);
+  });
+  return { ...copyAuthoring(a), placements: [...(a.placements || []).map(copyPlacement), copyPlacement(t)], placementMatrix };
+}
 
 function matOf(t: Xf): { m: number[]; sc: V3 } {
   const sc: V3 = typeof t.s === 'number' ? [t.s, t.s, t.s] : t.s || [1, 1, 1];
@@ -70,7 +101,8 @@ export function place(g: Geo, t: Xf = {}): Geo {
   }
   let i = g.i;
   if (flip) { i = g.i.slice(); for (let k = 0; k < i.length; k += 3) { const q = i[k + 1]; i[k + 1] = i[k + 2]; i[k + 2] = q; } }
-  return { p, n, i, thin: g.thin * Math.min(Math.abs(sc[0]), Math.abs(sc[1]), Math.abs(sc[2])), ...(g.free ? { free: true } : {}), ...(g.seg ? { seg: g.seg, rmax: (g.rmax || 0) * Math.min(Math.abs(sc[0]), Math.abs(sc[2])) } : {}) };
+  return { p, n, i, thin: g.thin * Math.min(Math.abs(sc[0]), Math.abs(sc[1]), Math.abs(sc[2])), ...(g.free ? { free: true } : {}), ...(g.seg ? { seg: g.seg, rmax: (g.rmax || 0) * Math.min(Math.abs(sc[0]), Math.abs(sc[2])) } : {}),
+    ...(g.authoring ? { authoring: placedAuthoring(g.authoring, t, m, sc) } : {}) };
 }
 
 /** Mark a part as free (it has to read on its own): the kit then holds it to MIN_FREE. */
@@ -97,6 +129,7 @@ export function lathe(profile: PP[], seg = SEG, thin = Infinity): Geo {
   const sn: Array<[number, number]> = [];
   for (let s = 0; s < nSeg; s++) { const dr = P[s + 1][0] - P[s][0], dy = P[s + 1][1] - P[s][1], l = Math.hypot(dr, dy) || 1; sn.push([dy / l, -dr / l]); }
   const p: number[] = [], n: number[] = [], idx: number[] = [];
+  const regions: NonNullable<DressAuthoring['regions']> = [];
   // one ring of vertices per (profile point, side): a smooth point has one ring, a hard point two (the normal of the segment below, of the one above)
   const ring: Array<{ lo: number; hi: number }> = [];
   const pushRing = (r: number, y: number, nr: number, ny: number): number => {
@@ -111,6 +144,7 @@ export function lathe(profile: PP[], seg = SEG, thin = Infinity): Geo {
     else { let a = below[0] + above[0], b = below[1] + above[1]; const l = Math.hypot(a, b) || 1; a /= l; b /= l; const r = pushRing(P[k][0], P[k][1], a, b); ring.push({ lo: r, hi: r }); }
   }
   for (let s = 0; s < nSeg; s++) {
+    const indexStart = idx.length;
     const a = ring[s].hi, b = ring[s + 1].lo, r0 = P[s][0], r1 = P[s + 1][0];
     if (r0 <= 1e-9 && r1 <= 1e-9) continue;
     for (let c = 0; c < seg; c++) {
@@ -119,8 +153,19 @@ export function lathe(profile: PP[], seg = SEG, thin = Infinity): Geo {
       else if (r1 <= 1e-9) idx.push(a + c, b + c, a + c + 1);
       else idx.push(a + c, b + c, a + c + 1, a + c + 1, b + c, b + c + 1);
     }
+    if (idx.length > indexStart) regions.push({ kind: Math.abs(P[s + 1][1] - P[s][1]) > 1e-9 ? 'revolved' : 'planar', indexStart, indexCount: idx.length - indexStart, profileSegment: s });
   }
-  return { p, n, i: idx, thin, seg, rmax: Math.max(...P.map(q => q[0])) };
+  const ids = (base: number) => Array.from({ length: seg + 1 }, (_, k) => base + k);
+  const rowSides = ring.map(row => ({ lo: ids(row.lo), hi: ids(row.hi) }));
+  const rows = rowSides.map(row => [...new Set([...row.lo, ...row.hi])]);
+  const hardEdges: NonNullable<DressAuthoring['hardEdges']> = [];
+  for (let k = 1; k < P.length - 1; k++) if (P[k][2]) hardEdges.push({ profileIndex: k, sharp: sn[k - 1][0] * sn[k][0] + sn[k - 1][1] * sn[k][1] < 1 - 1e-9, ...rowSides[k] });
+  const closed = P.length > 1 && (P[0][0] <= 1e-9 && P[P.length - 1][0] <= 1e-9 || Math.abs(P[0][0] - P[P.length - 1][0]) < 1e-9 && Math.abs(P[0][1] - P[P.length - 1][1]) < 1e-9);
+  return { p, n, i: idx, thin, seg, rmax: Math.max(...P.map(q => q[0])), authoring: { source: 'lathe', kind: 'lathe', authoredRound: false,
+    authoredCurved: regions.some(region => region.kind === 'revolved'), closed,
+    curvatureEvidence: 'sampled-revolved-sides-only', placementMatrix: identityPlacement(), regions, hardEdges,
+    mapping: { type: 'lathe-profile', rows, rowSides, segments: seg },
+    params: { profile: profile.map(q => q.slice()), profileColumns: ['radius', 'height', 'hard'], axis: [0, 1, 0], axisOrigin: [0, 0, 0], segments: seg } } };
 }
 
 /** A vessel's options. `wall` is the rim thickness (clamped to MIN_PART), `floor` the thickness under the inside, `depth` how far the inside goes
@@ -142,13 +187,19 @@ export function vessel(outer: PP[], o: VesselOpts = {}): Geo {
   for (let k = outer.length - 2; k >= 0; k--) { const q = outer[k]; if (q[1] > fy + 1e-9 && q[1] < topY - 1e-9) prof.push([Math.max(q[0] - wall, 0.002), q[1]]); }
   prof.push([Math.max(rAt(fy) - wall, 0.002), fy, 1]);
   prof.push([0, fy]);
-  return lathe(prof, o.seg ?? SEG, wall);
+  const g = lathe(prof, o.seg ?? SEG, wall);
+  g.authoring!.source = 'vessel';
+  g.authoring!.params = { ...g.authoring!.params, wall, floorY: fy };
+  return g;
 }
 
 /** A solid cylinder or cone frustum: foot radius r0, head radius r1, height h (a lathe with caps; hard edges at both rims). */
 export function cylinder(r0: number, r1: number, h: number, seg = SEG): Geo {
   const r = Math.min(r0, r1);
-  return lathe([[0, 0], [r0, 0, 1], [r1, h, 1], [0, h]], seg, thinOf(r * 2, h));
+  const g = lathe([[0, 0], [r0, 0, 1], [r1, h, 1], [0, h]], seg, thinOf(r * 2, h));
+  const a = g.authoring!; a.source = 'cylinder'; a.rings = [a.mapping!.rowSides[1].hi.slice(), a.mapping!.rowSides[2].lo.slice()];
+  a.radii = [r0, r1]; a.capped = true; a.params = { ...a.params, r0, r1, h };
+  return g;
 }
 
 /** A flat-shaded box, w x h x d, sitting on y = 0 by default (centre = false) or centred. */
@@ -162,7 +213,8 @@ export function box(w: number, h: number, d: number, centre = false): Geo {
   face(-1, 0, 0, [[-hw, y0, -hd], [-hw, y0, hd], [-hw, y1, hd], [-hw, y1, -hd]]);
   face(0, 1, 0, [[-hw, y1, hd], [hw, y1, hd], [hw, y1, -hd], [-hw, y1, -hd]]);
   face(0, -1, 0, [[-hw, y0, -hd], [hw, y0, -hd], [hw, y0, hd], [-hw, y0, hd]]);
-  return { p, n, i, thin: thinOf(w, h, d) };
+  return { p, n, i, thin: thinOf(w, h, d), authoring: { source: 'box', kind: 'box', authoredRound: false, closed: true, radius: 0, radiusSpace: 'source', params: { size: [w, h, d], centre },
+    faces: ['pz', 'nz', 'px', 'nx', 'py', 'ny'].map((face, k) => ({ face, indexStart: k * 6, indexCount: 6, vertexIds: [...new Set(i.slice(k * 6, k * 6 + 6))] })) } };
 }
 
 /**
@@ -180,23 +232,32 @@ export function roundedBox(w: number, h: number, d: number, r: number, m = 1, ce
   };
   const sx = samples(hx), sy = samples(hy), sz = samples(hz), N = sx.length;
   const p: number[] = [], n: number[] = [], idx: number[] = [], oy = centre ? 0 : hy;
+  let arcVertex = false, flatVertex = false;
+  const faces: NonNullable<DressAuthoring['faces']> = [];
   const vert = (qx: number, qy: number, qz: number) => {
     const ix = Math.max(-(hx - rr), Math.min(hx - rr, qx)), iy = Math.max(-(hy - rr), Math.min(hy - rr, qy)), iz = Math.max(-(hz - rr), Math.min(hz - rr, qz));
     let nx = qx - ix, ny = qy - iy, nz = qz - iz; const l = Math.hypot(nx, ny, nz) || 1; nx /= l; ny /= l; nz /= l;
     p.push(ix + nx * rr, iy + ny * rr + oy, iz + nz * rr); n.push(nx, ny, nz);
+    const components = Number(Math.abs(nx) > 1e-9) + Number(Math.abs(ny) > 1e-9) + Number(Math.abs(nz) > 1e-9);
+    flatVertex ||= components === 1;
+    arcVertex ||= rr > 0 && components >= 2 && Math.max(Math.abs(ix + nx * rr - qx), Math.abs(iy + ny * rr - qy), Math.abs(iz + nz * rr - qz)) > 1e-9;
   };
   const grid = (A: number[], B: number[], mk: (a: number, b: number) => V3, flip: boolean) => {
+    const indexStart = idx.length;
     const base = p.length / 3;
     for (let a = 0; a < N; a++) for (let b = 0; b < N; b++) { const q = mk(A[a], B[b]); vert(q[0], q[1], q[2]); }
     for (let a = 0; a < N - 1; a++) for (let b = 0; b < N - 1; b++) {
       const v00 = base + a * N + b, v01 = v00 + 1, v10 = v00 + N, v11 = v10 + 1;
       if (!flip) idx.push(v00, v10, v11, v00, v11, v01); else idx.push(v00, v11, v10, v00, v01, v11);
     }
+    faces.push({ face: ['pz', 'nz', 'px', 'nx', 'py', 'ny'][faces.length], indexStart, indexCount: idx.length - indexStart, vertexIds: [...new Set(idx.slice(indexStart))] });
   };
   grid(sx, sy, (a, b) => [a, b, hz], false); grid(sx, sy, (a, b) => [a, b, -hz], true);
   grid(sz, sy, (a, b) => [hx, b, a], true); grid(sz, sy, (a, b) => [-hx, b, a], false);
   grid(sx, sz, (a, b) => [a, hy, b], true); grid(sx, sz, (a, b) => [a, -hy, b], false);
-  return { p, n, i: idx, thin: thinOf(w, h, d) };
+  const rounded = arcVertex && flatVertex && p.every(Number.isFinite) && n.every(Number.isFinite);
+  return { p, n, i: idx, thin: thinOf(w, h, d), authoring: { source: 'roundedBox', kind: rounded ? 'rounded-box' : 'box', authoredRound: rounded, authoredCurved: rounded, closed: true,
+    radius: rounded ? rr : 0, radiusSpace: 'source', ...(rounded ? { curvatureEvidence: 'sampled-cube-projection-arc' } : {}), faces, params: { size: [w, h, d], requestedRadius: r, segmentsPer45: m, centre } } };
 }
 
 /** A torus (or an arc of one: `arc` radians from the +x axis, in the xy plane, tube round the ring): R the ring radius, r the tube. */
@@ -215,7 +276,8 @@ export function torus(R: number, r: number, major = 14, minor = 8, arc = TAU): G
     const v00 = a * minor + b, v01 = a * minor + ((b + 1) % minor), v10 = (a + 1) * minor + b, v11 = (a + 1) * minor + ((b + 1) % minor);
     i.push(v00, v10, v11, v00, v11, v01);
   }
-  return { p, n, i, thin: tube * 2 };
+  return { p, n, i, thin: tube * 2, authoring: { source: 'torus', kind: 'rounded-surface', authoredRound: major >= 3 && minor >= 4, authoredCurved: true, closed: whole,
+    radius: tube, radiusSpace: 'source', curvatureEvidence: 'sampled-torus-arcs', params: { R, tube, major, minor, arc } } };
 }
 
 /**
@@ -250,7 +312,8 @@ export function trayShell(w: number, d: number, rim: number, o: { wall?: number;
     for (let k = 0; k < Lp.length; k++) { const a = base + 1 + k, b = base + 1 + ((k + 1) % Lp.length); if (up) idx.push(base, b, a); else idx.push(base, a, b); }
   };
   fan(inner, floor, true); fan(outer, 0, false);
-  return { p, n, i: idx, thin: Math.min(wall, floor) };
+  return { p, n, i: idx, thin: Math.min(wall, floor), authoring: { source: 'trayShell', kind: 'tray-shell', authoredRound: false, authoredCurved: cr > 0 && seg > 1, closed: true,
+    curvatureEvidence: 'rounded-plan-only-hard-rims', params: { w, d, rim, wall, floor, cr, segments: seg } } };
 }
 
 /** The signed volume of a closed Geo (positive when the triangles wind outward): the winding test of test-dress-kit.mts. */
@@ -264,7 +327,7 @@ export function signedVolume(g: Geo): number {
 }
 
 // ---- the kit: role accumulators -> one mesh per role ------------------------------------------------------------------------------
-interface RoleAcc { p: number[]; n: number[]; c: number[]; i: number[]; shaded: boolean }
+interface RoleAcc { p: number[]; n: number[]; c: number[]; i: number[]; shaded: boolean; primitives: Array<DressAuthoring & { version: 1; indexStart: number; indexCount: number }> }
 
 /** How a role is painted. `from` reads ctx.colors[from] (falling back to colors[fallback]); `fixed` is a literal, flagged muted. */
 export interface RoleSpec { from?: string; fallback?: string; fixed?: number; rough: number; metal?: number }
@@ -305,10 +368,11 @@ export class Kit {
   /** Everything added inside `fn` is placed by `t` as well (after its own placement): a piece built at the origin and set down anywhere. */
   with(t: Xf, fn: () => void): this { this.stack.push(t); try { fn(); } finally { this.stack.pop(); } return this; }
   add(role: string, g: Geo, t: Xf = {}, shade: number | ((x: number, y: number, z: number) => number) = 1): this {
-    let acc = this.roles.get(role); if (!acc) this.roles.set(role, acc = { p: [], n: [], c: [], i: [], shaded: false });
+    let acc = this.roles.get(role); if (!acc) this.roles.set(role, acc = { p: [], n: [], c: [], i: [], shaded: false, primitives: [] });
     let q = place(g, t);
     for (let k = this.stack.length - 1; k >= 0; k--) q = place(q, this.stack[k]);
     const base = acc.p.length / 3;
+    const indexStart = acc.i.length;
     for (let k = 0; k < q.p.length; k += 3) {
       acc.p.push(r5(q.p[k]), r5(q.p[k + 1]), r5(q.p[k + 2])); acc.n.push(r5(q.n[k]), r5(q.n[k + 1]), r5(q.n[k + 2]));
       const s = typeof shade === 'number' ? shade : shade(q.p[k], q.p[k + 1], q.p[k + 2]);
@@ -316,6 +380,19 @@ export class Kit {
       acc.c.push(s, s, s);
     }
     for (const v of q.i) acc.i.push(base + v);
+    if (q.i.length) {
+      const a = q.authoring ? copyAuthoring(q.authoring) : { source: 'Kit.add', kind: 'triangles', authoredRound: false, closed: false } as DressAuthoring;
+      // Only provenance is rebased: the original merged arrays and winding above
+      // are unchanged. Each add is a separate component, even in a shared role.
+      const offsetIds = (ids: number[]) => ids.map(id => id + base);
+      for (const face of a.faces || []) { face.indexStart += indexStart; face.vertexIds = offsetIds(face.vertexIds); }
+      for (const region of a.regions || []) region.indexStart += indexStart;
+      for (const edge of a.hardEdges || []) { edge.lo = offsetIds(edge.lo); edge.hi = offsetIds(edge.hi); }
+      if (a.mapping) a.mapping.rows = a.mapping.rows.map(offsetIds);
+      for (const row of a.mapping?.rowSides || []) { row.lo = offsetIds(row.lo); row.hi = offsetIds(row.hi); }
+      if (a.rings) a.rings = [offsetIds(a.rings[0]), offsetIds(a.rings[1])];
+      acc.primitives.push({ ...a, version: 1, indexStart, indexCount: q.i.length });
+    }
     if (q.thin < this.thinnest) this.thinnest = q.thin;
     if (q.free && q.thin < this.thinnestFree) this.thinnestFree = q.thin;
     if (q.seg && (q.rmax || 0) >= 0.06 && q.seg < this.minSegWide) this.minSegWide = q.seg;
@@ -341,6 +418,7 @@ export class Kit {
       geo.setAttribute('normal', new THREE.Float32BufferAttribute(a.n, 3));
       if (a.shaded) geo.setAttribute('color', new THREE.Float32BufferAttribute(a.c, 3));
       geo.setIndex(a.i);
+      geo.userData.surfacePrimitives = JSON.parse(JSON.stringify(a.primitives));
       const col = paint[role] !== undefined ? paint[role] : spec.fixed !== undefined ? spec.fixed : (colors[spec.from!] ?? colors[spec.fallback || 'linen']);
       const mat = std(col, { roughness: spec.rough, metalness: spec.metal || 0, ...(a.shaded ? { vertexColors: true } : {}) });
       if (spec.fixed !== undefined && paint[role] === undefined) mat.userData.muted = true;
@@ -396,12 +474,44 @@ export interface DressSpec {
   build(k: Kit, it: any, u: number[], ctx: any): void;
   [k: string]: any;
 }
+// Local offsets for small goods baked into locked rooms. Match both the slot
+// and original site, so a replacement or a relayout never inherits a nudge.
+// +Z points away from the back wall, including on a turned counter.
+const surfaceFits: Record<string, Xf> = {
+  // bgfamily: clear the kitchen glazing, laundry lining and bedroom curtain.
+  'oil-pair/l1.07:counters:1/4.795,-3.9': { z: 0.04 },
+  'kettle-and-mug/l1.07:counters:3/1.618,-3.84': { z: 0.05 },
+  'canister-trio/l1.07:counters:4/1.696,-3.657': { z: 0.06 },
+  'bread-bin/l1.07:counters:5/-0.812,-2.24': { z: 0.04 },
+  'utensil-crock/l1.07:counters:6/-0.875,-2.613': { z: 0.04 },
+  'canister-trio/l1.09:counters:0/5.38,1.616': { z: 0.04 },
+  'dresser-set/l2.22:dresser:0/-2.248,-3.81': { z: 0.08 },
+  'canister-trio/l1.01:counters:0/-3.254,-3.39': { z: 0.05 }, // cutestarter
+  // Epiphany: the trunk has two proud straps. Fit a smaller tray on the left panel.
+  'tray-vignette/l1.08:coffee:0/-7.424,-3.29': { x: -0.17, s: 0.62 },
+  // Narrow lids alongside the bathroom lining. Keep the bases inside the front lip.
+  'tissue-candle/l1.10:tank:0/5.36,5.566': { z: 0.015 },
+  'tissue-candle/l1.05:tank:0/6.76,0.466': { z: 0.025, s: [1, 1, 0.8] },
+  'tissue-candle/l1.06:tank:0/-2.96,5.484': { z: 0.061, y: -0.005, s: 0.32 },
+  'tissue-candle/l1.04:tank:0/-2.81,-1.351': { z: 0.055, y: -0.005, s: 0.4 },
+  'tissue-candle/l1.04:tank:0/4.59,3.284': { z: 0.038, s: [1, 1, 0.6] },
+  'tissue-candle/l2.12:tank:0/4.016,4.29': { z: 0.038, s: [1, 1, 0.6] },
+  'tissue-candle/l3.05:tank:0/-2.334,-1.31': { z: 0.038, s: [1, 1, 0.6] },
+  'tissue-candle/l1.06:tank:0/5.966,-1.99': { z: 0.034, s: [1, 1, 0.65] },
+};
+
 /** Turn a spec into a registry definition: create() draws its rolls, builds a Kit, and returns the merged group (one mesh per role). */
 export function dressType(spec: DressSpec): DressDef {
   const { name, rolls: nRolls, paint, build, params, bias, ...def } = spec;
   const title = name.split('-').map(w => w[0].toUpperCase() + w.slice(1)).join(' ');
   return {
     ...def, params: params || (paint ? ['color', 'variant'] : ['variant']),
-    create(it: any, ctx: any) { const u = rolls(ctx.rng, nRolls ?? 6), k = new Kit(); build(k, it, u, ctx); return k.build(ctx, title, paint ? paintOf(it, ctx, paint) : {}, bias || {}); },
+    create(it: any, ctx: any) {
+      const u = rolls(ctx.rng, nRolls ?? 6), k = new Kit();
+      const fit = it.src === 'dress@1' && surfaceFits[`${name}/${it.dk}/${it.at}`];
+      if (fit) k.with(fit, () => build(k, it, u, ctx));
+      else build(k, it, u, ctx);
+      return k.build(ctx, title, paint ? paintOf(it, ctx, paint) : {}, bias || {});
+    },
   } as DressDef;
 }

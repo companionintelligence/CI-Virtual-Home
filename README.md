@@ -126,6 +126,13 @@ the portal's gallery, `./` (Cloudflare Pages answers `./index.html` with a 308);
 | `pnpm run story:film -- <slug or home> --plates` | The film's overlay-free PLATES, one clip per beat and aspect, and the `plates.json` the CI-Common video-kit composes (also the home tour of a home with no family: the apartments). Resumable and cached per beat (`--dry-run`, `--probe`, `--gl default\|nvidia`). `pnpm run story:film:wrap -- <id>` runs the kit and holds what it renders to claims.json, day light, the one link, the copy and credit rules and the picture gates; `pnpm run story:film:fleet` queues every family and home, a 540 p draft pass then a 1080 p final one. The kit's film is held to the film's 110 s (the plates choose their beats to fit it, and the wrap refuses a longer one). Nothing is a video in git. [`reference/story/film.md`](reference/story/film.md), "Plates and the home-tour wrap" |
 | `pnpm run story:ads` | The persona ad cuts: one member's story as a silent 15 to 25 s vertical ad (also 1:1, 4:5, 16:9) from the family's story and bake lock; refreshes `content/story/ads.json` (`--manifest`, `--check`, `--dry-run`, `--stills <dir>`, `--family`, `--member`, `--aspect`, `--res`, `--gl default\|software`). Videos go to `video/ads/` (gitignored). [`reference/story/ads.md`](reference/story/ads.md) |
 | `pnpm run story:ads:test` | The ad kit's pure-Node tests (the plan, the manifest, the safe areas, the encode flags). Also part of `test:node`. |
+| `pnpm run story:ads -- --scene-variants 10 --all --res 360 --out video/scenes` | Render ten distinct social cuts per 3D scene from setup, agent, app and room beats. Each scene gets alternating `Buy Companion Core` (`ci.computer/core`) and `Download Companion` (`ci.computer/download`) end cards. Use `--aspect all` for all four placements or `--res 1080` for release masters. |
+| `pnpm run story:uncloud --video` | Produce the five [Uncloud stories](docs/uncloud-stories.md) with 3D objects, captions and sound. Use `--smoke` for nine proof frames per story. |
+| `pnpm run story:uncloud:compose video/uncloud --check` | Verify the [50-film Uncloud series](docs/uncloud-stories.md#produce-the-50-film-series). Includes ten stories per home, a local player and a complete MP4 audit. |
+| `pnpm run review:showcase --strict` | Inspect [geometry and Core visibility](docs/showcase-geometry.md) at the five featured stops and their product close-ups. |
+| `pnpm run story:scenes:test` | Pure-Node audit for the 10-variant-per-scene plan: coverage, length, camera timing, copy lint, disclosures and buy/download CTA destinations. |
+| `pnpm run story:brand-studio -- --ads-dir video/scenes` | Dry-run export of audited scene videos to CI Brand Studio. Scene render reports carry their exact plan metadata; add `--apply` only when the Brand Studio destination is ready. |
+| `pnpm run story:brand-studio:test` | Pure-Node audit for Brand Studio discovery, scene-report metadata, social copy, idempotency keys and the export transport sequence. |
 | `pnpm run story:media` | The real app logos (128 px) and screenshots (960 px wide) of the apps the families use, of Companion Hub and of the Companion account page → `portal/apps/<id>/` and `portal/ci/` (content-hashed WebP) and `content/story/app-media.json`, read with `git cat-file` from CI-Marketplace, CI-Hub, CI-Portal and CI-Docs beside this repo at the commits the manifest pins (`CI_SIBLINGS=<dir>` when they are not beside it, for example from a worktree); ffmpeg with libwebp only (`--check`, `--update-sources`, `--fetch`, `--apps`, `--out`, `--verbose`). Commit the output. [`reference/story/story-v2.md`](reference/story/story-v2.md) |
 | `pnpm run story:media:test` | The media's quick Node test (the manifest, hashes, sizes, captions, rejections, the tree, the page rules, the encoder and, where the sibling repos are, `story:media -- --check` and a build twice into temp dirs). It fails when an app a story or a persona pool names has no manifest entry, so the manifest cannot fall behind unnoticed (and needs no sibling repo to say so). Also part of `test:node`. |
 | `pnpm run portal:og` | Draw the families' link-preview images → `portal/og/<slug>.jpg`, with `portal/og/manifest.json` (Chromium's 2D canvas, no GPU; `--only`, `--families`). Re-run it when a family's text or its preview picture changes: a stale one is not shipped (that page uses its home's own picture) and is an error with `--strict-families`. Commit the output. |
@@ -265,8 +272,9 @@ Every `__house*` hook the gates and the portal use is unchanged; the editor adds
 
 ## The web portal
 
-A static site anyone can open: [`index.html`](index.html) lists the homes from `content/houses/index.json` with
-the committed thumbnails (no WebGL on the gallery), and a card opens the live player,
+[`index.html`](index.html) features five homes from [the showcase](assets/showcase.ts). The gallery uses pre-rendered views and loads WebGL when visitors step inside. All 36 homes appear in the gallery. Eight interactive offices and the [searchable Hub stories](docs/app-stories.md) have their own tabs. Use `pnpm run portal:build -- --featured-only` to ship just the five original homes and their 50 campaign links.
+
+The plain player accepts these parameters
 
 ```
 room-creator.html?mode=view&house=<id>[&shot=<shot>][&t=<0…1>][&tod=day|golden|dusk|night][&play=1|0]
@@ -481,7 +489,7 @@ on your own hardware. The contract for the writers, the validator and the film i
 - **The order after an edit:** `pnpm run story:validate -- <slug>`, `story:voice -- <slug> --stale`, `story:bake -- <slug>`, `portal:og`, then `portal:build` and `portal:test`.
   The `.voice.json`, `.bake.json`, audio and link-preview images are generated and committed; never hand-edit them.
 <!-- front page -->
-- **The front page** (`index.html`, `portal/homes.css`, `portal/gallery.js`, `scripts/portal-gallery.mts`; [gallery contract](reference/story/lander.md)) is a full-page grid of every home. Hover or keyboard focus reveals a short preview; click or tap opens a detail sheet with “Step inside” into the family's tour. All homes are present in static HTML, with working links to their family pages when scripts are unavailable. The layout uses one column on phones, two on tablets and three on desktop. Product links and disclosures remain available inside the sheet's “About these experiences.” Gallery and mobile browser checks cover keyboard access, scroll restoration, reduced motion, safe areas and campaign links. The five camera locks changed by main's recent HouseSpec edits must be rebaked before a strict release build.
+- **The front page** is a [five-home gallery](reference/story/lander.md). Hover or focus previews a scene. A tap opens home details, product links and two ways into the tour. Step inside opens the featured stop with a free camera option. Full tour starts from the beginning. With scripts blocked, each tile links to a family page. Regenerate the paired views with `pnpm run portal:thumbs -- --showcase`.
 - **Campaign passthrough** (`portal/campaign.js`, `scripts/test-campaign.mts`, `pnpm run test:campaign`; the `campaign` leg of `portal:test`). An ad's
   `utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term`, `fbclid`, `ttclid`, `gclid` and `msclkid` are read from the address, kept in
   `sessionStorage` under `ci-campaign` and put, **in the browser only** (the built hrefs stay exactly `https://ci.computer`, `/core` and `/download`: step 7
@@ -797,4 +805,3 @@ flowchart LR
 ```
 
 Use the repository's existing [Quickstart](#quickstart), [Commands](#commands), and [Layout](#layout) sections for the executable setup and folder map; this overview summarizes how the named product surfaces relate.
-

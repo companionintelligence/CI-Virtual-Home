@@ -17,6 +17,10 @@ pnpm run story:ads -- --manifest                        # write content/story/ad
 pnpm run story:ads -- brennan --gl software             # the repo's SwiftShader instead of the GPU (PERSONA_CUT_GL=software)   --force  render again
 pnpm run story:ads -- brennan --audio silent            # one silent AAC track, for a placement that insists on audio
 pnpm run story:ads:test                                 # the pure-Node tests (also part of `pnpm run test:node`)
+pnpm run story:ads -- --scene-variants 10 --all --res 360 --out video/scenes  # ten distinct cuts per 3D scene, QA resolution
+pnpm run story:ads -- --scene-variants 10 --all --aspect all --res 1080 --out video/scenes  # release masters in all four shapes
+pnpm run story:brand-studio -- --ads-dir video/scenes                       # dry-run Brand Studio export of audited scene videos
+pnpm run story:brand-studio -- --ads-dir video/scenes --apply                # upload/create drafts only after checking the dry run
 ```
 
 A family is cut once it has `content/families/<slug>.json`. To be **rendered** it also needs `<slug>.bake.json` (`pnpm run story:bake -- <slug>`); the bake may use estimated durations,

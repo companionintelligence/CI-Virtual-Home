@@ -13,7 +13,7 @@ import { CUT, CUT_KEYS, DESIGN, planFamilyCuts, type CutPlan, type CutKey, type 
 import { CANVAS_TYPE_MIN } from '../../assets/story/place.js';
 import os from 'node:os';
 import { ROOT, familiesDir, sha256, readJson, loadClaims, type Claims } from './lib.mts';
-import { LAUNCH_ARGS } from '../portal-lib.mts';
+import { EGL_ARGS, LAUNCH_ARGS, SOFTWARE_ARGS } from '../portal-lib.mts';
 
 export { ROOT, sha256, loadClaims, type Claims };
 export const MANIFEST_V = 1;
@@ -114,6 +114,67 @@ export function buildPlans(only?: string[], claims: Claims = loadClaims(), dir =
     plans.set(slug, { fam, cuts, skipped });
   }
   return { plans, unreadable };
+}
+
+// ---- scene marketing variants -----------------------------------------------------------------------------------------------------------------
+/**
+ * Pick distinct, public-facing story beats for a house-level social batch.
+ *
+ * The ordinary ad kit makes one cut per persona.  A scene batch needs a wider
+ * editorial spread: setup, first-run, agent, and room/app moments.  The
+ * selected beat is promoted to the hook in an isolated copy of the story and
+ * planFamilyCuts supplies the same camera, caption timing, placement and
+ * disclosure rules as the persona cuts.  Nothing here changes authored story
+ * files or the committed persona manifest.
+ */
+export function buildSceneVariantPlans(fam: AdFamily, count = 10, fps = CUT.fps): CutPlan[] {
+  if (!fam.rs || count < 1) return [];
+  const kinds = new Map(fam.story.chapters.map(c => [c.id, c.kind]));
+  const members = fam.story.members.filter(m => !!m.archetype);
+  if (!members.length) return [];
+  const candidates = fam.story.beats.filter(b => {
+    const kind = kinds.get(b.chapter);
+    return (kind === 'room' || kind === 'outside') && !/^(outro|close)$/i.test(b.id);
+  });
+  // Keep the author's film flag as the first editorial signal, then fill the
+  // batch with app-led beats. Stable story order makes the batch deterministic.
+  const ordered = [
+    ...candidates.filter(b => b.film),
+    ...candidates.filter(b => !b.film && b.app && b.member),
+    ...candidates.filter(b => !b.film && b.app),
+    ...candidates.filter(b => !b.film && b.with?.length),
+    ...candidates,
+  ];
+  const seen = new Set<string>(), selected = ordered.filter(b => !seen.has(b.id) && seen.add(b.id)).slice(0, count);
+  const times = timesOf(fam.rs), out: CutPlan[] = [];
+  for (let i = 0; i < selected.length; i++) {
+    const source = selected[i], member = members.find(m => m.id === source.member) ?? members[0];
+    const story = JSON.parse(JSON.stringify(fam.story)) as Story;
+    story.members = [member];
+    story.beats = story.beats.map(b => ({
+      ...b,
+      film: b.id === source.id,
+      // Setup and shared beats do not have a member in authored content. Give
+      // the isolated cut a narrator without changing the source story.
+      member: b.id === source.id ? member.id : b.member,
+    }));
+    const planned = planFamilyCuts(story, times, fps).cuts[0];
+    if (!planned) continue;
+    // The legacy story keeps this comparison in its pass-1 shape. In public
+    // marketing copy, the stronger v3 wording avoids implying model parity.
+    const softenChip = (chip: string) => chip.replace(/^replaces\s+/i, 'alternative to ');
+    planned.parts = planned.parts.map(p => ({ ...p, card: { ...p.card, chips: p.card.chips.map(softenChip) } }));
+    planned.chips = planned.chips.map(softenChip);
+    const beatSlug = source.id.replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '').toLowerCase();
+    planned.id = `${fam.slug}-scene-${String(i + 1).padStart(2, '0')}-${beatSlug}`;
+    planned.slug = fam.slug;
+    planned.cta = i % 2 === 0
+      ? { label: 'Buy Companion Core', url: 'https://ci.computer/core' }
+      : { label: 'Download Companion', url: 'https://ci.computer/download' };
+    planned.notes = [`scene variant ${i + 1}/${count}: ${source.id}`, ...planned.notes];
+    out.push(planned);
+  }
+  return out;
 }
 
 // ---- the hash ---------------------------------------------------------------------------------------------------------------------------------------
@@ -247,8 +308,10 @@ export const GL_MODES: GlMode[] = ['default', 'software'];
  * `default` lets ANGLE choose the machine's own GPU: on Linux the Intel iGPU here (about 46 s for a 12 s 9:16 clip at 1080 wide). NEVER `--use-angle=vulkan`:
  * on the NVIDIA it gives blank frames (and renderFrames would not know), which is why the renderer also checks the first and last frame for a spread.
  */
-export function glArgs(mode: GlMode, platform: string = process.platform): string[] {
-  if (mode === 'default' && platform === 'linux') return ['--use-gl=angle', '--use-angle=default', '--ignore-gpu-blocklist', '--enable-gpu-rasterization', '--disable-gpu-watchdog', '--no-sandbox'];
+export function glArgs(mode: GlMode, platform: string = process.platform, backend = process.env.PORTAL_GL): string[] {
+  if (mode === 'software') return SOFTWARE_ARGS.slice();
+  if (platform === 'linux' && backend === 'egl') return EGL_ARGS.slice();
+  if (platform === 'linux') return ['--use-gl=angle', '--use-angle=default', '--ignore-gpu-blocklist', '--enable-gpu-rasterization', '--disable-gpu-watchdog', '--no-sandbox'];
   return LAUNCH_ARGS.slice();
 }
 /** the mode from a flag or PERSONA_CUT_GL; `default` where nothing says */

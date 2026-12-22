@@ -21,16 +21,17 @@ import { establishSeconds, ramp, cardAlpha, canvasCardWidths, canvasVariants } f
 import { cutFormat, placeForCut, sceneAt, cutCues, cutCaptionChars, hookAlpha, cutCaptionBox, type CutPlan, type CutKey, type CutFormat, type CutPlace } from './plan.js';
 import { font, auditType, nativeTracking, FLOOR, type TypeAudit } from '../cards.js';
 import {
-  WEIGHTS, drawCutBadge, badgeTextWidth, measureHook, hookSizes, drawHook, measureCard, drawCard, drawCaption, cueAt, drawLeader, drawDip, drawCutEnd,
+  WEIGHTS, drawCutBadge, drawProof, measureProof, badgeTextWidth, measureHook, hookSizes, drawHook, measureCard, drawCard, drawCaption, cueAt, drawLeader, drawDip, drawCutEnd,
   type HookLayout, type CardLayout, type CardModel, type EndModel,
 } from './draw.js';
 
-export type CutPrepare = { rs: RuntimeStory; plan: CutPlan; key: CutKey; res?: number; end: EndModel; badge: string };
+export type CutPrepare = { shot?: { file: string; caption: string; w: number; h: number }; rs: RuntimeStory; plan: CutPlan; key: CutKey; res?: number; end: EndModel; badge: string };
 type PartPlan = { layout: CardLayout; place: CutPlace; focus: Rect | null; core: Rect | null; variant: number; tag: string };
 type Stats = { mean: number; std: number };
 type State = {
   rs: RuntimeStory; plan: CutPlan; f: CutFormat; E: number; cues: ReturnType<typeof cutCues>;
   g: CanvasRenderingContext2D; cv: HTMLCanvasElement; gl: HTMLCanvasElement; probe: CanvasRenderingContext2D;
+  proof?: ReturnType<typeof measureProof>;
   parts: PartPlan[]; hook: { layout: HookLayout; place: CutPlace; focus: Rect | null };
   end: EndModel; badge: string; frames: number; stats: Stats; audit: TypeAudit;
 };
@@ -76,7 +77,7 @@ export async function prepare(o: CutPrepare) {
   if (S) end();
   const rs = o.rs, plan = o.plan, f = cutFormat(o.key, o.res ?? 1080);
   if (plan.status !== 'ready') throw new Error(`${plan.id}: the plan is ${plan.status}, not ready`);
-  await loadFonts([o.badge, plan.name, plan.hook.text, ...o.end.lines, o.end.cta, o.end.url, ...plan.parts.flatMap(p => [p.card.title, p.card.note || '', ...p.card.chips, p.text])].join(' '));
+  await loadFonts([o.shot?.caption ?? '', o.badge, plan.name, plan.hook.text, ...o.end.lines, o.end.cta, o.end.url, ...plan.parts.flatMap(p => [p.card.title, p.card.note || '', ...p.card.chips, p.text])].join(' '));
   const E = establishSeconds(rs), cues = cutCues(plan.parts, cutCaptionChars(o.key));
   const cv = document.createElement('canvas'); cv.width = f.w; cv.height = f.h;
   const g = cv.getContext('2d', { alpha: false })!, audit = auditType(g, f.k);
@@ -121,7 +122,16 @@ export async function prepare(o: CutPrepare) {
   if (!inside(hook.place.rect, f) || hl.h > hook.place.rect.h + 1) unsafe.push('hook');
   if (!inside(endRect, f)) unsafe.push('end card');
   if (!inside(cap, f)) unsafe.push('captions');
-  S = { rs, plan, f, E, cues, g, cv, gl: dbg.renderer.domElement, probe, parts, hook, end: o.end, badge: o.badge, frames: plan.frames, stats: { mean: 0, std: 0 }, audit };
+  let proof: State['proof'];
+  if (o.shot) {
+    if (plan.parts.length !== 1 || f.key !== '9x16') throw new Error('Screenshot inserts need a single portrait scene');
+    const image = new Image();
+    image.src = '/' + o.shot.file;
+    await image.decode();
+    if (image.naturalWidth !== o.shot.w || image.naturalHeight !== o.shot.h) throw new Error('Unexpected screenshot dimensions');
+    proof = measureProof(g, f, image, o.shot.caption, parts[0].place.rect.y);
+  }
+  S = { proof, rs, plan, f, E, cues, g, cv, gl: dbg.renderer.domElement, probe, parts, hook, end: o.end, badge: o.badge, frames: plan.frames, stats: { mean: 0, std: 0 }, audit };
   const place = (p: CutPlace, extra: object) => ({ slot: p.slot, rect: p.rect, ok: p.ok, overlapFocus: +p.overlapFocus.toFixed(4), overlapCore: +p.overlapCore.toFixed(4), overlapBars: +p.overlapBars.toFixed(4), alt: p.alt, variant: p.variant, refused: p.refused, ...extra });
   return {
     page: f.page, canvas: { w: f.w, h: f.h }, out: f.out, crop: f.crop, k: f.k, safe: f.safe, fps: plan.fps, frames: plan.frames, duration: plan.duration, floor: FLOOR * f.k,
@@ -168,6 +178,11 @@ function drawScene(st: State, ft: number) {
       const tf = trackFrameAt(rs.track, sc.tour, f.compose), fo = focusRect(tf.eye, tf.target, tf.fov, b.frame.box as any, f.w, f.h);
       if (fo) { if (P.place.mode === 'card') { const l = leaderTo(rect, fo); drawLeader(g, f, l.from, l.to, a, ft); } else drawLeader(g, f, null, [fo.x + fo.w / 2, fo.y + fo.h / 2], a, ft); }
       const rise = (1 - Math.min(1, Math.max(0, (ft - part.card.at) / 0.3))) * 14 * f.k;
+      // A separate full-frame insert, never painted into the 3D scene. Keep the story card, badge and timed captions.
+      if (st.proof) {
+        const alpha = ramp(ft, part.card.at + 2, part.card.at + 2.3) * (1 - ramp(ft, part.end - 1.8, part.end - 1.5));
+        if (alpha > 0) drawProof(g, f, st.proof, alpha);
+      }
       drawCard(g, P.layout, rect.x, rect.y + rise, a);
     }
     drawCaption(g, f, cueAt(st.cues, ft), ft);

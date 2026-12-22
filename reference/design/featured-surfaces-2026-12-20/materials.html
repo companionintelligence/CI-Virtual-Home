@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Material review · Featured homes</title>
+    <script>
+      if (location.protocol === "file:") {
+        location.replace("http://127.0.0.1:8938/reference/design/featured-surfaces-2026-12-20/materials.html" + location.search + location.hash);
+      }
+    </script>
+    <link rel="stylesheet" href="canon/tokens.css">
+    <link rel="stylesheet" href="canon/site-system.css">
+    <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="materials.css">
+    <script src="materials.js" defer></script>
+  </head>
+  <body>
+    <header class="page-header">
+      <div class="page-heading">
+        <a class="eyebrow ci-link" href="index.html">Featured homes / Surface study</a>
+        <h1>Materials, in place.</h1>
+        <p class="hint">Adjust a real surface. Check its maps. Leave a review.</p>
+      </div>
+      <div class="header-actions" aria-label="Review files">
+        <button class="ci-btn ci-btn--primary ci-btn--header" id="save-review" type="button">Save review</button>
+        <button class="ci-btn ci-btn--ghost" id="export-review" type="button">Export JSON</button>
+        <button class="ci-btn ci-btn--ghost" id="import-review" type="button">Import JSON</button>
+        <input id="import-file" type="file" accept=".json,application/json" hidden>
+      </div>
+    </header>
+
+    <div class="save-summary">
+      <p class="hint" id="save-status" role="status" aria-live="polite">Loading saved review…</p>
+      <p class="message" id="page-message" role="status" aria-live="polite" hidden></p>
+    </div>
+
+    <main class="workspace" aria-label="Live material review">
+      <aside class="catalogue panel" aria-labelledby="materials-heading">
+        <div class="catalogue-controls">
+          <div class="field home-field">
+            <label for="home-select">Home</label>
+            <select class="ci-input" id="home-select">
+              <option value="lakecabin">Lake Cabin</option>
+              <option value="aurora">Aurora</option>
+              <option value="seraphine">Winthrop</option>
+              <option value="studio-loft">Warehouse Loft</option>
+              <option value="mesamariposa">Villa Mesa Mariposa</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="material-search">Search materials</label>
+            <input class="ci-input" id="material-search" type="search" placeholder="Name, preset or asset" autocomplete="off" aria-controls="material-list" disabled>
+          </div>
+          <div class="field">
+            <label for="preset-filter">Filter by preset</label>
+            <select class="ci-input" id="preset-filter" aria-controls="material-list" disabled>
+              <option value="">All presets</option>
+            </select>
+          </div>
+        </div>
+        <div class="section-heading catalogue-heading">
+          <h2 id="materials-heading">Materials</h2>
+          <span class="hint" id="material-total" aria-live="polite">Loading…</span>
+        </div>
+        <ul class="material-list" id="material-list" aria-label="Materials in this home"></ul>
+        <p class="list-empty hint" id="list-empty">The actual material list will appear when the home is ready.</p>
+      </aside>
+
+      <section class="viewer panel" aria-labelledby="viewer-heading">
+        <div class="viewer-toolbar">
+          <div>
+            <h2 id="viewer-heading">Lake Cabin</h2>
+            <p class="hint">Live 3D home</p>
+          </div>
+          <div class="header-actions"><button class="ci-btn ci-btn--ghost" id="overview-home" type="button">Overview</button><button class="ci-btn ci-btn--ghost" id="inspection-light" type="button" aria-pressed="false" title="Raking light for inspecting surface grain and bevels" hidden>Surface light</button><a class="ci-btn ci-btn--ghost" id="open-home" href="/room-creator.html?mode=view&amp;house=lakecabin&amp;play=0" target="_blank" rel="noopener">Open home ↗</a></div>
+        </div>
+        <div class="viewer-stage" id="viewer-stage" aria-busy="true">
+          <iframe id="home-frame" src="about:blank" title="Lake Cabin · live material review" allow="fullscreen" allowfullscreen></iframe>
+          <div class="viewer-overlay" id="viewer-overlay">
+            <div class="loading-copy">
+              <span class="loading-mark" id="loading-mark" aria-hidden="true"></span>
+              <h2 id="loading-heading">Loading Lake Cabin…</h2>
+              <p class="hint" id="loading-detail" role="status" aria-live="polite">Waiting for the home and its material controls.</p>
+              <button class="ci-btn ci-btn--primary ci-btn--header" id="retry-home" type="button" hidden>Try again</button>
+            </div>
+          </div>
+        </div>
+        <p class="viewer-hint hint">Drag to look. Scroll or pinch to move closer. WASD moves on desktop.</p>
+      </section>
+
+      <aside class="inspector panel" aria-labelledby="inspector-heading">
+        <h2 id="inspector-heading" class="eyebrow">Selected material</h2>
+        <p class="hint" id="selection-empty">Choose a material once the home is ready.</p>
+        <div id="material-editor" hidden>
+          <div class="material-heading">
+            <h3 id="material-title"></h3>
+            <p class="hint" id="material-description"></p>
+            <span class="alignment-badge" id="alignment-badge"></span>
+            <p class="hint" id="alignment-detail"></p>
+          </div>
+          <div class="material-actions">
+            <button class="ci-btn ci-btn--primary ci-btn--header" id="focus-material" type="button">Focus in home</button>
+            <button class="ci-btn ci-btn--ghost" id="closeup-material" type="button">Macro close-up</button>
+            <button class="ci-btn ci-btn--ghost" id="reset-material" type="button">Restore defaults</button>
+          </div>
+          <p class="message" id="material-message" role="status" aria-live="polite" hidden></p>
+
+          <section class="inspector-section coverage" aria-labelledby="coverage-heading">
+            <h3 id="coverage-heading">Surface coverage</h3>
+            <p id="normal-coverage"></p>
+            <p id="bevel-coverage"></p>
+            <p class="hint" id="coverage-reasons" hidden></p>
+          </section>
+
+          <section class="inspector-section" aria-labelledby="maps-heading">
+            <h3 id="maps-heading">Material maps</h3>
+            <div class="texture-previews" id="texture-previews" aria-busy="false">
+              <figure>
+                <div class="texture-swatch" id="preview-color" role="img" aria-label="Color preview is loading">
+                  <div class="texture-plane" hidden></div>
+                  <span class="texture-fallback">Loading…</span>
+                </div>
+                <figcaption>Color <span id="color-caption">Loading…</span></figcaption>
+              </figure>
+              <figure>
+                <div class="texture-swatch" id="preview-normal" role="img" aria-label="Normal preview is loading">
+                  <div class="texture-plane" hidden></div>
+                  <span class="texture-fallback">Loading…</span>
+                </div>
+                <figcaption>Normal <span id="normal-caption">Loading…</span></figcaption>
+              </figure>
+              <figure>
+                <div class="texture-swatch" id="preview-roughness" role="img" aria-label="Roughness preview is loading">
+                  <div class="texture-plane" hidden></div>
+                  <span class="texture-fallback">Loading…</span>
+                </div>
+                <figcaption>Roughness <span id="roughness-caption">Loading…</span></figcaption>
+              </figure>
+            </div>
+            <p class="hint">Texture size and rotation stay linked across the surface layers. Maps start with a 2 × 2 repeat.</p>
+          </section>
+
+          <section class="inspector-section" aria-labelledby="surface-heading">
+            <h3 id="surface-heading">Surface settings</h3>
+            <fieldset id="surface-controls" disabled>
+              <legend class="sr-only">Material settings</legend>
+              <div class="slider-field" data-setting="normalStrength">
+                <div class="slider-heading"><label for="normal-strength">Normal strength</label><output for="normal-strength" id="normal-strength-value">1.00</output></div>
+                <input id="normal-strength" data-control="normalStrength" type="range" min="0" max="2" step="0.05" value="1" aria-describedby="normal-strength-note">
+                <p class="hint control-note" id="normal-strength-note" hidden>Not available for this material.</p>
+              </div>
+              <div class="slider-field" data-setting="detailStrength">
+                <div class="slider-heading"><label for="detail-strength">Fine detail strength</label><output for="detail-strength" id="detail-strength-value">0.50</output></div>
+                <input id="detail-strength" data-control="detailStrength" type="range" min="0" max="1" step="0.05" value="0.5" aria-describedby="detail-strength-note">
+                <p class="hint control-note" id="detail-strength-note" hidden>Not available for this material.</p>
+              </div>
+              <div class="slider-field" data-setting="roughness">
+                <div class="slider-heading"><label for="roughness">Roughness</label><output for="roughness" id="roughness-value">0.50</output></div>
+                <input id="roughness" data-control="roughness" type="range" min="0" max="1" step="0.01" value="0.5" aria-describedby="roughness-note">
+                <p class="hint control-note" id="roughness-note" hidden>Not available for this material.</p>
+              </div>
+              <div class="slider-field" data-setting="textureScale">
+                <div class="slider-heading"><label for="texture-scale">Texture size</label><output for="texture-scale" id="texture-scale-value">1.00×</output></div>
+                <input id="texture-scale" data-control="textureScale" type="range" min="0.25" max="4" step="0.05" value="1" aria-describedby="texture-scale-note">
+                <p class="hint control-note" id="texture-scale-note" hidden>Not available for this material.</p>
+              </div>
+              <div class="slider-field" data-setting="rotation">
+                <div class="slider-heading"><label for="texture-rotation">Texture rotation</label><output for="texture-rotation" id="texture-rotation-value">0°</output></div>
+                <input id="texture-rotation" data-control="rotation" type="range" min="-180" max="180" step="1" value="0" aria-describedby="texture-rotation-note">
+                <p class="hint control-note" id="texture-rotation-note" hidden>Not available for this material.</p>
+              </div>
+            </fieldset>
+          </section>
+
+          <section class="inspector-section review-note" aria-labelledby="note-heading">
+            <h3 id="note-heading">Material review</h3>
+            <div class="field">
+              <label for="review-status">Status</label>
+              <select class="ci-input" id="review-status">
+                <option value="Draft">Draft</option>
+                <option value="Needs changes">Needs changes</option>
+                <option value="Approved">Approved</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="material-comment">Review note</label>
+              <textarea class="ci-input" id="material-comment" rows="4" maxlength="20000" placeholder="What needs adjusting on this material?"></textarea>
+            </div>
+            <p class="hint">Notes and settings save in this browser. Project saving is available when the local server supports it.</p>
+          </section>
+        </div>
+      </aside>
+    </main>
+    <noscript><p class="noscript-message">Enable JavaScript to load the live home and material controls.</p></noscript>
+  </body>
+</html>

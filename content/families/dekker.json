@@ -116,6 +116,7 @@
     {
       "id": "ftue-delivery",
       "chapter": "ftue",
+      "member": "willem",
       "category": "setup",
       "segment": "consumer",
       "anchor": {
@@ -139,6 +140,7 @@
     {
       "id": "ftue-unbox",
       "chapter": "ftue",
+      "member": "greet",
       "category": "setup",
       "segment": "consumer",
       "anchor": {
@@ -176,6 +178,7 @@
     {
       "id": "ftue-join",
       "chapter": "ftue",
+      "member": "willem",
       "category": "setup",
       "segment": "consumer",
       "anchor": {
@@ -271,6 +274,7 @@
           "Google Photos"
         ]
       },
+      "service": "google-photos",
       "capability": "back up, search and organise your family photos and videos",
       "anchor": {
         "role": "couch",
@@ -283,11 +287,11 @@
         "side": "left"
       },
       "popup": {
-        "title": "Greet finds the first summer",
-        "body": "Beside Joris on the sofa, Greet looks back at his first summer. Immich took a while to sort those pictures on the Core, not in a photo cloud.",
+        "title": "Pictures of Joris’s first summer",
+        "body": "Greet moved the family album from Google Photos to Immich on her Core. Beside Joris on the sofa, she finds his first summer.",
         "chips": [
           "Immich",
-          "replaces Google Photos"
+          "alternative to Google Photos"
         ]
       },
       "film": true
@@ -304,6 +308,7 @@
           "iCloud"
         ]
       },
+      "service": "icloud",
       "capability": "your files, calendar and contacts on your own Core, synced to your devices",
       "anchor": {
         "role": "couch",
@@ -315,11 +320,11 @@
         "side": "left"
       },
       "popup": {
-        "title": "A new neighbour joins the contacts",
-        "body": "On the sofa, Greet types a new neighbour's number into the address book. Nextcloud serves it from the Core to Willem's phone as well as her own.",
+        "title": "A neighbour’s number on both phones",
+        "body": "Greet adds a neighbour’s number to their shared address book. Nextcloud syncs it from the Core to Willem’s phone too.",
         "chips": [
           "Nextcloud",
-          "replaces iCloud"
+          "alternative to iCloud"
         ]
       }
     },
@@ -330,12 +335,13 @@
       "category": "media",
       "segment": "consumer",
       "app": {
-        "id": "audiobookshelf",
+        "id": "mstream",
         "replaces": [
-          "Audible"
+          "Spotify"
         ]
       },
-      "capability": "listen to your audiobooks and podcasts, and pick up where you left off",
+      "service": "spotify",
+      "capability": "stream your own music from your Core to a browser or an app",
       "anchor": {
         "role": "couch",
         "room": "living",
@@ -346,11 +352,11 @@
         "side": "right"
       },
       "popup": {
-        "title": "Willem's audiobook resumes mid-chapter",
-        "body": "On the loveseat in the nook, Willem presses play, and his audiobook resumes where he left it in the garden. Audiobookshelf serves the book from the Core.",
+        "title": "Willem hears his brother sing",
+        "body": "In the nook, Willem plays a recording of his old choir through mStream. From the loveseat he can still pick out his brother’s voice.",
         "chips": [
-          "Audiobookshelf",
-          "replaces Audible"
+          "mStream",
+          "alternative to Spotify"
         ]
       }
     },
@@ -366,6 +372,7 @@
           "Audible"
         ]
       },
+      "service": "audible",
       "capability": "listen to your audiobooks and podcasts, and pick up where you left off",
       "anchor": {
         "role": "bed",
@@ -388,7 +395,7 @@
         "body": "On the guest bed, Joris starts the windmill adventure Greet chose for him. Audiobookshelf keeps the book on the Core and saves his place for next time.",
         "chips": [
           "Audiobookshelf",
-          "replaces Audible"
+          "alternative to Audible"
         ]
       },
       "film": true
@@ -405,6 +412,7 @@
           "Google Translate"
         ]
       },
+      "service": "google-translate",
       "capability": "translate text and documents on your own Core",
       "anchor": {
         "role": "room",
@@ -416,11 +424,11 @@
         "side": "left"
       },
       "popup": {
-        "title": "Joris decodes a honey label",
-        "body": "The honey jar a neighbour brought back from her trip has a label Joris cannot read. He types it into LibreTranslate, which translates on the Core with models downloaded once.",
+        "title": "What does the honey label say?",
+        "body": "A neighbour brings back a jar of honey from a trip. Joris types the label into LibreTranslate. It translates locally using models downloaded once.",
         "chips": [
           "LibreTranslate",
-          "replaces Google Translate"
+          "alternative to Google Translate"
         ]
       }
     },
@@ -436,6 +444,7 @@
           "Notion"
         ]
       },
+      "service": "notion",
       "capability": "the Obsidian note app in your browser; notes stay as local Markdown files",
       "anchor": {
         "role": "bed",
@@ -454,11 +463,11 @@
         "side": "right"
       },
       "popup": {
-        "title": "Joris types up his bee project",
-        "body": "Under the wall hanging, Joris types his bee project into Obsidian, one fact to a line. The notes are plain Markdown files on the Core.",
+        "title": "From honey to a bee project",
+        "body": "The honey label gives Joris an idea for his bee project. He writes one fact per line in Obsidian. His notes are Markdown files on the Core.",
         "chips": [
           "Obsidian",
-          "replaces Notion"
+          "alternative to Notion"
         ]
       }
     },
@@ -469,10 +478,16 @@
       "category": "food",
       "segment": "consumer",
       "app": {
-        "id": "kitchenowl",
-        "replaces": []
+        "id": "grocy",
+        "replaces": [
+          "AnyList"
+        ]
       },
-      "capability": "a shared grocery list, recipe book, meal planner and expense tracker for the household",
+      "service": "anylist",
+      "with": [
+        "kitchenowl"
+      ],
+      "capability": "track the pantry, shopping lists, recipes, chores and household habits in one place",
       "anchor": {
         "role": "kitchen-island",
         "fallback": [
@@ -486,10 +501,11 @@
         "side": "right"
       },
       "popup": {
-        "title": "Greet plans an apple cake",
-        "body": "A bowl of windfall apples sits by the sink. At the breakfast bar, Greet adds apple cake to the week's plan in KitchenOwl, and the flour joins the list.",
+        "title": "Apple cake from windfalls",
+        "body": "Greet adds apple cake to the KitchenOwl meal plan. At the breakfast bar, she checks her baking supplies in Grocy. She has enough flour for two cakes.",
         "chips": [
-          "KitchenOwl"
+          "Grocy",
+          "alternative to AnyList"
         ]
       }
     },
@@ -500,10 +516,16 @@
       "category": "iot",
       "segment": "consumer",
       "app": {
-        "id": "ntfy",
-        "replaces": []
+        "id": "n8n",
+        "replaces": [
+          "Zapier"
+        ]
       },
-      "capability": "send a push notification to your phone from any script or automation",
+      "service": "zapier",
+      "with": [
+        "ntfy"
+      ],
+      "capability": "connect your apps with workflows",
       "anchor": {
         "role": "range",
         "fallback": [
@@ -517,10 +539,11 @@
         "side": "left"
       },
       "popup": {
-        "title": "The loaf calls Greet indoors",
-        "body": "With the loaf in the oven, Greet heads out to the beds. A timer Willem set on the Core sends her phone a ntfy note when the loaf is done.",
+        "title": "Time to check the loaf",
+        "body": "Greet tends the garden while the bread bakes. When it’s time to check the loaf, Willem’s n8n workflow sends a reminder through ntfy to her phone.",
         "chips": [
-          "ntfy"
+          "n8n",
+          "alternative to Zapier"
         ]
       }
     },
@@ -531,10 +554,13 @@
       "category": "home",
       "segment": "consumer",
       "app": {
-        "id": "yuvomi",
-        "replaces": []
+        "id": "baikal",
+        "replaces": [
+          "Google Calendar"
+        ]
       },
-      "capability": "a family planner with a shared calendar, tasks, shopping, meals",
+      "service": "google-calendar",
+      "capability": "a small CalDAV and CardDAV server for your calendars and contacts",
       "anchor": {
         "role": "fridge",
         "fallback": [
@@ -548,10 +574,11 @@
         "side": "right"
       },
       "popup": {
-        "title": "Greet adds the harvest assembly",
-        "body": "Beside the fridge, Greet adds Friday's harvest assembly to Yuvomi, the house's one calendar. Willem sees it too, since Yuvomi keeps one shared calendar in a database on the Core.",
+        "title": "Friday’s harvest assembly",
+        "body": "By the fridge, Greet adds the harvest assembly to the family calendar. Baikal syncs it to Willem’s phone so he knows when to be at school.",
         "chips": [
-          "Yuvomi"
+          "Baikal",
+          "alternative to Google Calendar"
         ]
       }
     },
@@ -567,6 +594,7 @@
           "Google Drive"
         ]
       },
+      "service": "google-drive",
       "capability": "scan and file your paperwork; it reads every page, tags it and makes it searchable",
       "anchor": {
         "role": "dining-table",
@@ -583,10 +611,10 @@
       },
       "popup": {
         "title": "Willem tips out the biscuit tin",
-        "body": "A biscuit tin of receipts comes out onto the table. Willem scans them into Paperless-ngx on the Core, not a rented drive, and one search finds the boiler bill.",
+        "body": "Willem empties a biscuit tin of receipts onto the dining table. He scans them into Paperless-ngx on the Core and searches for the boiler bill.",
         "chips": [
           "Paperless-ngx",
-          "replaces Google Drive"
+          "alternative to Google Drive"
         ]
       },
       "film": true
@@ -603,6 +631,7 @@
           "LastPass"
         ]
       },
+      "service": "lastpass",
       "capability": "store every password in a vault you host",
       "anchor": {
         "role": "room",
@@ -617,7 +646,7 @@
         "body": "A visiting aunt asks for the Wi-Fi password, and Greet finds it in VaultWarden. The vault runs on the Core and works with the Bitwarden apps.",
         "chips": [
           "VaultWarden",
-          "replaces LastPass"
+          "alternative to LastPass"
         ]
       }
     },
@@ -648,8 +677,8 @@
         "side": "left"
       },
       "popup": {
-        "title": "Marmalade finds the service date",
-        "body": "Willem asks Marmalade when the oven was last serviced. Marmalade answers from the service letters Willem connected to Companion Memory; Willem checks the date himself.",
+        "title": "When was the oven serviced?",
+        "body": "Willem asks Marmalade about the oven’s last service. He checks the answer against the letters he connected to Companion Memory.",
         "chips": [
           "Companion Memory"
         ],
@@ -669,6 +698,7 @@
           "YNAB"
         ]
       },
+      "service": "ynab",
       "capability": "budget around recurring expenses by setting money aside for upcoming bills and goals",
       "anchor": {
         "role": "dining-table",
@@ -688,7 +718,7 @@
         "body": "The house insurance falls due in spring, so Willem sets money aside each month in monetr. He types the figures himself, and no bank is linked.",
         "chips": [
           "monetr",
-          "replaces YNAB"
+          "alternative to YNAB"
         ]
       }
     },
@@ -701,10 +731,16 @@
       "category": "home",
       "segment": "consumer",
       "app": {
-        "id": "ci-openclaw",
-        "replaces": []
+        "id": "jotty",
+        "replaces": [
+          "Todoist"
+        ]
       },
-      "capability": "an agent with its own browser that fills in web forms",
+      "service": "todoist",
+      "with": [
+        "ci-openclaw"
+      ],
+      "capability": "lightweight checklists and notes with Kanban boards and sharing",
       "anchor": {
         "role": "deck",
         "fallback": [
@@ -722,9 +758,10 @@
       },
       "popup": {
         "title": "Sweet peas go in the basket",
-        "body": "On the deck, Greet lists the sweet peas and beans she wants. Parsley fills a seed basket in its own browser; Greet checks it and pays for it herself.",
+        "body": "Greet keeps her seed list in Jotty. Parsley reads it in its browser and fills the basket. Greet checks the sweet peas and beans before paying herself.",
         "chips": [
-          "OpenClaw"
+          "Jotty",
+          "alternative to Todoist"
         ],
         "note": "OpenClaw reaches websites over your home internet."
       }
@@ -736,10 +773,16 @@
       "category": "home",
       "segment": "consumer",
       "app": {
-        "id": "hortusfox",
-        "replaces": []
+        "id": "memos",
+        "replaces": [
+          "Google Keep"
+        ]
       },
-      "capability": "track your plants, watering and care history across rooms and beds",
+      "service": "google-keep",
+      "with": [
+        "hortusfox"
+      ],
+      "capability": "capture quick notes and journal entries in Markdown",
       "anchor": {
         "role": "garden",
         "nth": 0
@@ -750,9 +793,10 @@
       },
       "popup": {
         "title": "Joris pots a rosemary cutting",
-        "body": "On Saturday morning, Joris pots a rosemary cutting in the deck planter and photographs it for HortusFox. Greet adds a care note, and the journal sits on the Core.",
+        "body": "Joris pots a rosemary cutting in the deck planter and writes a care note in Memos. Greet copies it into the plant’s HortusFox journal beside his photo.",
         "chips": [
-          "HortusFox"
+          "Memos",
+          "alternative to Google Keep"
         ]
       }
     },
@@ -804,8 +848,8 @@
         "eye": "aerial"
       },
       "popup": {
-        "title": "Three people share one shelf",
-        "body": "The loaf cools, the bee notes are written and the receipts are filed, on one shared Core."
+        "title": "The bee project and the bills",
+        "body": "Back on the living room shelf, one Companion Core holds Joris’s bee notes and Willem’s receipts."
       },
       "film": true
     }
@@ -824,6 +868,6 @@
     "garden-seeds: Parsley (OpenClaw) fills a basket, Greet checks and pays for it herself; carries the OpenClaw website note; no key or model is mentioned.",
     "monetr: Willem types the figures himself, no bank link, no advice. Immich beat carries the slow first start. Crash reports are not mentioned; no beat says nothing leaves the Core.",
     "ntfy (kitchen-loaf) is a Core timer Willem set, sent to Greet's phone, no iOS relay claim. The exact tail sits on the Core, not in a rented X is used once (dining-receipts); the photo cloud line once.",
-    "joris-windmill: Audiobookshelf, replaces Audible only. Willem's living-audio beat resumes a book; Joris's starts a new one. The family's own audiobook files, one place kept per book, nothing about podcasts or accounts."
+    "joris-windmill: Audiobookshelf, replaces Audible only. Joris starts a new story. Willem listens to the family’s own choir recording through mStream."
   ]
 }

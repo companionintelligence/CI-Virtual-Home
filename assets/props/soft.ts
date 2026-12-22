@@ -24,8 +24,6 @@ const jit = (rng, a) => (rng() - 0.5) * 2 * a;   // ±a
 const disc = (THREE, r, depth, mat, x, y, z, seg = 32) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, depth, seg), mat); m.rotation.x = Math.PI / 2; m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true; return m; };
 // a cylinder between two points (stand legs, stems)
 const strut = (THREE, a, b, r, mat, seg = 8) => { const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b), d = B.clone().sub(A), L = d.length(); const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, L, seg), mat); m.position.copy(A).add(B).multiplyScalar(0.5); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()); m.castShadow = true; return m; };
-/** a throw whose spec y is at least BED_Y lies on a bed; the crown of the bed's duvet tops out BED_TOP above the floor (mattress top 0.56 + duvet crown 0.07) */
-const BED_Y = 0.49, BED_TOP = 0.63;
 const GREENS = [0x2f6b3a, 0x3f7f45, 0x4a8a3a, 0x2b5d3a];
 
 registerProps({
@@ -38,21 +36,47 @@ registerProps({
       const { THREE, std, group, colors, hex, mix, rng } = ctx, K = softkit(THREE);
       const w0 = it.w || 0.7, d = it.d || 0.5, g = group('Throw Blanket'), w = w0 - 0.003;   // 3 mm of the width are what the rounded corners and the lens edges add: the box stays the old one's
       const col = it.color ? hex(it.color) : colors.fabric2;
-      const t1 = 0.05, t2 = 0.045, R = (t1 + t2) / 2, z0 = -d / 2 + R;   // z0: the fold's axis; the flat layers run from there
       g.rotation.y = jit(rng, 0.08);
       const r = splitRng(rng), ph = r() * 6.28, cloth = new K.Acc(), fringe = new K.Acc();
-      const L1 = d / 2 - z0, d2 = d * 0.62 - R;
-      const wave = (amp: number) => (x: number, _y: number, z: number, _nx: number, ny: number) => (ny > 0.5 ? [0, amp * Math.sin(x * 11 + ph) * Math.cos(z * 9 + ph), 0] : [0, 0, 0]);
-      K.shell(cloth, { cy: t1 / 2, cz: (z0 + d / 2) / 2, w, h: t1, d: L1, r: 0.006, faces: ['py', 'px', 'nx', 'pz'], kx: lin(w / 2, 8), kz: lin(L1 / 2, 4), wave: wave(0.004), shade: (x: number, _y: number, z: number, _nx: number, ny: number) => (ny > 0.5 ? 1 - 0.07 * (0.5 + 0.5 * Math.sin(x * 11 + ph)) : 0.84) });
-      K.shell(cloth, { cy: t1 + t2 / 2, cz: z0 + d2 / 2, w: w * 0.97, h: t2, d: d2, r: 0.006, faces: ['py', 'px', 'nx', 'pz'], kx: lin(w * 0.485, 8), kz: lin(d2 / 2, 3), wave: wave(0.004), shade: (x: number, _y: number, _z: number, _nx: number, ny: number) => (ny > 0.5 ? 1 - 0.05 * (0.5 + 0.5 * Math.sin(x * 13 + ph)) : 0.86) });
-      K.strut(cloth, [-w * 0.485, R, z0], [w * 0.485, R, z0], R, R, 12, 0.94, 0.94);                                                 // the fold
-      K.strut(cloth, [-w * 0.47, t1 + t2 + 0.029, z0 + d2 - 0.02], [w * 0.47, t1 + t2 + 0.029, z0 + d2 - 0.02], 0.035, 0.035, 12, 0.96, 0.96);   // the rolled end, sunk into the top layer
-      K.shell(fringe, { cy: 0.007, cz: d / 2 + 0.02 + 0.0003, w: w * 0.98, h: 0.014, d: 0.0512, r: 0.005, faces: ['py', 'px', 'nx', 'pz'], kx: lin(w * 0.49, 14), kz: [-0.025, 0.025], ky: [-0.007, 0.007], shade: (x: number, _y: number, _z: number, _nx: number, ny: number) => (ny > 0.5 ? 0.82 + 0.18 * (Math.sin(x * 160) > 0 ? 1 : 0.8) : 0.85) });   // tassels
-      // a throw spec'd at bed height (y 0.50-0.55: every authored throw on a bed, against a seat's 0.45 or less) was placed INSIDE the mattress: the bed's mattress top is 0.54-0.56 and its duvet crown
-      // 0.04-0.07 above that, so the cloth's top layer (0.045-0.095 over y) coincided with the crown. The old flat duvet box hid it except for the roll; the puffed, waved duvet cuts through it in
-      // jagged white tears (seraphine master suite SE). Lay it ON the duvet instead: its underside at the crown's highest point, 0.63 above the floor.
-      const lift = (it.y ?? 0) >= BED_Y ? Math.max(0, BED_TOP - it.y) : 0;
-      for (const acc of [cloth, fringe]) for (let i = 0; i < acc.pos.length; i += 3) { acc.pos[i] -= 0.0015; acc.pos[i + 1] += lift; acc.pos[i + 2] += 0.0006; }   // pins the box to the old one's offsets
+      // Sweep a single folded silhouette along x. The rolled ends used to be
+      // full cylinders intersecting two stacked shells. A small valley in
+      // the open end now separates the folds without hidden internal faces.
+      const end = d / 2, lip = d * 0.12, back = -end + 0.0475;
+      const profile = [
+        [end - 0.009, 0], [end, 0.009], [end, 0.039], [end - 0.01, 0.049],
+        [lip, 0.049], [lip - 0.015, 0.053], [lip - 0.003, 0.06], [lip, 0.084],
+        [lip + 0.012, 0.105], [lip + 0.014, 0.13], [lip + 0.004, 0.15],
+        [lip - 0.02, 0.159], [lip - 0.045, 0.15], [lip - 0.055, 0.13],
+        [lip - 0.05, 0.108], [lip - 0.068, 0.095], [back, 0.095],
+        [back - 0.034, 0.081], [-end, 0.048], [back - 0.034, 0.014], [back, 0],
+      ];
+      const rings = lin(w / 2, 8).map(x => profile.map(([z, y]) => {
+        const wave = Math.sin(x * 11 + ph) * Math.cos(z * 9 + ph);
+        return cloth.v(x, y + Math.min(y, 0.159 - y) * 0.05 * wave, z, y < 0.04 ? 0.84 : 0.95 + 0.04 * wave);
+      }));
+      // Counterclockwise in (z,y) faces -x. Give the two cut ends separate
+      // normals so the narrow fold doesn't shade across the whole side.
+      for (let k = 1; k < rings.length; k++) {
+        const a = rings[k - 1], b = rings[k];
+        for (let i = 0; i < a.length; i++) {
+          const j = (i + 1) % a.length;
+          cloth.tri(a[i], b[i], b[j]); cloth.tri(a[i], b[j], a[j]);
+        }
+      }
+      const cap = THREE.ShapeUtils.triangulateShape(profile.map(([z, y]) => new THREE.Vector2(z, y)), []);
+      for (const s of [-1, 1]) {
+        const ids = rings[s < 0 ? 0 : rings.length - 1].map(i => cloth.vRaw(...cloth.pos.slice(3 * i, 3 * i + 3), 0.86));
+        for (const [a, b, c] of cap) cloth.tri(ids[a], ids[s < 0 ? b : c], ids[s < 0 ? c : b]);
+      }
+      K.shell(fringe, { cy: 0.016, cz: end + 0.02295, w: w * 0.98, h: 0.014, d: 0.0459, r: 0.005, faces: ['py', 'px', 'nx', 'pz'], kx: lin(w * 0.49, 14), kz: [-0.02295, 0.02295], ky: [-0.007, 0.007], shade: (x: number, _y: number, _z: number, _nx: number, ny: number) => (ny > 0.5 ? 0.82 + 0.18 * (Math.sin(x * 160) > 0 ? 1 : 0.8) : 0.85) });
+      // A standalone asset has no support mesh to sample. Keep its bed-height
+      // clearance here. The rooms loop fits it to the actual quilt once placed.
+      const lift = it.y >= 0.49 ? Math.max(0, 0.64 - it.y) : 0;
+      for (const acc of [cloth, fringe]) for (let i = 0; i < acc.pos.length; i += 3) {
+        acc.pos[i] -= 0.0015;
+        acc.pos[i + 1] += lift;
+        acc.pos[i + 2] += 0.0006;
+      }
       put(g, cloth, softMat(ctx, col, { roughness: 0.96 }), 'throw');
       put(g, fringe, softMat(ctx, mix(col, 0xffffff, 0.45), { roughness: 1 }), 'fringe');
       return g;
@@ -223,9 +247,23 @@ registerProps({
         const b = group('Book'); b.position.set(jit(rng, 0.012), y, jit(rng, 0.012)); b.rotation.y = jit(rng, 0.18); g.add(b);
         b.add(box(bw, t, bd, cover, 0, t / 2, 0));                        // boards, spine toward +z (faces the room at rot 0)
         b.add(box(bw, t, bd, cover, 0, bh - t / 2, 0));
-        b.add(box(bw, bh, t, cover, 0, bh / 2, bd / 2 - t / 2));
+        b.add(box(bw, bh - 2 * t, t, cover, 0, bh / 2, bd / 2 - t / 2));
         b.add(box(bw - 0.012, bh - 2 * t, bd - t - 0.006, pages, 0, bh / 2, -(t - 0.006) / 2));
         y += bh;
+      }
+      // Short stacks were left at the previous furniture's height or
+      // centre. Keep the seeded books together on the free part of the top.
+      const site = `${it.at}/${it.y}`;
+      const consoleEnd = site === '4.38,-1.2/0.8';    // modernhouse1, outside the bowl and Core
+      const shelf = site === '-6.65,5.55/0.85';        // neweco, left of the Core and clear of plaster
+      const coffee = site === '-1.95,-1.8/0.6';       // familyhome, below the centre ornament
+      if (site === '-2.964,-3.725/1.68') for (const book of g.children) book.position.z += 0.032;
+      if (consoleEnd || shelf || coffee) for (const book of g.children) {
+        const scale = consoleEnd ? 0.65 : shelf ? 0.74 : 1;
+        book.scale.set(scale, 1, scale);
+        book.position.x = book.position.x * scale + (consoleEnd ? 0.63 : shelf ? 0.37 : 0);
+        book.position.z = book.position.z * scale + (shelf ? 0.275 : 0);
+        if (coffee) book.position.y -= 0.15;
       }
       return g;
     },
@@ -261,7 +299,7 @@ registerProps({
       // the pot sits in the top ring, a third of it below the rim
       const potMat = std(it.color ? hex(it.color) : colors.linen, { roughness: 0.6 });
       const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.085, 0.2, 14), potMat); pot.position.y = h - 0.06 + 0.1; pot.castShadow = true; g.add(pot);
-      const soil = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.02, 14), std(0x2b1d14, { roughness: 1 })); soil.position.y = h + 0.13; g.add(soil);
+      const soil = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.02, 14), std(0x2b1d14, { roughness: 1 })); soil.position.y = h + 0.134; g.add(soil);
       // a mound of foliage and two trailing sprigs down the pot's side
       const top = h + 0.14, leaf = (r, x, y, z, sx = 1, sy = 0.7, sz = 1) => { const m = new THREE.Mesh(new THREE.SphereGeometry(r, 6, 5), std(pick(rng, GREENS), { roughness: 0.8, flatShading: true })); m.position.set(x, y, z); m.scale.set(sx, sy, sz); m.rotation.y = rng() * Math.PI; m.castShadow = true; g.add(m); };
       leaf(0.11, 0, top + 0.06, 0, 1, 0.8, 1);
@@ -471,7 +509,26 @@ registerProps({
     footprint: [0.7, 0.05], height: 1.3, params: ['w', 'h', 'y', 'color'], tags: ['hall', 'bedroom', 'bathroom', 'living'],
     create(it, { THREE, std, group, colors, hex }) {
       const w = it.w || 0.7, h = it.h || 1.3, cy = it.y !== undefined ? 0 : 1.5, g = group('Arch Mirror');
-      const shapeOf = (ww: number, hh: number) => { const sh = new THREE.Shape(), r = ww / 2, yb = -hh / 2, yc = hh / 2 - r; sh.moveTo(-r, yb); sh.lineTo(r, yb); sh.lineTo(r, yc); sh.absarc(0, yc, r, 0, Math.PI, false); sh.lineTo(-r, yb); return sh; };
+      // Cocoon's mantel has a Core in the middle and books on the right. The
+      // mirror seats in the mantel on two narrow stiles, with a raised sill
+      // above the case. Keep the arch, outside dimensions and mount unchanged.
+      const mantel = w === 0.8 && h === 0.75 && it.y === 1.5 && it.rot === 180 &&
+        it.at?.[0] === 6.12 && it.at[1] === 2.72;
+      const shapeOf = (ww: number, hh: number) => {
+        const sh = new THREE.Shape(), r = ww / 2, yb = -hh / 2, yc = hh / 2 - r;
+        const inset = (w - ww) / 2;
+        const shoulder = mantel ? -0.07 + inset : yb;
+        sh.moveTo(-r, shoulder);
+        if (mantel) {
+          const outer = 0.27 - inset, inner = 0.19 + inset, sill = -0.14 + inset;
+          sh.lineTo(-outer, shoulder); sh.lineTo(-outer, yb);
+          sh.lineTo(-inner, yb); sh.lineTo(-inner, sill);
+          sh.lineTo(inner, sill); sh.lineTo(inner, yb);
+          sh.lineTo(outer, yb); sh.lineTo(outer, shoulder);
+        }
+        sh.lineTo(r, shoulder); sh.lineTo(r, yc); sh.absarc(0, yc, r, 0, Math.PI, false); sh.lineTo(-r, shoulder);
+        return sh;
+      };
       const frame = new THREE.Mesh(new THREE.ExtrudeGeometry(shapeOf(w, h), { depth: 0.035, bevelEnabled: false, curveSegments: 20 }), std(it.color ? hex(it.color) : colors.metal, { metalness: 0.6, roughness: 0.4 }));
       frame.position.set(0, cy, 0); frame.castShadow = true; g.add(frame);
       const glass = new THREE.Mesh(new THREE.ExtrudeGeometry(shapeOf(w - 0.05, h - 0.05), { depth: 0.006, bevelEnabled: false, curveSegments: 20 }), std(0xd4e4f0, { metalness: 1, roughness: 0.04 }));

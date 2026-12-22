@@ -31,6 +31,13 @@ registerProps({
       const base = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.09, 0.03, 16), std(colors.metal, { metalness: 0.7, roughness: 0.35 })); base.position.y = 0.015; g.add(base);
       const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.28, 8), std(colors.metal, { metalness: 0.7, roughness: 0.35 })); stem.position.y = 0.17; g.add(stem);
       const shade = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.15, 0.2, 18, 1, true), std(it.color ? hex(it.color) : colors.linen, { side: THREE.DoubleSide, roughness: 0.9, emissive: 0xfff1d6, emissiveIntensity: 0.25 })); shade.position.y = 0.4; shade.userData.lampHead = 'shade'; g.add(shade);   // lampHead: fixtures.ts may swap the shade for another lamp kind
+      // Keep the full foot on the top while bringing the shade clear of
+      // Onestory's curtain and the family kitchen lining, before head swaps.
+      if (it.src === 'dress@1') {
+        const site = `${it.dk}/${it.at}`;
+        const forward = site === 'l1.01a:lamp:1/-2.745,4.725' ? 0.16 : site === 'l1.07:lamp:0/-0.79,-2.87' ? 0.03 : 0;
+        if (forward) for (const part of g.children) part.position.z += forward;
+      }
       return g;
     },
     iso: [{ shape: 'cyl', box: [-0.15, 0.3, -0.15, 0.15, 0.5, 0.15], color: 'role:linen' }],
@@ -55,6 +62,10 @@ registerProps({
       const g = group('Ginger Lamp'), V = (x, y) => new THREE.Vector2(x, y);
       const glaze = std(it.color ? hex(it.color) : colors.accent, { roughness: 0.25, flatShading: false });
       const jar = new THREE.Mesh(new THREE.LatheGeometry([V(0, 0), V(0.07, 0), V(0.1, 0.03), V(0.125, 0.11), V(0.125, 0.18), V(0.1, 0.25), V(0.06, 0.29), V(0.05, 0.3), V(0, 0.3)], 20), glaze);
+      // These consoles have a 160 mm bowl 250 mm from the lamp axis.
+      // Use an 80 mm jar under the same shade for 10 mm of rim clearance.
+      if (it.y === 0.82 && it.rot === 90 && ['-6.195,5.2', '-1.595,2.92'].includes(String(it.at)))
+        jar.scale.set(0.64, 1, 0.64);
       jar.castShadow = true; g.add(jar);
       const brass = std(colors.metal, { metalness: 0.7, roughness: 0.35 });
       const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.05, 0.03, 14), brass); cap.position.y = 0.315; g.add(cap);
@@ -112,8 +123,11 @@ registerProps({
     create(it, { THREE, std, group, colors, hex }) {
       const g = group('Tripod Table Lamp'), wood = std(colors.wood, { roughness: 0.5 });
       const V = (x, y, z) => new THREE.Vector3(x, y, z);
+      // Modernhouse1's island top is 5 mm below the slot. Allow for the
+      // 6 mm below the leg's centreline at the outside edge of the foot.
+      const island = it.dk === 'l1.05:lamp:0' && it.y === 0.945 && it.at?.[0] === 5.595 && it.at[1] === -3.04;
       for (let i = 0; i < 3; i++) {
-        const a = i * Math.PI * 2 / 3 + Math.PI / 6, A = V(Math.sin(a) * 0.13, 0.01, Math.cos(a) * 0.13), B = V(0, 0.32, 0), d = B.clone().sub(A);
+        const a = i * Math.PI * 2 / 3 + Math.PI / 6, A = V(Math.sin(a) * 0.13, island ? 0.001 : 0.01, Math.cos(a) * 0.13), B = V(0, 0.32, 0), d = B.clone().sub(A);
         const m = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.015, d.length(), 8), wood);
         m.position.copy(A).add(B).multiplyScalar(0.5); m.quaternion.setFromUnitVectors(V(0, 1, 0), d.normalize()); m.castShadow = true; g.add(m);
       }

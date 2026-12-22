@@ -18,7 +18,7 @@
     "none": "No agent path."
    },
    "qa": {
-    "screenshot": "A recorded QA screenshot exists in e2e/screenshots on origin/main.",
+    "screenshot": "Story QA has screenshot evidence. The source is a Hub run in e2e/screenshots on origin/main, except for Code Server, whose qaSource identifies a reviewed upstream capture.",
     "no-screenshot": "Listed and available, no recorded QA run.",
     "not-boot-tested": "Its own listing says it has not been boot-tested on a live Hub device."
    },
@@ -258,7 +258,7 @@
    {
     "id": "T7",
     "title": "Listed is not tested",
-    "text": "Of the 216 apps in this catalog, 49 have no QA screenshot and 11 say in their own notes they were not boot-tested on a live Hub device (MediKeep, SparkyFitness, Surmai, PS5-MQTT, ebusd, Paperless-GPT, Zerobyte, OpenReader, DVinyl, Snipe-IT, osTicket). Across the whole live store 275 of 579 have no screenshot (e2e/screenshots on origin/main e9477219). The sheet bans simulated capability."
+    "text": "Of the 216 apps in this catalog, 48 lack screenshot evidence, Code Server has only a reviewed upstream capture, and 11 say in their own notes they were not boot-tested on a live Hub device (MediKeep, SparkyFitness, Surmai, PS5-MQTT, ebusd, Paperless-GPT, Zerobyte, OpenReader, DVinyl, Snipe-IT, osTicket). Across the whole live store 275 of 579 have no screenshot (e2e/screenshots on origin/main e9477219). The sheet bans simulated capability."
    },
    {
     "id": "T8",
@@ -6978,10 +6978,11 @@
     },
     {
      "kind": "qa",
-     "text": "No QA screenshot on origin/main (e2e/screenshots). It is listed and installable, but nobody has recorded a verified run."
+     "text": "The reviewed Marketplace gallery screenshot shows the Code Server welcome screen and theme picker in a browser. It comes from the upstream project. It does not verify a Companion Hub install or QA run."
     }
    ],
-   "qa": "no-screenshot",
+   "qa": "screenshot",
+   "qaSource": "CI-Marketplace apps/code-server/metadata/screenshots/01-overview.png@e94772196695",
    "needsGpu": null,
    "noGui": false,
    "archs": [

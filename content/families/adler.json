@@ -113,6 +113,7 @@
     {
       "id": "ftue-delivery",
       "chapter": "ftue",
+      "member": "noam",
       "category": "setup",
       "segment": "consumer",
       "anchor": {
@@ -128,8 +129,8 @@
         "from": "front"
       },
       "popup": {
-        "title": "The parcel crosses the kitchen",
-        "body": "A parcel waits at the front door. Noam carries the Companion Core through the kitchen to its credenza in the lounge."
+        "title": "A parcel for the lounge",
+        "body": "Noam collects a parcel at the front door. He carries the Companion Core through the kitchen to the lounge credenza."
       },
       "film": true
     },
@@ -152,6 +153,7 @@
     {
       "id": "ftue-plug-in",
       "chapter": "ftue",
+      "member": "noam",
       "category": "setup",
       "segment": "consumer",
       "anchor": {
@@ -199,6 +201,7 @@
     {
       "id": "ftue-pick",
       "chapter": "ftue",
+      "member": "noam",
       "category": "setup",
       "segment": "consumer",
       "with": [
@@ -214,8 +217,8 @@
       },
       "popup": {
         "kind": "phone",
-        "title": "Ruth picks Hermes, Noam OpenClaw",
-        "body": "In the Companion Hub store, Ruth picks Hermes and Noam picks OpenClaw. They add Nextcloud and Gitea, then walk away.",
+        "title": "Two agents for two jobs",
+        "body": "Ruth chooses Hermes in the Companion Hub store. Noam picks OpenClaw. They add Nextcloud and Gitea, then walk away.",
         "note": "Installing apps uses the internet.",
         "phone": {
           "header": "Companion Hub",
@@ -268,6 +271,7 @@
           "Spotify"
         ]
       },
+      "service": "spotify",
       "capability": "stream your own music collection to any device",
       "anchor": {
         "role": "couch",
@@ -283,7 +287,7 @@
         "body": "Sun reaches the rug while Ruth plays albums she ripped from old CDs. Navidrome streams them from the Core to her phone over the home Wi-Fi.",
         "chips": [
           "Navidrome",
-          "replaces Spotify"
+          "alternative to Spotify"
         ]
       }
     },
@@ -299,6 +303,7 @@
           "AdGuard"
         ]
       },
+      "service": "adguard",
       "capability": "block ads, trackers and bad domains at the DNS level",
       "anchor": {
         "role": "couch",
@@ -311,11 +316,11 @@
         "side": "right"
       },
       "popup": {
-        "title": "A slow page loses its banners",
-        "body": "A slow weather page is all banners, so Noam points the router’s DNS at Pi-hole. It blocks known ad and tracker domains for devices that use it for DNS.",
+        "title": "A weather page full of banners",
+        "body": "Noam sees more banners than weather. He sets the router to use Pi-hole, which blocks known ad and tracker domains for devices using its DNS.",
         "chips": [
           "Pi-hole",
-          "replaces AdGuard"
+          "alternative to AdGuard"
         ]
       }
     },
@@ -331,6 +336,7 @@
           "Salesforce"
         ]
       },
+      "service": "salesforce",
       "capability": "manage customers, sales pipelines, campaigns and support cases in a CRM you host",
       "anchor": {
         "role": "couch",
@@ -346,7 +352,7 @@
         "body": "Monday morning, two enquiries arrive and only one fits the month. Ruth quotes one and declines the other. EspoCRM keeps both records on the Core for next time.",
         "chips": [
           "EspoCRM",
-          "replaces Salesforce"
+          "alternative to Salesforce"
         ]
       }
     },
@@ -362,6 +368,7 @@
           "Google Drive"
         ]
       },
+      "service": "google-drive",
       "capability": "your files, calendar and contacts on your own Core, synced to your devices",
       "anchor": {
         "role": "room",
@@ -372,11 +379,11 @@
         "side": "right"
       },
       "popup": {
-        "title": "The bakery’s label files arrive",
-        "body": "Before lunch a bakery’s label files arrive, and Ruth files them in Nextcloud. The originals sit on the Core, not in a rented drive.",
+        "title": "The bakery’s new labels",
+        "body": "The bakery sends Ruth its label artwork. She’s switched from Google Drive to Nextcloud for client files. The originals stay on her lounge Core.",
         "chips": [
           "Nextcloud",
-          "replaces Google Drive"
+          "alternative to Google Drive"
         ]
       },
       "film": true
@@ -393,6 +400,7 @@
           "Zapier"
         ]
       },
+      "service": "zapier",
       "with": [
         "nextcloud"
       ],
@@ -406,11 +414,11 @@
         "from": "left"
       },
       "popup": {
-        "title": "A shortcut for Ruth’s briefs",
-        "body": "Ruth copies each new client’s details into a folder by hand, so Noam builds her an n8n workflow. When a brief arrives, it opens the Nextcloud folder on the Core.",
+        "title": "A folder for each brief",
+        "body": "Noam sets up an n8n workflow for Ruth. When a client brief arrives, it opens the matching Nextcloud folder on the Core.",
         "chips": [
           "n8n",
-          "replaces Zapier"
+          "alternative to Zapier"
         ]
       }
     },
@@ -461,6 +469,7 @@
           "LastPass"
         ]
       },
+      "service": "lastpass",
       "capability": "store every password in a vault you host, working with the Bitwarden apps",
       "anchor": {
         "role": "core"
@@ -470,11 +479,11 @@
         "side": "left"
       },
       "popup": {
-        "title": "Ruth lets the vault choose",
-        "body": "A client portal wants a new password, so Ruth has VaultWarden make one. It is saved in the household’s vault on the Core and works with the Bitwarden apps.",
+        "title": "A new client portal password",
+        "body": "Ruth has VaultWarden generate a new password for a client portal. She can open the vault on the Core with the Bitwarden apps.",
         "chips": [
           "VaultWarden",
-          "replaces LastPass"
+          "alternative to LastPass"
         ]
       }
     },
@@ -490,6 +499,7 @@
           "Adobe Acrobat"
         ]
       },
+      "service": "adobe-acrobat",
       "capability": "merge, split, compress and convert PDFs on your own Core",
       "anchor": {
         "role": "dining-table",
@@ -508,11 +518,11 @@
         "side": "right"
       },
       "popup": {
-        "title": "Two files become one print file",
-        "body": "The print shop wants one file, not two. At the trestle table, Ruth merges the artwork and its spec sheet in Stirling-PDF, on the Core itself.",
+        "title": "One PDF for the printer",
+        "body": "At the trestle table, Ruth combines the label artwork and spec sheet in Stirling-PDF. The printer gets one file.",
         "chips": [
           "Stirling-PDF",
-          "replaces Adobe Acrobat"
+          "alternative to Adobe Acrobat"
         ]
       }
     },
@@ -523,10 +533,13 @@
       "category": "food",
       "segment": "consumer",
       "app": {
-        "id": "yuvomi",
-        "replaces": []
+        "id": "homehub",
+        "replaces": [
+          "Cozi"
+        ]
       },
-      "capability": "a family planner with a shared calendar, tasks, shopping, meals",
+      "service": "cozi",
+      "capability": "keep a shared household shopping list",
       "anchor": {
         "role": "range",
         "fallback": [
@@ -541,9 +554,10 @@
       },
       "popup": {
         "title": "The olive oil runs low",
-        "body": "Chickpeas simmer on the range and the oil runs low. Noam adds a bottle to the shopping list in Yuvomi, and Ruth sees it on her phone.",
+        "body": "Chickpeas simmer on the range and the oil runs low. Noam adds a bottle to the shopping list in HomeHub, and Ruth sees it on her phone.",
         "chips": [
-          "Yuvomi"
+          "HomeHub",
+          "alternative to Cozi"
         ]
       }
     },
@@ -552,13 +566,14 @@
       "chapter": "kitchen",
       "member": "ruth",
       "category": "money",
-      "segment": "consumer",
+      "segment": "small-business",
       "app": {
         "id": "paperless",
         "replaces": [
           "Evernote"
         ]
       },
+      "service": "evernote",
       "capability": "scan and file your paperwork; it reads every page, tags it and makes it searchable",
       "anchor": {
         "role": "counter",
@@ -569,11 +584,11 @@
         "side": "left"
       },
       "popup": {
-        "title": "The oven warranty turns up",
-        "body": "Thursday afternoon, Ruth feeds a month of receipts through Paperless-ngx on the Core. Every page is read and tagged, so the oven warranty is one search away.",
+        "title": "What did the printing cost?",
+        "body": "The accountant needs a printing receipt. At the counter, Ruth searches Paperless-ngx by supplier and checks the total.",
         "chips": [
           "Paperless-ngx",
-          "replaces Evernote"
+          "alternative to Evernote"
         ]
       }
     },
@@ -584,10 +599,13 @@
       "category": "home",
       "segment": "consumer",
       "app": {
-        "id": "yuvomi",
-        "replaces": []
+        "id": "baikal",
+        "replaces": [
+          "Google Calendar"
+        ]
       },
-      "capability": "a family planner with a shared calendar, tasks, shopping, meals",
+      "service": "google-calendar",
+      "capability": "a small CalDAV and CardDAV server for your calendars and contacts",
       "anchor": {
         "role": "fridge",
         "fallback": [
@@ -602,9 +620,10 @@
       },
       "popup": {
         "title": "Ruth makes room for a visitor",
-        "body": "Noam’s sister visits on Saturday. Ruth adds the visit to the household calendar in Yuvomi. She moves a proof check to Friday, and Noam sees both there.",
+        "body": "Noam’s sister visits on Saturday. Ruth moves a proof check to Friday. Baikal keeps the family calendar in sync on both phones.",
         "chips": [
-          "Yuvomi"
+          "Baikal",
+          "alternative to Google Calendar"
         ]
       }
     },
@@ -613,15 +632,18 @@
       "chapter": "landing",
       "member": "noam",
       "category": "productivity",
-      "segment": "consumer",
+      "segment": "small-business",
       "app": {
-        "id": "jupyterlab",
-        "replaces": []
+        "id": "open-webui",
+        "replaces": [
+          "ChatGPT"
+        ]
       },
+      "service": "chatgpt",
       "with": [
-        "open-webui"
+        "jupyterlab"
       ],
-      "capability": "write and run notebooks, code and data in a browser, on your Core",
+      "capability": "chat with models running on your own Core, from any browser",
       "anchor": {
         "role": "bookshelf",
         "nth": 1,
@@ -641,9 +663,10 @@
       },
       "popup": {
         "title": "Why does the rover drift left?",
-        "body": "The rover drifts left on gravel, so Noam plots its wheel data in JupyterLab. Then he asks a model on the Core why, through Open WebUI.",
+        "body": "Noam’s garden rover veers left on gravel. He plots wheel speeds in JupyterLab, then asks a local model in Open WebUI about the slower wheel.",
         "chips": [
-          "JupyterLab"
+          "Open WebUI",
+          "alternative to ChatGPT"
         ]
       }
     },
@@ -659,6 +682,7 @@
           "GitHub"
         ]
       },
+      "service": "github",
       "capability": "host private Git repositories, pull requests and issues on your Core",
       "anchor": {
         "role": "desk",
@@ -673,11 +697,11 @@
         "side": "right"
       },
       "popup": {
-        "title": "The steering fix goes to Gitea",
-        "body": "At the standing desk, Noam pushes a steering fix for his rover to Gitea. The repository sits on the Core, not on a rented code host.",
+        "title": "A steering fix for the rover",
+        "body": "At his standing desk, Noam pushes the steering fix to Gitea. He keeps the rover’s code on the Core downstairs.",
         "chips": [
           "Gitea",
-          "replaces GitHub"
+          "alternative to GitHub"
         ]
       },
       "film": true
@@ -730,6 +754,7 @@
           "Figma"
         ]
       },
+      "service": "figma",
       "capability": "design and prototype in a web-based design tool you host",
       "anchor": {
         "role": "patio-seat",
@@ -746,11 +771,11 @@
         "eye": "standing"
       },
       "popup": {
-        "title": "The logo moves to the deck",
-        "body": "Afternoon light reaches the deck table, so Ruth takes her laptop out. She reworks a logo in Penpot, saved to the Core in the lounge.",
+        "title": "Ruth revises the bakery logo",
+        "body": "Ruth takes her laptop to the deck table. She revises the bakery logo in Penpot and saves it on the Core indoors.",
         "chips": [
           "Penpot",
-          "replaces Figma"
+          "alternative to Figma"
         ]
       },
       "film": true
@@ -787,13 +812,14 @@
       "chapter": "garden",
       "member": "noam",
       "category": "media",
-      "segment": "consumer",
+      "segment": "small-business",
       "app": {
         "id": "immich",
         "replaces": [
           "Google Photos"
         ]
       },
+      "service": "google-photos",
       "capability": "back up, search and organise your family photos and videos",
       "anchor": {
         "role": "garden",
@@ -804,11 +830,11 @@
         "side": "right"
       },
       "popup": {
-        "title": "Noam photographs the rover’s wiring",
-        "body": "Noam props the rover on the lawn and photographs its wiring. His phone backs the photos up to Immich over the home Wi-Fi, into the household’s library.",
+        "title": "A wiring photo for the repairer",
+        "body": "Out by the daisies, Noam searches Immich for the rover’s wiring photos. He sends the repair shop a close view of the connector.",
         "chips": [
           "Immich",
-          "replaces Google Photos"
+          "alternative to Google Photos"
         ]
       }
     },
@@ -826,8 +852,8 @@
         "eye": "aerial"
       },
       "popup": {
-        "title": "Two gables, one Core",
-        "body": "Client files, code and the shopping list run on one Companion Core, under the two glazed gables."
+        "title": "The bakery and the rover",
+        "body": "Ruth’s label artwork and Noam’s rover code share a Companion Core in the library lounge."
       },
       "film": true
     }
@@ -845,6 +871,6 @@
     "Noam's beats sit on the Upper Landing standing desk; lupin uses the loft sofa (couch nth 1), notebook the landing bookshelf (nth 1). ruth-flow is Noam's beat in Ruth's chapter, anchored on the room.",
     "Dahlia is Hermes (first Hermes beat is ftue-hello, both Hermes beats carry the chat-service note). Lupin is OpenClaw and carries the websites note. No cloud key, no Companion Memory in this file.",
     "The rover is Noam's weekend hobby, not work code. The garden role resolves to the two daisy beds on the front lawn; the deck beat uses patio-seat nth 1, the Deck Dining outdoor table.",
-    "Open WebUI sits in with on landing-notebook, never as a beat app: its replaces chip would trip cap-parity. The Pi-hole beat says devices that use it for DNS, and one household instance."
+    "Noam plots speeds in JupyterLab and asks about the slower wheel in Open WebUI. The Pi-hole beat says devices that use it for DNS, and one household instance."
   ]
 }

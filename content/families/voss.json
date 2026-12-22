@@ -267,8 +267,8 @@
         "wake": true
       },
       "popup": {
-        "title": "Plugged in on the console",
-        "body": "Esperanza plugs the cable in beside the shelf. The Core wakes and opens its own Wi-Fi network."
+        "title": "The Core wakes on the console",
+        "body": "Esperanza plugs in the Companion Core on the living room console. It wakes and opens its own Wi-Fi network."
       },
       "film": true
     },
@@ -401,8 +401,8 @@
         "side": "left"
       },
       "popup": {
-        "title": "An alert before a customer notices",
-        "body": "Uptime Kuma on the Core checks the shop's website every few minutes. If it goes down, an alert reaches the family before a customer notices.",
+        "title": "Checks on the bike shop website",
+        "body": "Uptime Kuma checks the bike shop's website from the Core every few minutes. If the site stops responding to a check, the family gets an alert.",
         "chips": [
           "Uptime Kuma",
           "alternative to Datadog"
@@ -410,7 +410,7 @@
       },
       "detail": {
         "before": "When the shop's website went down, the family found out from a customer's message.",
-        "after": "Uptime Kuma checks the website from the Core on a schedule and raises an alert the moment it stops answering.",
+        "after": "Uptime Kuma checks the shop's website on a schedule. It alerts the family if the site stops responding to a check.",
         "steps": [
           "Add the shop's website as a check",
           "Set how often the Core looks",
@@ -424,7 +424,7 @@
       "id": "living-house-book",
       "chapter": "living",
       "category": "home",
-      "segment": "consumer",
+      "segment": "small-business",
       "app": {
         "id": "bookstack",
         "replaces": [
@@ -450,20 +450,20 @@
         "side": "right"
       },
       "popup": {
-        "title": "The building's manual, in one book",
-        "body": "The bin store key, the boiler service and the plumber's number sit in one BookStack book. Whoever is home opens it by the shelf.",
+        "title": "A wheel delivery before opening",
+        "body": "The courier has six wheels for the bike shop and the wrong door. Upstairs, the family opens the building manual in BookStack and reads out directions to the yard.",
         "chips": [
           "BookStack",
           "alternative to Confluence"
         ]
       },
       "detail": {
-        "before": "The building's practical facts were scattered across sticky notes and one old Confluence page nobody updated.",
-        "after": "BookStack keeps them as one book with a chapter for the flat and a chapter for the shop. The Core serves it to every phone at home.",
+        "before": "A note on the fridge gave one delivery entrance and the old Confluence page gave another. The courier often rang from the wrong door.",
+        "after": "The building manual in BookStack on the Core has separate chapters for the flat and the shop. The shop page gives drivers the right entrance.",
         "steps": [
-          "Add a chapter for the bin store and the boiler",
-          "Write the numbers on a page",
-          "Open the book from any phone"
+          "Add the shop’s delivery entrance to the manual",
+          "List the courier’s number beside it",
+          "Check the directions before ringing the driver"
         ],
         "fact": "BookStack writes a wiki or a set of manuals in books, chapters and pages, with search and history."
       }
@@ -527,8 +527,11 @@
       "segment": "consumer",
       "app": {
         "id": "steam-headless",
-        "replaces": []
+        "replaces": [
+          "GeForce Now"
+        ]
       },
+      "service": "geforce-now",
       "capability": "run Steam on your Core and play it in a browser on a screen in the house",
       "anchor": {
         "role": "couch",
@@ -548,7 +551,8 @@
         "title": "The match starts on the sofa",
         "body": "Anouk's game runs on the Core, and her laptop shows it in a browser tab. She signs in with her own Valve account.",
         "chips": [
-          "Steam Headless"
+          "Steam Headless",
+          "alternative to GeForce Now"
         ],
         "note": "Steam needs a Valve account. A Core may lack the graphics power a game wants."
       },
@@ -593,8 +597,8 @@
         "side": "auto"
       },
       "popup": {
-        "title": "A spring reminder for bikes due",
-        "body": "Takumi picks the customers whose bikes are due a service and writes them a spring reminder in Keila. An outside mail provider delivers it.",
+        "title": "Spring service reminders",
+        "body": "Takumi uses Keila to write a spring reminder for customers whose bikes are due for a service. He sends it through an outside mail provider.",
         "chips": [
           "Keila",
           "alternative to Mailchimp"
@@ -689,8 +693,8 @@
         "side": "right"
       },
       "popup": {
-        "title": "Friday's count decides the order",
-        "body": "On Friday Takumi counts the shop's inner tubes and brake pads beside the range. He types the stock into a Grist table before Saturday's order.",
+        "title": "Takumi plans the parts order",
+        "body": "Takumi counts inner tubes and brake pads at the shop on Friday. Back in the kitchen, he enters the counts in Grist for Saturday's order.",
         "chips": [
           "Grist",
           "alternative to Airtable"
@@ -739,8 +743,8 @@
         "side": "right"
       },
       "popup": {
-        "title": "Homework checked on the Core",
-        "body": "At the breakfast bar Yara writes her Spanish paragraph by hand, then checks it in LibreTranslate on the Core. She fixes the two lines that say something else.",
+        "title": "Two lines to rewrite",
+        "body": "At the breakfast bar, Yara types her Spanish paragraph into LibreTranslate. Reading the English translation back, she spots two lines to rewrite.",
         "chips": [
           "LibreTranslate",
           "alternative to DeepL"
@@ -788,8 +792,8 @@
         "side": "left"
       },
       "popup": {
-        "title": "Paprika drafts, Esperanza checks",
-        "body": "At the counter, Paprika drafts a first summary of a client's letters from the folder Esperanza connected in Companion Memory. She checks it line by line against the letters.",
+        "title": "Esperanza checks the summary",
+        "body": "Paprika drafts a summary of letters from a client folder Esperanza connected to Companion Memory. In the kitchen, Esperanza checks each line against the originals.",
         "chips": [
           "Companion Memory"
         ],
@@ -838,8 +842,8 @@
         "side": "left"
       },
       "popup": {
-        "title": "Repair invoices, printed at the desk",
-        "body": "Takumi turns the day's repair tags into invoices in Invio. He prints each one to hand over at the shop counter.",
+        "title": "Invoicing the repairs",
+        "body": "Takumi used FreshBooks for bike repairs. At his desk, he turns today’s repair tags into invoices with Invio on his Core.",
         "chips": [
           "Invio",
           "alternative to FreshBooks"
@@ -943,8 +947,8 @@
         "side": "left"
       },
       "popup": {
-        "title": "A frame card found in Papra",
-        "body": "A customer calls about a frame's warranty card. Takumi finds the scan in Papra, filed beside the receipt.",
+        "title": "Is the frame under warranty?",
+        "body": "A customer calls about a bike frame. Takumi opens the warranty card he scanned into Papra and checks the date on the receipt beside it.",
         "chips": [
           "Papra",
           "alternative to Evernote"
@@ -1006,7 +1010,7 @@
         "after": "Matcha renames each photo from Takumi's list and moves it to the right folder. He checks the folders before anything goes online.",
         "steps": [
           "Type the list of part numbers",
-          "Let Matcha rename and sort the photos",
+          "Ask Matcha for a naming plan for the photos",
           "Check the folders, then list the parts"
         ],
         "fact": "OpenClaw is an agent with browser automation and tool use, running in a sandboxed app on your Core."
@@ -1035,8 +1039,8 @@
         "framing": "close"
       },
       "popup": {
-        "title": "Revision turns into quests",
-        "body": "Anouk sets her mock-exam topics as quests in Habitica and ticks them off from her bed. Each finished topic earns a level.",
+        "title": "Anouk turns revision into quests",
+        "body": "Anouk makes a quest in Habitica for each mock exam topic. From her bed, she ticks off the topics she's covered and checks her level.",
         "chips": [
           "Habitica",
           "alternative to Habitify"
@@ -1044,7 +1048,7 @@
       },
       "detail": {
         "before": "Anouk logged her revision habits in Habitify.",
-        "after": "Habitica turns each topic into a quest on the Core. Finishing the work gives her levels.",
+        "after": "Anouk keeps her revision quests in Habitica on the Core. She checks her level at the end of the week.",
         "steps": [
           "Add a quest for each mock-exam topic",
           "Tick the topic off when it is done",
@@ -1271,8 +1275,8 @@
         "framing": "medium"
       },
       "popup": {
-        "title": "Causes laid out on one board",
-        "body": "Yara lays out the causes of her history essay as notes on one tldraw board on the Core. She drags them into order, and the order becomes her plan.",
+        "title": "Yara plans her history essay",
+        "body": "Yara gives each cause its own note on a tldraw board. She moves the notes around until she knows which point to make first.",
         "chips": [
           "tldraw",
           "alternative to Miro"
@@ -1395,8 +1399,8 @@
         "from": "left"
       },
       "popup": {
-        "title": "A shop, a practice, one Core",
-        "body": "A standing desk, a writing desk, a long sofa and a bedroom of her own. One glass roof, one Companion Core."
+        "title": "Two businesses and two teenagers",
+        "body": "The Companion Core upstairs holds Takumi's invoices, Esperanza's client folders and the slides Yara and Anouk made together."
       },
       "film": true
     }
@@ -1409,8 +1413,8 @@
     }
   },
   "notes": [
-    "Told in the v3 shape: 17 of 21 room beats are pairs. The four pair-less ones are Anouk's Steam Headless session, the KitchenOwl dinner plan, Paprika's Companion Memory draft and Matcha's photo sorting.",
-    "Steam Headless is pair-less on purpose: geforce-now|steam-headless is on the content/story/lander.json hold list, and no cloud gaming service is named. The persona-replaces warning on living-game is that choice.",
+    "Eighteen of twenty-one room beats name a service. The KitchenOwl dinner plan, Paprika’s Companion Memory draft and Matcha’s photo sorting have no comparison.",
+    "Anouk signs in with her Valve account. The GeForce Now comparison stays off the landing page under the existing hold in lander.json.",
     "The home has no TV: Anouk plays in a browser tab on a laptop from the sofa, which is also the media beat at the couch the validator asks for.",
     "Age rule 16: Anouk (sixteen) and Yara (fourteen) use no chat model or agent; Paprika and Matcha work only for Esperanza and Takumi, who approve every result.",
     "Honest edges carried: Steam needs a Valve account; Keila sends through an outside mail provider; Invio client links reach only people who can reach the Core; BookLore fetches covers from outside.",

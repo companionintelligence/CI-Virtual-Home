@@ -1,0 +1,101 @@
+{
+  "lakecabin": {
+    "outro-street": { "fitSubject": true, "eye": [12, 9, -24] },
+    "garden-camera": {},
+    "garden-heron": {
+      "eye": [-4.8, 1.7, -8],
+      "focus": [-2.4, 0.3, -6.2],
+      "fov": 47
+    },
+    "living-couch": {},
+    "study-easel": {},
+    "study-repo": {},
+    "nursery-lullaby": {},
+    "nursery-album": {
+      "light": 1.1
+    },
+    "kitchen-swap": {},
+    "kitchen-week": {},
+    "kitchen-pebble": {}
+  },
+  "mesamariposa": {
+    "outro-street": { "fitSubject": true, "eye": [-10.2, 10.8, 26] },
+    "living-playlist": {},
+    "table-clearing": {},
+    "table-columns": {},
+    "kitchen-recipe": {},
+    "guest-session": { "fitSubject": true, "eye": [1.82, 4.77, 5.52] },
+    "guest-vault": {},
+    "kids-journal": {},
+    "kids-label": {},
+    "records-trim": {},
+    "guest-match": {},
+    "garden-planter": {}
+  },
+  "studio-loft": {
+    "outro-street": {},
+    "loft-wall": {
+      "eye": [
+        -3.83,
+        1.39,
+        1.42
+      ],
+      "focus": [
+        -6.1,
+        1.08,
+        4.42
+      ],
+      "fov": 57,
+      "inset": 0.09
+    },
+    "studio-lines": {},
+    "studio-warranty": {},
+    "bar-plan": {},
+    "bar-posts": {},
+    "loft-lamps": {},
+    "couch-draft": {},
+    "shelf-playbook": { "fitSubject": true, "eye": [-6.85, 1.43, 5.8] },
+    "platform-records": {},
+    "platform-weekend": {}
+  },
+  "aurora": {
+    "outro-street": { "fitSubject": true, "eye": [10, 9.5, 25] },
+    "living-scene": {
+      "eye": [
+        8.69,
+        1.22,
+        0.17
+      ],
+      "focus": [
+        8.4,
+        1,
+        -4.55
+      ],
+      "fov": 68,
+      "light": 0.09
+    },
+    "living-week": {},
+    "kitchen-dinner": {},
+    "kitchen-crew": {},
+    "up-model": {},
+    "up-push": {},
+    "garden-pool": {},
+    "garden-plants": {},
+    "office-deal": {},
+    "office-pack": {}
+  },
+  "seraphine": {
+    "outro-street": { "fitSubject": true },
+    "office-tuning": {},
+    "office-draft": {},
+    "living-film": {},
+    "living-sign": {},
+    "kitchen-board": {},
+    "kitchen-quest": {},
+    "suite-manual": {},
+    "jean-reader": {},
+    "jean-sources": {},
+    "garden-pump": {},
+    "office-letter": {}
+  }
+}

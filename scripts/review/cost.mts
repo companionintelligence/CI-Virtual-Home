@@ -43,7 +43,12 @@ async function measure(w: any, cams: CostCam[]): Promise<Omit<HouseCost, 'camera
   return w.page.evaluate(({ cams }: any) => {
     const W = window as any, d = W.__houseDebug(), scene = d.scene, r = d.renderer, c = d.camera, T = W.__THREE;
     const triOf = (g: any) => g ? (g.index ? g.index.count / 3 : (g.attributes.position ? g.attributes.position.count / 3 : 0)) : 0;
-    const texBytes = (t: any) => { const im = t && t.image; if (!im || !im.width) return 0; return im.width * im.height * 4 * (t.generateMipmaps !== false ? 4 / 3 : 1); };
+    const texBytes = (t: any) => {
+      const im = t?.image;
+      if (!im?.width) return 0;
+      const bytes = t.format === T.RGFormat && t.type === T.UnsignedByteType ? 2 : 4;
+      return im.width * im.height * bytes * (t.generateMipmaps !== false ? 4 / 3 : 1);
+    };
     const geos = new Set(), mats = new Set(), texs = new Map();
     let meshes = 0, tris = 0, casters = 0, instanced = 0, propMeshes = 0, propTris = 0;
     const lights = { spot: 0, point: 0, dir: 0, hemi: 0, other: 0 };

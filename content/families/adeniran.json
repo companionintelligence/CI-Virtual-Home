@@ -146,14 +146,15 @@
         "from": "front"
       },
       "popup": {
-        "title": "A parcel waits at the top",
-        "body": "A parcel waits at the top of the timber steps. Kunle carries it in, and Folake clears the credenza."
+        "title": "A delivery up the timber steps",
+        "body": "Kunle carries the parcel in from the top step. Folake clears a space on the living room credenza."
       },
       "film": true
     },
     {
       "id": "ftue-unbox",
       "chapter": "ftue",
+      "member": "tobi",
       "category": "setup",
       "segment": "consumer",
       "anchor": {
@@ -265,7 +266,7 @@
       },
       "popup": {
         "title": "Marlow says hello",
-        "body": "Folake messages the agent she named Marlow, through her chat service. The answer comes from the Core.",
+        "body": "Folake sends her first chat message to Marlow, the agent she named. Marlow replies from the Core.",
         "note": "Messages pass through the chat service you choose."
       },
       "say": {
@@ -286,6 +287,7 @@
           "QuickBooks"
         ]
       },
+      "service": "quickbooks",
       "capability": "invoicing, expenses, customers and profit and loss for a small business",
       "anchor": {
         "role": "couch",
@@ -305,11 +307,11 @@
         "side": "right"
       },
       "popup": {
-        "title": "Folake closes the month",
-        "body": "Month end is Thursday, so Folake raises her clients’ invoices from the couch. Those books are other people’s, and sit on the Core beside her.",
+        "title": "Thursday’s invoice deadline",
+        "body": "Folake used to invoice clients in QuickBooks. From the couch, she opens Akaunting. The books sit on her living room Core.",
         "chips": [
           "Akaunting",
-          "replaces QuickBooks"
+          "alternative to QuickBooks"
         ]
       },
       "film": true
@@ -326,6 +328,7 @@
           "Spotify"
         ]
       },
+      "service": "spotify",
       "capability": "stream your own music collection to any device",
       "anchor": {
         "role": "couch",
@@ -346,10 +349,10 @@
       },
       "popup": {
         "title": "Kunle plays the choir album",
-        "body": "Saturday afternoon, Kunle stretches along the couch with his phone. He plays the album Folake’s choir recorded years ago, and Navidrome serves the files from the Core.",
+        "body": "Kunle stretches out on the couch. Navidrome streams an old recording of Folake’s choir from the Core to his phone.",
         "chips": [
           "Navidrome",
-          "replaces Spotify"
+          "alternative to Spotify"
         ]
       }
     },
@@ -365,6 +368,7 @@
           "Google Drive"
         ]
       },
+      "service": "google-drive",
       "capability": "scan and file your paperwork; it reads every page, tags it and makes it searchable",
       "anchor": {
         "role": "core"
@@ -374,11 +378,11 @@
         "side": "left"
       },
       "popup": {
-        "title": "Folake empties a shoebox",
-        "body": "A client drops off a shoebox of till receipts. Folake scans the stack. Paperless-ngx on the Core reads and tags each page, so she finds one by its words.",
+        "title": "A shoebox of till receipts",
+        "body": "Folake scans a client’s receipts into Paperless-ngx. It reads and tags each page on the Core. She can search by shop name.",
         "chips": [
           "Paperless-ngx",
-          "replaces Google Drive"
+          "alternative to Google Drive"
         ]
       }
     },
@@ -421,7 +425,7 @@
     {
       "id": "green-revision",
       "chapter": "green",
-      "member": "ife",
+      "member": "folake",
       "category": "kids",
       "segment": "consumer",
       "app": {
@@ -430,6 +434,7 @@
           "Notion"
         ]
       },
+      "service": "notion",
       "with": [
         "anything-llm"
       ],
@@ -452,10 +457,10 @@
       },
       "popup": {
         "title": "Ife gets unstuck in chemistry",
-        "body": "Sunday afternoon, Ife keeps one Obsidian note per chemistry topic, as plain files. Stuck on moles, she asks AnythingLLM to explain, and the model answering runs on the Core.",
+        "body": "Ife keeps chemistry notes in Obsidian. Folake asks a local model in AnythingLLM about moles, then they check the answer against the textbook.",
         "chips": [
           "Obsidian",
-          "replaces Notion"
+          "alternative to Notion"
         ]
       }
     },
@@ -471,6 +476,7 @@
           "Instapaper"
         ]
       },
+      "service": "instapaper",
       "capability": "save articles to read later without a hosted bookmarking service",
       "anchor": {
         "role": "desk",
@@ -489,11 +495,11 @@
         "side": "left"
       },
       "popup": {
-        "title": "Ife reads a saved article",
-        "body": "Ife saved an article on why the lake rises after rain. At her desk she reads it in Readeck, which keeps it on the Core.",
+        "title": "Why does the lake rise?",
+        "body": "At her desk, Ife opens Readeck. She reads an article she saved on the Core about what happens to the lake after rain.",
         "chips": [
           "Readeck",
-          "replaces Instapaper"
+          "alternative to Instapaper"
         ]
       },
       "film": true
@@ -510,6 +516,7 @@
           "Google Translate"
         ]
       },
+      "service": "google-translate",
       "capability": "translate text and documents on your own Core",
       "anchor": {
         "role": "desk",
@@ -529,11 +536,11 @@
         "side": "right"
       },
       "popup": {
-        "title": "Ife translates her postcard back",
-        "body": "Ife writes a postcard in German, then translates it back in LibreTranslate to see what it says. The models were downloaded once, and the words are translated on the Core.",
+        "title": "Does the postcard still make sense?",
+        "body": "Ife writes her postcard in German. With the language models downloaded, she uses LibreTranslate on the Core to check what it says in English.",
         "chips": [
           "LibreTranslate",
-          "replaces Google Translate"
+          "alternative to Google Translate"
         ]
       }
     },
@@ -546,9 +553,10 @@
       "app": {
         "id": "homehub",
         "replaces": [
-          "OurHome"
+          "Cozi"
         ]
       },
+      "service": "cozi",
       "capability": "a shared household hub with shopping, chores, a recipe book and an expiry tracker",
       "anchor": {
         "role": "fridge",
@@ -571,7 +579,7 @@
         "body": "A tray of baked chicken goes into the fridge on Tuesday. Ife enters it in the HomeHub expiry tracker, so Wednesday’s lunch gets eaten before it turns.",
         "chips": [
           "HomeHub",
-          "replaces OurHome"
+          "alternative to Cozi"
         ]
       }
     },
@@ -582,12 +590,13 @@
       "category": "food",
       "segment": "consumer",
       "app": {
-        "id": "homehub",
+        "id": "grocy",
         "replaces": [
-          "Cozi"
+          "AnyList"
         ]
       },
-      "capability": "a shared household hub with shopping, chores, a recipe book and an expiry tracker",
+      "service": "anylist",
+      "capability": "track the pantry, shopping lists, recipes, chores and household habits in one place",
       "anchor": {
         "role": "kitchen-island",
         "fallback": [
@@ -606,11 +615,11 @@
         "side": "right"
       },
       "popup": {
-        "title": "Tobi adds the missing ingredient",
-        "body": "At the kitchen island, Tobi opens his gran’s egusi in the HomeHub recipe book. He adds the missing melon seeds to the shopping list, and everyone at home sees it.",
+        "title": "Melon seeds for gran’s egusi",
+        "body": "At the island, Tobi checks his gran’s egusi recipe in Grocy. He adds melon seeds to the family shopping list.",
         "chips": [
-          "HomeHub",
-          "replaces Cozi"
+          "Grocy",
+          "alternative to AnyList"
         ]
       }
     },
@@ -623,9 +632,10 @@
       "app": {
         "id": "akaunting",
         "replaces": [
-          "QuickBooks"
+          "Xero"
         ]
       },
+      "service": "xero",
       "capability": "invoicing, expenses, customers and profit and loss for a small business",
       "anchor": {
         "role": "kitchen-island",
@@ -646,11 +656,11 @@
         "side": "left"
       },
       "popup": {
-        "title": "Kunle hands over a receipt",
-        "body": "Over breakfast, Kunle hands Folake the receipt for a new oscilloscope probe. She enters the expense in Akaunting at the kitchen island, against his contract work.",
+        "title": "A receipt for the new probe",
+        "body": "Over breakfast at the island, Kunle hands Folake the receipt for an oscilloscope probe. She records it in Akaunting as a contract expense.",
         "chips": [
           "Akaunting",
-          "replaces QuickBooks"
+          "alternative to Xero"
         ]
       }
     },
@@ -666,6 +676,7 @@
           "GitHub"
         ]
       },
+      "service": "github",
       "capability": "host private Git repositories, pull requests and issues on your Core",
       "anchor": {
         "role": "room",
@@ -678,10 +689,10 @@
       },
       "popup": {
         "title": "Kunle files a bug against himself",
-        "body": "At the garage bench, Kunle files a bug in his own test script as a Gitea issue. The issue and the code sit together on the Core.",
+        "body": "Kunle spots a bug in his test script at the garage bench. He opens a Gitea issue alongside the code on the Core.",
         "chips": [
           "Gitea",
-          "replaces GitHub"
+          "alternative to GitHub"
         ]
       },
       "film": true
@@ -709,8 +720,8 @@
         "side": "left"
       },
       "popup": {
-        "title": "Tilly drafts a client question",
-        "body": "Friday, a test fails twice on the bench. Kunle types what happened to Tilly, and Tilly drafts a short question for the client. Kunle reads it and sends it himself.",
+        "title": "The same test fails twice",
+        "body": "Kunle describes the failed test to Tilly. Tilly drafts a question for the client. Kunle reads it and sends it himself.",
         "chips": [
           "Hermes"
         ],
@@ -728,10 +739,16 @@
       "category": "home",
       "segment": "consumer",
       "app": {
-        "id": "wingfit",
-        "replaces": []
+        "id": "endurain",
+        "replaces": [
+          "Strava"
+        ]
       },
-      "capability": "log workouts: sets, reps, weights, distances and personal records",
+      "service": "strava",
+      "with": [
+        "wingfit"
+      ],
+      "capability": "track runs, rides and gear and see your fitness stats on your own server",
       "anchor": {
         "role": "bicycle",
         "fallback": [
@@ -746,10 +763,11 @@
         "side": "left"
       },
       "popup": {
-        "title": "Kunle logs the morning ride",
-        "body": "Back from a lake ride, Kunle leans his bicycle on the wall and enters the distance in Wingfit. Its log of rides runs on the Core.",
+        "title": "How far was the ride?",
+        "body": "Kunle logs the distance in Wingfit back in the garage. In Endurain he compares today’s ride with his last lap of the lake.",
         "chips": [
-          "Wingfit"
+          "Endurain",
+          "alternative to Strava"
         ]
       }
     },
@@ -765,6 +783,7 @@
           "GeForce Now"
         ]
       },
+      "service": "geforce-now",
       "capability": "run Steam on your Core and play it in a browser on a screen in the house",
       "anchor": {
         "role": "bed",
@@ -787,7 +806,7 @@
         "body": "After lessons, Tobi opens Steam in a browser on his laptop. Steam Headless runs the session on the Core, and his Valve account keeps the library.",
         "chips": [
           "Steam Headless",
-          "replaces GeForce Now"
+          "alternative to GeForce Now"
         ],
         "note": "Steam needs a Valve account."
       },
@@ -805,6 +824,7 @@
           "Google Photos"
         ]
       },
+      "service": "google-photos",
       "capability": "back up, search and organise your family photos and videos",
       "anchor": {
         "role": "bed",
@@ -827,7 +847,7 @@
         "body": "His aunt asks to see last summer at the lake. Tobi finds the pictures by searching Immich, which sorted them on the Core.",
         "chips": [
           "Immich",
-          "replaces Google Photos"
+          "alternative to Google Photos"
         ]
       }
     },
@@ -836,13 +856,14 @@
       "chapter": "garden",
       "member": "kunle",
       "category": "iot",
-      "segment": "consumer",
+      "segment": "small-business",
       "app": {
         "id": "frigate",
         "replaces": [
           "Ring"
         ]
       },
+      "service": "ring",
       "capability": "a local video recorder with object detection for your IP cameras",
       "anchor": {
         "role": "driveway",
@@ -857,11 +878,11 @@
         "from": "front"
       },
       "popup": {
-        "title": "Kunle replays the cat clips",
-        "body": "A neighbour’s cat keeps crossing the gravel drive at breakfast. Frigate, watching the family’s drive camera, tags the visits, and Kunle plays the clips from the Core.",
+        "title": "Did the parts arrive?",
+        "body": "Kunle checks the driveway footage in Frigate for a parts delivery. He sees the courier leave the parcel behind a planter.",
         "chips": [
           "Frigate",
-          "replaces Ring"
+          "alternative to Ring"
         ]
       }
     },
@@ -887,7 +908,7 @@
       },
       "popup": {
         "title": "Ife waters the lavender",
-        "body": "Before school on Wednesday, Ife waters the lavender in the planters by the door. She adds the watering to HortusFox, where the lavender has a care history of its own.",
+        "body": "Ife waters the lavender before school. She logs Wednesday’s watering in HortusFox so she can check the date next time.",
         "chips": [
           "HortusFox"
         ]
@@ -907,8 +928,8 @@
         "eye": "aerial"
       },
       "popup": {
-        "title": "A tall house, one Core",
-        "body": "Four people, one Companion Core in the living room: invoices, test scripts, games and homework share it."
+        "title": "From the garage to the loft",
+        "body": "From the garage, Kunle saves his code on the living room Core. In the loft, Tobi uses the same Core for games."
       },
       "film": true
     }
@@ -925,8 +946,8 @@
     "The house has no TV: the media beat at the couch is Navidrome (living-music, Folake’s choir album). Tobi plays in a browser on his laptop in the Loft Bedroom, which has no desk or screen; his anchors are the bed and the room.",
     "The Core stands on a credenza in the Living room (no study in the house). Folake works from the couch; Kunle from the Garage bench (anchor room:garage, bicycle for Wingfit).",
     "Both companions are Hermes. Messages pass through the chat service the family picks: the note rides on ftue-hello, living-marlow and garage-tilly. People read and send every message.",
-    "AnythingLLM is named only in green-revision as a with app (its chip replaces ChatGPT would trip cap-parity). Steam Headless carries the Valve account note and no frame rate or title.",
-    "Frigate: the drive camera records the family property; the cat is the subject. No claim of prevention. Wingfit logs distances only.",
+    "AnythingLLM is named only in green-revision as a with app. Steam Headless carries the Valve account note and no frame rate or title.",
+    "Frigate: the drive camera records the family property; the cat is the subject. No claim of prevention. Wingfit logs the distance. Kunle compares rides in Endurain.",
     "green-lookup: Readeck, replaces Instapaper only (the catalog also lists Pocket, a retired service, which the story never names). Ife saved the article earlier; the beat claims only that Readeck keeps it on the Core.",
     "Camera (story:spline): beats are in walking order; 2 cuts remain, both the house’s: loft-play (44 m of stairs from the garage) and garden-drive (entry 2.8 m up steps). garden-planters looks from the left: the deck is a dead end."
   ]

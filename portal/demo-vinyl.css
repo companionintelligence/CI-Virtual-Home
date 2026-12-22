@@ -1,0 +1,110 @@
+.demo-vinyl {
+  --vinyl-grip: 24px;
+  display: grid;
+  gap: 7px;
+  pointer-events: auto;
+  color: var(--foreground);
+  font: 500 1rem/1.25 var(--vh-font);
+  letter-spacing: normal;
+}
+
+.demo-vinyl .vinyl-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px;
+  font-weight: 700;
+}
+.demo-vinyl .vinyl-heading span {
+  font: 500 .9rem/1.25 var(--vh-mono);
+  color: var(--muted-foreground);
+}
+.demo-vinyl .vinyl-track {
+  position: relative;
+  isolation: isolate;
+  margin-inline: var(--vinyl-grip);
+  height: 50px;
+  background: var(--foreground);
+  box-shadow: var(--vinyl-grip) 0 var(--foreground), calc(-1 * var(--vinyl-grip)) 0 var(--foreground);
+  color: var(--chart-2);
+  direction: ltr;
+}
+.demo-vinyl .vinyl-track svg { display: block; width: 100%; height: 100%; }
+.demo-vinyl .vinyl-track::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(to right, var(--foreground) var(--vinyl-start), transparent var(--vinyl-start) var(--vinyl-end), var(--foreground) var(--vinyl-end));
+  opacity: .75;
+}
+.demo-vinyl .vinyl-head {
+  position: absolute;
+  inset-block: 0;
+  width: 3px;
+  box-shadow: 0 0 0 1px var(--foreground);
+  background: var(--st-paper);
+}
+
+/* Each native range owns the half of the selection closest to its handle.
+   Keep both grips outside the audio so even the shortest cut stays visible. */
+.demo-vinyl .vinyl-in, .demo-vinyl .vinyl-out { position: absolute; inset: 0; z-index: 1; }
+.demo-vinyl .vinyl-in { clip-path: inset(-4px calc(100% - var(--vinyl-mid)) -4px -30px); }
+.demo-vinyl .vinyl-out { clip-path: inset(-4px -30px -4px var(--vinyl-mid)); }
+.demo-vinyl input[type="range"] {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  appearance: none;
+  background: transparent;
+  cursor: ew-resize;
+  touch-action: pan-y;
+  --vinyl-handle: linear-gradient(to right, transparent 38%, var(--foreground) 38% 45%, transparent 45% 55%, var(--foreground) 55% 62%, transparent 62%) center / 100% 35% no-repeat var(--chart-4);
+}
+.demo-vinyl .vinyl-in input {
+  left: calc(-1 * var(--vinyl-grip));
+  width: calc(var(--vinyl-end) - var(--vinyl-gap) + var(--vinyl-grip));
+}
+.demo-vinyl .vinyl-out input {
+  right: calc(-1 * var(--vinyl-grip));
+  width: calc(100% - var(--vinyl-start) - var(--vinyl-gap) + var(--vinyl-grip));
+}
+.demo-vinyl input::-webkit-slider-thumb {
+  appearance: none;
+  width: var(--vinyl-grip);
+  height: 50px;
+  border-radius: var(--st-r-ctl);
+  background: var(--vinyl-handle);
+}
+.demo-vinyl input::-moz-range-thumb {
+  width: var(--vinyl-grip);
+  height: 50px;
+  border: 0;
+  border-radius: var(--st-r-ctl);
+  background: var(--vinyl-handle);
+}
+.demo-vinyl input:focus-visible { outline: none; }
+.demo-vinyl input:focus-visible::-webkit-slider-thumb { outline: 3px solid var(--ring); outline-offset: 1px; }
+.demo-vinyl input:focus-visible::-moz-range-thumb { outline: 3px solid var(--ring); outline-offset: 1px; }
+.demo-vinyl .vinyl-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
+.demo-vinyl button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  min-height: 44px;
+  font: inherit;
+  cursor: pointer;
+  border: 1px solid var(--vh-ring);
+  border-radius: var(--st-r-ctl);
+  background: var(--vh-hover);
+  font-weight: 700;
+}
+.demo-vinyl button:first-child { background: var(--primary); color: var(--primary-foreground); }
+.demo-vinyl button:nth-child(3) { color: var(--primary); background: var(--st-paper); border-color: currentColor; }
+.demo-vinyl button:hover { filter: brightness(.9); }
+.demo-vinyl .vinyl-note { font-size: .9rem; color: var(--muted-foreground); }

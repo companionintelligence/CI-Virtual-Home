@@ -20,10 +20,13 @@
 //                   hero-frame.ts, materials.ts, textures.ts, fixtures.ts, environment.ts, house-scheme.ts (the style as finish
 //                   decisions: metal, lamp temperature, ceiling, trim, tile), room-clip.ts (a room's light stays in its room: a box
 //                   a light in the shader), props/lighting.ts, props/finish-roles.ts;
+//                   surface-noise.ts, surface-coupled.ts, surface-tangents.ts (aligned material fields and frames),
+//                   core-enclosure.ts (the Core's featured-home enclosure finish);
 //                   the room-creator.html door / window / furniture builders (its OWNER banners)
 //   S2 architecture structure-build.ts (slabs, walls, openings, partitions, stairs, balustrades, ceilings, roofs),
 //                   roofs.ts, wall-compiler.ts, floorplan-graph.ts, house-geometry.ts, stairs.ts (a storey's flights: plan
 //                   geometry and the builder), arch-plan.ts (plan geometry shared with the validator and the twins),
+//                   floor-junctions.ts, floor-surfaces.ts, rug-surfaces.ts,
 //                   arch-materials.ts, room-finish.ts (per-room floors, walls, ceilings), facade.ts (cladding zones,
 //                   bands, plinths, opening dressing, stoops), features.ts (porches, bays, balconies, fireplaces,
 //                   built-ins, partition styles); the page's stair, slab and wall builders
@@ -36,11 +39,15 @@
 //                   and props/placement.ts (every type's placement), props/page-place.ts (page items' placement),
 //                   props/patterns.ts (rug patterns and the art-motif library), props/registry.ts,
 //                   scripts/build-prop-catalog.mts, compose-house.mts
+//                   surface-bevel.ts, surface-bevel-cylinder.ts, surface-bevel-compound.ts,
+//                   surface-bevel-tube.ts, surface-bevel-sweep.ts, surface-bevel-lathe.ts,
+//                   surface-bevel-tray.ts, surface-bevel-partial.ts (bounded furniture edge finishes)
 //   S4 site         site-build.ts (the lot, the world, the site builders and the site loop), site.ts (the kit),
 //                   site-planting.ts (the planting generator), site-geom.ts (curves, offsets, Poisson discs),
 //                   site-species.ts (the plants' drawing), site-species-masks.ts (generated: what each species hides, and costs), site-structures.ts (stairs, rails, fences, walls),
 //                   world.ts, props/outdoor.ts; the page's pool / fence / garden / cabana builders
 //   S5 shot         shot-planner-v1.ts (shotsFor, routeOn, blockedTest, clearPoint), core-orbit.ts, shot-path.ts,
+//                   camera-clock.ts, camera-motion.ts,
 //                   shot-track.ts (the baked track and the roof-fade rule); planner v2 (behind ?planner=v2 /
 //                   shots[].planner): shot-world.ts (the world it plans on), shot-probe.ts, shot-nav.ts,
 //                   framing.ts (the establishing pose, the hero ring), shot-planner.ts and shot-planner-tour.ts
@@ -49,7 +56,10 @@
 //                   shot-qa.ts and shot-fleet.ts (QA v2 and the fleet's camera checks), detmath.ts (the
 //                   planner's Math, the same last bit in Node and in the browser)
 //   S6 ui           visibility.ts (wall modes, the shot's cutaway, shotHidden / shotPose), viewer.ts, viewer-glass.ts (the player's
-//                   glass without the transmission pass), viewer-batch.ts (the player's live-only batching), home-names.ts,
+//                   glass without the transmission pass), viewer-batch.ts (the player's live-only batching), home-names.ts, showcase.ts,
+//                   immersive.ts, viewer-daylight.ts, viewer-finish.ts, viewer-sky.ts, viewer-water.ts, workplace-finish.ts,
+//                   workplace.ts, workplace-kit.ts, workplace-rooms.ts, workplace-model.ts (the interactive offices),
+//                   featured-surfaces.ts (allowlisted surface rollout), material-review.ts (local inspection API),
 //                   the page's editor UI and overlays, light-guard.ts (the live player's cheap spot and point lights;
 //                   installed only under ?mode=view)
 // Every stream also owns its spec fragment (spec/<stream>.ts), validator plugin (scripts/validate/<stream>.mts),
