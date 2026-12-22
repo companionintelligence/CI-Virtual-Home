@@ -25,14 +25,8 @@
       "colour": "chart-1",
       "archetype": "host",
       "companion": {
-        "name": "Cardamom",
         "runtime": "Hermes",
         "job": "Drafts Harpreet’s group messages to friends from the notes he types.",
-        "personality": [
-          "warm",
-          "patient",
-          "unhurried"
-        ],
         "voice": "v-warm-f",
         "memory": false,
         "limits": "Drafts only. Harpreet reads and sends every message himself."
@@ -47,14 +41,8 @@
       "colour": "chart-2",
       "archetype": "organiser",
       "companion": {
-        "name": "Cumin",
         "runtime": "Hermes",
         "job": "Drafts replies to Jaswinder’s letters and emails from the points she gives.",
-        "personality": [
-          "precise",
-          "dry",
-          "careful"
-        ],
         "voice": "v-clear-f",
         "memory": false,
         "limits": "Drafts only. Jaswinder reads every word and sends it herself."
@@ -243,13 +231,13 @@
         "framing": "medium"
       },
       "popup": {
-        "title": "Cumin says hello",
-        "body": "Jaswinder sends a greeting to Cumin, the agent she named. Cumin replies from the Core through her chat service.",
+        "title": "Jaswinder starts a conversation",
+        "body": "Jaswinder sends a greeting to her agent. It replies from the Core through her chat service.",
         "note": "Messages pass through the chat service you choose."
       },
       "say": {
         "speaker": "jaswinder",
-        "text": "Hello, Jaswinder. I am Cumin. What shall we start with?"
+        "text": "Hello, Jaswinder. What shall we start with?"
       },
       "film": true
     },
@@ -266,7 +254,7 @@
         ]
       },
       "service": "plex",
-      "capability": "stream your own movies, shows and music to every screen in the house",
+      "capability": "stream your own movies, shows and music to compatible devices",
       "anchor": {
         "role": "couch",
         "room": "living",
@@ -290,7 +278,8 @@
         "chips": [
           "Jellyfin",
           "alternative to Plex"
-        ]
+        ],
+        "note": "Needs a prepared video library and compatible tablet playback."
       }
     },
     {
@@ -319,7 +308,7 @@
       },
       "popup": {
         "title": "Three anniversary cards to address",
-        "body": "Harpreet has three anniversary cards to post. At the coffee table, he looks up each address in the Nextcloud contacts he shares with Jaswinder.",
+        "body": "Harpreet has three anniversary cards to mail. At the coffee table, he looks up each address in the Nextcloud contacts he shares with Jaswinder.",
         "chips": [
           "Nextcloud",
           "alternative to iCloud"
@@ -339,7 +328,7 @@
         ]
       },
       "service": "evernote",
-      "capability": "scan and file your paperwork; it reads every page, tags it and makes it searchable",
+      "capability": "upload scans for OCR, add tags and search recognized document text",
       "anchor": {
         "role": "bookshelf",
         "room": "living",
@@ -358,7 +347,7 @@
       },
       "popup": {
         "title": "Harpreet’s apprenticeship certificate",
-        "body": "Jaswinder scans Harpreet’s old certificate into Paperless-ngx. It reads and tags the scan on the Core so she can search the text.",
+        "body": "Jaswinder uploads a scan of Harpreet’s old certificate to Paperless-ngx on the Core. She checks the recognized text and adds a tag so she can find it again.",
         "chips": [
           "Paperless-ngx",
           "alternative to Evernote"
@@ -378,7 +367,7 @@
         ]
       },
       "service": "google-home",
-      "capability": "control and automate your smart home from one place, locally",
+      "capability": "control compatible smart devices through configured local integrations",
       "anchor": {
         "role": "room",
         "room": "living",
@@ -395,7 +384,8 @@
         "chips": [
           "Home Assistant",
           "alternative to Google Home"
-        ]
+        ],
+        "note": "Needs a compatible Wi-Fi bulb with local control configured."
       }
     },
     {
@@ -429,7 +419,7 @@
       },
       "popup": {
         "title": "Jaswinder answers the council",
-        "body": "The council’s river path letter needs an answer. Jaswinder gives Cumin three points, and Cumin drafts it on the Core’s local model. Jaswinder reads it, then sends it herself.",
+        "body": "Jaswinder gives her agent three points about the council’s river path letter. It drafts a reply with her chosen local model. She reads every word and sends it herself.",
         "chips": [
           "Hermes"
         ],
@@ -453,7 +443,7 @@
         ]
       },
       "service": "raindrop-io",
-      "capability": "save web pages with a screenshot and PDF so they survive link rot",
+      "capability": "save supported web pages as screenshots and PDFs for later reference",
       "anchor": {
         "role": "bookshelf",
         "room": "living",
@@ -472,7 +462,7 @@
       },
       "popup": {
         "title": "Where will the footpath go?",
-        "body": "Jaswinder saves the council’s route map in Linkwarden. When the revised plan arrives, she can check where the old path crossed the river.",
+        "body": "Jaswinder saves the council’s route map in Linkwarden and checks the copy. When the revised plan arrives, she compares the old river crossing.",
         "chips": [
           "Linkwarden",
           "alternative to Raindrop.io"
@@ -492,7 +482,7 @@
         ]
       },
       "service": "lastpass",
-      "capability": "store every password in a vault you host; works with the Bitwarden apps",
+      "capability": "store selected sign-ins in your own vault; works with the Bitwarden apps",
       "anchor": {
         "role": "room",
         "room": "living",
@@ -505,11 +495,12 @@
       },
       "popup": {
         "title": "A sign-in for the plumber’s site",
-        "body": "Jaswinder saves their sign-in for the plumber’s website in VaultWarden on the Core. Harpreet finds it through the Bitwarden apps on his phone.",
+        "body": "Jaswinder saves the plumber’s sign-in in their shared VaultWarden collection on the Core. Harpreet retrieves it through the Bitwarden apps on his phone.",
         "chips": [
           "VaultWarden",
           "alternative to LastPass"
-        ]
+        ],
+        "note": "Both need collection access and clients connected to their VaultWarden server."
       },
       "film": true
     },
@@ -586,7 +577,7 @@
       },
       "popup": {
         "title": "Sorting the monthly water bill",
-        "body": "At the oval table, Jaswinder enters the water bill in Firefly III. A rule she set sorts the payment for her.",
+        "body": "At the oval table, Jaswinder enters the water bill in Firefly III. Her rule categorizes the entry; she checks the result.",
         "chips": [
           "Firefly III",
           "alternative to YNAB"
@@ -703,11 +694,12 @@
       },
       "popup": {
         "title": "One calendar replaces three",
-        "body": "Jaswinder takes three calendars off the fridge. Baikal syncs the window cleaner’s next visit and the weekend lunch date to both phones.",
+        "body": "Jaswinder copies dates from three fridge calendars into her calendar app. Baikal syncs the window cleaner’s visit and weekend lunch to both phones.",
         "chips": [
           "Baikal",
           "alternative to Google Calendar"
-        ]
+        ],
+        "note": "Both phone calendar apps must connect to the shared Baikal calendar."
       }
     },
     {
@@ -744,8 +736,8 @@
         "side": "right"
       },
       "popup": {
-        "title": "Cardamom drafts while the pot simmers",
-        "body": "Between stirs, Harpreet types Cardamom a note on who is bringing what. Cardamom drafts the group message on the Core’s local model, and Harpreet reads it and sends it himself.",
+        "title": "A draft while the pot simmers",
+        "body": "Between stirs, Harpreet types who is bringing what. His agent drafts the group message with his chosen local model. Harpreet reads it and sends it himself.",
         "chips": [
           "Hermes"
         ],
@@ -804,7 +796,7 @@
         ]
       },
       "service": "audible",
-      "capability": "listen to your audiobooks and podcasts, and pick up where you left off on any device",
+      "capability": "listen to your audiobooks and podcasts with progress saved for compatible clients",
       "anchor": {
         "role": "patio-seat",
         "nth": 5,
@@ -826,7 +818,8 @@
         "chips": [
           "Audiobookshelf",
           "alternative to Audible"
-        ]
+        ],
+        "note": "Requires a prepared audiobook library and a compatible player."
       }
     },
     {
@@ -881,7 +874,7 @@
         ]
       },
       "service": "google-photos",
-      "capability": "back up, search and organise your family photos and videos",
+      "capability": "back up, search and organize your family photos and videos",
       "anchor": {
         "role": "bed",
         "room": "bedroom",
@@ -901,7 +894,7 @@
       },
       "popup": {
         "title": "The wedding album is coming apart",
-        "body": "The wedding album is falling apart. Harpreet chooses Immich over Google Photos for the scans. He can search every page on the Core.",
+        "body": "The wedding album is falling apart. Harpreet uploads its scans to Immich on the Core, checks the pages and adds descriptions to help find them.",
         "chips": [
           "Immich",
           "alternative to Google Photos"
@@ -931,18 +924,20 @@
     }
   ],
   "closing": {
-    "body": "Your albums, bills and recipes can live on a Companion Core at home. Browse the Companion Hub store and pick your first apps.",
+    "body": "Explore Companion Core for your albums, recipes and household paperwork. See how it could fit the routines you share.",
     "cta": {
       "label": "See Companion Core",
       "url": "https://ci.computer/core"
     }
   },
   "notes": [
-    "No TV or screen is written: the house is flagged hall-only. The media beat at the couch is living-parade, Jellyfin to a tablet in Harpreet’s hand, no TV implied. Audiobookshelf sits at the cabana sofa (patio-seat nth 5).",
-    "Anchors: couch nth 0 Hearth Salon sofa, nth 1 Garden Room sectional, nth 2 Reading Lounge chaise; room living nth 1 Hearth Salon, nth 2 Reading Lounge, nth 3 Bay Seat; desk bedroom nth 0 Dressing Room vanity.",
-    "Both companions are Hermes. Chat note rides on ftue-hello, reading-cumin and kitchen-range; people read and send every message. No Companion Memory is named.",
-    "Firefly III: bookkeeping only, no bank import named, no advice. AirTrail and Firefly III chips use catalog replaces names (Flighty, YNAB).",
-    "Immich beat names the Core and no photo cloud; the first-start caveat rides as a note on bedroom-prints and ftue-pick.",
-    "No beat is a small-business beat; no QA-screenshot gap: every app named has a screenshot, nothing is added to reviewed.json."
+    "Media uses Harpreet’s tablet; no wall-TV scene is narrated. The audiobook beat uses the garden bench resolved by patio-seat nth 5, not the cabana sofa. Both apps need prepared libraries and compatible players.",
+    "Anchors: couch nth 0 Hearth Salon sofa, nth 1 Garden Room sectional, nth 2 Reading Lounge chaise; room living nth 1 Hearth Salon, nth 2 Reading Lounge, nth 3 Garden Room; desk bedroom nth 0 Dressing Room vanity.",
+    "Both agents use Hermes with the chosen local model. All messaging beats keep the chat-service transit note; people supply input, review and send. No Companion Memory is named.",
+    "Firefly III is manual bookkeeping, with a configured categorization rule, not bank payment or advice. VaultWarden sharing needs a shared collection, access for both people and compatible clients connected to their server.",
+    "Immich receives uploaded page scans; Harpreet checks them and adds descriptions. Search uses available indexed metadata/text, not guaranteed full-page recognition. The first-start note is on bedroom-prints; ftue-pick covers installation.",
+    "Nextcloud assumes a configured shared address book. Jaswinder enters calendar dates in her phone’s calendar app; both phone clients connect to Baikal. No invitation or email workflow is described. Linkwarden’s saved map is checked.",
+    "Paperless receives an uploaded scan; Jaswinder checks recognized text and tags it. Home Assistant uses a compatible network bulb with local control configured; no new bridge or USB/Bluetooth access is assumed.",
+    "All beats remain consumer tasks. Current app-media includes some welcome/dashboard shots and some null entries; neither those records nor house captures prove working household apps. Historical raw screenshots are a separate source."
   ]
 }

@@ -17,24 +17,18 @@ Script source `content/families-retired/lacroix-adebayo.json`
 
 - **Work** author and publisher
 
-**Marguerite** · Hermes
+**Agent** · Hermes
 
 - **Job** Drafts newsletter copy and catalog notes from what Odile texts it.
-- **[Trait 1](../shared.md#gentle-dca13388)** gentle
-- **[Trait 2](../shared.md#calm-2b4b2ead)** calm
-- **Trait 3** thoughtful
 - **Limits** Drafts only. Odile sends every word.
 
 ### Seun · 47 · parent
 
 - **Work** editor and shop manager
 
-**Ike** · OpenClaw
+**Agent** · OpenClaw
 
 - **Job** Opens Akaunting in its own browser and enters the day's shop sales.
-- **[Trait 1](../shared.md#gentle-dca13388)** gentle
-- **Trait 2** thoughtful
-- **[Trait 3](../shared.md#patient-2295ff7a)** patient
 - **Limits** Enters what Seun reads out. He checks the entry.
 
 ### Amara · 13 · teen
@@ -107,7 +101,7 @@ Script source `content/families-retired/lacroix-adebayo.json`
 - **Headline** Marguerite says hello
 - **Caption** Odile sends her first message. Marguerite, the agent she named, answers.
 - **[Note](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
-- **Dialogue · Marguerite** Hello, Odile. I am Marguerite. Where does the story begin?
+- **Dialogue · Agent** Hello, Odile. I am Marguerite. Where does the story begin?
 
 ### Chapter 2
 
@@ -172,7 +166,7 @@ Script source `content/families-retired/lacroix-adebayo.json`
 
 - **Headline** Marguerite drafts the newsletter
 - **Caption** Odile texts Marguerite the notes for the spring list. Marguerite drafts the newsletter from context in Companion Memory. Odile reads every word, then sends it from Listmonk.
-- **Dialogue · Marguerite** Draft ready. Please read every word.
+- **Dialogue · Agent** Draft ready. Please read every word.
 
 #### 13 · Seun
 
@@ -222,7 +216,7 @@ Script source `content/families-retired/lacroix-adebayo.json`
 - **Caption** At closing, Seun reads out the day's shop sales. Ike enters them in Akaunting, in its own browser. Seun checks the totals.
 - **[Chip 1](../shared.md#akaunting-37444b68)** Akaunting
 - **[Chip 2](../shared.md#replaces-quickbooks-8ab887e7)** replaces QuickBooks
-- **Dialogue · Ike** Sales entered. Please check the totals.
+- **Dialogue · Agent** Sales entered. Please check the totals.
 
 #### 18 · Seun
 

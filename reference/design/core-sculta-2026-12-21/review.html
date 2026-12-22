@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Core geometry review</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; }
+    body { font: 14px/1.45 Manrope, sans-serif; color: #0a222e; background: #e8eeec; }
+    canvas { display: block; width: 100%; height: 100svh; touch-action: none; }
+    #status { position: fixed; inset: 0; display: grid; place-items: center; padding: 24px; }
+    #status[hidden], [hidden] { display: none !important; }
+    .controls { position: fixed; inset: auto 12px max(12px, env(safe-area-inset-bottom)); display: flex;
+      flex-wrap: wrap; gap: 8px; align-items: start; padding: 10px; background: #ffffffea; border: 1px solid #bbc8c3; border-radius: 5px; }
+    button, select { min-height: 44px; padding: 8px; font: inherit; color: inherit; border: 1px solid #bbc8c3; border-radius: 3px; background: white; }
+    button { cursor: pointer; }
+    .lid-position { display: flex; align-items: center; gap: 8px; min-height: 44px; }
+    .lid-position input { width: 140px; min-height: 44px; accent-color: #0a6358; }
+    output { flex: 1 1 240px; align-self: center; }
+    .capture .controls { display: none; }
+  </style>
+</head>
+<body>
+  <p id="status">Building the current Core…</p>
+  <div class="controls" aria-label="Core geometry review controls">
+    <select id="finish" aria-label="Case finish"><option value="chalk">Chalk</option><option value="charcoal">Charcoal</option></select>
+    <select id="view" aria-label="Camera"><option value="hero">Perspective</option><option value="front">Front detail</option><option value="open">Service view</option><option value="upright">Upright</option></select>
+    <button id="power" type="button">Power off</button>
+    <button id="lid" type="button">Open lid</button>
+    <label class="lid-position">Lid <input id="lid-position" aria-label="Lid opening" type="range" min="0" max="1" step="0.01" value="0"><span id="lid-percent">0%</span></label>
+    <output id="description" aria-live="polite"></output>
+  </div>
+  <script>
+  // A self-contained review rig. The runner mounts this HTML in memory at
+  // each frozen site's origin. A manual repo preview can use ?site=../../../.
+  // No GLB, alternate material, replacement texture or production edit is used.
+  (async () => {
+    const query = new URLSearchParams(location.search), html = document.documentElement;
+    html.dataset.phase = 'fetching actual factory';
+    if (query.has('capture')) document.body.classList.add('capture');
+    const base = new URL(query.get('site') || '../../../', location.href);
+    if (!['http:', 'https:'].includes(base.protocol)) throw Error('Serve this review over local HTTP.');
+    const response = await fetch(new URL('room-creator.html', base));
+    if (!response.ok) throw Error(`Core factory page returned ${response.status}`);
+    const source = await response.text(), parsed = new DOMParser().parseFromString(source, 'text/html');
+    const importSource = parsed.querySelector('script[type="importmap"]');
+    if (!importSource) throw Error('The selected site has no import map.');
+    const originalMap = JSON.parse(importSource.textContent), imports = {};
+    for (const [key, value] of Object.entries(originalMap.imports || {})) {
+      imports[key.startsWith('.') || key.startsWith('/') ? new URL(key, base).href : key] = new URL(value, base).href;
+    }
+    const map = document.createElement('script'); map.type = 'importmap'; map.textContent = JSON.stringify({ imports }); document.head.append(map);
+    const [THREE, { OrbitControls }, { RoomEnvironment }, surfaces, enclosure] = await Promise.all([
+      import('three'), import('three/addons/OrbitControls.js'),
+      import('three/addons/environments/RoomEnvironment.js'),
+      import(new URL('assets/featured-surfaces.js', base).href),
+      import(new URL('assets/core-enclosure.js', base).href),
+    ]);
+    html.dataset.phase = 'modules loaded';
+    const start = source.indexOf('      createCompanionCore('), end = source.indexOf('      // A cable:', start);
+    const helperStart = source.indexOf('      _coreMeshCache:', end), helperEnd = source.indexOf('      // 3.', helperStart);
+    if (start < 0 || end <= start || helperStart <= end || helperEnd <= helperStart) throw Error('Native Core factory boundaries changed; update the explicit extractor.');
+    const factorySource = source.slice(start, end) + source.slice(helperStart, helperEnd);
+    const AssetFactory = new Function('THREE', `"use strict"; const AssetFactory = {${factorySource}}; return AssetFactory;`)(THREE);
+    const font = new FontFace('Manrope', `url(${new URL('assets/fonts/manrope-latin-var.woff2', base)})`, { weight: '200 800' });
+    document.fonts.add(await font.load()); await document.fonts.ready;
+    html.dataset.phase = 'fonts ready';
+
+    const scene = new THREE.Scene(); scene.background = new THREE.Color('#e8eeec');
+    const camera = new THREE.PerspectiveCamera(34, innerWidth / innerHeight, .001, 10);
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, preserveDrawingBuffer: false });
+    renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1;
+    renderer.setPixelRatio(Number(query.get('dpr')) || devicePixelRatio || 1); renderer.setSize(innerWidth, innerHeight, false);
+    renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = true;
+    renderer.domElement.setAttribute('aria-label', 'Current Core model. Drag to orbit.'); document.body.prepend(renderer.domElement);
+    const controls = new OrbitControls(camera, renderer.domElement); controls.enablePan = false; controls.enableDamping = false;
+    controls.minDistance = .025; controls.maxDistance = 3;
+    const room = new RoomEnvironment(), pmrem = new THREE.PMREMGenerator(renderer), env = pmrem.fromScene(room, .06);
+    room.dispose(); pmrem.dispose(); scene.environment = env.texture; scene.environmentIntensity = .65;
+    scene.add(new THREE.HemisphereLight(0xffffff, 0xa6a6a6, .45));
+    const key = new THREE.DirectionalLight(0xffffff, 2.6), fill = new THREE.DirectionalLight(0xffffff, .8);
+    key.position.set(-.85, 1.15, -.65); fill.position.set(.8, .45, .65); key.target.position.set(0, .045, 0); fill.target.position.copy(key.target.position);
+    key.castShadow = true; key.shadow.mapSize.set(1024, 1024); key.shadow.bias = -.00008; key.shadow.normalBias = .00012;
+    Object.assign(key.shadow.camera, { left: -.6, right: .6, top: .6, bottom: -.6, near: .01, far: 4 }); key.shadow.camera.updateProjectionMatrix();
+    scene.add(key, key.target, fill, fill.target);
+    const floor = new THREE.Mesh(new THREE.PlaneGeometry(4, 4), new THREE.ShadowMaterial({ opacity: .16 }));
+    floor.rotation.x = -Math.PI / 2; floor.position.y = -.0041; floor.receiveShadow = true; scene.add(floor);
+    const state = { finish: 'chalk', pose: 'prone', view: 'hero', openness: 0, power: 1, pressed: false };
+    const cache = new Map(); let current = null, model = null, pending = 0, measuring = false;
+    let auditPoses = [{ open: 0, matrix: new THREE.Matrix4().toArray() }, { open: 1, matrix: new THREE.Matrix4().makeTranslation(0, .13, -.07).toArray() }];
+    let calibratedAuditPose = false;
+    const nextFrame = () => new Promise(resolve => requestAnimationFrame(resolve));
+    const materialList = object => Array.isArray(object.material) ? object.material : [object.material];
+
+    function requestRender() {
+      if (pending || measuring) return;
+      pending = requestAnimationFrame(() => { pending = 0; renderAt(0); });
+    }
+    controls.addEventListener('change', requestRender);
+    function quiet() { if (pending) cancelAnimationFrame(pending); pending = 0; }
+    function build(finish, pose) {
+      html.dataset.phase = `building ${finish}/${pose}`;
+      const id = `${finish}-${pose}`; if (cache.has(id)) return cache.get(id);
+      const began = performance.now(), root = AssetFactory.createCompanionCore({ finish, pose });
+      const body = root.getObjectByName('chassis');
+      // Capture the exact original U-cover faces before UV enrichment changes
+      // their geometry classes. No connector, interior or front plate enters it.
+      const originalLid = body.children.filter(o => o.isMesh && o.geometry.type === 'PlaneGeometry' &&
+        (o.material.map || Math.abs(o.geometry.parameters.width - .0012) < 1e-8 || Math.abs(o.geometry.parameters.height - .0012) < 1e-8));
+      scene.add(root);
+      const surfaceReport = surfaces.applyFeaturedSurfaces({ THREE, scene, roots: [root], renderer, id: 'seraphine', search: '?surfaceAudit=1' });
+      html.dataset.phase = 'featured surfaces applied';
+      if (!surfaceReport.enabled) throw Error('Featured powder-coat pipeline did not run.');
+      let auditLid = null;
+      if (typeof root.userData.core.setOpen !== 'function') {
+        if (originalLid.length !== 8) throw Error(`Expected three original vent faces plus five seam strips, found ${originalLid.length}.`);
+        auditLid = new THREE.Group(); auditLid.name = 'audit-only service lid'; body.add(auditLid);
+        root.updateMatrixWorld(true); for (const panel of originalLid) auditLid.attach(panel);
+        auditLid.userData.auditOnly = true;
+      }
+      root.updateMatrixWorld(true);
+      const entry = { root, body, native: root.userData.core, auditLid, surfaceReport, constructionMs: performance.now() - began };
+      cache.set(id, entry); scene.remove(root); return entry;
+    }
+    function lidPose(value) {
+      const native = current.native; value = Math.max(0, Math.min(1, value));
+      if (typeof native.setOpen === 'function') { native.setOpen(value); return; }
+      const end = auditPoses.findIndex(p => p.open >= value), hi = auditPoses[Math.max(0, end)], lo = auditPoses[Math.max(0, end - 1)];
+      const f = hi.open === lo.open ? 0 : (value - lo.open) / (hi.open - lo.open);
+      const p0 = new THREE.Vector3(), q0 = new THREE.Quaternion(), s0 = new THREE.Vector3();
+      const p1 = p0.clone(), q1 = q0.clone(), s1 = s0.clone();
+      new THREE.Matrix4().fromArray(lo.matrix).decompose(p0, q0, s0); new THREE.Matrix4().fromArray(hi.matrix).decompose(p1, q1, s1);
+      current.auditLid.position.copy(p0).lerp(p1, f); current.auditLid.quaternion.copy(q0).slerp(q1, f); current.auditLid.scale.copy(s0).lerp(s1, f);
+    }
+    function fitFixedBox(min, max, direction) {
+      const box = new THREE.Box3(new THREE.Vector3(...min), new THREE.Vector3(...max)), target = box.getCenter(new THREE.Vector3());
+      direction.normalize(); const right = new THREE.Vector3().crossVectors(camera.up, direction).normalize(), up = new THREE.Vector3().crossVectors(direction, right).normalize();
+      const vertical = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)), horizontal = vertical * camera.aspect; let distance = .01;
+      for (const x of [min[0], max[0]]) for (const y of [min[1], max[1]]) for (const z of [min[2], max[2]]) {
+        const delta = new THREE.Vector3(x, y, z).sub(target), depth = delta.dot(direction);
+        distance = Math.max(distance, depth + 1.12 * Math.abs(delta.dot(right)) / horizontal, depth + 1.12 * Math.abs(delta.dot(up)) / vertical);
+      }
+      controls.target.copy(target); camera.position.copy(target).addScaledVector(direction, distance); camera.lookAt(target); controls.update(); camera.updateMatrixWorld(true);
+    }
+    function frame() {
+      // Canonical physical envelopes, not fitted to the changed geometry. The
+      // same device, camera, lighting and pixels are used on both site origins.
+      if (state.view === 'front') fitFixedBox([-.108, .037, -.126], [.024, .097, -.082], new THREE.Vector3(-.22, .18, -1));
+      else if (state.view === 'open') fitFixedBox([-.132, -.008, -.13], [.132, .25, .34], new THREE.Vector3(-1.15, .95, -1.65));
+      else if (state.pose === 'upright') fitFixedBox([-.015, -.008, -.12], [.108, .249, .12], new THREE.Vector3(-1.1, .7, -1.7));
+      else fitFixedBox([-.132, -.008, -.12], [.132, .104, .12], new THREE.Vector3(-1.25, .95, -1.75));
+    }
+    function renderAt(frameNumber = 0) {
+      if (!current) return;
+      current.native.spin(.4 + frameNumber / 60 * Math.PI * 3 * state.power);
+      const auto = renderer.info.autoReset; renderer.info.autoReset = false; renderer.info.reset();
+      try { renderer.render(scene, camera); } finally { renderer.info.autoReset = auto; }
+    }
+    async function select(patch = {}) {
+      quiet(); Object.assign(state, patch);
+      if (!['chalk', 'charcoal'].includes(state.finish) || !['prone', 'upright'].includes(state.pose) || !['hero', 'front', 'open', 'upright'].includes(state.view)) throw Error('Invalid Core study selection.');
+      if (model) scene.remove(model); current = build(state.finish, state.pose); model = current.root; scene.add(model); api.model = model;
+      current.native.setPower(state.power, state.pressed); lidPose(state.openness); frame(); quiet();
+      html.dataset.phase = 'compiling current materials';
+      if (renderer.compileAsync) await renderer.compileAsync(scene, camera); else renderer.compile(scene, camera);
+      html.dataset.phase = 'awaiting studio draw';
+      await nextFrame(); renderAt(0); renderer.getContext().finish(); quiet();
+      html.dataset.phase = 'studio drawn';
+      document.querySelector('#finish').value = state.finish; document.querySelector('#view').value = state.view;
+      document.querySelector('#power').textContent = state.power ? 'Power off' : 'Power on';
+      document.querySelector('#lid').textContent = state.openness ? 'Close lid' : 'Open lid';
+      document.querySelector('#lid-position').value = state.openness;
+      document.querySelector('#lid-percent').textContent = `${Math.round(state.openness * 100)}%`;
+      const label = current.auditLid ? `Before service view (audit pose${calibratedAuditPose ? ', matched to after' : ', not yet calibrated'})` : 'Native service-lid API';
+      document.querySelector('#description').textContent = `${state.finish} · ${label}`;
+      html.dataset.ready = 'yes'; document.querySelector('#status').hidden = true; return metrics();
+    }
+    function textureData(texture) {
+      const image = texture.image || texture.source?.data, width = image?.width || 0, height = image?.height || 0;
+      const channels = new Map([[THREE.RGBAFormat, 4], [THREE.RGBFormat, 3], [THREE.RGFormat, 2], [THREE.RedFormat, 1]]).get(texture.format) || 4;
+      const bytesPerChannel = texture.type === THREE.FloatType ? 4 : [THREE.HalfFloatType, THREE.UnsignedShortType, THREE.ShortType].includes(texture.type) ? 2 : 1;
+      let estimatedBytes = 0, w = width, h = height;
+      while (w && h) { estimatedBytes += w * h * channels * bytesPerChannel * (image?.depth || 1); if (!texture.generateMipmaps || w === 1 && h === 1) break; w = Math.max(1, w >> 1); h = Math.max(1, h >> 1); }
+      let pixels = image?.data;
+      if (!pixels && image?.getContext) pixels = image.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, width, height).data;
+      let hash = 2166136261;
+      if (pixels) { const bytes = new Uint8Array(pixels.buffer, pixels.byteOffset, pixels.byteLength); for (let i = 0; i < bytes.length; i++) hash = Math.imul(hash ^ bytes[i], 16777619); }
+      return { width, height, estimatedBytes, format: texture.format, type: texture.type, mipmaps: texture.generateMipmaps, colourSpace: texture.colorSpace,
+        wrap: [texture.wrapS, texture.wrapT], repeat: texture.repeat.toArray(), offset: texture.offset.toArray(), flipY: texture.flipY,
+        contentHashFNV1a: pixels ? (hash >>> 0).toString(16).padStart(8, '0') : null, bytesNote: 'Estimated texels including generated mip chain; excludes driver alignment and render targets.' };
+    }
+    const textureCache = new WeakMap();
+    function describeTexture(texture) { if (!textureCache.has(texture)) textureCache.set(texture, textureData(texture)); return textureCache.get(texture); }
+    function describeMaterial(material, textures) {
+      const slots = {};
+      for (const [key, value] of Object.entries(material)) if (value?.isTexture) { textures.add(value); slots[key] = describeTexture(value); }
+      const detail = surfaces.surfaceDetailState?.(material);
+      if (detail?.set?.normalMap) { textures.add(detail.set.normalMap); slots.surfaceDetail = describeTexture(detail.set.normalMap); }
+      return { type: material.type, colour: material.color?.getHex(), roughness: material.roughness, metalness: material.metalness, normalScale: material.normalScale?.toArray(),
+        emissive: material.emissive?.getHex(), emissiveIntensity: material.emissiveIntensity, envMapIntensity: material.envMapIntensity,
+        transparent: material.transparent, opacity: material.opacity, alphaTest: material.alphaTest, alphaToCoverage: material.alphaToCoverage,
+        depthWrite: material.depthWrite, depthTest: material.depthTest, side: material.side, programKey: material.customProgramCacheKey(), slots,
+        surfaceNoise: material.userData?.surfaceNoise ? { ...material.userData.surfaceNoise, texture: undefined } : null,
+        surfaceRecipe: material.userData?.surfaceRecipe || null };
+    }
+    function metrics() {
+      const materials = new Set(), depthMaterials = new Set(), textures = new Set(), geometries = new Set(), buffers = new Set();
+      let meshCount = 0, visibleMeshCount = 0, triangles = 0, visibleTriangles = 0, geometryBytes = 0, uvBytes = 0, tangentBytes = 0;
+      const shadows = [], masks = [];
+      model.traverse(object => {
+        if (!object.isMesh) return; meshCount++;
+        let visible = true; for (let parent = object; parent && parent !== scene; parent = parent.parent) if (!parent.visible) visible = false;
+        const geometry = object.geometry, tris = (geometry.index?.count || geometry.attributes.position.count) / 3; triangles += tris;
+        if (visible) { visibleMeshCount++; visibleTriangles += tris; }
+        if (!geometries.has(geometry)) {
+          geometries.add(geometry);
+          for (const attr of [geometry.index, ...Object.values(geometry.attributes)].filter(Boolean)) {
+            const buffer = attr.isInterleavedBufferAttribute ? attr.data : attr;
+            if (!buffers.has(buffer)) { buffers.add(buffer); geometryBytes += buffer.array.byteLength; }
+          }
+          uvBytes += geometry.attributes.surfaceUv?.array.byteLength || 0; tangentBytes += geometry.attributes.surfaceTangent?.array.byteLength || 0;
+        }
+        for (const material of materialList(object)) materials.add(material);
+        for (const material of [object.customDepthMaterial, object.customDistanceMaterial].filter(Boolean)) depthMaterials.add(material);
+        if (object.userData.coreSurface === 'interior') shadows.push({ name: object.name, cast: object.castShadow, receive: object.receiveShadow });
+        if (object.userData.coreSurface === 'shell') for (const material of materialList(object)) if (material.alphaTest > 0) masks.push({ name: object.name,
+          depthWrite: material.depthWrite, transparent: material.transparent, alphaTest: material.alphaTest, alphaToCoverage: material.alphaToCoverage,
+          side: material.side, castShadow: object.castShadow, receiveShadow: object.receiveShadow,
+          customDepthMapSame: object.customDepthMaterial?.map === material.map, customDistanceMapSame: object.customDistanceMaterial?.map === material.map,
+          customDepthAlphaTest: object.customDepthMaterial?.alphaTest, customDistanceAlphaTest: object.customDistanceMaterial?.alphaTest });
+      });
+      const contracts = [...materials].map(material => describeMaterial(material, textures)).map(x => JSON.stringify(x)).sort();
+      for (const material of depthMaterials) describeMaterial(material, textures);
+      const buffer = renderer.getDrawingBufferSize(new THREE.Vector2()); model.updateMatrixWorld(true); camera.updateMatrixWorld(true);
+      const box = current.native.box(), anchors = current.native.anchors();
+      return { state: { ...state }, nativeSetOpen: typeof current.native.setOpen === 'function', nativeOpen: current.native.open ?? null,
+        serviceView: current.auditLid ? 'before service view (audit pose)' : 'native setOpen', auditPoseMatchedToAfter: current.auditLid ? calibratedAuditPose : null,
+        meshCount, visibleMeshCount, materialCount: materials.size, depthMaterialCount: depthMaterials.size, geometryCount: geometries.size,
+        triangles, visibleTriangles, geometryBytes, surfaceUvBytes: uvBytes, surfaceTangentBytes: tangentBytes,
+        textureCount: textures.size, textureBytesEstimated: [...textures].reduce((sum, texture) => sum + describeTexture(texture).estimatedBytes, 0),
+        textures: [...textures].map(describeTexture), materialContracts: contracts, maskedPanels: masks, interiorShadowFlags: shadows,
+        interiorShadowCasters: shadows.filter(s => s.cast).length, interiorShadowReceivers: shadows.filter(s => s.receive).length,
+        coatedShellMaterials: [...materials].filter(m => /(?:^|\.)powder-coat(?:\.|$)/.test(m.userData.surfaceNoise?.kind || '') && !!surfaces.surfaceDetailState?.(m)?.set?.normalMap).length,
+        drawCallsIncludingShadows: renderer.info.render.calls, renderTrianglesIncludingShadows: renderer.info.render.triangles,
+        rendererMemory: { ...renderer.info.memory }, pixelRatio: renderer.getPixelRatio(), bufferWidth: buffer.x, bufferHeight: buffer.y,
+        constructionMs: current.constructionMs, surfaceReport: current.surfaceReport,
+        modelMatrix: model.matrixWorld.toArray(), bodyMatrix: current.body.matrix.toArray(), bounds: { min: box.min.toArray(), max: box.max.toArray() },
+        anchors: Object.fromEntries(Object.entries(anchors).map(([key, value]) => [key, value.toArray()])),
+        camera: { position: camera.position.toArray(), quaternion: camera.quaternion.toArray(), matrixWorld: camera.matrixWorld.toArray(), projectionMatrix: camera.projectionMatrix.toArray() } };
+    }
+    function configureAuditLidPoses(poses) {
+      if (!Array.isArray(poses) || poses.length < 2 || poses[0].open !== 0 || poses.at(-1).open !== 1 || poses.some(p => p.matrix.length !== 16 || !p.matrix.every(Number.isFinite))) throw Error('Invalid native lid samples.');
+      auditPoses = poses; calibratedAuditPose = true;
+      if (current?.auditLid) { lidPose(state.openness); renderAt(0); }
+    }
+    function nativeLidPoses() {
+      if (typeof current.native.setOpen !== 'function') return null;
+      const lid = model.getObjectByName('service lid'); if (!lid || lid.parent !== current.body) throw Error('Native service lid must be a direct chassis child for matched before poses.');
+      const restore = current.native.open ?? state.openness; current.native.setOpen(0); lid.updateMatrix(); const inverse = lid.matrix.clone().invert();
+      const poses = [0, .25, .5, .75, 1].map(open => { current.native.setOpen(open); lid.updateMatrix(); return { open, matrix: lid.matrix.clone().multiply(inverse).toArray() }; });
+      current.native.setOpen(restore); renderAt(0); return poses;
+    }
+    function checkInteractions() {
+      const checks = [], snapshots = [];
+      const check = (name, ok, detail = null) => checks.push({ name, passed: !!ok, detail });
+      const near = (a, b, epsilon = 1e-7) => Math.abs(a - b) <= epsilon;
+      const vectorNear = (a, b) => a.length === b.length && a.every((n, i) => near(n, b[i]));
+      const native = current.native, body = current.body, parts = enclosure.corePowerParts(model);
+      check('Native power, fan, bounds and anchor APIs remain callable', ['setPower', 'spin', 'tick', 'box', 'anchors'].every(key => typeof native[key] === 'function'));
+      check('Physical power assembly is discoverable', !!parts); if (!parts) return { checks, passed: false };
+      const materials = new Map(), transforms = new Map(); model.traverse(o => { if (o.isMesh) materials.set(o, materialList(o).slice()); });
+      const stableMaterials = () => [...materials].every(([o, list]) => list.length === materialList(o).length && list.every((m, i) => m === materialList(o)[i]));
+      native.setPower(1, false); const capZ = parts.button.position.z, beforeBody = body.matrix.toArray();
+      for (const [power, pressed] of [[0, false], [1, false], [1, true], [.35, false], [1, false], [1, false], [0, false]]) {
+        native.setPower(power, pressed); body.updateMatrix();
+        const row = { power, pressed, actualPower: native.power, outerEmission: parts.bezel.material.emissiveIntensity,
+          innerEmission: parts.ring.material.emissiveIntensity, capZ: parts.button.position.z, ringZ: parts.ring.position.z, bezelZ: parts.bezel.position.z };
+        snapshots.push(row); check(`Power ${power}, pressed ${pressed}: absolute ring emission and material identities`,
+          near(native.power, power) && near(row.outerEmission, 3.2 * power) && near(row.innerEmission, 3.2 * power) && stableMaterials(), row);
+        check(`Power ${power}, pressed ${pressed}: cap recess and fixed chassis`, (pressed ? row.capZ < capZ : near(row.capZ, capZ)) && vectorNear(body.matrix.toArray(), beforeBody));
+      }
+      check('Power button remains unlit', parts.button.material.emissive?.getHex() === 0);
+      const powerMetadata = model.userData.corePower;
+      if (powerMetadata) { native.setPower(1); check('Button is recessed and annuli remain flush', parts.button.position.z + powerMetadata.buttonHalfDepth < powerMetadata.faceZ && near(parts.bezel.position.z, powerMetadata.faceZ) && near(parts.ring.position.z, powerMetadata.faceZ)); }
+      native.setPower(1); native.spin(.4); const rotor = model.getObjectByName('fan rotor'), initialAngle = rotor?.rotation.y;
+      native.tick(.1); check('Powered native tick rotates the retained fan', !!rotor && near(rotor.rotation.y - initialAngle, .1 * Math.PI * 3));
+      native.setPower(0); const stoppedAngle = rotor?.rotation.y; native.tick(.2); check('Unpowered native tick holds the fan', !!rotor && near(rotor.rotation.y, stoppedAngle));
+      native.spin(.4); check('Native spin is random-access', !!rotor && near(rotor.rotation.y, .4));
+      const identityRoot = model.matrix.toArray(), anchorBefore = native.anchors();
+      model.position.set(.31, .17, -.29); model.rotation.y = .37; model.updateMatrixWorld(true);
+      const transform = model.matrixWorld.clone(), anchorsAfter = native.anchors();
+      check('Cable anchor points follow instance transforms', ['inlet', 'io'].every(key => vectorNear(anchorBefore[key].clone().applyMatrix4(transform).toArray(), anchorsAfter[key].toArray())));
+      check('Cable back direction follows rotation', vectorNear(anchorBefore.back.clone().transformDirection(transform).toArray(), anchorsAfter.back.toArray()));
+      model.position.set(0, 0, 0); model.rotation.set(0, 0, 0); model.updateMatrixWorld(true);
+      check('Instance transforms restore exactly', vectorNear(model.matrix.toArray(), identityRoot));
+      const hasOpen = typeof native.setOpen === 'function';
+      if (hasOpen) {
+        native.setOpen(0); model.updateMatrixWorld(true); model.traverse(o => transforms.set(o, o.matrixWorld.toArray()));
+        const closedAnchors = native.anchors(), sourceGeometry = new Map(); model.traverse(o => { if (o.isMesh) sourceGeometry.set(o, o.geometry); });
+        const lid = model.getObjectByName('service lid'); const closed = lid?.position.toArray();
+        for (const open of [1, .5, 1, 0]) {
+          native.setOpen(open); model.updateMatrixWorld(true);
+          check(`Native setOpen(${open}) retains materials and mesh buffers`, stableMaterials() && [...sourceGeometry].every(([o, g]) => o.geometry === g));
+          check(`Native setOpen(${open}) reports requested openness`, near(native.open, open));
+          check(`Native setOpen(${open}) keeps cable endpoints fixed`, ['inlet', 'io', 'back'].every(key => vectorNear(closedAnchors[key].toArray(), native.anchors()[key].toArray())));
+          if (open === 1) check('Service lid slides away from the button and lifts clear', !!lid && lid.position.z < closed[2] && lid.position.y > closed[1]);
+        }
+        check('Native lid cycle restores every original transform', [...transforms].every(([o, matrix]) => vectorNear(o.matrixWorld.toArray(), matrix)));
+      } else check('Baseline audit pose uses the original eight lid faces without claiming a native API', !!current.auditLid && current.auditLid.children.length === 8);
+      native.setPower(state.power, state.pressed); lidPose(state.openness); renderAt(0);
+      const m = metrics();
+      check('Interior parts cast and receive no shadows', m.interiorShadowFlags.length > 20 && m.interiorShadowCasters === 0 && m.interiorShadowReceivers === 0);
+      check('All three masked vents keep correct depth and alpha-tested shadow maps', m.maskedPanels.length === 3 && m.maskedPanels.every(p => p.depthWrite && !p.transparent && p.alphaTest === .5 && p.alphaToCoverage && p.customDepthMapSame && p.customDistanceMapSame && p.customDepthAlphaTest === .5 && p.customDistanceAlphaTest === .5));
+      check('Featured powder-coat detail is present', m.coatedShellMaterials > 0 && current.surfaceReport.byPreset?.['powder-coat'] > 0,
+        { coatedMaterialsWithActualDetailTexture: m.coatedShellMaterials, reportedPowderCoatMaterials: current.surfaceReport.byPreset?.['powder-coat'] });
+      const posed = state.pose === 'upright' ? [Math.PI / 2, native.H / 2, native.W / 2] : [0, 0, 0];
+      check('Original internal pose transform is unchanged', near(body.rotation.z, posed[0]) && near(body.position.x, posed[1]) && near(body.position.y, posed[2]));
+      return { passed: checks.every(x => x.passed), checks, snapshots, nativeSetOpen: hasOpen, auditOnlyBeforeLid: !hasOpen };
+    }
+    async function measure(options) {
+      measuring = true; quiet();
+      const gl = renderer.getContext(), ext = gl.getExtension('EXT_disjoint_timer_query_webgl2'), debug = gl.getExtension('WEBGL_debug_renderer_info');
+      const cpuSubmissionMs = [], fencedWallProxyMs = [], gpuMs = [], queries = []; let disjoint = false;
+      try {
+        for (let i = 0; i < options.warmup; i++) { await nextFrame(); renderAt(i); } gl.finish();
+        for (let i = 0; i < options.samples; i++) {
+          await nextFrame();
+          const queryObject = ext ? gl.createQuery() : null; if (queryObject) gl.beginQuery(ext.TIME_ELAPSED_EXT, queryObject);
+          const start = performance.now(); for (let j = 0; j < options.loops; j++) renderAt(i * options.loops + j);
+          cpuSubmissionMs.push((performance.now() - start) / options.loops);
+          if (queryObject) { gl.endQuery(ext.TIME_ELAPSED_EXT); queries.push(queryObject); }
+          gl.finish(); fencedWallProxyMs.push((performance.now() - start) / options.loops);
+          if (ext && gl.getParameter(ext.GPU_DISJOINT_EXT)) disjoint = true;
+        }
+        const deadline = performance.now() + 4000;
+        while (queries.some(q => !gl.getQueryParameter(q, gl.QUERY_RESULT_AVAILABLE)) && performance.now() < deadline) await nextFrame();
+        if (ext && gl.getParameter(ext.GPU_DISJOINT_EXT)) disjoint = true;
+        if (!disjoint) for (const q of queries) if (gl.getQueryParameter(q, gl.QUERY_RESULT_AVAILABLE)) gpuMs.push(gl.getQueryParameter(q, gl.QUERY_RESULT) / 1e6 / options.loops);
+        return { cpuSubmissionMs, fencedWallProxyMs, gpuMs, disjoint, missingGpuSamples: queries.length - gpuMs.length, timerQuery: !!ext,
+          gpu: { vendor: gl.getParameter(debug ? debug.UNMASKED_VENDOR_WEBGL : gl.VENDOR), renderer: gl.getParameter(debug ? debug.UNMASKED_RENDERER_WEBGL : gl.RENDERER), version: gl.getParameter(gl.VERSION), shadingLanguage: gl.getParameter(gl.SHADING_LANGUAGE_VERSION) },
+          metrics: metrics() };
+      } finally { for (const q of queries) gl.deleteQuery(q); measuring = false; quiet(); renderAt(0); }
+    }
+    const api = window.__coreScultaAudit = { scene, camera, renderer, model, select, metrics, renderAt, measure, checkInteractions,
+      nativeLidPoses, configureAuditLidPoses, quiet, provenance: { base: base.href, source: 'Actual AssetFactory.createCompanionCore plus applyFeaturedSurfaces', glbUsed: false } };
+    document.querySelector('#finish').addEventListener('change', event => select({ finish: event.target.value }).catch(fail));
+    document.querySelector('#view').addEventListener('change', event => {
+      const view = event.target.value; select({ view, pose: view === 'upright' ? 'upright' : 'prone', openness: view === 'open' ? 1 : 0 }).catch(fail);
+    });
+    document.querySelector('#power').addEventListener('click', () => select({ power: state.power ? 0 : 1 }).catch(fail));
+    document.querySelector('#lid').addEventListener('click', () => select({ openness: state.openness ? 0 : 1, view: state.openness ? 'hero' : 'open' }).catch(fail));
+    document.querySelector('#lid-position').addEventListener('input', event => {
+      const openness = Number(event.target.value);
+      if (state.view !== 'open') { select({ view: 'open', openness }).catch(fail); return; }
+      state.openness = openness; lidPose(openness); quiet(); renderAt(0);
+      document.querySelector('#lid-percent').textContent = `${Math.round(openness * 100)}%`;
+      document.querySelector('#lid').textContent = openness ? 'Close lid' : 'Open lid';
+    });
+    addEventListener('resize', () => { renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); frame(); quiet(); renderAt(0); });
+    addEventListener('pagehide', () => { quiet(); controls.dispose(); env.dispose(); renderer.dispose(); });
+    function fail(error) { html.dataset.error = error.message || String(error); const status = document.querySelector('#status'); status.hidden = false; status.textContent = html.dataset.error; console.error(error); }
+    await select({});
+  })().catch(error => {
+    document.documentElement.dataset.error = error.message || String(error); const status = document.querySelector('#status'); status.hidden = false; status.textContent = document.documentElement.dataset.error; console.error(error);
+  });
+  </script>
+</body>
+</html>

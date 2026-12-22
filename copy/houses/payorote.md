@@ -4,7 +4,7 @@
 
 [Play tour](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=payorote&family=salazar) · [Family page](../pages/family-salazar.md) · [Home page](../pages/homes-payorote.md) · [App stories](#app-stories)
 
-23 stops · 5:09 estimated. Times include the camera move. The subject is the camera target. Dialogue is marked separately.
+23 stops · 5:15 estimated. Times include the camera move. The subject is the camera target. Dialogue is marked separately.
 
 Script source `content/families/salazar.json`
 
@@ -19,24 +19,18 @@ Script source `content/families/salazar.json`
 
 - **Work** ✎ painter, sells prints
 
-**Hazel** · OpenClaw
+**Agent** · OpenClaw
 
 - **Job** ✎ Fills in the framer’s order form in its own browser from Valeria’s list.
-- **[Trait 1](../shared.md#gentle-dca13388)** gentle
-- **[Trait 2](../shared.md#tidy-118a1de5)** tidy
-- **[Trait 3](../shared.md#curious-a9e7a8af)** curious
 - **Limits** ✎ Prepares the form only. Valeria checks every field and presses send.
 
 ### Rafael · 38 · partner
 
 - **Work** ✎ freelance developer
 
-**Aspen** · OpenClaw
+**Agent** · OpenClaw
 
 - **Job** ✎ Reads library release pages in its own browser and lists what changed.
-- **[Trait 1](../shared.md#patient-2295ff7a)** patient
-- **[Trait 2](../shared.md#practical-2e57a032)** practical
-- **[Trait 3](../shared.md#dry-b755cb24)** dry
 - **Limits** ✎ Reads and lists only. Rafael decides what gets upgraded.
 
 ## Tour script
@@ -45,30 +39,30 @@ Script source `content/families/salazar.json`
 
 - **[Chapter title](../shared.md#first-run-4f35f7ed)** First run
 
-#### 01 · Rafael · 0:00–0:10
+#### 01 · Rafael · 0:00–0:09
 
 `ftue-delivery` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=payorote&family=salazar&beat=ftue-delivery) · Camera on front door · Caption at 0:00 · Film cut
 
 - **Headline** ✎ Rafael carries the parcel in
 - **Caption** ✎ A parcel waits at the top of the steps. Rafael carries it to the study nook, where Valeria clears the desk.
 
-#### 02 · Valeria · 0:10–0:21
+#### 02 · Valeria · 0:09–0:20
 
-`ftue-unbox` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=payorote&family=salazar&beat=ftue-unbox) · Camera on core · Caption at 0:10
+`ftue-unbox` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=payorote&family=salazar&beat=ftue-unbox) · Camera on core · Caption at 0:09
 
 - **Headline** ✎ Valeria slits the tape
 - **Caption** ✎ Inside: the Companion Core, a power cable, a quick-start guide and a recovery USB drive. Valeria lifts the Core out and sets it on the desk.
 
-#### 03 · Family · 0:21–0:29
+#### 03 · Family · 0:20–0:28
 
 `ftue-plug-in` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=payorote&family=salazar&beat=ftue-plug-in) · Camera on core · Caption at 0:21 · Film cut
 
 - **Headline** ✎ Rafael plugs in the cable
 - **Caption** ✎ The cable goes in, and Valeria presses the button. The Core wakes and opens its own Wi-Fi network.
 
-#### 04 · Family · 0:29–0:40
+#### 04 · Family · 0:28–0:39
 
-`ftue-join` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=payorote&family=salazar&beat=ftue-join) · Camera on core · Caption at 0:30
+`ftue-join` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=payorote&family=salazar&beat=ftue-join) · Camera on core · Caption at 0:29
 
 - **Headline** ✎ Valeria joins from her phone
 - **Caption** ✎ From the study nook, Valeria opens the Wi-Fi settings on her phone and joins the Core’s own network. Then she picks the home network.
@@ -77,9 +71,9 @@ Script source `content/families/salazar.json`
 - **[Phone row 2](../shared.md#choose-your-home-network-f57c7a21)** Choose your home network
 - **[Phone row 3](../shared.md#enter-its-password-93dcf286)** Enter its password
 
-#### 05 · Rafael · 0:40–0:51
+#### 05 · Rafael · 0:39–0:50
 
-`ftue-pick` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=payorote&family=salazar&beat=ftue-pick) · Camera on core · Caption at 0:40
+`ftue-pick` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=payorote&family=salazar&beat=ftue-pick) · Camera on core · Caption at 0:39
 
 - **Headline** ✎ Valeria chooses OpenClaw first
 - **Caption** ✎ In the Companion Hub store, Valeria picks OpenClaw and Inkscape, and Rafael adds Forgejo. The installs carry on while the two of them make breakfast.
@@ -90,60 +84,62 @@ Script source `content/families/salazar.json`
 - **[Phone row 1](../shared.md#agent-openclaw-1e16ef37)** Agent: OpenClaw
 - **Phone row 2** ✎ Apps: Inkscape, Forgejo
 
-#### 06 · Valeria · 0:51–1:03
+#### 06 · Valeria · 0:50–0:59
 
-`ftue-hello` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=payorote&family=salazar&beat=ftue-hello) · Camera on core · Caption at 0:51 · Film cut
+`ftue-hello` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=payorote&family=salazar&beat=ftue-hello) · Camera on core · Caption at 0:50 · Film cut
 
-- **Headline** ✎ Hazel says hello
-- **Caption** ✎ Valeria sends her first message to Hazel, the agent she named. Hazel replies from the Core beside her.
+- **Headline** ✎ Valeria starts a conversation
+- **Caption** ✎ Valeria sends her first message to the agent. It replies from the Core beside her.
 - **[Chip 1](../shared.md#openclaw-webcli-4ada925d)** OpenClaw WebCLI
-- **Dialogue · Hazel** ✎ Hello, Valeria. I am Hazel. Tell me where to start.
+- **Dialogue · Agent** ✎ Hello, Valeria. Where shall we start?
 
 ### Chapter 2
 
 - **Chapter title** ✎ Rafael in the study nook
 
-#### 07 · Rafael · 1:03–1:18
+#### 07 · Rafael · 0:59–1:14
 
-`nook-tag` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=payorote&family=salazar&beat=nook-tag) · Camera on core · Caption at 1:09 · Arrives at 1:10 · Film cut
+`nook-tag` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=payorote&family=salazar&beat=nook-tag) · Camera on core · Caption at 1:05 · Arrives at 1:05 · Film cut
 
 - **Headline** ✎ Rafael tags the invoice script
 - **Caption** ✎ A client needs the latest invoice script. Rafael tags the release in Forgejo, where he keeps the code and its history on the Core.
 - **[Chip 1](../shared.md#forgejo-f4e62146)** Forgejo
 - **[Chip 2](../shared.md#alternative-to-github-723cea80)** alternative to GitHub
 
-#### 08 · Rafael · 1:18–1:34
+#### 08 · Rafael · 1:14–1:29
 
-`nook-aspen` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=payorote&family=salazar&beat=nook-aspen) · Camera on room · Caption at 1:20 · Arrives at 1:20 · Office
+`nook-aspen` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=payorote&family=salazar&beat=nook-aspen) · Camera on room · Caption at 1:15 · Arrives at 1:16 · Office
 
 - **Headline** ✎ Which libraries need an upgrade?
-- **Caption** ✎ Rafael asks Aspen to check three software libraries. Aspen reads the release notes in its browser and summarises the changes. Rafael decides which upgrades to make.
+- **Caption** ✎ Rafael asks his agent to check three software libraries. It reads the release notes in its browser and summarizes changes. Rafael decides which upgrades to make.
 - **[Note](../shared.md#openclaw-reaches-websites-over-your-ho-782b6097)** OpenClaw reaches websites over your home internet.
 - **[Chip 1](../shared.md#openclaw-a7b90ee8)** OpenClaw
-- **Dialogue · Aspen** ✎ Here is what changed. Please read it before you upgrade.
+- **Dialogue · Agent** ✎ Here is what changed. Please read it before you upgrade.
 
-#### 09 · Rafael · 1:34–1:46
+#### 09 · Rafael · 1:29–1:42
 
-`nook-model` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=payorote&family=salazar&beat=nook-model) · Camera on core · Caption at 1:36 · Arrives at 1:36
+`nook-model` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=payorote&family=salazar&beat=nook-model) · Camera on core · Caption at 1:31 · Arrives at 1:32
 
 - **Headline** ✎ The script skips a day
 - **Caption** ✎ The March invoice looks short. Through Open WebUI, Rafael asks the Core’s model for a test. He runs it in JupyterLab and spots the missing day.
+- **Note** ✎ Rafael reviews the suggested test and copies it into JupyterLab.
 - **[Chip 1](../shared.md#open-webui-771dded9)** Open WebUI
 - **[Chip 2](../shared.md#jupyterlab-52187420)** JupyterLab
 - **[Chip 3](../shared.md#alternative-to-chatgpt-b513be6c)** alternative to ChatGPT
 
-#### 10 · Valeria · 1:46–1:58
+#### 10 · Valeria · 1:42–1:55
 
-`nook-flow` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=payorote&family=salazar&beat=nook-flow) · Camera on room · Caption at 1:47 · Arrives at 1:48 · Office
+`nook-flow` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=payorote&family=salazar&beat=nook-flow) · Camera on room · Caption at 1:44 · Arrives at 1:44 · Office
 
 - **Headline** ✎ Valeria’s order becomes a packing slip
-- **Caption** ✎ Valeria adds a print order, and a flow Rafael built in n8n writes the packing slip. It runs on the Core, with no connector service in the middle.
+- **Caption** ✎ Valeria enters a print order into the n8n workflow Rafael built on the Core. She checks its packing slip before packing the prints.
+- **Note** ✎ Order input, slip template and output destination need a configured workflow.
 - **[Chip 1](../shared.md#n8n-636396f0)** n8n
 - **[Chip 2](../shared.md#alternative-to-zapier-e076ea1f)** alternative to Zapier
 
-#### 11 · Rafael · 1:58–2:08
+#### 11 · Rafael · 1:55–2:05
 
-`nook-pdf` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=payorote&family=salazar&beat=nook-pdf) · Camera on room · Caption at 1:59 · Arrives at 1:59 · Office
+`nook-pdf` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=payorote&family=salazar&beat=nook-pdf) · Camera on room · Caption at 1:56 · Arrives at 1:56 · Office
 
 - **Headline** ✎ One file for a month’s work
 - **Caption** ✎ Rafael needs to send a month of timesheets with his invoice. He uses Stirling-PDF on the Core to merge them into one attachment.
@@ -154,21 +150,23 @@ Script source `content/families/salazar.json`
 
 - **Chapter title** ✎ The hearth room
 
-#### 12 · Rafael · 2:08–2:30
+#### 12 · Rafael · 2:05–2:21
 
-`living-scene` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=payorote&family=salazar&beat=living-scene) · Camera on chesterfield sofa · Caption at 2:20 · Arrives at 2:21 · Living
+`living-scene` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=payorote&family=salazar&beat=living-scene) · Camera on chesterfield sofa · Caption at 2:11 · Arrives at 2:12 · Living
 
 - **Headline** ✎ Rafael links the lamp and TV
 - **Caption** ✎ On Saturday afternoon, the floor lamp’s smart bulb and the wall TV switch together in a scene Rafael built. Home Assistant itself needs no cloud account.
+- **Note** ✎ Requires a compatible bulb and TV with local control configured.
 - **[Chip 1](../shared.md#home-assistant-2a366abb)** Home Assistant
 - **[Chip 2](../shared.md#alternative-to-google-home-ce8c64e4)** alternative to Google Home
 
-#### 13 · Valeria · 2:30–2:43
+#### 13 · Valeria · 2:21–2:44
 
-`living-timelapse` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=payorote&family=salazar&beat=living-timelapse) · Camera on wall tv · Caption at 2:33 · Arrives at 2:34
+`living-timelapse` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=payorote&family=salazar&beat=living-timelapse) · Camera on wall tv · Caption at 2:35 · Arrives at 2:35
 
 - **Headline** ✎ Valeria replays a canvas in time-lapse
 - **Caption** ✎ The time-lapse of Valeria’s last canvas plays from Jellyfin on the Core to the wall TV. Rafael asks to see the blue wash again.
+- **Note** ✎ Needs a loaded media library and a compatible TV client.
 - **[Chip 1](../shared.md#jellyfin-8e03b3c2)** Jellyfin
 - **[Chip 2](../shared.md#alternative-to-plex-cade3e94)** alternative to Plex
 
@@ -176,18 +174,18 @@ Script source `content/families/salazar.json`
 
 - **[Chapter title](../shared.md#the-kitchen-c1fe1d9c)** The kitchen
 
-#### 14 · Valeria · 2:43–2:54
+#### 14 · Valeria · 2:44–2:56
 
-`kitchen-pantry` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=payorote&family=salazar&beat=kitchen-pantry) · Camera on counter run · Caption at 2:46 · Arrives at 2:46 · Kitchen · Film cut
+`kitchen-pantry` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=payorote&family=salazar&beat=kitchen-pantry) · Camera on counter run · Caption at 2:47 · Arrives at 2:47 · Kitchen · Film cut
 
 - **Headline** ✎ Olive oil and lemons
 - **Caption** ✎ At the counter, Valeria notices they’re almost out of olive oil. She adds it to their shared list in Grocy. Rafael adds lemons.
 - **[Chip 1](../shared.md#grocy-7a4e73fc)** Grocy
 - **[Chip 2](../shared.md#alternative-to-anylist-ac1d2f41)** alternative to AnyList
 
-#### 15 · Rafael · 2:54–3:05
+#### 15 · Rafael · 2:56–3:06
 
-`kitchen-chores` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=payorote&family=salazar&beat=kitchen-chores) · Camera on fridge · Caption at 2:57 · Arrives at 2:57
+`kitchen-chores` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=payorote&family=salazar&beat=kitchen-chores) · Camera on fridge · Caption at 2:58 · Arrives at 2:58
 
 - **Headline** ✎ Rafael takes the recycling
 - **Caption** ✎ By the fridge, Rafael checks their chore list in Donetick. This Sunday he takes the recycling and Valeria takes the compost.
@@ -198,18 +196,19 @@ Script source `content/families/salazar.json`
 
 - **Chapter title** ✎ Valeria in the studio loft
 
-#### 16 · Valeria · 3:05–3:30
+#### 16 · Valeria · 3:06–3:35
 
-`loft-lines` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=payorote&family=salazar&beat=loft-lines) · Camera on easel · Caption at 3:22 · Arrives at 3:22 · Film cut
+`loft-lines` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=payorote&family=salazar&beat=loft-lines) · Camera on easel · Caption at 3:26 · Arrives at 3:26 · Film cut
 
 - **Headline** ✎ Valeria redraws the sketch
-- **Caption** ✎ Valeria used Adobe Illustrator for print editions. Today she traces her pencil sketch in Inkscape and saves the vector file on her Core.
+- **Caption** ✎ Valeria used Adobe Illustrator for print editions. She imports an image of her pencil sketch into Inkscape, traces it and exports the vector file.
+- **Note** ✎ Export needs a chosen destination; saving on the Core needs a persistent folder.
 - **[Chip 1](../shared.md#inkscape-8c27d11d)** Inkscape
 - **[Chip 2](../shared.md#alternative-to-adobe-illustrator-eca44534)** alternative to Adobe Illustrator
 
-#### 17 · Valeria · 3:30–3:44
+#### 17 · Valeria · 3:35–3:49
 
-`loft-photos` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=payorote&family=salazar&beat=loft-photos) · Camera on writing desk · Caption at 3:35 · Arrives at 3:35 · Bedroom
+`loft-photos` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=payorote&family=salazar&beat=loft-photos) · Camera on writing desk · Caption at 3:39 · Arrives at 3:40 · Bedroom
 
 - **Headline** ✎ Smaller canvas photos
 - **Caption** ✎ Valeria sends canvas photos from her phone to her laptop over the same Wi-Fi with PairDrop. She makes smaller copies in her browser with Mazanoke.
@@ -217,27 +216,27 @@ Script source `content/families/salazar.json`
 - **[Chip 2](../shared.md#mazanoke-e88a36e5)** Mazanoke
 - **[Chip 3](../shared.md#alternative-to-airdrop-a70343ba)** alternative to AirDrop
 
-#### 18 · Rafael · 3:44–3:56
+#### 18 · Rafael · 3:49–4:00
 
-`loft-shop` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=payorote&family=salazar&beat=loft-shop) · Camera on writing desk · Caption at 3:46 · Arrives at 3:47 · Bedroom
+`loft-shop` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=payorote&family=salazar&beat=loft-shop) · Camera on writing desk · Caption at 3:51 · Arrives at 3:51 · Bedroom
 
-- **Headline** ✎ The print catalogue
-- **Caption** ✎ At Valeria’s desk, Rafael adds the smaller photos to a WordPress page. Valeria checks the draft on the Core to see how the prints look.
+- **Headline** ✎ The print catalog
+- **Caption** ✎ At Valeria’s desk, Rafael uploads the smaller photos to a WordPress draft. Valeria checks the page on the Core to see how the prints look.
 - **[Chip 1](../shared.md#wordpress-71229789)** WordPress
 - **[Chip 2](../shared.md#alternative-to-squarespace-6bfa7650)** alternative to Squarespace
 
-#### 19 · Valeria · 3:56–4:07
+#### 19 · Valeria · 4:00–4:13
 
-`loft-hazel` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=payorote&family=salazar&beat=loft-hazel) · Camera on writing desk · Caption at 3:57 · Arrives at 3:58 · Bedroom · Film cut
+`loft-hazel` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=payorote&family=salazar&beat=loft-hazel) · Camera on writing desk · Caption at 4:02 · Arrives at 4:02 · Bedroom · Film cut
 
-- **Headline** ✎ Valeria checks Hazel’s order form
-- **Caption** ✎ Six prints need frames. Valeria’s agent, Hazel, fills in the framer’s order form in its own browser. Valeria checks each field and presses send herself.
-- **[Note](../shared.md#openclaw-reaches-websites-over-your-ho-782b6097)** OpenClaw reaches websites over your home internet.
+- **Headline** ✎ Valeria checks the order form
+- **Caption** ✎ Valeria supplies a list of six prints. The agent prepares the framer’s form in its browser. She checks each field and presses send herself.
+- **Note** ✎ OpenClaw reaches websites over your home internet. Review needs a shared browser session.
 - **[Chip 1](../shared.md#openclaw-a7b90ee8)** OpenClaw
 
-#### 20 · Valeria · 4:07–4:21
+#### 20 · Valeria · 4:13–4:27
 
-`loft-notes` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=payorote&family=salazar&beat=loft-notes) · Camera on easel · Caption at 4:11 · Arrives at 4:12
+`loft-notes` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=payorote&family=salazar&beat=loft-notes) · Camera on easel · Caption at 4:18 · Arrives at 4:18
 
 - **Headline** ✎ How to mix that green
 - **Caption** ✎ Valeria wants the same green for her next print. Beside the easel, she records the mix in Obsidian as a Markdown file on the Core.
@@ -248,21 +247,22 @@ Script source `content/families/salazar.json`
 
 - **Chapter title** ✎ Decks and meadow
 
-#### 21 · Rafael · 4:21–4:32
+#### 21 · Rafael · 4:27–4:38
 
-`garden-statement` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=payorote&family=salazar&beat=garden-statement) · Camera on planter · Caption at 4:21
+`garden-statement` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=payorote&family=salazar&beat=garden-statement) · Camera on planter · Caption at 4:27
 
 - **Headline** ✎ A proposal read aloud
 - **Caption** ✎ On the deck by the planter, Rafael drafts a client proposal in LibreOffice. Valeria reads the opening aloud before he saves the file to the Core.
 - **[Chip 1](../shared.md#libreoffice-4aa3f3b3)** LibreOffice
 - **[Chip 2](../shared.md#alternative-to-microsoft-office-0bca5616)** alternative to Microsoft Office
 
-#### 22 · Valeria · 4:32–4:54
+#### 22 · Valeria · 4:38–5:00
 
-`garden-ride` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=payorote&family=salazar&beat=garden-ride) · Camera on bench · Caption at 4:44 · Arrives at 4:44
+`garden-ride` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=payorote&family=salazar&beat=garden-ride) · Camera on bench · Caption at 4:50 · Arrives at 4:51
 
 - **Headline** ✎ Friday’s ride gets a route
-- **Caption** ✎ From the meadow bench, Valeria compares two lake rides in Endurain. She opens the shorter route in Wanderer and adds a boathouse stop for Friday.
+- **Caption** ✎ From the meadow bench, Valeria compares two recorded lake rides in Endurain. She imports the shorter ride’s file into Wanderer and adds Friday’s boathouse stop.
+- **Note** ✎ Maps and routing use outside services; the ride needs a compatible GPS file.
 - **[Chip 1](../shared.md#endurain-5a987420)** Endurain
 - **[Chip 2](../shared.md#wanderer-fd88a2b9)** Wanderer
 - **[Chip 3](../shared.md#alternative-to-strava-4d0e14dd)** alternative to Strava
@@ -271,16 +271,16 @@ Script source `content/families/salazar.json`
 
 - **[Chapter title](../shared.md#your-turn-f2d14573)** Your turn
 
-#### 23 · Family · 4:54–5:09
+#### 23 · Family · 5:00–5:15
 
-`outro-street` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=payorote&family=salazar&beat=outro-street) · Camera on street · Caption at 5:02 · Arrives at 5:02 · Film cut
+`outro-street` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=payorote&family=salazar&beat=outro-street) · Camera on street · Caption at 5:08 · Arrives at 5:08 · Film cut
 
 - **Headline** ✎ Two treehouse businesses
 - **Caption** ✎ Valeria’s print files and Rafael’s code share the Companion Core in the treehouse. So does their shopping list.
 
 ## Closing
 
-- **Closing line** ✎ Your drawings, repositories and pantry list can live on a Companion Core at home. Browse the Companion Hub store and pick your first apps.
+- **Closing line** ✎ Explore Companion Core for the art, client work and everyday routines you share. See how it could fit your home.
 - **[Button](../shared.md#core-cta)** See Companion Core
 
 https://ci.computer/core
@@ -289,12 +289,12 @@ https://ci.computer/core
 
 - 0:00 · Stop 01 · Rafael carries the parcel in
 - 0:10 · Stop 03 · Rafael plugs in the cable
-- 0:19 · Stop 06 · Hazel says hello
-- 0:32 · Stop 07 · Rafael tags the invoice script
-- 0:47 · Stop 14 · Olive oil and lemons
-- 0:58 · Stop 16 · Valeria redraws the sketch
-- 1:08 · Stop 19 · Valeria checks Hazel’s order form
-- 1:20 · Stop 23 · Two treehouse businesses
+- 0:18 · Stop 06 · Valeria starts a conversation
+- 0:28 · Stop 07 · Rafael tags the invoice script
+- 0:43 · Stop 14 · Olive oil and lemons
+- 0:53 · Stop 16 · Valeria redraws the sketch
+- 1:04 · Stop 19 · Valeria checks the order form
+- 1:18 · Stop 23 · Two treehouse businesses
 
 ## Social videos
 
@@ -306,6 +306,8 @@ Current short scripts from the tour. Previously rendered videos may have differe
 
 - **Hook** Rafael tags the invoice script
 - **Caption 1** A client needs the latest invoice script. Rafael tags the release in Forgejo, where he keeps the code and its history on the Core.
+- **[Caption 1 chip](../shared.md#forgejo-f4e62146)** Forgejo
+- **[Caption 1 chip](../shared.md#alternative-to-github-723cea80)** alternative to GitHub
 - **[Chip](../shared.md#forgejo-f4e62146)** Forgejo
 - **[Chip](../shared.md#alternative-to-github-723cea80)** alternative to GitHub
 - **[End card](../shared.md#buy-companion-core-93138143)** Buy Companion Core
@@ -323,6 +325,8 @@ ci.computer/core
 
 - **Hook** Olive oil and lemons
 - **Caption 1** At the counter, Valeria notices they’re almost out of olive oil. She adds it to their shared list in Grocy. Rafael adds lemons.
+- **[Caption 1 chip](../shared.md#grocy-7a4e73fc)** Grocy
+- **[Caption 1 chip](../shared.md#alternative-to-anylist-ac1d2f41)** alternative to AnyList
 - **[Chip](../shared.md#grocy-7a4e73fc)** Grocy
 - **[Chip](../shared.md#alternative-to-anylist-ac1d2f41)** alternative to AnyList
 - **[End card](../shared.md#download-companion-9135e363)** Download Companion
@@ -336,10 +340,13 @@ ci.computer/download
 
 ### salazar-scene-03-loft-lines
 
-15.9s · loft-lines
+16.3s · loft-lines
 
 - **Hook** Valeria redraws the sketch
-- **Caption 1** Valeria used Adobe Illustrator for print editions. Today she traces her pencil sketch in Inkscape and saves the vector file on her Core.
+- **Caption 1** Valeria used Adobe Illustrator for print editions. She imports an image of her pencil sketch into Inkscape, traces it and exports the vector file.
+- **Note 1** Export needs a chosen destination; saving on the Core needs a persistent folder.
+- **[Caption 1 chip](../shared.md#inkscape-8c27d11d)** Inkscape
+- **[Caption 1 chip](../shared.md#alternative-to-adobe-illustrator-eca44534)** alternative to Adobe Illustrator
 - **[Chip](../shared.md#inkscape-8c27d11d)** Inkscape
 - **[Chip](../shared.md#alternative-to-adobe-illustrator-eca44534)** alternative to Adobe Illustrator
 - **[End card](../shared.md#buy-companion-core-93138143)** Buy Companion Core
@@ -353,10 +360,12 @@ ci.computer/core
 
 ### salazar-scene-04-loft-hazel
 
-16.7s · loft-hazel
+16.3s · loft-hazel
 
-- **Hook** Valeria checks Hazel’s order form
-- **Caption 1** Six prints need frames. Valeria’s agent, Hazel, fills in the framer’s order form in its own browser. Valeria checks each field and presses send herself.
+- **Hook** Valeria checks the order form
+- **Caption 1** Valeria supplies a list of six prints. The agent prepares the framer’s form in its browser. She checks each field and presses send herself.
+- **Note 1** OpenClaw reaches websites over your home internet. Review needs a shared browser session.
+- **[Caption 1 chip](../shared.md#openclaw-a7b90ee8)** OpenClaw
 - **[Chip](../shared.md#openclaw-a7b90ee8)** OpenClaw
 - **[End card](../shared.md#download-companion-9135e363)** Download Companion
 
@@ -372,7 +381,9 @@ ci.computer/download
 17.1s · nook-aspen
 
 - **Hook** Which libraries need an upgrade?
-- **Caption 1** Rafael asks Aspen to check three software libraries. Aspen reads the release notes in its browser and summarises the changes. Rafael decides which upgrades to make.
+- **Caption 1** Rafael asks his agent to check three software libraries. It reads the release notes in its browser and summarizes changes. Rafael decides which upgrades to make.
+- **[Note 1](../shared.md#openclaw-reaches-websites-over-your-ho-782b6097)** OpenClaw reaches websites over your home internet.
+- **[Caption 1 chip](../shared.md#openclaw-a7b90ee8)** OpenClaw
 - **[Chip](../shared.md#openclaw-a7b90ee8)** OpenClaw
 - **[End card](../shared.md#buy-companion-core-93138143)** Buy Companion Core
 
@@ -389,6 +400,9 @@ ci.computer/core
 
 - **Hook** The script skips a day
 - **Caption 1** The March invoice looks short. Through Open WebUI, Rafael asks the Core’s model for a test. He runs it in JupyterLab and spots the missing day.
+- **Note 1** Rafael reviews the suggested test and copies it into JupyterLab.
+- **[Caption 1 chip](../shared.md#open-webui-771dded9)** Open WebUI
+- **[Caption 1 chip](../shared.md#alternative-to-chatgpt-b513be6c)** alternative to ChatGPT
 - **[Chip](../shared.md#open-webui-771dded9)** Open WebUI
 - **[Chip](../shared.md#alternative-to-chatgpt-b513be6c)** alternative to ChatGPT
 - **[End card](../shared.md#download-companion-9135e363)** Download Companion
@@ -402,10 +416,13 @@ ci.computer/download
 
 ### salazar-scene-07-nook-flow
 
-17.9s · nook-flow
+15.9s · nook-flow
 
 - **Hook** Valeria’s order becomes a packing slip
-- **Caption 1** Valeria adds a print order, and a flow Rafael built in n8n writes the packing slip. It runs on the Core, with no connector service in the middle.
+- **Caption 1** Valeria enters a print order into the n8n workflow Rafael built on the Core. She checks its packing slip before packing the prints.
+- **Note 1** Order input, slip template and output destination need a configured workflow.
+- **[Caption 1 chip](../shared.md#n8n-636396f0)** n8n
+- **[Caption 1 chip](../shared.md#alternative-to-zapier-e076ea1f)** alternative to Zapier
 - **[Chip](../shared.md#n8n-636396f0)** n8n
 - **[Chip](../shared.md#alternative-to-zapier-e076ea1f)** alternative to Zapier
 - **[End card](../shared.md#buy-companion-core-93138143)** Buy Companion Core
@@ -423,6 +440,8 @@ ci.computer/core
 
 - **Hook** One file for a month’s work
 - **Caption 1** Rafael needs to send a month of timesheets with his invoice. He uses Stirling-PDF on the Core to merge them into one attachment.
+- **[Caption 1 chip](../shared.md#stirling-pdf-ebd60128)** Stirling-PDF
+- **[Caption 1 chip](../shared.md#alternative-to-adobe-acrobat-334ba715)** alternative to Adobe Acrobat
 - **[Chip](../shared.md#stirling-pdf-ebd60128)** Stirling-PDF
 - **[Chip](../shared.md#alternative-to-adobe-acrobat-334ba715)** alternative to Adobe Acrobat
 - **[End card](../shared.md#download-companion-9135e363)** Download Companion
@@ -440,6 +459,9 @@ ci.computer/download
 
 - **Hook** Rafael links the lamp and TV
 - **Caption 1** On Saturday afternoon, the floor lamp’s smart bulb and the wall TV switch together in a scene Rafael built. Home Assistant itself needs no cloud account.
+- **Note 1** Requires a compatible bulb and TV with local control configured.
+- **[Caption 1 chip](../shared.md#home-assistant-2a366abb)** Home Assistant
+- **[Caption 1 chip](../shared.md#alternative-to-google-home-ce8c64e4)** alternative to Google Home
 - **[Chip](../shared.md#home-assistant-2a366abb)** Home Assistant
 - **[Chip](../shared.md#alternative-to-google-home-ce8c64e4)** alternative to Google Home
 - **[End card](../shared.md#buy-companion-core-93138143)** Buy Companion Core
@@ -457,6 +479,9 @@ ci.computer/core
 
 - **Hook** Valeria replays a canvas in time-lapse
 - **Caption 1** The time-lapse of Valeria’s last canvas plays from Jellyfin on the Core to the wall TV. Rafael asks to see the blue wash again.
+- **Note 1** Needs a loaded media library and a compatible TV client.
+- **[Caption 1 chip](../shared.md#jellyfin-8e03b3c2)** Jellyfin
+- **[Caption 1 chip](../shared.md#alternative-to-plex-cade3e94)** alternative to Plex
 - **[Chip](../shared.md#jellyfin-8e03b3c2)** Jellyfin
 - **[Chip](../shared.md#alternative-to-plex-cade3e94)** alternative to Plex
 - **[End card](../shared.md#download-companion-9135e363)** Download Companion

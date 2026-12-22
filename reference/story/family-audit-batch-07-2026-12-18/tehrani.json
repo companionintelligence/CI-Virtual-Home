@@ -1,0 +1,638 @@
+{
+  "family": "tehrani",
+  "home": "City One-Bedroom",
+  "sourceHome": "city-one-bed",
+  "overview": "Reviewed all 29 authored stops, all 23 detail records (before, after, every step and fact), both profiles/jobs/limits, home/day copy, capabilities, dialogue, notes and closing. Also reviewed the ten exact derived scripts, both character ads and eight-part film selection. The shop/reporting tasks fit Nasrin and Saeed, and the flat/desk/shelf/sofa/balcony/laundry/street settings are supported. Main revisions concern personal agent identities, stale annotations and the Core CTA. Specific vault access, backup paths, editor-file persistence, email-to-table flow and reminder/calendar setup remain Verify questions, not established app failures.",
+  "strengths": [
+    "Nasrin's school orders, customer follow-ups and lettering event fit her stationery business. Saeed's notes, grant archive, time reports, diagrams and print edit fit a freelance reporter without adding a cultural biography.",
+    "The grant-story thread is coherent: saved notice, source checks, committee diagram and shorter print draft serve distinct reporting tasks. Saeed retains responsibility for checking each claim and the original wording.",
+    "Nasrin supplies invoice items/amounts and reviews the draft. Activepieces output is checked and corrected. Baserow stock rows and Twenty customer records have clear human maintenance.",
+    "The public-access Umami/Hi.Events notes, outside-mail-provider Listmonk note, Wallos logo-fetch note and Hermes chat-service notes already exist. The exact scene plans carry relevant per-part notes; they are not presumed lost by the renderer.",
+    "HomeHub can hold dinner/delivery notes beside a shared shopping list; no calendar sync or automatic ingredient transfer is claimed. Endurain explicitly receives a GPX upload with optional syncing off, avoiding a health or automatic-recording promise.",
+    "Both main contact sheets and selected expanded views support the writing desk, ladder shelf, sofa, washer/dryer, balcony table/chairs and building entrance. Offscreen people, personal devices and the small backup disk do not require new prop demos.",
+    "Before sections generally describe this couple's former workflow, not a claim that the compared services lack sharing, recurrence or versioning. Existing comparisons can remain task-specific."
+  ],
+  "sources": [
+    {
+      "label": "Duplicati Docker configuration",
+      "url": "https://docs.duplicati.com/platform-specific-guides/using-duplicati-from-docker.md",
+      "verifies": "The container needs configured persistent/source/destination access. This distinguishes its settings directory from the files being backed up; the actual Hub package mounts only its own /data settings directory. No household job, disk connection or restore was tested."
+    },
+    {
+      "label": "Obsidian MCP implementation",
+      "url": "https://raw.githubusercontent.com/MarkusPfundstein/mcp-obsidian/main/README.md",
+      "verifies": "Vault reading/searching uses the Obsidian Local REST API plugin, host and API-key configuration. This matches the marketplace MCP entry's prerequisites; it does not establish Saeed's selected vault or an enabled route from Hermes."
+    },
+    {
+      "label": "draw.io file-storage choices",
+      "url": "https://www.drawio.com/docs/getting-started/save-diagram-files/",
+      "verifies": "The user chooses where to save diagram files; serving the editor does not itself store them. This matches the inspected stateless Hub package and does not prove a Core folder beside the reporting notes is accessible."
+    },
+    {
+      "label": "Activepieces flow building",
+      "url": "https://www.activepieces.com/docs/flows/building-flows",
+      "verifies": "A flow combines a configured trigger with actions; required fields must be completed before publishing. It supports the intended email/table workflow, not proof of the couple's connected mailbox, table, credentials or item mapping."
+    },
+    {
+      "label": "Vikunja dates and reminders",
+      "url": "https://vikunja.io/help/dates-and-reminders/",
+      "verifies": "Due dates, recurrence and reminders are separate settings. A reminder can appear in the UI; email is optional. A fixed two-week interval starting on a Sunday is a reasonable task premise, but its saved settings were not checked."
+    },
+    {
+      "label": "Baikal official introduction",
+      "url": "https://sabre.io/baikal/",
+      "verifies": "Baikal provides CalDAV/CardDAV service to compatible clients. This supports the shared calendar with configured phone clients, not a complete phone-calendar setup supplied automatically by installation."
+    },
+    {
+      "label": "Hi.Events first-event guide",
+      "url": "https://hi.events/docs/help-center/getting-started/creating-your-first-event",
+      "verifies": "Events and free-event use are supported; a draft is distinct from a published public event. The inspected self-hosted package separately states payments are optional and defaults email to logging. Local check-in is plausible; public reachability or delivered invitations were not tested."
+    }
+  ],
+  "findings": [
+    {
+      "id": "tehrani-01",
+      "priority": "P1",
+      "location": "Companion records/profiles; ftue-hello; nook-vault; living-invoice; detail naming steps; author notes; cuts 01/02, ads and film",
+      "issue": "Two personal agent names/personality arrays remain throughout visible and hidden copy, including self-naming dialogue, profile bios, captions, More text and steps. The first greeting detail even instructs giving the agent a name. Generic Agent badges do not remove these identities.",
+      "recommendation": "Remove companion name/personality fields and all personal identity/trait references. Use the agent or an already permitted software name, retaining human names, runtime/voice/memory, functional IDs and bounded jobs. Replace the naming step with choosing the messaging connection. Keep supplied notes/order lists and human checks; make Nasrin's approval/save action clearer than 'before it stands' without inventing automatic invoice sending.",
+      "evidence": [
+        "content/families/tehrani.json:95",
+        "content/families/tehrani.json:98",
+        "content/families/tehrani.json:108",
+        "content/families/tehrani.json:120",
+        "content/families/tehrani.json:123",
+        "content/families/tehrani.json:133",
+        "content/families/tehrani.json:312",
+        "content/families/tehrani.json:441",
+        "content/families/tehrani.json:671",
+        "content/families/tehrani.json:1385",
+        "reference/story/family-audit-batch-07-2026-12-18/script-snapshot.json:2101",
+        "reference/story/family-audit-batch-07-2026-12-18/script-snapshot.json:2132"
+      ]
+    },
+    {
+      "id": "tehrani-02",
+      "priority": "P2",
+      "location": "nook-vault caption/More/steps; Saeed's profile/job; cut 01, Saeed ad and film",
+      "issue": "Obsidian's browser editor and Markdown vault are supported. Agent access to that vault is separate: the catalog entry needs the Local REST API plugin and configured MCP host/key. The author note says it acts through MCP, but neither that note nor the capture proves the connection. Texting only a story name does not establish what material is available.",
+      "recommendation": "Briefly establish an already connected chosen vault, or have Saeed supply the selected story text. Retain the bounded list of claims lacking citations and Saeed checking them against his file; do not turn it into autonomous factual verification. Scope connection setup in a short note/detail, preserve the chat-service disclosure and do not add an app ID or imply automatic Evernote conversion.",
+      "evidence": [
+        "content/families/tehrani.json:133",
+        "content/families/tehrani.json:441",
+        "content/families/tehrani.json:483",
+        "../CI-Marketplace/apps/obsidian-mcp/config.json:28",
+        "../CI-Marketplace/apps/obsidian-mcp/config.json:78",
+        "../CI-Marketplace/apps/obsidian/metadata/description.md:18",
+        "/home/liam/Desktop/Featured family script review/Archive/Batch 07 before copy update - 2026-12-18/screenshots/tehrani/frames.json:675"
+      ]
+    },
+    {
+      "id": "tehrani-03",
+      "priority": "P2",
+      "location": "nook-backup caption, More after, steps and capability/fact",
+      "issue": "The intended Friday local-disk backup is supported, but the package mounts only Duplicati's own settings and ships no backup job/destination. It does not automatically expose Invoice Ninja data, the notes vault or a shelf disk. Invoices stored in another app also need suitable exported files or an established backup path; a settings-encryption key is not proof of this backup job.",
+      "recommendation": "Keep the local-disk purpose and schedule. Describe chosen invoice exports/notes in folders already accessible to Duplicati, and the connected destination, with a concise setup qualification. Preserve configured backup encryption without implying all app databases are automatically protected or that a local copy has all the properties of the former service. No new hardware/storage service or configuration work is requested.",
+      "evidence": [
+        "content/families/tehrani.json:395",
+        "../CI-Marketplace/apps/duplicati/docker-compose.json:13",
+        "../CI-Marketplace/apps/duplicati/metadata/description.md:28",
+        "../CI-Marketplace/apps/duplicati/metadata/description.md:32",
+        "../CI-Marketplace/apps/duplicati/metadata/description.md:51",
+        "content/houses/city-one-bed.json:1512",
+        "/home/liam/Desktop/Featured family script review/Archive/Batch 07 before copy update - 2026-12-18/screenshots/tehrani/frames.json:584"
+      ]
+    },
+    {
+      "id": "tehrani-04",
+      "priority": "P2",
+      "location": "nook-board detail.after; balcony-stamp caption/after/save step",
+      "issue": "draw.io's More text specifically places the saved diagram beside reporting notes on the Core, but this package serves a stateless editor with no server storage. Inkscape is browser-delivered through KasmVNC, but its inspected compose file declares no persistent volume. Neither proves the chosen durable save location. The editors and depicted tasks remain valid.",
+      "recommendation": "Make the human save/export to a chosen persistent location explicit, or omit the unverified Core file-location promise. Keep the diagram's comparison with the minutes and Nasrin's vector redraw; do not add a storage app or infer an editor failure. The draw.io caption/derived excerpt can continue to describe using the Core-hosted editor without importing the More-only storage claim.",
+      "evidence": [
+        "content/families/tehrani.json:577",
+        "content/families/tehrani.json:608",
+        "content/families/tehrani.json:1005",
+        "content/families/tehrani.json:1041",
+        "../CI-Marketplace/apps/drawio/docker-compose.json:6",
+        "../CI-Marketplace/apps/drawio/metadata/description.md:25",
+        "../CI-Marketplace/apps/drawio/metadata/description.md:30",
+        "../CI-Marketplace/apps/inkscape/docker-compose.json:7",
+        "../CI-Marketplace/apps/inkscape/metadata/description.md:14",
+        "/home/liam/Desktop/Featured family script review/Archive/Batch 07 before copy update - 2026-12-18/screenshots/tehrani/frames.json:948"
+      ]
+    },
+    {
+      "id": "tehrani-05",
+      "priority": "P2",
+      "location": "living-sign caption, More and steps; cut 09",
+      "issue": "An email-to-table flow is a real Activepieces use, and Nasrin already checks/corrects the result. The script still presumes a configured mailbox trigger, accessible table, field mapping and published workflow. The installed platform does not establish them, and 'every order email' is broader than a verified configured trigger.",
+      "recommendation": "Describe Nasrin's configured order-email flow and the rows it prepares for review. Scope the connected mailbox/table and mapped order fields in a concise note/detail; retain her evening check. Keep the table generic within this beat's declared app metadata, and avoid implying automatically reconciled inventory or guaranteed processing of every possible message.",
+      "evidence": [
+        "content/families/tehrani.json:725",
+        "content/families/tehrani.json:762",
+        "../CI-Marketplace/apps/activepieces/metadata/description.md:32",
+        "../CI-Marketplace/apps/activepieces/docker-compose.json:6",
+        "reference/story/family-audit-batch-07-2026-12-18/script-snapshot.json:2340",
+        "/home/liam/Desktop/Featured family script review/Archive/Batch 07 before copy update - 2026-12-18/screenshots/tehrani/frames.json:1221"
+      ]
+    },
+    {
+      "id": "tehrani-06",
+      "priority": "P2",
+      "location": "laundry-receipt; kitchen-subs; kitchen-calendar captions/More/steps",
+      "issue": "The recurring wash, entered renewal dates and shared calendar are sound. Their setup is distinct: Vikunja needs a due/recurrence/reminder choice; Wallos needs enabled reminder delivery; Baikal needs the shared calendar and connected CalDAV phone clients. Current steps largely describe tasks/dates without those connections. These are unverified settings, not broken apps.",
+      "recommendation": "Keep all three purposes. Add the first Sunday/reminder choice to Vikunja's short steps, anchor Wallos reminders in Saeed's entered dates and configured delivery setting, and briefly establish both Baikal calendar clients. Preserve the Wallos logo-fetch note and home-Wi-Fi boundary. Do not invent an email/push provider or say outside delivery is required for in-app reminders.",
+      "evidence": [
+        "content/families/tehrani.json:956",
+        "content/families/tehrani.json:1089",
+        "content/families/tehrani.json:1131",
+        "../CI-Marketplace/apps/vikunja/docker-compose.json:14",
+        "../CI-Marketplace/apps/wallos/metadata/description.md:33",
+        "../CI-Marketplace/apps/baikal/metadata/description.md:8",
+        "../CI-Marketplace/apps/baikal/metadata/description.md:12",
+        "/home/liam/Desktop/Featured family script review/Archive/Batch 07 before copy update - 2026-12-18/screenshots/tehrani/frames.json:1676",
+        "/home/liam/Desktop/Featured family script review/Archive/Batch 07 before copy update - 2026-12-18/screenshots/tehrani/frames.json:2040"
+      ]
+    },
+    {
+      "id": "tehrani-07",
+      "priority": "P3",
+      "location": "Author notes and front-ride day summary",
+      "issue": "An author note describes a Docuseal supplier-signing scene, but there is no such app/stop in the current tour: living-sign is Activepieces. This is inherited annotation, not rendered narration. The ride day line previews departing for an interview while the selected stop logs the return; that is minor summary polish, not an impossible chronology.",
+      "recommendation": "Remove the obsolete signing annotation and reconcile the notes with the actual flow/guest-list tasks. Optionally align the day line to logging the interview ride at the street door. Keep all existing IDs and scenes; do not reintroduce signing or relocate the ride.",
+      "evidence": [
+        "content/families/tehrani.json:60",
+        "content/families/tehrani.json:725",
+        "content/families/tehrani.json:1306",
+        "content/families/tehrani.json:1389"
+      ]
+    },
+    {
+      "id": "tehrani-08",
+      "priority": "P2",
+      "location": "closing.body and actual CTA",
+      "issue": "Closing.body invites Hub-store browsing while See Companion Core opens the hardware page. The final invitation and destination disagree.",
+      "recommendation": "Lead to seeing how Companion Core fits the shop/reporting household. Preserve the exact CTA label/URL, existing app links and engine-added signoff.",
+      "evidence": [
+        "content/families/tehrani.json:1378",
+        "content/families/tehrani.json:1379"
+      ]
+    }
+  ],
+  "stops": [
+    {
+      "id": "ftue-delivery",
+      "verdict": "Keep",
+      "characterFit": "Both partners share receiving/carrying the parcel; the shop and upstairs flat match their declared lives.",
+      "appFit": "Hardware arrival, without an app operation claim.",
+      "sceneFit": "Building entrance/stair context supports going to the l2 flat; the courier and people may be offscreen.",
+      "issue": "No attribution or missing-person contradiction. A generic first-run heading labels the phase.",
+      "recommendation": "Keep the warm named setup and upstairs destination.",
+      "findings": []
+    },
+    {
+      "id": "ftue-unbox",
+      "verdict": "Keep",
+      "characterFit": "Saeed unpacks at his reporting workspace.",
+      "appFit": "Lists the existing setup items without adding capabilities.",
+      "sceneFit": "Desk/Core view supports narrated unpacking; packaging need not be separately animated.",
+      "issue": "No concrete copy contradiction.",
+      "recommendation": "Keep the concise package sequence and existing controls.",
+      "findings": []
+    },
+    {
+      "id": "ftue-plug-in",
+      "verdict": "Keep",
+      "characterFit": "Saeed plugs in and Nasrin presses the button, continuing shared setup.",
+      "appFit": "Wake/network order fits the existing first-run premise.",
+      "sceneFit": "Core and desk/lamp context are supported in the captures.",
+      "issue": "The capture is not a real power/network test.",
+      "recommendation": "Keep named participation and existing wake emphasis.",
+      "findings": []
+    },
+    {
+      "id": "ftue-join",
+      "verdict": "Keep",
+      "characterFit": "Nasrin joins from her phone after the Core wakes.",
+      "appFit": "Core network followed by home network is coherent.",
+      "sceneFit": "Illustrative phone card surrounds the Core; no rendered phone is required.",
+      "issue": "No room-beat doer rule applies to setup.",
+      "recommendation": "Keep the phone header/rows and sequence.",
+      "findings": []
+    },
+    {
+      "id": "ftue-pick",
+      "verdict": "Keep",
+      "characterFit": "Each partner chooses the runtime/app for their own work.",
+      "appFit": "Hermes and OpenClaw are actual software names; installation-internet disclosure exists.",
+      "sceneFit": "Core/app-selection card fits first-run.",
+      "issue": "No personal agent naming occurs here; walking away can precede a later message.",
+      "recommendation": "Keep the product names, shared choices and disclosure.",
+      "findings": []
+    },
+    {
+      "id": "ftue-hello",
+      "verdict": "Revise",
+      "characterFit": "Saeed trying a first message fits his note-checking agent use.",
+      "appFit": "Hermes messaging and the existing channel note are appropriate.",
+      "sceneFit": "Core desk is shown; More expands authored text only.",
+      "issue": "Title/body/dialogue and detail.after name a digital persona; a detail step instructs naming it.",
+      "recommendation": "Use generic agent wording, replace the naming step with connection setup, and retain supplied-text/human-review boundaries throughout the detail.",
+      "findings": [
+        "tehrani-01"
+      ]
+    },
+    {
+      "id": "nook-start",
+      "verdict": "Keep",
+      "characterFit": "A shared app start page supports both partners' laptop work.",
+      "appFit": "Homarr links manually added app addresses; detail steps accurately describe adding links and setting the page.",
+      "sceneFit": "The study laptop is visible; the other laptop may be offscreen.",
+      "issue": "The room heading is a setting, not proof that only Saeed can act. No automatic app discovery is claimed.",
+      "recommendation": "Keep caption and all detail fields as a shared navigation example.",
+      "findings": []
+    },
+    {
+      "id": "nook-backup",
+      "verdict": "Verify",
+      "characterFit": "A weekly copy of shop/reporting files is a practical joint household task.",
+      "appFit": "Duplicati can back up selected files to a local disk, but the package does not expose those app folders or destination by default.",
+      "sceneFit": "The ladder shelf is present in main and expanded views. The small disk's connection is unverified, not a missing-room contradiction.",
+      "issue": "Caption, after/steps and encryption wording presume accessible source files and a configured job/disk.",
+      "recommendation": "Keep the local purpose and Friday schedule, but scope accessible invoice exports/notes, destination and backup encryption as configured.",
+      "findings": [
+        "tehrani-03"
+      ]
+    },
+    {
+      "id": "nook-vault",
+      "verdict": "Revise",
+      "characterFit": "Listing missing citations and checking them against the file fits a reporter who retains judgment.",
+      "appFit": "Obsidian's browser/Markdown use is supported; agent vault access needs its separate configured route.",
+      "sceneFit": "Writing desk/laptop/shelf are supported; expanded More visibly repeats the agent-reading claim and chat note.",
+      "issue": "Personal identity remains and the MCP/vault context is implicit; naming a story alone is insufficient setup evidence.",
+      "recommendation": "Remove identity across caption/detail/steps, establish chosen vault access or supplied text, and preserve every human source check and channel note.",
+      "findings": [
+        "tehrani-01",
+        "tehrani-02"
+      ]
+    },
+    {
+      "id": "nook-archive",
+      "verdict": "Keep",
+      "characterFit": "Checking an editor's queried quotation against an earlier saved notice fits reporting.",
+      "appFit": "A deliberately saved dated ArchiveBox copy is an appropriate web-archive task; no guarantee that all pages always archive is made.",
+      "sceneFit": "Core/desk setting fits retrieving a file; no live council webpage is required.",
+      "issue": "The detail supplies the prior save/date check, so this is not a claim to recover a page never archived.",
+      "recommendation": "Keep the archive-before-removal premise and checked original wording.",
+      "findings": []
+    },
+    {
+      "id": "nook-merge",
+      "verdict": "Keep",
+      "characterFit": "Tracking separate commissions and billing two papers fits freelance work.",
+      "appFit": "Kimai time reports support human billing; no paid invoicing plugin or Invoice Ninja integration is asserted.",
+      "sceneFit": "Desk view fits checking client/project hours.",
+      "issue": "Caption and all detail fields describe deliberate timers/review rather than automatic invoice delivery.",
+      "recommendation": "Keep the two projects, timer switch and report check.",
+      "findings": []
+    },
+    {
+      "id": "nook-board",
+      "verdict": "Verify",
+      "characterFit": "A checked committee diagram supports Saeed's grant story.",
+      "appFit": "The Core-hosted draw.io editor fits. The More-only saved-file location is separate from hosting.",
+      "sceneFit": "Desk nook matches; the actual expanded view shows the Core-folder claim.",
+      "issue": "detail.after puts the file beside notes on the Core without an established save destination; caption/steps/fact otherwise fit.",
+      "recommendation": "Keep the diagram/minutes check and hosted-editor caption; make human saving explicit or omit the unverified folder location in More.",
+      "findings": [
+        "tehrani-04"
+      ]
+    },
+    {
+      "id": "nook-photos",
+      "verdict": "Keep",
+      "characterFit": "Keeping a full article and a shorter print copy fits an editor's space change.",
+      "appFit": "Separate CryptPad pads and manual copying/trimming support this writing task.",
+      "sceneFit": "The laptop/desk view is appropriate despite the stable legacy beat ID mentioning photos.",
+      "issue": "No photos, remote coauthor access or automatic version conversion are claimed by the actual text.",
+      "recommendation": "Keep both draft versions and the manual copy/trim steps; do not rename the stable ID.",
+      "findings": []
+    },
+    {
+      "id": "living-invoice",
+      "verdict": "Revise",
+      "characterFit": "Nasrin supplies the school's order and checks the invoice as the business owner.",
+      "appFit": "Browser preparation in Invoice Ninja is plausible; no card payment or automatic email sending is claimed.",
+      "sceneFit": "The sofa matches both main and expanded views; the order may be offscreen.",
+      "issue": "Personal agent identity appears in title/body/after/steps/profile. 'Before it stands' gives an indistinct approval endpoint.",
+      "recommendation": "Use a generic agent from Nasrin's supplied list; keep line-by-line review and state her manual approval/save clearly, without adding sending/payment claims.",
+      "findings": [
+        "tehrani-01"
+      ]
+    },
+    {
+      "id": "living-sign",
+      "verdict": "Verify",
+      "characterFit": "Nasrin checking order rows each evening fits shop administration.",
+      "appFit": "Activepieces supports configured email-trigger/actions; the mailbox/table/mapping are unverified.",
+      "sceneFit": "Sofa view supports checking a screen; the More expansion is visible text, not a running automation.",
+      "issue": "Caption/title and after/steps treat the flow as automatic for every order without establishing its configured connections.",
+      "recommendation": "Scope the existing mail-to-table flow and mapped rows, preserving Nasrin's check/corrections and the generic table reference.",
+      "findings": [
+        "tehrani-05"
+      ]
+    },
+    {
+      "id": "living-customers",
+      "verdict": "Keep",
+      "characterFit": "Schools/offices reordering each term motivate customer records and callback dates.",
+      "appFit": "Twenty companies/custom fields support last-order notes and dates, entered by Nasrin.",
+      "sceneFit": "Living-room/sofa context fits administrative work.",
+      "issue": "No automatic order import, dialer or payment feature is asserted in caption or detail.",
+      "recommendation": "Keep the manually maintained record and callback purpose.",
+      "findings": []
+    },
+    {
+      "id": "living-visits",
+      "verdict": "Keep",
+      "characterFit": "Nasrin compares attention to two notebook ranges, a concrete shop decision.",
+      "appFit": "Configured Umami page analytics fit; the existing outside-access note scopes collection.",
+      "sceneFit": "Living-room view supports reading counts, not a live website demonstration.",
+      "issue": "The detail's 'same visits' can refer to the same order page; it need not promise identical metrics to Google Analytics.",
+      "recommendation": "Keep the count comparison and public-access note. Treat tracker/endpoint setup as untested, without inventing a product failure or visitor-identification claim.",
+      "findings": []
+    },
+    {
+      "id": "living-news",
+      "verdict": "Keep",
+      "characterFit": "A new-term newsletter to the shop's subscriber list fits Nasrin's work.",
+      "appFit": "Listmonk list/campaign use and the explicitly external mail provider are correctly scoped in body, note and detail.",
+      "sceneFit": "Writing after closing on the sofa is plausible; recipients may be offscreen.",
+      "issue": "No delivery guarantee, automatic consent inference or local-only email route is claimed.",
+      "recommendation": "Keep the manual import/write/send sequence and existing provider disclosure.",
+      "findings": []
+    },
+    {
+      "id": "living-podcast",
+      "verdict": "Keep",
+      "characterFit": "A local-history podcast can support Saeed's story without adding cultural biography.",
+      "appFit": "Audiobookshelf can download a feed and retain progress across compatible connected clients.",
+      "sceneFit": "Sofa listening fits a home with no TV; no speaker animation is needed.",
+      "issue": "'Any device' is ordinary multi-client language, not evidence every possible device or remote route was tested.",
+      "recommendation": "Keep the feed, saved position and phone continuation; use compatible connected-player wording if polishing, without promising universal device support.",
+      "findings": []
+    },
+    {
+      "id": "laundry-receipt",
+      "verdict": "Verify",
+      "characterFit": "Nasrin's repeating bedding wash is a sensible home task shared with Saeed.",
+      "appFit": "Vikunja supports fixed recurrence and separately configured reminders, including UI notifications.",
+      "sceneFit": "Actual washer/dryer match the main and expanded views.",
+      "issue": "The task steps set recurrence but do not explicitly choose the first due date/reminder; saved notification settings remain unverified.",
+      "recommendation": "Keep the two-week wash; specify the first Sunday and reminder choice concisely without inventing email/push delivery.",
+      "findings": [
+        "tehrani-06"
+      ]
+    },
+    {
+      "id": "balcony-stamp",
+      "verdict": "Verify",
+      "characterFit": "Vector artwork for the shop's gift-wrap stamp suits Nasrin's business and lettering task.",
+      "appFit": "Inkscape's browser KasmVNC editor fits; the package does not establish durable central file storage.",
+      "sceneFit": "Balcony bistro table/chairs are real; the full mobile More view shows the table and browser-access comparison.",
+      "issue": "Caption/save step imply a Core-resident file, while no persistent volume is declared. Browser access itself is supported.",
+      "recommendation": "Keep the redraw and browser access; state manual saving/export to a chosen persistent location or omit the unverified Core storage promise.",
+      "findings": [
+        "tehrani-04"
+      ]
+    },
+    {
+      "id": "kitchen-feeds",
+      "verdict": "Keep",
+      "characterFit": "Morning council/court/local-paper reading fits a reporter's routine.",
+      "appFit": "FreshRSS gathers configured feeds; the details describe grouping and reading, not an AI summary or guaranteed scraping of every arbitrary page.",
+      "sceneFit": "Kitchen counter and coffee are plausible; a coffee cup can be offscreen.",
+      "issue": "No concrete contradiction in this configured-feed example.",
+      "recommendation": "Keep the routine and grouping steps; use available RSS/Atom feeds when specifying inputs rather than implying any URL is automatically a feed.",
+      "findings": []
+    },
+    {
+      "id": "kitchen-subs",
+      "verdict": "Verify",
+      "characterFit": "Saeed manually lists the papers/archives he pays to read and decides on renewal.",
+      "appFit": "Wallos tracks entered dates; reminders need its chosen delivery settings. Logo fetching is already disclosed.",
+      "sceneFit": "Counter view fits checking renewal information.",
+      "issue": "After/steps presume delivered reminders without an enabled reminder setting being established.",
+      "recommendation": "Keep entered dates and human renewal decision, briefly scope delivery configuration, and preserve the existing logo-fetch note. No savings or bank discovery is needed.",
+      "findings": [
+        "tehrani-06"
+      ]
+    },
+    {
+      "id": "kitchen-calendar",
+      "verdict": "Verify",
+      "characterFit": "Coordinating Nasrin's deliveries/school visits with Saeed's interviews gives the shared calendar a human purpose.",
+      "appFit": "Baikal needs compatible clients connected to the same calendar; home-Wi-Fi wording appropriately avoids an unconfigured remote-access claim.",
+      "sceneFit": "Kitchen view and full mobile More state fit checking the week.",
+      "issue": "Caption/after/steps do not establish the client connection. The former Google Calendar story describes their prior sharing choices, not a product limitation.",
+      "recommendation": "Retain the shared schedule and home-network boundary; briefly name already connected calendar clients in notes/steps.",
+      "findings": [
+        "tehrani-06"
+      ]
+    },
+    {
+      "id": "kitchen-list",
+      "verdict": "Keep",
+      "characterFit": "Planning quick dinners around late shop deliveries is a warm joint household task.",
+      "appFit": "HomeHub notes/recipes/shopping lists can hold the plan and delivery reminders. No dedicated automatic meal planner is required.",
+      "sceneFit": "Fridge scene matches; the collective room card fits 'the couple' without needing a member badge.",
+      "issue": "Caption and details do not imply Baikal sync or automatic ingredient transfer.",
+      "recommendation": "Keep manually recorded dinners/delivery days beside the shared list and the existing control structure.",
+      "findings": []
+    },
+    {
+      "id": "entry-stock",
+      "verdict": "Keep",
+      "characterFit": "Nasrin updating shop stock before going downstairs fits her role.",
+      "appFit": "Baserow item rows/counts are a straightforward manually maintained inventory table.",
+      "sceneFit": "Entry-hall view supports leaving for the shop; shelves and goods need not be rendered there.",
+      "issue": "No automatic stock counting, delivery sensing or ERP integration is claimed.",
+      "recommendation": "Keep the human count/update steps and one-row-per-item premise.",
+      "findings": []
+    },
+    {
+      "id": "front-event",
+      "verdict": "Keep",
+      "characterFit": "A lettering evening for shop regulars fits the existing stationery business.",
+      "appFit": "Hi.Events guest lists/free events/check-in fit. The detail's no-payment-provider premise is supported by the actual self-hosted package.",
+      "sceneFit": "Street/entrance context supports door check-in; regulars and a phone scanner can be narrated.",
+      "issue": "The public-page caveat already exists and the plan carries it. 'Invite' need not mean an email was successfully delivered by the default log-only mail transport.",
+      "recommendation": "Keep the free RSVP/local check-in example and public-access note. Do not add a paid-ticket or guaranteed-email claim.",
+      "findings": []
+    },
+    {
+      "id": "front-ride",
+      "verdict": "Keep",
+      "characterFit": "Cycling to interviews and logging the return fits Saeed's existing activity.",
+      "appFit": "Explicit GPX upload and syncing off are appropriate Endurain boundaries; no automatic recording or health outcome is claimed.",
+      "sceneFit": "Street entrance/planter view is a return location, not a requirement to render a bicycle.",
+      "issue": "The day summary can better match logging the return; the stop itself is coherent.",
+      "recommendation": "Keep caption and GPX/sync detail. Polish the day line only if desired; do not add a bike demo or relocate the scene.",
+      "findings": [
+        "tehrani-07"
+      ]
+    },
+    {
+      "id": "outro-street",
+      "verdict": "Keep",
+      "characterFit": "Orders and checked reporting sources bring both partners' work together.",
+      "appFit": "Summarizes previously introduced records without a new integration or total-privacy claim.",
+      "sceneFit": "Exterior may refer back to the Core upstairs; the shopfront/building context is established.",
+      "issue": "No room-beat attribution rule applies to the outro. The separate closing invitation needs alignment.",
+      "recommendation": "Keep the above-the-shop callback and address closing.body separately.",
+      "findings": []
+    }
+  ],
+  "videos": [
+    {
+      "number": 1,
+      "id": "tehrani-scene-01-nook-vault",
+      "verdict": "Revise",
+      "issue": "The exact excerpt inherits a personal agent name and an implicit vault-access route. Its chat-service note is already present.",
+      "recommendation": "Remove identity and establish selected/supplied article context in source, retaining human checks, per-part disclosure and Core end.",
+      "findings": [
+        "tehrani-01",
+        "tehrani-02"
+      ]
+    },
+    {
+      "number": 2,
+      "id": "tehrani-scene-02-living-invoice",
+      "verdict": "Revise",
+      "issue": "The hook/body inherit the personal agent identity. Nasrin's list and review already bound the task; no payment processing is asserted.",
+      "recommendation": "Use generic agent wording and clear human approval/save while preserving Invoice Ninja's comparison and download end. Do not add external sending.",
+      "findings": [
+        "tehrani-01"
+      ]
+    },
+    {
+      "number": 3,
+      "id": "tehrani-scene-03-kitchen-list",
+      "verdict": "Keep",
+      "issue": "The joint dinner/list excerpt fits HomeHub's household tools and the fridge scene.",
+      "recommendation": "Keep the manually recorded meal/delivery plan and Core end; no calendar or recipe automation needs to be invented.",
+      "findings": []
+    },
+    {
+      "number": 4,
+      "id": "tehrani-scene-04-front-event",
+      "verdict": "Keep",
+      "issue": "The door/guest-list excerpt fits the shop, and its actual part already carries the public-ticket access note.",
+      "recommendation": "Keep the narrow check-in task, note and download end; the full tour's free-event detail is compatible and not required to turn this into a payment scene.",
+      "findings": []
+    },
+    {
+      "number": 5,
+      "id": "tehrani-scene-05-nook-archive",
+      "verdict": "Keep",
+      "issue": "The complete excerpt coherently checks a deliberately saved dated notice against an editor's query.",
+      "recommendation": "Keep the earlier-archive premise, checked wording, task comparison and Core end; no live recovery or forensic guarantee is needed.",
+      "findings": []
+    },
+    {
+      "number": 6,
+      "id": "tehrani-scene-06-nook-merge",
+      "verdict": "Keep",
+      "issue": "The time-per-client excerpt fits freelance billing and does not claim automatic invoice generation.",
+      "recommendation": "Keep the human use of Kimai reports and download end; preserve its pair-less source chips.",
+      "findings": []
+    },
+    {
+      "number": 7,
+      "id": "tehrani-scene-07-nook-board",
+      "verdict": "Keep",
+      "issue": "The current caption says he uses the Core-hosted editor; it does not include the More-only saved-folder claim.",
+      "recommendation": "Keep the diagram excerpt and Core end. Correct storage detail separately without treating this sound excerpt as an automatic persistence promise.",
+      "findings": []
+    },
+    {
+      "number": 8,
+      "id": "tehrani-scene-08-nook-photos",
+      "verdict": "Keep",
+      "issue": "The print-edit excerpt fits CryptPad and the reporting thread. The legacy ID is not an actual photo claim.",
+      "recommendation": "Keep the shorter-copy task, existing comparison and download end; do not rename the stable ID.",
+      "findings": []
+    },
+    {
+      "number": 9,
+      "id": "tehrani-scene-09-living-sign",
+      "verdict": "Verify",
+      "issue": "The exact standalone caption inherits the unqualified email-to-table flow and 'every' hook.",
+      "recommendation": "Scope the configured trigger/table and mapped rows while retaining Nasrin's corrections, existing service chips and Core end.",
+      "findings": [
+        "tehrani-05"
+      ]
+    },
+    {
+      "number": 10,
+      "id": "tehrani-scene-10-living-customers",
+      "verdict": "Keep",
+      "issue": "The last-order/callback excerpt fits Nasrin's manually maintained CRM records.",
+      "recommendation": "Keep the narrow customer-record task and download end without adding sales automation or payment features.",
+      "findings": []
+    }
+  ],
+  "derivedAds": [
+    {
+      "id": "tehrani-nasrin",
+      "verdict": "Revise",
+      "issue": "The manifest selects living-invoice, including a named digital agent in the hook/body. The school-order purpose and human review are sound; the Core CTA matches its destination.",
+      "recommendation": "Regenerate from generic-agent source with Nasrin supplying and approving the invoice. Preserve disclosures and avoid claims of payment processing or automatic sending.",
+      "findings": [
+        "tehrani-01"
+      ]
+    },
+    {
+      "id": "tehrani-saeed",
+      "verdict": "Revise",
+      "issue": "The manifest selects nook-vault, inheriting the personal identity and an unverified configured vault route. An empty manifest notes array does not prove the actual renderer dropped the source chat-service note.",
+      "recommendation": "Regenerate after identity/context scoping, retaining Saeed's source check, existing channel disclosure and Core CTA.",
+      "findings": [
+        "tehrani-01",
+        "tehrani-02"
+      ]
+    }
+  ],
+  "filmReview": {
+    "verdict": "Revise",
+    "issue": "The eight selected parts are plug-in, phone join, greeting, source check, school invoice, dinner list, lettering event and outro. They form a coherent shop/reporting/home introduction, but inherit the named identities and vault-access qualification. The ~82.7-second plan and null voiceSha are not audiovisual-master evidence.",
+    "recommendation": "Keep the selection and human participation/checks; remove personal agent identities and scope the supplied/connected article context before parent regeneration/timing. Preserve the actual chat/public-access notes. Unselected backup/editor-storage/flow details need not be transplanted into this film."
+  },
+  "closingReview": {
+    "verdict": "Revise",
+    "issue": "The above-shop street callback works. The separate Hub-store invitation does not match the See Companion Core hardware button.",
+    "recommendation": "Lead to the unchanged Core button with the shop/reporting benefit, preserving label/URL and existing app links. Let the engine add its signoff."
+  },
+  "nextUpdate": [
+    "Remove both personal agent identities/personality records from profiles, jobs where applicable, captions, dialogue, all detail fields/naming steps and author notes. Preserve cast, operational settings, attribution and stable IDs.",
+    "Scope chosen Obsidian vault access or supplied story text, Duplicati's accessible file exports/destination and manual editor-file saving. Treat these as deployment prerequisites, not product failures or proof from More navigation.",
+    "Bound the configured Activepieces trigger/table/mapping and preserve Nasrin's review. Clarify Vikunja reminder selection, Wallos delivery settings and Baikal's connected calendar clients in concise existing detail/note copy.",
+    "Keep the already present chat, mail-provider, public-access, logo-fetch and optional-sync boundaries. Retain the sound time reports, archive, print edit, CRM, newsletter, feeds, household list and free-event examples.",
+    "Remove the stale Docuseal annotation, optionally align the ride day summary, and lead closing.body to the existing Core CTA.",
+    "Parent can regenerate ten derived scripts, two character ads and the film plan/timing from approved future copy. Preserve every existing app, pose, scene, More control and comparison mapping."
+  ],
+  "limits": [
+    "This is a read-only production audit; the sole Phase2 write is this report. No Tehrani source, bake, app configuration, house/plan, shared code, capture or manifest was changed.",
+    "All 29 source captions, 23 complete detail records (before/after/steps/fact), profiles/jobs/limits, home spots/day lines, capabilities/dialogue/notes and closing were read. Current More UI renders before/after only (assets/story/popup.ts:305); steps/fact were audited as authored source/review copy, not assumed spoken or shown in those screenshots.",
+    "Inspected both complete main contact sheets and selected full expanded states: 08 desktop/mobile, 09 desktop, 12 desktop, 14 desktop, 15 mobile, 20 desktop, 21 mobile, 24 mobile and 27 desktop. Main sheets provide the corresponding before views. The index records 58 main and 46 expanded frames with text changes for all 23 detailed stops in both viewports.",
+    "Capture metrics record zero horizontal page overflow, zero demo pins and maximum target overlap about 9.91%. Bounded panels can scroll; initial footer/price cropping is not automatically inaccessible text. Capture success and Keep are not geometry, app-operation or release certifications.",
+    "No rendered people, second laptop, bicycle, stationery stock or animated digital workflow is required for reasonable offscreen narration. The small backup disk is a narrated device; its actual connection remains unverified.",
+    "Seven focused primary sources and relevant Hub packages/catalog/app-media were checked. No installed vault/plugin/API route, model/provider selection, backup mount/job/restore, persistent editor path, workflow connection, notification delivery, phone client, mail delivery or public endpoint was operated or configured.",
+    "Shared room/household narration was assessed against actual badges and story context. The First run/outro phase labels and collective HomeHub/Homarr actions do not create an invented member-attribution violation.",
+    "Reviewed all ten exact script hooks/parts/notes/chips/ends, both current ads and the eight-part film selection. Complete excerpts were distinguished from More-only claims, and existing notes were not presumed omitted by the renderer. These plans are not new independently voiced 18-second masters.",
+    "Used the recorded cost-reference method for the occupied l2 household unit only, excluding shops, other flats, shared stairs/lobby/common space and exterior areas. Its historical construction comparison is not a current property price, whole-building cost, household income or narrative fact.",
+    "Existing-media/inventory and product QA images are not family-session or audiovisual approval. No further local master discovery or new render was run. Paid/free claims were kept task-specific: a free RSVP does not prove mail/public setup, and invoicing does not imply payment processing."
+  ]
+}

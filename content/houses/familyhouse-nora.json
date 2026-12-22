@@ -656,6 +656,19 @@
               "src": "compose@1"
             },
             {
+              "type": "wall-art",
+              "artStyle": "contour-hills",
+              "w": 0.74,
+              "h": 0.56,
+              "src": "art@1",
+              "at": [
+                0.078,
+                -5.46
+              ],
+              "rot": 90,
+              "y": 1.549
+            },
+            {
               "type": "tray-vignette",
               "at": [
                 5.82,
@@ -1361,6 +1374,19 @@
                 1.55
               ],
               "rot": 0
+            },
+            {
+              "type": "wall-art",
+              "artStyle": "botanical-branch",
+              "w": 0.34,
+              "h": 0.42,
+              "src": "art@1",
+              "at": [
+                2.29,
+                3.522
+              ],
+              "rot": 180,
+              "y": 1.619
             }
           ],
           "floor": {
@@ -1417,12 +1443,12 @@
               "type": "wall-art",
               "at": [
                 5.9,
-                3.5
+                3.522
               ],
               "rot": 180,
               "w": 1.7,
               "h": 0.85,
-              "y": 1.65,
+              "y": 1.404,
               "motif": "botanical",
               "color": "#d0612f",
               "frame": "#e9dfca"
@@ -1562,24 +1588,24 @@
               "type": "triptych",
               "at": [
                 6.9,
-                -0.72
+                -0.722
               ],
               "rot": 0,
               "w": 1.5,
               "h": 0.7,
-              "y": 1.45,
+              "y": 1.479,
               "motif": "mountains"
             },
             {
               "type": "canvas-art",
               "at": [
                 5.2,
-                -0.72
+                -0.722
               ],
               "rot": 0,
               "w": 1,
               "h": 0.8,
-              "y": 1.5,
+              "y": 1.429,
               "motif": "landscape"
             },
             {
@@ -1599,6 +1625,19 @@
               ],
               "rot": 0,
               "y": 2.58
+            },
+            {
+              "type": "wall-art",
+              "artStyle": "paper-cut",
+              "w": 0.74,
+              "h": 0.56,
+              "src": "art@1",
+              "at": [
+                3.685,
+                3.522
+              ],
+              "rot": 180,
+              "y": 1.549
             },
             {
               "type": "tray-vignette",
@@ -1686,13 +1725,13 @@
             {
               "type": "wall-art",
               "at": [
-                1.37,
+                1.378,
                 0.25
               ],
               "rot": 90,
               "w": 0.6,
               "h": 0.8,
-              "y": 1.55,
+              "y": 1.429,
               "motif": "botanical"
             }
           ],
@@ -1921,6 +1960,19 @@
               ],
               "rot": 180,
               "y": 1.95
+            },
+            {
+              "type": "wall-art",
+              "artStyle": "city-blocks",
+              "w": 0.74,
+              "h": 0.56,
+              "src": "art@1",
+              "at": [
+                2.16,
+                -0.878
+              ],
+              "rot": 180,
+              "y": 1.549
             },
             {
               "type": "pot-on-hob",
@@ -2273,13 +2325,13 @@
               "type": "canvas-art",
               "at": [
                 -6.12,
-                4.117
+                4.112
               ],
               "rot": 180,
               "w": 0.88,
               "h": 0.735,
               "motif": "line",
-              "y": 1.45,
+              "y": 1.461,
               "src": "compose@1"
             },
             {
@@ -2301,6 +2353,19 @@
               "rot": 180,
               "color": "#9a5a3a",
               "src": "compose@1"
+            },
+            {
+              "type": "wall-art",
+              "artStyle": "orbital",
+              "w": 0.74,
+              "h": 0.56,
+              "src": "art@1",
+              "at": [
+                -2.795,
+                -0.522
+              ],
+              "rot": 0,
+              "y": 1.549
             },
             {
               "type": "dresser-set",
@@ -2740,6 +2805,19 @@
               "color": "#e0a88c",
               "y": 1.15,
               "src": "compose@1"
+            },
+            {
+              "type": "wall-art",
+              "artStyle": "woven-grid",
+              "w": 0.74,
+              "h": 0.56,
+              "src": "art@1",
+              "at": [
+                -4.645,
+                -2.878
+              ],
+              "rot": 180,
+              "y": 1.549
             }
           ],
           "program": "bed-kid",

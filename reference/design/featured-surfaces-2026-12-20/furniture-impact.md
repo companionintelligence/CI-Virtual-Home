@@ -7,8 +7,8 @@
 | Home | Beveled meshes, prior → updated | Authored soft/curved meshes | Unfinished hard parts | Desktop GPU ms, baseline → updated | Mobile GPU ms, baseline → updated |
 |---|---:|---:|---:|---:|---:|
 | Lake Cabin | 240 → 339 | 26 | 0 | 15.54 → 15.88 | 11.87 → 12.17 |
-| Aurora | 458 → 717 | 26 | 0 | 24.49 → 26.02 | 20.23 → 20.97 |
-| Winthrop | 932 → 1204 | 80 | 0 | 25.94 → 26.52 | 22.19 → 22.18 |
+| Aurora Villa | 458 → 717 | 26 | 0 | 24.49 → 26.02 | 20.23 → 20.97 |
+| Winthrop Farmhouse | 932 → 1204 | 80 | 0 | 25.94 → 26.52 | 22.19 → 22.18 |
 | Warehouse Loft | 126 → 198 | 13 | 0 | 18.15 → 19.75 | 13.44 → 13.78 |
 | Villa Mesa Mariposa | 453 → 645 | 47 | 0 | 20.06 → 20.78 | 12.71 → 12.95 |
 
@@ -17,16 +17,16 @@ Timing uses the unchanged primary walkthrough camera and the complete viewer pip
 | Home | Desktop Core/furniture GPU ms, baseline → updated | Mobile Core/furniture GPU ms, baseline → updated |
 |---|---:|---:|
 | Lake Cabin | 18.66 → 19.66 | 16.41 → 17.06 |
-| Aurora | 22.17 → 23.51 | 22.66 → 22.69 |
-| Winthrop | 25.50 → 26.29 | 22.97 → 23.20 |
+| Aurora Villa | 22.17 → 23.51 | 22.66 → 22.69 |
+| Winthrop Farmhouse | 25.50 → 26.29 | 22.97 → 23.20 |
 | Warehouse Loft | 18.92 → 19.98 | 17.28 → 17.43 |
 | Villa Mesa Mariposa | 20.39 → 21.35 | 16.31 → 16.29 |
 
 | Home | One-time surface setup, desktop / mobile seconds | Added geometry including UV/frame attributes | Added live surface-texture formats |
 |---|---:|---:|---:|
 | Lake Cabin | 0.67 / 2.42 | 4.20 MiB | 1.25 MiB |
-| Aurora | 0.97 / 3.99 | 8.27 MiB | 1.25 MiB |
-| Winthrop | 0.96 / 3.95 | 10.12 MiB | 1.42 MiB |
+| Aurora Villa | 0.97 / 3.99 | 8.27 MiB | 1.25 MiB |
+| Winthrop Farmhouse | 0.96 / 3.95 | 10.12 MiB | 1.42 MiB |
 | Warehouse Loft | 0.44 / 1.79 | 7.28 MiB | 1.25 MiB |
 | Villa Mesa Mariposa | 0.82 / 3.08 | 6.63 MiB | 1.25 MiB |
 

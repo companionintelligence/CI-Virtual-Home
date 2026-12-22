@@ -25,7 +25,7 @@
 - **[Link](../shared.md#core-cta)** See Companion Core
 - **[Text](../shared.md#the-tour-draws-the-home-in-3d-in-your-55667faf)** The tour draws the home in 3D in your browser.
 - **[H2](../shared.md#gallery-family)** Meet the family
-- **Text** Meenakshi runs a translation and tutoring agency from the conservatory table, and Ravi designs sound upstairs beside a record player. Arjun, fifteen, plays in the guest bedroom, and Kavya, ten, studies at her desk. One Companion Core sits on a credenza in the living room.
+- **Text** Meenakshi runs a translation and tutoring agency from the conservatory table. Ravi designs sound upstairs beside a record player. Arjun, fifteen, races in the guest bedroom and photographs Kavya’s art. Kavya, ten, paints, reads and helps with watering. One Companion Core sits on a credenza in the living room.
 - **[Link](../shared.md#m-08f27188)** M
 - **[Link](../shared.md#meenakshi-365d2cda)** Meenakshi
 - **[Link](../shared.md#organiser-ed385c36)** Organiser
@@ -46,9 +46,9 @@
 - **[Link](../shared.md#start-with-a78c1dbf)** Start with
 - **[Link](../shared.md#meenakshi-365d2cda)** Meenakshi
 - **Text** Translator, runs a small agency.
-- **Text** Clover
-- **Text** is Meenakshi’s Hermes agent. Drafts reply messages to Meenakshi’s clients and pupils from her notes.
-- **Text** Writes drafts and nothing more. Meenakshi sends each reply herself.
+- **[Text](../shared.md#hermes-agent-7d817284)** Hermes agent
+- **Text** . The agent drafts replies to Meenakshi’s clients and students from her notes.
+- **Text** Meenakshi checks each draft and sends every reply herself.
 - **[H3](../shared.md#rented-before-on-the-core-now-9ba6aabf)** Rented before, on the Core now
 - **[Text](../shared.md#rented-before-984cc25e)** Rented before
 - **[Item](../shared.md#google-translate-47a414e6)** Google Translate
@@ -65,10 +65,10 @@
 - **[Text](../shared.md#alternative-to-google-translate-b2fab1a7)** alternative to Google Translate
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** Can we move the lesson?
-- **Text** A pupil’s parent needs a new time. Meenakshi gives Clover two openings. It drafts a reply locally on the Core, and she checks it before sending.
+- **Text** A student’s parent needs a new time. Meenakshi gives the agent two openings. She checks its local draft and sends the reply herself.
 - **[Link](../shared.md#hermes-66e0988d)** Hermes
 - **[Text](../shared.md#scripted-fd4f9ff2)** Scripted
-- **Text** Clover: “Would Wednesday at four or Friday at five work instead?”
+- **Text** Agent: “Would Wednesday at four or Friday at five work instead?”
 - **[Text](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** One contract, two languages
@@ -77,7 +77,7 @@
 - **[Text](../shared.md#alternative-to-microsoft-office-0bca5616)** alternative to Microsoft Office
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** What did we call it?
-- **Text** A year later, the same client calls. Meenakshi moved their glossary from Google Drive to Nextcloud on her Core. There’s the exact term they agreed on.
+- **Text** A returning client calls. Meenakshi opens their glossary in Nextcloud on the Core. There’s the exact term they agreed on.
 - **[Link](../shared.md#nextcloud-337128aa)** Nextcloud
 - **[Text](../shared.md#alternative-to-google-drive-c6055f0d)** alternative to Google Drive
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
@@ -89,9 +89,9 @@
 - **[Link](../shared.md#start-with-a78c1dbf)** Start with
 - **[Link](../shared.md#ravi-c3d486ef)** Ravi
 - **Text** Sound designer.
-- **Text** Maple
-- **Text** is Ravi’s Hermes agent. Drafts delivery notes for Ravi’s sound packs from his file lists.
-- **Text** Drafts only. Ravi reads each note and sends it himself.
+- **[Text](../shared.md#hermes-agent-7d817284)** Hermes agent
+- **Text** . The agent drafts delivery notes for Ravi’s sound packs from his file lists.
+- **Text** Ravi checks each draft and sends every note himself.
 - **[H3](../shared.md#rented-before-on-the-core-now-9ba6aabf)** Rented before, on the Core now
 - **[Text](../shared.md#rented-before-984cc25e)** Rented before
 - **[Item](../shared.md#spotify-7005c006)** Spotify
@@ -106,7 +106,7 @@
 - **[Link](../shared.md#hermes-66e0988d)** Hermes
 - **[Text](../shared.md#the-living-room-82bbccbc)** The living room
 - **H3** That tune from breakfast
-- **Text** Kavya hums the chorus again. This time Ravi recognises it. He opens Navidrome on his phone and plays the track from his collection at home.
+- **Text** Kavya hums the chorus again. This time Ravi recognizes it. He opens Navidrome on his phone and plays the track from his collection at home.
 - **[Link](../shared.md#navidrome-247ec43d)** Navidrome
 - **[Text](../shared.md#alternative-to-spotify-e10fc78e)** alternative to Spotify
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
@@ -117,22 +117,22 @@
 - **[Link](../shared.md#ntfy-1d8ada3e)** ntfy
 - **[Text](../shared.md#alternative-to-zapier-e076ea1f)** alternative to Zapier
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
-- **H3** Keep the music, lose the count-in
-- **Text** Two taps before the music starts. Ravi trims them with AudioMass in his browser. For this edit, Adobe Audition can stay closed.
+- **[H3](../shared.md#keep-the-music-lose-the-count-in-ae415751)** Keep the music, lose the count-in
+- **Text** Ravi trims two taps from a sample recording in AudioMass, then compares both versions in his browser. Adobe Audition can stay closed for this edit.
 - **[Link](../shared.md#audiomass-1ea23e04)** AudioMass
 - **[Text](../shared.md#alternative-to-adobe-audition-0fa789ec)** alternative to Adobe Audition
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** A gap for retakes
-- **Text** Ravi leaves Thursday free for retakes in Companion Planning. He tracks each session in Super Productivity to see which recordings need another day.
+- **Text** Ravi reserves Thursday for retakes in Companion Planning. He logs sessions in Super Productivity and decides which recordings need more time.
 - **[Link](../shared.md#super-productivity-183cca6a)** Super Productivity
 - **[Link](../shared.md#companion-planning-7916aff5)** Companion Planning
 - **[Text](../shared.md#alternative-to-todoist-1aaf6431)** alternative to Todoist
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** A door for every scene
-- **Text** A studio needs door sounds. Ravi gives Maple his file list. The local model drafts a delivery note, which Ravi checks and sends.
+- **Text** A studio needs door sounds. Ravi gives the agent his file list. The agent drafts locally; Ravi checks and sends the delivery note himself.
 - **[Link](../shared.md#hermes-66e0988d)** Hermes
 - **[Text](../shared.md#scripted-fd4f9ff2)** Scripted
-- **Text** Maple: “The folder includes a front door, a creaky hinge and a closing latch.”
+- **Text** Agent: “The folder includes a front door, a creaky hinge and a closing latch.”
 - **[Text](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[Text](../shared.md#a-559aead0)** A
@@ -172,7 +172,7 @@
 - **[Text](../shared.md#alternative-to-lastpass-02d3bdf0)** alternative to LastPass
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** A second home for Kavya’s frog
-- **Text** Kavya’s painted frog is up on the wall. Arjun snaps a picture. He’s switched from Google Photos to Immich for backups on the family’s Core.
+- **Text** Arjun stops in his parents’ room and photographs Kavya’s framed frog. Immich backs up the phone photo to the family’s Core.
 - **[Link](../shared.md#immich-9412e72e)** Immich
 - **[Text](../shared.md#alternative-to-google-photos-492bd6b0)** alternative to Google Photos
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
@@ -202,7 +202,7 @@
 - **[Link](../shared.md#memos-3e33415f)** Memos
 - **[Text](../shared.md#the-kitchen-c1fe1d9c)** The kitchen
 - **H3** Almost out of tamarind
-- **Text** Kavya finds one spoonful left in the jar. She adds tamarind to the shared HomeHub list on the Core before Meenakshi heads to the shops.
+- **Text** Kavya finds one spoonful left in the jar. She adds tamarind to the shared HomeHub list on the Core before Meenakshi goes grocery shopping.
 - **[Link](../shared.md#homehub-666510a5)** HomeHub
 - **[Text](../shared.md#alternative-to-cozi-829991a6)** alternative to Cozi
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
@@ -216,7 +216,7 @@
 - **[Text](../shared.md#alternative-to-google-translate-b2fab1a7)** alternative to Google Translate
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** One line after school
-- **Text** Kavya writes down her favourite sentence from a library book. Obsidian saves her journal on the Core as plain text she can open in another editor.
+- **Text** Kavya writes down her favorite sentence from a library book. Obsidian saves her journal on the Core as plain text she can open in another editor.
 - **[Link](../shared.md#obsidian-9db22d41)** Obsidian
 - **[Text](../shared.md#alternative-to-notion-a122890a)** alternative to Notion
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
@@ -343,7 +343,7 @@
 - **[Link](../shared.md#next-family-540b4600)** Next family
 - **[Link](../shared.md#the-valdivia-family-22b8e0f7)** The Valdivia family
 - **[H2](../shared.md#signoff-text)** UnCloud your life.
-- **Text** What would you do with one old record? Find a music app in Companion Hub and check its price and privacy label.
+- **Text** What would you keep close? Explore Companion Core for your work files, music collection and family photos.
 - **[Link](../shared.md#compare-alternatives)** Compare alternatives
 - **[Link](../shared.md#core-cta)** See Companion Core
 - **[Link](../shared.md#open-the-picture-at-full-size-f0d3b002)** Open the picture at full size

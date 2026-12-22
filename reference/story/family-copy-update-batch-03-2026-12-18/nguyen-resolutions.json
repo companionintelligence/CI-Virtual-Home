@@ -1,0 +1,188 @@
+{
+  "family": "nguyen",
+  "resolutions": [
+    {
+      "id": "nguyen-01",
+      "status": "copy-updated",
+      "change": "Removed both companion name/personality fields and personal agent naming from the greeting, landlord/form stops, dialogue and author notes. Kept human names, real software product names, operational roles, runtime/voice/memory fields and all owner, approval and speaker IDs.",
+      "evidence": [
+        "members[0].companion.name",
+        "members[0].companion.personality",
+        "members[1].companion.name",
+        "members[1].companion.personality",
+        "beats[5].popup.title",
+        "beats[5].popup.body",
+        "beats[5].say.text",
+        "beats[9].popup.title",
+        "beats[9].popup.body",
+        "beats[14].popup.title",
+        "beats[14].popup.body",
+        "notes[2]",
+        "notes[3]"
+      ]
+    },
+    {
+      "id": "nguyen-02",
+      "status": "copy-updated",
+      "change": "Duc now checks his cycling script in Gitea from his existing phone by the garage. Removed the asserted bicycle placement and Git-push outcome from the driveway caption. The hobby, software comparison, exterior anchor/camera and film flag are unchanged.",
+      "evidence": [
+        "beats[8].popup.body",
+        "notes[1]"
+      ]
+    },
+    {
+      "id": "nguyen-03",
+      "status": "claim-scoped",
+      "change": "OpenClaw prepares answers from Linh's supplied details; she checks them and submits the school form herself. Updated her agent's bounded job/limits and dialogue to match, preserving the exact website-access disclosure without asserting a transferred browser session.",
+      "evidence": [
+        "members[0].companion.job",
+        "members[0].companion.limits",
+        "beats[14].popup.title",
+        "beats[14].popup.body",
+        "beats[14].popup.note",
+        "beats[14].say.text",
+        "notes[2]"
+      ]
+    },
+    {
+      "id": "nguyen-04",
+      "status": "claim-scoped",
+      "change": "Mai imports the family's sea book into Koodo Reader, reads and bookmarks it for class. Removed unconditional Core-library storage from the caption/capability. A concise note explains that Core storage requires a configured data source and browser storage is separate.",
+      "evidence": [
+        "beats[16].capability",
+        "beats[16].popup.body",
+        "beats[16].popup.note",
+        "notes[5]"
+      ]
+    },
+    {
+      "id": "nguyen-05",
+      "status": "claim-scoped",
+      "change": "Duc sets a Wednesday-afternoon n8n reminder, with delivery conditional on his phone's ntfy subscription. A new short card note identifies ntfy and the possible external relay. Kept the existing exact-two-chip comparison and with metadata; internal notes retain schedule/timezone/platform verification.",
+      "evidence": [
+        "beats[10].popup.body",
+        "beats[10].popup.note",
+        "beats[10].popup.chips",
+        "beats[10].with",
+        "notes[6]"
+      ]
+    },
+    {
+      "id": "nguyen-06",
+      "status": "copy-updated",
+      "change": "Mai and Bao agree on table-setting and dish-drying, then Mai records the assignments in Donetick for their parents to check. No automatic swap feature, NFC interaction or permissions claim was added.",
+      "evidence": [
+        "beats[11].popup.body"
+      ]
+    },
+    {
+      "id": "nguyen-07",
+      "status": "claim-scoped",
+      "change": "Linh adds the garden photograph on her phone and checks the note on the established family laptop after both note apps sync through Joplin Server. The capability and new concise note identify configured clients and a shared Core sync target, without instant delivery or another laptop.",
+      "evidence": [
+        "beats[22].capability",
+        "beats[22].popup.body",
+        "beats[22].popup.note",
+        "notes[7]"
+      ]
+    },
+    {
+      "id": "nguyen-08",
+      "status": "metadata-corrected",
+      "change": "Replaced stale LibrePhotos references with Immich, described garage-chapter views as driveway/front-door exteriors and kept the bicycle inside the garage. Removed legacy agent naming from notes while preserving valid owned-media, downloaded-model and external-transport boundaries. Internal notes distinguish captures from real app operation.",
+      "evidence": [
+        "notes[0]",
+        "notes[1]",
+        "notes[2]",
+        "notes[3]",
+        "notes[4]",
+        "notes[5]",
+        "notes[6]",
+        "notes[7]"
+      ]
+    },
+    {
+      "id": "nguyen-09",
+      "status": "copy-updated",
+      "change": "The closing now invites visitors to explore Companion Core for their household, matching the existing See Companion Core button. Its exact label and hardware URL are unchanged; app-store browsing remains in the existing app links.",
+      "evidence": [
+        "closing.body",
+        "closing.cta"
+      ]
+    },
+    {
+      "id": "B3-SH-01",
+      "status": "copy-updated",
+      "change": "Removed digital identities/traits throughout Nguyen copy while retaining bounded jobs, approval behavior, all real human/product names, operational settings and stable routes.",
+      "evidence": [
+        "members[0].companion",
+        "members[1].companion",
+        "beats[5].popup",
+        "beats[5].say.text",
+        "beats[9].popup",
+        "beats[9].say.text",
+        "beats[14].popup",
+        "beats[14].say.text",
+        "notes[2]",
+        "notes[3]"
+      ]
+    },
+    {
+      "id": "B3-SH-02",
+      "status": "copy-updated",
+      "change": "Aligned the cycling caption and source annotations with the locked exterior views. Preserved the actual credenza, shared laptop/desk, breakfast bar, dining table and planter contexts, and added no scene prop or detail panel.",
+      "evidence": [
+        "beats[8].popup.body",
+        "notes[0]",
+        "notes[1]",
+        "beats[22].popup.body"
+      ]
+    },
+    {
+      "id": "B3-SH-03",
+      "status": "claim-scoped",
+      "change": "Made the form-answer handoff, ebook import, chore recording, receiver-name check and configured reminder/note-sync steps explicit. Led the ferry-photo caption with Bao's purpose and the welcome-sign caption with Mai typing/checking text. Clarified Linh's personal work hours without inventing clinical duties or hospital integration.",
+      "evidence": [
+        "beats[7].popup.body",
+        "beats[10].popup.body",
+        "beats[10].popup.note",
+        "beats[11].popup.body",
+        "beats[13].popup.body",
+        "beats[14].popup.body",
+        "beats[16].popup.body",
+        "beats[16].popup.note",
+        "beats[18].popup.body",
+        "beats[19].popup.body",
+        "beats[22].popup.body",
+        "beats[22].popup.note"
+      ]
+    },
+    {
+      "id": "B3-SH-04",
+      "status": "metadata-corrected",
+      "change": "Preserved warm named setup participation and every existing disclosure. Removed only the premature walk-away sentence before the first greeting. Source notes retain capture/configuration boundaries for parent-owned derived views; all original film flags, scene paths and interaction controls remain.",
+      "evidence": [
+        "beats[0].popup",
+        "beats[1].popup",
+        "beats[2].popup",
+        "beats[3].popup",
+        "beats[4].popup.body",
+        "beats[4].popup.note",
+        "beats[9].popup.note",
+        "beats[14].popup.note",
+        "beats[23].popup",
+        "notes[7]"
+      ]
+    }
+  ],
+  "notes": [
+    "All nine final Nguyen findings, including the parent's closing/CTA correction, and all four applicable shared findings are accounted for. Keep recommendations were retained or tightened where appropriate; no new biography, cultural assumptions, apps or comparisons were introduced.",
+    "Verify remains intentional for the real school-form portal/access, selected models, Koodo data-source routing/storage, active n8n schedule/timezone, ntfy topic/subscription/platform delivery and Joplin clients/account/sync target. No server apps, licences, hardware or accounts were configured or tested.",
+    "No profile bios, day outline or detail panels existed; none was added. Named setup actions at delivery, unboxing, power-on and Wi-Fi joining, plus the original outro, are preserved exactly. First run remains a phase label.",
+    "Existing installation, Hermes chat-service and OpenClaw website-access disclosure notes are unchanged. ntfy's new note carries its transport qualification; no third service chip was added.",
+    "pnpm run story:validate -- nguyen passed with 0 errors, 0 review findings and 0 warnings: 24 beats, 191 spoken film words, estimated film about 92 seconds.",
+    "Structurally compared the final source against /tmp/ci-batch03-copy-before.json. Protected fields are unchanged: house/slug, cast/work/age/roles/archetypes, order/IDs, app/replaces/with/service, member/agent/approval/speaker IDs, anchors/cameras/emphasis, film flags, controls and CTA label/destination. Only allowed prose changed and companion name/personality fields were removed.",
+    "Changed only content/families/nguyen.json and this resolution file. No bakes, manifests, shared code, audit history, Desktop files, screenshots, copy book or audiovisual masters were edited. Parent owns regeneration of all ten cuts, four character ads, the film selection and timing.",
+    "Phase one is complete. Both source and resolution file are frozen after this save; subsequent work is limited to the assigned Whitaker audit."
+  ]
+}

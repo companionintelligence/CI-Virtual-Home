@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-18",
+  "tourStops": 27,
+  "sceneVideoScripts": 10,
+  "characterAds": 4,
+  "filmPlans": 1,
+  "screenshots": 96,
+  "expandedDetailFrames": 42,
+  "morePanelsChecked": 21,
+  "stopVerdicts": {
+    "Keep": 17,
+    "Revise": 6,
+    "Verify": 4
+  },
+  "sceneScriptVerdicts": {
+    "Verify": 3,
+    "Keep": 6,
+    "Revise": 1
+  },
+  "familyFindings": 7,
+  "sharedFindings": 0,
+  "sourceFilesUnchanged": true,
+  "sourceFilesChecked": 4,
+  "derivedScenePlansMatchCurrentBuild": true,
+  "productionCopyRewritten": false,
+  "newVideoOrVoiceoverRenders": false,
+  "desktopPacket": "/home/liam/Desktop/Featured family script review/Batch 08 - 2026-12-18",
+  "scopeNote": "Batch 07 copy updates refreshed the global ad manifest and local portal. The four Rademaker family/bake/house/plan source files, all ten scene plans and four character ads remain unchanged."
+}

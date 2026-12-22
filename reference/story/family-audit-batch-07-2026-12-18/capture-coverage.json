@@ -1,0 +1,92 @@
+{
+  "mbatha": {
+    "stops": 23,
+    "mainFrames": 46,
+    "expandedFrames": 0,
+    "horizontalOverflows": 0,
+    "demoPins": 0,
+    "frameIndex": "/home/liam/Desktop/Featured family script review/Archive/Batch 07 before copy update - 2026-12-18/screenshots/mbatha/frames.json",
+    "viewports": {
+      "desktop": [
+        1280,
+        720
+      ],
+      "mobile": [
+        390,
+        844
+      ]
+    }
+  },
+  "tehrani": {
+    "stops": 29,
+    "mainFrames": 58,
+    "expandedFrames": 46,
+    "horizontalOverflows": 0,
+    "demoPins": 0,
+    "frameIndex": "/home/liam/Desktop/Featured family script review/Archive/Batch 07 before copy update - 2026-12-18/screenshots/tehrani/frames.json",
+    "viewports": {
+      "desktop": [
+        1280,
+        720
+      ],
+      "mobile": [
+        390,
+        844
+      ]
+    }
+  },
+  "steyn": {
+    "stops": 29,
+    "mainFrames": 58,
+    "expandedFrames": 46,
+    "horizontalOverflows": 0,
+    "demoPins": 0,
+    "frameIndex": "/home/liam/Desktop/Featured family script review/Archive/Batch 07 before copy update - 2026-12-18/screenshots/steyn/frames.json",
+    "viewports": {
+      "desktop": [
+        1280,
+        720
+      ],
+      "mobile": [
+        390,
+        844
+      ]
+    }
+  },
+  "voss": {
+    "stops": 28,
+    "mainFrames": 56,
+    "expandedFrames": 44,
+    "horizontalOverflows": 0,
+    "demoPins": 0,
+    "frameIndex": "/home/liam/Desktop/Featured family script review/Archive/Batch 07 before copy update - 2026-12-18/screenshots/voss/frames.json",
+    "viewports": {
+      "desktop": [
+        1280,
+        720
+      ],
+      "mobile": [
+        390,
+        844
+      ]
+    }
+  },
+  "penhallow": {
+    "stops": 29,
+    "mainFrames": 58,
+    "expandedFrames": 46,
+    "horizontalOverflows": 0,
+    "demoPins": 0,
+    "frameIndex": "/home/liam/Desktop/Featured family script review/Archive/Batch 07 before copy update - 2026-12-18/screenshots/penhallow/frames.json",
+    "viewports": {
+      "desktop": [
+        1280,
+        720
+      ],
+      "mobile": [
+        390,
+        844
+      ]
+    }
+  }
+}

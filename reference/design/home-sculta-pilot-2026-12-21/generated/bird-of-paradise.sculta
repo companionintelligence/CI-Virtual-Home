@@ -1,0 +1,12 @@
+# REVIEW PROTOTYPE; strict results are recorded separately. Metres, X width / Y up / Z depth.
+# Pot-only review candidate. Keep the existing seeded leaves and stalks.
+# No new colours/maps: ceramic and soil retain native surface bindings.
+units("m")
+H = 1.7
+# h remains a native foliage parameter; the pottery has fixed dimensions.
+# Actual open bowl: the inner wall returns to a 30 mm solid base, leaving the
+# well open above it. Soil is an independent closed part, never a ceramic cap.
+ceramic = revolve([(0,0),(0.166,0),(0.180,0.030),(0.2112,0.350),(0.231,0.354),(0.231,0.400),(0.1892,0.400),(0.1848,0.382),(0.177,0.030),(0,0.030)],segs=16) | rot(-90,0,0) | smooth(angle=35)
+# Top exactly Y=.382. Reuse the existing native soil-face material/attributes;
+# do not apply a new colour, ceramic tint, shader modifier or texture.
+soil = cyl(0.1845,0.004,segs=16,axis=y,at=(0,0.380,0))

@@ -317,13 +317,13 @@
             {
               "type": "canvas-art",
               "at": [
-                -7.3,
+                -7.412,
                 2.15
               ],
               "rot": 90,
               "w": 1,
               "h": 0.8,
-              "y": 1.55,
+              "y": 1.429,
               "motif": "geometric"
             },
             {
@@ -377,14 +377,27 @@
             {
               "type": "canvas-art",
               "at": [
-                -7.3,
+                -7.412,
                 -1
               ],
               "rot": 90,
               "w": 0.8,
               "h": 0.7,
-              "y": 1.4,
+              "y": 1.479,
               "motif": "abstract"
+            },
+            {
+              "type": "wall-art",
+              "artStyle": "botanical-branch",
+              "w": 0.74,
+              "h": 0.56,
+              "src": "art@1",
+              "at": [
+                -7.412,
+                3.135
+              ],
+              "rot": 90,
+              "y": 1.549
             },
             {
               "type": "tray-vignette",
@@ -535,6 +548,19 @@
                 -2.75
               ],
               "y": 0.76
+            },
+            {
+              "type": "wall-art",
+              "artStyle": "colour-arches",
+              "w": 0.74,
+              "h": 0.56,
+              "src": "art@1",
+              "at": [
+                -7.412,
+                -2.76
+              ],
+              "rot": 90,
+              "y": 1.549
             },
             {
               "type": "centerpiece",
@@ -762,6 +788,19 @@
               "color": "#1c1c1c"
             },
             {
+              "type": "wall-art",
+              "artStyle": "stone-balance",
+              "w": 0.74,
+              "h": 0.56,
+              "src": "art@1",
+              "at": [
+                5.412,
+                2.655
+              ],
+              "rot": 270,
+              "y": 1.549
+            },
+            {
               "type": "pot-on-hob",
               "at": [
                 5.15,
@@ -885,13 +924,13 @@
             {
               "type": "wall-art",
               "at": [
-                5.43,
+                5.422,
                 -2.6
               ],
               "rot": 270,
               "w": 0.7,
               "h": 0.9,
-              "y": 1.5,
+              "y": 1.379,
               "motif": 0
             },
             {
@@ -901,6 +940,19 @@
                 -2
               ],
               "color": "#1c1c1c"
+            },
+            {
+              "type": "wall-art",
+              "artStyle": "sun-study",
+              "w": 0.74,
+              "h": 0.56,
+              "src": "art@1",
+              "at": [
+                2.15,
+                -3.912
+              ],
+              "rot": 0,
+              "y": 1.549
             },
             {
               "type": "tripod-floor-lamp",
@@ -980,6 +1032,19 @@
               ],
               "rot": 0,
               "color": "#1c1c1c"
+            },
+            {
+              "type": "wall-art",
+              "artStyle": "paper-cut",
+              "w": 0.74,
+              "h": 0.56,
+              "src": "art@1",
+              "at": [
+                9.585,
+                -0.522
+              ],
+              "rot": 0,
+              "y": 1.549
             },
             {
               "type": "door-mat",
@@ -1240,14 +1305,27 @@
             {
               "type": "wall-art",
               "at": [
-                10.42,
+                10.412,
                 -3.1
               ],
               "rot": 270,
               "w": 0.6,
               "h": 0.8,
-              "y": 1.5,
+              "y": 1.429,
               "motif": 1
+            },
+            {
+              "type": "wall-art",
+              "artStyle": "tidal-lines",
+              "w": 0.74,
+              "h": 0.56,
+              "src": "art@1",
+              "at": [
+                6.335,
+                -2.178
+              ],
+              "rot": 180,
+              "y": 1.549
             },
             {
               "type": "tripod-floor-lamp",
@@ -1673,14 +1751,15 @@
               "type": "gallery-wall",
               "at": [
                 2.95,
-                0.673
+                0.678
               ],
               "w": 1.65,
               "h": 0.908,
               "motifs": "line,botanical,landscape,geometric",
               "color": "#d6cfc2",
-              "y": 1.45,
-              "src": "compose@1"
+              "y": 1.375,
+              "src": "compose@1",
+              "rot": 0
             },
             {
               "type": "bookshelf",
@@ -1813,15 +1892,15 @@
             {
               "type": "wall-art",
               "at": [
-                -0.917,
-                -1.52
+                -0.912,
+                -2.65
               ],
               "rot": 90,
               "w": 0.77,
               "h": 0.473,
               "motif": "botanical",
               "color": "#cfc6b5",
-              "y": 2.117,
+              "y": 1.592,
               "src": "compose@1"
             },
             {

@@ -58,7 +58,7 @@
 - **[Line 61](../shared.md#count-sunday-votes-8dc272ba)** Count Sunday votes
 - **[Line 62](../shared.md#add-b1a1f874)** Add …
 - **Line 62** Back up with …
-- **[Line 63](../shared.md#count-bags-3307b18d)** Count bags
+- **[Line 63](../shared.md#record-one-bag-a50acbde)** Record one bag
 - **[Line 64](../shared.md#check-history-09178050)** Check history
 - **[Line 64](../shared.md#commit-trail-fix-7da4fd29)** Commit trail fix
 - **[Line 64](../shared.md#open-map-ea488d26)** Open map
@@ -73,7 +73,7 @@
 - **[Line 68](../shared.md#open-friday-log-60e2a05a)** Open Friday log
 - **Line 69** Enter “…”
 - **[Line 69](../shared.md#read-in-spanish-7f61afb2)** Read in Spanish
-- **[Line 70](../shared.md#apply-vegan-edit-f45ec247)** Apply vegan edit
+- **[Line 70](../shared.md#check-revised-menu-3092e2d8)** Check revised menu
 - **[Line 70](../shared.md#open-3dde7972)** Open …
 - **[Line 70](../shared.md#share-new-version-98663646)** Share new version
 - **Line 71** Preview …
@@ -85,8 +85,8 @@
 - **[Line 74](../shared.md#trace-sketch-11a951b8)** Trace sketch
 - **[Line 75](../shared.md#try-f8d88c28)** Try …
 - **[Line 76](../shared.md#check-stock-7c2fd2e7)** Check stock
-- **[Line 76](../shared.md#count-prints-2dd7b497)** Count prints
-- **[Line 76](../shared.md#subtract-sales-bf061f33)** Subtract sales
+- **[Line 76](../shared.md#enter-print-count-14ef173f)** Enter print count
+- **[Line 76](../shared.md#record-sales-8365cb00)** Record sales
 - **Line 77** Schedule …
 - **[Line 78](../shared.md#add-b1a1f874)** Add …
 - **Line 78** Bill …
@@ -116,6 +116,7 @@
 - **[Line 100](../shared.md#alternative-to-43fa53f6)** Alternative to …
 - **[Line 103](../shared.md#demo-bb04f253)** … demo
 - **[Line 117](../shared.md#try-again-d8b8392e)** Try again
+- **[Line 123](../shared.md#continue-the-tour-for-the-family-s-oth-7ad3d98d)** Continue the tour for the family’s other apps and everyday stories.
 
 ## assets/story/library.ts
 

@@ -1,0 +1,19 @@
+# REVIEW PROTOTYPE; strict results are recorded separately. Metres, X width / Y up / Z depth; front +Z.
+# Change W/D only for the native w/d variants. Reuse the native wood material.
+units("m")
+W = 2.0
+D = 0.9
+def eased(w,h,d,r) = box(w,h,d) | bevel(all,r,segs=1)
+
+# The support plane is exactly Y=.760; shallow plank joints do not change it.
+_top = eased(W,0.055,D,0.004) | move(0,0.7325,0)
+_joints = [box(W-0.030,0.0012,0.0014,at=(0,0.760,-D/2+D*(i+1)/3)) for i in range(2)]
+_top = _top | cut(_joints)
+# Positive concealed overlaps at the foot, cleat and top; no kissing CSG faces.
+_feet = [eased(0.100,0.070,D-0.100,0.004) | move((2*i-1)*(W/2-0.300),0.035,0) for i in range(2)]
+_posts = [eased(0.100,0.581,0.120,0.003) | move((2*i-1)*(W/2-0.300),0.3585,0) for i in range(2)]
+_cleats = [eased(0.080,0.064,D-0.160,0.003) | move((2*i-1)*(W/2-0.300),0.675,0) for i in range(2)]
+_stretcher = eased(W-0.600,0.080,0.060,0.003) | move(0,0.300,0)
+# End-grain wedges remain inside the original feet's envelope.
+_wedges = [eased(0.016,0.030,0.136,0.002) | move((2*i-1)*(W/2-0.300),0.300,0) for i in range(2)]
+wood = union([_top,_stretcher]+_feet+_posts+_cleats+_wedges) | smooth(angle=32)

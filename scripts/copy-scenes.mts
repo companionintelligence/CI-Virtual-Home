@@ -17,7 +17,8 @@ const houses = Object.fromEntries([...buildPlans().plans].map(([slug, { fam }]) 
     }];
   }));
   const variants = buildSceneVariantPlans(fam, 10).map(p => ({
-    id: p.id, hook: p.hook.text, parts: p.parts.map(({ beat, text }) => ({ beat, text })),
+    id: p.id, hook: p.hook.text,
+    parts: p.parts.map(({ beat, text, card }) => ({ beat, text, chips: card.chips, note: card.note })),
     duration: p.duration, chips: p.chips, end: endModelOf(p),
   }));
   return [slug, { beats, variants, film: story.film }];

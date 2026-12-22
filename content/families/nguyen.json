@@ -25,17 +25,11 @@
       "colour": "chart-1",
       "archetype": "organiser",
       "companion": {
-        "name": "Cricket",
         "runtime": "OpenClaw",
-        "job": "Fills in school and club forms from the details Linh gives it.",
-        "personality": [
-          "quick",
-          "tidy",
-          "cheerful"
-        ],
+        "job": "Prepares school and club form answers from the details Linh supplies.",
         "voice": "v-clear-f",
         "memory": false,
-        "limits": "Prepares forms only. Linh reads each one and sends it."
+        "limits": "Prepares answers only. Linh checks them and submits each form herself."
       }
     },
     {
@@ -47,14 +41,8 @@
       "colour": "chart-2",
       "archetype": "builder",
       "companion": {
-        "name": "Ember",
         "runtime": "Hermes",
         "job": "Drafts short notes from the details Duc messages to it.",
-        "personality": [
-          "steady",
-          "dry",
-          "careful"
-        ],
         "voice": "v-steady-m",
         "memory": false,
         "limits": "Drafts only. Duc reads every word before he sends it."
@@ -228,7 +216,7 @@
       "popup": {
         "kind": "phone",
         "title": "Choosing the first agents and apps",
-        "body": "In the Companion Hub store, Linh picks OpenClaw and Duc picks Hermes. They add HomeHub, VaultWarden and Gitea, then walk away.",
+        "body": "In the Companion Hub store, Linh picks OpenClaw and Duc picks Hermes. They add HomeHub, VaultWarden and Gitea.",
         "note": "Installing apps uses the internet.",
         "phone": {
           "header": "Companion Hub",
@@ -259,12 +247,12 @@
         "framing": "medium"
       },
       "popup": {
-        "title": "Cricket says good morning",
-        "body": "Linh greets her new agent, Cricket. The reply comes from the Core on the credenza."
+        "title": "A first greeting from the agent",
+        "body": "Linh greets the agent. The reply comes from the Core on the credenza."
       },
       "say": {
         "speaker": "linh",
-        "text": "Good morning, Linh. I am Cricket. What comes first?"
+        "text": "Good morning, Linh. What shall we do first?"
       },
       "film": true
     },
@@ -332,7 +320,7 @@
       },
       "popup": {
         "title": "Bao finds the ferry photo",
-        "body": "Immich took a while to start the first time. Now Bao browses the family photos on the Core and picks his favourite from last summer’s ferry trip.",
+        "body": "Bao browses the family photos in Immich on the Core. From the sofa, he picks his favourite from last summer’s ferry trip.",
         "chips": [
           "Immich",
           "alternative to Google Photos"
@@ -369,7 +357,7 @@
       },
       "popup": {
         "title": "A weekend project for Duc",
-        "body": "Duc spends the week building cloud systems. On Saturday, beside his bike, he pushes his cycling script to Gitea on the Core.",
+        "body": "Duc spends the week building cloud systems. On Saturday, by the garage, he checks his cycling script in Gitea on the Core from his phone.",
         "chips": [
           "Gitea",
           "alternative to GitHub"
@@ -404,8 +392,8 @@
         "side": "right"
       },
       "popup": {
-        "title": "Ember drafts the landlord note",
-        "body": "The garage door sticks. Duc messages Ember the details. Ember drafts a note for the landlord on the Core's local model. Duc reads it and sends it himself.",
+        "title": "The agent drafts the landlord note",
+        "body": "The garage door sticks. Duc supplies details for the agent’s landlord draft, using his chosen local model. He reads it and sends it himself.",
         "chips": [
           "Hermes"
         ],
@@ -413,7 +401,7 @@
       },
       "say": {
         "speaker": "duc",
-        "text": "Here it is, short and polite. You decide whether it goes."
+        "text": "Here is the landlord draft. Please check the details before you send it."
       }
     },
     {
@@ -448,11 +436,12 @@
       },
       "popup": {
         "title": "A reminder before bin day",
-        "body": "Duc keeps forgetting the bins on Thursday mornings. He sets up an n8n workflow on the Core to send a reminder through ntfy the afternoon before.",
+        "body": "Duc sets a Wednesday-afternoon bin reminder in n8n on the Core. With his phone subscribed to ntfy, it can remind him before Thursday.",
         "chips": [
           "n8n",
           "alternative to Zapier"
-        ]
+        ],
+        "note": "ntfy needs a phone subscription; push delivery may use an outside relay."
       }
     },
     {
@@ -482,7 +471,7 @@
       },
       "popup": {
         "title": "Mai sets the table tonight",
-        "body": "Mai swaps chores with Bao by the fridge. She’ll set the table and he’ll dry the dishes. Their parents can check the swap in Donetick.",
+        "body": "Mai and Bao agree to swap chores: she’ll set the table, and he’ll dry the dishes. Mai records the assignments in Donetick for their parents to check.",
         "chips": [
           "Donetick",
           "alternative to Tody"
@@ -551,7 +540,7 @@
       },
       "popup": {
         "title": "Linh makes time for the concert",
-        "body": "At the oval table, Linh fits the school concert around her new hospital shifts. Companion Planning keeps the week in one local file on the Core.",
+        "body": "At the oval table, Linh fits the school concert around her work hours. Companion Planning keeps the week in one local file on the Core.",
         "chips": [
           "Companion Planning"
         ]
@@ -585,8 +574,8 @@
         "side": "right"
       },
       "popup": {
-        "title": "Cricket gets the trip form ready",
-        "body": "The school trip form is due. Linh asks Cricket to fill it in, and Cricket prepares it in its own browser. Linh reads every line before she presses send.",
+        "title": "A draft for the trip form",
+        "body": "The school trip form is due. Linh supplies the details for the agent to prepare answers. She checks them and submits the form herself.",
         "chips": [
           "OpenClaw WebCLI"
         ],
@@ -594,7 +583,7 @@
       },
       "say": {
         "speaker": "linh",
-        "text": "The form is ready. Please read it before you send it."
+        "text": "The answers are ready. Please check them before you submit the form."
       }
     },
     {
@@ -648,7 +637,7 @@
         ]
       },
       "service": "kindle",
-      "capability": "read ebooks in your browser, with bookmarks and notes, from a library on your Core",
+      "capability": "Read imported ebooks in your browser, with bookmarks and notes.",
       "anchor": {
         "role": "desk",
         "room": "kids",
@@ -667,11 +656,12 @@
       },
       "popup": {
         "title": "Mai bookmarks the tides chapter",
-        "body": "Mai reads the tides chapter of a sea book in Koodo Reader and bookmarks the page for class. The book comes from the family's library on the Core.",
+        "body": "Mai imports the family’s sea book into Koodo Reader. At the desk, she reads the tides chapter and bookmarks it for class.",
         "chips": [
           "Koodo Reader",
           "alternative to Kindle"
-        ]
+        ],
+        "note": "Core storage needs a configured data source; books can otherwise stay in the browser."
       }
     },
     {
@@ -750,7 +740,7 @@
       },
       "popup": {
         "title": "A welcome for a new classmate",
-        "body": "Mai wants the welcome sign in Portuguese. She tries LibreTranslate in place of Google Translate. The downloaded language model runs on the Core.",
+        "body": "Mai wants a Portuguese welcome sign. She types the greeting into LibreTranslate and checks the result. The downloaded language model runs on the Core.",
         "chips": [
           "LibreTranslate",
           "alternative to Google Translate"
@@ -783,7 +773,7 @@
       },
       "popup": {
         "title": "Bao shares the finished marble run",
-        "body": "The cardboard marble run is ready for the fair. Bao uses PairDrop to send its picture from Linh’s phone to the family laptop over home Wi-Fi.",
+        "body": "The cardboard marble run is ready for the fair. Bao checks the family laptop’s name in PairDrop, then sends the run’s photo from Linh’s phone over home Wi-Fi.",
         "chips": [
           "PairDrop",
           "alternative to AirDrop"
@@ -891,7 +881,7 @@
         ]
       },
       "service": "evernote",
-      "capability": "Sync notes between devices through the Core.",
+      "capability": "Sync notes between configured clients through Joplin Server on the Core.",
       "anchor": {
         "role": "garden"
       },
@@ -901,11 +891,12 @@
       },
       "popup": {
         "title": "Linh checks last spring’s growth",
-        "body": "By the planter, Linh opens last spring’s garden note on her phone and adds a picture of the new growth. Joplin Server syncs it to her laptop.",
+        "body": "By the planter, Linh adds a photo to last spring’s note on her phone. After both apps sync through Joplin Server, she checks it on the family laptop.",
         "chips": [
           "Joplin Server",
           "alternative to Evernote"
-        ]
+        ],
+        "note": "The phone and laptop note apps must use the Core’s configured sync target."
       }
     },
     {
@@ -929,19 +920,20 @@
     }
   ],
   "closing": {
-    "body": "Your family's lists, passwords and homework can live on a Companion Core at home. Browse the Companion Hub store and pick your first apps.",
+    "body": "Keep your family’s lists, passwords and homework on a Companion Core at home. Explore Companion Core for your household.",
     "cta": {
       "label": "See Companion Core",
       "url": "https://ci.computer/core"
     }
   },
   "notes": [
-    "This home has no TV, bookshelf or office. The media beat sits at the couch with Navidrome and LibrePhotos on phones; Linh works at the dining table and Duc in the garage, anchored on the bicycle and the room.",
-    "Duc's garage has a workbench, cube storage and a bicycle but no laptop or desk (the only laptop is on the bunk room desk), so no beat puts a laptop in the garage.",
-    "OpenClaw (Cricket) prepares the trip form in its own browser; Linh reads it and presses send. The OpenClaw website note rides on dining-form.",
-    "Ember is Hermes: the first Hermes beat is garage-roller and carries the chat-service note. Duc sends the landlord note himself.",
-    "Companion Planning, OpenClaw and Hermes send crash reports to Companion Intelligence unless switched off. No beat says nothing leaves the Core.",
-    "LibreTranslate carries downloaded once. Koodo Reader (kids-tides): reading and a bookmark only; no look-up claim. VaultWarden works with the Bitwarden apps.",
-    "ntfy: iOS push can use an upstream relay, so garage-ping makes no claim about where the message travels."
+    "No TV, bookshelf or office. Navidrome plays Duc’s music; Immich holds family photos and may take time on first start. Linh uses the dining table. Garage-chapter views are exterior driveway/front-door stops.",
+    "The bicycle stays inside Garage & Utility; garage-repo uses the driveway view. Duc checks his code on his existing phone. The modeled laptop is on the bunk-room desk.",
+    "OpenClaw prepares trip-form answers from Linh’s supplied details. Linh reviews them and submits the form herself. The website-access note stays on dining-form; no browser-session handoff is assumed.",
+    "Hermes drafts Duc’s landlord note with his chosen local model. Duc reads and sends it himself. The first Hermes beat, garage-roller, keeps the chat-service note.",
+    "Companion Planning, OpenClaw and Hermes may send crash reports unless disabled. Local-model wording describes the selected model, not all message or telemetry traffic.",
+    "LibreTranslate uses downloaded language models. Koodo Reader reads an imported book; Core storage needs a configured data source. VaultWarden works with the Bitwarden apps.",
+    "n8n needs an active schedule in the right time zone. ntfy needs a topic subscription; instant iOS delivery may use an upstream relay. The phone platform and delivery path remain unverified.",
+    "Joplin Server is the sync target for note apps on Linh’s phone and the family laptop; both need configuration. Captures show tour captions and props, not app operation. Parent refreshes derived plans and timing."
   ]
 }

@@ -1,0 +1,47 @@
+[
+  {
+    "family": "nwachukwu",
+    "home": "Cute Starter Cottage",
+    "stops": 24,
+    "sceneScripts": 10,
+    "characterAds": 3,
+    "findingsAddressed": 8,
+    "source": "content/families/nwachukwu.json"
+  },
+  {
+    "family": "dekker",
+    "home": "Blue Dormer Cottage",
+    "stops": 23,
+    "sceneScripts": 10,
+    "characterAds": 3,
+    "findingsAddressed": 7,
+    "source": "content/families/dekker.json"
+  },
+  {
+    "family": "watanabe",
+    "home": "Riverbend Drive",
+    "stops": 24,
+    "sceneScripts": 10,
+    "characterAds": 4,
+    "findingsAddressed": 8,
+    "source": "content/families/watanabe.json"
+  },
+  {
+    "family": "rahimi",
+    "home": "Modern Pavilion",
+    "stops": 23,
+    "sceneScripts": 10,
+    "characterAds": 2,
+    "findingsAddressed": 5,
+    "source": "content/families/rahimi.json"
+  },
+  {
+    "family": "salazar",
+    "home": "Payorote",
+    "stops": 23,
+    "sceneScripts": 10,
+    "characterAds": 2,
+    "findingsAddressed": 7,
+    "source": "content/families/salazar.json"
+  }
+]

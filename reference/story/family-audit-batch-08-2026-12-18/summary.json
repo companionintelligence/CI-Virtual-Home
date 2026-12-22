@@ -1,0 +1,31 @@
+[
+  {
+    "family": "rademaker",
+    "surname": "Rademaker",
+    "home": "Walk-up Duplex",
+    "stops": 27,
+    "stopVerdicts": {
+      "Keep": 17,
+      "Revise": 6,
+      "Verify": 4
+    },
+    "sceneScripts": 10,
+    "sceneScriptVerdicts": {
+      "Verify": 3,
+      "Keep": 6,
+      "Revise": 1
+    },
+    "characterAds": 4,
+    "findings": 7,
+    "headline": "Four people, one long table, one stair and one Companion Core.",
+    "overview": "The 27-stop tour gives a teacher, a developer and two school-age brothers distinct, plausible reasons to use the existing apps. The gallery entrance, Core desk, kitchen, balcony, landing workstation and bedrooms fit the house and captured views. Review covered all 21 detail records, including source-only steps/fact, ten exact derived scene plans, four current character ads and the eight-part film selection. The main changes concern named agent personas, browser-versus-Core storage, the scope of hidden privacy/context claims and the closing invitation. Unknown household configuration is not evidence of a broken app.",
+    "nextUpdate": [
+      "Apply a later copy-only identity cleanup across both adult companion profiles, bios, dialogue, captions, all affected detail fields and hidden notes; preserve functional jobs/limits and all IDs.",
+      "Correct browser execution/storage wording for Blockbench and Super Productivity. Confirm or remove specific Core-folder destinations and describe manual export/save for the existing model/diagram tasks.",
+      "Scope Memory context, Pi-hole coverage and n8n local-data facts to selected inputs, participating devices and configured endpoints. Preserve current human checks and disclosures.",
+      "Keep DNS reachability, game/hardware compatibility, notification route, selected context permissions, file access and actual clients/models as Verify. None requires operating installed apps for this editorial audit.",
+      "Align closing prose to the existing Core CTA. Parent can then propagate approved source changes into cuts, ads, film and reports without changing apps, geometry, interactions or selection.",
+      "Retain sound timer, owned-music, manual stock/chores, reading, translation, speech, Git and gift-tally moments. Do not transfer hidden-detail errors to standalone excerpts that omit them."
+    ]
+  }
+]

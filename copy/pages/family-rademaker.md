@@ -45,9 +45,9 @@
 - **[Text](../shared.md#kitchen-dining-0933db7d)** Kitchen & dining
 - **[Link](../shared.md#start-with-a78c1dbf)** Start with
 - **[Link](../shared.md#fernanda-96d9673d)** Fernanda
-- **Text** Fernanda teaches secondary school and plans her lessons at the long table. Her handouts, diagrams and notes are files on the Core, and Clove drafts the letters she rewrites and sends herself.
-- **Text** Clove
-- **Text** is Fernanda’s Hermes agent. Drafts reminders and letters for Fernanda's lessons from the context she connected.
+- **Text** Fernanda teaches secondary school and plans lessons at the long table. She writes handouts, sketches diagrams and checks every letter her agent drafts before sending it herself.
+- **[Text](../shared.md#hermes-agent-7d817284)** Hermes agent
+- **Text** . Drafts reminders and letters for Fernanda's lessons from the context she connected.
 - **Text** Drafts only. Fernanda rewrites and sends every message.
 - **[H3](../shared.md#rented-before-on-the-core-now-9ba6aabf)** Rented before, on the Core now
 - **[Text](../shared.md#rented-before-984cc25e)** Rented before
@@ -67,7 +67,7 @@
 - **Text** Twelve years of lesson notes now sit in Joplin Server on the Core. On Sunday Fernanda finds her first year's scheme of work and reuses it.
 - **[Link](../shared.md#joplin-server-879a6f6a)** Joplin Server
 - **[Text](../shared.md#alternative-to-evernote-ca75ad69)** alternative to Evernote
-- **[Text](../shared.md#joplin-server-is-the-server-the-joplin-cf742756)** Joplin Server is the server. The Joplin apps are separate.
+- **Text** Joplin Server is the server. The Joplin apps are separate.
 - **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
 - **[Item](../shared.md#before-9bb72500)** Before
 - **Item** Twelve years of lesson notes sat in Evernote, one notebook for each year group.
@@ -78,7 +78,7 @@
 - **Item** Search for the first year's scheme
 - **Item** Copy it into this term's plan
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
-- **[Text](../shared.md#joplin-server-lets-you-take-notes-and-28440ce8)** Joplin Server lets you take notes and keep to-dos that sync across your devices through your own server.
+- **Text** Joplin Server lets you take notes and keep to-dos that sync across your devices through your own server.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** Thursday's handout, written at the table
 - **Text** Fernanda used Google Workspace for class handouts. At the long table, she writes Thursday’s lesson in LibreOffice and saves it on the Core.
@@ -97,18 +97,18 @@
 - **Text** The LibreOffice suite, Writer, Calc and more, runs in your browser.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** A sketch of the water cycle
-- **Text** For Friday's lesson, Fernanda sketches the water cycle in Excalidraw. She saves the drawing beside Thursday's handout in her lesson folder on the Core.
+- **Text** For Friday’s lesson, Fernanda sketches the water cycle in Excalidraw. She exports the drawing from her browser, then saves it with her lesson materials.
 - **[Link](../shared.md#excalidraw-70eabea3)** Excalidraw
 - **[Text](../shared.md#alternative-to-miro-b4b46550)** alternative to Miro
 - **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
 - **[Item](../shared.md#before-9bb72500)** Before
 - **Item** Fernanda sketched her lesson diagrams on Miro boards, and the boards stayed there.
 - **[Item](../shared.md#now-fe18013d)** Now
-- **Item** Excalidraw opens in her browser from the Core. She sketches the diagram with its hand-drawn look and saves it in the lesson folder.
+- **Item** The Core serves Excalidraw to her browser. Fernanda sketches the diagram, exports it and saves the file herself.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
-- **Item** Open a fresh board in Excalidraw
+- **Item** Launch a fresh board in Excalidraw
 - **Item** Sketch the water cycle
-- **Item** Save the drawing beside the handout
+- **Item** Export and save the drawing with her lesson materials
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
 - **Text** Excalidraw is a whiteboard with a hand-drawn look. Sketch ideas together.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
@@ -120,7 +120,7 @@
 - **[Item](../shared.md#before-9bb72500)** Before
 - **Item** Marking ran on in long stretches, and the to-do list lived in Todoist apart from the timer.
 - **[Item](../shared.md#now-fe18013d)** Now
-- **Item** Super Productivity keeps the marking list and a Pomodoro timer together on the Core, so each round starts with the next batch.
+- **Item** Super Productivity keeps Fernanda’s marking list and timer together in her browser. Each round starts with the next batch; syncing the data needs configuration.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
 - **Item** Add a task for each batch
 - **Item** Start the timer for the round
@@ -128,20 +128,21 @@
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
 - **Text** Super Productivity helps you plan your day, track time and run a Pomodoro timer.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
-- **H3** Clove drafts, Fernanda rewrites
-- **Text** Clove drafts the trip reminder from last year's letter, which Fernanda connected to Companion Memory. She rewrites it in her own words, then sends it herself.
+- **H3** Fernanda checks the trip reminder
+- **Text** Her agent drafts a trip reminder from last year’s letter, which Fernanda connected to Companion Memory. She checks the dates, rewrites it and sends it herself.
 - **[Link](../shared.md#companion-memory-007f97ae)** Companion Memory
+- **[Text](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
 - **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
 - **[Item](../shared.md#before-9bb72500)** Before
 - **Item** A trip reminder meant digging out last year's letter and retyping the dates.
 - **[Item](../shared.md#now-fe18013d)** Now
-- **Item** Clove drafts the reminder on the Core from the letter Fernanda connected in Companion Memory. She rewrites it and sends it herself.
+- **Item** The agent drafts from Fernanda’s connected letter. She checks the trip dates, rewrites the reminder in her own words and sends it herself.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
-- **Item** Ask Clove for the trip reminder
+- **Item** Ask the agent to draft from the connected letter
 - **Item** Check the dates against the trip sheet
 - **Item** Rewrite it and send it herself
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
-- **[Text](../shared.md#companion-memory-keeps-your-digital-li-ab08a6b4)** Companion Memory keeps your digital life on your disk, so your agents know your context.
+- **Text** Companion Memory supplies context from documents the owner chooses to import and make available to an authorized agent.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[H3](../shared.md#real-screenshots-of-6bc05d3b)** Real screenshots of
 - **[H3](../shared.md#fernanda-96d9673d)** Fernanda
@@ -156,9 +157,9 @@
 - **[Text](../shared.md#study-landing-84ad1def)** Study landing
 - **[Link](../shared.md#start-with-a78c1dbf)** Start with
 - **[Link](../shared.md#chike-b61c6039)** Chike
-- **Text** Chike builds backend software for a team that works by video and keeps a weekend project on the landing desk. His repositories sit in Forgejo on the Core, and Cassia fills in the forms that he checks and submits himself.
-- **Text** Cassia
-- **Text** is Chike’s OpenClaw agent. Opens the council's web forms and fills in the details Chike typed.
+- **Text** Chike builds backend software for a team that works by video and keeps a weekend project on the landing desk. His repositories sit in Forgejo on the Core, and his agent fills in the forms that he checks and submits himself.
+- **[Text](../shared.md#openclaw-agent-dd024b66)** OpenClaw agent
+- **Text** . Opens the council's web forms and fills in the details Chike typed.
 - **Text** One form at a time. Chike reads each field and submits it himself.
 - **[H3](../shared.md#rented-before-on-the-core-now-9ba6aabf)** Rented before, on the Core now
 - **[Text](../shared.md#rented-before-984cc25e)** Rented before
@@ -174,21 +175,21 @@
 - **[Link](../shared.md#openclaw-webcli-4ada925d)** OpenClaw WebCLI
 - **Text** The desk by the door
 - **H3** The new router needs one change
-- **Text** After the provider replaces the router, Chike sets it to use Pi-hole on the Core. Devices using that DNS setting get the family's filter again.
+- **Text** After a router replacement, Chike restores the family’s configured Pi-hole connection. Devices using that DNS route get the filter again.
 - **[Link](../shared.md#pi-hole-9e8f280a)** Pi-hole
 - **[Text](../shared.md#alternative-to-nextdns-bd4cfb50)** alternative to NextDNS
-- **[Text](../shared.md#lookups-it-does-not-block-still-go-to-78d8f55b)** Lookups it does not block still go to the DNS provider the family picked.
+- **Text** Requires a compatible DNS route. Unblocked lookups still reach their DNS provider.
 - **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
 - **[Item](../shared.md#before-9bb72500)** Before
 - **Item** The flat's DNS filter was a NextDNS profile, and the new router did not carry it over.
 - **[Item](../shared.md#now-fe18013d)** Now
-- **Item** Chike sets the new router to use Pi-hole on the Core. It filters DNS requests from devices using that setting.
+- **Item** Chike restores the new router’s configured DNS route to Pi-hole on the Core. It filters requests from devices using that route.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
-- **Item** Open the new router's settings
-- **Item** Set its DNS to the Core
+- **Item** Open the new router’s DNS settings
+- **Item** Use the configured route to Pi-hole on the Core
 - **Item** Check that a blocked ad domain stays blocked
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
-- **[Text](../shared.md#pi-hole-blocks-ads-trackers-and-bad-do-1a18687e)** Pi-hole blocks ads, trackers and bad domains for every device on your network at the DNS level.
+- **Text** Pi-hole filters DNS requests to blocked domains for devices using it as their DNS server.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **Text** Out on the back balcony
 - **H3** Is the timetable page still up?
@@ -205,7 +206,7 @@
 - **Item** Pick who gets the alert
 - **Item** Read the history after a deploy
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
-- **[Text](../shared.md#uptime-kuma-watches-your-sites-and-ser-1c9a8db9)** Uptime Kuma watches your sites and services and sends an alert when one goes down.
+- **Text** Uptime Kuma watches your sites and services and sends an alert when one goes down.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** Chike updates the bus timetable
 - **Text** At his desk on the landing, Chike pushes his bus timetable code to Forgejo. The Core holds the repository, issues and pull requests together.
@@ -224,35 +225,36 @@
 - **[Text](../shared.md#forgejo-hosts-your-own-git-repositorie-3ebc5701)** Forgejo hosts your own Git repositories, issues and pull requests on your Core.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** Three automations move to the Core
-- **Text** Chike moves three small automations out of a rented service and into n8n. They run on the Core and pass data between the apps he installed.
+- **Text** Chike rebuilds three small automations in n8n on the Core. He connects the apps he installed, then checks each result.
 - **[Link](../shared.md#n8n-636396f0)** n8n
 - **[Text](../shared.md#alternative-to-zapier-e076ea1f)** alternative to Zapier
+- **Text** Data routes depend on connected services; usage reporting has separate settings.
 - **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
 - **[Item](../shared.md#before-9bb72500)** Before
 - **Item** Chike built his small automations in Zapier, one rented step after another.
 - **[Item](../shared.md#now-fe18013d)** Now
-- **Item** n8n runs the same workflows on the Core. The data they pass between his installed apps stays on the Core.
+- **Item** Chike rebuilds the workflows in n8n and connects the local apps he chose. He checks the result; data routes depend on those connections.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
 - **Item** Rebuild the first workflow in n8n
-- **Item** Connect it to an installed app
-- **Item** Run it once and read the result
+- **Item** Connect the chosen local app with authorized access
+- **Item** Run it once and check the result
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
-- **[Text](../shared.md#n8n-connects-your-apps-with-workflows-f8e297d9)** n8n connects your apps with workflows, with the data staying on your Core.
+- **Text** n8n connects configured apps. Workflow data follows the chosen endpoints; usage reporting uses separate settings.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
-- **H3** Cassia fills in the permit form
-- **Text** Cassia opens the council's parking page and fills in the renewal form for the flat's bay. Chike checks every field, then submits it himself.
+- **H3** Chike checks the parking renewal
+- **Text** Chike supplies the bay and vehicle details. His agent fills in the council’s parking renewal form. He checks every field, then submits it himself.
 - **[Link](../shared.md#openclaw-a7b90ee8)** OpenClaw
 - **[Text](../shared.md#scripted-fd4f9ff2)** Scripted
-- **Text** Cassia: “The renewal form is filled in. Please check the vehicle details before you submit it.”
+- **Text** Agent: “The renewal form is filled in. Please check the vehicle details before you submit it.”
 - **[Text](../shared.md#openclaw-reaches-websites-over-your-ho-782b6097)** OpenClaw reaches websites over your home internet.
 - **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
 - **[Item](../shared.md#before-9bb72500)** Before
 - **Item** Renewing the parking permit meant typing the same details into the council's form each year.
 - **[Item](../shared.md#now-fe18013d)** Now
-- **Item** Cassia opens the council's page in its browser and fills in the form from what Chike typed. Chike reads every field and submits it himself.
+- **Item** OpenClaw fills the council’s form in its browser using Chike’s supplied details. He checks every field and submits it himself.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
-- **Item** Type the bay and the vehicle details
-- **Item** Let Cassia fill in the form
+- **Item** Supply the bay and vehicle details
+- **Item** Have the agent fill in the council’s form
 - **Item** Read every field, then submit it
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
 - **[Text](../shared.md#openclaw-is-an-agent-with-browser-auto-533348a8)** OpenClaw is an agent with browser automation and tool use, running in a sandboxed app on your Core.
@@ -328,7 +330,7 @@
 - **Item** Translate it both ways
 - **Item** Check the result against the textbook
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
-- **[Text](../shared.md#libretranslate-translates-text-and-doc-a545de0a)** LibreTranslate translates text and documents on your own Core.
+- **Text** LibreTranslate translates text and documents on your own Core.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** The essay, read back to him
 - **Text** Ayaan pastes his essay into Kokoro and listens to it read aloud. The sentences that drag stand out when he hears them, and he rewrites them himself.
@@ -352,7 +354,7 @@
 - **Text** Living room
 - **[Link](../shared.md#start-with-a78c1dbf)** Start with
 - **[Link](../shared.md#dmitri-aee2ee18)** Dmitri
-- **Text** Dmitri is in sixth form, plays Steam from the desk by the door and models in his spare time. His games, his models and his music all run on the Core.
+- **Text** Dmitri plays Steam from the desk by the door and designs low-poly models in his browser. The Core serves Blockbench and the family’s own music.
 - **[H3](../shared.md#rented-before-on-the-core-now-9ba6aabf)** Rented before, on the Core now
 - **[Text](../shared.md#rented-before-984cc25e)** Rented before
 - **[Item](../shared.md#geforce-now-ca115ad4)** GeForce Now
@@ -377,7 +379,7 @@
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
 - **Item** Install the game once on the Core
 - **[Item](../shared.md#sign-in-with-his-own-valve-account-2765fab2)** Sign in with his own Valve account
-- **[Item](../shared.md#open-the-session-in-a-browser-tab-fff50ebd)** Open the session in a browser tab
+- **Item** Open the session in a browser tab
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
 - **[Text](../shared.md#steam-headless-runs-steam-on-your-core-8d508d49)** Steam Headless runs Steam on your Core and plays it in a browser on a screen in the house.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
@@ -395,23 +397,23 @@
 - **Item** Pick songs from the music folder
 - **Item** Press play on the sofa
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
-- **[Text](../shared.md#navidrome-streams-your-own-music-colle-b3b1f1f3)** Navidrome streams your own music collection to any device.
+- **Text** Navidrome streams your own music collection to any device.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** Dmitri builds a boat in blocks
-- **Text** Dmitri builds a low-poly boat in Blockbench for his design course. He works in his browser and saves the model to his coursework folder on the Core.
+- **Text** Dmitri builds a low-poly boat in Blockbench for his design course. The Core serves the browser editor; he exports the project and saves it himself.
 - **[Link](../shared.md#blockbench-ae590c27)** Blockbench
 - **[Text](../shared.md#alternative-to-magicavoxel-c14b5138)** alternative to MagicaVoxel
 - **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
 - **[Item](../shared.md#before-9bb72500)** Before
 - **Item** Dmitri's models lived in MagicaVoxel on one laptop, so each file stayed where he had made it.
 - **[Item](../shared.md#now-fe18013d)** Now
-- **Item** Blockbench opens in a browser tab served by the Core. He builds the boat there, and every laptop in the flat opens the same file.
+- **Item** The Core serves Blockbench to Dmitri’s browser. He exports the project file and saves it, then reopens it when he wants to continue.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
-- **[Item](../shared.md#open-blockbench-in-a-browser-tab-cbd66ab9)** Open Blockbench in a browser tab
+- **Item** Launch Blockbench in a browser tab
 - **Item** Build the boat from blocks
-- **Item** Save the model to the coursework folder
+- **Item** Export, save and reopen the project file
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
-- **Text** Blockbench models low-poly art in your browser.
+- **Text** Blockbench models low-poly art in the browser. Choose where to save each exported project file.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **Text** Dmitri's room
 - **H3** Two brothers split a present
@@ -644,7 +646,7 @@
 - **[Link](../shared.md#next-family-540b4600)** Next family
 - **[Link](../shared.md#the-chaudhry-family-42747f6c)** The Chaudhry family
 - **[H2](../shared.md#signoff-text)** UnCloud your life.
-- **Text** A teacher's lessons, a developer's repositories and two teenagers' schoolwork can live on a Companion Core. Browse the Companion Hub store and pick your first apps.
+- **Text** See how Companion Core could support your family’s lessons, projects and everyday plans.
 - **[Link](../shared.md#compare-alternatives)** Compare alternatives
 - **[Link](../shared.md#core-cta)** See Companion Core
 - **[Link](../shared.md#open-the-picture-at-full-size-f0d3b002)** Open the picture at full size
@@ -720,7 +722,7 @@
 - **aria-label** Watch this moment, Five essays before each break
 - **[aria-label](../shared.md#companion-memory-on-companion-hub-open-2b5b826f)** Companion Memory on Companion Hub (opens in a new tab)
 - **[alt](../shared.md#companion-memory-logo-faef91d9)** Companion Memory logo
-- **aria-label** Watch this moment, Clove drafts, Fernanda rewrites
+- **aria-label** Watch this moment, Fernanda checks the trip reminder
 - **[aria-label](../shared.md#open-a-larger-screenshot-libreoffice-6d1fde39)** Open a larger screenshot, LibreOffice
 - **[alt](../shared.md#libreoffice-start-centre-in-a-browser-4eeb2bfe)** LibreOffice start centre in a browser
 - **[aria-label](../shared.md#open-a-larger-screenshot-excalidraw-51e7d016)** Open a larger screenshot, Excalidraw
@@ -751,7 +753,7 @@
 - **aria-label** Watch this moment, Three automations move to the Core
 - **[aria-label](../shared.md#openclaw-on-companion-hub-opens-in-a-n-93da5b8f)** OpenClaw on Companion Hub (opens in a new tab)
 - **[alt](../shared.md#openclaw-webcli-logo-5f77201f)** OpenClaw WebCLI logo
-- **aria-label** Watch this moment, Cassia fills in the permit form
+- **aria-label** Watch this moment, Chike checks the parking renewal
 - **[aria-label](../shared.md#open-a-larger-screenshot-pi-hole-3ea5ac24)** Open a larger screenshot, Pi-hole
 - **[alt](../shared.md#pi-hole-sign-in-page-in-a-browser-b3ed1ca9)** Pi-hole sign-in page in a browser
 - **[aria-label](../shared.md#open-a-larger-screenshot-forgejo-9bb63c9e)** Open a larger screenshot, Forgejo

@@ -1,0 +1,587 @@
+{
+  "family": "brennan-hollin",
+  "home": "Stone Gable House",
+  "sourceHome": "bgfamily",
+  "overview": "Reviewed all 26 authored stops, profiles, dialogue, day outline and closing; all 10 supplied derived scene cuts; all four character ads; and the eight-part, estimated 86.286-second family film selection. The same Sally/John/Steve/Jean family has a credible alternate-home story: consultancy work, software work, school projects and shared leisure fit the existing rooms. The principal copy fixes are the remaining named agent personas, an ambiguous review-versus-saving sequence, an inherited n8n locality claim and Jean’s missing established musical interests. Both complete desktop/mobile contact sheets and ten relevant full frames were inspected. Verdicts are editorial judgments, independent of capture automation statuses; the captures show contextual scenery and captions, not operating applications.",
+  "strengths": [
+    "Sally’s proposals, client follow-ups, renewals and quarterly figures fit her small consultancy; John’s editor, issue tracking and testing with Sally fit his software work. John, rather than an agent, makes the form fix.",
+    "Steve, 16, models the familiar porch, plays an owned game, shares his father’s old music and checks oil alongside John. None of this requires inventing a driving licence or making the teenager the vehicle owner.",
+    "Jean, 14, can design a school poster, organize three years of notes, prepare art submissions and write a family quiz. These remain sensible separate interests alongside teaching and performing piano.",
+    "The captures support the television, glass lounge, kitchen, two upstairs work surfaces, downstairs Core/curved monitor, glass dining table, picket-fenced planting, car and rear patio. No piano or recital performance is established in this house.",
+    "The family is affectionate and collaborative: John hears the old demo Steve finds, Sally tests John’s fix, and Jean hosts a quiz. There is no need for a cultural biography, surname change or stereotyped division of interests.",
+    "The day outline already labels morning, midday, after-school and weekend examples. The room tour and short cuts are montages of routines, not one continuous school day. There is no contradiction merely because the lunch vignette precedes a later office scene.",
+    "Existing comparisons use the mapped services and specific tasks. There are no authored numeric savings, game-performance promises or automatic GitHub compatibility claims. The closing invites app selection without promising a particular saving."
+  ],
+  "sources": [
+    {
+      "label": "n8n Privacy: self-hosting and telemetry",
+      "url": "https://docs.n8n.io/privacy-and-security/privacy.md",
+      "verifies": "Self-hosting is distinct from a guarantee that all data remains local. Telemetry is enabled by default; it does not collect workflow payloads or credentials. This does not establish this Core’s settings or the destinations of Sally’s unspecified workflow."
+    },
+    {
+      "label": "Steam Headless upstream README",
+      "url": "https://github.com/Steam-Headless/docker-steam-headless",
+      "verifies": "Browser streaming with audio and a noVNC desktop are supported. This validates the type of activity, not the installed Hub package, a particular TV browser, controller, GPU configuration or game. The repository catalog separately records the package’s GPU caveat."
+    },
+    {
+      "label": "LinuxServer Obsidian container documentation",
+      "url": "https://docs.linuxserver.io/images/docker-obsidian/",
+      "verifies": "The packaged desktop application can be streamed to a browser. The tour’s browser-session wording is plausible; it need not describe a native Obsidian web service. Persistent files, access configuration and this family’s migrated vault were not tested."
+    },
+    {
+      "label": "Wallos upstream features and installation",
+      "url": "https://github.com/ellite/Wallos",
+      "verifies": "Recurring-payment tracking and configurable notification methods support Sally’s renewal task. Logo search can contact outside services. This does not prove reminder delivery, bank discovery, automatic cancellation or any saving for this family."
+    },
+    {
+      "label": "Mazanoke upstream README",
+      "url": "https://github.com/civilblur/mazanoke",
+      "verifies": "Image resizing and compression happen on the device in the browser, fitting a school file-size limit. The processing claim does not mean Jean’s later submission to the school portal is local or that an output was automatically saved to the Core."
+    },
+    {
+      "label": "Razzia upstream README",
+      "url": "https://github.com/Ralex91/Razzia",
+      "verifies": "A self-hosted multiplayer quiz for small events supports the family quiz. Hosting uses a manager interface/password and participants join the game. No configured manager account, prepared quiz or running family session was verified here."
+    },
+    {
+      "label": "Grist upstream README: formulas and document format",
+      "url": "https://github.com/gristlabs/grist-core",
+      "verifies": "Python formulas and a portable SQLite-based document format support Sally’s tracker. This establishes the product capabilities, not the existence, correctness or backup of her fictional quarterly file."
+    }
+  ],
+  "findings": [
+    {
+      "id": "brennan-hollin-01",
+      "priority": "P1",
+      "location": "members[].companion and profiles; ftue-pick; ftue-hello; office-follow; study-quill; Sally ad; derived video 03; selected family film",
+      "issue": "Confirmed source and visible-copy noncompliance: Sally’s and John’s agents retain personal names and personality arrays. Names also appear in biographies, setup instructions, dialogue and app captions. The captured office-follow card labels the helper generically above a body that still names it. A generic UI label has not removed these source identities. The supplied cut 03 and Sally ad repeat the same name.",
+      "recommendation": "In the later copy-only pass, remove companion name/personality fields and replace personal references with “Sally’s agent”, “John’s agent” or “the agent”, including the greeting and naming instruction. Preserve human names, functional jobs, voices, approval ownership and actual product names such as OpenClaw, Twenty and Forgejo. Apply the same wording to the affected ad, derived cut and film captions.",
+      "evidence": [
+        "content/families/brennan-hollin.json:105",
+        "content/families/brennan-hollin.json:108",
+        "content/families/brennan-hollin.json:130",
+        "content/families/brennan-hollin.json:335",
+        "content/families/brennan-hollin.json:369",
+        "content/families/brennan-hollin.json:377",
+        "content/families/brennan-hollin.json:384",
+        "content/families/brennan-hollin.json:756",
+        "content/families/brennan-hollin.json:999",
+        "content/story/ads.json:1021",
+        "assets/story/popup.ts:263",
+        "assets/story/popup.ts:319",
+        "/tmp/ci-family-audit-batch-02-scenes.json:1",
+        "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/screenshots/brennan-hollin/frames.json:1130",
+        "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/screenshots/brennan-hollin/14-desktop.jpg",
+        "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/screenshots/brennan-hollin/14-desktop-more.jpg"
+      ]
+    },
+    {
+      "id": "brennan-hollin-02",
+      "priority": "P2",
+      "location": "Jean profile and family overview/day continuity with updated Winthrop Brennan",
+      "issue": "Continuity omission, not a surname collision or a contradiction in the school scenes: this alternate home omits Jean’s established piano teaching and performing interest. Updated Winthrop identifies Friday’s recital. The current Stone Gable house and captured scenes establish no piano or performance space.",
+      "recommendation": "Add her teaching/performing interest to her biography or a short off-screen family summary. If the upcoming event is mentioned, retain Friday’s recital. Keep the school fair, art submissions, notes and quiz as separate activities; do not turn their rooms into piano lessons or rehearsal scenes, or invent a second recital date.",
+      "evidence": [
+        "content/families/brennan-hollin.json:11",
+        "content/families/brennan-hollin.json:167",
+        "content/families/brennan-hollin.json:511",
+        "content/families/brennan.json:150",
+        "reference/story/priority-family-copy-update-2026-12-17/README.md:13",
+        "content/houses/bgfamily.json:323",
+        "content/houses/bgfamily.json:2529",
+        "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/contact-sheets/brennan-hollin-desktop.jpg",
+        "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/contact-sheets/brennan-hollin-mobile.jpg"
+      ]
+    },
+    {
+      "id": "brennan-hollin-03",
+      "priority": "P2",
+      "location": "Sally/John agent jobs and limits; office-follow; study-quill; Sally ad and derived video 03",
+      "issue": "The human review is a strength, but the source alternates between preparing drafts and adding/file-writing before the person approves. Sally’s job says the agent adds follow-ups, her limits say drafts only, and the steps add entries before review. John’s equivalent job/limits have the same ambiguity. Screenshots show a vanity surface or contextual Core desk, not draft records, saved issues or an approval transaction. A staged-draft integration and successful browser writes remain unverified.",
+      "recommendation": "State a single boundary: the agent prepares proposed entries from the person’s notes; the person checks them before saving. Keep John’s specific title correction and Sally’s review. Describe browser automation as a configured scripted example unless the actual review/save workflow is evidenced later; do not imply that More, caption navigation or the generic monitor screen creates records.",
+      "evidence": [
+        "content/families/brennan-hollin.json:107",
+        "content/families/brennan-hollin.json:115",
+        "content/families/brennan-hollin.json:132",
+        "content/families/brennan-hollin.json:140",
+        "content/families/brennan-hollin.json:764",
+        "content/families/brennan-hollin.json:767",
+        "content/families/brennan-hollin.json:1007",
+        "content/families/brennan-hollin.json:1010",
+        "content/story/catalog-apps.json:493",
+        "content/story/catalog-apps.json:3622",
+        "content/story/catalog-apps.json:7000",
+        "assets/story/popup.ts:305",
+        "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/screenshots/brennan-hollin/frames.json:1130",
+        "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/screenshots/brennan-hollin/14-desktop-more.jpg",
+        "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/screenshots/brennan-hollin/18-desktop.jpg"
+      ]
+    },
+    {
+      "id": "brennan-hollin-04",
+      "priority": "P2",
+      "location": "office-intake capability/detail.fact and catalog inheritance; workflow setup",
+      "issue": "The blanket “data staying on your Core” claim is inherited from the catalog into capability and detail.fact. It is not in the exact derived video 09 narration, and the inspected More panel renders Before/Now rather than this fact. Running n8n locally does not establish every connected destination or telemetry setting. The actual checklist nodes and results are also unspecified, so no particular integration has been demonstrated.",
+      "recommendation": "Replace the inherited fact/capability with “Build workflows that run on your Core.” Keep the accurate human-started checklist caption; describe it as a configured example. Avoid claims of automatic Zapier migration, wholly local payloads or verified integrations. Identify destinations only after configuration evidence exists.",
+      "evidence": [
+        "content/families/brennan-hollin.json:790",
+        "content/families/brennan-hollin.json:814",
+        "content/families/brennan-hollin.json:822",
+        "content/families/brennan-hollin.json:828",
+        "content/story/catalog-apps.json:4768",
+        "assets/story/popup.ts:305",
+        "/tmp/ci-family-audit-batch-02-scenes.json:1",
+        "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/screenshots/brennan-hollin/frames.json:1221",
+        "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/screenshots/brennan-hollin/15-desktop-more.jpg"
+      ]
+    },
+    {
+      "id": "brennan-hollin-05",
+      "priority": "P3",
+      "location": "family.story/profile workspace wording; kids-photos and source notes versus resolved upstairs anchors",
+      "issue": "Confirmed annotation drift: the internal note says Jean anchors on the writing desk, but kids-photos resolves to the Front Study vanity-desk, also used by office-follow. The full mobile frame shows that surface and its mirror; no computer is shown there. This does not make image compression implausible, and the public caption does not falsely call it a bedroom. It does leave “her desk upstairs” and the annotation less precise than the captured shared workspace.",
+      "recommendation": "Correct the source annotation to the shared Front Study surface. Optionally clarify in the overview that Jean also uses the upstairs work area and glass lounge. Keep the existing Mazanoke task and anchors; do not claim the mirror is an app screen or add a device, nursery biography or bedroom scene.",
+      "evidence": [
+        "content/families/brennan-hollin.json:11",
+        "content/families/brennan-hollin.json:167",
+        "content/families/brennan-hollin.json:899",
+        "content/families/brennan-hollin.json:1330",
+        "content/families/brennan-hollin.bake.json:27",
+        "content/houses/bgfamily.json:2529",
+        "content/houses/bgfamily.json:2573",
+        "content/houses/bgfamily.plan.json:1",
+        "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/screenshots/brennan-hollin/frames.json:1403",
+        "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/screenshots/brennan-hollin/17-mobile.jpg",
+        "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/screenshots/brennan-hollin/14-desktop.jpg"
+      ]
+    }
+  ],
+  "stops": [
+    {
+      "id": "ftue-delivery",
+      "verdict": "Keep",
+      "characterFit": "Jean holds the door while John carries the package; ordinary family cooperation.",
+      "appFit": "Arrival/setup, with no app capability asserted.",
+      "sceneFit": "Both sheets frame the living/dining area along the narrated trip to the Study; not a literal courier reenactment.",
+      "issue": "No editorial contradiction. Neither people nor a delivery transaction is demonstrated.",
+      "recommendation": "Keep the arrival and carry-through wording.",
+      "findings": []
+    },
+    {
+      "id": "ftue-unbox",
+      "verdict": "Keep",
+      "characterFit": "A shared household device introduction needs no additional persona.",
+      "appFit": "Lists the authored package contents rather than an app operation.",
+      "sceneFit": "The black Core on its downstairs desk is clearly visible in both captures.",
+      "issue": "A rendered Core does not independently verify physical box contents.",
+      "recommendation": "Keep the approved setup inventory as product copy; do not describe the image as an actual unboxing.",
+      "findings": []
+    },
+    {
+      "id": "ftue-plug-in",
+      "verdict": "Keep",
+      "characterFit": "John connects power and Steve presses the button; both can do this.",
+      "appFit": "Plausible authored setup order; no app integration is implied.",
+      "sceneFit": "Close Core/desk framing supports the subject in both formats.",
+      "issue": "The image does not prove a physical network was created.",
+      "recommendation": "Keep the concise setup sequence; no device persona is needed.",
+      "findings": []
+    },
+    {
+      "id": "ftue-join",
+      "verdict": "Keep",
+      "characterFit": "Sally chooses Wi-Fi on her phone.",
+      "appFit": "Own-network, home-network and password steps have a coherent order.",
+      "sceneFit": "The Core is visible; the desktop card adds a stylized phone-settings list.",
+      "issue": "This illustrates configuration, not captured phone pairing or network operation.",
+      "recommendation": "Keep the setup sequence and distinguish the stylized list from a phone screenshot.",
+      "findings": []
+    },
+    {
+      "id": "ftue-pick",
+      "verdict": "Revise",
+      "characterFit": "Sally and John can choose separate tools for their tasks.",
+      "appFit": "OpenClaw, Yuvomi and LibreOffice are the existing products; two starter apps need not exhaust later app examples.",
+      "sceneFit": "The shared Core remains visible; the card presents software choices.",
+      "issue": "Names the two agents and makes naming them a setup activity.",
+      "recommendation": "Use two unnamed agents and retain the product choices and internet-install note.",
+      "findings": [
+        "brennan-hollin-01"
+      ]
+    },
+    {
+      "id": "ftue-hello",
+      "verdict": "Revise",
+      "characterFit": "A first greeting from Sally is a reasonable introduction before client tasks.",
+      "appFit": "The catalog supports an agent/browser package; local runtime does not guarantee an exclusively local model or zero external traffic.",
+      "sceneFit": "The Core is visible, not a live chat application; the current title/body still contain the name.",
+      "issue": "Named helper and naming step remain in source; the scripted greeting is an agent line keyed to its owner.",
+      "recommendation": "Use a generic agent greeting and remove the naming instruction. Keep it a first greeting, not proof of a completed client task.",
+      "findings": [
+        "brennan-hollin-01"
+      ]
+    },
+    {
+      "id": "living-session",
+      "verdict": "Verify",
+      "characterFit": "Owned-game play fits Steve’s gamer interest and age.",
+      "appFit": "Steam Headless supports browser streaming; actual Hub version, TV browser, controls and device/GPU compatibility remain unresolved.",
+      "sceneFit": "Full 07-desktop shows the TV with a plain screen, not Steam gameplay; the mobile sheet also retains the TV context.",
+      "issue": "No unsupported speed/game-count claim is present. This particular TV/Core setup is unverified.",
+      "recommendation": "Retain the owned-game, Valve-account and home-network framing as an example. Verify the intended device combination before calling it a demonstrated session; add no performance promise.",
+      "findings": []
+    },
+    {
+      "id": "living-blocks",
+      "verdict": "Keep",
+      "characterFit": "A porch model combines Steve’s gaming and creative interests with his own house.",
+      "appFit": "Blockbench’s low-poly/block modelling is a suitable task. The steps build the porch rather than promise automatic MagicaVoxel import.",
+      "sceneFit": "Both captures show the sofa/living area; there is no displayed model or editor.",
+      "issue": "No editorial contradiction; the digital model is separate from the unchanged house prop.",
+      "recommendation": "Keep the posts, rails and wisteria modelling task; do not imply that the tour edits the porch or converts the original file automatically.",
+      "findings": []
+    },
+    {
+      "id": "lounge-poster",
+      "verdict": "Keep",
+      "characterFit": "A school-fair poster is plausible for Jean and can coexist with her established music interests.",
+      "appFit": "Penpot’s browser design tools can support a poster layout; no specialist print output or production integration is claimed.",
+      "sceneFit": "Both captures show the glass lounge and chairs; no poster or app screen is presented.",
+      "issue": "No stop-level contradiction. The missing musical continuity belongs in her profile.",
+      "recommendation": "Keep the school fair as a separate project; add musical interests at biography level rather than turning this into an unsupported recital scene.",
+      "findings": []
+    },
+    {
+      "id": "kids-notes",
+      "verdict": "Keep",
+      "characterFit": "Three years of school notes is plausible at 14; she remains the person organizing them.",
+      "appFit": "Markdown vault storage and the packaged browser session fit; no paid Sync feature or automatic Notion import is promised.",
+      "sceneFit": "The glass lounge is visible in both sheets; full 10-desktop-more shows the browser-session explanation over the same scenery.",
+      "issue": "No editorial contradiction. Actual exported files and persistent vault configuration were not inspected.",
+      "recommendation": "Keep the plain-file benefit and browser-session wording. If refining migration instructions later, explicitly export/check the notes before opening the vault.",
+      "findings": []
+    },
+    {
+      "id": "kitchen-calendar",
+      "verdict": "Keep",
+      "characterFit": "A household view of call times and dinners serves everyone, not just Sally.",
+      "appFit": "Yuvomi’s family calendar/meals fit the task; the authored steps add calls rather than promise automatic work-calendar sync.",
+      "sceneFit": "Fridge/counter context is visible; neither prop is represented as a working calendar screen.",
+      "issue": "No editorial contradiction. A shared view need not expose client identities or all work records.",
+      "recommendation": "Keep manual household availability and dinner planning; use call times rather than client details if the example becomes more specific.",
+      "findings": []
+    },
+    {
+      "id": "kitchen-demo",
+      "verdict": "Keep",
+      "characterFit": "Steve finding John’s old band demo provides an affectionate shared interest.",
+      "appFit": "mStream is for owned local music; the steps explicitly rip the disc and add the file.",
+      "sceneFit": "Both sheets show the kitchen/range; no disc ripping or music playback is visually demonstrated.",
+      "issue": "The disc-to-file step is already in details. This is personal-library playback, not a claim that mStream includes Apple Music’s catalog.",
+      "recommendation": "Keep the father/son payoff and existing task comparison; optionally say “ripped copy” in the short caption.",
+      "findings": []
+    },
+    {
+      "id": "office-desks",
+      "verdict": "Keep",
+      "characterFit": "Sally editing proposals and fees fits her consultancy.",
+      "appFit": "LibreOffice suits documents/spreadsheets through the packaged browser session; one saved file at two desks does not imply automatic backup or simultaneous collaboration.",
+      "sceneFit": "The captures show a writing desk and nearby vanity work surface; no office application is on either surface.",
+      "issue": "No editorial contradiction. The environment supplies a place to work, not file/version proof.",
+      "recommendation": "Keep the same-file benefit. Treat either desk as a place to use her browser session rather than a separately depicted installed computer.",
+      "findings": []
+    },
+    {
+      "id": "office-follow",
+      "verdict": "Revise",
+      "characterFit": "Client follow-ups and Sally checking each entry fit her work and judgment.",
+      "appFit": "Twenty is a CRM; agent-generated proposed entries are plausible, but a staged approval/save integration is not evidenced.",
+      "sceneFit": "Full 14-desktop and its More frame show the vanity/mirror and generic helper label; the body still names the helper.",
+      "issue": "Remaining personal identity and ambiguous preparation-versus-writing boundary.",
+      "recommendation": "Use an unnamed agent, proposed follow-ups, Sally’s check, then saving. Preserve the consultancy example and Salesforce task mapping.",
+      "findings": [
+        "brennan-hollin-01",
+        "brennan-hollin-03"
+      ]
+    },
+    {
+      "id": "office-intake",
+      "verdict": "Revise",
+      "characterFit": "Sally can configure a checklist and choose when to start it.",
+      "appFit": "A manually started n8n workflow fits; the nodes, connected destinations and installed settings remain Verify.",
+      "sceneFit": "Full 15-desktop-more shows a bare writing desk and Before/Now prose; no workflow executes.",
+      "issue": "Inherited capability/fact overstates locality. The exact short caption and displayed Now paragraph do not make that blanket claim.",
+      "recommendation": "Revise capability/fact to locally running workflows, retaining manual start and result checking. Keep unspecified connections as an example pending configuration proof.",
+      "findings": [
+        "brennan-hollin-04"
+      ]
+    },
+    {
+      "id": "office-renewals",
+      "verdict": "Verify",
+      "characterFit": "A domain and recurring practice tools are credible subscriptions for Sally to track.",
+      "appFit": "Wallos supports recurring costs and notifications. The installed reminder channel/schedule has not been evidenced.",
+      "sceneFit": "The sheets show the upstairs shelf/workspace; a logo-fetch note is present on desktop. No alert or renewal transaction is shown.",
+      "issue": "Notification delivery is a setup question, not an app-market contradiction. No savings or automatic cancellation is claimed.",
+      "recommendation": "Keep the manually entered renewal list. Say she sets reminders before receiving them, or simply checks upcoming dates, until notification setup is evidenced. Preserve the outside-logo caveat.",
+      "findings": []
+    },
+    {
+      "id": "kids-photos",
+      "verdict": "Keep",
+      "characterFit": "Preparing her own art photos for a school file-size limit gives Jean a specific, age-appropriate task.",
+      "appFit": "Mazanoke processes images in her browser; submitting the chosen small copies to school is a separate upload.",
+      "sceneFit": "Full 17-mobile shows the shared upstairs vanity surface; it contains no photo-processing screen.",
+      "issue": "Task and privacy scope are sound; the source’s writing-desk annotation does not match this resolved surface.",
+      "recommendation": "Keep the resizing task and existing anchor. Correct the annotation and, if needed, describe Jean borrowing the shared upstairs work area. Scope “nothing uploaded” to compression.",
+      "findings": [
+        "brennan-hollin-05"
+      ]
+    },
+    {
+      "id": "study-code",
+      "verdict": "Keep",
+      "characterFit": "Code editing fits John’s software-engineering job.",
+      "appFit": "Code Server provides browser editing with server-side files; this story promises neither Cursor AI parity nor an automatic backup.",
+      "sceneFit": "Full 18-desktop shows the Core, curved monitor and chair. The monitor displays generic Companion content rather than Code Server.",
+      "issue": "No editorial contradiction. Moving files off a failed laptop is a reasonable benefit without guaranteeing Core fault tolerance.",
+      "recommendation": "Keep the browser/workspace comparison and extension-install note; do not identify the generic screen as an actual editor or backup result.",
+      "findings": []
+    },
+    {
+      "id": "study-quill",
+      "verdict": "Revise",
+      "characterFit": "John’s test notes and title correction, alongside Sally’s form feedback, fit their roles.",
+      "appFit": "Forgejo issues fit; actual browser writes and pre-save staging remain unverified. No CI runner or automated repair is shown.",
+      "sceneFit": "Both sheets show the downstairs workstation context, not an issue list.",
+      "issue": "Named helper remains; job/limits/prose leave the review-versus-persistence sequence ambiguous.",
+      "recommendation": "Use John’s unnamed agent to prepare proposed issues; John checks and saves them. Keep the human correction and let the following stop carry John’s actual fix.",
+      "findings": [
+        "brennan-hollin-01",
+        "brennan-hollin-03"
+      ]
+    },
+    {
+      "id": "study-board",
+      "verdict": "Keep",
+      "characterFit": "John fixes code and Sally independently tests her business form; this is a strong collaborative payoff.",
+      "appFit": "Planka’s cards/columns fit a test handoff, distinct from Forgejo’s defect record.",
+      "sceneFit": "The downstairs shelf/work area is visible, but no board or website test is operating in the scene.",
+      "issue": "No contradiction between issue tracking and a separate testing board. The fictional successful retest is not measured app proof.",
+      "recommendation": "Keep the duplicate-note thread, handoff and human retest. Do not invent automatic Forgejo-to-Planka sync or deployment.",
+      "findings": []
+    },
+    {
+      "id": "dining-quiz",
+      "verdict": "Keep",
+      "characterFit": "Jean writes the questions and invites the family; she is not merely a passive student.",
+      "appFit": "Razzia’s small-group multiplayer quiz fits; manager password, saved questions and participant joining are setup prerequisites, not demonstrated here.",
+      "sceneFit": "Both captures show the glass dining table and chairs; no quiz screen or score is displayed.",
+      "issue": "No editorial contradiction. The ancillary directory tie-breaker can be another question in the same family activity.",
+      "recommendation": "Keep Jean’s authorship and checking answers together. Do not say the caption controls start a real game.",
+      "findings": []
+    },
+    {
+      "id": "front-run",
+      "verdict": "Keep",
+      "characterFit": "Running is already an established interest for Sally. Starting in the day outline and saving a completed run here are compatible.",
+      "appFit": "The catalog supports local GPX import and optional outside sync; no health outcome is promised.",
+      "sceneFit": "The porch/front entrance appears in both sheets; there is no tracking device or route map.",
+      "issue": "No editorial contradiction. The privacy comparison concerns Sally’s chosen upload/sync path, not every Strava configuration.",
+      "recommendation": "Keep the finish/upload sequence and explicit option to leave outside syncing off.",
+      "findings": []
+    },
+    {
+      "id": "front-camera",
+      "verdict": "Verify",
+      "characterFit": "John reviewing footage and returning a neighbour’s parcel is a helpful everyday action.",
+      "appFit": "Frigate is a local recorder for separately configured compatible IP cameras. Actual camera, stream, storage and recording setup remain unverified.",
+      "sceneFit": "Full 23-desktop shows the hydrangea/picket-fence area that the caption names. No camera, recorded clip or parcel operation is shown.",
+      "issue": "The visible garden supports the location. The source explicitly assumes an off-scene camera; it is not proof that the Core includes one.",
+      "recommendation": "Keep human clip review and the cameras-not-included note. Refer to the family’s separately configured porch camera, and verify it before claiming a demonstrated recording; do not imply parcel recognition or prevention.",
+      "findings": []
+    },
+    {
+      "id": "front-car",
+      "verdict": "Keep",
+      "characterFit": "A supervised oil check fits Steve at 16 and John beside him; no driving or vehicle ownership needs to be inferred.",
+      "appFit": "LubeLogger suits manual service/fuel/check records and shared access; no sensor or automatic vehicle integration is claimed.",
+      "sceneFit": "Full 24-desktop shows the stylized car on the drive; the mobile sheet retains the car/drive context.",
+      "issue": "No editorial contradiction. The closed stylized vehicle does not demonstrate an oil measurement or a saved log.",
+      "recommendation": "Keep Steve’s check with John and manual record entry. Preserve family access as a configured example rather than assuming automatic sharing.",
+      "findings": []
+    },
+    {
+      "id": "back-tracker",
+      "verdict": "Keep",
+      "characterFit": "Quarterly figures/day rates fit Sally’s small practice. Using Python formulas need not make her a software engineer.",
+      "appFit": "Grist’s formula and portable document capabilities fit a business tracker; this is not a pricing calculation performed by the tour.",
+      "sceneFit": "Full 25-desktop shows a rear patio table and chairs. The captured view does not show a laptop, spreadsheet or the pool itself.",
+      "issue": "No stop-level contradiction: the popup says patio, while the day outline uses the wider poolside context established by the house.",
+      "recommendation": "Keep the patio review and portable-file benefit; use downloading/exporting the document in any more precise backup instruction rather than implying a live calculation or copied result here.",
+      "findings": []
+    },
+    {
+      "id": "outro-street",
+      "verdict": "Keep",
+      "characterFit": "Summarizes Sally’s and John’s work; the wider tour has already given both teenagers their own activities.",
+      "appFit": "Shared hosting is the theme, without an all-app integration or savings claim.",
+      "sceneFit": "Both sheets show an exterior/street view of Stone Gable House.",
+      "issue": "No editorial contradiction. “Downstairs” matches the hero’s ground-floor specification.",
+      "recommendation": "Keep the summary and existing closing invitation.",
+      "findings": []
+    }
+  ],
+  "videos": [
+    {
+      "number": 1,
+      "id": "brennan-hollin-scene-01-living-session",
+      "verdict": "Verify",
+      "issue": "Owned-game, local-session and TV-browser wording fits Steve; full 07-desktop shows a plain TV screen. Product support is documented, but this TV/Core/control configuration is unverified. The cut does not claim a frame rate or show gameplay.",
+      "recommendation": "Keep the hook, task-level GeForce Now chip and disclosure/end CTA. Retain the owned-account boundary and verify the device combination before advertising an actual session.",
+      "findings": []
+    },
+    {
+      "number": 2,
+      "id": "brennan-hollin-scene-02-kids-notes",
+      "verdict": "Keep",
+      "issue": "Jean’s three-year note folder is age-appropriate and matches the tour. The cut does not claim paid Sync, automatic Notion conversion or that the lounge displays a running vault.",
+      "recommendation": "Keep the note-library example, hook and mapped chip. Preserve the container/browser-session distinction in expanded detail; no recital scene is needed.",
+      "findings": []
+    },
+    {
+      "number": 3,
+      "id": "brennan-hollin-scene-03-office-follow",
+      "verdict": "Revise",
+      "issue": "The exact part repeats the personal agent name and claims drafted entries in Twenty. Sally’s review is good, but preparation versus saving remains ambiguous. The attribution end line names real products, which should remain.",
+      "recommendation": "Replace the personal helper name with the agent and clarify proposed entries, human check, then saving. Keep Twenty/Salesforce as the task comparison and retain the current scripted-scene disclosure and CTA.",
+      "findings": [
+        "brennan-hollin-01",
+        "brennan-hollin-03"
+      ]
+    },
+    {
+      "number": 4,
+      "id": "brennan-hollin-scene-04-study-code",
+      "verdict": "Keep",
+      "issue": "John’s browser editor and server-side files fit his job; the part matches the tour. The observed monitor is generic Companion content. Neither the part nor chip promises automatic backup or AI parity.",
+      "recommendation": "Keep the hook, mapped VS Code comparison and end card. Do not present the scene as a recording of Code Server or make a stronger data-loss guarantee.",
+      "findings": []
+    },
+    {
+      "number": 5,
+      "id": "brennan-hollin-scene-05-living-blocks",
+      "verdict": "Keep",
+      "issue": "Steve rebuilding the familiar porch in Blockbench fits his creative hobby. This is a digital model, separate from the rendered porch, and the part does not promise automatic file conversion.",
+      "recommendation": "Keep the hook, caption and task-specific MagicaVoxel chip; retain the scripted-scene end disclosure. No house-prop editing should be implied.",
+      "findings": []
+    },
+    {
+      "number": 6,
+      "id": "brennan-hollin-scene-06-lounge-poster",
+      "verdict": "Keep",
+      "issue": "A school-fair poster in the glass lounge is a plausible independent Jean example. It is not a contradictory recital date or a reason to import a piano.",
+      "recommendation": "Keep the fair, third draft and Penpot/Figma task mapping. Add musical continuity in her profile only; preserve this cut’s end card.",
+      "findings": []
+    },
+    {
+      "number": 7,
+      "id": "brennan-hollin-scene-07-kitchen-demo",
+      "verdict": "Keep",
+      "issue": "The old band demo gives Steve and John a warm shared story. The full source supplies the ripping step; the kitchen imagery does not prove playback. The mapped comparison is personal music listening.",
+      "recommendation": "Keep the hook and end card; optionally call it a ripped copy. Do not imply an included Apple Music catalog or an actual audible family recording.",
+      "findings": []
+    },
+    {
+      "number": 8,
+      "id": "brennan-hollin-scene-08-office-desks",
+      "verdict": "Keep",
+      "issue": "Sally’s same-file proposal is suited to consultancy work. The two captured surfaces provide context, with no visible office application. The cut does not claim simultaneous editing or automatic backup.",
+      "recommendation": "Keep the proposal task and Microsoft Office mapping; retain the scripted example/end CTA. Do not call the surface itself an operating app demo.",
+      "findings": []
+    },
+    {
+      "number": 9,
+      "id": "brennan-hollin-scene-09-office-intake",
+      "verdict": "Verify",
+      "issue": "The exact part says Sally starts an n8n workflow herself and does not repeat the inherited all-data-local fact. The configured checklist steps/destinations and results are still unverified.",
+      "recommendation": "Keep the accurate manual-start caption, Zapier task chip and end disclosure. Qualify the source fact separately and treat the workflow as a configured example pending evidence.",
+      "findings": [
+        "brennan-hollin-04"
+      ]
+    },
+    {
+      "number": 10,
+      "id": "brennan-hollin-scene-10-office-renewals",
+      "verdict": "Verify",
+      "issue": "A domain renewal suits Sally’s practice and Wallos. This cut’s words do not claim savings, bank discovery or cancellation. Notification delivery/settings are unverified; the short part omits the tour’s logo-fetch note without asserting zero external traffic.",
+      "recommendation": "Retain the renewal-list hook and Rocket Money task mapping. Say she sets reminders, or checks upcoming dates, until notification setup is evidenced. Keep the disclosure and download CTA.",
+      "findings": []
+    }
+  ],
+  "derivedAds": [
+    {
+      "id": "brennan-hollin-sally",
+      "verdict": "Revise",
+      "issue": "The single office-follow caption duplicates the named-helper and review/save ambiguity. Twenty’s CRM task fits Sally, but the vanity scene is not a demonstration of record creation.",
+      "recommendation": "Apply the same generic-agent and proposed-entry/review/save wording as the tour and derived cut 03. Keep the existing app/service mapping, disclosures, human approval and CTA.",
+      "findings": [
+        "brennan-hollin-01",
+        "brennan-hollin-03"
+      ]
+    },
+    {
+      "id": "brennan-hollin-john",
+      "verdict": "Keep",
+      "issue": "The single study-code ad is a suitable software-work vignette. Its project-loss history motivates moving the workspace; it does not promise a tested backup. The rendered monitor is generic.",
+      "recommendation": "Keep the caption and Code Server/VS Code task chip. Preserve listing-versus-family-screen provenance and avoid stronger durability claims.",
+      "findings": []
+    },
+    {
+      "id": "brennan-hollin-steve",
+      "verdict": "Verify",
+      "issue": "The ad matches the owned-game story and includes Steam sign-in, but neither the plain TV prop nor the ready label proves a working game on that device.",
+      "recommendation": "Keep the editorial concept and existing comparison/disclosures. Verify TV browser, controls and Core/game compatibility before treating it as an actual demonstrated session.",
+      "findings": []
+    },
+    {
+      "id": "brennan-hollin-jean",
+      "verdict": "Keep",
+      "issue": "The single notes ad fits Jean’s school work and does not conflict with piano teaching/performing. The scene is a lounge, not a vault recording.",
+      "recommendation": "Keep the notes hook/caption and task-specific Notion comparison. Add canonical musical interests to the profile without forcing them into this standalone ad.",
+      "findings": []
+    }
+  ],
+  "filmReview": {
+    "verdict": "Revise",
+    "issue": "The selected eight beats are ftue-plug-in, ftue-join, ftue-hello, living-session, kids-notes, office-follow, study-code and outro-street. They introduce all four people and a coherent shared-Core theme. The greeting and client segment inherit the named-agent/review-boundary findings. The bake reports estimated timing, null voiceSha and an 86.286-second selection; runtime audio is empty. This is a script/selection review, not a claim that an updated voiced master exists.",
+    "recommendation": "Keep the selected beats and order. Use the same generic-agent greeting and approval-before-saving wording as the tour. Keep the game and notes as separate family examples and preserve the account/setup boundaries. Refresh affected captions in a later copy update; leave audio/render verification to a separate authorized pass. Do not treat static screens as footage of the named apps."
+  },
+  "closingReview": {
+    "verdict": "Keep",
+    "issue": "The street outro correctly places Sally’s records and John’s code on the downstairs Core; the closing also names family music and invites choosing apps. It makes no saving, integration, automatic backup or total-privacy promise. The final captured street view supports a house-level summary. Ending on the parents’ work is acceptable because the film already includes both teenagers.",
+    "recommendation": "Keep the store invitation and existing CTA. An optional future mention of shared family interests could broaden the final sentence, but no extra stop, piano activity or claim that every app is installed is needed."
+  },
+  "nextUpdate": [
+    "Remove source agent names/personality fields and all related prose, instructions and greeting text; propagate the same approved words to Sally’s ad, derived cut 03 and selected film segments (brennan-hollin-01).",
+    "Align agent jobs, limits and scene details around proposed text, human review, then saving; retain Sally’s decision and John’s title correction (brennan-hollin-03).",
+    "Scope n8n’s capability/fact to locally running workflows; keep its current short caption free of blanket locality or unverified integration claims (brennan-hollin-04).",
+    "Add Jean’s established teaching/performing interest at biography level, using Friday if the recital is mentioned. Preserve the independent school-fair, notes, art and quiz stories (brennan-hollin-02).",
+    "Correct the upstairs workstation annotation to the captured shared vanity surface. Preserve apps, room/prop anchors, camera paths and interactions (brennan-hollin-05).",
+    "Carry unresolved Steam TV/device, n8n workflow, Wallos notification and Frigate camera configuration questions as Verify. Use the existing copy as an illustrative scenario until stronger configuration evidence is supplied; do not run real apps to finish this audit.",
+    "Recheck affected derived text and captions when a later copy update occurs. Keep all 26 stop rows, 10 derived-cut rows and four ad rows; no screenshot recapture, shared-file edit, build or render is requested by this report."
+  ],
+  "limits": [
+    "Only this audit JSON was written. No family/app/house/scene source, shared evidence file, screenshot, generator or build output was changed. No real app was installed or operated; there are no blockers to completing this review.",
+    "Visual evidence inspected: both complete brennan-hollin desktop/mobile contact sheets, covering 26 stops each; full 07-desktop, 14-desktop, 17-mobile, 18-desktop, 25-desktop, 23-desktop and 24-desktop frames; and full 10-desktop-more, 14-desktop-more and 15-desktop-more frames. Other More states were indexed, not individually visually inspected. The image paths are under /home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/screenshots/brennan-hollin/ and the sheets under /home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/contact-sheets/.",
+    "The supplied frames.json contains 52 base-frame records at 1280×720 desktop and 390×844 mobile, reports zero horizontal overflow and zero measured target overlap, and indexes 40 More-expansion images. All demoPins values are zero. These measurements support the supplied capture pass, not every viewport or an independent geometry certification. No automation Keep status was used to decide editorial verdicts.",
+    "All new-home controls here navigate captions or expand available details; they do not operate apps or change 3D props. A blank TV, a generic Companion monitor, bare work surfaces, a stylized car and a patio are context. They do not prove game streaming, CRM writes, issue creation, file processing, oil measurement, recorded footage or financial calculations.",
+    "The 10 video rows below are the exact current variants supplied in /tmp/ci-family-audit-batch-02-scenes.json under houses[\"brennan-hollin\"]. Each has one part matching its source popup body, its own hook/chips/end card, and estimated duration between 15.067 and 17.467 seconds. They are not asserted to be existing 18-second UnCloud masters. The separate film selection is 86.286 seconds.",
+    "All four ads were reviewed from content/story/ads.json under families[\"brennan-hollin\"]. Their ready status and estimated bake do not establish current rendered media or app functionality. No MP4, voiceover or audiovisual synchronization was reviewed.",
+    "Source dialogue uses person IDs as agent-owner references; popup.ts labels the quoted line Agent. This is not evidence that Sally or John speaks the helper’s answer. Source capability, steps and fact fields were audited even where More currently renders only Before/Now. The inherited n8n fact is distinguished from the actual short-cut narration.",
+    "Targeted primary documentation verifies the cited capabilities and limits, not every application independently. Installed versions, persistence, authentication, local/cloud model choices, telemetry settings, TV/controller/GPU support, cameras, workflow credentials, notifications and user permissions remain unverified. The catalog’s QA flag and media inventory are provenance metadata, not test results from this audit.",
+    "Relevant ancillary app-story examples were read via dist/story/directory.json and their scene TSV sources: Razzia plus separate ACE-Step, EtherCalc, Meetable, Passky Client, Jellyseerr, Companion Spellbook, Telegrapho and Zeronote vignettes. They are additional optional examples, not the tour’s app operations or a required continuous biography. The Razzia tie-breaker can coexist with Jean’s authored quiz; generic team wording does not justify inventing cultural or professional history.",
+    "The catalog/media review distinguished listing imagery from family footage: Code Server has a listing screenshot; Forgejo, LibreOffice, Mazanoke and Grist have QA screenshot provenance. Several other apps, including Twenty, n8n, Obsidian and Steam Headless, have logos without shots in app-media.json. None of these assets proves a family workflow ran.",
+    "The house JSON/plan and bake were read without regeneration. The source contains toddler/nursery furniture, but the reviewed work scenes do not establish a teen sleeping there; no age/bedroom contradiction is inferred. The downstairs hero desk/curved monitor is explicitly specified and visibly present. There is no basis to transplant Winthrop’s piano or performance scene into Stone Gable House."
+  ]
+}

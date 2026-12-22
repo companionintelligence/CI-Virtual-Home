@@ -8,7 +8,7 @@
     "tagline": "One Companion Core in the library lounge, and four people who use it.",
     "household": "older-kids",
     "business": false,
-    "story": "Claire is a hospital administrator, and Etienne writes game-engine code from the garden room. Hugo, seventeen, plays upstairs, and Lea, twelve, reads and studies in her room. All four share one Companion Core.",
+    "story": "Claire is a hospital administrator, and Etienne writes game-engine code in the Garden Room. Hugo, seventeen, plays and models game props upstairs. Lea, twelve, reads, writes and studies in her room. Their Companion Core sits in the Library Lounge.",
     "address": {
       "line": "9 Millrace Lane",
       "place": "Pennard Mill"
@@ -25,14 +25,8 @@
       "colour": "chart-1",
       "archetype": "organiser",
       "companion": {
-        "name": "Tansy",
         "runtime": "Hermes",
         "job": "Drafts Claire’s replies to the school office and the dentist from her notes.",
-        "personality": [
-          "warm",
-          "calm",
-          "patient"
-        ],
         "voice": "v-warm-f",
         "memory": false,
         "limits": "Drafts only. Claire reads each one and sends it herself."
@@ -47,14 +41,8 @@
       "colour": "chart-2",
       "archetype": "builder",
       "companion": {
-        "name": "Sparrow",
         "runtime": "Hermes",
         "job": "Drafts Etienne’s messages to his playtesters from his rough notes.",
-        "personality": [
-          "curious",
-          "bright",
-          "gentle"
-        ],
         "voice": "v-light-m",
         "memory": false,
         "limits": "Drafts only. Etienne reads each message and sends it himself."
@@ -113,7 +101,7 @@
       "id": "hugo",
       "kind": "room",
       "room": "bedroom",
-      "title": "Hugo’s room"
+      "title": "Hugo’s game project"
     },
     {
       "id": "lea",
@@ -264,13 +252,13 @@
         "framing": "medium"
       },
       "popup": {
-        "title": "Claire names her agent Tansy",
-        "body": "Claire sends Tansy a first message. Her new agent replies from the Core on the console.",
+        "title": "Claire sends her first message",
+        "body": "Claire sends the agent her first message. The reply comes from the Core on the console.",
         "note": "Messages pass through the chat service you choose."
       },
       "say": {
         "speaker": "claire",
-        "text": "Good morning, Claire. This is Tansy. Where shall we start?"
+        "text": "Good morning, Claire. Where shall we start?"
       },
       "film": true
     },
@@ -287,7 +275,7 @@
         ]
       },
       "service": "google-drive",
-      "capability": "scan and file your paperwork; it reads every page, tags it and makes it searchable",
+      "capability": "archive supplied scans with OCR and search, using configured rules to match tags",
       "anchor": {
         "role": "core"
       },
@@ -297,7 +285,7 @@
       },
       "popup": {
         "title": "Claire finds an invoice",
-        "body": "Claire used Google Drive for scans. Now Paperless-ngx reads and tags the morning post on her Core. She searches for the invoice.",
+        "body": "Claire searches the household scans she added to Paperless-ngx. She finds the invoice and checks its original scan.",
         "chips": [
           "Paperless-ngx",
           "alternative to Google Drive"
@@ -318,7 +306,7 @@
         ]
       },
       "service": "kindle",
-      "capability": "read ebooks in your browser, with notes and highlights; your library lives on your Core",
+      "capability": "read your own ebook files in a browser, with notes and highlights",
       "anchor": {
         "role": "couch",
         "room": "living",
@@ -337,11 +325,12 @@
       },
       "popup": {
         "title": "Lea and Claire share a novel",
-        "body": "After school, Lea and Claire share the chesterfield and one novel. Koodo Reader opens the family’s ebooks in a browser, from a library that sits on the Core.",
+        "body": "After school, Lea and Claire share a novel on the chesterfield. Koodo Reader opens the family's own ebook file in a browser.",
         "chips": [
           "Koodo Reader",
           "alternative to Kindle"
-        ]
+        ],
+        "note": "Saving the library on the Core needs a configured local data source."
       }
     },
     {
@@ -375,7 +364,7 @@
       },
       "popup": {
         "title": "The dentist gets an answer",
-        "body": "The dentist asks Claire to confirm a time. She tells Tansy yes, and Tansy writes the reply on the Core’s local model. Claire reads it, then sends it herself.",
+        "body": "Claire gives the agent the dentist's proposed time. It drafts her confirmation; she checks the time, reads the reply and sends it herself.",
         "chips": [
           "Hermes"
         ],
@@ -446,7 +435,7 @@
       },
       "popup": {
         "title": "A rule for lunch spending",
-        "body": "At the island, Claire sets a rule in Firefly III. It sorts lunch transactions into the right budget in her ledger on the Core.",
+        "body": "At the island, Claire tests a Firefly III rule on her recorded lunch transactions. She checks that matching entries reach her chosen budget.",
         "chips": [
           "Firefly III",
           "alternative to YNAB"
@@ -466,7 +455,7 @@
         ]
       },
       "service": "nextdns",
-      "capability": "block ads, trackers and bad domains at the DNS level for devices on your network",
+      "capability": "filter listed ad, tracker and unwanted domains for devices using it for DNS",
       "anchor": {
         "role": "counter",
         "room": "kitchen",
@@ -519,7 +508,7 @@
       },
       "popup": {
         "title": "The pesto jar joins the list",
-        "body": "The pesto jar is empty again. Hugo adds it to the family’s Jotty list, and Claire sees the new line before she leaves for the shops.",
+        "body": "The pesto jar is empty. Hugo adds it to the shared Jotty checklist. Claire opens the list before heading to the shops.",
         "chips": [
           "Jotty",
           "alternative to Trello"
@@ -558,7 +547,7 @@
       },
       "popup": {
         "title": "A door sticks in Etienne’s game",
-        "body": "A playtester finds a door that won’t open. From the chaise, Etienne logs the bug in Forgejo and keeps the fix alongside it on the Core.",
+        "body": "A playtester reports a stuck door. From the chaise, Etienne logs the bug in Forgejo and saves a proposed patch on the Core.",
         "chips": [
           "Forgejo",
           "alternative to GitHub"
@@ -590,7 +579,7 @@
       },
       "popup": {
         "title": "A note for the playtesters",
-        "body": "By the potting bench, Etienne sends Sparrow two lines of notes. Sparrow drafts a message using the Core’s local model. Etienne reads, edits and sends it himself.",
+        "body": "By the potting bench, Etienne gives the agent two lines of notes. It drafts the playtest message; Etienne reads, edits and sends it himself.",
         "chips": [
           "Hermes"
         ],
@@ -623,7 +612,7 @@
       },
       "popup": {
         "title": "Three caves to show Hugo",
-        "body": "Etienne tests his cave generator in a JupyterLab notebook on the Core. He picks three seeds so Hugo can try the same caves.",
+        "body": "Etienne tests his cave generator in JupyterLab on the Core. He picks three seeds for Hugo to try with the same generator.",
         "chips": [
           "JupyterLab"
         ]
@@ -642,7 +631,7 @@
         ]
       },
       "service": "tody",
-      "capability": "assign and track household chores and recurring tasks, with NFC tag completion",
+      "capability": "assign and track household chores and recurring tasks",
       "anchor": {
         "role": "garden",
         "nth": 0
@@ -653,7 +642,7 @@
       },
       "popup": {
         "title": "Watering joins the household board",
-        "body": "In the front garden, Etienne sets a recurring watering job in Donetick. Hugo ticks it off after school, and Claire sees it done.",
+        "body": "In the front garden, Etienne adds recurring watering to Donetick. After school, Hugo waters the plants and marks the task done for Claire to see.",
         "chips": [
           "Donetick",
           "alternative to Tody"
@@ -691,8 +680,8 @@
         "from": "behind"
       },
       "popup": {
-        "title": "Hugo opens his Steam library",
-        "body": "From his bed, Hugo opens Steam in a browser. Steam Headless runs the session on the Core, where his games are installed.",
+        "title": "Hugo tries a game upstairs",
+        "body": "From his bed, Hugo tries an installed game through Steam Headless in a browser on the home network.",
         "chips": [
           "Steam Headless",
           "alternative to GeForce Now"
@@ -765,7 +754,7 @@
       },
       "popup": {
         "title": "Hugo sends his father the lantern",
-        "body": "Hugo exports his lantern and opens a pull request in Forgejo. Etienne reviews the model and merges the change before lunch.",
+        "body": "Hugo adds his exported lantern to a branch and opens a pull request in Forgejo. Etienne reviews the model and merges the change.",
         "chips": [
           "Forgejo",
           "alternative to GitLab"
@@ -804,7 +793,7 @@
       },
       "popup": {
         "title": "Lea writes the last line herself",
-        "body": "Stuck on a poem’s last line, Lea tries three endings in Obsidian and keeps the one that rhymes. Her notes are plain Markdown files on the Core.",
+        "body": "Lea tries three endings for her poem in Obsidian and chooses the one that rhymes. Her notes are Markdown files on the Core.",
         "chips": [
           "Obsidian",
           "alternative to Notion"
@@ -883,7 +872,7 @@
       },
       "popup": {
         "title": "Lea checks her dinner menu",
-        "body": "On her bed, Lea writes Saturday’s dinner menu in Italian for the family, then checks it in LibreTranslate. Its language models were downloaded once, and the Core does the work.",
+        "body": "On her bed, Lea writes Saturday's dinner menu in Italian, then checks it with LibreTranslate. With the required models installed, translation runs on the Core.",
         "chips": [
           "LibreTranslate",
           "alternative to Google Translate"
@@ -904,26 +893,27 @@
         "eye": "aerial"
       },
       "popup": {
-        "title": "A game and a science project",
-        "body": "Etienne has a door to fix. Lea has a balloon to explain. His code and her article are both on the Companion Core downstairs."
+        "title": "Four people, one Core",
+        "body": "Claire has her invoice. Hugo has shared his lantern, and Lea has her science article. Etienne still has a door patch to test."
       },
       "film": true
     }
   ],
   "closing": {
-    "body": "Keep paperwork, game projects and articles for school on a Companion Core at home. Browse the Companion Hub store and pick your first apps.",
+    "body": "Bring your family's work, play and school projects together. See Companion Core and choose where to begin.",
     "cta": {
       "label": "See Companion Core",
       "url": "https://ci.computer/core"
     }
   },
   "notes": [
-    "The Library Lounge and the Garden Room both answer living and office. Every beat that names a room sets nth: the Library Lounge is first (larger), the Garden Room second.",
-    "The Library Lounge has no desk or TV. Claire anchors on the Core, the chesterfield and the room; the media beat is Koodo Reader at the chesterfield. No beat says TV, screen or desk there.",
-    "The Garden Room has a chaise, a potting bench and an armchair, no desk. Etienne anchors on the chaise (couch, second instance) and the room; the text names only the chaise and the potting bench.",
-    "Hugo’s room has a platform bed and no screen. Beats say laptop and browser, never a screen. Steam carries the Valve-account and graphics-power note.",
-    "Blockbench is told as the Core serving a browser editor; no beat says where its files are saved. Hugo’s export then goes to Forgejo, so its home is the repository.",
-    "Neither companion has Companion Memory connected, so no beat names it. Both agents are Hermes; each beat names who reads and who sends.",
-    "Pi-hole is told as one household resolver the router points at, covering only devices that use it for DNS. No parental-control wording."
+    "Library Lounge and Garden Room both answer living and office, in that order. The lounge Core is on the console beside the chesterfield; no desk or TV is staged there.",
+    "The Garden Room contains a chaise, potting bench and armchair, with no desk. Etienne's digital tasks are narrated; no device operation is demonstrated by the furniture.",
+    "Hugo's play and modelling stops use the platform-bed room. The handoff view shows the Primary Bedroom; the chapter covers his game project and the handoff stays location-neutral.",
+    "The Core serves the Blockbench browser editor. Hugo exports the lantern and adds it to a repository branch; Etienne reviews and merges the contribution.",
+    "Both agents are Hermes and draft from supplied notes. The adults check and send every message. Inference provider selection is not established by the memory flags.",
+    "Koodo Reader's persistent Core library needs a configured local data source. Agent inference routing and Steam game/browser/hardware compatibility remain unverified.",
+    "The scenes are separate family moments. Etienne's door patch is proposed and still needs testing; Hugo's lantern contribution is separate.",
+    "Steam's existing Valve-account and graphics note is retained. The renderer already carries source card notes; no missing disclaimer logic or new audiovisual master is claimed."
   ]
 }

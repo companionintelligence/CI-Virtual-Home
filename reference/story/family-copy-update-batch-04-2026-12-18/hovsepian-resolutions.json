@@ -1,0 +1,161 @@
+{
+  "family": "hovsepian",
+  "resolutions": [
+    {
+      "id": "hovsepian-01",
+      "status": "copy-updated",
+      "change": "Removed both companion name/personality keys, the naming backstory and self-identifying greeting. Draft captions use unnamed agents and chosen local models; human names and operational settings remain.",
+      "evidence": [
+        "content/families/hovsepian.json#/members/0/companion",
+        "content/families/hovsepian.json#/members/1/companion",
+        "content/families/hovsepian.json#/beats/5/popup",
+        "content/families/hovsepian.json#/beats/5/say/text",
+        "content/families/hovsepian.json#/beats/7/popup/body",
+        "content/families/hovsepian.json#/beats/15/popup/body"
+      ]
+    },
+    {
+      "id": "hovsepian-02",
+      "status": "claim-scoped",
+      "change": "Added the existing chat-service transit disclosure to both repeated Hermes task beats so their standalone cuts can retain it. Supplied inputs, sponsor/date checks and human sending remain explicit.",
+      "evidence": [
+        "content/families/hovsepian.json#/beats/5/popup/note",
+        "content/families/hovsepian.json#/beats/7/popup/note",
+        "content/families/hovsepian.json#/beats/15/popup/note",
+        "content/families/hovsepian.json#/notes/2"
+      ]
+    },
+    {
+      "id": "hovsepian-03",
+      "status": "claim-scoped",
+      "change": "Recast the second-copy action as Hagop planning an encrypted Duplicati backup to a separate local disk. Capability and notes require access to selected films and destination, an encrypted job and a restore check.",
+      "evidence": [
+        "content/families/hovsepian.json#/beats/18/capability",
+        "content/families/hovsepian.json#/beats/18/popup/body",
+        "content/families/hovsepian.json#/beats/18/popup/note",
+        "content/families/hovsepian.json#/notes/6"
+      ]
+    },
+    {
+      "id": "hovsepian-04",
+      "status": "claim-scoped",
+      "change": "Nare compares Spanish wording with an English translation before choosing her words. The existing model-download disclosure is unchanged; no grammar guarantee or cultural biography was added.",
+      "evidence": [
+        "content/families/hovsepian.json#/beats/21/popup/body",
+        "content/families/hovsepian.json#/beats/21/popup/note"
+      ]
+    },
+    {
+      "id": "hovsepian-05",
+      "status": "claim-scoped",
+      "change": "Araxi checks her calendar app, synced through Baikal. The short note scopes both-phone sync to connected calendar clients; no invitation workflow was added.",
+      "evidence": [
+        "content/families/hovsepian.json#/beats/10/popup/body",
+        "content/families/hovsepian.json#/beats/10/popup/note",
+        "content/families/hovsepian.json#/notes/7"
+      ]
+    },
+    {
+      "id": "hovsepian-06",
+      "status": "claim-scoped",
+      "change": "Hagop checks any retained driveway footage himself. The card note requires a compatible camera, recording and retention, and preserves that a camera is not included.",
+      "evidence": [
+        "content/families/hovsepian.json#/beats/22/popup/body",
+        "content/families/hovsepian.json#/beats/22/popup/note",
+        "content/families/hovsepian.json#/notes/4"
+      ]
+    },
+    {
+      "id": "hovsepian-07",
+      "status": "copy-updated",
+      "change": "Replaced the store-shopping invitation with exploring Companion Core for drafts, client work and family films. Existing CTA label/URL and engine signoff behavior are preserved.",
+      "evidence": [
+        "content/families/hovsepian.json#/closing/body",
+        "content/families/hovsepian.json#/closing/cta"
+      ]
+    },
+    {
+      "id": "hovsepian-08",
+      "status": "metadata-corrected",
+      "change": "Refreshed the bedroom furnishings note and BookLore reading assumption. Retained no-extra-desk/screen guidance, offscreen science staging and the external-metadata boundary without implying Kindle-library transfer.",
+      "evidence": [
+        "content/families/hovsepian.json#/notes/1",
+        "content/families/hovsepian.json#/notes/3"
+      ]
+    },
+    {
+      "id": "hovsepian-09",
+      "status": "claim-scoped",
+      "change": "Narrowed Jellyfin capability to compatible devices. Kept the warm family-clip selection and added loaded-library/compatible-TV prerequisites while preserving the already-digitised-file boundary.",
+      "evidence": [
+        "content/families/hovsepian.json#/beats/17/capability",
+        "content/families/hovsepian.json#/beats/17/popup/note",
+        "content/families/hovsepian.json#/notes/3"
+      ]
+    },
+    {
+      "id": "B4-SH-01",
+      "status": "copy-updated",
+      "change": "Removed all personal agent identities and traits from authored fields while preserving stable legacy beat IDs, human names, runtime/voice/memory and bounded draft/review/send jobs.",
+      "evidence": [
+        "content/families/hovsepian.json#/members/0/companion",
+        "content/families/hovsepian.json#/members/1/companion",
+        "content/families/hovsepian.json#/beats/5/say/text",
+        "content/families/hovsepian.json#/beats/7/popup/body",
+        "content/families/hovsepian.json#/beats/15/popup/body"
+      ]
+    },
+    {
+      "id": "B4-SH-02",
+      "status": "claim-scoped",
+      "change": "Clarified supplied draft inputs, scan/date checking and manual invoice transcription. Short notes cover calendar clients, media, backup access, camera retention and prepared quiz access without claiming live household setup.",
+      "evidence": [
+        "content/families/hovsepian.json#/beats/7/popup",
+        "content/families/hovsepian.json#/beats/8/popup/body",
+        "content/families/hovsepian.json#/beats/9/popup/body",
+        "content/families/hovsepian.json#/beats/10/popup",
+        "content/families/hovsepian.json#/beats/15/popup",
+        "content/families/hovsepian.json#/beats/17/popup/note",
+        "content/families/hovsepian.json#/beats/18/popup",
+        "content/families/hovsepian.json#/beats/19/popup/note",
+        "content/families/hovsepian.json#/beats/22/popup",
+        "content/families/hovsepian.json#/notes/7"
+      ]
+    },
+    {
+      "id": "B4-SH-03",
+      "status": "copy-updated",
+      "change": "Aligned closing prose with the protected See Companion Core button and /core destination.",
+      "evidence": [
+        "content/families/hovsepian.json#/closing/body",
+        "content/families/hovsepian.json#/closing/cta"
+      ]
+    },
+    {
+      "id": "B4-SH-04",
+      "status": "claim-scoped",
+      "change": "Preserved named first-run/outro participation and the sound narrated offscreen science activity. Added no app demos, More panels, new scenes or assertions of rendered operation; parent owns derived exports and timing.",
+      "evidence": [
+        "content/families/hovsepian.json#/beats/0",
+        "content/families/hovsepian.json#/beats/1",
+        "content/families/hovsepian.json#/beats/2",
+        "content/families/hovsepian.json#/beats/3",
+        "content/families/hovsepian.json#/beats/4",
+        "content/families/hovsepian.json#/beats/20",
+        "content/families/hovsepian.json#/beats/23",
+        "content/families/hovsepian.json#/notes/1"
+      ]
+    }
+  ],
+  "notes": [
+    "pnpm run story:validate -- hovsepian passed: 0 errors, 0 review, 0 warnings; 24 beats; estimated film about 92 seconds and 192 spoken words. Node's experimental type-stripping message is a runtime notice, not a story warning.",
+    "Protected-field comparison against /tmp/ci-batch04-copy-before.json passed. Only text fields and companion name/personality removals changed. House/slug, cast identities/ages/roles/work/archetypes, chapter/beat order and IDs, attribution, app/replaces/with/service, controls/phone structure, anchors/camera/emphasis, film flags and CTA label/URL remain unchanged.",
+    "The existing bake and house/plan hashes match the before snapshot. Named delivery/unpacking/power/network/app-choice setup, the bedroom science beat and outro remain unchanged. No new detail panel, interaction, app, package configuration or geometry was added.",
+    "All nine family findings and B4-SH-01..04 are accounted for. Notes were consolidated into eight entries, each no longer than 240 characters. Existing installation/chat/model-download disclosures and exact service chip contracts are retained.",
+    "Actual app setup remains unverified: selected local providers and messaging access, Joplin/calendar clients, imported books and media library/TV compatibility, Duplicati source/destination/encryption/restore, Frigate camera/recording/retention and Razzia's pinned manager/player flow. No apps were operated or configured.",
+    "Razzia's package seeds a legacy game.json manager password; the current upstream environment-variable difference is not treated as proof of a broken pinned version. No new child-access rule was introduced.",
+    "Parent owns regeneration of all ten derived scene scripts, three character ads, selected film timing, bakes/manifests and Desktop material. No new audiovisual masters or live app demonstrations are claimed.",
+    "Phase-one source and resolutions are saved and frozen. Phase two is limited to the independent Salazar audit.",
+    "Parent final polish uses American English for the requested family brief while preserving all people, actions and metadata. Storage/backup notes state prerequisites without implying a completed live configuration or restore."
+  ]
+}

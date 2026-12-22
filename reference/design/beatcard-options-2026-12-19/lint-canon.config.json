@@ -1,0 +1,13 @@
+{
+  "tokens": "canon/tokens.json",
+  "ignore": [
+    "canon",
+    "assets",
+    "renders"
+  ],
+  "warnIgnore": [
+    "render-options.mts",
+    "capture-scene.mts",
+    "render-review.mts"
+  ]
+}

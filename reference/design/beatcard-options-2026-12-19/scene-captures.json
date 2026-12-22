@@ -1,0 +1,48 @@
+[
+  {
+    "mode": "desktop",
+    "width": 1440,
+    "height": 900,
+    "beat": "ftue-hello",
+    "canvas": {
+      "width": 2880,
+      "height": 1800,
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 900,
+        "top": 0,
+        "right": 1440,
+        "bottom": 900,
+        "left": 0
+      },
+      "parent": "MAIN",
+      "insideChrome": false
+    },
+    "file": "assets/scene-desktop.png"
+  },
+  {
+    "mode": "mobile",
+    "width": 390,
+    "height": 844,
+    "beat": "ftue-hello",
+    "canvas": {
+      "width": 780,
+      "height": 1688,
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844,
+        "top": 0,
+        "right": 390,
+        "bottom": 844,
+        "left": 0
+      },
+      "parent": "MAIN",
+      "insideChrome": false
+    },
+    "file": "assets/scene-mobile.png"
+  }
+]

@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="color-scheme" content="light">
+    <title>Core · device viewer</title>
+    <link rel="preload" href="./assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="./canon/tokens.css">
+    <link rel="stylesheet" href="./canon/site-system.css">
+    <style>
+      @font-face {
+        font-family: "Manrope";
+        src: url("./assets/manrope.woff2") format("woff2");
+        font-style: normal;
+        font-weight: 200 800;
+        font-display: swap;
+      }
+
+      :root { --core-studio-background: var(--cream-ground); }
+      * { box-sizing: border-box; }
+      html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+      body {
+        background: var(--core-studio-background);
+        color: var(--foreground);
+        font-family: var(--font-sans);
+        overscroll-behavior: none;
+      }
+
+      .core-viewer {
+        display: grid;
+        grid-template-rows: minmax(0, 1fr) auto;
+        width: 100%;
+        height: 100vh;
+        height: 100svh;
+        padding-top: env(safe-area-inset-top, 0px);
+      }
+
+      .core-stage { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+      .core-stage canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+        touch-action: none;
+        outline-offset: -3px;
+        cursor: grab;
+      }
+      .core-stage canvas:active { cursor: grabbing; }
+      .core-stage canvas:focus-visible { outline: 2px solid var(--ring); }
+
+      .core-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 12px 24px;
+        padding: 12px max(12px, env(safe-area-inset-right, 0px))
+          max(12px, env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px));
+      }
+      .core-toolbar__group { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
+      .core-control {
+        min-height: 44px;
+        padding: 8px 10px;
+        word-spacing: var(--font-word-spacing);
+        border-color: var(--hairline);
+        transition: none;
+      }
+      .core-control[aria-pressed="true"] {
+        background: var(--primary);
+        border-color: var(--primary);
+        color: var(--primary-foreground);
+      }
+
+      .core-status {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        align-content: center;
+        justify-items: center;
+        margin: 0;
+        padding: 24px;
+        color: var(--muted-foreground);
+        font-size: var(--type-body);
+        line-height: var(--type-body-leading);
+        text-align: center;
+        pointer-events: none;
+      }
+      .core-sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      @media (max-width: 600px) {
+        .core-toolbar { flex-direction: column; gap: 8px; }
+      }
+    </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./site/assets/vendor/three/three.module.min.js",
+          "three/addons/": "./site/assets/vendor/three/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <main class="core-viewer" aria-label="Core device viewer">
+      <div id="core-stage" class="core-stage" aria-busy="true">
+        <p id="core-instructions" class="core-sr-only">Drag or use the arrow keys to orbit. Scroll or pinch to zoom.</p>
+        <p id="core-status" class="core-status core-sr-only" role="status" aria-live="polite">Loading Core.</p>
+      </div>
+      <div class="core-toolbar" role="toolbar" aria-label="Device controls">
+        <div class="core-toolbar__group" role="group" aria-label="Finish">
+          <button type="button" class="ci-btn ci-btn--sm ci-btn--ghost core-control" data-finish="chalk" aria-pressed="true">Chalk</button>
+          <button type="button" class="ci-btn ci-btn--sm ci-btn--ghost core-control" data-finish="charcoal" aria-pressed="false">Charcoal</button>
+        </div>
+        <div class="core-toolbar__group" role="group" aria-label="View">
+          <button type="button" class="ci-btn ci-btn--sm ci-btn--ghost core-control" data-view="perspective" aria-pressed="true">Perspective</button>
+          <button type="button" class="ci-btn ci-btn--sm ci-btn--ghost core-control" data-view="top" aria-pressed="false">Top</button>
+          <button type="button" class="ci-btn ci-btn--sm ci-btn--ghost core-control" data-view="side" aria-pressed="false">Side</button>
+          <button type="button" class="ci-btn ci-btn--sm ci-btn--ghost core-control" data-view="button" aria-pressed="false">Button</button>
+        </div>
+      </div>
+    </main>
+    <script type="module">
+      import('./core-device.js').catch((error) => {
+        delete document.documentElement.dataset.ready;
+        document.documentElement.dataset.error = error.message || String(error);
+        document.querySelector('#core-stage').setAttribute('aria-busy', 'false');
+        const status = document.querySelector('#core-status');
+        status.textContent = 'Unable to start the Core viewer. Reload to try again.';
+        status.classList.remove('core-sr-only');
+        console.error('Core viewer:', error);
+      });
+    </script>
+  </body>
+</html>

@@ -8,12 +8,12 @@ Alternative to Tody · Shots kitchen-recipe → garden-planter
 
 ## On screen
 
-- **Hook** ✎ Who watered the patio herbs?
-- **Subject** ✎ Garden rota
-- **Beat 1** ✎ Kavya took mint
-- **Beat 2** ✎ I took basil
-- **Beat 3** ✎ Set a reminder
-- **Payoff** ✎ Track the next turn on your server.
+- **Hook** ✎ Mint watered. Who’s on basil?
+- **Subject** ✎ Kavya and Ravi’s herbs
+- **Beat 1** ✎ Kavya watered mint
+- **Beat 2** ✎ Ravi takes basil next
+- **Beat 3** ✎ Record the next turn
+- **Payoff** ✎ Kavya’s watering is logged. Ravi takes basil next.
 - **[Button](../shared.md#explore-server-on-a-stick-2856291b)** Explore Server on a Stick
 
 https://ci.computer/store/p/server-on-a-stick
@@ -21,8 +21,8 @@ https://ci.computer/store/p/server-on-a-stick
 ## Voiceover
 
 - **0.63s** ✎ Who watered the mint?
-- **2.54s** ✎ Kavya did. They moved chores from Tody to Donetick.
-- **6.02s** ✎ Their home server keeps score.
+- **2.54s** ✎ Kavya records it in Donetick.
+- **6.02s** ✎ Ravi’s on basil next. A Tody alternative.
 - **[9.49s](../shared.md#signoff-text)** UnCloud your life.
 
 ## Sound captions
@@ -33,8 +33,8 @@ https://ci.computer/store/p/server-on-a-stick
 
 Draft for a cut with synthetic narration. Check the destination and voice credit against the final video.
 
-- **Post** Who watered the patio herbs?
-- **Post** ✎ Kavya watered the mint. Basil is next. The family moved their garden rota from Tody to Donetick on their own server.
+- **Post** Mint watered. Who’s on basil?
+- **Post** ✎ Memos holds Kavya’s watering note. For sharing the turns, she and Ravi try Donetick, a Tody alternative. Kavya records watering the mint; Ravi takes basil next.
 - **[Post](../shared.md#companion-hub-lists-the-app-at-0-other-520cfa0a)** Companion Hub lists the app at $0. Other costs can apply. Check the privacy label.
 - **[Post](../shared.md#uncloud-your-life-compare-alternatives-9f5b6814)** UnCloud your life. Compare alternatives https://hub.ci.computer/store?category=alternatives
 - **Post** Try the interactive scene https://homes.ci.computer/s/donetick

@@ -738,11 +738,11 @@
             {
               "type": "canvas-art",
               "at": [
-                1.42,
+                1.422,
                 -6.05
               ],
               "rot": 270,
-              "y": 1.45,
+              "y": 1.454,
               "w": 1,
               "h": 0.75,
               "motif": "map"
@@ -813,11 +813,11 @@
             {
               "type": "canvas-art",
               "at": [
-                -2.92,
+                -2.912,
                 2.35
               ],
               "rot": 90,
-              "y": 1.5,
+              "y": 1.479,
               "w": 0.9,
               "h": 0.7,
               "motif": "landscape"
@@ -825,11 +825,11 @@
             {
               "type": "canvas-art",
               "at": [
-                -2.92,
-                -3
+                -2.912,
+                -2.865
               ],
               "rot": 90,
-              "y": 1.36,
+              "y": 1.404,
               "w": 1.3,
               "h": 0.85,
               "motif": "mountains"
@@ -842,6 +842,19 @@
               ],
               "rot": 0,
               "h": 1.9
+            },
+            {
+              "type": "wall-art",
+              "artStyle": "contour-hills",
+              "w": 0.74,
+              "h": 0.56,
+              "src": "art@1",
+              "at": [
+                -2.912,
+                -1.4
+              ],
+              "rot": 90,
+              "y": 1.549
             },
             {
               "type": "tray-vignette",
@@ -1076,6 +1089,19 @@
               "color": "#e7dfcc"
             },
             {
+              "type": "wall-art",
+              "artStyle": "stone-balance",
+              "w": 0.74,
+              "h": 0.56,
+              "src": "art@1",
+              "at": [
+                6.922,
+                -5.45
+              ],
+              "rot": 270,
+              "y": 1.549
+            },
+            {
               "type": "pot-on-hob",
               "at": [
                 5.111,
@@ -1264,6 +1290,19 @@
               "w": 0.45
             },
             {
+              "type": "wall-art",
+              "artStyle": "botanical-branch",
+              "w": 0.74,
+              "h": 0.56,
+              "src": "art@1",
+              "at": [
+                8.412,
+                -0.125
+              ],
+              "rot": 270,
+              "y": 1.549
+            },
+            {
               "type": "centerpiece",
               "at": [
                 5.395,
@@ -1418,11 +1457,11 @@
             {
               "type": "canvas-art",
               "at": [
-                8.41,
+                8.412,
                 1.95
               ],
               "rot": 270,
-              "y": 1.5,
+              "y": 1.479,
               "w": 0.9,
               "h": 0.7,
               "motif": "arches"
@@ -1476,6 +1515,19 @@
               "rot": 270,
               "color": "#231d1a",
               "src": "compose@1"
+            },
+            {
+              "type": "wall-art",
+              "artStyle": "sun-study",
+              "w": 0.56,
+              "h": 0.68,
+              "src": "art@1",
+              "at": [
+                1.825,
+                3.112
+              ],
+              "rot": 180,
+              "y": 1.489
             },
             {
               "type": "shoe-row",
@@ -1567,6 +1619,19 @@
                 -6.721
               ],
               "src": "compose@1"
+            },
+            {
+              "type": "wall-art",
+              "artStyle": "paper-cut",
+              "w": 0.74,
+              "h": 0.56,
+              "src": "art@1",
+              "at": [
+                7.078,
+                -5.445
+              ],
+              "rot": 90,
+              "y": 1.549
             },
             {
               "type": "tissue-candle",
@@ -2010,15 +2075,16 @@
             {
               "type": "gallery-wall",
               "at": [
-                -0.6,
-                -2.127
+                1.422,
+                -1.32
               ],
               "w": 1.53,
               "h": 0.842,
               "motifs": "abstract,geometric,line,landscape",
               "color": "#94969b",
-              "y": 1.971,
-              "src": "compose@1"
+              "y": 1.408,
+              "src": "compose@1",
+              "rot": 270
             },
             {
               "type": "area-rug",
@@ -2075,14 +2141,14 @@
             {
               "type": "canvas-art",
               "at": [
-                -2.917,
+                -2.912,
                 1.97
               ],
               "rot": 90,
               "w": 0.88,
               "h": 0.577,
               "motif": "line",
-              "y": 1.45,
+              "y": 1.54,
               "src": "compose@1"
             },
             {
@@ -2443,6 +2509,19 @@
               "src": "compose@1"
             },
             {
+              "type": "wall-art",
+              "artStyle": "colour-arches",
+              "w": 0.74,
+              "h": 0.56,
+              "src": "art@1",
+              "at": [
+                3.878,
+                -3.785
+              ],
+              "rot": 90,
+              "y": 1.549
+            },
+            {
               "type": "nightstand-set",
               "at": [
                 5.014,
@@ -2671,6 +2750,19 @@
               "src": "compose@1"
             },
             {
+              "type": "wall-art",
+              "artStyle": "tidal-lines",
+              "w": 0.74,
+              "h": 0.56,
+              "src": "art@1",
+              "at": [
+                6.278,
+                -1
+              ],
+              "rot": 90,
+              "y": 1.549
+            },
+            {
               "type": "side-set",
               "at": [
                 7.744,
@@ -2740,15 +2832,15 @@
             {
               "type": "wall-art",
               "at": [
-                8.417,
-                1.777
+                8.412,
+                2.594
               ],
               "rot": 270,
               "w": 0.558,
               "h": 0.453,
               "motif": "animal",
               "color": "#98cfc6",
-              "y": 2.052,
+              "y": 1.602,
               "src": "compose@1"
             },
             {

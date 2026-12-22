@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="940" viewBox="0 0 1280 940" role="img" aria-labelledby="title desc"><title id="title">Aurora Villa · Roof Pavilions · Level overview</title><desc id="desc">Top-down source plan, X east/right and Z south/down, in metres. Red indicates suspected placement review, not proven mesh intersection. Current oriented furniture footprints, actual perimeter/partitions/opening frames, source stairs, and recorded family camera paths with numbered rest stops. Camera labels may be displaced by leader lines; small blue dots mark exact eyes.</desc>
+<defs><clipPath id="viewport"><rect x="42" y="132" width="1196" height="650"/></clipPath><clipPath id="camera-clip"><rect x="42" y="132" width="1196" height="650"/></clipPath><pattern id="void" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M-2,2 L2,-2 M0,8 L8,0 M6,10 L10,6" stroke="#bcc4c4" stroke-width="1"/></pattern><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8" fill="#766247"/></marker></defs>
+<style>text{font-family:system-ui,Segoe UI,sans-serif;fill:#203e3e} .small{font-size:12px} .meta{font-size:13px;fill:#526967} .boundary{fill:none;stroke:#a8b8b2;stroke-dasharray:4 4;stroke-width:1} .wall{stroke:#2e4544;stroke-linecap:butt} .glass{stroke:#559eab;stroke-linecap:butt} .path{fill:none;stroke:#2a69b8;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;opacity:.85} a:hover text{text-decoration:underline}</style>
+<rect width="1280" height="940" fill="#f7f6ef"/><text x="42" y="35" font-size="12" letter-spacing="2">FEATURED HOME / SOURCE LAYOUT REVIEW</text><text x="42" y="75" font-size="27" font-weight="650">Aurora Villa · Level overview</text><text x="42" y="105" class="meta">Roof Pavilions (l3), floor Y 6 m · 13 footprint labels · 0 suspected findings · 0 recorded camera stops here</text>
+<g clip-path="url(#viewport)">
+<rect x="118.44" y="398.55" width="224.81" height="287.76" fill="#e9eee7" stroke="none"/>
+<rect x="675.97" y="227.69" width="485.59" height="458.62" fill="#e9eee7" stroke="none"/>
+<rect x="118.44" y="398.55" width="224.81" height="287.76" fill="#f4f4ec" fill-opacity=".75" class="boundary"/>
+<text x="124.44" y="414.55" font-size="10" fill="#789088" opacity=".65">1 · Roof Store</text>
+<rect x="675.97" y="227.69" width="485.59" height="458.62" fill="#f4f4ec" fill-opacity=".75" class="boundary"/>
+<text x="681.97" y="243.69" font-size="10" fill="#789088" opacity=".65">2 · Sky Lounge</text>
+<rect x="968.23" y="245.68" width="175.35" height="175.35" fill="url(#void)" stroke="#8d9a98" stroke-dasharray="4 3"/>
+<line x1="118.44" y1="686.31" x2="343.25" y2="686.31" class="wall" stroke-width="14.39" opacity="1"/>
+<line x1="675.97" y1="686.31" x2="1161.56" y2="686.31" class="wall" stroke-width="14.39" opacity="1"/>
+<line x1="675.97" y1="227.69" x2="1161.56" y2="227.69" class="wall" stroke-width="14.39" opacity="1"/>
+<line x1="118.44" y1="398.55" x2="343.25" y2="398.55" class="wall" stroke-width="14.39" opacity="1"/>
+<line x1="343.25" y1="398.55" x2="343.25" y2="501.96" class="wall" stroke-width="14.39" opacity="1"/>
+<line x1="343.25" y1="582.89" x2="343.25" y2="686.31" class="wall" stroke-width="14.39" opacity="1"/>
+<line x1="1161.56" y1="227.69" x2="1161.56" y2="686.31" class="wall" stroke-width="14.39" opacity="1"/>
+<line x1="118.44" y1="398.55" x2="118.44" y2="686.31" class="wall" stroke-width="14.39" opacity="1"/>
+<line x1="675.97" y1="227.69" x2="675.97" y2="313.12" class="wall" stroke-width="14.39" opacity="1"/>
+<line x1="675.97" y1="394.05" x2="675.97" y2="686.31" class="wall" stroke-width="14.39" opacity="1"/>
+<line x1="343.25" y1="501.96" x2="343.25" y2="582.89" stroke="#f7f6ef" stroke-width="17.085714285714285"/>
+<line x1="343.25" y1="501.96" x2="343.25" y2="582.89" stroke="#80998c" stroke-width="4.945864661654135" />
+<line x1="675.97" y1="313.12" x2="675.97" y2="394.05" stroke="#f7f6ef" stroke-width="17.085714285714285"/>
+<line x1="675.97" y1="313.12" x2="675.97" y2="394.05" stroke="#80998c" stroke-width="4.945864661654135" />
+<polygon points="289.29,501.96 397.2,501.96 397.2,582.89 289.29,582.89" fill="none" stroke="#bd9356" stroke-width="1" stroke-dasharray="3 5" opacity=".6"><title>opening-0: 0.6 m approach on either side</title></polygon>
+<path d="M343.25,582.89 A80.93,80.93 0 0 1 262.32,501.96" fill="none" stroke="#a38960" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="343.25" y1="501.96" x2="262.32" y2="501.96" stroke="#a38960" stroke-width="1.5"/>
+<polygon points="622.02,313.12 729.92,313.12 729.92,394.05 622.02,394.05" fill="none" stroke="#bd9356" stroke-width="1" stroke-dasharray="3 5" opacity=".6"><title>opening-1: 0.6 m approach on either side</title></polygon>
+<path d="M675.97,394.05 A80.93,80.93 0 0 0 756.9,313.12" fill="none" stroke="#a38960" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="675.97" y1="313.12" x2="756.9" y2="313.12" stroke="#a38960" stroke-width="1.5"/>
+<polygon points="968.23,236.68 1148.08,236.68 1148.08,416.53 968.23,416.53" fill="#e3dccb" fill-opacity=".82" stroke="#887456" stroke-width="1.2"/>
+<line x1="972.72" y1="326.61" x2="1143.58" y2="326.61" stroke="#a69578" stroke-width=".8"/>
+<line x1="972.72" y1="326.61" x2="1143.58" y2="326.61" stroke="#a69578" stroke-width=".8"/>
+<line x1="972.72" y1="326.61" x2="1143.58" y2="326.61" stroke="#a69578" stroke-width=".8"/>
+<line x1="972.72" y1="326.61" x2="1143.58" y2="326.61" stroke="#a69578" stroke-width=".8"/>
+<line x1="972.72" y1="326.61" x2="1143.58" y2="326.61" stroke="#a69578" stroke-width=".8"/>
+<line x1="972.72" y1="326.61" x2="1143.58" y2="326.61" stroke="#a69578" stroke-width=".8"/>
+<line x1="972.72" y1="326.61" x2="1143.58" y2="326.61" stroke="#a69578" stroke-width=".8"/>
+<line x1="972.72" y1="326.61" x2="1143.58" y2="326.61" stroke="#a69578" stroke-width=".8"/>
+<line x1="972.72" y1="326.61" x2="1143.58" y2="326.61" stroke="#a69578" stroke-width=".8"/>
+<line x1="972.72" y1="326.61" x2="1143.58" y2="326.61" stroke="#a69578" stroke-width=".8"/>
+<line x1="972.72" y1="326.61" x2="1143.58" y2="326.61" stroke="#a69578" stroke-width=".8"/>
+<line x1="972.72" y1="326.61" x2="1143.58" y2="326.61" stroke="#a69578" stroke-width=".8"/>
+<line x1="972.72" y1="326.61" x2="1143.58" y2="326.61" stroke="#a69578" stroke-width=".8"/>
+<line x1="972.72" y1="326.61" x2="1143.58" y2="326.61" stroke="#a69578" stroke-width=".8"/>
+<line x1="972.72" y1="326.61" x2="1143.58" y2="326.61" stroke="#a69578" stroke-width=".8"/>
+<line x1="972.72" y1="326.61" x2="1143.58" y2="326.61" stroke="#a69578" stroke-width=".8"/>
+<line x1="972.72" y1="326.61" x2="1143.58" y2="326.61" stroke="#a69578" stroke-width=".8"/>
+<line x1="972.72" y1="326.61" x2="1143.58" y2="326.61" stroke="#a69578" stroke-width=".8"/>
+<polyline points="1058.15,326.61 1058.15,326.61" fill="none" stroke="#766247" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="1064.15" y="318.61" class="small" font-weight="700" paint-order="stroke" stroke="#f7f6ef" stroke-width="3">↓ DOWN l2</text>
+<g id="aurora.l3.roof-store.tall-cabinet-1" opacity="1"><title>1.1 · tall-cabinet · Roof Store | /levels/2/rooms/0/items/0</title><polygon points="212.86,679.56 131.92,679.56 131.92,635.77 212.86,635.77" fill="#b7cbc1" fill-opacity=".72" stroke="#6f8c7f" stroke-width="1" /></g>
+<g id="aurora.l3.roof-store.cube-storage-2" opacity="1"><title>1.2 · cube-storage · Roof Store | /levels/2/rooms/0/items/1</title><polygon points="264.11,410.69 332.46,410.69 332.46,445.76 264.11,445.76" fill="#b7cbc1" fill-opacity=".72" stroke="#6f8c7f" stroke-width="1" /></g>
+<g id="aurora.l3.sky-lounge.tv-stand-1" opacity="1"><title>2.1 · tv-stand · Sky Lounge | /levels/2/rooms/1/items/0</title><polygon points="818.05,236.23 963.73,236.23 963.73,278.5 818.05,278.5" fill="#b7cbc1" fill-opacity=".72" stroke="#6f8c7f" stroke-width="1" /></g>
+<g id="aurora.l3.sky-lounge.modular-sectional-2" opacity="1"><title>2.2 · modular-sectional · Sky Lounge | /levels/2/rooms/1/items/1</title><polygon points="1053.11,674.98 784.42,674.98 784.42,504.66 1053.11,504.66" fill="#b7cbc1" fill-opacity=".72" stroke="#6f8c7f" stroke-width="1" /></g>
+<g id="aurora.l3.sky-lounge.ottoman-4" opacity="1"><title>2.4 · ottoman · Sky Lounge | /levels/2/rooms/1/items/3</title><polygon points="927.76,464.19 846.83,464.19 846.83,410.24 927.76,410.24" fill="#b7cbc1" fill-opacity=".72" stroke="#6f8c7f" stroke-width="1" /></g>
+<g id="aurora.l3.sky-lounge.slipper-chair-5" opacity="1"><title>2.5 · slipper-chair · Sky Lounge | /levels/2/rooms/1/items/4</title><polygon points="769.29,480.96 734.06,437.76 788.83,393.09 824.07,436.29" fill="#b7cbc1" fill-opacity=".72" stroke="#6f8c7f" stroke-width="1" /></g>
+<g id="aurora.l3.sky-lounge.nesting-tables-6" opacity="1"><title>2.6 · nesting-tables · Sky Lounge | /levels/2/rooms/1/items/5</title><polygon points="783.52,677.23 729.57,677.23 729.57,618.77 783.52,618.77" fill="#b7cbc1" fill-opacity=".72" stroke="#6f8c7f" stroke-width="1" /></g>
+<g id="aurora.l3.sky-lounge.cube-storage-9" opacity="1"><title>2.9 · cube-storage · Sky Lounge | /levels/2/rooms/1/items/8</title><polygon points="682.71,585.59 682.71,517.25 717.78,517.25 717.78,585.59" fill="#b7cbc1" fill-opacity=".72" stroke="#6f8c7f" stroke-width="1" /></g>
+<g id="aurora.l3.sky-lounge.tripod-floor-lamp-10" opacity="1"><title>2.10 · tripod-floor-lamp · Sky Lounge | /levels/2/rooms/1/items/9</title><polygon points="1153.02,677.77 1108.24,677.77 1108.24,630.2 1153.02,630.2" fill="#b7cbc1" fill-opacity=".72" stroke="#6f8c7f" stroke-width="1" /></g>
+<g id="aurora.l3.sky-lounge.canvas-art-3" opacity="1"><title>2.3 · canvas-art · Sky Lounge | /levels/2/rooms/1/items/2</title><polygon points="850.83,235.61 930.95,235.61 930.95,239.56 850.83,239.56" fill="#bdadcb" fill-opacity=".72" stroke="#796782" stroke-width="1" stroke-dasharray="4 2"/></g>
+<g id="aurora.l3.sky-lounge.wall-art-8" opacity="1"><title>2.8 · wall-art · Sky Lounge | /levels/2/rooms/1/items/7</title><polygon points="683.88,675.07 683.88,567.16 687.48,567.16 687.48,675.07" fill="#bdadcb" fill-opacity=".72" stroke="#796782" stroke-width="1" stroke-dasharray="4 2"/></g>
+<g id="aurora.l3.sky-lounge.wall-art-11" opacity="1"><title>2.11 · wall-art · Sky Lounge | /levels/2/rooms/1/items/10</title><polygon points="952.04,678.39 885.49,678.39 885.49,674.8 952.04,674.8" fill="#bdadcb" fill-opacity=".72" stroke="#796782" stroke-width="1" stroke-dasharray="4 2"/></g>
+<g id="aurora.l3.sky-lounge.globe-lamp-7" opacity="1"><title>2.7 · globe-lamp · Sky Lounge | /levels/2/rooms/1/items/6 | surface host: aurora.l3.sky-lounge.nesting-tables-6</title><polygon points="768.23,659.6 744.85,659.6 744.85,636.4 768.23,636.4" fill="#b5d7e1" fill-opacity=".72" stroke="#4e8ba1" stroke-width="1" /></g>
+<g clip-path="url(#camera-clip)">
+</g>
+<rect x="903.17" y="669.1" width="31.2" height="15" rx="3" fill="#fffef8" opacity=".88"/><text x="918.77" y="680.1" text-anchor="middle" font-size="10.5" font-weight="550" style="fill:#34534c">2.11</text>
+<rect x="673.2299999999999" y="613.61" width="24.9" height="15" rx="3" fill="#fffef8" opacity=".88"/><text x="685.68" y="624.61" text-anchor="middle" font-size="10.5" font-weight="550" style="fill:#34534c">2.8</text>
+<rect x="878.4399999999999" y="230.08" width="24.9" height="15" rx="3" fill="#fffef8" opacity=".88"/><text x="890.89" y="241.08" text-anchor="middle" font-size="10.5" font-weight="550" style="fill:#34534c">2.3</text>
+<rect x="1115.0300000000002" y="646.48" width="31.2" height="15" rx="3" fill="#fffef8" opacity=".88"/><text x="1130.63" y="657.48" text-anchor="middle" font-size="10.5" font-weight="550" style="fill:#34534c">2.10</text>
+<rect x="687.8" y="543.92" width="24.9" height="15" rx="3" fill="#fffef8" opacity=".88"/><text x="700.25" y="554.92" text-anchor="middle" font-size="10.5" font-weight="550" style="fill:#34534c">2.9</text>
+<rect x="744.0899999999999" y="640.5" width="24.9" height="15" rx="3" fill="#fffef8" opacity=".88"/><text x="756.54" y="651.5" text-anchor="middle" font-size="10.5" font-weight="550" style="fill:#34534c">2.6</text>
+<rect x="766.6099999999999" y="429.52" width="24.9" height="15" rx="3" fill="#fffef8" opacity=".88"/><text x="779.06" y="440.52" text-anchor="middle" font-size="10.5" font-weight="550" style="fill:#34534c">2.5</text>
+<rect x="874.8399999999999" y="429.72" width="24.9" height="15" rx="3" fill="#fffef8" opacity=".88"/><text x="887.29" y="440.72" text-anchor="middle" font-size="10.5" font-weight="550" style="fill:#34534c">2.4</text>
+<rect x="906.3199999999999" y="582.32" width="24.9" height="15" rx="3" fill="#fffef8" opacity=".88"/><text x="918.77" y="593.32" text-anchor="middle" font-size="10.5" font-weight="550" style="fill:#34534c">2.2</text>
+<rect x="878.4399999999999" y="249.87" width="24.9" height="15" rx="3" fill="#fffef8" opacity=".88"/><text x="890.89" y="260.87" text-anchor="middle" font-size="10.5" font-weight="550" style="fill:#34534c">2.1</text>
+<rect x="285.84000000000003" y="420.72" width="24.9" height="15" rx="3" fill="#fffef8" opacity=".88"/><text x="298.29" y="431.72" text-anchor="middle" font-size="10.5" font-weight="550" style="fill:#34534c">1.2</text>
+<rect x="159.94" y="650.17" width="24.9" height="15" rx="3" fill="#fffef8" opacity=".88"/><text x="172.39" y="661.17" text-anchor="middle" font-size="10.5" font-weight="550" style="fill:#34534c">1.1</text>
+<line x1="756.54" y1="648" x2="756.54" y2="620" stroke="#34534c" stroke-width=".75" opacity=".65"/>
+<rect x="744.0899999999999" y="612.5" width="24.9" height="15" rx="3" fill="#fffef8" opacity=".88"/><text x="756.54" y="623.5" text-anchor="middle" font-size="10.5" font-weight="550" style="fill:#34534c">2.7</text>
+</g>
+<path d="M48,800 h179.85 m-179.85,-4 v8 m179.85,-8 v8" stroke="#36544a" fill="none" stroke-width="1.5"/><text x="48" y="823" class="small">2 m · X east → · Z south ↓</text><text x="950" y="806" class="small">↑ N (−Z) · body Y up</text>
+<text x="42" y="852" class="small"><tspan fill="#b8202c" font-weight="700">RED = suspected review item</tspan> · sage body · blue surface · purple wall · dashed rug/ceiling · ochre door/stair clearance</text><text x="42" y="874" class="small">Blue path + numbered circles = recorded camera eyes; small dots are exact eye positions. Labels may use leader lines. × = recorded cut.</text><text x="42" y="896" class="small">content/families/halvorsen.bake.json · Source hash matches; no camera-clearance or world-hash revalidation.</text><text x="42" y="920" class="small">↓ l2 / No level above · content/houses/aurora.json · SHA 584979c3759e · furniture label = room number.item number</text>
+<a href="../l2/overview.svg"><text x="940" y="920" class="small" font-weight="700">↓ Open l2</text></a>
+</svg>

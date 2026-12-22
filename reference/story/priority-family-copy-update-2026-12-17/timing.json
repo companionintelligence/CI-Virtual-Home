@@ -1,0 +1,32 @@
+[
+  {
+    "family": "chaudhry",
+    "beforeSeconds": 307.062,
+    "afterSeconds": 324.761,
+    "spatialDataUnchanged": true
+  },
+  {
+    "family": "halvorsen",
+    "beforeSeconds": 310.278,
+    "afterSeconds": 311.078,
+    "spatialDataUnchanged": true
+  },
+  {
+    "family": "iyer",
+    "beforeSeconds": 342.719,
+    "afterSeconds": 347.565,
+    "spatialDataUnchanged": true
+  },
+  {
+    "family": "valdivia",
+    "beforeSeconds": 413.096,
+    "afterSeconds": 415.096,
+    "spatialDataUnchanged": true
+  },
+  {
+    "family": "brennan",
+    "beforeSeconds": 387.993,
+    "afterSeconds": 397.993,
+    "spatialDataUnchanged": true
+  }
+]

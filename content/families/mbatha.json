@@ -25,14 +25,8 @@
       "colour": "chart-1",
       "archetype": "host",
       "companion": {
-        "name": "Fern",
         "runtime": "OpenClaw",
         "job": "Fills in courier and supplier web forms from Thandi’s notes.",
-        "personality": [
-          "warm",
-          "patient",
-          "careful"
-        ],
         "voice": "v-warm-f",
         "memory": false,
         "limits": "Prepares only. Thandi checks each form and sends it herself."
@@ -47,14 +41,8 @@
       "colour": "chart-2",
       "archetype": "builder",
       "companion": {
-        "name": "Acorn",
         "runtime": "OpenClaw",
         "job": "Opens courier tracking pages and lists the late parcels for Sipho.",
-        "personality": [
-          "curious",
-          "gentle",
-          "bright"
-        ],
         "voice": "v-light-m",
         "memory": false,
         "limits": "Lists only. Sipho reads each list and writes any email himself."
@@ -250,15 +238,15 @@
         "framing": "medium"
       },
       "popup": {
-        "title": "Fern says hello",
-        "body": "At the library desk, Thandi greets her new agent, Fern. The reply comes from the Core beside her.",
+        "title": "Thandi tries her agent",
+        "body": "At the library desk, Thandi greets the agent she has chosen. The reply comes from the Companion Core beside her.",
         "chips": [
           "OpenClaw WebCLI"
         ]
       },
       "say": {
         "speaker": "thandi",
-        "text": "Hello, Thandi. I am Fern. Where shall we begin?"
+        "text": "Hello. What would you like help with?"
       },
       "film": true
     },
@@ -352,8 +340,8 @@
         "side": "left"
       },
       "popup": {
-        "title": "Acorn finds the late parcels",
-        "body": "Sipho keeps tracking numbers in Baserow. Acorn checks the numbers against the courier’s tracking pages in its browser. Sipho reads the list and decides who gets an email.",
+        "title": "Sipho checks the late parcels",
+        "body": "Sipho gives his agent tracking numbers from Baserow. It checks the courier’s website for delays. He reads the results and decides which customers need an email.",
         "chips": [
           "Baserow",
           "alternative to Airtable"
@@ -362,7 +350,7 @@
       },
       "say": {
         "speaker": "sipho",
-        "text": "Here are the late parcels. Please read the list before you write."
+        "text": "Here are the tracking results. Please check them before writing."
       }
     },
     {
@@ -482,11 +470,12 @@
       },
       "popup": {
         "title": "The greenhouse lights come on early",
-        "body": "Thandi schedules the greenhouse lights in Home Assistant on the Core. They come on before customers arrive and switch off at closing.",
+        "body": "Thandi sets an opening-hours schedule in Home Assistant for her connected greenhouse lights. They come on before customers arrive and switch off at closing.",
         "chips": [
           "Home Assistant",
           "alternative to Google Home"
-        ]
+        ],
+        "note": "Requires compatible connected lights and a configured schedule and timezone."
       }
     },
     {
@@ -512,8 +501,8 @@
         "side": "left"
       },
       "popup": {
-        "title": "Fern readies the courier booking",
-        "body": "At the console table, Thandi wraps aloes for Monday’s wholesale order. Fern fills in the courier’s booking form, and Thandi checks the slot and sends it herself.",
+        "title": "Thandi checks the courier booking",
+        "body": "Thandi supplies Monday’s booking details from her notes. Her agent fills in the courier’s form while she packs aloes. She checks the slot and submits it herself.",
         "chips": [
           "OpenClaw WebCLI"
         ],
@@ -732,11 +721,12 @@
       },
       "popup": {
         "title": "An order arrives while Thandi cooks",
-        "body": "A pot simmers on the range. Thandi’s phone buzzes. Sipho’s n8n workflow sends new order alerts through ntfy on the Core.",
+        "body": "Thandi cooks while an order alert reaches her subscribed phone. Sipho’s configured n8n workflow connects shop orders to ntfy on the Core.",
         "chips": [
           "n8n",
           "alternative to Zapier"
-        ]
+        ],
+        "note": "Requires a shop trigger and ntfy subscription. Delivery depends on phone and route."
       }
     },
     {
@@ -802,11 +792,12 @@
       },
       "popup": {
         "title": "Why is the stock count off?",
-        "body": "On a lounger, Sipho checks stock figures in JupyterLab. He asks a local model through Open WebUI. By default, the question stays on the Core.",
+        "body": "Sipho pastes stock figures from JupyterLab into Open WebUI, using a model running on the Core. He checks its explanation against his notebook.",
         "chips": [
           "Open WebUI",
           "alternative to ChatGPT"
-        ]
+        ],
+        "note": "Uses their configured local model. Hosted providers have different data routes."
       }
     },
     {
@@ -830,7 +821,7 @@
     }
   ],
   "closing": {
-    "body": "Your customer list, invoices and plant notes can live on a Companion Core at home. Browse the Companion Hub store and pick your first apps.",
+    "body": "See how Companion Core could keep your customer list, invoices and plant notes together at home.",
     "cta": {
       "label": "See Companion Core",
       "url": "https://ci.computer/core"
@@ -839,8 +830,8 @@
   "notes": [
     "The Library has no desk item in the spec (the only desk role is a kids desk upstairs); the Core stands on the hero desk, so Sipho's desk beats anchor on core and room:office.",
     "The Greenhouse has no role furniture: its beats anchor on room:living nth 2 (Living & Dining and the Library come first, bigger rooms first).",
-    "Both companions are OpenClaw (browser errands). Neither has Companion Memory connected, so no beat names it.",
-    "No beat claims the web shop runs on the Core: Sipho's script copies buyers into Twenty and his n8n workflow sends order alerts through ntfy; no beat says how the shop reaches the Core or that the ping stays local.",
-    "Home Assistant: the two pendant lamps stand for network lights; no Zigbee or Bluetooth stick is implied."
+    "Both agents use OpenClaw for browser errands. Neither has Companion Memory connected, so no beat names it.",
+    "Sipho supplies tracking numbers from Baserow; Thandi supplies booking notes. No automatic cross-app access is implied. The web shop is not hosted on the Core. Configured n8n sends ntfy alerts; phone delivery may use external services.",
+    "Home Assistant requires compatible connected lamps and a configured schedule/timezone. The greenhouse has two pendant fixtures; pairing and operation remain unverified. No Zigbee or Bluetooth stick is implied."
   ]
 }

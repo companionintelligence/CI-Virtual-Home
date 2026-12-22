@@ -136,7 +136,7 @@ export function createHouseBuilder(deps) {
     structure.buildCeilings({ spec, put });
     structure.placeRoofs({ spec, kit, palette, put });
     // ---- site (site-build.ts)
-    site.buildSite({ spec, kit, siteKit, put, anchors, water });
+    site.buildSite({ spec, kit, siteKit, put, anchors, water, roofs: placed.filter(o => o.userData.isRoof) });
 
     // ---- the whole house is built: S1's end-of-build hook (kit-build.ts), then the light
     kitb.finishBuild({ spec, defaults: kitb.specDefaults(spec), anchors, kit, placed });

@@ -40,6 +40,8 @@ import { cameraClock } from './camera-clock.js';
 import { displayName } from './home-names.js';
 import { createGlassSwap } from './viewer-glass.js';
 import { bakeStatic, restoreStatic } from './viewer-batch.js';
+import { compactHomeSculta } from './home-sculta.js';
+import { surfaceDetailState } from './featured-surfaces.js';
 import { createFinish } from './viewer-finish.js';
 import { createViewerSky } from './viewer-sky.js';
 import { createViewerWater } from './viewer-water.js';
@@ -1141,6 +1143,14 @@ export function mountViewer(api: Api) {
         surfaceAuditFrozen = false; selectShot(s, { play: false, at }); frame(0); surfaceAuditFrozen = true;
         render(false); return metrics();
       },
+      setCamera({ position, target, fov = 62 }: { position: number[]; target: number[]; fov?: number }) {
+        if (![...position, ...target, fov].every(Number.isFinite) || position.length !== 3 || target.length !== 3 || fov < 10 || fov > 110) throw new RangeError('Invalid audit camera');
+        surfaceAuditFrozen = true;
+        camera.position.fromArray(position); camera.lookAt(new THREE.Vector3(...target)); camera.fov = fov;
+        camera.updateProjectionMatrix(); camera.updateMatrixWorld(true);
+        api.dress({ walls: 'up', roof: 'off' }, camera.position, new THREE.Vector3(...target));
+        render(false); return metrics();
+      },
       render() {
         const auto = renderer.info.autoReset; renderer.info.autoReset = false; renderer.info.reset();
         try { render(false); surfaceAuditFullFrame = true; } finally { renderer.info.autoReset = auto; }
@@ -1289,6 +1299,10 @@ export function mountViewer(api: Api) {
     const bake = () => {
       const t0 = performance.now();   // the player's clock, for the report only: nothing drawn depends on it
       const r = bakeStatic(api.THREE, api.scene);
+      // Keep the audited compact attributes after batching merges static meshes.
+      // The adapter only visits replaced props in the two test homes.
+      const modelStorage = compactHomeSculta({ THREE: api.THREE, roots: api.scene.children, detailState: surfaceDetailState });
+      if (modelStorage.length) (r as any).homeModelStorage = modelStorage;
       r.ms = Math.round((performance.now() - t0) * 10) / 10;
       stat.batch = r;
     };

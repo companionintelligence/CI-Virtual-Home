@@ -98,7 +98,7 @@
 <text x="739.18" y="425.49" fill="#a4c2db" font-family="'Space Grotesk', monospace" font-size="7.5" font-weight="700" text-anchor="middle">FIRE</text>
 </g>
 <g class="item item-canvas-art">
-<rect class="item" x="717.46" y="394.69" width="43.44" height="26.07" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+<rect class="item" x="717.46" y="394.6" width="43.44" height="26.07" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-chesterfield-sofa">
 <rect class="item" x="702.25" y="525.89" width="86.89" height="26.07" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
@@ -137,7 +137,7 @@
 <rect class="item" x="684.87" y="593.23" width="65.17" height="56.48" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-wall-art">
-<rect class="item" x="675.31" y="509.6" width="26.07" height="23.89" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+<rect class="item" x="675.66" y="509.6" width="26.07" height="23.89" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-curtains">
 <rect class="item" x="675.31" y="554.13" width="26.07" height="47.79" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
@@ -150,6 +150,9 @@
 </g>
 <g class="item item-floor-lamp">
 <rect class="item" x="837.41" y="621.64" width="26.07" height="26.07" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+</g>
+<g class="item item-wall-art">
+<rect class="item" x="758.08" y="639.37" width="32.15" height="26.07" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-kitchen-island">
 <rect class="item" x="823.89" y="263.05" width="95.58" height="39.1" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
@@ -183,6 +186,9 @@
 <g class="item item-cube-storage">
 <rect class="item" x="1061.97" y="191.37" width="13.03" height="104.27" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
+<g class="item item-wall-art">
+<rect class="item" x="724.84" y="387.82" width="32.15" height="26.07" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+</g>
 <g class="item item-patterned-rug">
 <rect class="item" x="1038.94" y="428.14" width="117.3" height="117.3" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
@@ -211,7 +217,10 @@
 <rect class="item" x="1136.69" y="419.45" width="26.07" height="26.07" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-triptych">
-<rect class="item" x="1008.53" y="561.95" width="56.48" height="26.07" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+<rect class="item" x="1008.53" y="561.6" width="56.48" height="26.07" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+</g>
+<g class="item item-wall-art">
+<rect class="item" x="1105.85" y="561.17" width="32.15" height="26.07" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-runner-rug">
 <rect class="item" x="899.92" y="430.31" width="39.1" height="130.33" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
@@ -226,7 +235,7 @@
 <rect class="item" x="948.8" y="579.11" width="15.21" height="15.21" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-canvas-art">
-<rect class="item" x="853" y="621.47" width="26.07" height="21.72" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+<rect class="item" x="853.35" y="621.47" width="26.07" height="21.72" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-pampas-vase">
 <rect class="item" x="954.23" y="634.5" width="26.07" height="26.07" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
@@ -241,7 +250,10 @@
 <rect class="item" x="1004.19" y="605.17" width="30.41" height="19.55" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-canvas-art">
-<rect class="item" x="1018.31" y="639.28" width="19.55" height="26.07" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+<rect class="item" x="991.37" y="639.37" width="19.55" height="26.07" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+</g>
+<g class="item item-wall-art">
+<rect class="item" x="986.16" y="568.38" width="32.15" height="26.07" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 </g>
 <g class="room-mark"><rect x="687.87" y="137.89" width="385" height="263.36" fill="none" stroke="#ffb900" stroke-width="1" stroke-dasharray="1,5" opacity="0.7"/><text x="693.87" y="149.89" fill="#ffb900" font-family="'Space Grotesk', monospace" font-size="8.5" font-weight="700" text-anchor="start">PLATFORM +0.40 m</text></g><g class="room-mark"><rect x="865.99" y="407.24" width="206.88" height="13.55" fill="none" stroke="#ffb900" stroke-width="1" stroke-dasharray="1,5" opacity="0.7"/><text x="871.99" y="419.24" fill="#ffb900" font-family="'Space Grotesk', monospace" font-size="8.5" font-weight="700" text-anchor="start">PLATFORM +0.20 m</text></g>

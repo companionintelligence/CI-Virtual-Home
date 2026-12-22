@@ -177,6 +177,9 @@
 <g class="item item-rubber-plant">
 <rect class="item" x="515.84" y="233.46" width="26.25" height="26.25" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
+<g class="item item-wall-art">
+<rect class="item" x="652.12" y="369.96" width="32.38" height="26.25" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+</g>
 <g class="item item-pedestal-sink">
 <rect class="item" x="540.12" y="468.97" width="26.25" height="26.25" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
@@ -258,6 +261,9 @@
 </g>
 <g class="item item-rubber-plant">
 <rect class="item" x="909.16" y="329.98" width="26.25" height="26.25" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+</g>
+<g class="item item-wall-art">
+<rect class="item" x="899.66" y="278.66" width="26.25" height="32.38" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 </g>
 <g class="arch-feature arch-fireplace"><rect class="hearth" x="507.97" y="270.56" width="24.06" height="83.12" rx="3" fill="rgba(200, 157, 85, 0.16)" stroke="#c89d55" stroke-width="1.1"/><rect class="breast" x="509.94" y="277.12" width="18.38" height="70" rx="3" fill="rgba(20, 52, 77, 0.6)" stroke="#72ddd4" stroke-width="1.2"/><text x="520" y="315.12" fill="#c89d55" font-family="'Space Grotesk', monospace" font-size="7.5" font-weight="700" text-anchor="middle">FIRE</text></g>

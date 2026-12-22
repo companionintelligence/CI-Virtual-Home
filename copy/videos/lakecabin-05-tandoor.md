@@ -8,21 +8,21 @@ Alternative to Paprika · Shots kitchen-swap → kitchen-week
 
 ## On screen
 
-- **Hook** ✎ Pancakes for two or the whole cabin?
+- **[Hook](../shared.md#triple-the-pancake-recipe-de493f8f)** Triple the pancake recipe?
 - **Subject** ✎ Blueberry stack
 - **Beat 1** ✎ 2 eggs
 - **Beat 2** ✎ Triple it
 - **Beat 3** ✎ 6 eggs
-- **Payoff** ✎ Feed six from your home cookbook.
+- **Payoff** ✎ Two eggs become six for a larger batch.
 - **[Button](../shared.md#explore-server-on-a-stick-2856291b)** Explore Server on a Stick
 
 https://ci.computer/store/p/server-on-a-stick
 
 ## Voiceover
 
-- **0.63s** ✎ Pancakes for six?
-- **2.54s** ✎ Tandoor Recipes scales the family recipe at home.
-- **6.01s** ✎ Their Paprika alternative says six eggs.
+- **[0.63s](../shared.md#triple-the-pancake-recipe-de493f8f)** Triple the pancake recipe?
+- **2.54s** ✎ Imran scales it in Tandoor Recipes.
+- **6.01s** ✎ His Paprika alternative. Two eggs become six.
 - **[9.49s](../shared.md#signoff-text)** UnCloud your life.
 
 ## Sound captions
@@ -34,8 +34,8 @@ https://ci.computer/store/p/server-on-a-stick
 
 Draft for a cut with synthetic narration. Check the destination and voice credit against the final video.
 
-- **Post** Pancakes for two or the whole cabin?
-- **Post** ✎ The cabin fills up and breakfast jumps from two eggs to six. The family scales its pancake recipe with Tandoor Recipes, a Paprika alternative they host at home.
+- **[Post](../shared.md#triple-the-pancake-recipe-de493f8f)** Triple the pancake recipe?
+- **Post** ✎ A larger pancake batch needs a little arithmetic. Imran tries Tandoor Recipes instead of Paprika and triples the family recipe: two eggs become six.
 - **[Post](../shared.md#companion-hub-lists-the-app-at-0-other-520cfa0a)** Companion Hub lists the app at $0. Other costs can apply. Check the privacy label.
 - **[Post](../shared.md#uncloud-your-life-compare-alternatives-9f5b6814)** UnCloud your life. Compare alternatives https://hub.ci.computer/store?category=alternatives
 - **Post** Try the interactive scene https://homes.ci.computer/s/tandoor

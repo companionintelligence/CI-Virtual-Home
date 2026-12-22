@@ -40,8 +40,8 @@
 - **[Link](../shared.md#start-with-a78c1dbf)** Start with
 - **[Link](../shared.md#valeria-69a6f8fa)** Valeria
 - **Text** Painter, sells prints.
-- **Text** Hazel
-- **Text** is Valeria’s OpenClaw agent. Fills in the framer’s order form in its own browser from Valeria’s list.
+- **[Text](../shared.md#openclaw-agent-dd024b66)** OpenClaw agent
+- **Text** . Fills in the framer’s order form in its own browser from Valeria’s list.
 - **Text** Prepares the form only. Valeria checks every field and presses send.
 - **[H3](../shared.md#rented-before-on-the-core-now-9ba6aabf)** Rented before, on the Core now
 - **[Text](../shared.md#rented-before-984cc25e)** Rented before
@@ -63,15 +63,17 @@
 - **[Link](../shared.md#endurain-5a987420)** Endurain
 - **Text** Rafael in the study nook
 - **H3** Valeria’s order becomes a packing slip
-- **Text** Valeria adds a print order, and a flow Rafael built in n8n writes the packing slip. It runs on the Core, with no connector service in the middle.
+- **Text** Valeria enters a print order into the n8n workflow Rafael built on the Core. She checks its packing slip before packing the prints.
 - **[Link](../shared.md#n8n-636396f0)** n8n
 - **[Text](../shared.md#alternative-to-zapier-e076ea1f)** alternative to Zapier
+- **Text** Order input, slip template and output destination need a configured workflow.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **Text** The hearth room
 - **H3** Valeria replays a canvas in time-lapse
 - **Text** The time-lapse of Valeria’s last canvas plays from Jellyfin on the Core to the wall TV. Rafael asks to see the blue wash again.
 - **[Link](../shared.md#jellyfin-8e03b3c2)** Jellyfin
 - **[Text](../shared.md#alternative-to-plex-cade3e94)** alternative to Plex
+- **Text** Needs a loaded media library and a compatible TV client.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[Text](../shared.md#the-kitchen-c1fe1d9c)** The kitchen
 - **H3** Olive oil and lemons
@@ -80,9 +82,10 @@
 - **[Text](../shared.md#alternative-to-anylist-ac1d2f41)** alternative to AnyList
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** Valeria redraws the sketch
-- **Text** Valeria used Adobe Illustrator for print editions. Today she traces her pencil sketch in Inkscape and saves the vector file on her Core.
+- **Text** Valeria used Adobe Illustrator for print editions. She imports an image of her pencil sketch into Inkscape, traces it and exports the vector file.
 - **[Link](../shared.md#inkscape-8c27d11d)** Inkscape
 - **[Text](../shared.md#alternative-to-adobe-illustrator-eca44534)** alternative to Adobe Illustrator
+- **Text** Export needs a chosen destination; saving on the Core needs a persistent folder.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** Smaller canvas photos
 - **Text** Valeria sends canvas photos from her phone to her laptop over the same Wi-Fi with PairDrop. She makes smaller copies in her browser with Mazanoke.
@@ -90,10 +93,10 @@
 - **[Link](../shared.md#mazanoke-e88a36e5)** Mazanoke
 - **[Text](../shared.md#alternative-to-airdrop-a70343ba)** alternative to AirDrop
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
-- **H3** Valeria checks Hazel’s order form
-- **Text** Six prints need frames. Valeria’s agent, Hazel, fills in the framer’s order form in its own browser. Valeria checks each field and presses send herself.
+- **H3** Valeria checks the order form
+- **Text** Valeria supplies a list of six prints. The agent prepares the framer’s form in its browser. She checks each field and presses send herself.
 - **[Link](../shared.md#openclaw-a7b90ee8)** OpenClaw
-- **[Text](../shared.md#openclaw-reaches-websites-over-your-ho-782b6097)** OpenClaw reaches websites over your home internet.
+- **Text** OpenClaw reaches websites over your home internet. Review needs a shared browser session.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** How to mix that green
 - **Text** Valeria wants the same green for her next print. Beside the easel, she records the mix in Obsidian as a Markdown file on the Core.
@@ -102,10 +105,11 @@
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **Text** Decks and meadow
 - **H3** Friday’s ride gets a route
-- **Text** From the meadow bench, Valeria compares two lake rides in Endurain. She opens the shorter route in Wanderer and adds a boathouse stop for Friday.
+- **Text** From the meadow bench, Valeria compares two recorded lake rides in Endurain. She imports the shorter ride’s file into Wanderer and adds Friday’s boathouse stop.
 - **[Link](../shared.md#endurain-5a987420)** Endurain
 - **[Link](../shared.md#wanderer-fd88a2b9)** Wanderer
 - **[Text](../shared.md#alternative-to-strava-4d0e14dd)** alternative to Strava
+- **Text** Maps and routing use outside services; the ride needs a compatible GPS file.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[H3](../shared.md#real-screenshots-of-6bc05d3b)** Real screenshots of
 - **[H3](../shared.md#valeria-69a6f8fa)** Valeria
@@ -120,8 +124,8 @@
 - **[Link](../shared.md#start-with-a78c1dbf)** Start with
 - **[Link](../shared.md#rafael-b40c2888)** Rafael
 - **Text** Freelance developer.
-- **Text** Aspen
-- **Text** is Rafael’s OpenClaw agent. Reads library release pages in its own browser and lists what changed.
+- **[Text](../shared.md#openclaw-agent-dd024b66)** OpenClaw agent
+- **Text** . Reads library release pages in its own browser and lists what changed.
 - **Text** Reads and lists only. Rafael decides what gets upgraded.
 - **[H3](../shared.md#rented-before-on-the-core-now-9ba6aabf)** Rented before, on the Core now
 - **[Text](../shared.md#rented-before-984cc25e)** Rented before
@@ -146,10 +150,10 @@
 - **[Text](../shared.md#alternative-to-github-723cea80)** alternative to GitHub
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** Which libraries need an upgrade?
-- **Text** Rafael asks Aspen to check three software libraries. Aspen reads the release notes in its browser and summarises the changes. Rafael decides which upgrades to make.
+- **Text** Rafael asks his agent to check three software libraries. It reads the release notes in its browser and summarizes changes. Rafael decides which upgrades to make.
 - **[Link](../shared.md#openclaw-a7b90ee8)** OpenClaw
 - **[Text](../shared.md#scripted-fd4f9ff2)** Scripted
-- **Text** Aspen: “Here is what changed. Please read it before you upgrade.”
+- **Text** Agent: “Here is what changed. Please read it before you upgrade.”
 - **[Text](../shared.md#openclaw-reaches-websites-over-your-ho-782b6097)** OpenClaw reaches websites over your home internet.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** The script skips a day
@@ -157,6 +161,7 @@
 - **[Link](../shared.md#open-webui-771dded9)** Open WebUI
 - **[Link](../shared.md#jupyterlab-52187420)** JupyterLab
 - **[Text](../shared.md#alternative-to-chatgpt-b513be6c)** alternative to ChatGPT
+- **Text** Rafael reviews the suggested test and copies it into JupyterLab.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** One file for a month’s work
 - **Text** Rafael needs to send a month of timesheets with his invoice. He uses Stirling-PDF on the Core to merge them into one attachment.
@@ -168,6 +173,7 @@
 - **Text** On Saturday afternoon, the floor lamp’s smart bulb and the wall TV switch together in a scene Rafael built. Home Assistant itself needs no cloud account.
 - **[Link](../shared.md#home-assistant-2a366abb)** Home Assistant
 - **[Text](../shared.md#alternative-to-google-home-ce8c64e4)** alternative to Google Home
+- **Text** Requires a compatible bulb and TV with local control configured.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[Text](../shared.md#the-kitchen-c1fe1d9c)** The kitchen
 - **H3** Rafael takes the recycling
@@ -176,8 +182,8 @@
 - **[Text](../shared.md#alternative-to-tody-077bc7e9)** alternative to Tody
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **Text** Valeria in the studio loft
-- **H3** The print catalogue
-- **Text** At Valeria’s desk, Rafael adds the smaller photos to a WordPress page. Valeria checks the draft on the Core to see how the prints look.
+- **H3** The print catalog
+- **Text** At Valeria’s desk, Rafael uploads the smaller photos to a WordPress draft. Valeria checks the page on the Core to see how the prints look.
 - **[Link](../shared.md#wordpress-71229789)** WordPress
 - **[Text](../shared.md#alternative-to-squarespace-6bfa7650)** alternative to Squarespace
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
@@ -307,7 +313,7 @@
 - **[Link](../shared.md#next-family-540b4600)** Next family
 - **[Link](../shared.md#the-adler-family-43e9c407)** The Adler family
 - **[H2](../shared.md#signoff-text)** UnCloud your life.
-- **Text** Your drawings, repositories and pantry list can live on a Companion Core at home. Browse the Companion Hub store and pick your first apps.
+- **Text** Explore Companion Core for the art, client work and everyday routines you share. See how it could fit your home.
 - **[Link](../shared.md#compare-alternatives)** Compare alternatives
 - **[Link](../shared.md#core-cta)** See Companion Core
 - **[Link](../shared.md#open-the-picture-at-full-size-f0d3b002)** Open the picture at full size
@@ -390,7 +396,7 @@
 - **aria-label** Watch this moment, Smaller canvas photos
 - **[aria-label](../shared.md#openclaw-on-companion-hub-opens-in-a-n-93da5b8f)** OpenClaw on Companion Hub (opens in a new tab)
 - **[alt](../shared.md#openclaw-webcli-logo-5f77201f)** OpenClaw WebCLI logo
-- **aria-label** Watch this moment, Valeria checks Hazel’s order form
+- **aria-label** Watch this moment, Valeria checks the order form
 - **[aria-label](../shared.md#obsidian-on-companion-hub-opens-in-a-n-294a517f)** Obsidian on Companion Hub (opens in a new tab)
 - **[alt](../shared.md#obsidian-logo-9ab3e5eb)** Obsidian logo
 - **aria-label** Watch this moment, How to mix that green
@@ -441,7 +447,7 @@
 - **aria-label** Watch this moment, Rafael takes the recycling
 - **[aria-label](../shared.md#wordpress-on-companion-hub-opens-in-a-1bc652c9)** WordPress on Companion Hub (opens in a new tab)
 - **[alt](../shared.md#wordpress-logo-e8deafda)** WordPress logo
-- **aria-label** Watch this moment, The print catalogue
+- **aria-label** Watch this moment, The print catalog
 - **[aria-label](../shared.md#libreoffice-on-companion-hub-opens-in-6fcb61ad)** LibreOffice on Companion Hub (opens in a new tab)
 - **[alt](../shared.md#libreoffice-logo-64fde1e2)** LibreOffice logo
 - **aria-label** Watch this moment, A proposal read aloud

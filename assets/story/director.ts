@@ -14,7 +14,7 @@
 import type { RuntimeStory, RuntimeBeat } from './runtime.js';
 import { SIGNOFF } from './types.js';
 import { beatIndexAt } from './runtime.js';
-import { trackFrameAt } from './track.js';
+import { trackFrameAt, powerOf } from './track.js';
 import { composeAt } from './poses.js';
 import { focusRect, placePopup, placeSheet, placeEndCard, leaderTo, panelWidths, sheetLayout, typeFloor, SHEET_MAX_FRAC, type Rect, type CardSize, type SheetVariant, type SheetOut } from './place.js';
 import { placePhoneSheet, PHONE_SHEET_FRAC } from './sheet.js';
@@ -24,6 +24,9 @@ import { Chapters } from './chapters.js';
 import { Announcer, beatAnnouncement, labelCanvas, focusEl, hasFocus } from './a11y.js';
 import { featuredDemo } from './demos.js';
 import { tourMap } from './demo-map.js';
+import { corePowerParts, previewCorePower } from '../core-enclosure.js';
+import { CoreWakeInteraction, coreWakeTime, coreWakePowerAt, isCoreWakeBeat } from './core-wake.js';
+import { mountRacingScreen } from './racing-screen.js';
 import { bindKeys } from './keys.js';
 import { writeBeat, beatInUrl, familyPageUrl, beatFromQuery, memberFromQuery, memberBeat, tourHref } from './url.js';
 
@@ -116,6 +119,8 @@ export class Director {
   private galleryBeat = -1;
   private episode: AbortController | null = null;
   private demo: ReturnType<typeof featuredDemo> = null;
+  private coreWake: CoreWakeInteraction | null = null;
+  private racingScreen: ReturnType<typeof mountRacingScreen> = null;
   private map: ReturnType<typeof tourMap> | null = null;
   private mapButton?: HTMLButtonElement;
   private ticks = 0;
@@ -335,12 +340,16 @@ export class Director {
   }
   /** A person asked to be somewhere: leave free-look, and go (fading, unless the move is a small one inside a beat). */
   private jump(clock: number, fade: boolean): void {
+    this.coreWake?.reset();
+    this.racingScreen?.reset();
     const go = () => this.env.control.seek(Math.max(0, Math.min(1, clock / this.T)));
     if (this.flying) this.env.control.exitFly();
     if (fade) this.crossfade(go); else go();
   }
   /** Go to a beat. Playing: the player carries on from the start of its narration. Paused: it rests on the beat's pose. Stepping (reduced motion): it rests, and the narration plays once. */
   private goBeat(i: number, silentStart = false): void {
+    this.coreWake?.reset();
+    this.racingScreen?.reset();
     const n = this.rs.beats.length;
     if (i >= n) { this.finish(); return; }
     i = Math.max(0, i);
@@ -378,12 +387,16 @@ export class Director {
   }
   /** past the last beat: the end card */
   private finish(): void {
+    this.coreWake?.reset();
+    this.racingScreen?.reset();
     this.env.control.setPlaying(false);
     if (this.flying) this.env.control.exitFly();
     this.env.control.seek(1);
     this.endMode = true;
   }
   private replay(): void {
+    this.coreWake?.reset();
+    this.racingScreen?.reset();
     this.end.show(false); this.endMode = false;
     this.narrator?.stop();
     this.env.control.seek(0);
@@ -592,7 +605,8 @@ export class Director {
       const left = focus && focus.x + focus.w / 2 > o.w / 2;
       out.rect.x = left ? 12 + ins.left : o.w - out.rect.w - 12 - ins.right;
     }
-    this.card.put(out.rect, out.mode, 'where' in out ? (out as SheetOut).where : undefined);
+    this.card.put(out.rect, out.mode, 'where' in out ? (out as SheetOut).where : undefined,
+      out.mode === 'card' ? (out.rect.x + out.rect.w / 2 > o.w / 2 ? 'right' : 'left') : undefined);
     this.place_ = { rect: out.rect, mode: out.mode, subject: focus, ok: out.ok, overlapFocus: out.overlapFocus, slot: out.slot, variant: out.variant, scrolls: out.scrolls, type: out.type, refused: out.refused };
   }
   /** the room between the top bar and the dock: where a card or a panel may stand (px, relative to the player) */
@@ -616,7 +630,7 @@ export class Director {
     const widths = side ? [cap, Math.round(cap * 0.9)].filter((w, k, a) => w >= 260 && a.indexOf(w) === k) : panelWidths(o.w);
     const specs = (widths.length ? widths : [cap]).flatMap((w, k) => [{ w, tight: false, cost: k * 0.4 }, { w, tight: true, cost: k * 0.4 + 0.1 }]);
     const variants: CardSize[] = specs.map(sp => { this.card.setTight(sp.tight); const m = this.card.measure(sp.w, availH); return { w: m.w, h: m.h, full: m.full, type: m.type, cost: sp.cost, tag: `${Math.round(sp.w / o.w * 100)}%${sp.tight ? ' tight' : ''}` }; });
-    const out = placePopup({ vw: o.w, vh: o.h, focus, core, bars, card: variants[0], variants, floor: typeFloor(o.w), phone: false, gap: 18, safe: { top: room.top, right: 12 + ins.right, bottom: 12 + ins.bottom, left: 12 + ins.left } });
+    const out = placePopup({ vw: o.w, vh: o.h, focus, core, bars, card: variants[0], variants, floor: typeFloor(o.w), phone: false, edgeOnly: true, gap: 18, safe: { top: room.top, right: 12 + ins.right, bottom: 12 + ins.bottom, left: 12 + ins.left } });
     this.card.setTight(specs[out.variant].tight);
     return { ...out, type: variants[out.variant].type ?? 0 };
   }
@@ -690,6 +704,8 @@ export class Director {
 
   private enterBeat(i: number): void {
     delete this.env.root.dataset.film;
+    this.coreWake?.dispose(); this.coreWake = null;
+    this.racingScreen?.dispose(); this.racingScreen = null;
     this.demo?.dispose();
     this.demo = null;
     this.beat = i;
@@ -710,6 +726,10 @@ export class Director {
         if (this.card.expanded) this.card.setMore(false);
         this.placedFor = ''; this.replace();
       });
+      this.mountCoreWake(b);
+      this.racingScreen = mountRacingScreen({ THREE: this.env.api.THREE, scene: this.env.api.scene,
+        camera: this.env.api.camera, house: this.env.api.house().id, family: this.env.slug, beat: b,
+        reduced: this.stepMode, document: this.env.root.ownerDocument, requestDraw: () => this.env.control.requestDraw() });
     }
     if (this.demo || i === this.galleryBeat) {
       this.card.addLookAround(() => {
@@ -730,15 +750,48 @@ export class Director {
     if (this.soundOn) { this.narrator?.prefetch(this.clipsFor(i, 3)); this.narrator?.warm(this.clipsFor(i, 2)); }
     this.prevClock = this.clock;
   }
-  private announce(i: number): void { if (!this.episode) this.live.say(beatAnnouncement(this.rs, i)); }
+  private announce(i: number): void {
+    if (!this.episode) this.live.say(beatAnnouncement(this.rs, i) + (this.coreWake ? ' Press the Core power button to wake it.' : ''));
+  }
+
+  private mountCoreWake(b: RuntimeBeat): void {
+    if (!isCoreWakeBeat(b)) return;
+    const { api, control, root } = this.env, power = powerOf(this.rs.track);
+    const core = api.scene.getObjectByName('Companion Core (Hero)'), parts = corePowerParts(core);
+    if (!parts || coreWakeTime(b, b.t0, this.T, power) === null) return;
+    this.coreWake = new CoreWakeInteraction({
+      THREE: api.THREE, ring: parts.bezel, camera: api.camera, canvas: api.canvas,
+      root, host: this.host, card: this.card.el,
+      reduced: this.stepMode, rampMs: (power.ramp || .1) * this.T * 1000,
+      preview: () => {
+        const clock = this.playerClock;
+        return previewCorePower(core, coreWakePowerAt(clock, this.T, power), () =>
+          root.dataset.state === 'ready' && root.dataset.playing !== '1' && !this.flying && !this.endMode &&
+          !this.scrubbed() && this.rs.beats[this.beat] === b && Math.abs(this.playerClock - clock) < .0001);
+      },
+      activate: () => {
+        if (this.rs.beats[this.beat] !== b || this.flying || this.endMode || this.scrubbed() || root.dataset.state !== 'ready') return null;
+        const clock = this.playerClock;
+        if (coreWakeTime(b, clock, this.T, power) === null) return null;
+        // A click previews the native power state at this exact camera pose.
+        // It may pause playback, but never starts it or changes its clock.
+        control.setPlaying(false);
+        return clock;
+      },
+      requestDraw: () => control.requestDraw(),
+      complete: () => this.live.say('The Core is awake. The ring around its power button is lit.', 100),
+      changed: () => { this.placedFor = ''; this.replace(); },
+      returnFocus: () => focusEl(root.querySelector<HTMLElement>('.vh-play')),
+    });
+  }
 
   // ------------------------------------------------------------------ the frame loop
-  private tick = (): void => {
+  private tick = (stamp: number): void => {
     if (this.destroyed) return;
     this.raf = requestAnimationFrame(this.tick);
     this.ticks++;
     const root = this.env.root;
-    if (root.dataset.state !== 'ready') { this.narrator?.pause(); this.audioPaused = true; return; }
+    if (root.dataset.state !== 'ready') { this.racingScreen?.freeze(); this.coreWake?.tick(false, this.playerClock, [], true); this.narrator?.pause(); this.audioPaused = true; return; }
     this.syncShift();
     if (!this.started) return;
     const rs = this.rs, T = this.T;
@@ -785,7 +838,14 @@ export class Director {
     const cardOn = !flying && !this.endMode && (this.stepMode ? true : clock >= showFrom && clock < b.t1 + 0.001);
     if (!flying && this.map) { this.map.dispose(); this.map = null; }
     this.card.show(cardOn);
+    if (this.coreWake) {
+      const help = root.querySelector<HTMLElement>('.vh-help');
+      this.coreWake.tick(cardOn && !this.chapters.isOpen && (!help || help.hidden) && root.dataset.more !== '1',
+        this.playerClock, [...this.barRects(), this.card.box], this.scrubbed(), root.dataset.playing === '1');
+    }
     this.demo?.tick(cardOn && !playing && !this.scrubbed());
+    this.racingScreen?.tick({ seconds: stamp / 1000, clock: this.playerClock, playing,
+      active: cardOn && !this.episode, seeking: this.scrubbed(), flying, hidden: root.ownerDocument.hidden });
     if (this.demo?.isOpen) this.card.aim(null, null, 'sheet');
     else if (cardOn && this.episode) this.aimLeader();
     else if (cardOn) {
@@ -876,8 +936,11 @@ export class Director {
     const live = this.liveSubject();
     if (!live || this.chapters.isOpen) { this.demo?.hidePin(); this.card.aim(null, null, p.mode); return; }
     if (this.demo && !this.playing && !this.chapters.isOpen) {
-      this.demo.aim(live.x + live.w / 2, live.y + live.h / 2);
-      this.card.aim(null, null, 'sheet');
+      const x = live.x + live.w / 2, y = live.y + live.h / 2;
+      this.demo.aim(x, y);
+      // Keep the actionable object pin and connect the edge-docked desktop
+      // card to it. Mobile retains its single pin above the sheet.
+      this.card.aim(p.mode === 'card' ? leaderTo(this.card.box, { x, y, w: 0, h: 0 }) : null, null, p.mode, false);
       return;
     }
     if (p.mode === 'card') this.card.aim(leaderTo(this.card.box, live), null, 'card');
@@ -973,6 +1036,8 @@ export class Director {
     this.resizeObs?.disconnect();
     clearTimeout(this.resizeTimer); clearTimeout(this.fadeTimer);
     this.demo?.dispose();
+    this.coreWake?.dispose(); this.coreWake = null;
+    this.racingScreen?.dispose(); this.racingScreen = null;
     this.map?.dispose(); this.mapButton?.remove();
     this.narrator?.destroy();
     this.card.destroy(); this.end.destroy(); this.chapters.destroy(); this.live.destroy(); this.start?.destroy();

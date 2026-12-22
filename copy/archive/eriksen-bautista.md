@@ -17,24 +17,18 @@ Script source `content/families-retired/eriksen-bautista.json`
 
 - **Work** runs the seed and seedling shop
 
-**Juniper** · OpenClaw
+**Agent** · OpenClaw
 
 - **Job** Opens Grist in its own browser and updates the seedling stock sheet.
-- **[Trait 1](../shared.md#quick-22c72aa8)** quick
-- **[Trait 2](../shared.md#wry-bd01051d)** wry
-- **[Trait 3](../shared.md#bright-a87b3e34)** bright
 - **Limits** Edits one sheet at a time. Tomas checks it.
 
 ### Luz · 38 · parent
 
 - **Work** electrician, on call
 
-**Ramon** · Hermes
+**Agent** · Hermes
 
 - **Job** Drafts the day's job list and callback notes from what Luz texts it.
-- **[Trait 1](../shared.md#gentle-dca13388)** gentle
-- **Trait 2** thoughtful
-- **[Trait 3](../shared.md#patient-2295ff7a)** patient
 - **Limits** Drafts only. Luz sends every message.
 
 ### Marcos · 8 · child
@@ -106,7 +100,7 @@ Script source `content/families-retired/eriksen-bautista.json`
 
 - **Headline** Juniper says hello
 - **Caption** Tomas types a first message to the agent he named Juniper. Juniper answers, and the Core is running.
-- **Dialogue · Juniper** Hello, Tomas. Juniper here. Which sheet first?
+- **Dialogue · Agent** Hello, Tomas. Juniper here. Which sheet first?
 
 ### Chapter 2
 
@@ -128,7 +122,7 @@ Script source `content/families-retired/eriksen-bautista.json`
 - **Headline** Ramon drafts the callbacks
 - **Caption** After a late call-out, Luz texts Ramon the day's visits from the couch. Ramon drafts the callback notes, and Luz sends each one herself.
 - **[Note](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
-- **Dialogue · Ramon** Notes drafted. Please read each one before you send it.
+- **Dialogue · Agent** Notes drafted. Please read each one before you send it.
 
 ### Chapter 3
 
@@ -163,7 +157,7 @@ Script source `content/families-retired/eriksen-bautista.json`
 - **Caption** Seedling stock changes by the hour. Juniper opens Grist in its own browser and updates the sheet from Tomas's counts. Tomas checks it.
 - **[Chip 1](../shared.md#grist-05e7a904)** Grist
 - **[Chip 2](../shared.md#replaces-airtable-de89374b)** replaces Airtable
-- **Dialogue · Juniper** Sheet updated. Please check it.
+- **Dialogue · Agent** Sheet updated. Please check it.
 
 #### 12 · Tomas
 

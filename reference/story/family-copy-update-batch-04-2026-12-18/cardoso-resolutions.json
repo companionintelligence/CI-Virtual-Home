@@ -1,0 +1,151 @@
+{
+  "family": "cardoso",
+  "resolutions": [
+    {
+      "id": "cardoso-01",
+      "status": "copy-updated",
+      "change": "Removed both agent name/personality fields and named prose; kept human names, Hermes, stable IDs and human approval.",
+      "evidence": [
+        "members[0].companion",
+        "members[1].companion",
+        "beats[ftue-hello].popup",
+        "beats[ftue-hello].say.text",
+        "beats[bedroom-rota].popup.body",
+        "beats[kitchen-reply].popup.body"
+      ]
+    },
+    {
+      "id": "cardoso-02",
+      "status": "claim-scoped",
+      "change": "Supplied notes/messages now bound the drafting jobs. The playdate body preserves choice, draft, check and send; author notes scope authorized accounts and a selected local backend.",
+      "evidence": [
+        "members[0].companion.job",
+        "members[1].companion.job",
+        "beats[ftue-hello].capability",
+        "beats[kitchen-reply].capability",
+        "beats[kitchen-reply].popup.body",
+        "notes[2]"
+      ]
+    },
+    {
+      "id": "cardoso-03",
+      "status": "copy-updated",
+      "change": "Tiago supplies his story to Kokoro, generates audio and plays it through his existing phone. The recap describes generation and uploaded photos; the author note identifies the playback device.",
+      "evidence": [
+        "beats[kids-snail].popup.body",
+        "beats[outro-street].popup.body",
+        "notes[1]"
+      ]
+    },
+    {
+      "id": "cardoso-04",
+      "status": "claim-scoped",
+      "change": "The scene now acts on connected lamps. Capability and concise notes limit the example to compatible configured local integrations; actual pairing remains unverified.",
+      "evidence": [
+        "beats[kids-lamps].capability",
+        "beats[kids-lamps].popup.body",
+        "beats[kids-lamps].popup.note",
+        "notes[6]"
+      ]
+    },
+    {
+      "id": "cardoso-05",
+      "status": "claim-scoped",
+      "change": "Beatriz records renewals and sets the broadband reminder; capability no longer promises automatic coverage of every subscription. Notes identify due-date, lead-time and delivery setup while retaining the logo-request caveat.",
+      "evidence": [
+        "beats[bedroom-renewals].capability",
+        "beats[bedroom-renewals].popup.body",
+        "beats[bedroom-renewals].popup.note",
+        "notes[4]"
+      ]
+    },
+    {
+      "id": "cardoso-06",
+      "status": "copy-updated",
+      "change": "The school login is deliberately shared as a household entry; the note requires authorized collection access and compatible clients on this server.",
+      "evidence": [
+        "beats[kitchen-vault].capability",
+        "beats[kitchen-vault].popup.body",
+        "beats[kitchen-vault].popup.note"
+      ]
+    },
+    {
+      "id": "cardoso-07",
+      "status": "copy-updated",
+      "change": "Tiago photographs the snail and uploads its picture. The imported selected pictures are organized into an album, with no automatic album migration or live sync assumed.",
+      "evidence": [
+        "beats[garden-snail].popup.body",
+        "beats[garden-snail].popup.note",
+        "beats[outro-street].popup.body",
+        "notes[7]"
+      ]
+    },
+    {
+      "id": "cardoso-08",
+      "status": "copy-updated",
+      "change": "The closing now invites viewers to see how a Core fits their household, matching the unchanged See Companion Core button and URL.",
+      "evidence": [
+        "closing.body",
+        "closing.cta"
+      ]
+    },
+    {
+      "id": "B4-SH-01",
+      "status": "copy-updated",
+      "change": "Removed digital identities and personality keys throughout the authorized source, retaining operational settings and attribution.",
+      "evidence": [
+        "members[0].companion",
+        "members[1].companion",
+        "beats[ftue-hello]",
+        "beats[bedroom-rota].popup.body",
+        "beats[kitchen-reply].popup.body"
+      ]
+    },
+    {
+      "id": "B4-SH-02",
+      "status": "claim-scoped",
+      "change": "Added the concrete supplied-input, playback, upload and sharing handoffs and concise configuration boundaries without new apps or interactions.",
+      "evidence": [
+        "members[*].companion.job",
+        "beats[bedroom-renewals].popup",
+        "beats[kids-snail].popup.body",
+        "beats[kids-lamps].popup",
+        "beats[kitchen-vault].popup",
+        "beats[kitchen-reply].popup",
+        "beats[garden-snail].popup",
+        "notes"
+      ]
+    },
+    {
+      "id": "B4-SH-03",
+      "status": "copy-updated",
+      "change": "Aligned the closing prose with the existing Core destination; label and URL remain exact.",
+      "evidence": [
+        "closing.body",
+        "closing.cta"
+      ]
+    },
+    {
+      "id": "B4-SH-04",
+      "status": "claim-scoped",
+      "change": "Preserved the warm named first-run participation, existing room actions, all film flags/paths and control structures. Copy makes no claim that captions or stills demonstrate live apps or new media.",
+      "evidence": [
+        "beats[ftue-delivery]",
+        "beats[ftue-unbox]",
+        "beats[ftue-plug-in]",
+        "beats[ftue-join]",
+        "beats[ftue-pick]",
+        "beats[outro-street].popup.body",
+        "notes"
+      ]
+    }
+  ],
+  "notes": [
+    "pnpm run story:validate -- cardoso passed: 24 beats, 0 errors, 0 review findings, 0 warnings and 0 allow-listed. Film speech is 198 words, estimated about 95 seconds.",
+    "Protected-field comparison against /tmp/ci-batch04-copy-before.json passed: house/slug/cast identities and roles, ordering/IDs, attribution, apps/replaces/with/service, anchors/cameras/emphasis, film flags, chips, phone controls, detail-panel presence and CTA label/URL unchanged. First five setup beats and existing sacred disclosure notes are exact.",
+    "Not configured or verified: both authorized chat accounts and selected local inference backend; compatible lamp entities/local integrations and saved scene; Wallos dates/lead time/notification delivery; Vaultwarden client/server pairing, shared collection access and sync; actual audio playback, imported photo library and uploads.",
+    "Only authored copy and this resolution file were written. No app/device operation, geometry change, capture, bake, manifest, render or Desktop export was performed. Existing script/ad/film derivatives require parent regeneration from the approved source.",
+    "Phase-one source and resolution files are final and frozen before the Watanabe read-only audit.",
+    "Parent final polish uses American English for the requested family brief while preserving all people, actions and metadata. Storage/backup notes state prerequisites without implying a completed live configuration or restore."
+  ]
+}

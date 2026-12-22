@@ -39,9 +39,9 @@
 - **[Text](../shared.md#living-loft-73b1c152)** Living loft
 - **[Link](../shared.md#start-with-a78c1dbf)** Start with
 - **[Link](../shared.md#zaid-45e5f36d)** Zaid
-- **Text** Zaid advises small brands on their campaigns from the sofa end of the loft. His client lists, briefs and posting plans sit on the Core, and Pomelo drafts the replies that he reads before he sends them.
-- **Text** Pomelo
-- **Text** is Zaid’s Hermes agent. Drafts client briefs and replies from the context Zaid connected.
+- **Text** Zaid advises small brands on campaigns from the loft's sofa. His Core holds client lists, briefs and posting plans. The agent drafts replies; he reads each one before sending it. Between campaigns, he helps Ximena plan her edition launch.
+- **[Text](../shared.md#hermes-agent-7d817284)** Hermes agent
+- **Text** . Drafts client briefs and replies from the context Zaid connected.
 - **Text** Drafts only. Zaid reads and sends every message.
 - **[H3](../shared.md#rented-before-on-the-core-now-9ba6aabf)** Rented before, on the Core now
 - **[Text](../shared.md#rented-before-984cc25e)** Rented before
@@ -75,30 +75,30 @@
 - **[Item](../shared.md#before-9bb72500)** Before
 - **Item** Zaid kept each client's launches in a separate Airtable base. Finding a free week meant checking four tabs.
 - **[Item](../shared.md#now-fe18013d)** Now
-- **Item** Zaid filters his Baserow table on the Core by date. He can compare bookings for all his clients and spot gaps between launches.
+- **Item** Zaid filters his client launch table in Baserow on the Core. Ximena checks the gaps with him when planning open studios.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
 - **Item** Add a row for each planned launch
 - **Item** Filter by date and look for gaps
-- **Item** Share the table with Ximena
+- **Item** Share the table to plan open studios
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
 - **Text** Baserow lets you build a no-code database for orders, inventory or projects.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **Text** The kitchen and its bar
 - **H3** Thursday's report over breakfast
-- **Text** While breakfast cooks, an n8n workflow on the Core gathers the week's figures into a draft. Zaid checks the report before he sends it.
+- **Text** While breakfast cooks, n8n assembles figures Zaid saved on his Core into a draft. Zaid checks the report before sending it.
 - **[Link](../shared.md#n8n-636396f0)** n8n
 - **[Text](../shared.md#alternative-to-zapier-e076ea1f)** alternative to Zapier
 - **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
 - **[Item](../shared.md#before-9bb72500)** Before
 - **Item** The weekly report was stitched together by a chain of Zapier steps, one for each tool.
 - **[Item](../shared.md#now-fe18013d)** Now
-- **Item** The figures are already on Zaid's Core. A scheduled n8n workflow brings them together each Thursday so he can review the draft before sending it.
+- **Item** Zaid has saved the figures on his Core. Each Thursday, n8n assembles a draft there for him to check before sending.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
-- **Item** Pick the week's numbers
-- **Item** Build the draft report
-- **Item** Read it before it goes anywhere
+- **Item** Choose the week's saved figures
+- **Item** Assemble the draft report
+- **Item** Check each figure, then send the report
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
-- **Text** n8n connects your apps with workflows, and the data stays on your Core.
+- **Text** n8n runs this report workflow on Zaid's Core, using figures he has saved there.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **Text** The kitchen and its bar
 - **H3** Zaid approves each post
@@ -144,32 +144,32 @@
 - **[Item](../shared.md#before-9bb72500)** Before
 - **Item** Zaid used Mailchimp for the subscriber list and kept his briefs and newsletter drafts separately.
 - **[Item](../shared.md#now-fe18013d)** Now
-- **Item** Ghost holds the subscriber list and the issue drafts on the Core. Sending goes through the outside mailer that Zaid connects.
+- **Item** Ghost holds this client's subscriber list and issue drafts on the Core. Zaid sends through the outside mailer he connects.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
 - **Item** Import the client list into Ghost
 - **Item** Write the issue beside its brief
 - **Item** Send it through the connected mailer
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
-- **Text** Ghost publishes a site, a blog or a newsletter you own.
+- **Text** Ghost holds drafts and a subscriber list on your Core; newsletter delivery uses a connected mailer.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
-- **H3** Pomelo drafts the brief
-- **Text** Zaid connects last quarter's messages to Companion Memory. Pomelo uses them to draft the new client brief. Zaid checks every figure and sends the brief himself.
+- **H3** The agent drafts the brief
+- **Text** Zaid shares last quarter's thread through Companion Memory. The agent drafts a client brief. Zaid checks each figure and sends it himself.
 - **[Link](../shared.md#companion-memory-007f97ae)** Companion Memory
 - **[Text](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
 - **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
 - **[Item](../shared.md#before-9bb72500)** Before
 - **Item** A quarterly brief meant digging out last quarter's thread and rebuilding the figures by hand.
 - **[Item](../shared.md#now-fe18013d)** Now
-- **Item** Pomelo draws on the thread Zaid chose to share through Companion Memory. Zaid checks the figures against the messages before sending the brief.
+- **Item** The agent uses the thread Zaid chose to share through Companion Memory. He checks the figures against those messages before sending the brief.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
-- **Item** Ask Pomelo for the quarterly brief
-- **[Item](../shared.md#check-each-figure-against-the-thread-bf8c42d4)** Check each figure against the thread
+- **Item** Ask the agent for the quarterly brief
+- **Item** Check each figure against the thread
 - **Item** Send the brief himself
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
-- **[Text](../shared.md#companion-memory-keeps-your-digital-li-ab08a6b4)** Companion Memory keeps your digital life on your disk, so your agents know your context.
+- **Text** Companion Memory keeps Zaid's chosen context on his disk for the agent to use.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** Finding last year's launch notes
-- **Text** Zaid gives each client a book in BookStack. When a client asks about last year's launch, he searches the chapters for his notes.
+- **Text** Zaid gives each client a book in BookStack. When asked about last year's launch, he searches its pages for his notes.
 - **[Link](../shared.md#bookstack-4b62ec52)** BookStack
 - **[Text](../shared.md#alternative-to-confluence-99e5f649)** alternative to Confluence
 - **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
@@ -179,10 +179,10 @@
 - **Item** Each client has a book on the Core. Zaid can search past launches in BookStack and check the history of a particular page.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
 - **Item** Make a book for each client
-- **Item** Write the launch notes as chapters
+- **Item** Write the launch notes on a page
 - **Item** Search for last year's launch
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
-- **[Text](../shared.md#bookstack-writes-a-wiki-or-a-set-of-ma-bd265bc7)** BookStack writes a wiki or a set of manuals in books, chapters and pages, with search and history.
+- **Text** BookStack organizes wiki pages in books, with optional chapters, search and page history.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** A passage worth keeping
 - **Text** Each book on the shelf has a page in Zaid's Logseq notes. He links a passage to a client brief so he can find it again.
@@ -190,15 +190,15 @@
 - **[Text](../shared.md#alternative-to-notion-a122890a)** alternative to Notion
 - **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
 - **[Item](../shared.md#before-9bb72500)** Before
-- **Item** Zaid wrote reading notes in Notion but kept his client work in separate Markdown files.
+- **Item** Zaid wrote reading notes in Notion and kept his client briefs elsewhere.
 - **[Item](../shared.md#now-fe18013d)** Now
-- **Item** Logseq writes each page as a Markdown file on the Core, with a daily journal and links between the pages.
+- **Item** Zaid keeps his Logseq notes and journal on the Core. He links reading passages to notes for a client brief.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
-- **Item** Open a page for each book
-- **Item** Link a passage from a client brief
-- **Item** Find it again from the journal
+- **Item** Write a page for each book
+- **Item** Link a passage to the brief notes
+- **Item** Find the page again from the journal
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
-- **[Text](../shared.md#logseq-lets-you-write-notes-and-a-dail-25c8c0c2)** Logseq lets you write notes and a daily journal in plain Markdown files.
+- **Text** Logseq keeps local notes, a daily journal and links between pages.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** A chapter between calls
 - **Text** On the sofa, Zaid highlights a passage in Koodo Reader. When he opens the book again, his highlights are there with it.
@@ -212,7 +212,7 @@
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
 - **Item** Add the book to the Core library
 - **Item** Highlight a passage as he reads
-- **Item** Open the highlights from his notes
+- **Item** Open the highlights in Koodo Reader's notes
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
 - **Text** Koodo Reader reads ebooks in your browser, with notes, highlights and text-to-speech.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
@@ -244,9 +244,9 @@
 - **[Text](../shared.md#desk-workshop-a965c159)** Desk & workshop
 - **[Link](../shared.md#start-with-a78c1dbf)** Start with
 - **[Link](../shared.md#ximena-eabb1160)** Ximena
-- **Text** Ximena photographs for clients and pulls screen prints at the bench beside the Core. Her shoots, line art and press papers sit on the Core, and Cacao checks supplier stock pages for the paper she names.
-- **Text** Cacao
-- **Text** is Ximena’s OpenClaw agent. Checks supplier stock pages for the paper Ximena names and lists what it finds.
+- **Text** Ximena photographs for clients and pulls screen prints at the bench beside the Core. Her shoots, line art and press papers sit on the Core. The agent checks supplier stock pages for the paper she names. She reviews the results and places each order.
+- **[Text](../shared.md#openclaw-agent-dd024b66)** OpenClaw agent
+- **Text** . Checks supplier stock pages for the paper Ximena names and lists what it finds.
 - **Text** One page at a time. Ximena reads the list and places the order herself.
 - **[H3](../shared.md#rented-before-on-the-core-now-9ba6aabf)** Rented before, on the Core now
 - **[Text](../shared.md#rented-before-984cc25e)** Rented before
@@ -270,7 +270,7 @@
 - **[Link](../shared.md#mstream-cffb7011)** mStream
 - **[Link](../shared.md#photoprism-9f06965b)** PhotoPrism
 - **H3** One layer for each ink
-- **Text** Ximena used to draw in Adobe Illustrator. In Inkscape she gives each ink its own layer and saves all three on her Core.
+- **Text** Ximena used to draw in Adobe Illustrator. In Inkscape, each ink has its own layer. She saves one drawing with all three ink layers on her Core.
 - **[Link](../shared.md#inkscape-8c27d11d)** Inkscape
 - **[Text](../shared.md#alternative-to-adobe-illustrator-eca44534)** alternative to Adobe Illustrator
 - **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
@@ -283,7 +283,7 @@
 - **Item** Give each ink its own layer
 - **Item** Save the drawing beside the shoot
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
-- **[Text](../shared.md#inkscape-draws-logos-diagrams-and-line-beb2cf45)** Inkscape draws logos, diagrams and line art as vector graphics, in your browser.
+- **Text** Inkscape draws logos, diagrams and line art as vector graphics, in your browser.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** The open studios poster
 - **Text** Ximena sets the words “Open Studios” beneath her drawing in Penpot. Zaid checks the address over her shoulder before she exports the poster.
@@ -291,13 +291,13 @@
 - **[Text](../shared.md#alternative-to-figma-bf746094)** alternative to Figma
 - **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
 - **[Item](../shared.md#before-9bb72500)** Before
-- **Item** The poster lived in Figma, and each proof went to the printer as an export from that one file.
+- **Item** Ximena laid out the poster in Figma and exported each version from the same file.
 - **[Item](../shared.md#now-fe18013d)** Now
-- **Item** Ximena keeps the poster layout on the Core in Penpot. She can adjust the type and export a fresh print file from the same design.
+- **Item** Ximena keeps the poster layout in Penpot on the Core. She adjusts the type and exports another poster file.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
 - **Item** Open the poster layout in Penpot
 - **Item** Set the title and address below the drawing
-- **Item** Export the print file
+- **Item** Export the poster file
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
 - **Text** Penpot is a web-based design tool that you host yourself, for design and prototyping.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
@@ -318,25 +318,25 @@
 - **Text** FreeCut edits multi-track video in your browser and uses WebGPU on the device you edit on.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** Two suppliers have Ximena's paper
-- **Text** Ximena gives Cacao the sheet size she needs. It checks three suppliers' websites one by one. She reviews the list before ordering the paper herself.
+- **Text** Ximena gives the agent her sheet size. It checks three suppliers' websites, one at a time. She reviews the list and orders the paper herself.
 - **[Link](../shared.md#openclaw-a7b90ee8)** OpenClaw
 - **[Text](../shared.md#scripted-fd4f9ff2)** Scripted
-- **Text** Cacao: “Two suppliers have that size in stock. Here's the list.”
+- **Text** Agent: “Two suppliers have that size in stock. Here's the list.”
 - **[Text](../shared.md#openclaw-reaches-websites-over-your-ho-782b6097)** OpenClaw reaches websites over your home internet.
 - **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
 - **[Item](../shared.md#before-9bb72500)** Before
 - **Item** Comparing paper suppliers meant opening each website in turn and keeping the sizes and prices in her head.
 - **[Item](../shared.md#now-fe18013d)** Now
-- **Item** Cacao opens each supplier's page in its browser and lists what is in stock. Ximena compares the list and orders herself.
+- **Item** The agent opens each supplier's page in its browser and lists what is in stock. Ximena compares the list and orders herself.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
 - **Item** Type the sheet size she wants
-- **Item** Let Cacao check each supplier's page
+- **Item** Let the agent check each supplier's page
 - **Item** Read the list, then order herself
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
 - **[Text](../shared.md#openclaw-is-an-agent-with-browser-auto-533348a8)** OpenClaw is an agent with browser automation and tool use, running in a sandboxed app on your Core.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** Matching ink to paper
-- **Text** Ximena gathers pictures of paper samples and ink swatches on a shared tldraw board. She groups them by paper to choose colours for the autumn run.
+- **Text** Ximena gathers pictures of paper samples and ink swatches on a shared tldraw board. She groups them by paper to choose colors for the autumn run.
 - **[Link](../shared.md#tldraw-c5c4f383)** tldraw
 - **[Text](../shared.md#alternative-to-miro-b4b46550)** alternative to Miro
 - **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
@@ -349,58 +349,58 @@
 - **Item** Group the samples by paper
 - **Item** Pick the palette and note its name
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
-- **[Text](../shared.md#tldraw-is-a-shared-whiteboard-on-an-in-01138ed5)** tldraw is a shared whiteboard on an infinite canvas.
+- **Text** tldraw is a shared whiteboard on an infinite canvas.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **Text** The kitchen and its bar
 - **H3** Framing costs for the gallery
-- **Text** In the kitchen, Ximena checks the framing costs against her quote. Invoice Ninja keeps both with the invoice she sends to the gallery.
+- **Text** At the kitchen counter, Ximena adds framing costs in Invoice Ninja and checks them against her quote. She sends the gallery the finished invoice.
 - **[Link](../shared.md#invoice-ninja-423cd012)** Invoice Ninja
 - **[Text](../shared.md#alternative-to-freshbooks-56bf74d1)** alternative to FreshBooks
 - **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
 - **[Item](../shared.md#before-9bb72500)** Before
 - **Item** Each invoice was rebuilt from the last one in FreshBooks, and the sale lived in a separate spreadsheet.
 - **[Item](../shared.md#now-fe18013d)** Now
-- **Item** Invoice Ninja keeps the quote, the invoice and the expenses for each sale together on the Core.
+- **Item** Invoice Ninja keeps the quote, invoice and expenses for each sale on the Core. Ximena checks the framing line before sending.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
 - **Item** Start from the quote
-- **Item** Add the framing costs
+- **Item** Add and check the framing costs
 - **Item** Send the invoice to the gallery
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
 - **[Text](../shared.md#invoice-ninja-sends-invoices-and-quote-4d6433dd)** Invoice Ninja sends invoices and quotes and tracks expenses and time.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **Text** The kitchen and its bar
 - **H3** A signature at the breakfast bar
-- **Text** At the breakfast bar, the framer from the next bay signs Ximena's commission on a tablet using Docuseal. Ximena saves the signed PDF on her Core.
+- **Text** At the breakfast bar, the next-bay framer signs Ximena's framing commission in Docuseal on a tablet. Ximena saves the signed PDF on her Core.
 - **[Link](../shared.md#docuseal-b09d2d6a)** Docuseal
 - **[Text](../shared.md#alternative-to-docusign-0213f724)** alternative to DocuSign
 - **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
 - **[Item](../shared.md#before-9bb72500)** Before
-- **Item** Each commission went out through DocuSign, and the signed copy waited in an email to be saved.
+- **Item** The framing commission went through DocuSign. Ximena had to save the signed copy from an email.
 - **[Item](../shared.md#now-fe18013d)** Now
 - **Item** The framer signs the PDF in person on the loft's home network. Ximena saves the signed copy in the commission folder on her Core.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
-- **Item** Fill in the commission PDF
-- **Item** Hand over the tablet
-- **Item** Find the signed copy in the folder
+- **Item** Fill in the framing commission PDF
+- **Item** Hand the framer the tablet
+- **Item** Save the signed PDF in the commission folder
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
 - **[Text](../shared.md#docuseal-fills-and-signs-pdf-forms-on-21c9d713)** Docuseal fills and signs PDF forms on any device, from your own Core.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **Text** The sofa and the shelves
 - **H3** Three papers, the same red
-- **Text** Ximena used Midjourney to try paper textures. This time she keeps the artwork on her Core. With ComfyUI she compares the same red on ivory, kraft and linen.
+- **Text** Ximena uses ComfyUI for texture ideas. These illustrated paper mock-ups compare the same red on ivory, kraft and linen. She prefers linen for the open studios poster.
 - **[Link](../shared.md#comfyui-a96e259b)** ComfyUI
 - **[Text](../shared.md#alternative-to-midjourney-293ead20)** alternative to Midjourney
 - **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
 - **[Item](../shared.md#before-9bb72500)** Before
-- **Item** Ximena used Midjourney to try paper textures. For this poster, she wants to compare papers with the same artwork and ink.
+- **Item** Ximena tried paper textures in Midjourney. For the open studios poster, she wants ideas using the same drawing and red.
 - **[Item](../shared.md#now-fe18013d)** Now
-- **Item** Ximena prepares three proofs with ComfyUI on her Core. She compares the red ink on ivory, kraft and linen before choosing a paper.
+- **Item** These illustrated paper mock-ups keep the drawing and red the same. Ximena compares ivory, kraft and linen, then chooses linen.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
-- **Item** Keep the artwork and red ink the same
-- **Item** Compare the three paper textures
-- **Item** Save the favourite with the poster files
+- **Item** Compare ivory, kraft and linen
+- **Item** Pin a favorite paper
+- **Item** Compare it with Ximena's linen choice
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
-- **[Text](../shared.md#comfyui-generates-images-with-node-bas-4b5df227)** ComfyUI generates images with node-based pipelines on your own AMD GPU.
+- **Text** ComfyUI uses node-based image-generation workflows for ideas such as paper textures.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **Text** Up the ladder-stair
 - **H3** Weekday playlists, weekend records
@@ -435,7 +435,7 @@
 - **Item** Add the pictures to the library
 - **Item** Browse the set by date
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
-- **[Text](../shared.md#photoprism-browses-and-shares-your-pho-9b4a87a6)** PhotoPrism browses and shares your photo library, with automatic tagging, without uploading it anywhere.
+- **Text** PhotoPrism organizes Ximena's photos on her Core, with browsing by date and automatic tags.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[H3](../shared.md#real-screenshots-of-6bc05d3b)** Real screenshots of
 - **[H3](../shared.md#ximena-eabb1160)** Ximena
@@ -462,19 +462,19 @@
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **Text** The sofa and the shelves
 - **H3** One dashboard for the lamps
-- **Text** From the sofa, they open a GlassHome dashboard on a phone. They built it by dragging a widget into place for each lamp.
+- **Text** From the sofa, they open their GlassHome lamp dashboard on a phone. They arranged the widgets together, one for each lamp.
 - **[Link](../shared.md#glasshome-a8e69876)** GlassHome
 - **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
 - **[Item](../shared.md#before-9bb72500)** Before
-- **Item** Each lamp was switched on at the lamp, one after another.
+- **Item** Their lamps already connect to the loft's home controls. They still walk around to switch each one on.
 - **[Item](../shared.md#now-fe18013d)** Now
-- **Item** GlassHome puts the lamps on one dashboard that was built by dragging widgets, with no YAML to write.
+- **Item** They arrange a GlassHome dashboard for those lamps by dragging widgets. The phone brings their existing controls into one view.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
-- **Item** Drag a widget for each lamp
-- **Item** Group them by room
+- **Item** Drag a widget for each connected lamp
+- **Item** Group the widgets by room
 - **Item** Open the dashboard on a phone
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
-- **Text** GlassHome designs a dashboard by dragging widgets, with no YAML. Your entity data stays on your network.
+- **Text** GlassHome arranges existing lamp controls on a dashboard by dragging widgets, with no YAML to write.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **Text** Up the ladder-stair
 - **H3** Getting ready for open studios
@@ -483,12 +483,12 @@
 - **[Text](../shared.md#alternative-to-trello-53846213)** alternative to Trello
 - **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
 - **[Item](../shared.md#before-9bb72500)** Before
-- **Item** The weekend jobs lived on a Trello board that only one of them had set up, so the other asked what was left.
+- **Item** Only one partner had set up the weekend Trello board. The other kept asking which jobs were left.
 - **[Item](../shared.md#now-fe18013d)** Now
 - **Item** Jotty keeps the checklist and the board on the Core, shared between both of them.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
 - **Item** Make a column for each kind of job
-- **Item** Share the board with both phones
+- **Item** Share the board with each other
 - **Item** Move a card when the job is done
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
 - **Text** Jotty is a lightweight checklist and notes app with Kanban boards and sharing.
@@ -514,7 +514,7 @@
 - **[H3](../shared.md#afternoon-fb847b43)** Afternoon
 - **[Item](../shared.md#x-4b68ab38)** X
 - **[Text](../shared.md#ximena-eabb1160)** Ximena
-- **Text** Cacao checks paper stock after lunch.
+- **Text** The agent checks Ximena's paper stock after lunch.
 - **Link** Two suppliers have Ximena's paper
 - **[Item](../shared.md#z-bbeebd87)** Z
 - **[Text](../shared.md#zaid-45e5f36d)** Zaid
@@ -528,7 +528,7 @@
 - **Text** Ximena props the finished set against the brick.
 - **Link** Prints in daylight
 - **[H2](../shared.md#the-home-36476585)** The home
-- **Text** A converted brick warehouse on a city street, with tall steel-framed windows under a deep parapet. The loft takes the west bay: one tall room, a kitchen along the back wall and a sleeping platform up a ladder-stair. A walled court lies behind.
+- **Text** A converted brick warehouse on a city street, with tall steel-framed windows under a deep parapet. The west bay has one tall room, a kitchen at the back and a sleeping platform up a ladder-stair. A walled court lies behind.
 - **[Item](../shared.md#2-storeys-9c1a3a41)** 2 storeys
 - **[Item](../shared.md#52-m-70341e1d)** 52 m²
 - **Item** 6 rooms
@@ -674,7 +674,7 @@
 - **[Link](../shared.md#next-family-540b4600)** Next family
 - **[Link](../shared.md#the-halvorsen-family-8b392011)** The Halvorsen family
 - **[H2](../shared.md#signoff-text)** UnCloud your life.
-- **Text** Which part of your next project would you keep in the studio? Compare creative apps in Companion Hub.
+- **Text** Your artwork and client drafts, together at home. Explore Companion Core.
 - **[Link](../shared.md#compare-alternatives)** Compare alternatives
 - **[Link](../shared.md#core-cta)** See Companion Core
 - **[Link](../shared.md#open-the-picture-at-full-size-f0d3b002)** Open the picture at full size
@@ -761,7 +761,7 @@
 - **aria-label** Watch this moment, The client newsletter
 - **[aria-label](../shared.md#companion-memory-on-companion-hub-open-2b5b826f)** Companion Memory on Companion Hub (opens in a new tab)
 - **[alt](../shared.md#companion-memory-logo-faef91d9)** Companion Memory logo
-- **aria-label** Watch this moment, Pomelo drafts the brief
+- **aria-label** Watch this moment, The agent drafts the brief
 - **[aria-label](../shared.md#bookstack-on-companion-hub-opens-in-a-5350718b)** BookStack on Companion Hub (opens in a new tab)
 - **[alt](../shared.md#bookstack-logo-325c8a00)** BookStack logo
 - **aria-label** Watch this moment, Finding last year's launch notes

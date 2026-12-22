@@ -1,25 +1,384 @@
 {
   "aurora": {
     "l1.01": {
-      "input": "fbb505798608d463689596db",
+      "input": "3875bdf785b8217b45288e76",
       "changes": {
-        "hob:0": {"y": 0.912}
-      }
+        "hob:0": {
+          "type": "pot-on-hob",
+          "at": [
+            -2.519,
+            -4.625
+          ],
+          "y": 0.912,
+          "variant": 1
+        },
+        "lamp:0": {
+          "type": "mushroom-lamp",
+          "at": [
+            -1.19,
+            -2.875
+          ],
+          "y": 0.9
+        },
+        "counters:0": {
+          "type": "tea-towel",
+          "at": [
+            0.064,
+            -4.725
+          ],
+          "y": 0.9,
+          "variant": 1
+        },
+        "counters:1": {
+          "type": "kettle-and-mug",
+          "at": [
+            -1.552,
+            -4.755
+          ],
+          "y": 0.9,
+          "variant": 0
+        },
+        "counters:2": {
+          "type": "cutting-board-set",
+          "at": [
+            -3.883,
+            -4.735
+          ],
+          "y": 0.9,
+          "variant": 2
+        },
+        "counters:3": {
+          "type": "canister-trio",
+          "at": [
+            -3.239,
+            -4.795
+          ],
+          "y": 0.9,
+          "variant": 0
+        },
+        "counters:4": {
+          "type": "bread-bin",
+          "at": [
+            -4.695,
+            -4.727
+          ],
+          "y": 0.9,
+          "variant": 0
+        },
+        "counters:5": {
+          "type": "utensil-crock",
+          "at": [
+            -4.381,
+            -4.791
+          ],
+          "y": 0.9,
+          "variant": 0
+        },
+        "counters:6": {
+          "type": "oil-pair",
+          "at": [
+            1.029,
+            -4.576
+          ],
+          "y": 0.9,
+          "variant": 0
+        },
+        "windows:0": {
+          "type": "cafe-curtain",
+          "at": [
+            -0.942,
+            -4.916
+          ],
+          "w": 0.815,
+          "h": 0.955,
+          "y": 0.695,
+          "color": "#e1dccd"
+        },
+        "windows:1": {
+          "type": "cafe-curtain",
+          "at": [
+            0.043,
+            -4.916
+          ],
+          "w": 0.815,
+          "h": 0.955,
+          "y": 0.695,
+          "color": "#e1dccd"
+        }
+      },
+      "order": [
+        "hob:0",
+        "lamp:0",
+        "counters:0",
+        "counters:1",
+        "counters:2",
+        "counters:3",
+        "counters:4",
+        "counters:5",
+        "counters:6",
+        "windows:0",
+        "windows:1"
+      ],
+      "artLayout": 1
     },
     "l1.03": {
-      "input": "43cd3068c0aaf0aaf1b56289",
+      "input": "7a37828117960f3a2f3ba3b9",
       "changes": {
-        "entry:0": {"at": [2, 4.13]},
-        "entry:1": {"at": [-0.03, 4.33]}
+        "entry:0": {
+          "type": "door-mat",
+          "at": [
+            2,
+            4.13
+          ],
+          "rot": 180,
+          "w": 0.9,
+          "d": 0.45
+        },
+        "entry:1": {
+          "type": "shoe-row",
+          "at": [
+            -0.03,
+            4.33
+          ],
+          "rot": 180
+        }
+      },
+      "order": [
+        "entry:0",
+        "entry:1"
+      ],
+      "artLayout": 1
+    },
+    "l1.02": {
+      "artLayout": 1,
+      "input": "8d83d1b5009a940f7374abb3",
+      "order": [
+        "table:0",
+        "table:1",
+        "table:2",
+        "table:3",
+        "table:4",
+        "table:5",
+        "table:6"
+      ],
+      "changes": {
+        "table:0": {
+          "type": "candle-trio",
+          "at": [
+            1.429,
+            0.9
+          ],
+          "rot": 90,
+          "y": 0.75,
+          "variant": 1
+        },
+        "table:1": {
+          "type": "candle-trio",
+          "at": [
+            1.594,
+            0.4
+          ],
+          "rot": 90,
+          "y": 0.75,
+          "variant": 0
+        },
+        "table:2": {
+          "type": "place-setting",
+          "at": [
+            1.285,
+            1.881
+          ],
+          "rot": 270,
+          "y": 0.75,
+          "variant": 1
+        },
+        "table:3": {
+          "type": "place-setting",
+          "at": [
+            1.285,
+            -0.119
+          ],
+          "rot": 270,
+          "y": 0.75,
+          "variant": 1
+        },
+        "table:4": {
+          "type": "place-setting",
+          "at": [
+            1.916,
+            1.919
+          ],
+          "rot": 90,
+          "y": 0.75,
+          "variant": 0
+        },
+        "table:5": {
+          "type": "place-setting",
+          "at": [
+            1.916,
+            0.919
+          ],
+          "rot": 90,
+          "y": 0.75,
+          "variant": 1
+        },
+        "table:6": {
+          "type": "place-setting",
+          "at": [
+            1.916,
+            -0.081
+          ],
+          "rot": 90,
+          "y": 0.75,
+          "variant": 1
+        }
       }
     }
   },
   "epiphany": {
     "l1.05": {
-      "input": "edecb5bfc8c2230279babd15",
+      "input": "81c67c115456c178762f73d9",
       "changes": {
-        "counters:5": {"at": [2.056, -5.747]},
-        "island:0": {"at": [2.875, -3.356]}
+        "hob:0": {
+          "type": "pot-on-hob",
+          "at": [
+            4.281,
+            -5.625
+          ],
+          "y": 0.918,
+          "variant": 1
+        },
+        "lamp:0": {
+          "type": "mushroom-lamp",
+          "at": [
+            3.53,
+            -3.55
+          ],
+          "y": 0.945
+        },
+        "counters:0": {
+          "type": "tea-towel",
+          "at": [
+            2.584,
+            -5.453
+          ],
+          "y": 0.9,
+          "variant": 0
+        },
+        "counters:1": {
+          "type": "oil-pair",
+          "at": [
+            4.985,
+            -5.81
+          ],
+          "y": 0.9,
+          "variant": 2
+        },
+        "counters:2": {
+          "type": "plate-stack",
+          "at": [
+            5.146,
+            -4.705
+          ],
+          "rot": 270,
+          "y": 0.9,
+          "variant": 2,
+          "color": "#c27d69"
+        },
+        "counters:3": {
+          "type": "kettle-and-mug",
+          "at": [
+            5.16,
+            -3.992
+          ],
+          "rot": 270,
+          "y": 0.9,
+          "variant": 2
+        },
+        "counters:4": {
+          "type": "cutting-board-set",
+          "at": [
+            4.91,
+            -3.62
+          ],
+          "rot": 270,
+          "y": 0.9,
+          "variant": 0
+        },
+        "counters:5": {
+          "type": "canister-trio",
+          "at": [
+            2.056,
+            -5.747
+          ],
+          "y": 0.9,
+          "variant": 1,
+          "color": "#c27d69"
+        },
+        "island:0": {
+          "type": "centerpiece",
+          "at": [
+            2.875,
+            -3.356
+          ],
+          "y": 0.945,
+          "variant": 1,
+          "color": "#c27d69"
+        },
+        "windows:0": {
+          "type": "cafe-curtain",
+          "at": [
+            2.407,
+            -5.916
+          ],
+          "w": 1.215,
+          "h": 0.914,
+          "y": 0.512,
+          "color": "#dcb8a5"
+        },
+        "windows:1": {
+          "type": "cafe-curtain",
+          "at": [
+            3.793,
+            -5.916
+          ],
+          "w": 1.215,
+          "h": 0.914,
+          "y": 0.512,
+          "color": "#dcb8a5"
+        }
+      },
+      "order": [
+        "hob:0",
+        "lamp:0",
+        "counters:0",
+        "counters:1",
+        "counters:2",
+        "counters:3",
+        "counters:4",
+        "counters:5",
+        "island:0",
+        "windows:0",
+        "windows:1"
+      ],
+      "artLayout": 1
+    },
+    "l1.08": {
+      "artLayout": 1,
+      "input": "8a0d2508f69780f16b9c2c9f",
+      "order": [
+        "coffee:0"
+      ],
+      "changes": {
+        "coffee:0": {
+          "type": "tray-vignette",
+          "at": [
+            -7.424,
+            -3.29
+          ],
+          "y": 0.46,
+          "variant": 2
+        }
       }
     }
   },
@@ -27,136 +386,3256 @@
     "l1.02": {
       "input": "230867ac67549d023be28730",
       "changes": {
-        "tank:0": {"at": [1.464, 2.005], "y": 0.8}
-      }
+        "tank:0": {
+          "type": "tissue-candle",
+          "at": [
+            1.464,
+            2.005
+          ],
+          "y": 0.8,
+          "variant": 0
+        },
+        "hook:0": {
+          "type": "robe-hook",
+          "at": [
+            1.43,
+            3.417
+          ],
+          "rot": 180,
+          "y": 0.55
+        },
+        "roll:0": {
+          "type": "roll-holder",
+          "at": [
+            1.85,
+            1.911
+          ],
+          "y": 0.75
+        }
+      },
+      "order": [
+        "tank:0",
+        "hook:0",
+        "roll:0"
+      ],
+      "artLayout": 1
     },
     "l1.04": {
-      "input": "de445b79bc964ee518c157f7",
+      "input": "3e377dbdabd79b7e670219b9",
       "changes": {
-        "hob:0": {"y": 0.912},
-        "counters:2": {"at": [-4.294, -4.14]}
-      }
+        "hob:0": {
+          "type": "pot-on-hob",
+          "at": [
+            -6.489,
+            -4.02
+          ],
+          "y": 0.912,
+          "variant": 0
+        },
+        "lamp:0": {
+          "type": "mushroom-lamp",
+          "at": [
+            -6.62,
+            -2.53
+          ],
+          "rot": 90,
+          "y": 0.9
+        },
+        "counters:0": {
+          "type": "kettle-and-mug",
+          "at": [
+            -7.642,
+            -4.14
+          ],
+          "y": 0.9,
+          "variant": 1
+        },
+        "counters:1": {
+          "type": "cutting-board-set",
+          "at": [
+            -7.22,
+            -3.89
+          ],
+          "y": 0.9,
+          "variant": 0
+        },
+        "counters:2": {
+          "type": "canister-trio",
+          "at": [
+            -4.294,
+            -4.14
+          ],
+          "y": 0.9,
+          "variant": 2,
+          "color": "#4c3c32"
+        },
+        "windows:0": {
+          "type": "cafe-curtain",
+          "at": [
+            -6.194,
+            -4.316
+          ],
+          "w": 1.063,
+          "h": 0.805,
+          "y": 1.045,
+          "color": "#dbccb8"
+        },
+        "windows:1": {
+          "type": "cafe-curtain",
+          "at": [
+            -5.006,
+            -4.316
+          ],
+          "w": 1.062,
+          "h": 0.805,
+          "y": 1.045,
+          "color": "#dbccb8"
+        }
+      },
+      "order": [
+        "hob:0",
+        "lamp:0",
+        "counters:0",
+        "counters:1",
+        "counters:2",
+        "windows:0",
+        "windows:1"
+      ],
+      "artLayout": 1
     },
     "l1.05": {
       "input": "329dbbb96fc0f7f98d7e93dd",
-      "order": ["entry:0"],
+      "order": [
+        "entry:0"
+      ],
       "changes": {
-        "entry:0": {"type": "umbrella-stand", "at": [-0.491, -3.11]}
-      }
+        "entry:0": {
+          "type": "umbrella-stand",
+          "at": [
+            -0.491,
+            -3.11
+          ]
+        }
+      },
+      "artLayout": 1
     },
     "l2.13": {
-      "input": "dc5d5fd21521be0fcc72122a",
+      "input": "79976566ca24d801e531d030",
       "changes": {
-        "lamp:0": {"at": [1.35, -2.255]},
-        "lamp:1": {"at": [1.35, -2.325]}
-      }
+        "lamp:0": {
+          "type": "side-table",
+          "at": [
+            1.35,
+            -2.255
+          ]
+        },
+        "lamp:1": {
+          "type": "table-lamp",
+          "at": [
+            1.35,
+            -2.325
+          ],
+          "y": 0.55
+        }
+      },
+      "order": [
+        "lamp:0",
+        "lamp:1"
+      ],
+      "artLayout": 1
     },
     "l2.14": {
       "input": "03f9b7d5db9811cd50897a06",
-      "order": ["hook:0", "roll:0"],
+      "order": [
+        "hook:0",
+        "roll:0"
+      ],
       "changes": {
-        "hook:0": {"type": "robe-hook", "at": [-1.927, 1.83], "rot": 90, "y": 0.55},
-        "roll:0": {"type": "roll-holder", "at": [-1.889, 1.35], "rot": 90, "y": 0.75}
-      }
+        "hook:0": {
+          "type": "robe-hook",
+          "at": [
+            -1.927,
+            1.83
+          ],
+          "rot": 90,
+          "y": 0.55
+        },
+        "roll:0": {
+          "type": "roll-holder",
+          "at": [
+            -1.889,
+            1.35
+          ],
+          "rot": 90,
+          "y": 0.75
+        }
+      },
+      "artLayout": 1
     },
     "l2.15": {
-      "input": "41d01783c50592bfeef9b5f2",
+      "input": "3d3fc0f8792dc60f3f88d324",
       "changes": {
-        "dresser:0": {"at": [-7.04, -0.165]}
+        "dresser:0": {
+          "type": "dresser-set",
+          "at": [
+            -7.04,
+            -0.165
+          ],
+          "rot": 90,
+          "y": 1.15,
+          "variant": 2
+        }
+      },
+      "order": [
+        "dresser:0"
+      ],
+      "artLayout": 1
+    },
+    "l1.08": {
+      "artLayout": 1,
+      "input": "24faf08a5e7d086701670753",
+      "order": [
+        "lamp:0"
+      ],
+      "changes": {
+        "lamp:0": {
+          "type": "floor-lamp",
+          "at": [
+            3.289,
+            1.774
+          ],
+          "rot": 90
+        }
+      }
+    },
+    "l1.03": {
+      "artLayout": 1,
+      "input": "5493d6814610857e2150aefb",
+      "order": [
+        "table:0",
+        "table:1",
+        "table:2",
+        "table:3",
+        "table:4",
+        "table:5",
+        "lamp:0"
+      ],
+      "changes": {
+        "table:0": {
+          "type": "candle-trio",
+          "at": [
+            -7.731,
+            1.3
+          ],
+          "rot": 90,
+          "y": 0.76,
+          "variant": 0
+        },
+        "table:1": {
+          "type": "candle-trio",
+          "at": [
+            -7.556,
+            0.8
+          ],
+          "rot": 90,
+          "y": 0.76,
+          "variant": 0
+        },
+        "table:2": {
+          "type": "place-setting",
+          "at": [
+            -7.84,
+            2.081
+          ],
+          "rot": 270,
+          "y": 0.76,
+          "variant": 2,
+          "color": "#4c3c32"
+        },
+        "table:3": {
+          "type": "place-setting",
+          "at": [
+            -7.84,
+            0.281
+          ],
+          "rot": 270,
+          "y": 0.76,
+          "variant": 2,
+          "color": "#4c3c32"
+        },
+        "table:4": {
+          "type": "place-setting",
+          "at": [
+            -7.259,
+            2.119
+          ],
+          "rot": 90,
+          "y": 0.76,
+          "variant": 2,
+          "color": "#4c3c32"
+        },
+        "table:5": {
+          "type": "place-setting",
+          "at": [
+            -7.259,
+            0.319
+          ],
+          "rot": 90,
+          "y": 0.76,
+          "variant": 0,
+          "color": "#4c3c32"
+        },
+        "lamp:0": {
+          "type": "tripod-floor-lamp",
+          "at": [
+            -5.771,
+            2.661
+          ],
+          "rot": 180
+        }
+      }
+    },
+    "l2.11": {
+      "artLayout": 1,
+      "input": "88c1496f048d49556d48afdf",
+      "order": [
+        "dresser:0",
+        "dresser:1"
+      ],
+      "changes": {
+        "dresser:0": {
+          "type": "dresser-set",
+          "at": [
+            8.26,
+            -0.291
+          ],
+          "rot": 270,
+          "y": 0.72,
+          "variant": 2
+        },
+        "dresser:1": {
+          "type": "tray-vignette",
+          "at": [
+            8.13,
+            0.654
+          ],
+          "rot": 270,
+          "y": 0.72,
+          "variant": 1
+        }
       }
     }
   },
   "mesamariposa": {
     "l1.03": {
-      "input": "60577c0c328ec51222ee2e6c",
-      "order": ["hob:0", "lamp:0", "counters:0", "counters:1", "counters:2", "windows:0", "windows:1"],
+      "input": "b81f0bfadb4f29bfc0146332",
+      "order": [
+        "hob:0",
+        "lamp:0",
+        "counters:0",
+        "counters:1",
+        "counters:2",
+        "windows:0",
+        "windows:1"
+      ],
       "changes": {
-        "hob:0": {"y": 0.912},
-        "counters:1": {"type": "kettle-and-mug", "at": [-1.718, 6.21], "rot": 180, "y": 0.9, "variant": 1},
-        "counters:2": {"type": "canister-trio", "at": [-2.186, 6.21], "rot": 180, "y": 0.9, "variant": 0},
-        "windows:0": {"at": [-3.668, 6.416], "w": 0.433},
-        "windows:1": {"type": "cafe-curtain", "at": [-2.506, 6.416], "rot": 180, "w": 0.683, "h": 0.914, "y": 0.512, "color": "#e0c8b4"}
-      }
+        "hob:0": {
+          "type": "pot-on-hob",
+          "at": [
+            -1.75,
+            2.731
+          ],
+          "rot": 270,
+          "y": 0.912,
+          "variant": 1
+        },
+        "lamp:0": {
+          "type": "table-lamp",
+          "at": [
+            -4.7,
+            3.661
+          ],
+          "rot": 90,
+          "y": 0.9
+        },
+        "counters:0": {
+          "type": "oil-pair",
+          "at": [
+            -1.57,
+            2.145
+          ],
+          "rot": 270,
+          "y": 0.9,
+          "variant": 1
+        },
+        "counters:1": {
+          "type": "kettle-and-mug",
+          "at": [
+            -1.718,
+            6.21
+          ],
+          "rot": 180,
+          "y": 0.9,
+          "variant": 1
+        },
+        "counters:2": {
+          "type": "canister-trio",
+          "at": [
+            -2.186,
+            6.21
+          ],
+          "rot": 180,
+          "y": 0.9,
+          "variant": 0
+        },
+        "windows:0": {
+          "type": "cafe-curtain",
+          "at": [
+            -3.668,
+            6.416
+          ],
+          "rot": 180,
+          "w": 0.433,
+          "h": 0.914,
+          "y": 0.512,
+          "color": "#e0c8b4"
+        },
+        "windows:1": {
+          "type": "cafe-curtain",
+          "at": [
+            -2.506,
+            6.416
+          ],
+          "rot": 180,
+          "w": 0.683,
+          "h": 0.914,
+          "y": 0.512,
+          "color": "#e0c8b4"
+        }
+      },
+      "artLayout": 1
     },
     "l1.05": {
-      "input": "2c3f7c0a2f464df6615e2d73",
-      "order": ["entry:0", "entry:1"],
+      "input": "046e8060b754235e86fffa09",
+      "order": [
+        "entry:0",
+        "entry:1"
+      ],
       "changes": {
-        "entry:1": {"type": "shoe-row", "at": [3.1, 5.1], "rot": 270}
-      }
+        "entry:0": {
+          "type": "door-mat",
+          "at": [
+            1,
+            5.64
+          ],
+          "rot": 180,
+          "w": 0.9,
+          "d": 0.45
+        },
+        "entry:1": {
+          "type": "shoe-row",
+          "at": [
+            3.1,
+            5.1
+          ],
+          "rot": 270
+        }
+      },
+      "artLayout": 1
     },
     "l1.06": {
-      "input": "c397fde3b1c631c226f7d0fe",
-      "order": ["lamp:0", "lamp:1", "art:0"],
+      "input": "eeefeb2e7aecf46a918b7ad6",
+      "order": [
+        "lamp:0",
+        "lamp:1"
+      ],
       "changes": {
-        "art:0": {"type": "wall-art", "at": [-1.327, 0.98], "rot": 90, "w": 0.56, "h": 0.64, "y": 1.5}
-      }
+        "lamp:0": {
+          "type": "side-table",
+          "at": [
+            2.5,
+            -1.655
+          ],
+          "color": "#4a3122"
+        },
+        "lamp:1": {
+          "type": "table-lamp",
+          "at": [
+            2.5,
+            -1.725
+          ],
+          "y": 0.55
+        }
+      },
+      "artLayout": 1
     },
     "l2.11": {
-      "input": "c17a06a0cc7b00a1e7f4162f",
+      "input": "8f0269cc1c821abaf97bc6f5",
       "changes": {
-        "dresser:0": {"type": "dresser-set", "at": [-6.21, -1.72], "y": 0.72, "variant": 0}
-      }
+        "dresser:0": {
+          "type": "dresser-set",
+          "at": [
+            -6.21,
+            -1.72
+          ],
+          "y": 0.72,
+          "variant": 0
+        }
+      },
+      "order": [
+        "dresser:0"
+      ],
+      "artLayout": 1
     },
     "l2.14": {
       "input": "f50e9a779bb1d281c6baa95a",
-      "order": ["tank:0", "roll:0", "robe:0"],
+      "order": [
+        "tank:0",
+        "roll:0",
+        "robe:0"
+      ],
       "changes": {
-        "robe:0": {"type": "robe-hook", "at": [-2.37, -0.117], "y": 0.55}
+        "tank:0": {
+          "type": "tissue-candle",
+          "at": [
+            -1.58,
+            0.911
+          ],
+          "rot": 270,
+          "y": 0.805,
+          "variant": 0
+        },
+        "roll:0": {
+          "type": "roll-holder",
+          "at": [
+            -1.511,
+            1.18
+          ],
+          "rot": 270,
+          "y": 0.75
+        },
+        "robe:0": {
+          "type": "robe-hook",
+          "at": [
+            -2.37,
+            -0.117
+          ],
+          "y": 0.55
+        }
+      },
+      "artLayout": 1
+    },
+    "l1.02": {
+      "artLayout": 1,
+      "input": "95eb574435b605a84dac2809",
+      "order": [
+        "coffee:0"
+      ],
+      "changes": {
+        "coffee:0": {
+          "type": "tray-vignette",
+          "at": [
+            -8.744,
+            1.67
+          ],
+          "rot": 90,
+          "y": 0.4,
+          "variant": 0
+        }
       }
     }
   },
   "modernhome-nora": {
     "l2.09": {
       "input": "263d9cc82ef5d1a4efdb5ed5",
-      "order": ["lamp:0"],
+      "order": [
+        "lamp:0"
+      ],
       "changes": {
-        "lamp:0": {"type": "floor-lamp", "at": [-5.816, -0.201]}
+        "lamp:0": {
+          "type": "floor-lamp",
+          "at": [
+            -5.816,
+            -0.201
+          ]
+        }
+      },
+      "artLayout": 1
+    },
+    "l1.04": {
+      "artLayout": 1,
+      "input": "889d0cd05a1ca2f0f86b3987",
+      "order": [
+        "entry:0",
+        "entry:1",
+        "entry:2",
+        "lamp:0"
+      ],
+      "changes": {
+        "entry:0": {
+          "type": "door-mat",
+          "at": [
+            1.95,
+            4.64
+          ],
+          "rot": 180,
+          "w": 0.9,
+          "d": 0.45
+        },
+        "entry:1": {
+          "type": "umbrella-stand",
+          "at": [
+            1.08,
+            4.195
+          ],
+          "rot": 90
+        },
+        "entry:2": {
+          "type": "shoe-row",
+          "at": [
+            1.114,
+            4.622
+          ],
+          "rot": 90
+        },
+        "lamp:0": {
+          "type": "tripod-floor-lamp",
+          "at": [
+            7.161,
+            3.219
+          ],
+          "rot": 270
+        }
       }
     }
   },
   "modernhouse1": {
     "l1.05": {
-      "input": "dcfee1d40453928ea6c3fb38",
+      "input": "6d2c2a9dc638cef98c35cb4f",
       "changes": {
-        "island:0": {"at": [4.895, -3.086]}
+        "hob:0": {
+          "type": "pot-on-hob",
+          "at": [
+            6.311,
+            -4.65
+          ],
+          "y": 0.918,
+          "variant": 0
+        },
+        "lamp:0": {
+          "type": "tripod-table-lamp",
+          "at": [
+            5.595,
+            -3.04
+          ],
+          "y": 0.945
+        },
+        "counters:0": {
+          "type": "tea-towel",
+          "at": [
+            5.114,
+            -4.77
+          ],
+          "y": 0.9,
+          "variant": 1
+        },
+        "counters:1": {
+          "type": "utensil-crock",
+          "at": [
+            5.704,
+            -4.825
+          ],
+          "y": 0.9,
+          "variant": 1,
+          "color": "#294037"
+        },
+        "counters:2": {
+          "type": "oil-pair",
+          "at": [
+            8.26,
+            -3.505
+          ],
+          "rot": 270,
+          "y": 0.9,
+          "variant": 2
+        },
+        "counters:3": {
+          "type": "plate-stack",
+          "at": [
+            8.246,
+            -2.515
+          ],
+          "rot": 270,
+          "y": 0.9,
+          "variant": 2,
+          "color": "#294037"
+        },
+        "counters:4": {
+          "type": "kettle-and-mug",
+          "at": [
+            8.198,
+            -3.002
+          ],
+          "rot": 270,
+          "y": 0.9,
+          "variant": 1
+        },
+        "island:0": {
+          "type": "centerpiece",
+          "at": [
+            4.895,
+            -3.086
+          ],
+          "y": 0.945,
+          "variant": 2,
+          "color": "#294037"
+        },
+        "windows:0": {
+          "type": "cafe-curtain",
+          "at": [
+            4.108,
+            -4.916
+          ],
+          "w": 0.815,
+          "h": 0.881,
+          "y": 0.545,
+          "color": "#c1c9b5"
+        },
+        "windows:1": {
+          "type": "cafe-curtain",
+          "at": [
+            5.092,
+            -4.916
+          ],
+          "w": 0.815,
+          "h": 0.881,
+          "y": 0.545,
+          "color": "#c1c9b5"
+        },
+        "windows:2": {
+          "type": "cafe-curtain",
+          "at": [
+            8.416,
+            -3
+          ],
+          "rot": 270,
+          "w": 1.4,
+          "h": 0.914,
+          "y": 0.512,
+          "color": "#c1c9b5"
+        }
+      },
+      "order": [
+        "hob:0",
+        "lamp:0",
+        "counters:0",
+        "counters:1",
+        "counters:2",
+        "counters:3",
+        "counters:4",
+        "island:0",
+        "windows:0",
+        "windows:1",
+        "windows:2"
+      ],
+      "artLayout": 1
+    },
+    "l1.06": {
+      "artLayout": 1,
+      "input": "001b030bde083ba964fbe1b9",
+      "order": [
+        "table:0",
+        "table:1",
+        "table:2",
+        "lamp:0"
+      ],
+      "changes": {
+        "table:0": {
+          "type": "centerpiece",
+          "at": [
+            -3.605,
+            -1.994
+          ],
+          "y": 0.76,
+          "variant": 1,
+          "color": "#294037"
+        },
+        "table:1": {
+          "type": "place-setting",
+          "at": [
+            -3.851,
+            -2.51
+          ],
+          "rot": 180,
+          "y": 0.76,
+          "variant": 0,
+          "color": "#294037"
+        },
+        "table:2": {
+          "type": "place-setting",
+          "at": [
+            -3.364,
+            -2.51
+          ],
+          "rot": 180,
+          "y": 0.76,
+          "variant": 0,
+          "color": "#294037"
+        },
+        "lamp:0": {
+          "type": "tripod-floor-lamp",
+          "at": [
+            -5.161,
+            -1.881
+          ],
+          "rot": 90
+        }
       }
     }
   },
   "seraphine": {
     "l1.01": {
-      "input": "b4d63ec4b9e73c4ceafd71a1",
+      "input": "b95c5a6cab3cc743f00444c6",
       "changes": {
-        "entry:0": {"at": [1.9, 5.16]}
-      }
+        "entry:0": {
+          "type": "shoe-row",
+          "at": [
+            1.9,
+            5.16
+          ],
+          "rot": 180
+        }
+      },
+      "order": [
+        "entry:0"
+      ],
+      "artLayout": 1
     },
     "l1.02": {
-      "input": "b9437a433dda0ba12c2b8f28",
+      "input": "5669e4edb85055a3bbb44387",
       "changes": {
-        "dresser:0": {"at": [6.201, -0.88]}
-      }
+        "dresser:0": {
+          "type": "dresser-set",
+          "at": [
+            6.201,
+            -0.88
+          ],
+          "y": 0.72,
+          "variant": 2
+        },
+        "dresser:1": {
+          "type": "tray-vignette",
+          "at": [
+            7,
+            -0.84
+          ],
+          "y": 0.72,
+          "variant": 2
+        }
+      },
+      "order": [
+        "dresser:0",
+        "dresser:1"
+      ],
+      "artLayout": 1
     },
     "l1.03": {
-      "input": "25f781a8733217bbd342bc3a",
+      "input": "5a88e6fbc0591f000f548e04",
       "changes": {
-        "hob:0": {"y": 0.912}
-      }
+        "hob:0": {
+          "type": "pot-on-hob",
+          "at": [
+            3.641,
+            -2.625
+          ],
+          "y": 0.912,
+          "variant": 1
+        },
+        "lamp:0": {
+          "type": "globe-lamp",
+          "at": [
+            2.33,
+            -0.925
+          ],
+          "y": 0.9
+        },
+        "counters:0": {
+          "type": "tea-towel",
+          "at": [
+            2.064,
+            -2.725
+          ],
+          "y": 0.9,
+          "variant": 1
+        },
+        "counters:1": {
+          "type": "oil-pair",
+          "at": [
+            4.21,
+            -2.575
+          ],
+          "y": 0.9,
+          "variant": 2
+        },
+        "counters:2": {
+          "type": "kettle-and-mug",
+          "at": [
+            4.598,
+            -2.512
+          ],
+          "y": 0.9,
+          "variant": 1
+        },
+        "counters:3": {
+          "type": "canister-trio",
+          "at": [
+            2.596,
+            -2.465
+          ],
+          "y": 0.9,
+          "variant": 2
+        },
+        "counters:4": {
+          "type": "utensil-crock",
+          "at": [
+            3.064,
+            -2.79
+          ],
+          "y": 0.9,
+          "variant": 2
+        },
+        "counters:5": {
+          "type": "plate-stack",
+          "at": [
+            0.445,
+            -2.721
+          ],
+          "y": 0.9,
+          "variant": 2
+        },
+        "counters:6": {
+          "type": "bread-bin",
+          "at": [
+            -0.143,
+            -0.63
+          ],
+          "rot": 90,
+          "y": 0.9,
+          "variant": 0
+        },
+        "windows:0": {
+          "type": "cafe-curtain",
+          "at": [
+            1.158,
+            -2.916
+          ],
+          "w": 0.615,
+          "h": 0.955,
+          "y": 0.695,
+          "color": "#e3e2d9"
+        },
+        "windows:1": {
+          "type": "cafe-curtain",
+          "at": [
+            1.943,
+            -2.916
+          ],
+          "w": 0.615,
+          "h": 0.955,
+          "y": 0.695,
+          "color": "#e3e2d9"
+        }
+      },
+      "order": [
+        "hob:0",
+        "lamp:0",
+        "counters:0",
+        "counters:1",
+        "counters:2",
+        "counters:3",
+        "counters:4",
+        "counters:5",
+        "counters:6",
+        "windows:0",
+        "windows:1"
+      ],
+      "artLayout": 1
     },
     "l2.12": {
       "input": "6f9068714d422d4f9aa564f6",
-      "order": ["towels:0", "hook:0", "roll:0"],
+      "order": [
+        "towels:0",
+        "hook:0",
+        "roll:0"
+      ],
       "changes": {
-        "towels:0": {"at": [-8.354, 2.827]},
-        "hook:0": {"type": "robe-hook", "at": [-7.76, 1.073], "y": 0.55},
-        "roll:0": {"at": [-8.24, 2.789]}
-      }
+        "towels:0": {
+          "type": "towel-ring-set",
+          "at": [
+            -8.354,
+            2.827
+          ],
+          "rot": 180,
+          "y": 0.95
+        },
+        "hook:0": {
+          "type": "robe-hook",
+          "at": [
+            -7.76,
+            1.073
+          ],
+          "y": 0.55
+        },
+        "roll:0": {
+          "type": "roll-holder",
+          "at": [
+            -8.24,
+            2.789
+          ],
+          "rot": 180,
+          "y": 0.75
+        }
+      },
+      "artLayout": 1
     }
   },
   "studio-loft": {
     "l1.03": {
-      "input": "9f8415a26c3a56719e14ddea",
+      "input": "5e33dc98f90f78b82f16dd87",
       "changes": {
-        "hob:0": {"y": 0.912}
+        "hob:0": {
+          "type": "pot-on-hob",
+          "at": [
+            -1.865,
+            -0.949
+          ],
+          "rot": 270,
+          "y": 0.912,
+          "variant": 0
+        },
+        "lamp:0": {
+          "type": "tripod-table-lamp",
+          "at": [
+            -3.576,
+            0.273
+          ],
+          "rot": 270,
+          "y": 0.9
+        },
+        "windows:0": {
+          "type": "cafe-curtain",
+          "at": [
+            -3.6,
+            -1.416
+          ],
+          "w": 1.8,
+          "h": 0.881,
+          "y": 0.545,
+          "color": "#ead8c0"
+        }
+      },
+      "order": [
+        "hob:0",
+        "lamp:0",
+        "windows:0"
+      ],
+      "artLayout": 1
+    },
+    "l1.04": {
+      "artLayout": 1,
+      "input": "3f592f6d1824dac2ad9d577f",
+      "order": [
+        "tank:0",
+        "hook:0",
+        "roll:0"
+      ],
+      "changes": {
+        "tank:0": {
+          "type": "tissue-candle",
+          "at": [
+            -7.81,
+            -1.041
+          ],
+          "rot": 90,
+          "y": 0.805,
+          "variant": 2
+        },
+        "hook:0": {
+          "type": "robe-hook",
+          "at": [
+            -7.917,
+            -0.16
+          ],
+          "rot": 90,
+          "y": 0.55
+        },
+        "roll:0": {
+          "type": "roll-holder",
+          "at": [
+            -7.879,
+            -0.74
+          ],
+          "rot": 90,
+          "y": 0.75
+        }
+      }
+    }
+  },
+  "asymmetry": {
+    "l2.08": {
+      "artLayout": 1,
+      "input": "c124f40f80b0c2bf58d0e82e",
+      "order": [
+        "lamp:0",
+        "mirror:0"
+      ],
+      "changes": {
+        "lamp:0": {
+          "type": "floor-lamp",
+          "at": [
+            -7.701,
+            -3.816
+          ],
+          "rot": 90
+        },
+        "mirror:0": {
+          "type": "leaner-mirror",
+          "at": [
+            -5.943,
+            -4.14
+          ],
+          "rot": 270
+        }
+      }
+    },
+    "l2.11": {
+      "artLayout": 1,
+      "input": "39e8f09ca2797b4c23df2ed3",
+      "order": [
+        "lamp:0",
+        "mirror:0",
+        "plant:0"
+      ],
+      "changes": {
+        "lamp:0": {
+          "type": "floor-lamp",
+          "at": [
+            -1.604,
+            1.801
+          ],
+          "rot": 180
+        },
+        "mirror:0": {
+          "type": "leaner-mirror",
+          "at": [
+            2.347,
+            0.38
+          ],
+          "rot": 270
+        },
+        "plant:0": {
+          "type": "rubber-plant",
+          "at": [
+            0.045,
+            1.742
+          ],
+          "rot": 180
+        }
+      }
+    },
+    "l4.21": {
+      "artLayout": 1,
+      "input": "5927ce0497f6fb76b15aee6f",
+      "order": [
+        "tank:0",
+        "hook:0",
+        "roll:0"
+      ],
+      "changes": {
+        "tank:0": {
+          "type": "tissue-candle",
+          "at": [
+            -4.81,
+            -4.441
+          ],
+          "rot": 90,
+          "y": 0.805,
+          "variant": 1
+        },
+        "hook:0": {
+          "type": "robe-hook",
+          "at": [
+            -2.36,
+            -2.083
+          ],
+          "rot": 180,
+          "y": 0.55
+        },
+        "roll:0": {
+          "type": "roll-holder",
+          "at": [
+            -4.44,
+            -4.779
+          ],
+          "y": 0.75
+        }
+      }
+    }
+  },
+  "mediterranean": {
+    "l1.01": {
+      "artLayout": 1,
+      "input": "f14e186f5acf65fa618e5978",
+      "order": [
+        "mirror:0",
+        "plant:0",
+        "plant:1"
+      ],
+      "changes": {
+        "mirror:0": {
+          "type": "leaner-mirror",
+          "at": [
+            2.08,
+            7.647
+          ],
+          "rot": 180
+        },
+        "plant:0": {
+          "type": "bird-of-paradise",
+          "at": [
+            4.205,
+            3.953
+          ],
+          "color": "#8a4a33"
+        },
+        "plant:1": {
+          "type": "rubber-plant",
+          "at": [
+            5.652,
+            5.215
+          ],
+          "rot": 270,
+          "color": "#8a4a33"
+        }
+      }
+    },
+    "l1.03": {
+      "artLayout": 1,
+      "input": "d12944f676727e11a4b30922",
+      "order": [
+        "table:0",
+        "table:1",
+        "table:2",
+        "table:3",
+        "table:4",
+        "table:5",
+        "table:6",
+        "lamp:0"
+      ],
+      "changes": {
+        "table:0": {
+          "type": "centerpiece",
+          "at": [
+            -0.805,
+            1.354
+          ],
+          "y": 0.76,
+          "variant": 0,
+          "color": "#5d2c2c"
+        },
+        "table:1": {
+          "type": "candle-trio",
+          "at": [
+            -0.3,
+            1.544
+          ],
+          "y": 0.76,
+          "variant": 2
+        },
+        "table:2": {
+          "type": "place-setting",
+          "at": [
+            -1.481,
+            1.26
+          ],
+          "rot": 180,
+          "y": 0.76,
+          "variant": 0,
+          "color": "#5d2c2c"
+        },
+        "table:3": {
+          "type": "place-setting",
+          "at": [
+            -0.081,
+            1.26
+          ],
+          "rot": 180,
+          "y": 0.76,
+          "variant": 0,
+          "color": "#5d2c2c"
+        },
+        "table:4": {
+          "type": "place-setting",
+          "at": [
+            -1.519,
+            1.841
+          ],
+          "y": 0.76,
+          "variant": 0,
+          "color": "#5d2c2c"
+        },
+        "table:5": {
+          "type": "place-setting",
+          "at": [
+            -0.819,
+            1.841
+          ],
+          "y": 0.76,
+          "variant": 0,
+          "color": "#5d2c2c"
+        },
+        "table:6": {
+          "type": "place-setting",
+          "at": [
+            -0.119,
+            1.841
+          ],
+          "y": 0.76,
+          "variant": 0,
+          "color": "#5d2c2c"
+        },
+        "lamp:0": {
+          "type": "floor-lamp",
+          "at": [
+            -1.804,
+            3.011
+          ],
+          "rot": 180,
+          "color": "#e6dcc4"
+        }
+      }
+    },
+    "l1.07": {
+      "artLayout": 1,
+      "input": "b74091bdfd40f22b7e305a7d",
+      "order": [
+        "hob:0",
+        "lamp:0",
+        "counters:0",
+        "counters:1",
+        "counters:2",
+        "counters:3",
+        "counters:4",
+        "counters:5",
+        "counters:6",
+        "counters:7",
+        "windows:0",
+        "windows:1"
+      ],
+      "changes": {
+        "hob:0": {
+          "type": "pot-on-hob",
+          "at": [
+            10.13,
+            6.211
+          ],
+          "rot": 270,
+          "y": 0.918,
+          "variant": 1
+        },
+        "lamp:0": {
+          "type": "table-lamp",
+          "at": [
+            7.11,
+            8.25
+          ],
+          "rot": 180,
+          "y": 0.9
+        },
+        "counters:0": {
+          "type": "tea-towel",
+          "at": [
+            7.886,
+            8.34
+          ],
+          "rot": 180,
+          "y": 0.9,
+          "variant": 0
+        },
+        "counters:1": {
+          "type": "plate-stack",
+          "at": [
+            10.226,
+            4.635
+          ],
+          "rot": 270,
+          "y": 0.9,
+          "variant": 0,
+          "color": "#5d2c2c"
+        },
+        "counters:2": {
+          "type": "kettle-and-mug",
+          "at": [
+            10.26,
+            5.368
+          ],
+          "rot": 270,
+          "y": 0.9,
+          "variant": 2
+        },
+        "counters:3": {
+          "type": "cutting-board-set",
+          "at": [
+            10.24,
+            7.042
+          ],
+          "rot": 270,
+          "y": 0.9,
+          "variant": 1
+        },
+        "counters:4": {
+          "type": "canister-trio",
+          "at": [
+            10.3,
+            7.776
+          ],
+          "rot": 270,
+          "y": 0.9,
+          "variant": 0,
+          "color": "#5d2c2c"
+        },
+        "counters:5": {
+          "type": "bread-bin",
+          "at": [
+            9.5,
+            8.274
+          ],
+          "rot": 180,
+          "y": 0.9,
+          "variant": 2
+        },
+        "counters:6": {
+          "type": "utensil-crock",
+          "at": [
+            8.237,
+            5.786
+          ],
+          "rot": 180,
+          "y": 0.9,
+          "variant": 1,
+          "color": "#5d2c2c"
+        },
+        "counters:7": {
+          "type": "oil-pair",
+          "at": [
+            7.376,
+            5.81
+          ],
+          "rot": 180,
+          "y": 0.9,
+          "variant": 0
+        },
+        "windows:0": {
+          "type": "cafe-curtain",
+          "at": [
+            7.633,
+            8.516
+          ],
+          "rot": 180,
+          "w": 1.365,
+          "h": 0.831,
+          "y": 0.595,
+          "color": "#e4c5b6"
+        },
+        "windows:1": {
+          "type": "cafe-curtain",
+          "at": [
+            9.018,
+            8.516
+          ],
+          "rot": 180,
+          "w": 1.065,
+          "h": 0.831,
+          "y": 0.595,
+          "color": "#e4c5b6"
+        }
+      }
+    },
+    "l2.12": {
+      "artLayout": 1,
+      "input": "69c68b47f55494708a66dd35",
+      "order": [
+        "mirror:0",
+        "plant:0"
+      ],
+      "changes": {
+        "mirror:0": {
+          "type": "leaner-mirror",
+          "at": [
+            2.28,
+            7.647
+          ],
+          "rot": 180
+        },
+        "plant:0": {
+          "type": "rubber-plant",
+          "at": [
+            2.045,
+            5.248
+          ]
+        }
+      }
+    }
+  },
+  "mirage": {
+    "l1.02": {
+      "artLayout": 1,
+      "input": "b2bc948c35024aa313ee2df7",
+      "order": [
+        "mirror:0",
+        "plant:0"
+      ],
+      "changes": {
+        "mirror:0": {
+          "type": "leaner-mirror",
+          "at": [
+            -8.17,
+            1.757
+          ],
+          "rot": 180
+        },
+        "plant:0": {
+          "type": "plant-stand",
+          "at": [
+            -7.302,
+            0.91
+          ],
+          "rot": 270
+        }
+      }
+    },
+    "l2.06": {
+      "artLayout": 1,
+      "input": "ba1bfa8dd62cb66ed487a0c0",
+      "order": [
+        "lamp:0",
+        "mirror:0"
+      ],
+      "changes": {
+        "lamp:0": {
+          "type": "tripod-floor-lamp",
+          "at": [
+            -6.671,
+            -1.099
+          ],
+          "rot": 90
+        },
+        "mirror:0": {
+          "type": "leaner-mirror",
+          "at": [
+            -6.757,
+            -2.42
+          ],
+          "rot": 90
+        }
+      }
+    },
+    "l2.07": {
+      "artLayout": 1,
+      "input": "08b0893eb66e803b03d9a6d4",
+      "order": [
+        "coffee:0",
+        "side:0"
+      ],
+      "changes": {
+        "coffee:0": {
+          "type": "tray-vignette",
+          "at": [
+            -1.274,
+            -5.85
+          ],
+          "y": 0.4,
+          "variant": 1
+        },
+        "side:0": {
+          "type": "side-set",
+          "at": [
+            -1.903,
+            -1.55
+          ],
+          "y": 0.5,
+          "variant": 2
+        }
+      }
+    },
+    "l2.09": {
+      "artLayout": 1,
+      "input": "ac022de0bb4ccb7243a5020c",
+      "order": [
+        "hob:0",
+        "lamp:0",
+        "counters:0",
+        "counters:1",
+        "counters:2",
+        "counters:3",
+        "table:0",
+        "windows:0"
+      ],
+      "changes": {
+        "hob:0": {
+          "type": "pot-on-hob",
+          "at": [
+            1.861,
+            -7.63
+          ],
+          "y": 0.918,
+          "variant": 0
+        },
+        "lamp:0": {
+          "type": "table-lamp",
+          "at": [
+            6,
+            -7.71
+          ],
+          "y": 0.9
+        },
+        "counters:0": {
+          "type": "tea-towel",
+          "at": [
+            5.114,
+            -7.553
+          ],
+          "y": 0.9,
+          "variant": 0
+        },
+        "counters:1": {
+          "type": "cutting-board-set",
+          "at": [
+            2.874,
+            -7.74
+          ],
+          "y": 0.9,
+          "variant": 1
+        },
+        "counters:2": {
+          "type": "canister-trio",
+          "at": [
+            3.346,
+            -7.8
+          ],
+          "y": 0.9,
+          "variant": 2,
+          "color": "#989c77"
+        },
+        "counters:3": {
+          "type": "utensil-crock",
+          "at": [
+            5.744,
+            -7.796
+          ],
+          "y": 0.9,
+          "variant": 0,
+          "color": "#989c77"
+        },
+        "table:0": {
+          "type": "centerpiece",
+          "at": [
+            4.795,
+            -1.706
+          ],
+          "y": 0.75,
+          "variant": 1,
+          "color": "#989c77"
+        },
+        "windows:0": {
+          "type": "cafe-curtain",
+          "at": [
+            6.916,
+            -1.5
+          ],
+          "rot": 270,
+          "w": 0.4,
+          "h": 0.981,
+          "y": 0.445,
+          "color": "#d7d3bc"
+        }
+      }
+    }
+  },
+  "newcrest": {
+    "l2.12": {
+      "artLayout": 1,
+      "input": "b98adf4d23698e1f601904b3",
+      "order": [
+        "tank:0",
+        "towels:0",
+        "hook:0",
+        "roll:0"
+      ],
+      "changes": {
+        "tank:0": {
+          "type": "tissue-candle",
+          "at": [
+            4.016,
+            4.29
+          ],
+          "y": 0.805,
+          "variant": 2
+        },
+        "towels:0": {
+          "type": "towel-ring-set",
+          "at": [
+            3.836,
+            5.917
+          ],
+          "rot": 180,
+          "y": 0.95
+        },
+        "hook:0": {
+          "type": "robe-hook",
+          "at": [
+            3.53,
+            4.273
+          ],
+          "y": 0.55
+        },
+        "roll:0": {
+          "type": "roll-holder",
+          "at": [
+            4.379,
+            4.75
+          ],
+          "rot": 270,
+          "y": 0.75
+        }
+      }
+    },
+    "l1.03": {
+      "artLayout": 1,
+      "input": "37e6c397411c231e231087f7",
+      "order": [
+        "table:0",
+        "table:1",
+        "table:2",
+        "table:3",
+        "table:4",
+        "table:5",
+        "lamp:0"
+      ],
+      "changes": {
+        "table:0": {
+          "type": "centerpiece",
+          "at": [
+            2.195,
+            0.706
+          ],
+          "y": 0.76,
+          "variant": 0,
+          "color": "#b1927c"
+        },
+        "table:1": {
+          "type": "candle-trio",
+          "at": [
+            2.7,
+            0.494
+          ],
+          "y": 0.76,
+          "variant": 1
+        },
+        "table:2": {
+          "type": "place-setting",
+          "at": [
+            1.669,
+            0.21
+          ],
+          "rot": 180,
+          "y": 0.76,
+          "variant": 1,
+          "color": "#b1927c"
+        },
+        "table:3": {
+          "type": "place-setting",
+          "at": [
+            2.769,
+            0.21
+          ],
+          "rot": 180,
+          "y": 0.76,
+          "variant": 0,
+          "color": "#b1927c"
+        },
+        "table:4": {
+          "type": "place-setting",
+          "at": [
+            1.631,
+            0.791
+          ],
+          "y": 0.76,
+          "variant": 2,
+          "color": "#b1927c"
+        },
+        "table:5": {
+          "type": "place-setting",
+          "at": [
+            2.731,
+            0.791
+          ],
+          "y": 0.76,
+          "variant": 1,
+          "color": "#b1927c"
+        },
+        "lamp:0": {
+          "type": "tripod-floor-lamp",
+          "at": [
+            4.161,
+            -0.249
+          ],
+          "rot": 270
+        }
+      }
+    },
+    "l2.10": {
+      "artLayout": 1,
+      "input": "a0fd49cec3a5d4ea944ca0bb",
+      "order": [
+        "table:0",
+        "table:1",
+        "table:2",
+        "table:3",
+        "table:4",
+        "table:5",
+        "lamp:0"
+      ],
+      "changes": {
+        "table:0": {
+          "type": "centerpiece",
+          "at": [
+            4.995,
+            2.306
+          ],
+          "y": 0.76,
+          "variant": 0,
+          "color": "#b1927c"
+        },
+        "table:1": {
+          "type": "candle-trio",
+          "at": [
+            5.448,
+            2.094
+          ],
+          "y": 0.76,
+          "variant": 1
+        },
+        "table:2": {
+          "type": "place-setting",
+          "at": [
+            4.619,
+            1.86
+          ],
+          "rot": 180,
+          "y": 0.76,
+          "variant": 2,
+          "color": "#b1927c"
+        },
+        "table:3": {
+          "type": "place-setting",
+          "at": [
+            5.419,
+            1.86
+          ],
+          "rot": 180,
+          "y": 0.76,
+          "variant": 1,
+          "color": "#b1927c"
+        },
+        "table:4": {
+          "type": "place-setting",
+          "at": [
+            4.581,
+            2.341
+          ],
+          "y": 0.76,
+          "variant": 2,
+          "color": "#b1927c"
+        },
+        "table:5": {
+          "type": "place-setting",
+          "at": [
+            5.381,
+            2.341
+          ],
+          "y": 0.76,
+          "variant": 2,
+          "color": "#b1927c"
+        },
+        "lamp:0": {
+          "type": "floor-lamp",
+          "at": [
+            6.401,
+            1.754
+          ],
+          "rot": 270
+        }
+      }
+    }
+  },
+  "palnknoll": {
+    "l1.12": {
+      "artLayout": 1,
+      "input": "0c7e9c95eed2f1c98dc4fe04",
+      "order": [
+        "table:0",
+        "table:1",
+        "table:2",
+        "table:3",
+        "table:4",
+        "table:5",
+        "lamp:0",
+        "lamp:1"
+      ],
+      "changes": {
+        "table:0": {
+          "type": "centerpiece",
+          "at": [
+            5.395,
+            -2.137
+          ],
+          "y": 0.75,
+          "variant": 2,
+          "color": "#a1bdb4"
+        },
+        "table:1": {
+          "type": "place-setting",
+          "at": [
+            4.719,
+            -2.19
+          ],
+          "rot": 180,
+          "y": 0.75,
+          "variant": 1,
+          "color": "#a1bdb4"
+        },
+        "table:2": {
+          "type": "place-setting",
+          "at": [
+            6.119,
+            -2.19
+          ],
+          "rot": 180,
+          "y": 0.75,
+          "variant": 0,
+          "color": "#a1bdb4"
+        },
+        "table:3": {
+          "type": "place-setting",
+          "at": [
+            4.681,
+            -1.609
+          ],
+          "y": 0.75,
+          "variant": 2,
+          "color": "#a1bdb4"
+        },
+        "table:4": {
+          "type": "place-setting",
+          "at": [
+            5.381,
+            -1.609
+          ],
+          "y": 0.75,
+          "variant": 2,
+          "color": "#a1bdb4"
+        },
+        "table:5": {
+          "type": "place-setting",
+          "at": [
+            6.081,
+            -1.609
+          ],
+          "y": 0.75,
+          "variant": 2,
+          "color": "#a1bdb4"
+        },
+        "lamp:0": {
+          "type": "side-table",
+          "at": [
+            8.155,
+            0.2
+          ],
+          "rot": 270
+        },
+        "lamp:1": {
+          "type": "table-lamp",
+          "at": [
+            8.225,
+            0.2
+          ],
+          "rot": 270,
+          "y": 0.55
+        }
+      }
+    },
+    "l1.14": {
+      "artLayout": 1,
+      "input": "a043cc26b5246875148b9cd3",
+      "order": [
+        "tank:0",
+        "hook:0",
+        "roll:0"
+      ],
+      "changes": {
+        "tank:0": {
+          "type": "tissue-candle",
+          "at": [
+            7.766,
+            -6.81
+          ],
+          "y": 0.805,
+          "variant": 0
+        },
+        "hook:0": {
+          "type": "robe-hook",
+          "at": [
+            8.417,
+            -5.96
+          ],
+          "rot": 270,
+          "y": 0.55
+        },
+        "roll:0": {
+          "type": "roll-holder",
+          "at": [
+            7.45,
+            -6.879
+          ],
+          "y": 0.75
+        }
+      }
+    },
+    "l1.13": {
+      "artLayout": 1,
+      "input": "6fb5232a62d43f30a3c0db57",
+      "order": [
+        "entry:0"
+      ],
+      "changes": {
+        "entry:0": {
+          "type": "shoe-row",
+          "at": [
+            5.848,
+            2.976
+          ],
+          "rot": 180
+        }
+      }
+    },
+    "l2.25": {
+      "artLayout": 1,
+      "input": "e0b0e342e52b9db012cdd2e1",
+      "order": [
+        "desk:0"
+      ],
+      "changes": {
+        "desk:0": {
+          "type": "side-set",
+          "at": [
+            7.744,
+            0.015
+          ],
+          "rot": 180,
+          "y": 0.75,
+          "variant": 0
+        }
+      }
+    }
+  },
+  "vanilla": {
+    "l1.03": {
+      "artLayout": 1,
+      "input": "da30b24d0712c9550c57612d",
+      "order": [
+        "mirror:0"
+      ],
+      "changes": {
+        "mirror:0": {
+          "type": "leaner-mirror",
+          "at": [
+            0.15,
+            0.243
+          ]
+        }
+      }
+    },
+    "l2.16": {
+      "artLayout": 1,
+      "input": "1390601c76c19911225e3e55",
+      "order": [
+        "mirror:0",
+        "plant:0"
+      ],
+      "changes": {
+        "mirror:0": {
+          "type": "leaner-mirror",
+          "at": [
+            0.18,
+            -3.743
+          ],
+          "rot": 180
+        },
+        "plant:0": {
+          "type": "rubber-plant",
+          "at": [
+            -1.355,
+            -3.848
+          ],
+          "rot": 180
+        }
+      }
+    }
+  },
+  "bgfamily": {
+    "l1.07": {
+      "artLayout": 1,
+      "input": "73c1925c80acd01018e4d8f2",
+      "order": [
+        "hob:0",
+        "lamp:0",
+        "counters:0",
+        "counters:1",
+        "counters:2",
+        "counters:3",
+        "counters:4",
+        "counters:5",
+        "counters:6",
+        "windows:0"
+      ],
+      "changes": {
+        "hob:0": {
+          "type": "pot-on-hob",
+          "at": [
+            4.211,
+            -3.7
+          ],
+          "y": 0.918,
+          "variant": 1
+        },
+        "lamp:0": {
+          "type": "table-lamp",
+          "at": [
+            -0.79,
+            -2.87
+          ],
+          "rot": 90,
+          "y": 0.9
+        },
+        "counters:0": {
+          "type": "tea-towel",
+          "at": [
+            3.414,
+            -3.553
+          ],
+          "y": 0.9,
+          "variant": 0
+        },
+        "counters:1": {
+          "type": "oil-pair",
+          "at": [
+            4.795,
+            -3.9
+          ],
+          "y": 0.9,
+          "variant": 2
+        },
+        "counters:2": {
+          "type": "plate-stack",
+          "at": [
+            5.125,
+            -3.696
+          ],
+          "y": 0.9,
+          "variant": 1,
+          "color": "#5c4734"
+        },
+        "counters:3": {
+          "type": "kettle-and-mug",
+          "at": [
+            1.618,
+            -3.84
+          ],
+          "y": 0.9,
+          "variant": 2
+        },
+        "counters:4": {
+          "type": "canister-trio",
+          "at": [
+            1.696,
+            -3.657
+          ],
+          "y": 0.9,
+          "variant": 2,
+          "color": "#5c4734"
+        },
+        "counters:5": {
+          "type": "bread-bin",
+          "at": [
+            -0.812,
+            -2.24
+          ],
+          "rot": 90,
+          "y": 0.9,
+          "variant": 0
+        },
+        "counters:6": {
+          "type": "utensil-crock",
+          "at": [
+            -0.875,
+            -2.613
+          ],
+          "rot": 90,
+          "y": 0.9,
+          "variant": 0,
+          "color": "#5c4734"
+        },
+        "windows:0": {
+          "type": "cafe-curtain",
+          "at": [
+            5.416,
+            -3.1
+          ],
+          "rot": 270,
+          "w": 1,
+          "h": 0.955,
+          "y": 0.645,
+          "color": "#e1cdb3"
+        }
+      }
+    }
+  },
+  "city-one-bed": {
+    "l1.02": {
+      "artLayout": 1,
+      "input": "328860271135f0a80a7d47e0",
+      "order": [
+        "entry:0",
+        "entry:1",
+        "entry:2",
+        "mirror:0"
+      ],
+      "changes": {
+        "entry:0": {
+          "type": "door-mat",
+          "at": [
+            1.5,
+            5.64
+          ],
+          "rot": 180,
+          "w": 0.9,
+          "d": 0.45
+        },
+        "entry:1": {
+          "type": "umbrella-stand",
+          "at": [
+            2.82,
+            5.389
+          ],
+          "rot": 270
+        },
+        "entry:2": {
+          "type": "shoe-row",
+          "at": [
+            0.41,
+            5.776
+          ],
+          "rot": 180
+        },
+        "mirror:0": {
+          "type": "leaner-mirror",
+          "at": [
+            2.757,
+            1.96
+          ],
+          "rot": 270
+        }
+      }
+    }
+  },
+  "cocoon": {
+    "l1.02": {
+      "artLayout": 1,
+      "input": "7b0b8f85c0d4f962a0501896",
+      "order": [
+        "hob:0",
+        "lamp:0",
+        "counters:0",
+        "counters:1",
+        "windows:0"
+      ],
+      "changes": {
+        "hob:0": {
+          "type": "pot-on-hob",
+          "at": [
+            0.561,
+            -4.7
+          ],
+          "y": 0.918,
+          "variant": 2
+        },
+        "lamp:0": {
+          "type": "globe-lamp",
+          "at": [
+            0.61,
+            -2.998
+          ],
+          "y": 0.9
+        },
+        "counters:0": {
+          "type": "canister-trio",
+          "at": [
+            1.206,
+            -4.434
+          ],
+          "y": 0.9,
+          "variant": 2,
+          "color": "#4d5750"
+        },
+        "counters:1": {
+          "type": "bread-bin",
+          "at": [
+            -1.2,
+            -4.674
+          ],
+          "y": 0.9,
+          "variant": 1
+        },
+        "windows:0": {
+          "type": "cafe-curtain",
+          "at": [
+            -0.926,
+            -4.916
+          ],
+          "w": 0.948,
+          "h": 0.881,
+          "y": 0.545,
+          "color": "#d8d8c6"
+        }
+      }
+    },
+    "l1.06": {
+      "artLayout": 1,
+      "input": "882480c5a00d89dea7b7dccd",
+      "order": [
+        "lamp:0"
+      ],
+      "changes": {
+        "lamp:0": {
+          "type": "floor-lamp",
+          "at": [
+            -0.711,
+            3.674
+          ],
+          "rot": 90
+        }
+      }
+    },
+    "l1.07": {
+      "artLayout": 1,
+      "input": "fb21c097dec9f4f9ff00540e",
+      "order": [
+        "tank:0",
+        "towels:0",
+        "hook:0",
+        "roll:0"
+      ],
+      "changes": {
+        "tank:0": {
+          "type": "tissue-candle",
+          "at": [
+            6.081,
+            2.98
+          ],
+          "y": 0.805,
+          "variant": 1
+        },
+        "towels:0": {
+          "type": "towel-ring-set",
+          "at": [
+            6.927,
+            5.136
+          ],
+          "rot": 270,
+          "y": 0.95
+        },
+        "hook:0": {
+          "type": "robe-hook",
+          "at": [
+            6.927,
+            4.03
+          ],
+          "rot": 270,
+          "y": 0.55
+        },
+        "roll:0": {
+          "type": "roll-holder",
+          "at": [
+            5.711,
+            3.05
+          ],
+          "rot": 90,
+          "y": 0.75
+        }
+      }
+    }
+  },
+  "corner-penthouse": {
+    "l3.19": {
+      "artLayout": 1,
+      "input": "4e699e765671500ca0bfe60f",
+      "order": [
+        "hob:0",
+        "lamp:0",
+        "counters:0"
+      ],
+      "changes": {
+        "hob:0": {
+          "type": "pot-on-hob",
+          "at": [
+            1.561,
+            -4.135
+          ],
+          "y": 0.918,
+          "variant": 0
+        },
+        "lamp:0": {
+          "type": "tripod-table-lamp",
+          "at": [
+            4.073,
+            -2.424
+          ],
+          "y": 0.9
+        },
+        "counters:0": {
+          "type": "plate-stack",
+          "at": [
+            3.125,
+            -4.231
+          ],
+          "y": 0.9,
+          "variant": 2
+        }
+      }
+    }
+  },
+  "cutestarter": {
+    "l1.02": {
+      "artLayout": 1,
+      "input": "acf2b641b61b117b82867a0a",
+      "order": [
+        "table:0",
+        "table:1",
+        "lamp:0"
+      ],
+      "changes": {
+        "table:0": {
+          "type": "candle-trio",
+          "at": [
+            -1.4,
+            -2.186
+          ],
+          "y": 0.76,
+          "variant": 1
+        },
+        "table:1": {
+          "type": "place-setting",
+          "at": [
+            -1.419,
+            -1.689
+          ],
+          "y": 0.76,
+          "variant": 0,
+          "color": "#d1b7a8"
+        },
+        "lamp:0": {
+          "type": "floor-lamp",
+          "at": [
+            0.511,
+            -2.016
+          ],
+          "rot": 270
+        }
+      }
+    }
+  },
+  "familyhome": {
+    "l1.04": {
+      "artLayout": 1,
+      "input": "708573feb4bd0a14182a9b12",
+      "order": [
+        "hob:0",
+        "lamp:0",
+        "counters:0",
+        "counters:1",
+        "counters:2",
+        "windows:0"
+      ],
+      "changes": {
+        "hob:0": {
+          "type": "pot-on-hob",
+          "at": [
+            4.62,
+            -1.789
+          ],
+          "rot": 270,
+          "y": 0.918,
+          "variant": 0
+        },
+        "lamp:0": {
+          "type": "tripod-table-lamp",
+          "at": [
+            2.333,
+            -2.61
+          ],
+          "y": 0.9
+        },
+        "counters:0": {
+          "type": "utensil-crock",
+          "at": [
+            4.503,
+            -2.736
+          ],
+          "rot": 270,
+          "y": 0.9,
+          "variant": 2,
+          "color": "#d5bca2"
+        },
+        "counters:1": {
+          "type": "oil-pair",
+          "at": [
+            4.531,
+            -2.375
+          ],
+          "rot": 270,
+          "y": 0.9,
+          "variant": 1
+        },
+        "counters:2": {
+          "type": "plate-stack",
+          "at": [
+            3.495,
+            -4.226
+          ],
+          "y": 0.9,
+          "variant": 0,
+          "color": "#d5bca2"
+        },
+        "windows:0": {
+          "type": "cafe-curtain",
+          "at": [
+            4.916,
+            -2.707
+          ],
+          "rot": 270,
+          "w": 1.085,
+          "h": 0.955,
+          "y": 0.695,
+          "color": "#e8dbc7"
+        }
+      }
+    }
+  },
+  "familyhouse-nora": {
+    "l1.14": {
+      "artLayout": 1,
+      "input": "5d063638b0cd4b641452cfb1",
+      "order": [
+        "hob:0",
+        "lamp:0",
+        "counters:0",
+        "counters:1",
+        "counters:2",
+        "counters:3",
+        "counters:4",
+        "table:0",
+        "windows:0"
+      ],
+      "changes": {
+        "hob:0": {
+          "type": "pot-on-hob",
+          "at": [
+            7.63,
+            -2.439
+          ],
+          "rot": 270,
+          "y": 0.918,
+          "variant": 0
+        },
+        "lamp:0": {
+          "type": "table-lamp",
+          "at": [
+            6.545,
+            -5.7
+          ],
+          "y": 0.9
+        },
+        "counters:0": {
+          "type": "tea-towel",
+          "at": [
+            7.758,
+            -1.811
+          ],
+          "rot": 270,
+          "y": 0.9,
+          "variant": 1
+        },
+        "counters:1": {
+          "type": "oil-pair",
+          "at": [
+            7.821,
+            -1.445
+          ],
+          "rot": 270,
+          "y": 0.9,
+          "variant": 1
+        },
+        "counters:2": {
+          "type": "plate-stack",
+          "at": [
+            7.726,
+            -4.985
+          ],
+          "rot": 270,
+          "y": 0.9,
+          "variant": 0
+        },
+        "counters:3": {
+          "type": "kettle-and-mug",
+          "at": [
+            7.76,
+            -4.512
+          ],
+          "rot": 270,
+          "y": 0.9,
+          "variant": 1
+        },
+        "counters:4": {
+          "type": "canister-trio",
+          "at": [
+            6.516,
+            -5.46
+          ],
+          "y": 0.9,
+          "variant": 2
+        },
+        "table:0": {
+          "type": "centerpiece",
+          "at": [
+            2.495,
+            -4.956
+          ],
+          "y": 0.75,
+          "variant": 0
+        },
+        "windows:0": {
+          "type": "cafe-curtain",
+          "at": [
+            2.413,
+            -5.916
+          ],
+          "w": 1.975,
+          "h": 0.981,
+          "y": 0.445,
+          "color": "#dbcfbd"
+        }
+      }
+    }
+  },
+  "flowerycottage": {
+    "l1.03": {
+      "artLayout": 1,
+      "input": "51163e468d5510e49e609093",
+      "order": [
+        "hob:0",
+        "lamp:0",
+        "counters:0",
+        "counters:1",
+        "counters:2",
+        "counters:3",
+        "windows:0",
+        "windows:1",
+        "windows:2"
+      ],
+      "changes": {
+        "hob:0": {
+          "type": "pot-on-hob",
+          "at": [
+            -2.489,
+            -2.63
+          ],
+          "y": 0.918,
+          "variant": 2
+        },
+        "lamp:0": {
+          "type": "table-lamp",
+          "at": [
+            0.73,
+            -1.53
+          ],
+          "rot": 270,
+          "y": 0.9
+        },
+        "counters:0": {
+          "type": "tea-towel",
+          "at": [
+            -0.286,
+            -2.513
+          ],
+          "y": 0.9,
+          "variant": 1
+        },
+        "counters:1": {
+          "type": "canister-trio",
+          "at": [
+            -1.844,
+            -2.747
+          ],
+          "y": 0.9,
+          "variant": 1,
+          "color": "#a1a57d"
+        },
+        "counters:2": {
+          "type": "bread-bin",
+          "at": [
+            0.62,
+            -2.732
+          ],
+          "y": 0.9,
+          "variant": 0
+        },
+        "counters:3": {
+          "type": "utensil-crock",
+          "at": [
+            0.816,
+            -1.886
+          ],
+          "rot": 270,
+          "y": 0.9,
+          "variant": 2,
+          "color": "#a1a57d"
+        },
+        "windows:0": {
+          "type": "cafe-curtain",
+          "at": [
+            -2.916,
+            -1.4
+          ],
+          "rot": 90,
+          "w": 1.2,
+          "h": 0.881,
+          "y": 0.545,
+          "color": "#d9d5be"
+        },
+        "windows:1": {
+          "type": "cafe-curtain",
+          "at": [
+            -1.656,
+            -2.916
+          ],
+          "w": 1.188,
+          "h": 0.881,
+          "y": 0.545,
+          "color": "#d9d5be"
+        },
+        "windows:2": {
+          "type": "cafe-curtain",
+          "at": [
+            0.051,
+            -2.916
+          ],
+          "w": 0.398,
+          "h": 0.881,
+          "y": 0.545,
+          "color": "#d9d5be"
+        }
+      }
+    }
+  },
+  "garden-flat": {
+    "l1.02": {
+      "artLayout": 1,
+      "input": "d54bd6222a821d7d7d92dd26",
+      "order": [
+        "hob:0",
+        "counters:0",
+        "counters:1",
+        "counters:2",
+        "windows:0"
+      ],
+      "changes": {
+        "hob:0": {
+          "type": "pot-on-hob",
+          "at": [
+            -2.219,
+            0.165
+          ],
+          "y": 0.918,
+          "variant": 0
+        },
+        "counters:0": {
+          "type": "kettle-and-mug",
+          "at": [
+            -3.965,
+            1.035
+          ],
+          "rot": 90,
+          "y": 0.9,
+          "variant": 1
+        },
+        "counters:1": {
+          "type": "canister-trio",
+          "at": [
+            -3.661,
+            2.928
+          ],
+          "rot": 90,
+          "y": 0.9,
+          "variant": 2,
+          "color": "#a1b0b6"
+        },
+        "counters:2": {
+          "type": "utensil-crock",
+          "at": [
+            -3.646,
+            2.467
+          ],
+          "rot": 90,
+          "y": 0.9,
+          "variant": 0,
+          "color": "#a1b0b6"
+        },
+        "windows:0": {
+          "type": "cafe-curtain",
+          "at": [
+            -2.55,
+            3.316
+          ],
+          "rot": 180,
+          "w": 2,
+          "h": 0.981,
+          "y": 0.445,
+          "color": "#d5d6cd"
+        }
+      }
+    },
+    "l1.11": {
+      "artLayout": 1,
+      "input": "de2b5f87d536ec0810e5c1c8",
+      "order": [
+        "console:0",
+        "lamp:0",
+        "mirror:0"
+      ],
+      "changes": {
+        "console:0": {
+          "type": "console-set",
+          "at": [
+            -4.42,
+            -1.012
+          ],
+          "rot": 270,
+          "y": 0.82,
+          "variant": 1
+        },
+        "lamp:0": {
+          "type": "tripod-floor-lamp",
+          "at": [
+            -4.529,
+            -2.271
+          ],
+          "rot": 270
+        },
+        "mirror:0": {
+          "type": "leaner-mirror",
+          "at": [
+            -4.443,
+            -0.04
+          ],
+          "rot": 270
+        }
+      }
+    }
+  },
+  "neweco": {
+    "l3.08": {
+      "artLayout": 1,
+      "input": "90109923334fef0d31db7975",
+      "order": [
+        "tank:0",
+        "hook:0",
+        "roll:0"
+      ],
+      "changes": {
+        "tank:0": {
+          "type": "tissue-candle",
+          "at": [
+            2.18,
+            -5.316
+          ],
+          "rot": 90,
+          "y": 0.805,
+          "variant": 2
+        },
+        "hook:0": {
+          "type": "robe-hook",
+          "at": [
+            2.073,
+            -4.76
+          ],
+          "rot": 90,
+          "y": 0.55,
+          "color": "#e8e4d6"
+        },
+        "roll:0": {
+          "type": "roll-holder",
+          "at": [
+            2.111,
+            -5.64
+          ],
+          "rot": 90,
+          "y": 0.75
+        }
+      }
+    }
+  },
+  "onestory": {
+    "l1.04": {
+      "artLayout": 1,
+      "input": "de0635998b5086a49b02a4e2",
+      "order": [
+        "table:0",
+        "table:1",
+        "table:2",
+        "table:3",
+        "lamp:0"
+      ],
+      "changes": {
+        "table:0": {
+          "type": "candle-trio",
+          "at": [
+            4.9,
+            -6.286
+          ],
+          "y": 0.76,
+          "variant": 2
+        },
+        "table:1": {
+          "type": "place-setting",
+          "at": [
+            4.635,
+            -5.754
+          ],
+          "y": 0.76,
+          "variant": 0,
+          "color": "#b19277"
+        },
+        "table:2": {
+          "type": "place-setting",
+          "at": [
+            5.186,
+            -5.754
+          ],
+          "y": 0.76,
+          "variant": 2,
+          "color": "#b19277"
+        },
+        "table:3": {
+          "type": "place-setting",
+          "at": [
+            5.246,
+            -6.327
+          ],
+          "rot": 90,
+          "y": 0.76,
+          "variant": 0,
+          "color": "#b19277"
+        },
+        "lamp:0": {
+          "type": "tripod-floor-lamp",
+          "at": [
+            4.899,
+            -4.329
+          ],
+          "rot": 180
+        }
+      }
+    }
+  },
+  "palms": {
+    "l2.08": {
+      "artLayout": 1,
+      "input": "7b69092e491a211b088d76a1",
+      "order": [
+        "lamp:0",
+        "mirror:0"
+      ],
+      "changes": {
+        "lamp:0": {
+          "type": "floor-lamp",
+          "at": [
+            -2.316,
+            5.089
+          ]
+        },
+        "mirror:0": {
+          "type": "leaner-mirror",
+          "at": [
+            -4.547,
+            7.35
+          ],
+          "rot": 90
+        }
+      }
+    }
+  },
+  "riverbend": {
+    "l1.03": {
+      "artLayout": 1,
+      "input": "09dc197d7916bb7a7252f014",
+      "order": [
+        "hob:0",
+        "lamp:0",
+        "counters:0",
+        "counters:1",
+        "counters:2",
+        "counters:3",
+        "counters:4"
+      ],
+      "changes": {
+        "hob:0": {
+          "type": "pot-on-hob",
+          "at": [
+            -2.989,
+            -5.63
+          ],
+          "y": 0.918,
+          "variant": 0
+        },
+        "lamp:0": {
+          "type": "tripod-table-lamp",
+          "at": [
+            -1.475,
+            -3.89
+          ],
+          "y": 0.9
+        },
+        "counters:0": {
+          "type": "tea-towel",
+          "at": [
+            -2.686,
+            -3.9
+          ],
+          "y": 0.9,
+          "variant": 0
+        },
+        "counters:1": {
+          "type": "kettle-and-mug",
+          "at": [
+            -2.142,
+            -5.76
+          ],
+          "y": 0.9,
+          "variant": 2
+        },
+        "counters:2": {
+          "type": "cutting-board-set",
+          "at": [
+            -1.258,
+            -5.53
+          ],
+          "y": 0.9,
+          "variant": 0
+        },
+        "counters:3": {
+          "type": "canister-trio",
+          "at": [
+            -1.694,
+            -5.8
+          ],
+          "y": 0.9,
+          "variant": 1
+        },
+        "counters:4": {
+          "type": "utensil-crock",
+          "at": [
+            -2.086,
+            -3.965
+          ],
+          "y": 0.9,
+          "variant": 1
+        }
+      }
+    },
+    "l1.04": {
+      "artLayout": 1,
+      "input": "71d196a73237746dfa93483d",
+      "order": [
+        "table:0",
+        "table:1",
+        "table:2",
+        "table:3",
+        "table:4",
+        "table:5",
+        "lamp:0"
+      ],
+      "changes": {
+        "table:0": {
+          "type": "centerpiece",
+          "at": [
+            1.595,
+            -5.046
+          ],
+          "y": 0.76,
+          "variant": 1
+        },
+        "table:1": {
+          "type": "candle-trio",
+          "at": [
+            2.1,
+            -4.806
+          ],
+          "y": 0.76,
+          "variant": 2
+        },
+        "table:2": {
+          "type": "place-setting",
+          "at": [
+            0.719,
+            -5.09
+          ],
+          "rot": 180,
+          "y": 0.76,
+          "variant": 2
+        },
+        "table:3": {
+          "type": "place-setting",
+          "at": [
+            2.519,
+            -5.09
+          ],
+          "rot": 180,
+          "y": 0.76,
+          "variant": 2
+        },
+        "table:4": {
+          "type": "place-setting",
+          "at": [
+            0.681,
+            -4.509
+          ],
+          "y": 0.76,
+          "variant": 1
+        },
+        "table:5": {
+          "type": "place-setting",
+          "at": [
+            2.481,
+            -4.509
+          ],
+          "y": 0.76,
+          "variant": 2
+        },
+        "lamp:0": {
+          "type": "floor-lamp",
+          "at": [
+            4.711,
+            -3.716
+          ],
+          "rot": 270
+        }
+      }
+    },
+    "l2.11": {
+      "artLayout": 1,
+      "input": "06b55fe06d0bd172beb50048",
+      "order": [
+        "tank:0",
+        "hook:0",
+        "roll:0"
+      ],
+      "changes": {
+        "tank:0": {
+          "type": "tissue-candle",
+          "at": [
+            -4.519,
+            -5.81
+          ],
+          "y": 0.805,
+          "variant": 0
+        },
+        "hook:0": {
+          "type": "robe-hook",
+          "at": [
+            -1.273,
+            -4.66
+          ],
+          "rot": 270,
+          "y": 0.55
+        },
+        "roll:0": {
+          "type": "roll-holder",
+          "at": [
+            -4.889,
+            -5.34
+          ],
+          "rot": 90,
+          "y": 0.75
+        }
+      }
+    }
+  },
+  "two-bed-flat": {
+    "l1.01": {
+      "artLayout": 1,
+      "input": "0ed46928bccfc023bd75cfa5",
+      "order": [
+        "entry:0",
+        "entry:1",
+        "entry:2",
+        "mirror:0"
+      ],
+      "changes": {
+        "entry:0": {
+          "type": "door-mat",
+          "at": [
+            4.5,
+            3.94
+          ],
+          "rot": 180,
+          "w": 0.9,
+          "d": 0.45
+        },
+        "entry:1": {
+          "type": "umbrella-stand",
+          "at": [
+            3.18,
+            3.575
+          ],
+          "rot": 90
+        },
+        "entry:2": {
+          "type": "shoe-row",
+          "at": [
+            5.585,
+            4.076
+          ],
+          "rot": 180
+        },
+        "mirror:0": {
+          "type": "leaner-mirror",
+          "at": [
+            5.747,
+            0.16
+          ],
+          "rot": 270
+        }
       }
     }
   }

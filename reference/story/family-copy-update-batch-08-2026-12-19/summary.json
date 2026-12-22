@@ -1,0 +1,11 @@
+[
+  {
+    "family": "rademaker",
+    "home": "Walk-up Duplex",
+    "stops": 27,
+    "sceneScripts": 10,
+    "characterAds": 4,
+    "findingsAddressed": 7,
+    "source": "content/families/rademaker.json"
+  }
+]

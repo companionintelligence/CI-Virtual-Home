@@ -8,21 +8,21 @@ Alternative to Google Translate · Shots kids-label → kids-journal
 
 ## On screen
 
-- **Hook** ✎ How do you say butterfly in Spanish?
-- **Subject** ✎ English to Spanish
+- **Hook** ✎ After rana, what’s Kavya’s next word?
+- **Subject** ✎ Butterfly in Spanish
 - **Beat 1** ✎ Butterfly
 - **Beat 2** ✎ Translate
 - **Beat 3** ✎ Mariposa
-- **Payoff** ✎ Translate the poster on your server.
+- **Payoff** ✎ With Meenakshi’s help, Kavya checks mariposa.
 - **[Button](../shared.md#download-hub-f9728470)** Download Hub
 
 https://ci.computer/download
 
 ## Voiceover
 
-- **0.63s** ✎ Butterfly in Spanish?
-- **2.54s** ✎ Meenakshi tries LibreTranslate on her Core.
-- **5.81s** ✎ Her Google Translate alternative says mariposa.
+- **0.63s** ✎ Next after frog? Butterfly.
+- **2.54s** ✎ Meenakshi helps Kavya with LibreTranslate.
+- **5.81s** ✎ Mariposa. A Google Translate alternative.
 - **[9.49s](../shared.md#signoff-text)** UnCloud your life.
 
 ## Sound captions
@@ -33,8 +33,8 @@ https://ci.computer/download
 
 Draft for a cut with synthetic narration. Check the destination and voice credit against the final video.
 
-- **Post** How do you say butterfly in Spanish?
-- **Post** ✎ “Mariposa” fits right under the wings. Meenakshi checks the poster title with LibreTranslate, a Google Translate alternative running on her Core.
+- **Post** After rana, what’s Kavya’s next word?
+- **Post** ✎ Kavya has labeled her frog rana. With Meenakshi’s help, her next word is butterfly: mariposa. They check it in LibreTranslate on the Core, a Google Translate alternative using downloaded language models.
 - **[Post](../shared.md#companion-hub-lists-the-app-at-0-other-520cfa0a)** Companion Hub lists the app at $0. Other costs can apply. Check the privacy label.
 - **[Post](../shared.md#uncloud-your-life-compare-alternatives-9f5b6814)** UnCloud your life. Compare alternatives https://hub.ci.computer/store?category=alternatives
 - **Post** Try the interactive scene https://homes.ci.computer/s/libretranslate

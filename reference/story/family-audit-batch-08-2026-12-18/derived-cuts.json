@@ -1,0 +1,378 @@
+[
+  {
+    "family": "rademaker",
+    "home": "Walk-up Duplex",
+    "number": 1,
+    "id": "rademaker-scene-01-living-session",
+    "hook": "One install, two laptops",
+    "parts": [
+      {
+        "beat": "living-session",
+        "text": "Dmitri installs his games once on the Core. He signs in with his Valve account and plays through a browser on either laptop at home.",
+        "chips": [
+          "Steam Headless",
+          "alternative to GeForce Now"
+        ],
+        "note": "Steam needs a Valve account. A Core may lack the graphics power a game wants."
+      }
+    ],
+    "duration": 16.666666666666668,
+    "chips": [
+      "Steam Headless",
+      "alternative to GeForce Now"
+    ],
+    "end": {
+      "cta": "Buy Companion Core",
+      "url": "ci.computer/core",
+      "fictional": "Fictional family. Real software.",
+      "lines": [
+        "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+        "The Companion Core is drawn as a stylised illustration, not a photograph.",
+        "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+      ]
+    },
+    "verdict": "Verify",
+    "issue": "Exact single-part caption includes Valve sign-in and the plan carries the graphics/account note. It does not establish this Core’s game suitability.",
+    "recommendation": "Keep hook, two mapped chips and hardware end card; preserve the note and retain game/hardware suitability as Verify.",
+    "findings": []
+  },
+  {
+    "family": "rademaker",
+    "home": "Walk-up Duplex",
+    "number": 2,
+    "id": "rademaker-scene-02-kitchen-handout",
+    "hook": "Thursday's handout, written at the table",
+    "parts": [
+      {
+        "beat": "kitchen-handout",
+        "text": "Fernanda used Google Workspace for class handouts. At the long table, she writes Thursday’s lesson in LibreOffice and saves it on the Core.",
+        "chips": [
+          "LibreOffice",
+          "alternative to Google Workspace"
+        ],
+        "note": null
+      }
+    ],
+    "duration": 15.866666666666667,
+    "chips": [
+      "LibreOffice",
+      "alternative to Google Workspace"
+    ],
+    "end": {
+      "cta": "Download Companion",
+      "url": "ci.computer/download",
+      "fictional": "Fictional family. Real software.",
+      "lines": [
+        "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+        "The Companion Core is drawn as a stylised illustration, not a photograph.",
+        "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+      ]
+    },
+    "verdict": "Keep",
+    "issue": "The complete two-sentence excerpt fits Fernanda, the dining table and browser LibreOffice. Its download end card adds no new app/storage claim.",
+    "recommendation": "Keep the manual handout/save story and mapped comparison; do not add automatic shared-folder behavior.",
+    "findings": []
+  },
+  {
+    "family": "rademaker",
+    "home": "Walk-up Duplex",
+    "number": 3,
+    "id": "rademaker-scene-03-study-repos",
+    "hook": "Chike updates the bus timetable",
+    "parts": [
+      {
+        "beat": "study-repos",
+        "text": "At his desk on the landing, Chike pushes his bus timetable code to Forgejo. The Core holds the repository, issues and pull requests together.",
+        "chips": [
+          "Forgejo",
+          "alternative to GitLab"
+        ],
+        "note": null
+      }
+    ],
+    "duration": 16.266666666666666,
+    "chips": [
+      "Forgejo",
+      "alternative to GitLab"
+    ],
+    "end": {
+      "cta": "Buy Companion Core",
+      "url": "ci.computer/core",
+      "fictional": "Fictional family. Real software.",
+      "lines": [
+        "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+        "The Companion Core is drawn as a stylised illustration, not a photograph.",
+        "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+      ]
+    },
+    "verdict": "Keep",
+    "issue": "Complete manual Git-push excerpt fits Chike and the landing desk; hosting repos/issues/pull requests is a bounded claim.",
+    "recommendation": "Keep the hook, existing chips and Core end card.",
+    "findings": []
+  },
+  {
+    "family": "rademaker",
+    "home": "Walk-up Duplex",
+    "number": 4,
+    "id": "rademaker-scene-04-bedroom-sources",
+    "hook": "The sources behind Ayaan's essay",
+    "parts": [
+      {
+        "beat": "bedroom-sources",
+        "text": "In his room, Ayaan checks a quote for his history essay. Readeck kept a copy on the Core when he saved the article.",
+        "chips": [
+          "Readeck",
+          "alternative to Instapaper"
+        ],
+        "note": null
+      }
+    ],
+    "duration": 15.866666666666667,
+    "chips": [
+      "Readeck",
+      "alternative to Instapaper"
+    ],
+    "end": {
+      "cta": "Download Companion",
+      "url": "ci.computer/download",
+      "fictional": "Fictional family. Real software.",
+      "lines": [
+        "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+        "The Companion Core is drawn as a stylised illustration, not a photograph.",
+        "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+      ]
+    },
+    "verdict": "Keep",
+    "issue": "The complete quotation-check excerpt preserves Ayaan’s own work and a previously saved copy. No omitted detail creates a contradiction.",
+    "recommendation": "Keep the source-checking payoff, two chips and download end card.",
+    "findings": []
+  },
+  {
+    "family": "rademaker",
+    "home": "Walk-up Duplex",
+    "number": 5,
+    "id": "rademaker-scene-05-living-notes",
+    "hook": "Twelve years of lesson notes",
+    "parts": [
+      {
+        "beat": "living-notes",
+        "text": "Twelve years of lesson notes now sit in Joplin Server on the Core. On Sunday Fernanda finds her first year's scheme of work and reuses it.",
+        "chips": [
+          "Joplin Server",
+          "alternative to Evernote"
+        ],
+        "note": "Joplin Server is the server. The Joplin apps are separate."
+      }
+    ],
+    "duration": 17.066666666666666,
+    "chips": [
+      "Joplin Server",
+      "alternative to Evernote"
+    ],
+    "end": {
+      "cta": "Buy Companion Core",
+      "url": "ci.computer/core",
+      "fictional": "Fictional family. Real software.",
+      "lines": [
+        "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+        "The Companion Core is drawn as a stylised illustration, not a photograph.",
+        "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+      ]
+    },
+    "verdict": "Keep",
+    "issue": "The archive-reuse excerpt retains the explicit Joplin Server/separate-clients note in its part. No compulsory paid license follows merely from personal professional notes.",
+    "recommendation": "Keep the teaching archive story, client/server caveat, chips and Core end card.",
+    "findings": []
+  },
+  {
+    "family": "rademaker",
+    "home": "Walk-up Duplex",
+    "number": 6,
+    "id": "rademaker-scene-06-living-audiobook",
+    "hook": "Music for building a boat",
+    "parts": [
+      {
+        "beat": "living-audiobook",
+        "text": "Dmitri settles on the sofa with a playlist for his design project. Navidrome streams the songs from the family's own collection on the Core.",
+        "chips": [
+          "Navidrome",
+          "alternative to Apple Music"
+        ],
+        "note": null
+      }
+    ],
+    "duration": 16.266666666666666,
+    "chips": [
+      "Navidrome",
+      "alternative to Apple Music"
+    ],
+    "end": {
+      "cta": "Download Companion",
+      "url": "ci.computer/download",
+      "fictional": "Fictional family. Real software.",
+      "lines": [
+        "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+        "The Companion Core is drawn as a stylised illustration, not a photograph.",
+        "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+      ]
+    },
+    "verdict": "Keep",
+    "issue": "Current text is an owned-music playlist for design work, despite the legacy audiobook ID. It promises no Apple Music catalog transfer.",
+    "recommendation": "Keep the playlist, sofa setting, two chips and download end card; leave the stable ID unchanged.",
+    "findings": []
+  },
+  {
+    "family": "rademaker",
+    "home": "Walk-up Duplex",
+    "number": 7,
+    "id": "rademaker-scene-07-living-model",
+    "hook": "Dmitri builds a boat in blocks",
+    "parts": [
+      {
+        "beat": "living-model",
+        "text": "Dmitri builds a low-poly boat in Blockbench for his design course. He works in his browser and saves the model to his coursework folder on the Core.",
+        "chips": [
+          "Blockbench",
+          "alternative to MagicaVoxel"
+        ],
+        "note": null
+      }
+    ],
+    "duration": 17.466666666666665,
+    "chips": [
+      "Blockbench",
+      "alternative to MagicaVoxel"
+    ],
+    "end": {
+      "cta": "Buy Companion Core",
+      "url": "ci.computer/core",
+      "fictional": "Fictional family. Real software.",
+      "lines": [
+        "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+        "The Companion Core is drawn as a stylised illustration, not a photograph.",
+        "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+      ]
+    },
+    "verdict": "Revise",
+    "issue": "The complete caption carries the unverified Core coursework-folder destination. The tour’s stronger same-file claim is not in this excerpt.",
+    "recommendation": "Keep the low-poly boat and mapped comparison; clarify explicit export/save and avoid unsupported Core storage. Preserve its Core end card.",
+    "findings": [
+      "rademaker-02"
+    ]
+  },
+  {
+    "family": "rademaker",
+    "home": "Walk-up Duplex",
+    "number": 8,
+    "id": "rademaker-scene-08-living-dns",
+    "hook": "The new router needs one change",
+    "parts": [
+      {
+        "beat": "living-dns",
+        "text": "After the provider replaces the router, Chike sets it to use Pi-hole on the Core. Devices using that DNS setting get the family's filter again.",
+        "chips": [
+          "Pi-hole",
+          "alternative to NextDNS"
+        ],
+        "note": "Lookups it does not block still go to the DNS provider the family picked."
+      }
+    ],
+    "duration": 16.666666666666668,
+    "chips": [
+      "Pi-hole",
+      "alternative to NextDNS"
+    ],
+    "end": {
+      "cta": "Download Companion",
+      "url": "ci.computer/download",
+      "fictional": "Fictional family. Real software.",
+      "lines": [
+        "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+        "The Companion Core is drawn as a stylised illustration, not a photograph.",
+        "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+      ]
+    },
+    "verdict": "Verify",
+    "issue": "Part text already limits coverage to devices using that DNS and includes the upstream note. The router-to-8053 route remains unverified; the hidden universal fact is not in this cut.",
+    "recommendation": "Keep the limited wording, note, two chips and download end card. Add only a concise setup boundary if needed for the actual route.",
+    "findings": [
+      "rademaker-05"
+    ]
+  },
+  {
+    "family": "rademaker",
+    "home": "Walk-up Duplex",
+    "number": 9,
+    "id": "rademaker-scene-09-kitchen-diagram",
+    "hook": "A sketch of the water cycle",
+    "parts": [
+      {
+        "beat": "kitchen-diagram",
+        "text": "For Friday's lesson, Fernanda sketches the water cycle in Excalidraw. She saves the drawing beside Thursday's handout in her lesson folder on the Core.",
+        "chips": [
+          "Excalidraw",
+          "alternative to Miro"
+        ],
+        "note": null
+      }
+    ],
+    "duration": 16.266666666666666,
+    "chips": [
+      "Excalidraw",
+      "alternative to Miro"
+    ],
+    "end": {
+      "cta": "Buy Companion Core",
+      "url": "ci.computer/core",
+      "fictional": "Fictional family. Real software.",
+      "lines": [
+        "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+        "The Companion Core is drawn as a stylised illustration, not a photograph.",
+        "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+      ]
+    },
+    "verdict": "Verify",
+    "issue": "Friday’s diagram follows the handout coherently, but the caption names a shared Core lesson-folder destination not supplied by the reviewed browser package alone.",
+    "recommendation": "Keep the lesson and chips; describe a manual export/save if that existing route is confirmed, otherwise omit the specific Core destination.",
+    "findings": [
+      "rademaker-02"
+    ]
+  },
+  {
+    "family": "rademaker",
+    "home": "Walk-up Duplex",
+    "number": 10,
+    "id": "rademaker-scene-10-kitchen-merge",
+    "hook": "Five essays before each break",
+    "parts": [
+      {
+        "beat": "kitchen-merge",
+        "text": "At the breakfast bar, Fernanda starts a timer in Super Productivity. She marks five essays, takes a break and starts the next batch.",
+        "chips": [
+          "Super Productivity",
+          "alternative to Todoist"
+        ],
+        "note": null
+      }
+    ],
+    "duration": 15.866666666666667,
+    "chips": [
+      "Super Productivity",
+      "alternative to Todoist"
+    ],
+    "end": {
+      "cta": "Download Companion",
+      "url": "ci.computer/download",
+      "fictional": "Fictional family. Real software.",
+      "lines": [
+        "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+        "The Companion Core is drawn as a stylised illustration, not a photograph.",
+        "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+      ]
+    },
+    "verdict": "Keep",
+    "issue": "The exact timer/break excerpt is sound and does not contain the erroneous Core-persisted list claim from More.",
+    "recommendation": "Keep the personal marking batches, two chips and download end card. Do not extend the standalone copy into an unverified synchronization claim.",
+    "findings": []
+  }
+]

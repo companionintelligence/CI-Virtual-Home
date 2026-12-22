@@ -17,24 +17,18 @@ Script source `content/families-retired/lindqvist-abara.json`
 
 - **Work** semi-retired civil engineer
 
-**Ruben** · Hermes
+**Agent** · Hermes
 
 - **Job** Drafts consulting updates and meeting notes from what Anders texts it.
-- **[Trait 1](../shared.md#steady-57e1f047)** steady
-- **[Trait 2](../shared.md#thorough-a06d7b2b)** thorough
-- **[Trait 3](../shared.md#patient-2295ff7a)** patient
 - **Limits** Drafts only. Anders reads and sends every note.
 
 ### Chiamaka · 62 · grandparent
 
 - **Work** ceramicist, sells at craft fairs
 
-**Ife** · OpenClaw
+**Agent** · OpenClaw
 
 - **Job** Opens Nextcloud in its own browser and files kiln logs and glaze notes.
-- **[Trait 1](../shared.md#curious-a9e7a8af)** curious
-- **[Trait 2](../shared.md#cheerful-a9e20626)** cheerful
-- **[Trait 3](../shared.md#tidy-118a1de5)** tidy
 - **Limits** One page at a time. Chiamaka checks each result.
 
 ### Tobi · 13 · visitor
@@ -103,7 +97,7 @@ Script source `content/families-retired/lindqvist-abara.json`
 - **Headline** Ruben says hello
 - **Caption** Anders texts the agent he named Ruben. Ruben answers, and the Core is running.
 - **[Note](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
-- **Dialogue · Ruben** Good evening, Anders. I am Ruben.
+- **Dialogue · Agent** Good evening, Anders. I am Ruben.
 
 ### Chapter 2
 
@@ -197,7 +191,7 @@ Script source `content/families-retired/lindqvist-abara.json`
 
 - **Headline** A client update, drafted
 - **Caption** Anders texts Ruben his site notes. Ruben drafts the client update. Anders reads it, fixes it and sends it himself.
-- **Dialogue · Ruben** Your draft is ready. Please read it first.
+- **Dialogue · Agent** Your draft is ready. Please read it first.
 
 #### 16 · Anders
 
@@ -219,7 +213,7 @@ Script source `content/families-retired/lindqvist-abara.json`
 - **Headline** Ife files the kiln log
 - **Caption** At the end of a firing, Chiamaka hands Ife the kiln log. Ife opens Nextcloud in its own browser and files the glaze notes. Chiamaka checks the folder.
 - **[Chip 1](../shared.md#nextcloud-337128aa)** Nextcloud
-- **Dialogue · Ife** Filed. Please check the folder.
+- **Dialogue · Agent** Filed. Please check the folder.
 
 #### 18 · Chiamaka
 

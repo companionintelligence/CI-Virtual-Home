@@ -43,8 +43,8 @@
 - **[Link](../shared.md#start-with-a78c1dbf)** Start with
 - **[Link](../shared.md#wanjiru-57476efd)** Wanjiru
 - **Text** Software developer, works from home.
-- **Text** Rowan
-- **Text** is Wanjiru’s Hermes agent. Drafts talk outlines from the bullet notes Wanjiru sends it.
+- **[Text](../shared.md#hermes-agent-7d817284)** Hermes agent
+- **Text** . Drafts talk outlines from the bullet notes Wanjiru sends it.
 - **Text** Drafts only. Wanjiru rewrites every outline in her own words.
 - **[H3](../shared.md#rented-before-on-the-core-now-9ba6aabf)** Rented before, on the Core now
 - **[Text](../shared.md#rented-before-984cc25e)** Rented before
@@ -65,9 +65,10 @@
 - **[Link](../shared.md#koodo-reader-d473d3e0)** Koodo Reader
 - **[Text](../shared.md#the-living-room-82bbccbc)** The living room
 - **H3** Wanjiru restores a deleted folder
-- **Text** Wanjiru deletes the wrong folder. She restores it from the encrypted backup Duplicati made on a disk beside the Core.
+- **Text** Wanjiru deletes the wrong folder. She restores it with Duplicati from an encrypted backup on her configured local disk.
 - **[Link](../shared.md#duplicati-def890a2)** Duplicati
 - **[Text](../shared.md#alternative-to-backblaze-2d4ce8ce)** alternative to Backblaze
+- **Text** Requires accessible source and backup paths, a completed backup and its encryption key.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** A code change during naptime
 - **Text** While Zuri naps, Wanjiru settles into the rattan chair and updates her demo for a talk. Gitea keeps the code and pull requests together on the Core.
@@ -75,18 +76,19 @@
 - **[Text](../shared.md#alternative-to-github-723cea80)** alternative to GitHub
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** The nook lamp keeps office hours
-- **Text** At nine each weekday, the lamp beside Wanjiru’s chair comes on. Her n8n workflow on the Core switches it on through Home Assistant.
+- **Text** At nine each weekday, Wanjiru’s n8n workflow switches on the lamp beside her chair through Home Assistant.
 - **[Link](../shared.md#n8n-636396f0)** n8n
 - **[Link](../shared.md#home-assistant-2a366abb)** Home Assistant
 - **[Text](../shared.md#alternative-to-zapier-e076ea1f)** alternative to Zapier
+- **Text** Needs a connected Home Assistant lamp and an authorized workflow with the right timezone.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
-- **H3** Wanjiru rewrites Rowan’s outline
-- **Text** Wanjiru sketches her idea for a meetup talk in Excalidraw. She sends Rowan three points from the sketch, then rewrites the draft outline in her own words.
+- **H3** Wanjiru rewrites the talk outline
+- **Text** Wanjiru sketches her talk in Excalidraw and sends her agent three points. She rewrites the draft outline in her own words.
 - **[Link](../shared.md#excalidraw-70eabea3)** Excalidraw
 - **[Link](../shared.md#hermes-66e0988d)** Hermes
 - **[Text](../shared.md#alternative-to-miro-b4b46550)** alternative to Miro
 - **[Text](../shared.md#scripted-fd4f9ff2)** Scripted
-- **Text** Rowan: “Outline done. Cut what you like, then write it your way.”
+- **Text** Agent: “Outline done. Cut what you like, then write it your way.”
 - **[Text](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** A shorter opening for the talk
@@ -102,9 +104,10 @@
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[Text](../shared.md#out-in-the-garden-6b5c7622)** Out in the garden
 - **H3** Wanjiru reads on the patio
-- **Text** At lunch on a patio lounger, Wanjiru reads a programming book from her own library in Koodo Reader. The library is stored on the Core.
+- **Text** At lunch on a patio lounger, Wanjiru reads a programming book in Koodo Reader from her configured Core library.
 - **[Link](../shared.md#koodo-reader-d473d3e0)** Koodo Reader
 - **[Text](../shared.md#alternative-to-kindle-8c86e5ad)** alternative to Kindle
+- **[Text](../shared.md#core-storage-needs-a-configured-data-s-35280115)** Core storage needs a configured data source; sync licensing varies by installed version.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[H3](../shared.md#real-screenshots-of-6bc05d3b)** Real screenshots of
 - **[H3](../shared.md#wanjiru-57476efd)** Wanjiru
@@ -118,8 +121,8 @@
 - **[Link](../shared.md#start-with-a78c1dbf)** Start with
 - **[Link](../shared.md#juma-4d582bae)** Juma
 - **Text** At home with Zuri, grows vegetables.
-- **Text** Biscuit
-- **Text** is Juma’s Hermes agent. Drafts Juma’s posts for the neighbourhood seedling swap.
+- **[Text](../shared.md#hermes-agent-7d817284)** Hermes agent
+- **Text** . Drafts Juma’s posts for the neighborhood seedling swap.
 - **Text** Drafts only. Juma reads each post and sends it himself.
 - **[H3](../shared.md#rented-before-on-the-core-now-9ba6aabf)** Rented before, on the Core now
 - **[Text](../shared.md#rented-before-984cc25e)** Rented before
@@ -147,18 +150,19 @@
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[Text](../shared.md#the-living-room-82bbccbc)** The living room
 - **H3** One tap before the afternoon walk
-- **Text** Pram ready, Juma taps one scene. The lamps and the kettle plug go off together. Home Assistant, which needs no cloud account, runs the scene from the Core.
+- **Text** Stroller ready, Juma taps his configured Home Assistant scene. The connected lamps and kettle plug switch off before the walk.
 - **[Link](../shared.md#home-assistant-2a366abb)** Home Assistant
 - **[Text](../shared.md#alternative-to-google-home-ce8c64e4)** alternative to Google Home
+- **Text** Requires compatible devices connected through local integrations.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[Text](../shared.md#the-dining-table-a0bfb51c)** The dining table
 - **H3** When was the lily watered?
-- **Text** Juma spots a brown leaf on the peace lily. He checks the last watering date in Memos. Ten days already. He waters it and adds today’s date.
+- **Text** Juma checks the peace lily’s last watering date in Memos, then feels the soil. If it’s dry, he waters it and records today’s date.
 - **[Link](../shared.md#memos-3e33415f)** Memos
 - **[Text](../shared.md#alternative-to-google-keep-23ddac47)** alternative to Google Keep
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** From fridge to shopping list
-- **Text** Juma copies rice, cardamom and nappies from the fridge list into KitchenOwl. Wanjiru sees the same list on her phone.
+- **Text** At the fridge, Juma adds rice, cardamom and diapers to KitchenOwl. Wanjiru sees the same shopping list on her phone.
 - **[Link](../shared.md#kitchenowl-91722405)** KitchenOwl
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** Wednesday’s greens come from the garden
@@ -179,15 +183,15 @@
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[Text](../shared.md#out-in-the-garden-6b5c7622)** Out in the garden
 - **H3** Juma posts the seedling swap himself
-- **Text** Juma messages Biscuit the seedlings he has spare. Biscuit drafts a post for the neighbourhood swap on the Core’s local model. Juma reads it and posts it himself.
+- **Text** Juma sends his agent a list of spare seedlings. It drafts a swap post on the Core’s local model. Juma reads and posts it himself.
 - **[Link](../shared.md#hermes-66e0988d)** Hermes
 - **[Text](../shared.md#scripted-fd4f9ff2)** Scripted
-- **Text** Biscuit: “Here is the swap post. Read it, then post it when you are ready.”
+- **Text** Agent: “Here is the swap post. Read it, then post it when you are ready.”
 - **[Text](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[Text](../shared.md#out-in-the-garden-6b5c7622)** Out in the garden
 - **H3** Which seedlings still need homes?
-- **Text** Two neighbours ask for the last tomato seedling. Juma checks his Baserow list. The first neighbour wanted peppers, so there’s a tomato to spare.
+- **Text** Juma thinks two neighbors want the last tomato seedling. He checks Baserow: one wanted peppers, leaving the tomato for the other.
 - **[Link](../shared.md#baserow-5fe5c882)** Baserow
 - **[Text](../shared.md#alternative-to-airtable-c1af3c42)** alternative to Airtable
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
@@ -320,7 +324,7 @@
 - **[Link](../shared.md#next-family-540b4600)** Next family
 - **[Link](../shared.md#the-petrov-family-aed28afd)** The Petrov family
 - **[H2](../shared.md#signoff-text)** UnCloud your life.
-- **Text** Keep your family photos, code and garden notes on a Companion Core at home. Browse the Companion Hub store and pick your first apps.
+- **Text** Keep your family photos, code and garden notes on a Companion Core at home. Explore Companion Core for your household.
 - **[Link](../shared.md#compare-alternatives)** Compare alternatives
 - **[Link](../shared.md#core-cta)** See Companion Core
 - **[Link](../shared.md#open-the-picture-at-full-size-f0d3b002)** Open the picture at full size
@@ -398,7 +402,7 @@
 - **[alt](../shared.md#excalidraw-logo-86c298f6)** Excalidraw logo
 - **[aria-label](../shared.md#hermes-on-companion-hub-opens-in-a-new-c80a0ba2)** Hermes on Companion Hub (opens in a new tab)
 - **[alt](../shared.md#hermes-logo-e05baf22)** Hermes logo
-- **aria-label** Watch this moment, Wanjiru rewrites Rowan’s outline
+- **aria-label** Watch this moment, Wanjiru rewrites the talk outline
 - **[aria-label](../shared.md#audiomass-on-companion-hub-opens-in-a-249fe376)** AudioMass on Companion Hub (opens in a new tab)
 - **[alt](../shared.md#audiomass-logo-ea870836)** AudioMass logo
 - **aria-label** Watch this moment, A shorter opening for the talk

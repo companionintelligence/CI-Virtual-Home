@@ -17,24 +17,18 @@ Script source `content/families-retired/aguirre-lund.json`
 
 - **Work** leads the homeschool days, writes a newsletter
 
-**Greta** · Hermes
+**Agent** · Hermes
 
 - **Job** Drafts the weekly newsletter and day plans from what Valentina texts it.
-- **[Trait 1](../shared.md#precise-704a1142)** precise
-- **[Trait 2](../shared.md#organized-94fe812e)** organized
-- **[Trait 3](../shared.md#brisk-201cd0cd)** brisk
 - **Limits** Drafts only. Valentina sends the newsletter.
 
 ### Henrik · 41 · parent
 
 - **Work** product manager, works from home
 
-**Magnus** · OpenClaw
+**Agent** · OpenClaw
 
 - **Job** Opens Joplin in its own browser and files Henrik's meeting notes.
-- **[Trait 1](../shared.md#curious-a9e7a8af)** curious
-- **[Trait 2](../shared.md#gentle-dca13388)** gentle
-- **[Trait 3](../shared.md#bright-a87b3e34)** bright
 - **Limits** Files notes Henrik names. He checks the folder.
 
 ### Emil · 11 · child
@@ -103,7 +97,7 @@ Script source `content/families-retired/aguirre-lund.json`
 - **Headline** Greta says good morning
 - **Caption** Valentina texts the agent she named Greta. Greta answers, and the Core is running.
 - **[Note](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
-- **Dialogue · Greta** Good morning, Valentina. I am Greta. Shall we plan the week?
+- **Dialogue · Agent** Good morning, Valentina. I am Greta. Shall we plan the week?
 
 ### Chapter 2
 
@@ -166,7 +160,7 @@ Script source `content/families-retired/aguirre-lund.json`
 
 - **Headline** Greta drafts the weekly issue
 - **Caption** At the school table, Valentina texts Greta her lesson notes. Greta drafts the week's newsletter, and Valentina edits every line.
-- **Dialogue · Greta** Here is the issue as a draft. Please read it first.
+- **Dialogue · Agent** Here is the issue as a draft. Please read it first.
 
 #### 13 · Valentina
 
@@ -203,7 +197,7 @@ Script source `content/families-retired/aguirre-lund.json`
 - **Caption** Henrik pastes his meeting notes into chat and names a folder. Magnus files them in Joplin Server in its own browser, and Henrik checks the folder.
 - **[Chip 1](../shared.md#joplin-server-879a6f6a)** Joplin Server
 - **[Chip 2](../shared.md#replaces-evernote-06bc045d)** replaces Evernote
-- **Dialogue · Magnus** Filed in the product folder. Please check it.
+- **Dialogue · Agent** Filed in the product folder. Please check it.
 
 #### 17 · Emil
 

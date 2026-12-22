@@ -1,0 +1,277 @@
+{
+  "date": "2026-12-20",
+  "base": "Option 1 / Quiet card",
+  "options": 3,
+  "liveNativeViewer": true,
+  "desktopOuterMarginsPx": 12,
+  "mobileOuterMarginsPx": 8,
+  "insidePaddingPx": [
+    12,
+    16
+  ],
+  "houseSizeRemoved": true,
+  "typeRoles": 3,
+  "mainViewsChecked": 6,
+  "appComparisonViewsChecked": 6,
+  "sourceControlsRetained": true,
+  "moreAndPrivacyTested": true,
+  "chaptersPlaybackAndFlyTested": true,
+  "smallViewportsChecked": 2,
+  "productionSourcesMatchBefore": true,
+  "canonicalFilesMatchSource": true,
+  "canonicalCommit": "9469f73ccfd9498d2e009604c4a4833ebd6b78a9",
+  "deployed": false,
+  "lookAroundVisibleAndTested": true,
+  "moreLabelVisible": true,
+  "entryMode": "gallery",
+  "appAlternativesRestoredFromRuntime": true,
+  "desktopControlCount": 18,
+  "mobileControlCount": 8,
+  "canonicalLintPassed": true,
+  "mainViewMetrics": [
+    {
+      "variant": "compact",
+      "mode": "desktop",
+      "card": {
+        "x": 988,
+        "y": 80,
+        "w": 440,
+        "h": 456.171875
+      },
+      "padding": "16px",
+      "fonts": [
+        "13px",
+        "36.04px",
+        "17px"
+      ],
+      "cardScrolls": false,
+      "overflowX": false,
+      "overflowY": false,
+      "footerLayout": {
+        "isLast": true,
+        "footVisible": true,
+        "priceOnRight": true,
+        "footText": "Fictional family. Real software.",
+        "foot": {
+          "x": 1005,
+          "y": 487.171875,
+          "w": 197.53125,
+          "h": 18.84375
+        },
+        "price": {
+          "x": 1214.53125,
+          "y": 475.171875,
+          "w": 196.46875,
+          "h": 44
+        }
+      },
+      "duplicateFictionBadgePresent": false,
+      "footerDisclosureAccessible": true
+    },
+    {
+      "variant": "compact",
+      "mode": "mobile",
+      "card": {
+        "x": 8,
+        "y": 303.171875,
+        "w": 374,
+        "h": 444.828125
+      },
+      "padding": "12px",
+      "fonts": [
+        "13px",
+        "27.2px",
+        "17px"
+      ],
+      "cardScrolls": false,
+      "overflowX": false,
+      "overflowY": false,
+      "footerLayout": {
+        "isLast": true,
+        "footVisible": true,
+        "priceOnRight": true,
+        "footText": "Fictional family. Real software.",
+        "foot": {
+          "x": 21,
+          "y": 684.15625,
+          "w": 139.53125,
+          "h": 37.6875
+        },
+        "price": {
+          "x": 172.53125,
+          "y": 691,
+          "w": 196.46875,
+          "h": 44
+        }
+      },
+      "duplicateFictionBadgePresent": false,
+      "footerDisclosureAccessible": true
+    },
+    {
+      "variant": "wide",
+      "mode": "desktop",
+      "card": {
+        "x": 908,
+        "y": 80,
+        "w": 520,
+        "h": 398.328125
+      },
+      "padding": "16px",
+      "fonts": [
+        "13px",
+        "36.04px",
+        "17px"
+      ],
+      "cardScrolls": false,
+      "overflowX": false,
+      "overflowY": false,
+      "footerLayout": {
+        "isLast": true,
+        "footVisible": true,
+        "priceOnRight": true,
+        "footText": "Fictional family. Real software.",
+        "foot": {
+          "x": 925,
+          "y": 429.328125,
+          "w": 277.53125,
+          "h": 18.84375
+        },
+        "price": {
+          "x": 1214.53125,
+          "y": 417.328125,
+          "w": 196.46875,
+          "h": 44
+        }
+      },
+      "duplicateFictionBadgePresent": false,
+      "footerDisclosureAccessible": true
+    },
+    {
+      "variant": "wide",
+      "mode": "mobile",
+      "card": {
+        "x": 8,
+        "y": 305.171875,
+        "w": 374,
+        "h": 442.828125
+      },
+      "padding": "12px",
+      "fonts": [
+        "13px",
+        "27.2px",
+        "17px"
+      ],
+      "cardScrolls": false,
+      "overflowX": false,
+      "overflowY": false,
+      "footerLayout": {
+        "isLast": true,
+        "footVisible": true,
+        "priceOnRight": true,
+        "footText": "Fictional family. Real software.",
+        "foot": {
+          "x": 21,
+          "y": 684.15625,
+          "w": 139.53125,
+          "h": 37.6875
+        },
+        "price": {
+          "x": 172.53125,
+          "y": 691,
+          "w": 196.46875,
+          "h": 44
+        }
+      },
+      "duplicateFictionBadgePresent": false,
+      "footerDisclosureAccessible": true
+    },
+    {
+      "variant": "inline",
+      "mode": "desktop",
+      "card": {
+        "x": 932,
+        "y": 80,
+        "w": 496,
+        "h": 371.328125
+      },
+      "padding": "12px",
+      "fonts": [
+        "13px",
+        "36.04px",
+        "17px"
+      ],
+      "cardScrolls": false,
+      "overflowX": false,
+      "overflowY": false,
+      "footerLayout": {
+        "isLast": true,
+        "footVisible": true,
+        "priceOnRight": true,
+        "footText": "Fictional family. Real software.",
+        "foot": {
+          "x": 945,
+          "y": 406.328125,
+          "w": 261.53125,
+          "h": 18.84375
+        },
+        "price": {
+          "x": 1218.53125,
+          "y": 394.328125,
+          "w": 196.46875,
+          "h": 44
+        }
+      },
+      "duplicateFictionBadgePresent": false,
+      "footerDisclosureAccessible": true
+    },
+    {
+      "variant": "inline",
+      "mode": "mobile",
+      "card": {
+        "x": 8,
+        "y": 316.171875,
+        "w": 374,
+        "h": 431.828125
+      },
+      "padding": "12px",
+      "fonts": [
+        "13px",
+        "27.2px",
+        "17px"
+      ],
+      "cardScrolls": false,
+      "overflowX": false,
+      "overflowY": false,
+      "footerLayout": {
+        "isLast": true,
+        "footVisible": true,
+        "priceOnRight": true,
+        "footText": "Fictional family. Real software.",
+        "foot": {
+          "x": 21,
+          "y": 684.15625,
+          "w": 139.53125,
+          "h": 37.6875
+        },
+        "price": {
+          "x": 172.53125,
+          "y": 691,
+          "w": 196.46875,
+          "h": 44
+        }
+      },
+      "duplicateFictionBadgePresent": false,
+      "footerDisclosureAccessible": true
+    }
+  ],
+  "priceAndPolicyAtFooterRight": true,
+  "fictionalFooterVisibleOnMobile": true,
+  "expandedPrivacyWidthStable": true,
+  "duplicateSceneBadgeRemoved": true,
+  "footerDisclosureAccessible": true,
+  "coreRenderingRefined": true,
+  "coreRenderingStudy": "core-review.html",
+  "coreFactoryVariantChecks": 4,
+  "coreBeforeAfterViews": 4,
+  "coreSourceProductionUnchanged": true
+}

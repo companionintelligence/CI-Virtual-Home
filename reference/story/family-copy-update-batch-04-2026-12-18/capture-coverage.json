@@ -1,0 +1,92 @@
+{
+  "kamau": {
+    "stops": 24,
+    "mainFrames": 48,
+    "expandedFrames": 0,
+    "horizontalOverflows": 0,
+    "demoPins": 0,
+    "frameIndex": "/home/liam/Desktop/Featured family script review/Batch 04 - 2026-12-18/screenshots/kamau/frames.json",
+    "viewports": {
+      "desktop": [
+        1280,
+        720
+      ],
+      "mobile": [
+        390,
+        844
+      ]
+    }
+  },
+  "petrov": {
+    "stops": 23,
+    "mainFrames": 46,
+    "expandedFrames": 0,
+    "horizontalOverflows": 0,
+    "demoPins": 0,
+    "frameIndex": "/home/liam/Desktop/Featured family script review/Batch 04 - 2026-12-18/screenshots/petrov/frames.json",
+    "viewports": {
+      "desktop": [
+        1280,
+        720
+      ],
+      "mobile": [
+        390,
+        844
+      ]
+    }
+  },
+  "cardoso": {
+    "stops": 24,
+    "mainFrames": 48,
+    "expandedFrames": 0,
+    "horizontalOverflows": 0,
+    "demoPins": 0,
+    "frameIndex": "/home/liam/Desktop/Featured family script review/Batch 04 - 2026-12-18/screenshots/cardoso/frames.json",
+    "viewports": {
+      "desktop": [
+        1280,
+        720
+      ],
+      "mobile": [
+        390,
+        844
+      ]
+    }
+  },
+  "whitaker": {
+    "stops": 24,
+    "mainFrames": 48,
+    "expandedFrames": 0,
+    "horizontalOverflows": 0,
+    "demoPins": 0,
+    "frameIndex": "/home/liam/Desktop/Featured family script review/Batch 04 - 2026-12-18/screenshots/whitaker/frames.json",
+    "viewports": {
+      "desktop": [
+        1280,
+        720
+      ],
+      "mobile": [
+        390,
+        844
+      ]
+    }
+  },
+  "hovsepian": {
+    "stops": 24,
+    "mainFrames": 48,
+    "expandedFrames": 0,
+    "horizontalOverflows": 0,
+    "demoPins": 0,
+    "frameIndex": "/home/liam/Desktop/Featured family script review/Batch 04 - 2026-12-18/screenshots/hovsepian/frames.json",
+    "viewports": {
+      "desktop": [
+        1280,
+        720
+      ],
+      "mobile": [
+        390,
+        844
+      ]
+    }
+  }
+}

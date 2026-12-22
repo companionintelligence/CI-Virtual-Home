@@ -1,0 +1,47 @@
+[
+  {
+    "family": "chaudhry",
+    "home": "Lake Cabin",
+    "plannedHome": "Aurora",
+    "stops": 23,
+    "videos": 10,
+    "headline": "A deck camera that records at home",
+    "summary": "Noor’s work, Imran’s parenting and their saved family moments stay distinct. The easel remains a house painting; photo workflows use existing digital files. Noor identifies the swans."
+  },
+  {
+    "family": "halvorsen",
+    "home": "Aurora",
+    "plannedHome": "Lake Cabin",
+    "stops": 22,
+    "videos": 10,
+    "headline": "Movie night without a cloud account",
+    "summary": "Ingrid’s booking, guest seating and reminders have distinct jobs. Mats reviews code rather than magically deploying a repaired form. Movie night is a routine; both partners have work and leisure."
+  },
+  {
+    "family": "iyer",
+    "home": "Villa Mesa Mariposa",
+    "plannedHome": "Villa Mesa Mariposa",
+    "stops": 25,
+    "videos": 10,
+    "headline": "Keep the music, lose the count-in",
+    "summary": "Kavya’s frog/rana leads into butterfly/mariposa with Meenakshi’s help. Ravi trims the existing sample. Photos, music and watering turns name the person and the digital task."
+  },
+  {
+    "family": "valdivia",
+    "home": "Warehouse Loft",
+    "plannedHome": "Warehouse Loft",
+    "stops": 30,
+    "videos": 10,
+    "headline": "Same artwork. Which paper?",
+    "summary": "Open studios ties Ximena’s creative work together. Zaid’s client work stays distinct from helping her edition. Paper samples are mock-ups; people approve signatures, posts and mailings."
+  },
+  {
+    "family": "brennan",
+    "home": "Winthrop",
+    "plannedHome": "Winthrop",
+    "stops": 27,
+    "videos": 10,
+    "headline": "Who last tuned Jean’s piano?",
+    "summary": "Jean teaches piano and prepares for Friday’s recital. She asks the agent; John checks the original invoice before calling. Steve’s private backups and shared photos remain distinct."
+  }
+]

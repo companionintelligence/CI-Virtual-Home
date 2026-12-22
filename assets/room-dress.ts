@@ -313,7 +313,7 @@ export function dressRoom(spec: any, lv: any, room: any, composedAll: Map<any, a
 
 /** the never-bare rule of a program against the room's items (dress included): a reason, or null when the room is dressed enough */
 export function bareViolation(program: string | null, items: any[], room?: any): string | null {
-  const dress = items.filter(isDress), surf = dress.filter(it => layerOf(it.type) === 'surface');
+  const dress = items.filter(it => isDress(it) || it.src === 'art-mounted@1' || it.src === 'art@1'), surf = dress.filter(it => layerOf(it.type) === 'surface');
   const area = room && room.bounds ? room.bounds.w * room.bounds.d : 0;
   if (program === 'bath' || program === 'ensuite' || program === 'powder') {
     if (dress.length < 3) return `a ${program} wants at least 3 dress items (has ${dress.length})`;

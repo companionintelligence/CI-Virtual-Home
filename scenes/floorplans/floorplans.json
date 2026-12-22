@@ -2,7 +2,7 @@
   "builds": [
     {
       "id": "seraphine",
-      "title": "Base Game Seraphine",
+      "title": "Winthrop Farmhouse",
       "author": "Ornilia",
       "style": "Queen Anne brick farmhouse: a cascade of front gables over a dark shingle roof with twin chimneys and dormers, white-columned front porch, book-lined open ground floor, lakeside pool garden",
       "total_area_sqm": 331.0,
@@ -23,7 +23,8 @@
                 "Flatweave Rug",
                 "Console Table",
                 "Round Mirror",
-                "Rubber Plant"
+                "Rubber Plant",
+                "Wall Art"
               ]
             },
             {
@@ -52,7 +53,8 @@
                 "Ladderback Chair",
                 "Telescope",
                 "Pedestal Sink",
-                "Rubber Plant"
+                "Rubber Plant",
+                "Wall Art"
               ]
             },
             {
@@ -74,7 +76,8 @@
                 "Ceramic Bowl",
                 "Range Hood",
                 "Pantry",
-                "Kitchen Cart"
+                "Kitchen Cart",
+                "Wall Art"
               ]
             },
             {
@@ -91,7 +94,7 @@
                 "Curtains",
                 "Sideboard",
                 "Flower Jug",
-                "Bar Cart"
+                "Wall Art"
               ]
             },
             {
@@ -137,7 +140,8 @@
                 "Canvas Art",
                 "Curtains",
                 "Pendant Lamp",
-                "Round Mirror"
+                "Round Mirror",
+                "Wall Art"
               ]
             },
             {
@@ -151,10 +155,10 @@
                 "Vanity Stool",
                 "Bookshelf",
                 "Wall Clock",
-                "Cube Storage",
                 "Flatweave Rug",
                 "Desk Lamp",
-                "Book Stack"
+                "Book Stack",
+                "Wall Art"
               ]
             }
           ]
@@ -182,7 +186,8 @@
                 "Candelabra",
                 "Round Mirror",
                 "Armoire",
-                "Cube Storage"
+                "Cube Storage",
+                "Wall Art"
               ]
             },
             {
@@ -298,7 +303,8 @@
                 "Bar Stool ×2",
                 "Low Bookshelf",
                 "Floor Lamp",
-                "Sofa"
+                "Sofa",
+                "Wall Art"
               ]
             },
             {
@@ -356,7 +362,8 @@
                 "Nesting Tables",
                 "TV Stand",
                 "Floor Lamp",
-                "Terrarium"
+                "Terrarium",
+                "Wall Art"
               ]
             },
             {
@@ -383,7 +390,8 @@
                 "Ladderback Chair ×6",
                 "Flower Jug",
                 "Bird Of Paradise",
-                "Zz Plant"
+                "Zz Plant",
+                "Wall Art"
               ]
             },
             {
@@ -399,7 +407,8 @@
                 "Breakfast Bar",
                 "Bar Stool ×2",
                 "Herb Pots",
-                "Bird Of Paradise"
+                "Bird Of Paradise",
+                "Wall Art"
               ]
             },
             {
@@ -415,7 +424,7 @@
             {
               "no": "06",
               "name": "Lake Deck",
-              "area_sqm": 1.2,
+              "area_sqm": 21.3,
               "elev": "+0.40m",
               "items": [
                 "Telescope",
@@ -437,7 +446,8 @@
                 "Table Lamp",
                 "Rubber Plant",
                 "Zz Plant",
-                "Flatweave Rug"
+                "Flatweave Rug",
+                "Wall Art"
               ]
             },
             {
@@ -451,7 +461,8 @@
                 "Easel",
                 "Zz Plant",
                 "Bookshelf",
-                "Canvas Art ×2"
+                "Canvas Art ×2",
+                "Wall Art"
               ]
             },
             {
@@ -460,9 +471,9 @@
               "area_sqm": 10.7,
               "elev": "+0.40m",
               "items": [
-                "Vase",
                 "Triptych",
-                "Fiddle Leaf"
+                "Fiddle Leaf",
+                "Wall Art"
               ]
             },
             {
@@ -496,7 +507,8 @@
                 "Armoire",
                 "Lowboy Dresser",
                 "Aloe Pot",
-                "Floor Lamp"
+                "Floor Lamp",
+                "Wall Art"
               ]
             },
             {
@@ -594,8 +606,9 @@
                 "Trestle Table",
                 "Ladderback Chair ×8",
                 "Patterned Rug",
-                "Chandelier ×2",
-                "Ceramic Bowl"
+                "Chandelier",
+                "Ceramic Bowl",
+                "Wall Art"
               ]
             },
             {
@@ -617,7 +630,8 @@
                 "Curtains ×2",
                 "Zz Plant",
                 "Pouf",
-                "Wall Sconce"
+                "Wall Clock",
+                "Wall Art"
               ]
             },
             {
@@ -638,7 +652,8 @@
                 "Coffee Maker",
                 "Herb Pots",
                 "Fruit Bowl",
-                "Wall Clock"
+                "Wall Clock",
+                "Wall Art"
               ]
             },
             {
@@ -666,7 +681,7 @@
                 "Ceramic Bowl",
                 "Wall Art",
                 "Coat Rack",
-                "Bird Of Paradise",
+                "Rubber Plant",
                 "Runner Rug",
                 "Canvas Art"
               ]
@@ -677,7 +692,8 @@
               "area_sqm": 16.8,
               "elev": "±0.00m",
               "items": [
-                "Zz Plant"
+                "Zz Plant",
+                "Wall Art"
               ]
             },
             {
@@ -711,17 +727,27 @@
             {
               "no": "X1",
               "name": "Porch",
-              "area_sqm": 1.0,
+              "area_sqm": 7.0,
               "elev": "±0.00m",
               "items": [
-                "Wall Sconce ×4",
-                "Bird Of Paradise ×4"
+                "Wall Sconce ×2",
+                "Ponytail Palm ×2"
+              ]
+            },
+            {
+              "no": "X2",
+              "name": "Garage Apron",
+              "area_sqm": 6.2,
+              "elev": "±0.00m",
+              "items": [
+                "Wall Sconce ×2",
+                "Tall Cactus ×2"
               ]
             },
             {
               "no": "X3",
               "name": "Covered Lounge",
-              "area_sqm": 1.0,
+              "area_sqm": 10.1,
               "elev": "±0.00m",
               "items": [
                 "Outdoor Sofa",
@@ -751,7 +777,8 @@
                 "Lowboy Dresser",
                 "Mushroom Lamp",
                 "Record Player",
-                "Rubber Plant"
+                "Rubber Plant",
+                "Wall Art ×2"
               ]
             },
             {
@@ -809,7 +836,8 @@
                 "Chest",
                 "Kids Desk",
                 "Easel",
-                "Floor Cushion"
+                "Floor Cushion",
+                "Wall Art"
               ]
             },
             {
@@ -824,7 +852,8 @@
                 "Nesting Tables",
                 "Globe Lamp",
                 "Cube Storage",
-                "Floor Lamp"
+                "Floor Lamp",
+                "Wall Art"
               ]
             },
             {
@@ -840,7 +869,8 @@
                 "Canvas Art",
                 "Chest Of Drawers",
                 "Flower Jug",
-                "Rubber Plant"
+                "Wall TV",
+                "Wall Art"
               ]
             }
           ]
@@ -875,7 +905,8 @@
                 "Succulent Tray",
                 "Lounge Chair ×2",
                 "Floor Lamp",
-                "Triptych"
+                "Triptych",
+                "Wall Art"
               ]
             },
             {
@@ -890,7 +921,8 @@
                 "Slipper Chair",
                 "Floor Lamp",
                 "Bookshelf",
-                "Rubber Plant"
+                "Rubber Plant",
+                "Wall Art"
               ]
             },
             {
@@ -907,7 +939,8 @@
                 "Upper Cabinets",
                 "Breakfast Bar",
                 "Bar Stool ×3",
-                "Ceramic Bowl"
+                "Ceramic Bowl",
+                "Wall Art"
               ]
             },
             {
@@ -921,7 +954,7 @@
                 "Patterned Rug",
                 "Pendant Lamp ×2",
                 "Ceramic Bowl",
-                "Wall Art",
+                "Wall Art ×2",
                 "Console Table",
                 "Round Mirror"
               ]
@@ -942,7 +975,7 @@
               "area_sqm": 10.7,
               "elev": "+1.40m",
               "items": [
-                "Wall Art"
+                "Wall Art ×2"
               ]
             },
             {
@@ -959,7 +992,8 @@
                 "Rattan Armchair",
                 "Nesting Tables",
                 "Floor Lamp",
-                "Bird Of Paradise"
+                "Bird Of Paradise",
+                "Wall Art"
               ]
             },
             {
@@ -1037,7 +1071,8 @@
                 "Mushroom Lamp",
                 "Candelabra",
                 "Canvas Art",
-                "Rubber Plant"
+                "Rubber Plant",
+                "Wall Art"
               ]
             },
             {
@@ -1116,7 +1151,8 @@
                 "Runner Rug",
                 "Round Mirror",
                 "Storage Bench",
-                "Wall Sconce"
+                "Wall Sconce",
+                "Wall Art"
               ]
             },
             {
@@ -1138,7 +1174,8 @@
                 "Club Chair ×2",
                 "Crib",
                 "Indoor Palm",
-                "Floor Lamp ×2"
+                "Floor Lamp ×2",
+                "Wall Art"
               ]
             },
             {
@@ -1160,7 +1197,8 @@
                 "Breakfast Bar",
                 "Bar Stool ×2",
                 "Runner Rug",
-                "Wall Clock"
+                "Wall Clock",
+                "Wall Art"
               ]
             },
             {
@@ -1176,7 +1214,8 @@
                 "Area Rug",
                 "Pendant Lamp ×2",
                 "Ceramic Bowl",
-                "Bird Of Paradise"
+                "Bird Of Paradise",
+                "Wall Art"
               ]
             },
             {
@@ -1199,7 +1238,8 @@
                 "Play Tent",
                 "Wall Hanging",
                 "Curtains",
-                "Ceiling Light ×2"
+                "Ceiling Light ×2",
+                "Wall Art"
               ]
             },
             {
@@ -1289,7 +1329,8 @@
                 "Beanbag",
                 "Wall Hanging",
                 "Curtains",
-                "Ceiling Light"
+                "Ceiling Light",
+                "Wall Art"
               ]
             },
             {
@@ -1346,7 +1387,8 @@
                 "Flower Jug",
                 "Canvas Art",
                 "Armoire",
-                "Rubber Plant"
+                "Rubber Plant",
+                "Wall Art"
               ]
             },
             {
@@ -1410,7 +1452,7 @@
                 "Lounge Chair",
                 "Patterned Rug",
                 "Arc Floor Lamp",
-                "Wall Art",
+                "Wall Art ×2",
                 "Bird Of Paradise",
                 "Runner Rug",
                 "Ceiling Light ×2"
@@ -1482,7 +1524,8 @@
               "items": [
                 "Shoe Rack",
                 "Round Mirror",
-                "Coat Rack"
+                "Coat Rack",
+                "Wall Art"
               ]
             },
             {
@@ -1492,7 +1535,7 @@
               "elev": "+2.80m",
               "items": [
                 "Hanging Plant",
-                "Wall Art"
+                "Wall Art ×2"
               ]
             },
             {
@@ -1519,7 +1562,8 @@
                 "Dining Chair ×4",
                 "Patterned Rug",
                 "Wall Sconce ×2",
-                "Zz Plant"
+                "Zz Plant",
+                "Wall Art"
               ]
             },
             {
@@ -1548,7 +1592,7 @@
                 "Table Lamp",
                 "Cube Storage",
                 "Triptych",
-                "Wall Art",
+                "Wall Art ×2",
                 "Curtains",
                 "Lounge Chair",
                 "Ottoman",
@@ -1571,7 +1615,8 @@
                 "Desk Lamp",
                 "Pendant Lamp",
                 "Bird Of Paradise",
-                "Runner Rug"
+                "Runner Rug",
+                "Wall Art"
               ]
             },
             {
@@ -1622,7 +1667,8 @@
                 "Column Lamp",
                 "Table Clock",
                 "Round Mirror",
-                "Rubber Plant"
+                "Rubber Plant",
+                "Wall Art"
               ]
             },
             {
@@ -1697,7 +1743,8 @@
                 "Column Lamp",
                 "Vase",
                 "Armoire",
-                "Rubber Plant"
+                "Rubber Plant",
+                "Wall Art"
               ]
             },
             {
@@ -1721,7 +1768,7 @@
     },
     {
       "id": "aurora",
-      "title": "Base Game Aurora",
+      "title": "Aurora Villa",
       "author": "Ornilia",
       "style": "Layered white modern villa on a canal: picture-frame boxes with charcoal and taupe-board infill, a floating roof slab over two dark pavilions, a carport terrace, a front balcony and a pool forecourt",
       "total_area_sqm": 336.7,
@@ -1750,7 +1797,8 @@
                 "Herb Pots",
                 "Breakfast Bar",
                 "Bar Stool ×3",
-                "Fruit Bowl"
+                "Fruit Bowl",
+                "Wall Art"
               ]
             },
             {
@@ -1764,7 +1812,8 @@
                 "Shell Chair ×8",
                 "Curtains",
                 "Vase",
-                "Peace Lily"
+                "Peace Lily",
+                "Wall Art"
               ]
             },
             {
@@ -1787,14 +1836,15 @@
               "items": [
                 "Upper Cabinets",
                 "Canvas Art ×2",
-                "Cube Storage",
+                "Lowboy Dresser",
                 "Printer",
                 "Book Stack",
                 "Bookshelf",
                 "Floor Lamp",
                 "Flatweave Rug",
                 "Ottoman",
-                "Rubber Plant"
+                "Rubber Plant",
+                "Wall Art"
               ]
             },
             {
@@ -1817,7 +1867,8 @@
                 "Pendant Lamp ×2",
                 "Sideboard",
                 "Triptych",
-                "Ceramic Bowl"
+                "Ceramic Bowl",
+                "Wall Art"
               ]
             },
             {
@@ -1867,7 +1918,7 @@
             {
               "no": "09",
               "name": "Covered Patio",
-              "area_sqm": 1.0,
+              "area_sqm": 9.6,
               "elev": "±0.00m",
               "items": [
                 "Outdoor Sofa",
@@ -1880,7 +1931,7 @@
             {
               "no": "10",
               "name": "Carport",
-              "area_sqm": 1.0,
+              "area_sqm": 25.5,
               "elev": "±0.00m",
               "items": [
                 "Column"
@@ -1946,7 +1997,8 @@
                 "Bookshelf",
                 "Flatweave Rug",
                 "Floor Lamp",
-                "Rubber Plant"
+                "Rubber Plant",
+                "Wall Art"
               ]
             },
             {
@@ -1991,7 +2043,7 @@
                 "Upholstered Bed",
                 "Wall Sconce ×2",
                 "Drum Nightstand",
-                "Wall Art",
+                "Wall Art ×2",
                 "Shag Rug",
                 "Ottoman",
                 "Chest Of Drawers",
@@ -2018,7 +2070,7 @@
             {
               "no": "18",
               "name": "Balcony",
-              "area_sqm": 1.2,
+              "area_sqm": 19.8,
               "elev": "+3.00m",
               "items": [
                 "Bistro Table",
@@ -2031,7 +2083,7 @@
             {
               "no": "19",
               "name": "Roof Terrace",
-              "area_sqm": 1.1,
+              "area_sqm": 25.5,
               "elev": "+3.00m",
               "items": [
                 "Rattan Armchair ×2",
@@ -2070,7 +2122,7 @@
                 "Slipper Chair",
                 "Nesting Tables",
                 "Globe Lamp",
-                "Wall Art",
+                "Wall Art ×2",
                 "Cube Storage",
                 "Tripod Floor Lamp"
               ]
@@ -2108,7 +2160,8 @@
                 "Indoor Palm",
                 "Bird Of Paradise",
                 "Tripod Floor Lamp",
-                "Pendant Lamp"
+                "Pendant Lamp",
+                "Wall Art"
               ]
             },
             {
@@ -2120,7 +2173,7 @@
                 "Console Table",
                 "Ginger Lamp",
                 "Ceramic Bowl",
-                "Wall Art",
+                "Wall Art ×2",
                 "Runner Rug"
               ]
             },
@@ -2151,7 +2204,8 @@
                 "Floor Lamp",
                 "Bookshelf",
                 "Cushion Set",
-                "Throw Blanket"
+                "Throw Blanket",
+                "Wall Art"
               ]
             },
             {
@@ -2175,7 +2229,7 @@
                 "Patterned Rug",
                 "Glass Dining Table",
                 "Shell Chair ×6",
-                "Wall Art",
+                "Wall Art ×2",
                 "Chandelier",
                 "Candle Set",
                 "Fruit Bowl"
@@ -2250,7 +2304,8 @@
                 "Pin Board",
                 "Floor Lamp",
                 "Canvas Art",
-                "Bookshelf"
+                "Bookshelf",
+                "Wall Art"
               ]
             },
             {
@@ -2291,7 +2346,7 @@
               "elev": "+3.00m",
               "items": [
                 "Headboard Bed",
-                "Wall Art ×2",
+                "Wall Art ×3",
                 "Lowboy Dresser",
                 "Curtains",
                 "Patterned Rug",
@@ -2364,7 +2419,8 @@
                 "Patterned Rug",
                 "Bookshelf",
                 "Slipper Chair",
-                "Floor Lamp"
+                "Floor Lamp",
+                "Wall Art"
               ]
             },
             {
@@ -2445,7 +2501,8 @@
                 "Chest Of Drawers",
                 "Ginger Lamp",
                 "Table Clock",
-                "Rubber Plant"
+                "Rubber Plant",
+                "Wall Art"
               ]
             },
             {
@@ -2512,7 +2569,8 @@
                 "Chest Of Drawers",
                 "Ginger Lamp",
                 "Vase",
-                "Rubber Plant"
+                "Rubber Plant",
+                "Wall Art"
               ]
             }
           ]
@@ -2548,7 +2606,8 @@
                 "Trestle Table",
                 "Shell Chair ×4",
                 "Flower Jug",
-                "Wall Sconce"
+                "Wall Sconce",
+                "Wall Art"
               ]
             },
             {
@@ -2566,7 +2625,8 @@
                 "Counter Run",
                 "Kitchen Island",
                 "Coffee Maker",
-                "Herb Pots"
+                "Herb Pots",
+                "Wall Art"
               ]
             },
             {
@@ -2578,7 +2638,8 @@
                 "Console Table",
                 "Globe Lamp",
                 "Table Clock",
-                "Zz Plant"
+                "Zz Plant",
+                "Wall Art"
               ]
             },
             {
@@ -2610,7 +2671,8 @@
                 "Rubber Plant",
                 "Barrel Chair",
                 "Floor Lamp",
-                "Canvas Art"
+                "Canvas Art",
+                "Wall Art"
               ]
             }
           ]
@@ -2676,7 +2738,7 @@
                 "Sleigh Bed",
                 "Bedside Cabinet ×2",
                 "Table Lamp ×2",
-                "Wall Art",
+                "Wall Art ×2",
                 "Dresser",
                 "Column Lamp",
                 "Table Clock",
@@ -2717,7 +2779,8 @@
                 "Wall Hooks",
                 "Side Table",
                 "Table Lamp",
-                "Runner Rug"
+                "Runner Rug",
+                "Wall Art"
               ]
             },
             {
@@ -2731,7 +2794,8 @@
                 "Fridge",
                 "Sink Run",
                 "Corner Run",
-                "Aloe Pot"
+                "Aloe Pot",
+                "Wall Art"
               ]
             },
             {
@@ -2759,7 +2823,8 @@
                 "Laptop",
                 "Desk Lamp",
                 "Ladder Shelf",
-                "Tall Cactus"
+                "Tall Cactus",
+                "Wall Art"
               ]
             },
             {
@@ -2970,7 +3035,8 @@
                 "Chandelier",
                 "Ceiling Light",
                 "Low Bookshelf",
-                "Triptych"
+                "Triptych",
+                "Wall Art"
               ]
             },
             {
@@ -2992,7 +3058,8 @@
                 "Bar Stool ×3",
                 "Fruit Bowl",
                 "Runner Rug",
-                "Pendant Lamp ×2"
+                "Pendant Lamp ×2",
+                "Wall Art"
               ]
             },
             {
@@ -3006,7 +3073,8 @@
                 "Area Rug",
                 "Pendant Lamp ×2",
                 "Ceramic Bowl",
-                "Bird Of Paradise"
+                "Bird Of Paradise",
+                "Wall Art"
               ]
             },
             {
@@ -3023,7 +3091,8 @@
                 "Ginger Lamp",
                 "Bookshelf",
                 "Floor Lamp",
-                "Bird Of Paradise"
+                "Bird Of Paradise",
+                "Wall Art"
               ]
             },
             {
@@ -3045,7 +3114,8 @@
               "elev": "±0.00m",
               "items": [
                 "Curtains",
-                "Bird Of Paradise"
+                "Bird Of Paradise",
+                "Wall Art"
               ]
             },
             {
@@ -3127,7 +3197,8 @@
                 "Lowboy Dresser",
                 "Round Mirror",
                 "Lounge Chair",
-                "Curtains"
+                "Curtains",
+                "Wall Art"
               ]
             },
             {
@@ -3197,7 +3268,8 @@
                 "Easel",
                 "Floor Cushion",
                 "Dresser",
-                "Flower Jug"
+                "Flower Jug",
+                "Wall Art"
               ]
             },
             {
@@ -3340,7 +3412,8 @@
                 "Chest Of Drawers",
                 "Table Lamp",
                 "Vase",
-                "Plant Stand"
+                "Plant Stand",
+                "Wall Art"
               ]
             },
             {
@@ -3365,7 +3438,8 @@
                 "Headboard Bed",
                 "Side Table ×2",
                 "Wall Sconce ×2",
-                "Wall Hanging"
+                "Wall Hanging",
+                "Wall Art"
               ]
             },
             {
@@ -3394,7 +3468,8 @@
                 "Canvas Art",
                 "Ladder Shelf",
                 "Hide Rug",
-                "Plant Stand"
+                "Plant Stand",
+                "Wall Art"
               ]
             },
             {
@@ -3408,7 +3483,8 @@
                 "Mushroom Lamp",
                 "Tripod Table Lamp",
                 "Wall Hanging",
-                "Rubber Plant"
+                "Rubber Plant",
+                "Wall Art"
               ]
             },
             {
@@ -3431,7 +3507,8 @@
                 "Ladder Shelf",
                 "Floor Lamp",
                 "Olive Tree Pot",
-                "Ponytail Palm"
+                "Ponytail Palm",
+                "Wall Art"
               ]
             },
             {
@@ -3445,7 +3522,8 @@
                 "Writing Desk",
                 "Task Chair",
                 "Desk Lamp",
-                "Table Clock"
+                "Table Clock",
+                "Wall Art"
               ]
             },
             {
@@ -3529,7 +3607,8 @@
                 "Kettle",
                 "Fruit Bowl",
                 "Wall Clock",
-                "Curtains"
+                "Curtains",
+                "Wall Art"
               ]
             },
             {
@@ -3542,7 +3621,8 @@
                 "Trestle Table",
                 "Ladderback Chair ×4",
                 "Flower Jug",
-                "Rubber Plant"
+                "Rubber Plant",
+                "Wall Art"
               ]
             },
             {
@@ -3560,7 +3640,8 @@
                 "Slipper Chair",
                 "Canvas Art",
                 "Curtains ×2",
-                "Floor Lamp"
+                "Floor Lamp",
+                "Wall Art"
               ]
             },
             {
@@ -3576,7 +3657,8 @@
                 "Table Lamp",
                 "Toy Box",
                 "Teddy Bear",
-                "Low Bookshelf"
+                "Low Bookshelf",
+                "Wall Art"
               ]
             },
             {
@@ -3592,7 +3674,8 @@
                 "Patterned Rug",
                 "Pampas Vase",
                 "Curtains",
-                "Canvas Art"
+                "Canvas Art",
+                "Wall Art"
               ]
             },
             {
@@ -3656,7 +3739,8 @@
                 "Table Lamp",
                 "Storage Bench",
                 "Fiddle Leaf",
-                "Fireplace"
+                "Fireplace",
+                "Wall Art"
               ]
             },
             {
@@ -3708,7 +3792,8 @@
                 "Rubber Plant",
                 "Sideboard",
                 "Ceramic Bowl",
-                "Curtains"
+                "Curtains",
+                "Wall Art"
               ]
             },
             {
@@ -3745,7 +3830,8 @@
                 "Armoire",
                 "Wall Sconce ×2",
                 "Canvas Art ×2",
-                "Curtains ×2"
+                "Curtains ×2",
+                "Wall Art"
               ]
             },
             {
@@ -3762,7 +3848,7 @@
                 "Curtains",
                 "Lounge Chair",
                 "Round Mirror",
-                "Wall Art",
+                "Wall Art ×2",
                 "Rubber Plant",
                 "Armoire",
                 "Lowboy Dresser",
@@ -3785,7 +3871,7 @@
                 "Floor Lamp",
                 "Indoor Palm",
                 "Pampas Vase",
-                "Wall Art ×4",
+                "Wall Art ×5",
                 "Curtains"
               ]
             },
@@ -3846,7 +3932,8 @@
                 "Globe Lamp",
                 "Vase",
                 "Armoire",
-                "Rubber Plant"
+                "Rubber Plant",
+                "Wall Art"
               ]
             },
             {
@@ -3943,7 +4030,8 @@
                 "Cube Storage",
                 "Arc Floor Lamp",
                 "Bird Of Paradise",
-                "Rubber Plant"
+                "Rubber Plant",
+                "Wall Art"
               ]
             },
             {
@@ -3979,7 +4067,8 @@
                 "Runner Rug",
                 "Round Mirror",
                 "Wall Sconce",
-                "Bird Of Paradise"
+                "Bird Of Paradise",
+                "Wall Art"
               ]
             },
             {
@@ -3990,7 +4079,7 @@
               "items": [
                 "Mid Century Sofa",
                 "Cushion Set ×3",
-                "Wall Art",
+                "Wall Art ×2",
                 "Patterned Rug",
                 "Coffee Table",
                 "Sculpture",
@@ -4039,7 +4128,8 @@
                 "Ladderback Chair ×2",
                 "Laundry Hamper",
                 "Flatweave Rug",
-                "Wall Clock"
+                "Wall Clock",
+                "Wall Art"
               ]
             },
             {
@@ -4078,7 +4168,8 @@
                 "Book Stack",
                 "Canvas Art",
                 "Armoire",
-                "Rubber Plant"
+                "Rubber Plant",
+                "Wall Art"
               ]
             },
             {
@@ -4132,7 +4223,8 @@
                 "Beanbag",
                 "Chest Of Drawers",
                 "Column Lamp",
-                "Book Stack"
+                "Book Stack",
+                "Wall Art"
               ]
             },
             {
@@ -4199,7 +4291,7 @@
                 "Zz Plant",
                 "Floor Lamp",
                 "Wall Sconce ×2",
-                "Wall Art"
+                "Wall Art ×2"
               ]
             },
             {
@@ -4210,7 +4302,6 @@
               "items": [
                 "Clawfoot Tub",
                 "Pedestal Sink",
-                "Round Mirror",
                 "Toilet",
                 "Towel Ladder",
                 "Bath Rug"
@@ -4227,7 +4318,7 @@
                 "Patterned Rug",
                 "Floor Lamp",
                 "Nesting Tables",
-                "Wall Art",
+                "Wall Art ×2",
                 "Zz Plant"
               ]
             },
@@ -4241,7 +4332,8 @@
                 "Loveseat",
                 "Ladderback Chair ×4",
                 "Zz Plant",
-                "Peace Lily"
+                "Peace Lily",
+                "Wall Art"
               ]
             },
             {
@@ -4259,7 +4351,8 @@
                 "Upper Cabinets",
                 "Fridge",
                 "Fruit Bowl",
-                "Herb Pots"
+                "Herb Pots",
+                "Wall Art"
               ]
             },
             {
@@ -4334,7 +4427,8 @@
                 "Pendant Lamp",
                 "Ceramic Bowl",
                 "Ladder Shelf",
-                "Tall Cactus"
+                "Tall Cactus",
+                "Wall Art"
               ]
             },
             {
@@ -4352,7 +4446,8 @@
                 "Upper Cabinets ×3",
                 "Range Hood",
                 "Microwave",
-                "Jade Plant"
+                "Jade Plant",
+                "Wall Art"
               ]
             },
             {
@@ -4385,7 +4480,8 @@
               "elev": "±0.00m",
               "items": [
                 "Ladder Shelf",
-                "Rubber Plant"
+                "Rubber Plant",
+                "Wall Art"
               ]
             },
             {
@@ -4422,7 +4518,8 @@
                 "Single Bed",
                 "Kids Desk",
                 "Cube Storage",
-                "Floor Cushion"
+                "Floor Cushion",
+                "Wall Art"
               ]
             },
             {
@@ -4440,7 +4537,8 @@
                 "Globe Lamp",
                 "Record Player",
                 "Canvas Art",
-                "Rubber Plant"
+                "Rubber Plant",
+                "Wall Art"
               ]
             },
             {
@@ -4525,7 +4623,8 @@
                 "Ginger Lamp",
                 "Ceramic Bowl",
                 "Coat Rack",
-                "Column ×4"
+                "Column ×4",
+                "Wall Art"
               ]
             },
             {
@@ -4539,7 +4638,6 @@
                 "Range Hood",
                 "Counter Run",
                 "Herb Pots",
-                "Open Shelving",
                 "Sink Run",
                 "Cube Storage",
                 "Dishwasher",
@@ -4562,7 +4660,8 @@
                 "Bentwood Chair",
                 "Curtains ×2",
                 "Peace Lily",
-                "Zz Plant"
+                "Zz Plant",
+                "Wall Art"
               ]
             },
             {
@@ -4575,7 +4674,8 @@
                 "Throw Blanket",
                 "Nesting Tables",
                 "Table Lamp",
-                "Bird Of Paradise"
+                "Bird Of Paradise",
+                "Wall Art"
               ]
             },
             {
@@ -4597,7 +4697,7 @@
                 "Tripod Floor Lamp",
                 "Rubber Plant",
                 "Round Mirror",
-                "Wall Art"
+                "Wall Art ×2"
               ]
             },
             {
@@ -4648,7 +4748,7 @@
                 "Curtains ×2",
                 "Armoire",
                 "Chest Of Drawers",
-                "Wall Art",
+                "Wall Art ×2",
                 "Nursery Glider",
                 "Zz Plant"
               ]
@@ -4685,7 +4785,8 @@
                 "Curtains",
                 "Rubber Plant",
                 "Round Mirror",
-                "Column ×3"
+                "Column ×3",
+                "Wall Art"
               ]
             },
             {
@@ -4706,7 +4807,8 @@
                 "Rubber Plant",
                 "Column",
                 "Floor Lamp",
-                "Bird Of Paradise"
+                "Bird Of Paradise",
+                "Wall Art"
               ]
             },
             {
@@ -4723,7 +4825,7 @@
                 "Console Table",
                 "Plate Set",
                 "Bird Of Paradise",
-                "Wall Art"
+                "Wall Art ×2"
               ]
             },
             {
@@ -4761,7 +4863,8 @@
                 "Wine Rack",
                 "Pendant Lamp ×2",
                 "Column",
-                "Wall Sconce"
+                "Wall Sconce",
+                "Wall Art"
               ]
             },
             {
@@ -4833,7 +4936,8 @@
                 "Wall Sconce",
                 "Column ×2",
                 "Armoire",
-                "Rubber Plant"
+                "Rubber Plant",
+                "Wall Art"
               ]
             },
             {
@@ -4911,7 +5015,8 @@
                 "Chest Of Drawers",
                 "Vase",
                 "Round Mirror",
-                "Bookshelf"
+                "Bookshelf",
+                "Wall Art"
               ]
             },
             {
@@ -4928,7 +5033,8 @@
                 "Vase",
                 "Canvas Art",
                 "Armoire",
-                "Rubber Plant"
+                "Rubber Plant",
+                "Wall Art"
               ]
             },
             {
@@ -4995,7 +5101,8 @@
                 "Coat Rack",
                 "Runner Rug",
                 "Bird Of Paradise",
-                "Canvas Art"
+                "Canvas Art",
+                "Wall Art"
               ]
             },
             {
@@ -5060,7 +5167,8 @@
                 "Nesting Tables",
                 "Cube Storage",
                 "Arc Floor Lamp",
-                "Bird Of Paradise"
+                "Bird Of Paradise",
+                "Wall Art"
               ]
             },
             {
@@ -5070,7 +5178,8 @@
               "elev": "+3.00m",
               "items": [
                 "Bird Of Paradise",
-                "Peace Lily"
+                "Peace Lily",
+                "Wall Art"
               ]
             },
             {
@@ -5081,7 +5190,7 @@
               "items": [
                 "Patterned Rug",
                 "Sofa",
-                "Wall Art ×3",
+                "Wall Art ×4",
                 "Coffee Table",
                 "Succulent Tray",
                 "Wingback Armchair",
@@ -5114,7 +5223,8 @@
                 "Fruit Bowl",
                 "Round Dining Table",
                 "Sideboard",
-                "Fiddle Leaf"
+                "Fiddle Leaf",
+                "Wall Art"
               ]
             },
             {
@@ -5186,7 +5296,8 @@
                 "Flower Jug",
                 "Round Mirror",
                 "Armoire",
-                "Rubber Plant"
+                "Rubber Plant",
+                "Wall Art"
               ]
             },
             {
@@ -5219,7 +5330,8 @@
                 "Lowboy Dresser",
                 "Book Stack",
                 "Armoire",
-                "Rubber Plant"
+                "Rubber Plant",
+                "Wall Art"
               ]
             },
             {
@@ -5309,7 +5421,8 @@
                 "Ginger Lamp",
                 "Canvas Art ×2",
                 "Sideboard",
-                "Table Lamp"
+                "Table Lamp",
+                "Wall Art"
               ]
             },
             {
@@ -5329,7 +5442,8 @@
                 "Oval Dining Table",
                 "Shell Chair ×4",
                 "Fruit Bowl",
-                "Wall Sconce"
+                "Wall Sconce",
+                "Wall Art"
               ]
             },
             {
@@ -5356,7 +5470,8 @@
                 "Triptych",
                 "Runner Rug",
                 "Coat Rack",
-                "Rubber Plant"
+                "Rubber Plant",
+                "Wall Art"
               ]
             },
             {
@@ -5376,7 +5491,8 @@
                 "Rubber Plant",
                 "Drum Nightstand ×2",
                 "Column Lamp ×2",
-                "Curtains"
+                "Curtains",
+                "Wall Art"
               ]
             },
             {
@@ -5388,7 +5504,8 @@
                 "Armoire",
                 "Tall Cabinet",
                 "Vanity Desk",
-                "Round Mirror"
+                "Round Mirror",
+                "Wall Art"
               ]
             },
             {
@@ -5401,7 +5518,8 @@
                 "Toilet",
                 "Pedestal Sink",
                 "Heated Towel Rail",
-                "Bath Mat"
+                "Bath Mat",
+                "Wall Art"
               ]
             }
           ]
@@ -5525,7 +5643,8 @@
                 "Range",
                 "Counter Run",
                 "Patterned Rug ×2",
-                "Breakfast Bar"
+                "Breakfast Bar",
+                "Wall Art"
               ]
             },
             {
@@ -5580,7 +5699,7 @@
                 "Dining Chair ×2",
                 "Curtains",
                 "Console Table",
-                "Wall Art",
+                "Wall Art ×2",
                 "Candle Set",
                 "Vase",
                 "Zz Plant",
@@ -5595,7 +5714,6 @@
               "items": [
                 "Bathtub",
                 "Vanity Sink",
-                "Mirror Cabinet",
                 "Toilet",
                 "Towel Rail",
                 "Bath Mat",
@@ -5613,7 +5731,8 @@
                 "Round Mirror",
                 "Bird Of Paradise",
                 "Runner Rug",
-                "Peace Lily"
+                "Peace Lily",
+                "Wall Art"
               ]
             },
             {
@@ -5628,13 +5747,14 @@
                 "Barrel Chair",
                 "Drum Table",
                 "TV Stand",
-                "Cube Storage ×2",
+                "Cube Storage",
                 "Curtains",
                 "Arc Floor Lamp",
                 "Floor Lamp",
                 "Rubber Plant",
                 "Canvas Art",
-                "Pendant Lamp ×3"
+                "Pendant Lamp ×3",
+                "Wall Art"
               ]
             },
             {
@@ -5645,7 +5765,8 @@
               "items": [
                 "Cube Storage",
                 "Curtains",
-                "Indoor Palm"
+                "Indoor Palm",
+                "Wall Art"
               ]
             },
             {
@@ -5693,7 +5814,6 @@
                 "Platform Bed",
                 "Nightstand ×2",
                 "Table Lamp ×3",
-                "Cushioned Bench",
                 "Column ×7",
                 "Canvas Art",
                 "Lounge Chair",
@@ -5701,7 +5821,8 @@
                 "Guitar Stand",
                 "Pendant Lamp",
                 "Curtains",
-                "Circular Rug ×2"
+                "Circular Rug ×2",
+                "Wall Art"
               ]
             },
             {
@@ -5776,7 +5897,7 @@
                 "Round Coffee Table",
                 "Patterned Rug",
                 "Cube Storage ×2",
-                "Wall Art",
+                "Wall Art ×2",
                 "Flower Jug",
                 "Book Stack",
                 "Nesting Tables",
@@ -5792,7 +5913,8 @@
               "area_sqm": 4.8,
               "elev": "+0.30m",
               "items": [
-                "Wall Sconce"
+                "Wall Sconce",
+                "Wall Art"
               ]
             },
             {
@@ -5806,7 +5928,8 @@
                 "Sculpture",
                 "Runner Rug",
                 "Coat Rack",
-                "Bird Of Paradise"
+                "Bird Of Paradise",
+                "Wall Art"
               ]
             },
             {
@@ -5841,7 +5964,8 @@
                 "Patterned Rug",
                 "Pendant Lamp",
                 "Vase",
-                "Bird Of Paradise"
+                "Bird Of Paradise",
+                "Wall Art"
               ]
             },
             {
@@ -5858,7 +5982,8 @@
                 "Bird Of Paradise",
                 "Monstera",
                 "Hanging Plant",
-                "Rubber Plant"
+                "Rubber Plant",
+                "Wall Art"
               ]
             },
             {
@@ -5941,7 +6066,8 @@
                 "Vase",
                 "Wall Hanging",
                 "Armoire",
-                "Rubber Plant"
+                "Rubber Plant",
+                "Wall Art"
               ]
             },
             {
@@ -5953,7 +6079,7 @@
                 "Upholstered Bed",
                 "Nightstand ×2",
                 "Tripod Table Lamp ×2",
-                "Wall Art ×3",
+                "Wall Art ×4",
                 "Wall Sconce ×2",
                 "Dresser",
                 "Patterned Rug",
@@ -6033,7 +6159,8 @@
                 "Canvas Art",
                 "Cube Storage",
                 "Floor Lamp",
-                "Bird Of Paradise"
+                "Bird Of Paradise",
+                "Wall Art"
               ]
             },
             {
@@ -6058,7 +6185,8 @@
                 "Patterned Rug",
                 "Trestle Table",
                 "Ladderback Chair ×6",
-                "Vase"
+                "Vase",
+                "Wall Art"
               ]
             },
             {
@@ -6094,7 +6222,8 @@
                 "Slipper Chair",
                 "Curtains",
                 "Rubber Plant",
-                "Armoire"
+                "Armoire",
+                "Wall Art"
               ]
             },
             {
@@ -6166,7 +6295,7 @@
                 "Bentwood Chair",
                 "Table Lamp",
                 "Flatweave Rug",
-                "Wall Art",
+                "Wall Art ×2",
                 "Curtains",
                 "Pampas Vase",
                 "Cube Storage",
@@ -6186,7 +6315,8 @@
                 "Rubber Plant",
                 "Range",
                 "Counter Run ×2",
-                "Cube Storage"
+                "Cube Storage",
+                "Wall Art"
               ]
             },
             {
@@ -6208,7 +6338,8 @@
                 "Vase",
                 "Bird Of Paradise",
                 "Hanging Plant",
-                "Triptych"
+                "Triptych",
+                "Wall Art"
               ]
             },
             {
@@ -6241,7 +6372,8 @@
                 "Pedestal Sink",
                 "Toilet",
                 "Bath Mat",
-                "Canvas Art"
+                "Canvas Art",
+                "Wall Art"
               ]
             }
           ]
@@ -6322,7 +6454,8 @@
                 "Console Table",
                 "Ginger Lamp",
                 "Ceramic Bowl",
-                "Runner Rug"
+                "Runner Rug",
+                "Wall Art"
               ]
             },
             {
@@ -6378,7 +6511,8 @@
                 "Sideboard",
                 "Table Lamp",
                 "Canvas Art",
-                "Zz Plant"
+                "Zz Plant",
+                "Wall Art"
               ]
             },
             {
@@ -6390,15 +6524,15 @@
                 "L Sectional",
                 "Patterned Rug",
                 "Octagonal Table",
-                "Bird Of Paradise ×2",
                 "Cube Storage ×2",
                 "Book Stack",
                 "Rattan Armchair",
                 "Nesting Tables",
                 "Ginger Lamp",
                 "Tripod Floor Lamp",
+                "Bird Of Paradise",
                 "Rubber Plant",
-                "Wall Art"
+                "Wall Art ×2"
               ]
             }
           ]
@@ -6423,7 +6557,8 @@
                 "Cushioned Bench",
                 "Lowboy Dresser",
                 "Tripod Table Lamp",
-                "Book Stack"
+                "Book Stack",
+                "Wall Art"
               ]
             },
             {
@@ -6474,7 +6609,8 @@
                 "Ginger Lamp",
                 "Vase",
                 "Wardrobe",
-                "Rubber Plant"
+                "Rubber Plant",
+                "Wall Art"
               ]
             },
             {
@@ -6528,7 +6664,7 @@
                 "Ginger Lamp",
                 "Floor Lamp",
                 "Zz Plant",
-                "Wall Art",
+                "Wall Art ×2",
                 "Wall Sconce",
                 "Bird Of Paradise"
               ]
@@ -6546,7 +6682,8 @@
                 "Loveseat",
                 "Bookshelf",
                 "Wall Sconce ×2",
-                "Trailing Ivy"
+                "Trailing Ivy",
+                "Wall Art"
               ]
             },
             {
@@ -6556,7 +6693,8 @@
               "elev": "±0.00m",
               "items": [
                 "Curtains",
-                "Peace Lily"
+                "Peace Lily",
+                "Wall Art"
               ]
             },
             {
@@ -6619,7 +6757,8 @@
                 "Circular Rug",
                 "Chandelier",
                 "Flower Jug",
-                "Plate Set"
+                "Plate Set",
+                "Wall Art"
               ]
             },
             {
@@ -6633,8 +6772,7 @@
                 "Clawfoot Tub",
                 "Heated Towel Rail",
                 "Bath Runner",
-                "Zz Plant",
-                "Round Mirror"
+                "Zz Plant"
               ]
             },
             {
@@ -6653,7 +6791,7 @@
                 "Chest Of Drawers",
                 "Column Lamp",
                 "Flower Jug",
-                "Wall Art",
+                "Wall Art ×2",
                 "Slipper Chair",
                 "Floor Lamp",
                 "Curtains",
@@ -6674,7 +6812,8 @@
                 "Wall Hanging",
                 "Curtains",
                 "Peace Lily",
-                "Throw Blanket"
+                "Throw Blanket",
+                "Wall Art"
               ]
             },
             {
@@ -6713,7 +6852,7 @@
               "items": [
                 "Grand Piano",
                 "Area Rug",
-                "Wall Art ×3",
+                "Wall Art ×4",
                 "Writing Desk",
                 "Task Chair",
                 "Laptop",
@@ -6739,7 +6878,7 @@
                 "Floor Lamp",
                 "Tripod Floor Lamp",
                 "Bird Of Paradise",
-                "Wall Art"
+                "Wall Art ×2"
               ]
             },
             {
@@ -6758,7 +6897,8 @@
                 "Kitchen Island",
                 "Bar Stool ×3",
                 "Glass Dining Table",
-                "Shell Chair ×4"
+                "Shell Chair ×4",
+                "Wall Art"
               ]
             },
             {
@@ -6787,7 +6927,8 @@
                 "Wall Hooks",
                 "Shoe Rack",
                 "Runner Rug",
-                "Calathea"
+                "Calathea",
+                "Wall Art"
               ]
             },
             {
@@ -6859,7 +7000,8 @@
                 "Lowboy Dresser",
                 "Mushroom Lamp",
                 "Vase",
-                "Rubber Plant"
+                "Rubber Plant",
+                "Wall Art"
               ]
             },
             {
@@ -6873,7 +7015,8 @@
                 "Table Lamp ×2",
                 "Patterned Rug",
                 "Triptych",
-                "Rubber Plant"
+                "Rubber Plant",
+                "Wall Art"
               ]
             },
             {
@@ -6970,7 +7113,8 @@
                 "Cushioned Bench",
                 "Peace Lily",
                 "Curtains ×2",
-                "Bird Of Paradise"
+                "Bird Of Paradise",
+                "Wall Art"
               ]
             },
             {
@@ -6990,7 +7134,8 @@
                 "Column ×2",
                 "Pendant Lamp ×2",
                 "Fruit Bowl",
-                "Bar Stool ×5"
+                "Bar Stool ×5",
+                "Wall Art"
               ]
             },
             {
@@ -7004,7 +7149,8 @@
                 "Shell Chair ×6",
                 "Barrel Chair ×2",
                 "Terrarium ×3",
-                "Ceiling Light"
+                "Ceiling Light",
+                "Wall Art"
               ]
             },
             {
@@ -7019,7 +7165,8 @@
                 "Canvas Art",
                 "Bird Of Paradise ×2",
                 "Indoor Palm ×2",
-                "Coat Rack"
+                "Coat Rack",
+                "Wall Art"
               ]
             },
             {
@@ -7033,7 +7180,8 @@
                 "Bath Rug",
                 "Pendant Lamp",
                 "Towel Rail",
-                "Pampas Vase"
+                "Pampas Vase",
+                "Wall Art"
               ]
             },
             {
@@ -7125,7 +7273,8 @@
                 "Mushroom Lamp",
                 "Vase",
                 "Armoire",
-                "Rubber Plant"
+                "Rubber Plant",
+                "Wall Art"
               ]
             },
             {
@@ -7152,7 +7301,8 @@
                 "Desk Lamp",
                 "Vase",
                 "Cube Storage",
-                "Area Rug"
+                "Area Rug",
+                "Wall Art"
               ]
             },
             {
@@ -7196,7 +7346,7 @@
               "items": [
                 "Sleigh Bed",
                 "Cube Storage",
-                "Wall Art ×2",
+                "Wall Art ×3",
                 "Pendant Lamp ×2",
                 "Flower Jug"
               ]
@@ -7218,7 +7368,8 @@
                 "Kitchen Cart",
                 "Pendant Lamp",
                 "Floor Lamp",
-                "Indoor Palm"
+                "Indoor Palm",
+                "Wall Art"
               ]
             },
             {
@@ -7236,7 +7387,8 @@
                 "Fridge",
                 "Range Hood",
                 "Microwave",
-                "Upper Cabinets"
+                "Upper Cabinets",
+                "Wall Art"
               ]
             },
             {
@@ -7305,7 +7457,8 @@
                 "Pendant Lamp",
                 "Chest Of Drawers",
                 "Flower Jug",
-                "Canvas Art"
+                "Canvas Art",
+                "Wall Art"
               ]
             }
           ]
@@ -7376,7 +7529,8 @@
                 "Fruit Bowl",
                 "Chandelier",
                 "Counter Run ×3",
-                "Sink Run"
+                "Sink Run",
+                "Wall Art"
               ]
             },
             {
@@ -7389,7 +7543,8 @@
                 "Ladderback Chair ×6",
                 "Dining Chair ×2",
                 "Flower Jug",
-                "Armoire"
+                "Armoire",
+                "Wall Art"
               ]
             },
             {
@@ -7409,7 +7564,8 @@
                 "Floor Lamp",
                 "Nesting Tables",
                 "Table Lamp",
-                "Column"
+                "Column",
+                "Wall Art"
               ]
             },
             {
@@ -7423,7 +7579,8 @@
                 "Wall Sconce ×2",
                 "Coat Rack",
                 "Runner Rug",
-                "Canvas Art"
+                "Canvas Art",
+                "Wall Art"
               ]
             },
             {
@@ -7567,7 +7724,7 @@
                 "Headboard Bed",
                 "Drum Nightstand ×2",
                 "Ginger Lamp ×3",
-                "Wall Art",
+                "Wall Art ×2",
                 "Shag Rug",
                 "Chest Of Drawers",
                 "Flower Jug",
@@ -7610,7 +7767,8 @@
                 "Beanbag",
                 "Dresser",
                 "Flower Jug",
-                "Canvas Art"
+                "Canvas Art",
+                "Wall Art"
               ]
             },
             {
@@ -7627,7 +7785,8 @@
                 "Dresser",
                 "Column Lamp",
                 "Flower Jug",
-                "Rubber Plant"
+                "Rubber Plant",
+                "Wall Art"
               ]
             }
           ]
@@ -7655,7 +7814,7 @@
               "elev": "+0.34m",
               "items": [
                 "TV Stand",
-                "Wall Art",
+                "Wall Art ×2",
                 "Round Mirror",
                 "Patterned Rug",
                 "Round Coffee Table",
@@ -7682,7 +7841,8 @@
                 "Sink Run",
                 "Dishwasher",
                 "Peace Lily",
-                "Breakfast Bar"
+                "Breakfast Bar",
+                "Wall Art"
               ]
             },
             {
@@ -7696,7 +7856,8 @@
                 "Console Table",
                 "Succulent Tray",
                 "Terrarium",
-                "Canvas Art"
+                "Canvas Art",
+                "Wall Art"
               ]
             },
             {
@@ -7719,7 +7880,6 @@
                 "Toilet",
                 "Shower Cubicle",
                 "Vanity Sink",
-                "Mirror Cabinet",
                 "Bathtub",
                 "Bath Mat",
                 "Heated Towel Rail"
@@ -7740,7 +7900,8 @@
                 "Chest Of Drawers",
                 "Canvas Art",
                 "Rubber Plant",
-                "Peace Lily"
+                "Peace Lily",
+                "Wall Art"
               ]
             },
             {
@@ -7800,7 +7961,8 @@
               "elev": "±0.00m",
               "items": [
                 "Workbench",
-                "Ladder Shelf"
+                "Ladder Shelf",
+                "Wall Art ×2"
               ]
             },
             {
@@ -7817,7 +7979,8 @@
                 "Upper Cabinets",
                 "Breakfast Bar",
                 "Saddle Stool ×3",
-                "Flower Jug"
+                "Flower Jug",
+                "Wall Art"
               ]
             },
             {
@@ -7873,7 +8036,7 @@
               "items": [
                 "Tall Cabinet",
                 "Sleigh Bed",
-                "Nightstand ×2",
+                "Bedside Cabinet ×2",
                 "Ginger Lamp ×2",
                 "Canvas Art",
                 "Area Rug",
@@ -7881,7 +8044,8 @@
                 "Lowboy Dresser",
                 "Globe Lamp",
                 "Record Player",
-                "Plant Stand"
+                "Plant Stand",
+                "Wall Art"
               ]
             },
             {
@@ -7970,7 +8134,8 @@
                 "Indoor Palm",
                 "Patterned Rug",
                 "Trunk Coffee Table",
-                "Barrel Chair ×2"
+                "Barrel Chair ×2",
+                "Wall Art"
               ]
             },
             {
@@ -7984,7 +8149,8 @@
                 "Area Rug",
                 "Trestle Table",
                 "Ladderback Chair ×6",
-                "Fruit Bowl"
+                "Fruit Bowl",
+                "Wall Art"
               ]
             },
             {
@@ -8000,7 +8166,8 @@
                 "Range",
                 "Fridge",
                 "Pedestal Dining Table",
-                "Bentwood Chair ×4"
+                "Bentwood Chair ×4",
+                "Wall Art"
               ]
             },
             {
@@ -8010,7 +8177,7 @@
               "elev": "±0.00m",
               "items": [
                 "Runner Rug",
-                "Wall Art",
+                "Wall Art ×2",
                 "Coat Rack"
               ]
             },
@@ -8024,7 +8191,8 @@
                 "Round Mirror",
                 "Vase",
                 "Zz Plant",
-                "Storage Bench"
+                "Storage Bench",
+                "Wall Art"
               ]
             },
             {
@@ -8035,7 +8203,6 @@
               "items": [
                 "Toilet",
                 "Vanity Sink",
-                "Mirror Cabinet",
                 "Towel Rail"
               ]
             },
@@ -8054,7 +8221,7 @@
                 "Fireplace",
                 "Club Chair ×2",
                 "Rubber Plant",
-                "Wall Art"
+                "Wall Art ×2"
               ]
             },
             {
@@ -8180,7 +8347,9 @@
               "name": "Entry Hall",
               "area_sqm": 4.5,
               "elev": "+3.34m",
-              "items": []
+              "items": [
+                "Wall Art"
+              ]
             },
             {
               "no": "04",
@@ -8200,7 +8369,8 @@
                 "Writing Desk",
                 "Task Chair",
                 "Bookshelf",
-                "Flatweave Rug"
+                "Flatweave Rug",
+                "Wall Art"
               ]
             },
             {
@@ -8214,7 +8384,8 @@
                 "Patterned Rug",
                 "Floor Lamp",
                 "Rubber Plant",
-                "Framed Print"
+                "Framed Print",
+                "Wall Art"
               ]
             },
             {
@@ -8226,7 +8397,8 @@
                 "Glass Dining Table",
                 "Windsor Chair ×2",
                 "Chandelier",
-                "Ceramic Bowl"
+                "Ceramic Bowl",
+                "Wall Art"
               ]
             },
             {
@@ -8258,7 +8430,8 @@
                 "Chest",
                 "Chest Of Drawers",
                 "Candelabra",
-                "Plant Stand"
+                "Plant Stand",
+                "Wall Art"
               ]
             },
             {
@@ -8370,7 +8543,8 @@
                 "Bird Of Paradise ×4",
                 "Rubber Plant",
                 "Pendant Lamp ×2",
-                "Herb Pots"
+                "Herb Pots",
+                "Wall Art"
               ]
             },
             {
@@ -8385,7 +8559,7 @@
                 "Console Table",
                 "Vase",
                 "Book Stack",
-                "Wall Art",
+                "Wall Art ×2",
                 "Cube Storage",
                 "Ceiling Light ×2",
                 "Sideboard"
@@ -8401,7 +8575,8 @@
                 "Table Lamp",
                 "Sculpture",
                 "Canvas Art",
-                "Peace Lily"
+                "Peace Lily",
+                "Wall Art"
               ]
             },
             {
@@ -8425,7 +8600,8 @@
               "area_sqm": 8.8,
               "elev": "±0.00m",
               "items": [
-                "Canvas Art"
+                "Canvas Art",
+                "Wall Art"
               ]
             },
             {
@@ -8471,7 +8647,8 @@
                 "Pendant Lamp",
                 "Ceramic Bowl",
                 "Bird Of Paradise",
-                "Wall TV"
+                "Wall TV",
+                "Wall Art"
               ]
             },
             {
@@ -8557,7 +8734,8 @@
                 "Cushioned Bench",
                 "Lowboy Dresser",
                 "Book Stack",
-                "Armoire"
+                "Armoire",
+                "Wall Art"
               ]
             },
             {
@@ -8589,7 +8767,8 @@
                 "Cube Storage",
                 "Kids Desk",
                 "Rocking Horse",
-                "Bean Bag"
+                "Bean Bag",
+                "Wall Art"
               ]
             }
           ]
@@ -8665,7 +8844,8 @@
                 "Tuxedo Sofa",
                 "Round Coffee Table",
                 "Area Rug",
-                "Open Shelving"
+                "Open Shelving",
+                "Wall Art"
               ]
             },
             {
@@ -8684,7 +8864,8 @@
                 "Pendant Lamp",
                 "Ceramic Bowl ×2",
                 "Breakfast Bar",
-                "Bar Stool ×3"
+                "Bar Stool ×3",
+                "Wall Art"
               ]
             },
             {
@@ -8744,7 +8925,8 @@
                 "Bench",
                 "Chest Of Drawers",
                 "Mushroom Lamp",
-                "Vase"
+                "Vase",
+                "Wall Art"
               ]
             },
             {
@@ -8759,7 +8941,8 @@
                 "Flatweave Rug",
                 "Chest Of Drawers",
                 "Flower Jug",
-                "Rubber Plant"
+                "Rubber Plant",
+                "Wall Art"
               ]
             },
             {
@@ -8780,7 +8963,8 @@
                 "Headboard Bed",
                 "Drum Nightstand ×2",
                 "Wall Sconce ×2",
-                "Flatweave Rug"
+                "Flatweave Rug",
+                "Wall Art"
               ]
             },
             {
@@ -8808,7 +8992,8 @@
                 "Desk Lamp",
                 "Laptop",
                 "Open Shelving",
-                "Plant Stand"
+                "Plant Stand",
+                "Wall Art"
               ]
             },
             {

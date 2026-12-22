@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-18",
+  "families": [
+    {
+      "family": "tesfaye",
+      "stops": 23,
+      "castAndAppMetadataUnchanged": true,
+      "cameraPathsAndPosesUnchanged": true,
+      "agentIdentitiesRemoved": true,
+      "sourceSha256": "0c3c3cc1586bcbb91035dcdc5bef015217bbc478803de54771f15a33374adae2"
+    },
+    {
+      "family": "moreau",
+      "stops": 24,
+      "castAndAppMetadataUnchanged": true,
+      "cameraPathsAndPosesUnchanged": true,
+      "agentIdentitiesRemoved": true,
+      "sourceSha256": "6fa312b4f033f7b14f4c1b3356625e43bb10e0991e11dfb3f2f8e12c21547c82"
+    },
+    {
+      "family": "quintero",
+      "stops": 24,
+      "castAndAppMetadataUnchanged": true,
+      "cameraPathsAndPosesUnchanged": true,
+      "agentIdentitiesRemoved": true,
+      "sourceSha256": "1d7c63e92c6622b5c8e1570a8754fb247ef6cdf1809d75505d45843fc5e1709e"
+    },
+    {
+      "family": "nguyen",
+      "stops": 24,
+      "castAndAppMetadataUnchanged": true,
+      "cameraPathsAndPosesUnchanged": true,
+      "agentIdentitiesRemoved": true,
+      "sourceSha256": "60dfa6e01e5647d362b8e353b817402c1e790550543b39cb93464e488d67ee18"
+    },
+    {
+      "family": "hwang",
+      "stops": 24,
+      "castAndAppMetadataUnchanged": true,
+      "cameraPathsAndPosesUnchanged": true,
+      "agentIdentitiesRemoved": true,
+      "sourceSha256": "b17c8c7b99b124137b56d853192158fcb3526e748282da0df8c67f09f403007b"
+    }
+  ],
+  "totalStops": 119,
+  "sceneVideoScripts": 50,
+  "characterAdScripts": 19,
+  "filmScripts": 5,
+  "houseFilesVerifiedUnchanged": 73,
+  "agentIdentityRecordsRemoved": 10,
+  "storyValidation": "36 families, zero errors/reviews/warnings",
+  "typecheckPassed": true,
+  "testsPassed": 141,
+  "testsFailed": 0,
+  "copyBookRoundTripTestsPassed": 5,
+  "freshScreenshots": 238,
+  "newVideoOrVoiceoverRenders": false,
+  "cloudflareDeployed": false,
+  "remainingSetupVerification": "Copy claims scoped; actual server apps, equipment, file routes, models, licences and integrations were not configured or certified."
+}

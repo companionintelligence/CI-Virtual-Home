@@ -46,9 +46,9 @@
 - **[Link](../shared.md#start-with-a78c1dbf)** Start with
 - **[Link](../shared.md#linh-4f6b0614)** Linh
 - **Text** Hospital scheduler.
-- **Text** Cricket
-- **Text** is Linh’s OpenClaw agent. Fills in school and club forms from the details Linh gives it.
-- **Text** Prepares forms only. Linh reads each one and sends it.
+- **[Text](../shared.md#openclaw-agent-dd024b66)** OpenClaw agent
+- **Text** . Prepares school and club form answers from the details Linh supplies.
+- **Text** Prepares answers only. Linh checks them and submits each form herself.
 - **[H3](../shared.md#rented-before-on-the-core-now-9ba6aabf)** Rented before, on the Core now
 - **[Text](../shared.md#rented-before-984cc25e)** Rented before
 - **[Item](../shared.md#lastpass-c6057107)** LastPass
@@ -60,14 +60,14 @@
 - **[Link](../shared.md#open-webui-771dded9)** Open WebUI
 - **[Link](../shared.md#joplin-server-879a6f6a)** Joplin Server
 - **H3** Linh makes time for the concert
-- **Text** At the oval table, Linh fits the school concert around her new hospital shifts. Companion Planning keeps the week in one local file on the Core.
+- **Text** At the oval table, Linh fits the school concert around her work hours. Companion Planning keeps the week in one local file on the Core.
 - **[Link](../shared.md#companion-planning-7916aff5)** Companion Planning
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
-- **H3** Cricket gets the trip form ready
-- **Text** The school trip form is due. Linh asks Cricket to fill it in, and Cricket prepares it in its own browser. Linh reads every line before she presses send.
+- **H3** A draft for the trip form
+- **Text** The school trip form is due. Linh supplies the details for the agent to prepare answers. She checks them and submits the form herself.
 - **[Link](../shared.md#openclaw-webcli-4ada925d)** OpenClaw WebCLI
 - **[Text](../shared.md#scripted-fd4f9ff2)** Scripted
-- **Text** Cricket: “The form is ready. Please read it before you send it.”
+- **Text** Agent: “The answers are ready. Please check them before you submit the form.”
 - **[Text](../shared.md#openclaw-reaches-websites-over-your-ho-782b6097)** OpenClaw reaches websites over your home internet.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** Linh finds the forgotten password
@@ -83,9 +83,10 @@
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[Text](../shared.md#out-in-the-garden-6b5c7622)** Out in the garden
 - **H3** Linh checks last spring’s growth
-- **Text** By the planter, Linh opens last spring’s garden note on her phone and adds a picture of the new growth. Joplin Server syncs it to her laptop.
+- **Text** By the planter, Linh adds a photo to last spring’s note on her phone. After both apps sync through Joplin Server, she checks it on the family laptop.
 - **[Link](../shared.md#joplin-server-879a6f6a)** Joplin Server
 - **[Text](../shared.md#alternative-to-evernote-ca75ad69)** alternative to Evernote
+- **Text** The phone and laptop note apps must use the Core’s configured sync target.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[H3](../shared.md#real-screenshots-of-6bc05d3b)** Real screenshots of
 - **[H3](../shared.md#linh-4f6b0614)** Linh
@@ -99,8 +100,8 @@
 - **[Link](../shared.md#start-with-a78c1dbf)** Start with
 - **[Link](../shared.md#duc-648273f6)** Duc
 - **Text** Cloud engineer.
-- **Text** Ember
-- **Text** is Duc’s Hermes agent. Drafts short notes from the details Duc messages to it.
+- **[Text](../shared.md#hermes-agent-7d817284)** Hermes agent
+- **Text** . Drafts short notes from the details Duc messages to it.
 - **Text** Drafts only. Duc reads every word before he sends it.
 - **[H3](../shared.md#rented-before-on-the-core-now-9ba6aabf)** Rented before, on the Core now
 - **[Text](../shared.md#rented-before-984cc25e)** Rented before
@@ -119,22 +120,23 @@
 - **[Text](../shared.md#alternative-to-spotify-e10fc78e)** alternative to Spotify
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** A weekend project for Duc
-- **Text** Duc spends the week building cloud systems. On Saturday, beside his bike, he pushes his cycling script to Gitea on the Core.
+- **Text** Duc spends the week building cloud systems. On Saturday, by the garage, he checks his cycling script in Gitea on the Core from his phone.
 - **[Link](../shared.md#gitea-94cb5764)** Gitea
 - **[Text](../shared.md#alternative-to-github-723cea80)** alternative to GitHub
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
-- **H3** Ember drafts the landlord note
-- **Text** The garage door sticks. Duc messages Ember the details. Ember drafts a note for the landlord on the Core's local model. Duc reads it and sends it himself.
+- **H3** The agent drafts the landlord note
+- **Text** The garage door sticks. Duc supplies details for the agent’s landlord draft, using his chosen local model. He reads it and sends it himself.
 - **[Link](../shared.md#hermes-66e0988d)** Hermes
 - **[Text](../shared.md#scripted-fd4f9ff2)** Scripted
-- **Text** Ember: “Here it is, short and polite. You decide whether it goes.”
+- **Text** Agent: “Here is the landlord draft. Please check the details before you send it.”
 - **[Text](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** A reminder before bin day
-- **Text** Duc keeps forgetting the bins on Thursday mornings. He sets up an n8n workflow on the Core to send a reminder through ntfy the afternoon before.
+- **Text** Duc sets a Wednesday-afternoon bin reminder in n8n on the Core. With his phone subscribed to ntfy, it can remind him before Thursday.
 - **[Link](../shared.md#n8n-636396f0)** n8n
 - **[Link](../shared.md#ntfy-1d8ada3e)** ntfy
 - **[Text](../shared.md#alternative-to-zapier-e076ea1f)** alternative to Zapier
+- **Text** ntfy needs a phone subscription; push delivery may use an outside relay.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[Text](../shared.md#m-08f27188)** M
 - **[H2](../shared.md#mai-d77b6bd0)** Mai
@@ -157,17 +159,18 @@
 - **[Link](../shared.md#obsidian-9db22d41)** Obsidian
 - **Text** Kitchen and dining
 - **H3** Mai sets the table tonight
-- **Text** Mai swaps chores with Bao by the fridge. She’ll set the table and he’ll dry the dishes. Their parents can check the swap in Donetick.
+- **Text** Mai and Bao agree to swap chores: she’ll set the table, and he’ll dry the dishes. Mai records the assignments in Donetick for their parents to check.
 - **[Link](../shared.md#donetick-51d1f15f)** Donetick
 - **[Text](../shared.md#alternative-to-tody-077bc7e9)** alternative to Tody
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** Mai bookmarks the tides chapter
-- **Text** Mai reads the tides chapter of a sea book in Koodo Reader and bookmarks the page for class. The book comes from the family's library on the Core.
+- **Text** Mai imports the family’s sea book into Koodo Reader. At the desk, she reads the tides chapter and bookmarks it for class.
 - **[Link](../shared.md#koodo-reader-d473d3e0)** Koodo Reader
 - **[Text](../shared.md#alternative-to-kindle-8c86e5ad)** alternative to Kindle
+- **Text** Core storage needs a configured data source; books can otherwise stay in the browser.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** A welcome for a new classmate
-- **Text** Mai wants the welcome sign in Portuguese. She tries LibreTranslate in place of Google Translate. The downloaded language model runs on the Core.
+- **Text** Mai wants a Portuguese welcome sign. She types the greeting into LibreTranslate and checks the result. The downloaded language model runs on the Core.
 - **[Link](../shared.md#libretranslate-3c04e287)** LibreTranslate
 - **[Text](../shared.md#alternative-to-google-translate-b2fab1a7)** alternative to Google Translate
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
@@ -197,7 +200,7 @@
 - **[Link](../shared.md#pairdrop-220ae078)** PairDrop
 - **[Text](../shared.md#the-living-room-82bbccbc)** The living room
 - **H3** Bao finds the ferry photo
-- **Text** Immich took a while to start the first time. Now Bao browses the family photos on the Core and picks his favourite from last summer’s ferry trip.
+- **Text** Bao browses the family photos in Immich on the Core. From the sofa, he picks his favourite from last summer’s ferry trip.
 - **[Link](../shared.md#immich-9412e72e)** Immich
 - **[Text](../shared.md#alternative-to-google-photos-492bd6b0)** alternative to Google Photos
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
@@ -213,7 +216,7 @@
 - **[Text](../shared.md#alternative-to-miro-b4b46550)** alternative to Miro
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** Bao shares the finished marble run
-- **Text** The cardboard marble run is ready for the fair. Bao uses PairDrop to send its picture from Linh’s phone to the family laptop over home Wi-Fi.
+- **Text** The cardboard marble run is ready for the fair. Bao checks the family laptop’s name in PairDrop, then sends the run’s photo from Linh’s phone over home Wi-Fi.
 - **[Link](../shared.md#pairdrop-220ae078)** PairDrop
 - **[Text](../shared.md#alternative-to-airdrop-a70343ba)** alternative to AirDrop
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
@@ -341,7 +344,7 @@
 - **[Link](../shared.md#next-family-540b4600)** Next family
 - **[Link](../shared.md#the-hwang-family-d9f04c19)** The Hwang family
 - **[H2](../shared.md#signoff-text)** UnCloud your life.
-- **Text** Your family's lists, passwords and homework can live on a Companion Core at home. Browse the Companion Hub store and pick your first apps.
+- **Text** Keep your family’s lists, passwords and homework on a Companion Core at home. Explore Companion Core for your household.
 - **[Link](../shared.md#compare-alternatives)** Compare alternatives
 - **[Link](../shared.md#core-cta)** See Companion Core
 - **[Link](../shared.md#open-the-picture-at-full-size-f0d3b002)** Open the picture at full size
@@ -406,7 +409,7 @@
 - **aria-label** Watch this moment, Linh makes time for the concert
 - **[aria-label](../shared.md#openclaw-webcli-on-companion-hub-opens-aa6e2595)** OpenClaw WebCLI on Companion Hub (opens in a new tab)
 - **[alt](../shared.md#openclaw-webcli-logo-5f77201f)** OpenClaw WebCLI logo
-- **aria-label** Watch this moment, Cricket gets the trip form ready
+- **aria-label** Watch this moment, A draft for the trip form
 - **[aria-label](../shared.md#vaultwarden-on-companion-hub-opens-in-fa302d36)** VaultWarden on Companion Hub (opens in a new tab)
 - **[alt](../shared.md#vaultwarden-logo-64ebb333)** VaultWarden logo
 - **aria-label** Watch this moment, Linh finds the forgotten password
@@ -434,7 +437,7 @@
 - **aria-label** Watch this moment, A weekend project for Duc
 - **[aria-label](../shared.md#hermes-on-companion-hub-opens-in-a-new-c80a0ba2)** Hermes on Companion Hub (opens in a new tab)
 - **[alt](../shared.md#hermes-logo-e05baf22)** Hermes logo
-- **aria-label** Watch this moment, Ember drafts the landlord note
+- **aria-label** Watch this moment, The agent drafts the landlord note
 - **[aria-label](../shared.md#n8n-on-companion-hub-opens-in-a-new-ta-3c9f50e5)** n8n on Companion Hub (opens in a new tab)
 - **[alt](../shared.md#n8n-logo-a121c610)** n8n logo
 - **[aria-label](../shared.md#ntfy-on-companion-hub-opens-in-a-new-t-59fce393)** ntfy on Companion Hub (opens in a new tab)

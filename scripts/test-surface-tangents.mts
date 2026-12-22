@@ -1,4 +1,3 @@
-// @check-house quick
 // @check-house node-test
 import assert from 'node:assert/strict';import{test}from'node:test';import * as T from '../assets/vendor/three/three.module.min.js';import{addSurfaceTangents}from'../assets/surface-tangents.ts';
 import{bakeStatic,restoreStatic}from'../assets/viewer-batch.ts';

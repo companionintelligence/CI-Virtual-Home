@@ -1,0 +1,171 @@
+{
+  "controls": [
+    {
+      "tag": "A",
+      "cls": "vh-iconbtn vh-back",
+      "text": "",
+      "aria": "All homes",
+      "title": "All homes",
+      "action": null,
+      "href": "./"
+    },
+    {
+      "tag": "BUTTON",
+      "cls": "vh-iconbtn st-btn-chapters",
+      "text": "",
+      "aria": "Chapters",
+      "title": "Chapters  C",
+      "action": null,
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "cls": "vh-iconbtn",
+      "text": "",
+      "aria": "Previous home",
+      "title": "Previous home  [",
+      "action": "prev",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "cls": "vh-iconbtn",
+      "text": "",
+      "aria": "Next home",
+      "title": "Next home  ]",
+      "action": "next",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "cls": "vh-iconbtn",
+      "text": "",
+      "aria": "Copy a link to this moment",
+      "title": "Copy a link to this moment",
+      "action": "share",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "cls": "vh-iconbtn vh-hide-compact",
+      "text": "",
+      "aria": "Full screen",
+      "title": "Full screen  Shift F",
+      "action": "fullscreen",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "cls": "vh-iconbtn vh-hide-compact",
+      "text": "",
+      "aria": "About and keyboard shortcuts",
+      "title": "About and keyboard shortcuts  ?",
+      "action": "help",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "cls": "vh-chip vh-chip-tod on",
+      "text": "Day",
+      "aria": null,
+      "title": "Day",
+      "action": null,
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "cls": "vh-chip vh-chip-tod",
+      "text": "Golden hour",
+      "aria": null,
+      "title": "Golden hour",
+      "action": null,
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "cls": "vh-chip vh-chip-tod",
+      "text": "Dusk",
+      "aria": null,
+      "title": "Dusk",
+      "action": null,
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "cls": "vh-chip vh-chip-tod",
+      "text": "Night",
+      "aria": null,
+      "title": "Night",
+      "action": null,
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "cls": "vh-play",
+      "text": "",
+      "aria": "Play",
+      "title": "Play  Space",
+      "action": "play",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "cls": "vh-tool",
+      "text": "Path",
+      "aria": null,
+      "title": "Show the camera path  P",
+      "action": "path",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "cls": "vh-tool",
+      "text": "Fly",
+      "aria": null,
+      "title": "Fly the camera yourself  F",
+      "action": "fly",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "cls": "vh-tool",
+      "text": "Best quality",
+      "aria": null,
+      "title": "Best quality: ambient occlusion, bloom and colour grading. Slower on most devices.",
+      "action": "hq",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "cls": "st-more-btn",
+      "text": "More",
+      "aria": "More about this moment",
+      "title": null,
+      "action": null,
+      "href": null
+    },
+    {
+      "tag": "A",
+      "cls": "st-chip-link",
+      "text": "Hermes",
+      "aria": "Hermes on Companion Hub (opens in a new tab)",
+      "title": null,
+      "action": null,
+      "href": "https://hub.ci.computer/store/ci-hermes"
+    }
+  ],
+  "card": "<div class=\"st-card st-in st-tight\" data-scrolled=\"0\" data-chips=\"0\" data-kind=\"card\" data-beat=\"ftue-hello\" data-mode=\"card\" style=\"width: 454px; left: 873px; top: 74px; height: 648px;\" data-solved-w=\"461\" data-scroll=\"0\"><div class=\"st-head\"><div class=\"st-kicker\" aria-hidden=\"true\"><span class=\"st-disc\" data-colour=\"chart-1\" aria-hidden=\"true\">F</span><span class=\"st-who st-name\">Fernanda</span><span class=\"st-with\">with the agent</span></div><button class=\"st-more-btn\" type=\"button\" aria-expanded=\"false\" aria-controls=\"st-more-ftue-hello\" aria-label=\"More about this moment\"><span class=\"st-more-label\">More</span><svg class=\"st-more-i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m6 9 6 6 6-6\"></path></svg></button></div><h3 class=\"st-title\" aria-hidden=\"true\">Fernanda sends her first message</h3><p class=\"st-body\" aria-hidden=\"true\"><span class=\"st-w\">At</span> <span class=\"st-w\">the</span> <span class=\"st-w\">desk</span> <span class=\"st-w\">by</span> <span class=\"st-w\">the</span> <span class=\"st-w\">door,</span> <span class=\"st-w\">Fernanda</span> <span class=\"st-w\">sends</span> <span class=\"st-w\">her</span> <span class=\"st-w\">agent</span> <span class=\"st-w\">a</span> <span class=\"st-w\">first</span> <span class=\"st-w\">message.</span> <span class=\"st-w\">She</span> <span class=\"st-w\">reads</span> <span class=\"st-w\">the</span> <span class=\"st-w\">reply</span> <span class=\"st-w\">before</span> <span class=\"st-w\">choosing</span> <span class=\"st-w\">a</span> <span class=\"st-w\">task.</span></p><div class=\"st-row\"><ul class=\"st-chips\"><li class=\"st-chip st-chip-app\"><a class=\"st-chip-link\" href=\"https://hub.ci.computer/store/ci-hermes\" target=\"_blank\" rel=\"noopener noreferrer\" aria-label=\"Hermes on Companion Hub (opens in a new tab)\"><img class=\"st-logo\" alt=\"Hermes logo\" width=\"128\" height=\"128\" decoding=\"async\" src=\"http://127.0.0.1:42985/portal/apps/ci-hermes/logo.d1f4825e19.webp\">Hermes</a></li></ul></div><details class=\"st-hub-details\"><summary><strong>Hub app <span class=\"st-hub-price\">$0</span></strong> · <span>Privacy &amp; costs</span></summary><p>Check the privacy label in each Hub listing for the data the app collects. Hardware, hosting, licenses and connected services can cost extra.</p></details><div class=\"st-more\" id=\"st-more-ftue-hello\" hidden=\"\" role=\"group\" aria-label=\"More about this moment\"><p class=\"st-more-row\"><b>Before</b> Without an agent, Fernanda wrote every reminder and letter herself, one app at a time.</p><p class=\"st-more-row\"><b>Now</b> Hermes runs in a sandbox on the Core and replies through Fernanda’s chosen chat service. That service carries the messages.</p></div><div class=\"st-say\" aria-hidden=\"true\"><span class=\"st-say-who\">Agent</span><p class=\"st-say-text\"><span class=\"st-w\">Hello,</span> <span class=\"st-w\">Fernanda.</span> <span class=\"st-w\">What</span> <span class=\"st-w\">would</span> <span class=\"st-w\">you</span> <span class=\"st-w\">like</span> <span class=\"st-w\">to</span> <span class=\"st-w\">work</span> <span class=\"st-w\">on?</span></p></div><p class=\"st-note\" aria-hidden=\"true\">Messages pass through the chat service you choose.</p><p class=\"st-foot\" aria-hidden=\"true\">Fictional family. Real software.</p></div>",
+  "header": "<header class=\"vh-top\">\n      <a class=\"vh-iconbtn vh-back\" href=\"./\" aria-label=\"All homes\" title=\"All homes\"><svg class=\"vh-i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m12 19-7-7 7-7\"></path><path d=\"M19 12H5\"></path></svg></a>\n      <div class=\"vh-title\">\n        <h1 class=\"vh-name\" title=\"A four-storey dark brick block on a city street with white-railed access walkways across its face, a long flight of steps up to the first of them, a stair tower at one end and parking and stores on the ground floor; the family's duplex apartment takes the middle bay of the second and third floors, a kitchen and dining room opening onto a balcony over the back court, a living room with a desk against a brick wall, the family stair rising to three bedrooms, a bath and a study landing, with its neighbours' flats closed on either side and a flat roof above\">Walk-up Duplex</h1>\n        <p class=\"vh-meta\">2 storeys · 110 m²</p>\n      </div>\n      <div class=\"vh-actions\"><button class=\"vh-iconbtn st-btn-chapters\" type=\"button\" aria-label=\"Chapters\" title=\"Chapters  C\" aria-controls=\"st-chapters\" aria-expanded=\"false\"><svg class=\"vh-i \" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M8 6h13\"></path><path d=\"M8 12h13\"></path><path d=\"M8 18h13\"></path><path d=\"M3 6h.01\"></path><path d=\"M3 12h.01\"></path><path d=\"M3 18h.01\"></path></svg></button><button class=\"vh-iconbtn st-btn-sound\" type=\"button\" aria-label=\"Turn narration on\" title=\"Turn narration on  M\" aria-pressed=\"false\" hidden=\"\"><svg class=\"vh-i \" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z\"></path><path d=\"m22 9-6 6\"></path><path d=\"m16 9 6 6\"></path></svg></button><span class=\"vh-sep\" aria-hidden=\"true\"></span>\n        <button class=\"vh-iconbtn\" data-act=\"prev\" aria-label=\"Previous home\" title=\"Previous home  [\"><svg class=\"vh-i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m15 18-6-6 6-6\"></path></svg></button>\n        <button class=\"vh-iconbtn\" data-act=\"next\" aria-label=\"Next home\" title=\"Next home  ]\"><svg class=\"vh-i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m9 18 6-6-6-6\"></path></svg></button>\n        <span class=\"vh-sep\" aria-hidden=\"true\"></span>\n        <button class=\"vh-iconbtn\" data-act=\"share\" aria-label=\"Copy a link to this moment\" title=\"Copy a link to this moment\"><svg class=\"vh-i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71\"></path><path d=\"M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71\"></path></svg></button>\n        <button class=\"vh-iconbtn vh-hide-compact\" data-act=\"fullscreen\" aria-label=\"Full screen\" title=\"Full screen  Shift F\"><svg class=\"vh-i vh-i-max\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M8 3H5a2 2 0 0 0-2 2v3\"></path><path d=\"M21 8V5a2 2 0 0 0-2-2h-3\"></path><path d=\"M3 16v3a2 2 0 0 0 2 2h3\"></path><path d=\"M16 21h3a2 2 0 0 0 2-2v-3\"></path></svg><svg class=\"vh-i vh-i-min\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M8 3v3a2 2 0 0 1-2 2H3\"></path><path d=\"M21 8h-3a2 2 0 0 1-2-2V3\"></path><path d=\"M3 16h3a2 2 0 0 1 2 2v3\"></path><path d=\"M16 21v-3a2 2 0 0 1 2-2h3\"></path></svg></button>\n        <button class=\"vh-iconbtn vh-hide-compact\" data-act=\"help\" aria-haspopup=\"dialog\" aria-label=\"About and keyboard shortcuts\" title=\"About and keyboard shortcuts  ?\"><svg class=\"vh-i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\"></path><path d=\"M12 17h.01\"></path></svg></button>\n      </div>\n    </header>",
+  "dock": "<div class=\"vh-dock\" role=\"group\" aria-label=\"Player\">\n      <div class=\"vh-end\" hidden=\"\" role=\"group\" aria-labelledby=\"vh-end-title\">\n        <h2 id=\"vh-end-title\">Meet the Companion Core.</h2>\n        <p class=\"vh-end-body\">The small computer on the desk is a Companion Core. Local by default: inference, memory and agents run on your hardware.</p>\n        <p class=\"vh-end-links\"><a href=\"https://ci.computer/core\" target=\"_blank\" rel=\"noopener\"><span class=\"vh-long\">Buy Companion Core</span><span class=\"vh-short\">Buy Core</span><svg class=\"vh-i vh-i-out\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M7 7h10v10\"></path><path d=\"M7 17 17 7\"></path></svg><span class=\"vh-sr\"> (opens in a new tab)</span></a><a href=\"https://ci.computer/download\" target=\"_blank\" rel=\"noopener\"><span class=\"vh-long\">Download Companion</span><span class=\"vh-short\">Download</span><svg class=\"vh-i vh-i-out\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M7 7h10v10\"></path><path d=\"M7 17 17 7\"></path></svg><span class=\"vh-sr\"> (opens in a new tab)</span></a></p>\n        <div class=\"vh-end-actions\">\n          <button class=\"vh-end-btn\" data-act=\"replay\"><svg class=\"vh-i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"></path><path d=\"M3 3v5h5\"></path></svg><span>Replay</span></button>\n          <button class=\"vh-end-btn\" data-act=\"try-shot\"><svg class=\"vh-i vh-i-play\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><polygon points=\"6 3 20 12 6 21 6 3\"></polygon></svg><span class=\"vh-try-label\"></span></button>\n          <button class=\"vh-end-btn vh-end-primary\" data-act=\"next\">Next home<svg class=\"vh-i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m9 18 6-6-6-6\"></path></svg></button>\n        </div>\n      </div>\n      <div class=\"vh-row vh-row-chips\">\n        <div class=\"vh-chips vh-shots\" role=\"group\" aria-label=\"Camera shot\"><button class=\"vh-chip\" type=\"button\" data-shot=\"door-to-core\" title=\"In through the front door to the Companion Core on the desk, then round it  1\" aria-pressed=\"false\"><span>Door to Core</span><small>36 s</small></button><button class=\"vh-chip\" type=\"button\" data-shot=\"orbit\" title=\"Round the whole house from above  2\" aria-pressed=\"false\"><span>Orbit</span><small>10 s</small></button><button class=\"vh-chip\" type=\"button\" data-shot=\"core-orbit\" title=\"Close round the Companion Core  3\" aria-pressed=\"false\"><span>Core orbit</span><small>8 s</small></button><button class=\"vh-chip\" type=\"button\" data-shot=\"hero-reveal\" title=\"Down onto the desk and the Companion Core  4\" aria-pressed=\"false\"><span>Hero reveal</span><small>8 s</small></button><button class=\"vh-chip\" type=\"button\" data-shot=\"walkthrough\" title=\"Through each room, ending at the Companion Core  5\" aria-pressed=\"false\"><span>Walkthrough</span><small>21 s</small></button><button class=\"vh-chip on\" type=\"button\" data-shot=\"story\" title=\"Story  6\" aria-pressed=\"true\"><span>Story</span><small>384 s</small></button></div>\n        <div class=\"vh-chips vh-tods\" role=\"group\" aria-label=\"Time of day\"><button class=\"vh-chip vh-chip-tod on\" type=\"button\" data-tod=\"day\" title=\"Day\" aria-pressed=\"true\"><svg class=\"vh-i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"12\" cy=\"12\" r=\"4\"></circle><path d=\"M12 2v2\"></path><path d=\"M12 20v2\"></path><path d=\"m4.93 4.93 1.41 1.41\"></path><path d=\"m17.66 17.66 1.41 1.41\"></path><path d=\"M2 12h2\"></path><path d=\"M20 12h2\"></path><path d=\"m6.34 17.66-1.41 1.41\"></path><path d=\"m19.07 4.93-1.41 1.41\"></path></svg><span>Day</span></button><button class=\"vh-chip vh-chip-tod\" type=\"button\" data-tod=\"golden\" title=\"Golden hour\" aria-pressed=\"false\"><svg class=\"vh-i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M12 2v8\"></path><path d=\"m4.93 10.93 1.41 1.41\"></path><path d=\"M2 18h2\"></path><path d=\"M20 18h2\"></path><path d=\"m19.07 10.93-1.41 1.41\"></path><path d=\"M22 22H2\"></path><path d=\"m8 6 4-4 4 4\"></path><path d=\"M16 18a4 4 0 0 0-8 0\"></path></svg><span>Golden hour</span></button><button class=\"vh-chip vh-chip-tod\" type=\"button\" data-tod=\"dusk\" title=\"Dusk\" aria-pressed=\"false\"><svg class=\"vh-i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M12 10V2\"></path><path d=\"m4.93 10.93 1.41 1.41\"></path><path d=\"M2 18h2\"></path><path d=\"M20 18h2\"></path><path d=\"m19.07 10.93-1.41 1.41\"></path><path d=\"M22 22H2\"></path><path d=\"m16 6-4 4-4-4\"></path><path d=\"M16 18a4 4 0 0 0-8 0\"></path></svg><span>Dusk</span></button><button class=\"vh-chip vh-chip-tod\" type=\"button\" data-tod=\"night\" title=\"Night\" aria-pressed=\"false\"><svg class=\"vh-i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z\"></path></svg><span>Night</span></button></div>\n      </div>\n      <div class=\"vh-row vh-transport\">\n        <button class=\"vh-play\" data-act=\"play\" aria-label=\"Play\" title=\"Play  Space\"><svg class=\"vh-i vh-i-play\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><polygon points=\"6 3 20 12 6 21 6 3\"></polygon></svg><svg class=\"vh-i vh-i-pause\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"14\" y=\"4\" width=\"4\" height=\"16\" rx=\"1\"></rect><rect x=\"6\" y=\"4\" width=\"4\" height=\"16\" rx=\"1\"></rect></svg><svg class=\"vh-i vh-i-replay\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"></path><path d=\"M3 3v5h5\"></path></svg></button>\n        <div class=\"vh-scrub\">\n          <input type=\"range\" min=\"0\" max=\"1000\" step=\"1\" value=\"0\" aria-label=\"Seek\" aria-valuetext=\"1:06 of 6:24\" style=\"--vh-fill: 17.31%;\">\n          <span class=\"vh-scrub-mark\" data-label=\"The Core wakes\" data-side=\"start\" style=\"left: 8.44%;\"></span>\n        <span class=\"st-tick\" aria-hidden=\"true\" title=\"The desk by the door\" style=\"left: 18.85%;\"></span><span class=\"st-tick\" aria-hidden=\"true\" title=\"The long table\" style=\"left: 35.66%;\"></span><span class=\"st-tick\" aria-hidden=\"true\" title=\"Out on the back balcony\" style=\"left: 60.72%;\"></span><span class=\"st-tick\" aria-hidden=\"true\" title=\"Chike's landing desk\" style=\"left: 66.98%;\"></span><span class=\"st-tick\" aria-hidden=\"true\" title=\"Ayaan's room\" style=\"left: 79.45%;\"></span><span class=\"st-tick\" aria-hidden=\"true\" title=\"Dmitri's room\" style=\"left: 91.41%;\"></span><span class=\"st-tick\" aria-hidden=\"true\" title=\"Your turn\" style=\"left: 98.11%;\"></span></div>\n        <span class=\"vh-time\" aria-hidden=\"true\"><span class=\"vh-now\">1:06</span><span class=\"vh-dur\"> / 6:24</span></span>\n        <button class=\"vh-iconbtn vh-more\" data-act=\"more\" aria-label=\"More controls\" aria-expanded=\"false\" aria-controls=\"vh-tools\" title=\"Speed, path, fly, quality\"><svg class=\"vh-i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"12\" cy=\"12\" r=\"1\"></circle><circle cx=\"19\" cy=\"12\" r=\"1\"></circle><circle cx=\"5\" cy=\"12\" r=\"1\"></circle></svg></button>\n        <div class=\"vh-tools\" id=\"vh-tools\" role=\"group\" aria-label=\"Playback\">\n          <button class=\"vh-tool\" data-act=\"speed\" aria-label=\"Playback speed\" title=\"Playback speed\"><svg class=\"vh-i vh-show-compact\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m12 14 4-4\"></path><path d=\"M3.34 19a10 10 0 1 1 17.32 0\"></path></svg><span class=\"vh-show-compact\">Speed</span><b class=\"vh-speed-val\">1×</b></button>\n          <button class=\"vh-tool vh-hour\" data-act=\"hour\" aria-label=\"Lighting · Day. Tap for the next time of day\"><svg class=\"vh-i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"12\" cy=\"12\" r=\"4\"></circle><path d=\"M12 2v2\"></path><path d=\"M12 20v2\"></path><path d=\"m4.93 4.93 1.41 1.41\"></path><path d=\"m17.66 17.66 1.41 1.41\"></path><path d=\"M2 12h2\"></path><path d=\"M20 12h2\"></path><path d=\"m6.34 17.66-1.41 1.41\"></path><path d=\"m19.07 4.93-1.41 1.41\"></path></svg><span>Lighting · Day</span></button>\n          <button class=\"vh-tool\" data-act=\"path\" aria-pressed=\"false\" title=\"Show the camera path  P\"><svg class=\"vh-i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"6\" cy=\"19\" r=\"3\"></circle><path d=\"M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15\"></path><circle cx=\"18\" cy=\"5\" r=\"3\"></circle></svg><span>Path</span></button>\n          <button class=\"vh-tool\" data-act=\"fly\" aria-pressed=\"false\" title=\"Fly the camera yourself  F\"><svg class=\"vh-i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><polygon points=\"3 11 22 2 13 21 11 13 3 11\"></polygon></svg><span>Fly</span></button>\n          <button class=\"vh-tool\" data-act=\"hq\" aria-pressed=\"false\" title=\"Best quality: ambient occlusion, bloom and colour grading. Slower on most devices.\"><svg class=\"vh-i vh-i-hq\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z\"></path><path d=\"M20 3v4\"></path><path d=\"M22 5h-4\"></path><path d=\"M4 17v2\"></path><path d=\"M5 18H3\"></path></svg><svg class=\"vh-i vh-i-busy\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M21 12a9 9 0 1 1-6.219-8.56\"></path></svg><span>Best quality</span></button>\n          <button class=\"vh-tool vh-show-tour\" data-act=\"prev\" title=\"Previous home  [\"><svg class=\"vh-i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m15 18-6-6 6-6\"></path></svg><span>Previous home</span></button>\n          <button class=\"vh-tool vh-show-tour\" data-act=\"next\" title=\"Next home  ]\"><svg class=\"vh-i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m9 18 6-6-6-6\"></path></svg><span>Next home</span></button>\n          <button class=\"vh-tool vh-show-compact\" data-act=\"fullscreen\" title=\"Full screen\"><svg class=\"vh-i vh-i-max\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M8 3H5a2 2 0 0 0-2 2v3\"></path><path d=\"M21 8V5a2 2 0 0 0-2-2h-3\"></path><path d=\"M3 16v3a2 2 0 0 0 2 2h3\"></path><path d=\"M16 21h3a2 2 0 0 0 2-2v-3\"></path></svg><svg class=\"vh-i vh-i-min\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M8 3v3a2 2 0 0 1-2 2H3\"></path><path d=\"M21 8h-3a2 2 0 0 1-2-2V3\"></path><path d=\"M3 16h3a2 2 0 0 1 2 2v3\"></path><path d=\"M16 21v-3a2 2 0 0 1 2-2h3\"></path></svg><span>Full screen</span></button>\n          <button class=\"vh-tool vh-show-compact\" data-act=\"help\" aria-haspopup=\"dialog\" title=\"About, and what the Companion Core is\"><svg class=\"vh-i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\"></path><path d=\"M12 17h.01\"></path></svg><span>About</span></button>\n        </div>\n      </div>\n    </div>",
+  "root": "<div class=\"vh\" data-state=\"ready\" data-endcard=\"0\" style=\"--vh-poster: url(&quot;http://127.0.0.1:42985/portal/thumbs/walkup-duplex.webp&quot;);\" data-playing=\"0\" data-ended=\"0\" data-story=\"1\" data-started=\"1\" data-sound=\"0\" data-beat=\"ftue-hello\">\n    <style>.vh-help-fine { margin: 0.9rem 0 0; padding-top: 0.9rem; border-top: 1px solid var(--vh-ring); color: var(--muted-foreground); }\n    .vh-help-fine p { margin: 0 0 0.6rem; font-size: var(--st-min); line-height: 1.34; }\n    .vh-help-fine p:last-child { margin-bottom: 0; }\n    .vh-fiction { display: none; position: absolute; z-index: 5; pointer-events: none; left: calc(var(--vh-gap) + env(safe-area-inset-left, 0px)); top: calc(var(--vh-gap) + var(--vh-top-h) + 8px + env(safe-area-inset-top, 0px));\n      padding: 4px 12px; border-radius: var(--st-r-ctl); background: var(--st-glass-sheen), var(--vh-glass-strong); -webkit-backdrop-filter: var(--st-glass-blur); backdrop-filter: var(--st-glass-blur); box-shadow: var(--st-glass-shadow); color: var(--foreground); font-size: calc(var(--st-min) * 0.62); font-weight: 700; line-height: 1.3; }\n    html[data-story] .vh[data-state=\"ready\"] .vh-fiction { display: block; }</style>\n    <div clas",
+  "api": [
+    "state",
+    "rs",
+    "measure",
+    "measureEnd",
+    "goBeat",
+    "follow",
+    "setMore",
+    "start"
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-18",
+  "families": [
+    {
+      "family": "kamau",
+      "stops": 24,
+      "castAndAppMetadataUnchanged": true,
+      "cameraPathsAndPosesUnchanged": true,
+      "agentIdentitiesRemoved": true,
+      "sourceSha256": "bd4e17752fc5f4d1cd67b92dfa6c4fe38c28542b680ec6aada70c288d2ceb9f8"
+    },
+    {
+      "family": "petrov",
+      "stops": 23,
+      "castAndAppMetadataUnchanged": true,
+      "cameraPathsAndPosesUnchanged": true,
+      "agentIdentitiesRemoved": true,
+      "sourceSha256": "7a540e195c80a9c78196908e2a5131dddb3e29dca499f647db945ec51435c75e"
+    },
+    {
+      "family": "cardoso",
+      "stops": 24,
+      "castAndAppMetadataUnchanged": true,
+      "cameraPathsAndPosesUnchanged": true,
+      "agentIdentitiesRemoved": true,
+      "sourceSha256": "766e3254011ed08fdb5c9f210c18241c6b224730331e682bcf0e0e0f3de19a29"
+    },
+    {
+      "family": "whitaker",
+      "stops": 24,
+      "castAndAppMetadataUnchanged": true,
+      "cameraPathsAndPosesUnchanged": true,
+      "agentIdentitiesRemoved": true,
+      "sourceSha256": "df438e1cb5d9b3792b33e0c531e3ea4e853e81c930df613956ab08fd1d093d57"
+    },
+    {
+      "family": "hovsepian",
+      "stops": 24,
+      "castAndAppMetadataUnchanged": true,
+      "cameraPathsAndPosesUnchanged": true,
+      "agentIdentitiesRemoved": true,
+      "sourceSha256": "8db25b79ea78ddc949802ca10e58e36a42f9b605ad5932b36c5e129686a99456"
+    }
+  ],
+  "totalStops": 119,
+  "sceneVideoScripts": 50,
+  "characterAdScripts": 13,
+  "filmScripts": 5,
+  "houseFilesVerifiedUnchanged": 73,
+  "agentIdentityRecordsRemoved": 10,
+  "storyValidation": "36 families, zero errors/reviews/warnings",
+  "typecheckPassed": true,
+  "testsPassed": 141,
+  "testsFailed": 0,
+  "copyBookRoundTripTestsPassed": 5,
+  "freshScreenshots": 238,
+  "newVideoOrVoiceoverRenders": false,
+  "cloudflareDeployed": false,
+  "remainingSetupVerification": "Copy claims scoped; actual server apps, equipment, file routes, models, licences and integrations were not configured or certified.",
+  "sourceAlignedScenePlans": 50,
+  "sourceAlignedCaptionParts": 51,
+  "sourceAlignedCharacterCuts": 13,
+  "filmSelectionsMatchAuthoredFlags": true
+}

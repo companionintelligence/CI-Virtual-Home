@@ -1,0 +1,458 @@
+[
+  {
+    "id": "chaudhry-01",
+    "family": "chaudhry",
+    "location": "Planned Aurora casting; introduction, garden, nursery, outro and lake-dependent videos",
+    "status": "Casting plan retained; scenes unchanged",
+    "implementation": "Keep Lake Cabin source and label the planned Aurora assignment separately in the review packet.",
+    "source": "content/families/chaudhry.json"
+  },
+  {
+    "id": "chaudhry-02",
+    "family": "chaudhry",
+    "location": "Member companion profiles; ftue-pick, ftue-hello, study-triage, kitchen-pebble; derived clips and character ads",
+    "status": "Copy updated",
+    "implementation": "Remove both agent identities and personality fields; use the agent in setup, profiles and narration.",
+    "source": "content/families/chaudhry.json"
+  },
+  {
+    "id": "chaudhry-03",
+    "family": "chaudhry",
+    "location": "study-weekend; related monthly Foldergram story and historic social caption",
+    "status": "Copy updated",
+    "implementation": "Plan monthly sorting of existing digital photo files; keep current Foldergram browsing distinct from the proposed n8n workflow.",
+    "source": "content/families/chaudhry.json"
+  },
+  {
+    "id": "chaudhry-04",
+    "family": "chaudhry",
+    "location": "kitchen-pebble; Imran profile and derived grocery captions",
+    "status": "Copy updated",
+    "implementation": "KitchenOwl supplies the list; the agent visits the grocer; Imran checks the basket and orders.",
+    "source": "content/families/chaudhry.json"
+  },
+  {
+    "id": "chaudhry-05",
+    "family": "chaudhry",
+    "location": "garden-camera hero demo; video 01 and its saved-clip payoff",
+    "status": "Copy updated",
+    "implementation": "Noor identifies the illustrated swans in a saved clip. No species-recognition or installed-camera proof is claimed.",
+    "source": "content/families/chaudhry.json"
+  },
+  {
+    "id": "chaudhry-06",
+    "family": "chaudhry",
+    "location": "study-easel and its tour-derived social caption",
+    "status": "Copy updated",
+    "implementation": "The physical easel keeps its house painting. The service-flow sketch is digital Excalidraw work attached to Gitea.",
+    "source": "content/families/chaudhry.json"
+  },
+  {
+    "id": "chaudhry-07",
+    "family": "chaudhry",
+    "location": "nursery-album actor attribution",
+    "status": "Copy clarified; member tag retained",
+    "implementation": "Headline, caption and review table identify Imran as Foldergram’s operator. The original Zara member tag remains.",
+    "source": "content/families/chaudhry.json"
+  },
+  {
+    "id": "chaudhry-08",
+    "family": "chaudhry",
+    "location": "Videos 02, 04, 05, 07, 10; continuation from social episodes into the full tour",
+    "status": "Copy updated",
+    "implementation": "Distinct backup, pantry, recipe, file-sync and trip-journal examples retain their apps; posts explain existing files and separate purposes.",
+    "source": "content/families/chaudhry.json"
+  },
+  {
+    "id": "chaudhry-09",
+    "family": "chaudhry",
+    "location": "Video 04 Grocy voiceover",
+    "status": "Copy updated",
+    "implementation": "Imran checks the shelf and records one bag; Grocy displays his record.",
+    "source": "content/families/chaudhry.json"
+  },
+  {
+    "id": "chaudhry-10",
+    "family": "chaudhry",
+    "location": "Video 05 Tandoor hook, payoff and post",
+    "status": "Copy updated",
+    "implementation": "Triple the recipe for a larger batch: two eggs become six, without invented guests.",
+    "source": "content/families/chaudhry.json"
+  },
+  {
+    "id": "chaudhry-11",
+    "family": "chaudhry",
+    "location": "Video 07 Syncthing payoff, voiceover and post",
+    "status": "Copy updated",
+    "implementation": "Syncthing copies already-digital sketch files between Noor’s laptops; no artist’s studio or scanning is implied.",
+    "source": "content/families/chaudhry.json"
+  },
+  {
+    "id": "chaudhry-12",
+    "family": "chaudhry",
+    "location": "Closing body and existing Core CTA",
+    "status": "Copy updated",
+    "implementation": "Closing now invites the viewer to see the Companion Core that holds the family recordings and photos.",
+    "source": "content/families/chaudhry.json"
+  },
+  {
+    "id": "chaudhry-13",
+    "family": "chaudhry",
+    "location": "Author note about the deck camera",
+    "status": "Copy updated",
+    "implementation": "Author notes distinguish the static house from the runtime camera prop and simulated swans.",
+    "source": "content/families/chaudhry.json"
+  },
+  {
+    "id": "halvorsen-01",
+    "family": "halvorsen",
+    "location": "Planned Lake Cabin relocation: introduction, upstairs chapter, pool chapter, outro and pool material in films 05/08/10",
+    "status": "Casting plan retained; scenes unchanged",
+    "implementation": "Keep Aurora’s two studies and pool; label the planned Lake Cabin assignment separately.",
+    "source": "content/families/halvorsen.json"
+  },
+  {
+    "id": "halvorsen-02",
+    "family": "halvorsen",
+    "location": "Member companion profiles; ftue-pick; ftue-hello; office-deal; up-thyme; duplicated house and social copy",
+    "status": "Copy updated",
+    "implementation": "Remove both agent identities and personalities; preserve each adult’s approval and functional agent jobs.",
+    "source": "content/families/halvorsen.json"
+  },
+  {
+    "id": "halvorsen-03",
+    "family": "halvorsen",
+    "location": "living-scene; Home Assistant film 01; movie-night demo description and reset interpretation",
+    "status": "Copy updated",
+    "implementation": "Call the combined action a movie-night routine; Reset preview restores the demonstration.",
+    "source": "content/families/halvorsen.json"
+  },
+  {
+    "id": "halvorsen-04",
+    "family": "halvorsen",
+    "location": "up-issue and Forgejo film 06",
+    "status": "Copy updated",
+    "implementation": "Mats records Ingrid’s request as an issue while helping her booking tools. The film ends at review/merge, before deployment/testing.",
+    "source": "content/families/halvorsen.json"
+  },
+  {
+    "id": "halvorsen-05",
+    "family": "halvorsen",
+    "location": "office-deal / office-guests / office-hold versus Twenty film 02 voiceover",
+    "status": "Copy updated",
+    "implementation": "Twenty holds date/headcount; Baserow holds guest seating; Vikunja holds callback reminders.",
+    "source": "content/families/halvorsen.json"
+  },
+  {
+    "id": "halvorsen-06",
+    "family": "halvorsen",
+    "location": "Additional examples in films 04/07/08/09/10 and the transition into the full family tour",
+    "status": "Copy updated",
+    "implementation": "The added recipe, timer, calendar, workflow and poll examples keep distinct purposes. The episode card cues the family’s other tour apps.",
+    "source": "content/families/halvorsen.json"
+  },
+  {
+    "id": "halvorsen-07",
+    "family": "halvorsen",
+    "location": "n8n film 09: steps, voiceover, post and illustrated workflow",
+    "status": "Copy updated",
+    "implementation": "Dinner RSVP → dinner list → Mats, tonight’s cook. Describe a proposed workflow rather than a running cross-app connection.",
+    "source": "content/families/halvorsen.json"
+  },
+  {
+    "id": "halvorsen-08",
+    "family": "halvorsen",
+    "location": "Venue-packet and bill stories across tour, current social cuts and numbered films 03/05",
+    "status": "Copy updated",
+    "implementation": "The dinner packet and pool-night split remain separate from the venue packet and crew lunch. Posts state the contexts.",
+    "source": "content/families/halvorsen.json"
+  },
+  {
+    "id": "halvorsen-09",
+    "family": "halvorsen",
+    "location": "garden-plants and the local-device premise",
+    "status": "Copy updated",
+    "implementation": "The watering schedule uses an already-connected compatible pump plug; no water animation or Wi-Fi-only control is claimed.",
+    "source": "content/families/halvorsen.json"
+  },
+  {
+    "id": "halvorsen-10",
+    "family": "halvorsen",
+    "location": "Solidtime film 07 and Radicale film 08",
+    "status": "Copy updated",
+    "implementation": "Ingrid logs event-planning work in Solidtime; Mats keeps Kimai. Radicale sync uses configured calendar apps, separate from Baikal.",
+    "source": "content/families/halvorsen.json"
+  },
+  {
+    "id": "iyer-01",
+    "family": "iyer",
+    "location": "kids-label; video 02 LibreTranslate; corresponding app-story and post",
+    "status": "Copy updated",
+    "implementation": "Kavya’s frog/rana leads into butterfly/mariposa, with Meenakshi helping; both existing illustrations remain.",
+    "source": "content/families/iyer.json"
+  },
+  {
+    "id": "iyer-02",
+    "family": "iyer",
+    "location": "outro-street and closing",
+    "status": "Copy updated",
+    "implementation": "Name digital things precisely: glossary, music files and a phone photo of the frog.",
+    "source": "content/families/iyer.json"
+  },
+  {
+    "id": "iyer-03",
+    "family": "iyer",
+    "location": "Adult companion profiles; ftue-hello; table-reschedule; records-delivery; derived captions",
+    "status": "Copy updated",
+    "implementation": "Remove both agent identities and personas; each adult reviews and sends drafts.",
+    "source": "content/families/iyer.json"
+  },
+  {
+    "id": "iyer-04",
+    "family": "iyer",
+    "location": "records-trim hero copy; video 06 mStream voiceover/post; music-source language",
+    "status": "Copy updated",
+    "implementation": "Ravi trims the sample and listens to his collection. The mStream dinner example remains separate from Navidrome at breakfast.",
+    "source": "content/families/iyer.json"
+  },
+  {
+    "id": "iyer-05",
+    "family": "iyer",
+    "location": "Video 01 AudioMass third step and hero-demo expectations",
+    "status": "Copy updated",
+    "implementation": "Use Compare the trim, matching the existing controls; no vinyl import or export action is added.",
+    "source": "content/families/iyer.json"
+  },
+  {
+    "id": "iyer-06",
+    "family": "iyer",
+    "location": "Video 03 HomeHub migration language; transition back to table-clearing",
+    "status": "Copy updated",
+    "implementation": "The HomeHub supper board names Kavya’s plates, Arjun’s glasses and Ravi’s cooking.",
+    "source": "content/families/iyer.json"
+  },
+  {
+    "id": "iyer-07",
+    "family": "iyer",
+    "location": "Video 04 Obsidian",
+    "status": "Copy updated",
+    "implementation": "Kavya retrieves the already illustrated Desert Bloom recommendation from her Obsidian reading notes.",
+    "source": "content/families/iyer.json"
+  },
+  {
+    "id": "iyer-08",
+    "family": "iyer",
+    "location": "Video 05 Nextcloud",
+    "status": "Copy updated",
+    "implementation": "Meenakshi checks the revised supper menu before sharing it. The episode button says Check revised menu.",
+    "source": "content/families/iyer.json"
+  },
+  {
+    "id": "iyer-09",
+    "family": "iyer",
+    "location": "guest-match within Arjun's room chapter",
+    "status": "Copy updated",
+    "implementation": "Arjun briefly visits his parents’ room to photograph Kavya’s framed frog.",
+    "source": "content/families/iyer.json"
+  },
+  {
+    "id": "iyer-10",
+    "family": "iyer",
+    "location": "Video 10 Jitsi Meet and its app-story promise",
+    "status": "Copy updated",
+    "implementation": "Keep the authored Spanish family call and ordinary call language; remote hosting verification remains a deployment concern.",
+    "source": "content/families/iyer.json"
+  },
+  {
+    "id": "iyer-11",
+    "family": "iyer",
+    "location": "Video 09 Donetick step labels and voiceover",
+    "status": "Copy updated",
+    "implementation": "Kavya records mint already watered; Ravi takes basil next. Distinguish the Donetick rota from the Memos note.",
+    "source": "content/families/iyer.json"
+  },
+  {
+    "id": "iyer-12",
+    "family": "iyer",
+    "location": "table-glossary time cue",
+    "status": "Copy updated",
+    "implementation": "Use A returning client calls; no unexplained year passes.",
+    "source": "content/families/iyer.json"
+  },
+  {
+    "id": "valdivia-01",
+    "family": "valdivia",
+    "location": "loft-wall; featured ComfyUI demo; video 01 voiceover and post",
+    "status": "Copy updated",
+    "implementation": "Paper comparisons are illustrated mock-ups of the same artwork; ComfyUI supplies texture ideas, without proof of generated provenance or calibrated paper.",
+    "source": "content/families/valdivia.json"
+  },
+  {
+    "id": "valdivia-02",
+    "family": "valdivia",
+    "location": "bar-report capability and detail.fact",
+    "status": "Copy updated",
+    "implementation": "n8n assembles inputs saved on the Core into a draft. Remove the blanket promise that any configured workflow keeps all data there.",
+    "source": "content/families/valdivia.json"
+  },
+  {
+    "id": "valdivia-03",
+    "family": "valdivia",
+    "location": "loft-lamps before/after, steps and fact",
+    "status": "Copy updated",
+    "implementation": "GlassHome arranges dashboard controls for lamps already connected through Home Assistant; dragging widgets does not connect ordinary lamps.",
+    "source": "content/families/valdivia.json"
+  },
+  {
+    "id": "valdivia-04",
+    "family": "valdivia",
+    "location": "video 10 Ghost voiceover; contrast with couch-list",
+    "status": "Copy updated",
+    "implementation": "Ghost keeps drafts on the Core and delivers through the connected outside mailer.",
+    "source": "content/families/valdivia.json"
+  },
+  {
+    "id": "valdivia-05",
+    "family": "valdivia",
+    "location": "family day; both member profiles; ftue-hello; studio-form; couch-draft; derived short captions",
+    "status": "Copy updated",
+    "implementation": "Remove both agent identities/personality fields; preserve bounded work, checks and human sending.",
+    "source": "content/families/valdivia.json"
+  },
+  {
+    "id": "valdivia-06",
+    "family": "valdivia",
+    "location": "bar-signing; video 08 Docuseal",
+    "status": "Copy updated",
+    "implementation": "The tour’s framer signs a framing commission. In a separate video, client Kit signs proof approval; no reproduction permission is inferred.",
+    "source": "content/families/valdivia.json"
+  },
+  {
+    "id": "valdivia-07",
+    "family": "valdivia",
+    "location": "videos 05, 06 and 10; transition from edition examples into the full family tour",
+    "status": "Copy updated",
+    "implementation": "Zaid’s paid client work stays separate from helping Ximena’s edition stock, posts and collector letter.",
+    "source": "content/families/valdivia.json"
+  },
+  {
+    "id": "valdivia-08",
+    "family": "valdivia",
+    "location": "shelf-playbook detail.steps",
+    "status": "Copy updated",
+    "implementation": "BookStack notes are written on pages within a client book; chapters group them.",
+    "source": "content/families/valdivia.json"
+  },
+  {
+    "id": "valdivia-09",
+    "family": "valdivia",
+    "location": "shelf-bundle capability, after and fact",
+    "status": "Copy updated",
+    "implementation": "Logseq copy describes notes and links; it avoids the unverified Markdown-per-page storage claim.",
+    "source": "content/families/valdivia.json"
+  },
+  {
+    "id": "valdivia-10",
+    "family": "valdivia",
+    "location": "video 02 Penpot voiceover and post",
+    "status": "Copy updated",
+    "implementation": "Penpot shows a prototype basket, not a working shop purchase.",
+    "source": "content/families/valdivia.json"
+  },
+  {
+    "id": "valdivia-11",
+    "family": "valdivia",
+    "location": "closing.body and existing CTA",
+    "status": "Copy updated",
+    "implementation": "Closing invites viewers to explore Companion Core for artwork and client drafts.",
+    "source": "content/families/valdivia.json"
+  },
+  {
+    "id": "BR-01",
+    "family": "brennan",
+    "location": "office-tuning; Paperless film and review copies",
+    "status": "Copy updated",
+    "implementation": "Jean prepares for Friday’s recital, asks the agent about tuning, and John verifies the original Paperless invoice before calling.",
+    "source": "content/families/brennan.json"
+  },
+  {
+    "id": "BR-02",
+    "family": "brennan",
+    "location": "ftue-hello",
+    "status": "Copy updated",
+    "implementation": "Call setup A first message to the agent, matching the existing clarification dialogue.",
+    "source": "content/families/brennan.json"
+  },
+  {
+    "id": "BR-03",
+    "family": "brennan",
+    "location": "office-split",
+    "status": "Copy updated",
+    "implementation": "Sally batch-scans the morning post, then splits and checks the two clients’ pages.",
+    "source": "content/families/brennan.json"
+  },
+  {
+    "id": "BR-04",
+    "family": "brennan",
+    "location": "kitchen-quest; seraphine-03-habitica",
+    "status": "Copy updated",
+    "implementation": "Steve’s bin day is a repeating Daily earning XP. The dishwasher video is another task for Steve, not a Party Quest.",
+    "source": "content/families/brennan.json"
+  },
+  {
+    "id": "BR-05",
+    "family": "brennan",
+    "location": "steve-photos",
+    "status": "Copy updated",
+    "implementation": "Steve keeps a private Immich backup and chooses photos for a shared family album.",
+    "source": "content/families/brennan.json"
+  },
+  {
+    "id": "BR-06",
+    "family": "brennan",
+    "location": "garden-listen; seraphine-06-audiobookshelf",
+    "status": "Copy updated",
+    "implementation": "Jean and Sally have separate Audiobookshelf accounts; Jean’s detail and film both use chapter six, twelve minutes in.",
+    "source": "content/families/brennan.json"
+  },
+  {
+    "id": "BR-07",
+    "family": "brennan",
+    "location": "seraphine videos 02, 07, 08, 09, 10 and linked examples",
+    "status": "Copy updated",
+    "implementation": "Extra app examples stay distinct: inventory, saved links, a cooking note, a chess feed and calendar sync. Posts explain their owners and purposes.",
+    "source": "content/families/brennan.json"
+  },
+  {
+    "id": "BR-08",
+    "family": "brennan",
+    "location": "family profile; office-tuning; seraphine-10-baikal",
+    "status": "Copy updated",
+    "implementation": "Jean teaches piano, reads her programme and prepares for the same Friday recital across tour, Paperless and Baikal scripts.",
+    "source": "content/families/brennan.json"
+  },
+  {
+    "id": "BR-09",
+    "family": "brennan",
+    "location": "suite-code comparison",
+    "status": "Copy updated",
+    "implementation": "Code Server is compared for the editor/workspace job; local model help stays with Open WebUI.",
+    "source": "content/families/brennan.json"
+  },
+  {
+    "id": "BR-10",
+    "family": "brennan",
+    "location": "seraphine-04-bookstack",
+    "status": "Copy updated",
+    "implementation": "BookStack opens the Pool timer page for reading instructions. Home Assistant remains the separate scheduling tool.",
+    "source": "content/families/brennan.json"
+  },
+  {
+    "id": "BR-11",
+    "family": "brennan",
+    "location": "office-week; family planning",
+    "status": "Copy updated",
+    "implementation": "Companion Planning keeps tasks and time blocks on the Core; remove the detailed one-local-file storage claim.",
+    "source": "content/families/brennan.json"
+  }
+]

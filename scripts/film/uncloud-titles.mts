@@ -118,7 +118,7 @@ export async function prepareTitles() {
       action(t);
       if(t<6.5) {
         line(story.action,82,1430,68);
-        line(id==='studio-loft'?'Prepared samples':'Interactive demo',84,1502,40,mint,700);
+        line(id==='studio-loft'?'Illustrated samples':'Interactive demo',84,1502,40,mint,700);
       } else phrase(id==='seraphine' ? 'Last tuned on '+ labels[0]+'.' : story.payoff,74,1417);
     } else {
       g.translate(0,26*(1-ease(9,9.4,t)));

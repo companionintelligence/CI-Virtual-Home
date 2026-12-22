@@ -1,4 +1,4 @@
-# Seraphine · 07 · Karakeep
+# Winthrop Farmhouse · 07 · Karakeep
 
 [Index](../README.md) · [Shared copy](../shared.md)
 
@@ -8,21 +8,21 @@ Alternative to Raindrop.io · Shots jean-sources → office-letter
 
 ## On screen
 
-- **Hook** ✎ Where’s my science fair link?
-- **Subject** ✎ Research links
+- **Hook** ✎ Where did Jean save the eclipse link?
+- **Subject** ✎ Jean’s saved science links
 - **Beat 1** ✎ eclipse
 - **Beat 2** ✎ Astronomy
 - **Beat 3** ✎ Moon phases
-- **Payoff** ✎ Find it in bookmarks you host.
+- **Payoff** ✎ The eclipse link is in Jean’s bookmarks.
 - **[Button](../shared.md#download-hub-f9728470)** Download Hub
 
 https://ci.computer/download
 
 ## Voiceover
 
-- **0.63s** ✎ The science fair is tomorrow.
-- **2.75s** ✎ Karakeep finds the eclipse link at home.
-- **5.98s** ✎ It’s their alternative to Raindrop.io.
+- **0.63s** ✎ Jean needs her eclipse link.
+- **2.75s** ✎ She searches her bookmarks in Karakeep.
+- **5.98s** ✎ Her Raindrop.io alternative finds the saved page.
 - **[9.49s](../shared.md#signoff-text)** UnCloud your life.
 
 ## Sound captions
@@ -33,8 +33,8 @@ https://ci.computer/download
 
 Draft for a cut with synthetic narration. Check the destination and voice credit against the final video.
 
-- **Post** Where’s my science fair link?
-- **Post** ✎ The science fair is tomorrow. A search for “eclipse” finds the missing link in Karakeep, a Raindrop.io alternative for bookmarks the family hosts.
+- **Post** Where did Jean save the eclipse link?
+- **Post** ✎ Jean needs the eclipse link for her science-fair notes. She finds it in Karakeep, a Raindrop.io alternative on the family Core. Her bookmarks hold the link; when she needs to check an older quotation, she opens the copy she saved in Linkwarden.
 - **[Post](../shared.md#companion-hub-lists-the-app-at-0-other-520cfa0a)** Companion Hub lists the app at $0. Other costs can apply. Check the privacy label.
 - **[Post](../shared.md#uncloud-your-life-compare-alternatives-9f5b6814)** UnCloud your life. Compare alternatives https://hub.ci.computer/store?category=alternatives
 - **Post** Try the interactive scene https://homes.ci.computer/s/karakeep

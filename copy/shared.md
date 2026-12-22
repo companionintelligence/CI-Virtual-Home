@@ -201,7 +201,7 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 
 - **Copy** UnCloud your life.
 - Updates 50 authored fields
-- [seraphine](houses/seraphine.md) · [bgfamily](houses/bgfamily.md) · [familyhouse-nora](houses/familyhouse-nora.md) · + 93 more files
+- [aurora-01-home-assistant](videos/aurora-01-home-assistant.md) · [aurora-02-twenty](videos/aurora-02-twenty.md) · [aurora-03-stirling-pdf](videos/aurora-03-stirling-pdf.md) · + 90 more files
 - `assets/story/types.ts`, `content/story/claims.json`, `scripts/compose-uncloud.py`
 
 ### who-for-text
@@ -470,11 +470,23 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 
 ## Editable lines
 
+### three-tuner-invoices-are-together-on-t-4407c16d
+
+- **Copy** ✎ . Three tuner invoices are together on the family Core.
+- [interactive-demos](interface/interactive-demos.md)
+- `assets/story/demo-receipts.ts`
+
 ### 0-items-336a1459
 
 - **Copy** ✎ 0 items
 - [room-creator](pages/room-creator.md)
 - `room-creator.html`
+
+### 03-apr-2024-d36229fc
+
+- **Copy** ✎ 03 Apr 2024
+- [interactive-demos](interface/interactive-demos.md)
+- `assets/story/demo-receipts.ts`
 
 ### 12-sep-2025-38b30a11
 
@@ -572,6 +584,18 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 - [index](pages/index.md) · [home-viewer](interface/home-viewer.md)
 - `assets/showcase.ts`
 
+### a-first-message-to-the-agent-e32f9a64
+
+- **Copy** ✎ A first message to the agent
+- Updates 4 authored fields
+- [lakecabin](houses/lakecabin.md) · [studio-loft](houses/studio-loft.md) · [seraphine](houses/seraphine.md) · + 1 more files
+
+### a-first-reply-d66c3e74
+
+- **Copy** ✎ A first reply
+- Updates 2 authored fields
+- [asymmetry](houses/asymmetry.md) · [cocoon](houses/cocoon.md)
+
 ### a-home-to-make-your-own-969c985f
 
 - **Copy** ✎ A home to make your own
@@ -590,12 +614,6 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 - Updates 2 authored fields
 - [studio-loft](houses/studio-loft.md) · [familyhouse-nora](houses/familyhouse-nora.md) · [family-brennan-merrow](pages/family-brennan-merrow.md) · + 1 more files
 
-### a-piano-two-receipts-and-a-missing-dat-a70fdbfc
-
-- **Copy** ✎ A piano, two receipts and a missing date
-- [index](pages/index.md) · [home-viewer](interface/home-viewer.md)
-- `assets/showcase.ts`
-
 ### a-shared-moment-668dceab
 
 - **Copy** ✎ A shared moment
@@ -607,12 +625,6 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 - **Copy** ✎ A studio scene has no plan
 - [editor-and-shot-controls](interface/editor-and-shot-controls.md)
 - `assets/ui/plan-inset.ts`
-
-### a-vinyl-recording-with-two-taps-too-ma-512afc77
-
-- **Copy** ✎ A vinyl recording with two taps too many
-- [index](pages/index.md) · [home-viewer](interface/home-viewer.md)
-- `assets/showcase.ts`
 
 ### about-and-keyboard-shortcuts-7989e089
 
@@ -665,8 +677,8 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 ### agent-openclaw-1e16ef37
 
 - **Copy** ✎ Agent: OpenClaw
-- Updates 7 authored fields
-- [lakecabin](houses/lakecabin.md) · [aurora](houses/aurora.md) · [bgfamily](houses/bgfamily.md) · + 6 more files
+- Updates 6 authored fields
+- [lakecabin](houses/lakecabin.md) · [bgfamily](houses/bgfamily.md) · [epiphany](houses/epiphany.md) · + 5 more files
 
 ### agents-hermes-openclaw-e99e57ea
 
@@ -709,12 +721,6 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 - **Copy** ✎ An aerial view of a two-storey white modern villa with a plunge pool, rendered in the browser.
 - [404](pages/404.md) · [index](pages/index.md) · [room-creator](pages/room-creator.md) · + 1 more files
 - `scripts/portal-pages.mts`
-
-### apply-vegan-edit-f45ec247
-
-- **Copy** ✎ Apply vegan edit
-- [app-stories-and-episodes](interface/app-stories-and-episodes.md)
-- `assets/story/episode.ts`
 
 ### apps-and-the-services-they-are-alterna-3160a8f7
 
@@ -773,8 +779,8 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 ### audiomass-edits-audio-in-a-browser-tab-575432cd
 
 - **Copy** ✎ AudioMass edits audio in a browser tab: cut, fade, normalise and export.
-- Updates 3 authored fields
-- [familyhouse-nora](houses/familyhouse-nora.md) · [two-bed-flat](houses/two-bed-flat.md) · [garden-flat](houses/garden-flat.md) · + 3 more files
+- Updates 2 authored fields
+- [familyhouse-nora](houses/familyhouse-nora.md) · [two-bed-flat](houses/two-bed-flat.md) · [family-brennan-merrow](pages/family-brennan-merrow.md) · + 1 more files
 
 ### back-to-demo-aa91dee4
 
@@ -799,12 +805,6 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 - **Copy** ✎ Background
 - [room-creator](pages/room-creator.md)
 - `room-creator.html`
-
-### baikal-is-a-small-caldav-and-carddav-s-df88e52f
-
-- **Copy** ✎ Baikal is a small CalDAV and CardDAV server for your calendars and contacts.
-- Updates 2 authored fields
-- [city-one-bed](houses/city-one-bed.md) · [garden-flat](houses/garden-flat.md) · [family-penhallow](pages/family-penhallow.md) · + 1 more files
 
 ### before-9bb72500
 
@@ -836,17 +836,11 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 - Updates 3 authored fields
 - [mirage](houses/mirage.md) · [corner-penthouse](houses/corner-penthouse.md) · [walkup-duplex](houses/walkup-duplex.md) · + 3 more files
 
-### booklore-manages-and-reads-books-comic-3174761a
+### both-phones-use-calendar-clients-conne-634792e4
 
-- **Copy** ✎ BookLore manages and reads books, comics and PDFs, with automatic covers and metadata.
+- **Copy** ✎ Both phones use calendar clients connected to the shared Baikal calendar.
 - Updates 2 authored fields
-- [seraphine](houses/seraphine.md) · [corner-penthouse](houses/corner-penthouse.md) · [family-brennan](pages/family-brennan.md) · + 1 more files
-
-### bookstack-writes-a-wiki-or-a-set-of-ma-bd265bc7
-
-- **Copy** ✎ BookStack writes a wiki or a set of manuals in books, chapters and pages, with search and history.
-- Updates 3 authored fields
-- [studio-loft](houses/studio-loft.md) · [seraphine](houses/seraphine.md) · [corner-penthouse](houses/corner-penthouse.md) · + 3 more files
+- [palms](houses/palms.md) · [city-one-bed](houses/city-one-bed.md) · [family-banerjee](pages/family-banerjee.md) · + 1 more files
 
 ### brick-cinema-loft-with-a-projector-red-274569c2
 
@@ -854,17 +848,17 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 - [workplaces](interface/workplaces.md)
 - `assets/workplace-rooms.ts`
 
-### bright-a87b3e34
+### brightwater-piano-service-be5ca353
 
-- **Copy** ✎ bright
-- Updates 8 authored fields
-- [aurora](houses/aurora.md) · [modernhouse1](houses/modernhouse1.md) · [starter18k](houses/starter18k.md) · + 20 more files
+- **Copy** ✎ Brightwater Piano Service
+- [interactive-demos](interface/interactive-demos.md)
+- `assets/story/demo-receipts.ts`
 
-### brisk-201cd0cd
+### brightwater-s-october-invoice-john-can-066f08f8
 
-- **Copy** ✎ brisk
-- Updates 10 authored fields
-- [studio-loft](houses/studio-loft.md) · [bgfamily](houses/bgfamily.md) · [familyhouse-nora](houses/familyhouse-nora.md) · + 13 more files
+- **Copy** ✎ Brightwater’s October invoice. John can check before calling.
+- [interactive-demos](interface/interactive-demos.md)
+- `assets/story/uncloud.ts`
 
 ### brown-paper-with-flecks-of-fibre-c54ba087
 
@@ -920,12 +914,6 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 - [app-stories-and-episodes](interface/app-stories-and-episodes.md)
 - `assets/story/episode.ts`
 
-### calm-2b4b2ead
-
-- **Copy** ✎ calm
-- Updates 22 authored fields
-- [lakecabin](houses/lakecabin.md) · [mesamariposa](houses/mesamariposa.md) · [studio-loft](houses/studio-loft.md) · + 31 more files
-
 ### camera-settles-cf164eff
 
 - **Copy** ✎ Camera settles
@@ -943,12 +931,6 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 - **Copy** ✎ Can you trim just the two taps?
 - [interactive-demos](interface/interactive-demos.md)
 - `assets/story/uncloud.ts`
-
-### careful-191c4152
-
-- **Copy** ✎ careful
-- Updates 9 authored fields
-- [studio-loft](houses/studio-loft.md) · [familyhouse-nora](houses/familyhouse-nora.md) · [mirage](houses/mirage.md) · + 6 more files
 
 ### catalog-3877d148
 
@@ -973,12 +955,6 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 - **Copy** ✎ Chapters (while flying: cutaway)
 - [tour-player](interface/tour-player.md)
 - `assets/story/director.ts`
-
-### check-each-figure-against-the-thread-bf8c42d4
-
-- **Copy** ✎ Check each figure against the thread
-- Updates 2 authored fields
-- [studio-loft](houses/studio-loft.md) · [familyhouse-nora](houses/familyhouse-nora.md) · [family-brennan-merrow](pages/family-brennan-merrow.md) · + 1 more files
 
 ### check-for-changes-5da755d1
 
@@ -1015,6 +991,12 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 - **Copy** ✎ Check privacy with the developer
 - [gallery-and-directory](interface/gallery-and-directory.md)
 - `portal/directory.js`
+
+### check-revised-menu-3092e2d8
+
+- **Copy** ✎ Check revised menu
+- [app-stories-and-episodes](interface/app-stories-and-episodes.md)
+- `assets/story/episode.ts`
 
 ### check-signature-b37be7e6
 
@@ -1058,12 +1040,6 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 - [room-creator](pages/room-creator.md) · [editor-and-shot-controls](interface/editor-and-shot-controls.md)
 - `room-creator.html`
 
-### cheerful-a9e20626
-
-- **Copy** ✎ cheerful
-- Updates 7 authored fields
-- [epiphany](houses/epiphany.md) · [modernhome-nora](houses/modernhome-nora.md) · [palnknoll](houses/palnknoll.md) · + 9 more files
-
 ### chimes-23374d45
 
 - **Copy** ✎ Chimes
@@ -1100,6 +1076,12 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 - [interactive-demos](interface/interactive-demos.md)
 - `assets/story/demo-map.ts`
 
+### choose-the-messaging-app-371f5585
+
+- **Copy** ✎ Choose the messaging app
+- Updates 2 authored fields
+- [studio-loft](houses/studio-loft.md) · [familyhouse-nora](houses/familyhouse-nora.md)
+
 ### choose-your-home-network-f57c7a21
 
 - **Copy** ✎ Choose your home network
@@ -1123,6 +1105,12 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 - **Copy** ✎ Clear filters
 - [apps](pages/apps.md)
 - `scripts/directory-pages.mts`
+
+### click-the-core-button-94be3121
+
+- **Copy** ✎ Click the Core button
+- [tour-player](interface/tour-player.md)
+- `assets/story/core-wake.ts`
 
 ### close-7d9eb7ac
 
@@ -1189,12 +1177,6 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 - **Copy** ✎ Colour
 - [room-creator](pages/room-creator.md)
 - `room-creator.html`
-
-### comfyui-generates-images-with-node-bas-4b5df227
-
-- **Copy** ✎ ComfyUI generates images with node-based pipelines on your own AMD GPU.
-- Updates 2 authored fields
-- [studio-loft](houses/studio-loft.md) · [corner-penthouse](houses/corner-penthouse.md) · [family-valdivia](pages/family-valdivia.md) · + 1 more files
 
 ### commit-trail-fix-7da4fd29
 
@@ -1264,12 +1246,6 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 - [lakecabin](houses/lakecabin.md) · [studio-loft](houses/studio-loft.md) · [aurora](houses/aurora.md) · + 19 more files
 - `room-creator.html`
 
-### companion-memory-keeps-your-digital-li-ab08a6b4
-
-- **Copy** ✎ Companion Memory keeps your digital life on your disk, so your agents know your context.
-- Updates 4 authored fields
-- [studio-loft](houses/studio-loft.md) · [familyhouse-nora](houses/familyhouse-nora.md) · [corner-penthouse](houses/corner-penthouse.md) · + 5 more files
-
 ### companion-virtual-home-bf45892b
 
 - **Copy** ✎ Companion virtual home
@@ -1282,9 +1258,21 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 - [apps](pages/apps.md) · [site-templates](interface/site-templates.md)
 - `scripts/directory-pages.mts`
 
-### compare-three-proofs-bb2816a1
+### compare-the-trim-with-the-original-the-5eb07937
 
-- **Copy** ✎ Compare three proofs
+- **Copy** ✎ Compare the trim with the original. The edit happens in your browser.
+- [interactive-demos](interface/interactive-demos.md)
+- `assets/story/uncloud.ts`
+
+### compare-three-illustrated-paper-sample-aaa2b6c2
+
+- **Copy** ✎ Compare three illustrated paper samples for Ximena’s poster. She uses ComfyUI on her Core to explore texture ideas before choosing real materials.
+- [index](pages/index.md) · [home-viewer](interface/home-viewer.md)
+- `assets/showcase.ts`
+
+### compare-three-samples-a5657b1e
+
+- **Copy** ✎ Compare three samples
 - [interactive-demos](interface/interactive-demos.md)
 - `assets/story/uncloud.ts`
 
@@ -1299,6 +1287,12 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 - **Copy** ✎ contact details
 - [app-stories-and-episodes](interface/app-stories-and-episodes.md)
 - `assets/story/app-stories.ts`
+
+### continue-the-tour-for-the-family-s-oth-7ad3d98d
+
+- **Copy** ✎ Continue the tour for the family’s other apps and everyday stories.
+- [app-stories-and-episodes](interface/app-stories-and-episodes.md)
+- `assets/story/episode.ts`
 
 ### converted-garage-with-a-cargo-bike-and-030d6a4f
 
@@ -1330,6 +1324,12 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 - [gallery-and-directory](interface/gallery-and-directory.md)
 - `portal/directory.js`
 
+### core-awake-ce015fcd
+
+- **Copy** ✎ Core awake
+- [tour-player](interface/tour-player.md)
+- `assets/story/core-wake.ts`
+
 ### core-button-pressed-4b58e407
 
 - **Copy** ✎ Core button pressed
@@ -1348,21 +1348,21 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 - [film-cards-and-captions](interface/film-cards-and-captions.md)
 - `scripts/render-core-reveal.mts`
 
-### count-bags-3307b18d
+### core-storage-needs-a-configured-data-s-35280115
 
-- **Copy** ✎ Count bags
-- [app-stories-and-episodes](interface/app-stories-and-episodes.md)
-- `assets/story/episode.ts`
+- **Copy** ✎ Core storage needs a configured data source; sync licensing varies by installed version.
+- Updates 2 authored fields
+- [gardennook](houses/gardennook.md) · [cutestarter](houses/cutestarter.md) · [family-kamau](pages/family-kamau.md) · + 1 more files
+
+### core-waking-62f6678e
+
+- **Copy** ✎ Core waking
+- [tour-player](interface/tour-player.md)
+- `assets/story/core-wake.ts`
 
 ### count-friday-votes-ecdec30e
 
 - **Copy** ✎ Count Friday votes
-- [app-stories-and-episodes](interface/app-stories-and-episodes.md)
-- `assets/story/episode.ts`
-
-### count-prints-2dd7b497
-
-- **Copy** ✎ Count prints
 - [app-stories-and-episodes](interface/app-stories-and-episodes.md)
 - `assets/story/episode.ts`
 
@@ -1384,12 +1384,6 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 - Updates 2 authored fields
 - [familyhouse-nora](houses/familyhouse-nora.md) · [modernhouse-nora](houses/modernhouse-nora.md) · [family-brennan-merrow](pages/family-brennan-merrow.md) · + 1 more files
 
-### create-a-folder-for-each-client-e38f4c37
-
-- **Copy** ✎ Create a folder for each client
-- Updates 2 authored fields
-- [corner-penthouse](houses/corner-penthouse.md) · [garden-flat](houses/garden-flat.md) · [family-penhallow](pages/family-penhallow.md) · + 1 more files
-
 ### cryptgeon-sends-a-note-or-file-as-a-on-d8764d67
 
 - **Copy** ✎ Cryptgeon sends a note or file as a one-time link that destroys itself after it is read.
@@ -1401,12 +1395,6 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 - **Copy** ✎ CryptPad lets you write, draw and plan together.
 - Updates 2 authored fields
 - [city-one-bed](houses/city-one-bed.md) · [garden-flat](houses/garden-flat.md) · [family-penhallow](pages/family-penhallow.md) · + 1 more files
-
-### curious-a9e7a8af
-
-- **Copy** ✎ curious
-- Updates 12 authored fields
-- [mesamariposa](houses/mesamariposa.md) · [aurora](houses/aurora.md) · [epiphany](houses/epiphany.md) · + 21 more files
 
 ### current-stop-137de271
 
@@ -1423,7 +1411,7 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 ### cut-two-taps-d43742b2
 
 - **Copy** ✎ Cut two taps
-- [interactive-demos](interface/interactive-demos.md)
+- [mesamariposa-01-audiomass](videos/mesamariposa-01-audiomass.md) · [interactive-demos](interface/interactive-demos.md)
 - `assets/story/demo-vinyl.ts`
 
 ### cutaway-7fc9b39f
@@ -1553,12 +1541,6 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 - Updates 2 authored fields
 - [seraphine](houses/seraphine.md) · [familyhouse-nora](houses/familyhouse-nora.md) · [family-brennan-merrow](pages/family-brennan-merrow.md) · + 1 more files
 
-### draw-io-draws-flowcharts-floor-plans-a-4b5cd9b9
-
-- **Copy** ✎ draw.io draws flowcharts, floor plans and network maps in the browser.
-- Updates 2 authored fields
-- [familyhouse-nora](houses/familyhouse-nora.md) · [city-one-bed](houses/city-one-bed.md) · [family-brennan-merrow](pages/family-brennan-merrow.md) · + 1 more files
-
 ### drawing-the-preview-dfa66abd
 
 - **Copy** ✎ Drawing the preview
@@ -1570,18 +1552,6 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 - **Copy** ✎ Drop the photos into Mazanoke
 - Updates 2 authored fields
 - [bgfamily](houses/bgfamily.md) · [two-bed-flat](houses/two-bed-flat.md) · [family-brennan-hollin](pages/family-brennan-hollin.md) · + 1 more files
-
-### dry-b755cb24
-
-- **Copy** ✎ dry
-- Updates 19 authored fields
-- [lakecabin](houses/lakecabin.md) · [studio-loft](houses/studio-loft.md) · [bgfamily](houses/bgfamily.md) · + 24 more files
-
-### duplicati-backs-up-your-files-with-enc-b34ba5be
-
-- **Copy** ✎ Duplicati backs up your files with encryption before they leave your Core.
-- Updates 3 authored fields
-- [familyhouse-nora](houses/familyhouse-nora.md) · [city-one-bed](houses/city-one-bed.md) · [garden-flat](houses/garden-flat.md) · + 3 more files
 
 ### edit-464c4ffd
 
@@ -1600,6 +1570,12 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 - **Copy** ✎ Enter its password
 - Updates 36 authored fields
 - [lakecabin](houses/lakecabin.md) · [mesamariposa](houses/mesamariposa.md) · [studio-loft](houses/studio-loft.md) · + 63 more files
+
+### enter-print-count-14ef173f
+
+- **Copy** ✎ Enter print count
+- [app-stories-and-episodes](interface/app-stories-and-episodes.md)
+- `assets/story/episode.ts`
 
 ### enter-vr-6e741bdf
 
@@ -1624,12 +1600,6 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 - **Copy** ✎ Every home, on its own page
 - [site-templates](interface/site-templates.md)
 - `scripts/portal-pages.mts`
-
-### exact-fa79d474
-
-- **Copy** ✎ exact
-- Updates 12 authored fields
-- [lakecabin](houses/lakecabin.md) · [mesamariposa](houses/mesamariposa.md) · [aurora](houses/aurora.md) · + 9 more files
 
 ### exit-vr-9f5e1d75
 
@@ -1686,6 +1656,12 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 - [film-cards-and-captions](interface/film-cards-and-captions.md)
 - `assets/story/film/index.ts`
 
+### family-hub-sample-5ac41f10
+
+- **Copy** ✎ FAMILY HUB · SAMPLE
+- [interactive-demos](interface/interactive-demos.md)
+- `assets/story/demo-receipts.ts`
+
 ### family-tour-b7b98b7e
 
 - **Copy** ✎ Family tour
@@ -1733,6 +1709,12 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 - **Copy** ✎ Find the cove
 - [app-stories-and-episodes](interface/app-stories-and-episodes.md)
 - `assets/story/episode.ts`
+
+### find-the-tuning-invoices-3d9f1856
+
+- **Copy** ✎ Find the tuning invoices
+- [interactive-demos](interface/interactive-demos.md)
+- `assets/story/uncloud.ts`
 
 ### finish-a6c7a84b
 
@@ -1818,23 +1800,23 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 - [workplaces](interface/workplaces.md)
 - `assets/workplace-rooms.ts`
 
-### gentle-dca13388
-
-- **Copy** ✎ gentle
-- Updates 16 authored fields
-- [mesamariposa](houses/mesamariposa.md) · [aurora](houses/aurora.md) · [modernhouse1](houses/modernhouse1.md) · + 28 more files
-
 ### get-it-at-ci-computer-4ecffb5f
 
 - **Copy** ✎ Get it at ci.computer
 - [film-cards-and-captions](interface/film-cards-and-captions.md)
 - `scripts/film/uncloud-titles.mts`, `scripts/render-core-reveal.mts`
 
-### give-the-agent-a-name-69a2f5a7
+### get-it-on-hub-40b86c2f
 
-- **Copy** ✎ Give the agent a name
-- Updates 9 authored fields
-- [studio-loft](houses/studio-loft.md) · [seraphine](houses/seraphine.md) · [bgfamily](houses/bgfamily.md) · + 6 more files
+- **Copy** ✎ Get it on Hub
+- [tour-player](interface/tour-player.md)
+- `assets/story/popup.ts`
+
+### get-this-app-482ed51d
+
+- **Copy** ✎ Get this app
+- [tour-player](interface/tour-player.md)
+- `assets/story/popup.ts`
 
 ### glow-f534ed97
 
@@ -1857,7 +1839,7 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 ### google-drive-915ef4ba
 
 - **Copy** ✎ Google Drive
-- [family-adeniran](pages/family-adeniran.md) · [family-adler](pages/family-adler.md) · [family-banerjee](pages/family-banerjee.md) · + 11 more files
+- [family-adeniran](pages/family-adeniran.md) · [family-adler](pages/family-adler.md) · [family-banerjee](pages/family-banerjee.md) · + 12 more files
 - `assets/story/uncloud.ts`
 
 ### google-home-bc7e4f4d
@@ -1881,8 +1863,8 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 ### grist-is-a-spreadsheet-database-with-r-85ba4494
 
 - **Copy** ✎ Grist is a spreadsheet-database with real Python formulas, stored as a SQLite file you can copy.
-- Updates 3 authored fields
-- [bgfamily](houses/bgfamily.md) · [two-bed-flat](houses/two-bed-flat.md) · [corner-penthouse](houses/corner-penthouse.md) · + 3 more files
+- Updates 2 authored fields
+- [bgfamily](houses/bgfamily.md) · [two-bed-flat](houses/two-bed-flat.md) · [family-brennan-hollin](pages/family-brennan-hollin.md) · + 1 more files
 
 ### grocy-tracks-the-pantry-shopping-lists-9b73c09f
 
@@ -1890,11 +1872,11 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 - Updates 2 authored fields
 - [studio-loft](houses/studio-loft.md) · [walkup-duplex](houses/walkup-duplex.md) · [family-rademaker](pages/family-rademaker.md) · + 1 more files
 
-### habitica-turns-habits-and-chores-into-3accd34d
+### guest-bedroom-8af5c52a
 
-- **Copy** ✎ Habitica turns habits and chores into a game with levels and quests.
-- Updates 2 authored fields
-- [seraphine](houses/seraphine.md) · [corner-penthouse](houses/corner-penthouse.md) · [family-brennan](pages/family-brennan.md) · + 1 more files
+- **Copy** ✎ Guest Bedroom
+- [tour-player](interface/tour-player.md)
+- `assets/story/racing-screen.ts`
 
 ### hardware-hosting-licenses-and-connecte-3b0d1c9c
 
@@ -1920,17 +1902,11 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 - [editor-and-shot-controls](interface/editor-and-shot-controls.md)
 - `room-creator.html`
 
-### hermes-is-an-agent-built-for-messaging-72c66b46
-
-- **Copy** ✎ Hermes is an agent built for messaging: it connects to chat apps, email and more from one self-hosted app.
-- Updates 2 authored fields
-- [seraphine](houses/seraphine.md) · [corner-penthouse](houses/corner-penthouse.md) · [family-brennan](pages/family-brennan.md)
-
 ### hermes-runs-in-its-own-sandbox-on-your-09c550c2
 
 - **Copy** ✎ Hermes runs in its own sandbox on your Core and talks to you through the messaging platform you pick.
-- Updates 6 authored fields
-- [studio-loft](houses/studio-loft.md) · [seraphine](houses/seraphine.md) · [familyhouse-nora](houses/familyhouse-nora.md) · + 4 more files
+- Updates 4 authored fields
+- [studio-loft](houses/studio-loft.md) · [seraphine](houses/seraphine.md) · [familyhouse-nora](houses/familyhouse-nora.md) · + 1 more files
 
 ### hero-reveal-9b5d9e3b
 
@@ -1986,6 +1962,24 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 - [gallery-and-directory](interface/gallery-and-directory.md)
 - `portal/directory.js`
 
+### illustrated-paper-samples-same-artwork-b0d44dd7
+
+- **Copy** ✎ Illustrated paper samples · Same artwork
+- [interactive-demos](interface/interactive-demos.md)
+- `assets/story/demo-loft.ts`
+
+### illustrated-samples-b821a499
+
+- **Copy** ✎ Illustrated samples
+- [film-cards-and-captions](interface/film-cards-and-captions.md)
+- `scripts/film/uncloud-titles.mts`
+
+### immich-s-first-start-takes-a-while-305ded33
+
+- **Copy** ✎ Immich’s first start takes a while.
+- Updates 3 authored fields
+- [newcrest](houses/newcrest.md) · [onestory](houses/onestory.md) · [palms](houses/palms.md) · + 3 more files
+
 ### in-the-companion-hub-store-pick-your-f-10abb153
 
 - **Copy** ✎ In the Companion Hub store, pick your first agents and apps. Then walk away. Installing apps uses the internet.
@@ -2009,12 +2003,6 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 - **Copy** ✎ In through the front door to the Companion Core, then round it
 - [editor-and-shot-controls](interface/editor-and-shot-controls.md)
 - `assets/ui/format.ts`
-
-### inkscape-draws-logos-diagrams-and-line-beb2cf45
-
-- **Copy** ✎ Inkscape draws logos, diagrams and line art as vector graphics, in your browser.
-- Updates 2 authored fields
-- [studio-loft](houses/studio-loft.md) · [city-one-bed](houses/city-one-bed.md) · [family-tehrani](pages/family-tehrani.md) · + 1 more files
 
 ### inspector-da188e3b
 
@@ -2050,8 +2038,8 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 ### invoice-ninja-sends-invoices-and-quote-4d6433dd
 
 - **Copy** ✎ Invoice Ninja sends invoices and quotes and tracks expenses and time.
-- Updates 3 authored fields
-- [studio-loft](houses/studio-loft.md) · [familyhouse-nora](houses/familyhouse-nora.md) · [city-one-bed](houses/city-one-bed.md) · + 3 more files
+- Updates 2 authored fields
+- [studio-loft](houses/studio-loft.md) · [familyhouse-nora](houses/familyhouse-nora.md) · [family-brennan-merrow](pages/family-brennan-merrow.md) · + 1 more files
 
 ### iso-3401e028
 
@@ -2064,6 +2052,24 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 - **Copy** ✎ Isometric
 - [room-creator](pages/room-creator.md) · [editor-and-shot-controls](interface/editor-and-shot-controls.md)
 - `room-creator.html`
+
+### iyer-racing-screen-live-only-8e79d894
+
+- **Copy** ✎ Iyer racing screen (live only)
+- [tour-player](interface/tour-player.md)
+- `assets/story/racing-screen.ts`
+
+### jean-rehearses-for-friday-s-recital-se-a951e830
+
+- **Copy** ✎ Jean rehearses for Friday’s recital. Search “tuning” in the sample Paperless-ngx archive, then help John check the latest firm and date before calling.
+- [index](pages/index.md) · [home-viewer](interface/home-viewer.md)
+- `assets/showcase.ts`
+
+### john-s-phone-family-hub-paperless-ngx-0f50022e
+
+- **Copy** ✎ John’s phone · Family Hub → Paperless-ngx
+- [interactive-demos](interface/interactive-demos.md)
+- `assets/story/demo-receipts.ts`
 
 ### join-it-from-a-phone-5cbeb267
 
@@ -2089,17 +2095,11 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 - [workplaces](interface/workplaces.md)
 - `assets/workplace-rooms.ts`
 
-### joplin-server-is-the-server-the-joplin-cf742756
+### keep-the-music-lose-the-count-in-ae415751
 
-- **Copy** ✎ Joplin Server is the server. The Joplin apps are separate.
-- Updates 2 authored fields
-- [familyhouse-nora](houses/familyhouse-nora.md) · [walkup-duplex](houses/walkup-duplex.md) · [family-brennan-merrow](pages/family-brennan-merrow.md) · + 1 more files
-
-### joplin-server-lets-you-take-notes-and-28440ce8
-
-- **Copy** ✎ Joplin Server lets you take notes and keep to-dos that sync across your devices through your own server.
-- Updates 2 authored fields
-- [familyhouse-nora](houses/familyhouse-nora.md) · [walkup-duplex](houses/walkup-duplex.md) · [family-brennan-merrow](pages/family-brennan-merrow.md) · + 1 more files
+- **Copy** ✎ Keep the music, lose the count-in
+- [mesamariposa](houses/mesamariposa.md) · [family-iyer](pages/family-iyer.md) · [index](pages/index.md) · + 1 more files
+- `assets/showcase.ts`
 
 ### key-clicks-1463d6a4
 
@@ -2118,18 +2118,6 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 - **Copy** ✎ Keys tap
 - Updates 2 authored fields
 - [aurora-02-twenty](videos/aurora-02-twenty.md) · [seraphine-01-paperless](videos/seraphine-01-paperless.md)
-
-### kind-0b27c158
-
-- **Copy** ✎ kind
-- Updates 4 authored fields
-- [aurora](houses/aurora.md) · [asymmetry](houses/asymmetry.md) · [cocoon](houses/cocoon.md) · + 3 more files
-
-### kitchenowl-is-a-shared-grocery-list-re-130a644d
-
-- **Copy** ✎ KitchenOwl is a shared grocery list, recipe book, meal planner and expense tracker for the household.
-- Updates 2 authored fields
-- [corner-penthouse](houses/corner-penthouse.md) · [garden-flat](houses/garden-flat.md) · [family-penhallow](pages/family-penhallow.md) · + 1 more files
 
 ### lake-camera-2b02bd8d
 
@@ -2161,12 +2149,6 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 - [editor-and-shot-controls](interface/editor-and-shot-controls.md)
 - `room-creator.html`
 
-### libretranslate-translates-text-and-doc-a545de0a
-
-- **Copy** ✎ LibreTranslate translates text and documents on your own Core.
-- Updates 2 authored fields
-- [corner-penthouse](houses/corner-penthouse.md) · [walkup-duplex](houses/walkup-duplex.md) · [family-rademaker](pages/family-rademaker.md) · + 1 more files
-
 ### lights-10-tv-on-a74ea00e
 
 - **Copy** ✎ Lights 10% · TV on
@@ -2179,9 +2161,9 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 - [interactive-demos](interface/interactive-demos.md)
 - `assets/story/demo-aurora.ts`
 
-### lights-down-curtains-closed-your-core-df4b3641
+### lights-down-curtains-closed-a-preview-0714e67f
 
-- **Copy** ✎ Lights down, curtains closed. Your Core runs the scene at home.
+- **Copy** ✎ Lights down, curtains closed. A preview of movie night at home.
 - [interactive-demos](interface/interactive-demos.md)
 - `assets/story/uncloud.ts`
 
@@ -2221,12 +2203,6 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 - [tour-player](interface/tour-player.md)
 - `assets/story/director.ts`
 
-### logseq-lets-you-write-notes-and-a-dail-25c8c0c2
-
-- **Copy** ✎ Logseq lets you write notes and a daily journal in plain Markdown files.
-- Updates 2 authored fields
-- [studio-loft](houses/studio-loft.md) · [garden-flat](houses/garden-flat.md) · [family-penhallow](pages/family-penhallow.md) · + 1 more files
-
 ### look-around-19f9c977
 
 - **Copy** ✎ Look around
@@ -2245,12 +2221,6 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 - [site-templates](interface/site-templates.md)
 - `scripts/portal-gallery.mts`
 
-### lookups-it-does-not-block-still-go-to-78d8f55b
-
-- **Copy** ✎ Lookups it does not block still go to the DNS provider the family picked.
-- Updates 2 authored fields
-- [familyhouse-nora](houses/familyhouse-nora.md) · [walkup-duplex](houses/walkup-duplex.md) · [family-brennan-merrow](pages/family-brennan-merrow.md) · + 1 more files
-
 ### mark-rain-delay-f9c4cc88
 
 - **Copy** ✎ Mark rain delay
@@ -2262,6 +2232,12 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 - **Copy** ✎ Material and finish
 - [room-creator](pages/room-creator.md)
 - `room-creator.html`
+
+### mats-has-a-routine-for-movie-night-pre-da0f1f28
+
+- **Copy** ✎ Mats has a routine for movie night. Preview one tap that closes the curtains, dims the lights and starts the film.
+- [index](pages/index.md) · [home-viewer](interface/home-viewer.md)
+- `assets/showcase.ts`
 
 ### meet-the-companion-core-dee2959b
 
@@ -2278,8 +2254,8 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 ### messages-pass-through-the-chat-service-811adeb7
 
 - **Copy** ✎ Messages pass through the chat service you choose.
-- Updates 66 authored fields
-- [mesamariposa](houses/mesamariposa.md) · [studio-loft](houses/studio-loft.md) · [seraphine](houses/seraphine.md) · + 84 more files
+- Updates 70 authored fields
+- [mesamariposa](houses/mesamariposa.md) · [studio-loft](houses/studio-loft.md) · [seraphine](houses/seraphine.md) · + 86 more files
 - `assets/story/types.ts`
 
 ### metalness-5af02eb6
@@ -2306,12 +2282,6 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 - [app-stories-and-episodes](interface/app-stories-and-episodes.md)
 - `assets/story/library.ts`
 
-### move-the-notes-into-the-vault-folder-3d2060bb
-
-- **Copy** ✎ Move the notes into the vault folder
-- Updates 2 authored fields
-- [bgfamily](houses/bgfamily.md) · [city-one-bed](houses/city-one-bed.md) · [family-brennan-hollin](pages/family-brennan-hollin.md) · + 1 more files
-
 ### move-while-flying-shift-faster-71f85b7a
 
 - **Copy** ✎ Move while flying (Shift: faster)
@@ -2321,7 +2291,7 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 ### movie-night-afee8514
 
 - **Copy** ✎ Movie night
-- [aurora](houses/aurora.md) · [aurora-01-home-assistant](videos/aurora-01-home-assistant.md) · [interactive-demos](interface/interactive-demos.md) · + 2 more files
+- [interactive-demos](interface/interactive-demos.md) · [film-cards-and-captions](interface/film-cards-and-captions.md) · [video-inserts-and-credits](interface/video-inserts-and-credits.md)
 - `assets/story/demo-aurora.ts`, `scripts/compose-uncloud.py`, `scripts/film/uncloud-titles.mts`
 
 ### movie-night-started-closing-curtains-d-496102fd
@@ -2366,12 +2336,6 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 - [interactive-demos](interface/interactive-demos.md)
 - `assets/story/demo-loft.ts`
 
-### n8n-connects-your-apps-with-workflows-f8e297d9
-
-- **Copy** ✎ n8n connects your apps with workflows, with the data staying on your Core.
-- Updates 2 authored fields
-- [bgfamily](houses/bgfamily.md) · [walkup-duplex](houses/walkup-duplex.md) · [family-brennan-hollin](pages/family-brennan-hollin.md) · + 1 more files
-
 ### name-dcd1d522
 
 - **Copy** ✎ Name
@@ -2408,12 +2372,6 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 - [tour-player](interface/tour-player.md)
 - `assets/story/director.ts`
 
-### navidrome-streams-your-own-music-colle-b3b1f1f3
-
-- **Copy** ✎ Navidrome streams your own music collection to any device.
-- Updates 2 authored fields
-- [familyhouse-nora](houses/familyhouse-nora.md) · [walkup-duplex](houses/walkup-duplex.md) · [family-brennan-merrow](pages/family-brennan-merrow.md) · + 1 more files
-
 ### ne-d539cd97
 
 - **Copy** ✎ NE
@@ -2437,12 +2395,6 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 - **Copy** ✎ Next office
 - [tour-player](interface/tour-player.md)
 - `assets/story/subject.ts`
-
-### nextcloud-keeps-your-files-calendar-an-3b754d31
-
-- **Copy** ✎ Nextcloud keeps your files, calendar and contacts on your own Core, synced to your devices.
-- Updates 3 authored fields
-- [seraphine](houses/seraphine.md) · [corner-penthouse](houses/corner-penthouse.md) · [garden-flat](houses/garden-flat.md) · + 3 more files
 
 ### no-matches-try-a-shorter-name-or-clear-53d38e13
 
@@ -2504,18 +2456,6 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 - [room-creator](pages/room-creator.md)
 - `room-creator.html`
 
-### obsidian-is-a-note-app-in-your-browser-55f86608
-
-- **Copy** ✎ Obsidian is a note app in your browser. Your notes stay as local Markdown files.
-- Updates 2 authored fields
-- [bgfamily](houses/bgfamily.md) · [city-one-bed](houses/city-one-bed.md) · [family-brennan-hollin](pages/family-brennan-hollin.md) · + 1 more files
-
-### october-sally-found-both-receipts-on-t-f6dc3fc5
-
-- **Copy** ✎ October. Sally found both receipts on the family’s Core.
-- [interactive-demos](interface/interactive-demos.md)
-- `assets/story/uncloud.ts`
-
 ### office-tour-0923d56d
 
 - **Copy** ✎ Office tour
@@ -2552,12 +2492,6 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 - [room-creator](pages/room-creator.md)
 - `room-creator.html`
 
-### open-blockbench-in-a-browser-tab-cbd66ab9
-
-- **Copy** ✎ Open Blockbench in a browser tab
-- Updates 2 authored fields
-- [bgfamily](houses/bgfamily.md) · [walkup-duplex](houses/walkup-duplex.md) · [family-brennan-hollin](pages/family-brennan-hollin.md) · + 1 more files
-
 ### open-friday-log-60e2a05a
 
 - **Copy** ✎ Open Friday log
@@ -2569,6 +2503,12 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 - **Copy** ✎ Open map
 - [app-stories-and-episodes](interface/app-stories-and-episodes.md)
 - `assets/story/episode.ts`
+
+### open-pairdrop-on-both-devices-a018a5e0
+
+- **Copy** ✎ Open PairDrop on both devices
+- Updates 2 authored fields
+- [familyhouse-nora](houses/familyhouse-nora.md) · [garden-flat](houses/garden-flat.md) · [family-brennan-merrow](pages/family-brennan-merrow.md) · + 1 more files
 
 ### open-recipe-ea2e9c34
 
@@ -2600,28 +2540,22 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 - Updates 2 authored fields
 - [seraphine](houses/seraphine.md) · [two-bed-flat](houses/two-bed-flat.md) · [family-brennan](pages/family-brennan.md) · + 1 more files
 
-### open-the-session-in-a-browser-tab-fff50ebd
-
-- **Copy** ✎ Open the session in a browser tab
-- Updates 2 authored fields
-- [corner-penthouse](houses/corner-penthouse.md) · [walkup-duplex](houses/walkup-duplex.md) · [family-rademaker](pages/family-rademaker.md) · + 1 more files
-
 ### openclaw-is-an-agent-with-browser-auto-533348a8
 
 - **Copy** ✎ OpenClaw is an agent with browser automation and tool use, running in a sandboxed app on your Core.
-- Updates 4 authored fields
-- [studio-loft](houses/studio-loft.md) · [familyhouse-nora](houses/familyhouse-nora.md) · [corner-penthouse](houses/corner-penthouse.md) · + 5 more files
+- Updates 3 authored fields
+- [studio-loft](houses/studio-loft.md) · [familyhouse-nora](houses/familyhouse-nora.md) · [walkup-duplex](houses/walkup-duplex.md) · + 3 more files
 
 ### openclaw-is-an-agent-with-its-own-brow-c6d43da2
 
 - **Copy** ✎ OpenClaw is an agent with its own browser, running in its own sandbox on your Core.
-- Updates 3 authored fields
-- [bgfamily](houses/bgfamily.md) · [two-bed-flat](houses/two-bed-flat.md) · [garden-flat](houses/garden-flat.md)
+- Updates 2 authored fields
+- [bgfamily](houses/bgfamily.md) · [garden-flat](houses/garden-flat.md)
 
 ### openclaw-reaches-websites-over-your-ho-782b6097
 
 - **Copy** ✎ OpenClaw reaches websites over your home internet.
-- Updates 15 authored fields
+- Updates 14 authored fields
 - [lakecabin](houses/lakecabin.md) · [studio-loft](houses/studio-loft.md) · [familyhouse-nora](houses/familyhouse-nora.md) · + 25 more files
 - `assets/story/types.ts`
 
@@ -2654,12 +2588,6 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 - **Copy** ✎ Orbit
 - [room-creator](pages/room-creator.md) · [home-viewer](interface/home-viewer.md) · [editor-and-shot-controls](interface/editor-and-shot-controls.md)
 - `assets/ui/format.ts`, `assets/viewer.ts`, `room-creator.html`
-
-### organised-44a9f14d
-
-- **Copy** ✎ organised
-- Updates 2 authored fields
-- [bgfamily](houses/bgfamily.md) · [city-one-bed](houses/city-one-bed.md) · [adeyemi-castro](archive/adeyemi-castro.md) · + 3 more files
 
 ### other-data-87351795
 
@@ -2730,8 +2658,8 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 ### papra-archives-the-receipts-warranties-91d47946
 
 - **Copy** ✎ Papra archives the receipts, warranties and contracts you rarely look at, until you need them.
-- Updates 3 authored fields
-- [familyhouse-nora](houses/familyhouse-nora.md) · [two-bed-flat](houses/two-bed-flat.md) · [corner-penthouse](houses/corner-penthouse.md) · + 3 more files
+- Updates 2 authored fields
+- [familyhouse-nora](houses/familyhouse-nora.md) · [two-bed-flat](houses/two-bed-flat.md) · [family-brennan-merrow](pages/family-brennan-merrow.md) · + 1 more files
 
 ### part-of-the-home-built-from-its-spec-i-3712c0a8
 
@@ -2739,23 +2667,11 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 - [editor-and-shot-controls](interface/editor-and-shot-controls.md)
 - `room-creator.html`
 
-### paste-it-into-libretranslate-3c93653d
-
-- **Copy** ✎ Paste it into LibreTranslate
-- Updates 2 authored fields
-- [seraphine](houses/seraphine.md) · [corner-penthouse](houses/corner-penthouse.md) · [family-brennan](pages/family-brennan.md) · + 1 more files
-
 ### path-62fa5a5b
 
 - **Copy** ✎ Path
 - [room-creator](pages/room-creator.md) · [home-viewer](interface/home-viewer.md)
 - `assets/viewer.ts`, `room-creator.html`
-
-### patient-2295ff7a
-
-- **Copy** ✎ patient
-- Updates 22 authored fields
-- [lakecabin](houses/lakecabin.md) · [mesamariposa](houses/mesamariposa.md) · [seraphine](houses/seraphine.md) · + 34 more files
 
 ### pencil-scratches-959799a6
 
@@ -2775,18 +2691,6 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 - [room-creator](pages/room-creator.md)
 - `room-creator.html`
 
-### photoprism-browses-and-shares-your-pho-9b4a87a6
-
-- **Copy** ✎ PhotoPrism browses and shares your photo library, with automatic tagging, without uploading it anywhere.
-- Updates 2 authored fields
-- [studio-loft](houses/studio-loft.md) · [familyhouse-nora](houses/familyhouse-nora.md) · [family-brennan-merrow](pages/family-brennan-merrow.md) · + 1 more files
-
-### pi-hole-blocks-ads-trackers-and-bad-do-1a18687e
-
-- **Copy** ✎ Pi-hole blocks ads, trackers and bad domains for every device on your network at the DNS level.
-- Updates 3 authored fields
-- [familyhouse-nora](houses/familyhouse-nora.md) · [two-bed-flat](houses/two-bed-flat.md) · [walkup-duplex](houses/walkup-duplex.md) · + 3 more files
-
 ### piano-bench-hinge-replacement-f5f8266a
 
 - **Copy** ✎ Piano bench · Hinge replacement
@@ -2802,8 +2706,8 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 ### pick-hermes-in-the-companion-hub-store-011553a6
 
 - **Copy** ✎ Pick Hermes in the Companion Hub store
-- Updates 6 authored fields
-- [studio-loft](houses/studio-loft.md) · [seraphine](houses/seraphine.md) · [familyhouse-nora](houses/familyhouse-nora.md) · + 3 more files
+- Updates 5 authored fields
+- [studio-loft](houses/studio-loft.md) · [seraphine](houses/seraphine.md) · [familyhouse-nora](houses/familyhouse-nora.md) · + 2 more files
 
 ### pick-openclaw-in-the-companion-hub-sto-5776bacf
 
@@ -2901,30 +2805,6 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 - [editor-and-shot-controls](interface/editor-and-shot-controls.md)
 - `room-creator.html`
 
-### practical-2e57a032
-
-- **Copy** ✎ practical
-- Updates 7 authored fields
-- [seraphine](houses/seraphine.md) · [cocoon](houses/cocoon.md) · [gardennook](houses/gardennook.md) · + 10 more files
-
-### precise-704a1142
-
-- **Copy** ✎ precise
-- Updates 10 authored fields
-- [seraphine](houses/seraphine.md) · [bgfamily](houses/bgfamily.md) · [cocoon](houses/cocoon.md) · + 15 more files
-
-### prepared-comfyui-proofs-same-red-ink-933cf662
-
-- **Copy** ✎ Prepared ComfyUI proofs · Same red ink
-- [interactive-demos](interface/interactive-demos.md)
-- `assets/story/demo-loft.ts`
-
-### prepared-samples-c210ae3f
-
-- **Copy** ✎ Prepared samples
-- [film-cards-and-captions](interface/film-cards-and-captions.md)
-- `scripts/film/uncloud-titles.mts`
-
 ### preview-324b134f
 
 - **Copy** ✎ Preview
@@ -3015,15 +2895,9 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 - [editor-and-shot-controls](interface/editor-and-shot-controls.md)
 - `assets/ui/compare.ts`
 
-### quick-22c72aa8
+### ravi-edits-sound-for-a-living-try-trim-43ba28cf
 
-- **Copy** ✎ quick
-- Updates 4 authored fields
-- [asymmetry](houses/asymmetry.md) · [modernhome-nora](houses/modernhome-nora.md) · [onestory](houses/onestory.md) · + 12 more files
-
-### ravi-hears-two-taps-at-the-start-of-hi-774a94c7
-
-- **Copy** ✎ Ravi hears two taps at the start of his favourite record. Open the editor from his Core and trim the recording right in the browser.
+- **Copy** ✎ Ravi edits sound for a living. Try trimming the two taps from this sample recording in your browser, then compare the start.
 - [index](pages/index.md) · [home-viewer](interface/home-viewer.md)
 - `assets/showcase.ts`
 
@@ -3050,12 +2924,6 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 - **Copy** ✎ Read the family’s story
 - [home-viewer](interface/home-viewer.md)
 - `assets/viewer.ts`
-
-### read-the-reminder-before-the-date-f642af2e
-
-- **Copy** ✎ Read the reminder before the date
-- Updates 2 authored fields
-- [city-one-bed](houses/city-one-bed.md) · [corner-penthouse](houses/corner-penthouse.md) · [family-tehrani](pages/family-tehrani.md) · + 1 more files
 
 ### readeck-saves-articles-to-read-later-w-00120539
 
@@ -3086,6 +2954,18 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 - **Copy** ✎ Record a video
 - [room-creator](pages/room-creator.md)
 - `room-creator.html`
+
+### record-one-bag-a50acbde
+
+- **Copy** ✎ Record one bag
+- [app-stories-and-episodes](interface/app-stories-and-episodes.md)
+- `assets/story/episode.ts`
+
+### record-sales-8365cb00
+
+- **Copy** ✎ Record sales
+- [app-stories-and-episodes](interface/app-stories-and-episodes.md)
+- `assets/story/episode.ts`
 
 ### render-again-253b6984
 
@@ -3171,6 +3051,12 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 - [room-creator](pages/room-creator.md)
 - `room-creator.html`
 
+### same-artwork-which-paper-f19022e7
+
+- **Copy** ✎ Same artwork. Which paper?
+- [index](pages/index.md) · [interactive-demos](interface/interactive-demos.md) · [home-viewer](interface/home-viewer.md)
+- `assets/showcase.ts`, `assets/story/uncloud.ts`
+
 ### sample-finished-a3362c2f
 
 - **Copy** ✎ Sample finished.
@@ -3200,12 +3086,6 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 - **Copy** ✎ Say hello
 - [app-stories-and-episodes](interface/app-stories-and-episodes.md)
 - `assets/story/episode.ts`
-
-### say-hello-and-name-the-first-chore-5f90e527
-
-- **Copy** ✎ Say hello and name the first chore
-- Updates 3 authored fields
-- [bgfamily](houses/bgfamily.md) · [two-bed-flat](houses/two-bed-flat.md) · [garden-flat](houses/garden-flat.md)
 
 ### scale-recipe-e1541d76
 
@@ -3273,12 +3153,6 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 - [interactive-demos](interface/interactive-demos.md)
 - `assets/story/demo-receipts.ts`
 
-### search-for-tuning-8a46d373
-
-- **Copy** ✎ Search for “tuning”
-- [interactive-demos](interface/interactive-demos.md)
-- `assets/story/uncloud.ts`
-
 ### search-homes-67bc55af
 
 - **Copy** ✎ Search homes
@@ -3345,17 +3219,17 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 - [room-creator](pages/room-creator.md)
 - `room-creator.html`
 
-### send-it-a-first-message-1c376bbf
+### send-a-first-message-and-read-the-repl-9fbe0cf5
 
-- **Copy** ✎ Send it a first message
-- Updates 6 authored fields
-- [studio-loft](houses/studio-loft.md) · [seraphine](houses/seraphine.md) · [familyhouse-nora](houses/familyhouse-nora.md) · + 3 more files
+- **Copy** ✎ Send a first message and read the reply
+- Updates 2 authored fields
+- [corner-penthouse](houses/corner-penthouse.md) · [walkup-duplex](houses/walkup-duplex.md)
 
 ### send-it-through-the-mail-provider-7771e387
 
 - **Copy** ✎ Send it through the mail provider
-- Updates 3 authored fields
-- [familyhouse-nora](houses/familyhouse-nora.md) · [city-one-bed](houses/city-one-bed.md) · [corner-penthouse](houses/corner-penthouse.md) · + 3 more files
+- Updates 2 authored fields
+- [familyhouse-nora](houses/familyhouse-nora.md) · [city-one-bed](houses/city-one-bed.md) · [family-brennan-merrow](pages/family-brennan-merrow.md) · + 1 more files
 
 ### send-the-reply-herself-ba37b964
 
@@ -3604,17 +3478,11 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 - [interactive-demos](interface/interactive-demos.md)
 - `assets/story/demo-vinyl.ts`
 
-### steady-57e1f047
-
-- **Copy** ✎ steady
-- Updates 12 authored fields
-- [lakecabin](houses/lakecabin.md) · [seraphine](houses/seraphine.md) · [mirage](houses/mirage.md) · + 16 more files
-
 ### steam-headless-runs-steam-on-your-core-8d508d49
 
 - **Copy** ✎ Steam Headless runs Steam on your Core and plays it in a browser on a screen in the house.
-- Updates 5 authored fields
-- [seraphine](houses/seraphine.md) · [bgfamily](houses/bgfamily.md) · [familyhouse-nora](houses/familyhouse-nora.md) · + 7 more files
+- Updates 2 authored fields
+- [seraphine](houses/seraphine.md) · [walkup-duplex](houses/walkup-duplex.md) · [family-brennan](pages/family-brennan.md) · + 1 more files
 
 ### steam-needs-a-valve-account-588d62f9
 
@@ -3643,8 +3511,8 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 ### stirling-pdf-merges-splits-compresses-d38ab224
 
 - **Copy** ✎ Stirling-PDF merges, splits, compresses and converts PDFs on your own Core.
-- Updates 3 authored fields
-- [seraphine](houses/seraphine.md) · [two-bed-flat](houses/two-bed-flat.md) · [corner-penthouse](houses/corner-penthouse.md) · + 3 more files
+- Updates 2 authored fields
+- [seraphine](houses/seraphine.md) · [two-bed-flat](houses/two-bed-flat.md) · [family-brennan](pages/family-brennan.md) · + 1 more files
 
 ### stopping-after-this-home-f1865a22
 
@@ -3676,12 +3544,6 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 - [room-creator](pages/room-creator.md)
 - `room-creator.html`
 
-### subtract-sales-bf061f33
-
-- **Copy** ✎ Subtract sales
-- [app-stories-and-episodes](interface/app-stories-and-episodes.md)
-- `assets/story/episode.ts`
-
 ### sun-turn-f90280af
 
 - **Copy** ✎ Sun turn
@@ -3699,6 +3561,12 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 - **Copy** ✎ Sync calendar
 - [app-stories-and-episodes](interface/app-stories-and-episodes.md)
 - `assets/story/episode.ts`
+
+### tap-the-core-button-9e345990
+
+- **Copy** ✎ Tap the Core button
+- [tour-player](interface/tour-player.md)
+- `assets/story/core-wake.ts`
 
 ### team-table-272a41ea
 
@@ -3723,6 +3591,12 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 - **Copy** ✎ The 3D view could not load. Use the station buttons to explore the stories.
 - [gallery-and-directory](interface/gallery-and-directory.md)
 - `portal/directory.js`
+
+### the-core-is-awake-the-ring-around-its-6158da85
+
+- **Copy** ✎ The Core is awake. The ring around its power button is lit.
+- [tour-player](interface/tour-player.md)
+- `assets/story/director.ts`
 
 ### the-core-opens-its-own-wi-fi-network-j-ea545501
 
@@ -3790,12 +3664,6 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 - [interactive-demos](interface/interactive-demos.md)
 - `assets/story/demo-aurora.ts`
 
-### the-music-starts-on-the-first-note-the-9f92fb32
-
-- **Copy** ✎ The music starts on the first note. The edit happens in your browser.
-- [interactive-demos](interface/interactive-demos.md)
-- `assets/story/uncloud.ts`
-
 ### the-narrated-tour-could-not-load-here-a5d730aa
 
 - **Copy** ✎ The narrated tour could not load. Here is the house tour instead.
@@ -3814,23 +3682,11 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 - [tour-player](interface/tour-player.md)
 - `assets/story/director.ts`
 
-### the-opening-credits-are-about-to-roll-9780bc73
-
-- **Copy** ✎ The opening credits are about to roll. Try the scene Mats set up on his Core to close the curtains and dim the lights in one tap.
-- [index](pages/index.md) · [home-viewer](interface/home-viewer.md)
-- `assets/showcase.ts`
-
 ### the-parcel-holds-the-companion-core-a-04829dfe
 
 - **Copy** ✎ The parcel holds the Companion Core, a power cable, a quick-start guide and a recovery USB drive. Companion OS is already on its drive. Plug it in and press the button.
 - [family-adeniran](pages/family-adeniran.md) · [family-adler](pages/family-adler.md) · [family-banerjee](pages/family-banerjee.md) · + 34 more files
 - `scripts/story/pages.mts`
-
-### the-piano-sounds-a-little-flat-sally-k-f0454b8a
-
-- **Copy** ✎ The piano sounds a little flat. Sally keeps the tuner’s receipts on her Core in the library. Try searching for “tuning”.
-- [index](pages/index.md) · [home-viewer](interface/home-viewer.md)
-- `assets/showcase.ts`
 
 ### the-scene-s-own-sky-e8c36d5c
 
@@ -3868,21 +3724,9 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 - [tour-player](interface/tour-player.md)
 - `assets/story/director.ts`, `assets/story/popup.ts`
 
-### thorough-a06d7b2b
+### three-illustrated-samples-choose-a-pap-8f87a8dc
 
-- **Copy** ✎ thorough
-- Updates 4 authored fields
-- [mirage](houses/mirage.md) · [bghouse-olcia](houses/bghouse-olcia.md) · [onestory](houses/onestory.md) · + 2 more files
-
-### three-papers-one-shade-of-red-9a4ee77a
-
-- **Copy** ✎ Three papers, one shade of red
-- [index](pages/index.md) · [home-viewer](interface/home-viewer.md)
-- `assets/showcase.ts`
-
-### three-proofs-one-poster-ximena-made-th-22203dbb
-
-- **Copy** ✎ Three proofs, one poster. Ximena made them on her Core.
+- **Copy** ✎ Three illustrated samples. Choose a paper to explore.
 - [interactive-demos](interface/interactive-demos.md)
 - `assets/story/uncloud.ts`
 
@@ -3892,23 +3736,11 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 - [home-viewer](interface/home-viewer.md) · [editor-and-shot-controls](interface/editor-and-shot-controls.md)
 - `assets/ui/format.ts`, `assets/viewer.ts`
 
-### tidy-118a1de5
-
-- **Copy** ✎ tidy
-- Updates 13 authored fields
-- [mesamariposa](houses/mesamariposa.md) · [studio-loft](houses/studio-loft.md) · [asymmetry](houses/asymmetry.md) · + 11 more files
-
 ### time-of-day-318fb174
 
 - **Copy** ✎ Time of day
 - [room-creator](pages/room-creator.md) · [home-viewer](interface/home-viewer.md)
 - `assets/viewer.ts`, `room-creator.html`
-
-### tldraw-is-a-shared-whiteboard-on-an-in-01138ed5
-
-- **Copy** ✎ tldraw is a shared whiteboard on an infinite canvas.
-- Updates 2 authored fields
-- [studio-loft](houses/studio-loft.md) · [corner-penthouse](houses/corner-penthouse.md) · [family-valdivia](pages/family-valdivia.md) · + 1 more files
 
 ### total-hours-db67c5f8
 
@@ -3958,11 +3790,17 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 - [interactive-demos](interface/interactive-demos.md) · [film-cards-and-captions](interface/film-cards-and-captions.md)
 - `assets/story/demo-vinyl.ts`, `scripts/film/uncloud-titles.mts`
 
-### trim-the-record-8b69e598
+### trim-the-sample-cdc231f7
 
-- **Copy** ✎ Trim the record
+- **Copy** ✎ Trim the sample
 - [interactive-demos](interface/interactive-demos.md)
 - `assets/story/uncloud.ts`
+
+### triple-the-pancake-recipe-de493f8f
+
+- **Copy** ✎ Triple the pancake recipe?
+- Updates 2 authored fields
+- [lakecabin](houses/lakecabin.md) · [lakecabin-05-tandoor](videos/lakecabin-05-tandoor.md)
 
 ### try-again-d8b8392e
 
@@ -4084,23 +3922,11 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 - [social-and-promotional-copy](interface/social-and-promotional-copy.md)
 - `scripts/story/build-og.mts`
 
-### unhurried-e28efeb6
-
-- **Copy** ✎ unhurried
-- Updates 2 authored fields
-- [familyhome](houses/familyhome.md) · [valleyview](houses/valleyview.md)
-
 ### up-55490a4b
 
 - **Copy** ✎ Up
 - [room-creator](pages/room-creator.md)
 - `room-creator.html`
-
-### uptime-kuma-watches-your-sites-and-ser-1c9a8db9
-
-- **Copy** ✎ Uptime Kuma watches your sites and services and sends an alert when one goes down.
-- Updates 2 authored fields
-- [corner-penthouse](houses/corner-penthouse.md) · [walkup-duplex](houses/walkup-duplex.md) · [family-rademaker](pages/family-rademaker.md) · + 1 more files
 
 ### usage-data-3e680107
 
@@ -4155,12 +3981,6 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 - **Copy** ✎ View outside plan
 - [interactive-demos](interface/interactive-demos.md)
 - `assets/story/demo-map.ts`
-
-### vikunja-gives-you-lists-boards-and-cal-755daa44
-
-- **Copy** ✎ Vikunja gives you lists, boards and calendars for tasks, with reminders and recurring jobs.
-- Updates 2 authored fields
-- [city-one-bed](houses/city-one-bed.md) · [corner-penthouse](houses/corner-penthouse.md) · [family-tehrani](pages/family-tehrani.md) · + 1 more files
 
 ### virtual-home-8553b7be
 
@@ -4228,18 +4048,6 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 - Updates 2 authored fields
 - [bgfamily](houses/bgfamily.md) · [city-one-bed](houses/city-one-bed.md) · [family-brennan-hollin](pages/family-brennan-hollin.md) · + 1 more files
 
-### wallos-tracks-every-subscription-you-p-36564052
-
-- **Copy** ✎ Wallos tracks every subscription you pay for and reminds you before it renews.
-- Updates 2 authored fields
-- [bgfamily](houses/bgfamily.md) · [city-one-bed](houses/city-one-bed.md) · [family-brennan-hollin](pages/family-brennan-hollin.md) · + 1 more files
-
-### warm-0f0aa408
-
-- **Copy** ✎ warm
-- Updates 13 authored fields
-- [seraphine](houses/seraphine.md) · [mediterranean](houses/mediterranean.md) · [mirage](houses/mirage.md) · + 13 more files
-
 ### watch-this-moment-4deb7791
 
 - **Copy** ✎ Watch this moment
@@ -4273,7 +4081,8 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 ### what-moved-in-the-reeds-6418afd8
 
 - **Copy** ✎ What moved in the reeds?
-- [interactive-demos](interface/interactive-demos.md)
+- Updates 2 authored fields
+- [lakecabin](houses/lakecabin.md) · [lakecabin-01-frigate](videos/lakecabin-01-frigate.md) · [interactive-demos](interface/interactive-demos.md)
 - `assets/story/uncloud.ts`
 
 ### what-runs-on-the-core-2929fee1
@@ -4294,29 +4103,17 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 - [family-brennan-hollin](pages/family-brennan-hollin.md) · [family-brennan-merrow](pages/family-brennan-merrow.md) · [family-brennan](pages/family-brennan.md) · + 6 more files
 - `scripts/story/pages.mts`
 
-### when-was-the-piano-last-tuned-1790fab5
+### where-did-six-hours-go-e3f23a98
 
-- **Copy** ✎ When was the piano last tuned?
-- [interactive-demos](interface/interactive-demos.md)
-- `assets/story/demo-receipts.ts`, `assets/story/uncloud.ts`
+- **Copy** ✎ Where did six hours go?
+- Updates 2 authored fields
+- [aurora](houses/aurora.md) · [aurora-07-solidtime](videos/aurora-07-solidtime.md)
 
 ### which-app-would-you-switch-bca05adb
 
 - **Copy** ✎ Which app would you switch?
 - [tour-player](interface/tour-player.md)
 - `assets/story/popup.ts`
-
-### which-menu-is-final-f65cb1c0
-
-- **Copy** ✎ Which menu is final?
-- Updates 2 authored fields
-- [mesamariposa](houses/mesamariposa.md) · [mesamariposa-05-nextcloud](videos/mesamariposa-05-nextcloud.md)
-
-### which-paper-makes-the-red-pop-e54783bd
-
-- **Copy** ✎ Which paper makes the red pop?
-- [interactive-demos](interface/interactive-demos.md)
-- `assets/story/uncloud.ts`
 
 ### which-service-do-you-use-today-find-it-695238e6
 
@@ -4330,11 +4127,12 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 - [apps](pages/apps.md) · [site-templates](interface/site-templates.md)
 - `scripts/directory-pages.mts`
 
-### who-woke-the-camera-ef26b1b1
+### who-last-tuned-jean-s-piano-8ed3e28c
 
-- **Copy** ✎ Who woke the camera?
+- **Copy** ✎ Who last tuned Jean’s piano?
 - Updates 2 authored fields
-- [lakecabin](houses/lakecabin.md) · [lakecabin-01-frigate](videos/lakecabin-01-frigate.md)
+- [seraphine](houses/seraphine.md) · [seraphine-01-paperless](videos/seraphine-01-paperless.md) · [family-brennan](pages/family-brennan.md) · + 3 more files
+- `assets/showcase.ts`, `assets/story/demo-receipts.ts`, `assets/story/uncloud.ts`
 
 ### wi-fi-337253f2
 
@@ -4348,17 +4146,17 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 - [room-creator](pages/room-creator.md)
 - `room-creator.html`
 
-### wry-bd01051d
+### with-the-agent-20214144
 
-- **Copy** ✎ wry
-- Updates 6 authored fields
-- [bgfamily](houses/bgfamily.md) · [asymmetry](houses/asymmetry.md) · [mediterranean](houses/mediterranean.md) · + 16 more files
+- **Copy** ✎ with the agent
+- [tour-player](interface/tour-player.md)
+- `assets/story/popup.ts`
 
-### ximena-is-picking-paper-for-a-poster-s-bcdbbf10
+### wrenfield-piano-care-68baf403
 
-- **Copy** ✎ Ximena is picking paper for a poster she hasn’t released yet. She makes the proofs on her own Core. Which would you print?
-- [index](pages/index.md) · [home-viewer](interface/home-viewer.md)
-- `assets/showcase.ts`
+- **Copy** ✎ Wrenfield Piano Care
+- [interactive-demos](interface/interactive-demos.md)
+- `assets/story/demo-receipts.ts`
 
 ### ximena-s-pick-48281783
 
@@ -5898,9 +5696,9 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 - **Copy** Amazon Kindle
 - [family-haddad](pages/family-haddad.md) · [family-hwang](pages/family-hwang.md) · [family-jankowski](pages/family-jankowski.md) · + 6 more files
 
-### an-aerial-view-of-aurora-rendered-in-t-35d19665
+### an-aerial-view-of-aurora-villa-rendere-d0ac73bc
 
-- **Copy** An aerial view of Aurora, rendered in the browser.
+- **Copy** An aerial view of Aurora Villa, rendered in the browser.
 - [homes-aurora](pages/homes-aurora.md)
 
 ### an-aerial-view-of-black-tower-modern-r-40bcc9b5
@@ -6007,11 +5805,6 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 
 - **Copy** An aerial view of Riverbend Drive, rendered in the browser.
 - [homes-riverbend](pages/homes-riverbend.md)
-
-### an-aerial-view-of-seraphine-rendered-i-c7ee796b
-
-- **Copy** An aerial view of Seraphine, rendered in the browser.
-- [homes-seraphine](pages/homes-seraphine.md)
 
 ### an-aerial-view-of-split-level-family-h-075d314b
 
@@ -6243,6 +6036,11 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 - **Copy** An aerial view of Warehouse Loft, rendered in the browser.
 - [homes-studio-loft](pages/homes-studio-loft.md)
 
+### an-aerial-view-of-winthrop-farmhouse-r-950af021
+
+- **Copy** An aerial view of Winthrop Farmhouse, rendered in the browser.
+- [homes-seraphine](pages/homes-seraphine.md)
+
 ### an-aerial-view-of-yellow-family-home-r-5aa4d7cd
 
 - **Copy** An aerial view of Yellow Family Home, rendered in the browser.
@@ -6423,14 +6221,14 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 - **Copy** AudioMass on Companion Hub (opens in a new tab)
 - [family-brennan-merrow](pages/family-brennan-merrow.md) · [family-cardoso](pages/family-cardoso.md) · [family-iyer](pages/family-iyer.md) · + 4 more files
 
-### aurora-e9de098c
+### aurora-villa-a54731ae
 
-- **Copy** Aurora
+- **Copy** Aurora Villa
 - [apps](pages/apps.md) · [family-halvorsen](pages/family-halvorsen.md) · [homes-aurora](pages/homes-aurora.md) · + 1 more files
 
-### aurora-virtual-homes-companion-intelli-bf559d28
+### aurora-villa-virtual-homes-companion-i-e8a99881
 
-- **Copy** Aurora · Virtual homes · Companion Intelligence
+- **Copy** Aurora Villa · Virtual homes · Companion Intelligence
 - [homes-aurora](pages/homes-aurora.md)
 
 ### awesome-digital-human-e40f2bbd
@@ -6497,12 +6295,6 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 
 - **Copy** Baserow on Companion Hub (opens in a new tab)
 - [family-halvorsen](pages/family-halvorsen.md) · [family-kamau](pages/family-kamau.md) · [family-mbatha](pages/family-mbatha.md) · + 2 more files
-
-### basil-a3ef49d4
-
-- **Copy** Basil
-- [family-kovacs](pages/family-kovacs.md) · [video-inserts-and-credits](interface/video-inserts-and-credits.md)
-- `scripts/film/villa_inserts.py`
 
 ### beatriz-ac8a9e87
 
@@ -6633,11 +6425,6 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 
 - **Copy** Breadcrumb
 - [homes-asymmetry](pages/homes-asymmetry.md) · [homes-aurora](pages/homes-aurora.md) · [homes-bgfamily](pages/homes-bgfamily.md) · + 33 more files
-
-### browse-the-companion-hub-store-and-pic-b26d2eb7
-
-- **Copy** Browse the Companion Hub store and pick your first apps.
-- [bgfamily](houses/bgfamily.md) · [familyhouse-nora](houses/familyhouse-nora.md) · [vance-takahashi](archive/vance-takahashi.md)
 
 ### browse-9ab73a2c
 
@@ -7017,6 +6804,11 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 
 - **Copy** Creative
 - [family-valdivia](pages/family-valdivia.md)
+
+### cross-legged-on-the-platform-bed-hugo-f678a2bc
+
+- **Copy** Cross-legged on the platform bed, Hugo shapes a low-poly lantern in Blockbench for his father’s game.
+- [modernhouse1](houses/modernhouse1.md)
 
 ### cryptgeon-009fb4d2
 
@@ -8627,6 +8419,11 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 - **Copy** Hermes Agent
 - [apps](pages/apps.md) · [workplace](pages/workplace.md)
 
+### hermes-agent-7d817284
+
+- **Copy** Hermes agent
+- [family-adeniran](pages/family-adeniran.md) · [family-adler](pages/family-adler.md) · [family-banerjee](pages/family-banerjee.md) · + 27 more files
+
 ### hermes-logo-e05baf22
 
 - **Copy** Hermes logo
@@ -9031,12 +8828,6 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 
 - **Copy** Juma
 - [family-kamau](pages/family-kamau.md)
-
-### juniper-fe6a448e
-
-- **Copy** Juniper
-- [family-brennan-hollin](pages/family-brennan-hollin.md) · [family-brennan-merrow](pages/family-brennan-merrow.md) · [family-brennan](pages/family-brennan.md) · + 1 more files
-- `scripts/film/aurora_inserts.py`
 
 ### jupyter-notebook-c98b6019
 
@@ -9575,6 +9366,11 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 - **Copy** Maker
 - [family-iyer](pages/family-iyer.md) · [family-nguyen](pages/family-nguyen.md) · [family-quintero](pages/family-quintero.md) · + 6 more files
 
+### making-room-for-family-time-by-the-lak-dab76854
+
+- **Copy** Making room for family time by the lake. Fictional family. Real software.
+- [family-chaudhry](pages/family-chaudhry.md)
+
 ### malia-6322bf93
 
 - **Copy** Malia
@@ -10104,9 +9900,9 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 - **Copy** olmOCR
 - [apps](pages/apps.md) · [workplace](pages/workplace.md)
 
-### one-companion-core-for-a-solicitor-a-b-4431005c
+### one-companion-core-for-a-law-practice-c003ec14
 
-- **Copy** One Companion Core for a solicitor, a bike shop owner and two teens. Fictional family. Real software.
+- **Copy** One Companion Core for a law practice, a bike shop and two teens. Fictional family. Real software.
 - [family-voss](pages/family-voss.md)
 
 ### one-companion-core-in-the-library-loun-a1188958
@@ -10249,9 +10045,9 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 - **Copy** Open a larger screenshot, the Companion account page
 - [family-adeniran](pages/family-adeniran.md) · [family-adler](pages/family-adler.md) · [family-banerjee](pages/family-banerjee.md) · + 33 more files
 
-### open-aurora-in-3d-92fb6e85
+### open-aurora-villa-in-3d-092522fa
 
-- **Copy** Open Aurora in 3D
+- **Copy** Open Aurora Villa in 3D
 - [homes-aurora](pages/homes-aurora.md)
 
 ### open-black-tower-modern-in-3d-a4f23526
@@ -10364,11 +10160,6 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 - **Copy** Open Riverbend Drive in 3D
 - [homes-riverbend](pages/homes-riverbend.md)
 
-### open-seraphine-in-3d-2136ac2e
-
-- **Copy** Open Seraphine in 3D
-- [homes-seraphine](pages/homes-seraphine.md)
-
 ### open-split-level-family-house-in-3d-594a0839
 
 - **Copy** Open Split-Level Family House in 3D
@@ -10444,6 +10235,11 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 - **Copy** Open WebUI on Companion Hub (opens in a new tab)
 - [family-adler](pages/family-adler.md) · [family-banerjee](pages/family-banerjee.md) · [family-brennan](pages/family-brennan.md) · + 11 more files
 
+### open-winthrop-farmhouse-in-3d-94283640
+
+- **Copy** Open Winthrop Farmhouse in 3D
+- [homes-seraphine](pages/homes-seraphine.md)
+
 ### open-yellow-family-home-in-3d-378def0b
 
 - **Copy** Open Yellow Family Home in 3D
@@ -10465,6 +10261,11 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 
 - **Copy** OpenClaw
 - [studio-loft](houses/studio-loft.md) · [familyhouse-nora](houses/familyhouse-nora.md) · [epiphany](houses/epiphany.md) · + 16 more files
+
+### openclaw-agent-dd024b66
+
+- **Copy** OpenClaw agent
+- [family-adler](pages/family-adler.md) · [family-banerjee](pages/family-banerjee.md) · [family-brennan-hollin](pages/family-brennan-hollin.md) · + 18 more files
 
 ### openclaw-on-companion-hub-opens-in-a-n-93da5b8f
 
@@ -10545,11 +10346,6 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 
 - **Copy** Organiser
 - [family-adeniran](pages/family-adeniran.md) · [family-adler](pages/family-adler.md) · [family-banerjee](pages/family-banerjee.md) · + 21 more files
-
-### organized-94fe812e
-
-- **Copy** organized
-- [aguirre-lund](archive/aguirre-lund.md) · [kowalczyk-ferreira](archive/kowalczyk-ferreira.md) · [nowak-pillai](archive/nowak-pillai.md)
 
 ### osticket-8a834871
 
@@ -11412,11 +11208,6 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 - **Copy** QuickBooks
 - [family-adeniran](pages/family-adeniran.md) · [family-jankowski](pages/family-jankowski.md) · [family-mbatha](pages/family-mbatha.md) · + 2 more files
 
-### quill-8ead7a25
-
-- **Copy** Quill
-- [family-brennan-hollin](pages/family-brennan-hollin.md) · [family-brennan-merrow](pages/family-brennan-merrow.md) · [family-brennan](pages/family-brennan.md)
-
 ### r-8c257489
 
 - **Copy** R
@@ -12042,16 +11833,6 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 - **Copy** Sentry
 - [apps](pages/apps.md) · [workplace](pages/workplace.md)
 
-### seraphine-adc01c21
-
-- **Copy** Seraphine
-- [apps](pages/apps.md) · [family-brennan](pages/family-brennan.md) · [homes-seraphine](pages/homes-seraphine.md) · + 1 more files
-
-### seraphine-virtual-homes-companion-inte-5b778946
-
-- **Copy** Seraphine · Virtual homes · Companion Intelligence
-- [homes-seraphine](pages/homes-seraphine.md)
-
 ### server-aef7de28
 
 - **Copy** Server
@@ -12522,11 +12303,6 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 - **Copy** The Banerjee family · Virtual homes · Companion Intelligence
 - [family-banerjee](pages/family-banerjee.md)
 
-### the-boatyard-has-signed-its-letter-tru-e3567b20
-
-- **Copy** The boatyard has signed its letter. Truffle opens the deal in Twenty on the Core.
-- [neweco](houses/neweco.md)
-
 ### the-brennan-family-e5c214fe
 
 - **Copy** The Brennan family
@@ -12581,11 +12357,6 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 
 - **Copy** The Chaudhry family · Virtual homes · Companion Intelligence
 - [family-chaudhry](pages/family-chaudhry.md)
-
-### the-core-wakes-and-opens-its-own-wi-fi-34d7ddd9
-
-- **Copy** The Core wakes and opens its own Wi-Fi network.
-- [familyhouse-nora](houses/familyhouse-nora.md) · [vance-takahashi](archive/vance-takahashi.md)
 
 ### the-dekker-family-0d0ac0db
 
@@ -13102,11 +12873,6 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 - **Copy** Two parents, a six-year-old and one Companion Core in a small cottage. Fictional family. Real software.
 - [family-cardoso](pages/family-cardoso.md)
 
-### two-parents-one-baby-and-one-companion-cc3c47ae
-
-- **Copy** Two parents, one baby and one Companion Core in a house on the lake. Fictional family. Real software.
-- [family-chaudhry](pages/family-chaudhry.md)
-
 ### two-parents-two-children-and-one-compa-21fe0e35
 
 - **Copy** Two parents, two children and one Companion Core on the living room mantel. Fictional family. Real software.
@@ -13132,9 +12898,9 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 - **Copy** Two studies, a wisteria porch and one Companion Core. Fictional family. Real software.
 - [family-brennan-hollin](pages/family-brennan-hollin.md)
 
-### two-studies-two-small-businesses-and-o-4e501a89
+### two-studies-one-core-an-evening-togeth-b37ebfe0
 
-- **Copy** Two studies, two small businesses and one Companion Core. Fictional family. Real software.
+- **Copy** Two studies, one Core, an evening together. Fictional family. Real software.
 - [family-halvorsen](pages/family-halvorsen.md)
 
 ### two-teachers-one-guitar-and-a-companio-7e3b0f14
@@ -13481,6 +13247,16 @@ Change a line marked ✎ here once to update its authored uses. Keys are linked 
 
 - **Copy** Wingfit on Companion Hub (opens in a new tab)
 - [family-adeniran](pages/family-adeniran.md)
+
+### winthrop-farmhouse-4398af9c
+
+- **Copy** Winthrop Farmhouse
+- [apps](pages/apps.md) · [family-brennan](pages/family-brennan.md) · [homes-seraphine](pages/homes-seraphine.md) · + 1 more files
+
+### winthrop-farmhouse-virtual-homes-compa-a4184b70
+
+- **Copy** Winthrop Farmhouse · Virtual homes · Companion Intelligence
+- [homes-seraphine](pages/homes-seraphine.md)
 
 ### woodpecker-ci-b3b46f7a
 

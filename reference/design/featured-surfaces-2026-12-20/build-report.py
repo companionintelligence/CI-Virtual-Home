@@ -2,16 +2,15 @@
 
 from pathlib import Path
 import html
-import gzip
 import json
 import math
 
 
 ROOT = Path(__file__).resolve().parent
-DESKTOP = str(Path.home() / 'Desktop/Featured home surfaces - 2026-12-20')
+DESKTOP = '/home/liam/Desktop/Featured home surfaces - 2026-12-20'
 ORIGIN = 'http://127.0.0.1:8938'
 # Match assets/home-names.ts; these are display labels, not house IDs.
-NAMES = {'lakecabin': 'Lake Cabin', 'aurora': 'Aurora', 'seraphine': 'Winthrop',
+NAMES = {'lakecabin': 'Lake Cabin', 'aurora': 'Aurora Villa', 'seraphine': 'Winthrop Farmhouse',
          'studio-loft': 'Warehouse Loft', 'mesamariposa': 'Villa Mesa Mariposa'}
 FAMILIES = {'lakecabin': 'chaudhry', 'aurora': 'halvorsen', 'seraphine': 'brennan',
             'studio-loft': 'valdivia', 'mesamariposa': 'iyer'}
@@ -526,35 +525,16 @@ def build_report(bench, audit, swatches, history=(), review_audit_available=Fals
 STYLE = '''@font-face{font-family:Manrope;src:url(assets/manrope.woff2);font-weight:200 800}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--background);color:var(--foreground);font:var(--type-body)/1.5 var(--font-sans)}main{max-width:1440px;padding:24px 16px 64px;margin:auto}h1,h2{font-size:var(--type-title);line-height:1.2;font-weight:650;margin:0 0 12px}h3,summary{font-size:var(--type-body);font-weight:600}p{margin:8px 0 16px}a{color:var(--link);text-underline-offset:3px}nav,.actions{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:start}nav a,.actions a{min-height:44px;display:inline-flex;align-items:center}section{padding-top:24px;margin-top:28px;border-top:1px solid var(--hairline)}summary{cursor:pointer;color:var(--link);min-height:44px;align-content:center;margin:12px 0}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:var(--type-label)}th,td{border-bottom:1px solid var(--hairline);text-align:left;padding:12px 8px;vertical-align:top}.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:8px 0 24px}.pair.mobile{max-width:800px}figure{margin:0;min-width:0}figcaption{font-size:var(--type-label);margin-bottom:6px}img{display:block;width:100%;height:auto;border:1px solid var(--hairline)}article{padding:16px 0;border-top:1px solid var(--hairline)}article p,footer{font-size:var(--type-label)}.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.tile{aspect-ratio:1;max-width:256px;background-size:50% 50%;background-repeat:repeat;border:1px solid var(--hairline)}pre{overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere}code{overflow-wrap:anywhere}.status{white-space:nowrap}.failed{color:var(--foreground);font-weight:700}.failed:before{content:'⚠ '}.incomplete{font-style:italic}@media(max-width:650px){main{padding:20px 8px 40px}.pair{grid-template-columns:1fr}.pair.mobile{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}th,td{min-width:90px;padding:10px 8px}}'''
 
 
-def report_path(name):
-    """Raw local reports take precedence over their losslessly compressed PR copies."""
-    raw = ROOT / name
-    return raw if raw.exists() else ROOT / (name + '.gz')
-
-
-def load_document(name):
-    path = report_path(name)
-    if path.suffix == '.gz':
-        with gzip.open(path, 'rt', encoding='utf-8') as stream:
-            return json.load(stream)
-    return json.loads(path.read_text(encoding='utf-8'))
-
-
 def main():
     # Always read the canonical files at execution time; never merge a historical recheck here.
-    bench, audit, swatches = [load_document(name)
+    bench, audit, swatches = [json.loads((ROOT / name).read_text(encoding='utf-8'))
                               for name in ('benchmark.json', 'render-audit.json', 'swatches/manifest.json')]
-    history = sorted({p.name for pattern in ('benchmark-*.json', 'render-audit-*.json', 'benchmark-*.json.gz', 'render-audit-*.json.gz') for p in ROOT.glob(pattern)})
+    history = sorted({p.name for pattern in ('benchmark-*.json', 'render-audit-*.json') for p in ROOT.glob(pattern)})
     detail_file = ROOT / 'material-detail-renders.json'
     detail_renders = json.loads(detail_file.read_text()) if detail_file.exists() else []
     furniture_file = ROOT / 'renders/furniture-details/manifest.json'
     furniture_renders = json.loads(furniture_file.read_text()).get('captures', []) if furniture_file.exists() else []
-    page, impact = build_report(bench, audit, swatches, history, report_path('material-review-audit.json').exists(), detail_renders, furniture_renders)
-    # Preserve every measurement while linking the compressed evidence shipped in git.
-    for name in ('benchmark.json', 'render-audit.json', 'material-review-audit.json'):
-        if report_path(name).suffix == '.gz':
-            page = page.replace(f'href="{name}"', f'href="{name}.gz"')
-            impact = impact.replace(f']({name})', f']({name}.gz)')
+    page, impact = build_report(bench, audit, swatches, history, (ROOT / 'material-review-audit.json').exists(), detail_renders, furniture_renders)
     (ROOT / 'index.html').write_text(page, encoding='utf-8')
     (ROOT / 'impact.md').write_text(impact, encoding='utf-8')
     print('Built review and impact from main benchmark.json / render-audit.json; historical runs preserved.')

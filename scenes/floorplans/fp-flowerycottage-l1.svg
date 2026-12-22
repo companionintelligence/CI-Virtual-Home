@@ -249,16 +249,16 @@
 <rect class="item" x="429.59" y="434.84" width="24.96" height="24.96" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-wall-art">
-<rect class="item" x="428.76" y="389.09" width="24.96" height="33.28" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+<rect class="item" x="427.84" y="389.09" width="24.96" height="33.28" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+</g>
+<g class="item item-wall-art">
+<rect class="item" x="587.74" y="375.77" width="24.96" height="30.78" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-clawfoot-tub">
 <rect class="item" x="637.78" y="472.28" width="68.63" height="24.96" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-pedestal-sink">
 <rect class="item" x="602.63" y="432.76" width="24.96" height="24.96" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
-</g>
-<g class="item item-round-mirror">
-<rect class="item" x="593.89" y="432.76" width="24.96" height="24.96" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-toilet">
 <rect class="item" x="603.46" y="472.28" width="24.96" height="24.96" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
@@ -285,10 +285,13 @@
 <rect class="item" x="676.25" y="322.53" width="24.96" height="24.96" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-wall-art">
-<rect class="item" x="594.31" y="316.29" width="24.96" height="37.44" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+<rect class="item" x="594.23" y="316.29" width="24.96" height="37.44" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-zz-plant">
 <rect class="item" x="603.46" y="278.86" width="24.96" height="24.96" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+</g>
+<g class="item item-wall-art">
+<rect class="item" x="626.96" y="406.64" width="30.78" height="24.96" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-farmhouse-table">
 <rect class="item" x="809.36" y="301.73" width="62.39" height="37.44" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
@@ -314,11 +317,14 @@
 <g class="item item-peace-lily">
 <rect class="item" x="736.57" y="445.24" width="24.96" height="24.96" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
+<g class="item item-wall-art">
+<rect class="item" x="823.71" y="267.96" width="30.78" height="24.96" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+</g>
 <g class="item item-patterned-rug">
 <rect class="item" x="657.53" y="183.19" width="66.55" height="45.76" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-range">
-<rect class="item" x="608.45" y="134.31" width="31.61" height="27.04" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+<rect class="item" x="609.7" y="134.31" width="29.12" height="27.04" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-range-hood">
 <rect class="item" x="608.45" y="127.03" width="31.61" height="24.96" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
@@ -346,6 +352,9 @@
 </g>
 <g class="item item-herb-pots">
 <rect class="item" x="697.05" y="128.7" width="24.96" height="24.96" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+</g>
+<g class="item item-wall-art">
+<rect class="item" x="594.64" y="226.24" width="24.96" height="30.78" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-easel">
 <polygon class="item" points="1097.81,467.26 1074.35,475.79 1065.82,452.34 1089.27,443.8" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>

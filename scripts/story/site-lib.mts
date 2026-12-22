@@ -118,7 +118,7 @@ export function landingOrder(stories: Story[]): string[] {
 
 export type Card = FamilyCard & { rooms: string[] };
 export function cardOf(s: Story, ctx: { catalog: Loaded['catalog']; order: string[]; thumb: string; og: string }): Card {
-  const memberLine = (m: Story['members'][number]) => ({ name: m.name, role: m.role, age: m.age, ...(m.companion ? { companion: m.companion.name } : {}) });
+  const memberLine = (m: Story['members'][number]) => ({ name: m.name, role: m.role, age: m.age, ...(m.companion ? { companion: 'Agent' } : {}) });
   return {
     slug: s.slug, surname: s.family.surname, title: familyTitle(s), address: addressLine(s), tagline: s.family.tagline,
     household: s.family.household, business: s.family.business, topics: topicsOf(s),

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Home models · isolated comparison</title>
+  <link rel="stylesheet" href="../featured-surfaces-2026-12-20/canon/tokens.css">
+  <link rel="stylesheet" href="../featured-surfaces-2026-12-20/canon/site-system.css">
+  <style>
+    *{box-sizing:border-box} [hidden]{display:none!important}
+    html,body{margin:0;width:100%;height:100%;overflow:hidden}
+    body{font:14px/1.5 Manrope,system-ui,sans-serif;color:var(--foreground);background:var(--background)}
+    canvas{display:block;width:100%;height:100svh;touch-action:none}
+    .controls{position:fixed;inset:auto 12px max(12px,env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;align-items:start;gap:8px;padding:12px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius-control)}
+    button,select,a{font:inherit;color:inherit;min-height:44px} button,select{padding:8px;border:1px solid var(--input);border-radius:var(--radius-control);background:var(--card)}
+    button[aria-pressed=true]{border-color:var(--primary);background:var(--secondary)}
+    :focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+    #status{position:fixed;inset:16px 16px auto;max-width:600px;padding:12px;background:var(--card);border:1px solid var(--border);overflow-wrap:anywhere}
+    #description{flex:1 1 220px;align-self:center;font-size:12px}
+    .controls a{display:inline-flex;align-items:center;padding:8px}
+    .capture .controls,.capture #status{display:none}
+    .embedded .controls{inset:auto 0 0;min-height:64px;padding:8px;border-width:1px 0 0;border-radius:0}
+    .embedded #home,.embedded #model,.embedded #instance,.embedded #review-link,.embedded #description{display:none}
+    .embedded canvas{height:calc(100svh - 64px)}
+    @media(max-width:520px){.controls{inset:auto 8px max(8px,env(safe-area-inset-bottom));padding:8px}.controls select{min-width:0;max-width:100%;flex:1 1 130px}.embedded .controls{inset:auto 0 0;flex-wrap:nowrap}.embedded #view{flex:1 1 70px;padding:4px}.embedded button{font-size:12px;padding:6px}}
+  </style>
+  <script src="studio.js" defer></script>
+</head>
+<body>
+  <p id="status" role="status" aria-live="polite">Loading the frozen native runtime. No application build runs.</p>
+  <div class="controls" aria-label="Isolated model comparison">
+    <select id="home" aria-label="Home"><option value="lakecabin">Lake Cabin</option><option value="mesamariposa">Villa Mesa Mariposa</option><option value="aurora">Aurora Villa</option><option value="seraphine">Winthrop Farmhouse</option><option value="studio-loft">Warehouse Loft</option></select>
+    <select id="model" aria-label="Model"></select>
+    <select id="instance" aria-label="Placement"></select>
+    <button id="native" type="button" aria-pressed="true">Before · native</button>
+    <button id="sculta" type="button" aria-pressed="false">After · Sculta</button>
+    <select id="view" aria-label="Camera"><option value="hero">Perspective</option><option value="front">Front</option><option value="back">Back</option></select>
+    <a id="review-link" href="../featured-surfaces-2026-12-20/materials.html#models">Review notes ↗</a>
+    <output id="description" aria-live="polite">Isolated study. Full-home performance and interaction validation are pending.</output>
+  </div>
+</body>
+</html>

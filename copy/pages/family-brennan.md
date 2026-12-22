@@ -25,7 +25,7 @@
 - **[Link](../shared.md#core-cta)** See Companion Core
 - **[Text](../shared.md#the-tour-draws-the-home-in-3d-in-your-55667faf)** The tour draws the home in 3D in your browser.
 - **[H2](../shared.md#gallery-family)** Meet the family
-- **Text** Sally runs a small consultancy from the library, with the Companion Core on its writing desk. John writes software in the primary suite, Steve plays upstairs and Jean studies at her own desk. The lake is just out the back.
+- **Text** Sally runs her consultancy from the library; John writes software in the primary suite. Jean teaches piano and prepares for Friday’s recital. Steve plays upstairs, and the lake is just out the back.
 - **[Link](../shared.md#s-8de0b3c4)** S
 - **[Link](../shared.md#sally-161c61c5)** Sally
 - **[Link](../shared.md#organiser-ed385c36)** Organiser
@@ -45,9 +45,9 @@
 - **[Text](../shared.md#library-dc20b3d5)** Library
 - **[Link](../shared.md#start-with-a78c1dbf)** Start with
 - **[Link](../shared.md#sally-161c61c5)** Sally
-- **Text** Sally runs a small consultancy from the library. Her week, her client folders and the letters they sign sit on the Core, and Juniper drafts replies that she reads before they go.
-- **[Text](../shared.md#juniper-fe6a448e)** Juniper
-- **Text** is Sally’s Hermes agent. Drafts replies to Sally’s clients from the notes she sends it.
+- **Text** Sally runs a small consultancy from the library. Her week, client folders and signed letters sit on the Core. An agent drafts replies, which Sally reads before sending.
+- **[Text](../shared.md#hermes-agent-7d817284)** Hermes agent
+- **Text** . Drafts replies to Sally’s clients from the notes she sends it.
 - **[Text](../shared.md#drafts-only-sally-reads-and-sends-ever-c10548e2)** Drafts only. Sally reads and sends every message.
 - **[H3](../shared.md#rented-before-on-the-core-now-9ba6aabf)** Rented before, on the Core now
 - **[Text](../shared.md#rented-before-984cc25e)** Rented before
@@ -61,12 +61,12 @@
 - **[Link](../shared.md#hermes-66e0988d)** Hermes
 - **[Link](../shared.md#docuseal-b09d2d6a)** Docuseal
 - **H3** One scan, two client files
-- **Text** Two clients, one scan. Sally used to upload it to Smallpdf. Stirling-PDF splits it on her Core. She checks both files.
+- **Text** Sally scans the morning post together. Stirling-PDF separates the two clients’ pages on her Core, where she checks each file before sending it. Smallpdf stays closed.
 - **[Link](../shared.md#stirling-pdf-ebd60128)** Stirling-PDF
 - **[Text](../shared.md#alternative-to-smallpdf-6c67f93c)** alternative to Smallpdf
 - **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
 - **[Item](../shared.md#before-9bb72500)** Before
-- **Item** Sally used to upload the whole scan to Smallpdf before she could separate the two clients’ pages.
+- **Item** Sally scanned the morning post together, then uploaded it to Smallpdf to separate the two clients’ pages.
 - **[Item](../shared.md#now-fe18013d)** Now
 - **Item** Stirling-PDF does the split on the Core. Sally can check that each file contains just one client’s pages before she sends it.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
@@ -83,13 +83,13 @@
 - **[Item](../shared.md#before-9bb72500)** Before
 - **Item** Client calls sat in one calendar, school dates in another, and Monday’s admin hour nowhere at all.
 - **[Item](../shared.md#now-fe18013d)** Now
-- **Item** Companion Planning keeps tasks and time blocks in one local file on the Core. Sally places the admin hour first, then the calls.
+- **Item** Sally keeps her tasks and time blocks on the Core. She reserves the admin hour first, then fits the calls around it.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
 - **Item** List the week’s calls and deadlines
 - **Item** Block the admin hour first
 - **Item** Fit the school dates around it
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
-- **Text** Companion Planning plans tasks and time blocks in one local file on your Core. Briefings from a local model are optional.
+- **Text** Companion Planning keeps tasks and time blocks on your Core. Briefings from a local model are optional.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** Five years of client folders
 - **Text** Sally moves the last client folder from Dropbox to Nextcloud on her Core. One surname brings up five years of work on her laptop.
@@ -105,25 +105,25 @@
 - **Item** File each client by surname
 - **Item** Open a folder on a laptop or phone
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
-- **[Text](../shared.md#nextcloud-keeps-your-files-calendar-an-3b754d31)** Nextcloud keeps your files, calendar and contacts on your own Core, synced to your devices.
+- **Text** Nextcloud keeps your files, calendar and contacts on your own Core, synced to your devices.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** A reply about a deadline
-- **Text** Sally sends Juniper three lines about a new deadline. Juniper drafts a reply using the Core’s local model. Sally corrects a date before sending the reply herself.
+- **Text** Sally sends the agent three lines about a new deadline. It drafts a reply using the Core’s local model. Sally corrects a date before sending it herself.
 - **[Link](../shared.md#hermes-66e0988d)** Hermes
 - **[Text](../shared.md#scripted-fd4f9ff2)** Scripted
-- **Text** Juniper: “The draft includes the new deadline. Is the date right?”
+- **Text** Agent: “The draft includes the new deadline. Is the date right?”
 - **[Text](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
 - **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
 - **[Item](../shared.md#before-9bb72500)** Before
 - **Item** When a deadline moved, Sally had to find the thread and write a new reply from scratch.
 - **[Item](../shared.md#now-fe18013d)** Now
-- **Item** Juniper uses the local model on the Core to turn Sally’s notes into a draft. She checks the date and sends the reply herself.
+- **Item** The agent uses the local model on the Core to turn Sally’s notes into a draft. Sally checks the date and sends the reply herself.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
-- **Item** Text Juniper three lines
+- **Item** Send the agent three lines
 - **Item** Read the draft and fix what is wrong
 - **[Item](../shared.md#send-the-reply-herself-ba37b964)** Send the reply herself
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
-- **[Text](../shared.md#hermes-is-an-agent-built-for-messaging-72c66b46)** Hermes is an agent built for messaging: it connects to chat apps, email and more from one self-hosted app.
+- **Text** Hermes is an agent built for messaging: it connects to chat apps, email and more from one self-hosted app.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **Text** Chess hall, living room
 - **H3** A signature in the chess hall
@@ -153,29 +153,48 @@
 - **[Text](../shared.md#primary-suite-229b6f27)** Primary suite
 - **[Link](../shared.md#start-with-a78c1dbf)** Start with
 - **[Link](../shared.md#john-a8cfcd74)** John
-- **Text** John writes software from the primary suite and keeps a catalogue of the library’s books as a side project. His editor and the house manual sit on the Core, and Quill drafts his rules.
-- **[Text](../shared.md#quill-8ead7a25)** Quill
-- **Text** is John’s Hermes agent. Drafts home automation rules and notes from what John types to it.
+- **Text** John writes software from the primary suite and keeps a catalogue of the library’s books as a side project. His editor and house manual sit on the Core. An agent drafts rules for him to review.
+- **[Text](../shared.md#hermes-agent-7d817284)** Hermes agent
+- **Text** . Drafts home automation rules and notes from what John types to it.
 - **Text** Drafts only. John reads every word before it is used.
 - **[H3](../shared.md#rented-before-on-the-core-now-9ba6aabf)** Rented before, on the Core now
 - **[Text](../shared.md#rented-before-984cc25e)** Rented before
+- **[Item](../shared.md#google-drive-915ef4ba)** Google Drive
 - **[Item](../shared.md#cursor-2c014f8f)** Cursor
 - **[Item](../shared.md#notion-73bcfe98)** Notion
 - **[Item](../shared.md#google-home-bc7e4f4d)** Google Home
 - **[Text](../shared.md#on-the-core-now-2ab07625)** On the Core now
+- **[Link](../shared.md#paperless-ngx-e38793a5)** Paperless-ngx
 - **[Link](../shared.md#code-server-b2338833)** Code Server
 - **[Link](../shared.md#open-webui-771dded9)** Open WebUI
 - **[Link](../shared.md#bookstack-4b62ec52)** BookStack
 - **[Link](../shared.md#home-assistant-2a366abb)** Home Assistant
+- **Text** Sally in the library
+- **[H3](../shared.md#who-last-tuned-jean-s-piano-8ed3e28c)** Who last tuned Jean’s piano?
+- **Text** Jean rehearses for Friday’s recital. The piano sounds off, so she asks the agent who tuned it last. John checks the original invoice in Paperless-ngx before calling.
+- **[Link](../shared.md#paperless-ngx-e38793a5)** Paperless-ngx
+- **[Text](../shared.md#alternative-to-google-drive-c6055f0d)** alternative to Google Drive
+- **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
+- **[Item](../shared.md#before-9bb72500)** Before
+- **Item** Jean teaches piano and rehearses at home. With Friday’s recital coming up, she asks the agent who last tuned the grand.
+- **[Item](../shared.md#now-fe18013d)** Now
+- **Item** John searches “tuning” in Paperless-ngx on his phone. Three scanned invoices appear on the family Core. He checks the latest firm and date before calling.
+- **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
+- **Item** Open Paperless-ngx from the family Hub
+- **Item** Search “tuning” to find three scanned invoices
+- **Item** Check the latest invoice before calling the firm
+- **[Text](../shared.md#good-to-know-aab76851)** Good to know
+- **Text** Paperless-ngx reads, tags and searches the documents kept on your Core.
+- **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** John codes the book catalogue
 - **Text** At the writing desk, John works on his book catalogue through Code Server in a browser. The editor and files stay on the Core in the library.
 - **[Link](../shared.md#code-server-b2338833)** Code Server
 - **[Text](../shared.md#alternative-to-cursor-4997eeab)** alternative to Cursor
 - **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
 - **[Item](../shared.md#before-9bb72500)** Before
-- **Item** John wrote the book catalogue in Cursor, with the project folder on that one laptop.
+- **Item** John used Cursor as his editor, with the book catalogue’s project folder on one laptop.
 - **[Item](../shared.md#now-fe18013d)** Now
-- **Item** Code Server keeps the editor and the catalogue project on the Core. John opens them in a browser over his home network.
+- **Item** For editing, John opens Code Server in a browser. The catalogue stays on the Core; model suggestions are a separate step he checks himself.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
 - **Item** Open the editor in a browser tab
 - **Item** Open the project folder on the Core
@@ -201,40 +220,40 @@
 - **Text** Open WebUI chats with models running on your own Core, in a browser.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** A house manual Sally can search
-- **Text** Back at his laptop, John writes a chapter about the Core in BookStack. Sally can search the manual, and both can check what changed.
+- **Text** John writes a page about the Core in BookStack. Sally can search the house manual and check its history, without asking which Notion folder he meant.
 - **[Link](../shared.md#bookstack-4b62ec52)** BookStack
 - **[Text](../shared.md#alternative-to-notion-a122890a)** alternative to Notion
 - **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
 - **[Item](../shared.md#before-9bb72500)** Before
 - **Item** The family kept instructions in Notion, but John was the only one who knew where to look.
 - **[Item](../shared.md#now-fe18013d)** Now
-- **Item** John organises the house manual into chapters on the Core. BookStack lets Sally search for a phrase and check a page’s history.
+- **Item** John writes the house instructions on BookStack pages, grouped into chapters. Sally searches for the right page and checks what changed.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
 - **Item** Start a book for the house
-- **Item** Add a chapter for the Core
-- **Item** Write a page, then read its history
+- **Item** Write a page about the Core
+- **Item** Read the page’s history
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
-- **[Text](../shared.md#bookstack-writes-a-wiki-or-a-set-of-ma-bd265bc7)** BookStack writes a wiki or a set of manuals in books, chapters and pages, with search and history.
+- **Text** BookStack writes a wiki or a set of manuals in books, chapters and pages, with search and history.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **Text** By the pool and the lake
 - **H3** One schedule for the pool pump
-- **Text** Two apps used to time the pool pump. Quill drafts one schedule from John’s instructions. John checks the hours before saving the rule in Home Assistant.
+- **Text** Two apps used to time the pool pump. The agent drafts one schedule from John’s instructions. John checks the hours before saving the rule in Home Assistant.
 - **[Link](../shared.md#home-assistant-2a366abb)** Home Assistant
 - **[Text](../shared.md#alternative-to-google-home-ce8c64e4)** alternative to Google Home
 - **[Text](../shared.md#scripted-fd4f9ff2)** Scripted
-- **Text** Quill: “Here’s the draft, John. Do these hours look right?”
+- **Text** Agent: “Draft schedule ready. Check the hours before saving.”
 - **[Text](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
 - **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
 - **[Item](../shared.md#before-9bb72500)** Before
 - **Item** The pump’s plug answered to its maker’s app and to Google Home, each with its own timer.
 - **[Item](../shared.md#now-fe18013d)** Now
-- **Item** John reviews Quill’s draft and saves one schedule in Home Assistant on the Core. The pump’s plug connects over the home network.
+- **Item** John checks the agent’s draft, then saves one schedule in Home Assistant. The pool pump uses an already-connected, locally supported network plug.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
-- **Item** Describe the pump hours to Quill
+- **Item** Describe the pump hours to the agent
 - **Item** Check each line of the drafted rule
 - **Item** Save it in Home Assistant
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
-- **Text** Home Assistant controls and automates your smart home from one place, locally, without a cloud account.
+- **Text** Home Assistant schedules compatible devices already connected to it. John’s pump control uses a local network connection.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[H3](../shared.md#real-screenshots-of-6bc05d3b)** Real screenshots of
 - **[H3](../shared.md#john-a8cfcd74)** John
@@ -248,7 +267,7 @@
 - **Text** Steve's room
 - **[Link](../shared.md#start-with-a78c1dbf)** Start with
 - **[Link](../shared.md#steve-6f0773d2)** Steve
-- **Text** Steve plays on the Core from his desk upstairs, with his own Valve account. His phone pictures land on the Core, and he treats bin day as a quest.
+- **Text** Steve plays on the Core from his desk upstairs, with his own Valve account. He backs up his phone pictures, chooses what to share and earns Habitica points for bin day.
 - **[H3](../shared.md#rented-before-on-the-core-now-9ba6aabf)** Rented before, on the Core now
 - **[Text](../shared.md#rented-before-984cc25e)** Rented before
 - **[Item](../shared.md#plex-f9624fd5)** Plex
@@ -278,21 +297,21 @@
 - **Text** Jellyfin streams the movies, TV and music you already have to the devices in your home.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[Text](../shared.md#the-kitchen-c1fe1d9c)** The kitchen
-- **H3** Steve’s bin day quest
-- **Text** Steve turns bin day into a quest in Habitica. Once he’s taken out the bins, he ticks off the chore and collects his reward.
+- **H3** Bin day earns Steve points
+- **Text** Steve adds bin day as a repeating task in Habitica. After taking out the bins, he checks it off and earns XP. His Todoist list never felt this rewarding.
 - **[Link](../shared.md#habitica-8ec2f603)** Habitica
 - **[Text](../shared.md#alternative-to-todoist-1aaf6431)** alternative to Todoist
 - **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
 - **[Item](../shared.md#before-9bb72500)** Before
 - **Item** Chores sat in a Todoist list that nobody opened after Tuesday.
 - **[Item](../shared.md#now-fe18013d)** Now
-- **Item** Habitica turns the same chores into quests with rewards, and the game runs on the Core.
+- **Item** Steve completes his repeating chore in Habitica on the Core. He earns XP for the task; Party Quests are a separate part of the game.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
-- **Item** Add bin day as a quest
-- **Item** Take the bins out
-- **Item** Tick it off and collect the reward
+- **Item** Add bin day as a repeating Daily
+- **Item** Take out the bins
+- **Item** Check off the task and earn XP
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
-- **[Text](../shared.md#habitica-turns-habits-and-chores-into-3accd34d)** Habitica turns habits and chores into a game with levels and quests.
+- **Text** Habitica turns habits and chores into a game with levels and quests.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** Steam upstairs
 - **Text** At his desk upstairs, Steve signs in with his own Valve account and plays in a browser. Steam Headless runs the session on the Core in the library.
@@ -312,18 +331,18 @@
 - **[Text](../shared.md#steam-headless-runs-steam-on-your-core-8d508d49)** Steam Headless runs Steam on your Core and plays it in a browser on a screen in the house.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** Steve’s summer pictures
-- **Text** Back on the home Wi-Fi, Steve backs up his summer pictures to Immich. They join the family collection on the Core in the library.
+- **Text** Steve backs up his summer pictures to Immich over home Wi-Fi. He chooses a few for the shared family album. His private backup stays separate from what he shares.
 - **[Link](../shared.md#immich-9412e72e)** Immich
 - **[Text](../shared.md#alternative-to-google-photos-492bd6b0)** alternative to Google Photos
 - **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
 - **[Item](../shared.md#before-9bb72500)** Before
 - **Item** Steve’s phone uploaded every picture to Google Photos, and the whole summer sat in that account.
 - **[Item](../shared.md#now-fe18013d)** Now
-- **Item** Steve backs up his pictures to the family collection on the Core over home Wi-Fi. Immich takes a while to start the first time.
+- **Item** Immich keeps Steve’s backup on the Core. He adds selected photos to a shared album; the family does not automatically receive his whole library.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
-- **Item** Install Immich from the Companion Hub store
-- **Item** Sign in on the phone while at home
+- **Item** Back up his phone to Immich
 - **Item** Let the first backup finish
+- **Item** Choose photos for a shared family album
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
 - **Text** Immich backs up, searches and organises your family photos and videos on your own Core.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
@@ -338,7 +357,7 @@
 - **[Text](../shared.md#jean-s-room-28708735)** Jean's room
 - **[Link](../shared.md#start-with-a78c1dbf)** Start with
 - **[Link](../shared.md#jean-56ec4fee)** Jean
-- **Text** Jean writes her French first and checks it after, keeps her books, comics and PDFs on one shelf, and saves her sources. Each tool she uses does one job on the Core.
+- **Text** Jean teaches piano after school and performs at local events. Friday’s recital is coming up. She still makes time for French, books and comics, with her notes and programme on the family Core.
 - **[H3](../shared.md#rented-before-on-the-core-now-9ba6aabf)** Rented before, on the Core now
 - **[Text](../shared.md#rented-before-984cc25e)** Rented before
 - **[Item](../shared.md#google-translate-47a414e6)** Google Translate
@@ -360,18 +379,18 @@
 - **Item** Jean checks her own work with LibreTranslate on the Core. Reading the translation helps her spot phrases she wants to try again.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
 - **Item** Write the paragraph by hand first
-- **[Item](../shared.md#paste-it-into-libretranslate-3c93653d)** Paste it into LibreTranslate
+- **Item** Paste it into LibreTranslate
 - **Item** Compare the result with what she meant
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
 - **Text** LibreTranslate translates text and documents on your own Core, and your words are not sent to a third party.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** Comics and homework on one shelf
-- **Text** Jean opens her comics, ebooks and school PDFs from the same BookLore shelf. The files are on the Core. Covers and book details come from the internet.
+- **Text** Between lessons, Jean opens a comic from her BookLore shelf. Her recital programme and school PDFs are there. The files stay on the Core; book details come from the internet.
 - **[Link](../shared.md#booklore-c484f328)** BookLore
 - **[Text](../shared.md#alternative-to-kindle-8c86e5ad)** alternative to Kindle
 - **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
 - **[Item](../shared.md#before-9bb72500)** Before
-- **Item** Jean read in a Kindle account, with her comics and school PDFs kept in other places.
+- **Item** Jean’s Kindle reading, school PDFs and recital programme were scattered across different places.
 - **[Item](../shared.md#now-fe18013d)** Now
 - **Item** BookLore keeps the ebook files, comics and PDFs the family has on one shelf on the Core, with covers and details added from the internet.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
@@ -379,7 +398,7 @@
 - **Item** Check the covers BookLore found
 - **Item** Open any of them from the shelf
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
-- **[Text](../shared.md#booklore-manages-and-reads-books-comic-3174761a)** BookLore manages and reads books, comics and PDFs, with automatic covers and metadata.
+- **Text** BookLore manages and reads books, comics and PDFs, with automatic covers and metadata.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** Jean checks the original wording
 - **Text** The page Jean quoted has changed. She checks the wording against the screenshot and PDF she saved in Linkwarden on the Core.
@@ -413,23 +432,6 @@
 - **Text** Kokoro turns text into natural speech on your own Core.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[H2](../shared.md#around-the-house-24e04af6)** Around the house
-- **Text** Sally in the library
-- **H3** The piano’s last tuning
-- **Text** The piano receipts used to sit in Google Drive. A search for “tuning” in Paperless-ngx on the family’s Core finds both. The latest is from October.
-- **[Link](../shared.md#paperless-ngx-e38793a5)** Paperless-ngx
-- **[Text](../shared.md#alternative-to-google-drive-c6055f0d)** alternative to Google Drive
-- **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
-- **[Item](../shared.md#before-9bb72500)** Before
-- **Item** The family kept photos of receipts in Google Drive. The tuner’s invoice was somewhere between the grocery runs and the school supplies.
-- **[Item](../shared.md#now-fe18013d)** Now
-- **Item** Paperless-ngx reads and tags scanned receipts on the Core. The family can check the dates of the annual service and an earlier pitch correction.
-- **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
-- **Item** Scan the receipts
-- **Item** Check the tags Paperless-ngx suggests
-- **Item** Search for “tuning” and compare the dates
-- **[Text](../shared.md#good-to-know-aab76851)** Good to know
-- **Text** Paperless-ngx scans and files your paperwork: it reads every page, tags it and makes the lot searchable.
-- **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[Text](../shared.md#the-kitchen-c1fe1d9c)** The kitchen
 - **H3** Planning dinner around the dentist
 - **Text** At the breakfast bar, the family checks the dentist’s appointment before planning dinners. Yuvomi keeps the week’s meals, shopping list and calendar together.
@@ -448,18 +450,18 @@
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **Text** By the pool and the lake
 - **H3** Two places in one audiobook
-- **Text** The same audiobook plays on two phones out on the patio. One listener is chapters ahead. Audiobookshelf remembers where each left off.
+- **Text** By the pool, two listeners open separate Audiobookshelf accounts. One resumes chapter six; the other is chapters ahead. Each keeps her own place.
 - **[Link](../shared.md#audiobookshelf-d7f06482)** Audiobookshelf
 - **[Text](../shared.md#alternative-to-audible-9e4e760b)** alternative to Audible
 - **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
 - **[Item](../shared.md#before-9bb72500)** Before
 - **Item** Audiobooks played through the Audible app, and each listener’s place in the story was kept there.
 - **[Item](../shared.md#now-fe18013d)** Now
-- **Item** Audiobookshelf organises the audiobook files the family already has on the Core and remembers where each listener stopped.
+- **Item** The family’s audiobook files stay on the Core. Audiobookshelf tracks Jean’s and Sally’s progress separately through their own accounts.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
-- **Item** Add the audiobook files to the library
-- **Item** Press play on a phone by the pool
-- **Item** Pick up from the same place later
+- **Item** Open the audiobook in her own account
+- **Item** Resume at her saved position
+- **Item** Keep each listener’s progress separate
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
 - **Text** Audiobookshelf organises audiobooks and podcasts and remembers where each listener stopped.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
@@ -498,9 +500,9 @@
 - **[H3](../shared.md#weekend-25014bff)** Weekend
 - **[Item](../shared.md#s-8de0b3c4)** S
 - **[Text](../shared.md#steve-6f0773d2)** Steve
-- **Text** Saturday afternoon fills both chesterfields for the lake video.
+- **Text** After Jean’s recital, Saturday brings everyone together for a lake video.
 - **Link** Four summers ago at the lake
-- **Text** By the pool, two phones play the same audiobook.
+- **Text** Jean and Sally listen by the pool, each at her own place.
 - **Link** Two places in one audiobook
 - **[H2](../shared.md#the-home-36476585)** The home
 - **Text** A cascade of brick gables sits under a dark shingle roof, with twin chimneys. A white-columned porch waits at the top of the front steps. The ground floor is open and lined with books, and the pool garden runs down to the lake.
@@ -638,7 +640,7 @@
 - **[Link](../shared.md#next-family-540b4600)** Next family
 - **[Link](../shared.md#the-brennan-family-of-hollin-cross-518e3be4)** The Brennan family of Hollin Cross
 - **[H2](../shared.md#signoff-text)** UnCloud your life.
-- **Text** Which files would you bring home first? Compare app prices and privacy labels in Companion Hub.
+- **Text** Keep the family’s paperwork, projects and recordings at home. See Companion Core, or compare the apps and their privacy labels in Companion Hub.
 - **[Link](../shared.md#compare-alternatives)** Compare alternatives
 - **[Link](../shared.md#core-cta)** See Companion Core
 - **[Link](../shared.md#open-the-picture-at-full-size-f0d3b002)** Open the picture at full size
@@ -664,7 +666,7 @@
 - **[Text](../shared.md#names-owners-text)** Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied.
 - **[Text](../shared.md#names-logos-owners-text)** Product names, logos and brands are the property of their owners. Naming them does not imply endorsement.
 - **[Text](../shared.md#the-home-is-4fd2f4a6)** The home is
-- **[Link](../shared.md#seraphine-adc01c21)** Seraphine
+- **[Link](../shared.md#winthrop-farmhouse-4398af9c)** Winthrop Farmhouse
 - **[Text](../shared.md#2026-lifescope-inc-dba-companion-intel-3d9cef2e)** © 2026 LifeScope Inc., DBA Companion Intelligence.
 
 ## Metadata
@@ -715,6 +717,8 @@
 - **aria-label** Watch this moment, A signature in the chess hall
 - **[aria-label](../shared.md#open-a-larger-screenshot-companion-pla-7de28265)** Open a larger screenshot, Companion Planning
 - **[alt](../shared.md#companion-planning-today-view-with-a-s-6f55ac83)** Companion Planning Today view with a sample day in a browser
+- **[aria-label](../shared.md#paperless-ngx-on-companion-hub-opens-i-f9dfcb45)** Paperless-ngx on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#paperless-ngx-logo-b4eaf696)** Paperless-ngx logo
 - **[aria-label](../shared.md#code-server-on-companion-hub-opens-in-f57dd28e)** Code Server on Companion Hub (opens in a new tab)
 - **[alt](../shared.md#code-server-logo-98759484)** Code Server logo
 - **[aria-label](../shared.md#open-webui-on-companion-hub-opens-in-a-2ee7c78b)** Open WebUI on Companion Hub (opens in a new tab)
@@ -723,6 +727,9 @@
 - **[alt](../shared.md#bookstack-logo-325c8a00)** BookStack logo
 - **[aria-label](../shared.md#home-assistant-on-companion-hub-opens-47c23f25)** Home Assistant on Companion Hub (opens in a new tab)
 - **[alt](../shared.md#home-assistant-logo-71d79a32)** Home Assistant logo
+- **[aria-label](../shared.md#paperless-ngx-on-companion-hub-opens-i-f9dfcb45)** Paperless-ngx on Companion Hub (opens in a new tab)
+- **[alt](../shared.md#paperless-ngx-logo-b4eaf696)** Paperless-ngx logo
+- **aria-label** Watch this moment, Who last tuned Jean’s piano?
 - **[aria-label](../shared.md#code-server-on-companion-hub-opens-in-f57dd28e)** Code Server on Companion Hub (opens in a new tab)
 - **[alt](../shared.md#code-server-logo-98759484)** Code Server logo
 - **aria-label** Watch this moment, John codes the book catalogue
@@ -752,7 +759,7 @@
 - **aria-label** Watch this moment, Four summers ago at the lake
 - **[aria-label](../shared.md#habitica-on-companion-hub-opens-in-a-n-b30654bb)** Habitica on Companion Hub (opens in a new tab)
 - **[alt](../shared.md#habitica-logo-9e960985)** Habitica logo
-- **aria-label** Watch this moment, Steve’s bin day quest
+- **aria-label** Watch this moment, Bin day earns Steve points
 - **[aria-label](../shared.md#steam-headless-on-companion-hub-opens-79718ff7)** Steam Headless on Companion Hub (opens in a new tab)
 - **[alt](../shared.md#steam-headless-logo-3b4d354f)** Steam Headless logo
 - **aria-label** Watch this moment, Steam upstairs
@@ -781,9 +788,6 @@
 - **[aria-label](../shared.md#kokoro-on-companion-hub-opens-in-a-new-bd937d69)** Kokoro on Companion Hub (opens in a new tab)
 - **[alt](../shared.md#kokoro-logo-30dcb762)** Kokoro logo
 - **aria-label** Watch this moment, Jean listens for long sentences
-- **[aria-label](../shared.md#paperless-ngx-on-companion-hub-opens-i-f9dfcb45)** Paperless-ngx on Companion Hub (opens in a new tab)
-- **[alt](../shared.md#paperless-ngx-logo-b4eaf696)** Paperless-ngx logo
-- **aria-label** Watch this moment, The piano’s last tuning
 - **[aria-label](../shared.md#yuvomi-on-companion-hub-opens-in-a-new-99daae27)** Yuvomi on Companion Hub (opens in a new tab)
 - **[alt](../shared.md#yuvomi-logo-8d4404ec)** Yuvomi logo
 - **aria-label** Watch this moment, Planning dinner around the dentist

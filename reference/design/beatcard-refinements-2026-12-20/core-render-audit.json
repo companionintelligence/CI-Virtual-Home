@@ -1,0 +1,218 @@
+{
+  "views": [
+    {
+      "version": "original",
+      "mode": "desktop",
+      "refinement": [],
+      "calls": 1,
+      "triangles": 1,
+      "clip": {
+        "x": 293,
+        "y": 544,
+        "width": 379,
+        "height": 242
+      },
+      "overflow": false
+    },
+    {
+      "version": "original",
+      "mode": "mobile",
+      "refinement": [],
+      "calls": 1,
+      "triangles": 1,
+      "clip": {
+        "x": 105,
+        "y": 158,
+        "width": 179,
+        "height": 124
+      },
+      "overflow": false
+    },
+    {
+      "version": "refined",
+      "mode": "desktop",
+      "refinement": [
+        {
+          "finish": "chalk",
+          "pose": "prone",
+          "perforatedPanels": 3,
+          "meshCount": 146,
+          "trianglesBeforeBevel": 4427,
+          "beforeSize": [
+            0.2104999999999997,
+            0.09400000188313395,
+            0.23380000000000006
+          ],
+          "afterSize": [
+            0.2104999999999997,
+            0.09400000188313395,
+            0.23380000000000006
+          ],
+          "sizeDelta": [
+            0,
+            0,
+            0
+          ],
+          "power": 1
+        }
+      ],
+      "calls": 1,
+      "triangles": 1,
+      "clip": {
+        "x": 293,
+        "y": 544,
+        "width": 379,
+        "height": 242
+      },
+      "overflow": false
+    },
+    {
+      "version": "refined",
+      "mode": "mobile",
+      "refinement": [
+        {
+          "finish": "chalk",
+          "pose": "prone",
+          "perforatedPanels": 3,
+          "meshCount": 146,
+          "trianglesBeforeBevel": 4427,
+          "beforeSize": [
+            0.2104999999999997,
+            0.09400000188313395,
+            0.23380000000000006
+          ],
+          "afterSize": [
+            0.2104999999999997,
+            0.09400000188313395,
+            0.23380000000000006
+          ],
+          "sizeDelta": [
+            0,
+            0,
+            0
+          ],
+          "power": 1
+        }
+      ],
+      "calls": 1,
+      "triangles": 1,
+      "clip": {
+        "x": 105,
+        "y": 158,
+        "width": 179,
+        "height": 124
+      },
+      "overflow": false
+    }
+  ],
+  "factoryVariants": [
+    {
+      "finish": "chalk",
+      "pose": "prone",
+      "perforatedPanels": 3,
+      "meshCount": 146,
+      "trianglesBeforeBevel": 4427,
+      "beforeSize": [
+        0.23380000000000006,
+        0.09400000188313425,
+        0.21049999999999996
+      ],
+      "afterSize": [
+        0.23380000000000006,
+        0.09400000188313425,
+        0.21049999999999996
+      ],
+      "sizeDelta": [
+        0,
+        0,
+        0
+      ],
+      "power": 1,
+      "poweredOff": true,
+      "poweredOn": true,
+      "fanMoves": true,
+      "anchorsFinite": true
+    },
+    {
+      "finish": "chalk",
+      "pose": "upright",
+      "perforatedPanels": 3,
+      "meshCount": 142,
+      "trianglesBeforeBevel": 4235,
+      "beforeSize": [
+        0.09075000179465867,
+        0.23380000000000006,
+        0.21049999999999996
+      ],
+      "afterSize": [
+        0.09075000179465867,
+        0.23380000000000006,
+        0.21049999999999996
+      ],
+      "sizeDelta": [
+        0,
+        0,
+        0
+      ],
+      "power": 1,
+      "poweredOff": true,
+      "poweredOn": true,
+      "fanMoves": true,
+      "anchorsFinite": true
+    },
+    {
+      "finish": "charcoal",
+      "pose": "prone",
+      "perforatedPanels": 3,
+      "meshCount": 146,
+      "trianglesBeforeBevel": 4427,
+      "beforeSize": [
+        0.23380000000000006,
+        0.09400000188313425,
+        0.21049999999999996
+      ],
+      "afterSize": [
+        0.23380000000000006,
+        0.09400000188313425,
+        0.21049999999999996
+      ],
+      "sizeDelta": [
+        0,
+        0,
+        0
+      ],
+      "power": 1,
+      "poweredOff": true,
+      "poweredOn": true,
+      "fanMoves": true,
+      "anchorsFinite": true
+    },
+    {
+      "finish": "charcoal",
+      "pose": "upright",
+      "perforatedPanels": 3,
+      "meshCount": 142,
+      "trianglesBeforeBevel": 4235,
+      "beforeSize": [
+        0.09075000179465867,
+        0.23380000000000006,
+        0.21049999999999996
+      ],
+      "afterSize": [
+        0.09075000179465867,
+        0.23380000000000006,
+        0.21049999999999996
+      ],
+      "sizeDelta": [
+        0,
+        0,
+        0
+      ],
+      "power": 1,
+      "poweredOff": true,
+      "poweredOn": true,
+      "fanMoves": true,
+      "anchorsFinite": true
+    }
+  ]
+}

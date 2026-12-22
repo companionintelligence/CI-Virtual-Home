@@ -1,4 +1,4 @@
-"""Seraphine 02–10. Illustrated objects in local story time."""
+"""Winthrop 02–10. Illustrated objects in local story time."""
 from contextlib import contextmanager
 from math import cos, sin, pi, tau
 

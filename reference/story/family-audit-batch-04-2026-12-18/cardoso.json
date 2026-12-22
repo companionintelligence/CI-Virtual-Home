@@ -1,0 +1,426 @@
+{
+  "family": "cardoso",
+  "home": "Grey Starter Cottage",
+  "sourceHome": "starter18k",
+  "overview": "Reviewed all 24 authored stops, the three members and two agent configurations, all dialogue, capabilities, author notes and closing, ten derived scene scripts, three current character-ad plans and the eight-beat film selection. The loving family premise fits: Beatriz coordinates charity volunteers, Tiago manages home and school arrangements, and six-year-old Leo enjoys stories, puzzles, cooking with an adult and garden discoveries. The main changes concern digital personas, audio and photo handoffs, explicit password sharing, bounded configuration claims and the closing destination. Both contact sheets and selected full frames were inspected independently of automation verdicts. bedroom-rota is indoors at the family bedroom desk, with the garden beyond the glazing; it is not a terrace or rooftop scene.",
+  "strengths": [
+    "The established occupations and ages motivate the actions without cultural assumptions, income claims or stereotypes. Both parents contribute, and adult participation supports Leo's activities.",
+    "The snail thread connects Tiago's invented story, Leo's tent play, Tiago recording his own voice and a garden discovery. The AudioMass recording is a sensible separate example, not evidence of voice cloning or an asserted Kokoro integration.",
+    "Obsidian notes are explicitly copied into a message and Beatriz checks and sends the resulting draft. Planka supplies a distinct, manually maintained rota board; no automatic synchronization is claimed.",
+    "Grocy supplies the pantry count, KitchenOwl the shared shopping list and Yuvomi the family calendar. Their separate manual actions are coherent despite overlapping product features.",
+    "BentoPDF is correctly described as running in the browser, and its author note avoids claiming that edited files are stored on the Core. Pi-hole is explicitly scoped to DNS and known domains, rather than every video advert or parental control.",
+    "The loft bed, play tent, kitchen range, breakfast bar and fenced garden have real scene support. First-run family participation is valid; an unattributed First run header is a phase label, not an actor badge.",
+    "Transport and installation disclosures exist in source. The exact scene-05 derived part also includes the chosen-chat-service note; this audit does not claim the renderer omitted it. No invented savings or total-cost comparison is needed."
+  ],
+  "sources": [
+    {
+      "label": "Wallos official README: recurring payments and notifications",
+      "url": "https://github.com/ellite/Wallos#features",
+      "verifies": "Supports manual subscription/payment tracking and configurable upcoming-payment notifications. Its logo search can contact external sites. Establishes product fit for the broadband review in cardoso-05, not delivery of a configured household reminder, cancellation, negotiation or savings. The packaged container and persistent database were inspected, not run."
+    },
+    {
+      "label": "Kokoro-FastAPI v0.6.0 README, matching the packaged release tag",
+      "url": "https://raw.githubusercontent.com/remsky/Kokoro-FastAPI/v0.6.0/README.md",
+      "verifies": "Documents text-to-speech audio generation, a browser interface and output files/streams. The Hub package uses the CPU v0.6.0 image and redirects its web entry to /web/. Supports Tiago supplying text in cardoso-03; does not establish a Core speaker, playback device, saved family archive or tested playback session."
+    },
+    {
+      "label": "Home Assistant: Scenes",
+      "url": "https://www.home-assistant.io/integrations/scene/",
+      "verifies": "Scenes apply saved states to configured entities, including multiple lights. Supports the puzzle-light task in cardoso-04. Does not make ordinary lamps controllable or prove their integrations. The Hub package lacks default USB/Bluetooth/D-Bus host access; its separate Matter server uses host networking. No lamp pairing or scene was tested."
+    },
+    {
+      "label": "PhotoPrism: moving files and albums from Google Photos",
+      "url": "https://docs.photoprism.app/user-guide/use-cases/google/",
+      "verifies": "Documents Takeout export, downloading/extracting files and indexing/importing them. Album structures are not automatically imported by that process. Supports a deliberate prior move of garden pictures in cardoso-07, but not automatic album migration, live Google Photos synchronization or a new photograph arriving without an upload/import. The package persists originals and library data on the host."
+    },
+    {
+      "label": "Vaultwarden official README: clients, organizations and collections",
+      "url": "https://github.com/dani-garcia/vaultwarden#features",
+      "verifies": "Identifies an unofficial Bitwarden-compatible server with personal vaults, organizations, collections and password sharing. Establishes that the household-sharing premise in cardoso-06 is supported, not that Beatriz's private entry is automatically visible to Tiago or that the installed client/server pair has been verified."
+    },
+    {
+      "label": "Bitwarden: Share Items",
+      "url": "https://bitwarden.com/help/sharing/",
+      "verifies": "Explains explicit placement in a shared context and access permissions. Supports distinguishing personal storage from sharing in cardoso-06. Current Bitwarden terminology and extra sharing features must not be assumed to match every Vaultwarden version; recommend only the established organization/collection sharing flow after checking the installed pair. No paid Bitwarden plan is inferred."
+    },
+    {
+      "label": "Pi-hole: Post-Install DNS configuration",
+      "url": "https://docs.pi-hole.net/main/post-install/",
+      "verifies": "Explains router/DHCP or individual-client configuration so devices use Pi-hole for DNS. Supports keeping living-cartoon's explicit router action. It does not prove effective DNS routing, blocking on this television or removal of adverts served from a video's own domain."
+    }
+  ],
+  "findings": [
+    {
+      "id": "cardoso-01",
+      "priority": "P1",
+      "location": "Both companion records; ftue-hello; bedroom-rota; kitchen-reply; inherited scene-05 and film narration",
+      "issue": "The source assigns two agents personal names and personality traits, then repeats those identities in a title, bodies and spoken introduction. The generic rendered 'with the agent' badge does not remove the named copy visible in the captures or inherited by plans.",
+      "recommendation": "Remove companion name and personality fields and replace every prose identity with an operational agent reference. Retain Hermes as the product, human names, IDs, bounded drafting jobs, voice/runtime/memory settings and the read/check/send limits. Keep the volunteer and playdate motivations and human decisions; remove the self-naming introduction rather than giving the software a new persona.",
+      "evidence": [
+        "content/families/cardoso.json:28",
+        "content/families/cardoso.json:31",
+        "content/families/cardoso.json:50",
+        "content/families/cardoso.json:53",
+        "content/families/cardoso.json:256",
+        "content/families/cardoso.json:262",
+        "content/families/cardoso.json:294",
+        "content/families/cardoso.json:739",
+        "reference/story/family-audit-batch-04-2026-12-18/script-snapshot.json:242",
+        "/home/liam/Desktop/Featured family script review/Batch 04 - 2026-12-18/screenshots/cardoso/frames.json:483"
+      ]
+    },
+    {
+      "id": "cardoso-02",
+      "priority": "P2",
+      "location": "kitchen-reply local-model claim; both agent jobs and author notes",
+      "issue": "The playdate body positively attributes inference to the Core's local model. The inspected Hermes package supports a local backend and authorized messaging IDs, but also other providers; neither this household's selected backend nor both accounts' authorization is evidenced. This is an unverified configuration, not an established product failure. Existing transport notes already disclose the separate chat service.",
+      "recommendation": "Keep the draft/read/send workflow. Qualify local inference with concise configured-backend wording or a short author note, and retain the chosen-chat-service disclosure. Leave authorization for both parents and actual local inference under Verify; do not promise that charity or school messages never leave the home or imply direct access to their other apps.",
+      "evidence": [
+        "content/families/cardoso.json:30",
+        "content/families/cardoso.json:38",
+        "content/families/cardoso.json:52",
+        "content/families/cardoso.json:60",
+        "content/families/cardoso.json:739",
+        "content/families/cardoso.json:743",
+        "content/families/cardoso.json:887",
+        "/home/liam/devel/ci/CI-Marketplace/apps/ci-hermes/config.json:15",
+        "/home/liam/devel/ci/CI-Marketplace/apps/ci-hermes/config.json:60"
+      ]
+    },
+    {
+      "id": "cardoso-03",
+      "priority": "P2",
+      "location": "kids-snail; outro-street; author note; scene-02; Leo ad; film",
+      "issue": "Kokoro correctly reads Tiago's supplied story, but 'reads it aloud from the Core' leaves generation and audible playback collapsed together. The outro repeats the ambiguity, while the author note explicitly leaves the playback device unspecified. The tent is visible in both formats; there is no demonstrated audio output or evidence of a Core speaker. This is wording ambiguity, not proof that playback is impossible.",
+      "recommendation": "Make Tiago generate the story audio with Kokoro and play it for Leo through his existing phone/browser. Describe the Core's hosting or audio-generation role in the outro without assigning it a built-in speaker or unproved automatic archive. Keep Tiago as the story's author and preserve the distinct AudioMass recording example; update the contradictory omission in the author note.",
+      "evidence": [
+        "content/families/cardoso.json:194",
+        "content/families/cardoso.json:453",
+        "content/families/cardoso.json:471",
+        "content/families/cardoso.json:607",
+        "content/families/cardoso.json:872",
+        "content/families/cardoso.json:886",
+        "/home/liam/devel/ci/CI-Marketplace/apps/kokoro/config.json:12",
+        "/home/liam/devel/ci/CI-Marketplace/apps/kokoro/docker-compose.json:6",
+        "content/story/ads.json:1839",
+        "reference/story/family-audit-batch-04-2026-12-18/script-snapshot.json:158",
+        "/home/liam/Desktop/Featured family script review/Batch 04 - 2026-12-18/screenshots/cardoso/frames.json:888"
+      ]
+    },
+    {
+      "id": "cardoso-04",
+      "priority": "P2",
+      "location": "kids-lamps capability/body/author note; scene-09",
+      "issue": "Both lamp types exist in the Kids Zone, but a saved Home Assistant scene requires compatible, configured light entities. The full frames focus on the children's table and blocks; they do not show a lamp changing state. The existing network-only note is useful but does not establish connectivity or local control for these particular lamps.",
+      "recommendation": "Retain Tiago helping Leo's puzzle and the two existing lamps. Scope the action to a scene for connected, configured lamps, with a concise note that compatibility and local integration need verification. Do not introduce a hub, Zigbee hardware, cloud-free guarantee or new demonstration. Keep the actual lamp setup under Verify.",
+      "evidence": [
+        "content/families/cardoso.json:491",
+        "content/families/cardoso.json:509",
+        "content/families/cardoso.json:891",
+        "content/houses/starter18k.json:1371",
+        "content/houses/starter18k.json:1404",
+        "/home/liam/devel/ci/CI-Marketplace/apps/home-assistant/config.json:18",
+        "/home/liam/devel/ci/CI-Marketplace/apps/home-assistant/docker-compose.json:28",
+        "reference/story/family-audit-batch-04-2026-12-18/script-snapshot.json:363",
+        "/home/liam/Desktop/Featured family script review/Batch 04 - 2026-12-18/screenshots/cardoso/frames.json:969"
+      ]
+    },
+    {
+      "id": "cardoso-05",
+      "priority": "P2",
+      "location": "bedroom-renewals capability/body; scene-01; Beatriz ad; film",
+      "issue": "Manual broadband renewal tracking is a good Wallos task and no savings are invented. A delivered reminder nevertheless requires a saved due date, lead time and configured notification route; entering a subscription alone is not evidence that those are ready. 'Every subscription' also obscures that these are records Beatriz adds.",
+      "recommendation": "Describe the household renewals Beatriz records and the reminder she sets. Keep the human choice about renewing, and retain the note about optional external logo requests. Verify notification settings/delivery separately; keep the Rocket Money comparison specific to tracking and reminders, without promising bank discovery, negotiation or cancellation.",
+      "evidence": [
+        "content/families/cardoso.json:425",
+        "content/families/cardoso.json:435",
+        "content/families/cardoso.json:889",
+        "/home/liam/devel/ci/CI-Marketplace/apps/wallos/config.json:16",
+        "/home/liam/devel/ci/CI-Marketplace/apps/wallos/docker-compose.json:6",
+        "content/story/ads.json:1683",
+        "reference/story/family-audit-batch-04-2026-12-18/script-snapshot.json:128"
+      ]
+    },
+    {
+      "id": "cardoso-06",
+      "priority": "P2",
+      "location": "kitchen-vault",
+      "issue": "Saving a school sign-in in Beatriz's vault does not by itself make it visible in Tiago's Bitwarden client. The body omits the intentional sharing/access step. Vaultwarden supports it, but there is no evidence of a household organization/collection or clients connected to this server.",
+      "recommendation": "Say that Beatriz saves the school sign-in as a deliberately shared household entry that Tiago can access. Keep private/charity credentials outside that statement. Put server/client compatibility, shared access and sync under Verify in a concise note; do not suggest all passwords automatically become communal or add an interaction panel.",
+      "evidence": [
+        "content/families/cardoso.json:696",
+        "content/families/cardoso.json:708",
+        "/home/liam/devel/ci/CI-Marketplace/apps/vaultwarden/config.json:17",
+        "/home/liam/devel/ci/CI-Marketplace/apps/vaultwarden/docker-compose.json:6",
+        "/home/liam/Desktop/Featured family script review/Batch 04 - 2026-12-18/screenshots/cardoso/frames.json:1455"
+      ]
+    },
+    {
+      "id": "cardoso-07",
+      "priority": "P2",
+      "location": "garden-snail; scene-04; selected film beat",
+      "issue": "The physical snail becomes an album item without Tiago taking and adding its photograph. The prior garden-album move is plausible history, not a confirmed automatic integration; PhotoPrism's ordinary Takeout import does not automatically recreate Google album structures. Full frames show the rear patio, fence and planted borders, not a photographed snail or an app import.",
+      "recommendation": "Keep Leo's discovery and the existing garden. Make Tiago take and upload/add the snail photograph to their garden album. Describe the earlier move as importing selected garden pictures and organizing them locally if it remains necessary; do not imply live Google Photos sync or automatic album preservation. Leave the actual import and library state unverified.",
+      "evidence": [
+        "content/families/cardoso.json:813",
+        "content/families/cardoso.json:892",
+        "/home/liam/devel/ci/CI-Marketplace/apps/photoprism/config.json:15",
+        "/home/liam/devel/ci/CI-Marketplace/apps/photoprism/docker-compose.json:6",
+        "reference/story/family-audit-batch-04-2026-12-18/script-snapshot.json:212",
+        "/home/liam/Desktop/Featured family script review/Batch 04 - 2026-12-18/screenshots/cardoso/frames.json:1698"
+      ]
+    },
+    {
+      "id": "cardoso-08",
+      "priority": "P2",
+      "location": "closing.body versus closing.cta",
+      "issue": "The closing invites viewers to browse the Companion Hub store, but the unchanged button says See Companion Core and opens the Core hardware page. This is a confirmed copy/destination mismatch even though the app examples themselves fit.",
+      "recommendation": "Replace the store-browsing invitation with a succinct invitation to see the Companion Core and the household benefits just shown. Preserve the exact CTA label and destination. Do not add a price promise, inferred savings, universal privacy guarantee or the engine-supplied signoff.",
+      "evidence": [
+        "content/families/cardoso.json:878",
+        "content/families/cardoso.json:880",
+        "content/families/cardoso.json:881"
+      ]
+    }
+  ],
+  "stops": [
+    {
+      "id": "ftue-delivery", "verdict": "Keep",
+      "characterFit": "Tiago carries the delivery while Beatriz clears their established work desk; both contribute warmly.",
+      "appFit": "Hardware arrival introduces the shared Core without an app-operation claim.",
+      "sceneFit": "Frame 01 shows the entry/interior approach and bedroom beyond, not an animated parcel delivery.",
+      "issue": "No substantive copy contradiction. Narrated arrival need not be physically reenacted.",
+      "recommendation": "Retain the family participation and setup order; do not present the caption as a hardware demonstration.", "findings": []
+    },
+    {
+      "id": "ftue-unbox", "verdict": "Keep",
+      "characterFit": "Leo carries the guide while his father lifts the Core, a plausible six-year-old's contribution.",
+      "appFit": "Lists setup items without claiming software results.",
+      "sceneFit": "Frame 02 establishes the bedroom desk and Core; packaging and people are narrated offscreen.",
+      "issue": "The generic First run phase header is valid with named family participants.",
+      "recommendation": "Keep the human setup action and existing controls.", "findings": []
+    },
+    {
+      "id": "ftue-plug-in", "verdict": "Keep",
+      "characterFit": "Beatriz handles the cable and Leo presses the button with her present.",
+      "appFit": "The device's setup network is a setup premise, not evidence of any installed app.",
+      "sceneFit": "Frame 03 closely shows the Core on the only desk; no button animation is demonstrated.",
+      "issue": "The named child action is coherent with Beatriz's participation and setup attribution.",
+      "recommendation": "Retain the concise shared setup action.", "findings": []
+    },
+    {
+      "id": "ftue-join", "verdict": "Keep",
+      "characterFit": "Tiago completes the adult phone setup.",
+      "appFit": "Joining the setup network precedes choosing the home network; the phone checklist agrees with the body.",
+      "sceneFit": "Frame 04 shows the Core; the phone UI rows are illustrative copy, not a live Wi-Fi settings session.",
+      "issue": "No editorial contradiction; real network onboarding was not tested.",
+      "recommendation": "Keep the order and the existing phone instruction rows.", "findings": []
+    },
+    {
+      "id": "ftue-pick", "verdict": "Keep",
+      "characterFit": "Beatriz chooses the drafting runtime and the family chooses planning and grocery tools.",
+      "appFit": "Hermes, Yuvomi and KitchenOwl fit their later, distinct tasks; the installation-internet disclosure is present.",
+      "sceneFit": "Frame 05 remains at the Core desk; the store list is caption UI, not an installed app session.",
+      "issue": "Choosing/installing apps is sound; this frame does not establish subsequent account or provider configuration.",
+      "recommendation": "Keep the choices and sacred disclosure. Address actual messaging/model setup through cardoso-02 rather than rewriting warm setup participation.", "findings": []
+    },
+    {
+      "id": "ftue-hello", "verdict": "Revise",
+      "characterFit": "Beatriz's first drafting exchange fits the coordinator's role.",
+      "appFit": "Hermes supports messaging after authorization; the chat-transport note correctly remains separate from local inference.",
+      "sceneFit": "Frame 06 shows the desk/Core and still visibly carries the legacy identity; the generic badge does not resolve it.",
+      "issue": "The title, body and spoken greeting name/personify the agent; the actual account/backend remains unverified.",
+      "recommendation": "Use an unnamed agent and a short operational greeting. Preserve Beatriz, product naming, disclosure and IDs; scope setup in notes.", "findings": ["cardoso-01", "cardoso-02"]
+    },
+    {
+      "id": "bedroom-rota", "verdict": "Revise",
+      "characterFit": "A charity coordinator uses her rota notes, checks volunteer names and sends the message herself.",
+      "appFit": "Explicit copying from Obsidian into the Hermes message avoids implying automatic vault access or sending.",
+      "sceneFit": "07-desktop.jpg and 07-mobile.jpg show the indoor bedroom desk, Core, monitor and bed. The garden is beyond full-height glazing; the baked pose resolves role core on l1, not a roof or terrace.",
+      "issue": "Only the legacy agent identity needs copy correction; the supplied desk scene and manual tool handoff are sound.",
+      "recommendation": "Replace the name with an operational agent reference and keep the copy/check/send action. Retain the chat note in the source and scene-05 part.", "findings": ["cardoso-01"]
+    },
+    {
+      "id": "bedroom-story", "verdict": "Keep",
+      "characterFit": "An afternoon story is suitable for Leo, aged six; no own-device ownership is invented.",
+      "appFit": "Audiobookshelf progress/resume fits a supplied audiobook. The Audible mapping need not imply access to Audible's subscription catalogue.",
+      "sceneFit": "08-desktop.jpg clearly shows the raised loft bed, with the double bed in the foreground; this is not a mistaken double-bed annotation.",
+      "issue": "No substantive conflict; narrated listening is not demonstrated audio playback.",
+      "recommendation": "Keep the resume task and loft-bed wording; retain the comparison only for hosting/listening to available files.", "findings": []
+    },
+    {
+      "id": "bedroom-forms", "verdict": "Keep",
+      "characterFit": "Beatriz handling a swimming form is ordinary family administration, separate from charity work.",
+      "appFit": "Browser-side scan/PDF assembly fits BentoPDF; the source correctly avoids asserting saved output on the Core.",
+      "sceneFit": "Frame 09 focuses on the double bed in the shared bedroom, matching 'edge of the bed'; the portable browser is offscreen.",
+      "issue": "No storage or integration contradiction in this body. General module downloads are not document uploads.",
+      "recommendation": "Keep the browser-processing wording and author note; do not broaden it to total offline operation or automatic server storage.", "findings": []
+    },
+    {
+      "id": "bedroom-shifts", "verdict": "Keep",
+      "characterFit": "Beatriz follows up the volunteer vacancy and updates the rota herself.",
+      "appFit": "Planka's board/card workflow suits a volunteer rota; no Obsidian-to-Planka synchronization is asserted.",
+      "sceneFit": "Frame 10 shows the bedroom desk and Core, with the garden outside the glazing.",
+      "issue": "This pays off the Thursday vacancy. Before-lunch, after-lunch and Sunday vignettes do not establish a single continuously chronological day.",
+      "recommendation": "Keep the manual board update and unresolved Saturday shift; do not force separate family examples into one day's timeline.", "findings": []
+    },
+    {
+      "id": "bedroom-renewals", "verdict": "Verify",
+      "characterFit": "Beatriz reviewing a household bill is compatible with her organizing role and does not imply professional financial advice.",
+      "appFit": "Wallos fits records and renewal reminders; reminder settings/delivery remain unverified.",
+      "sceneFit": "Frame 11 shows her bedroom desk, not a financial-app screen or proof of a notification.",
+      "issue": "The reminder is assumed ready and the capability says every subscription, though the task depends on records and settings.",
+      "recommendation": "Mention recording renewals and setting the reminder, preserve her decision, and verify the route separately. No saving figure or cancellation promise.", "findings": ["cardoso-05"]
+    },
+    {
+      "id": "kids-snail", "verdict": "Revise",
+      "characterFit": "Tiago invents/types the story while Leo plays in the tent; the child does not operate an adult AI workflow.",
+      "appFit": "Kokoro generates speech from supplied text. Browser playback is plausible but not demonstrated.",
+      "sceneFit": "Frame 12 clearly shows the play tent on both devices; no audio device or sound output is established by the image.",
+      "issue": "Generation and audible playback are compressed into a Core reading aloud.",
+      "recommendation": "Have Tiago generate the audio and play it through his existing phone/browser, keeping his authorship and Leo's tent activity.", "findings": ["cardoso-03"]
+    },
+    {
+      "id": "kids-lamps", "verdict": "Verify",
+      "characterFit": "Leo requests light for a puzzle and Tiago handles the scene; the adult action serves the child's activity.",
+      "appFit": "Home Assistant supports multi-light scenes after compatible entities are configured; the package does not prove this pairing.",
+      "sceneFit": "Both lamps exist in Kids Zone JSON. Frames 13 desktop/mobile emphasize the table, rug and blocks; neither demonstrates a lamp state change.",
+      "issue": "Physical props and a capability description do not establish connected lamps or local integrations.",
+      "recommendation": "Scope the wording to connected/configured lamps and retain actual scene/device verification as outstanding, without new hardware or interaction.", "findings": ["cardoso-04"]
+    },
+    {
+      "id": "living-cartoon", "verdict": "Keep",
+      "characterFit": "Tiago makes a network setting while Leo settles for a nature programme; no parental surveillance motive is invented.",
+      "appFit": "Pi-hole's DNS role and known-domain limit are explicit, consistent with official setup documentation.",
+      "sceneFit": "Frame 14 establishes the living-room sofa. A static set does not demonstrate router configuration or programme playback.",
+      "issue": "No claim that Pi-hole removes all TV adverts, replaces content filtering or makes all traffic private.",
+      "recommendation": "Keep the explicit router/DNS action and bounded blocking claim. Actual routing remains untested, without making that a product failure.", "findings": []
+    },
+    {
+      "id": "living-film", "verdict": "Keep",
+      "characterFit": "Beatriz and Leo watching his earlier milestones is affectionate and consistent with the established family.",
+      "appFit": "Jellyfin can serve the family's own videos to a compatible client; no licensed Plex or streaming catalogue is promised.",
+      "sceneFit": "Frame 15 shows the living-room television and seating. The blank/static TV does not display the asserted home video.",
+      "issue": "Narrated family viewing is plausible; files, TV client and playback have not been verified.",
+      "recommendation": "Keep the own-home-video example; do not describe the capture as evidence of streaming or universal screen compatibility.", "findings": []
+    },
+    {
+      "id": "living-snail", "verdict": "Keep",
+      "characterFit": "Tiago records his own line because Leo wants Dad's voice; this complements the earlier synthesized reading.",
+      "appFit": "AudioMass recording, trimming a cough and downloading the result are appropriate browser-audio tasks.",
+      "sceneFit": "Frame 16 shows the living-room seating. The authored laptop is offscreen; a new visible workstation is not required.",
+      "issue": "The text does not promise voice cloning, automatic Kokoro transfer or server-side storage.",
+      "recommendation": "Keep the separate recording vignette and explicit laptop download.", "findings": []
+    },
+    {
+      "id": "kitchen-list", "verdict": "Keep",
+      "characterFit": "Tiago checks food at home and Beatriz adds an item from her desk, giving both parents a useful contribution.",
+      "appFit": "The manual pantry check in Grocy and separate KitchenOwl additions are credible; shared list use does not imply automatic cross-app stock sync.",
+      "sceneFit": "Frame 17 shows the actual kitchen fridge/counters; the desk contribution is explicitly offscreen.",
+      "issue": "No need to consolidate overlapping apps or invent an integration to explain the two manual steps.",
+      "recommendation": "Keep the pantry-to-list handoff and the existing with-app metadata/chips.", "findings": []
+    },
+    {
+      "id": "kitchen-week", "verdict": "Keep",
+      "characterFit": "Beatriz adds the school event and Tiago reschedules shopping; the Tiago attribution fits his resulting action.",
+      "appFit": "Yuvomi's family planner/calendar is well matched, distinct from pantry and grocery records.",
+      "sceneFit": "18-desktop.jpg shows the real breakfast-bar unit by the dining area. Mobile emphasizes its near side; it is not a fabricated second island.",
+      "issue": "Shared calendar participation is sensible and does not assert automatic school-calendar import or unattended scheduling.",
+      "recommendation": "Keep the family coordination example in the tour, scene-03, Tiago ad and film.", "findings": []
+    },
+    {
+      "id": "kitchen-vault", "verdict": "Revise",
+      "characterFit": "Both parents having authorized access to the selected school login has a concrete household purpose.",
+      "appFit": "Vaultwarden supports compatible Bitwarden clients and deliberate organization/collection sharing, not automatic access to another person's private vault.",
+      "sceneFit": "Frame 19 shows kitchen counters and cupboards; the phone and vault interface are offscreen.",
+      "issue": "The body jumps from Beatriz saving a credential to Tiago finding it without stating shared access.",
+      "recommendation": "Explicitly choose a shared household entry and retain client/server/access verification in concise notes. No new panel or blanket communal-password claim.", "findings": ["cardoso-06"]
+    },
+    {
+      "id": "kitchen-reply", "verdict": "Revise",
+      "characterFit": "Tiago chooses the playdate and reads/sends both replies; decision and approval remain human.",
+      "appFit": "Drafting from supplied instructions fits Hermes after provider/channel setup. The transport disclosure is present.",
+      "sceneFit": "Frame 20 remains in the kitchen; it demonstrates caption navigation, not a live inbox or model session.",
+      "issue": "The legacy persona is repeated and local inference is stated as established despite missing household configuration evidence.",
+      "recommendation": "Use an unnamed drafting agent, preserve the choice and human review, and scope the selected local backend/authentication in concise notes.", "findings": ["cardoso-01", "cardoso-02"]
+    },
+    {
+      "id": "kitchen-recipe", "verdict": "Keep",
+      "characterFit": "Leo chooses supper and hands over tins while Tiago reads and handles cooking, suitable adult-supported participation at six.",
+      "appFit": "A family cookbook organized in BookStack's books/pages fits its knowledge-base model; no meal generation or grocery automation is claimed.",
+      "sceneFit": "Frame 21 shows the real range/hob. The digital cookbook is narrated offscreen, not a missing physical book prop.",
+      "issue": "No role, age or app mismatch.",
+      "recommendation": "Keep the shared cooking example and manual reading action.", "findings": []
+    },
+    {
+      "id": "garden-snail", "verdict": "Revise",
+      "characterFit": "Leo's discovery and Tiago documenting it extend their established story interest without adding biography.",
+      "appFit": "PhotoPrism fits an imported/local garden photo library; a new picture needs an explicit human capture/upload step.",
+      "sceneFit": "22-desktop.jpg and 22-mobile.jpg show the back patio, picnic table, fence and planted borders. They do not show an individual snail, uploaded picture or album UI.",
+      "issue": "The physical-to-digital handoff is omitted, and the earlier album move should not be read as automatic album migration or ongoing Google synchronization.",
+      "recommendation": "Make Tiago take/add the photograph and, if retaining the move, describe selected imported garden pictures organized in their local album.", "findings": ["cardoso-07"]
+    },
+    {
+      "id": "garden-water", "verdict": "Keep",
+      "characterFit": "Leo chooses a spot and Tiago records it; a small shared garden decision fits both characters.",
+      "appFit": "Memos is appropriate for a quick location note; no sensor, horticultural advice or watering integration is claimed.",
+      "sceneFit": "23-desktop.jpg shows the fenced rear garden and leafy borders. It does not identify the newly arrived potted fern; that placement is narrated offscreen, rather than a demonstrated prop change.",
+      "issue": "The stable internal water ID need not literally describe the final placement action. No scene rewrite is needed.",
+      "recommendation": "Keep the plain human note-taking vignette and garden anchor; do not infer irrigation automation or invent a new visible plant.", "findings": []
+    },
+    {
+      "id": "outro-street", "verdict": "Revise",
+      "characterFit": "The story and garden photos give the family a warm shared payoff; an outro may name Beatriz without member attribution.",
+      "appFit": "Hosting family photos and generating story audio are plausible roles, but audible output should not be assigned to the Core itself.",
+      "sceneFit": "Frame 24 shows the cottage exterior. Mentioning the established indoor desk in a recap is valid; no indoor actor needs rendering here.",
+      "issue": "The Core-reading-aloud ambiguity recurs in the recap.",
+      "recommendation": "Recap their story audio and uploaded garden photos with a clear hosting/generation role. Preserve the warm family reference and exterior endpoint.", "findings": ["cardoso-03", "cardoso-07"]
+    }
+  ],
+  "videos": [
+    {"number": 1, "id": "cardoso-scene-01-bedroom-renewals", "verdict": "Verify", "issue": "The exact Wallos part inherits the configured-reminder assumption. The 15-second plan is a derived script, not verified rendered media.", "recommendation": "Clarify records and the reminder Beatriz sets; retain the tracking-only comparison and verify delivery separately.", "findings": ["cardoso-05"]},
+    {"number": 2, "id": "cardoso-scene-02-kids-snail", "verdict": "Revise", "issue": "The inherited body collapses Kokoro audio generation and playback from the Core. The tent setting is visually supported.", "recommendation": "Carry through Tiago generating and playing the audio via his existing phone/browser; retain no replaces chip and the fictional-scene disclosure.", "findings": ["cardoso-03"]},
+    {"number": 3, "id": "cardoso-scene-03-kitchen-week", "verdict": "Keep", "issue": "The exact hook/body, Yuvomi chip and Core end card fit the shared calendar action. No external calendar integration is asserted.", "recommendation": "Keep the breakfast-bar and school-trip example; treat duration as planned timing rather than tested playback.", "findings": []},
+    {"number": 4, "id": "cardoso-scene-04-garden-snail", "verdict": "Revise", "issue": "The cut inherits the missing photograph/upload handoff and potentially overreads album transfer. The garden image is contextual, not an app demo.", "recommendation": "Carry through the human photo addition and selected-picture import wording, preserving apps, path, comparison and current end card.", "findings": ["cardoso-07"]},
+    {"number": 5, "id": "cardoso-scene-05-bedroom-rota", "verdict": "Revise", "issue": "The current part still names the agent. Its chat-service note and comparison chips are present. Both captured views show the indoor desk despite the garden outside.", "recommendation": "Replace only the agent identity and retain Beatriz copying notes, checking names and sending. Preserve the per-part transport note; annotate the setting as the family bedroom desk.", "findings": ["cardoso-01"]},
+    {"number": 6, "id": "cardoso-scene-06-bedroom-story", "verdict": "Keep", "issue": "Leo's audiobook resume and the actual loft bed agree; no Audible catalogue or app playback has been demonstrated.", "recommendation": "Keep the available-files listening example, current chips, disclosure and end card.", "findings": []},
+    {"number": 7, "id": "cardoso-scene-07-bedroom-forms", "verdict": "Keep", "issue": "The body correctly locates BentoPDF processing in the browser, with no server-output-storage promise.", "recommendation": "Keep the scan assembly and bed setting. Do not broaden the Acrobat comparison into every paid feature or full offline readiness.", "findings": []},
+    {"number": 8, "id": "cardoso-scene-08-bedroom-shifts", "verdict": "Keep", "issue": "The standalone callback and manual Planka board update are coherent. No automatic rota integration is asserted.", "recommendation": "Keep the vacancy payoff and current comparison/disclosures; do not manufacture a chronology problem from separate tour vignettes.", "findings": []},
+    {"number": 9, "id": "cardoso-scene-09-kids-lamps", "verdict": "Verify", "issue": "The cut inherits a two-lamp scene whose actual compatible entities and local integration remain unverified. Props alone are not connectivity evidence.", "recommendation": "Scope the action to a configured scene for connected lamps and retain hardware/integration verification outside this script audit.", "findings": ["cardoso-04"]},
+    {"number": 10, "id": "cardoso-scene-10-living-cartoon", "verdict": "Keep", "issue": "The router/DNS action and known-domain boundary are already clear. The nature-programme context does not promise universal video-ad removal.", "recommendation": "Keep the bounded Pi-hole task, AdGuard mapping and existing end card; no new privacy or savings claim.", "findings": []}
+  ],
+  "derivedAds": [
+    {"id": "cardoso-beatriz", "verdict": "Verify", "issue": "The current hook/body sensibly place Beatriz reviewing broadband renewal, but inherit the unverified reminder configuration. No local rendered ad is listed in the batch inventory.", "recommendation": "Carry through the records/reminder wording and task-specific Rocket Money comparison. Preserve the Core CTA and do not promise negotiation, cancellation or a saving amount.", "findings": ["cardoso-05"]},
+    {"id": "cardoso-tiago", "verdict": "Keep", "issue": "Although Beatriz adds the school trip, Tiago changes shopping day, so the Tiago ad's attribution is sound. Yuvomi fits the shared family-calendar task.", "recommendation": "Keep the current joint action and Core CTA. Do not infer a school-system integration, live calendar render or personal ownership conflict.", "findings": []},
+    {"id": "cardoso-leo", "verdict": "Revise", "issue": "Leo's child-oriented hook fits, and Tiago supplies the text, but the inherited caption leaves the playback route unclear. No current local rendered ad is listed.", "recommendation": "Carry through Tiago generating and playing the story audio, keeping Leo in the tent, Kokoro as software and the existing Core CTA.", "findings": ["cardoso-03"]}
+  ],
+  "filmReview": {
+    "verdict": "Revise",
+    "issue": "The eight selected beats make a coherent introduction and family payoff: delivery, button, greeting, renewals, tent story, calendar, garden photo and exterior recap. They inherit the named-agent greeting, unverified reminder, playback ambiguity and missing photo handoff. The bake/snapshot duration is 89.912 seconds with voiceSha null, not a measured finished voiced film.",
+    "recommendation": "Keep every film flag, selected beat, camera and spatial path. Apply cardoso-01, cardoso-03, cardoso-05 and cardoso-07 to inherited narration, retain concise disclosure/configuration context and let the parent refresh timing from approved copy. Do not call the cut a new independent 18-second master or claim the captured scenes demonstrate the apps."
+  },
+  "closingReview": {
+    "verdict": "Revise",
+    "issue": "The household recap is useful, but the final Hub-store invitation leads to a See Companion Core hardware button. The exterior outro also retains the ambiguous Core-reading-aloud line.",
+    "recommendation": "Use a brief Core-directed invitation aligned with the unchanged button and URL; recap clearly generated audio and deliberately added photos. Preserve warm named family participation in the outro. Leave the engine to supply its signoff and avoid new privacy, price or saving claims."
+  },
+  "nextUpdate": [
+    "Copy-only priority: remove both digital identity/personality fields and all named-agent prose while preserving human names, product names, operational limits and every stable ID.",
+    "Clarify the actual audio playback and photo addition, deliberate shared household credential access, and the closing's Core destination. Carry these changes into the existing derived plans through parent regeneration.",
+    "Scope local inference, authorized messaging accounts, lamp entities/scenes and renewal reminders in concise notes or conditional task wording. Keep their actual setup under Verify; do not add panels, demos, apps or integrations.",
+    "Retain the sound setup, independent app examples, family cooperation, offscreen portable-device use, disclosures and spatial paths. Record bedroom-rota as the indoor family bedroom desk in downstream scene annotations.",
+    "After authorized source changes, the parent should refresh plans/timing and recheck inherited hooks, bodies, notes, chips and end cards. This audit does not authorize source edits or certify releases."
+  ],
+  "limits": [
+    "Audit only: the sole written file is this report. Cardoso production source, bake, house/plan, generated manifests, screenshots and shared files were not changed; no captures, builds, renders or app configuration were run.",
+    "Reviewed source has no separate authored day outline, member profile bios or detail panels. The family story, complete member work/age/role/archetype records, operational jobs/limits, all capabilities, dialogue and eight author notes were reviewed instead; no missing section is treated as a defect.",
+    "Inspected both actual contact sheets at /home/liam/Desktop/Featured family script review/Batch 04 - 2026-12-18/contact-sheets/cardoso-desktop.jpg and cardoso-mobile.jpg, plus full frames 07 desktop/mobile, 08 desktop, 12 mobile, 13 desktop/mobile, 18 desktop, 22 desktop/mobile and 23 desktop under screenshots/cardoso/.",
+    "frames.json records all 24 stops in desktop and mobile views, with cards shown, no horizontal viewport overflow, zero recorded target overlap, zero demo pins and no More panels. These measurements are capture evidence, not independent app, geometry, interaction, accessibility or release certification. Caption navigation does not operate apps or 3D props.",
+    "Full-frame scene correction: bedroom-rota is the ground-floor bedroom desk/Core beside the bed, with a planted garden beyond glazing. The bake resolves core on l1. It is not a rooftop or terrace. Visible desktop content is a generic Core illustration rather than proof of Obsidian or Hermes operation.",
+    "Rendered people are not expected. Offscreen parents, portable screens, the narrated snail/new potted fern and family actions are distinguished from visible room context; absent humans are not findings. The scene does not demonstrate photographing, audio playback, document processing, streaming, DNS filtering or lamp switching.",
+    "Seven targeted primary documentation pages were consulted, with package/configuration inspection where it affects the claims. This does not mean every app, installed version, compatible client, licence, stored file, account, notification route or real device was independently tested. Upstream capabilities do not prove this household's setup.",
+    "The ten snapshot variants are derived scripts with exact per-part notes/chips and planned durations, not ten independent voiced 18-second UnCloud masters. Three character-ad manifests and the film selection were reviewed as plans. Batch existing-media.json is empty, so there are no inventoried local Cardoso videos or legacy frame sheets to assess for visible-caption drift.",
+    "Source, bake and house/plan SHA-256 values matched the Batch 04 inputs inventory when checked. The capture index names story/cardoso.312b70fdfe.json. This establishes the reviewed local evidence set, not the freshness of a later parent export or a public deployment.",
+    "Keep means the authored premise needs no substantive copy revision within this audit; it is not proof that the app was installed, a prop is connected or a workflow succeeded. Verify marks concrete configuration questions rather than product failure. No outside SaaS comparison, household income, cultural biography or construction-price narrative was introduced."
+  ]
+}

@@ -352,6 +352,19 @@
               "color": "#3b2a1e",
               "top": "butcher",
               "y": 0.1
+            },
+            {
+              "type": "wall-art",
+              "artStyle": "orbital",
+              "w": 0.74,
+              "h": 0.56,
+              "src": "art@1",
+              "at": [
+                -6.912,
+                1.05
+              ],
+              "rot": 90,
+              "y": 1.649
             }
           ]
         },
@@ -618,14 +631,15 @@
               "type": "wall-art",
               "at": [
                 -4.55,
-                -2.33
+                -2.322
               ],
               "w": 0.75,
               "h": 0.9,
-              "y": 1.55,
+              "y": 1.379,
               "motif": "geometric",
               "color": "#dccb9f",
-              "frame": "#4a3524"
+              "frame": "#4a3524",
+              "rot": 0
             },
             {
               "type": "candle-set",
@@ -680,6 +694,19 @@
               "w": 0.14,
               "drop": 0.8,
               "color": "#eceae4"
+            },
+            {
+              "type": "wall-art",
+              "artStyle": "sun-study",
+              "w": 0.74,
+              "h": 0.56,
+              "src": "art@1",
+              "at": [
+                -5.36,
+                -2.322
+              ],
+              "rot": 0,
+              "y": 1.549
             },
             {
               "type": "centerpiece",
@@ -774,12 +801,12 @@
               "type": "canvas-art",
               "at": [
                 6.3,
-                -2.7
+                -2.678
               ],
               "rot": 180,
               "w": 0.5,
               "h": 0.65,
-              "y": 1.45,
+              "y": 1.504,
               "motif": "botanical"
             },
             {
@@ -880,6 +907,19 @@
               ],
               "rot": 90,
               "src": "compose@1"
+            },
+            {
+              "type": "wall-art",
+              "artStyle": "woven-grid",
+              "w": 0.74,
+              "h": 0.56,
+              "src": "art@1",
+              "at": [
+                -6.912,
+                -3.695
+              ],
+              "rot": 90,
+              "y": 1.549
             },
             {
               "type": "tripod-floor-lamp",
@@ -1041,13 +1081,13 @@
             {
               "type": "canvas-art",
               "at": [
-                7.42,
-                0.1
+                7.412,
+                0.315
               ],
               "rot": 270,
               "w": 0.8,
               "h": 0.65,
-              "y": 1.6,
+              "y": 1.504,
               "motif": "geometric"
             },
             {
@@ -1079,6 +1119,19 @@
               "w": 0.14,
               "drop": 0.8,
               "color": "#eceae4"
+            },
+            {
+              "type": "wall-art",
+              "artStyle": "paper-cut",
+              "w": 0.74,
+              "h": 0.56,
+              "src": "art@1",
+              "at": [
+                6.26,
+                -2.522
+              ],
+              "rot": 0,
+              "y": 1.549
             },
             {
               "type": "tray-vignette",
@@ -1152,6 +1205,19 @@
                 0.55,
                 3.2
               ]
+            },
+            {
+              "type": "wall-art",
+              "artStyle": "contour-hills",
+              "w": 0.74,
+              "h": 0.56,
+              "src": "art@1",
+              "at": [
+                1.095,
+                4.912
+              ],
+              "rot": 180,
+              "y": 1.549
             }
           ]
         },
@@ -1489,12 +1555,13 @@
               "type": "canvas-art",
               "at": [
                 4,
-                -4.92
+                -4.912
               ],
               "w": 1.2,
               "h": 0.5,
-              "y": 1.9,
-              "motif": "botanical"
+              "y": 1.579,
+              "motif": "botanical",
+              "rot": 0
             },
             {
               "type": "lounge-chair",
@@ -1563,6 +1630,19 @@
               "r": 0.72,
               "y": 0.012,
               "color": "#1b1a19"
+            },
+            {
+              "type": "wall-art",
+              "artStyle": "city-blocks",
+              "w": 0.74,
+              "h": 0.56,
+              "src": "art@1",
+              "at": [
+                6.612,
+                -3.065
+              ],
+              "rot": 270,
+              "y": 1.549
             }
           ]
         },

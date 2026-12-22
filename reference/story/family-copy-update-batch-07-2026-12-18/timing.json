@@ -1,0 +1,32 @@
+[
+  {
+    "family": "mbatha",
+    "beforeSeconds": 305.069,
+    "afterSeconds": 310.652,
+    "spatialDataUnchanged": true
+  },
+  {
+    "family": "tehrani",
+    "beforeSeconds": 431.228,
+    "afterSeconds": 432.828,
+    "spatialDataUnchanged": true
+  },
+  {
+    "family": "steyn",
+    "beforeSeconds": 408.281,
+    "afterSeconds": 410.281,
+    "spatialDataUnchanged": true
+  },
+  {
+    "family": "voss",
+    "beforeSeconds": 388.59,
+    "afterSeconds": 397.964,
+    "spatialDataUnchanged": true
+  },
+  {
+    "family": "penhallow",
+    "beforeSeconds": 412.896,
+    "afterSeconds": 419.722,
+    "spatialDataUnchanged": true
+  }
+]

@@ -103,7 +103,7 @@
 <rect class="item" x="615.13" y="358.54" width="41.16" height="41.16" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-gallery-wall">
-<rect class="item" x="669.67" y="358.54" width="94.66" height="41.16" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+<rect class="item" x="808.37" y="281.57" width="41.16" height="94.66" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-flatweave-rug">
 <rect class="item" x="612.73" y="199.26" width="208.53" height="124.02" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
@@ -120,6 +120,9 @@
 </g>
 <g class="item item-vase">
 <rect class="item" x="578.84" y="189.45" width="41.16" height="41.16" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+</g>
+<g class="item item-wall-art">
+<rect class="item" x="551.54" y="259.62" width="41.16" height="50.76" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-upholstered-bed">
 <rect class="item" x="922.79" y="243.84" width="96.04" height="41.16" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
@@ -151,6 +154,9 @@
 <g class="item item-rubber-plant">
 <rect class="item" x="835.33" y="189.17" width="41.16" height="41.16" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
+<g class="item item-wall-art">
+<rect class="item" x="1048.46" y="262.02" width="41.16" height="50.76" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+</g>
 <g class="item item-flatweave-rug">
 <rect class="item" x="649.09" y="404.7" width="205.79" height="48.02" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
@@ -171,6 +177,9 @@
 </g>
 <g class="item item-flatweave-rug">
 <rect class="item" x="578.43" y="507.94" width="192.07" height="123.61" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+</g>
+<g class="item item-wall-art">
+<rect class="item" x="767.21" y="557.33" width="41.16" height="50.76" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-shower-cubicle">
 <rect class="item" x="798.97" y="631.41" width="54.88" height="54.88" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
@@ -207,6 +216,9 @@
 </g>
 <g class="item item-plant-stand">
 <rect class="item" x="916.07" y="467.12" width="41.16" height="41.16" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+</g>
+<g class="item item-wall-art">
+<rect class="item" x="1048.46" y="554.93" width="41.16" height="50.76" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 </g>
 <g class="stairs stairs-U stairs-up stairs-U" opacity="1.0">

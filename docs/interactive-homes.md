@@ -8,11 +8,11 @@ The public build starts with the five entries in [showcase.ts](../assets/showcas
 | Lake Cabin | `garden-camera` | Check the camera | Scrub the two swans through a saved Frigate event and see where the clip lives. |
 | Villa Mesa Mariposa | `records-trim` | Trim the record | Trim the count-in on a digitised take. Compare the original with the new start, with sound or silently. |
 | Warehouse Loft | `loft-wall` | Compare three proofs | Pin a favourite from three prepared ComfyUI proofs and compare it with Ximena’s choice. |
-| Seraphine | `office-tuning` | Search for “tuning” | Search fictional Paperless-ngx receipts for “tuning” and expand the results. |
+| Winthrop | `office-tuning` | Search for “tuning” | Search fictional Paperless-ngx receipts for “tuning” and expand the results. |
 
 ## Uncloud stories
 
-Visitors can watch the [18-second films](uncloud-stories.md) from the detail view or enter the matching 3D stop directly. The comparison links lead to each app on Companion Hub. After the action visitors can replay the film or take the matching next step. Lake Cabin, Aurora and the loft lead to Core. Villa Mesa Mariposa leads to Hub. Seraphine leads to the Server on a Stick USB installer.
+Visitors can watch the [18-second films](uncloud-stories.md) from the detail view or enter the matching 3D stop directly. The comparison links lead to each app on Companion Hub. After the action visitors can replay the film or take the matching next step. Lake Cabin, Aurora and the loft lead to Core. Villa Mesa Mariposa leads to Hub. Winthrop leads to the Server on a Stick USB installer.
 
 ## Player
 
@@ -20,7 +20,7 @@ Visitors can watch the [18-second films](uncloud-stories.md) from the detail vie
 - Optional lighting preparation starts when visitors approach the lighting controls. It runs in small idle batches and stops on a house change. An immediate first switch can still take several seconds on a cold driver. The editor and offline renderer retain their own lighting behavior.
 - [The demo registry](../assets/story/demos.ts) binds an exact house, family and stop to a single scene target. Each demo owns its temporary meshes, materials, input handlers and audio. Closing, playing, seeking, changing lighting or leaving the home restores the scene. Use **Look around → Map** to jump to named stops. The first stop returns to the demo.
 - Preview inputs and bytes are recorded in [the manifest](../portal/showcase/manifest.json). A strict five-home build rejects stale previews. Regenerate with `pnpm run portal:thumbs -- --showcase`. The renderer fingerprint covers selected source files. Bump `rendererRevision` in [showcase-manifest.mts](../scripts/showcase-manifest.mts) when the capture recipe or rendering code outside that set changes.
-- Brand Studio export validates the selected homes and campaign destinations before publication. Match the `--all-homes` flag to the target site. [Seraphine’s optional portrait shot](core-reveal.md) is a separate render.
+- Brand Studio export validates the selected homes and campaign destinations before publication. Match the `--all-homes` flag to the target site. [Winthrop’s optional portrait shot](core-reveal.md) is a separate render.
 
 ## Live graphics
 

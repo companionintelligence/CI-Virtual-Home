@@ -165,13 +165,16 @@
 <rect class="item" x="737.44" y="646.79" width="26.81" height="26.81" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-wall-art">
-<rect class="item" x="455.03" y="497.09" width="26.81" height="35.75" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+<rect class="item" x="455.38" y="497.09" width="26.81" height="35.75" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-wall-sconce">
 <rect class="item" x="455.03" y="541.78" width="26.81" height="26.81" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-bird-of-paradise">
 <rect class="item" x="650.3" y="476.98" width="26.81" height="26.81" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+</g>
+<g class="item item-wall-art">
+<rect class="item" x="455.38" y="554.74" width="26.81" height="33.07" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-patterned-rug">
 <rect class="item" x="487.2" y="363.03" width="116.18" height="89.37" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
@@ -201,11 +204,17 @@
 <g class="item item-trailing-ivy">
 <rect class="item" x="607.85" y="436.77" width="26.81" height="26.81" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
+<g class="item item-wall-art">
+<rect class="item" x="455.38" y="379.57" width="26.81" height="33.07" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+</g>
 <g class="item item-curtains">
 <rect class="item" x="516.25" y="698.62" width="174.27" height="26.81" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-peace-lily">
 <rect class="item" x="518.48" y="682.54" width="26.81" height="26.81" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+</g>
+<g class="item item-wall-art">
+<rect class="item" x="504.54" y="675.61" width="26.81" height="25.02" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-console-table">
 <rect class="item" x="895.63" y="611.04" width="26.81" height="26.81" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
@@ -217,7 +226,7 @@
 <rect class="item" x="895.31" y="597.59" width="26.81" height="26.81" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-canvas-art">
-<rect class="item" x="903.98" y="609.7" width="26.81" height="29.49" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+<rect class="item" x="903.76" y="609.7" width="26.81" height="29.49" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-runner-rug">
 <rect class="item" x="826.81" y="508.26" width="44.69" height="134.06" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
@@ -337,6 +346,9 @@
 <g class="item item-plate-set">
 <rect class="item" x="1061.41" y="297.35" width="40.22" height="26.81" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
+<g class="item item-wall-art">
+<rect class="item" x="1117.8" y="250.2" width="26.81" height="33.07" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+</g>
 <g class="item item-pedestal-sink">
 <rect class="item" x="1088.22" y="316.78" width="26.81" height="26.81" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
@@ -354,9 +366,6 @@
 </g>
 <g class="item item-zz-plant">
 <rect class="item" x="1108.69" y="447.09" width="26.81" height="26.81" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
-</g>
-<g class="item item-round-mirror">
-<rect class="item" x="1088.22" y="305.84" width="26.81" height="26.81" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-sleigh-bed">
 <rect class="item" x="1062.75" y="537.31" width="26.81" height="71.5" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
@@ -395,7 +404,7 @@
 <rect class="item" x="1077.95" y="644.55" width="26.81" height="26.81" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-wall-art">
-<rect class="item" x="1116.37" y="552.95" width="26.81" height="40.22" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+<rect class="item" x="1117.8" y="552.95" width="26.81" height="40.22" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-slipper-chair">
 <polygon class="item" points="976.51,661.28 957.55,642.32 976.51,623.36 995.47,642.32" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
@@ -408,6 +417,9 @@
 </g>
 <g class="item item-zz-plant">
 <rect class="item" x="1103.86" y="472.51" width="26.81" height="26.81" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+</g>
+<g class="item item-wall-art">
+<rect class="item" x="941.88" y="462.59" width="33.07" height="26.81" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-headboard-bed">
 <rect class="item" x="672.65" y="360.8" width="93.84" height="62.56" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
@@ -431,7 +443,7 @@
 <rect class="item" x="645.83" y="418.89" width="26.81" height="26.81" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-wall-hanging">
-<rect class="item" x="760.68" y="376.44" width="26.81" height="31.28" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+<rect class="item" x="760.77" y="376.44" width="26.81" height="31.28" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-curtains">
 <rect class="item" x="674.88" y="309.41" width="71.5" height="26.81" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
@@ -440,7 +452,10 @@
 <rect class="item" x="652.54" y="320.58" width="26.81" height="26.81" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-throw-blanket">
-<rect class="item" x="724.03" y="378.67" width="26.81" height="26.81" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+<rect class="item" x="683.82" y="378.67" width="26.81" height="26.81" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+</g>
+<g class="item item-wall-art">
+<rect class="item" x="633.68" y="378" width="26.81" height="33.07" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-outdoor-table">
 <rect class="item" x="623.49" y="204.4" width="67.03" height="35.75" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
@@ -595,7 +610,7 @@
 <line x1="1137.82" y1="190.99" x2="1137.82" y2="244.62" stroke="#72ddd4" stroke-width="1.5"/><line x1="1132.46" y1="190.99" x2="1132.46" y2="244.62" stroke="#72ddd4" stroke-width="1.5"/><line x1="1141.85" y1="190.99" x2="1128.44" y2="190.99" stroke="#72ddd4" stroke-width="1.6"/><line x1="1141.85" y1="244.62" x2="1128.44" y2="244.62" stroke="#72ddd4" stroke-width="1.6"/>
 </g>
 <g class="entry-marker"><polygon points="849.15,753.33 843.15,765.33 855.15,765.33" fill="#ffb900"/><text x="849.15" y="779.33" fill="#ffb900" font-family="'Space Grotesk', monospace" font-size="9" font-weight="800" text-anchor="middle">ENTRY</text></g>
-<g class="hero-marker" filter="url(#blueprintGlow)"><polygon points="486.31,508.97 492.31,514.97 486.31,520.97 480.31,514.97" fill="#ffb900" stroke="#ffffff" stroke-width="0.8"/><text x="486.31" y="530.97" fill="#ffb900" font-family="'Space Grotesk', monospace" font-size="7.5" font-weight="800" text-anchor="middle">CI CORE</text></g>
+<g class="hero-marker" filter="url(#blueprintGlow)"><polygon points="487.2,508.97 493.2,514.97 487.2,520.97 481.2,514.97" fill="#ffb900" stroke="#ffffff" stroke-width="0.8"/><text x="487.2" y="530.97" fill="#ffb900" font-family="'Space Grotesk', monospace" font-size="7.5" font-weight="800" text-anchor="middle">CI CORE</text></g>
 
   <g class="room-tag-group" transform="translate(621.26, 573.06) scale(1)">
     <rect x="-117.95" y="-24" width="235.9" height="48" rx="6" fill="rgba(8, 26, 42, 0.88)" stroke="#72ddd4" stroke-width="1.2"/>

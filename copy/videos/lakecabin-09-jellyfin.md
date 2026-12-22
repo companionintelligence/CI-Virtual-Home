@@ -21,7 +21,7 @@ https://ci.computer/core
 ## Voiceover
 
 - **0.63s** ✎ Our first summer here.
-- **2.54s** ✎ They switched from Plex to Jellyfin for home movies.
+- **2.54s** ✎ They choose Jellyfin over Plex for home movies.
 - **5.98s** ✎ Same lake. Smaller boat.
 - **[9.49s](../shared.md#signoff-text)** UnCloud your life.
 
@@ -35,7 +35,7 @@ https://ci.computer/core
 Draft for a cut with synthetic narration. Check the destination and voice credit against the final video.
 
 - **Post** Can we watch our first summer here?
-- **Post** ✎ Same lake, much smaller boat. The family used Plex for home movies. Tonight Jellyfin plays their first summer at the cabin from their own library.
+- **Post** ✎ Same lake, much smaller boat. Noor and Imran choose Jellyfin instead of Plex for tonight’s home movie. They replay their first summer at the cabin from their own library.
 - **[Post](../shared.md#companion-hub-lists-the-app-at-0-other-520cfa0a)** Companion Hub lists the app at $0. Other costs can apply. Check the privacy label.
 - **[Post](../shared.md#uncloud-your-life-compare-alternatives-9f5b6814)** UnCloud your life. Compare alternatives https://hub.ci.computer/store?category=alternatives
 - **Post** Try the interactive scene https://homes.ci.computer/s/jellyfin

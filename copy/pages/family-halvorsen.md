@@ -18,14 +18,14 @@
 - **[Link](../shared.md#buy-core-13d98e3f)** Buy Core
 - **[Text](../shared.md#fictional-family-text)** Fictional family. Real software.
 - **[H1](../shared.md#the-halvorsen-family-8b392011)** The Halvorsen family
-- **Text** Two studies, two small businesses and one Companion Core.
+- **Text** Two studies, one Core, an evening together.
 - **Text** 8 Saltbarge Quay, Linden Reach
 - **[Link](../shared.md#interactive-3d-tour-9373b78b)** Interactive 3D tour
 - **[Link](../shared.md#take-tour)** Take the tour
 - **[Link](../shared.md#core-cta)** See Companion Core
 - **[Text](../shared.md#the-tour-draws-the-home-in-3d-in-your-55667faf)** The tour draws the home in 3D in your browser.
 - **[H2](../shared.md#gallery-family)** Meet the family
-- **Text** Ingrid runs an events consultancy from the study beside the front door, where the Companion Core sits. Mats writes backend code for his own clients in the study upstairs. One Core holds the files, code and hours of both businesses.
+- **Text** Ingrid runs an events consultancy downstairs; Mats writes backend code for his own clients in the upstairs study. Their Companion Core holds her anniversary dinner booking and his code while they plan an evening together.
 - **[Link](../shared.md#i-a83dd0cc)** I
 - **[Link](../shared.md#ingrid-eeb4745a)** Ingrid
 - **[Link](../shared.md#organiser-ed385c36)** Organiser
@@ -40,9 +40,9 @@
 - **[Link](../shared.md#start-with-a78c1dbf)** Start with
 - **[Link](../shared.md#ingrid-eeb4745a)** Ingrid
 - **Text** Runs an events consultancy.
-- **Text** Rosemary
-- **Text** is Ingrid’s OpenClaw agent. Opens Twenty in its own browser and edits the deals Ingrid lists.
-- **Text** Edits deals only. Ingrid checks every field before it stands.
+- **[Text](../shared.md#openclaw-agent-dd024b66)** OpenClaw agent
+- **Text** . Opens Twenty in its own browser and edits the deals Ingrid lists.
+- **Text** Edits deals only. Ingrid checks every changed field before accepting the update.
 - **[H3](../shared.md#rented-before-on-the-core-now-9ba6aabf)** Rented before, on the Core now
 - **[Text](../shared.md#rented-before-984cc25e)** Rented before
 - **[Item](../shared.md#salesforce-33a7935d)** Salesforce
@@ -61,7 +61,7 @@
 - **[Link](../shared.md#forgejo-f4e62146)** Forgejo
 - **[Link](../shared.md#home-assistant-2a366abb)** Home Assistant
 - **H3** The guest count changes
-- **Text** After the venue visit, Ingrid gives Rosemary a new date and headcount. Rosemary updates the deal in Twenty on Ingrid’s Core. Ingrid checks both fields.
+- **Text** After the venue visit, Ingrid gives the agent the anniversary dinner’s new date and headcount. The agent updates Twenty; Ingrid checks both fields.
 - **[Link](../shared.md#twenty-2d4cf62b)** Twenty
 - **[Text](../shared.md#alternative-to-salesforce-140ff872)** alternative to Salesforce
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
@@ -71,7 +71,7 @@
 - **[Text](../shared.md#alternative-to-todoist-1aaf6431)** alternative to Todoist
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** One PDF for the venue
-- **Text** Ingrid combines the schedule, floor plan and supplier list with Stirling-PDF on her Core. The venue gets one file. She prints a copy for herself.
+- **Text** Ingrid combines the anniversary dinner’s schedule, floor plan and supplier list in Stirling-PDF. She sends one PDF to the venue and prints her copy.
 - **[Link](../shared.md#stirling-pdf-ebd60128)** Stirling-PDF
 - **[Text](../shared.md#alternative-to-adobe-acrobat-334ba715)** alternative to Adobe Acrobat
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
@@ -82,19 +82,19 @@
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[Text](../shared.md#the-kitchen-c1fe1d9c)** The kitchen
 - **H3** Splitting the crew’s lunch bill
-- **Text** Who owes what for lunch? Ingrid used to put the bill in Splitwise. Now Spliit on her Core works out who pays whom.
+- **Text** After the anniversary dinner, Ingrid enters the crew’s lunch bill in Spliit. She checks the split before they settle up.
 - **[Link](../shared.md#spliit-5083eb13)** Spliit
 - **[Text](../shared.md#alternative-to-splitwise-1d02c0ca)** alternative to Splitwise
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **Text** Mats in the upstairs study
 - **H3** A one-page seating plan
-- **Text** Ingrid calls up the stairs. Can the seating plan fit on one printed page? Mats adds her request to Forgejo alongside the code.
+- **Text** Mats is helping Ingrid with her booking tools. When she asks for a one-page seating plan, he records the request as a Forgejo issue.
 - **[Link](../shared.md#forgejo-f4e62146)** Forgejo
 - **[Text](../shared.md#alternative-to-gitlab-f72aa3e8)** alternative to GitLab
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[Text](../shared.md#out-by-the-pool-4beb53f4)** Out by the pool
 - **H3** Watering the planters before work
-- **Text** Ingrid sets a seven o’clock start in Home Assistant for the planters by the front door. The Core switches on the drip pump through a Wi-Fi plug.
+- **Text** Ingrid sets a seven o’clock watering schedule in Home Assistant. The pump’s plug is already connected through a supported local integration.
 - **[Link](../shared.md#home-assistant-2a366abb)** Home Assistant
 - **[Text](../shared.md#alternative-to-amazon-alexa-b0dac2eb)** alternative to Amazon Alexa
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
@@ -111,8 +111,8 @@
 - **[Link](../shared.md#start-with-a78c1dbf)** Start with
 - **[Link](../shared.md#mats-292b0c83)** Mats
 - **Text** Freelance backend developer.
-- **Text** Thyme
-- **Text** is Mats’s OpenClaw agent. Opens Kimai in its own browser and enters the hours Mats lists.
+- **[Text](../shared.md#openclaw-agent-dd024b66)** OpenClaw agent
+- **Text** . Opens Kimai in its own browser and enters the hours Mats lists.
 - **Text** Enters hours only. Mats reads every line before he invoices.
 - **[H3](../shared.md#rented-before-on-the-core-now-9ba6aabf)** Rented before, on the Core now
 - **[Text](../shared.md#rented-before-984cc25e)** Rented before
@@ -133,15 +133,16 @@
 - **[Link](../shared.md#donetick-51d1f15f)** Donetick
 - **[Text](../shared.md#the-living-room-82bbccbc)** The living room
 - **H3** Site visits and client calls
-- **Text** On Sunday they compare diaries on the sofa. Mats adds his calls to their calendar. Baikal syncs both phones so they can spot clashes with Ingrid’s site visits.
+- **Text** On Sunday they compare diaries on the sofa. Mats adds his client calls alongside Ingrid’s site visits. Their calendar apps are set up to sync through Baikal.
 - **[Link](../shared.md#baikal-80f2c434)** Baikal
 - **[Text](../shared.md#alternative-to-google-calendar-6ba3f604)** alternative to Google Calendar
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[Text](../shared.md#the-living-room-82bbccbc)** The living room
 - **H3** One tap for movie night
-- **Text** Mats used Google Home for movie night. Now one tap in Home Assistant closes the curtains, dims the lights and starts the film. The scene runs locally.
+- **Text** Mats previews a movie-night routine in Home Assistant. One tap closes the curtains, dims the lights and starts the film.
 - **[Link](../shared.md#home-assistant-2a366abb)** Home Assistant
 - **[Text](../shared.md#alternative-to-google-home-ce8c64e4)** alternative to Google Home
+- **Text** “Reset preview” restores this simulation to its starting state.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[Text](../shared.md#the-kitchen-c1fe1d9c)** The kitchen
 - **H3** Dill for dinner
@@ -155,7 +156,7 @@
 - **[Text](../shared.md#alternative-to-github-723cea80)** alternative to GitHub
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** Mats investigates a failing test
-- **Text** A test fails in JupyterLab. Mats reruns it on one screen and asks a local model for help through Open WebUI. The chat stays on his Core by default.
+- **Text** A test fails in JupyterLab. Mats reruns it on one screen and asks his local model for help through Open WebUI on the other.
 - **[Link](../shared.md#open-webui-771dded9)** Open WebUI
 - **[Link](../shared.md#jupyterlab-52187420)** JupyterLab
 - **[Text](../shared.md#alternative-to-chatgpt-b513be6c)** alternative to ChatGPT
@@ -167,10 +168,10 @@
 - **[Text](../shared.md#alternative-to-freshbooks-56bf74d1)** alternative to FreshBooks
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** The afternoon without a timer
-- **Text** Mats forgot to start the timer. He lists Thursday’s hours for Thyme. The agent enters them in Kimai, ready for Mats to check before invoicing.
+- **Text** Mats forgot Thursday’s timer, so he lists the hours for the agent. It enters them in Kimai; Mats checks each entry against his notes before invoicing.
 - **[Link](../shared.md#kimai-ceb4ca59)** Kimai
 - **[Text](../shared.md#scripted-fd4f9ff2)** Scripted
-- **Text** Thyme: “Thursday’s hours are in. Do they match your notes?”
+- **Text** Agent: “Thursday’s hours are in. Do they match your notes?”
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[Text](../shared.md#out-by-the-pool-4beb53f4)** Out by the pool
 - **H3** Before the first swim
@@ -288,7 +289,7 @@
 - **[Link](../shared.md#next-family-540b4600)** Next family
 - **[Link](../shared.md#the-brennan-family-of-wrenfield-b4004064)** The Brennan family of Wrenfield
 - **[H2](../shared.md#signoff-text)** UnCloud your life.
-- **Text** Which routine would you run at home? Compare apps in Companion Hub and check which devices they support.
+- **Text** Explore Companion Core and make room for work, plans and evenings together.
 - **[Link](../shared.md#compare-alternatives)** Compare alternatives
 - **[Link](../shared.md#core-cta)** See Companion Core
 - **[Link](../shared.md#open-the-picture-at-full-size-f0d3b002)** Open the picture at full size
@@ -314,18 +315,18 @@
 - **[Text](../shared.md#names-owners-text)** Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied.
 - **[Text](../shared.md#names-logos-owners-text)** Product names, logos and brands are the property of their owners. Naming them does not imply endorsement.
 - **[Text](../shared.md#the-home-is-4fd2f4a6)** The home is
-- **[Link](../shared.md#aurora-e9de098c)** Aurora
+- **[Link](../shared.md#aurora-villa-a54731ae)** Aurora Villa
 - **[Text](../shared.md#2026-lifescope-inc-dba-companion-intel-3d9cef2e)** © 2026 LifeScope Inc., DBA Companion Intelligence.
 
 ## Metadata
 
 - **[Title](../shared.md#the-halvorsen-family-virtual-homes-64353d32)** The Halvorsen family · Virtual homes
-- **[description](../shared.md#two-studies-two-small-businesses-and-o-4e501a89)** Two studies, two small businesses and one Companion Core. Fictional family. Real software.
+- **[description](../shared.md#two-studies-one-core-an-evening-togeth-b37ebfe0)** Two studies, one Core, an evening together. Fictional family. Real software.
 - **[og:title](../shared.md#the-halvorsen-family-virtual-homes-64353d32)** The Halvorsen family · Virtual homes
-- **[og:description](../shared.md#two-studies-two-small-businesses-and-o-4e501a89)** Two studies, two small businesses and one Companion Core. Fictional family. Real software.
+- **[og:description](../shared.md#two-studies-one-core-an-evening-togeth-b37ebfe0)** Two studies, one Core, an evening together. Fictional family. Real software.
 - **[og:image:alt](../shared.md#an-aerial-view-of-the-halvorsen-family-f80975a7)** An aerial view of the Halvorsen family home, rendered in the browser. Fictional family. Real software.
 - **[twitter:title](../shared.md#the-halvorsen-family-virtual-homes-64353d32)** The Halvorsen family · Virtual homes
-- **[twitter:description](../shared.md#two-studies-two-small-businesses-and-o-4e501a89)** Two studies, two small businesses and one Companion Core. Fictional family. Real software.
+- **[twitter:description](../shared.md#two-studies-one-core-an-evening-togeth-b37ebfe0)** Two studies, one Core, an evening together. Fictional family. Real software.
 
 ## Accessibility and tooltips
 

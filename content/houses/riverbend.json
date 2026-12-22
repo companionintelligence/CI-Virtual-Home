@@ -690,6 +690,19 @@
               "d": 0.66
             },
             {
+              "type": "wall-art",
+              "artStyle": "sun-study",
+              "w": 0.74,
+              "h": 0.56,
+              "src": "art@1",
+              "at": [
+                -4.29,
+                -1.678
+              ],
+              "rot": 180,
+              "y": 1.549
+            },
+            {
               "type": "pot-on-hob",
               "at": [
                 -2.989,
@@ -886,6 +899,19 @@
               "color": "#e2dccb"
             },
             {
+              "type": "wall-art",
+              "artStyle": "contour-hills",
+              "w": 0.74,
+              "h": 0.56,
+              "src": "art@1",
+              "at": [
+                0.15,
+                -1.678
+              ],
+              "rot": 180,
+              "y": 1.549
+            },
+            {
               "type": "centerpiece",
               "at": [
                 1.595,
@@ -1067,12 +1093,13 @@
               "type": "canvas-art",
               "at": [
                 -0.45,
-                -1.5
+                -1.522
               ],
               "w": 1.3,
               "h": 0.85,
-              "y": 1.55,
-              "motif": "line"
+              "y": 1.404,
+              "motif": "line",
+              "rot": 0
             },
             {
               "type": "floor-lamp",
@@ -1100,13 +1127,13 @@
             {
               "type": "canvas-art",
               "at": [
-                -4.93,
+                -4.922,
                 1.7
               ],
               "rot": 90,
               "w": 1.5,
               "h": 0.95,
-              "y": 1.5,
+              "y": 1.354,
               "motif": "landscape"
             },
             {
@@ -1117,6 +1144,19 @@
               ],
               "style": "colonial",
               "r": 0.17
+            },
+            {
+              "type": "wall-art",
+              "artStyle": "botanical-branch",
+              "w": 0.74,
+              "h": 0.56,
+              "src": "art@1",
+              "at": [
+                -4.29,
+                -1.522
+              ],
+              "rot": 0,
+              "y": 1.549
             }
           ]
         },
@@ -1195,14 +1235,27 @@
             {
               "type": "canvas-art",
               "at": [
-                0.78,
+                0.778,
                 3.25
               ],
               "rot": 90,
               "w": 0.8,
               "h": 0.6,
-              "y": 1.5,
+              "y": 1.529,
               "motif": "landscape"
+            },
+            {
+              "type": "wall-art",
+              "artStyle": "paper-cut",
+              "w": 0.74,
+              "h": 0.56,
+              "src": "art@1",
+              "at": [
+                4.922,
+                2.585
+              ],
+              "rot": 270,
+              "y": 1.549
             },
             {
               "type": "umbrella-stand",
@@ -1843,13 +1896,13 @@
             {
               "type": "wall-art",
               "at": [
-                -11.89,
-                1.9
+                -11.912,
+                0.455
               ],
               "rot": 90,
               "w": 1,
               "h": 0.7,
-              "y": 1.5,
+              "y": 1.479,
               "motif": "landscape"
             },
             {
@@ -1931,12 +1984,13 @@
               "type": "canvas-art",
               "at": [
                 -6.95,
-                -2.12
+                -2.122
               ],
               "w": 0.6,
               "h": 0.45,
-              "y": 1.5,
-              "motif": "botanical"
+              "y": 1.604,
+              "motif": "botanical",
+              "rot": 0
             },
             {
               "type": "armoire",
@@ -2187,12 +2241,12 @@
               "type": "canvas-art",
               "at": [
                 -2.4,
-                -1.07
+                -1.078
               ],
               "rot": 180,
               "w": 0.9,
               "h": 0.6,
-              "y": 1.5,
+              "y": 1.529,
               "motif": "botanical"
             },
             {
@@ -2642,15 +2696,15 @@
             {
               "type": "wall-art",
               "at": [
-                -1.38,
-                4.917
+                0.772,
+                4.408
               ],
-              "rot": 180,
+              "rot": 270,
               "w": 0.935,
               "h": 0.68,
               "motif": "animal",
               "color": "#a9b4bd",
-              "y": 1.84,
+              "y": 1.489,
               "src": "compose@1"
             },
             {
@@ -2712,6 +2766,19 @@
               "rot": 180,
               "color": "#5f7585",
               "src": "compose@1"
+            },
+            {
+              "type": "wall-art",
+              "artStyle": "colour-arches",
+              "w": 0.74,
+              "h": 0.56,
+              "src": "art@1",
+              "at": [
+                0.772,
+                1.995
+              ],
+              "rot": 270,
+              "y": 1.549
             }
           ],
           "lock": true
@@ -2754,14 +2821,14 @@
             {
               "type": "canvas-art",
               "at": [
-                4.927,
+                4.922,
                 3.42
               ],
               "rot": 270,
               "w": 0.715,
               "h": 0.584,
               "motif": "story-moon",
-              "y": 1.462,
+              "y": 1.537,
               "src": "compose@1"
             },
             {
@@ -2952,12 +3019,13 @@
               "type": "wall-hanging",
               "at": [
                 7.22,
-                -0.927
+                -0.922
               ],
               "w": 0.5,
               "color": "#c9a98a",
-              "y": 1.831,
-              "src": "compose@1"
+              "y": 1.829,
+              "src": "compose@1",
+              "rot": 0
             },
             {
               "type": "rocking-horse",
@@ -3013,15 +3081,28 @@
             {
               "type": "canvas-art",
               "at": [
-                5.073,
+                5.078,
                 3.2
               ],
               "rot": 90,
               "w": 0.88,
               "h": 0.796,
               "motif": "line",
-              "y": 1.45,
+              "y": 1.431,
               "src": "compose@1"
+            },
+            {
+              "type": "wall-art",
+              "artStyle": "tidal-lines",
+              "w": 0.74,
+              "h": 0.56,
+              "src": "art@1",
+              "at": [
+                7.995,
+                -0.922
+              ],
+              "rot": 0,
+              "y": 1.549
             }
           ],
           "lock": true
@@ -3104,13 +3185,13 @@
             {
               "type": "wall-hanging",
               "at": [
-                7.92,
-                -1.073
+                9.335,
+                -1.078
               ],
               "rot": 180,
               "w": 0.9,
               "color": "#cbb89c",
-              "y": 2.181,
+              "y": 1.829,
               "src": "compose@1"
             },
             {
@@ -3157,12 +3238,13 @@
               "type": "wall-hanging",
               "at": [
                 7.585,
-                -5.917
+                -5.912
               ],
               "w": 0.677,
               "color": "#cbb89c",
-              "y": 1.831,
-              "src": "compose@1"
+              "y": 1.829,
+              "src": "compose@1",
+              "rot": 0
             },
             {
               "type": "rubber-plant",
@@ -3173,6 +3255,19 @@
               "rot": 180,
               "color": "#9c8f7a",
               "src": "compose@1"
+            },
+            {
+              "type": "wall-art",
+              "artStyle": "stone-balance",
+              "w": 0.74,
+              "h": 0.56,
+              "src": "art@1",
+              "at": [
+                5.078,
+                -2.485
+              ],
+              "rot": 90,
+              "y": 1.549
             }
           ],
           "lock": true

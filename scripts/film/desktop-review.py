@@ -16,7 +16,7 @@ HOMES = {
     "lakecabin": "Lake Cabin",
     "mesamariposa": "Villa Mesa Mariposa",
     "studio-loft": "Warehouse Loft",
-    "seraphine": "Seraphine",
+    "seraphine": "Winthrop",
 }
 
 def inventory(source, social):

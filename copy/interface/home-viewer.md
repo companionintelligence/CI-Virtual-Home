@@ -13,14 +13,14 @@
 
 - **[Line 6](../shared.md#a-deck-camera-that-records-at-home-d4cd3890)** A deck camera that records at home
 - **[Line 7](../shared.md#noor-wants-to-show-zara-the-wildlife-w-063d114f)** Noor wants to show Zara the wildlife without sharing a live view of the deck. Play the clip from her Companion Core.
-- **[Line 11](../shared.md#a-vinyl-recording-with-two-taps-too-ma-512afc77)** A vinyl recording with two taps too many
-- **[Line 12](../shared.md#ravi-hears-two-taps-at-the-start-of-hi-774a94c7)** Ravi hears two taps at the start of his favourite record. Open the editor from his Core and trim the recording right in the browser.
-- **[Line 16](../shared.md#three-papers-one-shade-of-red-9a4ee77a)** Three papers, one shade of red
-- **[Line 17](../shared.md#ximena-is-picking-paper-for-a-poster-s-bcdbbf10)** Ximena is picking paper for a poster she hasn’t released yet. She makes the proofs on her own Core. Which would you print?
+- **[Line 11](../shared.md#keep-the-music-lose-the-count-in-ae415751)** Keep the music, lose the count-in
+- **[Line 12](../shared.md#ravi-edits-sound-for-a-living-try-trim-43ba28cf)** Ravi edits sound for a living. Try trimming the two taps from this sample recording in your browser, then compare the start.
+- **[Line 16](../shared.md#same-artwork-which-paper-f19022e7)** Same artwork. Which paper?
+- **[Line 17](../shared.md#compare-three-illustrated-paper-sample-aaa2b6c2)** Compare three illustrated paper samples for Ximena’s poster. She uses ComfyUI on her Core to explore texture ideas before choosing real materials.
 - **[Line 21](../shared.md#movie-night-without-a-cloud-account-4438054e)** Movie night without a cloud account
-- **[Line 22](../shared.md#the-opening-credits-are-about-to-roll-9780bc73)** The opening credits are about to roll. Try the scene Mats set up on his Core to close the curtains and dim the lights in one tap.
-- **[Line 26](../shared.md#a-piano-two-receipts-and-a-missing-dat-a70fdbfc)** A piano, two receipts and a missing date
-- **[Line 27](../shared.md#the-piano-sounds-a-little-flat-sally-k-f0454b8a)** The piano sounds a little flat. Sally keeps the tuner’s receipts on her Core in the library. Try searching for “tuning”.
+- **[Line 22](../shared.md#mats-has-a-routine-for-movie-night-pre-da0f1f28)** Mats has a routine for movie night. Preview one tap that closes the curtains, dims the lights and starts the film.
+- **[Line 26](../shared.md#who-last-tuned-jean-s-piano-8ed3e28c)** Who last tuned Jean’s piano?
+- **[Line 27](../shared.md#jean-rehearses-for-friday-s-recital-se-a951e830)** Jean rehearses for Friday’s recital. Search “tuning” in the sample Paperless-ngx archive, then help John check the latest firm and date before calling.
 
 ## assets/viewer.ts
 
@@ -127,14 +127,14 @@
 - **Line 699** Playback speed, …×
 - **[Line 782](../shared.md#changing-the-lighting-7a0b0418)** Changing the lighting
 - **[Line 825](../shared.md#best-quality-is-on-playback-may-be-slo-793fc0ed)** Best quality is on. Playback may be slower.
-- **[Line 1103](../shared.md#best-quality-is-on-playback-may-be-slo-793fc0ed)** Best quality is on. Playback may be slower.
-- **[Line 1214](../shared.md#read-the-family-s-story-68f8f699)** Read the family’s story
-- **[Line 1221](../shared.md#loading-dc380888)** Loading
-- **[Line 1235](../shared.md#still-loading-this-home-f43eab55)** Still loading this home
-- **[Line 1235](../shared.md#we-could-not-open-this-home-f190e202)** We could not open this home.
-- **[Line 1307](../shared.md#virtual-homes-2d005740)** … · Virtual homes
-- **Line 1331** …, 3D view
-- **[Line 1350](../shared.md#that-home-could-not-be-opened-a2be2f0a)** That home could not be opened.
-- **[Line 1417](../shared.md#companion-virtual-home-bf45892b)** Companion virtual home
-- **[Line 1419](../shared.md#link-copied-it-opens-at-this-moment-78db9fcb)** Link copied. It opens at this moment.
-- **[Line 1424](../shared.md#link-copied-it-opens-at-this-moment-78db9fcb)** Link copied. It opens at this moment.
+- **[Line 1105](../shared.md#best-quality-is-on-playback-may-be-slo-793fc0ed)** Best quality is on. Playback may be slower.
+- **[Line 1254](../shared.md#read-the-family-s-story-68f8f699)** Read the family’s story
+- **[Line 1261](../shared.md#loading-dc380888)** Loading
+- **[Line 1275](../shared.md#still-loading-this-home-f43eab55)** Still loading this home
+- **[Line 1275](../shared.md#we-could-not-open-this-home-f190e202)** We could not open this home.
+- **[Line 1347](../shared.md#virtual-homes-2d005740)** … · Virtual homes
+- **Line 1486** …, 3D view
+- **[Line 1505](../shared.md#that-home-could-not-be-opened-a2be2f0a)** That home could not be opened.
+- **[Line 1572](../shared.md#companion-virtual-home-bf45892b)** Companion virtual home
+- **[Line 1574](../shared.md#link-copied-it-opens-at-this-moment-78db9fcb)** Link copied. It opens at this moment.
+- **[Line 1579](../shared.md#link-copied-it-opens-at-this-moment-78db9fcb)** Link copied. It opens at this moment.

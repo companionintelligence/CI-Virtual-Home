@@ -1,0 +1,25 @@
+{
+  "status": "passed",
+  "checks": {
+    "assets/story/popup.ts": true,
+    "assets/story/director.ts": true,
+    "portal/viewer.css": true,
+    "portal/story.css": true,
+    "content/families/rademaker.json": true,
+    "content/families/rademaker.bake.json": true,
+    "canon/tokens.css": true,
+    "canon/colorways.css": true,
+    "canon/tokens.json": true,
+    "canon/UI-STYLE-GUIDE.md": true,
+    "canon/typography.md": true,
+    "canon/SKILL.md": true,
+    "canon/marketing.css": true,
+    "canon/site-system.css": true,
+    "coreAssetAudit": true,
+    "furnitureAssetAudit": true,
+    "renderAudit": true,
+    "desktopServedReview": true,
+    "canonicalStyleLint": true
+  },
+  "scope": "Only the isolated surface-study packet is changed in this task."
+}

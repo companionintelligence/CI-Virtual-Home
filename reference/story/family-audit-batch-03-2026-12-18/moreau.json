@@ -1,0 +1,616 @@
+{
+  "family": "moreau",
+  "home": "Modern Studio House",
+  "sourceHome": "modernhouse1",
+  "overview": "The 24-stop Moreau tour has a credible, affectionate family project: Etienne's game work connects with Hugo's modelling, while Claire's household administration and Lea's school interests remain distinct. Reviewed all authored text, operational character records, author notes, house/plan, bake, ten current derived cuts, four character ads, eight film selections and supplied desktop/mobile images. Main recommendations concern legacy agent personas, configured model/library claims, the invoice-search payoff, Hugo's chapter geography, the game's unfinished/fixed status and the closing destination. The corrected snapshot includes real per-part notes/chips; Steam's caveat is present.",
+  "strengths": [
+    "Claire, 46, is a hospital administrator, not a clinician. Her personal post, dentist reply, spending and planning are plausible home tasks; nothing establishes that hospital records enter the household Core.",
+    "Etienne, 48, writes game-engine code. Forgejo, notebooks and messages to playtesters fit his work. Hugo, 17, contributes a lantern model as well as playing, with his father reviewing the contribution.",
+    "Lea, 12, writes her own poem endings, checks an Italian menu with a translation tool and reads an already saved science article. Reading with Claire provides a warm shared activity; no chat agent is assigned to Lea.",
+    "The Library Lounge's chesterfield, Garden Room's chaise/potting bench, kitchen island/fridge, garden planter and Lea's desk/bookshelf/bed are supported by house data and captures. No rendered humans are expected.",
+    "Firefly III rules can assign matching transactions to a budget, and Jotty supports shared checklists. These modest uses do not promise YNAB/Trello feature parity or financial savings.",
+    "The Steam source and derived cut 03 retain the Valve-account/Core-graphics note. Existing end disclosures distinguish fictional scenes, stylised art and software identifiers. There is no evidence of previously missing renderer disclaimer logic."
+  ],
+  "sources": [
+    {
+      "label": "Paperless-ngx basic usage",
+      "url": "https://docs.paperless-ngx.com/usage/",
+      "verifies": "Documents must be supplied to the archive; OCR, configurable matching and document search are supported. Does not prove a scanner connection, matching setup, perfect OCR or this invoice retrieval."
+    },
+    {
+      "label": "Koodo Reader Docker deployment",
+      "url": "https://koodoreader.com/en/document/deploy-docker",
+      "verifies": "Browser-cache storage is the default. Persistent server storage requires a configured/selected data source and appropriate access/origins. Does not establish this family's installed storage route."
+    },
+    {
+      "label": "Hermes upstream provider selection",
+      "url": "https://raw.githubusercontent.com/NousResearch/hermes-agent/main/README.md",
+      "verifies": "Provider/model choice and a messaging gateway are separate configuration choices. The upstream agent alone does not establish CI-Hermes's selected inference route; local package evidence supplies the Hub-specific possibilities."
+    },
+    {
+      "label": "Forgejo pull requests and Git flow",
+      "url": "https://forgejo.org/docs/latest/user/collaboration/pull-requests-and-git-flow/",
+      "verifies": "Pull requests collect branch changes and support human review/merge. Does not turn a model export into a committed contribution, verify game compatibility or establish a successful game build."
+    },
+    {
+      "label": "Firefly III rule engine",
+      "url": "https://raw.githubusercontent.com/firefly-iii/docs/main/docs/docs/how-to/firefly-iii/features/rules.md",
+      "verifies": "Configured triggers can change a transaction's budget/category. This supports Claire's sorting task; it does not imply automatic bank import, a correct rule for every lunch, advice or savings."
+    },
+    {
+      "label": "Jotty upstream features",
+      "url": "https://github.com/fccview/jotty",
+      "verifies": "Personal checklists, notes, Kanban projects and sharing with instance users are supported. Does not prove this family's accounts, sharing permissions or live updates."
+    },
+    {
+      "label": "Steam Headless upstream",
+      "url": "https://github.com/Steam-Headless/docker-steam-headless",
+      "verifies": "Supports browser streaming with audio and describes GPU support. Does not establish a particular Core, installed game, browser or performance; the tour's hardware/account note remains appropriate."
+    }
+  ],
+  "findings": [
+    {
+      "id": "moreau-01",
+      "priority": "P1",
+      "location": "Claire/Etienne companion records; ftue-hello; lounge-tansy; gardenroom-sparrow; cut 06; film greeting",
+      "issue": "Two personal agent names and personality arrays remain in source. The names are also spoken in the greeting and appear in titles/captions. Current generic Agent/with the agent labels do not remove those identities: the supplied captures visibly retain them. The legacy beat IDs are identifiers, not public personas.",
+      "recommendation": "Remove companion name/personality fields and use 'the agent' in public copy and dialogue. Retain Hermes as the software product, both adults' operational jobs, voice/runtime/memory/limits and human read/edit/send checks. Keep all beat IDs unchanged.",
+      "evidence": [
+        "content/families/moreau.json:28",
+        "content/families/moreau.json:31",
+        "content/families/moreau.json:50",
+        "content/families/moreau.json:53",
+        "content/families/moreau.json:267",
+        "content/families/moreau.json:273",
+        "content/families/moreau.json:378",
+        "content/families/moreau.json:593",
+        "reference/story/family-audit-batch-03-2026-12-18/script-snapshot.json:752",
+        "assets/story/popup.ts:319"
+      ]
+    },
+    {
+      "id": "moreau-02",
+      "priority": "P2",
+      "location": "lounge-tansy and gardenroom-sparrow inference wording",
+      "issue": "Both drafting captions specifically say the Core's local model writes the reply. Hub packaging supports a local backend, but also saved external-provider routes; neither the source memory=false flags nor screenshots establish the selected model. This is unverified configuration, not evidence that local inference is impossible. The existing chat-service disclosure already acknowledges a separate external channel.",
+      "recommendation": "Prefer the concrete supplied-notes/draft/human-check sequence. Retain an explicit local-model claim only for a verified local route; otherwise omit that inference-location detail. Keep the chat-service note and do not add automatic document access, Companion Memory or a zero-egress promise.",
+      "evidence": [
+        "content/families/moreau.json:30",
+        "content/families/moreau.json:37",
+        "content/families/moreau.json:52",
+        "content/families/moreau.json:59",
+        "content/families/moreau.json:378",
+        "content/families/moreau.json:593",
+        "content/story/catalog-apps.json:419",
+        "../CI-Marketplace/apps/ci-hermes/config.json:15",
+        "../CI-Marketplace/apps/ci-hermes/config.json:30"
+      ]
+    },
+    {
+      "id": "moreau-03",
+      "priority": "P2",
+      "location": "lounge-reading capability/body; derived cut 05",
+      "issue": "Sharing a novel fits Lea and Claire, but the caption unconditionally places the ebook library on the Core. Koodo's web deployment normally uses browser storage unless a server data source is selected. The inspected package enables server storage and mounts uploads, yet its notes document a local-port routing limitation. The family's installed route/data-source selection is unknown, not a demonstrated product failure.",
+      "recommendation": "Keep the shared reading and family's own ebook-file task. Qualify or omit the persistent Core-library claim pending storage-route/data-source proof. Do not imply Kindle subscription/catalog access, automatic sync, Pro features or protection against clearing browser storage.",
+      "evidence": [
+        "content/families/moreau.json:321",
+        "content/families/moreau.json:340",
+        "content/story/catalog-apps.json:6481",
+        "../CI-Marketplace/apps/koodo-reader/docker-compose.json:12",
+        "../CI-Marketplace/apps/koodo-reader/docker-compose.json:40",
+        "../CI-Marketplace/apps/koodo-reader/README.md:81",
+        "reference/story/family-audit-batch-03-2026-12-18/script-snapshot.json:722",
+        "/home/liam/Desktop/Featured family script review/Batch 03 - 2026-12-18/screenshots/moreau/frames.json:574"
+      ]
+    },
+    {
+      "id": "moreau-04",
+      "priority": "P2",
+      "location": "lounge-forms; cut 01; Claire ad; film",
+      "issue": "The title promises that Claire finds an invoice, while the caption stops at searching. 'Reads and tags the morning post' also skips supplying scans and configuring matching. The broader reusable capability says it reads every page. The visible Core is not a scanner or document-search demo; Claire's hospital job does not identify the invoice as a hospital record.",
+      "recommendation": "Make the invoice a household document among previously supplied scans and give the search a modest payoff, such as opening the original invoice to check it. Scope OCR/search and configured tag matching without implying flawless reading, automatic physical-post ingestion or an agent integration. Preserve the Google Drive archive-task comparison.",
+      "evidence": [
+        "content/families/moreau.json:24",
+        "content/families/moreau.json:290",
+        "content/families/moreau.json:299",
+        "content/families/moreau.json:300",
+        "content/story/catalog-apps.json:3106",
+        "content/story/ads.json:4581",
+        "reference/story/family-audit-batch-03-2026-12-18/script-snapshot.json:602",
+        "/home/liam/Desktop/Featured family script review/Batch 03 - 2026-12-18/screenshots/moreau/frames.json:493"
+      ]
+    },
+    {
+      "id": "moreau-05",
+      "priority": "P2",
+      "location": "Hugo chapter title; hugo-handoff geography; author note about Hugo's room",
+      "issue": "The chapter is titled Hugo's room and the preceding stops show the platform bed, but hugo-handoff resolves to the upholstered bed in the Primary Bedroom. Full desktop/mobile frame 20 confirms the different room. The handoff caption itself is location-neutral, so the contradiction is the chapter's implied location, not the absence of a rendered person or laptop.",
+      "recommendation": "Use a chapter title about Hugo's game contribution rather than claiming every stop is his room. Keep the handoff location-neutral and correct the author note's scope. Preserve the existing anchor/camera; do not rename the primary bedroom as Hugo's or invent a new room-sharing arrangement.",
+      "evidence": [
+        "content/families/moreau.json:116",
+        "content/families/moreau.json:729",
+        "content/families/moreau.json:768",
+        "content/families/moreau.json:924",
+        "content/families/moreau.bake.json:28",
+        "content/families/moreau.bake.json:30",
+        "content/houses/modernhouse1.json:2114",
+        "content/houses/modernhouse1.json:2275",
+        "content/houses/modernhouse1.json:2298",
+        "/home/liam/Desktop/Featured family script review/Batch 03 - 2026-12-18/screenshots/moreau/frames.json:1546"
+      ]
+    },
+    {
+      "id": "moreau-06",
+      "priority": "P2",
+      "location": "gardenroom-repos; hugo-handoff; outro-street; cut 02 and Etienne ad",
+      "issue": "The door vignette says Etienne keeps 'the fix' with the issue, but the outro still gives him a door to fix. It is unclear whether that is a proposed patch or completed repair. Hugo's export jumps straight to a pull request, omitting the repository contribution step. 'Before lunch' follows earlier after-school moments without marking a different day; this is an unmarked time shift, not proof that these separate vignettes cannot coexist.",
+      "recommendation": "Choose a consistent open-issue/proposed-patch state or completed-fix payoff, and carry it into the existing close. For the lantern, briefly establish adding the exported model to a branch before Etienne reviews/merges it. Drop the unnecessary lunch deadline or make the separate moment clear. Do not promise an automatic Blockbench/JupyterLab/Forgejo integration, CI build or tested game result.",
+      "evidence": [
+        "content/families/moreau.json:340",
+        "content/families/moreau.json:561",
+        "content/families/moreau.json:660",
+        "content/families/moreau.json:768",
+        "content/families/moreau.json:908",
+        "content/story/catalog-apps.json:7000",
+        "content/story/ads.json:4661",
+        "reference/story/family-audit-batch-03-2026-12-18/script-snapshot.json:632"
+      ]
+    },
+    {
+      "id": "moreau-07",
+      "priority": "P2",
+      "location": "closing.body and existing CTA",
+      "issue": "The closing asks readers to browse the Hub store and pick apps, but its authored button opens the Core product page. The street close focuses on Etienne/Lea; Claire's paperwork and Hugo's contribution could also inform a warmer family payoff.",
+      "recommendation": "Lead naturally to the existing See Companion Core button and retain its destination/label. Echo the family's shared work, play and school benefits without promising configured storage for every app. Keep app exploration in existing links, with no extra signoff typed into the closing.",
+      "evidence": [
+        "content/families/moreau.json:908",
+        "content/families/moreau.json:914",
+        "content/families/moreau.json:916"
+      ]
+    },
+    {
+      "id": "moreau-08",
+      "priority": "P2",
+      "location": "hugo-play; cut 03; Hugo ad; selected film",
+      "issue": "The particular Core/game/browser combination remains unverified. This is not a missing-caveat finding: popup.note is present verbatim in cut 03's per-part note, and parent reconciliation confirms the renderer carries source card notes. The bed-only picture proves neither an installed game nor successful streaming; an ad manifest's shorter fields also do not establish that the renderer drops the caveat.",
+      "recommendation": "Retain the Valve-account/graphics note and home-network scope. If narrowing the success assertion, describe Hugo trying a compatible installed game in a supported browser. Verify actual hardware/browser/game compatibility only before a stronger deployment claim, without adding performance, library-size or savings promises.",
+      "evidence": [
+        "content/families/moreau.json:695",
+        "content/families/moreau.json:700",
+        "content/story/catalog-apps.json:6878",
+        "../CI-Marketplace/apps/steam-headless/docker-compose.json:9",
+        "../CI-Marketplace/apps/steam-headless/docker-compose.json:15",
+        "reference/story/family-audit-batch-03-2026-12-18/script-snapshot.json:668",
+        "content/story/ads.json:4741",
+        "/home/liam/Desktop/Featured family script review/Batch 03 - 2026-12-18/screenshots/moreau/frames.json:1384"
+      ]
+    }
+  ],
+  "stops": [
+    {
+      "id": "ftue-delivery",
+      "verdict": "Keep",
+      "characterFit": "Etienne carrying the parcel while Claire clears a place is natural cooperation.",
+      "appFit": "Arrival is setup, not software operation.",
+      "sceneFit": "Frame 01 shows the entry route; the Core is subsequently on the lounge console.",
+      "issue": "No editorial contradiction; people and carrying are narrated.",
+      "recommendation": "Keep the arrival and intended lounge destination without claiming an animated delivery.",
+      "findings": []
+    },
+    {
+      "id": "ftue-unbox",
+      "verdict": "Keep",
+      "characterFit": "Lea reading the guide while Hugo lifts the Core is plausible for twelve and seventeen.",
+      "appFit": "The established four-item setup inventory fits.",
+      "sceneFit": "Frame 02 shows the Core on the console; unpacking is offscreen narration.",
+      "issue": "No age/role mismatch or app capability claim.",
+      "recommendation": "Keep the shared setup task and distinguish described unpacking from visible props.",
+      "findings": []
+    },
+    {
+      "id": "ftue-plug-in",
+      "verdict": "Keep",
+      "characterFit": "The siblings share practical setup.",
+      "appFit": "Uses the established power/startup sequence.",
+      "sceneFit": "Frame 03 shows the console Core; Wi-Fi is not visually proven.",
+      "issue": "No editorial contradiction.",
+      "recommendation": "Keep the approved setup wording and interaction order.",
+      "findings": []
+    },
+    {
+      "id": "ftue-join",
+      "verdict": "Keep",
+      "characterFit": "Etienne handling phone Wi-Fi setup is appropriate.",
+      "appFit": "Core network precedes home-network selection.",
+      "sceneFit": "Frame 04 and phone illustration give setup context.",
+      "issue": "The network rows illustrate steps rather than a live connection.",
+      "recommendation": "Keep the ordered phone example.",
+      "findings": []
+    },
+    {
+      "id": "ftue-pick",
+      "verdict": "Keep",
+      "characterFit": "Household post for Claire and the game repository for Etienne have later uses.",
+      "appFit": "Hermes, Paperless-ngx and Forgejo are appropriate choices.",
+      "sceneFit": "Frame 05 shows the Core and illustrative Hub list.",
+      "issue": "Installation alone does not establish scanner ingestion or imported repositories.",
+      "recommendation": "Keep product names and the internet note; clarify supplying scans at the later document stop.",
+      "findings": []
+    },
+    {
+      "id": "ftue-hello",
+      "verdict": "Revise",
+      "characterFit": "Claire's first message is a natural introduction.",
+      "appFit": "Hermes suits reviewed message drafts.",
+      "sceneFit": "Frame 06 visibly retains the named title beside the Core despite generic agent labeling.",
+      "issue": "Personal naming and greeting identity remain.",
+      "recommendation": "Use a generic agent greeting while preserving the existing chat-service note and owner ID.",
+      "findings": [
+        "moreau-01"
+      ]
+    },
+    {
+      "id": "lounge-forms",
+      "verdict": "Revise",
+      "characterFit": "Finding a household invoice is plausible for Claire without making it hospital work.",
+      "appFit": "Paperless-ngx fits supplied scans, OCR and search.",
+      "sceneFit": "Full frame 07 shows the Core/console, not a scanner or invoice screen.",
+      "issue": "The finding promised by the title stops at a search in the caption.",
+      "recommendation": "Specify saved household scans, open the found original and narrow the blanket reading/tagging claim.",
+      "findings": [
+        "moreau-04"
+      ]
+    },
+    {
+      "id": "lounge-reading",
+      "verdict": "Verify",
+      "characterFit": "Lea and Claire reading a novel together is warm and age-appropriate.",
+      "appFit": "Own-file reading fits; Core-library persistence needs configuration.",
+      "sceneFit": "Full frame 08 confirms the chesterfield; no ebook device or library interface is shown.",
+      "issue": "Persistent Core storage is asserted without installed data-source proof.",
+      "recommendation": "Keep shared reading and qualify/omit the storage assertion; preserve Kindle as an own-file reading comparison.",
+      "findings": [
+        "moreau-03"
+      ]
+    },
+    {
+      "id": "lounge-tansy",
+      "verdict": "Revise",
+      "characterFit": "Claire confirms her own appointment and retains control of sending.",
+      "appFit": "A supplied-notes draft fits Hermes; model routing is unverified.",
+      "sceneFit": "Frame 09 shows the chesterfield, not a dentist message or model output.",
+      "issue": "Named identity and a specific local-model claim remain.",
+      "recommendation": "Use the generic agent, retain Claire's read/send check and channel disclosure, and scope inference wording.",
+      "findings": [
+        "moreau-01",
+        "moreau-02"
+      ]
+    },
+    {
+      "id": "lounge-week",
+      "verdict": "Keep",
+      "characterFit": "Planning time for a rota review fits a hospital administrator.",
+      "appFit": "Super Productivity fits personal task/time planning.",
+      "sceneFit": "Frame 10 shows the Library Lounge; the room anchor does not claim a desk.",
+      "issue": "No calendar integration or automatic rescheduling of colleagues is claimed.",
+      "recommendation": "Keep Claire adjusting her own review block; avoid adding confidential staff details or promising hospital-system sync.",
+      "findings": []
+    },
+    {
+      "id": "kitchen-budget",
+      "verdict": "Keep",
+      "characterFit": "Claire managing household lunch spending is reasonable.",
+      "appFit": "Firefly III rules support assigning matching transactions to a chosen budget.",
+      "sceneFit": "Frame 11 shows the island as household context, not a working ledger.",
+      "issue": "The rule is plausible; transaction input and configured criteria are premises.",
+      "recommendation": "Keep the YNAB task mapping; have her check a match if adding detail, without bank-sync, advice or savings claims.",
+      "findings": []
+    },
+    {
+      "id": "kitchen-dns",
+      "verdict": "Keep",
+      "characterFit": "Etienne explaining the tablet setup to Lea is supportive.",
+      "appFit": "The body correctly limits Pi-hole to that device's DNS and listed domains.",
+      "sceneFit": "Frame 12 shows kitchen/counter context; the tablet/page is narrated.",
+      "issue": "No universal ad-removal or parental-safety claim.",
+      "recommendation": "Keep the device-specific explanation and NextDNS mapping; do not expand it into all traffic staying local.",
+      "findings": []
+    },
+    {
+      "id": "kitchen-list",
+      "verdict": "Keep",
+      "characterFit": "Hugo helping with shopping fits a seventeen-year-old family member.",
+      "appFit": "Jotty supports shared checklists; Trello is a task-level comparison.",
+      "sceneFit": "Frame 13 is fridge/counter context; no visible jar or app update is required by the illustration.",
+      "issue": "The family checklist is a reasonable sharing premise, not proof of permissions or notifications.",
+      "recommendation": "Keep a shared family checklist that Claire opens before shopping; do not imply public sharing or automatic grocery detection.",
+      "findings": []
+    },
+    {
+      "id": "gardenroom-repos",
+      "verdict": "Revise",
+      "characterFit": "Bug tracking is directly relevant to Etienne's programming work.",
+      "appFit": "Forgejo fits an issue and linked proposed branch changes.",
+      "sceneFit": "Full frame 14 confirms the chaise/Garden Room; no real broken physical door is claimed.",
+      "issue": "The fix's completion state is unclear against the closing.",
+      "recommendation": "Call it a proposed fix or make the later payoff consistent; retain human programming and task-scoped GitHub mapping.",
+      "findings": [
+        "moreau-06"
+      ]
+    },
+    {
+      "id": "gardenroom-sparrow",
+      "verdict": "Revise",
+      "characterFit": "Etienne supplies notes and edits/sends the playtest message himself.",
+      "appFit": "Hermes drafting fits; configured local inference is unverified.",
+      "sceneFit": "Full frame 15 shows the Garden Room; its bench exists in house data but is outside this close framing.",
+      "issue": "Personal agent identity and model-location assertion remain.",
+      "recommendation": "Use a generic agent, retain supplied notes and human review, and omit or qualify the unverified inference route.",
+      "findings": [
+        "moreau-01",
+        "moreau-02"
+      ]
+    },
+    {
+      "id": "gardenroom-model",
+      "verdict": "Keep",
+      "characterFit": "Testing a procedural generator and sharing seeds fits Etienne; inviting Hugo is coherent.",
+      "appFit": "JupyterLab can run authored notebook code; it is not a game asset generator by itself.",
+      "sceneFit": "Frame 16 shows Garden Room seating, not a notebook or caves.",
+      "issue": "No automatic connection to Steam, Blockbench or Forgejo is established.",
+      "recommendation": "Keep his own generator and three seeds; imply the same generator/version if explaining reproducibility, without adding an integration.",
+      "findings": []
+    },
+    {
+      "id": "garden-plants",
+      "verdict": "Keep",
+      "characterFit": "Etienne, Hugo and Claire share household care rather than a stereotyped chore role.",
+      "appFit": "Donetick fits a recurring watering task and checked completion.",
+      "sceneFit": "Frame 17 shows the front planter/garden.",
+      "issue": "Checking a task does not water plants or prove notifications.",
+      "recommendation": "Keep the manual watering/completion story; add no NFC hardware or irrigation automation.",
+      "findings": []
+    },
+    {
+      "id": "hugo-play",
+      "verdict": "Verify",
+      "characterFit": "Gaming fits Hugo and complements his creative contribution.",
+      "appFit": "Browser streaming is supported, with existing account/graphics qualifications.",
+      "sceneFit": "Full frame 18 shows his platform-bed room; no laptop, screen or game session is rendered.",
+      "issue": "Installed hardware/game/browser compatibility remains unknown; the caveat is present in source and cut 03.",
+      "recommendation": "Retain the note and home-network scope; frame an attempt with a compatible game rather than certifying this device.",
+      "findings": [
+        "moreau-08"
+      ]
+    },
+    {
+      "id": "hugo-model",
+      "verdict": "Keep",
+      "characterFit": "Hugo modelling a low-poly lantern fits his age and interest in his father's game.",
+      "appFit": "Blockbench fits browser low-poly modelling/export.",
+      "sceneFit": "Frame 19 continues the platform-bed room; the model/browser is narrated.",
+      "issue": "The text correctly separates serving the editor from where exported files are stored.",
+      "recommendation": "Keep modelling/export; do not imply that opening Blockbench automatically installs the lantern in the game.",
+      "findings": []
+    },
+    {
+      "id": "hugo-handoff",
+      "verdict": "Revise",
+      "characterFit": "Hugo contributing and Etienne reviewing/merging is a credible family project.",
+      "appFit": "Forgejo review/merge fits once the model is committed to a contribution branch.",
+      "sceneFit": "Full desktop/mobile frame 20 and bake show the Primary Bedroom's upholstered bed, not Hugo's platform bed.",
+      "issue": "Chapter location, export-to-PR shortcut and unmarked before-lunch jump need clarity.",
+      "recommendation": "Broaden the chapter title, keep location neutral, mention the repository contribution and retain human review without a new scene.",
+      "findings": [
+        "moreau-05",
+        "moreau-06"
+      ]
+    },
+    {
+      "id": "lea-notes",
+      "verdict": "Keep",
+      "characterFit": "Lea tries and chooses her own poem ending.",
+      "appFit": "The packaged Obsidian browser-accessible app and local Markdown vault fit ordinary notes.",
+      "sceneFit": "Full frame 21 confirms her desk; no generated poem or editor screen is shown.",
+      "issue": "No agent, proprietary AI or open-source licence claim is made.",
+      "recommendation": "Keep her authorship and Markdown wording; do not add an agent to complete the poem.",
+      "findings": []
+    },
+    {
+      "id": "lea-saved-article",
+      "verdict": "Keep",
+      "characterFit": "A saved science article supports Lea's homework.",
+      "appFit": "Readeck fits reopening a copy saved earlier.",
+      "sceneFit": "Frame 22 shows the bookshelf; the balloon is the article topic, not a missing physical balloon prop.",
+      "issue": "The text already says the copy was saved; it does not promise recovery of an unsaved/deleted page.",
+      "recommendation": "Keep the prior-save premise and Instapaper task mapping; no automatic correctness or complete-site capture promise.",
+      "findings": []
+    },
+    {
+      "id": "lea-menu",
+      "verdict": "Keep",
+      "characterFit": "Writing a menu for the family is a suitable language exercise, with no cultural biography implied.",
+      "appFit": "LibreTranslate fits a machine-translation check; package defaults include Italian.",
+      "sceneFit": "Frame 23 shows her house-shaped bed; no cooking or restaurant scene is needed.",
+      "issue": "Installed language selection is not tested, and translation is not proof of correctness.",
+      "recommendation": "Keep her writing first and checking second. Prefer 'once the required models are installed' to a permanent downloaded-once guarantee if tightening copy.",
+      "findings": []
+    },
+    {
+      "id": "outro-street",
+      "verdict": "Revise",
+      "characterFit": "The game and science interests fit, with room to echo all four people's benefits.",
+      "appFit": "No new app action is required.",
+      "sceneFit": "Frame 24 shows the exterior and is an appropriate closing setting.",
+      "issue": "The open door-fix statement is unclear after the earlier saved fix, and the final invitation leads to a different destination.",
+      "recommendation": "Carry one consistent game-work state into a warm household close and invite readers to the existing Core button.",
+      "findings": [
+        "moreau-06",
+        "moreau-07"
+      ]
+    }
+  ],
+  "videos": [
+    {
+      "number": 1,
+      "id": "moreau-scene-01-lounge-forms",
+      "verdict": "Revise",
+      "issue": "The exact hook promises an invoice found; the part stops at searching and skips supplying scans. No per-part note is present.",
+      "recommendation": "Give Claire a household-scan search payoff and original-document check. Keep Paperless-ngx/Google Drive chips, Core CTA and scripted-scene disclosure.",
+      "findings": [
+        "moreau-04"
+      ]
+    },
+    {
+      "number": 2,
+      "id": "moreau-scene-02-gardenroom-repos",
+      "verdict": "Revise",
+      "issue": "The cut's completed-sounding fix needs to match the full tour's still-unfixed door.",
+      "recommendation": "Make the branch a proposed fix or keep a consistent completed-fix payoff. Preserve the chaise, Forgejo/GitHub task mapping, download end and existing disclosures.",
+      "findings": [
+        "moreau-06"
+      ]
+    },
+    {
+      "number": 3,
+      "id": "moreau-scene-03-hugo-play",
+      "verdict": "Verify",
+      "issue": "The per-part note explicitly retains Valve-account and Core-graphics restrictions. The particular game/hardware/browser remains unverified.",
+      "recommendation": "Keep the note/chips/Core end; describe trying a compatible game if narrowing the success assertion. Do not claim disclaimer propagation was missing.",
+      "findings": [
+        "moreau-08"
+      ]
+    },
+    {
+      "number": 4,
+      "id": "moreau-scene-04-lea-saved-article",
+      "verdict": "Keep",
+      "issue": "Lea's previously saved article and homework purpose are coherent; the bookshelf is contextual.",
+      "recommendation": "Keep Readeck/Instapaper mapping, prior-save wording and scripted download end; no live retrieval or scientific correctness certification.",
+      "findings": []
+    },
+    {
+      "number": 5,
+      "id": "moreau-scene-05-lounge-reading",
+      "verdict": "Verify",
+      "issue": "The warm shared-reading hook works, but the exact part asserts a Core library with no data-source qualification.",
+      "recommendation": "Retain the novel and own-file reading while qualifying/omitting persistent Core storage. Keep the Kindle task comparison, Core CTA and disclosures.",
+      "findings": [
+        "moreau-03"
+      ]
+    },
+    {
+      "number": 6,
+      "id": "moreau-scene-06-lounge-tansy",
+      "verdict": "Revise",
+      "issue": "Personal identity and specific local-model wording remain. The corrected per-part note does preserve the external chat-service disclosure.",
+      "recommendation": "Use a generic agent and scoped draft/review/send wording. Retain Hermes, the existing note, download destination and product attribution.",
+      "findings": [
+        "moreau-01",
+        "moreau-02"
+      ]
+    },
+    {
+      "number": 7,
+      "id": "moreau-scene-07-lounge-week",
+      "verdict": "Keep",
+      "issue": "Claire moving her own review block fits her job and Super Productivity; no hospital calendar integration is stated.",
+      "recommendation": "Keep the personal-planning/Todoist task comparison, Core end and scripted disclosure; do not claim the app reschedules colleagues.",
+      "findings": []
+    },
+    {
+      "number": 8,
+      "id": "moreau-scene-08-kitchen-budget",
+      "verdict": "Keep",
+      "issue": "The Firefly III rule is supported for transactions that meet configured triggers. No bank import or saving figure is promised.",
+      "recommendation": "Keep the chosen lunch-budget task and existing YNAB/download end. A checked sample match can supply a human check if copy is refined.",
+      "findings": []
+    },
+    {
+      "number": 9,
+      "id": "moreau-scene-09-kitchen-dns",
+      "verdict": "Keep",
+      "issue": "The exact text limits Pi-hole to the tablet's DNS and domains on its lists.",
+      "recommendation": "Keep the explanation, NextDNS task mapping, Core CTA and scripted disclosure; add no all-ad, all-device or safety guarantee.",
+      "findings": []
+    },
+    {
+      "number": 10,
+      "id": "moreau-scene-10-kitchen-list",
+      "verdict": "Keep",
+      "issue": "Hugo's addition to a shared grocery list and Claire's later view fit Jotty's features.",
+      "recommendation": "Keep the existing Trello/download mapping and scripted end; make it a shared checklist, without implying public links, push alerts or automatic jar detection.",
+      "findings": []
+    }
+  ],
+  "derivedAds": [
+    {
+      "id": "moreau-claire",
+      "verdict": "Revise",
+      "issue": "The invoice hook/caption inherits the title/search payoff mismatch; it does not establish a real Paperless operation.",
+      "recommendation": "Use the revised supplied-household-scan/found-invoice action, preserving its app/chips, scripted disclosures and See Companion Core CTA.",
+      "findings": [
+        "moreau-04"
+      ]
+    },
+    {
+      "id": "moreau-etienne",
+      "verdict": "Revise",
+      "issue": "The saved fix needs a consistent state against the family close; the chaise gives setting rather than a repository screen.",
+      "recommendation": "Carry a proposed-patch or consistently completed-fix state into the source caption. Preserve Forgejo/GitHub mapping and existing Core CTA.",
+      "findings": [
+        "moreau-06"
+      ]
+    },
+    {
+      "id": "moreau-hugo",
+      "verdict": "Verify",
+      "issue": "Game/device compatibility remains unverified. The ad manifest's abbreviated fields do not establish note loss; source/card note propagation is already supported.",
+      "recommendation": "Retain the source hardware/account caveat and home-network task scope in regenerated views. Do not claim a tested game, frame rate, universal compatibility or savings.",
+      "findings": [
+        "moreau-08"
+      ]
+    },
+    {
+      "id": "moreau-lea",
+      "verdict": "Keep",
+      "issue": "The saved science-article hook and Lea's homework purpose fit; no physical balloon or app demo is expected.",
+      "recommendation": "Keep the prior-save premise, Readeck/Instapaper task mapping, existing Core CTA and scripted disclosures.",
+      "findings": []
+    }
+  ],
+  "filmReview": {
+    "verdict": "Revise",
+    "issue": "The current 90.226-second plan selects eight beats: delivery, plug-in, hello, invoice, game issue, Steam, saved article and exterior close. All four people appear through suitable tasks, but the greeting retains a personal agent identity, the invoice never reaches its titled payoff, and the door's fix status is unclear. The selected Steam source carries its account/graphics note; compatibility and finished export visibility/timing remain unverified.",
+    "recommendation": "Keep all eight existing selections. Apply generic-agent, invoice-payoff, consistent-game-state and closing-copy recommendations; retain source notes/chips and scripted/stylised disclosures. Do not label this plan an existing voiced master or a demonstrated game/app session."
+  },
+  "closingReview": {
+    "verdict": "Revise",
+    "issue": "The exterior has an open door-fix task after a saved fix, and closing.body invites a store visit while the authored button opens Companion Core.",
+    "recommendation": "Use one consistent project state, echo the household's work/play/school benefits and lead to the existing See Companion Core button. Preserve the destination and leave the signoff to the engine."
+  },
+  "nextUpdate": [
+    "Remove both companion name/personality fields and public naming references, retaining Hermes, operational settings, approval behavior and all legacy beat IDs.",
+    "Scope the specific local-model assertions and Koodo's persistent Core-library claim to verified configuration; keep messaging-service boundaries and own-file reading.",
+    "Give Claire's invoice search a modest household-document payoff and narrow inherited blanket OCR/tagging wording.",
+    "Broaden Hugo's chapter title to cover his game contribution while keeping the primary-bedroom handoff location neutral and leaving anchors/cameras untouched.",
+    "Clarify proposed versus completed door work and the lantern's repository handoff. Drop the unnecessary lunch deadline or mark a separate moment without inventing a new family event.",
+    "Retain Steam's existing note; do not duplicate the prior export-omission mistake. Installed device/game compatibility remains Verify.",
+    "Align the warm closing invitation with its Core button. Parent-owned regeneration can then update the ten cuts, ads, film plan and timing; a source review does not approve rendered media."
+  ],
+  "limits": [
+    "Phase two is read-only except this assigned Moreau audit JSON. Moreau production source, bake, house/plan, apps, scenes, interactions, generated manifests, media and Desktop captures were not edited. Phase-one Brennan–Merrow files were frozen before this review; parent owns later refinements/regeneration.",
+    "Read content/families/moreau.json and .bake.json in full, modernhouse1 house/plan, relevant catalog/app-media, relevant app-story TSV rows and targeted sibling package files. This older family source has no member profile.bio records, family.home/day outline or per-beat detail blocks; the role/job/age records, story, dialogue and all author notes were reviewed rather than inventing absent profile/day text.",
+    "Visually inspected both complete 24-stop sheets: /home/liam/Desktop/Featured family script review/Batch 03 - 2026-12-18/contact-sheets/moreau-desktop.jpg and moreau-mobile.jpg.",
+    "Also inspected full images under /home/liam/Desktop/Featured family script review/Batch 03 - 2026-12-18/screenshots/moreau/: 07-desktop.jpg, 08-desktop.jpg, 14-desktop.jpg, 15-mobile.jpg, 18-desktop.jpg, 20-desktop.jpg, 20-mobile.jpg and 21-mobile.jpg.",
+    "Read frames.json: all 48 base desktop/mobile views are shown, with no recorded horizontal overflow or target overlap, zero demo pins and no More panels. These metrics support the captured 1280x720/390x844 layouts, not every camera transition, hidden mesh, app setup or release. Editorial Keep is independent of automation status.",
+    "No dedicated prop/app demos exist here. Navigation changes tour UI; there are no More panels in this family's source/captures. People and their phones/laptops may be narrated offscreen. Their absence is not a failed human render; the different physical bed at handoff is a separate, evidenced room issue.",
+    "The corrected script-snapshot.json was used, including each part's note/chips and end. In particular cut 03 contains Steam's account/graphics note and cut 06 contains the chat-service note. Missing note fields in a shorter ad listing do not establish missing renderer logic.",
+    "All ten derived cuts and four current character ads were covered. Their plans run about 15–18.27 seconds; they are not independent voiced 18-second UnCloud masters. The eight-part film plan is 90.226 seconds; the bake uses estimated durations and voiceSha=null. No audio/video master was rendered or watched.",
+    "Batch 03 existing-media.json was an empty array at review time: no local Moreau master was available through that inventory. This does not certify that no media exists elsewhere.",
+    "Seven relevant primary sources were checked. Sibling package configurations and dated catalog/QA metadata describe possibilities, not the installed family device. Koodo's selected storage route, actual agent provider and Steam's hardware/browser/game remain unverified; none was called an inherent app failure.",
+    "The Koodo package enables server storage and binds uploads but documents a local-port API-routing limitation. CI-Hermes package supports Hub inference/provider configuration; memory=false does not certify a local model or zero messaging traffic. LibreTranslate's inspected language default includes Italian, but the actual installed language selection was not tested.",
+    "Media metadata supplies a Forgejo home-page capture and Pi-hole login image, not this family's repository/DNS operation; most other relevant app shots are null/rejected. App-story directory examples can be separate tasks in other homes and were not transplanted into these scenes.",
+    "Existing service mappings only were considered. Hub listing price does not establish total hardware, hosting, licences or provider cost. No savings figures, automatic integrations, hospital data access, cultural biography, household conflict or digital persona is recommended."
+  ]
+}

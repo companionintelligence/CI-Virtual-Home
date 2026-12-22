@@ -27,26 +27,26 @@
 - **[Link](../shared.md#explore-home-97ea498e)** Explore home
 - **[Text](../shared.md#the-iyer-family-520fa245)** The Iyer family
 - **[H2](../shared.md#villa-mesa-mariposa-2b973d28)** Villa Mesa Mariposa
-- **[Text](../shared.md#a-vinyl-recording-with-two-taps-too-ma-512afc77)** A vinyl recording with two taps too many
-- **[Text](../shared.md#ravi-hears-two-taps-at-the-start-of-hi-774a94c7)** Ravi hears two taps at the start of his favourite record. Open the editor from his Core and trim the recording right in the browser.
+- **[Text](../shared.md#keep-the-music-lose-the-count-in-ae415751)** Keep the music, lose the count-in
+- **[Text](../shared.md#ravi-edits-sound-for-a-living-try-trim-43ba28cf)** Ravi edits sound for a living. Try trimming the two taps from this sample recording in your browser, then compare the start.
 - **Text** 2 storeys · 280 m²
 - **[Link](../shared.md#explore-home-97ea498e)** Explore home
 - **[Text](../shared.md#the-valdivia-family-22b8e0f7)** The Valdivia family
 - **[H2](../shared.md#warehouse-loft-a17eaab7)** Warehouse Loft
-- **[Text](../shared.md#three-papers-one-shade-of-red-9a4ee77a)** Three papers, one shade of red
-- **[Text](../shared.md#ximena-is-picking-paper-for-a-poster-s-bcdbbf10)** Ximena is picking paper for a poster she hasn’t released yet. She makes the proofs on her own Core. Which would you print?
+- **[Text](../shared.md#same-artwork-which-paper-f19022e7)** Same artwork. Which paper?
+- **[Text](../shared.md#compare-three-illustrated-paper-sample-aaa2b6c2)** Compare three illustrated paper samples for Ximena’s poster. She uses ComfyUI on her Core to explore texture ideas before choosing real materials.
 - **Text** 2 storeys · 52 m²
 - **[Link](../shared.md#explore-home-97ea498e)** Explore home
 - **[Text](../shared.md#the-halvorsen-family-8b392011)** The Halvorsen family
-- **[H2](../shared.md#aurora-e9de098c)** Aurora
+- **[H2](../shared.md#aurora-villa-a54731ae)** Aurora Villa
 - **[Text](../shared.md#movie-night-without-a-cloud-account-4438054e)** Movie night without a cloud account
-- **[Text](../shared.md#the-opening-credits-are-about-to-roll-9780bc73)** The opening credits are about to roll. Try the scene Mats set up on his Core to close the curtains and dim the lights in one tap.
+- **[Text](../shared.md#mats-has-a-routine-for-movie-night-pre-da0f1f28)** Mats has a routine for movie night. Preview one tap that closes the curtains, dims the lights and starts the film.
 - **Text** 3 storeys · 336 m²
 - **[Link](../shared.md#explore-home-97ea498e)** Explore home
 - **[Text](../shared.md#the-brennan-family-of-wrenfield-b4004064)** The Brennan family of Wrenfield
-- **[H2](../shared.md#seraphine-adc01c21)** Seraphine
-- **[Text](../shared.md#a-piano-two-receipts-and-a-missing-dat-a70fdbfc)** A piano, two receipts and a missing date
-- **[Text](../shared.md#the-piano-sounds-a-little-flat-sally-k-f0454b8a)** The piano sounds a little flat. Sally keeps the tuner’s receipts on her Core in the library. Try searching for “tuning”.
+- **[H2](../shared.md#winthrop-farmhouse-4398af9c)** Winthrop Farmhouse
+- **[Text](../shared.md#who-last-tuned-jean-s-piano-8ed3e28c)** Who last tuned Jean’s piano?
+- **[Text](../shared.md#jean-rehearses-for-friday-s-recital-se-a951e830)** Jean rehearses for Friday’s recital. Search “tuning” in the sample Paperless-ngx archive, then help John check the latest firm and date before calling.
 - **Text** 2 storeys · 331 m²
 - **[Link](../shared.md#explore-home-97ea498e)** Explore home
 - **[Text](../shared.md#the-brennan-family-of-hollin-cross-518e3be4)** The Brennan family of Hollin Cross
@@ -220,7 +220,7 @@
 - **[Text](../shared.md#the-voss-family-a1e7a843)** The Voss family
 - **[H2](../shared.md#corner-penthouse-2961778c)** Corner Penthouse
 - **Text** Where did I put that blank checklist for my next visit?
-- **Text** One Companion Core for a solicitor, a bike shop owner and two teens.
+- **Text** One Companion Core for a law practice, a bike shop and two teens.
 - **Text** 1 storey · 134 m²
 - **Link** Try MediKeep
 - **[Text](../shared.md#the-penhallow-family-a7fa14ff)** The Penhallow family
@@ -282,10 +282,10 @@
 - **aria-label** UnCloud your life. Browse alternatives in the Companion Hub store (opens in a new tab)
 - **aria-label** Homes to explore
 - **aria-label** Explore Lake Cabin, A deck camera that records at home
-- **aria-label** Explore Villa Mesa Mariposa, A vinyl recording with two taps too many
-- **aria-label** Explore Warehouse Loft, Three papers, one shade of red
-- **aria-label** Explore Aurora, Movie night without a cloud account
-- **aria-label** Explore Seraphine, A piano, two receipts and a missing date
+- **aria-label** Explore Villa Mesa Mariposa, Keep the music, lose the count-in
+- **aria-label** Explore Warehouse Loft, Same artwork. Which paper?
+- **aria-label** Explore Aurora Villa, Movie night without a cloud account
+- **aria-label** Explore Winthrop Farmhouse, Who last tuned Jean’s piano?
 - **aria-label** Explore Stone Gable House
 - **aria-label** Explore Split-Level Family House
 - **aria-label** Explore Modern Asymmetry House

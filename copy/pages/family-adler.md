@@ -40,8 +40,8 @@
 - **[Link](../shared.md#start-with-a78c1dbf)** Start with
 - **[Link](../shared.md#ruth-8d7c3cbd)** Ruth
 - **Text** Runs a small design agency.
-- **Text** Dahlia
-- **Text** is Ruth’s Hermes agent. Drafts replies to Ruth’s clients from the short notes she sends it.
+- **[Text](../shared.md#hermes-agent-7d817284)** Hermes agent
+- **Text** . Drafts replies to Ruth’s clients from the short notes she sends it.
 - **Text** Drafts only. Ruth reads and sends every message.
 - **[H3](../shared.md#rented-before-on-the-core-now-9ba6aabf)** Rented before, on the Core now
 - **[Text](../shared.md#rented-before-984cc25e)** Rented before
@@ -80,11 +80,11 @@
 - **[Link](../shared.md#nextcloud-337128aa)** Nextcloud
 - **[Text](../shared.md#alternative-to-google-drive-c6055f0d)** alternative to Google Drive
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
-- **H3** Dahlia drafts the delay note
-- **Text** The print shop runs a day late. Ruth messages Dahlia the new date. Dahlia drafts the bakery note on the Core’s local model, and Ruth reads and sends it herself.
+- **H3** Ruth checks the delay note
+- **Text** The print shop runs a day late. Ruth gives her agent the new date. She checks its draft for the bakery, then sends it herself.
 - **[Link](../shared.md#hermes-66e0988d)** Hermes
 - **[Text](../shared.md#scripted-fd4f9ff2)** Scripted
-- **Text** Dahlia: “Here is the bakery note. Please read it before you send it.”
+- **Text** Agent: “Here is the bakery note. Please read it before you send it.”
 - **[Text](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** A new client portal password
@@ -133,8 +133,8 @@
 - **[Link](../shared.md#start-with-a78c1dbf)** Start with
 - **[Link](../shared.md#noam-51896d67)** Noam
 - **Text** Robotics software engineer.
-- **Text** Lupin
-- **Text** is Noam’s OpenClaw agent. Fills in supplier order forms in its own browser from Noam’s parts lists.
+- **[Text](../shared.md#openclaw-agent-dd024b66)** OpenClaw agent
+- **Text** . Fills in supplier order forms in its own browser from Noam’s parts lists.
 - **Text** Fills in the form only. Noam checks it and places the order.
 - **[H3](../shared.md#rented-before-on-the-core-now-9ba6aabf)** Rented before, on the Core now
 - **[Text](../shared.md#rented-before-984cc25e)** Rented before
@@ -156,13 +156,15 @@
 - **Text** Noam sees more banners than weather. He sets the router to use Pi-hole, which blocks known ad and tracker domains for devices using its DNS.
 - **[Link](../shared.md#pi-hole-9e8f280a)** Pi-hole
 - **[Text](../shared.md#alternative-to-adguard-66efbc72)** alternative to AdGuard
+- **Text** Requires a compatible DNS route from your router or forwarder to the Core.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **Text** Ruth in the library lounge
 - **H3** A folder for each brief
-- **Text** Noam sets up an n8n workflow for Ruth. When a client brief arrives, it opens the matching Nextcloud folder on the Core.
+- **Text** Noam configures n8n for Ruth. When she submits a brief with the client’s name, the workflow creates a project folder in Nextcloud.
 - **[Link](../shared.md#n8n-636396f0)** n8n
 - **[Link](../shared.md#nextcloud-337128aa)** Nextcloud
 - **[Text](../shared.md#alternative-to-zapier-e076ea1f)** alternative to Zapier
+- **Text** Requires a configured brief-submission trigger and authorized Nextcloud access.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **Text** The kitchen counter
 - **H3** The olive oil runs low
@@ -181,8 +183,8 @@
 - **[Link](../shared.md#gitea-94cb5764)** Gitea
 - **[Text](../shared.md#alternative-to-github-723cea80)** alternative to GitHub
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
-- **H3** Lupin fills in the parts order
-- **Text** Noam hands his agent Lupin a list of motor parts. Lupin fills in the supplier’s order form in its own browser. Noam reads it and places the order himself.
+- **H3** Noam checks the parts order
+- **Text** Noam gives his agent a list of motor parts. It fills the supplier’s order form in its own browser. Noam checks it and places the order himself.
 - **[Link](../shared.md#openclaw-a7b90ee8)** OpenClaw
 - **[Text](../shared.md#openclaw-reaches-websites-over-your-ho-782b6097)** OpenClaw reaches websites over your home internet.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
@@ -312,7 +314,7 @@
 - **[Link](../shared.md#next-family-540b4600)** Next family
 - **[Link](../shared.md#the-banerjee-family-60049e88)** The Banerjee family
 - **[H2](../shared.md#signoff-text)** UnCloud your life.
-- **Text** Your client files and parts lists can sit on a Companion Core at home. Browse the Companion Hub store and pick your first apps.
+- **Text** Explore Companion Core for your client files and parts lists at home.
 - **[Link](../shared.md#compare-alternatives)** Compare alternatives
 - **[Link](../shared.md#core-cta)** See Companion Core
 - **[Link](../shared.md#open-the-picture-at-full-size-f0d3b002)** Open the picture at full size
@@ -391,7 +393,7 @@
 - **aria-label** Watch this moment, The bakery’s new labels
 - **[aria-label](../shared.md#hermes-on-companion-hub-opens-in-a-new-c80a0ba2)** Hermes on Companion Hub (opens in a new tab)
 - **[alt](../shared.md#hermes-logo-e05baf22)** Hermes logo
-- **aria-label** Watch this moment, Dahlia drafts the delay note
+- **aria-label** Watch this moment, Ruth checks the delay note
 - **[aria-label](../shared.md#vaultwarden-on-companion-hub-opens-in-fa302d36)** VaultWarden on Companion Hub (opens in a new tab)
 - **[alt](../shared.md#vaultwarden-logo-64ebb333)** VaultWarden logo
 - **aria-label** Watch this moment, A new client portal password
@@ -447,7 +449,7 @@
 - **aria-label** Watch this moment, A steering fix for the rover
 - **[aria-label](../shared.md#openclaw-on-companion-hub-opens-in-a-n-93da5b8f)** OpenClaw on Companion Hub (opens in a new tab)
 - **[alt](../shared.md#openclaw-webcli-logo-5f77201f)** OpenClaw WebCLI logo
-- **aria-label** Watch this moment, Lupin fills in the parts order
+- **aria-label** Watch this moment, Noam checks the parts order
 - **[aria-label](../shared.md#immich-on-companion-hub-opens-in-a-new-810b2ba4)** Immich on Companion Hub (opens in a new tab)
 - **[alt](../shared.md#immich-logo-701a3f75)** Immich logo
 - **aria-label** Watch this moment, A wiring photo for the repairer

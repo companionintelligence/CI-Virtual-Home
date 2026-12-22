@@ -17,24 +17,18 @@ Script source `content/families-retired/ochieng-sorensen.json`
 
 - **Work** firmware engineer, works from home
 
-**Kip** · Hermes
+**Agent** · Hermes
 
 - **Job** Reads Home Assistant sensor values and tells Amani what changed.
-- **[Trait 1](../shared.md#curious-a9e7a8af)** curious
-- **[Trait 2](../shared.md#bright-a87b3e34)** bright
-- **[Trait 3](../shared.md#gentle-dca13388)** gentle
 - **Limits** Reports only. Amani decides what to change.
 
 ### Freya · 37 · partner
 
 - **[Work](../shared.md#primary-school-teacher-837ed02d)** primary-school teacher
 
-**Pernille** · OpenClaw
+**Agent** · OpenClaw
 
 - **Job** Opens Grist in its own browser and logs what the class planted.
-- **[Trait 1](../shared.md#cheerful-a9e20626)** cheerful
-- **[Trait 2](../shared.md#curious-a9e7a8af)** curious
-- **Trait 3** playful
 - **Limits** Logs what Freya reads out. She checks it.
 
 ### Baraka · 12 · visitor
@@ -99,7 +93,7 @@ Script source `content/families-retired/ochieng-sorensen.json`
 - **Headline** Kip asks which sensor
 - **Caption** Amani sends the first message to Kip, the agent he named. Kip answers, and the Core is running.
 - **[Note](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
-- **Dialogue · Kip** Hello, Amani. Kip here. Which sensor first?
+- **Dialogue · Agent** Hello, Amani. Kip here. Which sensor first?
 
 ### Chapter 2
 
@@ -143,7 +137,7 @@ Script source `content/families-retired/ochieng-sorensen.json`
 - **Caption** Over coffee, Amani asks Kip what changed in the greenhouse. Kip reads the Home Assistant values and reports. Amani decides.
 - **[Chip 1](../shared.md#home-assistant-2a366abb)** Home Assistant
 - **[Chip 2](../shared.md#replaces-google-home-5435cf28)** replaces Google Home
-- **Dialogue · Kip** Overnight report ready. You decide the changes.
+- **Dialogue · Agent** Overnight report ready. You decide the changes.
 
 #### 11 · Freya
 
@@ -265,7 +259,7 @@ Script source `content/families-retired/ochieng-sorensen.json`
 - **Caption** Freya reads out what her class planted. Pernille opens Grist in its own browser and logs each tray. A formula counts the days. Freya checks every entry.
 - **[Chip 1](../shared.md#grist-05e7a904)** Grist
 - **[Chip 2](../shared.md#replaces-airtable-de89374b)** replaces Airtable
-- **Dialogue · Pernille** Trays logged. Please check each entry.
+- **Dialogue · Agent** Trays logged. Please check each entry.
 
 #### 23 · Freya
 

@@ -13,16 +13,16 @@ Alternative to Dropbox · Shots study-easel → study-repo
 - **Beat 1** ✎ Lake.png
 - **Beat 2** ✎ Reeds.png
 - **Beat 3** ✎ Boats.png
-- **Payoff** ✎ Sync sketches straight to the studio.
+- **Payoff** ✎ Copy existing digital sketch files between laptops.
 - **[Button](../shared.md#shop-core-dd894008)** Shop Core
 
 https://ci.computer/core
 
 ## Voiceover
 
-- **0.63s** ✎ Wrong laptop?
-- **2.54s** ✎ Syncthing sends the sketches straight to the studio.
-- **5.98s** ✎ It’s their alternative to Dropbox.
+- **0.63s** ✎ Noor has the wrong laptop.
+- **2.54s** ✎ Syncthing copies digital sketch files between laptops.
+- **5.98s** ✎ A Dropbox alternative for just that folder.
 - **[9.49s](../shared.md#signoff-text)** UnCloud your life.
 
 ## Sound captions
@@ -34,7 +34,7 @@ https://ci.computer/core
 Draft for a cut with synthetic narration. Check the destination and voice credit against the final video.
 
 - **Post** The sketch is on the wrong laptop.
-- **Post** ✎ The lake, the reeds and the boat made it back to the studio. Syncthing copies the sketches between laptops, a Dropbox alternative for syncing just that folder.
+- **Post** ✎ The sketch is on Noor’s other laptop. She tries Syncthing instead of Dropbox to copy her existing Lake.png, Reeds.png and Boats.png files between the two. The drawings were digital already.
 - **[Post](../shared.md#companion-hub-lists-the-app-at-0-other-520cfa0a)** Companion Hub lists the app at $0. Other costs can apply. Check the privacy label.
 - **[Post](../shared.md#uncloud-your-life-compare-alternatives-9f5b6814)** UnCloud your life. Compare alternatives https://hub.ci.computer/store?category=alternatives
 - **Post** Try the interactive scene https://homes.ci.computer/s/syncthing

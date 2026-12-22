@@ -2019,6 +2019,7 @@
     import { dressPlatformBed, upholsterChair } from './assets/props/page-upholstery.js';
     import { joinFloorSurfaces } from './assets/floor-junctions.js';
     import { applyFeaturedSurfaces } from './assets/featured-surfaces.js';
+    import { ensureHomeScultaData } from './assets/home-sculta.js';
     import { ensureBaked } from './assets/props/model-kit.js';   // OWNER bake: the lazy-chunk seam of the baked prop layer (a no-op while every family is eager)
     import { createVisibility, ISO_VIEW, placeIsoCamera } from './assets/visibility.js';
     import { trackFromV1, trackView } from './assets/shot-track.js';
@@ -3903,7 +3904,7 @@
         button.rotation.x = Math.PI / 2; button.position.set(btnX, btnY, fz + 0.0015); body.add(button);
         const bezel = new THREE.Mesh(new THREE.RingGeometry(0.0058, 0.0072, 32), new THREE.MeshStandardMaterial({ color: 0x8e9398, roughness: 0.35, metalness: 0.8 })); bezel.position.set(btnX, btnY, fz + 0.0003); body.add(bezel);
         const led = new THREE.Mesh(new THREE.RingGeometry(0.0056, 0.0062, 32), new THREE.MeshStandardMaterial({ color: 0xc5e8dc, emissive: 0xc5e8dc, emissiveIntensity: 0, roughness: 0.3 }));
-        led.position.set(btnX, btnY, fz + 0.0031); body.add(led);   // the button's own ring lights
+        led.position.set(btnX, btnY, fz + 0.0031); body.add(led); bezel.material.emissive.copy(led.material.emissive);   // both annuli around the button light
         const frontZ = fz;
         // the glow on the desk is a decal, not a light (a point light beside a glossy desk top makes a hotspot)
         const spill = new THREE.Mesh(new THREE.PlaneGeometry(0.16, 0.10), new THREE.MeshBasicMaterial({ color: 0xc5e8dc, map: AssetFactory._coreGlowTexture(), transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false }));
@@ -3956,7 +3957,7 @@
           box() { body.updateMatrixWorld(true); return new THREE.Box3().setFromObject(body); },
           // where cables attach, in world space once the group is placed: the PSU inlet and the lower DisplayPort
           anchors() { body.updateMatrixWorld(true); return { inlet: body.localToWorld(new THREE.Vector3(bayX, 0.004 + 0.020, -D / 2)), io: body.localToWorld(new THREE.Vector3(mm(116.1), by0 + 0.0031, -D / 2)), back: body.localToWorld(new THREE.Vector3(0, 0, -1)).sub(body.localToWorld(new THREE.Vector3(0, 0, 0))).normalize() }; },
-          setPower(p, pressed = false) { power = Math.max(0, Math.min(1, p)); led.material.emissiveIntensity = 3.2 * power; hubRing.material.emissiveIntensity = 1.6 * power; spill.material.opacity = 0.42 * power; button.position.z = frontZ + 0.0015 - (pressed ? 0.0012 : 0); },
+          setPower(p, pressed = false) { power = Math.max(0, Math.min(1, p)); led.material.emissiveIntensity = 3.2 * power; bezel.material.emissiveIntensity = 3.2 * power; hubRing.material.emissiveIntensity = 1.6 * power; spill.material.opacity = 0.42 * power; button.position.z = frontZ + 0.0015 - (pressed ? 0.0012 : 0); },
           spin(angle) { fanAngle = angle; rotor.rotation.y = angle; },
           tick(dt) { fanAngle += dt * Math.PI * 2 * 1.5 * power; rotor.rotation.y = fanAngle; },   // 1.5 rev/s: reads as spinning at 60 fps rather than strobing
           get power() { return power; }
@@ -7701,7 +7702,7 @@
         if (chrome) { showBuilding(id, spec); await nextPaint(); }
       } catch (err) { if (chrome) hideBuilding(); throw err; }
       try {
-        await ensureBaked(propTypesOf(spec));   // OWNER bake: baked families are loaded before the build (nothing to load yet)
+        await Promise.all([ensureBaked(propTypesOf(spec)),ensureHomeScultaData(id,location.search)]);   // Cached model data is loaded only for the five featured homes.
         clearScene();
         setLightingPreset(spec.lighting, {});   // the hour first, so builders reading window.__houseLighting / scene.userData.horizon see this house's; the build re-aims it
         beginBatch();
@@ -7709,12 +7710,14 @@
         let result;
         try {
           result = houseBuilder.build(spec);
-          const syncFloors = joinFloorSurfaces(THREE, result.placed);
-          if (!VIEW_MODE) scene.onBeforeRender = syncFloors;
           window.__houseSurfaceReport = applyFeaturedSurfaces({
             THREE, scene, renderer, roots: result.placed, id,
             colors: result.anchors.kit?.colors, search: location.search,
           });
+          // Cache the enriched original and cut geometries, including the attributes their materials use.
+          // Otherwise editor/offline sync can restore a pre-enrichment variant with missing shader inputs.
+          const syncFloors = joinFloorSurfaces(THREE, result.placed);
+          if (!VIEW_MODE) scene.onBeforeRender = syncFloors;
         } finally {
           buildingHouse = false;
           flushWallRegistrations();

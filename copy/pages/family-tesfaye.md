@@ -46,8 +46,8 @@
 - **[Link](../shared.md#start-with-a78c1dbf)** Start with
 - **[Link](../shared.md#hana-78b5b555)** Hana
 - **Text** Hospital operations manager.
-- **Text** Fennel
-- **Text** is Hana’s Hermes agent. Finds saved notes and drafts replies from what Hana chose to save.
+- **[Text](../shared.md#hermes-agent-7d817284)** Hermes agent
+- **Text** . Finds saved notes and drafts replies from what Hana chose to save.
 - **Text** Finds and drafts. Hana reads and sends every message.
 - **[H3](../shared.md#rented-before-on-the-core-now-9ba6aabf)** Rented before, on the Core now
 - **[Text](../shared.md#rented-before-984cc25e)** Rented before
@@ -62,7 +62,7 @@
 - **[Link](../shared.md#companion-memory-007f97ae)** Companion Memory
 - **[Text](../shared.md#the-kitchen-c1fe1d9c)** The kitchen
 - **H3** Hana finds the boiler letter
-- **Text** Hana scans the boiler letter and a school trip form into Paperless-ngx. It reads and tags the pages. Now she can search for ‘boiler’.
+- **Text** Hana imports scans of the boiler letter and school trip form into Paperless-ngx. She checks the text and tags, then searches for ‘boiler’.
 - **[Link](../shared.md#paperless-ngx-e38793a5)** Paperless-ngx
 - **[Text](../shared.md#alternative-to-google-drive-c6055f0d)** alternative to Google Drive
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
@@ -77,11 +77,11 @@
 - **[Link](../shared.md#vikunja-7359a444)** Vikunja
 - **[Text](../shared.md#alternative-to-todoist-1aaf6431)** alternative to Todoist
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
-- **H3** Fennel finds the regatta date
-- **Text** Hana cannot recall the regatta date, so she asks Fennel. Fennel finds it in notes Hana saved to Companion Memory on the Core. Hana reads the note herself.
+- **H3** Hana checks the regatta date
+- **Text** Hana asks her agent for the regatta date in notes she saved to Companion Memory. She checks the original note herself.
 - **[Link](../shared.md#companion-memory-007f97ae)** Companion Memory
 - **[Text](../shared.md#scripted-fd4f9ff2)** Scripted
-- **Text** Fennel: “Here is the regatta date. Please check the note.”
+- **Text** Agent: “Here is the regatta date. Please check the note.”
 - **[Text](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[H3](../shared.md#real-screenshots-of-6bc05d3b)** Real screenshots of
@@ -96,8 +96,8 @@
 - **[Link](../shared.md#start-with-a78c1dbf)** Start with
 - **[Link](../shared.md#dawit-0f1b1709)** Dawit
 - **Text** Systems engineer.
-- **Text** Bramble
-- **Text** is Dawit’s OpenClaw agent. Opens a web page in its own browser and fills in the form Dawit names.
+- **[Text](../shared.md#openclaw-agent-dd024b66)** OpenClaw agent
+- **Text** . Opens a web page in its own browser and fills in the form Dawit names.
 - **Text** Fills in forms only. Dawit reads and sends every one.
 - **[H3](../shared.md#rented-before-on-the-core-now-9ba6aabf)** Rented before, on the Core now
 - **[Text](../shared.md#rented-before-984cc25e)** Rented before
@@ -115,15 +115,15 @@
 - **[Link](../shared.md#gitea-94cb5764)** Gitea
 - **[Text](../shared.md#alternative-to-github-723cea80)** alternative to GitHub
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
-- **H3** Bramble fills in the slot form
-- **Text** In its own browser, Bramble opens the lake club's booking page and fills in Saturday's boat slot. Dawit reads every field and sends the form himself.
+- **H3** Dawit checks the boat booking
+- **Text** The agent fills Saturday’s boat-slot form on the lake club’s website. Dawit checks each field before submitting it himself.
 - **[Link](../shared.md#openclaw-webcli-4ada925d)** OpenClaw WebCLI
 - **[Text](../shared.md#scripted-fd4f9ff2)** Scripted
-- **Text** Bramble: “The form is filled in. Please read each field before you send it.”
+- **Text** Agent: “The form is filled in. Please read each field before you send it.”
 - **[Text](../shared.md#openclaw-reaches-websites-over-your-ho-782b6097)** OpenClaw reaches websites over your home internet.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** January’s rota slips a week
-- **Text** The boat rota is out by a week. Dawit asks the Core's model for help through Open WebUI. He saves his fix in Gitea.
+- **Text** Dawit gives Open WebUI’s local model the rota’s date calculation. He checks a date before saving his fix in Gitea.
 - **[Link](../shared.md#open-webui-771dded9)** Open WebUI
 - **[Link](../shared.md#gitea-94cb5764)** Gitea
 - **[Text](../shared.md#alternative-to-chatgpt-b513be6c)** alternative to ChatGPT
@@ -136,7 +136,7 @@
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **Text** Bruk's living salon
 - **H3** A scene for Bruk's practice hour
-- **Text** Before Bruk's practice, Dawit saves the pendant lamp and the floor lamp as one scene in Home Assistant. Home Assistant runs on the Core and needs no cloud account.
+- **Text** Dawit plans a Home Assistant scene for Bruk’s practice. Once compatible lamps are connected, he can save the pendant and floor lamps’ settings.
 - **[Link](../shared.md#home-assistant-2a366abb)** Home Assistant
 - **[Text](../shared.md#alternative-to-google-home-ce8c64e4)** alternative to Google Home
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
@@ -174,7 +174,7 @@
 - **[Text](../shared.md#booklore-fetches-covers-and-details-fr-4bb0e7d0)** BookLore fetches covers and details from outside.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** Translating a tricky line
-- **Text** Selam tries a tricky line in LibreTranslate before writing her own version. The Core translates it using language models she downloaded once.
+- **Text** Selam tries a tricky line in LibreTranslate before writing her own version. It runs on the Core after the needed language models are downloaded.
 - **[Link](../shared.md#libretranslate-3c04e287)** LibreTranslate
 - **[Text](../shared.md#alternative-to-google-translate-b2fab1a7)** alternative to Google Translate
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
@@ -202,12 +202,12 @@
 - **[Link](../shared.md#obsidian-9db22d41)** Obsidian
 - **[Link](../shared.md#cryptpad-ecf0baa8)** CryptPad
 - **H3** Bruk chooses a portfolio photo
-- **Text** Bruk chose PhotoPrism over Google Photos for his portfolio. It tags the originals on his Core. From the sofa, he compares his favourites.
+- **Text** From the sofa, Bruk compares portfolio candidates in PhotoPrism. Its library labels help him find favourites on the family Core. He chooses the final photo himself.
 - **[Link](../shared.md#photoprism-9f06965b)** PhotoPrism
 - **[Text](../shared.md#alternative-to-google-photos-492bd6b0)** alternative to Google Photos
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** Bruk saves a rough take
-- **Text** After Thursday's practice at the upright piano, Bruk saves the takes to the music folder, and Navidrome lists them. Hana plays one back from the kitchen.
+- **Text** After Thursday’s piano practice, Bruk adds recorded takes to Navidrome’s music folder. Once the library refreshes, Hana listens from the kitchen.
 - **[Link](../shared.md#navidrome-247ec43d)** Navidrome
 - **[Text](../shared.md#alternative-to-spotify-e10fc78e)** alternative to Spotify
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
@@ -346,7 +346,7 @@
 - **[Link](../shared.md#next-family-540b4600)** Next family
 - **[Link](../shared.md#the-moreau-family-51084182)** The Moreau family
 - **[H2](../shared.md#signoff-text)** UnCloud your life.
-- **Text** Your tasks, photos, code and questions can live on a Companion Core at home. Browse the Companion Hub store and pick your first apps.
+- **Text** Your tasks, photos, code and questions can live on a Companion Core at home. Explore Companion Core for your household.
 - **[Link](../shared.md#compare-alternatives)** Compare alternatives
 - **[Link](../shared.md#core-cta)** See Companion Core
 - **[Link](../shared.md#open-the-picture-at-full-size-f0d3b002)** Open the picture at full size
@@ -417,7 +417,7 @@
 - **aria-label** Watch this moment, Who's picking up Hana's mother?
 - **[aria-label](../shared.md#companion-memory-on-companion-hub-open-2b5b826f)** Companion Memory on Companion Hub (opens in a new tab)
 - **[alt](../shared.md#companion-memory-logo-faef91d9)** Companion Memory logo
-- **aria-label** Watch this moment, Fennel finds the regatta date
+- **aria-label** Watch this moment, Hana checks the regatta date
 - **[aria-label](../shared.md#open-a-larger-screenshot-companion-mem-9486aca8)** Open a larger screenshot, Companion Memory
 - **[alt](../shared.md#companion-memory-file-gallery-with-sam-4b66a00b)** Companion Memory file gallery with sample pictures in a browser
 - **[aria-label](../shared.md#gitea-on-companion-hub-opens-in-a-new-282e97f1)** Gitea on Companion Hub (opens in a new tab)
@@ -435,7 +435,7 @@
 - **aria-label** Watch this moment, Dawit's boat rota
 - **[aria-label](../shared.md#openclaw-webcli-on-companion-hub-opens-aa6e2595)** OpenClaw WebCLI on Companion Hub (opens in a new tab)
 - **[alt](../shared.md#openclaw-webcli-logo-5f77201f)** OpenClaw WebCLI logo
-- **aria-label** Watch this moment, Bramble fills in the slot form
+- **aria-label** Watch this moment, Dawit checks the boat booking
 - **[aria-label](../shared.md#open-webui-on-companion-hub-opens-in-a-2ee7c78b)** Open WebUI on Companion Hub (opens in a new tab)
 - **[alt](../shared.md#open-webui-logo-d631d0e3)** Open WebUI logo
 - **[aria-label](../shared.md#gitea-on-companion-hub-opens-in-a-new-282e97f1)** Gitea on Companion Hub (opens in a new tab)

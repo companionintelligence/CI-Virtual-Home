@@ -25,7 +25,7 @@
 - **[Link](../shared.md#core-cta)** See Companion Core
 - **[Text](../shared.md#the-tour-draws-the-home-in-3d-in-your-55667faf)** The tour draws the home in 3D in your browser.
 - **[H2](../shared.md#gallery-family)** Meet the family
-- **Text** Folake keeps her clients’ books from the living room. Kunle writes firmware at his bench in the garage. Tobi, seventeen, has the loft at the top of the house. Ife, fifteen, has the green bedroom on the main floor. One Companion Core on a credenza is shared by the household.
+- **Text** Folake runs her bookkeeping practice from the living room; Kunle writes firmware at his garage bench. Tobi has the loft, and Ife the green bedroom. Their week mixes work, homework and time together around one Companion Core on the credenza.
 - **[Link](../shared.md#f-f67ab10a)** F
 - **[Link](../shared.md#folake-5f8ad723)** Folake
 - **[Link](../shared.md#organiser-ed385c36)** Organiser
@@ -46,8 +46,8 @@
 - **[Link](../shared.md#start-with-a78c1dbf)** Start with
 - **[Link](../shared.md#folake-5f8ad723)** Folake
 - **Text** Bookkeeper with her own practice.
-- **Text** Marlow
-- **Text** is Folake’s Hermes agent. Drafts reminders and replies to Folake’s clients from the notes she sends.
+- **[Text](../shared.md#hermes-agent-7d817284)** Hermes agent
+- **Text** . Drafts reminders and replies to Folake’s clients from the notes she sends.
 - **Text** Folake asks for drafts, reads each one and sends it herself.
 - **[H3](../shared.md#rented-before-on-the-core-now-9ba6aabf)** Rented before, on the Core now
 - **[Text](../shared.md#rented-before-984cc25e)** Rented before
@@ -61,32 +61,32 @@
 - **[Link](../shared.md#paperless-ngx-e38793a5)** Paperless-ngx
 - **[Link](../shared.md#obsidian-9db22d41)** Obsidian
 - **H3** Thursday’s invoice deadline
-- **Text** Folake used to invoice clients in QuickBooks. From the couch, she opens Akaunting. The books sit on her living room Core.
+- **Text** From the couch, Folake reviews her practice’s draft invoice in Akaunting before Thursday’s deadline. She checks the amount before sending it to her client.
 - **[Link](../shared.md#akaunting-37444b68)** Akaunting
 - **[Text](../shared.md#alternative-to-quickbooks-0b31ffdc)** alternative to QuickBooks
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** A shoebox of till receipts
-- **Text** Folake scans a client’s receipts into Paperless-ngx. It reads and tags each page on the Core. She can search by shop name.
+- **Text** Folake imports separate receipt scans into Paperless-ngx on the Core. She checks each document’s tags, then searches for a shop name.
 - **[Link](../shared.md#paperless-ngx-e38793a5)** Paperless-ngx
 - **[Text](../shared.md#alternative-to-google-drive-c6055f0d)** alternative to Google Drive
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
-- **H3** Marlow drafts a client reply
-- **Text** A client asks when the year end figures will be ready. Folake tells Marlow the date, and Marlow drafts the reply. Folake reads it and sends it herself.
+- **H3** An agent drafts a client reply
+- **Text** A client asks when the year end figures will be ready. Folake supplies the date, reads the agent’s draft and sends the reply herself.
 - **[Link](../shared.md#hermes-66e0988d)** Hermes
 - **[Text](../shared.md#scripted-fd4f9ff2)** Scripted
-- **Text** Marlow: “Here is the reply. Please read it, then send it yourself.”
+- **Text** Agent: “Here is the reply. Please read it, then send it yourself.”
 - **[Text](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **Text** Ife’s green bedroom
 - **H3** Ife gets unstuck in chemistry
-- **Text** Ife keeps chemistry notes in Obsidian. Folake asks a local model in AnythingLLM about moles, then they check the answer against the textbook.
+- **Text** Ife’s chemistry notes are in Obsidian. Folake types a question about moles into AnythingLLM using a local model. They check its answer against the textbook.
 - **[Link](../shared.md#obsidian-9db22d41)** Obsidian
 - **[Link](../shared.md#anythingllm-fc9085f7)** AnythingLLM
 - **[Text](../shared.md#alternative-to-notion-a122890a)** alternative to Notion
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[Text](../shared.md#the-kitchen-c1fe1d9c)** The kitchen
 - **H3** A receipt for the new probe
-- **Text** Over breakfast at the island, Kunle hands Folake the receipt for an oscilloscope probe. She records it in Akaunting as a contract expense.
+- **Text** At breakfast, Folake checks Kunle’s oscilloscope probe receipt. In Akaunting, she adds it to his contract records, separate from her practice’s accounts.
 - **[Link](../shared.md#akaunting-37444b68)** Akaunting
 - **[Text](../shared.md#alternative-to-xero-4056bcaf)** alternative to Xero
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
@@ -98,8 +98,8 @@
 - **[Link](../shared.md#start-with-a78c1dbf)** Start with
 - **[Link](../shared.md#kunle-bb4931ec)** Kunle
 - **Text** Firmware contractor.
-- **Text** Tilly
-- **Text** is Kunle’s Hermes agent. Drafts Kunle’s questions and notes to his client from what he types.
+- **[Text](../shared.md#hermes-agent-7d817284)** Hermes agent
+- **Text** . Drafts Kunle’s questions and notes to his client from what he types.
 - **Text** Kunle asks for drafts, reads every line and sends it himself.
 - **[H3](../shared.md#rented-before-on-the-core-now-9ba6aabf)** Rented before, on the Core now
 - **[Text](../shared.md#rented-before-984cc25e)** Rented before
@@ -125,21 +125,21 @@
 - **[Text](../shared.md#alternative-to-github-723cea80)** alternative to GitHub
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** The same test fails twice
-- **Text** Kunle describes the failed test to Tilly. Tilly drafts a question for the client. Kunle reads it and sends it himself.
+- **Text** Kunle describes the failed test to the agent. It drafts a question for his client. He reads it and sends it himself.
 - **[Link](../shared.md#hermes-66e0988d)** Hermes
 - **[Text](../shared.md#scripted-fd4f9ff2)** Scripted
-- **Text** Tilly: “The question is drafted. Read it first, then send it yourself.”
+- **Text** Agent: “The question is drafted. Read it first, then send it yourself.”
 - **[Text](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** How far was the ride?
-- **Text** Kunle logs the distance in Wingfit back in the garage. In Endurain he compares today’s ride with his last lap of the lake.
+- **Text** Back in the garage, Kunle logs his distance in Wingfit. In Endurain, he compares the imported ride with his last lap of the lake.
 - **[Link](../shared.md#endurain-5a987420)** Endurain
 - **[Link](../shared.md#wingfit-94443602)** Wingfit
 - **[Text](../shared.md#alternative-to-strava-4d0e14dd)** alternative to Strava
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[Text](../shared.md#out-front-e53b5157)** Out front
 - **H3** Did the parts arrive?
-- **Text** Kunle checks the driveway footage in Frigate for a parts delivery. He sees the courier leave the parcel behind a planter.
+- **Text** With recording set up, Kunle reviews a saved driveway clip in Frigate. He spots the courier leaving the parts parcel behind a planter.
 - **[Link](../shared.md#frigate-744634a2)** Frigate
 - **[Text](../shared.md#alternative-to-ring-3d4a4c1e)** alternative to Ring
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
@@ -211,7 +211,7 @@
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[Text](../shared.md#the-kitchen-c1fe1d9c)** The kitchen
 - **H3** Ife dates the leftover chicken
-- **Text** A tray of baked chicken goes into the fridge on Tuesday. Ife enters it in the HomeHub expiry tracker, so Wednesday’s lunch gets eaten before it turns.
+- **Text** Ife records Tuesday’s leftover chicken in HomeHub’s expiry tracker. On Wednesday, she checks the date before choosing it for lunch.
 - **[Link](../shared.md#homehub-666510a5)** HomeHub
 - **[Text](../shared.md#alternative-to-cozi-829991a6)** alternative to Cozi
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
@@ -343,7 +343,7 @@
 - **[Link](../shared.md#next-family-540b4600)** Next family
 - **[Link](../shared.md#the-kovacs-family-b5efac68)** The Kovacs family
 - **[H2](../shared.md#signoff-text)** UnCloud your life.
-- **Text** Your invoices, code and homework can live on a Companion Core in your own home. Start in the Companion Hub store, and pick your first apps.
+- **Text** See how the Companion Core can support work, study and leisure in your home. Choose the apps that fit your household.
 - **[Link](../shared.md#compare-alternatives)** Compare alternatives
 - **[Link](../shared.md#core-cta)** See Companion Core
 - **[Link](../shared.md#open-the-picture-at-full-size-f0d3b002)** Open the picture at full size
@@ -409,7 +409,7 @@
 - **aria-label** Watch this moment, A shoebox of till receipts
 - **[aria-label](../shared.md#hermes-on-companion-hub-opens-in-a-new-c80a0ba2)** Hermes on Companion Hub (opens in a new tab)
 - **[alt](../shared.md#hermes-logo-e05baf22)** Hermes logo
-- **aria-label** Watch this moment, Marlow drafts a client reply
+- **aria-label** Watch this moment, An agent drafts a client reply
 - **[aria-label](../shared.md#obsidian-on-companion-hub-opens-in-a-n-294a517f)** Obsidian on Companion Hub (opens in a new tab)
 - **[alt](../shared.md#obsidian-logo-9ab3e5eb)** Obsidian logo
 - **[aria-label](../shared.md#anythingllm-on-companion-hub-opens-in-ef9f3e69)** AnythingLLM on Companion Hub (opens in a new tab)

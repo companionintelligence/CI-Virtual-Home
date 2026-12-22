@@ -1,0 +1,92 @@
+{
+  "brennan-hollin": {
+    "stops": 26,
+    "mainFrames": 52,
+    "expandedFrames": 40,
+    "horizontalOverflows": 0,
+    "demoPins": 0,
+    "frameIndex": "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/screenshots/brennan-hollin/frames.json",
+    "viewports": {
+      "desktop": [
+        1280,
+        720
+      ],
+      "mobile": [
+        390,
+        844
+      ]
+    }
+  },
+  "brennan-merrow": {
+    "stops": 28,
+    "mainFrames": 56,
+    "expandedFrames": 44,
+    "horizontalOverflows": 0,
+    "demoPins": 0,
+    "frameIndex": "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/screenshots/brennan-merrow/frames.json",
+    "viewports": {
+      "desktop": [
+        1280,
+        720
+      ],
+      "mobile": [
+        390,
+        844
+      ]
+    }
+  },
+  "adeniran": {
+    "stops": 24,
+    "mainFrames": 48,
+    "expandedFrames": 0,
+    "horizontalOverflows": 0,
+    "demoPins": 0,
+    "frameIndex": "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/screenshots/adeniran/frames.json",
+    "viewports": {
+      "desktop": [
+        1280,
+        720
+      ],
+      "mobile": [
+        390,
+        844
+      ]
+    }
+  },
+  "kovacs": {
+    "stops": 24,
+    "mainFrames": 48,
+    "expandedFrames": 0,
+    "horizontalOverflows": 0,
+    "demoPins": 0,
+    "frameIndex": "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/screenshots/kovacs/frames.json",
+    "viewports": {
+      "desktop": [
+        1280,
+        720
+      ],
+      "mobile": [
+        390,
+        844
+      ]
+    }
+  },
+  "haddad": {
+    "stops": 25,
+    "mainFrames": 50,
+    "expandedFrames": 0,
+    "horizontalOverflows": 0,
+    "demoPins": 0,
+    "frameIndex": "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/screenshots/haddad/frames.json",
+    "viewports": {
+      "desktop": [
+        1280,
+        720
+      ],
+      "mobile": [
+        390,
+        844
+      ]
+    }
+  }
+}

@@ -40,8 +40,8 @@
 - **[Link](../shared.md#start-with-a78c1dbf)** Start with
 - **[Link](../shared.md#harpreet-7e52095f)** Harpreet
 - **Text** Retired electrician who hosts and cooks.
-- **Text** Cardamom
-- **Text** is Harpreet’s Hermes agent. Drafts Harpreet’s group messages to friends from the notes he types.
+- **[Text](../shared.md#hermes-agent-7d817284)** Hermes agent
+- **Text** . Drafts Harpreet’s group messages to friends from the notes he types.
 - **Text** Drafts only. Harpreet reads and sends every message himself.
 - **[H3](../shared.md#rented-before-on-the-core-now-9ba6aabf)** Rented before, on the Core now
 - **[Text](../shared.md#rented-before-984cc25e)** Rented before
@@ -64,9 +64,10 @@
 - **Text** A visiting friend missed the spring parade, so Harpreet plays his own video. Jellyfin serves it from the Core to the tablet in his hand.
 - **[Link](../shared.md#jellyfin-8e03b3c2)** Jellyfin
 - **[Text](../shared.md#alternative-to-plex-cade3e94)** alternative to Plex
+- **Text** Needs a prepared video library and compatible tablet playback.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** Three anniversary cards to address
-- **Text** Harpreet has three anniversary cards to post. At the coffee table, he looks up each address in the Nextcloud contacts he shares with Jaswinder.
+- **Text** Harpreet has three anniversary cards to mail. At the coffee table, he looks up each address in the Nextcloud contacts he shares with Jaswinder.
 - **[Link](../shared.md#nextcloud-337128aa)** Nextcloud
 - **[Text](../shared.md#alternative-to-icloud-9655401e)** alternative to iCloud
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
@@ -74,6 +75,7 @@
 - **Text** Jaswinder reads at nine every morning. Harpreet sets Home Assistant to switch on the floor lamp’s Wi-Fi bulb just before she sits down.
 - **[Link](../shared.md#home-assistant-2a366abb)** Home Assistant
 - **[Text](../shared.md#alternative-to-google-home-ce8c64e4)** alternative to Google Home
+- **Text** Needs a compatible Wi-Fi bulb with local control configured.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **Text** Harpreet’s kitchen
 - **H3** Mint for lunch with friends
@@ -87,11 +89,11 @@
 - **[Text](../shared.md#alternative-to-confluence-99e5f649)** alternative to Confluence
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **Text** Harpreet’s kitchen
-- **H3** Cardamom drafts while the pot simmers
-- **Text** Between stirs, Harpreet types Cardamom a note on who is bringing what. Cardamom drafts the group message on the Core’s local model, and Harpreet reads it and sends it himself.
+- **H3** A draft while the pot simmers
+- **Text** Between stirs, Harpreet types who is bringing what. His agent drafts the group message with his chosen local model. Harpreet reads it and sends it himself.
 - **[Link](../shared.md#hermes-66e0988d)** Hermes
 - **[Text](../shared.md#scripted-fd4f9ff2)** Scripted
-- **Text** Cardamom: “The message is ready. Read it first, then send it yourself.”
+- **Text** Agent: “The message is ready. Read it first, then send it yourself.”
 - **[Text](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **Text** Out by the water
@@ -103,7 +105,7 @@
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **Text** Upstairs, the primary suite
 - **H3** The wedding album is coming apart
-- **Text** The wedding album is falling apart. Harpreet chooses Immich over Google Photos for the scans. He can search every page on the Core.
+- **Text** The wedding album is falling apart. Harpreet uploads its scans to Immich on the Core, checks the pages and adds descriptions to help find them.
 - **[Link](../shared.md#immich-9412e72e)** Immich
 - **[Text](../shared.md#alternative-to-google-photos-492bd6b0)** alternative to Google Photos
 - **Text** The first start takes a while.
@@ -121,8 +123,8 @@
 - **[Link](../shared.md#start-with-a78c1dbf)** Start with
 - **[Link](../shared.md#jaswinder-a0b3b166)** Jaswinder
 - **Text** Retired pharmacist.
-- **Text** Cumin
-- **Text** is Jaswinder’s Hermes agent. Drafts replies to Jaswinder’s letters and emails from the points she gives.
+- **[Text](../shared.md#hermes-agent-7d817284)** Hermes agent
+- **Text** . Drafts replies to Jaswinder’s letters and emails from the points she gives.
 - **Text** Drafts only. Jaswinder reads every word and sends it herself.
 - **[H3](../shared.md#rented-before-on-the-core-now-9ba6aabf)** Rented before, on the Core now
 - **[Text](../shared.md#rented-before-984cc25e)** Rented before
@@ -145,26 +147,27 @@
 - **[Link](../shared.md#audiobookshelf-d7f06482)** Audiobookshelf
 - **[Link](../shared.md#airtrail-3ea83802)** AirTrail
 - **H3** Harpreet’s apprenticeship certificate
-- **Text** Jaswinder scans Harpreet’s old certificate into Paperless-ngx. It reads and tags the scan on the Core so she can search the text.
+- **Text** Jaswinder uploads a scan of Harpreet’s old certificate to Paperless-ngx on the Core. She checks the recognized text and adds a tag so she can find it again.
 - **[Link](../shared.md#paperless-ngx-e38793a5)** Paperless-ngx
 - **[Text](../shared.md#alternative-to-evernote-ca75ad69)** alternative to Evernote
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** Jaswinder answers the council
-- **Text** The council’s river path letter needs an answer. Jaswinder gives Cumin three points, and Cumin drafts it on the Core’s local model. Jaswinder reads it, then sends it herself.
+- **Text** Jaswinder gives her agent three points about the council’s river path letter. It drafts a reply with her chosen local model. She reads every word and sends it herself.
 - **[Link](../shared.md#hermes-66e0988d)** Hermes
 - **[Text](../shared.md#scripted-fd4f9ff2)** Scripted
-- **Text** Cumin: “The draft is ready. Please read every line before you send it.”
+- **Text** Agent: “The draft is ready. Please read every line before you send it.”
 - **[Text](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** Where will the footpath go?
-- **Text** Jaswinder saves the council’s route map in Linkwarden. When the revised plan arrives, she can check where the old path crossed the river.
+- **Text** Jaswinder saves the council’s route map in Linkwarden and checks the copy. When the revised plan arrives, she compares the old river crossing.
 - **[Link](../shared.md#linkwarden-ef27e43b)** Linkwarden
 - **[Text](../shared.md#alternative-to-raindrop-io-a7da7b6b)** alternative to Raindrop.io
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** A sign-in for the plumber’s site
-- **Text** Jaswinder saves their sign-in for the plumber’s website in VaultWarden on the Core. Harpreet finds it through the Bitwarden apps on his phone.
+- **Text** Jaswinder saves the plumber’s sign-in in their shared VaultWarden collection on the Core. Harpreet retrieves it through the Bitwarden apps on his phone.
 - **[Link](../shared.md#vaultwarden-579e4d52)** VaultWarden
 - **[Text](../shared.md#alternative-to-lastpass-02d3bdf0)** alternative to LastPass
+- **Text** Both need collection access and clients connected to their VaultWarden server.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** A quiet morning to plan
 - **Text** On the Garden Room sofa, Jaswinder plans her morning in Super Productivity. She leaves half an hour between the council letter and the club accounts.
@@ -173,21 +176,23 @@
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **Text** The dining hall
 - **H3** Sorting the monthly water bill
-- **Text** At the oval table, Jaswinder enters the water bill in Firefly III. A rule she set sorts the payment for her.
+- **Text** At the oval table, Jaswinder enters the water bill in Firefly III. Her rule categorizes the entry; she checks the result.
 - **[Link](../shared.md#firefly-iii-6e0da1a4)** Firefly III
 - **[Text](../shared.md#alternative-to-ynab-5025dff4)** alternative to YNAB
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **Text** Harpreet’s kitchen
 - **H3** One calendar replaces three
-- **Text** Jaswinder takes three calendars off the fridge. Baikal syncs the window cleaner’s next visit and the weekend lunch date to both phones.
+- **Text** Jaswinder copies dates from three fridge calendars into her calendar app. Baikal syncs the window cleaner’s visit and weekend lunch to both phones.
 - **[Link](../shared.md#baikal-80f2c434)** Baikal
 - **[Text](../shared.md#alternative-to-google-calendar-6ba3f604)** alternative to Google Calendar
+- **Text** Both phone calendar apps must connect to the shared Baikal calendar.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **Text** Out by the water
 - **H3** Garlic and a book club novel
 - **Text** On the garden bench, Harpreet peels garlic beside Jaswinder. She listens to her book club novel in Audiobookshelf, which saves her place.
 - **[Link](../shared.md#audiobookshelf-d7f06482)** Audiobookshelf
 - **[Text](../shared.md#alternative-to-audible-9e4e760b)** alternative to Audible
+- **Text** Requires a prepared audiobook library and a compatible player.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **Text** Upstairs, the primary suite
 - **H3** Jaswinder logs flights to her sister
@@ -305,7 +310,7 @@
 - **[Link](../shared.md#next-family-540b4600)** Next family
 - **[Link](../shared.md#the-mbatha-family-e05507e7)** The Mbatha family
 - **[H2](../shared.md#signoff-text)** UnCloud your life.
-- **Text** Your albums, bills and recipes can live on a Companion Core at home. Browse the Companion Hub store and pick your first apps.
+- **Text** Explore Companion Core for your albums, recipes and household paperwork. See how it could fit the routines you share.
 - **[Link](../shared.md#compare-alternatives)** Compare alternatives
 - **[Link](../shared.md#core-cta)** See Companion Core
 - **[Link](../shared.md#open-the-picture-at-full-size-f0d3b002)** Open the picture at full size
@@ -386,7 +391,7 @@
 - **aria-label** Watch this moment, The dal he never wrote down
 - **[aria-label](../shared.md#hermes-on-companion-hub-opens-in-a-new-c80a0ba2)** Hermes on Companion Hub (opens in a new tab)
 - **[alt](../shared.md#hermes-logo-e05baf22)** Hermes logo
-- **aria-label** Watch this moment, Cardamom drafts while the pot simmers
+- **aria-label** Watch this moment, A draft while the pot simmers
 - **[aria-label](../shared.md#logseq-on-companion-hub-opens-in-a-new-a3dac5e6)** Logseq on Companion Hub (opens in a new tab)
 - **[alt](../shared.md#logseq-logo-115f0709)** Logseq logo
 - **[aria-label](../shared.md#hortusfox-on-companion-hub-opens-in-a-22d4e36f)** HortusFox on Companion Hub (opens in a new tab)

@@ -48,6 +48,7 @@ const isLine = (l: unknown, n = 2) => Array.isArray(l) && l.length >= n && l.eve
 // the plan footprint of an item as the builders lay it out (a rect turned by rot, or its own polygon)
 const DEFAULT_WD: Record<string, [number, number]> = { patio: [4, 3], driveway: [4, 3], deck: [4, 3], pool: [6, 4], 'turtle-pool': [8, 6], pond: [4, 3], 'garden-beds': [3, 2], greenhouse: [3.6, 2.4], turf: [6, 4], bed: [2, 1] };
 function footprintOf(s: any, i: number, id: string) {
+  if (s.enabled === false) return null;
   if (isShapedWater(s)) { const w = waterOutline(s, i, id); return w ? w.poly : null; }
   if (Array.isArray(s.poly) && s.poly.length >= 3) return s.poly;
   if (!isP(s.at)) return null;
@@ -66,13 +67,15 @@ const check: Check = (spec, ctx) => {
   const err = (message: string, code?: string) => out.push({ level: 'error', message, code });
   const warn = (message: string, code: string) => out.push({ level: 'warn', message, code });
   const site: any[] = spec.site || [];
+  // Preserve indices for references and diagnostics while omitting disabled geometry.
+  const entries = Array.from(site.entries()).filter(([, item]) => item.enabled !== false);
   const lot = spec.lot || {};
   const S = (s: any, i: number) => `site[${i}] ${s.type}`;
   let planCtx: ReturnType<typeof createSiteContext> | null = null;
   const plantingBeds: Array<{ i: number; poly: number[][] }> = [];
 
   // ---- 'site-needs' (replaced): each type's geometry — the core's findings for the old forms, word for word
-  for (const [i, s] of site.entries()) {
+  for (const [i, s] of entries) {
     if (!ctx.siteTypes.includes(s.type)) continue;   // the core reports an unknown type
     let needs: string, ok: boolean;
     if (s.type === 'fence' || s.type === 'wall-low') { needs = 'from/to'; ok = !!(s.from && s.to) || isLine(s.path); }
@@ -88,7 +91,7 @@ const check: Check = (spec, ctx) => {
 
   // ---- names the builders do not know (they fall back to a default)
   const known = (v: unknown, list: readonly string[], what: string, s: any, i: number) => { if (v !== undefined && !(typeof v === 'string' && list.includes(v))) warn(`${S(s, i)}: ${what} "${v}" is not one of ${list.join(' | ')} — built as the default`, 'unknown-name'); };
-  for (const [i, s] of site.entries()) {
+  for (const [i, s] of entries) {
     if (s.type === 'shrub') known(s.form, SHRUB_FORMS, 'form', s, i);
     if (s.type === 'flowers') known(s.kind, FLOWER_KINDS_ALL, 'kind', s, i);
     if (s.type === 'tree') known(s.species, TREE_SPECIES, 'species', s, i);
@@ -107,7 +110,7 @@ const check: Check = (spec, ctx) => {
         const [what, ref] = s.along.split(':');
         if (what === 'facade') { for (const sd of (ref || '').split(',')) if (sd !== 'all' && !SIDES.includes(sd.trim().toUpperCase())) warn(`${S(s, i)}: along "${s.along}" — a facade is S, N, E, W, a list of them or all`, 'planting-ref'); }
         else if (what === 'path' || what === 'terrace') {
-          const n = Number(ref), hit = Number.isInteger(n) ? site[n] && site[n].type === what : site.some(o => o.type === what && o.id === ref);
+          const n = Number(ref), hit = Number.isInteger(n) ? site[n] && site[n].enabled !== false && site[n].type === what : site.some(o => o.enabled !== false && o.type === what && o.id === ref);
           if (!hit) warn(`${S(s, i)}: along "${s.along}" names no ${what} (a site index or an id)`, 'planting-ref');
         } else warn(`${S(s, i)}: along "${s.along}" — facade:<sides>, path:<index or id>, terrace:<index or id>, or a polyline`, 'planting-ref');
       }
@@ -143,7 +146,7 @@ const check: Check = (spec, ctx) => {
     const b = { x0: Math.min(...ground.map(r => r.x)), x1: Math.max(...ground.map(r => r.x + r.w)), z0: Math.min(...ground.map(r => r.z)), z1: Math.max(...ground.map(r => r.z + r.d)) };
     const side = (spec.entry || {}).side || 'S';
     const front = (x: number, z: number) => side === 'S' ? z > b.z1 : side === 'N' ? z < b.z0 : side === 'E' ? x > b.x1 : x < b.x0;
-    for (const [i, s] of site.entries()) if (s.type === 'garden-beds' && isP(s.at) && front(s.at[0], s.at[1])) warn(`${S(s, i)}: vegetable crates in the front garden — a bed or a planting reads as a garden there`, 'front-crates');
+    for (const [i, s] of entries) if (s.type === 'garden-beds' && isP(s.at) && front(s.at[0], s.at[1])) warn(`${S(s, i)}: vegetable crates in the front garden — a bed or a planting reads as a garden there`, 'front-crates');
   }
 
   // ---- standing in the house, or off the lot
@@ -151,7 +154,7 @@ const check: Check = (spec, ctx) => {
   // (a car in the garage belongs there; a stilted deck round a post stands mostly outside it)
   const SLABS = new Set(['patio', 'driveway', 'deck', 'bed', 'pool', 'turtle-pool', 'pond', 'hottub', 'garden-beds', 'greenhouse', 'gazebo', 'turf', 'loungers', 'firepit']);
   const groundPolys = ground.map(r => [[r.x, r.z], [r.x + r.w, r.z], [r.x + r.w, r.z + r.d], [r.x, r.z + r.d]]);
-  for (const [i, s] of site.entries()) {
+  for (const [i, s] of entries) {
     if (!(SLABS.has(s.type) || isShapedWater(s)) || (s.y ?? 0) > 0.3) continue;   // a roof terrace's deck or pool is above the house
     const fp = footprintOf(s, i, spec.id || '');
     if (fp) {
@@ -163,7 +166,7 @@ const check: Check = (spec, ctx) => {
   const water = lot.water === undefined ? null : typeof lot.water === 'string' ? { kind: lot.water } : lot.water;
   const wetSides: string[] = water ? (Array.isArray(water.sides) && water.sides.length ? water.sides : ['N']) : [];
   const overWater = (x: number, z: number) => wetSides.some(sd => sd === 'N' ? z < -lot.d / 2 : sd === 'S' ? z > lot.d / 2 : sd === 'E' ? x > lot.w / 2 : x < -lot.w / 2);
-  if (lot.w > 0 && lot.d > 0) for (const [i, s] of site.entries()) {
+  if (lot.w > 0 && lot.d > 0) for (const [i, s] of entries) {
     const p = isP(s.at) ? s.at : Array.isArray(s.poly) && s.poly.length ? centroid(s.poly) : null;
     if (p && (Math.abs(p[0]) > lot.w / 2 + 0.5 || Math.abs(p[1]) > lot.d / 2 + 0.5) && !overWater(p[0], p[1])) warn(`${S(s, i)} at (${p[0]}, ${p[1]}) is off the ${lot.w} × ${lot.d} m lot`, 'off-lot');
     // a line of points (a path, a hedge, a fence, a wall, the polyline a planting follows) leaves the lot at any of them,
@@ -176,7 +179,7 @@ const check: Check = (spec, ctx) => {
   // ---- water under a slab; a bed laid over one
   const slabs = site.map((s, i) => ({ s, i, fp: ['patio', 'driveway', 'deck'].includes(s.type) ? footprintOf(s, i, spec.id || '') : null, top: (s.y ?? 0) + (s.type === 'deck' ? s.h || 0.12 : s.type === 'patio' ? 0.08 : 0.06) })).filter(x => x.fp);
   const sctx = createSiteContext(spec);
-  for (const [i, s] of site.entries()) {
+  for (const [i, s] of entries) {
     if (!['pool', 'turtle-pool', 'rill', 'channel'].includes(s.type)) continue;
     const fp = footprintOf(s, i, spec.id || ''); if (!fp) continue;
     const rim = isShapedWater(s) ? (waterOutline(s, i, spec.id || '', sctx.groundAt) || { rim: 0 }).rim : (s.y ?? 0);
@@ -186,9 +189,9 @@ const check: Check = (spec, ctx) => {
       const k = covered(fp, sl.fp);
       if (k > 0.5 && sl.s.type === 'deck' && (sl.s.h || 0.12) > 0.35) warn(`${S(s, i)}: ${Math.round(k * 100)} % of it is under the raised deck site[${sl.i}]`, 'buried-water');
     }
-    for (const [j, t] of site.entries()) if (t.type === 'terrace' && typeof t.y === 'number' && t.y > rim + 0.05) { const k = covered(fp, sctx.terracePoly(t)); if (k > 0.5) warn(`${S(s, i)}: ${Math.round(k * 100)} % of it lies inside terrace site[${j}], ${(t.y - rim).toFixed(2)} m above its rim`, 'buried-water'); }
+    for (const [j, t] of entries) if (t.type === 'terrace' && typeof t.y === 'number' && t.y > rim + 0.05) { const k = covered(fp, sctx.terracePoly(t)); if (k > 0.5) warn(`${S(s, i)}: ${Math.round(k * 100)} % of it lies inside terrace site[${j}], ${(t.y - rim).toFixed(2)} m above its rim`, 'buried-water'); }
   }
-  for (const [i, s] of site.entries()) {
+  for (const [i, s] of entries) {
     if (s.type !== 'bed' || !(Array.isArray(s.poly) || isP(s.at))) continue;
     const fp = Array.isArray(s.poly) ? s.poly : rectPoly(s.at, s.w || 2, s.d || 1, 0);
     if (polyArea(fp) < 0.05) continue;
@@ -203,7 +206,7 @@ const check: Check = (spec, ctx) => {
   // ---- two beds on the same ground: two slabs of soil, two sets of plants (a bed and a planting's bed, or two beds)
   {
     const beds: Array<{ i: number; what: string; poly: number[][] }> = [];
-    for (const [i, s] of site.entries()) {
+    for (const [i, s] of entries) {
       if (s.type !== 'bed' || !(Array.isArray(s.poly) || isP(s.at))) continue;
       const p0 = Array.isArray(s.poly) ? s.poly : rectPoly(s.at, s.w || 2, s.d || 1, 0), t = tensionOf(s.smooth);
       beds.push({ i, what: 'bed', poly: t === null ? p0 : smoothLoop(p0 as any, t, 0.25) });
@@ -221,7 +224,7 @@ const check: Check = (spec, ctx) => {
   }
 
   // ---- straight paths and beds: a garden path bends
-  for (const [i, s] of site.entries()) {
+  for (const [i, s] of entries) {
     let pts: number[][] | null = null, closed = false;
     if (s.type === 'path' && isLine(s.path) && !(s.y > 0.3)) pts = s.smooth !== undefined || s.meander !== undefined ? sctx.pathLine(s) : s.path;
     else if (s.type === 'bed' && Array.isArray(s.poly) && s.poly.length >= 3) { pts = s.poly; closed = true; const t = tensionOf(s.smooth); if (t !== null) pts = smoothLoop(s.poly, t, 0.25); }
@@ -239,7 +242,7 @@ const check: Check = (spec, ctx) => {
       else if (t.type === 'deck' && isP(t.at)) surfaces.push({ poly: rectPoly(t.at, t.w || 4, t.d || 3, t.rot || 0), y: (t.y ?? 0) + (t.h || 0.12), tol: 0.25 });
       else if ((t.type === 'patio' || t.type === 'porch') && isP(t.at)) surfaces.push({ poly: rectPoly(t.at, t.w || 4, t.d || (t.type === 'porch' ? 2.5 : 3), t.rot || 0), y: (t.y ?? 0) + (t.type === 'patio' ? 0.08 : 0.15), tol: 0.3 });
     }
-    for (const [i, s] of site.entries()) {
+    for (const [i, s] of entries) {
       if (s.type !== 'stair' || !isP(s.from) || !isP(s.to)) continue;
       const y0 = s.from[2] ?? sctx.groundAt(s.from[0], s.from[1]), y1 = s.to[2] ?? sctx.groundAt(s.to[0], s.to[1]);
       const hi = y1 >= y0 ? s.to : s.from, yh = Math.max(y0, y1);
@@ -251,9 +254,9 @@ const check: Check = (spec, ctx) => {
   // ---- an item across a terrace's edge (A3): the ground follows a terrace, but a slab, a bed or a structure stands at
   // one height, the ground at its centre. (Fences, walls, hedges, plantings, scatters, groves and single plants follow it
   // piece by piece; steps and stairs are meant to climb it.)
-  if (site.some(t => t.type === 'terrace' && typeof t.y === 'number')) {
+  if (site.some(t => t.enabled !== false && t.type === 'terrace' && typeof t.y === 'number')) {
     const ONE_HEIGHT = new Set(['patio', 'driveway', 'deck', 'pool', 'turtle-pool', 'pond', 'hottub', 'bed', 'path', 'gazebo', 'greenhouse', 'cabana', 'pergola', 'garden-beds', 'firepit', 'loungers', 'turf']);
-    for (const [i, s] of site.entries()) {
+    for (const [i, s] of entries) {
       if (!ONE_HEIGHT.has(s.type) || s.y !== undefined) continue;
       let pts: number[][] | null = null;
       if (s.type === 'path' && isLine(s.path)) pts = s.path.flatMap((p: number[], k: number) => k ? [[(p[0] + s.path[k - 1][0]) / 2, (p[1] + s.path[k - 1][1]) / 2], p] : [p]);
@@ -268,7 +271,7 @@ const check: Check = (spec, ctx) => {
   }
 
   // ---- exterior stairs no one could climb
-  for (const [i, s] of site.entries()) {
+  for (const [i, s] of entries) {
     if (s.type !== 'stair' || !isP(s.from) || !isP(s.to)) continue;
     const y0 = s.from[2] ?? sctx.groundAt(s.from[0], s.from[1]), y1 = s.to[2] ?? sctx.groundAt(s.to[0], s.to[1]);
     const H = Math.abs(y1 - y0), D = Math.hypot(s.to[0] - s.from[0], s.to[1] - s.from[1]), n = Math.max(2, Math.ceil(H / 0.18)), split = s.landing !== false && n > 16;

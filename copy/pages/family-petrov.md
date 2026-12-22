@@ -43,8 +43,8 @@
 - **[Link](../shared.md#start-with-a78c1dbf)** Start with
 - **[Link](../shared.md#elena-63704e58)** Elena
 - **Text** Project manager.
-- **Text** Nettle
-- **Text** is Elena’s Hermes agent. Drafts Elena’s weekly status note from the points she types.
+- **[Text](../shared.md#hermes-agent-7d817284)** Hermes agent
+- **Text** . Drafts Elena’s weekly status note from the points she types.
 - **Text** Drafts only. Elena reads and sends every note herself.
 - **[H3](../shared.md#rented-before-on-the-core-now-9ba6aabf)** Rented before, on the Core now
 - **[Text](../shared.md#rented-before-984cc25e)** Rented before
@@ -76,7 +76,7 @@
 - **[Text](../shared.md#alternative-to-google-drive-c6055f0d)** alternative to Google Drive
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** Elena checks the weekly update
-- **Text** Elena types five points at her loft desk. With Companion Memory connected, Nettle drafts the weekly update. Elena reads it and sends it herself.
+- **Text** Elena types five points at her loft desk. With Companion Memory connected, the agent drafts the weekly update. Elena reads it and sends it herself.
 - **[Link](../shared.md#hermes-66e0988d)** Hermes
 - **[Link](../shared.md#companion-memory-007f97ae)** Companion Memory
 - **[Text](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
@@ -94,9 +94,10 @@
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[Text](../shared.md#the-living-room-82bbccbc)** The living room
 - **H3** Elena catches a trial before renewal
-- **Text** A streaming trial is about to renew, and Wallos on the Core has already reminded Elena. By the fireplace, Elena cancels the trial on the provider’s site.
+- **Text** Wallos reminds Elena about a streaming trial she recorded. By the fireplace, she checks the renewal date and cancels on the provider’s site.
 - **[Link](../shared.md#wallos-f7e32d46)** Wallos
 - **[Text](../shared.md#alternative-to-rocket-money-1d61c4e9)** alternative to Rocket Money
+- **Text** Reminders use the notification channel she has configured.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[Text](../shared.md#the-living-room-82bbccbc)** The living room
 - **H3** Elena chooses the afternoon film
@@ -118,8 +119,8 @@
 - **[Link](../shared.md#start-with-a78c1dbf)** Start with
 - **[Link](../shared.md#nikolai-087dc789)** Nikolai
 - **[Text](../shared.md#at-home-with-the-baby-5232b318)** At home with the baby.
-- **Text** Barley
-- **Text** is Nikolai’s Hermes agent. Drafts Nikolai’s shopping list from the week’s meal plan.
+- **[Text](../shared.md#hermes-agent-7d817284)** Hermes agent
+- **Text** . Drafts Nikolai’s shopping list from the week’s meal plan.
 - **Text** Drafts the list only. Nikolai reads it and does the shopping.
 - **[H3](../shared.md#rented-before-on-the-core-now-9ba6aabf)** Rented before, on the Core now
 - **[Text](../shared.md#rented-before-984cc25e)** Rented before
@@ -141,7 +142,7 @@
 - **Text** Nikolai switched from Google Photos to Immich. Back in the kitchen, his phone backs up the playground pictures to their Core.
 - **[Link](../shared.md#immich-9412e72e)** Immich
 - **[Text](../shared.md#alternative-to-google-photos-492bd6b0)** alternative to Google Photos
-- **Text** Immich’s first start takes a while.
+- **[Text](../shared.md#immich-s-first-start-takes-a-while-305ded33)** Immich’s first start takes a while.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** Elena adds lemons from upstairs
 - **Text** Elena adds lemons to the KitchenOwl list from the loft. At the island, Nikolai checks his pantry count in Grocy. They still have enough flour.
@@ -150,11 +151,11 @@
 - **[Text](../shared.md#alternative-to-anylist-ac1d2f41)** alternative to AnyList
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** A shopping list before breakfast
-- **Text** While Mila’s porridge cools, Nikolai sends Barley the week’s meals. Barley drafts a shopping list using the Core’s local model. Nikolai checks it before adding it to KitchenOwl.
+- **Text** While Mila’s porridge cools, Nikolai sends the agent this week’s meals. He checks its draft, then adds the shopping list to KitchenOwl.
 - **[Link](../shared.md#hermes-66e0988d)** Hermes
 - **[Link](../shared.md#kitchenowl-91722405)** KitchenOwl
 - **[Text](../shared.md#scripted-fd4f9ff2)** Scripted
-- **Text** Barley: “Here is the list from this week’s meals. Please check it.”
+- **Text** Agent: “Here is the list from this week’s meals. Please check it.”
 - **[Text](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** A dumpling recipe worth keeping
@@ -164,15 +165,17 @@
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[Text](../shared.md#the-living-room-82bbccbc)** The living room
 - **H3** Story hour reaches Elena’s phone
-- **Text** Beside Mila on the sofa, Nikolai puts Saturday’s story hour into the family calendar. Nextcloud serves it from the Core, so Elena’s phone shows it too.
+- **Text** Beside Mila on the sofa, Nikolai adds Saturday’s story hour to their shared Nextcloud calendar. Elena’s connected phone shows it too.
 - **[Link](../shared.md#nextcloud-337128aa)** Nextcloud
 - **[Text](../shared.md#alternative-to-icloud-9655401e)** alternative to iCloud
+- **Text** Requires the Calendar app, sharing and a connected phone calendar.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **Text** Mila’s nursery
 - **H3** Nikolai dims the nursery lamp
 - **Text** As Mila settles in her cot, Nikolai taps once to dim the lamp. Home Assistant handles the scene locally without a cloud account of its own.
 - **[Link](../shared.md#home-assistant-2a366abb)** Home Assistant
 - **[Text](../shared.md#alternative-to-google-home-ce8c64e4)** alternative to Google Home
+- **Text** Requires a compatible dimmable light and a configured local integration.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[Text](../shared.md#out-in-the-garden-6b5c7622)** Out in the garden
 - **H3** Nikolai waters, then writes it down
@@ -199,9 +202,10 @@
 - **[Text](../shared.md#on-the-core-now-2ab07625)** On the Core now
 - **[Link](../shared.md#mstream-cffb7011)** mStream
 - **H3** Mila drums along to old songs
-- **Text** Nikolai plays songs from old family tapes through mStream on the Core. Elena’s grandmother sings. Mila drums along on the toy box.
+- **Text** Nikolai plays digitized songs from old family tapes in mStream. Elena’s grandmother sings, and Mila drums along on the toy box.
 - **[Link](../shared.md#mstream-cffb7011)** mStream
 - **[Text](../shared.md#alternative-to-spotify-e10fc78e)** alternative to Spotify
+- **Text** The digitized recordings are already in mStream’s music folder.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[H2](../shared.md#the-home-36476585)** The home
 - **[Item](../shared.md#3-storeys-21791fae)** 3 storeys
@@ -323,7 +327,7 @@
 - **[Link](../shared.md#next-family-540b4600)** Next family
 - **[Link](../shared.md#the-cardoso-family-d73e8b61)** The Cardoso family
 - **[H2](../shared.md#signoff-text)** UnCloud your life.
-- **Text** Your lists, photos and paperwork can sit on a Companion Core at home. Pick your first apps in the Companion Hub store.
+- **Text** Keep your family’s lists, photos and paperwork close to home. See how Companion Core can fit into your day.
 - **[Link](../shared.md#compare-alternatives)** Compare alternatives
 - **[Link](../shared.md#core-cta)** See Companion Core
 - **[Link](../shared.md#open-the-picture-at-full-size-f0d3b002)** Open the picture at full size

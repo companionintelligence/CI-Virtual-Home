@@ -1,0 +1,152 @@
+{
+  "family": "jankowski",
+  "resolutions": [
+    {
+      "id": "jankowski-01",
+      "status": "copy-updated",
+      "change": "Removed both companion name/personality keys and legacy digital identities from titles, narration, self-naming dialogue and hidden notes; real human/software names and stable table-gadget ID remain.",
+      "evidence": [
+        "members[*].companion",
+        "beats[ftue-hello].popup",
+        "beats[ftue-hello].say.text",
+        "beats[table-gadget].popup.body",
+        "beats[desk-deal].popup.body",
+        "notes[3]"
+      ]
+    },
+    {
+      "id": "jankowski-02",
+      "status": "copy-updated",
+      "change": "The browser agent prepares proposed Twenty stage changes; Agnieszka checks, approves and saves. Approval is now within the first two sentences used by the inherited two-part excerpt, and app-session requirements are scoped.",
+      "evidence": [
+        "members[0].companion.job",
+        "members[0].companion.limits",
+        "beats[desk-deal].popup.body",
+        "beats[desk-deal].popup.note",
+        "beats[desk-deal].say.text",
+        "notes[3]"
+      ]
+    },
+    {
+      "id": "jankowski-03",
+      "status": "claim-scoped",
+      "change": "Tomasz manually pastes a notebook summary into Open WebUI and checks it. Local processing is conditioned on the selected model/tools; handovers use supplied notes with human check/send, retaining the exact chat-service disclosure.",
+      "evidence": [
+        "beats[table-notebook].capability",
+        "beats[table-notebook].popup.body",
+        "beats[table-notebook].popup.note",
+        "beats[table-gadget].capability",
+        "beats[table-gadget].popup.body",
+        "beats[table-gadget].popup.note",
+        "members[1].companion.job",
+        "notes[5]"
+      ]
+    },
+    {
+      "id": "jankowski-04",
+      "status": "claim-scoped",
+      "change": "Kept biography reading, place and notes, with on-Core reading data tied to the configured Docker data source rather than an automatic default or unproved paid requirement.",
+      "evidence": [
+        "beats[living-read].capability",
+        "beats[living-read].popup.body",
+        "beats[living-read].popup.note",
+        "notes[5]"
+      ]
+    },
+    {
+      "id": "jankowski-05",
+      "status": "claim-scoped",
+      "change": "Tomasz configures required driveway-zone alerts instead of merely drawing a zone to imply fewer recordings. Notes separate review rules from recording/retention and retain the independently owned camera.",
+      "evidence": [
+        "beats[garden-zone].popup.body",
+        "beats[garden-zone].popup.note",
+        "notes[2]"
+      ]
+    },
+    {
+      "id": "jankowski-06",
+      "status": "claim-scoped",
+      "change": "The Friday flow gathers approved client reports, with configured source access, actions and schedule; Agnieszka reviews them before invoices. No connector or Nextcloud integration was added.",
+      "evidence": [
+        "beats[desk-flow].popup.body",
+        "beats[desk-flow].popup.note",
+        "notes[6]"
+      ]
+    },
+    {
+      "id": "jankowski-07",
+      "status": "copy-updated",
+      "change": "Clarified the boatyard invoice as her firm’s service invoice alongside its own invoices to clients and business expenses, without claiming all clients’ own books are mixed.",
+      "evidence": [
+        "beats[desk-invoice].popup.body"
+      ]
+    },
+    {
+      "id": "jankowski-08",
+      "status": "copy-updated",
+      "change": "Closing now invites viewers to see how a Core fits work and family life, matching the unchanged hardware CTA.",
+      "evidence": [
+        "closing.body",
+        "closing.cta"
+      ]
+    },
+    {
+      "id": "B6-SH-01",
+      "status": "copy-updated",
+      "change": "Removed digital identities and personality records throughout the source while preserving human/product names and operational settings.",
+      "evidence": [
+        "members[*].companion",
+        "beats[ftue-hello]",
+        "beats[table-gadget].popup.body",
+        "beats[desk-deal].popup.body",
+        "notes[3]"
+      ]
+    },
+    {
+      "id": "B6-SH-02",
+      "status": "claim-scoped",
+      "change": "Added task-specific manual-input, human-check, selected-model, reader-storage, sensor, report-access and camera-rule boundaries. Retained existing app IDs, source chips and sacred disclosures.",
+      "evidence": [
+        "beats[living-read].popup",
+        "beats[table-notebook].popup",
+        "beats[table-gadget].popup",
+        "beats[kitchen-sensors].popup.note",
+        "beats[desk-deal].popup",
+        "beats[desk-flow].popup",
+        "beats[garden-zone].popup",
+        "notes"
+      ]
+    },
+    {
+      "id": "B6-SH-03",
+      "status": "copy-updated",
+      "change": "Aligned the invitation with See Companion Core while preserving the exact CTA label/URL and omitting the engine signoff.",
+      "evidence": [
+        "closing.body",
+        "closing.cta"
+      ]
+    },
+    {
+      "id": "B6-SH-04",
+      "status": "claim-scoped",
+      "change": "Preserved all warm first-run actions, exterior recap, existing controls, detail-panel presence and spatial/film metadata. Copy does not claim still UI proves live apps or rendered masters.",
+      "evidence": [
+        "beats[ftue-delivery]",
+        "beats[ftue-unbox]",
+        "beats[ftue-plug-in]",
+        "beats[ftue-join]",
+        "beats[ftue-pick]",
+        "beats[outro-street]",
+        "notes"
+      ]
+    }
+  ],
+  "notes": [
+    "pnpm run story:validate -- jankowski passed: 23 beats, 0 errors, 0 review findings, 0 warnings, 0 allow-listed. Film speech is 198 words, estimated about 95 seconds.",
+    "Protected-field comparison against /tmp/ci-batch06-copy-before.json passed: house/slug/fictional/cast/roles, order/IDs, attribution, apps/replaces/with/service, anchors/cameras/emphasis, film flags, chips, phone structure, detail presence and CTA label/URL unchanged. First five setup beats and sacred installation/chat notes are exact.",
+    "Not configured or verified: authenticated browser access to Twenty; selected local models/tools and authorized chat route; Koodo Docker source, uploaded library and progress sync; compatible sensor entities; Activepieces source access/actions/schedule and actual reports; camera stream, required-zone alerts and recording/retention; actual invoice ledger and app operation.",
+    "Only authored source copy and this resolution file were written. No app, package, geometry, bake, manifest, shared code, Desktop capture/export or media render was changed or tested. Parent owns regeneration of exact cuts/ads and timing.",
+    "Phase-one source and resolutions are final and frozen before the read-only Steyn audit. Later concerns will be sent as messages rather than further source edits.",
+    "Parent final wording keeps Ruth’s supplied-date/check/send sequence without an unverified model-location assertion, or narrows the driveway purpose to review alerts rather than all recordings, as applicable. Protected metadata is unchanged."
+  ]
+}

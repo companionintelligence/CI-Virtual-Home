@@ -39,7 +39,7 @@ export function aurora(ctx: DemoContext) {
       <span>Movie night<small></small></span>
       <i aria-hidden="true"></i>
     </button>
-    <p>This simulates a Home Assistant scene running locally on <a href="https://ci.computer/core">Companion Core</a>.</p>`;
+    <p>A preview of a Home Assistant movie-night routine on <a href="https://ci.computer/core">Companion Core</a>. Tap again to reset the preview.</p>`;
   const button = panel.querySelector('button')!;
   const state = button.querySelector('small')!;
   const tv = tvs[0];

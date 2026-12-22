@@ -22,7 +22,7 @@ if (values.help || !!values.smoke === !!values.video) {
 const house = 'seraphine';
 const settings = { shot: 'core-reveal', res: values.smoke ? '360' : '1080', aspect: '9:16', fps: 30 };
 
-// Executed in Chromium. Seraphine's library desk sits under the west shed roof,
+// Executed in Chromium. Winthrop's library desk sits under the west shed roof,
 // beyond the upper slab. Approach through that opening, then level out at the Core.
 async function begin(settings: { shot: string; res: string; aspect: string; fps: number }) {
   const runtime = './assets/story/runtime.js';

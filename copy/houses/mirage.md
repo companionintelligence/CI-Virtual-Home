@@ -4,7 +4,7 @@
 
 [Play tour](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=mirage&family=tesfaye) · [Family page](../pages/family-tesfaye.md) · [Home page](../pages/homes-mirage.md) · [App stories](#app-stories)
 
-23 stops · 5:52 estimated. Times include the camera move. The subject is the camera target. Dialogue is marked separately.
+23 stops · 5:43 estimated. Times include the camera move. The subject is the camera target. Dialogue is marked separately.
 
 Script source `content/families/tesfaye.json`
 
@@ -19,24 +19,18 @@ Script source `content/families/tesfaye.json`
 
 - **Work** ✎ hospital operations manager
 
-**Fennel** · Hermes
+**Agent** · Hermes
 
 - **Job** ✎ Finds saved notes and drafts replies from what Hana chose to save.
-- **[Trait 1](../shared.md#calm-2b4b2ead)** calm
-- **[Trait 2](../shared.md#careful-191c4152)** careful
-- **[Trait 3](../shared.md#warm-0f0aa408)** warm
 - **Limits** ✎ Finds and drafts. Hana reads and sends every message.
 
 ### Dawit · 51 · parent
 
 - **Work** ✎ systems engineer
 
-**Bramble** · OpenClaw
+**Agent** · OpenClaw
 
 - **Job** ✎ Opens a web page in its own browser and fills in the form Dawit names.
-- **[Trait 1](../shared.md#dry-b755cb24)** dry
-- **[Trait 2](../shared.md#steady-57e1f047)** steady
-- **[Trait 3](../shared.md#thorough-a06d7b2b)** thorough
 - **Limits** ✎ Fills in forms only. Dawit reads and sends every one.
 
 ### Selam · 15 · teen
@@ -62,21 +56,21 @@ Script source `content/families/tesfaye.json`
 
 #### 02 · Selam · 0:26–0:36
 
-`ftue-unbox` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=mirage&family=tesfaye&beat=ftue-unbox) · Camera on core · Caption at 0:27
+`ftue-unbox` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=mirage&family=tesfaye&beat=ftue-unbox) · Camera on core · Caption at 0:26
 
 - **Headline** ✎ Selam unpacks the Core
 - **Caption** ✎ Selam lifts the Companion Core out of its carton. Bruk lays out the power cable, the quick-start guide and the recovery USB drive.
 
-#### 03 · Family · 0:36–0:45
+#### 03 · Family · 0:36–0:44
 
-`ftue-plug-in` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=mirage&family=tesfaye&beat=ftue-plug-in) · Camera on core · Caption at 0:37 · Film cut
+`ftue-plug-in` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=mirage&family=tesfaye&beat=ftue-plug-in) · Camera on core · Caption at 0:36 · Film cut
 
 - **[Headline](../shared.md#plug-it-in-30504a5e)** Plug it in
 - **Caption** ✎ The cable goes in, Hana presses the button, and the Core wakes. It opens its own Wi-Fi network.
 
-#### 04 · Family · 0:45–0:52
+#### 04 · Family · 0:44–0:51
 
-`ftue-join` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=mirage&family=tesfaye&beat=ftue-join) · Camera on core · Caption at 0:45
+`ftue-join` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=mirage&family=tesfaye&beat=ftue-join) · Camera on core · Caption at 0:44
 
 - **[Headline](../shared.md#join-it-from-a-phone-5cbeb267)** Join it from a phone
 - **Caption** ✎ In her phone's Wi-Fi settings, Hana joins the Core's own network, then picks the home network.
@@ -85,9 +79,9 @@ Script source `content/families/tesfaye.json`
 - **[Phone row 2](../shared.md#choose-your-home-network-f57c7a21)** Choose your home network
 - **[Phone row 3](../shared.md#enter-its-password-93dcf286)** Enter its password
 
-#### 05 · Family · 0:52–1:02
+#### 05 · Family · 0:51–1:02
 
-`ftue-pick` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=mirage&family=tesfaye&beat=ftue-pick) · Camera on core · Caption at 0:52
+`ftue-pick` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=mirage&family=tesfaye&beat=ftue-pick) · Camera on core · Caption at 0:51
 
 - **Headline** ✎ Hana and Dawit choose their apps
 - **Caption** ✎ In the Companion Hub store, Hana picks Hermes and Dawit chooses OpenClaw. Companion Memory comes with them. The family adds Vikunja and Gitea.
@@ -98,54 +92,54 @@ Script source `content/families/tesfaye.json`
 - **[Phone row 1](../shared.md#agents-hermes-openclaw-e99e57ea)** Agents: Hermes, OpenClaw
 - **Phone row 2** ✎ Apps: Vikunja, Gitea
 
-#### 06 · Hana · 1:02–1:16
+#### 06 · Hana · 1:02–1:12
 
-`ftue-hello` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=mirage&family=tesfaye&beat=ftue-hello) · Camera on core · Caption at 1:03 · Film cut
+`ftue-hello` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=mirage&family=tesfaye&beat=ftue-hello) · Camera on core · Caption at 1:02 · Film cut
 
-- **Headline** ✎ Fennel answers the first message
-- **Caption** ✎ At the counter, Hana sends her first message to the agent she named Fennel. It runs on the Core beside her.
+- **Headline** ✎ Hana sends her first message
+- **Caption** ✎ At the counter, Hana greets her agent. Its reply comes from the Core beside her.
 - **[Note](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
 - **[Chip 1](../shared.md#hermes-66e0988d)** Hermes
-- **Dialogue · Fennel** ✎ Hello, Hana. I am Fennel. Where shall we begin?
+- **Dialogue · Agent** ✎ Hello, Hana. Where shall we begin?
 
 ### Chapter 2
 
 - **[Chapter title](../shared.md#the-kitchen-c1fe1d9c)** The kitchen
 
-#### 07 · Dawit · 1:16–1:30
+#### 07 · Dawit · 1:12–1:26
 
-`kitchen-gitea` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=mirage&family=tesfaye&beat=kitchen-gitea) · Camera on round dining table · Caption at 1:21 · Arrives at 1:22 · Kitchen · Film cut
+`kitchen-gitea` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=mirage&family=tesfaye&beat=kitchen-gitea) · Camera on round dining table · Caption at 1:17 · Arrives at 1:18 · Kitchen · Film cut
 
 - **Headline** ✎ Dawit's boat rota
 - **Caption** ✎ At the round table, Dawit works on the lake club's boat rota. Gitea keeps the script and its history on the Core.
 - **[Chip 1](../shared.md#gitea-94cb5764)** Gitea
 - **[Chip 2](../shared.md#alternative-to-github-723cea80)** alternative to GitHub
 
-#### 08 · Hana · 1:30–1:44
+#### 08 · Hana · 1:26–1:39
 
-`kitchen-paper` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=mirage&family=tesfaye&beat=kitchen-paper) · Camera on counter run · Caption at 1:35 · Arrives at 1:35
+`kitchen-paper` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=mirage&family=tesfaye&beat=kitchen-paper) · Camera on counter run · Caption at 1:30 · Arrives at 1:31
 
 - **Headline** ✎ Hana finds the boiler letter
-- **Caption** ✎ Hana scans the boiler letter and a school trip form into Paperless-ngx. It reads and tags the pages. Now she can search for ‘boiler’.
+- **Caption** ✎ Hana imports scans of the boiler letter and school trip form into Paperless-ngx. She checks the text and tags, then searches for ‘boiler’.
 - **[Chip 1](../shared.md#paperless-ngx-e38793a5)** Paperless-ngx
 - **[Chip 2](../shared.md#alternative-to-google-drive-c6055f0d)** alternative to Google Drive
 
-#### 09 · Dawit · 1:44–2:02
+#### 09 · Dawit · 1:39–1:55
 
-`kitchen-errand` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=mirage&family=tesfaye&beat=kitchen-errand) · Camera on counter run · Caption at 1:47 · Arrives at 1:47
+`kitchen-errand` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=mirage&family=tesfaye&beat=kitchen-errand) · Camera on counter run · Caption at 1:42 · Arrives at 1:43
 
-- **Headline** ✎ Bramble fills in the slot form
-- **Caption** ✎ In its own browser, Bramble opens the lake club's booking page and fills in Saturday's boat slot. Dawit reads every field and sends the form himself.
+- **Headline** ✎ Dawit checks the boat booking
+- **Caption** ✎ The agent fills Saturday’s boat-slot form on the lake club’s website. Dawit checks each field before submitting it himself.
 - **[Note](../shared.md#openclaw-reaches-websites-over-your-ho-782b6097)** OpenClaw reaches websites over your home internet.
 - **[Chip 1](../shared.md#openclaw-webcli-4ada925d)** OpenClaw WebCLI
-- **Dialogue · Bramble** ✎ The form is filled in. Please read each field before you send it.
+- **Dialogue · Agent** ✎ The form is filled in. Please read each field before you send it.
 
-#### 10 · Dawit · 2:02–2:16
+#### 10 · Dawit · 1:55–2:07
 
-`kitchen-model` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=mirage&family=tesfaye&beat=kitchen-model) · Camera on round dining table · Caption at 2:07 · Arrives at 2:08 · Kitchen
+`kitchen-model` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=mirage&family=tesfaye&beat=kitchen-model) · Camera on round dining table · Caption at 2:00 · Arrives at 2:00 · Kitchen
 
 - **Headline** ✎ January’s rota slips a week
-- **Caption** ✎ The boat rota is out by a week. Dawit asks the Core's model for help through Open WebUI. He saves his fix in Gitea.
+- **Caption** ✎ Dawit gives Open WebUI’s local model the rota’s date calculation. He checks a date before saving his fix in Gitea.
 - **[Chip 1](../shared.md#open-webui-771dded9)** Open WebUI
 - **[Chip 2](../shared.md#gitea-94cb5764)** Gitea
 - **[Chip 3](../shared.md#alternative-to-chatgpt-b513be6c)** alternative to ChatGPT
@@ -154,9 +148,9 @@ Script source `content/families/tesfaye.json`
 
 - **Chapter title** ✎ The loggia table
 
-#### 11 · Hana · 2:16–2:41
+#### 11 · Hana · 2:07–2:32
 
-`loggia-meals` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=mirage&family=tesfaye&beat=loggia-meals) · Camera on trestle table · Caption at 2:30 · Arrives at 2:31 · Dining
+`loggia-meals` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=mirage&family=tesfaye&beat=loggia-meals) · Camera on trestle table · Caption at 2:22 · Arrives at 2:22 · Dining
 
 - **Headline** ✎ Teff flour joins the list
 - **Caption** ✎ At the long loggia table on Saturday morning, Hana plans the week’s dinners. Dawit adds teff flour and lentils to their shared HomeHub list on the Core.
@@ -167,9 +161,9 @@ Script source `content/families/tesfaye.json`
 
 - **Chapter title** ✎ Out on the balcony
 
-#### 12 · Dawit · 2:41–2:52
+#### 12 · Dawit · 2:32–2:43
 
-`garden-herbs` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=mirage&family=tesfaye&beat=garden-herbs) · Camera on planter · Caption at 2:41
+`garden-herbs` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=mirage&family=tesfaye&beat=garden-herbs) · Camera on planter · Caption at 2:32
 
 - **Headline** ✎ Dawit sows the balcony herbs
 - **Caption** ✎ On the balcony off the primary bedroom, Dawit sows herbs in the planter. He sets a recurring job in Donetick to check the soil every morning.
@@ -180,36 +174,36 @@ Script source `content/families/tesfaye.json`
 
 - **Chapter title** ✎ Bruk's living salon
 
-#### 13 · Bruk · 2:52–3:02
+#### 13 · Bruk · 2:43–2:54
 
-`living-photos` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=mirage&family=tesfaye&beat=living-photos) · Camera on sofa · Caption at 2:52 · Living · Film cut
+`living-photos` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=mirage&family=tesfaye&beat=living-photos) · Camera on sofa · Caption at 2:43 · Living · Film cut
 
 - **Headline** ✎ Bruk chooses a portfolio photo
-- **Caption** ✎ Bruk chose PhotoPrism over Google Photos for his portfolio. It tags the originals on his Core. From the sofa, he compares his favourites.
+- **Caption** ✎ From the sofa, Bruk compares portfolio candidates in PhotoPrism. Its library labels help him find favourites on the family Core. He chooses the final photo himself.
 - **[Chip 1](../shared.md#photoprism-9f06965b)** PhotoPrism
 - **[Chip 2](../shared.md#alternative-to-google-photos-492bd6b0)** alternative to Google Photos
 
-#### 14 · Dawit · 3:02–3:17
+#### 14 · Dawit · 2:54–3:16
 
-`living-scene` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=mirage&family=tesfaye&beat=living-scene) · Camera on room · Caption at 3:06 · Arrives at 3:06 · Living
+`living-scene` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=mirage&family=tesfaye&beat=living-scene) · Camera on room · Caption at 3:07 · Arrives at 3:08 · Living
 
 - **Headline** ✎ A scene for Bruk's practice hour
-- **Caption** ✎ Before Bruk's practice, Dawit saves the pendant lamp and the floor lamp as one scene in Home Assistant. Home Assistant runs on the Core and needs no cloud account.
+- **Caption** ✎ Dawit plans a Home Assistant scene for Bruk’s practice. Once compatible lamps are connected, he can save the pendant and floor lamps’ settings.
 - **[Chip 1](../shared.md#home-assistant-2a366abb)** Home Assistant
 - **[Chip 2](../shared.md#alternative-to-google-home-ce8c64e4)** alternative to Google Home
 
-#### 15 · Bruk · 3:17–3:36
+#### 15 · Bruk · 3:16–3:29
 
-`living-takes` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=mirage&family=tesfaye&beat=living-takes) · Camera on upright piano · Caption at 3:26 · Arrives at 3:26 · Living
+`living-takes` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=mirage&family=tesfaye&beat=living-takes) · Camera on upright piano · Caption at 3:21 · Arrives at 3:22 · Living
 
 - **Headline** ✎ Bruk saves a rough take
-- **Caption** ✎ After Thursday's practice at the upright piano, Bruk saves the takes to the music folder, and Navidrome lists them. Hana plays one back from the kitchen.
+- **Caption** ✎ After Thursday’s piano practice, Bruk adds recorded takes to Navidrome’s music folder. Once the library refreshes, Hana listens from the kitchen.
 - **[Chip 1](../shared.md#navidrome-247ec43d)** Navidrome
 - **[Chip 2](../shared.md#alternative-to-spotify-e10fc78e)** alternative to Spotify
 
-#### 16 · Bruk · 3:36–3:55
+#### 16 · Bruk · 3:29–3:49
 
-`living-crit` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=mirage&family=tesfaye&beat=living-crit) · Camera on sofa · Caption at 3:45 · Arrives at 3:45 · Living
+`living-crit` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=mirage&family=tesfaye&beat=living-crit) · Camera on sofa · Caption at 3:38 · Arrives at 3:39 · Living
 
 - **Headline** ✎ Bruk writes down the critique
 - **Caption** ✎ After critique day, Bruk types his tutor's comments on the portfolio into Obsidian. It runs in a browser session, and the notes are Markdown files on the Core.
@@ -220,41 +214,41 @@ Script source `content/families/tesfaye.json`
 
 - **Chapter title** ✎ Hana's den
 
-#### 17 · Hana · 3:55–4:15
+#### 17 · Hana · 3:49–4:09
 
-`den-tasks` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=mirage&family=tesfaye&beat=den-tasks) · Camera on tuxedo sofa · Caption at 4:07 · Arrives at 4:08 · Office · Film cut
+`den-tasks` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=mirage&family=tesfaye&beat=den-tasks) · Camera on tuxedo sofa · Caption at 4:01 · Arrives at 4:01 · Office · Film cut
 
 - **Headline** ✎ Who's picking up Hana's mother?
 - **Caption** ✎ Hana's mother is flying in. From the den sofa, Hana assigns the airport pickup to Dawit on the family's shared Vikunja board.
 - **[Chip 1](../shared.md#vikunja-7359a444)** Vikunja
 - **[Chip 2](../shared.md#alternative-to-todoist-1aaf6431)** alternative to Todoist
 
-#### 18 · Bruk · 4:15–4:28
+#### 18 · Bruk · 4:09–4:22
 
-`den-pad` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=mirage&family=tesfaye&beat=den-pad) · Camera on room · Caption at 4:20 · Arrives at 4:20 · Office
+`den-pad` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=mirage&family=tesfaye&beat=den-pad) · Camera on room · Caption at 4:13 · Arrives at 4:14 · Office
 
 - **Headline** ✎ Bruk revises his exhibition statement
 - **Caption** ✎ Bruk wants a second opinion on his exhibition statement. He and Hana edit the same paragraph together in CryptPad on the Core.
 - **[Chip 1](../shared.md#cryptpad-ecf0baa8)** CryptPad
 - **[Chip 2](../shared.md#alternative-to-microsoft-office-0bca5616)** alternative to Microsoft Office
 
-#### 19 · Hana · 4:28–4:46
+#### 19 · Hana · 4:22–4:36
 
-`den-memory` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=mirage&family=tesfaye&beat=den-memory) · Camera on tuxedo sofa · Caption at 4:31 · Arrives at 4:32 · Office
+`den-memory` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=mirage&family=tesfaye&beat=den-memory) · Camera on tuxedo sofa · Caption at 4:25 · Arrives at 4:25 · Office
 
-- **Headline** ✎ Fennel finds the regatta date
-- **Caption** ✎ Hana cannot recall the regatta date, so she asks Fennel. Fennel finds it in notes Hana saved to Companion Memory on the Core. Hana reads the note herself.
+- **Headline** ✎ Hana checks the regatta date
+- **Caption** ✎ Hana asks her agent for the regatta date in notes she saved to Companion Memory. She checks the original note herself.
 - **[Note](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
 - **[Chip 1](../shared.md#companion-memory-007f97ae)** Companion Memory
-- **Dialogue · Fennel** ✎ Here is the regatta date. Please check the note.
+- **Dialogue · Agent** ✎ Here is the regatta date. Please check the note.
 
 ### Chapter 7
 
 - **Chapter title** ✎ Selam's reading loft
 
-#### 20 · Selam · 4:46–5:21
+#### 20 · Selam · 4:36–5:12
 
-`loft-coots` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=mirage&family=tesfaye&beat=loft-coots) · Camera on telescope · Caption at 5:11 · Arrives at 5:11 · Living
+`loft-coots` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=mirage&family=tesfaye&beat=loft-coots) · Camera on telescope · Caption at 5:02 · Arrives at 5:02 · Living
 
 - **Headline** ✎ Selam tallies coots from the loft
 - **Caption** ✎ On a holiday morning, Selam trains the telescope on the pond. She records the coot count in Grist, then plots the week’s totals in a JupyterLab notebook.
@@ -262,9 +256,9 @@ Script source `content/families/tesfaye.json`
 - **[Chip 2](../shared.md#jupyterlab-52187420)** JupyterLab
 - **[Chip 3](../shared.md#alternative-to-airtable-c1af3c42)** alternative to Airtable
 
-#### 21 · Selam · 5:21–5:33
+#### 21 · Selam · 5:12–5:24
 
-`loft-lookup` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=mirage&family=tesfaye&beat=loft-lookup) · Camera on low bookshelf · Caption at 5:25 · Arrives at 5:25 · Living · Film cut
+`loft-lookup` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=mirage&family=tesfaye&beat=loft-lookup) · Camera on low bookshelf · Caption at 5:15 · Arrives at 5:16 · Living · Film cut
 
 - **Headline** ✎ Selam's poetry homework
 - **Caption** ✎ At the low bookshelf, Selam opens the family's poetry collection in BookLore. She turns to the Spanish poem she needs for Friday.
@@ -272,12 +266,12 @@ Script source `content/families/tesfaye.json`
 - **[Chip 1](../shared.md#booklore-c484f328)** BookLore
 - **[Chip 2](../shared.md#alternative-to-kindle-8c86e5ad)** alternative to Kindle
 
-#### 22 · Selam · 5:33–5:43
+#### 22 · Selam · 5:24–5:34
 
-`loft-poem` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=mirage&family=tesfaye&beat=loft-poem) · Camera on low bookshelf · Caption at 5:35 · Arrives at 5:35 · Living
+`loft-poem` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=mirage&family=tesfaye&beat=loft-poem) · Camera on low bookshelf · Caption at 5:25 · Arrives at 5:26 · Living
 
 - **Headline** ✎ Translating a tricky line
-- **Caption** ✎ Selam tries a tricky line in LibreTranslate before writing her own version. The Core translates it using language models she downloaded once.
+- **Caption** ✎ Selam tries a tricky line in LibreTranslate before writing her own version. It runs on the Core after the needed language models are downloaded.
 - **[Chip 1](../shared.md#libretranslate-3c04e287)** LibreTranslate
 - **[Chip 2](../shared.md#alternative-to-google-translate-b2fab1a7)** alternative to Google Translate
 
@@ -285,16 +279,16 @@ Script source `content/families/tesfaye.json`
 
 - **[Chapter title](../shared.md#your-turn-f2d14573)** Your turn
 
-#### 23 · Family · 5:43–5:52
+#### 23 · Family · 5:34–5:43
 
-`outro-street` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=mirage&family=tesfaye&beat=outro-street) · Camera on street · Caption at 5:43 · Film cut
+`outro-street` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=mirage&family=tesfaye&beat=outro-street) · Camera on street · Caption at 5:34 · Film cut
 
 - **Headline** ✎ From the kitchen to the loft
 - **Caption** ✎ The Companion Core in the kitchen holds the boat rota, Bruk's photos and the poetry collection Selam reads upstairs.
 
 ## Closing
 
-- **Closing line** ✎ Your tasks, photos, code and questions can live on a Companion Core at home. Browse the Companion Hub store and pick your first apps.
+- **Closing line** ✎ Your tasks, photos, code and questions can live on a Companion Core at home. Explore Companion Core for your household.
 - **[Button](../shared.md#core-cta)** See Companion Core
 
 https://ci.computer/core
@@ -302,13 +296,13 @@ https://ci.computer/core
 ## Short film
 
 - 0:00 · Stop 01 · Bruk brings the parcel upstairs
-- 0:27 · Stop 03 · Plug it in
-- 0:35 · Stop 06 · Fennel answers the first message
-- 0:49 · Stop 07 · Dawit's boat rota
-- 1:03 · Stop 13 · Bruk chooses a portfolio photo
-- 1:14 · Stop 17 · Who's picking up Hana's mother?
-- 1:24 · Stop 21 · Selam's poetry homework
-- 1:34 · Stop 23 · From the kitchen to the loft
+- 0:26 · Stop 03 · Plug it in
+- 0:35 · Stop 06 · Hana sends her first message
+- 0:45 · Stop 07 · Dawit's boat rota
+- 0:59 · Stop 13 · Bruk chooses a portfolio photo
+- 1:11 · Stop 17 · Who's picking up Hana's mother?
+- 1:21 · Stop 21 · Selam's poetry homework
+- 1:31 · Stop 23 · From the kitchen to the loft
 
 ## Social videos
 
@@ -320,6 +314,8 @@ Current short scripts from the tour. Previously rendered videos may have differe
 
 - **Hook** Dawit's boat rota
 - **Caption 1** At the round table, Dawit works on the lake club's boat rota. Gitea keeps the script and its history on the Core.
+- **[Caption 1 chip](../shared.md#gitea-94cb5764)** Gitea
+- **[Caption 1 chip](../shared.md#alternative-to-github-723cea80)** alternative to GitHub
 - **[Chip](../shared.md#gitea-94cb5764)** Gitea
 - **[Chip](../shared.md#alternative-to-github-723cea80)** alternative to GitHub
 - **[End card](../shared.md#buy-companion-core-93138143)** Buy Companion Core
@@ -333,10 +329,12 @@ ci.computer/core
 
 ### tesfaye-scene-02-living-photos
 
-15.9s · living-photos
+17.1s · living-photos
 
 - **Hook** Bruk chooses a portfolio photo
-- **Caption 1** Bruk chose PhotoPrism over Google Photos for his portfolio. It tags the originals on his Core. From the sofa, he compares his favourites.
+- **Caption 1** From the sofa, Bruk compares portfolio candidates in PhotoPrism. Its library labels help him find favourites on the family Core. He chooses the final photo himself.
+- **[Caption 1 chip](../shared.md#photoprism-9f06965b)** PhotoPrism
+- **[Caption 1 chip](../shared.md#alternative-to-google-photos-492bd6b0)** alternative to Google Photos
 - **[Chip](../shared.md#photoprism-9f06965b)** PhotoPrism
 - **[Chip](../shared.md#alternative-to-google-photos-492bd6b0)** alternative to Google Photos
 - **[End card](../shared.md#download-companion-9135e363)** Download Companion
@@ -354,6 +352,8 @@ ci.computer/download
 
 - **Hook** Who's picking up Hana's mother?
 - **Caption 1** Hana's mother is flying in. From the den sofa, Hana assigns the airport pickup to Dawit on the family's shared Vikunja board.
+- **[Caption 1 chip](../shared.md#vikunja-7359a444)** Vikunja
+- **[Caption 1 chip](../shared.md#alternative-to-todoist-1aaf6431)** alternative to Todoist
 - **[Chip](../shared.md#vikunja-7359a444)** Vikunja
 - **[Chip](../shared.md#alternative-to-todoist-1aaf6431)** alternative to Todoist
 - **[End card](../shared.md#buy-companion-core-93138143)** Buy Companion Core
@@ -371,6 +371,9 @@ ci.computer/core
 
 - **Hook** Selam's poetry homework
 - **Caption 1** At the low bookshelf, Selam opens the family's poetry collection in BookLore. She turns to the Spanish poem she needs for Friday.
+- **[Note 1](../shared.md#booklore-fetches-covers-and-details-fr-4bb0e7d0)** BookLore fetches covers and details from outside.
+- **[Caption 1 chip](../shared.md#booklore-c484f328)** BookLore
+- **[Caption 1 chip](../shared.md#alternative-to-kindle-8c86e5ad)** alternative to Kindle
 - **[Chip](../shared.md#booklore-c484f328)** BookLore
 - **[Chip](../shared.md#alternative-to-kindle-8c86e5ad)** alternative to Kindle
 - **[End card](../shared.md#download-companion-9135e363)** Download Companion
@@ -384,10 +387,12 @@ ci.computer/download
 
 ### tesfaye-scene-05-kitchen-paper
 
-16.3s · kitchen-paper
+15.9s · kitchen-paper
 
 - **Hook** Hana finds the boiler letter
-- **Caption 1** Hana scans the boiler letter and a school trip form into Paperless-ngx. It reads and tags the pages. Now she can search for ‘boiler’.
+- **Caption 1** Hana imports scans of the boiler letter and school trip form into Paperless-ngx. She checks the text and tags, then searches for ‘boiler’.
+- **[Caption 1 chip](../shared.md#paperless-ngx-e38793a5)** Paperless-ngx
+- **[Caption 1 chip](../shared.md#alternative-to-google-drive-c6055f0d)** alternative to Google Drive
 - **[Chip](../shared.md#paperless-ngx-e38793a5)** Paperless-ngx
 - **[Chip](../shared.md#alternative-to-google-drive-c6055f0d)** alternative to Google Drive
 - **[End card](../shared.md#buy-companion-core-93138143)** Buy Companion Core
@@ -401,10 +406,12 @@ ci.computer/core
 
 ### tesfaye-scene-06-kitchen-errand
 
-17.1s · kitchen-errand
+15.0s · kitchen-errand
 
-- **Hook** Bramble fills in the slot form
-- **Caption 1** In its own browser, Bramble opens the lake club's booking page and fills in Saturday's boat slot. Dawit reads every field and sends the form himself.
+- **Hook** Dawit checks the boat booking
+- **Caption 1** The agent fills Saturday’s boat-slot form on the lake club’s website. Dawit checks each field before submitting it himself.
+- **[Note 1](../shared.md#openclaw-reaches-websites-over-your-ho-782b6097)** OpenClaw reaches websites over your home internet.
+- **[Caption 1 chip](../shared.md#openclaw-webcli-4ada925d)** OpenClaw WebCLI
 - **[Chip](../shared.md#openclaw-webcli-4ada925d)** OpenClaw WebCLI
 - **[End card](../shared.md#download-companion-9135e363)** Download Companion
 
@@ -417,10 +424,12 @@ ci.computer/download
 
 ### tesfaye-scene-07-kitchen-model
 
-16.3s · kitchen-model
+15.0s · kitchen-model
 
 - **Hook** January’s rota slips a week
-- **Caption 1** The boat rota is out by a week. Dawit asks the Core's model for help through Open WebUI. He saves his fix in Gitea.
+- **Caption 1** Dawit gives Open WebUI’s local model the rota’s date calculation. He checks a date before saving his fix in Gitea.
+- **[Caption 1 chip](../shared.md#open-webui-771dded9)** Open WebUI
+- **[Caption 1 chip](../shared.md#alternative-to-chatgpt-b513be6c)** alternative to ChatGPT
 - **[Chip](../shared.md#open-webui-771dded9)** Open WebUI
 - **[Chip](../shared.md#alternative-to-chatgpt-b513be6c)** alternative to ChatGPT
 - **[End card](../shared.md#buy-companion-core-93138143)** Buy Companion Core
@@ -438,6 +447,8 @@ ci.computer/core
 
 - **Hook** Teff flour joins the list
 - **Caption 1** At the long loggia table on Saturday morning, Hana plans the week’s dinners. Dawit adds teff flour and lentils to their shared HomeHub list on the Core.
+- **[Caption 1 chip](../shared.md#homehub-666510a5)** HomeHub
+- **[Caption 1 chip](../shared.md#alternative-to-cozi-829991a6)** alternative to Cozi
 - **[Chip](../shared.md#homehub-666510a5)** HomeHub
 - **[Chip](../shared.md#alternative-to-cozi-829991a6)** alternative to Cozi
 - **[End card](../shared.md#download-companion-9135e363)** Download Companion
@@ -455,6 +466,8 @@ ci.computer/download
 
 - **Hook** Dawit sows the balcony herbs
 - **Caption 1** On the balcony off the primary bedroom, Dawit sows herbs in the planter. He sets a recurring job in Donetick to check the soil every morning.
+- **[Caption 1 chip](../shared.md#donetick-51d1f15f)** Donetick
+- **[Caption 1 chip](../shared.md#alternative-to-tody-077bc7e9)** alternative to Tody
 - **[Chip](../shared.md#donetick-51d1f15f)** Donetick
 - **[Chip](../shared.md#alternative-to-tody-077bc7e9)** alternative to Tody
 - **[End card](../shared.md#buy-companion-core-93138143)** Buy Companion Core
@@ -468,10 +481,12 @@ ci.computer/core
 
 ### tesfaye-scene-10-living-scene
 
-18.3s · living-scene
+15.9s · living-scene
 
 - **Hook** A scene for Bruk's practice hour
-- **Caption 1** Before Bruk's practice, Dawit saves the pendant lamp and the floor lamp as one scene in Home Assistant. Home Assistant runs on the Core and needs no cloud account.
+- **Caption 1** Dawit plans a Home Assistant scene for Bruk’s practice. Once compatible lamps are connected, he can save the pendant and floor lamps’ settings.
+- **[Caption 1 chip](../shared.md#home-assistant-2a366abb)** Home Assistant
+- **[Caption 1 chip](../shared.md#alternative-to-google-home-ce8c64e4)** alternative to Google Home
 - **[Chip](../shared.md#home-assistant-2a366abb)** Home Assistant
 - **[Chip](../shared.md#alternative-to-google-home-ce8c64e4)** alternative to Google Home
 - **[End card](../shared.md#download-companion-9135e363)** Download Companion
@@ -525,6 +540,7 @@ loft-lookup · 15.466666666666667s
 
 - **Hook** Selam's poetry homework
 - **Caption 1** At the low bookshelf, Selam opens the family's poetry collection in BookLore. She turns to the Spanish poem she needs for Friday.
+- **[On-card note](../shared.md#booklore-fetches-covers-and-details-fr-4bb0e7d0)** BookLore fetches covers and details from outside.
 - **[Chip](../shared.md#booklore-c484f328)** BookLore
 - **[Chip](../shared.md#alternative-to-kindle-8c86e5ad)** alternative to Kindle
 - **[Button](../shared.md#core-cta)** See Companion Core
@@ -538,10 +554,10 @@ https://ci.computer/core
 
 ### Ad · Bruk
 
-living-photos · 15.866666666666667s
+living-photos · 17.066666666666666s
 
 - **Hook** Bruk chooses a portfolio photo
-- **Caption 1** Bruk chose PhotoPrism over Google Photos for his portfolio. It tags the originals on his Core. From the sofa, he compares his favourites.
+- **Caption 1** From the sofa, Bruk compares portfolio candidates in PhotoPrism. Its library labels help him find favourites on the family Core. He chooses the final photo himself.
 - **[Chip](../shared.md#photoprism-9f06965b)** PhotoPrism
 - **[Chip](../shared.md#alternative-to-google-photos-492bd6b0)** alternative to Google Photos
 - **[Button](../shared.md#core-cta)** See Companion Core

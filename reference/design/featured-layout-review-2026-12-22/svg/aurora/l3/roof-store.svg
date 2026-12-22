@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="940" viewBox="0 0 1280 940" role="img" aria-labelledby="title desc"><title id="title">Aurora Villa · Roof Pavilions · Roof Store</title><desc id="desc">Top-down source plan, X east/right and Z south/down, in metres. Red indicates suspected placement review, not proven mesh intersection. Current oriented furniture footprints, actual perimeter/partitions/opening frames, source stairs, and recorded family camera paths with numbered rest stops. Camera labels may be displaced by leader lines; small blue dots mark exact eyes.</desc>
+<defs><clipPath id="viewport"><rect x="42" y="132" width="1196" height="650"/></clipPath><clipPath id="camera-clip"><rect x="465" y="233" width="350" height="448" /></clipPath><pattern id="void" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M-2,2 L2,-2 M0,8 L8,0 M6,10 L10,6" stroke="#bcc4c4" stroke-width="1"/></pattern><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8" fill="#766247"/></marker></defs>
+<style>text{font-family:system-ui,Segoe UI,sans-serif;fill:#203e3e} .small{font-size:12px} .meta{font-size:13px;fill:#526967} .boundary{fill:none;stroke:#a8b8b2;stroke-dasharray:4 4;stroke-width:1} .wall{stroke:#2e4544;stroke-linecap:butt} .glass{stroke:#559eab;stroke-linecap:butt} .path{fill:none;stroke:#2a69b8;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;opacity:.85} a:hover text{text-decoration:underline}</style>
+<rect width="1280" height="940" fill="#f7f6ef"/><text x="42" y="35" font-size="12" letter-spacing="2">FEATURED HOME / SOURCE LAYOUT REVIEW</text><text x="42" y="75" font-size="27" font-weight="650">Aurora Villa · Roof Store</text><text x="42" y="105" class="meta">Roof Pavilions (l3), floor Y 6 m · 2 footprint labels · 0 suspected findings · 0 recorded camera stops here</text>
+<g clip-path="url(#viewport)">
+<rect x="465" y="233" width="350" height="448" fill="#e9eee7" stroke="none"/>
+<rect x="1333" y="-33" width="756" height="714" fill="#e9eee7" stroke="none"/>
+<rect x="465" y="233" width="350" height="448" fill="#fffef8" fill-opacity=".75" class="boundary"/>
+<text x="471" y="249" font-size="12" fill="#789088" opacity=".65">1 · Roof Store</text>
+<rect x="1333" y="-33" width="756" height="714" fill="#f4f4ec" fill-opacity=".25" class="boundary"/>
+<text x="1339" y="-17" font-size="12" fill="#789088" opacity=".65">2 · Sky Lounge</text>
+<rect x="1788" y="-5" width="273" height="273" fill="url(#void)" stroke="#8d9a98" stroke-dasharray="4 3"/>
+<line x1="465" y1="681" x2="815" y2="681" class="wall" stroke-width="22.4" opacity=".8"/>
+<line x1="1333" y1="681" x2="2089" y2="681" class="wall" stroke-width="22.4" opacity=".8"/>
+<line x1="1333" y1="-33" x2="2089" y2="-33" class="wall" stroke-width="22.4" opacity=".8"/>
+<line x1="465" y1="233" x2="815" y2="233" class="wall" stroke-width="22.4" opacity=".8"/>
+<line x1="815" y1="233" x2="815" y2="394" class="wall" stroke-width="22.4" opacity=".8"/>
+<line x1="815" y1="520" x2="815" y2="681" class="wall" stroke-width="22.4" opacity=".8"/>
+<line x1="2089" y1="-33" x2="2089" y2="681" class="wall" stroke-width="22.4" opacity=".8"/>
+<line x1="465" y1="233" x2="465" y2="681" class="wall" stroke-width="22.4" opacity=".8"/>
+<line x1="1333" y1="-33" x2="1333" y2="100" class="wall" stroke-width="22.4" opacity=".8"/>
+<line x1="1333" y1="226" x2="1333" y2="681" class="wall" stroke-width="22.4" opacity=".8"/>
+<line x1="815" y1="394" x2="815" y2="520" stroke="#f7f6ef" stroke-width="26.6"/>
+<line x1="815" y1="394" x2="815" y2="520" stroke="#80998c" stroke-width="7.7" />
+<line x1="1333" y1="100" x2="1333" y2="226" stroke="#f7f6ef" stroke-width="26.6"/>
+<line x1="1333" y1="100" x2="1333" y2="226" stroke="#80998c" stroke-width="7.7" />
+<polygon points="731,394 899,394 899,520 731,520" fill="none" stroke="#bd9356" stroke-width="1" stroke-dasharray="3 5" opacity=".6"><title>opening-0: 0.6 m approach on either side</title></polygon>
+<path d="M815,520 A126,126 0 0 1 689,394" fill="none" stroke="#a38960" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="815" y1="394" x2="689" y2="394" stroke="#a38960" stroke-width="1.5"/>
+<polygon points="1249,100 1417,100 1417,226 1249,226" fill="none" stroke="#bd9356" stroke-width="1" stroke-dasharray="3 5" opacity=".6"><title>opening-1: 0.6 m approach on either side</title></polygon>
+<path d="M1333,226 A126,126 0 0 0 1459,100" fill="none" stroke="#a38960" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="1333" y1="100" x2="1459" y2="100" stroke="#a38960" stroke-width="1.5"/>
+<polygon points="1788,-19 2068,-19 2068,261 1788,261" fill="#e3dccb" fill-opacity=".82" stroke="#887456" stroke-width="1.2"/>
+<line x1="1795" y1="121" x2="2061" y2="121" stroke="#a69578" stroke-width=".8"/>
+<line x1="1795" y1="121" x2="2061" y2="121" stroke="#a69578" stroke-width=".8"/>
+<line x1="1795" y1="121" x2="2061" y2="121" stroke="#a69578" stroke-width=".8"/>
+<line x1="1795" y1="121" x2="2061" y2="121" stroke="#a69578" stroke-width=".8"/>
+<line x1="1795" y1="121" x2="2061" y2="121" stroke="#a69578" stroke-width=".8"/>
+<line x1="1795" y1="121" x2="2061" y2="121" stroke="#a69578" stroke-width=".8"/>
+<line x1="1795" y1="121" x2="2061" y2="121" stroke="#a69578" stroke-width=".8"/>
+<line x1="1795" y1="121" x2="2061" y2="121" stroke="#a69578" stroke-width=".8"/>
+<line x1="1795" y1="121" x2="2061" y2="121" stroke="#a69578" stroke-width=".8"/>
+<line x1="1795" y1="121" x2="2061" y2="121" stroke="#a69578" stroke-width=".8"/>
+<line x1="1795" y1="121" x2="2061" y2="121" stroke="#a69578" stroke-width=".8"/>
+<line x1="1795" y1="121" x2="2061" y2="121" stroke="#a69578" stroke-width=".8"/>
+<line x1="1795" y1="121" x2="2061" y2="121" stroke="#a69578" stroke-width=".8"/>
+<line x1="1795" y1="121" x2="2061" y2="121" stroke="#a69578" stroke-width=".8"/>
+<line x1="1795" y1="121" x2="2061" y2="121" stroke="#a69578" stroke-width=".8"/>
+<line x1="1795" y1="121" x2="2061" y2="121" stroke="#a69578" stroke-width=".8"/>
+<line x1="1795" y1="121" x2="2061" y2="121" stroke="#a69578" stroke-width=".8"/>
+<line x1="1795" y1="121" x2="2061" y2="121" stroke="#a69578" stroke-width=".8"/>
+<polyline points="1928,121 1928,121" fill="none" stroke="#766247" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="1934" y="113" class="small" font-weight="700" paint-order="stroke" stroke="#f7f6ef" stroke-width="3">↓ DOWN l2</text>
+<g id="aurora.l3.roof-store.tall-cabinet-1" opacity="1"><title>1.1 · tall-cabinet · Roof Store | /levels/2/rooms/0/items/0</title><polygon points="612,670.5 486,670.5 486,602.32 612,602.32" fill="#b7cbc1" fill-opacity=".72" stroke="#6f8c7f" stroke-width="1" /></g>
+<g id="aurora.l3.roof-store.cube-storage-2" opacity="1"><title>1.2 · cube-storage · Roof Store | /levels/2/rooms/0/items/1</title><polygon points="691.8,251.9 798.2,251.9 798.2,306.5 691.8,306.5" fill="#b7cbc1" fill-opacity=".72" stroke="#6f8c7f" stroke-width="1" /></g>
+<g clip-path="url(#camera-clip)">
+</g>
+<rect x="732.55" y="271.7" width="24.9" height="15" rx="3" fill="#fffef8" opacity=".88"/><text x="745" y="282.7" text-anchor="middle" font-size="10.5" font-weight="550" style="fill:#34534c">1.2</text>
+<rect x="536.55" y="628.91" width="24.9" height="15" rx="3" fill="#fffef8" opacity=".88"/><text x="549" y="639.91" text-anchor="middle" font-size="10.5" font-weight="550" style="fill:#34534c">1.1</text>
+</g>
+<path d="M48,800 h140 m-140,-4 v8 m140,-8 v8" stroke="#36544a" fill="none" stroke-width="1.5"/><text x="48" y="823" class="small">1 m · X east → · Z south ↓</text><text x="950" y="806" class="small">↑ N (−Z) · body Y up</text>
+<text x="42" y="852" class="small"><tspan fill="#b8202c" font-weight="700">RED = suspected review item</tspan> · sage body · blue surface · purple wall · dashed rug/ceiling · ochre door/stair clearance</text><text x="42" y="874" class="small">Blue path + numbered circles = recorded camera eyes; small dots are exact eye positions. Labels may use leader lines. × = recorded cut.</text><text x="42" y="896" class="small">content/families/halvorsen.bake.json · Source hash matches; no camera-clearance or world-hash revalidation.</text><text x="42" y="920" class="small">↓ l2 / No level above · content/houses/aurora.json · SHA 584979c3759e · furniture label = room number.item number</text>
+<a href="../l2/overview.svg"><text x="940" y="920" class="small" font-weight="700">↓ Open l2</text></a>
+</svg>

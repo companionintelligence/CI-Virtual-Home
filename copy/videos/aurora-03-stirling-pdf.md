@@ -1,4 +1,4 @@
-# Aurora · 03 · Stirling-PDF
+# Aurora Villa · 03 · Stirling-PDF
 
 [Index](../README.md) · [Shared copy](../shared.md)
 
@@ -9,11 +9,11 @@ Alternative to Adobe Acrobat · Shots office-pack → up-push
 ## On screen
 
 - **Hook** ✎ Three PDFs for one dinner?
-- **Subject** ✎ Guest packet
+- **Subject** ✎ Dinner packet
 - **Beat 1** ✎ Menu.pdf
 - **Beat 2** ✎ Map.pdf
 - **Beat 3** ✎ Seating.pdf
-- **Payoff** ✎ Send one file. Merge it at home.
+- **Payoff** ✎ Three files. One dinner packet.
 - **[Button](../shared.md#download-hub-f9728470)** Download Hub
 
 https://ci.computer/download
@@ -21,8 +21,8 @@ https://ci.computer/download
 ## Voiceover
 
 - **0.63s** ✎ Menu, map, seating plan.
-- **2.82s** ✎ Ingrid usually opens Adobe Acrobat.
-- **5.98s** ✎ Stirling-PDF merges all three at home.
+- **2.82s** ✎ Ingrid merges them in Stirling-PDF.
+- **5.98s** ✎ Her Adobe Acrobat alternative for this packet.
 - **[9.49s](../shared.md#signoff-text)** UnCloud your life.
 
 ## Sound captions
@@ -34,7 +34,7 @@ https://ci.computer/download
 Draft for a cut with synthetic narration. Check the destination and voice credit against the final video.
 
 - **Post** Three PDFs for one dinner?
-- **Post** ✎ Menu, map, seating plan. Ingrid usually opens Adobe Acrobat for this. Today she merges the three files on her Core with Stirling-PDF.
+- **Post** ✎ Ingrid already uses Stirling-PDF for venue paperwork. Tonight it brings Menu.pdf, Map.pdf and Seating.pdf into one dinner packet. Her Adobe Acrobat alternative keeps this merge on the Core.
 - **Post** Companion Hub lists the app at $0. Other costs can apply. Check the tracking disclosure.
 - **[Post](../shared.md#uncloud-your-life-compare-alternatives-9f5b6814)** UnCloud your life. Compare alternatives https://hub.ci.computer/store?category=alternatives
 - **Post** Try the interactive scene https://homes.ci.computer/s/stirling-pdf

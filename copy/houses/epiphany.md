@@ -4,12 +4,12 @@
 
 [Play tour](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=epiphany&family=haddad) · [Family page](../pages/family-haddad.md) · [Home page](../pages/homes-epiphany.md) · [App stories](#app-stories)
 
-25 stops · 5:39 estimated. Times include the camera move. The subject is the camera target. Dialogue is marked separately.
+25 stops · 6:04 estimated. Times include the camera move. The subject is the camera target. Dialogue is marked separately.
 
 Script source `content/families/haddad.json`
 
 - **Tagline** ✎ A visualisation studio, three people and one Companion Core in the Den.
-- **Introduction** ✎ Dalia runs an architectural visualisation studio from the Den, and Samir is its technical lead. Their daughter Yasmin studies geography upstairs. One Companion Core serves all three.
+- **Introduction** ✎ Dalia runs an architectural visualisation studio from the Den, and Samir is its technical lead. Their daughter Yasmin studies geography upstairs. These are moments from their first week with one Companion Core.
 - **Street** ✎ 17 Hawkmoor Row
 - **Place** ✎ Thistlemere
 
@@ -19,24 +19,18 @@ Script source `content/families/haddad.json`
 
 - **Work** ✎ runs a visualisation studio
 
-**Pippin** · OpenClaw
+**Agent** · OpenClaw
 
-- **Job** ✎ Fills in Twenty and supplier forms in its own browser from what Dalia tells it.
-- **[Trait 1](../shared.md#cheerful-a9e20626)** cheerful
-- **[Trait 2](../shared.md#curious-a9e7a8af)** curious
-- **[Trait 3](../shared.md#tidy-118a1de5)** tidy
-- **Limits** ✎ Prepares entries only. Dalia checks every field and presses send.
+- **Job** ✎ Prepares Twenty enquiry fields and supplier forms in its browser for Dalia to check.
+- **Limits** ✎ Prepares entries only. Dalia checks fields, then saves enquiries or sends forms.
 
 ### Samir · 48 · parent
 
 - **Work** ✎ technical lead at the studio
 
-**Nutmeg** · OpenClaw
+**Agent** · OpenClaw
 
 - **Job** ✎ Reads release notes in its own browser and lists the changes Samir asks about.
-- **[Trait 1](../shared.md#dry-b755cb24)** dry
-- **[Trait 2](../shared.md#calm-2b4b2ead)** calm
-- **[Trait 3](../shared.md#wry-bd01051d)** wry
 - **Limits** ✎ Reads and lists only. Samir decides what to update.
 
 ### Yasmin · 20 · adult-child
@@ -54,7 +48,7 @@ Script source `content/families/haddad.json`
 `ftue-delivery` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=epiphany&family=haddad&beat=ftue-delivery) · Camera on front door · Caption at 0:00 · Film cut
 
 - **Headline** ✎ Samir carries the parcel in
-- **Caption** ✎ On Tuesday morning a parcel waits on the timber step. Samir carries it to the Den, where Dalia clears the desk for the Companion Core.
+- **Caption** ✎ Tuesday morning, Samir brings the parcel from the timber step to the cleared Den desk. Their first week begins.
 
 #### 02 · Dalia · 0:19–0:30
 
@@ -81,12 +75,12 @@ Script source `content/families/haddad.json`
 - **[Phone row 2](../shared.md#choose-your-home-network-f57c7a21)** Choose your home network
 - **[Phone row 3](../shared.md#enter-its-password-93dcf286)** Enter its password
 
-#### 05 · Dalia · 0:48–0:58
+#### 05 · Dalia · 0:48–0:57
 
 `ftue-pick` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=epiphany&family=haddad&beat=ftue-pick) · Camera on core · Caption at 0:48
 
 - **Headline** ✎ Dalia picks the first agent
-- **Caption** ✎ In the Companion Hub store, Dalia picks OpenClaw, and the family adds Nextcloud and Twenty. Then the three of them walk away.
+- **Caption** ✎ In the Companion Hub store, Dalia picks OpenClaw, and the family adds Nextcloud and Twenty. They leave the apps to install.
 - **[Note](../shared.md#installing-apps-uses-the-internet-e21496fe)** Installing apps uses the internet.
 - **[Chip 1](../shared.md#nextcloud-337128aa)** Nextcloud
 - **[Chip 2](../shared.md#twenty-2d4cf62b)** Twenty
@@ -94,43 +88,43 @@ Script source `content/families/haddad.json`
 - **[Phone row 1](../shared.md#agent-openclaw-1e16ef37)** Agent: OpenClaw
 - **Phone row 2** ✎ Apps: Nextcloud, Twenty
 
-#### 06 · Dalia · 0:58–1:10
+#### 06 · Dalia · 0:57–1:08
 
 `ftue-hello` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=epiphany&family=haddad&beat=ftue-hello) · Camera on core · Caption at 0:58 · Film cut
 
-- **Headline** ✎ Pippin says hello
-- **Caption** ✎ Dalia types a first message to the agent she named Pippin. Pippin answers from the Core beside her.
+- **Headline** ✎ The agent answers Dalia
+- **Caption** ✎ After installation, Dalia returns to the Core and sends a first message. She reads the reply.
 - **[Chip 1](../shared.md#openclaw-a7b90ee8)** OpenClaw
-- **Dialogue · Pippin** ✎ Morning, Dalia. Pippin here. What is first on the list?
+- **Dialogue · Agent** ✎ Morning, Dalia. What’s first on the list?
 
 ### Chapter 2
 
 - **Chapter title** ✎ The Den
 
-#### 07 · Dalia · 1:10–1:24
+#### 07 · Dalia · 1:08–1:21
 
-`den-enquiry` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=epiphany&family=haddad&beat=den-enquiry) · Camera on core · Caption at 1:15 · Arrives at 1:15 · Film cut
+`den-enquiry` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=epiphany&family=haddad&beat=den-enquiry) · Camera on core · Caption at 1:13 · Arrives at 1:13 · Film cut
 
 - **Headline** ✎ A new courtyard house enquiry
-- **Caption** ✎ Dalia switched from Salesforce to Twenty on her Core. An architect asks about a courtyard house. Pippin records the enquiry and Dalia checks it.
+- **Caption** ✎ An architect asks about a courtyard house. The agent prepares fields in its browser; Dalia checks before saving the enquiry in Twenty.
 - **[Chip 1](../shared.md#twenty-2d4cf62b)** Twenty
 - **[Chip 2](../shared.md#alternative-to-salesforce-140ff872)** alternative to Salesforce
 
-#### 08 · Samir · 1:24–1:35
+#### 08 · Samir · 1:21–1:31
 
-`den-pipeline` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=epiphany&family=haddad&beat=den-pipeline) · Camera on room · Caption at 1:27 · Arrives at 1:27 · Office
+`den-pipeline` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=epiphany&family=haddad&beat=den-pipeline) · Camera on room · Caption at 1:23 · Arrives at 1:24 · Office
 
 - **Headline** ✎ How the studio delivers a project
 - **Caption** ✎ Samir opens draw.io from the Core and maps the delivery steps. Dalia moves one box. He saves the diagram on his laptop.
 - **[Chip 1](../shared.md#draw-io-ee7c2980)** draw.io
 - **[Chip 2](../shared.md#alternative-to-lucidchart-06d8b2a9)** alternative to Lucidchart
 
-#### 09 · Dalia · 1:35–1:47
+#### 09 · Dalia · 1:31–1:46
 
-`den-brief` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=epiphany&family=haddad&beat=den-brief) · Camera on bookshelf · Caption at 1:39 · Arrives at 1:39 · Office
+`den-brief` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=epiphany&family=haddad&beat=den-brief) · Camera on bookshelf · Caption at 1:36 · Arrives at 1:37 · Office
 
 - **Headline** ✎ The courtyard brief and site photos
-- **Caption** ✎ Dalia files the architect’s brief in Nextcloud with the site photos. She can open both from the same project folder on the Core.
+- **Caption** ✎ On her device, Dalia files the architect’s brief and site photos in Nextcloud. She keeps them together in the courtyard project folder on the Core.
 - **[Chip 1](../shared.md#nextcloud-337128aa)** Nextcloud
 - **[Chip 2](../shared.md#alternative-to-dropbox-8cfeb00e)** alternative to Dropbox
 
@@ -138,40 +132,40 @@ Script source `content/families/haddad.json`
 
 - **Chapter title** ✎ The lounge
 
-#### 10 · Samir · 1:47–2:00
+#### 10 · Samir · 1:46–1:59
 
-`lounge-repo` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=epiphany&family=haddad&beat=lounge-repo) · Camera on sofa · Caption at 1:51 · Arrives at 1:52 · Living · Film cut
+`lounge-repo` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=epiphany&family=haddad&beat=lounge-repo) · Camera on sofa · Caption at 1:50 · Arrives at 1:50 · Living · Film cut
 
 - **Headline** ✎ Samir tags the export script
-- **Caption** ✎ Friday afternoon, the export script runs clean. Samir tags it and pushes it to Forgejo from the sofa. The history stays on the Core.
+- **Caption** ✎ By Friday afternoon, the export script runs clean. Samir tags it and pushes it to Forgejo from the sofa. The history stays on the Core.
 - **[Chip 1](../shared.md#forgejo-f4e62146)** Forgejo
 - **[Chip 2](../shared.md#alternative-to-github-723cea80)** alternative to GitHub
 
-#### 11 · Dalia · 2:00–2:20
+#### 11 · Dalia · 1:59–2:19
 
-`lounge-read` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=epiphany&family=haddad&beat=lounge-read) · Camera on sofa · Caption at 2:11 · Arrives at 2:11 · Living
+`lounge-read` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=epiphany&family=haddad&beat=lounge-read) · Camera on sofa · Caption at 2:09 · Arrives at 2:10 · Living
 
 - **Headline** ✎ A roof drawing for the call
 - **Caption** ✎ A client asks about a courtyard roof. On the sofa, Dalia opens a reference book in Koodo Reader and bookmarks the drawing for their call.
 - **[Chip 1](../shared.md#koodo-reader-d473d3e0)** Koodo Reader
 - **[Chip 2](../shared.md#alternative-to-kindle-8c86e5ad)** alternative to Kindle
 
-#### 12 · Samir · 2:20–2:37
+#### 12 · Samir · 2:19–2:36
 
-`lounge-errand` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=epiphany&family=haddad&beat=lounge-errand) · Camera on room · Caption at 2:22 · Arrives at 2:22 · Living
+`lounge-errand` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=epiphany&family=haddad&beat=lounge-errand) · Camera on room · Caption at 2:21 · Arrives at 2:21 · Living
 
-- **Headline** ✎ Nutmeg reads the release notes
-- **Caption** ✎ The studio’s render plug-in has a new release. Samir’s agent Nutmeg reads the notes in its own browser and lists the changes. Samir decides whether to update.
+- **Headline** ✎ The agent reads the release notes
+- **Caption** ✎ The studio’s render plug-in has a new release. Samir’s agent reads the notes in its own browser and lists the changes. Samir decides whether to update.
 - **[Note](../shared.md#openclaw-reaches-websites-over-your-ho-782b6097)** OpenClaw reaches websites over your home internet.
 - **[Chip 1](../shared.md#openclaw-a7b90ee8)** OpenClaw
-- **Dialogue · Nutmeg** ✎ That is the list of changes. Whether to update is your decision.
+- **Dialogue · Agent** ✎ That is the list of changes. Whether to update is your decision.
 
-#### 13 · Samir · 2:37–2:58
+#### 13 · Samir · 2:36–2:56
 
-`lounge-proof` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=epiphany&family=haddad&beat=lounge-proof) · Camera on sofa · Caption at 2:48 · Arrives at 2:49 · Living
+`lounge-proof` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=epiphany&family=haddad&beat=lounge-proof) · Camera on sofa · Caption at 2:47 · Arrives at 2:47 · Living
 
 - **Headline** ✎ A proof for the courtyard
-- **Caption** ✎ The courtyard looks different in afternoon light. Samir merges the morning and afternoon views into one PDF with Stirling-PDF so Dalia can compare them.
+- **Caption** ✎ The courtyard looks different in afternoon light. Samir merges PDFs of the morning and afternoon views with Stirling-PDF so Dalia can compare them.
 - **[Chip 1](../shared.md#stirling-pdf-ebd60128)** Stirling-PDF
 - **[Chip 2](../shared.md#alternative-to-adobe-acrobat-334ba715)** alternative to Adobe Acrobat
 
@@ -179,9 +173,9 @@ Script source `content/families/haddad.json`
 
 - **Chapter title** ✎ The garage
 
-#### 14 · Samir · 2:58–3:24
+#### 14 · Samir · 2:56–3:22
 
-`garage-plotter` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=epiphany&family=haddad&beat=garage-plotter) · Camera on room · Caption at 3:15 · Arrives at 3:15 · Garage
+`garage-plotter` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=epiphany&family=haddad&beat=garage-plotter) · Camera on room · Caption at 3:13 · Arrives at 3:13 · Garage
 
 - **Headline** ✎ Will the studio apps be ready?
 - **Caption** ✎ At the workbench, Samir sets up Uptime Kuma to check the studio apps on the home network. He wants to catch outages before client reviews.
@@ -192,30 +186,30 @@ Script source `content/families/haddad.json`
 
 - **[Chapter title](../shared.md#at-the-dining-table-22a9013b)** At the dining table
 
-#### 15 · Yasmin · 3:24–3:48
+#### 15 · Yasmin · 3:22–3:46
 
-`dining-week` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=epiphany&family=haddad&beat=dining-week) · Camera on glass dining table · Caption at 3:39 · Arrives at 3:40
+`dining-week` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=epiphany&family=haddad&beat=dining-week) · Camera on glass dining table · Caption at 3:38 · Arrives at 3:38
 
-- **Headline** ✎ Exam dates join the studio calendar
+- **Headline** ✎ Exam dates join the family calendar
 - **Caption** ✎ After Sunday lunch, Yasmin adds her exams to the shared Nextcloud calendar. Around the glass table, they check for clashes with studio reviews.
 - **[Chip 1](../shared.md#nextcloud-337128aa)** Nextcloud
 - **[Chip 2](../shared.md#alternative-to-icloud-9655401e)** alternative to iCloud
 
-#### 16 · Dalia · 3:48–4:00
+#### 16 · Dalia · 3:46–3:58
 
-`dining-renewal` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=epiphany&family=haddad&beat=dining-renewal) · Camera on room · Caption at 3:52 · Arrives at 3:52 · Dining
+`dining-renewal` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=epiphany&family=haddad&beat=dining-renewal) · Camera on room · Caption at 3:50 · Arrives at 3:50 · Dining
 
 - **Headline** ✎ Is the texture library worth renewing?
 - **Caption** ✎ Wallos reminds Dalia a week before the texture library renews. She asks Samir when they last used it. They decide together.
 - **[Chip 1](../shared.md#wallos-f7e32d46)** Wallos
 - **[Chip 2](../shared.md#alternative-to-rocket-money-1d61c4e9)** alternative to Rocket Money
 
-#### 17 · Yasmin · 4:00–4:12
+#### 17 · Yasmin · 3:58–4:12
 
-`dining-map` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=epiphany&family=haddad&beat=dining-map) · Camera on glass dining table · Caption at 4:03 · Arrives at 4:03
+`dining-map` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=epiphany&family=haddad&beat=dining-map) · Camera on glass dining table · Caption at 4:02 · Arrives at 4:02
 
 - **Headline** ✎ A map from memory
-- **Caption** ✎ Over lunch, Yasmin draws the river bends from memory in Excalidraw. She leaves room to add the old course once she finds her source.
+- **Caption** ✎ At the glass table, Yasmin draws the river bends from memory in Excalidraw. She leaves room for the old course until she finds her source.
 - **[Chip 1](../shared.md#excalidraw-70eabea3)** Excalidraw
 - **[Chip 2](../shared.md#alternative-to-miro-b4b46550)** alternative to Miro
 
@@ -223,21 +217,21 @@ Script source `content/families/haddad.json`
 
 - **[Chapter title](../shared.md#the-kitchen-c1fe1d9c)** The kitchen
 
-#### 18 · Yasmin · 4:12–4:26
+#### 18 · Yasmin · 4:12–4:34
 
-`kitchen-supper` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=epiphany&family=haddad&beat=kitchen-supper) · Camera on kitchen island · Caption at 4:17 · Arrives at 4:17
+`kitchen-supper` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=epiphany&family=haddad&beat=kitchen-supper) · Camera on kitchen island · Caption at 4:24 · Arrives at 4:25
 
 - **Headline** ✎ Limes for the squash curry
-- **Caption** ✎ It’s Yasmin’s turn to cook. At the kitchen island, she checks the squash curry recipe in HomeHub and adds limes to the shopping list.
+- **Caption** ✎ It’s Yasmin’s turn to cook supper. At the kitchen island, she checks the squash curry recipe in HomeHub and adds limes to the shopping list.
 - **[Chip 1](../shared.md#homehub-666510a5)** HomeHub
 - **[Chip 2](../shared.md#alternative-to-cozi-829991a6)** alternative to Cozi
 
-#### 19 · Dalia · 4:26–4:40
+#### 19 · Dalia · 4:34–4:48
 
-`kitchen-expiry` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=epiphany&family=haddad&beat=kitchen-expiry) · Camera on fridge · Caption at 4:30 · Arrives at 4:31 · Film cut
+`kitchen-expiry` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=epiphany&family=haddad&beat=kitchen-expiry) · Camera on fridge · Caption at 4:38 · Arrives at 4:39 · Film cut
 
 - **Headline** ✎ The cream goes into lunch
-- **Caption** ✎ Dalia checks the date she entered in HomeHub for the cream. There’s a day left, so she uses it in the sauce for lunch.
+- **Caption** ✎ Earlier that week, Dalia checks the date she entered for the cream in HomeHub. With a day left, she uses it in the lunch sauce.
 - **[Chip 1](../shared.md#homehub-666510a5)** HomeHub
 - **[Chip 2](../shared.md#alternative-to-cozi-829991a6)** alternative to Cozi
 
@@ -245,39 +239,39 @@ Script source `content/families/haddad.json`
 
 - **Chapter title** ✎ Yasmin upstairs
 
-#### 20 · Yasmin · 4:40–4:50
+#### 20 · Yasmin · 4:48–4:58
 
-`bed-lookup` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=epiphany&family=haddad&beat=bed-lookup) · Camera on upholstered bed · Caption at 4:40 · Bedroom · Film cut
+`bed-lookup` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=epiphany&family=haddad&beat=bed-lookup) · Camera on upholstered bed · Caption at 4:48 · Bedroom · Film cut
 
 - **Headline** ✎ Yasmin’s source disappears
-- **Caption** ✎ Reading in bed, Yasmin finds a broken link in her essay. She opens the screenshot and PDF she saved earlier in Linkwarden on the Core.
+- **Caption** ✎ Yasmin’s river essay has a broken link. Reading in bed, she opens the screenshot and PDF saved earlier in Linkwarden on the Core.
 - **[Chip 1](../shared.md#linkwarden-ef27e43b)** Linkwarden
 - **[Chip 2](../shared.md#alternative-to-raindrop-io-a7da7b6b)** alternative to Raindrop.io
 
-#### 21 · Yasmin · 4:50–5:00
+#### 21 · Yasmin · 4:58–5:08
 
-`bed-translate` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=epiphany&family=haddad&beat=bed-translate) · Camera on room · Caption at 4:51 · Arrives at 4:52 · Bedroom
+`bed-translate` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=epiphany&family=haddad&beat=bed-translate) · Camera on room · Caption at 4:59 · Arrives at 4:59 · Bedroom
 
 - **Headline** ✎ Yasmin translates a planning report
 - **Caption** ✎ On the bedroom rug, Yasmin works through a Dutch planning report. She translates passages with LibreTranslate on the Core using models downloaded once.
 - **[Chip 1](../shared.md#libretranslate-3c04e287)** LibreTranslate
 - **[Chip 2](../shared.md#alternative-to-google-translate-b2fab1a7)** alternative to Google Translate
 
-#### 22 · Yasmin · 5:00–5:12
+#### 22 · Yasmin · 5:08–5:28
 
-`bed-stats` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=epiphany&family=haddad&beat=bed-stats) · Camera on upholstered bed · Caption at 5:02 · Arrives at 5:02 · Bedroom
+`bed-stats` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=epiphany&family=haddad&beat=bed-stats) · Camera on upholstered bed · Caption at 5:19 · Arrives at 5:19 · Bedroom
 
 - **Headline** ✎ Yasmin untangles a date column
 - **Caption** ✎ A column of dates will not parse in her JupyterLab notebook. Yasmin asks a model on the Core through Open WebUI, then fixes the line herself.
 - **[Chip 1](../shared.md#jupyterlab-52187420)** JupyterLab
 - **[Chip 2](../shared.md#open-webui-771dded9)** Open WebUI
 
-#### 23 · Yasmin · 5:12–5:21
+#### 23 · Yasmin · 5:28–5:46
 
-`bed-river` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=epiphany&family=haddad&beat=bed-river) · Camera on room · Caption at 5:13 · Arrives at 5:14 · Bedroom
+`bed-river` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=epiphany&family=haddad&beat=bed-river) · Camera on room · Caption at 5:38 · Arrives at 5:38 · Bedroom
 
-- **Headline** ✎ The river moves east
-- **Caption** ✎ Yasmin sorts the survey dates in Grist. Two measurements she thought were a year apart came from the same flood.
+- **Headline** ✎ Two measurements, one flood
+- **Caption** ✎ Yasmin sorts her river survey dates in Grist. Two measurements she thought were a year apart came from the same flood.
 - **[Chip 1](../shared.md#grist-05e7a904)** Grist
 - **[Chip 2](../shared.md#alternative-to-airtable-c1af3c42)** alternative to Airtable
 
@@ -285,28 +279,28 @@ Script source `content/families/haddad.json`
 
 - **Chapter title** ✎ The front garden
 
-#### 24 · Samir · 5:21–5:31
+#### 24 · Samir · 5:46–5:56
 
-`garden-topiary` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=epiphany&family=haddad&beat=garden-topiary) · Camera on bed · Caption at 5:21
+`garden-topiary` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=epiphany&family=haddad&beat=garden-topiary) · Camera on bed · Caption at 5:46
 
 - **Headline** ✎ Saturday’s trim goes in the journal
-- **Caption** ✎ On Saturday morning, Samir clips the round topiary in the front bed. He writes the date in the HortusFox journal on the Core.
+- **Caption** ✎ Earlier that weekend, Samir clips the round topiary in the front bed. He writes the date in the HortusFox journal on the Core.
 - **[Chip 1](../shared.md#hortusfox-eccaa0ab)** HortusFox
 
 ### Chapter 9
 
 - **[Chapter title](../shared.md#your-turn-f2d14573)** Your turn
 
-#### 25 · Family · 5:31–5:39
+#### 25 · Family · 5:56–6:04
 
-`outro-street` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=epiphany&family=haddad&beat=outro-street) · Camera on street · Caption at 5:31 · Film cut
+`outro-street` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=epiphany&family=haddad&beat=outro-street) · Camera on street · Caption at 5:56 · Film cut
 
 - **Headline** ✎ From the den to the bedroom
 - **Caption** ✎ The courtyard brief downstairs and Yasmin’s geography sources upstairs share one Companion Core in the den.
 
 ## Closing
 
-- **Closing line** ✎ Your client files, scripts and ebooks can sit on a Companion Core at home. Browse the Companion Hub store and pick your first apps.
+- **Closing line** ✎ Your client files, scripts and ebooks can sit on a Companion Core at home. Explore Companion Core for your home or studio.
 - **[Button](../shared.md#core-cta)** See Companion Core
 
 https://ci.computer/core
@@ -315,12 +309,12 @@ https://ci.computer/core
 
 - 0:00 · Stop 01 · Samir carries the parcel in
 - 0:19 · Stop 03 · The Core wakes on the desk
-- 0:28 · Stop 06 · Pippin says hello
-- 0:41 · Stop 07 · A new courtyard house enquiry
-- 0:55 · Stop 10 · Samir tags the export script
-- 1:06 · Stop 19 · The cream goes into lunch
-- 1:17 · Stop 20 · Yasmin’s source disappears
-- 1:28 · Stop 25 · From the den to the bedroom
+- 0:28 · Stop 06 · The agent answers Dalia
+- 0:39 · Stop 07 · A new courtyard house enquiry
+- 0:52 · Stop 10 · Samir tags the export script
+- 1:04 · Stop 19 · The cream goes into lunch
+- 1:15 · Stop 20 · Yasmin’s source disappears
+- 1:25 · Stop 25 · From the den to the bedroom
 
 ## Social videos
 
@@ -328,10 +322,12 @@ Current short scripts from the tour. Previously rendered videos may have differe
 
 ### haddad-scene-01-den-enquiry
 
-16.3s · den-enquiry
+15.5s · den-enquiry
 
 - **Hook** A new courtyard house enquiry
-- **Caption 1** Dalia switched from Salesforce to Twenty on her Core. An architect asks about a courtyard house. Pippin records the enquiry and Dalia checks it.
+- **Caption 1** An architect asks about a courtyard house. The agent prepares fields in its browser; Dalia checks before saving the enquiry in Twenty.
+- **[Caption 1 chip](../shared.md#twenty-2d4cf62b)** Twenty
+- **[Caption 1 chip](../shared.md#alternative-to-salesforce-140ff872)** alternative to Salesforce
 - **[Chip](../shared.md#twenty-2d4cf62b)** Twenty
 - **[Chip](../shared.md#alternative-to-salesforce-140ff872)** alternative to Salesforce
 - **[End card](../shared.md#buy-companion-core-93138143)** Buy Companion Core
@@ -346,10 +342,12 @@ ci.computer/core
 
 ### haddad-scene-02-lounge-repo
 
-16.3s · lounge-repo
+16.7s · lounge-repo
 
 - **Hook** Samir tags the export script
-- **Caption 1** Friday afternoon, the export script runs clean. Samir tags it and pushes it to Forgejo from the sofa. The history stays on the Core.
+- **Caption 1** By Friday afternoon, the export script runs clean. Samir tags it and pushes it to Forgejo from the sofa. The history stays on the Core.
+- **[Caption 1 chip](../shared.md#forgejo-f4e62146)** Forgejo
+- **[Caption 1 chip](../shared.md#alternative-to-github-723cea80)** alternative to GitHub
 - **[Chip](../shared.md#forgejo-f4e62146)** Forgejo
 - **[Chip](../shared.md#alternative-to-github-723cea80)** alternative to GitHub
 - **[End card](../shared.md#download-companion-9135e363)** Download Companion
@@ -363,10 +361,12 @@ ci.computer/download
 
 ### haddad-scene-03-kitchen-expiry
 
-16.3s · kitchen-expiry
+16.7s · kitchen-expiry
 
 - **Hook** The cream goes into lunch
-- **Caption 1** Dalia checks the date she entered in HomeHub for the cream. There’s a day left, so she uses it in the sauce for lunch.
+- **Caption 1** Earlier that week, Dalia checks the date she entered for the cream in HomeHub. With a day left, she uses it in the lunch sauce.
+- **[Caption 1 chip](../shared.md#homehub-666510a5)** HomeHub
+- **[Caption 1 chip](../shared.md#alternative-to-cozi-829991a6)** alternative to Cozi
 - **[Chip](../shared.md#homehub-666510a5)** HomeHub
 - **[Chip](../shared.md#alternative-to-cozi-829991a6)** alternative to Cozi
 - **[End card](../shared.md#buy-companion-core-93138143)** Buy Companion Core
@@ -380,10 +380,12 @@ ci.computer/core
 
 ### haddad-scene-04-bed-lookup
 
-16.7s · bed-lookup
+15.9s · bed-lookup
 
 - **Hook** Yasmin’s source disappears
-- **Caption 1** Reading in bed, Yasmin finds a broken link in her essay. She opens the screenshot and PDF she saved earlier in Linkwarden on the Core.
+- **Caption 1** Yasmin’s river essay has a broken link. Reading in bed, she opens the screenshot and PDF saved earlier in Linkwarden on the Core.
+- **[Caption 1 chip](../shared.md#linkwarden-ef27e43b)** Linkwarden
+- **[Caption 1 chip](../shared.md#alternative-to-raindrop-io-a7da7b6b)** alternative to Raindrop.io
 - **[Chip](../shared.md#linkwarden-ef27e43b)** Linkwarden
 - **[Chip](../shared.md#alternative-to-raindrop-io-a7da7b6b)** alternative to Raindrop.io
 - **[End card](../shared.md#download-companion-9135e363)** Download Companion
@@ -401,6 +403,8 @@ ci.computer/download
 
 - **Hook** How the studio delivers a project
 - **Caption 1** Samir opens draw.io from the Core and maps the delivery steps. Dalia moves one box. He saves the diagram on his laptop.
+- **[Caption 1 chip](../shared.md#draw-io-ee7c2980)** draw.io
+- **[Caption 1 chip](../shared.md#alternative-to-lucidchart-06d8b2a9)** alternative to Lucidchart
 - **[Chip](../shared.md#draw-io-ee7c2980)** draw.io
 - **[Chip](../shared.md#alternative-to-lucidchart-06d8b2a9)** alternative to Lucidchart
 - **[End card](../shared.md#buy-companion-core-93138143)** Buy Companion Core
@@ -414,10 +418,12 @@ ci.computer/core
 
 ### haddad-scene-06-den-brief
 
-15.9s · den-brief
+16.7s · den-brief
 
 - **Hook** The courtyard brief and site photos
-- **Caption 1** Dalia files the architect’s brief in Nextcloud with the site photos. She can open both from the same project folder on the Core.
+- **Caption 1** On her device, Dalia files the architect’s brief and site photos in Nextcloud. She keeps them together in the courtyard project folder on the Core.
+- **[Caption 1 chip](../shared.md#nextcloud-337128aa)** Nextcloud
+- **[Caption 1 chip](../shared.md#alternative-to-dropbox-8cfeb00e)** alternative to Dropbox
 - **[Chip](../shared.md#nextcloud-337128aa)** Nextcloud
 - **[Chip](../shared.md#alternative-to-dropbox-8cfeb00e)** alternative to Dropbox
 - **[End card](../shared.md#download-companion-9135e363)** Download Companion
@@ -435,6 +441,8 @@ ci.computer/download
 
 - **Hook** A roof drawing for the call
 - **Caption 1** A client asks about a courtyard roof. On the sofa, Dalia opens a reference book in Koodo Reader and bookmarks the drawing for their call.
+- **[Caption 1 chip](../shared.md#koodo-reader-d473d3e0)** Koodo Reader
+- **[Caption 1 chip](../shared.md#alternative-to-kindle-8c86e5ad)** alternative to Kindle
 - **[Chip](../shared.md#koodo-reader-d473d3e0)** Koodo Reader
 - **[Chip](../shared.md#alternative-to-kindle-8c86e5ad)** alternative to Kindle
 - **[End card](../shared.md#buy-companion-core-93138143)** Buy Companion Core
@@ -448,10 +456,12 @@ ci.computer/core
 
 ### haddad-scene-08-lounge-errand
 
-17.5s · lounge-errand
+17.1s · lounge-errand
 
-- **Hook** Nutmeg reads the release notes
-- **Caption 1** The studio’s render plug-in has a new release. Samir’s agent Nutmeg reads the notes in its own browser and lists the changes. Samir decides whether to update.
+- **Hook** The agent reads the release notes
+- **Caption 1** The studio’s render plug-in has a new release. Samir’s agent reads the notes in its own browser and lists the changes. Samir decides whether to update.
+- **[Note 1](../shared.md#openclaw-reaches-websites-over-your-ho-782b6097)** OpenClaw reaches websites over your home internet.
+- **[Caption 1 chip](../shared.md#openclaw-a7b90ee8)** OpenClaw
 - **[Chip](../shared.md#openclaw-a7b90ee8)** OpenClaw
 - **[End card](../shared.md#download-companion-9135e363)** Download Companion
 
@@ -464,10 +474,12 @@ ci.computer/download
 
 ### haddad-scene-09-lounge-proof
 
-16.3s · lounge-proof
+15.9s · lounge-proof
 
 - **Hook** A proof for the courtyard
-- **Caption 1** The courtyard looks different in afternoon light. Samir merges the morning and afternoon views into one PDF with Stirling-PDF so Dalia can compare them.
+- **Caption 1** The courtyard looks different in afternoon light. Samir merges PDFs of the morning and afternoon views with Stirling-PDF so Dalia can compare them.
+- **[Caption 1 chip](../shared.md#stirling-pdf-ebd60128)** Stirling-PDF
+- **[Caption 1 chip](../shared.md#alternative-to-adobe-acrobat-334ba715)** alternative to Adobe Acrobat
 - **[Chip](../shared.md#stirling-pdf-ebd60128)** Stirling-PDF
 - **[Chip](../shared.md#alternative-to-adobe-acrobat-334ba715)** alternative to Adobe Acrobat
 - **[End card](../shared.md#buy-companion-core-93138143)** Buy Companion Core
@@ -485,6 +497,8 @@ ci.computer/core
 
 - **Hook** Will the studio apps be ready?
 - **Caption 1** At the workbench, Samir sets up Uptime Kuma to check the studio apps on the home network. He wants to catch outages before client reviews.
+- **[Caption 1 chip](../shared.md#uptime-kuma-69dadfc0)** Uptime Kuma
+- **[Caption 1 chip](../shared.md#alternative-to-datadog-12c66daf)** alternative to Datadog
 - **[Chip](../shared.md#uptime-kuma-69dadfc0)** Uptime Kuma
 - **[Chip](../shared.md#alternative-to-datadog-12c66daf)** alternative to Datadog
 - **[End card](../shared.md#download-companion-9135e363)** Download Companion
@@ -500,10 +514,10 @@ ci.computer/download
 
 ### Ad · Dalia
 
-den-enquiry · 16.266666666666666s
+den-enquiry · 15.466666666666667s
 
 - **Hook** A new courtyard house enquiry
-- **Caption 1** Dalia switched from Salesforce to Twenty on her Core. An architect asks about a courtyard house. Pippin records the enquiry and Dalia checks it.
+- **Caption 1** An architect asks about a courtyard house. The agent prepares fields in its browser; Dalia checks before saving the enquiry in Twenty.
 - **[Chip](../shared.md#twenty-2d4cf62b)** Twenty
 - **[Chip](../shared.md#alternative-to-salesforce-140ff872)** alternative to Salesforce
 - **[Button](../shared.md#core-cta)** See Companion Core
@@ -518,10 +532,10 @@ https://ci.computer/core
 
 ### Ad · Samir
 
-lounge-repo · 16.266666666666666s
+lounge-repo · 16.666666666666668s
 
 - **Hook** Samir tags the export script
-- **Caption 1** Friday afternoon, the export script runs clean. Samir tags it and pushes it to Forgejo from the sofa. The history stays on the Core.
+- **Caption 1** By Friday afternoon, the export script runs clean. Samir tags it and pushes it to Forgejo from the sofa. The history stays on the Core.
 - **[Chip](../shared.md#forgejo-f4e62146)** Forgejo
 - **[Chip](../shared.md#alternative-to-github-723cea80)** alternative to GitHub
 - **[Button](../shared.md#core-cta)** See Companion Core
@@ -535,10 +549,10 @@ https://ci.computer/core
 
 ### Ad · Yasmin
 
-bed-lookup · 16.666666666666668s
+bed-lookup · 15.866666666666667s
 
 - **Hook** Yasmin’s source disappears
-- **Caption 1** Reading in bed, Yasmin finds a broken link in her essay. She opens the screenshot and PDF she saved earlier in Linkwarden on the Core.
+- **Caption 1** Yasmin’s river essay has a broken link. Reading in bed, she opens the screenshot and PDF saved earlier in Linkwarden on the Core.
 - **[Chip](../shared.md#linkwarden-ef27e43b)** Linkwarden
 - **[Chip](../shared.md#alternative-to-raindrop-io-a7da7b6b)** alternative to Raindrop.io
 - **[Button](../shared.md#core-cta)** See Companion Core

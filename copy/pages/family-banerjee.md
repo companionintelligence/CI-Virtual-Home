@@ -40,8 +40,8 @@
 - **[Link](../shared.md#start-with-a78c1dbf)** Start with
 - **[Link](../shared.md#ananya-797220df)** Ananya
 - **Text** Runs a product design studio.
-- **Text** Sorbet
-- **Text** is Ananya’s OpenClaw agent. Opens a supplier’s website in its own browser and fills in the forms Ananya lists.
+- **[Text](../shared.md#openclaw-agent-dd024b66)** OpenClaw agent
+- **Text** . Prepares supplier request forms in its browser using the details Ananya supplies.
 - **Text** Fills in forms only. Ananya reads every field and sends it herself.
 - **[H3](../shared.md#rented-before-on-the-core-now-9ba6aabf)** Rented before, on the Core now
 - **[Text](../shared.md#rented-before-984cc25e)** Rented before
@@ -64,17 +64,20 @@
 - **[Link](../shared.md#baikal-80f2c434)** Baikal
 - **[Link](../shared.md#companion-planning-7916aff5)** Companion Planning
 - **[Text](../shared.md#alternative-to-google-calendar-6ba3f604)** alternative to Google Calendar
+- **[Text](../shared.md#both-phones-use-calendar-clients-conne-634792e4)** Both phones use calendar clients connected to the shared Baikal calendar.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** What does the client need?
-- **Text** Ananya files the brief beside the drawings in Nextcloud. She pastes it into Open WebUI and asks a local model to list the requirements.
+- **Text** Ananya saves the brief in Nextcloud, then pastes it into Open WebUI for draft requirements. She checks the list against the brief.
 - **[Link](../shared.md#nextcloud-337128aa)** Nextcloud
 - **[Link](../shared.md#open-webui-771dded9)** Open WebUI
 - **[Text](../shared.md#alternative-to-google-drive-c6055f0d)** alternative to Google Drive
+- **Text** Pasted text is processed by the model you select.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** Ananya redraws the strap joint
 - **Text** From the sofa, Ananya sketches the strap joint in tldraw. Rohan asks where the buckle fits. She adjusts the drawing on the Core.
 - **[Link](../shared.md#tldraw-c5c4f383)** tldraw
 - **[Text](../shared.md#alternative-to-miro-b4b46550)** alternative to Miro
+- **Text** Deployment may require a tldraw license.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** Ananya moves the strap to prototype
 - **Text** A client approves a leather strap, so Ananya moves its card to prototype on the studio’s Planka board. The cards stay on the Core.
@@ -82,10 +85,10 @@
 - **[Text](../shared.md#alternative-to-trello-53846213)** alternative to Trello
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** Ananya sends the sample request herself
-- **Text** The studio needs leather samples. Sorbet opens the supplier’s website in its own browser and fills in the request form. Ananya checks the quantities, then presses send herself.
+- **Text** Ananya supplies the details for a leather sample request. The agent prepares the supplier’s form in its browser. She checks the quantities, then sends it herself.
 - **[Link](../shared.md#openclaw-a7b90ee8)** OpenClaw
 - **[Text](../shared.md#scripted-fd4f9ff2)** Scripted
-- **Text** Sorbet: “Filled in and tidy. Check the quantities, then send it yourself.”
+- **Text** Agent: “The form is ready. Check the quantities before sending it.”
 - **[Text](../shared.md#openclaw-reaches-websites-over-your-ho-782b6097)** OpenClaw reaches websites over your home internet.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[Text](../shared.md#the-kitchen-c1fe1d9c)** The kitchen
@@ -99,6 +102,7 @@
 - **Text** Poolside, Ananya photographs leather swatches in daylight. She’s switched from Google Photos to Immich. Her phone backs up the pictures to her Core.
 - **[Link](../shared.md#immich-9412e72e)** Immich
 - **[Text](../shared.md#alternative-to-google-photos-492bd6b0)** alternative to Google Photos
+- **[Text](../shared.md#immich-s-first-start-takes-a-while-305ded33)** Immich’s first start takes a while.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[H3](../shared.md#real-screenshots-of-6bc05d3b)** Real screenshots of
 - **[H3](../shared.md#ananya-797220df)** Ananya
@@ -112,8 +116,8 @@
 - **[Link](../shared.md#start-with-a78c1dbf)** Start with
 - **[Link](../shared.md#rohan-723babac)** Rohan
 - **Text** Indie software developer.
-- **Text** Nibs
-- **Text** is Rohan’s Hermes agent. Drafts release notes from the list of fixes Rohan messages it.
+- **[Text](../shared.md#hermes-agent-7d817284)** Hermes agent
+- **Text** . Drafts release notes from the list of fixes Rohan messages it.
 - **Text** Drafts only. Rohan reads each note and pastes it himself.
 - **[H3](../shared.md#rented-before-on-the-core-now-9ba6aabf)** Rented before, on the Core now
 - **[Text](../shared.md#rented-before-984cc25e)** Rented before
@@ -140,12 +144,12 @@
 - **[Link](../shared.md#forgejo-f4e62146)** Forgejo
 - **[Text](../shared.md#alternative-to-github-723cea80)** alternative to GitHub
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
-- **H3** Nibs drafts the release notes
-- **Text** With the fixes done, Rohan messages Nibs the list. Nibs drafts the release notes on the Core’s local model. Rohan reads them and pastes them into Forgejo himself.
+- **H3** Rohan checks the release notes
+- **Text** Rohan messages the agent his list of fixes. He reads its draft release notes, then pastes them into Forgejo himself.
 - **[Link](../shared.md#hermes-66e0988d)** Hermes
 - **[Link](../shared.md#forgejo-f4e62146)** Forgejo
 - **[Text](../shared.md#scripted-fd4f9ff2)** Scripted
-- **Text** Nibs: “Draft done. Read it through, then paste it yourself.”
+- **Text** Agent: “Draft done. Read it through, then paste it yourself.”
 - **[Text](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** A chord on the grand piano
@@ -186,7 +190,7 @@
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[Text](../shared.md#out-in-the-garden-6b5c7622)** Out in the garden
 - **H3** Rohan notes the court’s new flowers
-- **Text** New flowers have opened in the planted court. Rohan records the date in his Logseq journal on the Core, alongside last spring’s first blooms.
+- **Text** New flowers have opened in the planted court. Rohan records the date in his Logseq journal, alongside last spring’s first blooms.
 - **[Link](../shared.md#logseq-56b4324f)** Logseq
 - **[Text](../shared.md#alternative-to-notion-a122890a)** alternative to Notion
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
@@ -313,7 +317,7 @@
 - **[Link](../shared.md#next-family-540b4600)** Next family
 - **[Link](../shared.md#the-jankowski-family-791020eb)** The Jankowski family
 - **[H2](../shared.md#signoff-text)** UnCloud your life.
-- **Text** Your boards, code, lists and photos can sit on a Companion Core at home. Browse the Companion Hub store and pick your first apps.
+- **Text** Bring your studio work and home routines together on a Companion Core. See how it can fit into your day.
 - **[Link](../shared.md#compare-alternatives)** Compare alternatives
 - **[Link](../shared.md#core-cta)** See Companion Core
 - **[Link](../shared.md#open-the-picture-at-full-size-f0d3b002)** Open the picture at full size
@@ -427,7 +431,7 @@
 - **[alt](../shared.md#hermes-logo-e05baf22)** Hermes logo
 - **[aria-label](../shared.md#forgejo-on-companion-hub-opens-in-a-ne-d071d74c)** Forgejo on Companion Hub (opens in a new tab)
 - **[alt](../shared.md#forgejo-logo-80a39994)** Forgejo logo
-- **aria-label** Watch this moment, Nibs drafts the release notes
+- **aria-label** Watch this moment, Rohan checks the release notes
 - **[aria-label](../shared.md#grist-on-companion-hub-opens-in-a-new-5ca34e37)** Grist on Companion Hub (opens in a new tab)
 - **[alt](../shared.md#grist-logo-a69ce8ab)** Grist logo
 - **[aria-label](../shared.md#jupyterlab-on-companion-hub-opens-in-a-0a028d36)** JupyterLab on Companion Hub (opens in a new tab)

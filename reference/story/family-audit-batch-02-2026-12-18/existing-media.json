@@ -1,0 +1,102 @@
+[
+  {
+    "id": "adeniran-tobi",
+    "file": "/home/liam/devel/ci/CI-Virtual-Home/video/ads/adeniran-tobi.9x16.r360.mp4",
+    "durationSeconds": 17.066667,
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 360,
+        "height": 640,
+        "side_data_list": [
+          {}
+        ]
+      }
+    ],
+    "manifestHash": "6fb5bda8481961d87191ff408e22b9b09c4b23e6548fa2174f85b811124991ae",
+    "currentPlanHash": "ed8261288df79679dd70881acafd4aa6ab0cd921ef349caab15d44d2491c6d58",
+    "planHashMatches": false,
+    "frames": [
+      "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/video-frames/adeniran-tobi.9x16.r360-1.jpg",
+      "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/video-frames/adeniran-tobi.9x16.r360-2.jpg",
+      "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/video-frames/adeniran-tobi.9x16.r360-3.jpg",
+      "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/video-frames/adeniran-tobi.9x16.r360-4.jpg"
+    ],
+    "sheet": "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/video-frames/adeniran-tobi.9x16.r360-sheet.jpg"
+  },
+  {
+    "id": "adeniran-ife",
+    "file": "/home/liam/devel/ci/CI-Virtual-Home/video/ads/adeniran-ife.9x16.r360.mp4",
+    "durationSeconds": 16.666667,
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 360,
+        "height": 640,
+        "side_data_list": [
+          {}
+        ]
+      }
+    ],
+    "manifestHash": "63e5406dd359400c5645e436d632b34317825ce298bf67a1b1ab4f843ffbb629",
+    "currentPlanHash": "e32b61df682bb682aafe3d46c5cca2e6ebfe6626eb1f6004746b13936cc7ce9a",
+    "planHashMatches": false,
+    "frames": [
+      "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/video-frames/adeniran-ife.9x16.r360-1.jpg",
+      "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/video-frames/adeniran-ife.9x16.r360-2.jpg",
+      "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/video-frames/adeniran-ife.9x16.r360-3.jpg",
+      "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/video-frames/adeniran-ife.9x16.r360-4.jpg"
+    ],
+    "sheet": "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/video-frames/adeniran-ife.9x16.r360-sheet.jpg"
+  },
+  {
+    "id": "adeniran-folake",
+    "file": "/home/liam/devel/ci/CI-Virtual-Home/video/ads/adeniran-folake.9x16.r360.mp4",
+    "durationSeconds": 16.666667,
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 360,
+        "height": 640,
+        "side_data_list": [
+          {}
+        ]
+      }
+    ],
+    "manifestHash": "7a70013627b89e826879d33e51228cb05c0da2bc9d900fd726842393d4f941f7",
+    "currentPlanHash": "98f4e2cd01eaa56f31ee1a9f08b43afbf511523ca5aacda1f079aa809b346588",
+    "planHashMatches": false,
+    "frames": [
+      "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/video-frames/adeniran-folake.9x16.r360-1.jpg",
+      "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/video-frames/adeniran-folake.9x16.r360-2.jpg",
+      "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/video-frames/adeniran-folake.9x16.r360-3.jpg",
+      "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/video-frames/adeniran-folake.9x16.r360-4.jpg"
+    ],
+    "sheet": "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/video-frames/adeniran-folake.9x16.r360-sheet.jpg"
+  },
+  {
+    "id": "adeniran-kunle",
+    "file": "/home/liam/devel/ci/CI-Virtual-Home/video/ads/adeniran-kunle.9x16.r360.mp4",
+    "durationSeconds": 17.466016,
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 360,
+        "height": 640,
+        "side_data_list": [
+          {}
+        ]
+      }
+    ],
+    "manifestHash": "c35b8b5553ec0181ac4c32cea90f32f401075883d4b56a3dc7865c651ff2c2c2",
+    "currentPlanHash": "f7c3d7dc3fd6873968f9d249c595ae1bf68ad3214c88f89f709c1cbdc2157fa3",
+    "planHashMatches": false,
+    "frames": [
+      "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/video-frames/adeniran-kunle.9x16.r360-1.jpg",
+      "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/video-frames/adeniran-kunle.9x16.r360-2.jpg",
+      "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/video-frames/adeniran-kunle.9x16.r360-3.jpg",
+      "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/video-frames/adeniran-kunle.9x16.r360-4.jpg"
+    ],
+    "sheet": "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/video-frames/adeniran-kunle.9x16.r360-sheet.jpg"
+  }
+]

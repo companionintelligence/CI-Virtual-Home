@@ -1,5 +1,4 @@
 #!/usr/bin/env -S node --experimental-strip-types
-// @check-house quick
 // @check-house node-test
 // Bounded CPU suite against current TS; no build, browser, canvas or GPU.
 import assert from 'node:assert/strict';

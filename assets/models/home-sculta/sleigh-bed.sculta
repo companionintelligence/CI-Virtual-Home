@@ -1,0 +1,20 @@
+# REVIEW PROTOTYPE; strict results are recorded separately. Metres, Y up. Head -Z, foot +Z.
+# Frame-only replacement: retain native layBedding, quilt UVs, pillows, throws,
+# material objects, RNG draws, duvet role and parent/story identity unchanged.
+units("m")
+W = 1.6
+D = 2.3
+def eased(w,h,d,r) = box(w,h,d) | bevel(all,r,segs=1)
+# Profile in (-Z,Y), extruded across X. Continuous scrolled boards replace
+# intersecting slabs/half-cylinders. Rear/forward curl is exactly 70 mm past D.
+def scroll(h,dir) = extrude2d([(-0.030*dir,0),(0.030*dir,0),(0.030*dir,h-0.130),(0.045*dir,h-0.085),(0.070*dir,h-0.055),(0.100*dir,h-0.045),(0.100*dir,h-0.015),(0.080*dir,h),(0.070*dir,h),(0.035*dir,h-0.008),(0.005*dir,h-0.030),(-0.020*dir,h-0.080),(-0.030*dir,h-0.130)],-(W+0.160)/2,(W+0.160)/2) | bevel(all,0.0015,segs=1) | rot(0,90,0)
+_head = scroll(1.050,1) | move(0,0,-D/2+0.030)
+_foot = scroll(0.620,-1) | move(0,0,D/2-0.030)
+_rails = [eased(0.060,0.220,D-0.112,0.003) | move((2*i-1)*(W/2+0.020),0.300,0) for i in range(2)]
+# Deck top remains Y=.340, the exact native mattress base. Concealed 4 mm
+# joints extend into each board; no bedding or support height is altered.
+_deck = eased(W-0.020,0.080,D-0.112,0.003) | move(0,0.300,0)
+wood = union([_head,_foot]+_rails) | smooth(angle=32)
+# The native deck has a distinct roughness/material object; keep its identity.
+wood_deck = _deck | smooth(angle=32)
+# Existing bedding arguments, NOT new meshes: w=W-.065,d=D-.240,y=.340.

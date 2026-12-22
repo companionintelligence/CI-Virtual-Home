@@ -1,0 +1,284 @@
+[
+  {
+    "option": "floating",
+    "layout": "desktop",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 900
+    },
+    "card": {
+      "x": 857.203125,
+      "y": 104,
+      "w": 460.796875,
+      "h": 367.640625
+    },
+    "fontSizes": [
+      "13px",
+      "17px",
+      "36.04px"
+    ],
+    "buttonTops": [
+      129,
+      129
+    ],
+    "horizontalOverflow": false,
+    "verticalOverflow": false,
+    "contentScrolls": false,
+    "tokens": {
+      "--primary": "#0a6358",
+      "--card": "#f6f8f7",
+      "--foreground": "#0a222e",
+      "--type-title": "clamp(1.6rem, 1.9vw + 0.55rem, 2.12rem)",
+      "--type-body": "17px",
+      "--type-label": "13px"
+    },
+    "fontLoaded": true,
+    "detailsText": "Before Without an agent, Fernanda wrote every reminder and letter herself, one app at a time.Now Hermes runs in a sandbox on the Core and replies through Fernanda’s chosen chat service. That service carries the messages.Hub app $0 · Privacy & costsCheck the privacy label in the Hub listing for the data the app collects. Hardware, electricity and any connected services have their own costs.",
+    "moreOpens": true,
+    "dark": {
+      "dark": true,
+      "primary": "#3ae7ba"
+    }
+  },
+  {
+    "option": "floating",
+    "layout": "mobile",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "stage": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844
+    },
+    "card": {
+      "x": 16,
+      "y": 356.03125,
+      "w": 358,
+      "h": 383.96875
+    },
+    "fontSizes": [
+      "13px",
+      "17px",
+      "27.2px"
+    ],
+    "buttonTops": [
+      381.03125,
+      381.03125
+    ],
+    "horizontalOverflow": false,
+    "verticalOverflow": false,
+    "contentScrolls": false,
+    "tokens": {
+      "--primary": "#0a6358",
+      "--card": "#f6f8f7",
+      "--foreground": "#0a222e",
+      "--type-title": "clamp(1.6rem, 1.9vw + 0.55rem, 2.12rem)",
+      "--type-body": "17px",
+      "--type-label": "13px"
+    },
+    "fontLoaded": true,
+    "detailsText": "Before Without an agent, Fernanda wrote every reminder and letter herself, one app at a time.Now Hermes runs in a sandbox on the Core and replies through Fernanda’s chosen chat service. That service carries the messages.Hub app $0 · Privacy & costsCheck the privacy label in the Hub listing for the data the app collects. Hardware, electricity and any connected services have their own costs.",
+    "moreOpens": true,
+    "dark": {
+      "dark": true,
+      "primary": "#3ae7ba"
+    }
+  },
+  {
+    "option": "split",
+    "layout": "desktop",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 900
+    },
+    "card": {
+      "x": 979.203125,
+      "y": 0,
+      "w": 460.796875,
+      "h": 900
+    },
+    "fontSizes": [
+      "13px",
+      "17px",
+      "36.04px"
+    ],
+    "buttonTops": [
+      104,
+      104
+    ],
+    "horizontalOverflow": false,
+    "verticalOverflow": false,
+    "contentScrolls": false,
+    "tokens": {
+      "--primary": "#0a6358",
+      "--card": "#f6f8f7",
+      "--foreground": "#0a222e",
+      "--type-title": "clamp(1.6rem, 1.9vw + 0.55rem, 2.12rem)",
+      "--type-body": "17px",
+      "--type-label": "13px"
+    },
+    "fontLoaded": true,
+    "detailsText": "Before Without an agent, Fernanda wrote every reminder and letter herself, one app at a time.Now Hermes runs in a sandbox on the Core and replies through Fernanda’s chosen chat service. That service carries the messages.Hub app $0 · Privacy & costsCheck the privacy label in the Hub listing for the data the app collects. Hardware, electricity and any connected services have their own costs.",
+    "moreOpens": true,
+    "dark": {
+      "dark": true,
+      "primary": "#3ae7ba"
+    }
+  },
+  {
+    "option": "split",
+    "layout": "mobile",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "stage": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844
+    },
+    "card": {
+      "x": 0,
+      "y": 295.390625,
+      "w": 390,
+      "h": 548.59375
+    },
+    "fontSizes": [
+      "13px",
+      "17px",
+      "27.2px"
+    ],
+    "buttonTops": [
+      320.390625,
+      320.390625
+    ],
+    "horizontalOverflow": false,
+    "verticalOverflow": false,
+    "contentScrolls": false,
+    "tokens": {
+      "--primary": "#0a6358",
+      "--card": "#f6f8f7",
+      "--foreground": "#0a222e",
+      "--type-title": "clamp(1.6rem, 1.9vw + 0.55rem, 2.12rem)",
+      "--type-body": "17px",
+      "--type-label": "13px"
+    },
+    "fontLoaded": true,
+    "detailsText": "Before Without an agent, Fernanda wrote every reminder and letter herself, one app at a time.Now Hermes runs in a sandbox on the Core and replies through Fernanda’s chosen chat service. That service carries the messages.Hub app $0 · Privacy & costsCheck the privacy label in the Hub listing for the data the app collects. Hardware, electricity and any connected services have their own costs.",
+    "moreOpens": true,
+    "dark": {
+      "dark": true,
+      "primary": "#3ae7ba"
+    }
+  },
+  {
+    "option": "dock",
+    "layout": "desktop",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 900
+    },
+    "card": {
+      "x": 122,
+      "y": 541.71875,
+      "w": 1196,
+      "h": 246.28125
+    },
+    "fontSizes": [
+      "13px",
+      "17px",
+      "36.04px"
+    ],
+    "buttonTops": [
+      566.71875,
+      566.71875
+    ],
+    "horizontalOverflow": false,
+    "verticalOverflow": false,
+    "contentScrolls": false,
+    "tokens": {
+      "--primary": "#0a6358",
+      "--card": "#f6f8f7",
+      "--foreground": "#0a222e",
+      "--type-title": "clamp(1.6rem, 1.9vw + 0.55rem, 2.12rem)",
+      "--type-body": "17px",
+      "--type-label": "13px"
+    },
+    "fontLoaded": true,
+    "detailsText": "Before Without an agent, Fernanda wrote every reminder and letter herself, one app at a time.Now Hermes runs in a sandbox on the Core and replies through Fernanda’s chosen chat service. That service carries the messages.Hub app $0 · Privacy & costsCheck the privacy label in the Hub listing for the data the app collects. Hardware, electricity and any connected services have their own costs.",
+    "moreOpens": true,
+    "dark": {
+      "dark": true,
+      "primary": "#3ae7ba"
+    }
+  },
+  {
+    "option": "dock",
+    "layout": "mobile",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "stage": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844
+    },
+    "card": {
+      "x": 0,
+      "y": 389.671875,
+      "w": 390,
+      "h": 366.328125
+    },
+    "fontSizes": [
+      "13px",
+      "17px",
+      "27.2px"
+    ],
+    "buttonTops": [
+      414.671875,
+      414.671875
+    ],
+    "horizontalOverflow": false,
+    "verticalOverflow": false,
+    "contentScrolls": false,
+    "tokens": {
+      "--primary": "#0a6358",
+      "--card": "#f6f8f7",
+      "--foreground": "#0a222e",
+      "--type-title": "clamp(1.6rem, 1.9vw + 0.55rem, 2.12rem)",
+      "--type-body": "17px",
+      "--type-label": "13px"
+    },
+    "fontLoaded": true,
+    "detailsText": "Before Without an agent, Fernanda wrote every reminder and letter herself, one app at a time.Now Hermes runs in a sandbox on the Core and replies through Fernanda’s chosen chat service. That service carries the messages.Hub app $0 · Privacy & costsCheck the privacy label in the Hub listing for the data the app collects. Hardware, electricity and any connected services have their own costs.",
+    "moreOpens": true,
+    "dark": {
+      "dark": true,
+      "primary": "#3ae7ba"
+    }
+  }
+]

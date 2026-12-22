@@ -1,0 +1,1594 @@
+[
+  {
+    "family": "tesfaye",
+    "id": "tesfaye-hana",
+    "member": "hana",
+    "name": "Hana",
+    "archetype": "organiser",
+    "status": "ready",
+    "hook": {
+      "beat": "den-tasks",
+      "kind": "title",
+      "text": "Who's picking up Hana's mother?",
+      "rule": "flagged"
+    },
+    "beats": [
+      "den-tasks"
+    ],
+    "captions": [
+      "Hana's mother is flying in. From the den sofa, Hana assigns the airport pickup to Dawit on the family's shared Vikunja board."
+    ],
+    "chips": [
+      "Vikunja",
+      "alternative to Todoist"
+    ],
+    "apps": [
+      {
+        "id": "vikunja",
+        "replaces": [
+          "Todoist"
+        ]
+      }
+    ],
+    "disclosures": [
+      "fictional-family",
+      "scripted-scenes",
+      "stylised-art",
+      "names-owners"
+    ],
+    "cta": {
+      "label": "See Companion Core",
+      "url": "https://ci.computer/core"
+    },
+    "aspects": [
+      "9x16",
+      "1x1",
+      "4x5",
+      "16x9"
+    ],
+    "durationS": 15.466666666666667,
+    "frames": 464,
+    "timeline": {
+      "parts": [
+        {
+          "beat": "den-tasks",
+          "kind": "hook",
+          "at": 0,
+          "end": 11.6,
+          "narrAt": 2,
+          "narrEnd": 10.8,
+          "sentences": "2/2",
+          "tour": {
+            "from": 246.04,
+            "to": 255.938
+          }
+        }
+      ],
+      "pads": [
+        {
+          "t0": 11.6,
+          "t1": 11.95,
+          "to": "end"
+        }
+      ],
+      "end": {
+        "t0": 11.95,
+        "t1": 15.467,
+        "panelAt": 12.15
+      }
+    },
+    "notes": [],
+    "hash": "17d5ff116a88292152703faa15edebd559bb87387f9bc5122cb87c6953bafc04",
+    "verdict": "Keep",
+    "issue": "The single den-tasks caption fits Hana’s family planning and does not inherit named-helper text. No actual task assignment or flight data is shown.",
+    "recommendation": "Keep the pickup hook/caption, Vikunja task mapping and disclosures. No new travel facts or hospital work are needed."
+  },
+  {
+    "family": "tesfaye",
+    "id": "tesfaye-dawit",
+    "member": "dawit",
+    "name": "Dawit",
+    "archetype": "builder",
+    "status": "ready",
+    "hook": {
+      "beat": "kitchen-gitea",
+      "kind": "title",
+      "text": "Dawit's boat rota",
+      "rule": "flagged"
+    },
+    "beats": [
+      "kitchen-gitea"
+    ],
+    "captions": [
+      "At the round table, Dawit works on the lake club's boat rota. Gitea keeps the script and its history on the Core."
+    ],
+    "chips": [
+      "Gitea",
+      "alternative to GitHub"
+    ],
+    "apps": [
+      {
+        "id": "gitea",
+        "replaces": [
+          "GitHub"
+        ]
+      }
+    ],
+    "disclosures": [
+      "fictional-family",
+      "scripted-scenes",
+      "stylised-art",
+      "names-owners"
+    ],
+    "cta": {
+      "label": "See Companion Core",
+      "url": "https://ci.computer/core"
+    },
+    "aspects": [
+      "9x16",
+      "1x1",
+      "4x5",
+      "16x9"
+    ],
+    "durationS": 15.466666666666667,
+    "frames": 464,
+    "timeline": {
+      "parts": [
+        {
+          "beat": "kitchen-gitea",
+          "kind": "hook",
+          "at": 0,
+          "end": 11.6,
+          "narrAt": 2,
+          "narrEnd": 10.8,
+          "sentences": "2/2",
+          "tour": {
+            "from": 80.385,
+            "to": 90.283
+          }
+        }
+      ],
+      "pads": [
+        {
+          "t0": 11.6,
+          "t1": 11.95,
+          "to": "end"
+        }
+      ],
+      "end": {
+        "t0": 11.95,
+        "t1": 15.467,
+        "panelAt": 12.15
+      }
+    },
+    "notes": [],
+    "hash": "52edb0437169d3610f60be6b615342a6b6f9ce242f05d2719d2dbc44ec6a4d07",
+    "verdict": "Keep",
+    "issue": "The single kitchen-gitea caption fits the systems engineer’s explicitly personal club script. It does not claim a CI run or automatic synchronization.",
+    "recommendation": "Keep the round-table/history vignette and existing GitHub comparison; do not portray the caption as executing the rota."
+  },
+  {
+    "family": "tesfaye",
+    "id": "tesfaye-selam",
+    "member": "selam",
+    "name": "Selam",
+    "archetype": "learner",
+    "status": "ready",
+    "hook": {
+      "beat": "loft-lookup",
+      "kind": "title",
+      "text": "Selam's poetry homework",
+      "rule": "flagged"
+    },
+    "beats": [
+      "loft-lookup"
+    ],
+    "captions": [
+      "At the low bookshelf, Selam opens the family's poetry collection in BookLore. She turns to the Spanish poem she needs for Friday."
+    ],
+    "chips": [
+      "BookLore",
+      "alternative to Kindle"
+    ],
+    "apps": [
+      {
+        "id": "booklore",
+        "replaces": [
+          "Kindle"
+        ]
+      }
+    ],
+    "disclosures": [
+      "fictional-family",
+      "scripted-scenes",
+      "stylised-art",
+      "names-owners"
+    ],
+    "cta": {
+      "label": "See Companion Core",
+      "url": "https://ci.computer/core"
+    },
+    "aspects": [
+      "9x16",
+      "1x1",
+      "4x5",
+      "16x9"
+    ],
+    "durationS": 15.466666666666667,
+    "frames": 464,
+    "timeline": {
+      "parts": [
+        {
+          "beat": "loft-lookup",
+          "kind": "hook",
+          "at": 0,
+          "end": 11.6,
+          "narrAt": 2,
+          "narrEnd": 10.8,
+          "sentences": "2/2",
+          "tour": {
+            "from": 323.594,
+            "to": 333.492
+          }
+        }
+      ],
+      "pads": [
+        {
+          "t0": 11.6,
+          "t1": 11.95,
+          "to": "end"
+        }
+      ],
+      "end": {
+        "t0": 11.95,
+        "t1": 15.467,
+        "panelAt": 12.15
+      }
+    },
+    "notes": [],
+    "hash": "6c65a20d0c10539cd9a10b7f87f8fa9f7c401d0c914e41cdab46f36490c94b18",
+    "verdict": "Keep",
+    "issue": "The single poetry caption fits her age and school interests. This ad manifest is not evidence of a rendered reader or of disclosure placement in a master.",
+    "recommendation": "Keep the poem/Friday/BookLore task and ensure the existing external-metadata note is retained wherever this beat is rendered. Do not infer a Kindle purchase migration."
+  },
+  {
+    "family": "tesfaye",
+    "id": "tesfaye-bruk",
+    "member": "bruk",
+    "name": "Bruk",
+    "archetype": "maker",
+    "status": "ready",
+    "hook": {
+      "beat": "living-photos",
+      "kind": "title",
+      "text": "Bruk chooses a portfolio photo",
+      "rule": "flagged"
+    },
+    "beats": [
+      "living-photos"
+    ],
+    "captions": [
+      "Bruk chose PhotoPrism over Google Photos for his portfolio. It tags the originals on his Core. From the sofa, he compares his favourites."
+    ],
+    "chips": [
+      "PhotoPrism",
+      "alternative to Google Photos"
+    ],
+    "apps": [
+      {
+        "id": "photoprism",
+        "replaces": [
+          "Google Photos"
+        ]
+      }
+    ],
+    "disclosures": [
+      "fictional-family",
+      "scripted-scenes",
+      "stylised-art",
+      "names-owners"
+    ],
+    "cta": {
+      "label": "See Companion Core",
+      "url": "https://ci.computer/core"
+    },
+    "aspects": [
+      "9x16",
+      "1x1",
+      "4x5",
+      "16x9"
+    ],
+    "durationS": 15.866666666666667,
+    "frames": 476,
+    "timeline": {
+      "parts": [
+        {
+          "beat": "living-photos",
+          "kind": "hook",
+          "at": 0,
+          "end": 12,
+          "narrAt": 2,
+          "narrEnd": 11.2,
+          "sentences": "3/3",
+          "tour": {
+            "from": 172.469,
+            "to": 182.517
+          }
+        }
+      ],
+      "pads": [
+        {
+          "t0": 12,
+          "t1": 12.35,
+          "to": "end"
+        }
+      ],
+      "end": {
+        "t0": 12.35,
+        "t1": 15.867,
+        "panelAt": 12.55
+      }
+    },
+    "notes": [],
+    "hash": "d8d4c88107a3aab128d49be042e4b12a08a0e0c154b70a5e2352c712cb9a156a",
+    "verdict": "Revise",
+    "issue": "The portfolio caption repeats the less precise original-tagging wording. His photographic choice is appropriate; the abstract wall pictures are not demonstrated portfolio outputs.",
+    "recommendation": "Use the same local-library/labels and human-choice wording as the tour and cut 02. Preserve PhotoPrism/Google Photos mapping, actual product names and disclosures."
+  },
+  {
+    "family": "moreau",
+    "id": "moreau-claire",
+    "member": "claire",
+    "name": "Claire",
+    "archetype": "organiser",
+    "status": "ready",
+    "hook": {
+      "beat": "lounge-forms",
+      "kind": "title",
+      "text": "Claire finds an invoice",
+      "rule": "flagged"
+    },
+    "beats": [
+      "lounge-forms"
+    ],
+    "captions": [
+      "Claire used Google Drive for scans. Now Paperless-ngx reads and tags the morning post on her Core. She searches for the invoice."
+    ],
+    "chips": [
+      "Paperless-ngx",
+      "alternative to Google Drive"
+    ],
+    "apps": [
+      {
+        "id": "paperless",
+        "replaces": [
+          "Google Drive"
+        ]
+      }
+    ],
+    "disclosures": [
+      "fictional-family",
+      "scripted-scenes",
+      "stylised-art",
+      "names-owners"
+    ],
+    "cta": {
+      "label": "See Companion Core",
+      "url": "https://ci.computer/core"
+    },
+    "aspects": [
+      "9x16",
+      "1x1",
+      "4x5",
+      "16x9"
+    ],
+    "durationS": 15.466666666666667,
+    "frames": 464,
+    "timeline": {
+      "parts": [
+        {
+          "beat": "lounge-forms",
+          "kind": "hook",
+          "at": 0,
+          "end": 11.6,
+          "narrAt": 2,
+          "narrEnd": 10.8,
+          "sentences": "3/3",
+          "tour": {
+            "from": 63.426,
+            "to": 73.324
+          }
+        }
+      ],
+      "pads": [
+        {
+          "t0": 11.6,
+          "t1": 11.95,
+          "to": "end"
+        }
+      ],
+      "end": {
+        "t0": 11.95,
+        "t1": 15.467,
+        "panelAt": 12.15
+      }
+    },
+    "notes": [],
+    "hash": "596f9beb7fb83c70394d4fa7d56c1a9a967eac7a7cc6bc834ce373ef626ea2a9",
+    "verdict": "Revise",
+    "issue": "The invoice hook/caption inherits the title/search payoff mismatch; it does not establish a real Paperless operation.",
+    "recommendation": "Use the revised supplied-household-scan/found-invoice action, preserving its app/chips, scripted disclosures and See Companion Core CTA."
+  },
+  {
+    "family": "moreau",
+    "id": "moreau-etienne",
+    "member": "etienne",
+    "name": "Etienne",
+    "archetype": "builder",
+    "status": "ready",
+    "hook": {
+      "beat": "gardenroom-repos",
+      "kind": "title",
+      "text": "A door sticks in Etienne’s game",
+      "rule": "flagged"
+    },
+    "beats": [
+      "gardenroom-repos"
+    ],
+    "captions": [
+      "A playtester finds a door that won’t open. From the chaise, Etienne logs the bug in Forgejo and keeps the fix alongside it on the Core."
+    ],
+    "chips": [
+      "Forgejo",
+      "alternative to GitHub"
+    ],
+    "apps": [
+      {
+        "id": "forgejo",
+        "replaces": [
+          "GitHub"
+        ]
+      }
+    ],
+    "disclosures": [
+      "fictional-family",
+      "scripted-scenes",
+      "stylised-art",
+      "names-owners"
+    ],
+    "cta": {
+      "label": "See Companion Core",
+      "url": "https://ci.computer/core"
+    },
+    "aspects": [
+      "9x16",
+      "1x1",
+      "4x5",
+      "16x9"
+    ],
+    "durationS": 17.066666666666666,
+    "frames": 512,
+    "timeline": {
+      "parts": [
+        {
+          "beat": "gardenroom-repos",
+          "kind": "hook",
+          "at": 0,
+          "end": 13.2,
+          "narrAt": 2,
+          "narrEnd": 12.4,
+          "sentences": "2/2",
+          "tour": {
+            "from": 181.593,
+            "to": 193.091
+          }
+        }
+      ],
+      "pads": [
+        {
+          "t0": 13.2,
+          "t1": 13.55,
+          "to": "end"
+        }
+      ],
+      "end": {
+        "t0": 13.55,
+        "t1": 17.067,
+        "panelAt": 13.75
+      }
+    },
+    "notes": [],
+    "hash": "28a5838873682510050cc5ce4ef2a02ff9459989dccadc556f32ae77dcc1ba2e",
+    "verdict": "Revise",
+    "issue": "The saved fix needs a consistent state against the family close; the chaise gives setting rather than a repository screen.",
+    "recommendation": "Carry a proposed-patch or consistently completed-fix state into the source caption. Preserve Forgejo/GitHub mapping and existing Core CTA."
+  },
+  {
+    "family": "moreau",
+    "id": "moreau-hugo",
+    "member": "hugo",
+    "name": "Hugo",
+    "archetype": "gamer",
+    "status": "ready",
+    "hook": {
+      "beat": "hugo-play",
+      "kind": "title",
+      "text": "Hugo opens his Steam library",
+      "rule": "flagged"
+    },
+    "beats": [
+      "hugo-play"
+    ],
+    "captions": [
+      "From his bed, Hugo opens Steam in a browser. Steam Headless runs the session on the Core, where his games are installed."
+    ],
+    "chips": [
+      "Steam Headless",
+      "alternative to GeForce Now"
+    ],
+    "apps": [
+      {
+        "id": "steam-headless",
+        "replaces": [
+          "GeForce Now"
+        ]
+      }
+    ],
+    "disclosures": [
+      "fictional-family",
+      "scripted-scenes",
+      "stylised-art",
+      "names-owners"
+    ],
+    "cta": {
+      "label": "See Companion Core",
+      "url": "https://ci.computer/core"
+    },
+    "aspects": [
+      "9x16",
+      "1x1",
+      "4x5",
+      "16x9"
+    ],
+    "durationS": 15.466666666666667,
+    "frames": 464,
+    "timeline": {
+      "parts": [
+        {
+          "beat": "hugo-play",
+          "kind": "hook",
+          "at": 0,
+          "end": 11.6,
+          "narrAt": 2,
+          "narrEnd": 10.8,
+          "sentences": "2/2",
+          "tour": {
+            "from": 229.61,
+            "to": 241.21
+          }
+        }
+      ],
+      "pads": [
+        {
+          "t0": 11.6,
+          "t1": 11.95,
+          "to": "end"
+        }
+      ],
+      "end": {
+        "t0": 11.95,
+        "t1": 15.467,
+        "panelAt": 12.15
+      }
+    },
+    "notes": [],
+    "hash": "5a5771d83de4c8662ea4291fe21a4a9cc7ba9cb0bf7155858f1d1ba6dcc1cf28",
+    "verdict": "Verify",
+    "issue": "Game/device compatibility remains unverified. The ad manifest's abbreviated fields do not establish note loss; source/card note propagation is already supported.",
+    "recommendation": "Retain the source hardware/account caveat and home-network task scope in regenerated views. Do not claim a tested game, frame rate, universal compatibility or savings."
+  },
+  {
+    "family": "moreau",
+    "id": "moreau-lea",
+    "member": "lea",
+    "name": "Lea",
+    "archetype": "learner",
+    "status": "ready",
+    "hook": {
+      "beat": "lea-saved-article",
+      "kind": "title",
+      "text": "What makes a balloon rise?",
+      "rule": "flagged"
+    },
+    "beats": [
+      "lea-saved-article"
+    ],
+    "captions": [
+      "Lea remembers an article about hot-air balloons. For her science homework, she opens the copy Readeck saved on the Core."
+    ],
+    "chips": [
+      "Readeck",
+      "alternative to Instapaper"
+    ],
+    "apps": [
+      {
+        "id": "readeck",
+        "replaces": [
+          "Instapaper"
+        ]
+      }
+    ],
+    "disclosures": [
+      "fictional-family",
+      "scripted-scenes",
+      "stylised-art",
+      "names-owners"
+    ],
+    "cta": {
+      "label": "See Companion Core",
+      "url": "https://ci.computer/core"
+    },
+    "aspects": [
+      "9x16",
+      "1x1",
+      "4x5",
+      "16x9"
+    ],
+    "durationS": 15,
+    "frames": 450,
+    "timeline": {
+      "parts": [
+        {
+          "beat": "lea-saved-article",
+          "kind": "hook",
+          "at": 0,
+          "end": 10.8,
+          "narrAt": 2,
+          "narrEnd": 10,
+          "sentences": "2/2",
+          "tour": {
+            "from": 289.897,
+            "to": 298.995
+          }
+        }
+      ],
+      "pads": [
+        {
+          "t0": 10.8,
+          "t1": 11.15,
+          "to": "end"
+        }
+      ],
+      "end": {
+        "t0": 11.15,
+        "t1": 15,
+        "panelAt": 11.35
+      }
+    },
+    "notes": [],
+    "hash": "28df02cef349c817fe3121a94eb68b04a349ce2f0bb4383f140ac03c330451e7",
+    "verdict": "Keep",
+    "issue": "The saved science-article hook and Lea's homework purpose fit; no physical balloon or app demo is expected.",
+    "recommendation": "Keep the prior-save premise, Readeck/Instapaper task mapping, existing Core CTA and scripted disclosures."
+  },
+  {
+    "family": "quintero",
+    "id": "quintero-marisol",
+    "member": "marisol",
+    "name": "Marisol",
+    "archetype": "organiser",
+    "status": "ready",
+    "hook": {
+      "beat": "dining-forms",
+      "kind": "title",
+      "text": "Searchable school forms",
+      "rule": "flagged"
+    },
+    "beats": [
+      "dining-forms"
+    ],
+    "captions": [
+      "Marisol kept school forms in Evernote. Now Paperless-ngx reads and tags the scans on her Core. She can search them from the table."
+    ],
+    "chips": [
+      "Paperless-ngx",
+      "alternative to Evernote"
+    ],
+    "apps": [
+      {
+        "id": "paperless",
+        "replaces": [
+          "Evernote"
+        ]
+      }
+    ],
+    "disclosures": [
+      "fictional-family",
+      "scripted-scenes",
+      "stylised-art",
+      "names-owners"
+    ],
+    "cta": {
+      "label": "See Companion Core",
+      "url": "https://ci.computer/core"
+    },
+    "aspects": [
+      "9x16",
+      "1x1",
+      "4x5",
+      "16x9"
+    ],
+    "durationS": 15.866666666666667,
+    "frames": 476,
+    "timeline": {
+      "parts": [
+        {
+          "beat": "dining-forms",
+          "kind": "hook",
+          "at": 0,
+          "end": 12,
+          "narrAt": 2,
+          "narrEnd": 11.2,
+          "sentences": "3/3",
+          "tour": {
+            "from": 133.92,
+            "to": 144.218
+          }
+        }
+      ],
+      "pads": [
+        {
+          "t0": 12,
+          "t1": 12.35,
+          "to": "end"
+        }
+      ],
+      "end": {
+        "t0": 12.35,
+        "t1": 15.867,
+        "panelAt": 12.55
+      }
+    },
+    "notes": [],
+    "hash": "d54d650fa7df252f81a152f63127c8be53c790cc108334015292d70f168e0c2b",
+    "verdict": "Revise",
+    "issue": "The one-beat Searchable school forms plan inherits the unqualified OCR/tagging payoff. Her role and Evernote comparison fit; status ready and the table image are not evidence that a document was processed.",
+    "recommendation": "Use Marisol importing/checking/retrieving a form, preserving the existing app, selected beat and See Companion Core CTA. Let the owner regenerate and review media after any approved copy pass."
+  },
+  {
+    "family": "quintero",
+    "id": "quintero-andres",
+    "member": "andres",
+    "name": "Andres",
+    "archetype": "builder",
+    "status": "ready",
+    "hook": {
+      "beat": "den-repo",
+      "kind": "title",
+      "text": "Andres tracks his script changes",
+      "rule": "flagged"
+    },
+    "beats": [
+      "den-repo"
+    ],
+    "captions": [
+      "From the den sofa, Andres saves the scripts he writes for the house in Forgejo. He keeps the code and its issues together on the Core."
+    ],
+    "chips": [
+      "Forgejo",
+      "alternative to GitHub"
+    ],
+    "apps": [
+      {
+        "id": "forgejo",
+        "replaces": [
+          "GitHub"
+        ]
+      }
+    ],
+    "disclosures": [
+      "fictional-family",
+      "scripted-scenes",
+      "stylised-art",
+      "names-owners"
+    ],
+    "cta": {
+      "label": "See Companion Core",
+      "url": "https://ci.computer/core"
+    },
+    "aspects": [
+      "9x16",
+      "1x1",
+      "4x5",
+      "16x9"
+    ],
+    "durationS": 17.066666666666666,
+    "frames": 512,
+    "timeline": {
+      "parts": [
+        {
+          "beat": "den-repo",
+          "kind": "hook",
+          "at": 0,
+          "end": 13.2,
+          "narrAt": 2,
+          "narrEnd": 12.4,
+          "sentences": "2/2",
+          "tour": {
+            "from": 283.105,
+            "to": 294.603
+          }
+        }
+      ],
+      "pads": [
+        {
+          "t0": 13.2,
+          "t1": 13.55,
+          "to": "end"
+        }
+      ],
+      "end": {
+        "t0": 13.55,
+        "t1": 17.067,
+        "panelAt": 13.75
+      }
+    },
+    "notes": [],
+    "hash": "fba86de68485388bf2a7f3d751edb688025eb319445f447099ab0f873721a223",
+    "verdict": "Keep",
+    "issue": "The home-scripts/Forgejo plan fits Andres's devops interests and actual sofa setting. No current local render is established by the supplied inventory; Keep is an editorial judgment on the plan.",
+    "recommendation": "Keep code/issue hosting and the existing GitHub comparison/CTA without expanding to CI, remote access or deployment claims."
+  },
+  {
+    "family": "quintero",
+    "id": "quintero-camila",
+    "member": "camila",
+    "name": "Camila",
+    "archetype": "learner",
+    "status": "ready",
+    "hook": {
+      "beat": "camila-pages",
+      "kind": "title",
+      "text": "Camila sorts her bee research",
+      "rule": "flagged"
+    },
+    "beats": [
+      "camila-pages"
+    ],
+    "captions": [
+      "At her desk, Camila tags each page in Linkwarden by topic. When she needs the one about the queen, she can open the saved PDF."
+    ],
+    "chips": [
+      "Linkwarden",
+      "alternative to Raindrop.io"
+    ],
+    "apps": [
+      {
+        "id": "linkwarden",
+        "replaces": [
+          "Raindrop.io"
+        ]
+      }
+    ],
+    "disclosures": [
+      "fictional-family",
+      "scripted-scenes",
+      "stylised-art",
+      "names-owners"
+    ],
+    "cta": {
+      "label": "See Companion Core",
+      "url": "https://ci.computer/core"
+    },
+    "aspects": [
+      "9x16",
+      "1x1",
+      "4x5",
+      "16x9"
+    ],
+    "durationS": 16.666666666666668,
+    "frames": 500,
+    "timeline": {
+      "parts": [
+        {
+          "beat": "camila-pages",
+          "kind": "hook",
+          "at": 0,
+          "end": 12.8,
+          "narrAt": 2,
+          "narrEnd": 12,
+          "sentences": "2/2",
+          "tour": {
+            "from": 204.873,
+            "to": 215.971
+          }
+        }
+      ],
+      "pads": [
+        {
+          "t0": 12.8,
+          "t1": 13.15,
+          "to": "end"
+        }
+      ],
+      "end": {
+        "t0": 13.15,
+        "t1": 16.667,
+        "panelAt": 13.35
+      }
+    },
+    "notes": [],
+    "hash": "0bae5d8883111f7ebc0a318a8652a4e1c5552dfa30c8995dfa932e4f9a420df2",
+    "verdict": "Keep",
+    "issue": "The bee-research hook, manual topic tags and saved PDF form a concrete child-learning task. Her desk is present; no link preservation operation or current ad render was reviewed.",
+    "recommendation": "Keep the task, existing Linkwarden comparison and Core CTA; retain already-preserved-file wording in any later edit."
+  },
+  {
+    "family": "quintero",
+    "id": "quintero-mateo",
+    "member": "mateo",
+    "name": "Mateo",
+    "archetype": "maker",
+    "status": "ready",
+    "hook": {
+      "beat": "mateo-paint",
+      "kind": "title",
+      "text": "A portrait of Mateo’s dragon",
+      "rule": "flagged"
+    },
+    "beats": [
+      "mateo-paint"
+    ],
+    "captions": [
+      "Mateo finishes a dragon at his easel. Marisol takes a photo, and LibrePhotos adds it to an album by date on the Core."
+    ],
+    "chips": [
+      "LibrePhotos",
+      "alternative to Google Photos"
+    ],
+    "apps": [
+      {
+        "id": "librephotos",
+        "replaces": [
+          "Google Photos"
+        ]
+      }
+    ],
+    "disclosures": [
+      "fictional-family",
+      "scripted-scenes",
+      "stylised-art",
+      "names-owners"
+    ],
+    "cta": {
+      "label": "See Companion Core",
+      "url": "https://ci.computer/core"
+    },
+    "aspects": [
+      "9x16",
+      "1x1",
+      "4x5",
+      "16x9"
+    ],
+    "durationS": 15.866666666666667,
+    "frames": 476,
+    "timeline": {
+      "parts": [
+        {
+          "beat": "mateo-paint",
+          "kind": "hook",
+          "at": 0,
+          "end": 12,
+          "narrAt": 2,
+          "narrEnd": 11.2,
+          "sentences": "2/2",
+          "tour": {
+            "from": 248.197,
+            "to": 258.495
+          }
+        }
+      ],
+      "pads": [
+        {
+          "t0": 12,
+          "t1": 12.35,
+          "to": "end"
+        }
+      ],
+      "end": {
+        "t0": 12.35,
+        "t1": 15.867,
+        "panelAt": 12.55
+      }
+    },
+    "notes": [],
+    "hash": "304c619a0601743c8ad3d5ac04788890c69c14871d6320010aa505decab57c85",
+    "verdict": "Revise",
+    "issue": "The creative hook fits Mateo, but the current captions omit the photo's route to LibrePhotos and promise album membership from taking it. The frame supports an easel, not a recognisable dragon, automatic upload or an album result.",
+    "recommendation": "Make Marisol's import and album choice explicit while keeping the narrated dragon and existing app/scene/CTA. Review a later regenerated ad separately from this script recommendation."
+  },
+  {
+    "family": "nguyen",
+    "id": "nguyen-linh",
+    "member": "linh",
+    "name": "Linh",
+    "archetype": "organiser",
+    "status": "ready",
+    "hook": {
+      "beat": "dining-vault",
+      "kind": "title",
+      "text": "Linh finds the forgotten password",
+      "rule": "flagged"
+    },
+    "beats": [
+      "dining-vault"
+    ],
+    "captions": [
+      "Mai forgets her reading-site password. Linh finds it in VaultWarden, a vault the family hosts on the Core. It works with the Bitwarden apps."
+    ],
+    "chips": [
+      "VaultWarden",
+      "alternative to LastPass"
+    ],
+    "apps": [
+      {
+        "id": "vaultwarden",
+        "replaces": [
+          "LastPass"
+        ]
+      }
+    ],
+    "disclosures": [
+      "fictional-family",
+      "scripted-scenes",
+      "stylised-art",
+      "names-owners"
+    ],
+    "cta": {
+      "label": "See Companion Core",
+      "url": "https://ci.computer/core"
+    },
+    "aspects": [
+      "9x16",
+      "1x1",
+      "4x5",
+      "16x9"
+    ],
+    "durationS": 16.266666666666666,
+    "frames": 488,
+    "timeline": {
+      "parts": [
+        {
+          "beat": "dining-vault",
+          "kind": "hook",
+          "at": 0,
+          "end": 12.4,
+          "narrAt": 2,
+          "narrEnd": 11.6,
+          "sentences": "3/3",
+          "tour": {
+            "from": 237.659,
+            "to": 248.357
+          }
+        }
+      ],
+      "pads": [
+        {
+          "t0": 12.4,
+          "t1": 12.75,
+          "to": "end"
+        }
+      ],
+      "end": {
+        "t0": 12.75,
+        "t1": 16.267,
+        "panelAt": 12.95
+      }
+    },
+    "notes": [],
+    "hash": "02199cea3075894191927ea114e1d8ca2c64aba597de55d5d0ad1ef4e337abd4",
+    "verdict": "Keep",
+    "issue": "The selected dining-vault hook and complete caption fit Linh's parental task. Generated ready status does not certify a real vault session.",
+    "recommendation": "Keep the stored-password retrieval, VaultWarden/LastPass mapping, compatibility wording and existing CTA/disclosures."
+  },
+  {
+    "family": "nguyen",
+    "id": "nguyen-duc",
+    "member": "duc",
+    "name": "Duc",
+    "archetype": "builder",
+    "status": "ready",
+    "hook": {
+      "beat": "garage-repo",
+      "kind": "title",
+      "text": "A weekend project for Duc",
+      "rule": "flagged"
+    },
+    "beats": [
+      "garage-repo"
+    ],
+    "captions": [
+      "Duc spends the week building cloud systems. On Saturday, beside his bike, he pushes his cycling script to Gitea on the Core."
+    ],
+    "chips": [
+      "Gitea",
+      "alternative to GitHub"
+    ],
+    "apps": [
+      {
+        "id": "gitea",
+        "replaces": [
+          "GitHub"
+        ]
+      }
+    ],
+    "disclosures": [
+      "fictional-family",
+      "scripted-scenes",
+      "stylised-art",
+      "names-owners"
+    ],
+    "cta": {
+      "label": "See Companion Core",
+      "url": "https://ci.computer/core"
+    },
+    "aspects": [
+      "9x16",
+      "1x1",
+      "4x5",
+      "16x9"
+    ],
+    "durationS": 15.466666666666667,
+    "frames": 464,
+    "timeline": {
+      "parts": [
+        {
+          "beat": "garage-repo",
+          "kind": "hook",
+          "at": 0,
+          "end": 11.6,
+          "narrAt": 2,
+          "narrEnd": 10.8,
+          "sentences": "2/2",
+          "tour": {
+            "from": 102.694,
+            "to": 112.592
+          }
+        }
+      ],
+      "pads": [
+        {
+          "t0": 11.6,
+          "t1": 11.95,
+          "to": "end"
+        }
+      ],
+      "end": {
+        "t0": 11.95,
+        "t1": 15.467,
+        "panelAt": 12.15
+      }
+    },
+    "notes": [],
+    "hash": "e1c2e745f6eb12caa55869ea504e510d07ddff7bb84e792a1978b7bb3af17dc2",
+    "verdict": "Revise",
+    "issue": "The garage-repo caption inherits the literal bicycle placement while its matched source pose shows the driveway and car.",
+    "recommendation": "Apply the same copy correction as cut 01, preserving Gitea, the hobby and selected exterior scene."
+  },
+  {
+    "family": "nguyen",
+    "id": "nguyen-mai",
+    "member": "mai",
+    "name": "Mai",
+    "archetype": "learner",
+    "status": "ready",
+    "hook": {
+      "beat": "kids-welcome",
+      "kind": "title",
+      "text": "A welcome for a new classmate",
+      "rule": "flagged"
+    },
+    "beats": [
+      "kids-welcome"
+    ],
+    "captions": [
+      "Mai wants the welcome sign in Portuguese. She tries LibreTranslate in place of Google Translate. The downloaded language model runs on the Core."
+    ],
+    "chips": [
+      "LibreTranslate",
+      "alternative to Google Translate"
+    ],
+    "apps": [
+      {
+        "id": "libretranslate",
+        "replaces": [
+          "Google Translate"
+        ]
+      }
+    ],
+    "disclosures": [
+      "fictional-family",
+      "scripted-scenes",
+      "stylised-art",
+      "names-owners"
+    ],
+    "cta": {
+      "label": "See Companion Core",
+      "url": "https://ci.computer/core"
+    },
+    "aspects": [
+      "9x16",
+      "1x1",
+      "4x5",
+      "16x9"
+    ],
+    "durationS": 15.866666666666667,
+    "frames": 476,
+    "timeline": {
+      "parts": [
+        {
+          "beat": "kids-welcome",
+          "kind": "hook",
+          "at": 0,
+          "end": 12,
+          "narrAt": 2,
+          "narrEnd": 11.2,
+          "sentences": "3/3",
+          "tour": {
+            "from": 292.495,
+            "to": 302.793
+          }
+        }
+      ],
+      "pads": [
+        {
+          "t0": 12,
+          "t1": 12.35,
+          "to": "end"
+        }
+      ],
+      "end": {
+        "t0": 12.35,
+        "t1": 15.867,
+        "panelAt": 12.55
+      }
+    },
+    "notes": [],
+    "hash": "aa16350cbd545166e960b72030ef8f93b0e22b4122523b015709e5e7ed340d1a",
+    "verdict": "Keep",
+    "issue": "The kids-welcome hook/caption fit a school-age learner helping welcome a classmate. Portuguese does not establish anyone's nationality or language biography.",
+    "recommendation": "Keep LibreTranslate's concrete purpose and downloaded-model scope, with optional typing/checking wording in the later copy pass."
+  },
+  {
+    "family": "nguyen",
+    "id": "nguyen-bao",
+    "member": "bao",
+    "name": "Bao",
+    "archetype": "maker",
+    "status": "ready",
+    "hook": {
+      "beat": "kids-bridge",
+      "kind": "title",
+      "text": "Bao sketches the marble run",
+      "rule": "flagged"
+    },
+    "beats": [
+      "kids-bridge"
+    ],
+    "captions": [
+      "At their desk, Bao sketches ramps in Excalidraw for the school fair. Mai adds labels so visitors can follow the marble’s path."
+    ],
+    "chips": [
+      "Excalidraw",
+      "alternative to Miro"
+    ],
+    "apps": [
+      {
+        "id": "excalidraw",
+        "replaces": [
+          "Miro"
+        ]
+      }
+    ],
+    "disclosures": [
+      "fictional-family",
+      "scripted-scenes",
+      "stylised-art",
+      "names-owners"
+    ],
+    "cta": {
+      "label": "See Companion Core",
+      "url": "https://ci.computer/core"
+    },
+    "aspects": [
+      "9x16",
+      "1x1",
+      "4x5",
+      "16x9"
+    ],
+    "durationS": 15.466666666666667,
+    "frames": 464,
+    "timeline": {
+      "parts": [
+        {
+          "beat": "kids-bridge",
+          "kind": "hook",
+          "at": 0,
+          "end": 11.6,
+          "narrAt": 2,
+          "narrEnd": 10.8,
+          "sentences": "2/2",
+          "tour": {
+            "from": 280.582,
+            "to": 290.48
+          }
+        }
+      ],
+      "pads": [
+        {
+          "t0": 11.6,
+          "t1": 11.95,
+          "to": "end"
+        }
+      ],
+      "end": {
+        "t0": 11.95,
+        "t1": 15.467,
+        "panelAt": 12.15
+      }
+    },
+    "notes": [],
+    "hash": "e7abffb0f77cc2d101eccc964ee2b9ad4e8b78b1ac8d2b082aa65baf8fa5f7d6",
+    "verdict": "Keep",
+    "issue": "The kids-bridge sketch and Mai's labels suit the maker role and actual shared desk. The existing empty-whiteboard media is not their drawing.",
+    "recommendation": "Keep the cooperative drawing task and Excalidraw/Miro comparison with the current disclosures/CTA."
+  },
+  {
+    "family": "hwang",
+    "id": "hwang-minjung",
+    "member": "minjung",
+    "name": "Minjung",
+    "archetype": "organiser",
+    "status": "ready",
+    "hook": {
+      "beat": "dining-manual",
+      "kind": "title",
+      "text": "A pool guide for guests",
+      "rule": "flagged"
+    },
+    "beats": [
+      "dining-manual"
+    ],
+    "captions": [
+      "At the glass table, Minjung writes a guest manual in BookStack. Page one covers the water shutoff and restarting the pool pump."
+    ],
+    "chips": [
+      "BookStack",
+      "alternative to Notion"
+    ],
+    "apps": [
+      {
+        "id": "bookstack",
+        "replaces": [
+          "Notion"
+        ]
+      }
+    ],
+    "disclosures": [
+      "fictional-family",
+      "scripted-scenes",
+      "stylised-art",
+      "names-owners"
+    ],
+    "cta": {
+      "label": "See Companion Core",
+      "url": "https://ci.computer/core"
+    },
+    "aspects": [
+      "9x16",
+      "1x1",
+      "4x5",
+      "16x9"
+    ],
+    "durationS": 15.466666666666667,
+    "frames": 464,
+    "timeline": {
+      "parts": [
+        {
+          "beat": "dining-manual",
+          "kind": "hook",
+          "at": 0,
+          "end": 11.6,
+          "narrAt": 2,
+          "narrEnd": 10.8,
+          "sentences": "2/2",
+          "tour": {
+            "from": 146.026,
+            "to": 155.924
+          }
+        }
+      ],
+      "pads": [
+        {
+          "t0": 11.6,
+          "t1": 11.95,
+          "to": "end"
+        }
+      ],
+      "end": {
+        "t0": 11.95,
+        "t1": 15.467,
+        "panelAt": 12.15
+      }
+    },
+    "notes": [],
+    "hash": "dc484c598bf4198fbf1a6195f86dcd921213e030e7258594d6d2930171be7165",
+    "verdict": "Keep",
+    "issue": "The ad uses the pool-manual part with BookStack/Notion chips, matching Minjung's household task and the glass table.",
+    "recommendation": "Keep the hook, human writer and Core destination; no guest-business identity or pump-control integration is needed."
+  },
+  {
+    "family": "hwang",
+    "id": "hwang-jiho",
+    "member": "jiho",
+    "name": "Jiho",
+    "archetype": "builder",
+    "status": "ready",
+    "hook": {
+      "beat": "garden-otter",
+      "kind": "title",
+      "text": "Who moved the cushion?",
+      "rule": "flagged"
+    },
+    "beats": [
+      "garden-otter"
+    ],
+    "captions": [
+      "Another cushion in the pool. Jiho chose Frigate over Ring to record terrace footage on his Core. He replays the clip. An otter."
+    ],
+    "chips": [
+      "Frigate",
+      "alternative to Ring"
+    ],
+    "apps": [
+      {
+        "id": "frigate",
+        "replaces": [
+          "Ring"
+        ]
+      }
+    ],
+    "disclosures": [
+      "fictional-family",
+      "scripted-scenes",
+      "stylised-art",
+      "names-owners"
+    ],
+    "cta": {
+      "label": "See Companion Core",
+      "url": "https://ci.computer/core"
+    },
+    "aspects": [
+      "9x16",
+      "1x1",
+      "4x5",
+      "16x9"
+    ],
+    "durationS": 15.866666666666667,
+    "frames": 476,
+    "timeline": {
+      "parts": [
+        {
+          "beat": "garden-otter",
+          "kind": "hook",
+          "at": 0,
+          "end": 12,
+          "narrAt": 2,
+          "narrEnd": 11.2,
+          "sentences": "4/4",
+          "tour": {
+            "from": 223.948,
+            "to": 233.996
+          }
+        }
+      ],
+      "pads": [
+        {
+          "t0": 12,
+          "t1": 12.35,
+          "to": "end"
+        }
+      ],
+      "end": {
+        "t0": 12.35,
+        "t1": 15.867,
+        "panelAt": 12.55
+      }
+    },
+    "notes": [],
+    "hash": "a6c49dca682512d19105e539c48fdf535d220d7b5601cca52f013568550ae223",
+    "verdict": "Keep",
+    "issue": "The ad uses the earlier terrace clip; Jiho identifies the animal. It does not promise a species detector or live camera demo.",
+    "recommendation": "Keep that human role and Frigate recording-task comparison; retain setup questions as verification limits."
+  },
+  {
+    "family": "hwang",
+    "id": "hwang-yuna",
+    "member": "yuna",
+    "name": "Yuna",
+    "archetype": "learner",
+    "status": "ready",
+    "hook": {
+      "beat": "kids-otter",
+      "kind": "title",
+      "text": "Yuna hears her otter story",
+      "rule": "flagged"
+    },
+    "beats": [
+      "kids-otter"
+    ],
+    "captions": [
+      "Yuna writes three lines about the otter and the cushion. Kokoro reads them aloud from the Core. She changes the last line to make it funnier."
+    ],
+    "chips": [
+      "Kokoro"
+    ],
+    "apps": [
+      {
+        "id": "kokoro",
+        "replaces": []
+      }
+    ],
+    "disclosures": [
+      "fictional-family",
+      "scripted-scenes",
+      "stylised-art"
+    ],
+    "cta": {
+      "label": "See Companion Core",
+      "url": "https://ci.computer/core"
+    },
+    "aspects": [
+      "9x16",
+      "1x1",
+      "4x5",
+      "16x9"
+    ],
+    "durationS": 17.066666666666666,
+    "frames": 512,
+    "timeline": {
+      "parts": [
+        {
+          "beat": "kids-otter",
+          "kind": "hook",
+          "at": 0,
+          "end": 13.2,
+          "narrAt": 2,
+          "narrEnd": 12.4,
+          "sentences": "3/3",
+          "tour": {
+            "from": 304.337,
+            "to": 315.835
+          }
+        }
+      ],
+      "pads": [
+        {
+          "t0": 13.2,
+          "t1": 13.55,
+          "to": "end"
+        }
+      ],
+      "end": {
+        "t0": 13.55,
+        "t1": 17.067,
+        "panelAt": 13.75
+      }
+    },
+    "notes": [],
+    "hash": "01bd6064260696fe62228db0ed6bfdcccefec733695d35717712fb5e8ff4ef20",
+    "verdict": "Keep",
+    "issue": "The ad preserves Yuna's three-line story and self-directed final-line change. Kokoro is a speech product, not a persona.",
+    "recommendation": "Keep the child as author and the Core CTA; do not introduce chat-model use or automated storytelling."
+  }
+]

@@ -1,0 +1,101 @@
+{
+  "cases": [
+    {
+      "option": "floating",
+      "mode": "small-mobile",
+      "height": 740,
+      "stage": 740,
+      "overflowX": false,
+      "overflowY": false,
+      "card": {
+        "x": 16,
+        "y": 252.03125,
+        "w": 328,
+        "h": 383.96875
+      },
+      "scrolls": false,
+      "moreAndPrivacyOpen": true
+    },
+    {
+      "option": "floating",
+      "mode": "landscape",
+      "height": 390,
+      "stage": 390,
+      "overflowX": false,
+      "overflowY": false,
+      "card": {
+        "x": 16,
+        "y": 88,
+        "w": 812,
+        "h": 198
+      },
+      "scrolls": true,
+      "moreAndPrivacyOpen": true
+    },
+    {
+      "option": "split",
+      "mode": "small-mobile",
+      "height": 740,
+      "stage": 740,
+      "overflowX": false,
+      "overflowY": false,
+      "card": {
+        "x": 0,
+        "y": 222,
+        "w": 360,
+        "h": 518
+      },
+      "scrolls": false,
+      "moreAndPrivacyOpen": true
+    },
+    {
+      "option": "split",
+      "mode": "landscape",
+      "height": 390,
+      "stage": 390,
+      "overflowX": false,
+      "overflowY": false,
+      "card": {
+        "x": 0,
+        "y": 117,
+        "w": 844,
+        "h": 273
+      },
+      "scrolls": true,
+      "moreAndPrivacyOpen": true
+    },
+    {
+      "option": "dock",
+      "mode": "small-mobile",
+      "height": 740,
+      "stage": 740,
+      "overflowX": false,
+      "overflowY": false,
+      "card": {
+        "x": 0,
+        "y": 285.671875,
+        "w": 360,
+        "h": 366.328125
+      },
+      "scrolls": false,
+      "moreAndPrivacyOpen": true
+    },
+    {
+      "option": "dock",
+      "mode": "landscape",
+      "height": 390,
+      "stage": 390,
+      "overflowX": false,
+      "overflowY": false,
+      "card": {
+        "x": 0,
+        "y": 88,
+        "w": 844,
+        "h": 214
+      },
+      "scrolls": true,
+      "moreAndPrivacyOpen": true
+    }
+  ],
+  "fullscreenBrowserApi": true
+}

@@ -1,0 +1,572 @@
+{
+  "family": "salazar",
+  "home": "Payorote",
+  "sourceHome": "payorote",
+  "overview": "The 23-stop tour gives Valeria a coherent print-making business and Rafael credible development work, with shared shopping, chores, art viewing and a planned ride. The actual treehouse rooms support the story. The clearest editorial changes are removing personal agent identities, narrowing n8n’s inherited privacy wording and aligning the closing with its Core CTA. Browser handoff, vector-file persistence, ride-file transfer and connected-device setup remain Verify. These are script/configuration boundaries, not demonstrated product failures or reasons to change apps, scenes or controls.",
+  "strengths": [
+    "Valeria’s drawing, canvas photos, catalogue draft, framing order and colour notes fit a painter who sells prints. Rafael’s release tag, library reading, test, timesheets and proposal fit a freelance developer.",
+    "The partners help each other without losing their own work: Rafael prepares the catalogue page, Valeria checks the print presentation and reads his proposal aloud, and both add shopping items and share chores.",
+    "The OpenClaw jobs are bounded errands: read release pages or prepare a form. Rafael chooses upgrades and Valeria checks fields and submits. The existing website-internet notes are present in both relevant standalone cuts.",
+    "Open WebUI supplies a suggested test that Rafael runs in declared JupyterLab. The human execution step is already present; this is not a claimed automatic connection or an agent deploying a repair.",
+    "The WordPress page is explicitly a draft on the Core, with no public storefront, payments or remote reachability claim. PairDrop and Mazanoke have distinct transfer and image-resizing jobs.",
+    "Both sheets and selected full frames support the Core’s own nook desk, hearth-room furniture, kitchen counter/fridge, loft easel/writing desk, deck planter and meadow bench. The geometric painting is studio context, not a digital-app demonstration.",
+    "March, Saturday, Sunday and the planned Friday ride are separate routine examples, not a contradictory single day. There is no authored family.day array or profile.bio in the current source.",
+    "All ten exact derived cuts retain fictional/scripted/stylised disclosures. Their actual per-part notes and chips were inspected rather than inferred from another export."
+  ],
+  "sources": [
+    {
+      "label": "OpenClaw: browser profiles and human handoff",
+      "url": "https://docs.openclaw.ai/tools/browser/profiles",
+      "verifies": "Managed browser profiles support isolated browsing, while current documentation describes a Browser panel with Take control for a person’s form steps. This establishes a possible handoff, not availability in the inspected pinned Hub build or compatibility with the fictional framer’s site."
+    },
+    {
+      "label": "n8n: control telemetry on self-hosted instances",
+      "url": "https://docs.n8n.io/deploy/host-n8n/configure-n8n/security/control-telemetry.md",
+      "verifies": "Self-hosted n8n enables diagnostic telemetry by default unless configured otherwise. Local hosting alone is insufficient for an absolute nothing-leaves boundary. This does not establish the packing-slip workflow, its endpoints or its output destination."
+    },
+    {
+      "label": "Home Assistant: local operation and cloud-dependent devices",
+      "url": "https://www.home-assistant.io/faq/works-without-internet/",
+      "verifies": "Home Assistant can run locally; device integrations that require a vendor cloud still depend on that service. Compatible local devices support the scene premise, but the photographed lamp and TV are not evidence of configured network control."
+    },
+    {
+      "label": "Endurain: recorded activities, routes and comparison metrics",
+      "url": "https://docs.endurain.com/features/activities/",
+      "verifies": "Endurain imports recorded activity files and shows routes, distances and other recorded metrics. Comparing past rides fits its target. The documentation does not establish a direct Endurain-to-Wanderer connection or the exact export UI of Hub’s pinned v0.17.7."
+    },
+    {
+      "label": "Wanderer: route import, cycling routes and waypoints",
+      "url": "https://wanderer.to/use/create-a-trail",
+      "verifies": "Wanderer accepts GPS files, supports cycling route editing and adding waypoints. Its default routing service is external. The Hub package likewise names public routing/geocoding endpoints; the household’s imported route and installed editing flow were not tested."
+    },
+    {
+      "label": "Inkscape: tracing an imported image",
+      "url": "https://inkscape-manuals.readthedocs.io/en/latest/tracing-an-image.html",
+      "verifies": "A suitable imported bitmap can be traced into editable vector paths. This supports a digitised sketch as input; it does not turn the physical easel painting into an input file or establish where the exported vector is durably stored."
+    },
+    {
+      "label": "Kasm: persistent data, profiles and volume mappings",
+      "url": "https://docs.kasm.com/docs/how-to/data-storage/persistent-data",
+      "verifies": "Kasm documents explicit profiles or host volume mappings for persistence beyond ephemeral sessions. This is deployment context, not proof that Hub uses Workspaces session destruction or that its Inkscape files are lost. The inspected app manifest declares no project volume, so its durable destination remains Verify."
+    }
+  ],
+  "findings": [
+    {
+      "id": "salazar-01",
+      "priority": "P1",
+      "location": "members[].companion; ftue-hello; nook-aspen; loft-hazel; author notes; derived cuts 04/05 and film",
+      "issue": "Hazel and Aspen remain personal agent identities with personality arrays. Captions, the greeting’s self-identification and the final author note still use those identities, even though the visible badge labels the speaker generically as the agent.",
+      "recommendation": "Remove companion name/personality keys and all personal-agent references in prose, titles, dialogue and notes. Use the agent or the product name OpenClaw. Preserve human names, bounded operational jobs/limits, runtime/voice/memory, attribution and stable legacy beat IDs.",
+      "evidence": [
+        "content/families/salazar.json:28",
+        "content/families/salazar.json:31",
+        "content/families/salazar.json:50",
+        "content/families/salazar.json:53",
+        "content/families/salazar.json:246",
+        "content/families/salazar.json:251",
+        "content/families/salazar.json:309",
+        "content/families/salazar.json:703",
+        "content/families/salazar.json:704",
+        "content/families/salazar.json:855",
+        "reference/story/family-audit-batch-05-2026-12-18/script-snapshot.json:2033",
+        "reference/story/family-audit-batch-05-2026-12-18/script-snapshot.json:2061"
+      ]
+    },
+    {
+      "id": "salazar-02",
+      "priority": "P2",
+      "location": "nook-flow.capability and popup; derived scene 07",
+      "issue": "The hidden capability promises data staying on the Core without limiting the workflow’s endpoints. The public claim about no connector service can reasonably distinguish a self-hosted flow from Zapier, but does not establish input, output, or data routing. The package supplies n8n and its database, not this packing-slip workflow.",
+      "recommendation": "Keep the Rafael-built workflow and Valeria’s print-order purpose. Name supplied order details and a checked packing-slip output; qualify the configured workflow in a short note. Scope the capability to local workflow execution and chosen connections rather than all data staying home. Add no savings, automatic shop integration or new service.",
+      "evidence": [
+        "content/families/salazar.json:367",
+        "content/families/salazar.json:378",
+        "../CI-Marketplace/apps/n8n/docker-compose.json:5",
+        "../CI-Marketplace/apps/n8n/docker-compose.json:67",
+        "../CI-Marketplace/apps/n8n/config.json:9",
+        "reference/story/family-audit-batch-05-2026-12-18/script-snapshot.json:2119"
+      ]
+    },
+    {
+      "id": "salazar-03",
+      "priority": "P2",
+      "location": "garden-ride: Endurain history to Wanderer planning",
+      "issue": "The two apps have sensible complementary jobs, but opening the shorter route in Wanderer omits how that ride’s route becomes available there. No native connection is declared. The inspected Wanderer package uses public routing/geocoding services; self-hosted storage would not establish offline or wholly local route planning.",
+      "recommendation": "Clarify that Valeria compares recorded rides in Endurain, then manually imports the chosen ride file into Wanderer or redraws that route before adding the existing boathouse stop. Keep the transfer method and pinned-version editing flow under Verify. Record external map/routing boundaries concisely in notes without inventing a connector or changing service comparisons.",
+      "evidence": [
+        "content/families/salazar.json:798",
+        "content/families/salazar.json:813",
+        "../CI-Marketplace/apps/endurain/config.json:14",
+        "../CI-Marketplace/apps/wanderer/config.json:12",
+        "../CI-Marketplace/apps/wanderer/docker-compose.json:37",
+        "/home/liam/Desktop/Featured family script review/Batch 05 - 2026-12-18/screenshots/salazar/frames.json:1698"
+      ]
+    },
+    {
+      "id": "salazar-04",
+      "priority": "P2",
+      "location": "loft-lines: digital input and vector-file destination; derived scene 03 and film",
+      "issue": "The vector-art task fits Valeria. An imported image can supply the pencil sketch, so the easel’s different painting is not a contradiction. The saved-on-Core line leaves the export destination implicit; the inspected Kasm Inkscape manifest declares no persistent project volume. This is a persistence question, not proof that saving fails.",
+      "recommendation": "Describe a digitised sketch as input and an explicit vector export. Retain an on-Core durable destination only if the installed file path/persistence is established; otherwise scope the line to exporting the vector file and retain verification in notes. Preserve the easel scene and do not claim it captures or digitises the physical painting.",
+      "evidence": [
+        "content/families/salazar.json:567",
+        "content/families/salazar.json:587",
+        "../CI-Marketplace/apps/inkscape/docker-compose.json:7",
+        "../CI-Marketplace/apps/inkscape/docker-compose.json:15",
+        "reference/story/family-audit-batch-05-2026-12-18/script-snapshot.json:2003",
+        "content/houses/payorote.json:1096",
+        "/home/liam/Desktop/Featured family script review/Batch 05 - 2026-12-18/screenshots/salazar/frames.json:1212"
+      ]
+    },
+    {
+      "id": "salazar-05",
+      "priority": "P2",
+      "location": "loft-hazel: supplied order list and manual submission from the agent browser",
+      "issue": "The profile job correctly limits form preparation to Valeria’s list, and the caption correctly reserves submission for her. The isolated cut does not name the supplied list. A usable review/submission handoff from the agent’s own browser is possible in current upstream documentation, but not verified in this pinned Hub package or against the framer’s site.",
+      "recommendation": "Retain form preparation from Valeria’s supplied list, her field-by-field review and her own send action. Make the supplied input explicit in the task caption; keep any compatible-site/reviewable-session qualification concise in a note. Preserve the existing website-internet disclosure. Do not assert automatic account access, checkout or a demonstrated handoff.",
+      "evidence": [
+        "content/families/salazar.json:30",
+        "content/families/salazar.json:38",
+        "content/families/salazar.json:704",
+        "content/families/salazar.json:708",
+        "../CI-Marketplace/apps/ci-openclaw/config.json:16",
+        "../CI-Marketplace/apps/ci-openclaw/docker-compose.json:6",
+        "reference/story/family-audit-batch-05-2026-12-18/script-snapshot.json:2033",
+        "/home/liam/Desktop/Featured family script review/Batch 05 - 2026-12-18/screenshots/salazar/frames.json:1455"
+      ]
+    },
+    {
+      "id": "salazar-06",
+      "priority": "P2",
+      "location": "living-scene and living-timelapse: the shared TV, lamp and media prerequisites",
+      "issue": "The no-cloud-account sentence is already limited to Home Assistant itself; it is not a confirmed claim that every device is cloud-free. Local bulb/TV control still needs compatible configured integrations. Jellyfin correctly plays Valeria’s own time-lapse, but its inherited hidden every-screen capability is unbounded; the library and TV client are unverified.",
+      "recommendation": "Keep both warm Saturday/art-viewing premises. Scope the Home Assistant scene to a compatible local bulb/TV with a short setup note, preserving the existing network-device/no-USB boundary. Scope Jellyfin capability to compatible devices and note the loaded time-lapse library/client. Do not require visible switches or a new demo, and do not add energy or subscription savings.",
+      "evidence": [
+        "content/families/salazar.json:429",
+        "content/families/salazar.json:441",
+        "content/families/salazar.json:461",
+        "content/families/salazar.json:478",
+        "content/families/salazar.json:853",
+        "../CI-Marketplace/apps/home-assistant/config.json:9",
+        "../CI-Marketplace/apps/home-assistant/docker-compose.json:15",
+        "../CI-Marketplace/apps/jellyfin/docker-compose.json:1",
+        "reference/story/family-audit-batch-05-2026-12-18/script-snapshot.json:2179",
+        "reference/story/family-audit-batch-05-2026-12-18/script-snapshot.json:2209",
+        "/home/liam/Desktop/Featured family script review/Batch 05 - 2026-12-18/screenshots/salazar/frames.json:888",
+        "/home/liam/Desktop/Featured family script review/Batch 05 - 2026-12-18/screenshots/salazar/frames.json:969"
+      ]
+    },
+    {
+      "id": "salazar-07",
+      "priority": "P2",
+      "location": "closing.body versus configured closing.cta and both character-ad CTAs",
+      "issue": "The closing explicitly invites visitors to browse the Hub store and pick apps, but the configured button is See Companion Core → https://ci.computer/core. Both character ads use that Core CTA. Shared alternatives/download links do not change the configured source destination.",
+      "recommendation": "Replace the store-shopping instruction with a concise invitation to explore Companion Core for the demonstrated print, client-work and household routines. Preserve the CTA label/URL and shared controls; leave the signoff to the engine.",
+      "evidence": [
+        "content/families/salazar.json:841",
+        "content/families/salazar.json:843",
+        "content/story/ads.json:6752",
+        "content/story/ads.json:6832",
+        "assets/story/popup.ts:727",
+        "assets/story/film/cut/plan.ts:318"
+      ]
+    }
+  ],
+  "stops": [
+    {
+      "id": "ftue-delivery",
+      "verdict": "Keep",
+      "characterFit": "Rafael carrying the parcel while Valeria clears their work surface is a warm shared setup.",
+      "appFit": "Core arrival is product setup, not proof of an app working.",
+      "sceneFit": "Sheets show the nook/work surface and entry context; the house provides the raised approach and Core’s own desk.",
+      "issue": "No contradiction; fictional people and a parcel need not be rendered.",
+      "recommendation": "Keep the named participants and existing entry-to-nook premise.",
+      "findings": []
+    },
+    {
+      "id": "ftue-unbox",
+      "verdict": "Keep",
+      "characterFit": "Valeria’s unpacking participation fits an adult partner setting up shared equipment.",
+      "appFit": "The box contents are authored product setup; this audit does not independently certify shipped contents.",
+      "sceneFit": "The Core sits on its desk in the nook; no second desk is invented.",
+      "issue": "The loose items are narrated, not demonstrated by the still.",
+      "recommendation": "Keep the unpacking action and existing product-content verification scope.",
+      "findings": []
+    },
+    {
+      "id": "ftue-plug-in",
+      "verdict": "Keep",
+      "characterFit": "The title attributes plugging in to Rafael and the body gives Valeria the button press.",
+      "appFit": "Wi-Fi startup is an authored onboarding premise.",
+      "sceneFit": "Core/desk framing fits; the view is not a physical network test.",
+      "issue": "First run is a phase header, so the named actions need no room-beat attribution correction.",
+      "recommendation": "Keep the named setup, wake emphasis and controls.",
+      "findings": []
+    },
+    {
+      "id": "ftue-join",
+      "verdict": "Keep",
+      "characterFit": "Valeria uses her phone to join the shared equipment.",
+      "appFit": "The phone rows describe network choices without claiming a third-party integration.",
+      "sceneFit": "The nook/Core view supports narrated phone use; a modelled handset is unnecessary.",
+      "issue": "No attribution issue in first-run copy and no live connection proof.",
+      "recommendation": "Keep the phone sequence and structure.",
+      "findings": []
+    },
+    {
+      "id": "ftue-pick",
+      "verdict": "Keep",
+      "characterFit": "Valeria chooses art tools and Rafael adds a code host; breakfast adds a natural shared pause.",
+      "appFit": "OpenClaw, Inkscape and Forgejo fit later tasks.",
+      "sceneFit": "The Core desk and phone card give coherent setup context.",
+      "issue": "The Rafael badge does not invalidate Valeria’s named first-run action. Installing is not the same as configuring every client or workflow.",
+      "recommendation": "Keep the warm setup and existing internet-install disclosure.",
+      "findings": []
+    },
+    {
+      "id": "ftue-hello",
+      "verdict": "Revise",
+      "characterFit": "Valeria initiating the conversation fits; a personal digital identity adds no functional purpose.",
+      "appFit": "OpenClaw chat is plausible, but the greeting invents a named persona.",
+      "sceneFit": "Core framing is appropriate. The generic agent badge does not remove the named body or say line.",
+      "issue": "Named title/body and spoken self-identification; selected for the film.",
+      "recommendation": "Use an unnamed functional greeting, retaining Valeria and all speaker/approval IDs.",
+      "findings": [
+        "salazar-01"
+      ]
+    },
+    {
+      "id": "nook-tag",
+      "verdict": "Keep",
+      "characterFit": "A freelance developer tagging an invoice-script release fits Rafael’s client work.",
+      "appFit": "Forgejo hosts code/history and tags. No runner, deployment or GitHub synchronisation is claimed.",
+      "sceneFit": "The Core’s own nook desk is visible.",
+      "issue": "A release tag is a source-control checkpoint, not established client delivery.",
+      "recommendation": "Keep the client motivation and tag; avoid expanding it into automatic delivery or CI.",
+      "findings": []
+    },
+    {
+      "id": "nook-aspen",
+      "verdict": "Revise",
+      "characterFit": "Reading public library release notes and Rafael choosing upgrades fit his work.",
+      "appFit": "OpenClaw browser reading is an errand, not an agent coding/deploying a fix.",
+      "sceneFit": "Nook room framing fits narrated browsing.",
+      "issue": "Agent name remains. The website-internet note is already present in source and exact derived cut.",
+      "recommendation": "Remove the persona and retain public release-note reading, Rafael’s decision and the existing disclosure.",
+      "findings": [
+        "salazar-01"
+      ]
+    },
+    {
+      "id": "nook-model",
+      "verdict": "Keep",
+      "characterFit": "Rafael investigating a short invoice with a test is a concrete developer purpose.",
+      "appFit": "Open WebUI suggests a test; Rafael runs it in declared JupyterLab. Package inference and notebook execution support the task class.",
+      "sceneFit": "The Core desk is visible, but its generic display is not a test result.",
+      "issue": "No automatic connection or universal correctness is claimed. Selected local model, supplied code/data and successful execution remain untested.",
+      "recommendation": "Keep the human-run test and missing-day example. If tightening wording, make review/copying into JupyterLab explicit without adding an integration.",
+      "findings": []
+    },
+    {
+      "id": "nook-flow",
+      "verdict": "Revise",
+      "characterFit": "Rafael building a workflow and Valeria using it for print packing fit both businesses.",
+      "appFit": "n8n suits technical workflow construction; this particular input/template/output is a configured possibility.",
+      "sceneFit": "Nook room/Core context fits. No packing-slip app or printer demo is shown or required.",
+      "issue": "Inherited all-data-local capability is too broad; actual workflow setup remains Verify.",
+      "recommendation": "Keep the shared work, name supplied order details and Valeria’s checked output, and scope connections/configuration in concise text.",
+      "findings": [
+        "salazar-02"
+      ]
+    },
+    {
+      "id": "nook-pdf",
+      "verdict": "Keep",
+      "characterFit": "Rafael combining timesheets with an invoice fits freelance client administration.",
+      "appFit": "Stirling-PDF’s merge task fits the narrow Acrobat comparison.",
+      "sceneFit": "Nook desk/room framing supports digital document work.",
+      "issue": "No automatic sending or timesheet import is asserted.",
+      "recommendation": "Keep the supplied PDF documents and manual merge into one attachment.",
+      "findings": []
+    },
+    {
+      "id": "living-scene",
+      "verdict": "Verify",
+      "characterFit": "Rafael making a joint lamp/TV scene fits the developer’s practical household interest.",
+      "appFit": "Home Assistant itself can run locally; compatible device integrations determine the actual scene’s behavior.",
+      "sceneFit": "Full desktop 12 shows the sofa and floor lamp; the TV exists in the same hearth room. All devices need not appear together.",
+      "issue": "The itself qualifier is sound. Configured bulb/TV compatibility was not demonstrated.",
+      "recommendation": "Keep the joint scene and qualifier, with a concise compatible-local-device prerequisite; do not infer smart internals from the modelled lamp.",
+      "findings": [
+        "salazar-06"
+      ]
+    },
+    {
+      "id": "living-timelapse",
+      "verdict": "Verify",
+      "characterFit": "Valeria sharing her own art time-lapse and Rafael asking to replay a passage is specific and affectionate.",
+      "appFit": "Jellyfin fits a prepared personal video library and compatible TV client.",
+      "sceneFit": "Sheets show the actual hearth-wall TV; a blank/generic screen is not playback evidence.",
+      "issue": "Narration correctly names her own film; hidden every-screen capability needs scoping.",
+      "recommendation": "Keep the blue-wash replay, scope compatible devices and retain library/client setup as Verify.",
+      "findings": [
+        "salazar-06"
+      ]
+    },
+    {
+      "id": "kitchen-pantry",
+      "verdict": "Keep",
+      "characterFit": "Valeria noticing oil and Rafael adding lemons share household care without assigning all chores to one partner.",
+      "appFit": "Grocy’s shared shopping list fits the AnyList comparison.",
+      "sceneFit": "The counter and oil-pair props support the kitchen context; no island is named.",
+      "issue": "No automatic inventory sensor, grocery ordering or invented saving is claimed.",
+      "recommendation": "Keep both partners’ additions and the concrete ingredients.",
+      "findings": []
+    },
+    {
+      "id": "kitchen-chores",
+      "verdict": "Keep",
+      "characterFit": "Rafael takes recycling while Valeria takes compost; both participate.",
+      "appFit": "Donetick recurring chores fit the Tody comparison.",
+      "sceneFit": "The fridge/kitchen view fits checking a list; bins can remain offscreen.",
+      "issue": "The caption claims neither NFC tapping nor outside-service notifications. No tag prop is required.",
+      "recommendation": "Keep the human chore list and Sunday division of tasks.",
+      "findings": []
+    },
+    {
+      "id": "loft-lines",
+      "verdict": "Verify",
+      "characterFit": "Vector preparation for print editions fits Valeria’s business and previous Illustrator use.",
+      "appFit": "Inkscape can trace an imported image; durable export location needs checking for the Kasm package.",
+      "sceneFit": "Full desktop 16 shows the real easel and geometric painting. A separate narrated pencil sketch need not be that painting or visibly animated.",
+      "issue": "Input digitisation can be stated clearly; the package’s persistent file destination remains unresolved.",
+      "recommendation": "Clarify imported sketch image and explicit vector export. Scope on-Core durability until the saved path is verified; keep the easel scene.",
+      "findings": [
+        "salazar-04"
+      ]
+    },
+    {
+      "id": "loft-photos",
+      "verdict": "Keep",
+      "characterFit": "Canvas photos and smaller catalogue copies fit Valeria’s print sales.",
+      "appFit": "PairDrop transfers files to her laptop; Mazanoke makes smaller copies in that browser. The two apps have distinct jobs.",
+      "sceneFit": "The actual loft writing desk is visible. Narrated phone/laptop use need not be modelled.",
+      "issue": "No automatic Core storage or PairDrop-to-Mazanoke integration is claimed.",
+      "recommendation": "Keep transfer, manual image selection/resizing and smaller copies; do not add server-storage claims.",
+      "findings": []
+    },
+    {
+      "id": "loft-shop",
+      "verdict": "Keep",
+      "characterFit": "Rafael helps with the catalogue and Valeria checks how her prints look.",
+      "appFit": "WordPress fits a page draft. Adding photos can be a manual upload; no public shop or payment system is claimed.",
+      "sceneFit": "The writing-desk anchor correctly selects the studio loft rather than the separate Tree Bedroom.",
+      "issue": "The authored local draft avoids the public-access issue already noted in the source.",
+      "recommendation": "Keep the draft and Valeria’s review; retain manual upload wording and no public-reachability promise.",
+      "findings": []
+    },
+    {
+      "id": "loft-hazel",
+      "verdict": "Revise",
+      "characterFit": "Valeria’s framing order fits her print business, and her final field check/send is essential.",
+      "appFit": "Preparing a form from her supplied list is supported in principle; actual site/session and human handoff remain Verify.",
+      "sceneFit": "Full desktop 19 shows the loft writing desk, not a live framer’s form. No rendered person or screen is required.",
+      "issue": "Personal agent name remains; the standalone part does not state the supplied list. Current upstream handoff capability does not certify the older pinned package.",
+      "recommendation": "Remove the persona, name her supplied list, preserve her review/send and internet note, and qualify a usable review/submission session briefly.",
+      "findings": [
+        "salazar-01",
+        "salazar-05"
+      ]
+    },
+    {
+      "id": "loft-notes",
+      "verdict": "Keep",
+      "characterFit": "Recording a colour mix for the next print is concrete painter knowledge.",
+      "appFit": "Obsidian supports local Markdown notes; the package has a persistent /config path.",
+      "sceneFit": "The easel, paint pots and green area of the displayed painting support the creative context.",
+      "issue": "No automatic colour sampling or generated-art operation is asserted.",
+      "recommendation": "Keep the manually recorded mix and normal persistent-vault assumption.",
+      "findings": []
+    },
+    {
+      "id": "garden-statement",
+      "verdict": "Keep",
+      "characterFit": "Rafael drafts a client proposal and Valeria helps by reading it aloud; both keep their own roles.",
+      "appFit": "LibreOffice in a browser fits; its /config mount can hold documents when saved there.",
+      "sceneFit": "The sheets show the deck/planter context. A handheld work device can be narrated offscreen.",
+      "issue": "No text-to-speech feature or automatic cross-app sharing is implied; Valeria reads aloud herself.",
+      "recommendation": "Keep the human reading and deliberate save; retain persistent-folder setup as a normal use assumption.",
+      "findings": []
+    },
+    {
+      "id": "garden-ride",
+      "verdict": "Verify",
+      "characterFit": "Planning a Friday ride is a sound leisure example for Valeria, without inventing health goals or cycling expertise.",
+      "appFit": "Endurain compares recorded activities; Wanderer imports/edits routes. The transfer and pinned route-editing workflow remain untested.",
+      "sceneFit": "Full desktop/mobile 22 clearly show the ground-level meadow bench, not the roof-terrace umbrella table. The fictional boathouse stop need not be a prop on this lot.",
+      "issue": "A direct app connection is not established; the current package routes/geocodes through outside services.",
+      "recommendation": "Make the manual file/drawing step explicit and retain the existing Friday/boathouse plan. Scope configuration and routing boundaries in notes.",
+      "findings": [
+        "salazar-03"
+      ]
+    },
+    {
+      "id": "outro-street",
+      "verdict": "Keep",
+      "characterFit": "The shared Core recap includes both businesses and their shopping list.",
+      "appFit": "The recap repeats existing file/repository/list tasks; it introduces no app.",
+      "sceneFit": "The exterior view coherently closes the treehouse tour.",
+      "issue": "Named human participation is valid in an outro. The separate closing instruction needs CTA alignment.",
+      "recommendation": "Keep the named recap and film selection; revise closing.body separately.",
+      "findings": [
+        "salazar-07"
+      ]
+    }
+  ],
+  "videos": [
+    {
+      "number": 1,
+      "id": "salazar-scene-01-nook-tag",
+      "verdict": "Keep",
+      "issue": "The exact single part fits Rafael’s source-control task and Core scene. It does not claim a CI run or delivery to the client.",
+      "recommendation": "Keep the release tag, Forgejo/GitHub chips, Core end CTA and script disclosures.",
+      "findings": []
+    },
+    {
+      "number": 2,
+      "id": "salazar-scene-02-kitchen-pantry",
+      "verdict": "Keep",
+      "issue": "Both partners contribute to a narrow shopping-list task. The counter/oil context is supported.",
+      "recommendation": "Keep the olive-oil/lemons handoff, Grocy/AnyList comparison and existing download CTA.",
+      "findings": []
+    },
+    {
+      "number": 3,
+      "id": "salazar-scene-03-loft-lines",
+      "verdict": "Verify",
+      "issue": "Artist/app fit is strong. The cut inherits the implicit sketch-image input and unresolved on-Core persistent export; its easel view is context, not a drawing demo.",
+      "recommendation": "Clarify digitised input and export while preserving the scene and Illustrator comparison. Retain persistence as Verify.",
+      "findings": [
+        "salazar-04"
+      ]
+    },
+    {
+      "number": 4,
+      "id": "salazar-scene-04-loft-hazel",
+      "verdict": "Revise",
+      "issue": "The exact hook/body retain the personal agent name. The existing website-internet note is present; it is not a missing renderer disclosure. Supplied list and browser handoff need scope.",
+      "recommendation": "Use an unnamed agent, explicitly supplied order list and Valeria’s final review/send. Preserve the note and existing download CTA.",
+      "findings": [
+        "salazar-01",
+        "salazar-05"
+      ]
+    },
+    {
+      "number": 5,
+      "id": "salazar-scene-05-nook-aspen",
+      "verdict": "Revise",
+      "issue": "The exact part names the agent but already carries the website-internet note. Public release-note reading and Rafael’s upgrade decision fit.",
+      "recommendation": "Remove the personal identity and keep the bounded read/summary/decide workflow and disclosure.",
+      "findings": [
+        "salazar-01"
+      ]
+    },
+    {
+      "number": 6,
+      "id": "salazar-scene-06-nook-model",
+      "verdict": "Keep",
+      "issue": "Rafael runs the suggested test in JupyterLab; this is a human step, not a stated automatic connection. The two existing comparison chips name Open WebUI/ChatGPT while JupyterLab is declared and named in text.",
+      "recommendation": "Keep the missing-day example. Optional copy tightening can name review/copying; do not add a third chip or promise model accuracy.",
+      "findings": []
+    },
+    {
+      "number": 7,
+      "id": "salazar-scene-07-nook-flow",
+      "verdict": "Revise",
+      "issue": "The excerpt inherits the custom packing-slip workflow premise and vague no-connector-service wording; the hidden capability supplies an overbroad local-data boundary.",
+      "recommendation": "Scope to supplied order details, configured connections and a checked output. Keep local n8n execution, the Zapier comparison and Core end CTA.",
+      "findings": [
+        "salazar-02"
+      ]
+    },
+    {
+      "number": 8,
+      "id": "salazar-scene-08-nook-pdf",
+      "verdict": "Keep",
+      "issue": "The manual merge of supplied timesheets into an invoice attachment fits Rafael and Stirling-PDF.",
+      "recommendation": "Keep the PDF task, narrow Acrobat comparison, existing download CTA and disclosures.",
+      "findings": []
+    },
+    {
+      "number": 9,
+      "id": "salazar-scene-09-living-scene",
+      "verdict": "Verify",
+      "issue": "The part says Home Assistant itself needs no cloud account; this is already narrower than a blanket device claim. Bulb/TV integration still needs compatible configuration.",
+      "recommendation": "Keep the qualifier and scene purpose; add concise local-device scope without claiming that furniture capture proves operation.",
+      "findings": [
+        "salazar-06"
+      ]
+    },
+    {
+      "number": 10,
+      "id": "salazar-scene-10-living-timelapse",
+      "verdict": "Verify",
+      "issue": "The exact part plays Valeria’s own time-lapse, which fits the wall-TV context. Actual library/client playback and inherited every-screen capability are not established.",
+      "recommendation": "Keep Rafael’s replay request, scope compatible-device capability and note prepared media/client prerequisites.",
+      "findings": [
+        "salazar-06"
+      ]
+    }
+  ],
+  "derivedAds": [
+    {
+      "id": "salazar-valeria",
+      "verdict": "Keep",
+      "issue": "The actual manifest selects kitchen-pantry alone, with both partners adding ingredients. This fits Valeria’s household role as well as her fuller art story; it need not duplicate her profession in every ad. The ready label and estimated 15.87-second timeline are not operation evidence.",
+      "recommendation": "Keep the shopping-list excerpt, existing Grocy/AnyList chips, Core CTA and fictional/scripted/stylised disclosures. Regenerate from approved source only when parent integrates copy.",
+      "findings": []
+    },
+    {
+      "id": "salazar-rafael",
+      "verdict": "Keep",
+      "issue": "The actual manifest selects nook-tag alone. The release checkpoint fits Rafael’s developer role; neither the excerpt nor its estimated 16.27-second timeline establishes client delivery or a voiced master.",
+      "recommendation": "Keep the Forgejo release tag, task-local GitHub comparison and existing Core CTA. Do not expand this into automatic CI/deployment.",
+      "findings": []
+    }
+  ],
+  "filmReview": {
+    "verdict": "Revise",
+    "issue": "The eight selected parts are ftue-delivery, ftue-plug-in, ftue-hello, nook-tag, kitchen-pantry, loft-lines, loft-hazel and outro-street. They balance both businesses with shared setup and shopping. The greeting/form personas and closing invitation need revision; Inkscape persistence and browser submission remain Verify. The plan is 88.826 estimated seconds and 207 source speech words including greeting, closing and engine signoff, not measured audio.",
+    "recommendation": "Keep the selected IDs, order, spatial path and affectionate setup/outro. Remove agent identities, clarify supplied/exported materials and browser handoff, and align the closing with Core. Aim for at most 205 words while retaining the 215-word ceiling. Parent can refresh timing; no new film or independently voiced scene masters are established."
+  },
+  "closingReview": {
+    "verdict": "Revise",
+    "issue": "The authored instruction is to browse the Companion Hub store and pick apps, while the configured CTA and both character-ad CTAs say See Companion Core and open https://ci.computer/core. Shared alternatives/download buttons are additional navigation, not a replacement for that source destination.",
+    "recommendation": "Invite viewers to explore Companion Core for their creative, client and household routines. Preserve the current label/URL and interaction controls, and leave the signoff to the engine."
+  },
+  "nextUpdate": [
+    "Resolve salazar-01 throughout companion records, greeting, task captions/dialogue and author notes. Preserve human names, operational boundaries, approval IDs and legacy beat IDs.",
+    "Narrow n8n’s absolute local-data capability and make the packing-slip input/check/output concrete (salazar-02). Keep Rafael as the workflow builder without inventing a connector, service or completed deployment.",
+    "Clarify the manual Endurain/Wanderer route step and Inkscape image/export step (salazar-03/-04), retaining configuration-dependent file paths and installed-version questions under Verify.",
+    "Keep Valeria’s supplied order list and field-by-field review/send while scoping actual browser handoff and site access (salazar-05). Preserve both existing OpenClaw website-internet notes, which already reach their exact derived cuts.",
+    "Scope compatible lamp/TV/media prerequisites without deleting the sound Home Assistant itself qualifier (salazar-06). Preserve owned media, network-device limits and the absence of energy/savings claims.",
+    "Align closing.body with its protected Core CTA (salazar-07). Preserve the sound pantry, chores, catalogue draft, colour notes, proposal reading and named first-run/outro participation.",
+    "After approved source changes, parent should regenerate all ten derived cuts, both actual character ads and the selected film timing, retaining exact app/service metadata, controls, spatial values and disclosures. No source, bake, manifest, export or screenshot was changed by this audit."
+  ],
+  "limits": [
+    "Reviewed all 23 source stops, chapter order, tagline/story, ages/roles/work, operational agent jobs/limits, identity/trait fields, both say lines, hidden capabilities, all eight author notes and closing. Current source contains no profile bios, family.day or detail panels; none were invented.",
+    "Read the actual payorote house and plan’s rooms, hero desk, levels, entry and site; reviewed all locked bake poses and track statistics. Source, bake and house/plan hashes matched Batch 05 inputs. Caption bodies matched the exact script snapshot.",
+    "Inspected both fresh contact sheets at /home/liam/Desktop/Featured family script review/Batch 05 - 2026-12-18/contact-sheets/salazar-desktop.jpg and salazar-mobile.jpg. Inspected full desktop frames 12, 16, 19 and 22, plus full mobile 22, for lamp/TV context, easel input, form context and bench placement.",
+    "The supplied frames.json covers every stop at 1280×720 and 390×844 (46 frames), with no horizontal overflow, no reported target overlap, no More panels and no demo pins. These are still UI/copy observations, not independent geometry, live-device, app-operation or release certification; editorial verdicts were assigned independently of automated statuses. Some bounded cards scroll; an initially cropped footer alone is not an inaccessible-text defect.",
+    "Narrated people, phones/laptops, sketches and other personal task materials need not all be rendered. The easel’s geometric painting need not be the offscreen pencil sketch or the earlier time-lapse canvas. The meadow bench is visibly correct; the proposed boathouse waypoint is not a claimed prop on this lot.",
+    "Reviewed all ten exact cuts, including each hook, part text/note/chips and end disclosures; both actual ads from content/story/ads.json and the matching batch ad snapshot; and the eight selected film parts. No independent 18-second masters were inferred.",
+    "The bake reports estimated durations and voiceSha:null. Batch scope says no new renders, and parent reports no matching local MP4/WebM masters. This review used scripts and stills, not recorded speech, app playback or a new audiovisual timing audit.",
+    "Inspected catalog/app-media metadata and relevant sibling packages. The Kasm Inkscape manifest declares no project volume; this is an unresolved persistence boundary, not a proven loss of user files. LibreOffice/Obsidian/JupyterLab declare persistent application/work paths. PairDrop/Mazanoke operate on the narrated device files without implying Core storage.",
+    "Current upstream OpenClaw documentation describes human browser handoff, but the inspected Hub image is pinned earlier; household site access, model/provider selection and review/submission controls were not configured or tested. Do not treat a missing live demonstration as evidence that the product cannot perform the task.",
+    "Endurain activity comparison and Wanderer route import/editing are documented classes of work. Exact pinned-version file transfer/editing remains Verify. Wanderer’s inspected package names external Valhalla/Nominatim/Overpass endpoints; no offline or wholly local route-planning promise was certified.",
+    "Other retained Verify scopes include the actual n8n flow/template/input/output, compatible local bulb/TV integrations, loaded Jellyfin media and client, and chosen persistent vector-export destination. No app, server, licence, device or integration was launched or configured.",
+    "Seven focused primary sources support disputed boundaries; this is not independent testing of every app. Catalog and sibling image versions can differ. Privacy and price comparisons remain local to the authored tasks and existing service mappings; no savings amounts, open-source status changes or unrelated SaaS comparisons were introduced.",
+    "The cost-reference is an illustrative construction benchmark, not evidence of app savings or a household budget. No new financial claim is recommended. Parent owns shared findings, captures, formatting, verification and all derived exports.",
+    "Only this Salazar audit JSON was written in phase two. Hovsepian source and saved resolutions were frozen after validation; parent’s later refinements are outside this audit’s edits."
+  ]
+}

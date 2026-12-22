@@ -60,20 +60,20 @@ function actions({ app, kind, steps }: Episode): string[] {
     case 'n8n': return ['Receive RSVP', second, third];
     case 'rallly': return ['Count Friday votes', 'Count Saturday votes', 'Count Sunday votes'];
     case 'immich': return [`Add ${first}`, `Add ${second}`, `Back up with ${third}`];
-    case 'grocy': return [first, 'Count bags', third];
+    case 'grocy': return [first, 'Record one bag', third];
     case 'gitea': return ['Open map', 'Commit trail fix', 'Check history'];
     case 'syncthing': return steps.map(file => `Sync ${file}`);
     case 'open-webui': return [first, 'Show an idea', 'Show another idea'];
     case 'jellyfin': return ['Browse movies', `Open ${second}`, `Play ${third}`];
     case 'adventurelog': return ['Open Friday log', 'Find the cove', 'Check next outing'];
     case 'libretranslate': return [`Enter “${first}”`, second, 'Read in Spanish'];
-    case 'nextcloud': return [`Open ${first}`, 'Apply vegan edit', 'Share new version'];
+    case 'nextcloud': return [`Open ${first}`, 'Check revised menu', 'Share new version'];
     case 'photoprism': return steps.map(view => `Preview ${view}`);
     case 'jitsi': return [first, 'Say hello', 'Hear the reply'];
     case 'penpot': return steps.map(screen => `Open ${screen}`);
     case 'inkscape': return ['Trace sketch', 'Scale up', 'Export vector'];
     case 'tldraw': return steps.map(layout => `Try ${layout}`);
-    case 'baserow': return ['Count prints', 'Subtract sales', 'Check stock'];
+    case 'baserow': return ['Enter print count', 'Record sales', 'Check stock'];
     case 'postiz': return steps.map(post => `Schedule ${post}`);
     case 'invoice-ninja': return [`Bill ${first}`, `Add ${second}`, 'Calculate total'];
     case 'docuseal': return [first, second, 'Check signature'];
@@ -119,7 +119,8 @@ export function showEpisode(card: HTMLElement, episode: Episode, changed: (messa
   const buttons = el('div', 'st-actions');
   buttons.append(link, reset);
   result.append(el('p', 'st-uncloud-outcome', payoff), buttons, alternativesLink('st-uncloud-alternatives', SIGNOFF));
-  scene.append(title, heading, history, next, result, hubDetails([episode.app]));
+  scene.append(title, heading, history, next, result, hubDetails([episode.app]),
+    el('p', 'st-note', 'Continue the tour for the family’s other apps and everyday stories.'));
   card.append(scene);
 
   function render(step: number) {

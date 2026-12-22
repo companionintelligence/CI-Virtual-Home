@@ -1,0 +1,363 @@
+[
+  {
+    "house": "studio-loft",
+    "number": 1,
+    "app": "comfyui",
+    "series": {
+      "hook": "Which paper suits the same red?",
+      "alternate": "Same red. Which paper would you choose?",
+      "subject": "Illustrated paper mock-ups",
+      "steps": [
+        "Ivory",
+        "Kraft",
+        "Linen"
+      ],
+      "payoff": "Ximena picked linen in this illustrated comparison."
+    },
+    "voiceLines": [
+      [
+        0.63,
+        "Which paper suits this red?"
+      ],
+      [
+        2.61,
+        "Ximena tries ComfyUI instead of Midjourney.",
+        "Ximena tries Comfy U I instead of Mid Journey."
+      ],
+      [
+        5.98,
+        "Illustrated mock-ups. Same red. Linen wins."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "post": "Ximena tries ComfyUI for texture ideas instead of Midjourney. These illustrated paper mock-ups show the same red on ivory, kraft and linen. She prefers linen for the open studios poster.",
+    "notes": "valdivia-01: Illustrated mock-ups keep the red fixed; ComfyUI offers texture ideas. Pending: saved workflow/output provenance and physical-paper validation remain unverified."
+  },
+  {
+    "house": "studio-loft",
+    "number": 2,
+    "app": "penpot",
+    "series": {
+      "hook": "How does the shop prototype work on mobile?",
+      "subject": "Edition shop prototype",
+      "steps": [
+        "Cover",
+        "Shop",
+        "Basket"
+      ],
+      "payoff": "A tap shows the basket in the prototype."
+    },
+    "voiceLines": [
+      [
+        0.63,
+        "Does the prototype button work?"
+      ],
+      [
+        2.54,
+        "Ximena tries Penpot, her Figma alternative."
+      ],
+      [
+        5.98,
+        "A tap shows the prototype basket."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "post": "In another design example, Ximena tests an edition shop in Penpot, her Figma alternative for prototyping. A tap shows the basket in the prototype.",
+    "notes": "valdivia-10: Separate edition-shop prototype; the tap previews a basket. Three text reveals retain Cover/Shop/Basket and match the illustrated phone and basket."
+  },
+  {
+    "house": "studio-loft",
+    "number": 3,
+    "app": "inkscape",
+    "series": {
+      "hook": "Will that sketch scale to a billboard?",
+      "subject": "Vector drawing",
+      "steps": [
+        "Trace",
+        "Scale",
+        "SVG"
+      ],
+      "payoff": "Vector paths stay sharp when scaled."
+    },
+    "voiceLines": [
+      [
+        0.63,
+        "A sketch on a billboard?"
+      ],
+      [
+        2.59,
+        "Ximena traces it in Inkscape.",
+        "Ximena traces it in Ink Scape."
+      ],
+      [
+        5.22,
+        "Her Adobe Illustrator alternative keeps vector paths sharp."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "post": "Could the sketch scale to a billboard? Ximena traces vector paths in Inkscape, her Adobe Illustrator alternative for this drawing. She keeps the SVG on her Core.",
+    "notes": "The billboard remains a scale comparison. Retains Trace/Scale/SVG and the illustrated vector path. The tour now describes one drawing with three ink layers."
+  },
+  {
+    "house": "studio-loft",
+    "number": 4,
+    "app": "tldraw",
+    "series": {
+      "hook": "How should we hang the prints?",
+      "subject": "Open studios gallery plan",
+      "steps": [
+        "Grid",
+        "Salon",
+        "Triptych"
+      ],
+      "payoff": "Plan the open studios wall on a shared board."
+    },
+    "voiceLines": [
+      [
+        0.63,
+        "Where should Ximena hang the prints?"
+      ],
+      [
+        2.54,
+        "For open studios: tldraw, a Miro alternative.",
+        "For open studios: T L Draw, a Miro alternative."
+      ],
+      [
+        6.3,
+        "They plan one row of three."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "post": "For open studios, Ximena and Zaid try three layouts on a shared tldraw board. It is their Miro alternative for planning the wall. They choose a single row for the three prints.",
+    "notes": "Gallery planning is another open studios example beside the tour's sample board. Retains Grid/Salon/Triptych as text reveals and the illustrated row of three prints."
+  },
+  {
+    "house": "studio-loft",
+    "number": 5,
+    "app": "baserow",
+    "series": {
+      "hook": "How many blue prints are left?",
+      "subject": "Ximena's edition log",
+      "steps": [
+        "20 printed",
+        "17 sold",
+        "3 left"
+      ],
+      "payoff": "Zaid enters Ximena's counts: three prints left."
+    },
+    "voiceLines": [
+      [
+        0.63,
+        "How many blue prints?"
+      ],
+      [
+        3.07,
+        "Baserow, their Airtable alternative: twenty printed, seventeen sold.",
+        "Base Row, their Airtable alternative: twenty printed, seventeen sold."
+      ],
+      [
+        6.13,
+        "Zaid enters the counts. Three left.",
+        "Zayd enters the counts. Three left."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "post": "Between client campaigns, Zaid helps Ximena maintain her edition log in Baserow, an Airtable alternative for this table. He enters her counts: 20 blue prints, 17 sold, 3 left.",
+    "notes": "valdivia-07: Zaid enters Ximena's separate edition counts: 20/17/3. Pending: verify report destinations and Logseq graph mode before restoring stronger locality or file-format claims."
+  },
+  {
+    "house": "studio-loft",
+    "number": 6,
+    "app": "postiz",
+    "series": {
+      "hook": "Launch day. Can they sleep in?",
+      "subject": "Ximena's edition launch",
+      "steps": [
+        "Teaser 8 AM",
+        "Drop 9 AM",
+        "Recap 5 PM"
+      ],
+      "payoff": "Zaid approves the posts before they reach social platforms."
+    },
+    "voiceLines": [
+      [
+        0.63,
+        "Ximena's edition launches today."
+      ],
+      [
+        2.54,
+        "Zaid approves and schedules with Postiz.",
+        "Zayd approves and schedules with Post iz."
+      ],
+      [
+        6.37,
+        "His Buffer alternative posts at eight."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "post": "Alongside his client campaigns, Zaid helps Ximena launch her edition with Postiz, a Buffer alternative for scheduling. He approves posts for connected social platforms: teaser at 8 AM, drop at 9 AM, recap at 5 PM.",
+    "notes": "valdivia-07: Names Ximena's launch and Zaid's approval. Retains 8 AM/9 AM/5 PM. Pending: verify connected social-provider credentials before treating scheduled posts as a deployed workflow."
+  },
+  {
+    "house": "studio-loft",
+    "number": 7,
+    "app": "invoice-ninja",
+    "series": {
+      "hook": "Did I bill for the frames?",
+      "subject": "Gallery invoice",
+      "steps": [
+        "Prints   $180",
+        "Frames   $60",
+        "Total   $240"
+      ],
+      "payoff": "Ximena checks $240, then sends the gallery invoice."
+    },
+    "voiceLines": [
+      [
+        0.63,
+        "Did we bill for frames?"
+      ],
+      [
+        2.54,
+        "Ximena adds sixty dollars in Invoice Ninja."
+      ],
+      [
+        5.64,
+        "Her FreshBooks alternative. She checks two hundred forty.",
+        "Her Fresh Books alternative. She checks two hundred forty."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "post": "Ximena adds the $60 framing line to the $180 print order in Invoice Ninja. She checks the $240 total before sending the gallery invoice. It is her FreshBooks alternative for this bill.",
+    "notes": "Ximena adds the framing line and checks the total. Retains $180/$60/$240 and the three illustrated steps. The tour likewise makes her check the framing costs."
+  },
+  {
+    "house": "studio-loft",
+    "number": 8,
+    "app": "docuseal",
+    "series": {
+      "hook": "Has the client approved the proof?",
+      "subject": "Client proof approval",
+      "steps": [
+        "Upload proof",
+        "Request signature",
+        "Signed by Kit"
+      ],
+      "payoff": "Kit signs the proof. Ximena saves the PDF herself."
+    },
+    "voiceLines": [
+      [
+        0.63,
+        "Has the client checked the proof?"
+      ],
+      [
+        2.54,
+        "Ximena uses Docuseal, her DocuSign alternative.",
+        "Ximena uses Docu Seal, her Docu Sign alternative."
+      ],
+      [
+        5.98,
+        "Client Kit signs. Ximena saves the PDF."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "post": "In a separate commission example, client Kit signs Ximena's proof in Docuseal, her DocuSign alternative for collecting signatures. They review it together on the loft's home network. Ximena saves the signed PDF and decides when to print.",
+    "notes": "valdivia-06: Separate client proof approval matches PROOF and Kit's drawn signature; tour retains the framing commission. Ximena saves the PDF and chooses when to print. Pending: verify reachable local signing."
+  },
+  {
+    "house": "studio-loft",
+    "number": 9,
+    "app": "linkwarden",
+    "series": {
+      "hook": "That record sleeve blog is gone.",
+      "subject": "Saved sleeve research",
+      "steps": [
+        "sleeves",
+        "Archive",
+        "1968 jazz covers"
+      ],
+      "payoff": "The page they saved is still in their archive."
+    },
+    "voiceLines": [
+      [
+        0.63,
+        "That blog is gone."
+      ],
+      [
+        2.54,
+        "Remember Pocket? Linkwarden kept their saved page.",
+        "Remember Pocket? Link Warden kept their saved page."
+      ],
+      [
+        5.98,
+        "Those jazz covers survived."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "post": "For their own sleeve research, they saved a page in Linkwarden before the blog disappeared. The 1968 jazz covers remain in their archive. It is a Pocket alternative for preserving pages, alongside Zaid's separate client research.",
+    "notes": "The page was saved before the blog vanished. Retains sleeves/Archive/1968 jazz covers as separate personal research. Pending: confirm the existing Home Assistant lamp connection behind the tour's GlassHome dashboard."
+  },
+  {
+    "house": "studio-loft",
+    "number": 10,
+    "app": "ghost",
+    "series": {
+      "hook": "Who gets Ximena's edition preview first?",
+      "subject": "Ximena's collector letter",
+      "steps": [
+        "New edition",
+        "Preview link",
+        "Send to members"
+      ],
+      "payoff": "Drafts on the Core. Delivery through a connected mailer."
+    },
+    "voiceLines": [
+      [
+        0.63,
+        "Who gets Ximena's preview first?"
+      ],
+      [
+        2.54,
+        "Zaid helps draft in Ghost, a Mailchimp alternative.",
+        "Zayd helps draft in Ghost, a Mail Chimp alternative."
+      ],
+      [
+        5.98,
+        "They review. The connected mailer delivers."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "post": "Alongside client newsletters, Zaid helps Ximena draft her collector letter in Ghost, a Mailchimp alternative for this issue. Her Core holds the drafts and her collector subscriber list. They review the preview before Zaid sends it through the connected mailer.",
+    "notes": "valdivia-04/07: Ximena owns the collector list; Zaid helps and they review before sending. Drafts are local; a connected bulk mailer delivers. Pending: verify the mailer provider before naming it."
+  }
+]

@@ -46,8 +46,8 @@
 - **[Link](../shared.md#start-with-a78c1dbf)** Start with
 - **[Link](../shared.md#hannah-79cb7915)** Hannah
 - **Text** Self-employed bookkeeper.
-- **Text** Biscotti
-- **Text** is Hannah’s Hermes agent. Drafts payment reminders to Hannah's clients from the details she gives it.
+- **[Text](../shared.md#hermes-agent-7d817284)** Hermes agent
+- **Text** . Drafts payment reminders to Hannah's clients from the details she gives it.
 - **Text** Drafts only. Hannah reads and sends every message herself.
 - **[H3](../shared.md#rented-before-on-the-core-now-9ba6aabf)** Rented before, on the Core now
 - **[Text](../shared.md#rented-before-984cc25e)** Rented before
@@ -69,9 +69,10 @@
 - **[Link](../shared.md#libreoffice-4aa3f3b3)** LibreOffice
 - **[Text](../shared.md#the-living-room-82bbccbc)** The living room
 - **H3** The school run comes first
-- **Text** Over coffee, Hannah blocks out a morning for the bakery’s books. Baikal syncs the calendar to Callum’s phone. He spots the school run, so she starts at nine.
+- **Text** Over coffee, Hannah checks their shared Baikal calendar with Callum. The school run comes first, so she starts the bakery's books at nine.
 - **[Link](../shared.md#baikal-80f2c434)** Baikal
 - **[Text](../shared.md#alternative-to-google-calendar-6ba3f604)** alternative to Google Calendar
+- **Text** Calendar sharing needs connected CalDAV clients.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[Text](../shared.md#the-living-room-82bbccbc)** The living room
 - **H3** One month of bank statements
@@ -81,7 +82,7 @@
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **Text** Callum in the kitchen
 - **H3** Hannah checks the card fees
-- **Text** The bakery's deposit looks a few pounds short. Hannah fetches her password from VaultWarden on the Core and opens the card statement. The fees explain it.
+- **Text** The bakery's deposit has a small shortfall. Hannah fetches her password from VaultWarden on the Core and opens the card statement. The fees explain it.
 - **[Link](../shared.md#vaultwarden-579e4d52)** VaultWarden
 - **[Text](../shared.md#alternative-to-lastpass-02d3bdf0)** alternative to LastPass
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
@@ -90,13 +91,13 @@
 - **[Link](../shared.md#akaunting-37444b68)** Akaunting
 - **[Text](../shared.md#alternative-to-quickbooks-0b31ffdc)** alternative to QuickBooks
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
-- **H3** Biscotti drafts three reminders
-- **Text** Hannah’s n8n workflow lists three overdue invoices. She gives Biscotti the amounts, checks each draft against the list and sends the reminders herself.
+- **H3** Hannah checks three reminder drafts
+- **Text** Hannah supplies an invoice list to her n8n workflow. She gives Hermes three overdue amounts, checks each draft against the list and sends the reminders herself.
 - **[Link](../shared.md#n8n-636396f0)** n8n
 - **[Link](../shared.md#hermes-66e0988d)** Hermes
 - **[Text](../shared.md#alternative-to-zapier-e076ea1f)** alternative to Zapier
 - **[Text](../shared.md#scripted-fd4f9ff2)** Scripted
-- **Text** Biscotti: “The reminders are drafted. Please check each amount, then send them.”
+- **Text** Agent: “The reminders are drafted. Please check each amount, then send them.”
 - **[Text](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** March is already on file
@@ -121,8 +122,8 @@
 - **[Link](../shared.md#start-with-a78c1dbf)** Start with
 - **[Link](../shared.md#callum-8eef460b)** Callum
 - **Text** At home with Alfie.
-- **Text** Mallow
-- **Text** is Callum’s Hermes agent. Drafts the invitations and notes Callum sends to family and friends.
+- **[Text](../shared.md#hermes-agent-7d817284)** Hermes agent
+- **Text** . Drafts the invitations and notes Callum sends to family and friends.
 - **Text** Drafts only. Callum reads every message and sends it himself.
 - **[H3](../shared.md#rented-before-on-the-core-now-9ba6aabf)** Rented before, on the Core now
 - **[Text](../shared.md#rented-before-984cc25e)** Rented before
@@ -139,19 +140,20 @@
 - **[Link](../shared.md#home-assistant-2a366abb)** Home Assistant
 - **[Text](../shared.md#the-living-room-82bbccbc)** The living room
 - **H3** Alfie's first steps
-- **Text** Alfie takes his first steps towards the loveseat. Callum films them. He chose Immich over Google Photos to back up family videos on his Core.
+- **Text** Alfie takes his first steps towards the loveseat. Callum films them, then uploads the clip to Immich on the Core.
 - **[Link](../shared.md#immich-9412e72e)** Immich
 - **[Text](../shared.md#alternative-to-google-photos-492bd6b0)** alternative to Google Photos
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** Nell calls out bananas
-- **Text** At the breakfast bar, Nell calls out for bananas, and Callum adds them. Everyone at home adds to the same KitchenOwl list, kept on the Core.
+- **Text** At the breakfast bar, Nell calls out bananas, and Callum adds them to KitchenOwl. The family shares one list on the Core.
 - **[Link](../shared.md#kitchenowl-91722405)** KitchenOwl
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** Sunday lunch with Callum's parents
-- **Text** While the pasta water heats, Callum tells Mallow about Sunday lunch. Mallow drafts an invitation to his parents. Callum checks it and sends it himself.
+- **Text** While the pasta water heats, Callum asks Hermes to draft an invitation for Sunday lunch with his parents. He checks it and sends it himself.
 - **[Link](../shared.md#hermes-66e0988d)** Hermes
 - **[Text](../shared.md#scripted-fd4f9ff2)** Scripted
-- **Text** Mallow: “Here is the invitation. Please read it before you send it.”
+- **Text** Agent: “Here is the invitation. Please read it before you send it.”
+- **[Text](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** Carrots for Alfie
 - **Text** By the fridge, Callum adds mashed carrots to Alfie’s page in the family cookbook in BookStack. He puts carrots on the KitchenOwl list.
@@ -167,9 +169,10 @@
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[Text](../shared.md#out-in-the-garden-6b5c7622)** Out in the garden
 - **H3** A morning timer for the fan
-- **Text** The greenhouse beside the beds gets warm in the morning. Callum sets Home Assistant on the Core to start the fan at ten. The app needs no cloud account.
+- **Text** The greenhouse beside the beds gets warm. Callum schedules its connected fan in Home Assistant on the Core to start at ten.
 - **[Link](../shared.md#home-assistant-2a366abb)** Home Assistant
 - **[Text](../shared.md#alternative-to-google-home-ce8c64e4)** alternative to Google Home
+- **Text** Needs a compatible fan; device integrations may use cloud services.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[H3](../shared.md#real-screenshots-of-6bc05d3b)** Real screenshots of
 - **[H3](../shared.md#callum-8eef460b)** Callum
@@ -198,14 +201,15 @@
 - **[Link](../shared.md#memos-3e33415f)** Memos
 - **[Text](../shared.md#alternative-to-google-keep-23ddac47)** alternative to Google Keep
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
-- **H3** Nell practises for her spelling test
-- **Text** At Nell's desk, Callum types Friday's spelling words into Kokoro. Nell listens as the Core reads each word aloud, then says it back.
+- **H3** Nell practices for her spelling test
+- **Text** At Nell's desk, Callum enters Friday's spelling words into Kokoro. Nell listens, then spells each word aloud while Callum checks the list.
 - **[Link](../shared.md#kokoro-31ec7a4f)** Kokoro
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** A chapter for the teddy bear
-- **Text** From her desk, Nell reads a chapter aloud to her teddy bear. Koodo Reader keeps the family library on the Core and saves her place.
+- **Text** From her desk, Nell opens an imported family book in Koodo Reader. She returns to her saved place and reads aloud to her teddy.
 - **[Link](../shared.md#koodo-reader-d473d3e0)** Koodo Reader
 - **[Text](../shared.md#alternative-to-kindle-8c86e5ad)** alternative to Kindle
+- **Text** Core storage needs a configured local data source.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[Text](../shared.md#a-559aead0)** A
 - **[H2](../shared.md#alfie-bb7242ad)** Alfie
@@ -337,7 +341,7 @@
 - **[Link](../shared.md#next-family-540b4600)** Next family
 - **[Link](../shared.md#the-hovsepian-family-3c7b3205)** The Hovsepian family
 - **[H2](../shared.md#signoff-text)** UnCloud your life.
-- **Text** Your invoices, photos, shopping lists and family books can sit on a Companion Core at home. Browse the Companion Hub store and pick your first apps.
+- **Text** Bring your invoices, family photos, shopping lists and books together at home. Explore Companion Core for your family's work and everyday moments.
 - **[Link](../shared.md#compare-alternatives)** Compare alternatives
 - **[Link](../shared.md#core-cta)** See Companion Core
 - **[Link](../shared.md#open-the-picture-at-full-size-f0d3b002)** Open the picture at full size
@@ -419,7 +423,7 @@
 - **[alt](../shared.md#n8n-logo-a121c610)** n8n logo
 - **[aria-label](../shared.md#hermes-on-companion-hub-opens-in-a-new-c80a0ba2)** Hermes on Companion Hub (opens in a new tab)
 - **[alt](../shared.md#hermes-logo-e05baf22)** Hermes logo
-- **aria-label** Watch this moment, Biscotti drafts three reminders
+- **aria-label** Watch this moment, Hannah checks three reminder drafts
 - **[aria-label](../shared.md#nextcloud-on-companion-hub-opens-in-a-27343bfc)** Nextcloud on Companion Hub (opens in a new tab)
 - **[alt](../shared.md#nextcloud-logo-0bd00339)** Nextcloud logo
 - **aria-label** Watch this moment, March is already on file
@@ -475,7 +479,7 @@
 - **aria-label** Watch this moment, Nell finds the first strawberry
 - **[aria-label](../shared.md#kokoro-on-companion-hub-opens-in-a-new-bd937d69)** Kokoro on Companion Hub (opens in a new tab)
 - **[alt](../shared.md#kokoro-logo-30dcb762)** Kokoro logo
-- **aria-label** Watch this moment, Nell practises for her spelling test
+- **aria-label** Watch this moment, Nell practices for her spelling test
 - **[aria-label](../shared.md#koodo-reader-on-companion-hub-opens-in-e6b5ada3)** Koodo Reader on Companion Hub (opens in a new tab)
 - **[alt](../shared.md#koodo-reader-logo-a1bdd652)** Koodo Reader logo
 - **aria-label** Watch this moment, A chapter for the teddy bear

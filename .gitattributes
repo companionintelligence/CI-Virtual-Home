@@ -6,3 +6,6 @@
 # Without LFS the baselines check out as pointer text — a .png that is not an image — and test-goldens.mts
 # says so rather than reporting 120 decode failures.
 test/goldens/**/*.png   filter=lfs diff=lfs merge=lfs -text
+
+# CSV exports use RFC-style CRLF records, including quoted multiline cells.
+*.csv text eol=crlf whitespace=cr-at-eol

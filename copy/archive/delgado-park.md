@@ -17,24 +17,18 @@ Script source `content/families-retired/delgado-park.json`
 
 - **Work** mobile large-animal veterinarian
 
-**Hank** · OpenClaw
+**Agent** · OpenClaw
 
 - **Job** Opens Baserow in its own browser and logs each farm call and visit.
-- **[Trait 1](../shared.md#practical-2e57a032)** practical
-- **[Trait 2](../shared.md#steady-57e1f047)** steady
-- **[Trait 3](../shared.md#patient-2295ff7a)** patient
 - **Limits** Logs what Javier reads out. He checks each row.
 
 ### Minseo · 40 · parent
 
 - **Work** high-school art teacher
 
-**Mina** · Hermes
+**Agent** · Hermes
 
 - **Job** Drafts lesson notes and gallery-night flyers from what Minseo texts it.
-- **[Trait 1](../shared.md#gentle-dca13388)** gentle
-- **[Trait 2](../shared.md#calm-2b4b2ead)** calm
-- **[Trait 3](../shared.md#patient-2295ff7a)** patient
 - **Limits** Drafts only. Minseo sends and prints them.
 
 ### Ana · 13 · teen
@@ -103,7 +97,7 @@ Script source `content/families-retired/delgado-park.json`
 - **Headline** Mina says hello
 - **Caption** Minseo sends the first message of the evening. Mina, the agent she named, answers.
 - **[Note](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
-- **Dialogue · Mina** Hello, Minseo. I am Mina. What are we making?
+- **Dialogue · Agent** Hello, Minseo. I am Mina. What are we making?
 
 ### Chapter 2
 
@@ -148,7 +142,7 @@ Script source `content/families-retired/delgado-park.json`
 - **Caption** The notes used to ride in the glovebox. Javier reads out yesterday's calls, and Hank logs each one in Baserow, in its own browser. Javier checks every row.
 - **[Chip 1](../shared.md#baserow-5fe5c882)** Baserow
 - **[Chip 2](../shared.md#replaces-airtable-de89374b)** replaces Airtable
-- **Dialogue · Hank** Rows added. Please check each one.
+- **Dialogue · Agent** Rows added. Please check each one.
 
 #### 11 · Javier
 
@@ -208,7 +202,7 @@ Script source `content/families-retired/delgado-park.json`
 
 - **Headline** Mina drafts the gallery flyer
 - **Caption** Gallery night is Friday. Minseo texts Mina the details, and Mina drafts the flyer text. Minseo lays it out in Inkscape and prints it herself.
-- **Dialogue · Mina** Flyer text drafted. Please read it before you print.
+- **Dialogue · Agent** Flyer text drafted. Please read it before you print.
 
 #### 17 · Ana
 

@@ -10,7 +10,7 @@ The comparisons come from [Companion Hub alternatives](https://hub.ci.computer/s
 | Lake Cabin | Deck camera | Follow two swans through a saved camera event. | Ring → [Frigate](https://hub.ci.computer/store/frigate) |
 | Villa Mesa Mariposa | Turntable | Cut the count-in from an original recording and hear the selected passage. | Adobe Audition → [AudioMass](https://hub.ci.computer/store/audiomass) |
 | Warehouse Loft | Poster | Switch between three prepared proofs and compare the red ink. | Midjourney → [ComfyUI](https://hub.ci.computer/store/comfyui) |
-| Seraphine | Grand piano | Search the receipts for “tuning” to find the most recent visit. | Google Drive → [Paperless-ngx](https://hub.ci.computer/store/paperless) |
+| Winthrop | Grand piano | Search the receipts for “tuning” to find the most recent visit. | Google Drive → [Paperless-ngx](https://hub.ci.computer/store/paperless) |
 
 Start with a small question the room can answer. Who woke the camera? Show the swans. Name the app Noor chose, the service she used before and where the recording goes. A claim about privacy should describe the actual setup. The Hub listing price applies to the app. Hardware, hosting, licences and connected services may cost extra.
 
@@ -28,7 +28,7 @@ The [episode list](../scripts/film/uncloud-series.json) contains ten distinct st
 | Lake Cabin | Frigate, Immich, Navidrome, Grocy, Tandoor Recipes | Gitea, Syncthing, Open WebUI, Jellyfin, AdventureLog |
 | Villa Mesa Mariposa | AudioMass, LibreTranslate, HomeHub, Obsidian, Nextcloud | mStream, PhotoPrism, VaultWarden, Donetick, Jitsi Meet |
 | Warehouse Loft | ComfyUI, Penpot, Inkscape, tldraw, Baserow | Postiz, Invoice Ninja, Docuseal, Linkwarden, Ghost |
-| Seraphine | Paperless-ngx, HomeBox, Habitica, BookStack, BookLore | Audiobookshelf, Karakeep, Memos, Miniflux, Baikal |
+| Winthrop | Paperless-ngx, HomeBox, Habitica, BookStack, BookLore | Audiobookshelf, Karakeep, Memos, Miniflux, Baikal |
 
 Use Node 22.15+, the project dependencies, Playwright Chromium, Python 3.11+ with Pycairo, NumPy, SciPy and Pillow, Lato and DejaVu Sans fonts, FFmpeg with SVG, WebP, H.264 and AAC support and ffprobe. Refresh plans and baked tracks before filming changed geometry. For speech, use the [offline voice environment](../scripts/voice/synth.py) with the pinned Kokoro weights and voice files for Emma and Isabella. The mixer uses the project voice registry and lexicon. Its default interpreter is `~/.cache/ci-video-kit/kokoro/venv/bin/python`. Set `CI_VIDEO_KOKORO_HOME` and `HF_HOME` for alternate local caches or pass `--python` to the mixer. Takes are cached under the output directory.
 
