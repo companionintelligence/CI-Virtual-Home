@@ -1,0 +1,151 @@
+{
+  "updatedAt": "2026-12-21T07:49:51.859567+00:00",
+  "scope": [
+    "lakecabin",
+    "aurora",
+    "seraphine",
+    "studio-loft",
+    "mesamariposa"
+  ],
+  "presets": 13,
+  "materialGroups": {
+    "lakecabin": 396,
+    "aurora": 485,
+    "seraphine": 552,
+    "studio-loft": 269,
+    "mesamariposa": 542
+  },
+  "totalMaterialGroups": 2244,
+  "cpuTests": {
+    "passed": 224,
+    "failed": 0
+  },
+  "typecheck": "passed",
+  "canonicalStyleLint": "passed",
+  "tourInteractionCases": {
+    "passed": 10,
+    "failed": 0,
+    "profiles": [
+      "desktop",
+      "mobile emulation"
+    ]
+  },
+  "materialReviewCases": {
+    "passed": 10,
+    "failed": 0,
+    "persistenceAndImportExport": "passed",
+    "testServer": "isolated 8939; live 8938 writes blocked",
+    "preservedFeedback": {
+      "restoredInitialRecords": true,
+      "removedTestFeedbackAndSettings": true,
+      "inventories": {
+        "lakecabin": 432,
+        "aurora": 531,
+        "seraphine": 595,
+        "studio-loft": 273,
+        "mesamariposa": 592
+      }
+    }
+  },
+  "previewControls": {
+    "passed": true,
+    "normalSources": [
+      "authored",
+      "matched",
+      "fine",
+      "none"
+    ],
+    "actualGeometryCoverage": true,
+    "macroFocusAndNearPlaneRestore": true,
+    "optionalUnshadowedInspectionLight": true,
+    "coreNormalPixelResponseCases": 10
+  },
+  "renderAudit": {
+    "status": "passed",
+    "matchedCaptures": 60,
+    "materialMacroCaptures": 20,
+    "furnitureStudioCaptures": 40
+  },
+  "gpuBudget": {
+    "status": "passed",
+    "passedCases": 10,
+    "totalCases": 10,
+    "passedViewChecks": 20,
+    "totalViewChecks": 20,
+    "samplesPerVersionAndView": 120,
+    "remaining": [],
+    "source": "benchmark-furniture-final.json"
+  },
+  "latestRenderFolder": "renders/furniture-final",
+  "materialDetailFolder": "renders/material-details",
+  "reviewSettings": "material-feedback.json",
+  "liveReview": "http://127.0.0.1:8938/reference/design/featured-surfaces-2026-12-20/materials.html",
+  "geometryCompletion": {
+    "lakecabin": {
+      "eligibleMeshes": 365,
+      "beveledMeshes": 339,
+      "authoredRoundedMeshes": 26,
+      "remainingMeshes": 0,
+      "remainingParts": 0,
+      "intentionalExclusions": 4,
+      "remaining": [],
+      "exclusions": {
+        "light lens": 4
+      }
+    },
+    "aurora": {
+      "eligibleMeshes": 743,
+      "beveledMeshes": 717,
+      "authoredRoundedMeshes": 26,
+      "remainingMeshes": 0,
+      "remainingParts": 0,
+      "intentionalExclusions": 8,
+      "remaining": [],
+      "exclusions": {
+        "light lens": 6,
+        "display / artwork / paper": 2
+      }
+    },
+    "seraphine": {
+      "eligibleMeshes": 1284,
+      "beveledMeshes": 1204,
+      "authoredRoundedMeshes": 80,
+      "remainingMeshes": 0,
+      "remainingParts": 0,
+      "intentionalExclusions": 12,
+      "remaining": [],
+      "exclusions": {
+        "light lens": 10,
+        "flexible fabric cover": 2
+      }
+    },
+    "studio-loft": {
+      "eligibleMeshes": 211,
+      "beveledMeshes": 198,
+      "authoredRoundedMeshes": 13,
+      "remainingMeshes": 0,
+      "remainingParts": 0,
+      "intentionalExclusions": 2,
+      "remaining": [],
+      "exclusions": {
+        "light lens": 2
+      }
+    },
+    "mesamariposa": {
+      "eligibleMeshes": 692,
+      "beveledMeshes": 645,
+      "authoredRoundedMeshes": 47,
+      "remainingMeshes": 0,
+      "remainingParts": 0,
+      "intentionalExclusions": 9,
+      "remaining": [],
+      "exclusions": {
+        "light lens": 6,
+        "display / artwork / paper": 1,
+        "flexible fabric cover": 2
+      }
+    }
+  },
+  "furnitureDetailFolder": "renders/furniture-details",
+  "verifiedSource": "verification/furniture-finishes/source-fingerprints.json"
+}

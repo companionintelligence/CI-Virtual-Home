@@ -1,0 +1,34 @@
+{
+  "schema": "ci.featured-surfaces.pr-checks.v1",
+  "build": "passed; 223 browser modules",
+  "typecheck": "passed; scripts and assets projects",
+  "houseSpecValidation": "passed; existing layout advisories retained",
+  "floorplanStoryTests": {
+    "passed": 141,
+    "failed": 0
+  },
+  "nodeCheckGroups": {
+    "passed": 85,
+    "failed": 0,
+    "surfaceCpuCases": 224,
+    "method": "84 groups passed in the full run; the only failure was missing module ownership entries. Added documentation entries and reran test-builder-seams.mts successfully; no runtime code changed."
+  },
+  "auditCpuSelfTest": "passed",
+  "furnitureRendererCpuSelfTest": "passed",
+  "portalBuild": "passed; five featured homes, link/staleness guards",
+  "reviewGalleryLocalLinks": {
+    "checked": 253,
+    "missing": 0
+  },
+  "renderingProvenance": {
+    "engineEntryFilesIdenticalToAuditedCheckout": 22,
+    "recordedCompiledModuleFingerprintsMatching": 15,
+    "gpuViewsPassed": 20,
+    "sceneCapturesPassed": 60,
+    "tourCasesPassed": 10,
+    "materialReviewCasesPassed": 10,
+    "mobile": "390x844 DPR2 touch emulation and 4x CPU throttling on host GPU; physical phone and WebXR validation outstanding"
+  },
+  "githubWorkflows": "Manual-only; not dispatched by this PR.",
+  "builtSiteCopyLint": "passed"
+}

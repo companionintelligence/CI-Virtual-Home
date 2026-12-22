@@ -1,0 +1,1394 @@
+TAP version 13
+# (node:2723137) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: rollout is limited to the five featured IDs and has an explicit baseline switch
+ok 1 - rollout is limited to the five featured IDs and has an explicit baseline switch
+  ---
+  duration_ms: 5.614992
+  type: 'test'
+  ...
+# Subtest: furniture gets a bounded bevel and matched PBR maps while preserving mean albedo, transforms and material identity
+ok 2 - furniture gets a bounded bevel and matched PBR maps while preserving mean albedo, transforms and material identity
+  ---
+  duration_ms: 74.517705
+  type: 'test'
+  ...
+# Subtest: layering and cloning preserve authored PBR normal maps and world UV shader behavior
+ok 3 - layering and cloning preserve authored PBR normal maps and world UV shader behavior
+  ---
+  duration_ms: 25.180858
+  type: 'test'
+  ...
+# Subtest: identical materials still batch after enrichment, and source UV attributes survive batching
+ok 4 - identical materials still batch after enrichment, and source UV attributes survive batching
+  ---
+  duration_ms: 40.768798
+  type: 'test'
+  ...
+# Subtest: transparent and emissive surfaces keep their existing purpose, and missing normals are generated only where needed
+ok 5 - transparent and emissive surfaces keep their existing purpose, and missing normals are generated only where needed
+  ---
+  duration_ms: 36.671035
+  type: 'test'
+  ...
+# Subtest: presets share a shader program while retaining different tiling uniforms
+ok 6 - presets share a shader program while retaining different tiling uniforms
+  ---
+  duration_ms: 35.648599
+  type: 'test'
+  ...
+# Subtest: neighbourhood background keeps its original materials and geometry
+ok 7 - neighbourhood background keeps its original materials and geometry
+  ---
+  duration_ms: 0.723311
+  type: 'test'
+  ...
+# Subtest: authored patterned colour and normal pairs stay aligned without an unrelated detail pattern
+ok 8 - authored patterned colour and normal pairs stay aligned without an unrelated detail pattern
+  ---
+  duration_ms: 3.759342
+  type: 'test'
+  ...
+# Subtest: coupled relief and roughness reuse one texel after cloning and share the colour mapping controls
+ok 9 - coupled relief and roughness reuse one texel after cloning and share the colour mapping controls
+  ---
+  duration_ms: 14.675822
+  type: 'test'
+  ...
+# Subtest: explicit leather upholstery never receives wood grain from a brown furniture colour
+ok 10 - explicit leather upholstery never receives wood grain from a brown furniture colour
+  ---
+  duration_ms: 24.821825
+  type: 'test'
+  ...
+# Subtest: authored site vegetation keeps its natural normals and instancing instead of receiving furniture grain
+ok 11 - authored site vegetation keeps its natural normals and instancing instead of receiving furniture grain
+  ---
+  duration_ms: 0.845893
+  type: 'test'
+  ...
+# Subtest: legacy hero desks and outdoor seating retain furniture coverage while garden-bed edging stays landscape
+ok 12 - legacy hero desks and outdoor seating retain furniture coverage while garden-bed edging stays landscape
+  ---
+  duration_ms: 89.777377
+  type: 'test'
+  ...
+# (node:2723138) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:2723138) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+# Subtest: fine grain uses the primary normal control, supports legacy patches and keeps the v1 field bounded
+ok 13 - fine grain uses the primary normal control, supports legacy patches and keeps the v1 field bounded
+  ---
+  duration_ms: 8.857699
+  type: 'test'
+  ...
+# Subtest: base normals retain independent additional detail, stable IDs, and linked UV updates
+ok 14 - base normals retain independent additional detail, stable IDs, and linked UV updates
+  ---
+  duration_ms: 16.805711
+  type: 'test'
+  ...
+# Subtest: coverage counts added bevels separately from rounded, sharp and unsupported geometry; radius is world metres
+ok 15 - coverage counts added bevels separately from rounded, sharp and unsupported geometry; radius is world metres
+  ---
+  duration_ms: 17.323283
+  type: 'test'
+  ...
+# Subtest: glass, light and display surfaces have purposeful N/A reasons
+ok 16 - glass, light and display surfaces have purposeful N/A reasons
+  ---
+  duration_ms: 4.611705
+  type: 'test'
+  ...
+# Subtest: whole-asset focus, detail focus and optional inspection light forward their separate contracts
+ok 17 - whole-asset focus, detail focus and optional inspection light forward their separate contracts
+  ---
+  duration_ms: 1.980221
+  type: 'test'
+  ...
+# Subtest: v1 restore/import promotes legacy grain strength and preserves existing notes/status and unrelated records
+ok 18 - v1 restore/import promotes legacy grain strength and preserves existing notes/status and unrelated records
+  ---
+  duration_ms: 7.9636
+  type: 'test'
+  ...
+# Subtest: a failed legacy restore retains the original saved settings and feedback for retry
+ok 19 - a failed legacy restore retains the original saved settings and feedback for retry
+  ---
+  duration_ms: 3.900036
+  type: 'test'
+  ...
+# Subtest: viewer keeps the original whole-asset focus path and safely falls back when no detail hit exists
+ok 20 - viewer keeps the original whole-asset focus path and safely falls back when no detail hit exists
+  ---
+  duration_ms: 10.239431
+  type: 'test'
+  ...
+# Subtest: preview macro uses 90 mm for fine grain and restores the native near plane on normal focus or fallback
+ok 21 - preview macro uses 90 mm for fine grain and restores the native near plane on normal focus or fallback
+  ---
+  duration_ms: 4.905416
+  type: 'test'
+  ...
+# Subtest: viewer close-up raycasts detached, disposed CPU geometry with rotated, scaled and reflected parent transforms
+ok 22 - viewer close-up raycasts detached, disposed CPU geometry with rotated, scaled and reflected parent transforms
+  ---
+  duration_ms: 2.209241
+  type: 'test'
+  ...
+# Subtest: viewer close-up reaches a hollow surface when all centre rays pass through empty bounds
+ok 23 - viewer close-up reaches a hollow surface when all centre rays pass through empty bounds
+  ---
+  duration_ms: 8.520009
+  type: 'test'
+  ...
+# Subtest: viewer close-up chooses a clear final approach around an opaque obstruction
+ok 24 - viewer close-up chooses a clear final approach around an opaque obstruction
+  ---
+  duration_ms: 3.030908
+  type: 'test'
+  ...
+# Subtest: viewer inspection lights are lazy, unshadowed helpers that graze the actual focus surface and follow focus
+ok 25 - viewer inspection lights are lazy, unshadowed helpers that graze the actual focus surface and follow focus
+  ---
+  duration_ms: 4.36409
+  type: 'test'
+  ...
+# (node:2723144) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: real mission chair bevels 22 separate frame pieces, retains source data, and keeps side/back slat gaps open
+ok 26 - real mission chair bevels 22 separate frame pieces, retains source data, and keeps side/back slat gaps open
+  ---
+  duration_ms: 104.888226
+  type: 'test'
+  ...
+# Subtest: real sofa keeps authored cushions unchanged while finishing separate leg struts
+ok 27 - real sofa keeps authored cushions unchanged while finishing separate leg struts
+  ---
+  duration_ms: 39.877743
+  type: 'test'
+  ...
+# Subtest: UV0, UV1, colors, groups and shared source attributes survive compound interpolation and preserve face-center mapping
+ok 28 - UV0, UV1, colors, groups and shared source attributes survive compound interpolation and preserve face-center mapping
+  ---
+  duration_ms: 12.157597
+  type: 'test'
+  ...
+# Subtest: barrel-chair: real circular sweep preserves opening, source colors/UV0, finite normal winding and full-length physical UV attributes
+ok 29 - barrel-chair: real circular sweep preserves opening, source colors/UV0, finite normal winding and full-length physical UV attributes
+  ---
+  duration_ms: 102.231685
+  type: 'test'
+  ...
+# Subtest: barrel-chair: direct sweep changes only selected grid geometry and never mutates input descriptors
+ok 30 - barrel-chair: direct sweep changes only selected grid geometry and never mutates input descriptors
+  ---
+  duration_ms: 19.497417
+  type: 'test'
+  ...
+# Subtest: rattan-armchair: real circular sweep preserves opening, source colors/UV0, finite normal winding and full-length physical UV attributes
+ok 31 - rattan-armchair: real circular sweep preserves opening, source colors/UV0, finite normal winding and full-length physical UV attributes
+  ---
+  duration_ms: 89.96527
+  type: 'test'
+  ...
+# Subtest: rattan-armchair: direct sweep changes only selected grid geometry and never mutates input descriptors
+ok 32 - rattan-armchair: direct sweep changes only selected grid geometry and never mutates input descriptors
+  ---
+  duration_ms: 13.667028
+  type: 'test'
+  ...
+# Subtest: direct sweep does not consume an unrelated noncircular grid or fill its missing surface
+ok 33 - direct sweep does not consume an unrelated noncircular grid or fill its missing surface
+  ---
+  duration_ms: 61.666124
+  type: 'test'
+  ...
+# Subtest: world inward envelope and winding under nonuniform hierarchy / mirror 1.4,0.8,1.2
+ok 34 - world inward envelope and winding under nonuniform hierarchy / mirror 1.4,0.8,1.2
+  ---
+  duration_ms: 5.901623
+  type: 'test'
+  ...
+# Subtest: world inward envelope and winding under nonuniform hierarchy / mirror -1.4,0.8,1.2
+ok 35 - world inward envelope and winding under nonuniform hierarchy / mirror -1.4,0.8,1.2
+  ---
+  duration_ms: 5.854079
+  type: 'test'
+  ...
+# Subtest: world inward envelope and winding under nonuniform hierarchy / mirror -1.4,-0.8,1.2
+ok 36 - world inward envelope and winding under nonuniform hierarchy / mirror -1.4,-0.8,1.2
+  ---
+  duration_ms: 6.161592
+  type: 'test'
+  ...
+# Subtest: partial report preserves an open component byte-for-byte and never silently closes it
+ok 37 - partial report preserves an open component byte-for-byte and never silently closes it
+  ---
+  duration_ms: 4.279201
+  type: 'test'
+  ...
+# Subtest: dress-kit wood and metal role compounds retain real rounded parts while finishing separate convex adds
+ok 38 - dress-kit wood and metal role compounds retain real rounded parts while finishing separate convex adds
+  ---
+  duration_ms: 15.326837
+  type: 'test'
+  ...
+# Subtest: actual dresser-set/wood: preserve authored rounds and finish individual add components
+ok 39 - actual dresser-set/wood: preserve authored rounds and finish individual add components
+  ---
+  duration_ms: 8.603235
+  type: 'test'
+  ...
+# Subtest: actual vanity-set/metal: preserve authored rounds and finish individual add components
+ok 40 - actual vanity-set/metal: preserve authored rounds and finish individual add components
+  ---
+  duration_ms: 8.693433
+  type: 'test'
+  ...
+# Subtest: actual nightstand-set/fabric2: preserve authored rounds and finish individual add components
+ok 41 - actual nightstand-set/fabric2: preserve authored rounds and finish individual add components
+  ---
+  duration_ms: 8.653651
+  type: 'test'
+  ...
+# Subtest: dresser tray keeps honest authoring metadata and receives real rim fillets rather than a rounded label
+ok 42 - dresser tray keeps honest authoring metadata and receives real rim fillets rather than a rounded label
+  ---
+  duration_ms: 38.570225
+  type: 'test'
+  ...
+# Subtest: rotated thin dresser block is translation invariant at the origin and 20m away (uncached sources)
+ok 43 - rotated thin dresser block is translation invariant at the origin and 20m away (uncached sources)
+  ---
+  duration_ms: 12.638145
+  type: 'test'
+  ...
+# dresser at 0,0,0: radius=0.003m, inward=0.0008911788463592529m, cutLimit=0.00223419999177353m, outward=0m
+# dresser at 20,13,-20: radius=0.003m, inward=0.0008911788463592529m, cutLimit=0.002234199991899375m, outward=0m
+# dresser at -20,-7,20: radius=0.003m, inward=0.0008911788463592529m, cutLimit=0.0022341999918175973m, outward=0m
+# Subtest: actual house-bed angled rafter parts stay inside their world envelopes at the census pose
+ok 44 - actual house-bed angled rafter parts stay inside their world envelopes at the census pose
+  ---
+  duration_ms: 20.807889
+  type: 'test'
+  ...
+# rafter: radius=0.003m, inward=0.00467371940612793m, nearestCornerCut=0.005863372227590926m, cutLimit=0.00586337551221273m, outward=0m
+# rafter: radius=0.003m, inward=0.00467371940612793m, nearestCornerCut=0.005863372704102995m, cutLimit=0.00586337846165792m, outward=0m
+# rafter: radius=0.003m, inward=0.00467371940612793m, nearestCornerCut=0.005863372227590926m, cutLimit=0.00586337551221273m, outward=0m
+# rafter: radius=0.003m, inward=0.00467371940612793m, nearestCornerCut=0.005863372704102995m, cutLimit=0.00586337846165792m, outward=0m
+# Subtest: overly acute convex pieces are retained with an honest rejection instead of an unbounded inward cut
+ok 45 - overly acute convex pieces are retained with an honest rejection instead of an unbounded inward cut
+  ---
+  duration_ms: 1.14866
+  type: 'test'
+  ...
+# (node:2723145) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: closed 8–24 segment cylinders keep dimensions, flat caps and bounded two-segment topology
+ok 46 - closed 8–24 segment cylinders keep dimensions, flat caps and bounded two-segment topology
+  ---
+  duration_ms: 85.151445
+  type: 'test'
+  ...
+# Subtest: retains arbitrary theta seam and subdivided side rows without cap spikes
+ok 47 - retains arbitrary theta seam and subdivided side rows without cap spikes
+  ---
+  duration_ms: 20.242498
+  type: 'test'
+  ...
+# Subtest: side UV0 and additional UV fields retain original tiling/rotation/mirror instead of being regenerated
+ok 48 - side UV0 and additional UV fields retain original tiling/rotation/mirror instead of being regenerated
+  ---
+  duration_ms: 16.754183
+  type: 'test'
+  ...
+# Subtest: preserves interleaved channels, normalized colours and valid tangents
+ok 49 - preserves interleaved channels, normalized colours and valid tangents
+  ---
+  duration_ms: 18.543848
+  type: 'test'
+  ...
+# Subtest: preserves zero, one, and reordered authored material groups without changing materials
+ok 50 - preserves zero, one, and reordered authored material groups without changing materials
+  ---
+  duration_ms: 21.967487
+  type: 'test'
+  ...
+# Subtest: supports tapered legs and both cone orientations with measured inward shrink
+ok 51 - supports tapered legs and both cone orientations with measured inward shrink
+  ---
+  duration_ms: 22.590058
+  type: 'test'
+  ...
+# Subtest: cap/side plane sections have the effective WORLD radius under radial/axial scale and reflection
+ok 52 - cap/side plane sections have the effective WORLD radius under radial/axial scale and reflection
+  ---
+  duration_ms: 19.970018
+  type: 'test'
+  ...
+# Subtest: caps share exact float32 rim positions and matching normals with side fillets
+ok 53 - caps share exact float32 rim positions and matching normals with side fillets
+  ---
+  duration_ms: 10.372603
+  type: 'test'
+  ...
+# Subtest: thin knobs/disks and tiny straight rods clamp to physical height and cap clearance
+ok 54 - thin knobs/disks and tiny straight rods clamp to physical height and cap clearance
+  ---
+  duration_ms: 31.79327
+  type: 'test'
+  ...
+# Subtest: full ancestor rotation/nonuniform scale/shear/reflection are included without mutating transform caches
+ok 55 - full ancestor rotation/nonuniform scale/shear/reflection are included without mutating transform caches
+  ---
+  duration_ms: 7.809771
+  type: 'test'
+  ...
+# Subtest: manual affine matrices and authoritative matrixWorld are respected
+ok 56 - manual affine matrices and authoritative matrixWorld are respected
+  ---
+  duration_ms: 17.414905
+  type: 'test'
+  ...
+# Subtest: radial nonuniform scale reports measured corner radii rather than a counterfeit circular radius
+ok 57 - radial nonuniform scale reports measured corner radii rather than a counterfeit circular radius
+  ---
+  duration_ms: 3.857959
+  type: 'test'
+  ...
+# Subtest: recognizes and retains baked rotate/translate/nonuniform scale including baked reflection
+ok 58 - recognizes and retains baked rotate/translate/nonuniform scale including baked reflection
+  ---
+  duration_ms: 12.224857
+  type: 'test'
+  ...
+# Subtest: baked tapered/cone legs retain their source convex volume
+ok 59 - baked tapered/cone legs retain their source convex volume
+  ---
+  duration_ms: 13.450455
+  type: 'test'
+  ...
+# Subtest: independent meshes reuse replacement by source and complete metric, not world orientation/translation
+ok 60 - independent meshes reuse replacement by source and complete metric, not world orientation/translation
+  ---
+  duration_ms: 8.005709
+  type: 'test'
+  ...
+# Subtest: equal column lengths with different shear do not share a fake scale-only cache key
+ok 61 - equal column lengths with different shear do not share a fake scale-only cache key
+  ---
+  duration_ms: 9.307739
+  type: 'test'
+  ...
+# Subtest: static source attribute/group/parameter edits invalidate replacements even without needsUpdate
+ok 62 - static source attribute/group/parameter edits invalidate replacements even without needsUpdate
+  ---
+  duration_ms: 18.830914
+  type: 'test'
+  ...
+# Subtest: cache is bounded and equivalent clamped radii share one replacement
+ok 63 - cache is bounded and equivalent clamped radii share one replacement
+  ---
+  duration_ms: 64.761334
+  type: 'test'
+  ...
+# Subtest: normals are added when absent, without inventing missing UV channels
+ok 64 - normals are added when absent, without inventing missing UV channels
+  ---
+  duration_ms: 6.159212
+  type: 'test'
+  ...
+# Subtest: invalid radii, dynamic/partial/open/deformed inputs skip without corrupt mutation
+ok 65 - invalid radii, dynamic/partial/open/deformed inputs skip without corrupt mutation
+  ---
+  duration_ms: 18.70105
+  type: 'test'
+  ...
+# Subtest: extreme precision/approximation budgets never assign a failed replacement
+ok 66 - extreme precision/approximation budgets never assign a failed replacement
+  ---
+  duration_ms: 12.511855
+  type: 'test'
+  ...
+# Subtest: openEnded lamps retain two open mouths and gain only a thin inward rounded wall
+ok 67 - openEnded lamps retain two open mouths and gain only a thin inward rounded wall
+  ---
+  duration_ms: 58.584327
+  type: 'test'
+  ...
+# Subtest: all four shell-chair leg shears retain the removed top and the authored foot
+ok 68 - all four shell-chair leg shears retain the removed top and the authored foot
+  ---
+  duration_ms: 39.364562
+  type: 'test'
+  ...
+# Subtest: removed bottom cap and both removed caps are inferred from index layout without mutation
+ok 69 - removed bottom cap and both removed caps are inferred from index layout without mutation
+  ---
+  duration_ms: 16.42273
+  type: 'test'
+  ...
+# Subtest: open wall physical thickness, envelope, caches and mouths survive baked and ancestor affine transforms
+ok 70 - open wall physical thickness, envelope, caches and mouths survive baked and ancestor affine transforms
+  ---
+  duration_ms: 9.187642
+  type: 'test'
+  ...
+# Subtest: partial cap surgery does not silently heal the missing triangles
+ok 71 - partial cap surgery does not silently heal the missing triangles
+  ---
+  duration_ms: 0.471102
+  type: 'test'
+  ...
+# Subtest: actual console/drum/octagonal/lamp/coat-rack tapers reduce the TRUE radius within the original displacement budget
+ok 72 - actual console/drum/octagonal/lamp/coat-rack tapers reduce the TRUE radius within the original displacement budget
+  ---
+  duration_ms: 28.535458
+  type: 'test'
+  ...
+# Subtest: actual partial chair shell preserves its open centre, convex envelope, UV seam, and baked rake
+ok 73 - actual partial chair shell preserves its open centre, convex envelope, UV seam, and baked rake
+  ---
+  duration_ms: 72.253822
+  type: 'test'
+  ...
+# Subtest: all 15 partial inventory configurations remain watertight without outward expansion
+ok 74 - all 15 partial inventory configurations remain watertight without outward expansion
+  ---
+  duration_ms: 233.054942
+  type: 'test'
+  ...
+# (node:2723151) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: rounds both cylinder caps with bounded geometry and no source mutation
+ok 75 - rounds both cylinder caps with bounded geometry and no source mutation
+  ---
+  duration_ms: 173.865262
+  type: 'test'
+  ...
+# Subtest: a hollow vessel rounds both lip edges and foot, preserving its hole and concave floor
+ok 76 - a hollow vessel rounds both lip edges and foot, preserving its hole and concave floor
+  ---
+  duration_ms: 93.193214
+  type: 'test'
+  ...
+# Subtest: a 1 mm wall clamps the bevel and leaves at least half the flat lip
+ok 77 - a 1 mm wall clamps the bevel and leaves at least half the flat lip
+  ---
+  duration_ms: 100.052587
+  type: 'test'
+  ...
+# Subtest: unflagged and <=45 degree profile turns are retained, and bottles keep their body rows
+ok 78 - unflagged and <=45 degree profile turns are retained, and bottles keep their body rows
+  ---
+  duration_ms: 44.652698
+  type: 'test'
+  ...
+# Subtest: ring seams stay closed and normals agree across the two fillet segments
+ok 79 - ring seams stay closed and normals agree across the two fillet segments
+  ---
+  duration_ms: 80.997237
+  type: 'test'
+  ...
+# Subtest: UV0/UV1, normalized colours and an existing physical UV field interpolate on the SAME source side
+ok 80 - UV0/UV1, normalized colours and an existing physical UV field interpolate on the SAME source side
+  ---
+  duration_ms: 24.136408
+  type: 'test'
+  ...
+# Subtest: a selected part in a merged role returns only that part and retains material groups
+ok 81 - a selected part in a merged role returns only that part and retains material groups
+  ---
+  duration_ms: 18.809229
+  type: 'test'
+  ...
+# Subtest: full affine fitting handles rotated, reflected and nonuniform placements and parent shear
+ok 82 - full affine fitting handles rotated, reflected and nonuniform placements and parent shear
+  ---
+  duration_ms: 116.227045
+  type: 'test'
+  ...
+# Subtest: external reflection preserves correct geometric normals and physical radius reporting
+ok 83 - external reflection preserves correct geometric normals and physical radius reporting
+  ---
+  duration_ms: 13.499876
+  type: 'test'
+  ...
+# Subtest: mapping accepts legacy lo/hi rows, current rowSides, and flattened actual row IDs
+ok 84 - mapping accepts legacy lo/hi rows, current rowSides, and flattened actual row IDs
+  ---
+  duration_ms: 37.9247
+  type: 'test'
+  ...
+# Subtest: actual vertex IDs survive arbitrary reordering and duplicated cap poles
+ok 85 - actual vertex IDs survive arbitrary reordering and duplicated cap poles
+  ---
+  duration_ms: 13.11849
+  type: 'test'
+  ...
+# Subtest: a world-space radius is conservative under known scale and shear singular values
+ok 86 - a world-space radius is conservative under known scale and shear singular values
+  ---
+  duration_ms: 24.621649
+  type: 'test'
+  ...
+# Subtest: acute convex tips clamp tangent length and concave shoulders remain intact
+ok 87 - acute convex tips clamp tangent length and concave shoulders remain intact
+  ---
+  duration_ms: 42.384527
+  type: 'test'
+  ...
+# Subtest: missing normals are generated without changing any source body positions
+ok 88 - missing normals are generated without changing any source body positions
+  ---
+  duration_ms: 11.607949
+  type: 'test'
+  ...
+# Subtest: singular transforms, deformed rings, open profiles and malformed provenance fail closed
+ok 89 - singular transforms, deformed rings, open profiles and malformed provenance fail closed
+  ---
+  duration_ms: 7.223551
+  type: 'test'
+  ...
+# Subtest: smooth authored profiles and concave-only hard turns remain untouched
+ok 90 - smooth authored profiles and concave-only hard turns remain untouched
+  ---
+  duration_ms: 0.650475
+  type: 'test'
+  ...
+# Subtest: actual dresser/nightstand/vanity descriptors bevel vessel, candle and bottle lips
+ok 91 - actual dresser/nightstand/vanity descriptors bevel vessel, candle and bottle lips
+  ---
+  duration_ms: 243.391628
+  type: 'test'
+  ...
+# Subtest: softkit shade columns require actual shared-row curvature evidence, not a presumed hard flag
+ok 92 - softkit shade columns require actual shared-row curvature evidence, not a presumed hard flag
+  ---
+  duration_ms: 23.474508
+  type: 'test'
+  ...
+# Subtest: actual beanbag, pouf, softRattan cushion, tufted ottoman and curtains retain their authored surfaces
+ok 93 - actual beanbag, pouf, softRattan cushion, tufted ottoman and curtains retain their authored surfaces
+  ---
+  duration_ms: 166.545425
+  type: 'test'
+  ...
+# Subtest: actual barrel plinth and Rattan drum retain open rims and tiny axial gaps
+ok 94 - actual barrel plinth and Rattan drum retain open rims and tiny axial gaps
+  ---
+  duration_ms: 134.440911
+  type: 'test'
+  ...
+# Subtest: a long soft drum rounds its sharp bottom ONLY and never hides an unfit sharp join
+ok 95 - a long soft drum rounds its sharp bottom ONLY and never hides an unfit sharp join
+  ---
+  duration_ms: 28.881591
+  type: 'test'
+  ...
+# (node:2723157) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: shell-chair: ALL actual partial cylinders finish cut edges, preserve source/UV0, and produce valid bounded geometry
+ok 96 - shell-chair: ALL actual partial cylinders finish cut edges, preserve source/UV0, and produce valid bounded geometry
+  ---
+  duration_ms: 99.074921
+  type: 'test'
+  ...
+# shell-chair[0]: radius=0.0005m, inward=0.0001567155122756958m, limit=0.001m, outward=0m
+# Subtest: shell-chair: UV0 affine authoring is retained, rather than replaced with default cylinder UVs
+ok 97 - shell-chair: UV0 affine authoring is retained, rather than replaced with default cylinder UVs
+  ---
+  duration_ms: 77.172511
+  type: 'test'
+  ...
+# Subtest: shell-chair: array-material draw batches cover every emitted triangle
+ok 98 - shell-chair: array-material draw batches cover every emitted triangle
+  ---
+  duration_ms: 34.09875
+  type: 'test'
+  ...
+# Subtest: sleigh-bed: ALL actual partial cylinders finish cut edges, preserve source/UV0, and produce valid bounded geometry
+ok 99 - sleigh-bed: ALL actual partial cylinders finish cut edges, preserve source/UV0, and produce valid bounded geometry
+  ---
+  duration_ms: 53.483215
+  type: 'test'
+  ...
+# sleigh-bed[0]: radius=0.0025m, inward=0.0002703666687011719m, limit=0.0019909027744623273m, outward=0m
+# sleigh-bed[1]: radius=0.0025m, inward=0.0002703666687011719m, limit=0.0019909027744622527m, outward=0m
+# Subtest: sleigh-bed: UV0 affine authoring is retained, rather than replaced with default cylinder UVs
+ok 100 - sleigh-bed: UV0 affine authoring is retained, rather than replaced with default cylinder UVs
+  ---
+  duration_ms: 66.881582
+  type: 'test'
+  ...
+# Subtest: sleigh-bed: array-material draw batches cover every emitted triangle
+ok 101 - sleigh-bed: array-material draw batches cover every emitted triangle
+  ---
+  duration_ms: 34.377403
+  type: 'test'
+  ...
+# Subtest: demilune-console: ALL actual partial cylinders finish cut edges, preserve source/UV0, and produce valid bounded geometry
+ok 102 - demilune-console: ALL actual partial cylinders finish cut edges, preserve source/UV0, and produce valid bounded geometry
+  ---
+  duration_ms: 45.298602
+  type: 'test'
+  ...
+# demilune-console[0]: radius=0.0025m, inward=0.00015476346015930176m, limit=0.0019210345872506963m, outward=0m
+# demilune-console[1]: radius=0.0025m, inward=0.00017836689949035645m, limit=0.0019351707526449515m, outward=0m
+# Subtest: demilune-console: UV0 affine authoring is retained, rather than replaced with default cylinder UVs
+ok 103 - demilune-console: UV0 affine authoring is retained, rather than replaced with default cylinder UVs
+  ---
+  duration_ms: 64.557688
+  type: 'test'
+  ...
+# Subtest: demilune-console: array-material draw batches cover every emitted triangle
+ok 104 - demilune-console: array-material draw batches cover every emitted triangle
+  ---
+  duration_ms: 35.194385
+  type: 'test'
+  ...
+# Subtest: shell-chair front remains ray-empty; back stays a thin wall with real curved cut normals
+ok 105 - shell-chair front remains ray-empty; back stays a thin wall with real curved cut normals
+  ---
+  duration_ms: 30.360422
+  type: 'test'
+  ...
+# Subtest: shell-chair: scale hierarchy retains winding, complete cuts and measured world limits
+ok 106 - shell-chair: scale hierarchy retains winding, complete cuts and measured world limits
+  ---
+  duration_ms: 26.669733
+  type: 'test'
+  ...
+# Subtest: sleigh-bed: scale hierarchy retains winding, complete cuts and measured world limits
+ok 107 - sleigh-bed: scale hierarchy retains winding, complete cuts and measured world limits
+  ---
+  duration_ms: 23.969851
+  type: 'test'
+  ...
+# Subtest: demilune-console: scale hierarchy retains winding, complete cuts and measured world limits
+ok 108 - demilune-console: scale hierarchy retains winding, complete cuts and measured world limits
+  ---
+  duration_ms: 37.833821
+  type: 'test'
+  ...
+# Subtest: shell-chair: mirror hierarchy retains winding, complete cuts and measured world limits
+ok 109 - shell-chair: mirror hierarchy retains winding, complete cuts and measured world limits
+  ---
+  duration_ms: 27.133815
+  type: 'test'
+  ...
+# Subtest: sleigh-bed: mirror hierarchy retains winding, complete cuts and measured world limits
+ok 110 - sleigh-bed: mirror hierarchy retains winding, complete cuts and measured world limits
+  ---
+  duration_ms: 24.005156
+  type: 'test'
+  ...
+# Subtest: demilune-console: mirror hierarchy retains winding, complete cuts and measured world limits
+ok 111 - demilune-console: mirror hierarchy retains winding, complete cuts and measured world limits
+  ---
+  duration_ms: 41.093168
+  type: 'test'
+  ...
+# Subtest: shell-chair: double-mirror hierarchy retains winding, complete cuts and measured world limits
+ok 112 - shell-chair: double-mirror hierarchy retains winding, complete cuts and measured world limits
+  ---
+  duration_ms: 27.702769
+  type: 'test'
+  ...
+# Subtest: sleigh-bed: double-mirror hierarchy retains winding, complete cuts and measured world limits
+ok 113 - sleigh-bed: double-mirror hierarchy retains winding, complete cuts and measured world limits
+  ---
+  duration_ms: 23.505022
+  type: 'test'
+  ...
+# Subtest: demilune-console: double-mirror hierarchy retains winding, complete cuts and measured world limits
+ok 114 - demilune-console: double-mirror hierarchy retains winding, complete cuts and measured world limits
+  ---
+  duration_ms: 36.820427
+  type: 'test'
+  ...
+# Subtest: invalid physical radii are rejected without modifying any source or mesh geometry
+ok 115 - invalid physical radii are rejected without modifying any source or mesh geometry
+  ---
+  duration_ms: 11.792618
+  type: 'test'
+  ...
+# (node:2723164) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: three convex rims get two-segment fillets; actual closed source volume and cavity survive
+ok 116 - three convex rims get two-segment fillets; actual closed source volume and cavity survive
+  ---
+  duration_ms: 314.530069
+  type: 'test'
+  ...
+# Subtest: hollow tray opening remains clear and the concave floor fan is copied exactly
+ok 117 - hollow tray opening remains clear and the concave floor fan is copied exactly
+  ---
+  duration_ms: 210.552759
+  type: 'test'
+  ...
+# Subtest: full metric handles rotated, nonuniform, reflected placements and parent shear
+ok 118 - full metric handles rotated, nonuniform, reflected placements and parent shear
+  ---
+  duration_ms: 181.295623
+  type: 'test'
+  ...
+# Subtest: thin walls and floors clamp physical radius, with no degenerate triangles
+ok 119 - thin walls and floors clamp physical radius, with no degenerate triangles
+  ---
+  duration_ms: 133.138363
+  type: 'test'
+  ...
+# Subtest: a merged role returns only the evidenced tray and consumes only its descriptor
+ok 120 - a merged role returns only the evidenced tray and consumes only its descriptor
+  ---
+  duration_ms: 44.712155
+  type: 'test'
+  ...
+# Subtest: UVs, decoded colours and an existing physical UV field retain source-face interpolation
+ok 121 - UVs, decoded colours and an existing physical UV field retain source-face interpolation
+  ---
+  duration_ms: 52.900418
+  type: 'test'
+  ...
+# Subtest: source material groups and angular seams remain intact
+ok 122 - source material groups and angular seams remain intact
+  ---
+  duration_ms: 50.336926
+  type: 'test'
+  ...
+# Subtest: invalid provenance, deformed source and dynamic inputs fail without modifying source
+ok 123 - invalid provenance, deformed source and dynamic inputs fail without modifying source
+  ---
+  duration_ms: 7.437303
+  type: 'test'
+  ...
+# Subtest: actual dresser, vanity and tissue-caddy source fixtures retain hollow trays
+ok 124 - actual dresser, vanity and tissue-caddy source fixtures retain hollow trays
+  ---
+  duration_ms: 182.962719
+  type: 'test'
+  ...
+# (node:2723170) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: actual five-home bentwood census: nine 297-vertex/512-triangle open tubes become closed rounded meshes
+ok 125 - actual five-home bentwood census: nine 297-vertex/512-triangle open tubes become closed rounded meshes
+  ---
+  duration_ms: 167.329892
+  type: 'test'
+  ...
+# Subtest: orthogonal tube ends use genuine two-segment world-metre quarter circles and flat, tangent caps
+ok 126 - orthogonal tube ends use genuine two-segment world-metre quarter circles and flat, tangent caps
+  ---
+  duration_ms: 10.161327
+  type: 'test'
+  ...
+# Subtest: only geometry is assigned; source, materials, Object3D identities, transforms and descendants stay untouched
+ok 127 - only geometry is assigned; source, materials, Object3D identities, transforms and descendants stay untouched
+  ---
+  duration_ms: 7.446056
+  type: 'test'
+  ...
+# Subtest: all affine authored UV channels survive on the body; caps get planar islands and physical wood UVs follow the tube
+ok 128 - all affine authored UV channels survive on the body; caps get planar islands and physical wood UVs follow the tube
+  ---
+  duration_ms: 15.158354
+  type: 'test'
+  ...
+# Subtest: normalized integer/interleaved UV channels retain authored body values and storage semantics
+ok 129 - normalized integer/interleaved UV channels retain authored body values and storage semantics
+  ---
+  duration_ms: 13.214262
+  type: 'test'
+  ...
+# Subtest: material groups keep the complete original prefix; rims and cap wedges inherit their adjacent side materials
+ok 130 - material groups keep the complete original prefix; rims and cap wedges inherit their adjacent side materials
+  ---
+  duration_ms: 5.020112
+  type: 'test'
+  ...
+# Subtest: uniform, nonuniform, reflected and ancestor-sheared transforms retain bounded world-radius rims
+ok 131 - uniform, nonuniform, reflected and ancestor-sheared transforms retain bounded world-radius rims
+  ---
+  duration_ms: 29.989662
+  type: 'test'
+  ...
+# Subtest: baked rotations, translation, nonuniform scale and moderate shear derive rings from actual positions
+ok 132 - baked rotations, translation, nonuniform scale and moderate shear derive rings from actual positions
+  ---
+  duration_ms: 9.316798
+  type: 'test'
+  ...
+# Subtest: manual local and fixed ancestor world matrices are respected without updating their caches
+ok 133 - manual local and fixed ancestor world matrices are respected without updating their caches
+  ---
+  duration_ms: 15.113833
+  type: 'test'
+  ...
+# Subtest: replacement cache reuses sources/translations, separates physical transforms and invalidates silent source edits
+ok 134 - replacement cache reuses sources/translations, separates physical transforms and invalidates silent source edits
+  ---
+  duration_ms: 14.022952
+  type: 'test'
+  ...
+# Subtest: cache bounds variants without disposing geometry used by previous meshes
+ok 135 - cache bounds variants without disposing geometry used by previous meshes
+  ---
+  duration_ms: 74.021221
+  type: 'test'
+  ...
+# Subtest: large radii are safely capped, very thin tubes remain bounded, and complete closed paths stay unchanged
+ok 136 - large radii are safely capped, very thin tubes remain bounded, and complete closed paths stay unchanged
+  ---
+  duration_ms: 8.510255
+  type: 'test'
+  ...
+# Subtest: unsafe inputs are explicit no-ops with no source or Object3D mutation
+ok 137 - unsafe inputs are explicit no-ops with no source or Object3D mutation
+  ---
+  duration_ms: 19.326207
+  type: 'test'
+  ...
+# Subtest: actual rocker: consume all twenty source struts as two continuous closed sweeps, leaving other chair parts untouched
+ok 138 - actual rocker: consume all twenty source struts as two continuous closed sweeps, leaving other chair parts untouched
+  ---
+  duration_ms: 32.773791
+  type: 'test'
+  ...
+# Subtest: runner grouping handles unordered/reversed descriptors and either runner alone
+ok 139 - runner grouping handles unordered/reversed descriptors and either runner alone
+  ---
+  duration_ms: 35.107728
+  type: 'test'
+  ...
+# Subtest: runner parts respect affine/reflected world bounds, physical radii and bounded cache reuse
+ok 140 - runner parts respect affine/reflected world bounds, physical radii and bounded cache reuse
+  ---
+  duration_ms: 32.317554
+  type: 'test'
+  ...
+# Subtest: runner colour and every UV channel are sampled from the source and cap UVs are planar
+ok 141 - runner colour and every UV channel are sampled from the source and cap UVs are planar
+  ---
+  duration_ms: 22.242724
+  type: 'test'
+  ...
+# Subtest: unsafe or incomplete runner chains return no consumed ranges and leave the source untouched
+ok 142 - unsafe or incomplete runner chains return no consumed ranges and leave the source untouched
+  ---
+  duration_ms: 11.382875
+  type: 'test'
+  ...
+# (node:2723173) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: replaces only geometry, preserves shared source, mesh identity, materials, transforms and shadows
+ok 143 - replaces only geometry, preserves shared source, mesh identity, materials, transforms and shadows
+  ---
+  duration_ms: 21.121976
+  type: 'test'
+  ...
+# Subtest: preserves rotated, mirrored, scaled and sheared fields in every UV channel
+ok 144 - preserves rotated, mirrored, scaled and sheared fields in every UV channel
+  ---
+  duration_ms: 6.950201
+  type: 'test'
+  ...
+# Subtest: recovers six-face BufferGeometry independently of face/group order and material slots
+ok 145 - recovers six-face BufferGeometry independently of face/group order and material slots
+  ---
+  duration_ms: 11.171966
+  type: 'test'
+  ...
+# Subtest: keeps zero, one or several authored groups and supports boxes without UVs/normals
+ok 146 - keeps zero, one or several authored groups and supports boxes without UVs/normals
+  ---
+  duration_ms: 9.69433
+  type: 'test'
+  ...
+# Subtest: transfers normalized and interleaved UV channels as their sampled values
+ok 147 - transfers normalized and interleaved UV channels as their sampled values
+  ---
+  duration_ms: 3.161263
+  type: 'test'
+  ...
+# Subtest: shares replacements by original geometry and effective radius, without re-beveling
+ok 148 - shares replacements by original geometry and effective radius, without re-beveling
+  ---
+  duration_ms: 7.064026
+  type: 'test'
+  ...
+# Subtest: invalidates cached replacements when static source data or groups change
+ok 149 - invalidates cached replacements when static source data or groups change
+  ---
+  duration_ms: 5.368098
+  type: 'test'
+  ...
+# Subtest: uses dimension-based 1–3 mm defaults, a 4 mm cap, and safe sub-mm radii for tiny/thin parts
+ok 150 - uses dimension-based 1–3 mm defaults, a 4 mm cap, and safe sub-mm radii for tiny/thin parts
+  ---
+  duration_ms: 12.954253
+  type: 'test'
+  ...
+# Subtest: affine fillets preserve source volume and bounds, or explicitly retain the source when those conflict
+ok 151 - affine fillets preserve source volume and bounds, or explicitly retain the source when those conflict
+  ---
+  duration_ms: 23.104714
+  type: 'test'
+  ...
+# Subtest: worldRadius is isotropic in physical metres on nonuniformly scaled unit boxes, including reflection
+ok 152 - worldRadius is isotropic in physical metres on nonuniformly scaled unit boxes, including reflection
+  ---
+  duration_ms: 12.455914
+  type: 'test'
+  ...
+# Subtest: world metric includes ancestor scale, rotations and shear without updating stale transform matrices
+ok 153 - world metric includes ancestor scale, rotations and shear without updating stale transform matrices
+  ---
+  duration_ms: 4.108664
+  type: 'test'
+  ...
+# Subtest: world-radius cache includes the full metric and effective radius and ignores translation/world rotation
+ok 154 - world-radius cache includes the full metric and effective radius and ignores translation/world rotation
+  ---
+  duration_ms: 5.692367
+  type: 'test'
+  ...
+# Subtest: face metadata provides a stable projection axis where rounded shading normals switch axes
+ok 155 - face metadata provides a stable projection axis where rounded shading normals switch axes
+  ---
+  duration_ms: 2.10985
+  type: 'test'
+  ...
+# Subtest: real chairs keep affine backs inside their source volume and still bevel supported frame parts
+ok 156 - real chairs keep affine backs inside their source volume and still bevel supported frame parts
+  ---
+  duration_ms: 118.596074
+  type: 'test'
+  ...
+# [{"type":"lounge-chair","added":11,"affineBoundsConflicts":2,"retainedUnsupported":3},{"type":"gaming-chair","added":13,"affineBoundsConflicts":6,"retainedUnsupported":13},{"type":"office-chair","added":6,"affineBoundsConflicts":2,"retainedUnsupported":13}]
+# Subtest: skips instanced, batched, skinned, morph and dynamic geometry, even after a cache hit
+ok 157 - skips instanced, batched, skinned, morph and dynamic geometry, even after a cache hit
+  ---
+  duration_ms: 2.744218
+  type: 'test'
+  ...
+# Subtest: retains curved, already rounded, non-affine, incomplete and falsely labeled boxes
+ok 158 - retains curved, already rounded, non-affine, incomplete and falsely labeled boxes
+  ---
+  duration_ms: 4.367625
+  type: 'test'
+  ...
+# Subtest: rejects non-affine UVs in any channel and unsupported vertex attributes
+ok 159 - rejects non-affine UVs in any channel and unsupported vertex attributes
+  ---
+  duration_ms: 1.678049
+  type: 'test'
+  ...
+# Subtest: skips partial/ambiguous groups, partial draw ranges, invalid indices and non-finite inputs
+ok 160 - skips partial/ambiguous groups, partial draw ranges, invalid indices and non-finite inputs
+  ---
+  duration_ms: 3.097952
+  type: 'test'
+  ...
+# Subtest: world radii reject invalid/ambiguous options, singular transforms and corners beyond the segment budget
+ok 161 - world radii reject invalid/ambiguous options, singular transforms and corners beyond the segment budget
+  ---
+  duration_ms: 6.323382
+  type: 'test'
+  ...
+# Subtest: honors manual world matrices and bounds world-metric cache growth without disposing live replacements
+ok 162 - honors manual world matrices and bounds world-metric cache growth without disposing live replacements
+  ---
+  duration_ms: 18.320325
+  type: 'test'
+  ...
+# Subtest: featured integration applies physical 2.5–6 mm policy to scaled furniture and records actual thin-part caps
+ok 163 - featured integration applies physical 2.5–6 mm policy to scaled furniture and records actual thin-part caps
+  ---
+  duration_ms: 130.533286
+  type: 'test'
+  ...
+# Subtest: featured coverage separates existing curves, bevels, sharp exclusions and unknown compounds once per mesh
+ok 164 - featured coverage separates existing curves, bevels, sharp exclusions and unknown compounds once per mesh
+  ---
+  duration_ms: 100.941339
+  type: 'test'
+  ...
+# (node:2723185) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: the coupled library supports exactly the five untextured patterned families
+ok 165 - the coupled library supports exactly the five untextured patterned families
+  ---
+  duration_ms: 3.974422
+  type: 'test'
+  ...
+# Subtest: wood-grain 128: neutral albedo shares every texel with unchanged normal/roughness bytes
+ok 166 - wood-grain 128: neutral albedo shares every texel with unchanged normal/roughness bytes
+  ---
+  duration_ms: 88.033369
+  type: 'test'
+  ...
+# Subtest: wood-planks 128: neutral albedo shares every texel with unchanged normal/roughness bytes
+ok 167 - wood-planks 128: neutral albedo shares every texel with unchanged normal/roughness bytes
+  ---
+  duration_ms: 60.847168
+  type: 'test'
+  ...
+# Subtest: brick 128: neutral albedo shares every texel with unchanged normal/roughness bytes
+ok 168 - brick 128: neutral albedo shares every texel with unchanged normal/roughness bytes
+  ---
+  duration_ms: 70.881229
+  type: 'test'
+  ...
+# Subtest: siding 128: neutral albedo shares every texel with unchanged normal/roughness bytes
+ok 169 - siding 128: neutral albedo shares every texel with unchanged normal/roughness bytes
+  ---
+  duration_ms: 49.029808
+  type: 'test'
+  ...
+# Subtest: stone 128: neutral albedo shares every texel with unchanged normal/roughness bytes
+ok 170 - stone 128: neutral albedo shares every texel with unchanged normal/roughness bytes
+  ---
+  duration_ms: 32.551222
+  type: 'test'
+  ...
+# Subtest: wood-grain 256: neutral albedo shares every texel with unchanged normal/roughness bytes
+ok 171 - wood-grain 256: neutral albedo shares every texel with unchanged normal/roughness bytes
+  ---
+  duration_ms: 105.474055
+  type: 'test'
+  ...
+# Subtest: wood-planks 256: neutral albedo shares every texel with unchanged normal/roughness bytes
+ok 172 - wood-planks 256: neutral albedo shares every texel with unchanged normal/roughness bytes
+  ---
+  duration_ms: 117.783634
+  type: 'test'
+  ...
+# Subtest: brick 256: neutral albedo shares every texel with unchanged normal/roughness bytes
+ok 173 - brick 256: neutral albedo shares every texel with unchanged normal/roughness bytes
+  ---
+  duration_ms: 100.589531
+  type: 'test'
+  ...
+# Subtest: siding 256: neutral albedo shares every texel with unchanged normal/roughness bytes
+ok 174 - siding 256: neutral albedo shares every texel with unchanged normal/roughness bytes
+  ---
+  duration_ms: 100.881934
+  type: 'test'
+  ...
+# Subtest: stone 256: neutral albedo shares every texel with unchanged normal/roughness bytes
+ok 175 - stone 256: neutral albedo shares every texel with unchanged normal/roughness bytes
+  ---
+  duration_ms: 105.662362
+  type: 'test'
+  ...
+# Subtest: dark grain/pits and dark staggered joints follow the actual heights and mask, including seams
+ok 176 - dark grain/pits and dark staggered joints follow the actual heights and mask, including seams
+  ---
+  duration_ms: 348.390697
+  type: 'test'
+  ...
+# Subtest: albedo adds no independent pattern: flat source fields stay flat; shading controls leave colour unchanged
+ok 177 - albedo adds no independent pattern: flat source fields stay flat; shading controls leave colour unchanged
+  ---
+  duration_ms: 165.311169
+  type: 'test'
+  ...
+# Subtest: all three real textures have identical physical UV semantics and shared recipe metadata
+ok 178 - all three real textures have identical physical UV semantics and shared recipe metadata
+  ---
+  duration_ms: 64.61067
+  type: 'test'
+  ...
+# Subtest: canonical keys reuse sets; seeds, controls, resolution and independent owners remain deterministic
+ok 179 - canonical keys reuse sets; seeds, controls, resolution and independent owners remain deterministic
+  ---
+  duration_ms: 299.844635
+  type: 'test'
+  ...
+# Subtest: 64 sets bound all three payloads/mips without evicting live textures; dispose is terminal and idempotent
+ok 180 - 64 sets bound all three payloads/mips without evicting live textures; dispose is terminal and idempotent
+  ---
+  duration_ms: 271.161946
+  type: 'test'
+  ...
+# Subtest: 256-resolution memory accounting includes the albedo sRGB mip chain
+ok 181 - 256-resolution memory accounting includes the albedo sRGB mip chain
+  ---
+  duration_ms: 25.781114
+  type: 'test'
+  ...
+# Subtest: invalid controls fail before texture allocation and never consume cache entries
+ok 182 - invalid controls fail before texture allocation and never consume cache entries
+  ---
+  duration_ms: 1.037272
+  type: 'test'
+  ...
+# Subtest: partial texture construction failures release allocations and leave the library usable
+ok 183 - partial texture construction failures release allocations and leave the library usable
+  ---
+  duration_ms: 18.336098
+  type: 'test'
+  ...
+# (node:2723203) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: all thirteen presets have immutable physical defaults, including powder coat and leather
+ok 184 - all thirteen presets have immutable physical defaults, including powder coat and leather
+  ---
+  duration_ms: 1.716486
+  type: 'test'
+  ...
+# Subtest: wood-grain: deterministic height-only RGBA8 normals, packed G, exact positive roughness mean
+ok 185 - wood-grain: deterministic height-only RGBA8 normals, packed G, exact positive roughness mean
+  ---
+  duration_ms: 62.856567
+  type: 'test'
+  ...
+# Subtest: wood-planks: deterministic height-only RGBA8 normals, packed G, exact positive roughness mean
+ok 186 - wood-planks: deterministic height-only RGBA8 normals, packed G, exact positive roughness mean
+  ---
+  duration_ms: 38.103757
+  type: 'test'
+  ...
+# Subtest: brushed-metal: deterministic height-only RGBA8 normals, packed G, exact positive roughness mean
+ok 187 - brushed-metal: deterministic height-only RGBA8 normals, packed G, exact positive roughness mean
+  ---
+  duration_ms: 24.947042
+  type: 'test'
+  ...
+# Subtest: fabric-smooth: deterministic height-only RGBA8 normals, packed G, exact positive roughness mean
+ok 188 - fabric-smooth: deterministic height-only RGBA8 normals, packed G, exact positive roughness mean
+  ---
+  duration_ms: 37.479964
+  type: 'test'
+  ...
+# Subtest: fabric-rough: deterministic height-only RGBA8 normals, packed G, exact positive roughness mean
+ok 189 - fabric-rough: deterministic height-only RGBA8 normals, packed G, exact positive roughness mean
+  ---
+  duration_ms: 24.671601
+  type: 'test'
+  ...
+# Subtest: plastic: deterministic height-only RGBA8 normals, packed G, exact positive roughness mean
+ok 190 - plastic: deterministic height-only RGBA8 normals, packed G, exact positive roughness mean
+  ---
+  duration_ms: 15.573578
+  type: 'test'
+  ...
+# Subtest: powder-coat: deterministic height-only RGBA8 normals, packed G, exact positive roughness mean
+ok 191 - powder-coat: deterministic height-only RGBA8 normals, packed G, exact positive roughness mean
+  ---
+  duration_ms: 18.563759
+  type: 'test'
+  ...
+# Subtest: brick: deterministic height-only RGBA8 normals, packed G, exact positive roughness mean
+ok 192 - brick: deterministic height-only RGBA8 normals, packed G, exact positive roughness mean
+  ---
+  duration_ms: 24.771131
+  type: 'test'
+  ...
+# Subtest: stone: deterministic height-only RGBA8 normals, packed G, exact positive roughness mean
+ok 193 - stone: deterministic height-only RGBA8 normals, packed G, exact positive roughness mean
+  ---
+  duration_ms: 19.156811
+  type: 'test'
+  ...
+# Subtest: siding: deterministic height-only RGBA8 normals, packed G, exact positive roughness mean
+ok 194 - siding: deterministic height-only RGBA8 normals, packed G, exact positive roughness mean
+  ---
+  duration_ms: 18.433116
+  type: 'test'
+  ...
+# Subtest: paint: deterministic height-only RGBA8 normals, packed G, exact positive roughness mean
+ok 195 - paint: deterministic height-only RGBA8 normals, packed G, exact positive roughness mean
+  ---
+  duration_ms: 14.17246
+  type: 'test'
+  ...
+# Subtest: ceramic: deterministic height-only RGBA8 normals, packed G, exact positive roughness mean
+ok 196 - ceramic: deterministic height-only RGBA8 normals, packed G, exact positive roughness mean
+  ---
+  duration_ms: 16.682898
+  type: 'test'
+  ...
+# Subtest: leather: deterministic height-only RGBA8 normals, packed G, exact positive roughness mean
+ok 197 - leather: deterministic height-only RGBA8 normals, packed G, exact positive roughness mean
+  ---
+  duration_ms: 14.942782
+  type: 'test'
+  ...
+# Subtest: presets produce distinct normal RGB fields and directional wood, brushing and weave
+ok 198 - presets produce distinct normal RGB fields and directional wood, brushing and weave
+  ---
+  duration_ms: 100.59408
+  type: 'test'
+  ...
+# Subtest: height and derivatives are periodic in metres across +/- whole tiles, including staggered joints
+ok 199 - height and derivatives are periodic in metres across +/- whole tiles, including staggered joints
+  ---
+  duration_ms: 2.920025
+  type: 'test'
+  ...
+# Subtest: zero controls, physical scaling and resolution have independent, explicit effects
+ok 200 - zero controls, physical scaling and resolution have independent, explicit effects
+  ---
+  duration_ms: 279.565165
+  type: 'test'
+  ...
+# Subtest: microOnly / joints:false suppress macro relief with identical fine detail and distinct cache parameters
+ok 201 - microOnly / joints:false suppress macro relief with identical fine detail and distinct cache parameters
+  ---
+  duration_ms: 50.464639
+  type: 'test'
+  ...
+# Subtest: running bond / plank / siding offsets repeat cleanly without changing neighbouring course alignment
+ok 202 - running bond / plank / siding offsets repeat cleanly without changing neighbouring course alignment
+  ---
+  duration_ms: 0.315179
+  type: 'test'
+  ...
+# Subtest: real DataTextures use actual RGBA8 / RG8 types, packed alpha, repeat, linear mips and capped anisotropy
+ok 203 - real DataTextures use actual RGBA8 / RG8 types, packed alpha, repeat, linear mips and capped anisotropy
+  ---
+  duration_ms: 19.433017
+  type: 'test'
+  ...
+# Subtest: canonical cache keys reuse maps, separate modes / controls / libraries and honour per-call resolution
+ok 204 - canonical cache keys reuse maps, separate modes / controls / libraries and honour per-call resolution
+  ---
+  duration_ms: 125.804039
+  type: 'test'
+  ...
+# Subtest: cache memory is bounded without evicting live maps; dispose is terminal and releases each map once
+ok 205 - cache memory is bounded without evicting live maps; dispose is terminal and releases each map once
+  ---
+  duration_ms: 145.826998
+  type: 'test'
+  ...
+# Subtest: invalid controls fail before allocating textures
+ok 206 - invalid controls fail before allocating textures
+  ---
+  duration_ms: 0.464766
+  type: 'test'
+  ...
+# (node:2723205) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: metadata leaves every primitive attribute and triangle bit-identical to the before state
+ok 207 - metadata leaves every primitive attribute and triangle bit-identical to the before state
+  ---
+  duration_ms: 35.364931
+  type: 'test'
+  ...
+# Subtest: merged primitives have exact, nonoverlapping index ranges; nested slab shell is recorded once
+ok 208 - merged primitives have exact, nonoverlapping index ranges; nested slab shell is recorded once
+  ---
+  duration_ms: 6.977695
+  type: 'test'
+  ...
+# Subtest: curvature labels distinguish sharp slabs and two-knot shells from real rounded shells and soft grids
+ok 209 - curvature labels distinguish sharp slabs and two-knot shells from real rounded shells and soft grids
+  ---
+  duration_ms: 7.044597
+  type: 'test'
+  ...
+# Subtest: strut ring IDs reference both actual welded rings, survive fitting, and do not assume contiguous vertices
+ok 210 - strut ring IDs reference both actual welded rings, survive fitting, and do not assume contiguous vertices
+  ---
+  duration_ms: 2.590415
+  type: 'test'
+  ...
+# Subtest: shell face ranges partition the primitive and refer to actual face grid vertex IDs after a baked transform
+ok 211 - shell face ranges partition the primitive and refer to actual face grid vertex IDs after a baked transform
+  ---
+  duration_ms: 1.063335
+  type: 'test'
+  ...
+# Subtest: geometry metadata is a detached serializable snapshot, with honest fallback for hand-authored triangles
+ok 212 - geometry metadata is a detached serializable snapshot, with honest fallback for hand-authored triangles
+  ---
+  duration_ms: 1.590045
+  type: 'test'
+  ...
+# Subtest: closure describes authored boundaries, including open bands, partial shells and open/closed lathe profiles
+ok 213 - closure describes authored boundaries, including open bands, partial shells and open/closed lathe profiles
+  ---
+  duration_ms: 3.211682
+  type: 'test'
+  ...
+# Subtest: metadata never re-evaluates source deformation, shade, profile or random callbacks
+ok 214 - metadata never re-evaluates source deformation, shade, profile or random callbacks
+  ---
+  duration_ms: 4.512594
+  type: 'test'
+  ...
+# Subtest: unscoped soft grids and complete bedding/curtain builders retain full provenance and fixed RNG draws
+ok 215 - unscoped soft grids and complete bedding/curtain builders retain full provenance and fixed RNG draws
+  ---
+  duration_ms: 19.761578
+  type: 'test'
+  ...
+# Subtest: dress metadata preserves every native primitive and merged role byte from the before state
+ok 216 - dress metadata preserves every native primitive and merged role byte from the before state
+  ---
+  duration_ms: 14.335391
+  type: 'test'
+  ...
+# Subtest: dress roundedBox claims rounding only with actual displaced arc vertices; crisp boxes stay sharp
+ok 217 - dress roundedBox claims rounding only with actual displaced arc vertices; crisp boxes stay sharp
+  ---
+  duration_ms: 2.657387
+  type: 'test'
+  ...
+# Subtest: dress Kit.add records individual components in each role, rebases nested ranges/IDs, and snapshots provenance
+ok 218 - dress Kit.add records individual components in each role, rebases nested ranges/IDs, and snapshots provenance
+  ---
+  duration_ms: 7.304802
+  type: 'test'
+  ...
+# Subtest: dress lathe profiles preserve true row IDs and separate curved sides from sharp cylinder/vessel lips
+ok 219 - dress lathe profiles preserve true row IDs and separate curved sides from sharp cylinder/vessel lips
+  ---
+  duration_ms: 2.523666
+  type: 'test'
+  ...
+# Subtest: dress place composes the source-axis matrix without modifying profile/row IDs or native geometry
+ok 220 - dress place composes the source-axis matrix without modifying profile/row IDs or native geometry
+  ---
+  duration_ms: 4.826893
+  type: 'test'
+  ...
+# (node:2723247) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: surface frames preserve topology, UV0, geometry and source normals
+ok 221 - surface frames preserve topology, UV0, geometry and source normals
+  ---
+  duration_ms: 3.798474
+  type: 'test'
+  ...
+# Subtest: mirrored and rotated physical UVs generate the matching handed frame
+ok 222 - mirrored and rotated physical UVs generate the matching handed frame
+  ---
+  duration_ms: 1.122494
+  type: 'test'
+  ...
+# Subtest: nonindexed and degenerate UVs stay finite and explicitly fall back
+ok 223 - nonindexed and degenerate UVs stay finite and explicitly fall back
+  ---
+  duration_ms: 2.052204
+  type: 'test'
+  ...
+# Subtest: batching preserves world normal frames through rotated, scaled and mirrored furniture
+ok 224 - batching preserves world normal frames through rotated, scaled and mirrored furniture
+  ---
+  duration_ms: 8.580656
+  type: 'test'
+  ...
+1..224
+# tests 224
+# suites 0
+# pass 224
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2321.473552

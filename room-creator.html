@@ -2018,6 +2018,7 @@
     import { createHouseBuilder } from './assets/house-builder.js';
     import { dressPlatformBed, upholsterChair } from './assets/props/page-upholstery.js';
     import { joinFloorSurfaces } from './assets/floor-junctions.js';
+    import { applyFeaturedSurfaces } from './assets/featured-surfaces.js';
     import { ensureBaked } from './assets/props/model-kit.js';   // OWNER bake: the lazy-chunk seam of the baked prop layer (a no-op while every family is eager)
     import { createVisibility, ISO_VIEW, placeIsoCamera } from './assets/visibility.js';
     import { trackFromV1, trackView } from './assets/shot-track.js';
@@ -7710,6 +7711,10 @@
           result = houseBuilder.build(spec);
           const syncFloors = joinFloorSurfaces(THREE, result.placed);
           if (!VIEW_MODE) scene.onBeforeRender = syncFloors;
+          window.__houseSurfaceReport = applyFeaturedSurfaces({
+            THREE, scene, renderer, roots: result.placed, id,
+            colors: result.anchors.kit?.colors, search: location.search,
+          });
         } finally {
           buildingHouse = false;
           flushWallRegistrations();

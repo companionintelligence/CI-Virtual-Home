@@ -1,0 +1,21 @@
+# Reviewer comments, local inventories and draft settings stay local.
+/material-feedback.json
+/material-review-inventory.json
+/retired-material-settings.json
+/.material-review-*.tmp
+
+# Raw audit reports can exceed GitHub's file limit. Commit lossless .json.gz copies.
+/benchmark*.json
+/render-audit*.json
+/material-review-audit.json
+
+# Retain only the current matched captures and review controls in git.
+/renders/*
+!/renders/furniture-final/
+!/renders/furniture-details/
+!/renders/material-details/
+!/renders/featured-desktop-mobile-overview.png
+!/renders/materials-review-desktop.png
+!/renders/materials-review-mobile.png
+!/renders/materials-review-mobile-controls.png
+/site/

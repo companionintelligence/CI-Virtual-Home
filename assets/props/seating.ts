@@ -371,6 +371,7 @@ function sofaBoxes(ctx, it, name, o) {
     const pillow = box(0.38, 0.38, 0.11, std(rng() < 0.5 ? colors.accent : colors.fabric2, { roughness: 0.9 }), (rng() < 0.5 ? -1 : 1) * (inner / 2 - 0.24), py, -d / 2 + backD + 0.16);
     pillow.rotation.set(-0.18, (rng() - 0.5) * 0.5, 0.08); g.add(pillow);
   }
+  if (o.leather) g.traverse(part => { if (part.isMesh && (part.material === shell || part.material === cushion)) part.userData.surfaceRole = 'leather'; });
   return g;
 }
 const sofaIso = (w, d, backH, armW, backD = 0.2) => [
@@ -476,6 +477,7 @@ registerProps({
         part.position.z -= 0.22 * (part.position.y - 0.04);
         seat.add(part);
       }
+      g.traverse(part => { if (part.isMesh && part.material === hide) part.userData.surfaceRole = 'leather'; });
       return g;
     },
     iso: [{ shape: 'box', box: [-0.36, 0.28, -0.3, 0.36, 0.46, 0.4], color: 'role:fabric' }, { shape: 'box', box: [-0.36, 0.34, -0.43, 0.36, 0.86, -0.2], color: 'role:wood' }],
@@ -589,6 +591,7 @@ registerProps({
     create(it, { THREE, std, box, group, colors, hex }) {
       const h = it.h || 0.72, g = group('Saddle Stool'), metal = std(colors.metal, { metalness: 0.85, roughness: 0.3 });
       const seat = new THREE.Mesh(new THREE.SphereGeometry(0.19, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2), std(it.color ? hex(it.color) : colors.fabric2, { roughness: 0.55 }));
+      seat.userData.surfaceRole = 'leather';
       seat.scale.set(1, 0.22, 0.9); seat.position.y = h; seat.castShadow = true; g.add(seat);
       for (const [sx, sz] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, h, 8), metal); leg.position.set(sx * 0.14, h / 2, sz * 0.12); leg.rotation.set(sz * 0.08, 0, -sx * 0.1); leg.castShadow = true; g.add(leg); }
       const ring = new THREE.Mesh(new THREE.TorusGeometry(0.14, 0.009, 6, 24), metal); ring.rotation.x = Math.PI / 2; ring.position.y = h * 0.34; g.add(ring);

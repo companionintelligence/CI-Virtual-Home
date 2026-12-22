@@ -60,7 +60,7 @@ const DYNAMIC_KEYS = ['core', 'screen', 'animate', 'door', 'world', 'fixture', '
 // userData a material may carry and still be merged by content: `muted` is the fleet's colour restraint, applied at build
 // `bounce` (environment.ts ceiling bounce) is a tag on a ceiling material that applyHouseGlow sets the emissive of, the same way for every tagged
 // material, so two ceilings of equal content stay equal; it is also in MUTATED_MATERIAL_KEYS so a tagged ceiling never stands in for an untagged surface
-const BENIGN_MATERIAL_USERDATA = new Set(['muted', 'bounce']);
+const BENIGN_MATERIAL_USERDATA = new Set(['muted', 'bounce', 'surfaceNoise', 'surfaceRecipe', 'materialReviewKey', 'worldUV']);
 // userData on a material that says something else edits it in place
 const MUTATED_MATERIAL_KEYS = ['fixture', 'windowGlow', 'orig', 'fixtureBase', '__glowTwin', '__baseEmissive', 'bounce'];
 const CELL = 6;             // m: merge pieces only within a cell of this size (frustum culling stays local)
@@ -120,14 +120,14 @@ function materialProblem(m: any, hashed: boolean): string | null {
   // a shader patch is fine when it is a pure function of the fragment, not of the object's own frame: textures.ts worldUV
   // maps in world metres (modelMatrix * position) and kit-build.ts neutralIndirect greys the indirect light. Any other
   // patch (or a bare customProgramCacheKey) is unknown, so its meshes stay as they are.
-  if ((hasOwn(m, 'onBeforeCompile') || hasOwn(m, 'customProgramCacheKey')) && !(m.userData && (m.userData.worldUV || m.userData.neutralIndirect))) return 'shader';
+  if ((hasOwn(m, 'onBeforeCompile') || hasOwn(m, 'customProgramCacheKey')) && !(m.userData && (m.userData.worldUV || m.userData.neutralIndirect || m.userData.surfaceNoise?.baseShaderSafe))) return 'shader';
   return null;
 }
 
 /** the properties two materials must share for one to stand in for the other (null: never merged by content) */
 function contentKey(m: any, mutable: Set<any>): string | null {
   if (mutable.has(m) || !SIMPLE_MATERIALS.has(m.type)) return null;
-  if (hasOwn(m, 'onBeforeCompile') || hasOwn(m, 'customProgramCacheKey')) return null;
+  if ((hasOwn(m, 'onBeforeCompile') || hasOwn(m, 'customProgramCacheKey')) && !m.userData?.surfaceNoise?.baseContentSafe && !m.userData?.surfaceRecipe?.baseContentSafe) return null;
   if (m.userData && Object.keys(m.userData).some(k => !BENIGN_MATERIAL_USERDATA.has(k))) return null;
   const c = (x: any) => (x && x.isColor ? x.getHex() : '-');
   const t = (x: any) => (x ? x.uuid : '-');
@@ -136,6 +136,8 @@ function contentKey(m: any, mutable: Set<any>): string | null {
     m.depthWrite ? 1 : 0, m.depthTest ? 1 : 0, m.colorWrite ? 1 : 0, n(m.alphaTest), m.polygonOffset ? `${m.polygonOffsetFactor},${m.polygonOffsetUnits}` : '-', m.blending, m.fog ? 1 : 0, m.toneMapped ? 1 : 0, m.dithering ? 1 : 0,
     n(m.envMapIntensity), n(m.normalScale), n(m.bumpScale), n(m.aoMapIntensity), n(m.lightMapIntensity), n(m.reflectivity), n(m.combine),
     t(m.map), t(m.normalMap), t(m.roughnessMap), t(m.metalnessMap), t(m.aoMap), t(m.bumpMap), t(m.emissiveMap), t(m.alphaMap), t(m.envMap), t(m.lightMap), t(m.specularMap),
+    m.userData?.surfaceNoise ? JSON.stringify(m.userData.surfaceNoise) : '-',
+    m.userData?.surfaceRecipe ? JSON.stringify(m.userData.surfaceRecipe) : '-',
   ].join('|');
 }
 
@@ -277,6 +279,7 @@ export function bakeStatic(THREE: any, scene: any, opts: { protect?: any[]; dedu
           readAttr(a, p.verts[j], tmp, s);
           if (k === 'position') { v3.set(tmp[0], tmp[1], tmp[2]).applyMatrix4(p.matrix); tmp[0] = v3.x; tmp[1] = v3.y; tmp[2] = v3.z; }
           else if (k === 'normal') { v3.set(tmp[0], tmp[1], tmp[2]).applyMatrix3(n3).normalize(); tmp[0] = v3.x; tmp[1] = v3.y; tmp[2] = v3.z; }
+          else if (k === 'surfaceTangent') { v3.set(tmp[0], tmp[1], tmp[2]).transformDirection(p.matrix); tmp[0] = v3.x; tmp[1] = v3.y; tmp[2] = v3.z; if(p.flip)tmp[3]=-tmp[3]; }
           const o = (vo + j) * s; for (let c = 0; c < s; c++) dst[o + c] = tmp[c];
         }
       }
