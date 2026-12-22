@@ -39,6 +39,7 @@
 import { mulberry32, fnv1a } from './materials.js';
 import { createSpecies } from './site-species.js';
 import { planPlanting, createSiteContext, SPECIES as PLANT_SPECIES } from './site-planting.js';
+import { planRoofModels } from './roofs.js';
 import { smoothLoop, smoothLine, tensionOf, offsetLoop, ccw, ribbon, lineNormals, resample, poisson, noisyLoop, rectPoly, dist, lengthOf, inPoly as inPolyG, bbox as bboxG, halfPlane, wobble } from './site-geom.js';
 
 // ---- palettes: restrained, deep, muted --------------------------------------------------------------------------
@@ -74,6 +75,171 @@ export const TREE_SPECIES: readonly string[] = ['round', 'broad', 'oval', 'layer
 export const SHRUB_FORMS: readonly string[] = ['mound', 'boxwood', 'spreading', 'flowering', 'grass', 'hydrangea', 'fern', 'topiary-ball', 'topiary-cone', 'agave', 'yucca', 'columnar', 'rosemary', 'hosta', 'broadleaf', 'succulent', 'cactus', 'groundcover', 'silver', 'sedum'];
 export const FLOWER_KINDS_ALL: readonly string[] = ['lavender', 'daisy', 'tulip', 'allium', 'rose', 'bloom', 'spike'];
 export const PATH_SURFACES: readonly string[] = ['concrete', 'gravel', 'flagstone', 'stepping', 'brick', 'decking', 'terracotta'];
+
+// Trees are tested AFTER placement, including their seeded lean, spin, spread and every leaf instance. A whole
+// crown's box is only a broad phase: palms can overhang a low wing without touching it, and a rounded crown's
+// empty corners must not move a tree. Storeys are occupied volumes (including raised ground floors); roofs use
+// their built parts, not a box extending from the ground to the ridge. No geometry or random stream is changed.
+export function createTreeClearance({ THREE: T, spec, roofs = [] }) {
+  const obstacles = [], triangle = new T.Triangle(), local = new T.Triangle();
+  const v = new T.Vector3(), matrix = new T.Matrix4(), instance = new T.Matrix4();
+  const bounds = new T.Box3(), moved = new T.Box3();
+  const addBox = (name, box, world = null) => {
+    const inverse = world && world.clone().invert();
+    obstacles.push({ name, box: world ? box.clone().applyMatrix4(world) : box, test: tri => {
+      if (!inverse) return box.intersectsTriangle(tri);
+      local.a.copy(tri.a).applyMatrix4(inverse); local.b.copy(tri.b).applyMatrix4(inverse); local.c.copy(tri.c).applyMatrix4(inverse);
+      return box.intersectsTriangle(local);
+    } });
+  };
+  for (const lv of spec.levels || []) for (const r of lv.footprint || []) {
+    const y = lv.y || 0;
+    addBox(`storey:${lv.id}`, new T.Box3(new T.Vector3(r.x - 0.12, y - 0.2, r.z - 0.12),
+      new T.Vector3(r.x + r.w + 0.12, y + (r.h ?? lv.knee ?? lv.height ?? 2.8), r.z + r.d + 0.12)));
+  }
+  // Clip a triangle against a convex part. This also catches faces passing through a part with all three
+  // vertices outside it, and small leaf clusters wholly inside the thickness of a pitched roof deck.
+  const clipped = (tri, planes) => {
+    let poly = [tri.a, tri.b, tri.c];
+    for (const plane of planes) {
+      const out = [];
+      for (let i = 0; i < poly.length; i++) {
+        const a = poly[i], b = poly[(i + 1) % poly.length], da = plane.distanceToPoint(a), db = plane.distanceToPoint(b);
+        if (da <= 0) out.push(a);
+        if (da < 0 && db > 0 || da > 0 && db < 0) out.push(a.clone().lerp(b, da / (da - db)));
+      }
+      if (!out.length) return false;
+      poly = out;
+    }
+    return true;
+  };
+  // Surface triangle SAT, including in-plane axes for coplanar triangles (gable infill, gutters, ridge caps).
+  const surface = (a, b) => {
+    const ae = [v.clone().subVectors(a.b, a.a), v.clone().subVectors(a.c, a.b), v.clone().subVectors(a.a, a.c)];
+    const be = [v.clone().subVectors(b.b, b.a), v.clone().subVectors(b.c, b.b), v.clone().subVectors(b.a, b.c)];
+    const an = v.clone().crossVectors(ae[0], ae[1]), bn = v.clone().crossVectors(be[0], be[1]);
+    if (an.lengthSq() < 1e-18 || bn.lengthSq() < 1e-18) return false;
+    const axes = [an, bn, ...ae.map(e => e.clone().cross(an)), ...be.map(e => e.clone().cross(bn))];
+    for (const e of ae) for (const f of be) axes.push(e.clone().cross(f));
+    for (const axis of axes) {
+      if (axis.lengthSq() < 1e-18) continue;
+      const aa = [a.a.dot(axis), a.b.dot(axis), a.c.dot(axis)], bb = [b.a.dot(axis), b.b.dot(axis), b.c.dot(axis)];
+      if (Math.max(...aa) < Math.min(...bb) - 1e-9 || Math.max(...bb) < Math.min(...aa) - 1e-9) return false;
+    }
+    return true;
+  };
+  const eachTriangle = (object, visit) => {
+    object.traverse(m => {
+      if (!m.isMesh) return;
+      const pos = m.geometry.attributes.position, idx = m.geometry.index, n = idx ? idx.count : pos.count;
+      for (let k = 0; k < (m.isInstancedMesh ? m.count : 1); k++) {
+        matrix.copy(m.matrixWorld);
+        if (m.isInstancedMesh) { m.getMatrixAt(k, instance); matrix.multiply(instance); }
+        for (let j = 0; j < n; j += 3) {
+          triangle.a.fromBufferAttribute(pos, idx ? idx.getX(j) : j).applyMatrix4(matrix);
+          triangle.b.fromBufferAttribute(pos, idx ? idx.getX(j + 1) : j + 1).applyMatrix4(matrix);
+          triangle.c.fromBufferAttribute(pos, idx ? idx.getX(j + 2) : j + 2).applyMatrix4(matrix);
+          visit(triangle, m);
+        }
+      }
+    });
+  };
+  const models = planRoofModels(spec);
+  let modelIndex = 0;   // facade canopies can be registered before the spec's roofs
+  roofs.forEach((roof, ri) => {
+    const model = roof.name.startsWith('Roof · ') ? models[modelIndex++] : null;
+    roof.updateWorldMatrix(true, true);
+    roof.traverse(m => {
+      if (!m.isMesh || m.geometry.type !== 'BoxGeometry') return;
+      m.geometry.computeBoundingBox(); addBox(`roof:${ri}:${m.name}`, m.geometry.boundingBox, m.matrixWorld);
+    });
+    eachTriangle(roof, (tri, m) => {
+      if (m.geometry.type === 'BoxGeometry') return;
+      const t = tri.clone(), box = new T.Box3().setFromPoints([t.a, t.b, t.c]), name = `roof:${ri}:${m.name}`;
+      if (m.name !== 'Roof deck') { obstacles.push({ name, box, test: q => surface(q, t) }); return; }
+      const depth = model?.T ?? 0.14, down = new T.Vector3(0, -depth, 0), bottom = t.a.clone().add(down);
+      const centre = t.getMidpoint(new T.Vector3()).addScaledVector(down, 0.5), planes = [];
+      const plane = (a, b, c) => { const p = new T.Plane().setFromCoplanarPoints(a, b, c); if (p.distanceToPoint(centre) > 0) p.negate(); planes.push(p); };
+      plane(t.a, t.b, t.c); plane(bottom, t.b.clone().add(down), t.c.clone().add(down));
+      for (const [a, b] of [[t.a, t.b], [t.b, t.c], [t.c, t.a]]) plane(a, b, a.clone().add(down));
+      box.expandByPoint(t.a.clone().add(down)); box.expandByPoint(t.b.clone().add(down)); box.expandByPoint(t.c.clone().add(down));
+      obstacles.push({ name, box, test: q => clipped(q, planes) });
+    });
+  });
+
+  const isTree = o => o.userData.siteTree === true;
+  function prepare(tree) {
+    tree.updateWorldMatrix(true, true); bounds.setFromObject(tree);
+    const box = bounds.clone(), parts = [];
+    // Most trees need no triangle extraction at all.
+    if (obstacles.some(b => b.box.intersectsBox(box))) eachTriangle(tree, tri => {
+      parts.push({ tri: tri.clone(), box: new T.Box3().setFromPoints([tri.a, tri.b, tri.c]) });
+    });
+    return { box, parts, base: tree.getWorldPosition(new T.Vector3()).y };
+  }
+  function hits(data, dx = 0, dy = 0, dz = 0, all = false) {
+    const delta = new T.Vector3(dx, dy, dz), found = new Set();
+    // A rooftop specimen can be rooted in its supporting slab (e.g. the penthouse's olive). Its first 20 cm
+    // are planting depth, not an intrusion. This never excludes a roof above the crown or an enclosing wall.
+    const nearby = obstacles.filter(b => !(b.name.startsWith('roof:') && b.box.max.y <= data.base + dy + 0.2)
+      && b.box.intersectsBox(moved.copy(data.box).translate(delta)));
+    for (const { tri, box } of data.parts) {
+      moved.copy(box).translate(delta);
+      for (const b of nearby) {
+        if (found.has(b.name) || !b.box.intersectsBox(moved)) continue;
+        triangle.a.copy(tri.a).add(delta); triangle.b.copy(tri.b).add(delta); triangle.c.copy(tri.c).add(delta);
+        if (b.test(triangle)) { found.add(b.name); if (!all) return [...found]; }
+      }
+    }
+    return [...found];
+  }
+  function inspect(tree) { return hits(prepare(tree), 0, 0, 0, true); }
+  function clear(object, { groundAt = (x: number, z: number) => 0, fixedY = false } = {}) {
+    const changes = [], trees = []; object.traverse(t => { if (isTree(t)) trees.push(t); });
+    for (const tree of trees) {
+      const data = prepare(tree), before = hits(data, 0, 0, 0, true); if (!before.length) continue;
+      const from = tree.getWorldPosition(new T.Vector3());
+      const dyAt = (dx, dz) => fixedY ? 0 : groundAt(from.x + dx, from.z + dz) - groundAt(from.x, from.z);
+      // Use the actual vertices for lot limits too: rotated mesh boxes can overstate a crown's reach. Keep
+      // each existing overhang, but never enlarge it, and keep the relocated root inside the authored lot.
+      const canopy = new T.Box3();
+      for (const { tri } of data.parts) { canopy.expandByPoint(tri.a); canopy.expandByPoint(tri.b); canopy.expandByPoint(tri.c); }
+      const hw = (spec.lot?.w || 30) / 2, hd = (spec.lot?.d || 24) / 2;
+      const minX = Math.max(-hw - from.x, Math.min(0, -hw - canopy.min.x));
+      const maxX = Math.min(hw - from.x, Math.max(0, hw - canopy.max.x));
+      const minZ = Math.max(-hd - from.z, Math.min(0, -hd - canopy.min.z));
+      const maxZ = Math.min(hd - from.z, Math.max(0, hd - canopy.max.z));
+      let best = null;
+      // Search the four outward directions for the nearest clear position, then refine to a millimetre. The
+      // narrow phase is repeated at every candidate; a second wing or roof cannot be traded for the first hit.
+      for (const [ax, az] of [[0, -1], [-1, 0], [1, 0], [0, 1]]) {
+        let lo = 0, hi = 0;
+        const lotLimit = ax < 0 ? -minX : ax > 0 ? maxX : az < 0 ? -minZ : maxZ;
+        const limit = Math.min(lotLimit, best ? best.distance : Infinity);
+        while (hi < limit) {
+          lo = hi; hi = Math.min(hi + 0.125, limit);
+          if (hits(data, ax * hi, dyAt(ax * hi, az * hi), az * hi).length) continue;
+          for (let k = 0; k < 8; k++) {
+            const mid = (lo + hi) / 2;
+            if (hits(data, ax * mid, dyAt(ax * mid, az * mid), az * mid).length) lo = mid; else hi = mid;
+          }
+          const distance = Math.min(lotLimit, Math.ceil((hi + 0.04) * 1000) / 1000), dx = ax * distance, dz = az * distance, dy = dyAt(dx, dz);
+          if ((!best || distance < best.distance) && !hits(data, dx, dy, dz).length) best = { distance, dx, dy, dz };
+          break;
+        }
+      }
+      if (!best) throw new Error(`No clear tree placement: ${spec.id} ${tree.name} at ${from.toArray()}`);
+      const delta = new T.Vector3(best.dx, best.dy, best.dz), to = from.clone().add(delta);
+      tree.position.copy(tree.parent ? tree.parent.worldToLocal(to.clone()) : to); tree.updateWorldMatrix(true, true);
+      // Planting's isometric export has one record per tree, rather than boxes measured from its meshes.
+      const iso = tree.userData.siteIsoPart;
+      if (iso) iso.box = iso.box.map((n, i) => n + delta.getComponent(i % 3));
+      changes.push({ name: tree.name, from: from.toArray(), to: to.toArray(), hits: before });
+    }
+    return changes;
+  }
+  return { clear, inspect, isTree };
+}
 
 // `keepOut` is the ground storey's footprint ({ x, z, w, d } rects): the walls stand on its edge, and a bed plants
 // nothing that would reach through them. `spec` (optional) gives the planting generator the lot it plants — the
@@ -521,6 +687,7 @@ export function createSiteKit({ THREE, seed = 'house', std, mix, keepOut = [], s
       : species === 'cherry' ? pick(r, CHERRY) : species === 'olive' ? pick(r, OLIVE) : species === 'willow' ? pick(r, WILLOW)
       : pick(r, species === 'oval' || species === 'layered' || species === 'shade' ? GREEN.broad : species === 'fan-palm' ? GREEN.palm : GREEN[species] || GREEN.broad);
     const g = group(`Tree (${species})`), M = mats();
+    g.userData.siteTree = true;
     if (species === 'conical') conifer(g, h, r, leaf, M);
     else if (species === 'columnar') columnar(g, h, r, leaf, M);
     else if (species === 'palm') palm(g, h, r, leaf, M);
@@ -848,7 +1015,8 @@ export function createSiteKit({ THREE, seed = 'house', std, mix, keepOut = [], s
         for (const p of list) {
           const t = tree({ species: info.draw.slice(5), h: p.h, spread: p.r / ((info.r[0] + info.r[1]) / 2) }, r);
           t.position.set(p.x, p.y, p.z); g.add(t);
-          iso.push({ part: sp, shape: 'blob', color: '#4a6636', box: [p.x - p.r, p.y + p.h * 0.35, p.z - p.r, p.x + p.r, p.y + p.h, p.z + p.r] });
+          const part = { part: sp, shape: 'blob', color: '#4a6636', box: [p.x - p.r, p.y + p.h * 0.35, p.z - p.r, p.x + p.r, p.y + p.h, p.z + p.r] };
+          t.userData.siteIsoPart = part; iso.push(part);
         }
         continue;
       }

@@ -4,7 +4,7 @@
 
 [Play tour](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=palms&family=banerjee) · [Family page](../pages/family-banerjee.md) · [Home page](../pages/homes-palms.md) · [App stories](#app-stories)
 
-23 stops · 5:08 estimated. Times include the camera move. The subject is the camera target. Dialogue is marked separately.
+23 stops · 5:03 estimated. Times include the camera move. The subject is the camera target. Dialogue is marked separately.
 
 Script source `content/families/banerjee.json`
 
@@ -19,24 +19,18 @@ Script source `content/families/banerjee.json`
 
 - **Work** ✎ runs a product design studio
 
-**Sorbet** · OpenClaw
+**Agent** · OpenClaw
 
-- **Job** ✎ Opens a supplier’s website in its own browser and fills in the forms Ananya lists.
-- **[Trait 1](../shared.md#bright-a87b3e34)** bright
-- **[Trait 2](../shared.md#quick-22c72aa8)** quick
-- **[Trait 3](../shared.md#tidy-118a1de5)** tidy
+- **Job** ✎ Prepares supplier request forms in its browser using the details Ananya supplies.
 - **Limits** ✎ Fills in forms only. Ananya reads every field and sends it herself.
 
 ### Rohan · 42 · partner
 
 - **Work** ✎ indie software developer
 
-**Nibs** · Hermes
+**Agent** · Hermes
 
 - **Job** ✎ Drafts release notes from the list of fixes Rohan messages it.
-- **[Trait 1](../shared.md#dry-b755cb24)** dry
-- **[Trait 2](../shared.md#calm-2b4b2ead)** calm
-- **[Trait 3](../shared.md#exact-fa79d474)** exact
 - **Limits** ✎ Drafts only. Rohan reads each note and pastes it himself.
 
 ## Tour script
@@ -94,38 +88,38 @@ Script source `content/families/banerjee.json`
 
 `ftue-hello` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=palms&family=banerjee&beat=ftue-hello) · Camera on core · Caption at 0:49 · Film cut
 
-- **Headline** ✎ Sorbet greets Ananya
-- **Caption** ✎ Ananya greets Sorbet, the agent she chose to help with studio forms. Sorbet replies from the Core.
+- **Headline** ✎ Ananya tries the agent
+- **Caption** ✎ Ananya greets the agent she chose to help with studio forms. She reads its reply on the Core.
 - **[Chip 1](../shared.md#openclaw-webcli-4ada925d)** OpenClaw WebCLI
-- **Dialogue · Sorbet** ✎ Good morning, Ananya. Sorbet here. Which form comes first?
+- **Dialogue · Agent** ✎ Good morning, Ananya. Which form would you like to prepare?
 
 ### Chapter 2
 
 - **Chapter title** ✎ Rohan’s stair study
 
-#### 07 · Rohan · 1:01–1:11
+#### 07 · Rohan · 1:01–1:12
 
-`study-tag` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=palms&family=banerjee&beat=study-tag) · Camera on writing desk · Caption at 1:03 · Arrives at 1:04 · Office · Film cut
+`study-tag` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=palms&family=banerjee&beat=study-tag) · Camera on writing desk · Caption at 1:04 · Arrives at 1:05 · Office · Film cut
 
 - **Headline** ✎ A release for the rain gauge
 - **Caption** ✎ At his desk by the stairs, Rohan tags the release of his rain-gauge app. Forgejo keeps the code on the Core.
 - **[Chip 1](../shared.md#forgejo-f4e62146)** Forgejo
 - **[Chip 2](../shared.md#alternative-to-github-723cea80)** alternative to GitHub
 
-#### 08 · Rohan · 1:11–1:28
+#### 08 · Rohan · 1:12–1:26
 
-`study-notes` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=palms&family=banerjee&beat=study-notes) · Camera on laptop · Caption at 1:13 · Arrives at 1:14 · Office
+`study-notes` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=palms&family=banerjee&beat=study-notes) · Camera on laptop · Caption at 1:14 · Arrives at 1:15 · Office
 
-- **Headline** ✎ Nibs drafts the release notes
-- **Caption** ✎ With the fixes done, Rohan messages Nibs the list. Nibs drafts the release notes on the Core’s local model. Rohan reads them and pastes them into Forgejo himself.
+- **Headline** ✎ Rohan checks the release notes
+- **Caption** ✎ Rohan messages the agent his list of fixes. He reads its draft release notes, then pastes them into Forgejo himself.
 - **[Note](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
 - **[Chip 1](../shared.md#hermes-66e0988d)** Hermes
 - **[Chip 2](../shared.md#forgejo-f4e62146)** Forgejo
-- **Dialogue · Nibs** ✎ Draft done. Read it through, then paste it yourself.
+- **Dialogue · Agent** ✎ Draft done. Read it through, then paste it yourself.
 
-#### 09 · Rohan · 1:28–1:45
+#### 09 · Rohan · 1:26–1:42
 
-`study-notebook` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=palms&family=banerjee&beat=study-notebook) · Camera on grand piano · Caption at 1:34 · Arrives at 1:34 · Office
+`study-notebook` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=palms&family=banerjee&beat=study-notebook) · Camera on grand piano · Caption at 1:32 · Arrives at 1:32 · Office
 
 - **Headline** ✎ A chord on the grand piano
 - **Caption** ✎ Rohan finds a gap in the rain readings he keeps in Grist. He checks the dates in a JupyterLab notebook, then tries a chord on the grand piano.
@@ -137,97 +131,100 @@ Script source `content/families/banerjee.json`
 
 - **[Chapter title](../shared.md#the-living-room-82bbccbc)** The living room
 
-#### 10 · Ananya · 1:45–2:04
+#### 10 · Ananya · 1:42–2:01
 
-`living-quiet` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=palms&family=banerjee&beat=living-quiet) · Camera on core · Caption at 1:54 · Arrives at 1:55
+`living-quiet` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=palms&family=banerjee&beat=living-quiet) · Camera on core · Caption at 1:52 · Arrives at 1:52
 
 - **Headline** ✎ Thursday stays clear for Rohan
 - **Caption** ✎ Rohan needs Thursday for the release. Ananya moves her review to Friday in Companion Planning. She changes their shared calendar too. Baikal syncs both phones.
+- **[Note](../shared.md#both-phones-use-calendar-clients-conne-634792e4)** Both phones use calendar clients connected to the shared Baikal calendar.
 - **[Chip 1](../shared.md#baikal-80f2c434)** Baikal
 - **[Chip 2](../shared.md#companion-planning-7916aff5)** Companion Planning
 - **[Chip 3](../shared.md#alternative-to-google-calendar-6ba3f604)** alternative to Google Calendar
 
-#### 11 · Rohan · 2:04–2:16
+#### 11 · Rohan · 2:01–2:14
 
-`living-film` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=palms&family=banerjee&beat=living-film) · Camera on tv stand · Caption at 2:08 · Arrives at 2:09
+`living-film` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=palms&family=banerjee&beat=living-film) · Camera on tv stand · Caption at 2:06 · Arrives at 2:06
 
 - **Headline** ✎ A loose stitch on screen
 - **Caption** ✎ Rohan plays the strap prototype video through Jellyfin. On the TV, Ananya spots a loose stitch. She marks the sample for repair.
 - **[Chip 1](../shared.md#jellyfin-8e03b3c2)** Jellyfin
 - **[Chip 2](../shared.md#alternative-to-plex-cade3e94)** alternative to Plex
 
-#### 12 · Ananya · 2:16–2:29
+#### 12 · Ananya · 2:14–2:26
 
-`living-brief` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=palms&family=banerjee&beat=living-brief) · Camera on room · Caption at 2:20 · Arrives at 2:21 · Living
+`living-brief` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=palms&family=banerjee&beat=living-brief) · Camera on room · Caption at 2:18 · Arrives at 2:18 · Living
 
 - **Headline** ✎ What does the client need?
-- **Caption** ✎ Ananya files the brief beside the drawings in Nextcloud. She pastes it into Open WebUI and asks a local model to list the requirements.
+- **Caption** ✎ Ananya saves the brief in Nextcloud, then pastes it into Open WebUI for draft requirements. She checks the list against the brief.
+- **Note** ✎ Pasted text is processed by the model you select.
 - **[Chip 1](../shared.md#nextcloud-337128aa)** Nextcloud
 - **[Chip 2](../shared.md#open-webui-771dded9)** Open WebUI
 - **[Chip 3](../shared.md#alternative-to-google-drive-c6055f0d)** alternative to Google Drive
 
-#### 13 · Rohan · 2:29–2:46
+#### 13 · Rohan · 2:26–2:43
 
-`living-watch` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=palms&family=banerjee&beat=living-watch) · Camera on core · Caption at 2:37 · Arrives at 2:38
+`living-watch` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=palms&family=banerjee&beat=living-watch) · Camera on core · Caption at 2:34 · Arrives at 2:34
 
 - **Headline** ✎ Is the studio board online?
 - **Caption** ✎ After a router update, Rohan checks the studio board before a client call. Uptime Kuma can alert him if the board goes down.
 - **[Chip 1](../shared.md#uptime-kuma-69dadfc0)** Uptime Kuma
 - **[Chip 2](../shared.md#alternative-to-datadog-12c66daf)** alternative to Datadog
 
-#### 14 · Ananya · 2:46–3:01
+#### 14 · Ananya · 2:43–2:57
 
-`living-strap` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=palms&family=banerjee&beat=living-strap) · Camera on l sectional · Caption at 2:52 · Arrives at 2:52 · Living
+`living-strap` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=palms&family=banerjee&beat=living-strap) · Camera on l sectional · Caption at 2:49 · Arrives at 2:49 · Living
 
 - **Headline** ✎ Ananya redraws the strap joint
 - **Caption** ✎ From the sofa, Ananya sketches the strap joint in tldraw. Rohan asks where the buckle fits. She adjusts the drawing on the Core.
+- **Note** ✎ Deployment may require a tldraw license.
 - **[Chip 1](../shared.md#tldraw-c5c4f383)** tldraw
 - **[Chip 2](../shared.md#alternative-to-miro-b4b46550)** alternative to Miro
 
-#### 15 · Ananya · 3:01–3:16
+#### 15 · Ananya · 2:57–3:13
 
-`living-board` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=palms&family=banerjee&beat=living-board) · Camera on core · Caption at 3:07 · Arrives at 3:07 · Film cut
+`living-board` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=palms&family=banerjee&beat=living-board) · Camera on core · Caption at 3:04 · Arrives at 3:04 · Film cut
 
 - **Headline** ✎ Ananya moves the strap to prototype
 - **Caption** ✎ A client approves a leather strap, so Ananya moves its card to prototype on the studio’s Planka board. The cards stay on the Core.
 - **[Chip 1](../shared.md#planka-d750bbf1)** Planka
 - **[Chip 2](../shared.md#alternative-to-trello-53846213)** alternative to Trello
 
-#### 16 · Ananya · 3:16–3:33
+#### 16 · Ananya · 3:13–3:29
 
-`living-sample` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=palms&family=banerjee&beat=living-sample) · Camera on core · Caption at 3:17 · Arrives at 3:18
+`living-sample` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=palms&family=banerjee&beat=living-sample) · Camera on core · Caption at 3:14 · Arrives at 3:15
 
 - **Headline** ✎ Ananya sends the sample request herself
-- **Caption** ✎ The studio needs leather samples. Sorbet opens the supplier’s website in its own browser and fills in the request form. Ananya checks the quantities, then presses send herself.
+- **Caption** ✎ Ananya supplies the details for a leather sample request. The agent prepares the supplier’s form in its browser. She checks the quantities, then sends it herself.
 - **[Note](../shared.md#openclaw-reaches-websites-over-your-ho-782b6097)** OpenClaw reaches websites over your home internet.
 - **[Chip 1](../shared.md#openclaw-a7b90ee8)** OpenClaw
-- **Dialogue · Sorbet** ✎ Filled in and tidy. Check the quantities, then send it yourself.
+- **Dialogue · Agent** ✎ The form is ready. Check the quantities before sending it.
 
 ### Chapter 4
 
 - **[Chapter title](../shared.md#the-kitchen-c1fe1d9c)** The kitchen
 
-#### 17 · Rohan · 3:33–3:55
+#### 17 · Rohan · 3:29–3:50
 
-`kitchen-pantry` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=palms&family=banerjee&beat=kitchen-pantry) · Camera on counter run · Caption at 3:45 · Arrives at 3:45 · Film cut
+`kitchen-pantry` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=palms&family=banerjee&beat=kitchen-pantry) · Camera on counter run · Caption at 3:40 · Arrives at 3:41 · Film cut
 
 - **Headline** ✎ Rohan descales the coffee maker
 - **Caption** ✎ Rohan descales the coffee maker because Grocy lists it as due. He ticks the chore off, then adds beans to the shopping list on the Core.
 - **[Chip 1](../shared.md#grocy-7a4e73fc)** Grocy
 - **[Chip 2](../shared.md#alternative-to-anylist-ac1d2f41)** alternative to AnyList
 
-#### 18 · Ananya · 3:55–4:05
+#### 18 · Ananya · 3:50–4:00
 
-`kitchen-receipts` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=palms&family=banerjee&beat=kitchen-receipts) · Camera on kitchen island · Caption at 3:58 · Arrives at 3:59
+`kitchen-receipts` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=palms&family=banerjee&beat=kitchen-receipts) · Camera on kitchen island · Caption at 3:54 · Arrives at 3:54
 
 - **Headline** ✎ Last spring’s printing bills
 - **Caption** ✎ At the island, Ananya searches Paperless-ngx for the print shop’s name. She finds the invoices her accountant needs.
 - **[Chip 1](../shared.md#paperless-ngx-e38793a5)** Paperless-ngx
 - **[Chip 2](../shared.md#alternative-to-evernote-ca75ad69)** alternative to Evernote
 
-#### 19 · Rohan · 4:05–4:18
+#### 19 · Rohan · 4:00–4:13
 
-`kitchen-vault` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=palms&family=banerjee&beat=kitchen-vault) · Camera on glass dining table · Caption at 4:08 · Arrives at 4:09
+`kitchen-vault` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=palms&family=banerjee&beat=kitchen-vault) · Camera on glass dining table · Caption at 4:04 · Arrives at 4:04
 
 - **Headline** ✎ A new password at renewal
 - **Caption** ✎ At the glass table, Rohan renews his domain and saves the new sign-in in VaultWarden. The vault on the Core works with the Bitwarden apps.
@@ -238,9 +235,9 @@ Script source `content/families/banerjee.json`
 
 - **Chapter title** ✎ The laundry
 
-#### 20 · Rohan · 4:18–4:32
+#### 20 · Rohan · 4:13–4:28
 
-`laundry-bedding` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=palms&family=banerjee&beat=laundry-bedding) · Camera on washing machine · Caption at 4:23 · Arrives at 4:23
+`laundry-bedding` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=palms&family=banerjee&beat=laundry-bedding) · Camera on washing machine · Caption at 4:18 · Arrives at 4:19
 
 - **Headline** ✎ The last scoop of detergent
 - **Caption** ✎ Ananya has a deadline, so Rohan takes her turn washing the bedding. He marks the job done in Donetick and sets the empty detergent box aside.
@@ -251,21 +248,22 @@ Script source `content/families/banerjee.json`
 
 - **[Chapter title](../shared.md#out-in-the-garden-6b5c7622)** Out in the garden
 
-#### 21 · Ananya · 4:32–4:43
+#### 21 · Ananya · 4:28–4:38
 
-`garden-swatches` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=palms&family=banerjee&beat=garden-swatches) · Camera on pool · Caption at 4:33 · Film cut
+`garden-swatches` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=palms&family=banerjee&beat=garden-swatches) · Camera on pool · Caption at 4:28 · Film cut
 
 - **Headline** ✎ Leather samples in daylight
 - **Caption** ✎ Poolside, Ananya photographs leather swatches in daylight. She’s switched from Google Photos to Immich. Her phone backs up the pictures to her Core.
+- **[Note](../shared.md#immich-s-first-start-takes-a-while-305ded33)** Immich’s first start takes a while.
 - **[Chip 1](../shared.md#immich-9412e72e)** Immich
 - **[Chip 2](../shared.md#alternative-to-google-photos-492bd6b0)** alternative to Google Photos
 
-#### 22 · Rohan · 4:43–4:53
+#### 22 · Rohan · 4:38–4:48
 
-`garden-court` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=palms&family=banerjee&beat=garden-court) · Camera on bed · Caption at 4:43
+`garden-court` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=palms&family=banerjee&beat=garden-court) · Camera on bed · Caption at 4:39
 
 - **Headline** ✎ Rohan notes the court’s new flowers
-- **Caption** ✎ New flowers have opened in the planted court. Rohan records the date in his Logseq journal on the Core, alongside last spring’s first blooms.
+- **Caption** ✎ New flowers have opened in the planted court. Rohan records the date in his Logseq journal, alongside last spring’s first blooms.
 - **[Chip 1](../shared.md#logseq-56b4324f)** Logseq
 - **[Chip 2](../shared.md#alternative-to-notion-a122890a)** alternative to Notion
 
@@ -273,16 +271,16 @@ Script source `content/families/banerjee.json`
 
 - **[Chapter title](../shared.md#your-turn-f2d14573)** Your turn
 
-#### 23 · Family · 4:53–5:08
+#### 23 · Family · 4:48–5:03
 
-`outro-street` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=palms&family=banerjee&beat=outro-street) · Camera on street · Caption at 5:02 · Arrives at 5:02 · Film cut
+`outro-street` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=palms&family=banerjee&beat=outro-street) · Camera on street · Caption at 4:57 · Arrives at 4:57 · Film cut
 
 - **Headline** ✎ Two desks share one Core
 - **Caption** ✎ Ananya’s strap designs and Rohan’s rain-gauge code share the Companion Core on her living room desk.
 
 ## Closing
 
-- **Closing line** ✎ Your boards, code, lists and photos can sit on a Companion Core at home. Browse the Companion Hub store and pick your first apps.
+- **Closing line** ✎ Bring your studio work and home routines together on a Companion Core. See how it can fit into your day.
 - **[Button](../shared.md#core-cta)** See Companion Core
 
 https://ci.computer/core
@@ -291,12 +289,12 @@ https://ci.computer/core
 
 - 0:00 · Stop 01 · Rohan carries the Core indoors
 - 0:11 · Stop 03 · Plug it in
-- 0:20 · Stop 06 · Sorbet greets Ananya
-- 0:32 · Stop 07 · A release for the rain gauge
-- 0:43 · Stop 15 · Ananya moves the strap to prototype
+- 0:20 · Stop 06 · Ananya tries the agent
+- 0:33 · Stop 07 · A release for the rain gauge
+- 0:44 · Stop 15 · Ananya moves the strap to prototype
 - 0:54 · Stop 17 · Rohan descales the coffee maker
-- 1:05 · Stop 21 · Leather samples in daylight
-- 1:16 · Stop 23 · Two desks share one Core
+- 1:06 · Stop 21 · Leather samples in daylight
+- 1:17 · Stop 23 · Two desks share one Core
 
 ## Social videos
 
@@ -308,6 +306,8 @@ Current short scripts from the tour. Previously rendered videos may have differe
 
 - **Hook** A release for the rain gauge
 - **Caption 1** At his desk by the stairs, Rohan tags the release of his rain-gauge app. Forgejo keeps the code on the Core.
+- **[Caption 1 chip](../shared.md#forgejo-f4e62146)** Forgejo
+- **[Caption 1 chip](../shared.md#alternative-to-github-723cea80)** alternative to GitHub
 - **[Chip](../shared.md#forgejo-f4e62146)** Forgejo
 - **[Chip](../shared.md#alternative-to-github-723cea80)** alternative to GitHub
 - **[End card](../shared.md#buy-companion-core-93138143)** Buy Companion Core
@@ -325,6 +325,8 @@ ci.computer/core
 
 - **Hook** Ananya moves the strap to prototype
 - **Caption 1** A client approves a leather strap, so Ananya moves its card to prototype on the studio’s Planka board. The cards stay on the Core.
+- **[Caption 1 chip](../shared.md#planka-d750bbf1)** Planka
+- **[Caption 1 chip](../shared.md#alternative-to-trello-53846213)** alternative to Trello
 - **[Chip](../shared.md#planka-d750bbf1)** Planka
 - **[Chip](../shared.md#alternative-to-trello-53846213)** alternative to Trello
 - **[End card](../shared.md#download-companion-9135e363)** Download Companion
@@ -342,6 +344,8 @@ ci.computer/download
 
 - **Hook** Rohan descales the coffee maker
 - **Caption 1** Rohan descales the coffee maker because Grocy lists it as due. He ticks the chore off, then adds beans to the shopping list on the Core.
+- **[Caption 1 chip](../shared.md#grocy-7a4e73fc)** Grocy
+- **[Caption 1 chip](../shared.md#alternative-to-anylist-ac1d2f41)** alternative to AnyList
 - **[Chip](../shared.md#grocy-7a4e73fc)** Grocy
 - **[Chip](../shared.md#alternative-to-anylist-ac1d2f41)** alternative to AnyList
 - **[End card](../shared.md#buy-companion-core-93138143)** Buy Companion Core
@@ -359,6 +363,9 @@ ci.computer/core
 
 - **Hook** Leather samples in daylight
 - **Caption 1** Poolside, Ananya photographs leather swatches in daylight. She’s switched from Google Photos to Immich. Her phone backs up the pictures to her Core.
+- **[Note 1](../shared.md#immich-s-first-start-takes-a-while-305ded33)** Immich’s first start takes a while.
+- **[Caption 1 chip](../shared.md#immich-9412e72e)** Immich
+- **[Caption 1 chip](../shared.md#alternative-to-google-photos-492bd6b0)** alternative to Google Photos
 - **[Chip](../shared.md#immich-9412e72e)** Immich
 - **[Chip](../shared.md#alternative-to-google-photos-492bd6b0)** alternative to Google Photos
 - **[End card](../shared.md#download-companion-9135e363)** Download Companion
@@ -372,10 +379,12 @@ ci.computer/download
 
 ### banerjee-scene-05-study-notes
 
-17.9s · study-notes
+15.0s · study-notes
 
-- **Hook** Nibs drafts the release notes
-- **Caption 1** With the fixes done, Rohan messages Nibs the list. Nibs drafts the release notes on the Core’s local model. Rohan reads them and pastes them into Forgejo himself.
+- **Hook** Rohan checks the release notes
+- **Caption 1** Rohan messages the agent his list of fixes. He reads its draft release notes, then pastes them into Forgejo himself.
+- **[Note 1](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
+- **[Caption 1 chip](../shared.md#hermes-66e0988d)** Hermes
 - **[Chip](../shared.md#hermes-66e0988d)** Hermes
 - **[End card](../shared.md#buy-companion-core-93138143)** Buy Companion Core
 
@@ -392,6 +401,8 @@ ci.computer/core
 
 - **Hook** A chord on the grand piano
 - **Caption 1** Rohan finds a gap in the rain readings he keeps in Grist. He checks the dates in a JupyterLab notebook, then tries a chord on the grand piano.
+- **[Caption 1 chip](../shared.md#grist-05e7a904)** Grist
+- **[Caption 1 chip](../shared.md#alternative-to-airtable-c1af3c42)** alternative to Airtable
 - **[Chip](../shared.md#grist-05e7a904)** Grist
 - **[Chip](../shared.md#alternative-to-airtable-c1af3c42)** alternative to Airtable
 - **[End card](../shared.md#download-companion-9135e363)** Download Companion
@@ -409,6 +420,9 @@ ci.computer/download
 
 - **Hook** Thursday stays clear for Rohan
 - **Caption 1** Rohan needs Thursday for the release. Ananya moves her review to Friday in Companion Planning. She changes their shared calendar too. Baikal syncs both phones.
+- **[Note 1](../shared.md#both-phones-use-calendar-clients-conne-634792e4)** Both phones use calendar clients connected to the shared Baikal calendar.
+- **[Caption 1 chip](../shared.md#baikal-80f2c434)** Baikal
+- **[Caption 1 chip](../shared.md#alternative-to-google-calendar-6ba3f604)** alternative to Google Calendar
 - **[Chip](../shared.md#baikal-80f2c434)** Baikal
 - **[Chip](../shared.md#alternative-to-google-calendar-6ba3f604)** alternative to Google Calendar
 - **[End card](../shared.md#buy-companion-core-93138143)** Buy Companion Core
@@ -426,6 +440,8 @@ ci.computer/core
 
 - **Hook** A loose stitch on screen
 - **Caption 1** Rohan plays the strap prototype video through Jellyfin. On the TV, Ananya spots a loose stitch. She marks the sample for repair.
+- **[Caption 1 chip](../shared.md#jellyfin-8e03b3c2)** Jellyfin
+- **[Caption 1 chip](../shared.md#alternative-to-plex-cade3e94)** alternative to Plex
 - **[Chip](../shared.md#jellyfin-8e03b3c2)** Jellyfin
 - **[Chip](../shared.md#alternative-to-plex-cade3e94)** alternative to Plex
 - **[End card](../shared.md#download-companion-9135e363)** Download Companion
@@ -439,10 +455,13 @@ ci.computer/download
 
 ### banerjee-scene-09-living-brief
 
-16.3s · living-brief
+15.5s · living-brief
 
 - **Hook** What does the client need?
-- **Caption 1** Ananya files the brief beside the drawings in Nextcloud. She pastes it into Open WebUI and asks a local model to list the requirements.
+- **Caption 1** Ananya saves the brief in Nextcloud, then pastes it into Open WebUI for draft requirements. She checks the list against the brief.
+- **Note 1** Pasted text is processed by the model you select.
+- **[Caption 1 chip](../shared.md#nextcloud-337128aa)** Nextcloud
+- **[Caption 1 chip](../shared.md#alternative-to-google-drive-c6055f0d)** alternative to Google Drive
 - **[Chip](../shared.md#nextcloud-337128aa)** Nextcloud
 - **[Chip](../shared.md#alternative-to-google-drive-c6055f0d)** alternative to Google Drive
 - **[End card](../shared.md#buy-companion-core-93138143)** Buy Companion Core
@@ -460,6 +479,8 @@ ci.computer/core
 
 - **Hook** Is the studio board online?
 - **Caption 1** After a router update, Rohan checks the studio board before a client call. Uptime Kuma can alert him if the board goes down.
+- **[Caption 1 chip](../shared.md#uptime-kuma-69dadfc0)** Uptime Kuma
+- **[Caption 1 chip](../shared.md#alternative-to-datadog-12c66daf)** alternative to Datadog
 - **[Chip](../shared.md#uptime-kuma-69dadfc0)** Uptime Kuma
 - **[Chip](../shared.md#alternative-to-datadog-12c66daf)** alternative to Datadog
 - **[End card](../shared.md#download-companion-9135e363)** Download Companion

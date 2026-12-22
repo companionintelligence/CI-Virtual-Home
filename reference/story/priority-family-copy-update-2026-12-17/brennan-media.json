@@ -1,0 +1,319 @@
+[
+  {
+    "house": "seraphine",
+    "number": 1,
+    "app": "paperless",
+    "series": {
+      "hook": "Who last tuned Jean’s piano?",
+      "alternate": "Friday’s recital. Who tuned the piano?",
+      "subject": "Jean’s tuning invoices",
+      "payoff": "Brightwater’s October invoice. Filed at home."
+    },
+    "voiceLines": [
+      [
+        0.63,
+        "Jean’s recital is Friday."
+      ],
+      [
+        2.54,
+        "She asks the agent about the tuning."
+      ],
+      [
+        5.98,
+        "John checks Brightwater’s invoice in Paperless-ngx.",
+        "John checks Brightwater’s invoice in Paperless N G X."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "post": "Jean teaches piano and rehearses at home for Friday’s recital. When the grand sounds off, she asks the agent who tuned it last. John checks the original invoice in Paperless-ngx on the family Core before calling. It is their Google Drive alternative for scanned paperwork.",
+    "notes": "Aligned named family participant, existing scene and task; no app, route, prop or control changes."
+  },
+  {
+    "house": "seraphine",
+    "number": 2,
+    "app": "homebox",
+    "series": {
+      "hook": "Is Sally’s TV warranty still current?",
+      "subject": "Sally’s home inventory",
+      "payoff": "The recorded warranty ends in 2028."
+    },
+    "voiceLines": [
+      [
+        0.48,
+        "Is the television still covered?"
+      ],
+      [
+        2.44,
+        "Sally checks HomeBox, her Sortly alternative.",
+        "Sally checks Home Box, her Sortly alternative."
+      ],
+      [
+        5.6,
+        "Her inventory records a warranty until 2028."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "post": "Before the family’s home movie, Sally checks the television’s warranty entry in HomeBox. Until 2028, as recorded. This Sortly alternative keeps the household inventory on the family Core, ready when somebody asks where the receipt went.",
+    "notes": "Aligned named family participant, existing scene and task; no app, route, prop or control changes."
+  },
+  {
+    "house": "seraphine",
+    "number": 3,
+    "app": "habitica",
+    "series": {
+      "hook": "Can Steve earn points for cleanup?",
+      "subject": "Steve’s kitchen tasks",
+      "payoff": "Chore done. Steve earns XP at home."
+    },
+    "voiceLines": [
+      [
+        0.63,
+        "Steve clears up after breakfast."
+      ],
+      [
+        2.54,
+        "He checks off a task in Habitica.",
+        "He checks off a task in Ha bit icka."
+      ],
+      [
+        5.98,
+        "His Todoist alternative rewards the effort.",
+        "His To do ist alternative rewards the effort."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "post": "Steve earns Habitica points for bin day. Breakfast cleanup counts too: clear the plates, load the dishes, check off the task. The family runs this Todoist alternative on its Core. A little XP makes the kitchen feel less like unfinished business.",
+    "notes": "Aligned named family participant, existing scene and task; no app, route, prop or control changes."
+  },
+  {
+    "house": "seraphine",
+    "number": 4,
+    "app": "bookstack",
+    "series": {
+      "hook": "Where did John put the pool guide?",
+      "subject": "John’s house manual",
+      "steps": [
+        "pool",
+        "Pool timer",
+        "Open the page"
+      ],
+      "payoff": "The pool instructions have their own page."
+    },
+    "voiceLines": [
+      [
+        0.63,
+        "Where are the pool instructions?"
+      ],
+      [
+        2.68,
+        "John opens his BookStack house manual.",
+        "John opens his Book Stack house manual."
+      ],
+      [
+        5.98,
+        "This Confluence alternative keeps the guide at home."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "post": "Sally needs the pool-timer instructions. John has put them on a named page in BookStack, a Confluence alternative on the family Core. She searches, reads the guide and checks the schedule in Home Assistant. One fewer question shouted upstairs.",
+    "notes": "Aligned named family participant, existing scene and task; no app, route, prop or control changes."
+  },
+  {
+    "house": "seraphine",
+    "number": 5,
+    "app": "booklore",
+    "series": {
+      "hook": "What will Jean read after rehearsal?",
+      "subject": "Jean’s reading shelf",
+      "payoff": "Glass Lake is next on Jean’s shelf."
+    },
+    "voiceLines": [
+      [
+        0.63,
+        "Rehearsal done. What’s next to read?"
+      ],
+      [
+        2.75,
+        "Jean opens BookLore on the family Core.",
+        "Jean opens Book Lore on the family Core."
+      ],
+      [
+        6.16,
+        "Her Apple Books alternative has Glass Lake."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "post": "Jean keeps her recital programme, school PDFs and comics in BookLore. After rehearsal she chooses Glass Lake, the next mystery on her shelf. This Apple Books alternative lets her browse the ebook files the family already has on its Core.",
+    "notes": "Aligned named family participant, existing scene and task; no app, route, prop or control changes."
+  },
+  {
+    "house": "seraphine",
+    "number": 6,
+    "app": "audiobookshelf",
+    "series": {
+      "hook": "Where did Jean leave the audiobook?",
+      "subject": "Jean’s audiobook account",
+      "payoff": "Jean resumes chapter six, twelve minutes in."
+    },
+    "voiceLines": [
+      [
+        0.63,
+        "Jean was halfway through chapter six."
+      ],
+      [
+        2.54,
+        "She opens her own Audiobookshelf account.",
+        "She opens her own Audio Bookshelf account."
+      ],
+      [
+        6.06,
+        "Her Audible alternative keeps her place separately."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "post": "Jean is twelve minutes into chapter six; Sally is chapters ahead. They use separate Audiobookshelf accounts on the family Core, so each keeps her own listening position by the pool. It is an Audible alternative for the audiobook files they already have.",
+    "notes": "Aligned named family participant, existing scene and task; no app, route, prop or control changes."
+  },
+  {
+    "house": "seraphine",
+    "number": 7,
+    "app": "karakeep",
+    "series": {
+      "hook": "Where did Jean save the eclipse link?",
+      "subject": "Jean’s saved science links",
+      "payoff": "The eclipse link is in Jean’s bookmarks."
+    },
+    "voiceLines": [
+      [
+        0.63,
+        "Jean needs her eclipse link."
+      ],
+      [
+        2.75,
+        "She searches her bookmarks in Karakeep.",
+        "She searches her bookmarks in Kara Keep."
+      ],
+      [
+        5.98,
+        "Her Raindrop.io alternative finds the saved page.",
+        "Her Raindrop dot I O alternative finds the saved page."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "post": "Jean needs the eclipse link for her science-fair notes. She finds it in Karakeep, a Raindrop.io alternative on the family Core. Her bookmarks hold the link; when she needs to check an older quotation, she opens the copy she saved in Linkwarden.",
+    "notes": "Aligned named family participant, existing scene and task; no app, route, prop or control changes."
+  },
+  {
+    "house": "seraphine",
+    "number": 8,
+    "app": "memos",
+    "series": {
+      "hook": "What did John put in that soup?",
+      "subject": "John’s kitchen note",
+      "payoff": "Roast garlic, lemon and dill. Note saved."
+    },
+    "voiceLines": [
+      [
+        0.63,
+        "What made John’s soup so good?"
+      ],
+      [
+        2.77,
+        "He keeps the recipe note in Memos."
+      ],
+      [
+        5.98,
+        "His Google Keep alternative remembers the dill."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "post": "The family wants John’s soup again. His Memos note has the answer: roast the garlic, add lemon, finish with dill. This Google Keep alternative keeps the small recipe detail on the Core; Yuvomi keeps the week’s dinner plan.",
+    "notes": "Aligned named family participant, existing scene and task; no app, route, prop or control changes."
+  },
+  {
+    "house": "seraphine",
+    "number": 9,
+    "app": "miniflux",
+    "series": {
+      "hook": "John’s chess puzzle before coffee?",
+      "subject": "John’s chess feeds",
+      "payoff": "The Sunday puzzle is saved for later."
+    },
+    "voiceLines": [
+      [
+        0.63,
+        "John saves the Sunday chess puzzle."
+      ],
+      [
+        2.54,
+        "He uses Miniflux, his Feedly alternative.",
+        "He uses Mini Flux, his Feedly alternative."
+      ],
+      [
+        6.4,
+        "His feed list lives on the Core."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "post": "Chess news arrives before the coffee. John opens Miniflux, saves Sunday’s puzzle and leaves it for later. This Feedly alternative keeps his reading list on the family Core while collecting new articles from the publishers he follows.",
+    "notes": "Aligned named family participant, existing scene and task; no app, route, prop or control changes."
+  },
+  {
+    "house": "seraphine",
+    "number": 10,
+    "app": "baikal",
+    "series": {
+      "hook": "Has Friday’s recital time changed?",
+      "subject": "Jean’s Friday recital",
+      "payoff": "Friday at seven, on both calendars."
+    },
+    "voiceLines": [
+      [
+        0.63,
+        "Friday’s recital moves to seven."
+      ],
+      [
+        2.54,
+        "Jean checks the family’s calendar entry."
+      ],
+      [
+        5.98,
+        "Baikal syncs their connected calendar apps.",
+        "Bye kal syncs their connected calendar apps."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "post": "Friday’s recital moves from five to seven. Jean checks the family’s calendar entry, and Baikal syncs the change to their connected calendar apps. The iCloud Calendar alternative runs on the family Core. Now John knows when to put his code down.",
+    "notes": "Aligned named family participant, existing scene and task; no app, route, prop or control changes."
+  }
+]

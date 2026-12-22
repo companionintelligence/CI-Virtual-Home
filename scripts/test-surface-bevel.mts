@@ -1,5 +1,4 @@
 #!/usr/bin/env -S node --experimental-strip-types
-// @check-house quick
 // @check-house node-test
 // No build, DOM, GPU or scene integration required.
 import assert from 'node:assert/strict';

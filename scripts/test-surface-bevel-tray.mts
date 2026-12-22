@@ -1,5 +1,4 @@
 #!/usr/bin/env -S node --experimental-strip-types
-// @check-house quick
 // @check-house node-test
 // Raw source + CPU geometry only. No builds, browsers, GPU or other file writes.
 import assert from 'node:assert/strict';

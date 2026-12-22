@@ -163,6 +163,9 @@
 <g class="item item-fireplace">
 <rect class="item" x="1329.63" y="484.7" width="25.39" height="81.25" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
+<g class="item item-wall-art">
+<rect class="item" x="1333.79" y="526.59" width="30.47" height="37.58" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+</g>
 <g class="item item-patterned-rug">
 <rect class="item" x="1018.35" y="559.6" width="137.1" height="48.24" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
@@ -170,7 +173,7 @@
 <rect class="item" x="1137.68" y="604.03" width="30.47" height="30.47" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-canvas-art">
-<rect class="item" x="1027.49" y="459.31" width="30.47" height="40.62" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+<rect class="item" x="1027.39" y="459.31" width="30.47" height="40.62" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-console-table">
 <rect class="item" x="1122.45" y="420.72" width="40.62" height="30.47" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
@@ -247,11 +250,14 @@
 <g class="item item-curtains">
 <rect class="item" x="690.82" y="685.28" width="198.04" height="30.47" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
+<g class="item item-wall-art">
+<rect class="item" x="892.52" y="462.61" width="30.47" height="37.58" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+</g>
 <g class="item item-tall-cabinet">
 <rect class="item" x="892.42" y="156.16" width="40.62" height="25.39" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-counter-run">
-<rect class="item" x="934.06" y="154.64" width="31.48" height="31.48" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+<rect class="item" x="934.06" y="154.64" width="30.98" height="31.48" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-sink-run">
 <rect class="item" x="965.03" y="153.62" width="76.17" height="32.5" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
@@ -295,7 +301,7 @@
 <text x="987.88" y="287.12" fill="#a4c2db" font-family="'Space Grotesk', monospace" font-size="7.5" font-weight="700" text-anchor="middle">ISLAND</text>
 </g>
 <g class="item item-fruit-bowl">
-<rect class="item" x="959.95" y="268.89" width="30.47" height="30.47" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+<rect class="item" x="1010.73" y="281.08" width="30.47" height="30.47" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-patterned-rug">
 <rect class="item" x="673.05" y="207.95" width="152.34" height="132.03" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
@@ -323,16 +329,19 @@
 <rect class="item" x="754.3" y="145.5" width="30.47" height="30.47" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-canvas-art">
-<rect class="item" x="729.92" y="144.48" width="18.28" height="30.47" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+<rect class="item" x="631.31" y="164.03" width="30.47" height="14.22" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-canvas-art">
-<rect class="item" x="745.16" y="144.48" width="18.28" height="30.47" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+<rect class="item" x="631.31" y="182.31" width="30.47" height="14.22" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-curtains">
 <rect class="item" x="645.12" y="140.42" width="66.01" height="30.47" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-curtains">
 <rect class="item" x="782.23" y="140.42" width="66.01" height="30.47" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+</g>
+<g class="item item-wall-art">
+<rect class="item" x="631.31" y="200.59" width="30.47" height="37.58" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-patterned-rug">
 <rect class="item" x="1124.99" y="169.87" width="152.34" height="132.03" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
@@ -353,7 +362,7 @@
 <rect class="item" x="1241.78" y="154.64" width="30.47" height="30.47" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-canvas-art">
-<rect class="item" x="1170.69" y="143.46" width="55.86" height="30.47" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+<rect class="item" x="1170.69" y="138.79" width="55.86" height="30.47" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-curtains">
 <rect class="item" x="1262.09" y="140.42" width="86.32" height="30.47" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
@@ -365,7 +374,7 @@
 <rect class="item" x="1169.16" y="403.45" width="30.47" height="30.47" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-wall-art">
-<rect class="item" x="1109.75" y="304.44" width="30.47" height="45.7" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+<rect class="item" x="1108.64" y="304.44" width="30.47" height="45.7" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-rubber-plant">
 <rect class="item" x="1124.99" y="266.35" width="30.47" height="30.47" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
@@ -381,6 +390,9 @@
 </g>
 <g class="item item-vase">
 <rect class="item" x="1184.5" y="391.37" width="30.47" height="30.47" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+</g>
+<g class="item item-wall-art">
+<rect class="item" x="1108.64" y="259.5" width="30.47" height="37.58" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-patterned-rug">
 <rect class="item" x="388.69" y="210.49" width="177.73" height="152.34" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
@@ -416,19 +428,22 @@
 <rect class="item" x="551.18" y="369.94" width="30.47" height="30.47" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-wall-art">
-<rect class="item" x="429.31" y="382.13" width="121.87" height="30.47" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+<rect class="item" x="563.62" y="138.79" width="68.25" height="30.47" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-wall-art">
-<rect class="item" x="384.88" y="382.13" width="27.93" height="30.47" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+<rect class="item" x="384.88" y="384.26" width="27.93" height="30.47" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-wall-art">
-<rect class="item" x="359.74" y="230.81" width="30.47" height="101.56" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+<rect class="item" x="623.39" y="167.59" width="30.47" height="81.25" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-wall-art">
-<rect class="item" x="359.74" y="168.6" width="30.47" height="27.93" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+<rect class="item" x="357.61" y="350.9" width="30.47" height="27.93" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-curtains">
 <rect class="item" x="434.39" y="139.4" width="121.87" height="30.47" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+</g>
+<g class="item item-wall-art">
+<rect class="item" x="458.26" y="384.26" width="37.58" height="30.47" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-workbench">
 <rect class="item" x="253.87" y="620.79" width="30.47" height="30.47" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
@@ -598,7 +613,7 @@
 <line x1="243.46" y1="530.4" x2="243.46" y2="581.18" stroke="#72ddd4" stroke-width="1.5"/><line x1="249.55" y1="530.4" x2="249.55" y2="581.18" stroke="#72ddd4" stroke-width="1.5"/><line x1="238.89" y1="530.4" x2="254.12" y2="530.4" stroke="#72ddd4" stroke-width="1.6"/><line x1="238.89" y1="581.18" x2="254.12" y2="581.18" stroke="#72ddd4" stroke-width="1.6"/>
 </g>
 <g class="entry-marker"><polygon points="1251.94,681.12 1245.94,693.12 1257.94,693.12" fill="#ffb900"/><text x="1251.94" y="707.12" fill="#ffb900" font-family="'Space Grotesk', monospace" font-size="9" font-weight="800" text-anchor="middle">ENTRY</text></g>
-<g class="hero-marker" filter="url(#blueprintGlow)"><polygon points="746.68,168.95 752.68,174.95 746.68,180.95 740.68,174.95" fill="#ffb900" stroke="#ffffff" stroke-width="0.8"/><text x="746.68" y="190.95" fill="#ffb900" font-family="'Space Grotesk', monospace" font-size="7.5" font-weight="800" text-anchor="middle">CI CORE</text></g>
+<g class="hero-marker" filter="url(#blueprintGlow)"><polygon points="746.68,169.66 752.68,175.66 746.68,181.66 740.68,175.66" fill="#ffb900" stroke="#ffffff" stroke-width="0.8"/><text x="746.68" y="191.66" fill="#ffb900" font-family="'Space Grotesk', monospace" font-size="7.5" font-weight="800" text-anchor="middle">CI CORE</text></g>
 
   <g class="room-tag-group" transform="translate(1259.55, 545.64) scale(0.76)">
     <rect x="-117.95" y="-24" width="235.9" height="48" rx="6" fill="rgba(8, 26, 42, 0.88)" stroke="#72ddd4" stroke-width="1.2"/>

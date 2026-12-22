@@ -1,0 +1,171 @@
+{
+  "family": "steyn",
+  "resolutions": [
+    {
+      "id": "steyn-01",
+      "status": "copy-updated",
+      "change": "Removed both companion name/personality fields and every legacy digital identity or naming instruction from bios, day copy, captions, dialogue and detail fields. Human/software names, runtime, voice, memory, attribution and stable IDs remain.",
+      "evidence": [
+        "members[0].companion",
+        "members[1].companion",
+        "members[0].profile.bio",
+        "members[1].profile.bio",
+        "family.day[4].line",
+        "beats[ftue-hello].popup",
+        "beats[ftue-hello].say.text",
+        "beats[ftue-hello].detail",
+        "beats[dining-draft].popup.body",
+        "beats[dining-draft].detail",
+        "beats[alcove-tracker].popup.body",
+        "beats[alcove-tracker].detail"
+      ]
+    },
+    {
+      "id": "steyn-02",
+      "status": "claim-scoped",
+      "change": "Lindiwe supplies the leaflet list; the agent enters rows through a signed-in browser with document access, and she checks/corrects them before use. No listening route or staged-save mechanism is asserted. Hermes drafts from supplied notes; Matthias corrects the date and sends. Model selection is explicit without an unverified local-inference claim, and the chat-service disclosure is exact.",
+      "evidence": [
+        "members[0].companion.job",
+        "members[0].companion.limits",
+        "members[1].companion.job",
+        "members[1].companion.limits",
+        "beats[ftue-hello].detail",
+        "beats[dining-draft].popup",
+        "beats[dining-draft].detail.after",
+        "beats[dining-draft].detail.steps",
+        "beats[dining-draft].detail.fact",
+        "beats[alcove-tracker].popup",
+        "beats[alcove-tracker].say.text",
+        "beats[alcove-tracker].detail",
+        "notes[5]"
+      ]
+    },
+    {
+      "id": "steyn-03",
+      "status": "claim-scoped",
+      "change": "Kept Lindiwe's three-job plan and timer while distinguishing the Core-served app from browser-held data. Detail states the default storage and optional sync boundary; her bio no longer puts every list on the Core. No sync service was added.",
+      "evidence": [
+        "members[0].profile.bio",
+        "beats[alcove-plan].popup.body",
+        "beats[alcove-plan].detail.after",
+        "beats[alcove-plan].detail.fact"
+      ]
+    },
+    {
+      "id": "steyn-04",
+      "status": "claim-scoped",
+      "change": "Mazanoke resizes in Lindiwe's browser; she downloads the copies and deliberately saves them beside the existing Core originals. AudioMass is served by the Core while Matthias edits/exports a copy in his browser and checks the clip. No automatic server write or storage integration is implied.",
+      "evidence": [
+        "beats[alcove-icon].popup.body",
+        "beats[alcove-icon].detail.after",
+        "beats[alcove-icon].detail.steps[2]",
+        "beats[dining-tape].detail.after"
+      ]
+    },
+    {
+      "id": "steyn-05",
+      "status": "copy-updated",
+      "change": "Clarified that the searchable Markdown note is stored in Memos' database on the Core. Preserved the court-bench capture and tag/search steps without introducing an individual-file export.",
+      "evidence": [
+        "beats[court-call].detail.after",
+        "beats[court-call].detail.steps",
+        "beats[court-call].detail.fact"
+      ]
+    },
+    {
+      "id": "steyn-06",
+      "status": "claim-scoped",
+      "change": "Bound the capability and source-only DNS fact to devices actually using Pi-hole. Kept the already bounded caption/More after and allow-list step, and made the earlier NextDNS arrangement explicitly this family's setup rather than a product limitation.",
+      "evidence": [
+        "beats[living-dns].capability",
+        "beats[living-dns].detail.before",
+        "beats[living-dns].detail.after",
+        "beats[living-dns].detail.fact"
+      ]
+    },
+    {
+      "id": "steyn-07",
+      "status": "copy-updated",
+      "change": "The closing now invites viewers to consider a Companion Core for their family, matching the unchanged hardware CTA. Its recap names the hosted tracker, drafts and gallery rather than every list/file, and omits the engine signoff.",
+      "evidence": [
+        "closing.body",
+        "closing.cta"
+      ]
+    },
+    {
+      "id": "steyn-08",
+      "status": "metadata-corrected",
+      "change": "Corrected the author annotation to eighteen compared beats and four without comparisons, including Mazanoke. Clarified that fleet selections are separate from app-to-service mappings; all app/comparison metadata is unchanged.",
+      "evidence": [
+        "notes[0]",
+        "notes[5]"
+      ]
+    },
+    {
+      "id": "B7-SH-01",
+      "status": "copy-updated",
+      "change": "Removed digital identity/personality records and naming prose throughout visible and hidden copy, preserving human/product names and operational settings.",
+      "evidence": [
+        "members[*].companion",
+        "members[*].profile.bio",
+        "family.day[4].line",
+        "beats[ftue-hello]",
+        "beats[dining-draft]",
+        "beats[alcove-tracker]"
+      ]
+    },
+    {
+      "id": "B7-SH-02",
+      "status": "claim-scoped",
+      "change": "Scoped browser storage, file downloads/manual copy-back, database notes, configured DNS, agent access/input and model selection. Retained the sound photo/import/manual tasks and exact installation, Wi-Fi, chat and mail-provider disclosures. No new app, integration or paid requirement was added.",
+      "evidence": [
+        "beats[living-dns].capability",
+        "beats[living-dns].detail",
+        "beats[dining-tape].detail.after",
+        "beats[dining-draft].detail",
+        "beats[alcove-plan].popup.body",
+        "beats[alcove-plan].detail",
+        "beats[alcove-icon].popup.body",
+        "beats[alcove-icon].detail",
+        "beats[alcove-tracker].popup.note",
+        "beats[alcove-tracker].detail",
+        "beats[court-call].detail.after",
+        "notes[5]"
+      ]
+    },
+    {
+      "id": "B7-SH-03",
+      "status": "copy-updated",
+      "change": "Aligned the family invitation with See Companion Core, preserving the exact label/URL and leaving the signoff to the engine.",
+      "evidence": [
+        "closing.body",
+        "closing.cta"
+      ]
+    },
+    {
+      "id": "B7-SH-04",
+      "status": "claim-scoped",
+      "change": "Reviewed every caption and all 23 before/after/steps/fact records, including hidden naming/storage/DNS claims. Preserved the existing More presence, step counts, phone controls, first-run/outro participation, scene paths and film flags. Copy changes do not assert screenshots prove real app operation or new audiovisual masters.",
+      "evidence": [
+        "beats[*].popup",
+        "beats[*].detail",
+        "beats[ftue-delivery]",
+        "beats[ftue-unbox]",
+        "beats[ftue-plug-in]",
+        "beats[ftue-join]",
+        "beats[ftue-pick]",
+        "beats[outro-street]"
+      ]
+    }
+  ],
+  "notes": [
+    "pnpm run story:validate -- steyn passed: 29 beats, 0 errors, 0 review findings, 0 warnings, 0 allow-listed. Selected film speech is 205 words, estimated about 97 seconds.",
+    "Protected-field comparison against /tmp/ci-batch07-copy-before.json passed: house/slug/fictional/cast, ages/roles/work/archetypes, chapter/beat order and IDs, all attribution, app/replaces/with/service, anchors/cameras/emphasis, film flags, chips, phone controls, detail presence/keys/step counts and CTA label/URL unchanged.",
+    "Both legacy digital identities are absent everywhere in the source, and both companion name/personality fields are removed. Human/software names remain. First five setup beats, exterior recap and installation/Wi-Fi/chat/mail-provider disclosure notes are exact.",
+    "All public title/body/sentence/note, detail-field/step, day-line and author-note budgets were checked. All 29 stops and 23 existing detail structures remain; current More displays before/after, while source-only steps/fact were also reviewed.",
+    "Verify actual authorized agent/browser/Grist access, supplied-input route, selected model/backend and chat transport; no live session, voice capture, local inference configuration or approval implementation was tested or changed.",
+    "Verify actual browser storage/optional sync, downloaded file destinations and manual Core copy-back, Memos saved content/access, DNS client routing/allow lists, Foldergram source-folder/index state, Listmonk import/SMTP/provider/delivery and compatible receiving devices. Supported capabilities are not proof of household configuration.",
+    "Only content/families/steyn.json and this resolution file were written. No operational testing, new research, bake/manifest/code/package/geometry/Desktop/capture/export/media changes or ordinary rebake was performed. Parent owns derived cut/ad/film timing and export regeneration, including existing per-part notes/chips.",
+    "All eight Steyn findings and B7-SH-01 through B7-SH-04 are accounted for. Source and resolutions are final and frozen after validation and protected-field checks; later concerns will be sent to parent rather than edited into these files."
+  ]
+}

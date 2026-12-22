@@ -1,0 +1,798 @@
+[
+  {
+    "family": "tesfaye",
+    "id": "tesfaye-01",
+    "status": "copy-updated",
+    "change": "Removed both companion name/personality keys and every legacy helper identity in visible and hidden prose. Hana’s first greeting, Dawit’s form check and Hana’s regatta lookup now use neutral agents. Human names, product names, existing jobs/limits, runtime/voice/memory and approval ownership remain.",
+    "evidence": [
+      "members[0].companion",
+      "members[1].companion",
+      "beats[5].popup.title",
+      "beats[5].popup.body",
+      "beats[5].say.text",
+      "beats[8].popup",
+      "beats[18].popup",
+      "notes[3]"
+    ]
+  },
+  {
+    "family": "tesfaye",
+    "id": "tesfaye-02",
+    "status": "claim-scoped",
+    "change": "Paperless-ngx now receives existing scans, with Hana checking recognized text and tags before searching for the boiler letter. The capability describes searchable scans and configured tags rather than assured classification of every page. No scanner prop, AI tool or detail panel was added.",
+    "evidence": [
+      "beats[7].capability",
+      "beats[7].popup.body",
+      "notes[5]"
+    ]
+  },
+  {
+    "family": "tesfaye",
+    "id": "tesfaye-03",
+    "status": "claim-scoped",
+    "change": "PhotoPrism capability now describes browsing/labeling photos stored on the Core. Bruk compares portfolio candidates using library labels and chooses the final photo himself. Removed the blanket upload claim and ambiguous original-file tagging; optional location/map services remain scoped in author notes.",
+    "evidence": [
+      "beats[12].capability",
+      "beats[12].popup.body",
+      "notes[4]"
+    ]
+  },
+  {
+    "family": "tesfaye",
+    "id": "tesfaye-04",
+    "status": "claim-scoped",
+    "change": "The practice-hour scene is planned by Dawit, and saving pendant/floor-lamp settings is conditional on compatible connected lamps. The capability refers to connected compatible devices. Removed the unqualified no-cloud-account statement; author notes retain unresolved integration/hardware boundaries.",
+    "evidence": [
+      "beats[13].capability",
+      "beats[13].popup.body",
+      "notes[4]"
+    ]
+  },
+  {
+    "family": "tesfaye",
+    "id": "tesfaye-05",
+    "status": "metadata-corrected",
+    "change": "Corrected the author annotation to the main-floor breakfast bar, separate round kitchen table, salon sofa/upright piano and loft daybed. Existing kitchen-counter narration and all spatial values remain unchanged.",
+    "evidence": [
+      "notes[0]",
+      "notes[1]"
+    ]
+  },
+  {
+    "family": "tesfaye",
+    "id": "tesfaye-06",
+    "status": "copy-updated",
+    "change": "Changed the closing invitation from browsing the app store to exploring Companion Core for the household. Preserved the existing See Companion Core button label and hardware URL exactly.",
+    "evidence": [
+      "closing.body",
+      "closing.cta"
+    ]
+  },
+  {
+    "family": "tesfaye",
+    "id": "B3-SH-01",
+    "status": "copy-updated",
+    "change": "Removed source agent identity/personality records and named-agent text while retaining real software names, warm human participation and all operational/route metadata.",
+    "evidence": [
+      "members[0].companion",
+      "members[1].companion",
+      "beats[5].popup",
+      "beats[8].popup",
+      "beats[18].popup",
+      "notes[3]"
+    ]
+  },
+  {
+    "family": "tesfaye",
+    "id": "B3-SH-02",
+    "status": "metadata-corrected",
+    "change": "Aligned this family’s internal room/prop annotations with the actual breakfast bar and separate loft daybed. Kept existing app activities, rooms, props, anchors and cameras, with people’s actions remaining narrated rather than requiring rendered humans.",
+    "evidence": [
+      "notes[0]",
+      "notes[1]"
+    ]
+  },
+  {
+    "family": "tesfaye",
+    "id": "B3-SH-03",
+    "status": "claim-scoped",
+    "change": "Added Hana’s OCR/tag check, Dawit supplying the rota calculation and checking a date before saving, and Bruk adding existing takes to Navidrome’s scanned folder before Hana listens after refresh. Scoped Memory to selected saved notes, lamp connections to compatible setup, and LibreTranslate use to downloaded models.",
+    "evidence": [
+      "beats[7].popup.body",
+      "beats[9].popup.body",
+      "beats[14].capability",
+      "beats[14].popup.body",
+      "beats[18].capability",
+      "beats[18].popup.body",
+      "beats[21].popup.body",
+      "notes[2]",
+      "notes[3]",
+      "notes[4]",
+      "notes[5]",
+      "notes[6]"
+    ]
+  },
+  {
+    "family": "tesfaye",
+    "id": "B3-SH-04",
+    "status": "claim-scoped",
+    "change": "Kept specific named family participation in delivery, unpacking, power, Wi-Fi selection, app selection and outro. Preserved existing disclosure notes, chip arrays and interaction structure. Updated only source words feeding later cuts/ads/film; author notes distinguish caption controls from actual app/prop operation. Parent owns regeneration and media review.",
+    "evidence": [
+      "beats[0].popup",
+      "beats[1].popup",
+      "beats[2].popup",
+      "beats[3].popup",
+      "beats[4].popup",
+      "beats[22].popup",
+      "beats[5].popup.note",
+      "beats[8].popup.note",
+      "beats[20].popup.note",
+      "notes[7]"
+    ]
+  },
+  {
+    "family": "moreau",
+    "id": "moreau-01",
+    "status": "metadata-corrected",
+    "change": "Removed both companion name/personality keys and agent identities from greeting, title and drafting captions. Kept human names, Hermes, bounded operational jobs/limits and all runtime/voice/memory/approval/speaker settings. Stable legacy beat IDs remain.",
+    "evidence": [
+      "members[0].companion",
+      "members[1].companion",
+      "beats[5].popup.title",
+      "beats[5].popup.body",
+      "beats[5].say.text",
+      "beats[8].popup.body",
+      "beats[14].popup.body",
+      "notes"
+    ]
+  },
+  {
+    "family": "moreau",
+    "id": "moreau-02",
+    "status": "claim-scoped",
+    "change": "Both adults now supply concrete notes or an appointment time, receive a draft and check/send it themselves. Removed the unverified local-model assertions without adding document access, personal memory or zero-egress claims. Existing chat-service disclosures are unchanged.",
+    "evidence": [
+      "beats[8].popup.body",
+      "beats[8].popup.note",
+      "beats[14].popup.body",
+      "beats[14].popup.note",
+      "notes[4]",
+      "notes[5]"
+    ]
+  },
+  {
+    "family": "moreau",
+    "id": "moreau-03",
+    "status": "claim-scoped",
+    "change": "Kept Lea and Claire sharing the family's own ebook file, removed unconditional Core-library persistence from body/capability, and added a concise note that Core storage needs a configured local data source. No detail panel or sync/Pro entitlement claim was added.",
+    "evidence": [
+      "beats[7].capability",
+      "beats[7].popup.body",
+      "beats[7].popup.note",
+      "notes[5]"
+    ]
+  },
+  {
+    "family": "moreau",
+    "id": "moreau-04",
+    "status": "copy-updated",
+    "change": "Claire searches household scans she supplied, finds the invoice and checks its original scan. Reusable capability now scopes OCR/search and configured tag matching. The existing Google Drive archive comparison is unchanged; no physical-post scanner or agent integration is implied.",
+    "evidence": [
+      "beats[6].capability",
+      "beats[6].popup.title",
+      "beats[6].popup.body",
+      "beats[6].popup.chips"
+    ]
+  },
+  {
+    "family": "moreau",
+    "id": "moreau-05",
+    "status": "copy-updated",
+    "change": "Retitled Hugo's chapter around his game project and corrected the room annotation: play/modelling use the platform-bed room, while the unchanged handoff view shows the Primary Bedroom. The handoff caption remains location-neutral; no household room assignment or spatial path changed.",
+    "evidence": [
+      "chapters[5].title",
+      "beats[19].popup.body",
+      "notes[2]"
+    ]
+  },
+  {
+    "family": "moreau",
+    "id": "moreau-06",
+    "status": "copy-updated",
+    "change": "Etienne saves a proposed door patch, which the close still leaves for him to test. Hugo adds his exported lantern to a branch before opening a pull request; Etienne reviews/merges it. Removed the lunch deadline and distinguished separate family moments without inventing an automatic integration or game build.",
+    "evidence": [
+      "beats[13].popup.body",
+      "beats[15].popup.body",
+      "beats[19].popup.body",
+      "beats[23].popup.body",
+      "notes[3]",
+      "notes[6]"
+    ]
+  },
+  {
+    "family": "moreau",
+    "id": "moreau-07",
+    "status": "copy-updated",
+    "change": "The exterior close now includes Claire's invoice, Hugo's shared lantern, Lea's science article and Etienne's proposed patch. The closing invitation leads to the existing See Companion Core button; its label/destination and engine-added signoff behavior are preserved.",
+    "evidence": [
+      "beats[23].popup.title",
+      "beats[23].popup.body",
+      "closing.body",
+      "closing.cta"
+    ]
+  },
+  {
+    "family": "moreau",
+    "id": "moreau-08",
+    "status": "claim-scoped",
+    "change": "Framed Hugo trying an installed game through a browser on the home network. Preserved the existing Valve-account/graphics note verbatim. The renderer already carries source card notes; this change does not add disclaimer propagation logic or certify game/device compatibility.",
+    "evidence": [
+      "beats[17].popup.title",
+      "beats[17].popup.body",
+      "beats[17].popup.note",
+      "notes[5]",
+      "notes[7]"
+    ]
+  },
+  {
+    "family": "moreau",
+    "id": "B3-SH-01",
+    "status": "metadata-corrected",
+    "change": "Applied generic-agent copy and removed identity/personality fields while preserving human cast and operational settings. Warm named first-run participation is unchanged; a phase header was not treated as an actor badge.",
+    "evidence": [
+      "members[0].companion",
+      "members[1].companion",
+      "beats[0].popup.body",
+      "beats[1].popup.body",
+      "beats[2].popup.body",
+      "beats[3].popup.body",
+      "beats[4].popup.body",
+      "beats[5].popup",
+      "beats[8].popup.body",
+      "beats[14].popup.body"
+    ]
+  },
+  {
+    "family": "moreau",
+    "id": "B3-SH-02",
+    "status": "copy-updated",
+    "change": "Corrected Hugo chapter/room annotations and kept digital tasks as narrated actions around the existing furniture. No device or rendered human was added or required, and all anchors/cameras stayed fixed.",
+    "evidence": [
+      "chapters[5].title",
+      "beats[19].popup.body",
+      "notes[0]",
+      "notes[1]",
+      "notes[2]"
+    ]
+  },
+  {
+    "family": "moreau",
+    "id": "B3-SH-03",
+    "status": "claim-scoped",
+    "change": "Clarified supplied scans and original checking, reader storage configuration, supplied-note drafts, a checked lunch-rule match, the shared shopping checklist and manual watering. Lantern handoff now includes a branch, and the menu uses installed-model wording. Existing apps/comparisons and human purposes remain.",
+    "evidence": [
+      "beats[6].popup.body",
+      "beats[7].popup.note",
+      "beats[8].popup.body",
+      "beats[10].popup.body",
+      "beats[12].popup.body",
+      "beats[14].popup.body",
+      "beats[16].popup.body",
+      "beats[19].popup.body",
+      "beats[22].popup.body"
+    ]
+  },
+  {
+    "family": "moreau",
+    "id": "B3-SH-04",
+    "status": "claim-scoped",
+    "change": "Retained every existing disclosure note, note propagation premise and selected film flag. Prepared source hooks/captions for parent-owned regeneration without adding detail interactions, scripted-example boilerplate, independent masters or real-app-operation claims.",
+    "evidence": [
+      "beats[4].popup.note",
+      "beats[5].popup.note",
+      "beats[8].popup.note",
+      "beats[14].popup.note",
+      "beats[17].popup.note",
+      "notes[7]"
+    ]
+  },
+  {
+    "family": "quintero",
+    "id": "quintero-01",
+    "status": "copy-updated",
+    "change": "Removed both companion name/personality keys and personal agent identities from the greeting, both drafting captions and author notes. Replaced the pipeline joke with a plain review prompt. Human names, Hermes, operational jobs/limits, runtime, voice, memory and stable IDs remain.",
+    "evidence": [
+      "members[0].companion",
+      "members[1].companion",
+      "beats[5].popup.title",
+      "beats[5].popup.body",
+      "beats[5].say.text",
+      "beats[11].popup.body",
+      "beats[11].say.text",
+      "beats[13].popup.body",
+      "notes[0]",
+      "notes[3]"
+    ]
+  },
+  {
+    "family": "quintero",
+    "id": "quintero-02",
+    "status": "claim-scoped",
+    "change": "Kept Marisol blocking her own clinic shifts in Companion Planning on the Core and removed the exact single-file claim from narration/capability. Author notes distinguish her personal time blocks from family planning and retain storage-version verification.",
+    "evidence": [
+      "beats[6].capability",
+      "beats[6].popup.body",
+      "notes[4]"
+    ]
+  },
+  {
+    "family": "quintero",
+    "id": "quintero-03",
+    "status": "copy-updated",
+    "change": "Marisol now photographs the dragon drawing, uploads the photo to LibrePhotos and adds it to the family album. The outro explicitly refers to the uploaded picture. Removed automatic date-album creation from the task/capability; preserved Mateo's narrated dragon and Blockbench continuation without claiming the pictured canvas changes.",
+    "evidence": [
+      "beats[17].capability",
+      "beats[17].popup.body",
+      "beats[23].popup.body",
+      "notes[2]",
+      "notes[7]"
+    ]
+  },
+  {
+    "family": "quintero",
+    "id": "quintero-04",
+    "status": "claim-scoped",
+    "change": "Camila records and labels moon phases in Obsidian; the Markdown statement now applies to her written notes. No drawing plugin, attachment workflow, new app or changed wall picture was invented.",
+    "evidence": [
+      "beats[16].popup.body"
+    ]
+  },
+  {
+    "family": "quintero",
+    "id": "quintero-05",
+    "status": "claim-scoped",
+    "change": "Andres checks Uptime Kuma app monitors on the Core. Alert delivery is conditional on notifications being set up and tested; capability wording specifies a configured notification route. Actual endpoints, chosen channel and successful delivery remain verification questions.",
+    "evidence": [
+      "beats[20].capability",
+      "beats[20].popup.body",
+      "notes[5]"
+    ]
+  },
+  {
+    "family": "quintero",
+    "id": "quintero-06",
+    "status": "copy-updated",
+    "change": "Marisol imports school-form scans, checks their document labels and searches for the needed form. Replaced the every-page reading/tagging capability with searchable imported documents and reviewed tags. No scanner or real app transaction is claimed by the scene.",
+    "evidence": [
+      "beats[10].capability",
+      "beats[10].popup.body"
+    ]
+  },
+  {
+    "family": "quintero",
+    "id": "quintero-07",
+    "status": "copy-updated",
+    "change": "The overview frames moments across the family's week. App selection now leads through installation and a return to messaging. Retained beat order, the existing separate school/weekend examples and warm named setup participation; the first four setup beats are unchanged.",
+    "evidence": [
+      "family.story",
+      "beats[4].popup.body",
+      "beats[5].popup.body"
+    ]
+  },
+  {
+    "family": "quintero",
+    "id": "quintero-08",
+    "status": "copy-updated",
+    "change": "The closing now invites visitors to see the Companion Core for family forms, photos, schoolwork and home projects. The unchanged See Companion Core label/destination matches that invitation; the outro retains the imported-picture archive payoff.",
+    "evidence": [
+      "beats[23].popup.body",
+      "closing.body",
+      "closing.cta"
+    ]
+  },
+  {
+    "family": "quintero",
+    "id": "quintero-09",
+    "status": "claim-scoped",
+    "change": "The greeting follows channel pairing, and the swim-note caption identifies the selected local model. Both parents still supply information, review drafts and send messages. All sacred chat-service disclosures remain exact; author notes retain trusted-user/backend verification and exclude automatic access to other records.",
+    "evidence": [
+      "beats[5].popup.body",
+      "beats[5].popup.note",
+      "beats[11].popup.body",
+      "beats[11].popup.note",
+      "beats[13].popup.body",
+      "beats[13].popup.note",
+      "notes[3]"
+    ]
+  },
+  {
+    "family": "quintero",
+    "id": "B3-SH-01",
+    "status": "copy-updated",
+    "change": "Removed Quintero's two legacy agent identity/personality records and their prose references while preserving human identities, functional settings and legacy beat IDs.",
+    "evidence": [
+      "members[0].companion",
+      "members[1].companion",
+      "beats[5].popup",
+      "beats[5].say.text",
+      "beats[11].popup.body",
+      "beats[13].popup.body",
+      "notes[0]"
+    ]
+  },
+  {
+    "family": "quintero",
+    "id": "B3-SH-02",
+    "status": "metadata-corrected",
+    "change": "Kept the actual den-sofa/dining-table, mantel, children's desk/easel/toy-box and separate-TV contexts. Notes clarify that the dragon is narrated rather than an identified visible canvas image, and distinguish a browser-saved model from a Core backup. No furniture, camera, app or scene changed.",
+    "evidence": [
+      "notes[0]",
+      "notes[1]",
+      "notes[2]",
+      "notes[6]"
+    ]
+  },
+  {
+    "family": "quintero",
+    "id": "B3-SH-03",
+    "status": "claim-scoped",
+    "change": "Made the photo import/album choice and document-label check human actions. Scoped planner storage, selected model, paired messaging and notification delivery without treating an unverified configuration as a product failure or promising a free/local optional service.",
+    "evidence": [
+      "beats[5].popup.body",
+      "beats[6].popup.body",
+      "beats[10].popup.body",
+      "beats[13].popup.body",
+      "beats[17].popup.body",
+      "beats[20].popup.body",
+      "notes[3]",
+      "notes[4]",
+      "notes[5]",
+      "notes[7]"
+    ]
+  },
+  {
+    "family": "quintero",
+    "id": "B3-SH-04",
+    "status": "metadata-corrected",
+    "change": "Author notes distinguish tour/screenshot evidence from real tasks and leave derived media regeneration to the parent. Existing per-part source notes/chips remain intact. Named human setup participation is preserved; First run remains a phase heading rather than an actor restriction.",
+    "evidence": [
+      "beats[0].popup.body",
+      "beats[1].popup.body",
+      "beats[2].popup.body",
+      "beats[3].popup.body",
+      "beats[4].popup.body",
+      "beats[5].popup.note",
+      "beats[11].popup.note",
+      "beats[13].popup.note",
+      "notes[7]"
+    ]
+  },
+  {
+    "family": "nguyen",
+    "id": "nguyen-01",
+    "status": "copy-updated",
+    "change": "Removed both companion name/personality fields and personal agent naming from the greeting, landlord/form stops, dialogue and author notes. Kept human names, real software product names, operational roles, runtime/voice/memory fields and all owner, approval and speaker IDs.",
+    "evidence": [
+      "members[0].companion.name",
+      "members[0].companion.personality",
+      "members[1].companion.name",
+      "members[1].companion.personality",
+      "beats[5].popup.title",
+      "beats[5].popup.body",
+      "beats[5].say.text",
+      "beats[9].popup.title",
+      "beats[9].popup.body",
+      "beats[14].popup.title",
+      "beats[14].popup.body",
+      "notes[2]",
+      "notes[3]"
+    ]
+  },
+  {
+    "family": "nguyen",
+    "id": "nguyen-02",
+    "status": "copy-updated",
+    "change": "Duc now checks his cycling script in Gitea from his existing phone by the garage. Removed the asserted bicycle placement and Git-push outcome from the driveway caption. The hobby, software comparison, exterior anchor/camera and film flag are unchanged.",
+    "evidence": [
+      "beats[8].popup.body",
+      "notes[1]"
+    ]
+  },
+  {
+    "family": "nguyen",
+    "id": "nguyen-03",
+    "status": "claim-scoped",
+    "change": "OpenClaw prepares answers from Linh's supplied details; she checks them and submits the school form herself. Updated her agent's bounded job/limits and dialogue to match, preserving the exact website-access disclosure without asserting a transferred browser session.",
+    "evidence": [
+      "members[0].companion.job",
+      "members[0].companion.limits",
+      "beats[14].popup.title",
+      "beats[14].popup.body",
+      "beats[14].popup.note",
+      "beats[14].say.text",
+      "notes[2]"
+    ]
+  },
+  {
+    "family": "nguyen",
+    "id": "nguyen-04",
+    "status": "claim-scoped",
+    "change": "Mai imports the family's sea book into Koodo Reader, reads and bookmarks it for class. Removed unconditional Core-library storage from the caption/capability. A concise note explains that Core storage requires a configured data source and browser storage is separate.",
+    "evidence": [
+      "beats[16].capability",
+      "beats[16].popup.body",
+      "beats[16].popup.note",
+      "notes[5]"
+    ]
+  },
+  {
+    "family": "nguyen",
+    "id": "nguyen-05",
+    "status": "claim-scoped",
+    "change": "Duc sets a Wednesday-afternoon n8n reminder, with delivery conditional on his phone's ntfy subscription. A new short card note identifies ntfy and the possible external relay. Kept the existing exact-two-chip comparison and with metadata; internal notes retain schedule/timezone/platform verification.",
+    "evidence": [
+      "beats[10].popup.body",
+      "beats[10].popup.note",
+      "beats[10].popup.chips",
+      "beats[10].with",
+      "notes[6]"
+    ]
+  },
+  {
+    "family": "nguyen",
+    "id": "nguyen-06",
+    "status": "copy-updated",
+    "change": "Mai and Bao agree on table-setting and dish-drying, then Mai records the assignments in Donetick for their parents to check. No automatic swap feature, NFC interaction or permissions claim was added.",
+    "evidence": [
+      "beats[11].popup.body"
+    ]
+  },
+  {
+    "family": "nguyen",
+    "id": "nguyen-07",
+    "status": "claim-scoped",
+    "change": "Linh adds the garden photograph on her phone and checks the note on the established family laptop after both note apps sync through Joplin Server. The capability and new concise note identify configured clients and a shared Core sync target, without instant delivery or another laptop.",
+    "evidence": [
+      "beats[22].capability",
+      "beats[22].popup.body",
+      "beats[22].popup.note",
+      "notes[7]"
+    ]
+  },
+  {
+    "family": "nguyen",
+    "id": "nguyen-08",
+    "status": "metadata-corrected",
+    "change": "Replaced stale LibrePhotos references with Immich, described garage-chapter views as driveway/front-door exteriors and kept the bicycle inside the garage. Removed legacy agent naming from notes while preserving valid owned-media, downloaded-model and external-transport boundaries. Internal notes distinguish captures from real app operation.",
+    "evidence": [
+      "notes[0]",
+      "notes[1]",
+      "notes[2]",
+      "notes[3]",
+      "notes[4]",
+      "notes[5]",
+      "notes[6]",
+      "notes[7]"
+    ]
+  },
+  {
+    "family": "nguyen",
+    "id": "nguyen-09",
+    "status": "copy-updated",
+    "change": "The closing now invites visitors to explore Companion Core for their household, matching the existing See Companion Core button. Its exact label and hardware URL are unchanged; app-store browsing remains in the existing app links.",
+    "evidence": [
+      "closing.body",
+      "closing.cta"
+    ]
+  },
+  {
+    "family": "nguyen",
+    "id": "B3-SH-01",
+    "status": "copy-updated",
+    "change": "Removed digital identities/traits throughout Nguyen copy while retaining bounded jobs, approval behavior, all real human/product names, operational settings and stable routes.",
+    "evidence": [
+      "members[0].companion",
+      "members[1].companion",
+      "beats[5].popup",
+      "beats[5].say.text",
+      "beats[9].popup",
+      "beats[9].say.text",
+      "beats[14].popup",
+      "beats[14].say.text",
+      "notes[2]",
+      "notes[3]"
+    ]
+  },
+  {
+    "family": "nguyen",
+    "id": "B3-SH-02",
+    "status": "copy-updated",
+    "change": "Aligned the cycling caption and source annotations with the locked exterior views. Preserved the actual credenza, shared laptop/desk, breakfast bar, dining table and planter contexts, and added no scene prop or detail panel.",
+    "evidence": [
+      "beats[8].popup.body",
+      "notes[0]",
+      "notes[1]",
+      "beats[22].popup.body"
+    ]
+  },
+  {
+    "family": "nguyen",
+    "id": "B3-SH-03",
+    "status": "claim-scoped",
+    "change": "Made the form-answer handoff, ebook import, chore recording, receiver-name check and configured reminder/note-sync steps explicit. Led the ferry-photo caption with Bao's purpose and the welcome-sign caption with Mai typing/checking text. Clarified Linh's personal work hours without inventing clinical duties or hospital integration.",
+    "evidence": [
+      "beats[7].popup.body",
+      "beats[10].popup.body",
+      "beats[10].popup.note",
+      "beats[11].popup.body",
+      "beats[13].popup.body",
+      "beats[14].popup.body",
+      "beats[16].popup.body",
+      "beats[16].popup.note",
+      "beats[18].popup.body",
+      "beats[19].popup.body",
+      "beats[22].popup.body",
+      "beats[22].popup.note"
+    ]
+  },
+  {
+    "family": "nguyen",
+    "id": "B3-SH-04",
+    "status": "metadata-corrected",
+    "change": "Preserved warm named setup participation and every existing disclosure. Removed only the premature walk-away sentence before the first greeting. Source notes retain capture/configuration boundaries for parent-owned derived views; all original film flags, scene paths and interaction controls remain.",
+    "evidence": [
+      "beats[0].popup",
+      "beats[1].popup",
+      "beats[2].popup",
+      "beats[3].popup",
+      "beats[4].popup.body",
+      "beats[4].popup.note",
+      "beats[9].popup.note",
+      "beats[14].popup.note",
+      "beats[23].popup",
+      "notes[7]"
+    ]
+  },
+  {
+    "family": "hwang",
+    "id": "hwang-01",
+    "status": "copy-updated",
+    "change": "Removed both companion name/personality keys and all personal agent references in greeting, reply, changelog and author notes. Neutral wording retains Hermes, human names, existing jobs/limits, local drafting, Minjung sending and Jiho reviewing/pasting. Legacy beat IDs remain unchanged.",
+    "evidence": [
+      "members[0].companion",
+      "members[1].companion",
+      "beats[id=ftue-hello].popup.title",
+      "beats[id=ftue-hello].popup.body",
+      "beats[id=ftue-hello].say.text",
+      "beats[id=dining-poppy].popup.title",
+      "beats[id=dining-poppy].popup.body",
+      "beats[id=study-linnet].popup.title",
+      "beats[id=study-linnet].popup.body",
+      "notes[3]"
+    ]
+  },
+  {
+    "family": "hwang",
+    "id": "hwang-03",
+    "status": "claim-scoped",
+    "change": "Yuna now marks the fruit task done in Donetick on the existing family phone. Removed the unpictured NFC tag from the narrated action and capability; kept the Wednesday routine, fruit/fridge context and Tody task comparison without adding a prop or control.",
+    "evidence": [
+      "beats[id=kitchen-chores].capability",
+      "beats[id=kitchen-chores].popup.body",
+      "notes[5]"
+    ]
+  },
+  {
+    "family": "hwang",
+    "id": "hwang-04",
+    "status": "claim-scoped",
+    "change": "Changed the title to planning a weekly backup. Jiho wants a second copy of the manual/scans and can schedule an encrypted Duplicati job once exported files and a local disk are accessible. Capability and author notes scope file access, destination mounting, encryption and restore prerequisites rather than promising an existing whole-app backup.",
+    "evidence": [
+      "beats[id=dining-backup].popup.title",
+      "beats[id=dining-backup].popup.body",
+      "beats[id=dining-backup].capability",
+      "notes[6]"
+    ]
+  },
+  {
+    "family": "hwang",
+    "id": "hwang-05",
+    "status": "claim-scoped",
+    "change": "Minjung plans the pool pump schedule in Home Assistant, with execution conditional on a compatible locally controlled smart plug. Author notes retain network-device compatibility; removed the broad no-cloud-account benefit from the scene while preserving the schedule task and Google Home comparison.",
+    "evidence": [
+      "beats[id=garden-pump].popup.title",
+      "beats[id=garden-pump].popup.body",
+      "notes[5]"
+    ]
+  },
+  {
+    "family": "hwang",
+    "id": "hwang-06",
+    "status": "claim-scoped",
+    "change": "Kept Yuna opening the family's own ebooks and using read-aloud, now explicitly choosing a voice. Removed the unconditional Core-library sentence. Author notes place storage with the selected data source and scope online voice costs/provider choice, keeping the separate Kokoro task independent.",
+    "evidence": [
+      "beats[id=kids-shelf].popup.body",
+      "notes[7]"
+    ]
+  },
+  {
+    "family": "hwang",
+    "id": "hwang-07",
+    "status": "metadata-corrected",
+    "change": "Corrected the Study annotation to the real desk/chair/lamp/vase/storage setting and removed the modelled-laptop claim. Kept Jiho's personal project and all existing study anchors/tasks; added no device, screen or demonstration.",
+    "evidence": [
+      "notes[2]",
+      "beats[id=study-forge].popup.body",
+      "beats[id=study-notebook].popup.body"
+    ]
+  },
+  {
+    "family": "hwang",
+    "id": "hwang-08",
+    "status": "copy-updated",
+    "change": "The closing now invites exploration of Companion Core for the household, matching the unchanged hardware CTA. Preserved conditional storage wording and the named otter-to-story outro; no engine signoff was typed into source.",
+    "evidence": [
+      "closing.body",
+      "closing.cta",
+      "beats[id=outro-street].popup"
+    ]
+  },
+  {
+    "family": "hwang",
+    "id": "B3-SH-01",
+    "status": "metadata-corrected",
+    "change": "Removed both agent identity/personality records without replacing them with new names or traits. Operational runtime/voice/memory/jobs/limits, human cast and stable route IDs remain unchanged.",
+    "evidence": [
+      "members[0].companion",
+      "members[1].companion"
+    ]
+  },
+  {
+    "family": "hwang",
+    "id": "B3-SH-02",
+    "status": "copy-updated",
+    "change": "Grounded the Study annotation in the visible furniture, replaced the unseen fridge-tag action with phone completion, and identified the otter as Jiho's observation in earlier terrace footage. Warm named first-run and outro participation is preserved.",
+    "evidence": [
+      "notes[2]",
+      "beats[id=kitchen-chores].popup.body",
+      "beats[id=garden-otter].popup.body",
+      "beats[id=ftue-unbox].popup.body",
+      "beats[id=ftue-plug-in].popup.body",
+      "beats[id=outro-street].popup.body"
+    ]
+  },
+  {
+    "family": "hwang",
+    "id": "B3-SH-03",
+    "status": "claim-scoped",
+    "change": "Applied the backup, pump and Koodo configuration boundaries. Also clarified BookStack's named pump page, Papra's scan handoff, calendar-app use through Baikal and Yuna's comparison with an English translation. These retain existing apps/tasks and human checks without new household biography or integrations.",
+    "evidence": [
+      "beats[id=dining-manual].popup.body",
+      "beats[id=dining-paper].popup.title",
+      "beats[id=dining-paper].popup.body",
+      "beats[id=dining-backup].popup.body",
+      "beats[id=dining-lesson].popup.body",
+      "beats[id=garden-pump].popup.body",
+      "beats[id=kids-korean].popup.body",
+      "beats[id=kids-shelf].popup.body",
+      "notes[4]",
+      "notes[5]",
+      "notes[6]",
+      "notes[7]"
+    ]
+  },
+  {
+    "family": "hwang",
+    "id": "B3-SH-04",
+    "status": "copy-updated",
+    "change": "Updated the authored strings that supply derived scene hooks/captions, character ads and selected film text while preserving every app, control, film flag and sacred disclosure. Generated scripts/media and release checks remain with the parent; no source text claims navigation operates real apps.",
+    "evidence": [
+      "beats[id=dining-manual].popup.body",
+      "beats[id=dining-poppy].popup",
+      "beats[id=kitchen-chores].popup.body",
+      "beats[id=dining-paper].popup",
+      "beats[id=garden-otter].popup.body",
+      "closing.body"
+    ]
+  }
+]

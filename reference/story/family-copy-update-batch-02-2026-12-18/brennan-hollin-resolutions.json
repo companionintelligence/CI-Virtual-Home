@@ -1,0 +1,143 @@
+{
+  "family": "brennan-hollin",
+  "resolutions": [
+    {
+      "id": "brennan-hollin-01",
+      "status": "copy-updated",
+      "change": "Removed both companion name/personality fields and all personal helper references from biographies, setup, greeting, client follow-ups and issue preparation. Human/product names, functional runtime/voice/memory and all existing IDs remain. Parent will derive updated ads and film captions from this source.",
+      "evidence": [
+        "members[0].companion",
+        "members[1].companion",
+        "members[0].profile.bio",
+        "members[1].profile.bio",
+        "beats[4].popup.body",
+        "beats[5].popup.title",
+        "beats[5].popup.body",
+        "beats[5].detail",
+        "beats[5].say.text",
+        "beats[13].popup.body",
+        "beats[18].popup.body",
+        "notes"
+      ]
+    },
+    {
+      "id": "brennan-hollin-02",
+      "status": "copy-updated",
+      "change": "Jean’s biography now retains her established piano teaching, local performing and Friday recital alongside studying, design, notes and quiz writing. Author notes identify the house as an alternate setting. Existing school and family scenes retain their activities; no piano prop or performance action was added.",
+      "evidence": [
+        "members[3].profile.bio",
+        "notes[4]"
+      ]
+    },
+    {
+      "id": "brennan-hollin-03",
+      "status": "copy-updated",
+      "change": "Agent jobs/limits and scene prose consistently prepare text from supplied notes for human review before saving. Sally checks each proposed follow-up; John corrects the second issue title before saving. The following Planka scene still gives John the fix and Sally the retest.",
+      "evidence": [
+        "members[0].companion.job",
+        "members[0].companion.limits",
+        "members[1].companion.job",
+        "members[1].companion.limits",
+        "members[0].profile.bio",
+        "members[1].profile.bio",
+        "beats[13].popup.body",
+        "beats[13].detail",
+        "beats[13].say.text",
+        "beats[18].popup.body",
+        "beats[18].detail",
+        "beats[18].say.text",
+        "notes[2]"
+      ]
+    },
+    {
+      "id": "brennan-hollin-04",
+      "status": "claim-scoped",
+      "change": "n8n capability/fact now describe workflows running on the Core. The caption keeps Sally starting and checking the checklist; detail calls for building/testing it. A short note scopes external connections, with node destinations and telemetry configuration left unverified.",
+      "evidence": [
+        "beats[14].capability",
+        "beats[14].popup.body",
+        "beats[14].popup.note",
+        "beats[14].detail",
+        "notes[7]"
+      ]
+    },
+    {
+      "id": "brennan-hollin-05",
+      "status": "metadata-corrected",
+      "change": "The overview and Jean’s biography use the shared upstairs work area. The author annotation identifies the Front Study vanity surface and lounge accurately, retaining the current anchors and avoiding a bedroom or app-screen claim.",
+      "evidence": [
+        "family.story",
+        "members[3].profile.bio",
+        "notes[1]"
+      ]
+    },
+    {
+      "id": "B2-SH-01",
+      "status": "copy-updated",
+      "change": "Applied neutral helper language and removed identity/personality fields throughout this family while preserving operational metadata and beat IDs, including the legacy study-quill ID.",
+      "evidence": [
+        "members[0].companion",
+        "members[1].companion",
+        "beats[4].popup.body",
+        "beats[5].say.text",
+        "beats[13].detail",
+        "beats[18].detail",
+        "notes"
+      ]
+    },
+    {
+      "id": "B2-SH-02",
+      "status": "claim-scoped",
+      "change": "Kept public scenes focused on family activities without audit boilerplate. Scoped TV compatibility, manually started workflows, configured camera footage, renewal-date checks, local image processing and document download. Author notes distinguish navigation/More from app operation and generic screens from application footage.",
+      "evidence": [
+        "beats[6].popup.body",
+        "beats[6].detail",
+        "beats[14].popup",
+        "beats[15].popup.body",
+        "beats[15].detail",
+        "beats[22].popup.body",
+        "beats[22].detail",
+        "beats[16].detail",
+        "beats[24].popup.body",
+        "beats[24].detail",
+        "notes[5]"
+      ]
+    },
+    {
+      "id": "B2-SH-03",
+      "status": "copy-updated",
+      "change": "Preserved the same cast, ages and interests, with Jean’s established teaching/performing continuity at biography level and alternate-setting context in author notes.",
+      "evidence": [
+        "members[3].profile.bio",
+        "family.story",
+        "notes[4]"
+      ]
+    },
+    {
+      "id": "B2-SH-04",
+      "status": "claim-scoped",
+      "change": "Updated the authored words that feed the ten scene cuts, character ads and selected film. No generated plan, timing, master, voice or release status was changed or certified; parent owns regeneration. The spoken film budget remains within the requested limit.",
+      "evidence": [
+        "beats[2].popup.body",
+        "beats[3].popup.body",
+        "beats[5].popup",
+        "beats[6].popup.body",
+        "beats[13].popup.body",
+        "beats[15].popup.body",
+        "beats[25].popup.body",
+        "closing"
+      ]
+    }
+  ],
+  "notes": [
+    "pnpm run story:validate -- brennan-hollin passed: 26 beats, zero errors, zero review findings and zero warnings; validator reports 204 spoken film words. All existing disclosure notes remain verbatim.",
+    "Protected-field comparison against the pre-edit source passed: house/slug, cast identities/ages/roles/archetypes, apps/replaces/with/service, ownership/approval IDs, chapter/beat order and IDs, anchors/cameras/emphasis, film flags, phone rows, day metadata, operational runtime/voice/memory and closing CTA are unchanged. Only approved text and companion identity-field removal changed.",
+    "Additional approved refinements: Obsidian steps explicitly export Markdown and check attachments; the browser-session distinction remains. Music specifies a ripped copy; LibreOffice specifies a browser session at either work surface; Grist specifies downloading its document. Household/unattributed bodies no longer name an active individual as their verb subject.",
+    "Steam TV/browser/controller/game/Core support remains Verify. Valve account disclosure and home-network framing remain; no game performance was tested or promised.",
+    "Agent browser writes, model choices, n8n nodes/credentials/destinations/telemetry, Wallos notification delivery, Frigate camera streaming/storage, LubeLogger shared access, the Razzia quiz and persistent Obsidian vault remain Verify. No actual server app was run or configured.",
+    "All 26 scenes, interactions and app/service mappings remain in place. School-fair design, the family quiz, supervised oil check, running, human software repair/retest and closing invitation remain. No new household or cultural biography was introduced.",
+    "B2-SH-05 concerns dated Adeniran renders and is not applicable to this family. No audit history, screenshot, bake, generated cut/ad/film plan, shared code, Desktop packet or copy book was edited.",
+    "Phase-one source and this resolution file are frozen after validation. Parent handles regenerated views, timing and audiovisual verification. Script validation does not certify application operation, geometry or media release.",
+    "Parent review retained named family participation in first-run beats. The room-beat household attribution rule does not apply to first-run or outro; generic chapter headers are not actor badges."
+  ]
+}

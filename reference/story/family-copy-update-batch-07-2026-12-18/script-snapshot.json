@@ -1,0 +1,3074 @@
+{
+  "houses": {
+    "mbatha": {
+      "beats": {
+        "ftue-delivery": {
+          "chips": [],
+          "popupAt": 0.15,
+          "body": "A parcel waits on the front step. Sipho carries it to the Library, where Thandi has cleared the desk.",
+          "title": "Sipho carries the parcel in",
+          "t1": 23.175
+        },
+        "ftue-unbox": {
+          "chips": [],
+          "popupAt": 23.325,
+          "body": "Thandi lifts the Companion Core onto the desk. Sipho finds a power cable, a quick-start guide and a recovery USB drive.",
+          "title": "Thandi lifts the Core out",
+          "t1": 32.425
+        },
+        "ftue-plug-in": {
+          "chips": [],
+          "popupAt": 32.575,
+          "body": "Sipho plugs in the Core beside the monitor. Thandi presses the button. The Core opens its own Wi-Fi network.",
+          "title": "Thandi switches on the Core",
+          "t1": 40.875
+        },
+        "ftue-join": {
+          "chips": [],
+          "popupAt": 41.025,
+          "body": "On her phone, Thandi opens the Wi-Fi settings and joins the Core’s own network. Then she chooses the home network.",
+          "title": "Join it from a phone",
+          "t1": 49.725
+        },
+        "ftue-pick": {
+          "chips": [
+            "Gitea",
+            "HortusFox"
+          ],
+          "popupAt": 49.875,
+          "body": "Thandi chooses OpenClaw in the Companion Hub store. Sipho adds Gitea for the shop’s code and HortusFox for the plants.",
+          "title": "Tools for the nursery",
+          "t1": 58.925
+        },
+        "ftue-hello": {
+          "chips": [
+            "OpenClaw WebCLI"
+          ],
+          "popupAt": 59.075,
+          "body": "At the library desk, Thandi greets the agent she has chosen. The reply comes from the Companion Core beside her.",
+          "title": "Thandi tries her agent",
+          "t1": 70.925
+        },
+        "lib-repo": {
+          "chips": [
+            "Gitea",
+            "alternative to GitHub"
+          ],
+          "popupAt": 76.908,
+          "body": "The shop rejects a buyer’s postcode. Sipho pushes a fix to Gitea, which keeps the code and its history on the Core.",
+          "title": "A postcode stalls an order",
+          "t1": 85.208
+        },
+        "lib-issue": {
+          "chips": [
+            "Planka",
+            "alternative to Trello"
+          ],
+          "popupAt": 88.775,
+          "body": "From the club chair, Thandi adds pot sizes to the shop’s list of changes in Planka. Sipho moves her card to the top of the board.",
+          "title": "Which pot fits this plant?",
+          "t1": 98.675
+        },
+        "lib-late": {
+          "chips": [
+            "Baserow",
+            "OpenClaw WebCLI",
+            "alternative to Airtable"
+          ],
+          "popupAt": 102.442,
+          "body": "Sipho gives his agent tracking numbers from Baserow. It checks the courier’s website for delays. He reads the results and decides which customers need an email.",
+          "title": "Sipho checks the late parcels",
+          "t1": 118.292
+        },
+        "lib-crm": {
+          "chips": [
+            "Twenty",
+            "alternative to Salesforce"
+          ],
+          "popupAt": 121.525,
+          "body": "Sipho’s script adds each new buyer to Twenty on the Core. Before a delivery, Thandi looks up the address in their customer list.",
+          "title": "A delivery address for Thandi",
+          "t1": 130.225
+        },
+        "green-journal": {
+          "chips": [
+            "HortusFox"
+          ],
+          "popupAt": 133.948,
+          "body": "Thandi repots a jade plant in the greenhouse. She adds a photo and the date to its care history in HortusFox.",
+          "title": "Thandi repots the jade plant",
+          "t1": 141.848
+        },
+        "green-buyer": {
+          "chips": [
+            "Jotty",
+            "alternative to Todoist"
+          ],
+          "popupAt": 143.215,
+          "body": "With soil on her hands, Thandi asks Sipho to note her promise to the garden centre. He adds two trays of aloes to Monday’s delivery checklist in Jotty.",
+          "title": "A promise to the garden centre",
+          "t1": 153.915
+        },
+        "green-lamps": {
+          "chips": [
+            "Home Assistant",
+            "alternative to Google Home"
+          ],
+          "popupAt": 154.915,
+          "body": "Thandi sets an opening-hours schedule in Home Assistant for her connected greenhouse lights. They come on before customers arrive and switch off at closing.",
+          "title": "The greenhouse lights come on early",
+          "t1": 166.415
+        },
+        "green-courier": {
+          "chips": [
+            "OpenClaw WebCLI"
+          ],
+          "popupAt": 167.415,
+          "body": "Thandi supplies Monday’s booking details from her notes. Her agent fills in the courier’s form while she packs aloes. She checks the slot and submits it herself.",
+          "title": "Thandi checks the courier booking",
+          "t1": 182.815
+        },
+        "living-week": {
+          "chips": [
+            "Vikunja",
+            "alternative to Asana"
+          ],
+          "popupAt": 202.516,
+          "body": "On the sectional, Sipho splits Saturday’s market jobs with Thandi in Vikunja. She takes the crates and labels. He takes the stall table.",
+          "title": "Thandi and Sipho split market jobs",
+          "t1": 211.216
+        },
+        "living-film": {
+          "chips": [
+            "Jellyfin",
+            "alternative to Plex"
+          ],
+          "popupAt": 218.796,
+          "body": "Thandi and Sipho watch their greenhouse take shape in a time-lapse. Jellyfin streams their own video from the Core to the TV.",
+          "title": "The greenhouse goes up again",
+          "t1": 227.096
+        },
+        "dining-books": {
+          "chips": [
+            "Akaunting",
+            "alternative to QuickBooks"
+          ],
+          "popupAt": 229.729,
+          "body": "Thandi used to enter Saturday’s takings in QuickBooks. At the dining table she opens Akaunting on her Core and writes the garden centre’s invoice.",
+          "title": "Thandi invoices the garden centre",
+          "t1": 238.829
+        },
+        "dining-photos": {
+          "chips": [
+            "Immich",
+            "alternative to Google Photos"
+          ],
+          "popupAt": 240.115,
+          "body": "At the dining table, Sipho picks a lead picture for each plant page. Thandi’s plant photos back up to Immich, so the originals stay in a library at home.",
+          "title": "Sipho picks the lead pictures",
+          "t1": 251.279
+        },
+        "kitchen-meals": {
+          "chips": [
+            "Grocy",
+            "alternative to AnyList"
+          ],
+          "popupAt": 254.779,
+          "body": "Chives from the greenhouse sit on the breakfast bar. Sipho picks a soup recipe in Grocy for Thursday’s lunch and adds potatoes to the shared list.",
+          "title": "Thursday’s lunch starts with chives",
+          "t1": 264.679
+        },
+        "kitchen-ping": {
+          "chips": [
+            "n8n",
+            "ntfy",
+            "alternative to Zapier"
+          ],
+          "popupAt": 266.846,
+          "body": "Thandi cooks while an order alert reaches her subscribed phone. Sipho’s configured n8n workflow connects shop orders to ntfy on the Core.",
+          "title": "An order arrives while Thandi cooks",
+          "t1": 277.479
+        },
+        "garden-beds": {
+          "chips": [
+            "Logseq",
+            "alternative to Notion"
+          ],
+          "popupAt": 277.629,
+          "body": "Thandi prunes the lavender beside the pool. In her Logseq journal she records how far she cut it back so she can check next autumn.",
+          "title": "Thandi cuts back the lavender",
+          "t1": 288.329
+        },
+        "garden-deck": {
+          "chips": [
+            "Open WebUI",
+            "JupyterLab",
+            "alternative to ChatGPT"
+          ],
+          "popupAt": 293.902,
+          "body": "Sipho pastes stock figures from JupyterLab into Open WebUI, using a model running on the Core. He checks its explanation against his notebook.",
+          "title": "Why is the stock count off?",
+          "t1": 303.402
+        },
+        "outro-street": {
+          "chips": [],
+          "popupAt": 303.552,
+          "body": "The Companion Core in the library holds Thandi’s plant journal and invoices alongside Sipho’s shop code.",
+          "title": "From the greenhouse to the shop",
+          "t1": 310.652
+        }
+      },
+      "variants": [
+        {
+          "id": "mbatha-scene-01-lib-repo",
+          "hook": "A postcode stalls an order",
+          "parts": [
+            {
+              "beat": "lib-repo",
+              "text": "The shop rejects a buyer’s postcode. Sipho pushes a fix to Gitea, which keeps the code and its history on the Core.",
+              "chips": [
+                "Gitea",
+                "alternative to GitHub"
+              ],
+              "note": null
+            }
+          ],
+          "duration": 15.466666666666667,
+          "chips": [
+            "Gitea",
+            "alternative to GitHub"
+          ],
+          "end": {
+            "cta": "Buy Companion Core",
+            "url": "ci.computer/core",
+            "fictional": "Fictional family. Real software.",
+            "lines": [
+              "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+              "The Companion Core is drawn as a stylised illustration, not a photograph.",
+              "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+            ]
+          }
+        },
+        {
+          "id": "mbatha-scene-02-green-journal",
+          "hook": "Thandi repots the jade plant",
+          "parts": [
+            {
+              "beat": "green-journal",
+              "text": "Thandi repots a jade plant in the greenhouse. She adds a photo and the date to its care history in HortusFox.",
+              "chips": [
+                "HortusFox"
+              ],
+              "note": null
+            }
+          ],
+          "duration": 15.066666666666666,
+          "chips": [
+            "HortusFox"
+          ],
+          "end": {
+            "cta": "Download Companion",
+            "url": "ci.computer/download",
+            "fictional": "Fictional family. Real software.",
+            "lines": [
+              "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+              "The Companion Core is drawn as a stylised illustration, not a photograph."
+            ]
+          }
+        },
+        {
+          "id": "mbatha-scene-03-dining-books",
+          "hook": "Thandi invoices the garden centre",
+          "parts": [
+            {
+              "beat": "dining-books",
+              "text": "Thandi used to enter Saturday’s takings in QuickBooks. At the dining table she opens Akaunting on her Core and writes the garden centre’s invoice.",
+              "chips": [
+                "Akaunting",
+                "alternative to QuickBooks"
+              ],
+              "note": null
+            }
+          ],
+          "duration": 16.266666666666666,
+          "chips": [
+            "Akaunting",
+            "alternative to QuickBooks"
+          ],
+          "end": {
+            "cta": "Buy Companion Core",
+            "url": "ci.computer/core",
+            "fictional": "Fictional family. Real software.",
+            "lines": [
+              "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+              "The Companion Core is drawn as a stylised illustration, not a photograph.",
+              "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+            ]
+          }
+        },
+        {
+          "id": "mbatha-scene-04-lib-issue",
+          "hook": "Which pot fits this plant?",
+          "parts": [
+            {
+              "beat": "lib-issue",
+              "text": "From the club chair, Thandi adds pot sizes to the shop’s list of changes in Planka. Sipho moves her card to the top of the board.",
+              "chips": [
+                "Planka",
+                "alternative to Trello"
+              ],
+              "note": null
+            }
+          ],
+          "duration": 17.066666666666666,
+          "chips": [
+            "Planka",
+            "alternative to Trello"
+          ],
+          "end": {
+            "cta": "Download Companion",
+            "url": "ci.computer/download",
+            "fictional": "Fictional family. Real software.",
+            "lines": [
+              "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+              "The Companion Core is drawn as a stylised illustration, not a photograph.",
+              "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+            ]
+          }
+        },
+        {
+          "id": "mbatha-scene-05-lib-late",
+          "hook": "Sipho checks the late parcels",
+          "parts": [
+            {
+              "beat": "lib-late",
+              "text": "Sipho gives his agent tracking numbers from Baserow. It checks the courier’s website for delays. He reads the results and decides which customers need an email.",
+              "chips": [
+                "Baserow",
+                "alternative to Airtable"
+              ],
+              "note": "OpenClaw reaches websites over your home internet."
+            }
+          ],
+          "duration": 17.066666666666666,
+          "chips": [
+            "Baserow",
+            "alternative to Airtable"
+          ],
+          "end": {
+            "cta": "Buy Companion Core",
+            "url": "ci.computer/core",
+            "fictional": "Fictional family. Real software.",
+            "lines": [
+              "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+              "The Companion Core is drawn as a stylised illustration, not a photograph.",
+              "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied.",
+              "Hermes is from Nous Research. OpenClaw is from the OpenClaw Foundation. Companion Hub packages both."
+            ]
+          }
+        },
+        {
+          "id": "mbatha-scene-06-lib-crm",
+          "hook": "A delivery address for Thandi",
+          "parts": [
+            {
+              "beat": "lib-crm",
+              "text": "Sipho’s script adds each new buyer to Twenty on the Core. Before a delivery, Thandi looks up the address in their customer list.",
+              "chips": [
+                "Twenty",
+                "alternative to Salesforce"
+              ],
+              "note": null
+            }
+          ],
+          "duration": 15.866666666666667,
+          "chips": [
+            "Twenty",
+            "alternative to Salesforce"
+          ],
+          "end": {
+            "cta": "Download Companion",
+            "url": "ci.computer/download",
+            "fictional": "Fictional family. Real software.",
+            "lines": [
+              "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+              "The Companion Core is drawn as a stylised illustration, not a photograph.",
+              "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+            ]
+          }
+        },
+        {
+          "id": "mbatha-scene-07-green-buyer",
+          "hook": "A promise to the garden centre",
+          "parts": [
+            {
+              "beat": "green-buyer",
+              "text": "With soil on her hands, Thandi asks Sipho to note her promise to the garden centre. He adds two trays of aloes to Monday’s delivery checklist in Jotty.",
+              "chips": [
+                "Jotty",
+                "alternative to Todoist"
+              ],
+              "note": null
+            }
+          ],
+          "duration": 17.866666666666667,
+          "chips": [
+            "Jotty",
+            "alternative to Todoist"
+          ],
+          "end": {
+            "cta": "Buy Companion Core",
+            "url": "ci.computer/core",
+            "fictional": "Fictional family. Real software.",
+            "lines": [
+              "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+              "The Companion Core is drawn as a stylised illustration, not a photograph.",
+              "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+            ]
+          }
+        },
+        {
+          "id": "mbatha-scene-08-green-lamps",
+          "hook": "The greenhouse lights come on early",
+          "parts": [
+            {
+              "beat": "green-lamps",
+              "text": "Thandi sets an opening-hours schedule in Home Assistant for her connected greenhouse lights. They come on before customers arrive and switch off at closing.",
+              "chips": [
+                "Home Assistant",
+                "alternative to Google Home"
+              ],
+              "note": "Requires compatible connected lights and a configured schedule and timezone."
+            }
+          ],
+          "duration": 16.266666666666666,
+          "chips": [
+            "Home Assistant",
+            "alternative to Google Home"
+          ],
+          "end": {
+            "cta": "Download Companion",
+            "url": "ci.computer/download",
+            "fictional": "Fictional family. Real software.",
+            "lines": [
+              "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+              "The Companion Core is drawn as a stylised illustration, not a photograph.",
+              "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+            ]
+          }
+        },
+        {
+          "id": "mbatha-scene-09-green-courier",
+          "hook": "Thandi checks the courier booking",
+          "parts": [
+            {
+              "beat": "green-courier",
+              "text": "Thandi supplies Monday’s booking details from her notes. Her agent fills in the courier’s form while she packs aloes. She checks the slot and submits it herself.",
+              "chips": [
+                "OpenClaw WebCLI"
+              ],
+              "note": "OpenClaw reaches websites over your home internet."
+            }
+          ],
+          "duration": 17.466666666666665,
+          "chips": [
+            "OpenClaw WebCLI"
+          ],
+          "end": {
+            "cta": "Buy Companion Core",
+            "url": "ci.computer/core",
+            "fictional": "Fictional family. Real software.",
+            "lines": [
+              "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+              "The Companion Core is drawn as a stylised illustration, not a photograph.",
+              "Hermes is from Nous Research. OpenClaw is from the OpenClaw Foundation. Companion Hub packages both."
+            ]
+          }
+        },
+        {
+          "id": "mbatha-scene-10-living-week",
+          "hook": "Thandi and Sipho split market jobs",
+          "parts": [
+            {
+              "beat": "living-week",
+              "text": "On the sectional, Sipho splits Saturday’s market jobs with Thandi in Vikunja. She takes the crates and labels. He takes the stall table.",
+              "chips": [
+                "Vikunja",
+                "alternative to Asana"
+              ],
+              "note": null
+            }
+          ],
+          "duration": 15.866666666666667,
+          "chips": [
+            "Vikunja",
+            "alternative to Asana"
+          ],
+          "end": {
+            "cta": "Download Companion",
+            "url": "ci.computer/download",
+            "fictional": "Fictional family. Real software.",
+            "lines": [
+              "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+              "The Companion Core is drawn as a stylised illustration, not a photograph.",
+              "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+            ]
+          }
+        }
+      ],
+      "film": {
+        "parts": [
+          {
+            "id": "ftue-delivery",
+            "from": 0,
+            "to": 23.175,
+            "at": 0
+          },
+          {
+            "id": "ftue-unbox",
+            "from": 23.175,
+            "to": 32.425,
+            "at": 23.525
+          },
+          {
+            "id": "ftue-plug-in",
+            "from": 32.425,
+            "to": 40.875,
+            "at": 33.125
+          },
+          {
+            "id": "ftue-hello",
+            "from": 58.925,
+            "to": 70.925,
+            "at": 41.925
+          },
+          {
+            "id": "lib-repo",
+            "from": 70.925,
+            "to": 85.208,
+            "at": 54.275
+          },
+          {
+            "id": "green-journal",
+            "from": 132.448,
+            "to": 141.848,
+            "at": 68.908
+          },
+          {
+            "id": "dining-books",
+            "from": 228.229,
+            "to": 238.829,
+            "at": 78.658
+          },
+          {
+            "id": "outro-street",
+            "from": 303.402,
+            "to": 310.652,
+            "at": 89.608
+          }
+        ],
+        "duration": 96.858
+      }
+    },
+    "tehrani": {
+      "beats": {
+        "ftue-delivery": {
+          "chips": [],
+          "popupAt": 0.15,
+          "body": "Nasrin meets the courier at the building entrance. Saeed carries their Companion Core upstairs to the apartment above her stationery shop.",
+          "title": "A delivery for the upstairs flat",
+          "t1": 23.508
+        },
+        "ftue-unbox": {
+          "chips": [],
+          "popupAt": 23.658,
+          "body": "Saeed cuts the tape on the writing desk. Inside are the Core, a power cable, a quick-start guide and a recovery USB drive.",
+          "title": "What is inside the package",
+          "t1": 33.558
+        },
+        "ftue-plug-in": {
+          "chips": [],
+          "popupAt": 33.708,
+          "body": "Saeed plugs the Core in by the desk lamp, and Nasrin presses the button. It wakes and opens its own Wi-Fi network.",
+          "title": "Plugged in on the desk",
+          "t1": 43.208
+        },
+        "ftue-join": {
+          "chips": [],
+          "popupAt": 43.358,
+          "body": "Nasrin joins the Core's own network from her phone's Wi-Fi settings. Then she picks the home network.",
+          "title": "Nasrin joins from her phone",
+          "t1": 50.858
+        },
+        "ftue-pick": {
+          "chips": [
+            "Obsidian",
+            "Invoice Ninja"
+          ],
+          "popupAt": 51.008,
+          "body": "In the Companion Hub store, Saeed picks Hermes and Nasrin picks OpenClaw. The couple adds Obsidian and Invoice Ninja, then walks away.",
+          "title": "Hermes for Saeed, OpenClaw for Nasrin",
+          "t1": 61.258
+        },
+        "ftue-hello": {
+          "chips": [
+            "Hermes"
+          ],
+          "popupAt": 61.408,
+          "body": "Saeed sends the agent a first message. He reads the reply beside the Core on his desk.",
+          "title": "Saeed sends a first message",
+          "t1": 73.658
+        },
+        "nook-start": {
+          "chips": [
+            "Homarr"
+          ],
+          "popupAt": 79.102,
+          "body": "Both laptops open Homarr first. The couple can find their apps on the Core without looking up a separate address for each one.",
+          "title": "One shared start page",
+          "t1": 87.802
+        },
+        "nook-backup": {
+          "chips": [
+            "Duplicati",
+            "alternative to Carbonite"
+          ],
+          "popupAt": 97.284,
+          "body": "Duplicati backs up exported invoices and Saeed's notes each Friday to the connected disk on the ladder shelf. The copy stays in the apartment.",
+          "title": "A weekly copy to a disk",
+          "t1": 107.984
+        },
+        "nook-vault": {
+          "chips": [
+            "Obsidian",
+            "alternative to Evernote"
+          ],
+          "popupAt": 117.792,
+          "body": "Saeed keeps his reporting notes in Obsidian on the Core. He sends the agent selected text, then checks its list of uncited claims.",
+          "title": "Checking the sources",
+          "t1": 126.492
+        },
+        "nook-archive": {
+          "chips": [
+            "ArchiveBox",
+            "alternative to Instapaper"
+          ],
+          "popupAt": 129.732,
+          "body": "The council takes down the grant notice just as Saeed’s editor queries a quote. Saeed opens the dated copy in ArchiveBox on the Core and checks the wording.",
+          "title": "The editor wants the original wording",
+          "t1": 140.432
+        },
+        "nook-merge": {
+          "chips": [
+            "Kimai"
+          ],
+          "popupAt": 145.162,
+          "body": "Saeed spends the morning on the grant story and the afternoon covering a match. On Friday he uses Kimai’s hours per client to bill each paper.",
+          "title": "Two papers, two invoices",
+          "t1": 155.062
+        },
+        "nook-board": {
+          "chips": [
+            "draw.io",
+            "alternative to Lucidchart"
+          ],
+          "popupAt": 157.562,
+          "body": "The paper wants a diagram beside Saeed’s story. In draw.io on the Core he draws three committees and marks the one that approved the grant.",
+          "title": "Who approved the grant?",
+          "t1": 167.062
+        },
+        "nook-photos": {
+          "chips": [
+            "CryptPad",
+            "alternative to Google Workspace"
+          ],
+          "popupAt": 169.629,
+          "body": "The editor has room for half the story. Saeed opens a fresh pad in CryptPad on the Core and cuts the grant piece down to one column.",
+          "title": "A shorter piece for print",
+          "t1": 179.929
+        },
+        "living-invoice": {
+          "chips": [
+            "Invoice Ninja",
+            "alternative to QuickBooks"
+          ],
+          "popupAt": 185.921,
+          "body": "A school orders notebooks. Nasrin gives the agent her item list for an Invoice Ninja draft, then checks and saves it herself.",
+          "title": "Nasrin checks the school's invoice",
+          "t1": 197.771
+        },
+        "living-sign": {
+          "chips": [
+            "Activepieces",
+            "alternative to Zapier"
+          ],
+          "popupAt": 208.348,
+          "body": "Nasrin's configured Activepieces flow adds order details to the shop's connected stock table. She checks and corrects the rows on the sofa each evening.",
+          "title": "Order rows for Nasrin to check",
+          "t1": 218.248
+        },
+        "living-customers": {
+          "chips": [
+            "Twenty",
+            "alternative to Salesforce"
+          ],
+          "popupAt": 220.881,
+          "body": "Schools and offices reorder every term. Nasrin keeps a record for each customer in Twenty, with the last order and a date to call back.",
+          "title": "When to call the school",
+          "t1": 230.381
+        },
+        "living-visits": {
+          "chips": [
+            "Umami",
+            "alternative to Google Analytics"
+          ],
+          "popupAt": 233.948,
+          "body": "From the sofa, Nasrin checks the weekly visits to the order page in Umami. She compares the new notebook range with the old one.",
+          "title": "Notebook page visits",
+          "t1": 243.048
+        },
+        "living-news": {
+          "chips": [
+            "Listmonk",
+            "alternative to Mailchimp"
+          ],
+          "popupAt": 251.739,
+          "body": "Nasrin writes the new-term newsletter on the sofa after closing. Listmonk keeps the subscriber list on the Core and sends the letter through a mail provider.",
+          "title": "The new-term newsletter",
+          "t1": 261.639
+        },
+        "living-podcast": {
+          "chips": [
+            "Audiobookshelf",
+            "alternative to Apple Podcasts"
+          ],
+          "popupAt": 274.151,
+          "body": "Saeed follows a local history podcast for his story. Audiobookshelf keeps the episodes and his place on the Core, ready for his connected players.",
+          "title": "Episodes that keep his place",
+          "t1": 284.051
+        },
+        "laundry-receipt": {
+          "chips": [
+            "Vikunja",
+            "alternative to Todoist"
+          ],
+          "popupAt": 287.684,
+          "body": "Every other Sunday, Vikunja shows Nasrin her bedding reminder. She checks it off at the machine, and the next due date moves forward two weeks.",
+          "title": "A reminder to wash the bedding",
+          "t1": 297.184
+        },
+        "balcony-stamp": {
+          "chips": [
+            "Inkscape",
+            "alternative to Adobe Illustrator"
+          ],
+          "popupAt": 302.023,
+          "body": "In the balcony's morning light, Nasrin redraws the shop's gift-wrap stamp in Inkscape. She saves the vector file to her chosen folder.",
+          "title": "Redrawing the stamp in daylight",
+          "t1": 311.123
+        },
+        "kitchen-feeds": {
+          "chips": [
+            "FreshRSS"
+          ],
+          "popupAt": 317.618,
+          "body": "Saeed follows feeds for council minutes, court lists and two local papers. FreshRSS gathers new items on the Core for him to read over coffee.",
+          "title": "The morning feeds in one place",
+          "t1": 327.518
+        },
+        "kitchen-subs": {
+          "chips": [
+            "Wallos",
+            "alternative to Rocket Money"
+          ],
+          "popupAt": 330.221,
+          "body": "Saeed records renewal dates for the papers and archives he pays to read. Wallos sends the reminders he enabled, and he decides what to keep.",
+          "title": "The papers he pays to read",
+          "t1": 339.721
+        },
+        "kitchen-calendar": {
+          "chips": [
+            "Baikal",
+            "alternative to Google Calendar"
+          ],
+          "popupAt": 343.763,
+          "body": "Nasrin adds deliveries and school visits alongside Saeed's interviews in their shared Baikal calendar. Their connected phone calendars read it over home Wi-Fi.",
+          "title": "Deliveries and interviews, one calendar",
+          "t1": 353.263
+        },
+        "kitchen-list": {
+          "chips": [
+            "HomeHub",
+            "alternative to Cozi"
+          ],
+          "popupAt": 355.125,
+          "body": "At the fridge, the couple plan quick dinners for late delivery days. HomeHub keeps the shopping list beside the week's meal plan.",
+          "title": "Dinner on delivery days",
+          "t1": 363.425
+        },
+        "entry-stock": {
+          "chips": [
+            "Baserow",
+            "alternative to Airtable"
+          ],
+          "popupAt": 365.583,
+          "body": "Before heading downstairs, Nasrin updates the shop's stock in Baserow. Each item has its own row in the table on the Core.",
+          "title": "What came in today's delivery?",
+          "t1": 373.883
+        },
+        "front-event": {
+          "chips": [
+            "Hi.Events",
+            "alternative to Eventbrite"
+          ],
+          "popupAt": 393.567,
+          "body": "Nasrin invites regulars to a lettering evening at the shop. She uses Hi.Events to check arrivals against the guest list on the Core.",
+          "title": "A lettering evening for regulars",
+          "t1": 402.267
+        },
+        "front-ride": {
+          "chips": [
+            "Endurain",
+            "alternative to Strava"
+          ],
+          "popupAt": 404.783,
+          "body": "Back at the front door, Saeed adds his ride to Endurain. He keeps his routes and gear list on the Core with syncing switched off.",
+          "title": "Saeed cycles to interviews",
+          "t1": 414.283
+        },
+        "outro-street": {
+          "chips": [],
+          "popupAt": 426.528,
+          "body": "The Companion Core in the flat holds Nasrin's notebook orders and the sources behind Saeed's grant story.",
+          "title": "Above the shop",
+          "t1": 432.828
+        }
+      },
+      "variants": [
+        {
+          "id": "tehrani-scene-01-nook-vault",
+          "hook": "Checking the sources",
+          "parts": [
+            {
+              "beat": "nook-vault",
+              "text": "Saeed keeps his reporting notes in Obsidian on the Core. He sends the agent selected text, then checks its list of uncited claims.",
+              "chips": [
+                "Obsidian",
+                "alternative to Evernote"
+              ],
+              "note": "Messages pass through the chat service you choose."
+            }
+          ],
+          "duration": 15.866666666666667,
+          "chips": [
+            "Obsidian",
+            "alternative to Evernote"
+          ],
+          "end": {
+            "cta": "Buy Companion Core",
+            "url": "ci.computer/core",
+            "fictional": "Fictional family. Real software.",
+            "lines": [
+              "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+              "The Companion Core is drawn as a stylised illustration, not a photograph.",
+              "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied.",
+              "Hermes is from Nous Research. OpenClaw is from the OpenClaw Foundation. Companion Hub packages both."
+            ]
+          }
+        },
+        {
+          "id": "tehrani-scene-02-living-invoice",
+          "hook": "Nasrin checks the school's invoice",
+          "parts": [
+            {
+              "beat": "living-invoice",
+              "text": "A school orders notebooks. Nasrin gives the agent her item list for an Invoice Ninja draft, then checks and saves it herself.",
+              "chips": [
+                "Invoice Ninja",
+                "alternative to QuickBooks"
+              ],
+              "note": null
+            }
+          ],
+          "duration": 15.466666666666667,
+          "chips": [
+            "Invoice Ninja",
+            "alternative to QuickBooks"
+          ],
+          "end": {
+            "cta": "Download Companion",
+            "url": "ci.computer/download",
+            "fictional": "Fictional family. Real software.",
+            "lines": [
+              "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+              "The Companion Core is drawn as a stylised illustration, not a photograph.",
+              "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied.",
+              "Hermes is from Nous Research. OpenClaw is from the OpenClaw Foundation. Companion Hub packages both."
+            ]
+          }
+        },
+        {
+          "id": "tehrani-scene-03-kitchen-list",
+          "hook": "Dinner on delivery days",
+          "parts": [
+            {
+              "beat": "kitchen-list",
+              "text": "At the fridge, the couple plan quick dinners for late delivery days. HomeHub keeps the shopping list beside the week's meal plan.",
+              "chips": [
+                "HomeHub",
+                "alternative to Cozi"
+              ],
+              "note": null
+            }
+          ],
+          "duration": 15.466666666666667,
+          "chips": [
+            "HomeHub",
+            "alternative to Cozi"
+          ],
+          "end": {
+            "cta": "Buy Companion Core",
+            "url": "ci.computer/core",
+            "fictional": "Fictional family. Real software.",
+            "lines": [
+              "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+              "The Companion Core is drawn as a stylised illustration, not a photograph.",
+              "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+            ]
+          }
+        },
+        {
+          "id": "tehrani-scene-04-front-event",
+          "hook": "A lettering evening for regulars",
+          "parts": [
+            {
+              "beat": "front-event",
+              "text": "Nasrin invites regulars to a lettering evening at the shop. She uses Hi.Events to check arrivals against the guest list on the Core.",
+              "chips": [
+                "Hi.Events",
+                "alternative to Eventbrite"
+              ],
+              "note": "Public ticket pages need outside access."
+            }
+          ],
+          "duration": 15.866666666666667,
+          "chips": [
+            "Hi.Events",
+            "alternative to Eventbrite"
+          ],
+          "end": {
+            "cta": "Download Companion",
+            "url": "ci.computer/download",
+            "fictional": "Fictional family. Real software.",
+            "lines": [
+              "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+              "The Companion Core is drawn as a stylised illustration, not a photograph.",
+              "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+            ]
+          }
+        },
+        {
+          "id": "tehrani-scene-05-nook-archive",
+          "hook": "The editor wants the original wording",
+          "parts": [
+            {
+              "beat": "nook-archive",
+              "text": "The council takes down the grant notice just as Saeed’s editor queries a quote. Saeed opens the dated copy in ArchiveBox on the Core and checks the wording.",
+              "chips": [
+                "ArchiveBox",
+                "alternative to Instapaper"
+              ],
+              "note": null
+            }
+          ],
+          "duration": 17.866666666666667,
+          "chips": [
+            "ArchiveBox",
+            "alternative to Instapaper"
+          ],
+          "end": {
+            "cta": "Buy Companion Core",
+            "url": "ci.computer/core",
+            "fictional": "Fictional family. Real software.",
+            "lines": [
+              "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+              "The Companion Core is drawn as a stylised illustration, not a photograph.",
+              "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+            ]
+          }
+        },
+        {
+          "id": "tehrani-scene-06-nook-merge",
+          "hook": "Two papers, two invoices",
+          "parts": [
+            {
+              "beat": "nook-merge",
+              "text": "Saeed spends the morning on the grant story and the afternoon covering a match. On Friday he uses Kimai’s hours per client to bill each paper.",
+              "chips": [
+                "Kimai"
+              ],
+              "note": null
+            }
+          ],
+          "duration": 17.066666666666666,
+          "chips": [
+            "Kimai"
+          ],
+          "end": {
+            "cta": "Download Companion",
+            "url": "ci.computer/download",
+            "fictional": "Fictional family. Real software.",
+            "lines": [
+              "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+              "The Companion Core is drawn as a stylised illustration, not a photograph."
+            ]
+          }
+        },
+        {
+          "id": "tehrani-scene-07-nook-board",
+          "hook": "Who approved the grant?",
+          "parts": [
+            {
+              "beat": "nook-board",
+              "text": "The paper wants a diagram beside Saeed’s story. In draw.io on the Core he draws three committees and marks the one that approved the grant.",
+              "chips": [
+                "draw.io",
+                "alternative to Lucidchart"
+              ],
+              "note": null
+            }
+          ],
+          "duration": 16.666666666666668,
+          "chips": [
+            "draw.io",
+            "alternative to Lucidchart"
+          ],
+          "end": {
+            "cta": "Buy Companion Core",
+            "url": "ci.computer/core",
+            "fictional": "Fictional family. Real software.",
+            "lines": [
+              "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+              "The Companion Core is drawn as a stylised illustration, not a photograph.",
+              "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+            ]
+          }
+        },
+        {
+          "id": "tehrani-scene-08-nook-photos",
+          "hook": "A shorter piece for print",
+          "parts": [
+            {
+              "beat": "nook-photos",
+              "text": "The editor has room for half the story. Saeed opens a fresh pad in CryptPad on the Core and cuts the grant piece down to one column.",
+              "chips": [
+                "CryptPad",
+                "alternative to Google Workspace"
+              ],
+              "note": null
+            }
+          ],
+          "duration": 17.466666666666665,
+          "chips": [
+            "CryptPad",
+            "alternative to Google Workspace"
+          ],
+          "end": {
+            "cta": "Download Companion",
+            "url": "ci.computer/download",
+            "fictional": "Fictional family. Real software.",
+            "lines": [
+              "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+              "The Companion Core is drawn as a stylised illustration, not a photograph.",
+              "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+            ]
+          }
+        },
+        {
+          "id": "tehrani-scene-09-living-sign",
+          "hook": "Order rows for Nasrin to check",
+          "parts": [
+            {
+              "beat": "living-sign",
+              "text": "Nasrin's configured Activepieces flow adds order details to the shop's connected stock table. She checks and corrects the rows on the sofa each evening.",
+              "chips": [
+                "Activepieces",
+                "alternative to Zapier"
+              ],
+              "note": "Requires connected email and table accounts, mapped fields and a published flow."
+            }
+          ],
+          "duration": 16.266666666666666,
+          "chips": [
+            "Activepieces",
+            "alternative to Zapier"
+          ],
+          "end": {
+            "cta": "Buy Companion Core",
+            "url": "ci.computer/core",
+            "fictional": "Fictional family. Real software.",
+            "lines": [
+              "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+              "The Companion Core is drawn as a stylised illustration, not a photograph.",
+              "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+            ]
+          }
+        },
+        {
+          "id": "tehrani-scene-10-living-customers",
+          "hook": "When to call the school",
+          "parts": [
+            {
+              "beat": "living-customers",
+              "text": "Schools and offices reorder every term. Nasrin keeps a record for each customer in Twenty, with the last order and a date to call back.",
+              "chips": [
+                "Twenty",
+                "alternative to Salesforce"
+              ],
+              "note": null
+            }
+          ],
+          "duration": 16.666666666666668,
+          "chips": [
+            "Twenty",
+            "alternative to Salesforce"
+          ],
+          "end": {
+            "cta": "Download Companion",
+            "url": "ci.computer/download",
+            "fictional": "Fictional family. Real software.",
+            "lines": [
+              "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+              "The Companion Core is drawn as a stylised illustration, not a photograph.",
+              "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+            ]
+          }
+        }
+      ],
+      "film": {
+        "parts": [
+          {
+            "id": "ftue-plug-in",
+            "from": 33.558,
+            "to": 43.208,
+            "at": 0
+          },
+          {
+            "id": "ftue-join",
+            "from": 43.208,
+            "to": 50.858,
+            "at": 10
+          },
+          {
+            "id": "ftue-hello",
+            "from": 61.258,
+            "to": 73.658,
+            "at": 18
+          },
+          {
+            "id": "nook-vault",
+            "from": 116.292,
+            "to": 126.492,
+            "at": 30.75
+          },
+          {
+            "id": "living-invoice",
+            "from": 184.421,
+            "to": 197.771,
+            "at": 41.3
+          },
+          {
+            "id": "kitchen-list",
+            "from": 353.625,
+            "to": 363.425,
+            "at": 55
+          },
+          {
+            "id": "front-event",
+            "from": 392.067,
+            "to": 402.267,
+            "at": 65.15
+          },
+          {
+            "id": "outro-street",
+            "from": 425.028,
+            "to": 432.828,
+            "at": 75.7
+          }
+        ],
+        "duration": 83.5
+      }
+    },
+    "steyn": {
+      "beats": {
+        "ftue-delivery": {
+          "chips": [],
+          "popupAt": 0.15,
+          "body": "Matthias carries the parcel from the lobby up to the flat. Tamsin counts every step aloud until they reach the living room.",
+          "title": "Tamsin counts the stairs",
+          "t1": 24.367
+        },
+        "ftue-unbox": {
+          "chips": [],
+          "popupAt": 24.517,
+          "body": "Matthias sets the Companion Core on the writing desk. Tamsin lays the power cable, the quick-start guide and the recovery USB drive out on the rug.",
+          "title": "Matthias lifts out the Companion Core",
+          "t1": 35.617
+        },
+        "ftue-plug-in": {
+          "chips": [],
+          "popupAt": 35.767,
+          "body": "Lindiwe plugs the Core in, and Tamsin presses the button. It wakes and opens its own Wi-Fi network.",
+          "title": "Plug in, then press the button",
+          "t1": 43.667
+        },
+        "ftue-join": {
+          "chips": [],
+          "popupAt": 43.817,
+          "body": "Lindiwe joins the Core’s own network from her phone’s Wi-Fi settings. Then she picks the flat’s home network.",
+          "title": "Joining the Core from Lindiwe’s phone",
+          "t1": 51.717
+        },
+        "ftue-pick": {
+          "chips": [
+            "HomeHub",
+            "Linkwarden"
+          ],
+          "popupAt": 51.867,
+          "body": "Lindiwe browses the Companion Hub store from the writing desk and picks OpenClaw and Hermes. The family adds HomeHub and Linkwarden, then walks away.",
+          "title": "Two agents, then two apps",
+          "t1": 62.417
+        },
+        "ftue-hello": {
+          "chips": [
+            "OpenClaw WebCLI"
+          ],
+          "popupAt": 62.567,
+          "body": "At the writing desk, Lindiwe sends her first campaign chore. She reviews the agent’s reply.",
+          "title": "Lindiwe sends the first message",
+          "t1": 73.617
+        },
+        "living-dns": {
+          "chips": [
+            "Pi-hole",
+            "alternative to NextDNS"
+          ],
+          "popupAt": 76.828,
+          "body": "The router uses Pi-hole on the Core for DNS. It filters requests to ad domains from Tamsin’s tablet and other devices using that setting.",
+          "title": "Ad filtering for Tamsin’s tablet",
+          "t1": 85.928
+        },
+        "living-story": {
+          "chips": [
+            "Audiobookshelf",
+            "alternative to Audible"
+          ],
+          "popupAt": 89.428,
+          "body": "Tamsin used Audible for bedtime stories. Tonight she opens a recording she owns in Audiobookshelf on the Core. It remembers her place.",
+          "title": "Tamsin’s story waits where she stopped",
+          "t1": 97.728
+        },
+        "living-note": {
+          "chips": [
+            "Cryptgeon",
+            "alternative to Privnote"
+          ],
+          "popupAt": 99.361,
+          "body": "The landlord’s repairs site sends one temporary password, and Matthias passes it to Lindiwe. The Cryptgeon note on the Core disappears once she has read it.",
+          "title": "A password that is read once",
+          "t1": 109.261
+        },
+        "living-page": {
+          "chips": [
+            "LinkStack",
+            "alternative to Linktree"
+          ],
+          "popupAt": 110.261,
+          "body": "The winter campaign poster needs one page that lists its links. Lindiwe builds it in LinkStack on the Core and tests it on her phone over the flat’s Wi-Fi.",
+          "title": "The poster’s page, tested at home",
+          "t1": 122.961
+        },
+        "dining-clip": {
+          "chips": [
+            "Linkwarden",
+            "alternative to Raindrop.io"
+          ],
+          "popupAt": 128.967,
+          "body": "A council page was reworded overnight, but Matthias had saved it earlier. Linkwarden on the Core kept a screenshot and a PDF of the original wording.",
+          "title": "The council reworded its minutes",
+          "t1": 138.867
+        },
+        "dining-pages": {
+          "chips": [
+            "Stirling-PDF",
+            "alternative to Smallpdf"
+          ],
+          "popupAt": 141.367,
+          "body": "A long council report arrives as one PDF. Matthias splits out the six pages he needs in Stirling-PDF on the Core and leaves the rest.",
+          "title": "Six pages out of eighty",
+          "t1": 150.867
+        },
+        "dining-tape": {
+          "chips": [
+            "AudioMass",
+            "alternative to TwistedWave"
+          ],
+          "popupAt": 155.178,
+          "body": "Matthias listens for the quote he needs. He opens a copy of the interview in AudioMass and cuts the clip in his browser.",
+          "title": "A clip for the feature",
+          "t1": 163.878
+        },
+        "dining-draft": {
+          "chips": [
+            "Hermes"
+          ],
+          "popupAt": 167.978,
+          "body": "Matthias is waiting for the records office. Hermes drafts a follow-up from his notes; Matthias checks the date, corrects it and sends it himself.",
+          "title": "Following up with the records office",
+          "t1": 182.228
+        },
+        "dining-write": {
+          "chips": [
+            "LibreOffice",
+            "alternative to Google Workspace"
+          ],
+          "popupAt": 183.228,
+          "body": "Matthias writes the feature in LibreOffice in his browser, with the file on the Core. The editor gets a PDF copy by email when it is ready.",
+          "title": "The draft stays in one file",
+          "t1": 193.878
+        },
+        "kitchen-board": {
+          "chips": [
+            "HomeHub",
+            "alternative to Cozi"
+          ],
+          "popupAt": 203.787,
+          "body": "At the stove, the family checks the week’s dinners in HomeHub. They keep the shopping list and a note of school dates there too.",
+          "title": "What’s for dinner this week?",
+          "t1": 212.887
+        },
+        "kitchen-pitch": {
+          "chips": [
+            "Jotty",
+            "alternative to Trello"
+          ],
+          "popupAt": 215.91,
+          "body": "At the kitchen counter, Matthias moves a story from idea to filed on his Jotty board. The columns match his paper cards on the fridge.",
+          "title": "From pitch to finished story",
+          "t1": 225.41
+        },
+        "kitchen-poster": {
+          "chips": [
+            "Penpot",
+            "alternative to Figma"
+          ],
+          "popupAt": 231.311,
+          "body": "Lindiwe designs the winter campaign poster in Penpot on the Core. She prints a proof and steps back across the kitchen to check the lettering.",
+          "title": "Can people read the poster?",
+          "t1": 240.811
+        },
+        "kitchen-papers": {
+          "chips": [
+            "Papra",
+            "alternative to Google Drive"
+          ],
+          "popupAt": 243.862,
+          "body": "The tenancy agreement, the boiler certificate and the deposit receipt used to live in three places. Now Papra archives all three on the Core.",
+          "title": "The tenancy papers have one home",
+          "t1": 252.962
+        },
+        "kids-paint": {
+          "chips": [
+            "Foldergram"
+          ],
+          "popupAt": 269.722,
+          "body": "Lindiwe photographs each finished painting and drops the pictures in one folder. Foldergram turns the folder into a feed with albums and a timeline.",
+          "title": "Tamsin’s paintings become a gallery",
+          "t1": 278.822
+        },
+        "kids-send": {
+          "chips": [
+            "PairDrop",
+            "alternative to AirDrop"
+          ],
+          "popupAt": 282.798,
+          "body": "At her desk, Tamsin picks Matthias’s laptop in PairDrop. She sends her drawing straight from her tablet over the home Wi-Fi.",
+          "title": "Tamsin shares her drawing",
+          "t1": 290.698
+        },
+        "kids-plan": {
+          "chips": [
+            "Companion Planning"
+          ],
+          "popupAt": 295.377,
+          "body": "Tamsin picks Thursday for the next painting, and Matthias adds the block to Companion Planning on the Core. She ticks it off when the paint is dry.",
+          "title": "Thursday is painting day",
+          "t1": 305.677
+        },
+        "alcove-plan": {
+          "chips": [
+            "Super Productivity",
+            "alternative to Asana"
+          ],
+          "popupAt": 313.688,
+          "body": "Monday starts with three campaign jobs on paper. In Super Productivity, Lindiwe types them into her browser and starts the first timer.",
+          "title": "Monday’s three jobs, in order",
+          "t1": 323.988
+        },
+        "alcove-list": {
+          "chips": [
+            "Listmonk",
+            "alternative to Mailchimp"
+          ],
+          "popupAt": 325.555,
+          "body": "Lindiwe brings the charity’s supporter list in from the old mailing tool. Listmonk on the Core now holds the list and the draft of Thursday’s newsletter.",
+          "title": "The supporter list comes home",
+          "t1": 336.188
+        },
+        "alcove-icon": {
+          "chips": [
+            "Mazanoke"
+          ],
+          "popupAt": 339.021,
+          "body": "Lindiwe opens the drive’s photos in Mazanoke and chooses a leaflet size. Her browser resizes them without uploading; she downloads the smaller copies.",
+          "title": "Photos sized for the leaflet",
+          "t1": 350.121
+        },
+        "alcove-tracker": {
+          "chips": [
+            "Grist",
+            "alternative to Airtable"
+          ],
+          "popupAt": 352.722,
+          "body": "By the bookshelf, Lindiwe supplies the week’s leaflet list. Her agent enters the drops in Grist. She checks and corrects each row.",
+          "title": "Where did the leaflets go?",
+          "t1": 366.572
+        },
+        "court-call": {
+          "chips": [
+            "Memos",
+            "alternative to Google Keep"
+          ],
+          "popupAt": 366.722,
+          "body": "After a call on the court bench, Lindiwe jots the next steps into Memos on her phone. The note is on the Core when she is at her desk.",
+          "title": "Next steps, jotted outdoors",
+          "t1": 379.022
+        },
+        "court-read": {
+          "chips": [
+            "Readeck",
+            "alternative to Instapaper"
+          ],
+          "popupAt": 389.531,
+          "body": "Matthias keeps the week’s long reads for Sunday morning on the court bench. Readeck holds each saved article on the Core, ready on a phone in the sun.",
+          "title": "Sunday’s long reads wait outside",
+          "t1": 400.231
+        },
+        "outro-street": {
+          "chips": [],
+          "popupAt": 400.381,
+          "body": "The paint is still wet on Tamsin’s latest picture. The family can already look back through her earlier paintings on the Companion Core.",
+          "title": "A gallery in the flat",
+          "t1": 410.281
+        }
+      },
+      "variants": [
+        {
+          "id": "steyn-scene-01-living-story",
+          "hook": "Tamsin’s story waits where she stopped",
+          "parts": [
+            {
+              "beat": "living-story",
+              "text": "Tamsin used Audible for bedtime stories. Tonight she opens a recording she owns in Audiobookshelf on the Core. It remembers her place.",
+              "chips": [
+                "Audiobookshelf",
+                "alternative to Audible"
+              ],
+              "note": null
+            }
+          ],
+          "duration": 15.466666666666667,
+          "chips": [
+            "Audiobookshelf",
+            "alternative to Audible"
+          ],
+          "end": {
+            "cta": "Buy Companion Core",
+            "url": "ci.computer/core",
+            "fictional": "Fictional family. Real software.",
+            "lines": [
+              "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+              "The Companion Core is drawn as a stylised illustration, not a photograph.",
+              "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+            ]
+          }
+        },
+        {
+          "id": "steyn-scene-02-dining-clip",
+          "hook": "The council reworded its minutes",
+          "parts": [
+            {
+              "beat": "dining-clip",
+              "text": "A council page was reworded overnight, but Matthias had saved it earlier. Linkwarden on the Core kept a screenshot and a PDF of the original wording.",
+              "chips": [
+                "Linkwarden",
+                "alternative to Raindrop.io"
+              ],
+              "note": null
+            }
+          ],
+          "duration": 17.066666666666666,
+          "chips": [
+            "Linkwarden",
+            "alternative to Raindrop.io"
+          ],
+          "end": {
+            "cta": "Download Companion",
+            "url": "ci.computer/download",
+            "fictional": "Fictional family. Real software.",
+            "lines": [
+              "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+              "The Companion Core is drawn as a stylised illustration, not a photograph.",
+              "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+            ]
+          }
+        },
+        {
+          "id": "steyn-scene-03-kids-paint",
+          "hook": "Tamsin’s paintings become a gallery",
+          "parts": [
+            {
+              "beat": "kids-paint",
+              "text": "Lindiwe photographs each finished painting and drops the pictures in one folder. Foldergram turns the folder into a feed with albums and a timeline.",
+              "chips": [
+                "Foldergram"
+              ],
+              "note": null
+            }
+          ],
+          "duration": 16.266666666666666,
+          "chips": [
+            "Foldergram"
+          ],
+          "end": {
+            "cta": "Buy Companion Core",
+            "url": "ci.computer/core",
+            "fictional": "Fictional family. Real software.",
+            "lines": [
+              "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+              "The Companion Core is drawn as a stylised illustration, not a photograph."
+            ]
+          }
+        },
+        {
+          "id": "steyn-scene-04-alcove-list",
+          "hook": "The supporter list comes home",
+          "parts": [
+            {
+              "beat": "alcove-list",
+              "text": "Lindiwe brings the charity’s supporter list in from the old mailing tool. Listmonk on the Core now holds the list and the draft of Thursday’s newsletter.",
+              "chips": [
+                "Listmonk",
+                "alternative to Mailchimp"
+              ],
+              "note": "Sending at volume needs an outside mail provider."
+            }
+          ],
+          "duration": 17.066666666666666,
+          "chips": [
+            "Listmonk",
+            "alternative to Mailchimp"
+          ],
+          "end": {
+            "cta": "Download Companion",
+            "url": "ci.computer/download",
+            "fictional": "Fictional family. Real software.",
+            "lines": [
+              "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+              "The Companion Core is drawn as a stylised illustration, not a photograph.",
+              "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+            ]
+          }
+        },
+        {
+          "id": "steyn-scene-05-living-note",
+          "hook": "A password that is read once",
+          "parts": [
+            {
+              "beat": "living-note",
+              "text": "The landlord’s repairs site sends one temporary password, and Matthias passes it to Lindiwe. The Cryptgeon note on the Core disappears once she has read it.",
+              "chips": [
+                "Cryptgeon",
+                "alternative to Privnote"
+              ],
+              "note": null
+            }
+          ],
+          "duration": 17.066666666666666,
+          "chips": [
+            "Cryptgeon",
+            "alternative to Privnote"
+          ],
+          "end": {
+            "cta": "Buy Companion Core",
+            "url": "ci.computer/core",
+            "fictional": "Fictional family. Real software.",
+            "lines": [
+              "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+              "The Companion Core is drawn as a stylised illustration, not a photograph.",
+              "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+            ]
+          }
+        },
+        {
+          "id": "steyn-scene-06-living-page",
+          "hook": "The poster’s page, tested at home",
+          "parts": [
+            {
+              "beat": "living-page",
+              "text": "The winter campaign poster needs one page that lists its links. Lindiwe builds it in LinkStack on the Core and tests it on her phone over the flat’s Wi-Fi.",
+              "chips": [
+                "LinkStack",
+                "alternative to Linktree"
+              ],
+              "note": "Only devices on the home Wi-Fi reach this page."
+            }
+          ],
+          "duration": 18.266666666666666,
+          "chips": [
+            "LinkStack",
+            "alternative to Linktree"
+          ],
+          "end": {
+            "cta": "Download Companion",
+            "url": "ci.computer/download",
+            "fictional": "Fictional family. Real software.",
+            "lines": [
+              "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+              "The Companion Core is drawn as a stylised illustration, not a photograph.",
+              "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+            ]
+          }
+        },
+        {
+          "id": "steyn-scene-07-dining-pages",
+          "hook": "Six pages out of eighty",
+          "parts": [
+            {
+              "beat": "dining-pages",
+              "text": "A long council report arrives as one PDF. Matthias splits out the six pages he needs in Stirling-PDF on the Core and leaves the rest.",
+              "chips": [
+                "Stirling-PDF",
+                "alternative to Smallpdf"
+              ],
+              "note": null
+            }
+          ],
+          "duration": 16.666666666666668,
+          "chips": [
+            "Stirling-PDF",
+            "alternative to Smallpdf"
+          ],
+          "end": {
+            "cta": "Buy Companion Core",
+            "url": "ci.computer/core",
+            "fictional": "Fictional family. Real software.",
+            "lines": [
+              "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+              "The Companion Core is drawn as a stylised illustration, not a photograph.",
+              "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+            ]
+          }
+        },
+        {
+          "id": "steyn-scene-08-dining-tape",
+          "hook": "A clip for the feature",
+          "parts": [
+            {
+              "beat": "dining-tape",
+              "text": "Matthias listens for the quote he needs. He opens a copy of the interview in AudioMass and cuts the clip in his browser.",
+              "chips": [
+                "AudioMass",
+                "alternative to TwistedWave"
+              ],
+              "note": null
+            }
+          ],
+          "duration": 15.866666666666667,
+          "chips": [
+            "AudioMass",
+            "alternative to TwistedWave"
+          ],
+          "end": {
+            "cta": "Download Companion",
+            "url": "ci.computer/download",
+            "fictional": "Fictional family. Real software.",
+            "lines": [
+              "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+              "The Companion Core is drawn as a stylised illustration, not a photograph.",
+              "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+            ]
+          }
+        },
+        {
+          "id": "steyn-scene-09-dining-draft",
+          "hook": "Following up with the records office",
+          "parts": [
+            {
+              "beat": "dining-draft",
+              "text": "Matthias is waiting for the records office. Hermes drafts a follow-up from his notes; Matthias checks the date, corrects it and sends it himself.",
+              "chips": [
+                "Hermes"
+              ],
+              "note": "Messages pass through the chat service you choose."
+            }
+          ],
+          "duration": 16.266666666666666,
+          "chips": [
+            "Hermes"
+          ],
+          "end": {
+            "cta": "Buy Companion Core",
+            "url": "ci.computer/core",
+            "fictional": "Fictional family. Real software.",
+            "lines": [
+              "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+              "The Companion Core is drawn as a stylised illustration, not a photograph.",
+              "Hermes is from Nous Research. OpenClaw is from the OpenClaw Foundation. Companion Hub packages both."
+            ]
+          }
+        },
+        {
+          "id": "steyn-scene-10-dining-write",
+          "hook": "The draft stays in one file",
+          "parts": [
+            {
+              "beat": "dining-write",
+              "text": "Matthias writes the feature in LibreOffice in his browser, with the file on the Core. The editor gets a PDF copy by email when it is ready.",
+              "chips": [
+                "LibreOffice",
+                "alternative to Google Workspace"
+              ],
+              "note": null
+            }
+          ],
+          "duration": 17.466666666666665,
+          "chips": [
+            "LibreOffice",
+            "alternative to Google Workspace"
+          ],
+          "end": {
+            "cta": "Download Companion",
+            "url": "ci.computer/download",
+            "fictional": "Fictional family. Real software.",
+            "lines": [
+              "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+              "The Companion Core is drawn as a stylised illustration, not a photograph.",
+              "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+            ]
+          }
+        }
+      ],
+      "film": {
+        "parts": [
+          {
+            "id": "ftue-plug-in",
+            "from": 35.617,
+            "to": 43.667,
+            "at": 0
+          },
+          {
+            "id": "ftue-join",
+            "from": 43.667,
+            "to": 51.717,
+            "at": 8.4
+          },
+          {
+            "id": "ftue-hello",
+            "from": 62.417,
+            "to": 73.617,
+            "at": 16.8
+          },
+          {
+            "id": "living-story",
+            "from": 87.928,
+            "to": 97.728,
+            "at": 28.35
+          },
+          {
+            "id": "dining-clip",
+            "from": 127.467,
+            "to": 138.867,
+            "at": 38.5
+          },
+          {
+            "id": "kids-paint",
+            "from": 268.222,
+            "to": 278.822,
+            "at": 50.25
+          },
+          {
+            "id": "alcove-list",
+            "from": 324.055,
+            "to": 336.188,
+            "at": 61.2
+          },
+          {
+            "id": "outro-street",
+            "from": 400.231,
+            "to": 410.281,
+            "at": 73.683
+          }
+        ],
+        "duration": 83.733
+      }
+    },
+    "voss": {
+      "beats": {
+        "ftue-delivery": {
+          "chips": [],
+          "popupAt": 0.15,
+          "body": "The courier leaves a parcel at the foot of the long stair. Takumi carries it up to the terrace and through the front door.",
+          "title": "A parcel below the long stair",
+          "t1": 19.869
+        },
+        "ftue-unbox": {
+          "chips": [],
+          "popupAt": 20.019,
+          "body": "Anouk slits the tape. Yara lifts out the Companion Core, a power cable, a quick-start guide and a recovery USB drive.",
+          "title": "What the parcel holds",
+          "t1": 29.697
+        },
+        "ftue-plug-in": {
+          "chips": [],
+          "popupAt": 29.847,
+          "body": "Esperanza plugs in the Companion Core on the living room console. It wakes and opens its own Wi-Fi network.",
+          "title": "The Core wakes on the console",
+          "t1": 38.675
+        },
+        "ftue-join": {
+          "chips": [],
+          "popupAt": 38.825,
+          "body": "Takumi joins the Core's own network from his phone, then picks the family's home network.",
+          "title": "Takumi joins from his phone",
+          "t1": 45.953
+        },
+        "ftue-pick": {
+          "chips": [
+            "Nextcloud",
+            "BookStack",
+            "Grist"
+          ],
+          "popupAt": 46.103,
+          "body": "In the Companion Hub store, Esperanza picks Hermes and Takumi picks OpenClaw. Companion Memory comes along, with Nextcloud, BookStack and Grist. Then they walk away.",
+          "title": "Esperanza and Takumi pick agents",
+          "t1": 57.641
+        },
+        "ftue-hello": {
+          "chips": [
+            "Hermes"
+          ],
+          "popupAt": 57.791,
+          "body": "Esperanza sends Hermes a greeting. The reply arrives from the Core on the living room console, along the hall from her standing desk.",
+          "title": "Esperanza sends a first message",
+          "t1": 71.241
+        },
+        "living-start": {
+          "chips": [
+            "Uptime Kuma",
+            "alternative to Datadog"
+          ],
+          "popupAt": 73.127,
+          "body": "Uptime Kuma checks the bike shop's website from the Core on a schedule. A configured notification route alerts the family when a check fails.",
+          "title": "Checks on the bike shop website",
+          "t1": 83.027
+        },
+        "living-house-book": {
+          "chips": [
+            "BookStack",
+            "alternative to Confluence"
+          ],
+          "popupAt": 91.751,
+          "body": "The courier has six wheels for the bike shop and the wrong door. Upstairs, the family opens the building manual in BookStack and reads out directions to the yard.",
+          "title": "A wheel delivery before opening",
+          "t1": 102.851
+        },
+        "living-playlist": {
+          "chips": [
+            "ComfyUI",
+            "alternative to Midjourney"
+          ],
+          "popupAt": 113.516,
+          "body": "By the hearth, Anouk enters a character description into her configured ComfyUI workflow on the Core. She redraws her favorite of three sketches in her game notes.",
+          "title": "Concept art by the hearth",
+          "t1": 124.616
+        },
+        "living-game": {
+          "chips": [
+            "Steam Headless",
+            "alternative to GeForce Now"
+          ],
+          "popupAt": 127.049,
+          "body": "Anouk's game runs on the Core, and her laptop shows it in a browser tab. She signs in with her own Valve account.",
+          "title": "The match starts on the sofa",
+          "t1": 138.316
+        },
+        "living-sunday": {
+          "chips": [
+            "Keila",
+            "alternative to Mailchimp"
+          ],
+          "popupAt": 140.616,
+          "body": "Takumi uses Keila to write a spring reminder for customers whose bikes are due for a service. He sends it through an outside mail provider.",
+          "title": "Spring service reminders",
+          "t1": 150.116
+        },
+        "kitchen-pantry": {
+          "chips": [
+            "KitchenOwl"
+          ],
+          "popupAt": 165.728,
+          "body": "The family takes turns choosing dinner, then adds the meals to KitchenOwl on the Core. They build the shopping list from the plan.",
+          "title": "Dinner chosen in turn",
+          "t1": 174.828
+        },
+        "kitchen-stock": {
+          "chips": [
+            "Grist",
+            "alternative to Airtable"
+          ],
+          "popupAt": 179.733,
+          "body": "Takumi counts inner tubes and brake pads at the shop on Friday. Back in the kitchen, he enters the counts in Grist for Saturday's order.",
+          "title": "Takumi plans the parts order",
+          "t1": 189.233
+        },
+        "kitchen-translate": {
+          "chips": [
+            "LibreTranslate",
+            "alternative to DeepL"
+          ],
+          "popupAt": 195.205,
+          "body": "At the breakfast bar, Yara types her Spanish paragraph into LibreTranslate. Reading the English translation back, she spots two lines to rewrite.",
+          "title": "Two lines to rewrite",
+          "t1": 203.505
+        },
+        "kitchen-draft": {
+          "chips": [
+            "Companion Memory"
+          ],
+          "popupAt": 206.55,
+          "body": "Esperanza asks her agent to summarize letters from the client folder she connected to Companion Memory. In the kitchen, she checks every line against the originals.",
+          "title": "Esperanza checks the summary",
+          "t1": 216.45
+        },
+        "nook-invoice": {
+          "chips": [
+            "Invio",
+            "alternative to FreshBooks"
+          ],
+          "popupAt": 220.847,
+          "body": "Takumi used FreshBooks for bike repairs. At his desk, he turns today’s repair tags into invoices with Invio on his Core.",
+          "title": "Invoicing the repairs",
+          "t1": 228.747
+        },
+        "nook-tags": {
+          "chips": [
+            "Vikunja",
+            "alternative to Todoist"
+          ],
+          "popupAt": 229.747,
+          "body": "Each repair gets a task in Vikunja on the Core with the pick-up date. When a customer calls, Takumi reads the date from the list.",
+          "title": "A due date on every repair",
+          "t1": 240.347
+        },
+        "nook-warranty": {
+          "chips": [
+            "Papra",
+            "alternative to Evernote"
+          ],
+          "popupAt": 242.728,
+          "body": "A customer calls about a bike frame. Takumi opens the warranty card he scanned into Papra and checks the date on the receipt beside it.",
+          "title": "Is the frame under warranty?",
+          "t1": 252.228
+        },
+        "nook-order": {
+          "chips": [
+            "OpenClaw"
+          ],
+          "popupAt": 254.795,
+          "body": "Takumi gives OpenClaw original filenames and matching part numbers for one folder. He checks the naming plan, renames the files and checks each before listing.",
+          "title": "Takumi checks the photo names",
+          "t1": 269.845
+        },
+        "room-quests": {
+          "chips": [
+            "Habitica",
+            "alternative to Habitify"
+          ],
+          "popupAt": 281.005,
+          "body": "Anouk adds a To-Do in Habitica for each practice exam topic. From her bed, she marks topics complete and checks her level.",
+          "title": "Study topics, game progress",
+          "t1": 290.505
+        },
+        "room-subscriptions": {
+          "chips": [
+            "Wallos",
+            "alternative to Rocket Money"
+          ],
+          "popupAt": 292.677,
+          "body": "Anouk records her game and music subscriptions and renewal dates in Wallos. A reminder helps her decide what to keep before each renewal.",
+          "title": "Reminders before each renewal",
+          "t1": 301.377
+        },
+        "office-letter": {
+          "chips": [
+            "ONLYOFFICE Desktop Editors",
+            "alternative to Microsoft Office"
+          ],
+          "popupAt": 310.15,
+          "body": "Esperanza redrafts the shop's supplier letter in ONLYOFFICE Desktop Editors on the Core, at the standing desk. Takumi reads the final copy there before it goes.",
+          "title": "The supplier letter, redrafted",
+          "t1": 320.05
+        },
+        "office-bundle": {
+          "chips": [
+            "Stirling-PDF",
+            "alternative to Smallpdf"
+          ],
+          "popupAt": 322.105,
+          "body": "Before tomorrow's filing, Esperanza merges exhibit PDFs in Stirling-PDF following her paper index. At the standing desk, she checks the finished bundle against it.",
+          "title": "The exhibits go in her order",
+          "t1": 332.005
+        },
+        "office-folders": {
+          "chips": [
+            "Nextcloud",
+            "alternative to Dropbox"
+          ],
+          "popupAt": 335.507,
+          "body": "Esperanza opens the practice's client folder in Nextcloud beside the ladder shelf. The shop's papers have a separate folder.",
+          "title": "One Nextcloud, two folders",
+          "t1": 345.807
+        },
+        "yara-essay": {
+          "chips": [
+            "tldraw",
+            "alternative to Miro"
+          ],
+          "popupAt": 355.814,
+          "body": "Yara gives each cause its own note on a tldraw board. She moves the notes around until she knows which point to make first.",
+          "title": "Yara plans her history essay",
+          "t1": 364.914
+        },
+        "yara-slides": {
+          "chips": [
+            "Collabora Online",
+            "alternative to Google Workspace"
+          ],
+          "popupAt": 366.281,
+          "body": "Yara and Anouk open their shared slides in Collabora Online through the connected document host. They edit from two laptops and read the talk through together.",
+          "title": "Two laptops, one set of slides",
+          "t1": 378.614
+        },
+        "terrace-read": {
+          "chips": [
+            "BookLore",
+            "alternative to Apple Books"
+          ],
+          "popupAt": 378.764,
+          "body": "Yara imports a compatible ebook file for her book club's novel into BookLore on the Core. She reads it on the terrace.",
+          "title": "Book club out on the terrace",
+          "t1": 389.914
+        },
+        "outro-street": {
+          "chips": [],
+          "popupAt": 390.064,
+          "body": "The Companion Core upstairs holds Takumi's invoices, Esperanza's client folders and the slides Yara and Anouk made together.",
+          "title": "Two businesses and two teenagers",
+          "t1": 397.964
+        }
+      },
+      "variants": [
+        {
+          "id": "voss-scene-01-living-game",
+          "hook": "The match starts on the sofa",
+          "parts": [
+            {
+              "beat": "living-game",
+              "text": "Anouk's game runs on the Core, and her laptop shows it in a browser tab. She signs in with her own Valve account.",
+              "chips": [
+                "Steam Headless",
+                "alternative to GeForce Now"
+              ],
+              "note": "Steam needs a Valve account. A Core may lack the graphics power a game wants."
+            }
+          ],
+          "duration": 15.866666666666667,
+          "chips": [
+            "Steam Headless",
+            "alternative to GeForce Now"
+          ],
+          "end": {
+            "cta": "Buy Companion Core",
+            "url": "ci.computer/core",
+            "fictional": "Fictional family. Real software.",
+            "lines": [
+              "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+              "The Companion Core is drawn as a stylised illustration, not a photograph.",
+              "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+            ]
+          }
+        },
+        {
+          "id": "voss-scene-02-kitchen-draft",
+          "hook": "Esperanza checks the summary",
+          "parts": [
+            {
+              "beat": "kitchen-draft",
+              "text": "Esperanza asks her agent to summarize letters from the client folder she connected to Companion Memory. In the kitchen, she checks every line against the originals.",
+              "chips": [
+                "Companion Memory"
+              ],
+              "note": "Messages pass through the chat service you choose."
+            }
+          ],
+          "duration": 17.066666666666666,
+          "chips": [
+            "Companion Memory"
+          ],
+          "end": {
+            "cta": "Download Companion",
+            "url": "ci.computer/download",
+            "fictional": "Fictional family. Real software.",
+            "lines": [
+              "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+              "The Companion Core is drawn as a stylised illustration, not a photograph.",
+              "Hermes is from Nous Research. OpenClaw is from the OpenClaw Foundation. Companion Hub packages both."
+            ]
+          }
+        },
+        {
+          "id": "voss-scene-03-nook-invoice",
+          "hook": "Invoicing the repairs",
+          "parts": [
+            {
+              "beat": "nook-invoice",
+              "text": "Takumi used FreshBooks for bike repairs. At his desk, he turns today’s repair tags into invoices with Invio on his Core.",
+              "chips": [
+                "Invio",
+                "alternative to FreshBooks"
+              ],
+              "note": "Client links only work for people who can reach the Core."
+            }
+          ],
+          "duration": 15.066666666666666,
+          "chips": [
+            "Invio",
+            "alternative to FreshBooks"
+          ],
+          "end": {
+            "cta": "Buy Companion Core",
+            "url": "ci.computer/core",
+            "fictional": "Fictional family. Real software.",
+            "lines": [
+              "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+              "The Companion Core is drawn as a stylised illustration, not a photograph.",
+              "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+            ]
+          }
+        },
+        {
+          "id": "voss-scene-04-terrace-read",
+          "hook": "Book club out on the terrace",
+          "parts": [
+            {
+              "beat": "terrace-read",
+              "text": "Yara imports a compatible ebook file for her book club's novel into BookLore on the Core. She reads it on the terrace.",
+              "chips": [
+                "BookLore",
+                "alternative to Apple Books"
+              ],
+              "note": "BookLore fetches covers and details from outside."
+            }
+          ],
+          "duration": 15.466666666666667,
+          "chips": [
+            "BookLore",
+            "alternative to Apple Books"
+          ],
+          "end": {
+            "cta": "Download Companion",
+            "url": "ci.computer/download",
+            "fictional": "Fictional family. Real software.",
+            "lines": [
+              "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+              "The Companion Core is drawn as a stylised illustration, not a photograph.",
+              "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+            ]
+          }
+        },
+        {
+          "id": "voss-scene-05-living-playlist",
+          "hook": "Concept art by the hearth",
+          "parts": [
+            {
+              "beat": "living-playlist",
+              "text": "By the hearth, Anouk enters a character description into her configured ComfyUI workflow on the Core. She redraws her favorite of three sketches in her game notes.",
+              "chips": [
+                "ComfyUI",
+                "alternative to Midjourney"
+              ],
+              "note": "Needs compatible GPU access, model files and a configured local workflow."
+            }
+          ],
+          "duration": 17.466666666666665,
+          "chips": [
+            "ComfyUI",
+            "alternative to Midjourney"
+          ],
+          "end": {
+            "cta": "Buy Companion Core",
+            "url": "ci.computer/core",
+            "fictional": "Fictional family. Real software.",
+            "lines": [
+              "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+              "The Companion Core is drawn as a stylised illustration, not a photograph.",
+              "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+            ]
+          }
+        },
+        {
+          "id": "voss-scene-06-living-sunday",
+          "hook": "Spring service reminders",
+          "parts": [
+            {
+              "beat": "living-sunday",
+              "text": "Takumi uses Keila to write a spring reminder for customers whose bikes are due for a service. He sends it through an outside mail provider.",
+              "chips": [
+                "Keila",
+                "alternative to Mailchimp"
+              ],
+              "note": "Delivery depends on the mail provider."
+            }
+          ],
+          "duration": 16.666666666666668,
+          "chips": [
+            "Keila",
+            "alternative to Mailchimp"
+          ],
+          "end": {
+            "cta": "Download Companion",
+            "url": "ci.computer/download",
+            "fictional": "Fictional family. Real software.",
+            "lines": [
+              "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+              "The Companion Core is drawn as a stylised illustration, not a photograph.",
+              "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+            ]
+          }
+        },
+        {
+          "id": "voss-scene-07-kitchen-stock",
+          "hook": "Takumi plans the parts order",
+          "parts": [
+            {
+              "beat": "kitchen-stock",
+              "text": "Takumi counts inner tubes and brake pads at the shop on Friday. Back in the kitchen, he enters the counts in Grist for Saturday's order.",
+              "chips": [
+                "Grist",
+                "alternative to Airtable"
+              ],
+              "note": null
+            }
+          ],
+          "duration": 16.666666666666668,
+          "chips": [
+            "Grist",
+            "alternative to Airtable"
+          ],
+          "end": {
+            "cta": "Buy Companion Core",
+            "url": "ci.computer/core",
+            "fictional": "Fictional family. Real software.",
+            "lines": [
+              "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+              "The Companion Core is drawn as a stylised illustration, not a photograph.",
+              "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+            ]
+          }
+        },
+        {
+          "id": "voss-scene-08-kitchen-translate",
+          "hook": "Two lines to rewrite",
+          "parts": [
+            {
+              "beat": "kitchen-translate",
+              "text": "At the breakfast bar, Yara types her Spanish paragraph into LibreTranslate. Reading the English translation back, she spots two lines to rewrite.",
+              "chips": [
+                "LibreTranslate",
+                "alternative to DeepL"
+              ],
+              "note": "Needs the required language models downloaded to the Core."
+            }
+          ],
+          "duration": 15.466666666666667,
+          "chips": [
+            "LibreTranslate",
+            "alternative to DeepL"
+          ],
+          "end": {
+            "cta": "Download Companion",
+            "url": "ci.computer/download",
+            "fictional": "Fictional family. Real software.",
+            "lines": [
+              "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+              "The Companion Core is drawn as a stylised illustration, not a photograph.",
+              "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+            ]
+          }
+        },
+        {
+          "id": "voss-scene-09-nook-tags",
+          "hook": "A due date on every repair",
+          "parts": [
+            {
+              "beat": "nook-tags",
+              "text": "Each repair gets a task in Vikunja on the Core with the pick-up date. When a customer calls, Takumi reads the date from the list.",
+              "chips": [
+                "Vikunja",
+                "alternative to Todoist"
+              ],
+              "note": "Reminder delivery needs a configured channel."
+            }
+          ],
+          "duration": 16.666666666666668,
+          "chips": [
+            "Vikunja",
+            "alternative to Todoist"
+          ],
+          "end": {
+            "cta": "Buy Companion Core",
+            "url": "ci.computer/core",
+            "fictional": "Fictional family. Real software.",
+            "lines": [
+              "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+              "The Companion Core is drawn as a stylised illustration, not a photograph.",
+              "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+            ]
+          }
+        },
+        {
+          "id": "voss-scene-10-nook-warranty",
+          "hook": "Is the frame under warranty?",
+          "parts": [
+            {
+              "beat": "nook-warranty",
+              "text": "A customer calls about a bike frame. Takumi opens the warranty card he scanned into Papra and checks the date on the receipt beside it.",
+              "chips": [
+                "Papra",
+                "alternative to Evernote"
+              ],
+              "note": null
+            }
+          ],
+          "duration": 16.666666666666668,
+          "chips": [
+            "Papra",
+            "alternative to Evernote"
+          ],
+          "end": {
+            "cta": "Download Companion",
+            "url": "ci.computer/download",
+            "fictional": "Fictional family. Real software.",
+            "lines": [
+              "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+              "The Companion Core is drawn as a stylised illustration, not a photograph.",
+              "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+            ]
+          }
+        }
+      ],
+      "film": {
+        "parts": [
+          {
+            "id": "ftue-plug-in",
+            "from": 29.697,
+            "to": 38.675,
+            "at": 0
+          },
+          {
+            "id": "ftue-join",
+            "from": 38.675,
+            "to": 45.953,
+            "at": 9.328
+          },
+          {
+            "id": "ftue-hello",
+            "from": 57.641,
+            "to": 71.241,
+            "at": 16.956
+          },
+          {
+            "id": "living-game",
+            "from": 125.549,
+            "to": 138.316,
+            "at": 30.906
+          },
+          {
+            "id": "kitchen-draft",
+            "from": 205.05,
+            "to": 216.45,
+            "at": 44.023
+          },
+          {
+            "id": "nook-invoice",
+            "from": 216.45,
+            "to": 228.747,
+            "at": 55.773
+          },
+          {
+            "id": "terrace-read",
+            "from": 378.614,
+            "to": 389.914,
+            "at": 68.42
+          },
+          {
+            "id": "outro-street",
+            "from": 389.914,
+            "to": 397.964,
+            "at": 80.07
+          }
+        ],
+        "duration": 88.12
+      }
+    },
+    "penhallow": {
+      "beats": {
+        "ftue-delivery": {
+          "chips": [],
+          "popupAt": 0.15,
+          "body": "The courier leaves the parcel at the front door. Wilfred carries it down the level passage to the Study, and Petra holds the doors.",
+          "title": "A parcel at the front door",
+          "t1": 11.325
+        },
+        "ftue-unbox": {
+          "chips": [],
+          "popupAt": 11.475,
+          "body": "Anwen lifts out the Companion Core, a small computer for the home. Beneath it are a power cable, a quick-start guide and a recovery USB drive.",
+          "title": "Four things in the parcel",
+          "t1": 22.575
+        },
+        "ftue-plug-in": {
+          "chips": [],
+          "popupAt": 22.725,
+          "body": "Wilfred plugs in the Core at his desk. Petra presses the button. The Core wakes and opens its own Wi-Fi network.",
+          "title": "Petra switches on the Core",
+          "t1": 31.825
+        },
+        "ftue-join": {
+          "chips": [],
+          "popupAt": 31.975,
+          "body": "Anwen joins the Core's own network from her phone's Wi-Fi settings. Then she picks the home network.",
+          "title": "Anwen joins from her phone",
+          "t1": 39.475
+        },
+        "ftue-pick": {
+          "chips": [
+            "Nextcloud",
+            "KitchenOwl"
+          ],
+          "popupAt": 39.625,
+          "body": "In the Companion Hub store, Wilfred picks OpenClaw and Anwen picks Hermes. The family adds Companion Memory, Nextcloud and KitchenOwl, then walks away.",
+          "title": "Two agents, three apps to start",
+          "t1": 50.175
+        },
+        "ftue-hello": {
+          "chips": [
+            "OpenClaw"
+          ],
+          "popupAt": 50.325,
+          "body": "Wilfred greets the agent from his desk and names the first chore.",
+          "title": "Wilfred chooses the first chore",
+          "t1": 62.175
+        },
+        "study-summary": {
+          "chips": [
+            "Companion Memory"
+          ],
+          "popupAt": 63.411,
+          "body": "Using his chosen local model, the agent drafts from the lease Wilfred connected to Companion Memory. Wilfred checks every point against the original.",
+          "title": "Wilfred checks the lease summary",
+          "t1": 78.575
+        },
+        "study-folders": {
+          "chips": [
+            "Nextcloud",
+            "alternative to OneDrive"
+          ],
+          "popupAt": 80.935,
+          "body": "When the firm's shared drive closed, Wilfred kept his two clients' folders in Nextcloud. The agent files listed letters; Wilfred checks each one.",
+          "title": "Two clients, two folders",
+          "t1": 90.035
+        },
+        "study-backup": {
+          "chips": [
+            "Duplicati",
+            "alternative to Carbonite"
+          ],
+          "popupAt": 91.135,
+          "body": "With the backup job configured, Duplicati encrypts the client folders and copies them to a USB drive. Wilfred keeps it on the study shelf.",
+          "title": "A backup on the study shelf",
+          "t1": 102.835
+        },
+        "kids-reader": {
+          "chips": [
+            "Koodo Reader",
+            "alternative to Apple Books"
+          ],
+          "popupAt": 107.795,
+          "body": "Petra opens a family ebook in Koodo Reader's connected library on the Core. She chooses a reading voice and listens to another chapter.",
+          "title": "One more chapter for Petra",
+          "t1": 116.495
+        },
+        "kids-record": {
+          "chips": [
+            "AudioMass",
+            "alternative to TwistedWave"
+          ],
+          "popupAt": 117.862,
+          "body": "Petra records her story on the tablet and trims a cough in AudioMass. She exports the edit, then saves it to her chosen folder.",
+          "title": "Petra cuts out a cough",
+          "t1": 129.895
+        },
+        "dining-merge": {
+          "chips": [
+            "CryptPad",
+            "alternative to Microsoft Office"
+          ],
+          "popupAt": 144.094,
+          "body": "At the round table, Wilfred outlines his law society talk in CryptPad. Anwen reads along on her tablet and adds a line to the same document.",
+          "title": "Anwen adds to Wilfred’s outline",
+          "t1": 153.994
+        },
+        "dining-sign": {
+          "chips": [
+            "Docuseal",
+            "alternative to DocuSign"
+          ],
+          "popupAt": 159.042,
+          "body": "Wilfred opens the engagement letter in Docuseal and passes his tablet across the round table. His client signs, then Wilfred files her copy.",
+          "title": "Wilfred passes the tablet",
+          "t1": 167.742
+        },
+        "living-note": {
+          "chips": [
+            "Cryptgeon",
+            "alternative to Privnote"
+          ],
+          "popupAt": 173.582,
+          "body": "Wilfred makes a one-time link in Cryptgeon and passes his tablet to his client. She reads the password. The link expires after that one use.",
+          "title": "A password to share once",
+          "t1": 183.082
+        },
+        "living-quiz": {
+          "chips": [
+            "Razzia"
+          ],
+          "popupAt": 197.096,
+          "body": "Petra types the questions for the family quiz into Razzia. Wilfred and Anwen answer from the sofa, and Wilfred gets one wrong on purpose.",
+          "title": "Petra writes the family quiz",
+          "t1": 206.196
+        },
+        "living-dns": {
+          "chips": [
+            "Frigate",
+            "alternative to Nest Cam"
+          ],
+          "popupAt": 209.679,
+          "body": "Over morning tea, the family watches a clip from the terrace camera. Frigate saved it on the Core. A fox noses around the planters.",
+          "title": "A fox by the planters",
+          "t1": 218.996
+        },
+        "living-listen": {
+          "chips": [
+            "AirTrail",
+            "alternative to Flighty"
+          ],
+          "popupAt": 221.963,
+          "body": "By the fireplace, Anwen adds the autumn flight to Wales in AirTrail. She opens the map to see it alongside earlier flights.",
+          "title": "Anwen maps the family’s flights",
+          "t1": 230.263
+        },
+        "living-pair": {
+          "chips": [
+            "PairDrop",
+            "alternative to AirDrop"
+          ],
+          "popupAt": 232.632,
+          "body": "The family uses PairDrop to send a school trip photo from Anwen’s phone to Wilfred’s tablet. Both devices are on the home Wi-Fi.",
+          "title": "Petra’s school trip photo",
+          "t1": 241.332
+        },
+        "kitchen-list": {
+          "chips": [
+            "KitchenOwl"
+          ],
+          "popupAt": 247.519,
+          "body": "Anwen plans the week's dinners in KitchenOwl. Wilfred and Petra add to the same shopping list from the sofa.",
+          "title": "One list for the whole week",
+          "t1": 254.619
+        },
+        "kitchen-recipes": {
+          "chips": [
+            "Logseq",
+            "alternative to Notion"
+          ],
+          "popupAt": 258.074,
+          "body": "Anwen links recipes to ingredients in her Logseq notebook. At the range, she searches for rhubarb and finds her pudding recipes.",
+          "title": "What can Anwen make with rhubarb?",
+          "t1": 265.974
+        },
+        "kitchen-text": {
+          "chips": [
+            "Hermes"
+          ],
+          "popupAt": 269.09,
+          "body": "Using Anwen's details, the agent drafts Saturday's plant-swap invitation for the neighbors. Anwen reads it, changes a word and sends it herself.",
+          "title": "Anwen checks the invitation",
+          "t1": 284.14
+        },
+        "kitchen-schedule": {
+          "chips": [
+            "Baikal",
+            "alternative to Google Calendar"
+          ],
+          "popupAt": 287.773,
+          "body": "Anwen adds the school run, dentist and plant swap in her calendar app synced through Baikal. Wilfred's phone shows the same week.",
+          "title": "The school run joins the calendar",
+          "t1": 296.64
+        },
+        "kitchen-receipt": {
+          "chips": [
+            "VaultWarden",
+            "alternative to LastPass"
+          ],
+          "popupAt": 300.381,
+          "body": "The family shares Wi-Fi and energy account passwords through a VaultWarden collection on the Core. The note by the fridge comes down.",
+          "title": "The kitchen password note comes down",
+          "t1": 309.44
+        },
+        "terrace-seasons": {
+          "chips": [
+            "LibrePhotos",
+            "alternative to iCloud Photos"
+          ],
+          "popupAt": 325.676,
+          "body": "Each April, Anwen takes a picture of the same patch of thyme. She compares three years of growth in LibrePhotos albums organized by date.",
+          "title": "Three springs in the herb garden",
+          "t1": 334.776
+        },
+        "terrace-music": {
+          "chips": [
+            "mStream",
+            "alternative to Apple Music"
+          ],
+          "popupAt": 337.576,
+          "body": "Anwen picks songs from her own collection for Sunday lunch. On the terrace, she opens a browser and streams them from the Core with mStream.",
+          "title": "Sunday lunch on the terrace",
+          "t1": 347.076
+        },
+        "terrace-rota": {
+          "chips": [
+            "Donetick",
+            "alternative to Tody"
+          ],
+          "popupAt": 352.495,
+          "body": "Anwen checks the rota in Donetick. After watering, Wilfred taps the can's configured task tag with his compatible phone to mark it done.",
+          "title": "Whose turn to water the pots?",
+          "t1": 361.995
+        },
+        "terrace-sources": {
+          "chips": [
+            "monetr",
+            "alternative to YNAB"
+          ],
+          "popupAt": 376.212,
+          "body": "On the terrace bench, Wilfred checks when the boiler service and water bill are due. He uses monetr on the Core to budget for both.",
+          "title": "Wilfred plans for the boiler service",
+          "t1": 385.712
+        },
+        "terrace-sketch": {
+          "chips": [
+            "Excalidraw",
+            "alternative to Miro"
+          ],
+          "popupAt": 396.458,
+          "body": "Petra draws the beds and paths on an Excalidraw whiteboard. Anwen adds the herbs she wants to grow beside the terrace.",
+          "title": "Petra sketches next year’s garden",
+          "t1": 404.358
+        },
+        "outro-street": {
+          "chips": [],
+          "popupAt": 413.022,
+          "body": "Wilfred’s talk, Petra’s books and three springs of garden pictures all share the Companion Core in the study.",
+          "title": "From the study to the terrace",
+          "t1": 419.722
+        }
+      },
+      "variants": [
+        {
+          "id": "penhallow-scene-01-kids-reader",
+          "hook": "One more chapter for Petra",
+          "parts": [
+            {
+              "beat": "kids-reader",
+              "text": "Petra opens a family ebook in Koodo Reader's connected library on the Core. She chooses a reading voice and listens to another chapter.",
+              "chips": [
+                "Koodo Reader",
+                "alternative to Apple Books"
+              ],
+              "note": "Requires a connected Core data source and a supported reading voice."
+            }
+          ],
+          "duration": 15.866666666666667,
+          "chips": [
+            "Koodo Reader",
+            "alternative to Apple Books"
+          ],
+          "end": {
+            "cta": "Buy Companion Core",
+            "url": "ci.computer/core",
+            "fictional": "Fictional family. Real software.",
+            "lines": [
+              "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+              "The Companion Core is drawn as a stylised illustration, not a photograph.",
+              "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+            ]
+          }
+        },
+        {
+          "id": "penhallow-scene-02-dining-merge",
+          "hook": "Anwen adds to Wilfred’s outline",
+          "parts": [
+            {
+              "beat": "dining-merge",
+              "text": "At the round table, Wilfred outlines his law society talk in CryptPad. Anwen reads along on her tablet and adds a line to the same document.",
+              "chips": [
+                "CryptPad",
+                "alternative to Microsoft Office"
+              ],
+              "note": null
+            }
+          ],
+          "duration": 17.066666666666666,
+          "chips": [
+            "CryptPad",
+            "alternative to Microsoft Office"
+          ],
+          "end": {
+            "cta": "Download Companion",
+            "url": "ci.computer/download",
+            "fictional": "Fictional family. Real software.",
+            "lines": [
+              "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+              "The Companion Core is drawn as a stylised illustration, not a photograph.",
+              "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+            ]
+          }
+        },
+        {
+          "id": "penhallow-scene-03-kitchen-recipes",
+          "hook": "What can Anwen make with rhubarb?",
+          "parts": [
+            {
+              "beat": "kitchen-recipes",
+              "text": "Anwen links recipes to ingredients in her Logseq notebook. At the range, she searches for rhubarb and finds her pudding recipes.",
+              "chips": [
+                "Logseq",
+                "alternative to Notion"
+              ],
+              "note": "The graph's storage location depends on Anwen's client setup."
+            }
+          ],
+          "duration": 15.066666666666666,
+          "chips": [
+            "Logseq",
+            "alternative to Notion"
+          ],
+          "end": {
+            "cta": "Buy Companion Core",
+            "url": "ci.computer/core",
+            "fictional": "Fictional family. Real software.",
+            "lines": [
+              "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+              "The Companion Core is drawn as a stylised illustration, not a photograph.",
+              "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+            ]
+          }
+        },
+        {
+          "id": "penhallow-scene-04-terrace-seasons",
+          "hook": "Three springs in the herb garden",
+          "parts": [
+            {
+              "beat": "terrace-seasons",
+              "text": "Each April, Anwen takes a picture of the same patch of thyme. She compares three years of growth in LibrePhotos albums organized by date.",
+              "chips": [
+                "LibrePhotos",
+                "alternative to iCloud Photos"
+              ],
+              "note": null
+            }
+          ],
+          "duration": 16.266666666666666,
+          "chips": [
+            "LibrePhotos",
+            "alternative to iCloud Photos"
+          ],
+          "end": {
+            "cta": "Download Companion",
+            "url": "ci.computer/download",
+            "fictional": "Fictional family. Real software.",
+            "lines": [
+              "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+              "The Companion Core is drawn as a stylised illustration, not a photograph.",
+              "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+            ]
+          }
+        },
+        {
+          "id": "penhallow-scene-05-study-summary",
+          "hook": "Wilfred checks the lease summary",
+          "parts": [
+            {
+              "beat": "study-summary",
+              "text": "Using his chosen local model, the agent drafts from the lease Wilfred connected to Companion Memory. Wilfred checks every point against the original.",
+              "chips": [
+                "Companion Memory"
+              ],
+              "note": null
+            }
+          ],
+          "duration": 15.866666666666667,
+          "chips": [
+            "Companion Memory"
+          ],
+          "end": {
+            "cta": "Buy Companion Core",
+            "url": "ci.computer/core",
+            "fictional": "Fictional family. Real software.",
+            "lines": [
+              "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+              "The Companion Core is drawn as a stylised illustration, not a photograph.",
+              "Hermes is from Nous Research. OpenClaw is from the OpenClaw Foundation. Companion Hub packages both."
+            ]
+          }
+        },
+        {
+          "id": "penhallow-scene-06-study-folders",
+          "hook": "Two clients, two folders",
+          "parts": [
+            {
+              "beat": "study-folders",
+              "text": "When the firm's shared drive closed, Wilfred kept his two clients' folders in Nextcloud. The agent files listed letters; Wilfred checks each one.",
+              "chips": [
+                "Nextcloud",
+                "alternative to OneDrive"
+              ],
+              "note": "Requires Wilfred's authorized browser access to the client folders."
+            }
+          ],
+          "duration": 15.866666666666667,
+          "chips": [
+            "Nextcloud",
+            "alternative to OneDrive"
+          ],
+          "end": {
+            "cta": "Download Companion",
+            "url": "ci.computer/download",
+            "fictional": "Fictional family. Real software.",
+            "lines": [
+              "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+              "The Companion Core is drawn as a stylised illustration, not a photograph.",
+              "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied.",
+              "Hermes is from Nous Research. OpenClaw is from the OpenClaw Foundation. Companion Hub packages both."
+            ]
+          }
+        },
+        {
+          "id": "penhallow-scene-07-study-backup",
+          "hook": "A backup on the study shelf",
+          "parts": [
+            {
+              "beat": "study-backup",
+              "text": "With the backup job configured, Duplicati encrypts the client folders and copies them to a USB drive. Wilfred keeps it on the study shelf.",
+              "chips": [
+                "Duplicati",
+                "alternative to Carbonite"
+              ],
+              "note": "Client folders and USB destination need access setup; choose backup encryption."
+            }
+          ],
+          "duration": 16.266666666666666,
+          "chips": [
+            "Duplicati",
+            "alternative to Carbonite"
+          ],
+          "end": {
+            "cta": "Buy Companion Core",
+            "url": "ci.computer/core",
+            "fictional": "Fictional family. Real software.",
+            "lines": [
+              "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+              "The Companion Core is drawn as a stylised illustration, not a photograph.",
+              "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+            ]
+          }
+        },
+        {
+          "id": "penhallow-scene-08-kids-record",
+          "hook": "Petra cuts out a cough",
+          "parts": [
+            {
+              "beat": "kids-record",
+              "text": "Petra records her story on the tablet and trims a cough in AudioMass. She exports the edit, then saves it to her chosen folder.",
+              "chips": [
+                "AudioMass",
+                "alternative to TwistedWave"
+              ],
+              "note": "AudioMass exports in the browser; saving to a Core folder is a separate step."
+            }
+          ],
+          "duration": 16.266666666666666,
+          "chips": [
+            "AudioMass",
+            "alternative to TwistedWave"
+          ],
+          "end": {
+            "cta": "Download Companion",
+            "url": "ci.computer/download",
+            "fictional": "Fictional family. Real software.",
+            "lines": [
+              "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+              "The Companion Core is drawn as a stylised illustration, not a photograph.",
+              "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+            ]
+          }
+        },
+        {
+          "id": "penhallow-scene-09-dining-sign",
+          "hook": "Wilfred passes the tablet",
+          "parts": [
+            {
+              "beat": "dining-sign",
+              "text": "Wilfred opens the engagement letter in Docuseal and passes his tablet across the round table. His client signs, then Wilfred files her copy.",
+              "chips": [
+                "Docuseal",
+                "alternative to DocuSign"
+              ],
+              "note": null
+            }
+          ],
+          "duration": 15.866666666666667,
+          "chips": [
+            "Docuseal",
+            "alternative to DocuSign"
+          ],
+          "end": {
+            "cta": "Buy Companion Core",
+            "url": "ci.computer/core",
+            "fictional": "Fictional family. Real software.",
+            "lines": [
+              "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+              "The Companion Core is drawn as a stylised illustration, not a photograph.",
+              "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+            ]
+          }
+        },
+        {
+          "id": "penhallow-scene-10-living-note",
+          "hook": "A password to share once",
+          "parts": [
+            {
+              "beat": "living-note",
+              "text": "Wilfred makes a one-time link in Cryptgeon and passes his tablet to his client. She reads the password. The link expires after that one use.",
+              "chips": [
+                "Cryptgeon",
+                "alternative to Privnote"
+              ],
+              "note": null
+            }
+          ],
+          "duration": 16.666666666666668,
+          "chips": [
+            "Cryptgeon",
+            "alternative to Privnote"
+          ],
+          "end": {
+            "cta": "Download Companion",
+            "url": "ci.computer/download",
+            "fictional": "Fictional family. Real software.",
+            "lines": [
+              "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+              "The Companion Core is drawn as a stylised illustration, not a photograph.",
+              "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+            ]
+          }
+        }
+      ],
+      "film": {
+        "parts": [
+          {
+            "id": "ftue-plug-in",
+            "from": 22.575,
+            "to": 31.825,
+            "at": 0
+          },
+          {
+            "id": "ftue-join",
+            "from": 31.825,
+            "to": 39.475,
+            "at": 9.6
+          },
+          {
+            "id": "ftue-hello",
+            "from": 50.175,
+            "to": 62.175,
+            "at": 17.6
+          },
+          {
+            "id": "kids-reader",
+            "from": 106.295,
+            "to": 116.495,
+            "at": 29.95
+          },
+          {
+            "id": "dining-merge",
+            "from": 142.594,
+            "to": 153.994,
+            "at": 40.5
+          },
+          {
+            "id": "kitchen-recipes",
+            "from": 256.574,
+            "to": 265.974,
+            "at": 52.25
+          },
+          {
+            "id": "terrace-seasons",
+            "from": 324.176,
+            "to": 334.776,
+            "at": 62
+          },
+          {
+            "id": "outro-street",
+            "from": 411.522,
+            "to": 419.722,
+            "at": 72.95
+          }
+        ],
+        "duration": 81.15
+      }
+    }
+  }
+}

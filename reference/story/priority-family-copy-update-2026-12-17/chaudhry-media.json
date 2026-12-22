@@ -1,0 +1,363 @@
+[
+  {
+    "house": "lakecabin",
+    "number": 1,
+    "app": "frigate",
+    "series": {
+      "hook": "What moved in the reeds?",
+      "alternate": "Watch the wake on the left.",
+      "subject": "Deck camera clip",
+      "steps": [
+        "07:14 AM",
+        "Motion",
+        "Two swans"
+      ],
+      "payoff": "Noor spots two swans in her saved clip."
+    },
+    "voiceLines": [
+      [
+        0.63,
+        "What moved in the reeds?"
+      ],
+      [
+        2.54,
+        "Noor uses Frigate instead of Ring."
+      ],
+      [
+        5.98,
+        "She spots two swans. The clip stays home."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "post": "At 7:14, Noor spots two swans in the deck camera clip. She uses Frigate instead of Ring to record at home. The saved clip is one to show Zara.",
+    "notes": "chaudhry-05, chaudhry-13: Noor identifies the swans; the camera and tracking markers remain illustrative. Before deployment, verify camera compatibility, recording and retention settings, and any bird-tracking configuration."
+  },
+  {
+    "house": "lakecabin",
+    "number": 2,
+    "app": "immich",
+    "series": {
+      "hook": "A backup for the baby pictures?",
+      "subject": "Year one backup",
+      "steps": [
+        "Toys",
+        "Nursery",
+        "First nap"
+      ],
+      "payoff": "A photo backup for Zara’s first year."
+    },
+    "voiceLines": [
+      [
+        0.63,
+        "Spot the wooden duck?"
+      ],
+      [
+        2.54,
+        "Noor tries Immich instead of Google Photos.",
+        "Noor tries [Immich](/ˈɪmɪʧ/) instead of Google Photos."
+      ],
+      [
+        5.98,
+        "A separate backup for that first nap."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "post": "The wooden duck is beside Zara in the photo of her first nap. Noor tries Immich, a Google Photos alternative, for a separate backup. Imran browses their existing monthly folders in Foldergram.",
+    "notes": "chaudhry-03, chaudhry-08: Optional backup, separate from Foldergram browsing. Verify backup albums before deployment. The proposed n8n example needs file access, month rules and Foldergram indexing checked."
+  },
+  {
+    "house": "lakecabin",
+    "number": 3,
+    "app": "navidrome",
+    "series": {
+      "hook": "Play Dad’s lullaby again?",
+      "subject": "Bedtime playlist",
+      "steps": [
+        "Hush",
+        "Little Moon",
+        "Dad’s lullaby"
+      ],
+      "payoff": "Stream your recordings from home."
+    },
+    "voiceLines": [
+      [
+        0.63,
+        "Dad recorded a lullaby."
+      ],
+      [
+        2.65,
+        "Tonight they skip Spotify."
+      ],
+      [
+        5.98,
+        "Navidrome streams their own songs from home.",
+        "Navi Drome streams their own songs from home."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "post": "The last track is Imran singing. By Zara’s crib, he puts Spotify aside and plays the family recording through Navidrome from the Core.",
+    "notes": "Retains the three track names and narration. Aligns Imran's recording with the tour; the mobile remains illustration. Deployment still needs a configured music library and playback client."
+  },
+  {
+    "house": "lakecabin",
+    "number": 4,
+    "app": "grocy",
+    "series": {
+      "hook": "Do we need more pancake mix?",
+      "subject": "Pantry record",
+      "steps": [
+        "Check the shelf",
+        "One bag left",
+        "Add maple syrup"
+      ],
+      "payoff": "Imran records one bag. Only syrup to buy."
+    },
+    "voiceLines": [
+      [
+        0.63,
+        "More pancake mix?"
+      ],
+      [
+        2.54,
+        "Grocy shows one bag in Imran’s record.",
+        "Groe see shows one bag in Imran’s record."
+      ],
+      [
+        5.87,
+        "An AnyList alternative. Imran adds syrup.",
+        "An Any List alternative. Imran adds syrup."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "post": "Before the grocery order, Imran checks the shelf and records one bag of pancake mix in Grocy. Only maple syrup goes on this list. An AnyList alternative for keeping track of what is already at home.",
+    "notes": "chaudhry-08, chaudhry-09: Optional pantry-record vignette; Imran checks and records stock. Retains the shelf check and syrup addition. Deployment needs entered stock records; the three text reveals do not inspect the shelf."
+  },
+  {
+    "house": "lakecabin",
+    "number": 5,
+    "app": "tandoor",
+    "series": {
+      "hook": "Triple the pancake recipe?",
+      "subject": "Blueberry stack",
+      "steps": [
+        "2 eggs",
+        "Triple it",
+        "6 eggs"
+      ],
+      "payoff": "Two eggs become six for a larger batch."
+    },
+    "voiceLines": [
+      [
+        0.63,
+        "Triple the pancake recipe?"
+      ],
+      [
+        2.54,
+        "Imran scales it in Tandoor Recipes."
+      ],
+      [
+        6.01,
+        "His Paprika alternative. Two eggs become six."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "post": "A larger pancake batch needs a little arithmetic. Imran tries Tandoor Recipes instead of Paprika and triples the family recipe: two eggs become six.",
+    "notes": "chaudhry-08, chaudhry-10: Optional recipe-scaling vignette; preserves the recipe name and two-to-six egg example without introducing diners. Deployment needs a saved recipe; the existing three text reveals do not calculate a live recipe."
+  },
+  {
+    "house": "lakecabin",
+    "number": 6,
+    "app": "gitea",
+    "series": {
+      "hook": "Did we save the old trail map?",
+      "subject": "Private repository",
+      "steps": [
+        "Map v1",
+        "Trail fix",
+        "Both saved"
+      ],
+      "payoff": "Host the map and its history."
+    },
+    "voiceLines": [
+      [
+        0.63,
+        "The trail washed out."
+      ],
+      [
+        2.54,
+        "Noor chooses Gitea over GitHub for map history.",
+        "Noor chooses Git tea over GitHub for map history."
+      ],
+      [
+        5.98,
+        "She saves both map versions."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "post": "The crossing washed out. For her trail map, Noor uses Gitea instead of GitHub. She draws the detour and saves both map versions on the Core.",
+    "notes": "Retains Noor's separate map project, her edit and both saved versions. Shortens narration and keeps route changes human. Deployment needs the map repository and commits; the overlay only reveals scripted text."
+  },
+  {
+    "house": "lakecabin",
+    "number": 7,
+    "app": "syncthing",
+    "series": {
+      "hook": "The sketch is on the wrong laptop.",
+      "subject": "Sketches folder",
+      "steps": [
+        "Lake.png",
+        "Reeds.png",
+        "Boats.png"
+      ],
+      "payoff": "Copy existing digital sketch files between laptops."
+    },
+    "voiceLines": [
+      [
+        0.63,
+        "Noor has the wrong laptop."
+      ],
+      [
+        2.54,
+        "Syncthing copies digital sketch files between laptops.",
+        "Sync Thing copies digital sketch files between laptops."
+      ],
+      [
+        5.98,
+        "A Dropbox alternative for just that folder."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "post": "The sketch is on Noor’s other laptop. She tries Syncthing instead of Dropbox to copy her existing Lake.png, Reeds.png and Boats.png files between the two. The drawings were digital already.",
+    "notes": "chaudhry-08, chaudhry-11: Optional sync of existing digital sketch files between laptops; removes the studio. Verify paired devices and shared folder before deployment. The overlay reveals text rather than transferring files."
+  },
+  {
+    "house": "lakecabin",
+    "number": 8,
+    "app": "open-webui",
+    "series": {
+      "hook": "Rain all day. What can we make?",
+      "subject": "Local model",
+      "steps": [
+        "Ask for craft ideas",
+        "Paper boats",
+        "Watercolor maps"
+      ],
+      "payoff": "Ask a model running at home."
+    },
+    "voiceLines": [
+      [
+        0.47,
+        "What can we make indoors?"
+      ],
+      [
+        2.39,
+        "Noor tries a ChatGPT alternative.",
+        "Noor tries a Chat G P T alternative."
+      ],
+      [
+        5.55,
+        "Open WebUI asks her local model. Paper boats.",
+        "Open Web U I asks her local model. Paper boats."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "post": "Paper boats or watercolor maps? Noor uses Open WebUI, a ChatGPT alternative, to ask a model on her Core for craft ideas. She chooses what to make.",
+    "notes": "Retains local-model craft suggestions and the existing three reveals. Noor chooses the craft; the printer is illustration. Before deployment, verify the local provider connection; this episode does not query a model or print artwork."
+  },
+  {
+    "house": "lakecabin",
+    "number": 9,
+    "app": "jellyfin",
+    "series": {
+      "hook": "Can we watch our first summer here?",
+      "subject": "Family movies",
+      "steps": [
+        "Arrival",
+        "The lake",
+        "Day one"
+      ],
+      "payoff": "Play home movies from your own library."
+    },
+    "voiceLines": [
+      [
+        0.63,
+        "Our first summer here."
+      ],
+      [
+        2.54,
+        "They choose Jellyfin over Plex for home movies."
+      ],
+      [
+        5.98,
+        "Same lake. Smaller boat."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "post": "Same lake, much smaller boat. Noor and Imran choose Jellyfin instead of Plex for tonight’s home movie. They replay their first summer at the cabin from their own library.",
+    "notes": "Retains the family's home movies and illustrated boat comparison; scopes Plex to tonight's playback. Deployment needs the family's video files and a configured client; the overlay does not play a live library."
+  },
+  {
+    "house": "lakecabin",
+    "number": 10,
+    "app": "adventurelog",
+    "series": {
+      "hook": "Which cove did we paddle to last year?",
+      "subject": "Cabin weekend",
+      "steps": [
+        "Friday dock",
+        "Pine Cove",
+        "Sunrise hike"
+      ],
+      "payoff": "Pine Cove, in their saved trip journal."
+    },
+    "voiceLines": [
+      [
+        0.63,
+        "Where did we paddle?"
+      ],
+      [
+        2.54,
+        "They find Pine Cove in AdventureLog.",
+        "They find Pine Cove in Adventure Log."
+      ],
+      [
+        5.98,
+        "A TripIt alternative for their own journal.",
+        "A Trip it alternative for their own journal."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "post": "Which cove was it? Noor and Imran try AdventureLog, a TripIt alternative, for their own trip journal. Last summer’s paddle is there: Pine Cove.",
+    "notes": "chaudhry-08: Optional travel-journal vignette about an already logged outing; retains Friday dock, Pine Cove and Sunrise hike. Deployment needs those saved journal entries; the overlay reveals text rather than searching a live journal."
+  }
+]

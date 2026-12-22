@@ -25,14 +25,8 @@
       "colour": "chart-1",
       "archetype": "organiser",
       "companion": {
-        "name": "Poppy",
         "runtime": "Hermes",
         "job": "Drafts replies to the piano teacher and the swimming club from Minjung’s short notes.",
-        "personality": [
-          "cheerful",
-          "tidy",
-          "patient"
-        ],
         "voice": "v-warm-f",
         "memory": false,
         "limits": "Drafts only. Minjung reads and sends every message."
@@ -47,14 +41,8 @@
       "colour": "chart-2",
       "archetype": "builder",
       "companion": {
-        "name": "Linnet",
         "runtime": "Hermes",
         "job": "Drafts changelogs and commit notes from Jiho’s rough fix notes.",
-        "personality": [
-          "curious",
-          "gentle",
-          "wry"
-        ],
         "voice": "v-light-m",
         "memory": false,
         "limits": "Drafts only. Jiho reads every word before it is used."
@@ -258,13 +246,13 @@
         "framing": "medium"
       },
       "popup": {
-        "title": "Poppy says hello",
-        "body": "Minjung sends her first message to the agent she named Poppy. Poppy answers from the Core, which sits in the living room.",
+        "title": "The agent answers Minjung",
+        "body": "Minjung sends her first message to the agent. It answers from the Core in the living room.",
         "note": "Messages pass through the chat service you choose."
       },
       "say": {
         "speaker": "minjung",
-        "text": "Hello, Minjung. I am Poppy. Where shall we begin?"
+        "text": "Hello, Minjung. Where shall we begin?"
       }
     },
     {
@@ -387,7 +375,7 @@
         ]
       },
       "service": "tody",
-      "capability": "assign and track household chores, with NFC tag completion",
+      "capability": "assign and track household chores and recurring tasks",
       "anchor": {
         "role": "fridge",
         "fallback": [
@@ -401,7 +389,7 @@
       },
       "popup": {
         "title": "Yuna’s turn to set out fruit",
-        "body": "Yuna sets out the fruit bowl every Wednesday. She taps the tag on the fridge with the family phone to mark the job done in Donetick.",
+        "body": "Every Wednesday, Yuna sets out the fruit bowl. On the family phone, she marks her task done in Donetick.",
         "chips": [
           "Donetick",
           "alternative to Tody"
@@ -439,7 +427,7 @@
       },
       "popup": {
         "title": "A pool guide for guests",
-        "body": "At the glass table, Minjung writes a guest manual in BookStack. Page one covers the water shutoff and restarting the pool pump.",
+        "body": "At the glass table, Minjung writes a guest guide in BookStack. Her “Pool pump” page covers the water shutoff and restarting the pump.",
         "chips": [
           "BookStack",
           "alternative to Notion"
@@ -469,8 +457,8 @@
         "side": "left"
       },
       "popup": {
-        "title": "Poppy drafts the reply",
-        "body": "The piano teacher asks to move Thursday’s lesson. Poppy drafts the reply on the Core’s local model. Minjung reads it, changes one word and sends it herself.",
+        "title": "A reply for the piano teacher",
+        "body": "The piano teacher asks to move Thursday’s lesson. The agent drafts a reply locally on the Core. Minjung reads it, changes one word and sends it herself.",
         "chips": [
           "Hermes"
         ],
@@ -511,8 +499,8 @@
         "side": "left"
       },
       "popup": {
-        "title": "Minjung scans the mooring letter",
-        "body": "Minjung scans a mooring letter at the table and files it in Papra on the Core. When the next bill comes, she pulls up last year’s fee.",
+        "title": "Minjung files the mooring letter",
+        "body": "At the table, Minjung files a scan of the mooring letter in Papra. Later, she checks last year’s fee against the next bill.",
         "chips": [
           "Papra",
           "alternative to Evernote"
@@ -532,7 +520,7 @@
         ]
       },
       "service": "backblaze",
-      "capability": "back up your files with encryption before they leave your Core",
+      "capability": "schedule encrypted backups of accessible files to a configured destination",
       "anchor": {
         "role": "room",
         "room": "dining"
@@ -542,8 +530,8 @@
         "side": "right"
       },
       "popup": {
-        "title": "Jiho backs up the manual",
-        "body": "Jiho schedules a weekly backup of the manual and scans. Duplicati encrypts the files before copying them to a disk plugged into the Core.",
+        "title": "Jiho plans the weekly backup",
+        "body": "Jiho wants a second copy of the manual and scans. With the exported files and local disk accessible, he can schedule an encrypted weekly backup in Duplicati.",
         "chips": [
           "Duplicati",
           "alternative to Backblaze"
@@ -581,7 +569,7 @@
       },
       "popup": {
         "title": "A new time for piano",
-        "body": "The teacher confirms Friday. Minjung moves Yuna’s lesson on the family calendar. Baikal syncs the change to Jiho’s phone before he plans the school run.",
+        "body": "The teacher confirms Friday. Minjung moves Yuna’s lesson in her calendar app. With Baikal syncing both phones, Jiho can check before planning the school run.",
         "chips": [
           "Baikal",
           "alternative to Google Calendar"
@@ -617,7 +605,7 @@
       },
       "popup": {
         "title": "Who moved the cushion?",
-        "body": "Another cushion in the pool. Jiho chose Frigate over Ring to record terrace footage on his Core. He replays the clip. An otter.",
+        "body": "Another cushion in the pool. Jiho replays earlier terrace footage in Frigate on the Core and spots the otter.",
         "chips": [
           "Frigate",
           "alternative to Ring"
@@ -649,8 +637,8 @@
         "eye": "standing"
       },
       "popup": {
-        "title": "Minjung sets the pump timer",
-        "body": "Minjung connects the pool pump to a smart plug and sets its timer in Home Assistant. The app works locally without a cloud account of its own.",
+        "title": "Minjung plans the pump schedule",
+        "body": "Minjung plans the pool pump’s schedule in Home Assistant. With a compatible locally controlled smart plug, she can set its running times.",
         "chips": [
           "Home Assistant",
           "alternative to Google Home"
@@ -727,8 +715,8 @@
         "side": "left"
       },
       "popup": {
-        "title": "Linnet drafts the changelog",
-        "body": "Jiho types his fix notes to Linnet in his browser. Linnet drafts the changelog on the Core’s local model, and Jiho reads it before he pastes it into Forgejo himself.",
+        "title": "The agent drafts the changelog",
+        "body": "Jiho sends his fix notes to the agent. Using his chosen local model, it drafts a changelog. Jiho reads it before posting it in Forgejo.",
         "chips": [
           "Hermes"
         ]
@@ -839,7 +827,7 @@
       },
       "popup": {
         "title": "A card for her grandmother",
-        "body": "Yuna writes a birthday card in Korean, then checks it with LibreTranslate. The language models were downloaded once. The Core does the translation.",
+        "body": "Yuna writes a birthday card in Korean. She compares her greeting with an English translation in LibreTranslate on the Core, using downloaded models.",
         "chips": [
           "LibreTranslate",
           "alternative to Google Translate"
@@ -877,7 +865,7 @@
       },
       "popup": {
         "title": "Yuna has the page read aloud",
-        "body": "Beside the low bookshelf, Yuna opens the family’s own ebooks in Koodo Reader and has it read the page aloud. The library lives on the Core.",
+        "body": "Beside the low bookshelf, Yuna opens one of the family’s ebooks in Koodo Reader. She chooses a read-aloud voice and listens to the page.",
         "chips": [
           "Koodo Reader",
           "alternative to Kindle"
@@ -905,20 +893,20 @@
     }
   ],
   "closing": {
-    "body": "Your house manual, camera clips, code and read-aloud stories can sit on a Companion Core. Browse the Companion Hub store and pick your first apps.",
+    "body": "Your house manual, camera clips, code and read-aloud stories can sit on a Companion Core. Explore Companion Core for your household.",
     "cta": {
       "label": "See Companion Core",
       "url": "https://ci.computer/core"
     }
   },
   "notes": [
-    "Walk order: ftue and living (Core on the credenza), kitchen and dining on the entry level, the garden terrace and pools, then upstairs to the study and Yuna's room, then the street. Garden sits before the stairs on purpose.",
-    "No TV in this house: living-music is the couch media beat (Navidrome). The grand piano is named only as a piano. The Living Room has no laptop or screen, so the Pi-hole beat is a router setting from the loveseat.",
-    "The Study has a desk and a laptop only; no monitor or screen is named. The Kids Room has a bookshelf and no desk: Yuna's beats anchor the bookshelf or the room.",
-    "Both companions are Hermes. Memory is not connected, so Companion Memory is never named. Poppy and Linnet only draft; Minjung sends, Jiho pastes.",
-    "Pi-hole covers only the devices that use it for DNS; the beat says so and is not parental control. Frigate: the camera is the family's own, over their own terrace.",
-    "The LibreTranslate beat carries downloaded once. Donetick is told without its Telegram or Pushover notifications. Home Assistant needs a network smart plug for the pump; no Zigbee stick is implied.",
-    "Duplicati names a local disk as the destination. Papra is scans only. Kokoro speaks only the text typed into it; it answers no questions and no voice or language is named.",
-    "Jiho's tide table app is a personal project: no employer code is implied."
+    "Walk order: Core credenza and living room, kitchen and dining on the entry level, terrace and pools, then upstairs to the study and Yuna's room, then the street. The garden precedes the stairs.",
+    "No TV is used. Navidrome plays the family's own music at the sofa. The grand piano is room context; Jiho changes the router's DNS setting from the loveseat.",
+    "The Study has a desk, chair, lamp, vase and storage, with no modelled laptop. Jiho's tide app is a personal project. Yuna uses the upstairs bookshelf and room, with no child's desk.",
+    "Both agents use Hermes with memory disconnected. Minjung reads and sends drafted replies; Jiho reviews changelogs before pasting them himself.",
+    "Pi-hole applies only to devices using its DNS. Frigate needs the family's terrace camera stream and recording configured; Jiho identifies the otter. Kokoro speaks Yuna's supplied text.",
+    "Donetick uses manual completion on the family phone. Home Assistant needs compatible network control for the pump. LibreTranslate needs downloaded Korean/English models; a translation is a comparison.",
+    "Duplicati needs accessible export/scan folders, a mounted local destination disk and an encrypted job. A restore must be checked before relying on the backup. Papra archives supplied scans.",
+    "Koodo Reader's selected data source determines library storage. Its read-aloud voice may use a system or online service with separate costs; it is independent of the Kokoro text-reading task."
   ]
 }

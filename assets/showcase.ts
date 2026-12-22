@@ -8,22 +8,22 @@ export const showcase = [
   },
   {
     id: 'mesamariposa', slug: 'iyer', beat: 'records-trim',
-    hook: 'A vinyl recording with two taps too many',
-    description: 'Ravi hears two taps at the start of his favourite record. Open the editor from his Core and trim the recording right in the browser.',
+    hook: 'Keep the music, lose the count-in',
+    description: 'Ravi edits sound for a living. Try trimming the two taps from this sample recording in your browser, then compare the start.',
   },
   {
     id: 'studio-loft', slug: 'valdivia', beat: 'loft-wall',
-    hook: 'Three papers, one shade of red',
-    description: 'Ximena is picking paper for a poster she hasn’t released yet. She makes the proofs on her own Core. Which would you print?',
+    hook: 'Same artwork. Which paper?',
+    description: 'Compare three illustrated paper samples for Ximena’s poster. She uses ComfyUI on her Core to explore texture ideas before choosing real materials.',
   },
   {
     id: 'aurora', slug: 'halvorsen', beat: 'living-scene',
     hook: 'Movie night without a cloud account',
-    description: 'The opening credits are about to roll. Try the scene Mats set up on his Core to close the curtains and dim the lights in one tap.',
+    description: 'Mats has a routine for movie night. Preview one tap that closes the curtains, dims the lights and starts the film.',
   },
   {
     id: 'seraphine', slug: 'brennan', beat: 'office-tuning',
-    hook: 'A piano, two receipts and a missing date',
-    description: 'The piano sounds a little flat. Sally keeps the tuner’s receipts on her Core in the library. Try searching for “tuning”.',
+    hook: 'Who last tuned Jean’s piano?',
+    description: 'Jean rehearses for Friday’s recital. Search “tuning” in the sample Paperless-ngx archive, then help John check the latest firm and date before calling.',
   },
 ] as const;

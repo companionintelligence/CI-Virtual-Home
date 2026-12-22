@@ -1,0 +1,37 @@
+family_slug,batch,family,house_id,home,cast,stops,scene_video_scripts,character_ad_scripts,film_scripts,copy_status,recorded_media_status,current_review
+brennan,1,Brennan,seraphine,Winthrop,Sally; John; Steve; Jean,27,10,4,1,Source copy updated,Pending re-render and audiovisual review,../priority-family-copy-update-2026-12-17/README.md
+brennan-hollin,2,Brennan,bgfamily,Stone Gable House,Sally; John; Steve; Jean,26,10,4,1,Source copy updated,Pending re-render and audiovisual review,../family-copy-update-batch-02-2026-12-18/brennan-hollin.md
+brennan-merrow,2,Brennan,familyhouse-nora,Split-Level Family House,Sally; John; Steve; Jean,28,10,4,1,Source copy updated,Pending re-render and audiovisual review,../family-copy-update-batch-02-2026-12-18/brennan-merrow.md
+adeniran,2,Adeniran,asymmetry,Modern Asymmetry House,Folake; Kunle; Tobi; Ife,24,10,4,1,Source copy updated,Pending re-render and audiovisual review,../family-copy-update-batch-02-2026-12-18/adeniran.md
+kovacs,2,Kovacs,mediterranean,Mediterranean Villa,Eszter; Gabor; Bence; Reka,24,10,4,1,Source copy updated,Pending re-render and audiovisual review,../family-copy-update-batch-02-2026-12-18/kovacs.md
+haddad,2,Haddad,epiphany,Epiphany,Dalia; Samir; Yasmin,25,10,3,1,Source copy updated,Pending re-render and audiovisual review,../family-copy-update-batch-02-2026-12-18/haddad.md
+iyer,1,Iyer,mesamariposa,Villa Mesa Mariposa,Meenakshi; Ravi; Arjun; Kavya,25,10,4,1,Source copy updated,Pending re-render and audiovisual review,../priority-family-copy-update-2026-12-17/README.md
+tesfaye,3,Tesfaye,mirage,The Mirage,Hana; Dawit; Selam; Bruk,23,10,4,1,Source copy updated,Pending re-render and audiovisual review,../family-copy-update-batch-03-2026-12-18/tesfaye.md
+moreau,3,Moreau,modernhouse1,Modern Studio House,Claire; Etienne; Hugo; Lea,24,10,4,1,Source copy updated,Pending re-render and audiovisual review,../family-copy-update-batch-03-2026-12-18/moreau.md
+quintero,3,Quintero,cocoon,Cocoon,Marisol; Andres; Camila; Mateo,24,10,4,1,Source copy updated,Pending re-render and audiovisual review,../family-copy-update-batch-03-2026-12-18/quintero.md
+nguyen,3,Nguyen,modernhome-nora,Black Tower Modern,Linh; Duc; Mai; Bao,24,10,4,1,Source copy updated,Pending re-render and audiovisual review,../family-copy-update-batch-03-2026-12-18/nguyen.md
+hwang,3,Hwang,palnknoll,Palm Knoll,Minjung; Jiho; Yuna,24,10,3,1,Source copy updated,Pending re-render and audiovisual review,../family-copy-update-batch-03-2026-12-18/hwang.md
+kamau,4,Kamau,gardennook,Garden Nook,Wanjiru; Juma; Zuri,24,10,2,1,Source copy updated,Pending re-render and audiovisual review,../family-copy-update-batch-04-2026-12-18/kamau.md
+chaudhry,1,Chaudhry,lakecabin,Lake Cabin,Noor; Imran; Zara,23,10,2,1,Source copy updated,Pending re-render and audiovisual review,../priority-family-copy-update-2026-12-17/README.md
+petrov,4,Petrov,newcrest,Newcrest House,Elena; Nikolai; Mila,23,10,2,1,Source copy updated,Pending re-render and audiovisual review,../family-copy-update-batch-04-2026-12-18/petrov.md
+cardoso,4,Cardoso,starter18k,Grey Starter Cottage,Beatriz; Tiago; Leo,24,10,3,1,Source copy updated,Pending re-render and audiovisual review,../family-copy-update-batch-04-2026-12-18/cardoso.md
+whitaker,4,Whitaker,familyhome,Yellow Family Home,Hannah; Callum; Nell; Alfie,24,10,3,1,Source copy updated,Pending re-render and audiovisual review,../family-copy-update-batch-04-2026-12-18/whitaker.md
+hovsepian,4,Hovsepian,bghouse-olcia,Twin Gable House,Araxi; Hagop; Nare,24,10,3,1,Source copy updated,Pending re-render and audiovisual review,../family-copy-update-batch-04-2026-12-18/hovsepian.md
+nwachukwu,5,Nwachukwu,cutestarter,Cute Starter Cottage,Ngozi; Emeka; Chidi,24,10,3,1,Source copy updated,Pending re-render and audiovisual review,../family-copy-update-batch-05-2026-12-18/nwachukwu.md
+dekker,5,Dekker,onestory,Blue Dormer Cottage,Willem; Greet; Joris,23,10,3,1,Source copy updated,Pending re-render and audiovisual review,../family-copy-update-batch-05-2026-12-18/dekker.md
+watanabe,5,Watanabe,riverbend,Riverbend Drive,Yoshiko; Haruo; Emi; Kenji; Sora,24,10,4,1,Source copy updated,Pending re-render and audiovisual review,../family-copy-update-batch-05-2026-12-18/watanabe.md
+halvorsen,1,Halvorsen,aurora,Aurora,Ingrid; Mats,22,10,2,1,Source copy updated,Pending re-render and audiovisual review,../priority-family-copy-update-2026-12-17/README.md
+rahimi,5,Rahimi,modernhouse-nora,Modern Pavilion,Parisa; Kian,23,10,2,1,Source copy updated,Pending re-render and audiovisual review,../family-copy-update-batch-05-2026-12-18/rahimi.md
+salazar,5,Salazar,payorote,Payorote,Valeria; Rafael,23,10,2,1,Source copy updated,Pending re-render and audiovisual review,../family-copy-update-batch-05-2026-12-18/salazar.md
+adler,6,Adler,sunnyhome,Sunny Home,Ruth; Noam,24,10,2,1,Source copy updated,Pending re-render and audiovisual review,../family-copy-update-batch-06-2026-12-18/adler.md
+banerjee,6,Banerjee,palms,The Palms,Ananya; Rohan,23,10,2,1,Source copy updated,Pending re-render and audiovisual review,../family-copy-update-batch-06-2026-12-18/banerjee.md
+jankowski,6,Jankowski,neweco,New Eco House,Agnieszka; Tomasz,23,10,2,1,Source copy updated,Pending re-render and audiovisual review,../family-copy-update-batch-06-2026-12-18/jankowski.md
+tuala,6,Tuala,flowerycottage,Flowery Cottage,Malia; Sione,22,10,2,1,Source copy updated,Pending re-render and audiovisual review,../family-copy-update-batch-06-2026-12-18/tuala.md
+gill,6,Gill,valleyview,Valley-View Villa,Harpreet; Jaswinder,24,10,2,1,Source copy updated,Pending re-render and audiovisual review,../family-copy-update-batch-06-2026-12-18/gill.md
+mbatha,7,Mbatha,vanilla,Vanilla House,Thandi; Sipho,23,10,2,1,Source copy updated,Pending re-render and audiovisual review,../family-copy-update-batch-07-2026-12-18/mbatha.md
+valdivia,1,Valdivia,studio-loft,Warehouse Loft,Zaid; Ximena,30,10,2,1,Source copy updated,Pending re-render and audiovisual review,../priority-family-copy-update-2026-12-17/README.md
+tehrani,7,Tehrani,city-one-bed,City One-Bedroom,Nasrin; Saeed,29,10,2,1,Source copy updated,Pending re-render and audiovisual review,../family-copy-update-batch-07-2026-12-18/tehrani.md
+steyn,7,Steyn,two-bed-flat,Two-Bedroom Flat,Lindiwe; Matthias; Tamsin,29,10,3,1,Source copy updated,Pending re-render and audiovisual review,../family-copy-update-batch-07-2026-12-18/steyn.md
+voss,7,Voss,corner-penthouse,Corner Penthouse,Esperanza; Takumi; Anouk; Yara,28,10,4,1,Source copy updated,Pending re-render and audiovisual review,../family-copy-update-batch-07-2026-12-18/voss.md
+penhallow,7,Penhallow,garden-flat,Garden Flat,Wilfred; Anwen; Petra,29,10,3,1,Source copy updated,Pending re-render and audiovisual review,../family-copy-update-batch-07-2026-12-18/penhallow.md
+rademaker,8,Rademaker,walkup-duplex,Walk-up Duplex,Fernanda; Chike; Ayaan; Dmitri,27,10,4,1,Source copy updated,Pending re-render and audiovisual review,../family-copy-update-batch-08-2026-12-19/rademaker.md

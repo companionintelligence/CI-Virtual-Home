@@ -997,6 +997,15 @@
 <polygon points="1014.5,1446.2 1031.8,1456.2 1031.8,1158.7 1014.5,1148.7" fill="#b9b6af"   />
 <polygon points="1037.4,1135.5 1054.6,1145.5 1031.8,1158.7 1014.5,1148.7" fill="#e2ded5"   />
 </g>
+<g data-item="wall-art">
+<polygon points="1900.9,942.6 1864.7,963.5 1864.7,932.2 1900.9,911.3" fill="#7d7163" stroke="#6c6155" stroke-width="0.44"  />
+<polygon points="1862.9,962.5 1864.7,963.5 1864.7,932.2 1862.9,931.1" fill="#a1917e" stroke="#6c6155" stroke-width="0.44"  />
+<polygon points="1899.1,910.2 1900.9,911.3 1864.7,932.2 1862.9,931.1" fill="#c4b19a" stroke="#6c6155" stroke-width="0.44"  />
+<polygon points="1899.3,941.7 1866.8,960.5 1866.8,933.4 1899.3,914.6" fill="#91949a" stroke="#7c8084" stroke-width="0.44"  />
+<polygon points="1866.1,960.1 1866.8,960.5 1866.8,933.4 1866.1,933.0" fill="#b9bec5" stroke="#7c8084" stroke-width="0.44"  />
+<polygon points="1898.6,914.2 1899.3,914.6 1866.8,933.4 1866.1,933.0" fill="#e2e8f0" stroke="#7c8084" stroke-width="0.44"  />
+<circle cx="1886.7" cy="934.4" r="5.22" fill="#cf8f2e" stroke="#875d1e" stroke-width="0.44" />
+</g>
 <g data-item="bicycle">
 <polygon points="1561.0,1227.9 1534.7,1243.0 1534.7,1189.3 1561.0,1174.1" fill="#86827e" stroke="#65615f" stroke-width="0.44"  />
 <polygon points="1534.7,1243.0 1456.5,1197.9 1456.5,1144.1 1534.7,1189.3" fill="#a8a29e" stroke="#65615f" stroke-width="0.44"  />
@@ -1166,6 +1175,15 @@
 <polygon points="1636.7,1324.9 1632.2,1327.5 1632.2,1275.3 1636.7,1272.6" fill="#c4c2bd" stroke="#a7a6a1" stroke-width="0.44"  />
 <polygon points="1632.2,1327.5 1510.8,1257.4 1510.8,1205.2 1632.2,1275.3" fill="#efede6" stroke="#a7a6a1" stroke-width="0.44"  />
 <polygon points="1515.3,1202.6 1636.7,1272.6 1632.2,1275.3 1510.8,1205.2" fill="#f1efe8" stroke="#a7a6a1" stroke-width="0.44"  />
+</g>
+<g data-item="wall-art">
+<polygon points="1737.2,1037.2 1701.0,1058.1 1701.0,1026.7 1737.2,1005.8" fill="#7d7163" stroke="#6c6155" stroke-width="0.44"  />
+<polygon points="1699.2,1057.0 1701.0,1058.1 1701.0,1026.7 1699.2,1025.7" fill="#a1917e" stroke="#6c6155" stroke-width="0.44"  />
+<polygon points="1735.4,1004.8 1737.2,1005.8 1701.0,1026.7 1699.2,1025.7" fill="#c4b19a" stroke="#6c6155" stroke-width="0.44"  />
+<polygon points="1735.6,1036.3 1703.0,1055.1 1703.0,1027.9 1735.6,1009.1" fill="#91949a" stroke="#7c8084" stroke-width="0.44"  />
+<polygon points="1702.3,1054.7 1703.0,1055.1 1703.0,1027.9 1702.3,1027.5" fill="#b9bec5" stroke="#7c8084" stroke-width="0.44"  />
+<polygon points="1734.9,1008.7 1735.6,1009.1 1703.0,1027.9 1702.3,1027.5" fill="#e2e8f0" stroke="#7c8084" stroke-width="0.44"  />
+<circle cx="1722.9" cy="1028.9" r="5.22" fill="#cf8f2e" stroke="#875d1e" stroke-width="0.44" />
 </g>
 <g data-item="flatweave-rug">
 <polygon points="2080.6,1294.9 1972.0,1357.6 1972.0,1356.9 2080.6,1294.3" fill="#5f5342" stroke="#514839" stroke-width="0.44"  />

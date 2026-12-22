@@ -127,7 +127,7 @@ export function fleetMetrics(stories: Story[], ctx: Ctx, opts: { complete: boole
   const flagship = (slug: string): boolean => ctx.castBySlug.get(slug)?.flagship === true;
   unique('fleet-unique', 'Surname', duplicates(stories.map((s) => [norm(s.family.surname), s.slug]), flagship));
   unique('fleet-unique', 'Address place', duplicates(stories.map((s) => [norm(s.family.address.place), s.slug])));
-  unique('fleet-unique', 'Companion name', duplicates(stories.flatMap((s) => s.members.filter((m) => m.companion).map((m) => [norm(m.companion!.name), s.slug] as [string, string])), flagship));
+  unique('fleet-unique', 'Companion name', duplicates(stories.flatMap((s) => s.members.flatMap((m) => m.companion?.name ? [[norm(m.companion.name), s.slug] as [string, string]] : [])), flagship));
   unique('fleet-unique', 'Beat title outside the ftue', duplicates(stories.flatMap((s) => {
     const ftue = new Set(s.chapters.filter((c) => c.kind === 'ftue').map((c) => c.id));
     return s.beats.filter((b) => !ftue.has(b.chapter)).map((b) => [norm(b.popup.title), `${s.slug}/${b.id}`] as [string, string]);

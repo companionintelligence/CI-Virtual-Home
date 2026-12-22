@@ -1,5 +1,4 @@
 #!/usr/bin/env -S node --experimental-strip-types
-// @check-house quick
 // @check-house node-test
 // Authoring provenance only: raw TS, vendored THREE, no build, browser or GPU.
 import assert from 'node:assert/strict';

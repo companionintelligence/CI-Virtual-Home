@@ -25,14 +25,8 @@
       "colour": "chart-1",
       "archetype": "organiser",
       "companion": {
-        "name": "Marmalade",
         "runtime": "Hermes",
         "job": "Looks up the papers Willem connects and drafts short messages for him.",
-        "personality": [
-          "calm",
-          "patient",
-          "thorough"
-        ],
         "voice": "v-warm-f",
         "memory": true,
         "limits": "Looks up and drafts only. Willem reads and sends every message."
@@ -47,17 +41,11 @@
       "colour": "chart-2",
       "archetype": "host",
       "companion": {
-        "name": "Parsley",
         "runtime": "OpenClaw",
-        "job": "Opens web pages in its own browser and fills in the forms Greet lists.",
-        "personality": [
-          "cheerful",
-          "curious",
-          "quick"
-        ],
+        "job": "Prepares shopping baskets in its browser from the lists Greet supplies.",
         "voice": "v-bright-f",
         "memory": false,
-        "limits": "Fills in forms only. Greet checks each one and pays for it herself."
+        "limits": "Prepares baskets only. Greet checks the items and pays herself."
       }
     },
     {
@@ -86,7 +74,7 @@
       "id": "joris",
       "kind": "room",
       "room": "bedroom",
-      "title": "Joris in the guest room"
+      "title": "Joris’s stories and notes"
     },
     {
       "id": "kitchen",
@@ -252,13 +240,13 @@
         "framing": "medium"
       },
       "popup": {
-        "title": "Marmalade says good morning",
-        "body": "Willem stands by the shelf and messages the agent he named Marmalade. Marmalade answers from the Core.",
+        "title": "Willem says good morning",
+        "body": "Willem stands by the shelf and messages the agent on the Core. He reads its reply.",
         "note": "Messages pass through the chat service you choose."
       },
       "say": {
         "speaker": "willem",
-        "text": "Good morning, Willem. I am Marmalade."
+        "text": "Good morning, Willem. What would you like to find?"
       },
       "film": true
     },
@@ -275,7 +263,7 @@
         ]
       },
       "service": "google-photos",
-      "capability": "back up, search and organise your family photos and videos",
+      "capability": "back up, search and organize your family photos and videos",
       "anchor": {
         "role": "couch",
         "room": "living",
@@ -292,7 +280,8 @@
         "chips": [
           "Immich",
           "alternative to Google Photos"
-        ]
+        ],
+        "note": "Immich’s first start takes a while."
       },
       "film": true
     },
@@ -309,7 +298,7 @@
         ]
       },
       "service": "icloud",
-      "capability": "your files, calendar and contacts on your own Core, synced to your devices",
+      "capability": "store files, calendars and contacts on your Core, with device sync configured",
       "anchor": {
         "role": "couch",
         "room": "living",
@@ -320,12 +309,13 @@
         "side": "left"
       },
       "popup": {
-        "title": "A neighbour’s number on both phones",
-        "body": "Greet adds a neighbour’s number to their shared address book. Nextcloud syncs it from the Core to Willem’s phone too.",
+        "title": "A neighbor’s number on both phones",
+        "body": "Greet adds a neighbor’s number to their shared Nextcloud address book. It reaches Willem’s phone through his connected contacts app.",
         "chips": [
           "Nextcloud",
           "alternative to iCloud"
-        ]
+        ],
+        "note": "Requires Contacts sharing and connected phone clients."
       }
     },
     {
@@ -425,7 +415,7 @@
       },
       "popup": {
         "title": "What does the honey label say?",
-        "body": "A neighbour brings back a jar of honey from a trip. Joris types the label into LibreTranslate. It translates locally using models downloaded once.",
+        "body": "A neighbor brings back a jar of honey from a trip. Joris types the label into LibreTranslate. It translates locally using models downloaded once.",
         "chips": [
           "LibreTranslate",
           "alternative to Google Translate"
@@ -540,11 +530,12 @@
       },
       "popup": {
         "title": "Time to check the loaf",
-        "body": "Greet tends the garden while the bread bakes. When it’s time to check the loaf, Willem’s n8n workflow sends a reminder through ntfy to her phone.",
+        "body": "Greet tends the garden while bread bakes. When the timer ends, Willem’s n8n workflow sends her an ntfy reminder to check the loaf.",
         "chips": [
           "n8n",
           "alternative to Zapier"
-        ]
+        ],
+        "note": "Requires a configured timer and ntfy phone subscription; push settings vary."
       }
     },
     {
@@ -575,11 +566,12 @@
       },
       "popup": {
         "title": "Friday’s harvest assembly",
-        "body": "By the fridge, Greet adds the harvest assembly to the family calendar. Baikal syncs it to Willem’s phone so he knows when to be at school.",
+        "body": "By the fridge, Greet adds Friday’s harvest assembly in her calendar app, connected to Baikal. Willem’s synced phone shows when to be at school.",
         "chips": [
           "Baikal",
           "alternative to Google Calendar"
-        ]
+        ],
+        "note": "Both phones connect to the shared Baikal calendar."
       }
     },
     {
@@ -662,7 +654,7 @@
         "id": "ci-memory",
         "replaces": []
       },
-      "capability": "keeps your digital life on your own disk, so your agents know your context",
+      "capability": "stores the information you choose to connect for your agents to use",
       "anchor": {
         "role": "dining-table",
         "fallback": [
@@ -678,7 +670,7 @@
       },
       "popup": {
         "title": "When was the oven serviced?",
-        "body": "Willem asks Marmalade about the oven’s last service. He checks the answer against the letters he connected to Companion Memory.",
+        "body": "Willem asks the agent about the oven’s last service. He checks the answer against the letters he connected to Companion Memory.",
         "chips": [
           "Companion Memory"
         ],
@@ -758,7 +750,7 @@
       },
       "popup": {
         "title": "Sweet peas go in the basket",
-        "body": "Greet keeps her seed list in Jotty. Parsley reads it in its browser and fills the basket. Greet checks the sweet peas and beans before paying herself.",
+        "body": "Greet gives the agent her Jotty seed list. It prepares a basket in its browser. She checks the sweet peas and beans, then pays herself.",
         "chips": [
           "Jotty",
           "alternative to Todoist"
@@ -827,7 +819,7 @@
       },
       "popup": {
         "title": "Willem sends the pool note himself",
-        "body": "By the pool, Willem asks Marmalade to draft a note to the pool service about the autumn cover. Willem reads it and sends it himself.",
+        "body": "By the pool, Willem asks the agent to draft a note to the pool service about the autumn cover. Willem reads it and sends it himself.",
         "chips": [
           "Hermes"
         ],
@@ -855,19 +847,19 @@
     }
   ],
   "closing": {
-    "body": "Your paperwork, pictures and recipes can live on a Companion Core at home. Browse the Companion Hub store and pick your first apps.",
+    "body": "Keep your family’s paperwork, pictures and lists close to home. See how Companion Core can fit into your day.",
     "cta": {
       "label": "See Companion Core",
       "url": "https://ci.computer/core"
     }
   },
   "notes": [
-    "No TV and no desk in this home: the media beats sit on the couch (Immich, Nextcloud contacts, Audiobookshelf), and Willem works at the dining table. The guest bedroom has a bed, a wall hanging and a chest, no desk.",
-    "Joris has no companion and no agent chat: his beats are Audiobookshelf, LibreTranslate and Obsidian only. The tablet is never named; Joris is simply on the bed.",
-    "Companion Memory is first named in dining-service, a film beat; ftue-pick does not name it. Marmalade is Hermes with memory true; the chat-service note rides on every Hermes beat.",
-    "garden-seeds: Parsley (OpenClaw) fills a basket, Greet checks and pays for it herself; carries the OpenClaw website note; no key or model is mentioned.",
-    "monetr: Willem types the figures himself, no bank link, no advice. Immich beat carries the slow first start. Crash reports are not mentioned; no beat says nothing leaves the Core.",
-    "ntfy (kitchen-loaf) is a Core timer Willem set, sent to Greet's phone, no iOS relay claim. The exact tail sits on the Core, not in a rented X is used once (dining-receipts); the photo cloud line once.",
+    "Immich and contacts use the sofa; mStream uses the nook loveseat. Audiobookshelf uses the guest bed. The bee-project shot faces the primary bedroom. Willem works at the dining table; no TV or desk is named.",
+    "Joris has no companion or agent chat. He uses Audiobookshelf, LibreTranslate and Obsidian; no tablet or desk prop is named.",
+    "Companion Memory first appears in dining-service, a film beat. Willem connects the letters and checks the answer. Agent-message notes retain the chosen chat service’s network boundary.",
+    "In garden-seeds, Greet supplies her Jotty list. OpenClaw prepares a basket in its browser; she checks and pays. Preserve the website-internet note. Shop access remains household setup.",
+    "Willem enters monetr figures himself, with no bank link or advice. Immich’s card includes its first-start note. No caption promises that nothing leaves the Core.",
+    "Willem’s timer triggers the n8n/ntfy loaf reminder. Delivery needs a subscribed phone and suitable push settings; no phone OS, oven sensor or all-local delivery is claimed.",
     "joris-windmill: Audiobookshelf, replaces Audible only. Joris starts a new story. Willem listens to the family’s own choir recording through mStream."
   ]
 }

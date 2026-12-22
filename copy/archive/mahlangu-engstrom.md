@@ -17,24 +17,18 @@ Script source `content/families-retired/mahlangu-engstrom.json`
 
 - **Work** counselor with a private practice
 
-**Nomsa** · Hermes
+**Agent** · Hermes
 
 - **Job** Drafts appointment reminders for Thandi to send. Times only.
-- **[Trait 1](../shared.md#gentle-dca13388)** gentle
-- **[Trait 2](../shared.md#calm-2b4b2ead)** calm
-- **[Trait 3](../shared.md#patient-2295ff7a)** patient
 - **Limits** Times only. Thandi sends every message.
 
 ### Nils · 57 · partner
 
 - **Work** coaches a youth five-a-side team
 
-**Tully** · OpenClaw
+**Agent** · OpenClaw
 
 - **Job** Opens Vikunja in its own browser and lines up the weekend team rota.
-- **[Trait 1](../shared.md#dry-b755cb24)** dry
-- **[Trait 2](../shared.md#calm-2b4b2ead)** calm
-- **[Trait 3](../shared.md#wry-bd01051d)** wry
 - **Limits** Lines up a rota. Nils confirms with parents.
 
 ## Tour script
@@ -95,7 +89,7 @@ Script source `content/families-retired/mahlangu-engstrom.json`
 - **Headline** Nomsa says hello
 - **Caption** Thandi messages the agent she named Nomsa. Nomsa answers, and the Core is running.
 - **[Note](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
-- **Dialogue · Nomsa** Hello, Thandi. Nomsa here. Shall we begin?
+- **Dialogue · Agent** Hello, Thandi. Nomsa here. Shall we begin?
 
 ### Chapter 2
 
@@ -167,7 +161,7 @@ Script source `content/families-retired/mahlangu-engstrom.json`
 
 - **Headline** Nomsa drafts the day's reminders
 - **Caption** Thandi asks Nomsa for tomorrow's reminders. Nomsa drafts one message per appointment, with the time only. Thandi reads each and sends it herself.
-- **Dialogue · Nomsa** Drafts ready. Times only. Please check each one.
+- **Dialogue · Agent** Drafts ready. Times only. Please check each one.
 
 #### 14 · Thandi
 
@@ -208,7 +202,7 @@ Script source `content/families-retired/mahlangu-engstrom.json`
 - **Caption** Nils reads out the weekend's pitch slots. Tully opens Vikunja in its own browser and lines up the rota. Nils confirms with the parents himself.
 - **[Chip 1](../shared.md#vikunja-7359a444)** Vikunja
 - **[Chip 2](../shared.md#replaces-todoist-9f91d5c0)** replaces Todoist
-- **Dialogue · Tully** Rota lined up. Please check the slots.
+- **Dialogue · Agent** Rota lined up. Please check the slots.
 
 #### 18 · Nils
 

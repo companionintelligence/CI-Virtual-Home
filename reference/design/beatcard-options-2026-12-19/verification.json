@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-19",
+  "canonicalCommit": "9469f73ccfd9498d2e009604c4a4833ebd6b78a9",
+  "canonicalFilesMatchUpstream": 8,
+  "options": 3,
+  "desktopAndMobileRenders": 6,
+  "moreAndDarkRenders": 12,
+  "pairedBoards": 3,
+  "typeRoles": [
+    "label",
+    "body",
+    "title"
+  ],
+  "maxComputedTextSizesPerView": 3,
+  "viewportUnit": "svh",
+  "noPageOverflow": true,
+  "topAlignedCardActions": true,
+  "smallViewportChecks": 6,
+  "moreAndPrivacyWorking": true,
+  "fullscreenBrowserApi": true,
+  "canonicalStyleLint": "passed on consumer source; exact vendored canonical assets checked by hash",
+  "scene": "Fresh Rademaker ftue-hello 3D stills",
+  "deployed": false
+}

@@ -1,0 +1,143 @@
+{
+  "family": "tuala",
+  "resolutions": [
+    {
+      "id": "tuala-01",
+      "status": "copy-updated",
+      "change": "Removed both companion name/personality fields and digital naming from setup, greeting, review/reply narration, dialogue and notes. Actual software/human names, operational jobs/limits and stable IDs remain.",
+      "evidence": [
+        "members[0].companion",
+        "members[1].companion",
+        "beats[4].popup.body",
+        "beats[5].popup.title",
+        "beats[5].popup.body",
+        "beats[5].say.text",
+        "beats[8].popup.body",
+        "beats[19].popup.body",
+        "notes[3]"
+      ]
+    },
+    {
+      "id": "tuala-02",
+      "status": "claim-scoped",
+      "change": "Sione supplies the formula and sample values to Open WebUI and checks the local model's suggestion in Grist. Capability/note specify a configured local model without claiming automatic Grist access or guaranteed correctness.",
+      "evidence": [
+        "beats[7].capability",
+        "beats[7].popup.body",
+        "beats[7].popup.note"
+      ]
+    },
+    {
+      "id": "tuala-03",
+      "status": "claim-scoped",
+      "change": "Scoped n8n to workflows hosted on the Core. Its configured email input produces a packing list that Sione checks against source emails for print names and quantities; a short note retains input/output configuration requirements.",
+      "evidence": [
+        "beats[16].capability",
+        "beats[16].popup.body",
+        "beats[16].popup.note"
+      ]
+    },
+    {
+      "id": "tuala-04",
+      "status": "claim-scoped",
+      "change": "Malia imports a scan of her pencil fern, traces/sizes it and exports the print. A note scopes export destinations/session storage, and the outro describes illustration work without guaranteeing persistent Core drawing files.",
+      "evidence": [
+        "beats[17].popup.body",
+        "beats[17].popup.note",
+        "beats[21].popup.body",
+        "closing.body"
+      ]
+    },
+    {
+      "id": "tuala-05",
+      "status": "metadata-corrected",
+      "change": "Replaced the QA-based review exemption with an accurate evidence limitation. The garden author note now describes reference photography without inventing a plant species or changing the legacy ID/location.",
+      "evidence": [
+        "notes[5]",
+        "notes[7]"
+      ]
+    },
+    {
+      "id": "tuala-06",
+      "status": "copy-updated",
+      "change": "The closing invites exploration of Companion Core for illustration work, draft sites and the household list, matching the unchanged button and URL.",
+      "evidence": [
+        "closing.body",
+        "closing.cta"
+      ]
+    },
+    {
+      "id": "tuala-07",
+      "status": "claim-scoped",
+      "change": "Sione uses the draw.io sketch as a manual guide to group light widgets in GlassHome. A concise note scopes live controls to a connected controller and compatible lights; no automatic import or new app is claimed.",
+      "evidence": [
+        "beats[10].popup.body",
+        "beats[10].popup.note",
+        "notes[6]"
+      ]
+    },
+    {
+      "id": "B6-SH-01",
+      "status": "copy-updated",
+      "change": "Removed digital identities and traits while preserving cast, functional roles, runtime/voice/memory/approval values and legacy source IDs.",
+      "evidence": [
+        "members[0].companion",
+        "members[1].companion",
+        "beats[4].popup.body",
+        "beats[5].popup",
+        "beats[5].say.text",
+        "beats[8].popup.body",
+        "beats[19].popup.body",
+        "notes[3]"
+      ]
+    },
+    {
+      "id": "B6-SH-02",
+      "status": "claim-scoped",
+      "change": "Made model, scanned-drawing and email handoffs explicit. Added concise client, reminder, controller and save-location boundaries while retaining human review and existing disclosure notes.",
+      "evidence": [
+        "beats[7].popup",
+        "beats[9].capability",
+        "beats[9].popup",
+        "beats[10].popup",
+        "beats[11].popup.note",
+        "beats[16].capability",
+        "beats[16].popup",
+        "beats[17].popup",
+        "beats[19].popup",
+        "beats[21].popup.body"
+      ]
+    },
+    {
+      "id": "B6-SH-03",
+      "status": "copy-updated",
+      "change": "Aligned the invitation with the existing See Companion Core hardware CTA, preserving its label and destination.",
+      "evidence": [
+        "closing.body",
+        "closing.cta"
+      ]
+    },
+    {
+      "id": "B6-SH-04",
+      "status": "metadata-corrected",
+      "change": "Corrected the internal screenshot assurance and preserved warm named setup/outro participation. No app demo, new More control, spatial change or audiovisual approval was introduced.",
+      "evidence": [
+        "notes[5]",
+        "beats[0].popup",
+        "beats[1].popup",
+        "beats[2].popup",
+        "beats[21].popup"
+      ]
+    }
+  ],
+  "notes": [
+    "pnpm run story:validate -- tuala passed: 0 errors, 0 review, 0 warnings; 22 beats, 201 spoken film words, estimated film about 96 seconds.",
+    "Protected fields compared against /tmp/ci-batch06-copy-before.json: house/slug/fictional; cast identity/age/role/work/archetype; chapter/beat order and IDs; member/agent/approval/speaker; app/replaces/with/service; anchors/camera/emphasis; film flags; popup kinds, phone headers/rows/controls; detail presence; and CTA are unchanged.",
+    "All pre-existing popup disclosure notes remain exact. Authored chips are unchanged; existing secondary apps are named naturally in body copy or rendered through existing metadata. The source retains eight author notes and no More panels were added.",
+    "Wallos copy now uses American license spelling, an entered renewal date and a configured-delivery note. Joplin's note names the required connected clients/account while preserving the existing server-sync narration.",
+    "Local model selection/availability, private draft-page authentication, mailbox credentials/parser/output, light-controller/entities, reminder delivery, Joplin clients/accounts and Companion Memory retrieval remain real-setup Verify items. No app, account, model, licence or device was configured or tested.",
+    "Inkscape image/Hub persistence and a durable Core save destination remain unverified. Copy makes export explicit and no longer promises stored drawing files in the outro. No storage service, hardware prop or integration was added.",
+    "The parent owns generated views, bakes, manifests, timing, Desktop exports and audiovisual review. Captions/expanded UI and historical QA imagery do not establish operating household apps.",
+    "Phase-one source and this resolution JSON are final and frozen before the Voss audit."
+  ]
+}

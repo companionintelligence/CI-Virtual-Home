@@ -1,0 +1,49 @@
+[
+  {
+    "family": "nwachukwu",
+    "legacyAgentIdentities": 2,
+    "stopsContainingAgentNames": [
+      "ftue-hello",
+      "living-draft",
+      "kitchen-reply"
+    ]
+  },
+  {
+    "family": "dekker",
+    "legacyAgentIdentities": 2,
+    "stopsContainingAgentNames": [
+      "ftue-hello",
+      "dining-service",
+      "garden-seeds",
+      "garden-pool"
+    ]
+  },
+  {
+    "family": "watanabe",
+    "legacyAgentIdentities": 3,
+    "stopsContainingAgentNames": [
+      "ftue-hello",
+      "living-caption",
+      "emi-issue",
+      "kitchen-pickles"
+    ]
+  },
+  {
+    "family": "rahimi",
+    "legacyAgentIdentities": 2,
+    "stopsContainingAgentNames": [
+      "ftue-hello",
+      "office-quince",
+      "bed-strings"
+    ]
+  },
+  {
+    "family": "salazar",
+    "legacyAgentIdentities": 2,
+    "stopsContainingAgentNames": [
+      "ftue-hello",
+      "nook-aspen",
+      "loft-hazel"
+    ]
+  }
+]

@@ -43,8 +43,8 @@
 - **[Link](../shared.md#start-with-a78c1dbf)** Start with
 - **[Link](../shared.md#ngozi-18c2ab60)** Ngozi
 - **Text** Retired church treasurer.
-- **Text** Gingersnap
-- **Text** is Ngozi’s Hermes agent. Drafts Ngozi’s replies to the hall committee and her sister from short notes.
+- **[Text](../shared.md#hermes-agent-7d817284)** Hermes agent
+- **Text** . Drafts Ngozi’s replies to the hall committee and her sister from short notes.
 - **Text** Drafts only. Ngozi reads each draft and sends it herself.
 - **[H3](../shared.md#rented-before-on-the-core-now-9ba6aabf)** Rented before, on the Core now
 - **[Text](../shared.md#rented-before-984cc25e)** Rented before
@@ -62,16 +62,17 @@
 - **[Link](../shared.md#stirling-pdf-ebd60128)** Stirling-PDF
 - **[Text](../shared.md#the-living-room-82bbccbc)** The living room
 - **H3** A backup of the family files
-- **Text** On the first Saturday, Ngozi backs up the family files. Duplicati encrypts them on the Core before copying them to a local disk.
+- **Text** On the first Saturday, Ngozi runs her configured Duplicati backup. Selected family folders are encrypted and copied to a local disk.
 - **[Link](../shared.md#duplicati-def890a2)** Duplicati
 - **[Text](../shared.md#alternative-to-backblaze-2d4ce8ce)** alternative to Backblaze
+- **Text** Backup needs selected folders, a connected disk, encryption and a saved passphrase.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[Text](../shared.md#the-living-room-82bbccbc)** The living room
 - **H3** A change to the hall booking
-- **Text** Ngozi types three lines about the new booking. Gingersnap drafts a reply using the Core’s local model. Ngozi reads it on the loveseat and sends it herself.
+- **Text** Ngozi types three lines about the new booking. Her agent drafts a reply on the Core’s local model. Ngozi reads it on the loveseat and sends it herself.
 - **[Link](../shared.md#hermes-66e0988d)** Hermes
 - **[Text](../shared.md#scripted-fd4f9ff2)** Scripted
-- **Text** Gingersnap: “The draft reply is ready. Please read it through before you send it.”
+- **Text** Agent: “The draft reply is ready. Please read it through before you send it.”
 - **[Text](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** One day left on the warranty
@@ -85,12 +86,12 @@
 - **[Text](../shared.md#alternative-to-ynab-5025dff4)** alternative to YNAB
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** An agenda for the hall committee
-- **Text** Ngozi opens LibreOffice in her browser to draft the hall committee’s agenda. She saves the document on the Core.
+- **Text** Ngozi drafts the hall committee’s agenda in LibreOffice in her browser. She saves it on the Core, then exports and downloads a PDF.
 - **[Link](../shared.md#libreoffice-4aa3f3b3)** LibreOffice
 - **[Text](../shared.md#alternative-to-microsoft-office-0bca5616)** alternative to Microsoft Office
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** One file for the committee
-- **Text** The hall booking has a new date. Ngozi puts the confirmation behind the agenda in Stirling-PDF. She sends the committee one file for the meeting.
+- **Text** After the booking date changes, Ngozi uploads both PDFs to Stirling-PDF. She merges agenda then confirmation, downloads the file and sends it to the committee.
 - **[Link](../shared.md#stirling-pdf-ebd60128)** Stirling-PDF
 - **[Text](../shared.md#alternative-to-adobe-acrobat-334ba715)** alternative to Adobe Acrobat
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
@@ -106,8 +107,8 @@
 - **[Link](../shared.md#start-with-a78c1dbf)** Start with
 - **[Link](../shared.md#emeka-5dd0fbea)** Emeka
 - **Text** Retired bus driver, cooks and grows tomatoes.
-- **Text** Crumpet
-- **Text** is Emeka’s Hermes agent. Turns Emeka’s quick notes into short messages for the neighbours and the parish council.
+- **[Text](../shared.md#hermes-agent-7d817284)** Hermes agent
+- **Text** . Turns Emeka’s quick notes into short messages for the neighbours and the parish council.
 - **Text** Drafts only. Emeka reads each draft and sends it himself.
 - **[H3](../shared.md#rented-before-on-the-core-now-9ba6aabf)** Rented before, on the Core now
 - **[Text](../shared.md#rented-before-984cc25e)** Rented before
@@ -133,10 +134,10 @@
 - **[Link](../shared.md#kitchenowl-91722405)** KitchenOwl
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** The bus shelter needs a bench
-- **Text** Emeka tells Crumpet about the missing bench. Crumpet drafts a note to the parish council. Emeka reads it at the counter and sends it himself.
+- **Text** Emeka tells his agent about the missing bench. It drafts a note to the parish council. Emeka reads it at the counter and sends it himself.
 - **[Link](../shared.md#hermes-66e0988d)** Hermes
 - **[Text](../shared.md#scripted-fd4f9ff2)** Scripted
-- **Text** Crumpet: “The note is short and polite. Change a word if you like, then send it.”
+- **Text** Agent: “The note is short and polite. Change a word if you like, then send it.”
 - **[Text](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** Emeka cooks to his own music
@@ -146,13 +147,14 @@
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **Text** Out the back door
 - **H3** Who took the ripe tomatoes?
-- **Text** Who’s been at the tomatoes? Emeka chose Frigate over Ring to record patio footage on his Core. A squirrel fills the frame.
+- **Text** Emeka reviews patio footage in Frigate on the Core. A squirrel fills the frame by the tomatoes.
 - **[Link](../shared.md#frigate-744634a2)** Frigate
 - **[Text](../shared.md#alternative-to-ring-3d4a4c1e)** alternative to Ring
+- **Text** Requires a compatible IP camera and configured recording storage.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **Text** Out the back door
 - **H3** A job for the tallest tomatoes
-- **Text** The tallest tomato plant leans over the deck. Emeka adds canes to his garden checklist in Jotty. Chidi finds enough string for all three plants.
+- **Text** The tallest tomato plant leans over the patio. Emeka adds canes to his garden checklist in Jotty. Chidi finds enough string for all three plants.
 - **[Link](../shared.md#jotty-715d6249)** Jotty
 - **[Text](../shared.md#alternative-to-todoist-1aaf6431)** alternative to Todoist
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
@@ -183,9 +185,10 @@
 - **[Text](../shared.md#alternative-to-audible-9e4e760b)** alternative to Audible
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** Chidi hears the chapter read aloud
-- **Text** On the rug by the toy box, Chidi settles into a chapter, and Koodo Reader reads it aloud. The family’s ebooks sit in one library on the Core.
+- **Text** Chidi settles on the rug by the toy box. Koodo Reader reads aloud from the family’s configured Core library.
 - **[Link](../shared.md#koodo-reader-d473d3e0)** Koodo Reader
 - **[Text](../shared.md#alternative-to-kindle-8c86e5ad)** alternative to Kindle
+- **[Text](../shared.md#core-storage-needs-a-configured-data-s-35280115)** Core storage needs a configured data source; sync licensing varies by installed version.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** Grandpa’s tortoise stories play again
 - **Text** After school, Chidi stretches out on his bed. He picks a recording from the family collection in mStream. Grandpa’s tortoise has another trick to try.
@@ -312,7 +315,7 @@
 - **[Link](../shared.md#next-family-540b4600)** Next family
 - **[Link](../shared.md#the-dekker-family-0d0ac0db)** The Dekker family
 - **[H2](../shared.md#signoff-text)** UnCloud your life.
-- **Text** Keep receipts, family photos and favourite stories on a Companion Core at home. Browse the Companion Hub store and pick your first apps.
+- **Text** Explore Companion Core for your family’s receipts, photos and favorite stories at home.
 - **[Link](../shared.md#compare-alternatives)** Compare alternatives
 - **[Link](../shared.md#core-cta)** See Companion Core
 - **[Link](../shared.md#open-the-picture-at-full-size-f0d3b002)** Open the picture at full size

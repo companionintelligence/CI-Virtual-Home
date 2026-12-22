@@ -25,7 +25,7 @@
 - **[Link](../shared.md#core-cta)** See Companion Core
 - **[Text](../shared.md#the-tour-draws-the-home-in-3d-in-your-55667faf)** The tour draws the home in 3D in your browser.
 - **[H2](../shared.md#gallery-family)** Meet the family
-- **Text** Marisol manages a clinic office and Andres works in devops. Camila, ten, and Mateo, seven, each have a room upstairs. One Companion Core on the living room mantel serves all four.
+- **Text** Marisol manages a clinic office and Andres works in devops. Camila, ten, and Mateo, seven, each have a room upstairs. Across their week, one Core on the living room mantel holds schoolwork, family photos and home projects.
 - **[Link](../shared.md#m-08f27188)** M
 - **[Link](../shared.md#marisol-da77eba3)** Marisol
 - **[Link](../shared.md#organiser-ed385c36)** Organiser
@@ -46,8 +46,8 @@
 - **[Link](../shared.md#start-with-a78c1dbf)** Start with
 - **[Link](../shared.md#marisol-da77eba3)** Marisol
 - **Text** Clinic office manager.
-- **Text** Willow
-- **Text** is Marisol’s Hermes agent. Drafts Marisol’s replies to the school and the swim club from her notes.
+- **[Text](../shared.md#hermes-agent-7d817284)** Hermes agent
+- **Text** . Drafts Marisol’s replies to the school and the swim club from her notes.
 - **Text** Drafts only. Marisol reads every message and sends it herself.
 - **[H3](../shared.md#rented-before-on-the-core-now-9ba6aabf)** Rented before, on the Core now
 - **[Text](../shared.md#rented-before-984cc25e)** Rented before
@@ -62,7 +62,7 @@
 - **[Link](../shared.md#vaultwarden-579e4d52)** VaultWarden
 - **Text** Living and family rooms
 - **H3** Marisol blocks out her shifts
-- **Text** On Saturday morning, from the chesterfield, Marisol blocks out her clinic shifts. Companion Planning keeps the time blocks in one local file on the Core.
+- **Text** From the chesterfield on Saturday morning, Marisol blocks out her clinic shifts in Companion Planning. Her time blocks stay on the Core.
 - **[Link](../shared.md#companion-planning-7916aff5)** Companion Planning
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[Text](../shared.md#the-kitchen-c1fe1d9c)** The kitchen
@@ -72,7 +72,7 @@
 - **[Text](../shared.md#alternative-to-ynab-5025dff4)** alternative to YNAB
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** Searchable school forms
-- **Text** Marisol kept school forms in Evernote. Now Paperless-ngx reads and tags the scans on her Core. She can search them from the table.
+- **Text** Marisol imports school form scans into Paperless-ngx on the Core. She checks their labels, then searches for the form she needs.
 - **[Link](../shared.md#paperless-ngx-e38793a5)** Paperless-ngx
 - **[Text](../shared.md#alternative-to-evernote-ca75ad69)** alternative to Evernote
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
@@ -82,10 +82,10 @@
 - **[Text](../shared.md#alternative-to-lastpass-02d3bdf0)** alternative to LastPass
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** A missed swim lesson, explained
-- **Text** Marisol messages Willow about a missed swim lesson. Willow drafts the note to the coach on the Core’s local model. Marisol reads it and sends it herself.
+- **Text** Marisol asks the agent to explain a missed swim lesson to the coach. Using the selected local model, it drafts her note. She checks and sends it.
 - **[Link](../shared.md#hermes-66e0988d)** Hermes
 - **[Text](../shared.md#scripted-fd4f9ff2)** Scripted
-- **Text** Willow: “Draft is ready, Marisol. Read it and change what you like.”
+- **Text** Agent: “Draft is ready, Marisol. Read it and change what you like.”
 - **[Text](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[H3](../shared.md#real-screenshots-of-6bc05d3b)** Real screenshots of
@@ -100,8 +100,8 @@
 - **[Link](../shared.md#start-with-a78c1dbf)** Start with
 - **[Link](../shared.md#andres-84d4dce0)** Andres
 - **Text** Devops engineer.
-- **Text** Thimble
-- **Text** is Andres’s Hermes agent. Drafts Andres’s weekly change notes for the family from his short messages.
+- **[Text](../shared.md#hermes-agent-7d817284)** Hermes agent
+- **Text** . Drafts Andres’s weekly change notes for the family from his short messages.
 - **Text** Drafts only. Andres reads each note and sends it himself.
 - **[H3](../shared.md#rented-before-on-the-core-now-9ba6aabf)** Rented before, on the Core now
 - **[Text](../shared.md#rented-before-984cc25e)** Rented before
@@ -123,10 +123,10 @@
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[Text](../shared.md#at-the-dining-table-22a9013b)** At the dining table
 - **H3** Andres explains what changed
-- **Text** Andres sends Thimble three lines about this week’s changes to the Core. Thimble drafts a note for the family. Andres edits and sends it himself.
+- **Text** Andres gives the agent three lines about this week’s changes to the Core. He reads its draft family note, edits it and sends it himself.
 - **[Link](../shared.md#hermes-66e0988d)** Hermes
 - **[Text](../shared.md#scripted-fd4f9ff2)** Scripted
-- **Text** Thimble: “Plain version is here. Cut whatever reads like a pipeline.”
+- **Text** Agent: “Here’s the draft family note. Please read it before you send it.”
 - **[Text](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** Andres tracks his script changes
@@ -135,7 +135,7 @@
 - **[Text](../shared.md#alternative-to-github-723cea80)** alternative to GitHub
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** Andres watches the house’s apps
-- **Text** On Sunday afternoon, Andres points Uptime Kuma at the family’s apps, and the checks run on the Core. When one stops answering, he gets an alert.
+- **Text** On Sunday, Andres checks app monitors in Uptime Kuma on the Core. With notifications set up and tested, a failed check can trigger an alert.
 - **[Link](../shared.md#uptime-kuma-69dadfc0)** Uptime Kuma
 - **[Text](../shared.md#alternative-to-datadog-12c66daf)** alternative to Datadog
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
@@ -179,7 +179,7 @@
 - **[Text](../shared.md#alternative-to-google-translate-b2fab1a7)** alternative to Google Translate
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** Camila maps the moon’s phases
-- **Text** After school, Camila draws the moon’s phases in her Obsidian notes and labels each one. The notes are plain Markdown files on the Core.
+- **Text** After school, Camila records the moon’s phases in Obsidian and labels each one. Her written notes are Markdown files on the Core.
 - **[Link](../shared.md#obsidian-9db22d41)** Obsidian
 - **[Text](../shared.md#alternative-to-notion-a122890a)** alternative to Notion
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
@@ -217,7 +217,7 @@
 - **[Text](../shared.md#alternative-to-plex-cade3e94)** alternative to Plex
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** A portrait of Mateo’s dragon
-- **Text** Mateo finishes a dragon at his easel. Marisol takes a photo, and LibrePhotos adds it to an album by date on the Core.
+- **Text** Mateo finishes his dragon. Marisol photographs the drawing, uploads the photo to LibrePhotos on the Core and adds it to the family album.
 - **[Link](../shared.md#librephotos-76dd3f37)** LibrePhotos
 - **[Text](../shared.md#alternative-to-google-photos-492bd6b0)** alternative to Google Photos
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
@@ -340,7 +340,7 @@
 - **[Link](../shared.md#next-family-540b4600)** Next family
 - **[Link](../shared.md#the-nguyen-family-53f5fcf2)** The Nguyen family
 - **[H2](../shared.md#signoff-text)** UnCloud your life.
-- **Text** Your family’s forms, photos, repositories and homework can live on a Companion Core at home. Browse the Companion Hub store and choose your first apps.
+- **Text** See the Companion Core for your family’s forms, photos, schoolwork and home projects. Choose the apps that fit your household.
 - **[Link](../shared.md#compare-alternatives)** Compare alternatives
 - **[Link](../shared.md#core-cta)** See Companion Core
 - **[Link](../shared.md#open-the-picture-at-full-size-f0d3b002)** Open the picture at full size

@@ -1,0 +1,126 @@
+[
+  {
+    "family": "rademaker",
+    "id": "rademaker-01",
+    "priority": "P2",
+    "location": "Adult companion profiles; bios; ftue-hello; kitchen-draft; study-permit; author notes; selected film",
+    "issue": "Both companions still have personal names and personality arrays. Those identities recur in bios, titles, narration, dialogue, More text, source-only steps and an author note. The greeting also instructs the visitor to name the agent. Generic actor badges do not remove this authored identity copy.",
+    "recommendation": "Remove companion name/personality keys and all self-naming or persona prose. Refer naturally to Hermes, OpenClaw or the agent only where declared. Retain human names, functional jobs/limits, runtime/voice/memory, attribution and stable IDs. Replace the naming step with a bounded first-message action; preserve the adults’ checks and the messaging disclosure.",
+    "evidence": [
+      "content/families/rademaker.json:95",
+      "content/families/rademaker.json:98",
+      "content/families/rademaker.json:108",
+      "content/families/rademaker.json:120",
+      "content/families/rademaker.json:123",
+      "content/families/rademaker.json:133",
+      "content/families/rademaker.json:349",
+      "content/families/rademaker.json:358",
+      "content/families/rademaker.json:363",
+      "content/families/rademaker.json:837",
+      "content/families/rademaker.json:847",
+      "content/families/rademaker.json:1197",
+      "content/families/rademaker.json:1213",
+      "content/families/rademaker.json:1447"
+    ]
+  },
+  {
+    "family": "rademaker",
+    "id": "rademaker-02",
+    "priority": "P2",
+    "location": "Dmitri bio; living-model caption/detail; kitchen-diagram file destination; derived cuts 07/09",
+    "issue": "The bio says Dmitri’s models run on the Core, but the packaged Blockbench editor executes in the browser and its server never stores models. The More claim that every laptop opens the same file is not supplied by that package. Saving a Blockbench model or Excalidraw export in a Core folder could be a manual workflow, but the destination/access route is not established. Excalidraw’s catalog upstream also differs from the reviewed package, which has no drawing-data volume. The screenshots show these authored assertions, not file operations.",
+    "recommendation": "Describe Blockbench as browser modeling served by the Core. Make exporting, saving and reopening the project explicit rather than promising automatic shared files. For Excalidraw, retain the Friday diagram and make the manual export/save beside the handout clear only if that existing folder route is confirmed; otherwise describe saving the drawing without asserting Core storage. Do not add a storage app, integration or control.",
+    "evidence": [
+      "content/families/rademaker.json:157",
+      "content/families/rademaker.json:566",
+      "content/families/rademaker.json:574",
+      "content/families/rademaker.json:578",
+      "content/families/rademaker.json:731",
+      "content/families/rademaker.json:739",
+      "../CI-Marketplace/apps/blockbench/config.json:16",
+      "../CI-Marketplace/apps/blockbench/docker-compose.json:6",
+      "../CI-Marketplace/apps/excalidraw/docker-compose.json:16",
+      "../CI-Marketplace/apps/excalidraw/docker-compose.json:25",
+      "content/story/catalog-apps.json:8547",
+      "reference/story/family-audit-batch-08-2026-12-18/script-snapshot.json:441",
+      "reference/story/family-audit-batch-08-2026-12-18/script-snapshot.json:501"
+    ]
+  },
+  {
+    "family": "rademaker",
+    "id": "rademaker-03",
+    "priority": "P2",
+    "location": "kitchen-merge detail.after, visible in More",
+    "issue": "The caption’s timer and marking rounds are sound. More instead places the marking list and timer together on the Core. This packaged Super Productivity app persists tasks/settings in the accessing browser by default, with no server-side task store. Hosting its web files on the Core does not establish Core-persisted tasks.",
+    "recommendation": "Keep Fernanda’s five-essay batches and breaks. Say the list and timer are together in Super Productivity, without locating task storage on the Core. If durable synchronization is essential, retain it as a configuration question rather than inventing a provider or integration. The standalone timer cut does not inherit this omitted detail error.",
+    "evidence": [
+      "content/families/rademaker.json:792",
+      "../CI-Marketplace/apps/super-productivity/config.json:13",
+      "../CI-Marketplace/apps/super-productivity/docker-compose.json:6",
+      "reference/story/family-audit-batch-08-2026-12-18/script-snapshot.json:531"
+    ]
+  },
+  {
+    "family": "rademaker",
+    "id": "rademaker-04",
+    "priority": "P2",
+    "location": "kitchen-draft capability and detail.fact, source-only",
+    "issue": "The public reminder is already bounded to the letter Fernanda connected, followed by her rewrite and send. The hidden capability/fact broaden that into keeping her digital life on disk and giving agents her context, losing the selected-input and access boundary.",
+    "recommendation": "Scope capability/fact to selected, imported material made available to the permitted agent. Keep the concrete prior-letter premise, date check, rewrite and personal send; do not imply default whole-account access or autonomous sending. No additional public tutorial is needed.",
+    "evidence": [
+      "content/families/rademaker.json:813",
+      "content/families/rademaker.json:838",
+      "content/families/rademaker.json:845",
+      "content/families/rademaker.json:851",
+      "content/story/catalog-apps.json:60",
+      "assets/story/popup.ts:305"
+    ]
+  },
+  {
+    "family": "rademaker",
+    "id": "rademaker-05",
+    "priority": "P2",
+    "location": "living-dns capability, detail.steps/fact and household DNS setup; derived cut 08",
+    "issue": "The caption and visible More correctly limit filtering to devices using that DNS setting and disclose upstream lookups. The hidden capability/fact revert to every network device. The step to set the router DNS to the Core omits a deployment dependency: this package exposes DNS on host port 8053, while ordinary DNS clients use port 53. No suitable forwarder/router route was established; this is an unverified deployment, not a Pi-hole product failure.",
+    "recommendation": "Carry the existing devices-using-this-DNS scope into capability/fact. Keep Chike’s router change and blocked-domain check, but condition the setup step on a compatible, configured DNS route, using a concise qualification. Preserve the upstream disclosure and avoid promising protection for bypassing devices.",
+    "evidence": [
+      "content/families/rademaker.json:596",
+      "content/families/rademaker.json:631",
+      "content/families/rademaker.json:634",
+      "../CI-Marketplace/apps/pi-hole/docker-compose.json:15",
+      "../CI-Marketplace/apps/pi-hole/docker-compose.json:16",
+      "../CI-Marketplace/apps/pi-hole/docker-compose.json:20",
+      "../CI-Marketplace/apps/pi-hole/docker-compose.json:21",
+      "reference/story/family-audit-batch-08-2026-12-18/script-snapshot.json:471"
+    ]
+  },
+  {
+    "family": "rademaker",
+    "id": "rademaker-06",
+    "priority": "P2",
+    "location": "study-flow detail.fact and local-flow setup",
+    "issue": "The source-only fact makes local data retention a general n8n property. The caption/More describe a narrower, plausible case involving Chike’s installed apps, and the authored steps already say to rebuild and inspect a workflow. Its actual endpoints/access are unspecified. Default telemetry is separate from workflow payloads and should not be misrepresented as disclosure of their contents.",
+    "recommendation": "Limit the fact to workflows between configured local endpoints. Preserve rebuilding, connecting supplied app access, and checking the result; do not imply automatic Zapier migration, guaranteed connectors or zero outside traffic. Keep payload routing and optional diagnostic settings as separate verification matters.",
+    "evidence": [
+      "content/families/rademaker.json:1153",
+      "content/families/rademaker.json:1159",
+      "../CI-Marketplace/apps/n8n/docker-compose.json:5",
+      "../CI-Marketplace/apps/n8n/docker-compose.json:35",
+      "../CI-Marketplace/apps/n8n/docker-compose.json:67",
+      "assets/story/popup.ts:305"
+    ]
+  },
+  {
+    "family": "rademaker",
+    "id": "rademaker-07",
+    "priority": "P2",
+    "location": "closing.body versus closing.cta",
+    "issue": "The prose invites visitors to browse the Companion Hub store and pick apps, but the button says See Companion Core and links to the Core hardware page. These are different next actions.",
+    "recommendation": "Keep the exact CTA label/destination and align the closing invitation with exploring the Companion Core. Retain the household payoff and let the engine supply its signoff. Do not add another CTA or a saving/privacy promise.",
+    "evidence": [
+      "content/families/rademaker.json:1437",
+      "content/families/rademaker.json:1439",
+      "content/families/rademaker.json:1440"
+    ]
+  }
+]

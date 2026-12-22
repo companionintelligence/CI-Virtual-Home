@@ -1,4 +1,4 @@
-# Seraphine · 08 · Memos
+# Winthrop Farmhouse · 08 · Memos
 
 [Index](../README.md) · [Shared copy](../shared.md)
 
@@ -8,21 +8,21 @@ Alternative to Google Keep · Shots kitchen-board → kitchen-quest
 
 ## On screen
 
-- **Hook** ✎ What made the soup so good?
-- **Subject** ✎ Kitchen notes
+- **Hook** ✎ What did John put in that soup?
+- **Subject** ✎ John’s kitchen note
 - **Beat 1** ✎ Roast garlic
 - **Beat 2** ✎ Add lemon
 - **Beat 3** ✎ Finish with dill
-- **Payoff** ✎ Save the secret in notes you host.
+- **Payoff** ✎ Roast garlic, lemon and dill. Note saved.
 - **[Button](../shared.md#download-hub-f9728470)** Download Hub
 
 https://ci.computer/download
 
 ## Voiceover
 
-- **0.63s** ✎ What made that soup so good?
-- **2.77s** ✎ They moved recipes from Google Keep to Memos.
-- **5.98s** ✎ Their home notes say dill.
+- **0.63s** ✎ What made John’s soup so good?
+- **2.77s** ✎ He keeps the recipe note in Memos.
+- **5.98s** ✎ His Google Keep alternative remembers the dill.
 - **[9.49s](../shared.md#signoff-text)** UnCloud your life.
 
 ## Sound captions
@@ -33,8 +33,8 @@ https://ci.computer/download
 
 Draft for a cut with synthetic narration. Check the destination and voice credit against the final video.
 
-- **Post** What made the soup so good?
-- **Post** ✎ Roast the garlic, add lemon and finish with dill. The family moved their kitchen notes from Google Keep to Memos on their Core. The secret was the dill.
+- **Post** What did John put in that soup?
+- **Post** ✎ The family wants John’s soup again. His Memos note has the answer: roast the garlic, add lemon, finish with dill. This Google Keep alternative keeps the small recipe detail on the Core; Yuvomi keeps the week’s dinner plan.
 - **[Post](../shared.md#companion-hub-lists-the-app-at-0-other-520cfa0a)** Companion Hub lists the app at $0. Other costs can apply. Check the privacy label.
 - **[Post](../shared.md#uncloud-your-life-compare-alternatives-9f5b6814)** UnCloud your life. Compare alternatives https://hub.ci.computer/store?category=alternatives
 - **Post** Try the interactive scene https://homes.ci.computer/s/memos

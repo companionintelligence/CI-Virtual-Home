@@ -57,6 +57,21 @@ class CopyTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 book['diff'](folder,docs,editable)
 
+    def test_scene_notes_survive_review_export(self):
+        checked = 0
+        for slug, live in book['build'].__globals__['SCENES']['houses'].items():
+            family = book['data'](f'content/families/{slug}.json')
+            beats = {b['id']: b for b in family['beats']}
+            doc = docs[f"houses/{family['house']}.md"]
+            for variant in live['variants']:
+                for part in variant['parts']:
+                    note = beats[part['beat']]['popup'].get('note')
+                    self.assertEqual(part['note'], note)
+                    if note:
+                        self.assertIn(note, doc)
+                        checked += 1
+        self.assertGreater(checked, 0, 'exercise real qualifications, not an empty export')
+
     def test_requires_variables(self):
         label = next(v for v,k in book['SHARED'].items() if k=='gallery-person-app')
         with self.assertRaises(ValueError):

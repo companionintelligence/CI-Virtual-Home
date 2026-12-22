@@ -4,12 +4,12 @@
 
 [Play tour](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=lakecabin&family=chaudhry) · [Family page](../pages/family-chaudhry.md) · [Home page](../pages/homes-lakecabin.md) · [App stories](#app-stories)
 
-23 stops · 5:07 estimated. Times include the camera move. The subject is the camera target. Dialogue is marked separately.
+23 stops · 4:57 estimated. Times include the camera move. The subject is the camera target. Dialogue is marked separately.
 
 Script source `content/families/chaudhry.json`
 
-- **Tagline** ✎ Two parents, one baby and one Companion Core in a house on the lake.
-- **Introduction** ✎ Noor writes code from the study, where the Companion Core sits on her desk. Imran is home with Zara, who is one, and keeps the kitchen. The house stands over a lake.
+- **Tagline** ✎ Making room for family time by the lake.
+- **Introduction** ✎ Noor writes backend code in the study while Imran is home with one-year-old Zara. They trade a wave at the doorway, share lunch and watch family videos by the lake.
 - **Street** ✎ 12 Moorhen Bank
 - **Place** ✎ Halden Water
 
@@ -19,25 +19,19 @@ Script source `content/families/chaudhry.json`
 
 - **[Work](../shared.md#backend-developer-works-from-home-85f0769a)** backend developer, works from home
 
-**Sparrowhawk** · OpenClaw
+**Agent** · OpenClaw
 
 - **Job** ✎ Opens Gitea in its own browser and labels the issues Noor lists.
-- **Trait 1** ✎ alert
-- **[Trait 2](../shared.md#dry-b755cb24)** dry
-- **[Trait 3](../shared.md#exact-fa79d474)** exact
-- **Limits** ✎ Labels issues only. Noor reads every label before it stays.
+- **Limits** ✎ Labels issues only. Noor reviews every label before deciding to keep it.
 
 ### Imran · 38 · parent
 
 - **[Work](../shared.md#at-home-with-the-baby-ad6dc1d7)** at home with the baby
 
-**Pebble** · OpenClaw
+**Agent** · OpenClaw
 
 - **Job** ✎ Opens the grocer's website and fills a basket from the KitchenOwl list.
-- **[Trait 1](../shared.md#patient-2295ff7a)** patient
-- **[Trait 2](../shared.md#calm-2b4b2ead)** calm
-- **[Trait 3](../shared.md#steady-57e1f047)** steady
-- **Limits** ✎ Fills the basket only. Imran checks it and places the order.
+- **Limits** ✎ Fills the basket only. Imran checks every item and places the order himself.
 
 ### Zara · 1 · baby
 
@@ -52,39 +46,39 @@ Script source `content/families/chaudhry.json`
 `ftue-delivery` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=lakecabin&family=chaudhry&beat=ftue-delivery) · Camera on front door · Caption at 0:00 · Film cut
 
 - **Headline** ✎ A delivery at the lake
-- **Caption** ✎ Imran answers the door with Zara on his hip. Noor picks up the parcel and carries it through to the study.
+- **Caption** ✎ At the door, the baby rides on Dad’s hip while Mom carries the parcel to the study.
 
 #### 02 · Family · 0:13–0:24
 
-`ftue-unbox` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=lakecabin&family=chaudhry&beat=ftue-unbox) · Camera on core · Caption at 0:13
+`ftue-unbox` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=lakecabin&family=chaudhry&beat=ftue-unbox) · Camera on core · Caption at 0:14
 
-- **Headline** ✎ Unpacking the Core with Zara
-- **Caption** ✎ Noor lifts out the Companion Core, power cable, quick-start guide and recovery USB drive. The Core goes on her desk. Zara claims the empty carton.
+- **Headline** ✎ A Core and an empty carton
+- **Caption** ✎ Out come the Companion Core, power cable, quick-start guide and recovery USB drive. The Core goes on the desk; the baby claims the empty carton.
 
-#### 03 · Family · 0:24–0:33
+#### 03 · Family · 0:24–0:32
 
 `ftue-plug-in` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=lakecabin&family=chaudhry&beat=ftue-plug-in) · Camera on core · Caption at 0:24 · Film cut
 
 - **Headline** ✎ Powering up in the study
-- **Caption** ✎ Noor plugs in the power cable. Imran presses the button, and the Companion Core starts its own Wi-Fi network.
+- **Caption** ✎ Mom plugs in the power cable. Dad presses the button, and the Core starts its setup Wi-Fi network.
 
-#### 04 · Family · 0:33–0:39
+#### 04 · Family · 0:32–0:41
 
-`ftue-join` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=lakecabin&family=chaudhry&beat=ftue-join) · Camera on core · Caption at 0:33
+`ftue-join` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=lakecabin&family=chaudhry&beat=ftue-join) · Camera on core · Caption at 0:32
 
-- **Headline** ✎ Imran connects the Core to Wi-Fi
-- **Caption** ✎ Imran joins the Core's network on his phone. Then he chooses the family's home Wi-Fi.
+- **Headline** ✎ Joining the home Wi-Fi
+- **Caption** ✎ Dad joins the Core’s setup network on his phone. Then he chooses the family’s home Wi-Fi and enters its password.
 - **[Phone title](../shared.md#wi-fi-337253f2)** Wi-Fi
 - **[Phone row 1](../shared.md#join-the-core-s-own-network-4ff6bb70)** Join the Core's own network
 - **[Phone row 2](../shared.md#choose-your-home-network-f57c7a21)** Choose your home network
 - **[Phone row 3](../shared.md#enter-its-password-93dcf286)** Enter its password
 
-#### 05 · Family · 0:39–0:50
+#### 05 · Family · 0:41–0:50
 
-`ftue-pick` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=lakecabin&family=chaudhry&beat=ftue-pick) · Camera on core · Caption at 0:40
+`ftue-pick` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=lakecabin&family=chaudhry&beat=ftue-pick) · Camera on core · Caption at 0:41
 
-- **Headline** ✎ Code for Noor, groceries for Imran
-- **Caption** ✎ Noor picks OpenClaw and Gitea in the Companion Hub store. Imran adds KitchenOwl and connects Companion Memory to his agent, Pebble.
+- **Headline** ✎ Code and groceries on the Core
+- **Caption** ✎ The family chooses the agent, Gitea and KitchenOwl in Companion Hub. Optional memory is part of Imran’s setup.
 - **[Note](../shared.md#installing-apps-uses-the-internet-e21496fe)** Installing apps uses the internet.
 - **[Chip 1](../shared.md#gitea-94cb5764)** Gitea
 - **[Chip 2](../shared.md#kitchenowl-91722405)** KitchenOwl
@@ -93,64 +87,64 @@ Script source `content/families/chaudhry.json`
 - **[Phone row 2](../shared.md#companion-memory-007f97ae)** Companion Memory
 - **Phone row 3** ✎ Apps: Gitea, KitchenOwl
 
-#### 06 · Noor · 0:50–0:59
+#### 06 · Noor · 0:50–1:02
 
 `ftue-hello` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=lakecabin&family=chaudhry&beat=ftue-hello) · Camera on core · Caption at 0:50 · Film cut
 
-- **Headline** ✎ Sparrowhawk says hello
-- **Caption** ✎ Noor names her agent Sparrowhawk and sends a first message from her study.
+- **[Headline](../shared.md#a-first-message-to-the-agent-e32f9a64)** A first message to the agent
+- **Caption** ✎ From the study, Noor sends the agent a first message. She will choose the issues and review every label.
 - **[Chip 1](../shared.md#openclaw-webcli-4ada925d)** OpenClaw WebCLI
-- **Dialogue · Sparrowhawk** ✎ Hello, Noor. Which issues need labels today?
+- **Dialogue · Agent** ✎ Which issues should I label, Noor?
 
 ### Chapter 2
 
 - **Chapter title** ✎ Noor in the study
 
-#### 07 · Noor · 0:59–1:14
+#### 07 · Noor · 1:02–1:16
 
-`study-repo` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=lakecabin&family=chaudhry&beat=study-repo) · Camera on core · Caption at 1:04 · Arrives at 1:05 · Film cut
+`study-repo` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=lakecabin&family=chaudhry&beat=study-repo) · Camera on core · Caption at 1:07 · Arrives at 1:07 · Film cut
 
 - **Headline** ✎ Noor merges a pull request
-- **Caption** ✎ Zara waves from the doorway. Noor waves back and merges her fix in Gitea. She’s moved this project from GitHub to the Core on her desk.
+- **Caption** ✎ Zara waves from the doorway. Noor waves back and merges her fix in Gitea. This project now lives on the Core instead of GitHub.
 - **[Chip 1](../shared.md#gitea-94cb5764)** Gitea
 - **[Chip 2](../shared.md#alternative-to-github-723cea80)** alternative to GitHub
 
-#### 08 · Noor · 1:14–1:28
+#### 08 · Noor · 1:16–1:28
 
-`study-model` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=lakecabin&family=chaudhry&beat=study-model) · Camera on bookshelf · Caption at 1:17 · Arrives at 1:17 · Office
+`study-model` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=lakecabin&family=chaudhry&beat=study-model) · Camera on bookshelf · Caption at 1:18 · Arrives at 1:19 · Office
 
 - **Headline** ✎ Noor investigates a slow query
-- **Caption** ✎ Why is this query so slow? Noor asks a local model through Open WebUI. The chat stays on her Core by default. She commits the fix to Gitea.
+- **Caption** ✎ Noor asks a model running on her Core about a slow query through Open WebUI. She reviews the suggestion and commits her fix to Gitea.
 - **[Chip 1](../shared.md#open-webui-771dded9)** Open WebUI
 - **[Chip 2](../shared.md#gitea-94cb5764)** Gitea
 - **[Chip 3](../shared.md#alternative-to-chatgpt-b513be6c)** alternative to ChatGPT
 
-#### 09 · Imran · 1:28–1:42
+#### 09 · Imran · 1:28–1:38
 
-`study-weekend` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=lakecabin&family=chaudhry&beat=study-weekend) · Camera on room · Caption at 1:32 · Arrives at 1:32 · Office
+`study-weekend` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=lakecabin&family=chaudhry&beat=study-weekend) · Camera on room · Caption at 1:30 · Arrives at 1:30 · Office
 
-- **Headline** ✎ A folder for each month
-- **Caption** ✎ Imran wants to browse Zara’s pictures by month in Foldergram. With Noor’s help, he builds an n8n workflow that saves each photo in the right folder.
+- **Headline** ✎ Planning monthly photo folders
+- **Caption** ✎ With Noor’s help, Imran plans how n8n could sort their photo files by month. He already browses their folders in Foldergram.
 - **[Chip 1](../shared.md#n8n-636396f0)** n8n
 - **[Chip 2](../shared.md#foldergram-3d0dc242)** Foldergram
 - **[Chip 3](../shared.md#alternative-to-zapier-e076ea1f)** alternative to Zapier
 
-#### 10 · Noor · 1:42–1:52
+#### 10 · Noor · 1:38–1:50
 
-`study-easel` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=lakecabin&family=chaudhry&beat=study-easel) · Camera on easel · Caption at 1:44 · Arrives at 1:44 · Office
+`study-easel` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=lakecabin&family=chaudhry&beat=study-easel) · Camera on easel · Caption at 1:42 · Arrives at 1:43 · Office
 
-- **Headline** ✎ From the easel to an issue
-- **Caption** ✎ Noor draws boxes and arrows on the easel. She redraws the flow in Excalidraw and attaches the sketch to a Gitea issue.
+- **Headline** ✎ A service sketch for an issue
+- **Caption** ✎ Beside the easel’s house painting, Noor sketches a service flow in Excalidraw. She attaches the digital drawing to a Gitea issue.
 - **[Chip 1](../shared.md#excalidraw-70eabea3)** Excalidraw
 - **[Chip 2](../shared.md#gitea-94cb5764)** Gitea
 - **[Chip 3](../shared.md#alternative-to-miro-b4b46550)** alternative to Miro
 
-#### 11 · Noor · 1:52–2:04
+#### 11 · Noor · 1:50–2:01
 
-`study-triage` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=lakecabin&family=chaudhry&beat=study-triage) · Camera on core · Caption at 1:55 · Arrives at 1:55 · Film cut
+`study-triage` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=lakecabin&family=chaudhry&beat=study-triage) · Camera on core · Caption at 1:53 · Arrives at 1:53 · Film cut
 
-- **Headline** ✎ Noor reviews Sparrowhawk's labels
-- **Caption** ✎ Noor picks out the issues with no recent replies. Sparrowhawk labels them in Gitea using its own browser. Noor checks each label before keeping it.
+- **Headline** ✎ Noor reviews the agent's labels
+- **Caption** ✎ Noor selects issues with no recent replies. The agent labels them in Gitea using its browser. Noor checks every label before keeping it.
 - **[Chip 1](../shared.md#gitea-94cb5764)** Gitea
 - **[Chip 2](../shared.md#alternative-to-gitlab-f72aa3e8)** alternative to GitLab
 
@@ -158,21 +152,21 @@ Script source `content/families/chaudhry.json`
 
 - **Chapter title** ✎ Out on the deck
 
-#### 12 · Noor · 2:04–2:14
+#### 12 · Noor · 2:01–2:11
 
-`garden-camera` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=lakecabin&family=chaudhry&beat=garden-camera) · Camera on deck · Caption at 2:04
+`garden-camera` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=lakecabin&family=chaudhry&beat=garden-camera) · Camera on deck · Caption at 2:02
 
-- **Headline** ✎ Two swans on the deck camera
-- **Caption** ✎ Two swans slip past the reeds. Noor chose Frigate over Ring so her deck camera could record straight to the Core in her study.
+- **Headline** ✎ Noor spots two swans
+- **Caption** ✎ Noor spots two swans passing the reeds in the deck camera clip. She keeps this Frigate recording on her Core to show Zara.
 - **[Chip 1](../shared.md#frigate-744634a2)** Frigate
 - **[Chip 2](../shared.md#alternative-to-ring-3d4a4c1e)** alternative to Ring
 
-#### 13 · Imran · 2:14–2:26
+#### 13 · Imran · 2:11–2:22
 
-`garden-heron` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=lakecabin&family=chaudhry&beat=garden-heron) · Camera on telescope · Caption at 2:15
+`garden-heron` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=lakecabin&family=chaudhry&beat=garden-heron) · Camera on telescope · Caption at 2:12
 
 - **Headline** ✎ Imran shows Zara the swans
-- **Caption** ✎ Imran sends the Frigate clip from his laptop to his phone over Wi-Fi with PairDrop. He shows Zara the swans, then checks the lake through the telescope.
+- **Caption** ✎ Imran uses PairDrop to send the Frigate clip from laptop to phone over home Wi-Fi. He shows Zara the swans, then looks through the telescope.
 - **[Chip 1](../shared.md#pairdrop-220ae078)** PairDrop
 - **[Chip 2](../shared.md#frigate-744634a2)** Frigate
 - **[Chip 3](../shared.md#alternative-to-airdrop-a70343ba)** alternative to AirDrop
@@ -181,21 +175,21 @@ Script source `content/families/chaudhry.json`
 
 - **[Chapter title](../shared.md#the-living-room-82bbccbc)** The living room
 
-#### 14 · Imran · 2:26–2:49
+#### 14 · Imran · 2:22–2:44
 
-`living-tv` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=lakecabin&family=chaudhry&beat=living-tv) · Camera on tv stand · Caption at 2:39 · Arrives at 2:39
+`living-tv` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=lakecabin&family=chaudhry&beat=living-tv) · Camera on tv stand · Caption at 2:35 · Arrives at 2:35
 
 - **Headline** ✎ Zara's first year on TV
-- **Caption** ✎ From the sofa, Imran opens Jellyfin on the TV. He and Noor watch home videos from Zara’s first year, starting with her first morning at the lake.
+- **Caption** ✎ Imran opens Jellyfin on the TV. From the sofa, he and Noor watch their home videos, starting with Zara’s first morning at the lake.
 - **[Chip 1](../shared.md#jellyfin-8e03b3c2)** Jellyfin
 - **[Chip 2](../shared.md#alternative-to-plex-cade3e94)** alternative to Plex
 
-#### 15 · Noor · 2:49–3:09
+#### 15 · Noor · 2:44–3:03
 
-`living-couch` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=lakecabin&family=chaudhry&beat=living-couch) · Camera on sofa · Caption at 2:59 · Arrives at 3:00
+`living-couch` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=lakecabin&family=chaudhry&beat=living-couch) · Camera on sofa · Caption at 2:54 · Arrives at 2:55
 
 - **Headline** ✎ The name of that coffee
-- **Caption** ✎ From the sofa, Noor finds the name of last month’s coffee blend in Memos. She copies it to the KitchenOwl list for Imran’s next shop.
+- **Caption** ✎ On the sofa, Noor finds last month’s coffee blend in Memos. She copies its name to KitchenOwl for Imran’s next grocery order.
 - **[Chip 1](../shared.md#memos-3e33415f)** Memos
 - **[Chip 2](../shared.md#kitchenowl-91722405)** KitchenOwl
 - **[Chip 3](../shared.md#alternative-to-google-keep-23ddac47)** alternative to Google Keep
@@ -204,50 +198,50 @@ Script source `content/families/chaudhry.json`
 
 - **Chapter title** ✎ Imran in the kitchen
 
-#### 16 · Imran · 3:09–3:25
+#### 16 · Imran · 3:03–3:18
 
-`kitchen-week` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=lakecabin&family=chaudhry&beat=kitchen-week) · Camera on fridge · Caption at 3:16 · Arrives at 3:17
+`kitchen-week` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=lakecabin&family=chaudhry&beat=kitchen-week) · Camera on fridge · Caption at 3:10 · Arrives at 3:10
 
 - **Headline** ✎ Dinners for the week
-- **Caption** ✎ Imran checks the fridge and plans the week on a Jotty board. He moves soup to Monday and adds the missing ingredients to KitchenOwl.
+- **Caption** ✎ Imran checks the fridge and plans dinners on a Jotty board. He moves soup to Monday, then adds missing ingredients to KitchenOwl.
 - **[Chip 1](../shared.md#jotty-715d6249)** Jotty
 - **[Chip 2](../shared.md#kitchenowl-91722405)** KitchenOwl
 - **[Chip 3](../shared.md#alternative-to-trello-53846213)** alternative to Trello
 
-#### 17 · Imran · 3:25–3:38
+#### 17 · Imran · 3:18–3:31
 
-`kitchen-swap` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=lakecabin&family=chaudhry&beat=kitchen-swap) · Camera on range · Caption at 3:29 · Arrives at 3:29
+`kitchen-swap` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=lakecabin&family=chaudhry&beat=kitchen-swap) · Camera on range · Caption at 3:22 · Arrives at 3:22
 
 - **Headline** ✎ Pancakes without buttermilk
-- **Caption** ✎ Imran runs out of buttermilk halfway through making pancakes. A local model in Open WebUI suggests yoghurt. He adds buttermilk to KitchenOwl for next time.
+- **Caption** ✎ Imran runs out of buttermilk while making pancakes. His local model in Open WebUI suggests yogurt. He adds buttermilk to KitchenOwl for next time.
 - **[Chip 1](../shared.md#open-webui-771dded9)** Open WebUI
 - **[Chip 2](../shared.md#kitchenowl-91722405)** KitchenOwl
 - **[Chip 3](../shared.md#alternative-to-claude-c5e0b7ca)** alternative to Claude
 
-#### 18 · Noor · 3:38–3:49
+#### 18 · Noor · 3:31–3:42
 
-`kitchen-playlist` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=lakecabin&family=chaudhry&beat=kitchen-playlist) · Camera on counter run · Caption at 3:41 · Arrives at 3:42
+`kitchen-playlist` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=lakecabin&family=chaudhry&beat=kitchen-playlist) · Camera on counter run · Caption at 3:34 · Arrives at 3:34
 
 - **Headline** ✎ Lunch with the family's music
 - **Caption** ✎ At the kitchen counter, Noor picks a playlist for lunch. Navidrome streams the tracks from the family's music folder on the Core.
 - **[Chip 1](../shared.md#navidrome-247ec43d)** Navidrome
 - **[Chip 2](../shared.md#alternative-to-apple-music-726946dc)** alternative to Apple Music
 
-#### 19 · Imran · 3:49–4:03
+#### 19 · Imran · 3:42–3:54
 
-`kitchen-pebble` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=lakecabin&family=chaudhry&beat=kitchen-pebble) · Camera on breakfast bar · Caption at 3:52 · Arrives at 3:53 · Film cut
+`kitchen-pebble` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=lakecabin&family=chaudhry&beat=kitchen-pebble) · Camera on breakfast bar · Caption at 3:45 · Arrives at 3:46 · Film cut
 
 - **Headline** ✎ Imran checks the basket
-- **Caption** ✎ Pebble uses the KitchenOwl list to fill a basket on the grocer's website. At the breakfast bar, Imran checks each item before he places the order himself.
+- **Caption** ✎ The agent opens the grocer's website and fills a basket from Imran's KitchenOwl list. Imran checks each item and places the order himself.
 - **[Note](../shared.md#openclaw-reaches-websites-over-your-ho-782b6097)** OpenClaw reaches websites over your home internet.
 - **[Chip 1](../shared.md#kitchenowl-91722405)** KitchenOwl
 
-#### 20 · Imran · 4:03–4:15
+#### 20 · Imran · 3:54–4:06
 
-`kitchen-spend` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=lakecabin&family=chaudhry&beat=kitchen-spend) · Camera on breakfast bar · Caption at 4:07 · Arrives at 4:07
+`kitchen-spend` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=lakecabin&family=chaudhry&beat=kitchen-spend) · Camera on breakfast bar · Caption at 3:58 · Arrives at 3:58
 
 - **Headline** ✎ The grocery total
-- **Caption** ✎ When the delivery arrives, one tin is missing. Imran checks the refund against the receipt and records the final cost in Firefly III.
+- **Caption** ✎ When the delivery arrives, one can is missing. Imran checks the refund against the receipt and records the final cost in Firefly III.
 - **[Chip 1](../shared.md#firefly-iii-6e0da1a4)** Firefly III
 - **[Chip 2](../shared.md#alternative-to-ynab-5025dff4)** alternative to YNAB
 
@@ -255,37 +249,37 @@ Script source `content/families/chaudhry.json`
 
 - **Chapter title** ✎ Zara's nursery
 
-#### 21 · Imran · 4:15–4:43
+#### 21 · Imran · 4:06–4:34
 
-`nursery-lullaby` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=lakecabin&family=chaudhry&beat=nursery-lullaby) · Camera on crib · Caption at 4:34 · Arrives at 4:35 · Film cut
+`nursery-lullaby` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=lakecabin&family=chaudhry&beat=nursery-lullaby) · Camera on crib · Caption at 4:25 · Arrives at 4:26 · Film cut
 
 - **Headline** ✎ A lullaby by the crib
-- **Caption** ✎ Imran’s favourite lullaby is a family recording. He puts Spotify aside and opens Navidrome. Upstairs by the crib, he plays it from Noor’s Core.
+- **Caption** ✎ Imran recorded a lullaby for Zara. By her crib, he puts Spotify aside and plays that family recording from the Core through Navidrome.
 - **[Chip 1](../shared.md#navidrome-247ec43d)** Navidrome
 - **[Chip 2](../shared.md#alternative-to-spotify-e10fc78e)** alternative to Spotify
 
-#### 22 · Zara · 4:43–4:58
+#### 22 · Zara · 4:34–4:48
 
-`nursery-album` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=lakecabin&family=chaudhry&beat=nursery-album) · Camera on building blocks · Caption at 4:49 · Arrives at 4:49
+`nursery-album` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=lakecabin&family=chaudhry&beat=nursery-album) · Camera on building blocks · Caption at 4:39 · Arrives at 4:40
 
-- **Headline** ✎ Zara's blocks, month by month
-- **Caption** ✎ Imran adds this month's pictures to Zara's folder on the Core. In Foldergram he can see how much taller her block towers have grown.
+- **Headline** ✎ Imran revisits Zara's block towers
+- **Caption** ✎ Imran browses Zara’s existing monthly photo folders in Foldergram on the Core. He compares her block towers, a little taller each month.
 - **[Chip 1](../shared.md#foldergram-3d0dc242)** Foldergram
 
 ### Chapter 7
 
 - **[Chapter title](../shared.md#your-turn-f2d14573)** Your turn
 
-#### 23 · Family · 4:58–5:07
+#### 23 · Family · 4:48–4:57
 
-`outro-street` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=lakecabin&family=chaudhry&beat=outro-street) · Camera on street · Caption at 4:58 · Film cut
+`outro-street` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=lakecabin&family=chaudhry&beat=outro-street) · Camera on street · Caption at 4:48 · Film cut
 
 - **Headline** ✎ A year by the lake
-- **Caption** ✎ Noor and Imran can replay the morning the swans came by. The clip is in the study with Zara's pictures.
+- **Caption** ✎ The family replays the morning the swans came by. That saved clip and the baby’s pictures give them a moment together.
 
 ## Closing
 
-- **Closing line** ✎ What would you keep at home? Find a camera app in Companion Hub and check its price and privacy label.
+- **Closing line** ✎ See the Companion Core that holds this family’s recordings and pictures. What would you keep at home?
 - **[Button](../shared.md#core-cta)** See Companion Core
 
 https://ci.computer/core
@@ -294,12 +288,12 @@ https://ci.computer/core
 
 - 0:00 · Stop 01 · A delivery at the lake
 - 0:14 · Stop 03 · Powering up in the study
-- 0:22 · Stop 06 · Sparrowhawk says hello
-- 0:32 · Stop 07 · Noor merges a pull request
-- 0:48 · Stop 11 · Noor reviews Sparrowhawk's labels
+- 0:22 · Stop 06 · A first message to the agent
+- 0:34 · Stop 07 · Noor merges a pull request
+- 0:48 · Stop 11 · Noor reviews the agent's labels
 - 0:59 · Stop 19 · Imran checks the basket
-- 1:11 · Stop 21 · A lullaby by the crib
-- 1:22 · Stop 23 · A year by the lake
+- 1:09 · Stop 21 · A lullaby by the crib
+- 1:20 · Stop 23 · A year by the lake
 
 ## Social videos
 
@@ -307,10 +301,12 @@ Current short scripts from the tour. Previously rendered videos may have differe
 
 ### chaudhry-scene-01-study-repo
 
-17.1s · study-repo
+16.3s · study-repo
 
 - **Hook** Noor merges a pull request
-- **Caption 1** Zara waves from the doorway. Noor waves back and merges her fix in Gitea. She’s moved this project from GitHub to the Core on her desk.
+- **Caption 1** Zara waves from the doorway. Noor waves back and merges her fix in Gitea. This project now lives on the Core instead of GitHub.
+- **[Caption 1 chip](../shared.md#gitea-94cb5764)** Gitea
+- **[Caption 1 chip](../shared.md#alternative-to-github-723cea80)** alternative to GitHub
 - **[Chip](../shared.md#gitea-94cb5764)** Gitea
 - **[Chip](../shared.md#alternative-to-github-723cea80)** alternative to GitHub
 - **[End card](../shared.md#buy-companion-core-93138143)** Buy Companion Core
@@ -324,10 +320,12 @@ ci.computer/core
 
 ### chaudhry-scene-02-study-triage
 
-16.7s · study-triage
+15.9s · study-triage
 
-- **Hook** Noor reviews Sparrowhawk's labels
-- **Caption 1** Noor picks out the issues with no recent replies. Sparrowhawk labels them in Gitea using its own browser. Noor checks each label before keeping it.
+- **Hook** Noor reviews the agent's labels
+- **Caption 1** Noor selects issues with no recent replies. The agent labels them in Gitea using its browser. Noor checks every label before keeping it.
+- **[Caption 1 chip](../shared.md#gitea-94cb5764)** Gitea
+- **[Caption 1 chip](../shared.md#alternative-to-gitlab-f72aa3e8)** alternative to GitLab
 - **[Chip](../shared.md#gitea-94cb5764)** Gitea
 - **[Chip](../shared.md#alternative-to-gitlab-f72aa3e8)** alternative to GitLab
 - **[End card](../shared.md#download-companion-9135e363)** Download Companion
@@ -342,10 +340,12 @@ ci.computer/download
 
 ### chaudhry-scene-03-kitchen-pebble
 
-17.5s · kitchen-pebble
+15.9s · kitchen-pebble
 
 - **Hook** Imran checks the basket
-- **Caption 1** Pebble uses the KitchenOwl list to fill a basket on the grocer's website. At the breakfast bar, Imran checks each item before he places the order himself.
+- **Caption 1** The agent opens the grocer's website and fills a basket from Imran's KitchenOwl list. Imran checks each item and places the order himself.
+- **[Note 1](../shared.md#openclaw-reaches-websites-over-your-ho-782b6097)** OpenClaw reaches websites over your home internet.
+- **[Caption 1 chip](../shared.md#kitchenowl-91722405)** KitchenOwl
 - **[Chip](../shared.md#kitchenowl-91722405)** KitchenOwl
 - **[End card](../shared.md#buy-companion-core-93138143)** Buy Companion Core
 
@@ -358,10 +358,12 @@ ci.computer/core
 
 ### chaudhry-scene-04-nursery-lullaby
 
-16.3s · nursery-lullaby
+15.9s · nursery-lullaby
 
 - **Hook** A lullaby by the crib
-- **Caption 1** Imran’s favourite lullaby is a family recording. He puts Spotify aside and opens Navidrome. Upstairs by the crib, he plays it from Noor’s Core.
+- **Caption 1** Imran recorded a lullaby for Zara. By her crib, he puts Spotify aside and plays that family recording from the Core through Navidrome.
+- **[Caption 1 chip](../shared.md#navidrome-247ec43d)** Navidrome
+- **[Caption 1 chip](../shared.md#alternative-to-spotify-e10fc78e)** alternative to Spotify
 - **[Chip](../shared.md#navidrome-247ec43d)** Navidrome
 - **[Chip](../shared.md#alternative-to-spotify-e10fc78e)** alternative to Spotify
 - **[End card](../shared.md#download-companion-9135e363)** Download Companion
@@ -375,10 +377,12 @@ ci.computer/download
 
 ### chaudhry-scene-05-study-model
 
-17.9s · study-model
+16.7s · study-model
 
 - **Hook** Noor investigates a slow query
-- **Caption 1** Why is this query so slow? Noor asks a local model through Open WebUI. The chat stays on her Core by default. She commits the fix to Gitea.
+- **Caption 1** Noor asks a model running on her Core about a slow query through Open WebUI. She reviews the suggestion and commits her fix to Gitea.
+- **[Caption 1 chip](../shared.md#open-webui-771dded9)** Open WebUI
+- **[Caption 1 chip](../shared.md#alternative-to-chatgpt-b513be6c)** alternative to ChatGPT
 - **[Chip](../shared.md#open-webui-771dded9)** Open WebUI
 - **[Chip](../shared.md#alternative-to-chatgpt-b513be6c)** alternative to ChatGPT
 - **[End card](../shared.md#buy-companion-core-93138143)** Buy Companion Core
@@ -392,10 +396,12 @@ ci.computer/core
 
 ### chaudhry-scene-06-study-weekend
 
-17.1s · study-weekend
+15.1s · study-weekend
 
-- **Hook** A folder for each month
-- **Caption 1** Imran wants to browse Zara’s pictures by month in Foldergram. With Noor’s help, he builds an n8n workflow that saves each photo in the right folder.
+- **Hook** Planning monthly photo folders
+- **Caption 1** With Noor’s help, Imran plans how n8n could sort their photo files by month. He already browses their folders in Foldergram.
+- **[Caption 1 chip](../shared.md#n8n-636396f0)** n8n
+- **[Caption 1 chip](../shared.md#alternative-to-zapier-e076ea1f)** alternative to Zapier
 - **[Chip](../shared.md#n8n-636396f0)** n8n
 - **[Chip](../shared.md#alternative-to-zapier-e076ea1f)** alternative to Zapier
 - **[End card](../shared.md#download-companion-9135e363)** Download Companion
@@ -409,10 +415,12 @@ ci.computer/download
 
 ### chaudhry-scene-07-study-easel
 
-15.5s · study-easel
+15.1s · study-easel
 
-- **Hook** From the easel to an issue
-- **Caption 1** Noor draws boxes and arrows on the easel. She redraws the flow in Excalidraw and attaches the sketch to a Gitea issue.
+- **Hook** A service sketch for an issue
+- **Caption 1** Beside the easel’s house painting, Noor sketches a service flow in Excalidraw. She attaches the digital drawing to a Gitea issue.
+- **[Caption 1 chip](../shared.md#excalidraw-70eabea3)** Excalidraw
+- **[Caption 1 chip](../shared.md#alternative-to-miro-b4b46550)** alternative to Miro
 - **[Chip](../shared.md#excalidraw-70eabea3)** Excalidraw
 - **[Chip](../shared.md#alternative-to-miro-b4b46550)** alternative to Miro
 - **[End card](../shared.md#buy-companion-core-93138143)** Buy Companion Core
@@ -426,10 +434,12 @@ ci.computer/core
 
 ### chaudhry-scene-08-garden-camera
 
-16.3s · garden-camera
+15.9s · garden-camera
 
-- **Hook** Two swans on the deck camera
-- **Caption 1** Two swans slip past the reeds. Noor chose Frigate over Ring so her deck camera could record straight to the Core in her study.
+- **Hook** Noor spots two swans
+- **Caption 1** Noor spots two swans passing the reeds in the deck camera clip. She keeps this Frigate recording on her Core to show Zara.
+- **[Caption 1 chip](../shared.md#frigate-744634a2)** Frigate
+- **[Caption 1 chip](../shared.md#alternative-to-ring-3d4a4c1e)** alternative to Ring
 - **[Chip](../shared.md#frigate-744634a2)** Frigate
 - **[Chip](../shared.md#alternative-to-ring-3d4a4c1e)** alternative to Ring
 - **[End card](../shared.md#download-companion-9135e363)** Download Companion
@@ -443,10 +453,12 @@ ci.computer/download
 
 ### chaudhry-scene-09-garden-heron
 
-17.5s · garden-heron
+16.7s · garden-heron
 
 - **Hook** Imran shows Zara the swans
-- **Caption 1** Imran sends the Frigate clip from his laptop to his phone over Wi-Fi with PairDrop. He shows Zara the swans, then checks the lake through the telescope.
+- **Caption 1** Imran uses PairDrop to send the Frigate clip from laptop to phone over home Wi-Fi. He shows Zara the swans, then looks through the telescope.
+- **[Caption 1 chip](../shared.md#pairdrop-220ae078)** PairDrop
+- **[Caption 1 chip](../shared.md#alternative-to-airdrop-a70343ba)** alternative to AirDrop
 - **[Chip](../shared.md#pairdrop-220ae078)** PairDrop
 - **[Chip](../shared.md#alternative-to-airdrop-a70343ba)** alternative to AirDrop
 - **[End card](../shared.md#buy-companion-core-93138143)** Buy Companion Core
@@ -460,10 +472,12 @@ ci.computer/core
 
 ### chaudhry-scene-10-living-tv
 
-17.5s · living-tv
+16.3s · living-tv
 
 - **Hook** Zara's first year on TV
-- **Caption 1** From the sofa, Imran opens Jellyfin on the TV. He and Noor watch home videos from Zara’s first year, starting with her first morning at the lake.
+- **Caption 1** Imran opens Jellyfin on the TV. From the sofa, he and Noor watch their home videos, starting with Zara’s first morning at the lake.
+- **[Caption 1 chip](../shared.md#jellyfin-8e03b3c2)** Jellyfin
+- **[Caption 1 chip](../shared.md#alternative-to-plex-cade3e94)** alternative to Plex
 - **[Chip](../shared.md#jellyfin-8e03b3c2)** Jellyfin
 - **[Chip](../shared.md#alternative-to-plex-cade3e94)** alternative to Plex
 - **[End card](../shared.md#download-companion-9135e363)** Download Companion
@@ -479,10 +493,10 @@ ci.computer/download
 
 ### Ad · Noor
 
-study-repo · 17.066666666666666s
+study-repo · 16.266666666666666s
 
 - **Hook** Noor merges a pull request
-- **Caption 1** Zara waves from the doorway. Noor waves back and merges her fix in Gitea. She’s moved this project from GitHub to the Core on her desk.
+- **Caption 1** Zara waves from the doorway. Noor waves back and merges her fix in Gitea. This project now lives on the Core instead of GitHub.
 - **[Chip](../shared.md#gitea-94cb5764)** Gitea
 - **[Chip](../shared.md#alternative-to-github-723cea80)** alternative to GitHub
 - **[Button](../shared.md#core-cta)** See Companion Core
@@ -496,10 +510,11 @@ https://ci.computer/core
 
 ### Ad · Imran
 
-kitchen-pebble · 17.466666666666665s
+kitchen-pebble · 15.866666666666667s
 
 - **Hook** Imran checks the basket
-- **Caption 1** Pebble uses the KitchenOwl list to fill a basket on the grocer's website. At the breakfast bar, Imran checks each item before he places the order himself.
+- **Caption 1** The agent opens the grocer's website and fills a basket from Imran's KitchenOwl list. Imran checks each item and places the order himself.
+- **[On-card note](../shared.md#openclaw-reaches-websites-over-your-ho-782b6097)** OpenClaw reaches websites over your home internet.
 - **[Chip](../shared.md#kitchenowl-91722405)** KitchenOwl
 - **[Button](../shared.md#core-cta)** See Companion Core
 
@@ -520,7 +535,7 @@ Alternatives include Polarsteps, TripIt, Wanderlog.
 
 - **Question** Which cove did we paddle to last year?
 - **Action** Cabin weekend
-- **Result** Pine Cove. Saved in your trip log.
+- **Result** Pine Cove, in their saved trip journal.
 - **Tip** Data categories on the Hub label include location, user content, contact details.
 - **[Hub price](../shared.md#free-on-hub-182c36f7)** Free on Hub
 - **[Costs](../shared.md#hardware-hosting-licenses-and-connecte-3b0d1c9c)** Hardware, hosting, licenses and connected services can cost extra.
@@ -531,9 +546,9 @@ Alternatives include Polarsteps, TripIt, Wanderlog.
 
 Alternatives include Ring, Nest Cam, Arlo.
 
-- **[Question](../shared.md#who-woke-the-camera-ef26b1b1)** Who woke the camera?
-- **Action** Deck motion
-- **Result** Two swans. Saved on Noor’s Core.
+- **[Question](../shared.md#what-moved-in-the-reeds-6418afd8)** What moved in the reeds?
+- **Action** Deck camera clip
+- **Result** Noor spots two swans in her saved clip.
 - **[Tip](../shared.md#data-categories-on-the-hub-label-inclu-1a73a256)** Data categories on the Hub label include identifiers, sensitive information, user content.
 - **[Hub price](../shared.md#free-on-hub-182c36f7)** Free on Hub
 - **[Costs](../shared.md#hardware-hosting-licenses-and-connecte-3b0d1c9c)** Hardware, hosting, licenses and connected services can cost extra.
@@ -558,8 +573,8 @@ Alternatives include GitHub, GitLab (SaaS), Bitbucket.
 Alternatives include AnyList, OurGroceries.
 
 - **Question** Do we need more pancake mix?
-- **Action** Cabin pantry
-- **Result** One bag left. Your list lives at home.
+- **Action** Pantry record
+- **Result** Imran records one bag. Only syrup to buy.
 - **[Tip](../shared.md#data-categories-on-the-hub-label-inclu-15bbe1eb)** Data categories on the Hub label include user content, identifiers.
 - **[Hub price](../shared.md#free-on-hub-182c36f7)** Free on Hub
 - **[Costs](../shared.md#hardware-hosting-licenses-and-connecte-3b0d1c9c)** Hardware, hosting, licenses and connected services can cost extra.
@@ -570,9 +585,9 @@ Alternatives include AnyList, OurGroceries.
 
 Alternatives include Google Photos, iCloud Photos.
 
-- **Question** Where are the baby pictures?
-- **Action** Year one
-- **Result** Back up the family album at home.
+- **Question** A backup for the baby pictures?
+- **Action** Year one backup
+- **Result** A photo backup for Zara’s first year.
 - **[Tip](../shared.md#data-categories-on-the-hub-label-inclu-bcff18e2)** Data categories on the Hub label include identifiers, user content, sensitive information, location.
 - **[Hub price](../shared.md#free-on-hub-182c36f7)** Free on Hub
 - **[Costs](../shared.md#hardware-hosting-licenses-and-connecte-3b0d1c9c)** Hardware, hosting, licenses and connected services can cost extra.
@@ -624,7 +639,7 @@ Alternatives include Dropbox, Resilio Sync.
 
 - **Question** The sketch is on the wrong laptop.
 - **Action** Sketches folder
-- **Result** Sync sketches straight to the studio.
+- **Result** Copy existing digital sketch files between laptops.
 - **[Tip](../shared.md#data-categories-on-the-hub-label-inclu-2a8060ea)** Data categories on the Hub label include user content, identifiers, sensitive information.
 - **[Hub price](../shared.md#free-on-hub-182c36f7)** Free on Hub
 - **[Costs](../shared.md#hardware-hosting-licenses-and-connecte-3b0d1c9c)** Hardware, hosting, licenses and connected services can cost extra.
@@ -635,9 +650,9 @@ Alternatives include Dropbox, Resilio Sync.
 
 Alternatives include Paprika, AnyList.
 
-- **Question** Pancakes for two or the whole cabin?
+- **[Question](../shared.md#triple-the-pancake-recipe-de493f8f)** Triple the pancake recipe?
 - **Action** Blueberry stack
-- **Result** Feed six from your home cookbook.
+- **Result** Two eggs become six for a larger batch.
 - **[Tip](../shared.md#data-categories-on-the-hub-label-inclu-15bbe1eb)** Data categories on the Hub label include user content, identifiers.
 - **[Hub price](../shared.md#free-on-hub-182c36f7)** Free on Hub
 - **[Costs](../shared.md#hardware-hosting-licenses-and-connecte-3b0d1c9c)** Hardware, hosting, licenses and connected services can cost extra.

@@ -166,7 +166,7 @@ export const MIN_GAP = 0.015;
  * book-stack's by 5 mm, the aloe pot's by 11 mm, and the orchid and the pothos, which spill 5 and 3 mm, were missing.)
  */
 export const REACH: Record<string, number> = {
-  'vase': 0.023, 'book-stack': 0.043, 'flower-jug': 0.022, 'herb-pots': 0.015, 'orchid': 0.007, 'fern': 0.017, 'aloe-pot': 0.019, 'jade-plant': 0.023, 'candle-trio': 0.009,
+  'vase': 0.023, 'book-stack': 0.043, 'flower-jug': 0.022, 'herb-pots': 0.015, 'orchid': 0.007, 'fern': 0.017, 'aloe-pot': 0.019, 'jade-plant': 0.023, 'candle-trio': 0.009, 'trailing-ivy': 0.005,
   'centerpiece': 0.014, 'kettle-and-mug': 0.008, 'cutting-board-set': 0.007, 'utensil-crock': 0.010, 'tea-towel': 0.016, 'pot-on-hob': 0.031, 'side-set': 0.013,
   'shelf-style': 0.013, 'nightstand-set': 0.029, 'tissue-candle': 0.012, 'towel-stack': 0.013, 'pothos': 0.005,
 };

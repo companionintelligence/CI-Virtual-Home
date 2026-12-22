@@ -1,0 +1,53 @@
+{
+  "family": "Rademaker",
+  "home": "Walk-up Duplex",
+  "familySlug": "rademaker",
+  "house": "walkup-duplex",
+  "beatIndex": 5,
+  "beatCount": 27,
+  "member": "Fernanda",
+  "chapter": "First run",
+  "beat": {
+    "id": "ftue-hello",
+    "chapter": "ftue",
+    "category": "setup",
+    "segment": "consumer",
+    "member": "fernanda",
+    "agent": "fernanda",
+    "approval": "fernanda",
+    "app": {
+      "id": "ci-hermes",
+      "replaces": []
+    },
+    "capability": "an agent that connects to chat apps, email and more from one self-hosted app",
+    "anchor": {
+      "role": "core"
+    },
+    "camera": {
+      "framing": "medium"
+    },
+    "popup": {
+      "title": "Fernanda sends her first message",
+      "body": "At the desk by the door, Fernanda sends her agent a first message. She reads the reply before choosing a task.",
+      "chips": [
+        "Hermes"
+      ],
+      "note": "Messages pass through the chat service you choose."
+    },
+    "say": {
+      "speaker": "fernanda",
+      "text": "Hello, Fernanda. What would you like to work on?"
+    },
+    "film": true,
+    "detail": {
+      "before": "Without an agent, Fernanda wrote every reminder and letter herself, one app at a time.",
+      "after": "Hermes runs in a sandbox on the Core and replies through Fernanda’s chosen chat service. That service carries the messages.",
+      "steps": [
+        "Pick Hermes in the Companion Hub store",
+        "Connect the messaging service Fernanda chooses",
+        "Send a first message and read the reply"
+      ],
+      "fact": "Hermes runs in its own sandbox on your Core and talks to you through the messaging platform you pick."
+    }
+  }
+}

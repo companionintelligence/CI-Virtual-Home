@@ -1,0 +1,47 @@
+[
+  {
+    "family": "tesfaye",
+    "home": "The Mirage",
+    "stops": 23,
+    "sceneScripts": 10,
+    "characterAds": 4,
+    "findingsAddressed": 6,
+    "source": "content/families/tesfaye.json"
+  },
+  {
+    "family": "moreau",
+    "home": "Modern Studio House",
+    "stops": 24,
+    "sceneScripts": 10,
+    "characterAds": 4,
+    "findingsAddressed": 8,
+    "source": "content/families/moreau.json"
+  },
+  {
+    "family": "quintero",
+    "home": "Cocoon",
+    "stops": 24,
+    "sceneScripts": 10,
+    "characterAds": 4,
+    "findingsAddressed": 9,
+    "source": "content/families/quintero.json"
+  },
+  {
+    "family": "nguyen",
+    "home": "Black Tower Modern",
+    "stops": 24,
+    "sceneScripts": 10,
+    "characterAds": 4,
+    "findingsAddressed": 9,
+    "source": "content/families/nguyen.json"
+  },
+  {
+    "family": "hwang",
+    "home": "Palm Knoll",
+    "stops": 24,
+    "sceneScripts": 10,
+    "characterAds": 3,
+    "findingsAddressed": 7,
+    "source": "content/families/hwang.json"
+  }
+]

@@ -106,6 +106,9 @@
 <g class="item item-open-shelving">
 <rect class="item" x="564.03" y="610.49" width="41.16" height="41.16" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
+<g class="item item-wall-art">
+<rect class="item" x="551.54" y="541.21" width="41.16" height="50.76" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+</g>
 <g class="item item-sink-run">
 <rect class="item" x="669.67" y="192.4" width="54.88" height="41.16" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
@@ -150,6 +153,9 @@
 </g>
 <g class="item item-ceramic-bowl">
 <rect class="item" x="669.32" y="325.61" width="41.16" height="41.16" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+</g>
+<g class="item item-wall-art">
+<rect class="item" x="551.54" y="292.89" width="41.16" height="50.76" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-pedestal-sink">
 <rect class="item" x="1032.2" y="620.78" width="41.16" height="41.16" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>

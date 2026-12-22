@@ -1,0 +1,17 @@
+# REVIEW PROTOTYPE; strict results are recorded separately. Metres, Y up; smaller tables pulled toward +Z.
+# Keep all three native top shades, their one RNG decision, and native metal.
+units("m")
+# Internal parity switch, not a new public width parameter. The seven pilot
+# instances currently use 0; existing compactNests matches must supply 1.
+compact = 0
+_sizes = [(0.600,0.450,0.500,-0.100),(0.500,0.400,0.440,0.025),(0.400,0.350,0.380,0.150)]
+def top(w,d,h,cz) = box(w-0.060*compact,0.030,d) | bevel(all,0.004,segs=1) | move(0,h-0.015,cz)
+# Each folded side is one extruded U profile, not three CSG boxes. Its bevel
+# is applied while the 25 mm extrusion is engine Z; it rotates onto X last.
+def side(w,d,h) = extrude2d([(-d/2,0),(d/2,0),(d/2,h),(d/2-0.024,h),(d/2-0.024,0.024),(-d/2+0.024,0.024),(-d/2+0.024,h),(-d/2,h)],-0.0125,0.0125) | bevel(all,0.002,segs=1) | rot(0,90,0)
+_left = [side(w-0.060*compact,d,h-0.030) | move(-(w-0.060*compact)/2+0.0125,0,cz) for (w,d,h,cz) in _sizes]
+_right = [side(w-0.060*compact,d,h-0.030) | move((w-0.060*compact)/2-0.0125,0,cz) for (w,d,h,cz) in _sizes]
+wood_top_0 = top(0.600,0.450,0.500,-0.100) | smooth(angle=32)
+wood_top_1 = top(0.500,0.400,0.440,0.025) | smooth(angle=32)
+wood_top_2 = top(0.400,0.350,0.380,0.150) | smooth(angle=32)
+metal = union(_left+_right) | smooth(angle=32)

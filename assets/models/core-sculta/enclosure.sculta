@@ -1,0 +1,30 @@
+# Companion Core geometry only. Metres; body coordinates X width, Y up, Z depth.
+# Materials are assigned by the existing Three.js asset, never imported here.
+units("m")
+W = 0.232
+H = 0.090
+D = 0.205
+t = 0.0012
+r = 0.0018
+row = H * 0.78 - H / 2
+
+# The source front-plate transform supplies its body-space Y/Z placement.
+front = box(W, H, 0.0015)
+  | bevel(vertical, 0.00175, segs=3)
+  | bevel(top_rim, 0.00018, segs=2)
+  # Pressed USB lips reach the original port inserts' 0.25 mm projection.
+  | add(box(0.014,0.0066,0.001,at=[(W*0.045,row,0.0005),(W*0.125,row,0.0005)]))
+  | cut(cyl(0.0075, 0.008, segs=64, at=(W * 0.36, row, 0)))
+  | cut(box(0.013, 0.0056, 0.008, at=[(W * 0.045, row, 0), (W * 0.125, row, 0)]))
+  | cut(cyl(0.0034, 0.008, segs=24, at=[(W * 0.205, row, 0), (W * 0.255, row, 0)]))
+  | smooth(angle=35)
+
+# One continuous U-shaped sheet. Rounded folds avoid overlapping top/side caps.
+_outer = [(-W/2,0),(-W/2,H-r)] + [(-W/2+r+r*cos(pi-i*pi/8),H-r+r*sin(pi-i*pi/8)) for i in range(1,5)] + [(W/2-r,H)] + [(W/2-r+r*cos(pi/2-i*pi/8),H-r+r*sin(pi/2-i*pi/8)) for i in range(1,5)] + [(W/2,0)]
+_inner = [(W/2-t,0),(W/2-t,H-r)] + [(W/2-r+(r-t)*cos(i*pi/8),H-r+(r-t)*sin(i*pi/8)) for i in range(1,5)] + [(-W/2+r,H-t)] + [(-W/2+r+(r-t)*cos(pi/2+i*pi/8),H-r+(r-t)*sin(pi/2+i*pi/8)) for i in range(1,5)] + [(-W/2+t,0)]
+lid = extrude2d(_outer + _inner, -D/2, D/2)
+  | cut(box(W-0.028, 0.008, D-0.036, at=(0,H,-0.004)))
+  | cut(box(0.008,H-0.020,D-0.020,at=[(-W/2,H/2,0),(W/2,H/2,0)]))
+  | smooth(angle=35)
+features(front)
+features(lid)

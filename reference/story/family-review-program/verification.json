@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-19",
+  "summary": {
+    "homesReviewed": 36,
+    "homesWithCopyUpdated": 36,
+    "homesAwaitingCopyUpdates": 0,
+    "remainingHomesQueued": 0,
+    "distinctFamilies": 34,
+    "tourStops": 890,
+    "sceneVideoScripts": 360,
+    "characterAds": 107,
+    "filmScripts": 36,
+    "homesWithRecordedMediaPending": 36
+  },
+  "allCurrentReportsExist": true,
+  "agentNameOrPersonalityFieldsRemaining": 0,
+  "newRademakerScreenshots": 96,
+  "storyValidation": "36 files, zero errors/reviews/warnings",
+  "storyAndSceneTestsPassed": 141,
+  "copyRoundTripTestsPassed": 5,
+  "copyDocumentsMatching": 220,
+  "typecheckPassed": true,
+  "strictLocalBuildPassed": true,
+  "newVideoOrVoiceoverRenders": false,
+  "cloudflareDeployed": false,
+  "copyUpdate": "../family-copy-update-batch-08-2026-12-19/README.md",
+  "mediaStatus": "Recorded media awaits re-rendering and audiovisual review; app/device deployment checks remain separate."
+}

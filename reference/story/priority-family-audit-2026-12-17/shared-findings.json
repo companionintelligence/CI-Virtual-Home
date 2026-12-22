@@ -1,0 +1,81 @@
+[
+  {
+    "id": "SH-01",
+    "priority": "P1",
+    "location": "Chaudhry/Aurora and Halvorsen/Lake Cabin rewrite assignments",
+    "issue": "The approved desktop review packet swaps the families, but current source, gallery, video IDs and screenshots retain Chaudhry at Lake Cabin and Halvorsen at Aurora. The packet explicitly says this is a future rewrite, not a live migration.",
+    "recommendation": "Keep current and planned homes as separate columns. For the next copy update, map every retained stop to an existing prop in its assigned home before changing place-specific wording. A missing nursery, second study or pool cannot be fixed by writing as if it exists.",
+    "evidence": [
+      "/home/liam/Desktop/Featured family script review/README.md:5",
+      "/home/liam/Desktop/Featured family script review/chaudhry.md:7",
+      "/home/liam/Desktop/Featured family script review/halvorsen.md:7",
+      "assets/showcase.ts:5"
+    ]
+  },
+  {
+    "id": "SH-02",
+    "priority": "P1",
+    "location": "Four priority family sources; derived scene cuts and character ads",
+    "issue": "Generic display labels have been introduced, and Winthrop’s current narration is generic, but 14 authored stops in the other four families still use personal agent names. Six scene cuts and two character ads inherit those names. Source metadata also retains identity/personality fields. No personal name for the Core itself was found in the reviewed family prose.",
+    "recommendation": "Complete the copy-only pass across captions, profiles, dialogue labels and setup steps: the agent, a local model, the Core, or the actual app name. Describe a function and human review, not a digital personality. Preserve existing people’s identities and roles.",
+    "evidence": [
+      "content/families/chaudhry.json:253",
+      "content/families/halvorsen.json:216",
+      "content/families/iyer.json:275",
+      "content/families/valdivia.json:316",
+      "copy/README.md:13"
+    ]
+  },
+  {
+    "id": "SH-03",
+    "priority": "P2",
+    "location": "50 UnCloud scripts and scene links",
+    "issue": "18 video scripts use an app absent from the corresponding full tour; 29 of 50 land at a prop whose underlying tour beat uses another app. This is an intentional overlay mechanism: the social-entry card is replaced by the requested episode. It is not evidence of a broken route. Continuing the tour still changes the app/activity without narrative handoff.",
+    "recommendation": "Treat added episodes as distinct optional examples. Use the same person, need and visible object in the video, episode overlay and nearby tour. Explicitly connect alternatives that overlap, or select the existing tour use case in the next copy pass.",
+    "evidence": [
+      "scripts/scene-links.mts:15",
+      "scripts/scene-links.mts:49",
+      "assets/story/director.ts:693",
+      "assets/story/episode.ts:113"
+    ]
+  },
+  {
+    "id": "SH-04",
+    "priority": "P2",
+    "location": "Interaction promises in all 50 scripts",
+    "issue": "Five featured demos have dedicated interaction code. The other 45 social episodes advance a scripted three-step text card; their buttons do not operate a live app or modify the scene prop. A sensible prop is not proof that the narrated physical action is animated.",
+    "recommendation": "Use copy that describes an example result for the text cards. Reserve promises such as change the lights, trim the sound or search these receipts for the existing dedicated demonstrations. This copy pass should not invent new 3D actions.",
+    "evidence": [
+      "assets/story/demos.ts:17",
+      "assets/story/episode.ts:113",
+      "assets/story/episode.ts:150",
+      "assets/story/app-stories.ts:93"
+    ]
+  },
+  {
+    "id": "SH-05",
+    "priority": "P1",
+    "location": "Generated portal, editorial book and desktop packet",
+    "issue": "The five source files pass validation, but copy:check fails at brennan/ftue-hello because the built portal contains older copy. Four Winthrop captions differ between source and built tour. The desktop piano rewrite also predates Jean’s teaching and generic-agent changes. Older screenshots and rendered media cannot be used to claim the latest script was reviewed on screen.",
+    "recommendation": "Use the authored JSON as the reference for this audit. After the next copy is accepted, refresh the generated portal, book, captions and affected media together, then recapture the approved stops. Keep older material clearly dated as reference.",
+    "evidence": [
+      "content/families/brennan.json:338",
+      "copy/houses/seraphine.md:118",
+      "/home/liam/Desktop/Featured family script review/winthrop-piano-rewrite.md:3",
+      "scripts/copy-book.py:210"
+    ]
+  },
+  {
+    "id": "SH-06",
+    "priority": "P3",
+    "location": "Family structure, app comparisons and UnCloud ending",
+    "issue": "Many scenes have a credible action but read as a sequence of product demonstrations with little shared purpose. A list of cloud brands or a $0 app price alone does not explain why this specific family cares.",
+    "recommendation": "Give each family one light recurring event. Keep the comparison tied to the actual job: paperwork search, calendar sync, photo backup, audio editing. Close with the benefit, then the app listing and ci.computer offer. Keep app price distinct from hardware/hosting costs and do not invent savings figures.",
+    "evidence": [
+      "scripts/film/uncloud-posts.mts:15",
+      "scripts/film/uncloud-posts.mts:24",
+      "assets/story/uncloud.ts:22",
+      "content/story/hub-listings.json:1"
+    ]
+  }
+]

@@ -1,0 +1,502 @@
+[
+  {
+    "family": "chaudhry",
+    "house": "lakecabin",
+    "number": 1,
+    "app": "frigate",
+    "name": "Frigate",
+    "alternative": "Ring",
+    "captionAndVoiceAligned": true,
+    "recordingStatus": "source-updated; render pending"
+  },
+  {
+    "family": "chaudhry",
+    "house": "lakecabin",
+    "number": 2,
+    "app": "immich",
+    "name": "Immich",
+    "alternative": "Google Photos",
+    "captionAndVoiceAligned": true,
+    "recordingStatus": "source-updated; render pending"
+  },
+  {
+    "family": "chaudhry",
+    "house": "lakecabin",
+    "number": 3,
+    "app": "navidrome",
+    "name": "Navidrome",
+    "alternative": "Spotify",
+    "captionAndVoiceAligned": true,
+    "recordingStatus": "source-updated; render pending"
+  },
+  {
+    "family": "chaudhry",
+    "house": "lakecabin",
+    "number": 4,
+    "app": "grocy",
+    "name": "Grocy",
+    "alternative": "AnyList",
+    "captionAndVoiceAligned": true,
+    "recordingStatus": "source-updated; render pending"
+  },
+  {
+    "family": "chaudhry",
+    "house": "lakecabin",
+    "number": 5,
+    "app": "tandoor",
+    "name": "Tandoor Recipes",
+    "alternative": "Paprika",
+    "captionAndVoiceAligned": true,
+    "recordingStatus": "source-updated; render pending"
+  },
+  {
+    "family": "chaudhry",
+    "house": "lakecabin",
+    "number": 6,
+    "app": "gitea",
+    "name": "Gitea",
+    "alternative": "GitHub",
+    "captionAndVoiceAligned": true,
+    "recordingStatus": "source-updated; render pending"
+  },
+  {
+    "family": "chaudhry",
+    "house": "lakecabin",
+    "number": 7,
+    "app": "syncthing",
+    "name": "Syncthing",
+    "alternative": "Dropbox",
+    "captionAndVoiceAligned": true,
+    "recordingStatus": "source-updated; render pending"
+  },
+  {
+    "family": "chaudhry",
+    "house": "lakecabin",
+    "number": 8,
+    "app": "open-webui",
+    "name": "Open WebUI",
+    "alternative": "ChatGPT",
+    "captionAndVoiceAligned": true,
+    "recordingStatus": "source-updated; render pending"
+  },
+  {
+    "family": "chaudhry",
+    "house": "lakecabin",
+    "number": 9,
+    "app": "jellyfin",
+    "name": "Jellyfin",
+    "alternative": "Plex",
+    "captionAndVoiceAligned": true,
+    "recordingStatus": "source-updated; render pending"
+  },
+  {
+    "family": "chaudhry",
+    "house": "lakecabin",
+    "number": 10,
+    "app": "adventurelog",
+    "name": "AdventureLog",
+    "alternative": "TripIt",
+    "captionAndVoiceAligned": true,
+    "recordingStatus": "source-updated; render pending"
+  },
+  {
+    "family": "halvorsen",
+    "house": "aurora",
+    "number": 1,
+    "app": "home-assistant",
+    "name": "Home Assistant",
+    "alternative": "Google Home",
+    "captionAndVoiceAligned": true,
+    "recordingStatus": "source-updated; render pending"
+  },
+  {
+    "family": "halvorsen",
+    "house": "aurora",
+    "number": 2,
+    "app": "twenty",
+    "name": "Twenty",
+    "alternative": "Salesforce",
+    "captionAndVoiceAligned": true,
+    "recordingStatus": "source-updated; render pending"
+  },
+  {
+    "family": "halvorsen",
+    "house": "aurora",
+    "number": 3,
+    "app": "stirling-pdf",
+    "name": "Stirling-PDF",
+    "alternative": "Adobe Acrobat",
+    "captionAndVoiceAligned": true,
+    "recordingStatus": "source-updated; render pending"
+  },
+  {
+    "family": "halvorsen",
+    "house": "aurora",
+    "number": 4,
+    "app": "mealie",
+    "name": "Mealie",
+    "alternative": "Paprika",
+    "captionAndVoiceAligned": true,
+    "recordingStatus": "source-updated; render pending"
+  },
+  {
+    "family": "halvorsen",
+    "house": "aurora",
+    "number": 5,
+    "app": "spliit",
+    "name": "Spliit",
+    "alternative": "Splitwise",
+    "captionAndVoiceAligned": true,
+    "recordingStatus": "source-updated; render pending"
+  },
+  {
+    "family": "halvorsen",
+    "house": "aurora",
+    "number": 6,
+    "app": "forgejo",
+    "name": "Forgejo",
+    "alternative": "GitHub",
+    "captionAndVoiceAligned": true,
+    "recordingStatus": "source-updated; render pending"
+  },
+  {
+    "family": "halvorsen",
+    "house": "aurora",
+    "number": 7,
+    "app": "solidtime",
+    "name": "Solidtime",
+    "alternative": "Toggl Track",
+    "captionAndVoiceAligned": true,
+    "recordingStatus": "source-updated; render pending"
+  },
+  {
+    "family": "halvorsen",
+    "house": "aurora",
+    "number": 8,
+    "app": "radicale",
+    "name": "Radicale",
+    "alternative": "Google Calendar",
+    "captionAndVoiceAligned": true,
+    "recordingStatus": "source-updated; render pending"
+  },
+  {
+    "family": "halvorsen",
+    "house": "aurora",
+    "number": 9,
+    "app": "n8n",
+    "name": "n8n",
+    "alternative": "Zapier",
+    "captionAndVoiceAligned": true,
+    "recordingStatus": "source-updated; render pending"
+  },
+  {
+    "family": "halvorsen",
+    "house": "aurora",
+    "number": 10,
+    "app": "rallly",
+    "name": "Rallly",
+    "alternative": "Doodle",
+    "captionAndVoiceAligned": true,
+    "recordingStatus": "source-updated; render pending"
+  },
+  {
+    "family": "iyer",
+    "house": "mesamariposa",
+    "number": 1,
+    "app": "audiomass",
+    "name": "AudioMass",
+    "alternative": "Adobe Audition",
+    "captionAndVoiceAligned": true,
+    "recordingStatus": "source-updated; render pending"
+  },
+  {
+    "family": "iyer",
+    "house": "mesamariposa",
+    "number": 2,
+    "app": "libretranslate",
+    "name": "LibreTranslate",
+    "alternative": "Google Translate",
+    "captionAndVoiceAligned": true,
+    "recordingStatus": "source-updated; render pending"
+  },
+  {
+    "family": "iyer",
+    "house": "mesamariposa",
+    "number": 3,
+    "app": "homehub",
+    "name": "HomeHub",
+    "alternative": "Cozi",
+    "captionAndVoiceAligned": true,
+    "recordingStatus": "source-updated; render pending"
+  },
+  {
+    "family": "iyer",
+    "house": "mesamariposa",
+    "number": 4,
+    "app": "obsidian",
+    "name": "Obsidian",
+    "alternative": "Notion",
+    "captionAndVoiceAligned": true,
+    "recordingStatus": "source-updated; render pending"
+  },
+  {
+    "family": "iyer",
+    "house": "mesamariposa",
+    "number": 5,
+    "app": "nextcloud",
+    "name": "Nextcloud",
+    "alternative": "Google Drive",
+    "captionAndVoiceAligned": true,
+    "recordingStatus": "source-updated; render pending"
+  },
+  {
+    "family": "iyer",
+    "house": "mesamariposa",
+    "number": 6,
+    "app": "mstream",
+    "name": "mStream",
+    "alternative": "Apple Music",
+    "captionAndVoiceAligned": true,
+    "recordingStatus": "source-updated; render pending"
+  },
+  {
+    "family": "iyer",
+    "house": "mesamariposa",
+    "number": 7,
+    "app": "photoprism",
+    "name": "PhotoPrism",
+    "alternative": "iCloud Photos",
+    "captionAndVoiceAligned": true,
+    "recordingStatus": "source-updated; render pending"
+  },
+  {
+    "family": "iyer",
+    "house": "mesamariposa",
+    "number": 8,
+    "app": "vaultwarden",
+    "name": "VaultWarden",
+    "alternative": "1Password",
+    "captionAndVoiceAligned": true,
+    "recordingStatus": "source-updated; render pending"
+  },
+  {
+    "family": "iyer",
+    "house": "mesamariposa",
+    "number": 9,
+    "app": "donetick",
+    "name": "Donetick",
+    "alternative": "Tody",
+    "captionAndVoiceAligned": true,
+    "recordingStatus": "source-updated; render pending"
+  },
+  {
+    "family": "iyer",
+    "house": "mesamariposa",
+    "number": 10,
+    "app": "jitsi",
+    "name": "Jitsi Meet",
+    "alternative": "Zoom",
+    "captionAndVoiceAligned": true,
+    "recordingStatus": "source-updated; render pending"
+  },
+  {
+    "family": "valdivia",
+    "house": "studio-loft",
+    "number": 1,
+    "app": "comfyui",
+    "name": "ComfyUI",
+    "alternative": "Midjourney",
+    "captionAndVoiceAligned": true,
+    "recordingStatus": "source-updated; render pending"
+  },
+  {
+    "family": "valdivia",
+    "house": "studio-loft",
+    "number": 2,
+    "app": "penpot",
+    "name": "Penpot",
+    "alternative": "Figma",
+    "captionAndVoiceAligned": true,
+    "recordingStatus": "source-updated; render pending"
+  },
+  {
+    "family": "valdivia",
+    "house": "studio-loft",
+    "number": 3,
+    "app": "inkscape",
+    "name": "Inkscape",
+    "alternative": "Adobe Illustrator",
+    "captionAndVoiceAligned": true,
+    "recordingStatus": "source-updated; render pending"
+  },
+  {
+    "family": "valdivia",
+    "house": "studio-loft",
+    "number": 4,
+    "app": "tldraw",
+    "name": "tldraw",
+    "alternative": "Miro",
+    "captionAndVoiceAligned": true,
+    "recordingStatus": "source-updated; render pending"
+  },
+  {
+    "family": "valdivia",
+    "house": "studio-loft",
+    "number": 5,
+    "app": "baserow",
+    "name": "Baserow",
+    "alternative": "Airtable",
+    "captionAndVoiceAligned": true,
+    "recordingStatus": "source-updated; render pending"
+  },
+  {
+    "family": "valdivia",
+    "house": "studio-loft",
+    "number": 6,
+    "app": "postiz",
+    "name": "Postiz",
+    "alternative": "Buffer",
+    "captionAndVoiceAligned": true,
+    "recordingStatus": "source-updated; render pending"
+  },
+  {
+    "family": "valdivia",
+    "house": "studio-loft",
+    "number": 7,
+    "app": "invoice-ninja",
+    "name": "Invoice Ninja",
+    "alternative": "FreshBooks",
+    "captionAndVoiceAligned": true,
+    "recordingStatus": "source-updated; render pending"
+  },
+  {
+    "family": "valdivia",
+    "house": "studio-loft",
+    "number": 8,
+    "app": "docuseal",
+    "name": "Docuseal",
+    "alternative": "DocuSign",
+    "captionAndVoiceAligned": true,
+    "recordingStatus": "source-updated; render pending"
+  },
+  {
+    "family": "valdivia",
+    "house": "studio-loft",
+    "number": 9,
+    "app": "linkwarden",
+    "name": "Linkwarden",
+    "alternative": "Pocket",
+    "captionAndVoiceAligned": true,
+    "recordingStatus": "source-updated; render pending"
+  },
+  {
+    "family": "valdivia",
+    "house": "studio-loft",
+    "number": 10,
+    "app": "ghost",
+    "name": "Ghost",
+    "alternative": "Mailchimp",
+    "captionAndVoiceAligned": true,
+    "recordingStatus": "source-updated; render pending"
+  },
+  {
+    "family": "brennan",
+    "house": "seraphine",
+    "number": 1,
+    "app": "paperless",
+    "name": "Paperless-ngx",
+    "alternative": "Google Drive",
+    "captionAndVoiceAligned": true,
+    "recordingStatus": "source-updated; render pending"
+  },
+  {
+    "family": "brennan",
+    "house": "seraphine",
+    "number": 2,
+    "app": "homebox",
+    "name": "HomeBox",
+    "alternative": "Sortly",
+    "captionAndVoiceAligned": true,
+    "recordingStatus": "source-updated; render pending"
+  },
+  {
+    "family": "brennan",
+    "house": "seraphine",
+    "number": 3,
+    "app": "habitica",
+    "name": "Habitica",
+    "alternative": "Todoist",
+    "captionAndVoiceAligned": true,
+    "recordingStatus": "source-updated; render pending"
+  },
+  {
+    "family": "brennan",
+    "house": "seraphine",
+    "number": 4,
+    "app": "bookstack",
+    "name": "BookStack",
+    "alternative": "Confluence",
+    "captionAndVoiceAligned": true,
+    "recordingStatus": "source-updated; render pending"
+  },
+  {
+    "family": "brennan",
+    "house": "seraphine",
+    "number": 5,
+    "app": "booklore",
+    "name": "BookLore",
+    "alternative": "Apple Books",
+    "captionAndVoiceAligned": true,
+    "recordingStatus": "source-updated; render pending"
+  },
+  {
+    "family": "brennan",
+    "house": "seraphine",
+    "number": 6,
+    "app": "audiobookshelf",
+    "name": "Audiobookshelf",
+    "alternative": "Audible",
+    "captionAndVoiceAligned": true,
+    "recordingStatus": "source-updated; render pending"
+  },
+  {
+    "family": "brennan",
+    "house": "seraphine",
+    "number": 7,
+    "app": "karakeep",
+    "name": "Karakeep",
+    "alternative": "Raindrop.io",
+    "captionAndVoiceAligned": true,
+    "recordingStatus": "source-updated; render pending"
+  },
+  {
+    "family": "brennan",
+    "house": "seraphine",
+    "number": 8,
+    "app": "memos",
+    "name": "Memos",
+    "alternative": "Google Keep",
+    "captionAndVoiceAligned": true,
+    "recordingStatus": "source-updated; render pending"
+  },
+  {
+    "family": "brennan",
+    "house": "seraphine",
+    "number": 9,
+    "app": "miniflux",
+    "name": "Miniflux",
+    "alternative": "Feedly",
+    "captionAndVoiceAligned": true,
+    "recordingStatus": "source-updated; render pending"
+  },
+  {
+    "family": "brennan",
+    "house": "seraphine",
+    "number": 10,
+    "app": "baikal",
+    "name": "Baikal",
+    "alternative": "iCloud Calendar",
+    "captionAndVoiceAligned": true,
+    "recordingStatus": "source-updated; render pending"
+  }
+]

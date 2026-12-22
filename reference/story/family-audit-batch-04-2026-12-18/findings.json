@@ -1,0 +1,742 @@
+[
+  {
+    "family": "kamau",
+    "id": "kamau-01",
+    "priority": "P1",
+    "location": "members[].companion; ftue-pick; ftue-hello; nook-rowan; garden-seeds; dialogue; derived scene 08 and film",
+    "issue": "The authored source still assigns two agents personal names and personality traits. Those names reach popup titles/bodies and the introductory say line; generic UI agent labels do not remove this source identity. Operational jobs and human approval limits are already sound.",
+    "recommendation": "Remove companion name and personality fields entirely. Use each person’s agent or Hermes where appropriate in titles, bodies and dialogue; remove the self-introduction by personal name. Keep runtime, voice, memory, bounded jobs/limits, human names and real product names. Preserve legacy beat IDs, especially nook-rowan, all speaker/approval IDs and the chat-service disclosures. Regenerate affected derived text later.",
+    "evidence": [
+      "content/families/kamau.json:28",
+      "content/families/kamau.json:31",
+      "content/families/kamau.json:50",
+      "content/families/kamau.json:53",
+      "content/families/kamau.json:226",
+      "content/families/kamau.json:257",
+      "content/families/kamau.json:263",
+      "content/families/kamau.json:456",
+      "content/families/kamau.json:804",
+      "reference/story/family-audit-batch-04-2026-12-18/script-snapshot.json:1280"
+    ]
+  },
+  {
+    "family": "kamau",
+    "id": "kamau-02",
+    "priority": "P2",
+    "location": "living-backup capability/body; author note about Duplicati; derived scene 05",
+    "issue": "The encrypted restore is a supported Duplicati task, but the source makes its disk literally sit beside the Core. The inspected console close-up shows the Core and a blue dish, with no identifiable backup disk. Separately, the sibling compose declares only Duplicati state under /data, not the household source or local backup disk; installed mounts, a completed encrypted backup and the key are unverified. Naming a disk to satisfy a catalog caveat is not setup evidence.",
+    "recommendation": "Keep the deleted-folder recovery motivation and existing Backblaze mapping. Remove the unsupported beside-the-Core location; refer to a configured local backup disk without implying the visible console proves it. Use a concise note to condition restoration on an accessible completed backup and retained key, and verify source/destination access separately. Do not promise automatic protection of every app or successful restoration from installation alone.",
+    "evidence": [
+      "content/families/kamau.json:313",
+      "content/families/kamau.json:323",
+      "content/families/kamau.json:878",
+      "../CI-Marketplace/apps/duplicati/docker-compose.json:12",
+      "content/houses/gardennook.json:2011",
+      "reference/story/family-audit-batch-04-2026-12-18/script-snapshot.json:1190",
+      "/home/liam/Desktop/Featured family script review/Batch 04 - 2026-12-18/screenshots/kamau/frames.json:564",
+      "/home/liam/Desktop/Featured family script review/Batch 04 - 2026-12-18/screenshots/kamau/08-desktop.jpg"
+    ]
+  },
+  {
+    "family": "kamau",
+    "id": "kamau-03",
+    "priority": "P2",
+    "location": "living-out and nook-flow; derived scenes 06–07",
+    "issue": "A Home Assistant scene and an n8n weekday trigger are plausible, but compatible connected lamps/plug, their entities, credentials and local scheduling are not established. The visible lamps and kitchen kettle do not prove smart-device control. Home Assistant itself needs no cloud account; the current sentence can nevertheless overextend that fact to unspecified device integrations. The Hub package lacks default direct USB/Bluetooth/D-Bus access.",
+    "recommendation": "Keep the same lamps, kettle-plug task and office-hours routine. Scope actions to compatible devices already connected in Home Assistant, with the scene/workflow configured. If retaining the no-cloud-account distinction, tie it to Home Assistant and the chosen local device route. Put brief setup qualifications in existing text/notes; do not add controls, hardware, a demo or energy-saving claims. Verify integration credentials, device entities and schedule timezone rather than declaring these apps defective.",
+    "evidence": [
+      "content/families/kamau.json:343",
+      "content/families/kamau.json:354",
+      "content/families/kamau.json:407",
+      "content/families/kamau.json:421",
+      "content/story/catalog-apps.json:1277",
+      "../CI-Marketplace/apps/home-assistant/docker-compose.json:6",
+      "../CI-Marketplace/apps/home-assistant/docker-compose.json:28",
+      "reference/story/family-audit-batch-04-2026-12-18/script-snapshot.json:1220",
+      "reference/story/family-audit-batch-04-2026-12-18/script-snapshot.json:1250",
+      "/home/liam/Desktop/Featured family script review/Batch 04 - 2026-12-18/screenshots/kamau/09-desktop.jpg",
+      "/home/liam/Desktop/Featured family script review/Batch 04 - 2026-12-18/screenshots/kamau/11-mobile.jpg"
+    ]
+  },
+  {
+    "family": "kamau",
+    "id": "kamau-04",
+    "priority": "P2",
+    "location": "nook-flow capability, inherited from app catalog",
+    "issue": "The capability says workflows keep the data on the Core without limiting that claim to the lamp workflow. It inherits the catalog’s broad residence wording. The actual popup and derived cut describe only the local workflow and do not make that blanket claim. n8n’s telemetry is separate from workflow payloads, and connected nodes can contact their configured destinations; the sibling package does not explicitly disable diagnostics.",
+    "recommendation": "Replace the inherited capability with a task-specific description of running the configured lamp workflow on the Core. Avoid all-data or zero-network language. Preserve the useful n8n-to-Home Assistant explanation and existing app/service metadata; no unrelated SaaS comparison or public telemetry tutorial is needed.",
+    "evidence": [
+      "content/families/kamau.json:410",
+      "content/families/kamau.json:421",
+      "content/story/catalog-apps.json:4757",
+      "../CI-Marketplace/apps/n8n/docker-compose.json:9",
+      "reference/story/family-audit-batch-04-2026-12-18/script-snapshot.json:1250"
+    ]
+  },
+  {
+    "family": "kamau",
+    "id": "kamau-05",
+    "priority": "P2",
+    "location": "dining-plant",
+    "issue": "A brown leaf and the last watering date lead straight to watering. Neither establishes that the soil needs water; brown leaves have several causes. The dining plant exists, but no brown-leaf change is discernible in the inspected frame. Memos is a manual journal, not a moisture sensor or diagnosis.",
+    "recommendation": "Have Juma consult his saved watering date, check the soil, and water only if it is dry before recording the action. Use the existing peace lily without depending on a visibly brown leaf. Keep the date-checking purpose, Memos/Google Keep mapping and current dining scene.",
+    "evidence": [
+      "content/families/kamau.json:550",
+      "content/families/kamau.json:562",
+      "content/houses/gardennook.json:1365",
+      "/home/liam/Desktop/Featured family script review/Batch 04 - 2026-12-18/screenshots/kamau/frames.json:1131",
+      "/home/liam/Desktop/Featured family script review/Batch 04 - 2026-12-18/screenshots/kamau/15-desktop.jpg"
+    ]
+  },
+  {
+    "family": "kamau",
+    "id": "kamau-06",
+    "priority": "P3",
+    "location": "kitchen-list; derived scene 03; selected film kitchen beat",
+    "issue": "The source explicitly copies from a fridge list, but the full kitchen frame and mobile contact sheet show an unmarked fridge, range and counter, with no visible list prop. A shared KitchenOwl list is a good household task; the literal physical source is the unsupported detail, not the offscreen parents or phones.",
+    "recommendation": "Keep Juma adding the same shopping items and Wanjiru seeing the shared list. Phrase the motivation as making or checking their shopping list at the fridge, without claiming to read a visible paper list. Preserve the fridge anchor, KitchenOwl and film selection; do not add a list prop or device interaction.",
+    "evidence": [
+      "content/families/kamau.json:581",
+      "content/families/kamau.json:594",
+      "content/houses/gardennook.json:549",
+      "reference/story/family-audit-batch-04-2026-12-18/script-snapshot.json:1136",
+      "/home/liam/Desktop/Featured family script review/Batch 04 - 2026-12-18/screenshots/kamau/frames.json:1212",
+      "/home/liam/Desktop/Featured family script review/Batch 04 - 2026-12-18/screenshots/kamau/16-desktop.jpg"
+    ]
+  },
+  {
+    "family": "kamau",
+    "id": "kamau-07",
+    "priority": "P2",
+    "location": "garden-read capability/body; inherited Koodo Reader storage premise",
+    "issue": "Core-backed ebook storage is a configured possibility, not the default consequence of opening the self-hosted web reader. Importantly, this Hub compose enables the HTTP data source and OPDS, supplies origins/credentials and persists /app/uploads, so it must not be described as merely an unbacked static reader. The selected data source, successful persisted upload, installed version and applicable sync/licence remain unverified. Current upstream documentation distinguishes browser storage, Docker storage and optional cloud sync.",
+    "recommendation": "Retain Wanjiru’s programming-book break and existing Kindle comparison. Scope Core storage to her configured Docker library or use a concise existing note explaining that the Core data source must be selected. Verify the installed image’s storage/sync licence and persistence before implying it is included at no further cost. Basic reading needs no broader paid-feature promise; do not invent an app failure, DRM conversion or a new storage service.",
+    "evidence": [
+      "content/families/kamau.json:756",
+      "content/families/kamau.json:774",
+      "content/story/catalog-apps.json:6481",
+      "../CI-Marketplace/apps/koodo-reader/docker-compose.json:12",
+      "../CI-Marketplace/apps/koodo-reader/docker-compose.json:36",
+      "../CI-Marketplace/apps/koodo-reader/docker-compose.json:43",
+      "/home/liam/Desktop/Featured family script review/Batch 04 - 2026-12-18/screenshots/kamau/frames.json:1617",
+      "/home/liam/Desktop/Featured family script review/Batch 04 - 2026-12-18/screenshots/kamau/21-mobile.jpg"
+    ]
+  },
+  {
+    "family": "kamau",
+    "id": "kamau-08",
+    "priority": "P3",
+    "location": "garden-swap",
+    "issue": "The opening states that two neighbours ask for the last tomato seedling, then resolves the conflict by saying the first wanted peppers. It is unclear whether the list corrects Juma’s recollection or changes an actual request. Baserow suits a small request table; the problem is the stated sequence.",
+    "recommendation": "Make the apparent clash a mistaken recollection before Juma checks the list: one recorded request is for peppers and the remaining tomato can go to the other neighbour. Keep his human check/posting responsibility, existing people count, crops, Baserow and front-garden scene. Do not imply Baserow negotiated or contacted anyone.",
+    "evidence": [
+      "content/families/kamau.json:828",
+      "content/families/kamau.json:840"
+    ]
+  },
+  {
+    "family": "kamau",
+    "id": "kamau-09",
+    "priority": "P2",
+    "location": "closing.body versus closing.cta",
+    "issue": "The closing invites browsing the Companion Hub store and picking apps, but its sole button is See Companion Core and links to https://ci.computer/core. This is a concrete invitation/destination mismatch even without a privacy or price claim. The separate outro card’s family summary is sound.",
+    "recommendation": "Keep the existing button label and destination. End the closing body by inviting exploration of Companion Core for this household’s photos, code and garden notes. Do not add another CTA or type the engine-added signoff into the source. Preserve the warm outro and named human participation.",
+    "evidence": [
+      "content/families/kamau.json:862",
+      "content/families/kamau.json:868",
+      "content/families/kamau.json:870",
+      "content/families/kamau.json:871"
+    ]
+  },
+  {
+    "family": "petrov",
+    "id": "petrov-01",
+    "priority": "P1",
+    "location": "Companion records; ftue-pick/hello; kitchen-barley; loft-nettle; author notes; cuts 03/06 and film",
+    "issue": "Two personal agent names and personality arrays remain. Names also appear in setup, greeting dialogue, draft captions and an author note. Generic UI Agent labels do not remove those source identities. Stable legacy route IDs are separate from public personas.",
+    "recommendation": "Remove companion name/personality fields and replace identity references with 'the agent', retaining Hermes and Companion Memory as products. Preserve functional jobs, voice/runtime/memory/limits, approval/speaker IDs and human checks. Keep named family setup participation and all beat IDs.",
+    "evidence": [
+      "content/families/petrov.json:28",
+      "content/families/petrov.json:31",
+      "content/families/petrov.json:50",
+      "content/families/petrov.json:53",
+      "content/families/petrov.json:220",
+      "content/families/petrov.json:252",
+      "content/families/petrov.json:361",
+      "content/families/petrov.json:528",
+      "content/families/petrov.json:911",
+      "reference/story/family-audit-batch-04-2026-12-18/script-snapshot.json:1605",
+      "reference/story/family-audit-batch-04-2026-12-18/script-snapshot.json:1693"
+    ]
+  },
+  {
+    "family": "petrov",
+    "id": "petrov-02",
+    "priority": "P2",
+    "location": "kitchen-barley model wording; preserve loft-nettle's explicit context boundary",
+    "issue": "The shopping caption specifically attributes inference to the Core's local model. The package can support local inference and optional external providers; no household setting was verified. Nikolai supplying meals and manually adding the checked draft to KitchenOwl is already clear. Elena's separate five-point/connected-Memory premise need not be recast as automatic employer-file access.",
+    "recommendation": "Keep the supplied meals, draft, human check and manual list entry; omit or qualify the model-location claim unless the local route is established. Preserve Elena's typed points, explicit chosen Memory connection and manual send. Retain chat-service disclosures and do not imply automatic cross-app access or zero network traffic.",
+    "evidence": [
+      "content/families/petrov.json:361",
+      "content/families/petrov.json:528",
+      "content/story/catalog-apps.json:419",
+      "../CI-Marketplace/apps/ci-hermes/config.json:15",
+      "../CI-Marketplace/apps/ci-hermes/config.json:30"
+    ]
+  },
+  {
+    "family": "petrov",
+    "id": "petrov-03",
+    "priority": "P2",
+    "location": "living-week; derived cut 10",
+    "issue": "Nextcloud can support the family calendar, but a Server install alone does not establish Calendar app setup, sharing and phone synchronization. The inspected package describes Calendar as an extension and does not establish these family settings. This is a configuration question, not a product failure.",
+    "recommendation": "Describe the already shared family calendar and Elena's configured phone client, or briefly qualify those prerequisites. Keep Nikolai entering the event himself, the Saturday story-hour example and the existing iCloud calendar-task comparison.",
+    "evidence": [
+      "content/families/petrov.json:607",
+      "../CI-Marketplace/apps/nextcloud/metadata/description.md:11",
+      "../CI-Marketplace/apps/nextcloud/docker-compose.json:6",
+      "reference/story/family-audit-batch-04-2026-12-18/script-snapshot.json:1811",
+      "/home/liam/Desktop/Featured family script review/Batch 04 - 2026-12-18/screenshots/petrov/frames.json:1131"
+    ]
+  },
+  {
+    "family": "petrov",
+    "id": "petrov-04",
+    "priority": "P2",
+    "location": "nursery-nap; cut 04; selected film",
+    "issue": "The cot and floor lamp are supported by the scene. Local dimming still requires a compatible dimmable light and a configured local integration/scene. The package supplies Home Assistant/Matter services but not proof of this lamp's connection; direct USB/Bluetooth/D-Bus access is not enabled by default. The existing 'of its own' account wording is appropriately scoped.",
+    "recommendation": "Keep Nikolai dimming a lamp as Mila settles. Qualify it as an already configured compatible local light/scene, preserving the distinction between Home Assistant's account and any device service. Do not invent Zigbee hardware or call the configuration unverified state an app defect.",
+    "evidence": [
+      "content/families/petrov.json:803",
+      "content/families/petrov.json:912",
+      "content/story/catalog-apps.json:1277",
+      "../CI-Marketplace/apps/home-assistant/docker-compose.json:15",
+      "../CI-Marketplace/apps/home-assistant/metadata/description.md:18",
+      "content/houses/newcrest.json:1137",
+      "reference/story/family-audit-batch-04-2026-12-18/script-snapshot.json:1633",
+      "/home/liam/Desktop/Featured family script review/Batch 04 - 2026-12-18/screenshots/petrov/frames.json:1536"
+    ]
+  },
+  {
+    "family": "petrov",
+    "id": "petrov-05",
+    "priority": "P2",
+    "location": "nursery-songs recording handoff",
+    "issue": "The toy box is present, and the body clearly makes Nikolai the music operator and Mila the listener/drummer. 'Songs from old family tapes through mStream' leaves their digital form unstated. mStream streams files; the inspected package maps a music folder, not an analogue tape-capture integration.",
+    "recommendation": "Say Nikolai plays digitised files from the family recordings already added to mStream's music folder. Keep the grandmother's recorded voice and Mila drumming; preserve her existing attribution as the scene's subject. Add no tape-deck control, automatic digitisation or new family history.",
+    "evidence": [
+      "content/families/petrov.json:766",
+      "content/houses/newcrest.json:1099",
+      "content/families/petrov.bake.json:29",
+      "../CI-Marketplace/apps/mstream/docker-compose.json:31",
+      "../CI-Marketplace/apps/mstream/metadata/description.md:1",
+      "/home/liam/Desktop/Featured family script review/Batch 04 - 2026-12-18/screenshots/petrov/frames.json:1455"
+    ]
+  },
+  {
+    "family": "petrov",
+    "id": "petrov-06",
+    "priority": "P3",
+    "location": "First author note about living-vault; caption itself is correct",
+    "issue": "Author notes locate living-vault at the main-floor writing desk. The bake resolves it at l3, and full frame 16 shows the same loft desk as the weekly update. The caption already says 'Back at the loft desk', explicitly cueing the return; neither the caption nor scene needs relocation.",
+    "recommendation": "Correct only the stale annotation to the captured loft location. Retain the existing return wording, beat/chapter IDs, desk anchor and camera. Do not rename rooms or introduce a second device to rationalize the note.",
+    "evidence": [
+      "content/families/petrov.json:646",
+      "content/families/petrov.json:907",
+      "content/families/petrov.bake.json:26",
+      "content/houses/newcrest.json:2421",
+      "/home/liam/Desktop/Featured family script review/Batch 04 - 2026-12-18/screenshots/petrov/frames.json:1212"
+    ]
+  },
+  {
+    "family": "petrov",
+    "id": "petrov-07",
+    "priority": "P2",
+    "location": "living-renewals reminder setup",
+    "issue": "The existing manual cancellation on the provider's site is accurate. The successful reminder presumes that Elena recorded the trial/date and configured a delivery method; the local package explicitly asks users to set notification settings. Those household settings were not verified. No savings amount or automatic cancellation is claimed.",
+    "recommendation": "Anchor the reminder in a trial she recorded and an enabled reminder channel, or qualify it as the intended configured use. Keep Elena checking the date and cancelling at the provider. Do not imply subscription discovery, universal local notification delivery or savings.",
+    "evidence": [
+      "content/families/petrov.json:690",
+      "content/story/catalog-apps.json:2930",
+      "../CI-Marketplace/apps/wallos/metadata/description.md:33",
+      "/home/liam/Desktop/Featured family script review/Batch 04 - 2026-12-18/screenshots/petrov/frames.json:1293"
+    ]
+  },
+  {
+    "family": "petrov",
+    "id": "petrov-08",
+    "priority": "P2",
+    "location": "closing.body and existing CTA",
+    "issue": "Closing.body invites choosing apps in the Hub store, but its authored button opens the Core hardware page. This is a copy/destination mismatch even without any price or privacy promise.",
+    "recommendation": "Make the final invitation lead to seeing Companion Core through the existing button. Keep app exploration in existing app links, retain the CTA label/destination and leave the signoff to the engine.",
+    "evidence": [
+      "content/families/petrov.json:900",
+      "content/families/petrov.json:902"
+    ]
+  },
+  {
+    "family": "cardoso",
+    "id": "cardoso-01",
+    "priority": "P1",
+    "location": "Both companion records; ftue-hello; bedroom-rota; kitchen-reply; inherited scene-05 and film narration",
+    "issue": "The source assigns two agents personal names and personality traits, then repeats those identities in a title, bodies and spoken introduction. The generic rendered 'with the agent' badge does not remove the named copy visible in the captures or inherited by plans.",
+    "recommendation": "Remove companion name and personality fields and replace every prose identity with an operational agent reference. Retain Hermes as the product, human names, IDs, bounded drafting jobs, voice/runtime/memory settings and the read/check/send limits. Keep the volunteer and playdate motivations and human decisions; remove the self-naming introduction rather than giving the software a new persona.",
+    "evidence": [
+      "content/families/cardoso.json:28",
+      "content/families/cardoso.json:31",
+      "content/families/cardoso.json:50",
+      "content/families/cardoso.json:53",
+      "content/families/cardoso.json:256",
+      "content/families/cardoso.json:262",
+      "content/families/cardoso.json:294",
+      "content/families/cardoso.json:739",
+      "reference/story/family-audit-batch-04-2026-12-18/script-snapshot.json:242",
+      "/home/liam/Desktop/Featured family script review/Batch 04 - 2026-12-18/screenshots/cardoso/frames.json:483"
+    ]
+  },
+  {
+    "family": "cardoso",
+    "id": "cardoso-02",
+    "priority": "P2",
+    "location": "kitchen-reply local-model claim; both agent jobs and author notes",
+    "issue": "The playdate body positively attributes inference to the Core's local model. The inspected Hermes package supports a local backend and authorized messaging IDs, but also other providers; neither this household's selected backend nor both accounts' authorization is evidenced. This is an unverified configuration, not an established product failure. Existing transport notes already disclose the separate chat service.",
+    "recommendation": "Keep the draft/read/send workflow. Qualify local inference with concise configured-backend wording or a short author note, and retain the chosen-chat-service disclosure. Leave authorization for both parents and actual local inference under Verify; do not promise that charity or school messages never leave the home or imply direct access to their other apps.",
+    "evidence": [
+      "content/families/cardoso.json:30",
+      "content/families/cardoso.json:38",
+      "content/families/cardoso.json:52",
+      "content/families/cardoso.json:60",
+      "content/families/cardoso.json:739",
+      "content/families/cardoso.json:743",
+      "content/families/cardoso.json:887",
+      "/home/liam/devel/ci/CI-Marketplace/apps/ci-hermes/config.json:15",
+      "/home/liam/devel/ci/CI-Marketplace/apps/ci-hermes/config.json:60"
+    ]
+  },
+  {
+    "family": "cardoso",
+    "id": "cardoso-03",
+    "priority": "P2",
+    "location": "kids-snail; outro-street; author note; scene-02; Leo ad; film",
+    "issue": "Kokoro correctly reads Tiago's supplied story, but 'reads it aloud from the Core' leaves generation and audible playback collapsed together. The outro repeats the ambiguity, while the author note explicitly leaves the playback device unspecified. The tent is visible in both formats; there is no demonstrated audio output or evidence of a Core speaker. This is wording ambiguity, not proof that playback is impossible.",
+    "recommendation": "Make Tiago generate the story audio with Kokoro and play it for Leo through his existing phone/browser. Describe the Core's hosting or audio-generation role in the outro without assigning it a built-in speaker or unproved automatic archive. Keep Tiago as the story's author and preserve the distinct AudioMass recording example; update the contradictory omission in the author note.",
+    "evidence": [
+      "content/families/cardoso.json:194",
+      "content/families/cardoso.json:453",
+      "content/families/cardoso.json:471",
+      "content/families/cardoso.json:607",
+      "content/families/cardoso.json:872",
+      "content/families/cardoso.json:886",
+      "/home/liam/devel/ci/CI-Marketplace/apps/kokoro/config.json:12",
+      "/home/liam/devel/ci/CI-Marketplace/apps/kokoro/docker-compose.json:6",
+      "content/story/ads.json:1839",
+      "reference/story/family-audit-batch-04-2026-12-18/script-snapshot.json:158",
+      "/home/liam/Desktop/Featured family script review/Batch 04 - 2026-12-18/screenshots/cardoso/frames.json:888"
+    ]
+  },
+  {
+    "family": "cardoso",
+    "id": "cardoso-04",
+    "priority": "P2",
+    "location": "kids-lamps capability/body/author note; scene-09",
+    "issue": "Both lamp types exist in the Kids Zone, but a saved Home Assistant scene requires compatible, configured light entities. The full frames focus on the children's table and blocks; they do not show a lamp changing state. The existing network-only note is useful but does not establish connectivity or local control for these particular lamps.",
+    "recommendation": "Retain Tiago helping Leo's puzzle and the two existing lamps. Scope the action to a scene for connected, configured lamps, with a concise note that compatibility and local integration need verification. Do not introduce a hub, Zigbee hardware, cloud-free guarantee or new demonstration. Keep the actual lamp setup under Verify.",
+    "evidence": [
+      "content/families/cardoso.json:491",
+      "content/families/cardoso.json:509",
+      "content/families/cardoso.json:891",
+      "content/houses/starter18k.json:1371",
+      "content/houses/starter18k.json:1404",
+      "/home/liam/devel/ci/CI-Marketplace/apps/home-assistant/config.json:18",
+      "/home/liam/devel/ci/CI-Marketplace/apps/home-assistant/docker-compose.json:28",
+      "reference/story/family-audit-batch-04-2026-12-18/script-snapshot.json:363",
+      "/home/liam/Desktop/Featured family script review/Batch 04 - 2026-12-18/screenshots/cardoso/frames.json:969"
+    ]
+  },
+  {
+    "family": "cardoso",
+    "id": "cardoso-05",
+    "priority": "P2",
+    "location": "bedroom-renewals capability/body; scene-01; Beatriz ad; film",
+    "issue": "Manual broadband renewal tracking is a good Wallos task and no savings are invented. A delivered reminder nevertheless requires a saved due date, lead time and configured notification route; entering a subscription alone is not evidence that those are ready. 'Every subscription' also obscures that these are records Beatriz adds.",
+    "recommendation": "Describe the household renewals Beatriz records and the reminder she sets. Keep the human choice about renewing, and retain the note about optional external logo requests. Verify notification settings/delivery separately; keep the Rocket Money comparison specific to tracking and reminders, without promising bank discovery, negotiation or cancellation.",
+    "evidence": [
+      "content/families/cardoso.json:425",
+      "content/families/cardoso.json:435",
+      "content/families/cardoso.json:889",
+      "/home/liam/devel/ci/CI-Marketplace/apps/wallos/config.json:16",
+      "/home/liam/devel/ci/CI-Marketplace/apps/wallos/docker-compose.json:6",
+      "content/story/ads.json:1683",
+      "reference/story/family-audit-batch-04-2026-12-18/script-snapshot.json:128"
+    ]
+  },
+  {
+    "family": "cardoso",
+    "id": "cardoso-06",
+    "priority": "P2",
+    "location": "kitchen-vault",
+    "issue": "Saving a school sign-in in Beatriz's vault does not by itself make it visible in Tiago's Bitwarden client. The body omits the intentional sharing/access step. Vaultwarden supports it, but there is no evidence of a household organization/collection or clients connected to this server.",
+    "recommendation": "Say that Beatriz saves the school sign-in as a deliberately shared household entry that Tiago can access. Keep private/charity credentials outside that statement. Put server/client compatibility, shared access and sync under Verify in a concise note; do not suggest all passwords automatically become communal or add an interaction panel.",
+    "evidence": [
+      "content/families/cardoso.json:696",
+      "content/families/cardoso.json:708",
+      "/home/liam/devel/ci/CI-Marketplace/apps/vaultwarden/config.json:17",
+      "/home/liam/devel/ci/CI-Marketplace/apps/vaultwarden/docker-compose.json:6",
+      "/home/liam/Desktop/Featured family script review/Batch 04 - 2026-12-18/screenshots/cardoso/frames.json:1455"
+    ]
+  },
+  {
+    "family": "cardoso",
+    "id": "cardoso-07",
+    "priority": "P2",
+    "location": "garden-snail; scene-04; selected film beat",
+    "issue": "The physical snail becomes an album item without Tiago taking and adding its photograph. The prior garden-album move is plausible history, not a confirmed automatic integration; PhotoPrism's ordinary Takeout import does not automatically recreate Google album structures. Full frames show the rear patio, fence and planted borders, not a photographed snail or an app import.",
+    "recommendation": "Keep Leo's discovery and the existing garden. Make Tiago take and upload/add the snail photograph to their garden album. Describe the earlier move as importing selected garden pictures and organizing them locally if it remains necessary; do not imply live Google Photos sync or automatic album preservation. Leave the actual import and library state unverified.",
+    "evidence": [
+      "content/families/cardoso.json:813",
+      "content/families/cardoso.json:892",
+      "/home/liam/devel/ci/CI-Marketplace/apps/photoprism/config.json:15",
+      "/home/liam/devel/ci/CI-Marketplace/apps/photoprism/docker-compose.json:6",
+      "reference/story/family-audit-batch-04-2026-12-18/script-snapshot.json:212",
+      "/home/liam/Desktop/Featured family script review/Batch 04 - 2026-12-18/screenshots/cardoso/frames.json:1698"
+    ]
+  },
+  {
+    "family": "cardoso",
+    "id": "cardoso-08",
+    "priority": "P2",
+    "location": "closing.body versus closing.cta",
+    "issue": "The closing invites viewers to browse the Companion Hub store, but the unchanged button says See Companion Core and opens the Core hardware page. This is a confirmed copy/destination mismatch even though the app examples themselves fit.",
+    "recommendation": "Replace the store-browsing invitation with a succinct invitation to see the Companion Core and the household benefits just shown. Preserve the exact CTA label and destination. Do not add a price promise, inferred savings, universal privacy guarantee or the engine-supplied signoff.",
+    "evidence": [
+      "content/families/cardoso.json:878",
+      "content/families/cardoso.json:880",
+      "content/families/cardoso.json:881"
+    ]
+  },
+  {
+    "family": "whitaker",
+    "id": "whitaker-01",
+    "priority": "P1",
+    "location": "members[].companion; ftue-hello; kitchen-lunch; dining-reminder; associated dialogue and derived copy",
+    "issue": "Confirmed editorial conflict: both companion profiles retain personal names and personality traits. The greeting and two later scenes use those identities in visible titles, narration or dialogue, even if the UI labels the speaker generically.",
+    "recommendation": "Remove companion name and personality keys. Use an unnamed agent or the real product name Hermes in prose. Retain operational jobs, runtime, voice, memory, limits, human names and all IDs. Keep the greeting warm and preserve Hannah's and Callum's review-and-send responsibility.",
+    "evidence": [
+      "content/families/whitaker.json:28",
+      "content/families/whitaker.json:31",
+      "content/families/whitaker.json:50",
+      "content/families/whitaker.json:53",
+      "content/families/whitaker.json:240",
+      "content/families/whitaker.json:489",
+      "content/families/whitaker.json:613",
+      "reference/story/family-audit-batch-04-2026-12-18/mechanical-findings.json:1"
+    ]
+  },
+  {
+    "family": "whitaker",
+    "id": "whitaker-02",
+    "priority": "P2",
+    "location": "living-week.popup.body; derived scene 05",
+    "issue": "Setup unverified: Baikal can serve calendars to compatible clients, but the package and scene do not establish the shared calendar, permissions or configured phone client behind 'syncs the calendar to Callum's phone'.",
+    "recommendation": "Keep the school-run motivation. Describe Hannah and Callum checking their shared calendar through connected calendar clients, or briefly qualify that connection in a note. Verify client setup separately; do not imply that installing the server connects phones or exposes Hannah's client records.",
+    "evidence": [
+      "content/families/whitaker.json:300",
+      "content/story/catalog-apps.json:2558",
+      "../CI-Marketplace/apps/baikal/docker-compose.json:34",
+      "../CI-Marketplace/apps/baikal/docker-compose.json:40",
+      "reference/story/family-audit-batch-04-2026-12-18/script-snapshot.json:2134"
+    ]
+  },
+  {
+    "family": "whitaker",
+    "id": "whitaker-03",
+    "priority": "P3",
+    "location": "living-photos; outro-street; scene 01; Callum ad; selected film",
+    "issue": "Small narrative gap: Callum films the first steps and says why he chose Immich, while the outro treats that particular film as already on the Core. The upload or backup step remains implicit.",
+    "recommendation": "Make Callum back up this clip, or select its album for backup, before the closing payoff. Retain the first-steps moment and loveseat. Do not claim instant background completion or that choosing Immich migrates existing videos.",
+    "evidence": [
+      "content/families/whitaker.json:343",
+      "content/families/whitaker.json:908",
+      "content/story/ads.json:8707",
+      "reference/story/family-audit-batch-04-2026-12-18/script-snapshot.json:2020"
+    ]
+  },
+  {
+    "family": "whitaker",
+    "id": "whitaker-04",
+    "priority": "P3",
+    "location": "kitchen-list.popup.body; scene 02; selected film",
+    "issue": "Minor clarity/polish: the caption already shows Nell suggesting bananas and Callum adding them. Its broad second sentence about everyone adds little and is less precise than the named action; this is not evidence that baby Alfie operates an app.",
+    "recommendation": "Keep Nell calling out bananas and Callum adding them. Use the remaining words for the shared-list benefit on the Core. Do not impose an unsupported age restriction or remove Alfie from the family context.",
+    "evidence": [
+      "content/families/whitaker.json:421",
+      "reference/story/family-audit-batch-04-2026-12-18/script-snapshot.json:2050"
+    ]
+  },
+  {
+    "family": "whitaker",
+    "id": "whitaker-05",
+    "priority": "P2",
+    "location": "dining-reminder.popup; scene 10",
+    "issue": "Setup unverified: the n8n package supplies an automation runtime and database, not this invoice input or a ready-made connection to the preceding billing example. The existing human checks and manual sending are sound.",
+    "recommendation": "Identify a supplied, checked overdue-invoice list as the configured workflow's input. Keep Hannah checking each amount and sending every reminder. Use Hermes to identify the existing secondary app after removing its persona. Do not add an undeclared app name, automatic billing integration or automatic sender. Older overdue invoices can remain separate from the newly prepared bakery invoice.",
+    "evidence": [
+      "content/families/whitaker.json:579",
+      "content/families/whitaker.json:614",
+      "content/families/whitaker.json:619",
+      "../CI-Marketplace/apps/n8n/docker-compose.json:5",
+      "../CI-Marketplace/apps/n8n/docker-compose.json:67",
+      "reference/story/family-audit-batch-04-2026-12-18/script-snapshot.json:2282"
+    ]
+  },
+  {
+    "family": "whitaker",
+    "id": "whitaker-06",
+    "priority": "P2",
+    "location": "garden-fan.popup.body and related author note",
+    "issue": "Setup unverified: the greenhouse is real scene context, but no connected fan, supported integration or working ten-o'clock automation is established. Home Assistant itself can run locally; an attached device's cloud requirements are a separate question.",
+    "recommendation": "Keep the greenhouse and timed ventilation purpose. Scope the action to a compatible connected fan, with a short configuration note if needed. Keep the no-cloud statement limited to Home Assistant and verify the device path and local schedule separately. Do not promise energy savings or add a prop demonstration.",
+    "evidence": [
+      "content/families/whitaker.json:781",
+      "content/families/whitaker.json:940",
+      "content/houses/familyhome.json:3543",
+      "content/story/catalog-apps.json:1277",
+      "../CI-Marketplace/apps/home-assistant/docker-compose.json:6",
+      "../CI-Marketplace/apps/home-assistant/docker-compose.json:15"
+    ]
+  },
+  {
+    "family": "whitaker",
+    "id": "whitaker-07",
+    "priority": "P3",
+    "location": "kids-lookup; scene 04; Nell ad; selected film",
+    "issue": "The title promises spelling-test practice, but the described payoff is only repeating a spoken word. Kokoro provides the read-aloud step; it is not described or packaged as a spelling assessor.",
+    "recommendation": "Keep Callum entering the words and Nell listening. Have Nell spell a word after hearing it, with Callum checking the supplied list, or narrow the title to pronunciation practice. Prefer the former to preserve the established spelling-test motivation. Do not give Kokoro grading or speech-recognition powers.",
+    "evidence": [
+      "content/families/whitaker.json:816",
+      "content/families/whitaker.json:817",
+      "content/story/catalog-apps.json:8214",
+      "../CI-Marketplace/apps/kokoro/docker-compose.json:6",
+      "content/story/ads.json:8787",
+      "reference/story/family-audit-batch-04-2026-12-18/script-snapshot.json:2107"
+    ]
+  },
+  {
+    "family": "whitaker",
+    "id": "whitaker-08",
+    "priority": "P2",
+    "location": "kids-story.popup.body",
+    "issue": "Setup unverified: Core-hosted Koodo Reader does not by itself establish where the imported library or reading position is stored. The Hub package enables a persistent server path, but client data-source selection and reachable storage routes still matter.",
+    "recommendation": "Keep Nell reading to her teddy and the existing room/anchor. Say she reads an imported family book and returns to her saved place; make any Core-storage assertion conditional on the configured local data source. Verify book and progress persistence separately. Do not imply access to the Kindle catalogue or that a Pro upsell proves basic reading requires payment.",
+    "evidence": [
+      "content/families/whitaker.json:861",
+      "content/story/catalog-apps.json:6481",
+      "../CI-Marketplace/apps/koodo-reader/docker-compose.json:12",
+      "../CI-Marketplace/apps/koodo-reader/docker-compose.json:40",
+      "../CI-Marketplace/apps/koodo-reader/README.md:39",
+      "../CI-Marketplace/apps/koodo-reader/README.md:81",
+      "content/story/app-media.json:841"
+    ]
+  },
+  {
+    "family": "whitaker",
+    "id": "whitaker-09",
+    "priority": "P2",
+    "location": "notes[5]: QA screenshots and 'no review items expected'",
+    "issue": "The internal author note treats QA screenshots as grounds to expect no review questions. Current approved media has no Memos screenshot; its rejected source is an account-creation form. The accepted Home Assistant image is a welcome page, not greenhouse fan operation. Historical QA capture existence is compatible with these limits.",
+    "recommendation": "Replace the blanket expectation with a precise internal evidence note: Memos account setup and Home Assistant welcome imagery do not verify these family workflows. Retain the correct nearest-garden-bed anchor explanation. This is an author-note correction, not a claim that the public Memos task is wrong.",
+    "evidence": [
+      "content/families/whitaker.json:940",
+      "content/story/catalog-apps.json:7795",
+      "content/story/app-media.json:987",
+      "content/story/app-media.json:4369",
+      "content/story/app-media.json:626",
+      "reference/story/family-audit-batch-04-2026-12-18/existing-media.json:1"
+    ]
+  },
+  {
+    "family": "whitaker",
+    "id": "whitaker-10",
+    "priority": "P2",
+    "location": "closing.body versus closing.cta",
+    "issue": "Confirmed destination mismatch: the closing invites browsing the Companion Hub store and choosing apps, but the actual button says 'See Companion Core' and opens https://ci.computer/core.",
+    "recommendation": "Change the invitation to exploring Companion Core for the household's invoices, photos, lists and books. Preserve the existing CTA label and destination. Avoid blanket privacy, price or migration promises, and leave the engine's signoff to the engine.",
+    "evidence": [
+      "content/families/whitaker.json:928",
+      "content/families/whitaker.json:930",
+      "content/families/whitaker.json:931"
+    ]
+  },
+  {
+    "family": "whitaker",
+    "id": "whitaker-11",
+    "priority": "P2",
+    "location": "kitchen-lunch.popup; standalone derived scene 08",
+    "issue": "The whole tour discloses chat-service transport at ftue-hello, and scene 10 carries that note explicitly. Scene 08's actual per-part note is null, so the standalone invitation example loses the existing transport qualification. Its runtime attribution footer does not explain message transport.",
+    "recommendation": "Carry the existing concise chat-service disclosure into kitchen-lunch so its derived standalone cut retains it. Preserve the disclosures already present on the greeting and reminder, and keep Callum reading and sending the invitation himself.",
+    "evidence": [
+      "content/families/whitaker.json:261",
+      "content/families/whitaker.json:461",
+      "content/families/whitaker.json:619",
+      "content/families/whitaker.json:939",
+      "reference/story/family-audit-batch-04-2026-12-18/script-snapshot.json:2224",
+      "reference/story/family-audit-batch-04-2026-12-18/script-snapshot.json:2282"
+    ]
+  },
+  {
+    "family": "whitaker",
+    "id": "whitaker-12",
+    "priority": "P3",
+    "location": "kitchen-vault.popup.body; derived scene 07",
+    "issue": "The phrase 'a few pounds short' introduces a currency-specific locale that conflicts with the requested American-family editorial brief. Names and the fictional address do not establish a different biography.",
+    "recommendation": "Use neutral wording such as 'a small shortfall'. Preserve the password lookup, Hannah's statement check and the fee explanation. Do not invent a currency conversion, new amount or location.",
+    "evidence": [
+      "content/families/whitaker.json:429",
+      "reference/story/family-audit-batch-04-2026-12-18/script-snapshot.json:2194"
+    ]
+  },
+  {
+    "family": "hovsepian",
+    "id": "hovsepian-01",
+    "priority": "P1",
+    "location": "members[].companion; ftue-hello; office-newsletter; living-walnut; derived scene 06 and film greeting",
+    "issue": "Source still assigns Saffron and Walnut personal identities and personality traits. The greeting includes a naming backstory and spoken self-identification. Generic Agent labels in current UI do not remove these authored identities.",
+    "recommendation": "Remove both companion name and personality keys, naming backstory and personal-agent references in captions/dialogue. Use the agent or the actual product name Hermes. Keep human names, operational jobs/limits, runtime/voice/memory, IDs and approval handoffs; leave living-walnut as a stable beat ID.",
+    "evidence": [
+      "content/families/hovsepian.json:28",
+      "content/families/hovsepian.json:31",
+      "content/families/hovsepian.json:50",
+      "content/families/hovsepian.json:53",
+      "content/families/hovsepian.json:255",
+      "content/families/hovsepian.json:261",
+      "content/families/hovsepian.json:327",
+      "content/families/hovsepian.json:624",
+      "reference/story/family-audit-batch-04-2026-12-18/script-snapshot.json:749"
+    ]
+  },
+  {
+    "family": "hovsepian",
+    "id": "hovsepian-02",
+    "priority": "P2",
+    "location": "office-newsletter; living-walnut; standalone newsletter scene; author note on first-Hermes disclosure",
+    "issue": "The full tour discloses chat-service transit at ftue-hello. Scene 06 contains only office-newsletter, with note:null and agent attribution at the end; it cannot inherit the earlier transit note. Hub local inference support does not make the messaging channel local.",
+    "recommendation": "Retain the local-model premise and manual notice/client-point inputs. Put the concise chat-service qualification on the repeated Hermes task beats so the standalone newsletter cut carries it. Preserve the first-run disclosure and human review/send lines; avoid broader privacy or external-service price promises.",
+    "evidence": [
+      "content/families/hovsepian.json:257",
+      "content/families/hovsepian.json:327",
+      "content/families/hovsepian.json:624",
+      "content/families/hovsepian.json:929",
+      "reference/story/family-audit-batch-04-2026-12-18/script-snapshot.json:754",
+      "../CI-Marketplace/apps/ci-hermes/config.json:29",
+      "../CI-Marketplace/apps/ci-hermes/config.json:63"
+    ]
+  },
+  {
+    "family": "hovsepian",
+    "id": "hovsepian-03",
+    "priority": "P2",
+    "location": "living-archive.popup.body and capability; backup assumptions",
+    "issue": "The caption states that Duplicati backs up finished films to a separate disk beside the Core. The inspected package mounts only its /data state, and its README explicitly leaves other source paths and destinations unwired. No backup job, disk mount, encryption choice or restore was verified. This is an unverified setup, not a Duplicati failure.",
+    "recommendation": "Keep Hagop’s wish for a second copy of the digitised films. Use a planning or conditional backup action until selected films and a separate local destination are accessible. Scope encryption to the configured backup job. Record source/destination access and a restore check in concise author notes; do not promise a visible disk or default cross-app access.",
+    "evidence": [
+      "content/families/hovsepian.json:726",
+      "content/families/hovsepian.json:745",
+      "../CI-Marketplace/apps/duplicati/docker-compose.json:12",
+      "../CI-Marketplace/apps/duplicati/README.md:51",
+      "../CI-Marketplace/apps/duplicati/README.md:62",
+      "/home/liam/Desktop/Featured family script review/Batch 04 - 2026-12-18/screenshots/hovsepian/frames.json:1455"
+    ]
+  },
+  {
+    "family": "hovsepian",
+    "id": "hovsepian-04",
+    "priority": "P2",
+    "location": "nare-letter.popup.body",
+    "issue": "Checking a few sentences after writing in Spanish is ambiguous: it can suggest proofreading or grammatical validation. The app supplies machine translation, and the declared package includes English and Spanish. No unsupported-language contradiction was found.",
+    "recommendation": "Make the action a comparison with an English translation before Nare chooses her wording. Keep the existing Spanish pen pal, room, app and model-download disclosure. Do not invent fluency, family heritage or a grammar guarantee.",
+    "evidence": [
+      "content/families/hovsepian.json:855",
+      "content/families/hovsepian.json:860",
+      "../CI-Marketplace/apps/libretranslate/docker-compose.json:26"
+    ]
+  },
+  {
+    "family": "hovsepian",
+    "id": "hovsepian-05",
+    "priority": "P2",
+    "location": "kitchen-dinners: Baikal server versus phone calendar clients",
+    "issue": "The dinner-planning purpose fits. Both-phone syncing is possible through configured CalDAV clients, but the package supplies the server, not the phones’ calendar front ends. The current beat only checks a calendar; it does not claim invitation creation, email delivery or automatic acceptance.",
+    "recommendation": "Name the calendar app as the place Araxi checks the shared schedule, with Baikal providing sync. Keep any configuration qualification in a short note about connected clients on both phones. Retain the dinner/call motivation and do not add an invitation workflow or change app metadata.",
+    "evidence": [
+      "content/families/hovsepian.json:423",
+      "content/families/hovsepian.json:438",
+      "../CI-Marketplace/apps/baikal/config.json:9",
+      "../CI-Marketplace/apps/baikal/docker-compose.json:42",
+      "reference/story/family-audit-batch-04-2026-12-18/script-snapshot.json:807"
+    ]
+  },
+  {
+    "family": "hovsepian",
+    "id": "hovsepian-06",
+    "priority": "P2",
+    "location": "garden-drive; IP-camera author note",
+    "issue": "The task sensibly asks Hagop to inspect footage himself. The author note assumes an owned IP camera, but not enabled recording or retention of Tuesday’s footage. The driveway capture shows a place, not a camera feed or proof of a past event.",
+    "recommendation": "Keep the shared recollection and Hagop’s human check. Frame the check around available retained driveway footage; add a concise author note covering compatible camera input, recording and retention. Preserve that the camera is not included. Do not promise automatic lorry recognition or remote access.",
+    "evidence": [
+      "content/families/hovsepian.json:891",
+      "content/families/hovsepian.json:930",
+      "../CI-Marketplace/apps/frigate/docker-compose.json:11",
+      "../CI-Marketplace/apps/frigate/config.json:9",
+      "/home/liam/Desktop/Featured family script review/Batch 04 - 2026-12-18/screenshots/hovsepian/frames.json:1779"
+    ]
+  },
+  {
+    "family": "hovsepian",
+    "id": "hovsepian-07",
+    "priority": "P2",
+    "location": "closing.body versus closing.cta and character-ad CTA",
+    "issue": "The body invites visitors to browse the Hub store and pick apps, while the configured story CTA and all three character ads say See Companion Core and link to /core. Shared UI also supplies alternatives/download links, but those do not change the source CTA or the ads’ configured destination.",
+    "recommendation": "End with a concise invitation to explore Companion Core for the household tasks just shown. Preserve the existing Core CTA label/URL and shared controls. Keep the engine-added signoff out of authored closing text.",
+    "evidence": [
+      "content/families/hovsepian.json:919",
+      "content/families/hovsepian.json:921",
+      "assets/story/popup.ts:727",
+      "assets/story/film/cut/plan.ts:318",
+      "content/story/ads.json:2900",
+      "content/story/ads.json:2980",
+      "content/story/ads.json:3060"
+    ]
+  },
+  {
+    "family": "hovsepian",
+    "id": "hovsepian-08",
+    "priority": "P3",
+    "location": "author notes: Guest Bedroom inventory and BookLore caption description",
+    "issue": "One note says the Guest Bedroom contains a bed and chest only, although the house and captures include lamps/decor/plant. Another says nare-reads states that books sit on the Core; the actual caption says Nare opens her class novel. These are stale author notes, not additional rendered narration.",
+    "recommendation": "Update the notes to match the furnished room and actual reading line. Retain the useful no-extra-desk/screen guidance and BookLore’s external-metadata caveat. Keep a prepared supported book file as an assumption rather than implying transfer of a purchased Kindle library.",
+    "evidence": [
+      "content/families/hovsepian.json:593",
+      "content/families/hovsepian.json:928",
+      "content/families/hovsepian.json:931",
+      "content/houses/bghouse-olcia.json:970",
+      "content/houses/bghouse-olcia.json:1008",
+      "/home/liam/Desktop/Featured family script review/Batch 04 - 2026-12-18/screenshots/hovsepian/frames.json:1617"
+    ]
+  },
+  {
+    "family": "hovsepian",
+    "id": "hovsepian-09",
+    "priority": "P2",
+    "location": "living-tapes.capability and TV playback assumptions",
+    "issue": "The hidden capability text promises streaming to every screen in the house. The rendered caption is narrower and correctly names digitised family files and the visible Family Room TV. A modelled TV and blank-screen capture do not establish a compatible Jellyfin client or configured playback.",
+    "recommendation": "Scope capability prose to owned media on compatible devices. Preserve the warm Saturday selection and digitisation prerequisite. Note a loaded media library and compatible TV client as setup to verify; do not imply Jellyfin digitises tapes or that playback has been demonstrated.",
+    "evidence": [
+      "content/families/hovsepian.json:686",
+      "content/families/hovsepian.json:705",
+      "content/families/hovsepian.json:930",
+      "../CI-Marketplace/apps/jellyfin/docker-compose.json:1",
+      "content/houses/bghouse-olcia.json:811",
+      "/home/liam/Desktop/Featured family script review/Batch 04 - 2026-12-18/screenshots/hovsepian/frames.json:1374"
+    ]
+  }
+]

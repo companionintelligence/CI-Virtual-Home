@@ -1,0 +1,1169 @@
+{
+  "generatedAt": "2026-12-20T23:42:45.859Z",
+  "environment": {
+    "platform": "linux",
+    "arch": "x64",
+    "cpu": "13th Gen Intel(R) Core(TM) i9-13950HX",
+    "logicalCpus": 32,
+    "browser": "154.0.8037.0",
+    "launchArgs": [
+      "--use-gl=angle",
+      "--use-angle=default",
+      "--ignore-gpu-blocklist",
+      "--enable-gpu-rasterization",
+      "--no-sandbox"
+    ]
+  },
+  "scope": "Isolated asset studio; fixed resolution; dynamic shadows; no adaptive resolution or post effects. Mobile is viewport/touch emulation with 4x CPU throttling on host GPU, not a phone. GPU cost is not displayed FPS.",
+  "cases": [
+    {
+      "profile": {
+        "id": "desktop",
+        "width": 1440,
+        "height": 900,
+        "dpr": 1,
+        "cpuRate": 1
+      },
+      "subject": "core",
+      "variants": {
+        "before": {
+          "cpuMs": {
+            "samples": 90,
+            "median": 0.36666665474573773,
+            "p95": 0.46666667858759564,
+            "min": 0.29999999205271405,
+            "max": 0.6333333452542623
+          },
+          "gpuMs": {
+            "samples": 90,
+            "median": 2.0498436666666664,
+            "p95": 5.294791333333333,
+            "min": 1.702795,
+            "max": 5.499895333333334
+          },
+          "wallProxyMs": null,
+          "metrics": {
+            "subject": "core",
+            "version": "before",
+            "finish": "chalk",
+            "view": "hero",
+            "meshCount": 148,
+            "materialCount": 39,
+            "triangles": 7135,
+            "textureCount": 3,
+            "textureBytes": 14462640,
+            "geometryBytes": 420026,
+            "interiorCasters": 0,
+            "maskedPanels": 3,
+            "coatedShells": 0,
+            "textureGenerationMs": 10.299999952316284,
+            "coating": null,
+            "drawCalls": 149,
+            "renderTriangles": 7137,
+            "pixelRatio": 1,
+            "bufferWidth": 1440,
+            "bufferHeight": 773
+          },
+          "rounds": [
+            {
+              "round": 0,
+              "cpuMs": {
+                "samples": 45,
+                "median": 0.36666667461395264,
+                "p95": 0.4333333373069763,
+                "min": 0.29999999205271405,
+                "max": 0.46666667858759564
+              },
+              "gpuMs": {
+                "samples": 45,
+                "median": 3.0631073333333334,
+                "p95": 5.488836666666667,
+                "min": 1.714722,
+                "max": 5.499895333333334
+              },
+              "wallProxyMs": null,
+              "disjoint": false
+            },
+            {
+              "round": 3,
+              "cpuMs": {
+                "samples": 45,
+                "median": 0.3333333333333333,
+                "p95": 0.5666666825612386,
+                "min": 0.29999999205271405,
+                "max": 0.6333333452542623
+              },
+              "gpuMs": {
+                "samples": 45,
+                "median": 1.7241666666666668,
+                "p95": 2.479149,
+                "min": 1.702795,
+                "max": 3.1082463333333332
+              },
+              "wallProxyMs": null,
+              "disjoint": false
+            }
+          ]
+        },
+        "after": {
+          "cpuMs": {
+            "samples": 90,
+            "median": 0.36666667461395264,
+            "p95": 0.9666666785875956,
+            "min": 0.29999999205271405,
+            "max": 2.0666666626930237
+          },
+          "gpuMs": {
+            "samples": 90,
+            "median": 2.113368,
+            "p95": 2.94375,
+            "min": 1.7771526666666666,
+            "max": 3.337412666666667
+          },
+          "wallProxyMs": null,
+          "metrics": {
+            "subject": "core",
+            "version": "after",
+            "finish": "chalk",
+            "view": "hero",
+            "meshCount": 148,
+            "materialCount": 39,
+            "triangles": 7135,
+            "textureCount": 5,
+            "textureBytes": 15161688,
+            "geometryBytes": 466586,
+            "interiorCasters": 0,
+            "maskedPanels": 3,
+            "coatedShells": 6,
+            "textureGenerationMs": 10.299999952316284,
+            "coating": {
+              "parameters": {
+                "seed": 1729,
+                "resolution": 256,
+                "tileSizeMm": 12,
+                "grainSizeMm": 0.35,
+                "heightMicrons": 18,
+                "normalStrength": 0.3,
+                "roughnessVariation": 0.045
+              },
+              "baseRoughness": 0.7,
+              "generationMs": 0,
+              "cacheHit": true,
+              "textureBytes": 699048,
+              "textureCount": 2,
+              "shellMeshes": 6,
+              "materialCount": 3,
+              "trianglesAdded": 0,
+              "drawCallsAdded": 0
+            },
+            "drawCalls": 149,
+            "renderTriangles": 7137,
+            "pixelRatio": 1,
+            "bufferWidth": 1440,
+            "bufferHeight": 773
+          },
+          "rounds": [
+            {
+              "round": 1,
+              "cpuMs": {
+                "samples": 45,
+                "median": 0.36666665474573773,
+                "p95": 0.4666666587193807,
+                "min": 0.29999999205271405,
+                "max": 0.5
+              },
+              "gpuMs": {
+                "samples": 45,
+                "median": 1.7972046666666666,
+                "p95": 2.5446180000000003,
+                "min": 1.7771526666666666,
+                "max": 3.2647739999999996
+              },
+              "wallProxyMs": null,
+              "disjoint": false
+            },
+            {
+              "round": 2,
+              "cpuMs": {
+                "samples": 45,
+                "median": 0.4333333373069763,
+                "p95": 1,
+                "min": 0.29999999205271405,
+                "max": 2.0666666626930237
+              },
+              "gpuMs": {
+                "samples": 45,
+                "median": 2.133315666666667,
+                "p95": 3.0478470000000004,
+                "min": 1.7786976666666667,
+                "max": 3.337412666666667
+              },
+              "wallProxyMs": null,
+              "disjoint": false
+            }
+          ]
+        }
+      },
+      "loopsPerSample": 3,
+      "warmupFrames": 15,
+      "samplesPerTrial": 45,
+      "order": [
+        "before",
+        "after",
+        "after",
+        "before"
+      ],
+      "timerQuery": true,
+      "gpu": {
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, Mesa Intel(R) Graphics (RPL-S), OpenGL ES 3.2)"
+      },
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/154.0.8037.0 Safari/537.36"
+    },
+    {
+      "profile": {
+        "id": "desktop",
+        "width": 1440,
+        "height": 900,
+        "dpr": 1,
+        "cpuRate": 1
+      },
+      "subject": "table",
+      "variants": {
+        "before": {
+          "cpuMs": {
+            "samples": 90,
+            "median": 0.06666666269302368,
+            "p95": 0.13333332538604736,
+            "min": 0.03333332141240438,
+            "max": 0.19999998807907104
+          },
+          "gpuMs": {
+            "samples": 90,
+            "median": 1.3412846666666667,
+            "p95": 2.2363193333333333,
+            "min": 1.0094096666666668,
+            "max": 2.302274
+          },
+          "wallProxyMs": null,
+          "metrics": {
+            "subject": "table",
+            "version": "before",
+            "finish": "chalk",
+            "view": "hero",
+            "meshCount": 5,
+            "materialCount": 2,
+            "triangles": 204,
+            "textureCount": 0,
+            "textureBytes": 0,
+            "geometryBytes": 11720,
+            "interiorCasters": 0,
+            "maskedPanels": 0,
+            "coatedShells": 0,
+            "textureGenerationMs": 0,
+            "coating": null,
+            "drawCalls": 6,
+            "renderTriangles": 206,
+            "pixelRatio": 1,
+            "bufferWidth": 1440,
+            "bufferHeight": 813
+          },
+          "rounds": [
+            {
+              "round": 0,
+              "cpuMs": {
+                "samples": 45,
+                "median": 0.06666666269302368,
+                "p95": 0.10000000397364299,
+                "min": 0.03333332141240438,
+                "max": 0.13333332538604736
+              },
+              "gpuMs": {
+                "samples": 45,
+                "median": 1.337604,
+                "p95": 1.965399,
+                "min": 1.0094096666666668,
+                "max": 2.302274
+              },
+              "wallProxyMs": null,
+              "disjoint": false
+            },
+            {
+              "round": 3,
+              "cpuMs": {
+                "samples": 45,
+                "median": 0.06666666269302368,
+                "p95": 0.13333332538604736,
+                "min": 0.03333332141240438,
+                "max": 0.19999998807907104
+              },
+              "gpuMs": {
+                "samples": 45,
+                "median": 1.9636456666666666,
+                "p95": 2.2541143333333333,
+                "min": 1.010104,
+                "max": 2.289409666666667
+              },
+              "wallProxyMs": null,
+              "disjoint": false
+            }
+          ]
+        },
+        "after": {
+          "cpuMs": {
+            "samples": 90,
+            "median": 0.06666666269302368,
+            "p95": 0.13333332538604736,
+            "min": 0.03333332141240438,
+            "max": 0.16666666666666666
+          },
+          "gpuMs": {
+            "samples": 90,
+            "median": 2.199965,
+            "p95": 2.5158679999999998,
+            "min": 1.030538,
+            "max": 2.649062333333333
+          },
+          "wallProxyMs": null,
+          "metrics": {
+            "subject": "table",
+            "version": "after",
+            "finish": "chalk",
+            "view": "hero",
+            "meshCount": 5,
+            "materialCount": 2,
+            "triangles": 300,
+            "textureCount": 0,
+            "textureBytes": 0,
+            "geometryBytes": 14600,
+            "interiorCasters": 0,
+            "maskedPanels": 0,
+            "coatedShells": 0,
+            "textureGenerationMs": 0,
+            "coating": null,
+            "drawCalls": 6,
+            "renderTriangles": 302,
+            "pixelRatio": 1,
+            "bufferWidth": 1440,
+            "bufferHeight": 813
+          },
+          "rounds": [
+            {
+              "round": 1,
+              "cpuMs": {
+                "samples": 45,
+                "median": 0.06666666269302368,
+                "p95": 0.10000000397364299,
+                "min": 0.03333332141240438,
+                "max": 0.16666666666666666
+              },
+              "gpuMs": {
+                "samples": 45,
+                "median": 2.2729513333333333,
+                "p95": 2.5158679999999998,
+                "min": 1.1277603333333335,
+                "max": 2.5308333333333333
+              },
+              "wallProxyMs": null,
+              "disjoint": false
+            },
+            {
+              "round": 2,
+              "cpuMs": {
+                "samples": 45,
+                "median": 0.06666666269302368,
+                "p95": 0.13333332538604736,
+                "min": 0.03333332141240438,
+                "max": 0.1333333452542623
+              },
+              "gpuMs": {
+                "samples": 45,
+                "median": 2.1005033333333336,
+                "p95": 2.4264233333333336,
+                "min": 1.030538,
+                "max": 2.649062333333333
+              },
+              "wallProxyMs": null,
+              "disjoint": false
+            }
+          ]
+        }
+      },
+      "loopsPerSample": 3,
+      "warmupFrames": 15,
+      "samplesPerTrial": 45,
+      "order": [
+        "before",
+        "after",
+        "after",
+        "before"
+      ],
+      "timerQuery": true,
+      "gpu": {
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, Mesa Intel(R) Graphics (RPL-S), OpenGL ES 3.2)"
+      },
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/154.0.8037.0 Safari/537.36"
+    },
+    {
+      "profile": {
+        "id": "desktop",
+        "width": 1440,
+        "height": 900,
+        "dpr": 1,
+        "cpuRate": 1
+      },
+      "subject": "chair",
+      "variants": {
+        "before": {
+          "cpuMs": {
+            "samples": 90,
+            "median": 0.06666666269302368,
+            "p95": 0.10000000397364299,
+            "min": 0,
+            "max": 0.16666666666666666
+          },
+          "gpuMs": {
+            "samples": 90,
+            "median": 1.3405206666666667,
+            "p95": 1.8363366666666667,
+            "min": 0.845729,
+            "max": 2.2613713333333334
+          },
+          "wallProxyMs": null,
+          "metrics": {
+            "subject": "chair",
+            "version": "before",
+            "finish": "chalk",
+            "view": "hero",
+            "meshCount": 3,
+            "materialCount": 2,
+            "triangles": 56,
+            "textureCount": 0,
+            "textureBytes": 0,
+            "geometryBytes": 3536,
+            "interiorCasters": 0,
+            "maskedPanels": 0,
+            "coatedShells": 0,
+            "textureGenerationMs": 0,
+            "coating": null,
+            "drawCalls": 4,
+            "renderTriangles": 58,
+            "pixelRatio": 1,
+            "bufferWidth": 1440,
+            "bufferHeight": 813
+          },
+          "rounds": [
+            {
+              "round": 0,
+              "cpuMs": {
+                "samples": 45,
+                "median": 0.06666666269302368,
+                "p95": 0.13333332538604736,
+                "min": 0,
+                "max": 0.16666666666666666
+              },
+              "gpuMs": {
+                "samples": 45,
+                "median": 1.3316143333333332,
+                "p95": 1.7180553333333333,
+                "min": 0.9001213333333333,
+                "max": 2.2613713333333334
+              },
+              "wallProxyMs": null,
+              "disjoint": false
+            },
+            {
+              "round": 3,
+              "cpuMs": {
+                "samples": 45,
+                "median": 0.0333333412806193,
+                "p95": 0.0666666825612386,
+                "min": 0.03333332141240438,
+                "max": 0.10000000397364299
+              },
+              "gpuMs": {
+                "samples": 45,
+                "median": 1.3420656666666666,
+                "p95": 1.8363366666666667,
+                "min": 0.845729,
+                "max": 1.8542186666666665
+              },
+              "wallProxyMs": null,
+              "disjoint": false
+            }
+          ]
+        },
+        "after": {
+          "cpuMs": {
+            "samples": 90,
+            "median": 0.06666666269302368,
+            "p95": 0.0666666825612386,
+            "min": 0,
+            "max": 0.10000000397364299
+          },
+          "gpuMs": {
+            "samples": 90,
+            "median": 1.3725346666666667,
+            "p95": 2.0970136666666668,
+            "min": 0.8635066666666668,
+            "max": 2.3931073333333335
+          },
+          "wallProxyMs": null,
+          "metrics": {
+            "subject": "chair",
+            "version": "after",
+            "finish": "chalk",
+            "view": "hero",
+            "meshCount": 3,
+            "materialCount": 2,
+            "triangles": 248,
+            "textureCount": 0,
+            "textureBytes": 0,
+            "geometryBytes": 9296,
+            "interiorCasters": 0,
+            "maskedPanels": 0,
+            "coatedShells": 0,
+            "textureGenerationMs": 0,
+            "coating": null,
+            "drawCalls": 4,
+            "renderTriangles": 250,
+            "pixelRatio": 1,
+            "bufferWidth": 1440,
+            "bufferHeight": 813
+          },
+          "rounds": [
+            {
+              "round": 1,
+              "cpuMs": {
+                "samples": 45,
+                "median": 0.0333333412806193,
+                "p95": 0.0666666825612386,
+                "min": 0,
+                "max": 0.09999998410542806
+              },
+              "gpuMs": {
+                "samples": 45,
+                "median": 1.6386456666666664,
+                "p95": 2.283541666666667,
+                "min": 0.8635066666666668,
+                "max": 2.3931073333333335
+              },
+              "wallProxyMs": null,
+              "disjoint": false
+            },
+            {
+              "round": 2,
+              "cpuMs": {
+                "samples": 45,
+                "median": 0.06666666269302368,
+                "p95": 0.0666666825612386,
+                "min": 0.03333332141240438,
+                "max": 0.10000000397364299
+              },
+              "gpuMs": {
+                "samples": 45,
+                "median": 1.3051213333333334,
+                "p95": 1.6430206666666667,
+                "min": 0.863663,
+                "max": 1.862656
+              },
+              "wallProxyMs": null,
+              "disjoint": false
+            }
+          ]
+        }
+      },
+      "loopsPerSample": 3,
+      "warmupFrames": 15,
+      "samplesPerTrial": 45,
+      "order": [
+        "before",
+        "after",
+        "after",
+        "before"
+      ],
+      "timerQuery": true,
+      "gpu": {
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, Mesa Intel(R) Graphics (RPL-S), OpenGL ES 3.2)"
+      },
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/154.0.8037.0 Safari/537.36"
+    },
+    {
+      "profile": {
+        "id": "mobile",
+        "width": 390,
+        "height": 844,
+        "dpr": 2,
+        "cpuRate": 4
+      },
+      "subject": "core",
+      "variants": {
+        "before": {
+          "cpuMs": {
+            "samples": 90,
+            "median": 1.6666666666666667,
+            "p95": 2.9333333373069763,
+            "min": 0.899999996026357,
+            "max": 4.266666670640309
+          },
+          "gpuMs": {
+            "samples": 90,
+            "median": 1.7648089999999999,
+            "p95": 2.6635416666666667,
+            "min": 1.3642533333333333,
+            "max": 3.888524
+          },
+          "wallProxyMs": null,
+          "metrics": {
+            "subject": "core",
+            "version": "before",
+            "finish": "chalk",
+            "view": "hero",
+            "meshCount": 148,
+            "materialCount": 39,
+            "triangles": 7135,
+            "textureCount": 3,
+            "textureBytes": 14462640,
+            "geometryBytes": 420026,
+            "interiorCasters": 0,
+            "maskedPanels": 3,
+            "coatedShells": 0,
+            "textureGenerationMs": 34.30000001192093,
+            "coating": null,
+            "drawCalls": 149,
+            "renderTriangles": 7137,
+            "pixelRatio": 2,
+            "bufferWidth": 780,
+            "bufferHeight": 1335
+          },
+          "rounds": [
+            {
+              "round": 0,
+              "cpuMs": {
+                "samples": 45,
+                "median": 1.699999988079071,
+                "p95": 1.9666666785875957,
+                "min": 1.1333333253860474,
+                "max": 2.100000003973643
+              },
+              "gpuMs": {
+                "samples": 45,
+                "median": 1.811215,
+                "p95": 2.372309,
+                "min": 1.4106249999999998,
+                "max": 2.6635416666666667
+              },
+              "wallProxyMs": null,
+              "disjoint": false
+            },
+            {
+              "round": 3,
+              "cpuMs": {
+                "samples": 45,
+                "median": 1.6333333253860474,
+                "p95": 3.399999996026357,
+                "min": 0.899999996026357,
+                "max": 4.266666670640309
+              },
+              "gpuMs": {
+                "samples": 45,
+                "median": 1.489809,
+                "p95": 3.0850519999999997,
+                "min": 1.3642533333333333,
+                "max": 3.888524
+              },
+              "wallProxyMs": null,
+              "disjoint": false
+            }
+          ]
+        },
+        "after": {
+          "cpuMs": {
+            "samples": 90,
+            "median": 1.4666666587193806,
+            "p95": 1.7666666706403096,
+            "min": 1.100000003973643,
+            "max": 2.0666666626930237
+          },
+          "gpuMs": {
+            "samples": 90,
+            "median": 1.4704166666666667,
+            "p95": 1.9869963333333331,
+            "min": 1.4186629999999998,
+            "max": 2.3209026666666666
+          },
+          "wallProxyMs": null,
+          "metrics": {
+            "subject": "core",
+            "version": "after",
+            "finish": "chalk",
+            "view": "hero",
+            "meshCount": 148,
+            "materialCount": 39,
+            "triangles": 7135,
+            "textureCount": 5,
+            "textureBytes": 15161688,
+            "geometryBytes": 466586,
+            "interiorCasters": 0,
+            "maskedPanels": 3,
+            "coatedShells": 6,
+            "textureGenerationMs": 34.30000001192093,
+            "coating": {
+              "parameters": {
+                "seed": 1729,
+                "resolution": 256,
+                "tileSizeMm": 12,
+                "grainSizeMm": 0.35,
+                "heightMicrons": 18,
+                "normalStrength": 0.3,
+                "roughnessVariation": 0.045
+              },
+              "baseRoughness": 0.7,
+              "generationMs": 0,
+              "cacheHit": true,
+              "textureBytes": 699048,
+              "textureCount": 2,
+              "shellMeshes": 6,
+              "materialCount": 3,
+              "trianglesAdded": 0,
+              "drawCallsAdded": 0
+            },
+            "drawCalls": 149,
+            "renderTriangles": 7137,
+            "pixelRatio": 2,
+            "bufferWidth": 780,
+            "bufferHeight": 1335
+          },
+          "rounds": [
+            {
+              "round": 1,
+              "cpuMs": {
+                "samples": 45,
+                "median": 1.4333333373069763,
+                "p95": 1.7333333492279053,
+                "min": 1.100000003973643,
+                "max": 2.0666666626930237
+              },
+              "gpuMs": {
+                "samples": 45,
+                "median": 1.4313713333333336,
+                "p95": 2.1334026666666666,
+                "min": 1.4186629999999998,
+                "max": 2.226510333333333
+              },
+              "wallProxyMs": null,
+              "disjoint": false
+            },
+            {
+              "round": 2,
+              "cpuMs": {
+                "samples": 45,
+                "median": 1.4666666587193806,
+                "p95": 1.800000011920929,
+                "min": 1.100000003973643,
+                "max": 2.033333341280619
+              },
+              "gpuMs": {
+                "samples": 45,
+                "median": 1.489149,
+                "p95": 1.9295656666666667,
+                "min": 1.4624823333333332,
+                "max": 2.3209026666666666
+              },
+              "wallProxyMs": null,
+              "disjoint": false
+            }
+          ]
+        }
+      },
+      "loopsPerSample": 3,
+      "warmupFrames": 15,
+      "samplesPerTrial": 45,
+      "order": [
+        "before",
+        "after",
+        "after",
+        "before"
+      ],
+      "timerQuery": true,
+      "gpu": {
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, Mesa Intel(R) Graphics (RPL-S), OpenGL ES 3.2)"
+      },
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/154.0.8037.0 Safari/537.36"
+    },
+    {
+      "profile": {
+        "id": "mobile",
+        "width": 390,
+        "height": 844,
+        "dpr": 2,
+        "cpuRate": 4
+      },
+      "subject": "table",
+      "variants": {
+        "before": {
+          "cpuMs": {
+            "samples": 90,
+            "median": 0.1333333452542623,
+            "p95": 0.29999999205271405,
+            "min": 0,
+            "max": 0.4333333373069763
+          },
+          "gpuMs": {
+            "samples": 90,
+            "median": 1.1731596666666666,
+            "p95": 1.7148436666666667,
+            "min": 0.838177,
+            "max": 1.8161283333333333
+          },
+          "wallProxyMs": null,
+          "metrics": {
+            "subject": "table",
+            "version": "before",
+            "finish": "chalk",
+            "view": "hero",
+            "meshCount": 5,
+            "materialCount": 2,
+            "triangles": 204,
+            "textureCount": 0,
+            "textureBytes": 0,
+            "geometryBytes": 11720,
+            "interiorCasters": 0,
+            "maskedPanels": 0,
+            "coatedShells": 0,
+            "textureGenerationMs": 0,
+            "coating": null,
+            "drawCalls": 6,
+            "renderTriangles": 206,
+            "pixelRatio": 2,
+            "bufferWidth": 780,
+            "bufferHeight": 1415
+          },
+          "rounds": [
+            {
+              "round": 0,
+              "cpuMs": {
+                "samples": 45,
+                "median": 0.10000000397364299,
+                "p95": 0.26666667064030963,
+                "min": 0,
+                "max": 0.4333333373069763
+              },
+              "gpuMs": {
+                "samples": 45,
+                "median": 1.161649,
+                "p95": 1.5753643333333331,
+                "min": 0.8386976666666667,
+                "max": 1.7148436666666667
+              },
+              "wallProxyMs": null,
+              "disjoint": false
+            },
+            {
+              "round": 3,
+              "cpuMs": {
+                "samples": 45,
+                "median": 0.16666666666666666,
+                "p95": 0.29999999205271405,
+                "min": 0.03333332141240438,
+                "max": 0.3333333333333333
+              },
+              "gpuMs": {
+                "samples": 45,
+                "median": 1.3508333333333333,
+                "p95": 1.7980553333333333,
+                "min": 0.838177,
+                "max": 1.8161283333333333
+              },
+              "wallProxyMs": null,
+              "disjoint": false
+            }
+          ]
+        },
+        "after": {
+          "cpuMs": {
+            "samples": 90,
+            "median": 0.16666666666666666,
+            "p95": 0.29999999205271405,
+            "min": 0,
+            "max": 0.3333333333333333
+          },
+          "gpuMs": {
+            "samples": 90,
+            "median": 1.3457636666666666,
+            "p95": 1.8276386666666669,
+            "min": 0.87717,
+            "max": 2.0682116666666666
+          },
+          "wallProxyMs": null,
+          "metrics": {
+            "subject": "table",
+            "version": "after",
+            "finish": "chalk",
+            "view": "hero",
+            "meshCount": 5,
+            "materialCount": 2,
+            "triangles": 300,
+            "textureCount": 0,
+            "textureBytes": 0,
+            "geometryBytes": 14600,
+            "interiorCasters": 0,
+            "maskedPanels": 0,
+            "coatedShells": 0,
+            "textureGenerationMs": 0,
+            "coating": null,
+            "drawCalls": 6,
+            "renderTriangles": 302,
+            "pixelRatio": 2,
+            "bufferWidth": 780,
+            "bufferHeight": 1415
+          },
+          "rounds": [
+            {
+              "round": 1,
+              "cpuMs": {
+                "samples": 45,
+                "median": 0.19999998807907104,
+                "p95": 0.29999999205271405,
+                "min": 0,
+                "max": 0.29999999205271405
+              },
+              "gpuMs": {
+                "samples": 45,
+                "median": 1.293177,
+                "p95": 1.6798436666666667,
+                "min": 0.87717,
+                "max": 1.8726733333333332
+              },
+              "wallProxyMs": null,
+              "disjoint": false
+            },
+            {
+              "round": 2,
+              "cpuMs": {
+                "samples": 45,
+                "median": 0.16666666666666666,
+                "p95": 0.30000001192092896,
+                "min": 0.03333332141240438,
+                "max": 0.3333333333333333
+              },
+              "gpuMs": {
+                "samples": 45,
+                "median": 1.4155033333333333,
+                "p95": 1.8300866666666666,
+                "min": 0.9034026666666667,
+                "max": 2.0682116666666666
+              },
+              "wallProxyMs": null,
+              "disjoint": false
+            }
+          ]
+        }
+      },
+      "loopsPerSample": 3,
+      "warmupFrames": 15,
+      "samplesPerTrial": 45,
+      "order": [
+        "before",
+        "after",
+        "after",
+        "before"
+      ],
+      "timerQuery": true,
+      "gpu": {
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, Mesa Intel(R) Graphics (RPL-S), OpenGL ES 3.2)"
+      },
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/154.0.8037.0 Safari/537.36"
+    },
+    {
+      "profile": {
+        "id": "mobile",
+        "width": 390,
+        "height": 844,
+        "dpr": 2,
+        "cpuRate": 4
+      },
+      "subject": "chair",
+      "variants": {
+        "before": {
+          "cpuMs": {
+            "samples": 90,
+            "median": 0.06666666269302368,
+            "p95": 0.23333332935969034,
+            "min": 0,
+            "max": 0.26666667064030963
+          },
+          "gpuMs": {
+            "samples": 90,
+            "median": 2.0454166666666667,
+            "p95": 2.339618,
+            "min": 1.0034373333333333,
+            "max": 2.5275866666666666
+          },
+          "wallProxyMs": null,
+          "metrics": {
+            "subject": "chair",
+            "version": "before",
+            "finish": "chalk",
+            "view": "hero",
+            "meshCount": 3,
+            "materialCount": 2,
+            "triangles": 56,
+            "textureCount": 0,
+            "textureBytes": 0,
+            "geometryBytes": 3536,
+            "interiorCasters": 0,
+            "maskedPanels": 0,
+            "coatedShells": 0,
+            "textureGenerationMs": 0,
+            "coating": null,
+            "drawCalls": 4,
+            "renderTriangles": 58,
+            "pixelRatio": 2,
+            "bufferWidth": 780,
+            "bufferHeight": 1415
+          },
+          "rounds": [
+            {
+              "round": 0,
+              "cpuMs": {
+                "samples": 45,
+                "median": 0.0333333412806193,
+                "p95": 0.23333332935969034,
+                "min": 0,
+                "max": 0.26666667064030963
+              },
+              "gpuMs": {
+                "samples": 45,
+                "median": 2.0504686666666667,
+                "p95": 2.3466316666666667,
+                "min": 1.0034373333333333,
+                "max": 2.376562333333333
+              },
+              "wallProxyMs": null,
+              "disjoint": false
+            },
+            {
+              "round": 3,
+              "cpuMs": {
+                "samples": 45,
+                "median": 0.13333332538604736,
+                "p95": 0.23333332935969034,
+                "min": 0.03333332141240438,
+                "max": 0.26666667064030963
+              },
+              "gpuMs": {
+                "samples": 45,
+                "median": 1.954375,
+                "p95": 2.282222,
+                "min": 1.003854,
+                "max": 2.5275866666666666
+              },
+              "wallProxyMs": null,
+              "disjoint": false
+            }
+          ]
+        },
+        "after": {
+          "cpuMs": {
+            "samples": 90,
+            "median": 0.1333333452542623,
+            "p95": 0.29999999205271405,
+            "min": 0,
+            "max": 0.4333333373069763
+          },
+          "gpuMs": {
+            "samples": 90,
+            "median": 2.055434,
+            "p95": 2.3419096666666666,
+            "min": 1.03059,
+            "max": 2.588524
+          },
+          "wallProxyMs": null,
+          "metrics": {
+            "subject": "chair",
+            "version": "after",
+            "finish": "chalk",
+            "view": "hero",
+            "meshCount": 3,
+            "materialCount": 2,
+            "triangles": 248,
+            "textureCount": 0,
+            "textureBytes": 0,
+            "geometryBytes": 9296,
+            "interiorCasters": 0,
+            "maskedPanels": 0,
+            "coatedShells": 0,
+            "textureGenerationMs": 0,
+            "coating": null,
+            "drawCalls": 4,
+            "renderTriangles": 250,
+            "pixelRatio": 2,
+            "bufferWidth": 780,
+            "bufferHeight": 1415
+          },
+          "rounds": [
+            {
+              "round": 1,
+              "cpuMs": {
+                "samples": 45,
+                "median": 0.16666666666666666,
+                "p95": 0.26666667064030963,
+                "min": 0.03333332141240438,
+                "max": 0.4333333373069763
+              },
+              "gpuMs": {
+                "samples": 45,
+                "median": 2.1064060000000002,
+                "p95": 2.343107333333333,
+                "min": 1.0638539999999999,
+                "max": 2.588524
+              },
+              "wallProxyMs": null,
+              "disjoint": false
+            },
+            {
+              "round": 2,
+              "cpuMs": {
+                "samples": 45,
+                "median": 0.13333332538604736,
+                "p95": 0.29999999205271405,
+                "min": 0,
+                "max": 0.3333333333333333
+              },
+              "gpuMs": {
+                "samples": 45,
+                "median": 1.979045,
+                "p95": 2.3089233333333334,
+                "min": 1.03059,
+                "max": 2.566562333333333
+              },
+              "wallProxyMs": null,
+              "disjoint": false
+            }
+          ]
+        }
+      },
+      "loopsPerSample": 3,
+      "warmupFrames": 15,
+      "samplesPerTrial": 45,
+      "order": [
+        "before",
+        "after",
+        "after",
+        "before"
+      ],
+      "timerQuery": true,
+      "gpu": {
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, Mesa Intel(R) Graphics (RPL-S), OpenGL ES 3.2)"
+      },
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/154.0.8037.0 Safari/537.36"
+    }
+  ],
+  "errors": []
+}

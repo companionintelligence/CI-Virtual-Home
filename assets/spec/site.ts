@@ -82,6 +82,8 @@ export interface SiteRoomItem {}
 export interface SiteRoof {}
 
 export interface SiteSiteItem {
+  /** default true; false omits the item but keeps its array slot for stable seeds and site references */
+  enabled?: boolean;
   /** a name other items refer to it by (`along: 'path:front-walk'`, `along: 'terrace:upper'`) */
   id?: string;
   /** a stair's ends may carry their elevation: [x, z, y] */

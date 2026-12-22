@@ -1,0 +1,1173 @@
+[
+  {
+    "family": "mbatha",
+    "id": "mbatha-thandi",
+    "member": "thandi",
+    "name": "Thandi",
+    "archetype": "host",
+    "status": "ready",
+    "hook": {
+      "beat": "green-journal",
+      "kind": "title",
+      "text": "Thandi repots the jade plant",
+      "rule": "flagged"
+    },
+    "beats": [
+      "green-journal"
+    ],
+    "captions": [
+      "Thandi repots a jade plant in the greenhouse. She adds a photo and the date to its care history in HortusFox."
+    ],
+    "chips": [
+      "HortusFox"
+    ],
+    "apps": [
+      {
+        "id": "hortusfox",
+        "replaces": []
+      }
+    ],
+    "disclosures": [
+      "fictional-family",
+      "scripted-scenes",
+      "stylised-art"
+    ],
+    "cta": {
+      "label": "See Companion Core",
+      "url": "https://ci.computer/core"
+    },
+    "aspects": [
+      "9x16",
+      "1x1",
+      "4x5",
+      "16x9"
+    ],
+    "durationS": 15.066666666666666,
+    "frames": 452,
+    "timeline": {
+      "parts": [
+        {
+          "beat": "green-journal",
+          "kind": "hook",
+          "at": 0,
+          "end": 11.2,
+          "narrAt": 2,
+          "narrEnd": 10.4,
+          "sentences": "2/2",
+          "tour": {
+            "from": 132.348,
+            "to": 141.846
+          }
+        }
+      ],
+      "pads": [
+        {
+          "t0": 11.2,
+          "t1": 11.55,
+          "to": "end"
+        }
+      ],
+      "end": {
+        "t0": 11.55,
+        "t1": 15.067,
+        "panelAt": 11.75
+      }
+    },
+    "notes": [],
+    "hash": "2dd4d8663bef7850b558c0d51f92f9945024d7fd871219620230b28cdd610e54",
+    "verdict": "Keep",
+    "issue": "The single green-journal excerpt fits the nursery owner, actual jade/greenhouse setting and HortusFox care-history feature. No agent identity or unsupported automation appears.",
+    "recommendation": "Keep the repotting/photo/date story, hook, chip, disclosures and See Companion Core CTA. Ready is planning metadata, not proof of a voiced/rendered master."
+  },
+  {
+    "family": "mbatha",
+    "id": "mbatha-sipho",
+    "member": "sipho",
+    "name": "Sipho",
+    "archetype": "builder",
+    "status": "ready",
+    "hook": {
+      "beat": "lib-repo",
+      "kind": "title",
+      "text": "A postcode stalls an order",
+      "rule": "flagged"
+    },
+    "beats": [
+      "lib-repo"
+    ],
+    "captions": [
+      "The shop rejects a buyer’s postcode. Sipho pushes a fix to Gitea, which keeps the code and its history on the Core."
+    ],
+    "chips": [
+      "Gitea",
+      "alternative to GitHub"
+    ],
+    "apps": [
+      {
+        "id": "gitea",
+        "replaces": [
+          "GitHub"
+        ]
+      }
+    ],
+    "disclosures": [
+      "fictional-family",
+      "scripted-scenes",
+      "stylised-art",
+      "names-owners"
+    ],
+    "cta": {
+      "label": "See Companion Core",
+      "url": "https://ci.computer/core"
+    },
+    "aspects": [
+      "9x16",
+      "1x1",
+      "4x5",
+      "16x9"
+    ],
+    "durationS": 15.466666666666667,
+    "frames": 464,
+    "timeline": {
+      "parts": [
+        {
+          "beat": "lib-repo",
+          "kind": "hook",
+          "at": 0,
+          "end": 11.6,
+          "narrAt": 2,
+          "narrEnd": 10.8,
+          "sentences": "2/2",
+          "tour": {
+            "from": 75.308,
+            "to": 85.206
+          }
+        }
+      ],
+      "pads": [
+        {
+          "t0": 11.6,
+          "t1": 11.95,
+          "to": "end"
+        }
+      ],
+      "end": {
+        "t0": 11.95,
+        "t1": 15.467,
+        "panelAt": 12.15
+      }
+    },
+    "notes": [],
+    "hash": "8169fc54defad0fdf121f4012385a191a443cd5f4d5e5efad8ae51c2b5cf3ca9",
+    "verdict": "Keep",
+    "issue": "The single lib-repo excerpt fits Sipho’s backend role and real shop-code motivation. Git history on the Core is supported without claiming automatic live deployment.",
+    "recommendation": "Keep the buyer problem, Gitea/GitHub mapping, disclosures and existing Core CTA; no CI, Mirror or new integration claim is needed."
+  },
+  {
+    "family": "tehrani",
+    "id": "tehrani-nasrin",
+    "member": "nasrin",
+    "name": "Nasrin",
+    "archetype": "business-owner",
+    "status": "ready",
+    "hook": {
+      "beat": "living-invoice",
+      "kind": "title",
+      "text": "Sumac drafts the school's invoice",
+      "rule": "flagged"
+    },
+    "beats": [
+      "living-invoice"
+    ],
+    "captions": [
+      "A school orders notebooks. Sumac drafts the invoice in Invoice Ninja from Nasrin's list, and she reads every line first."
+    ],
+    "chips": [
+      "Invoice Ninja",
+      "alternative to QuickBooks"
+    ],
+    "apps": [
+      {
+        "id": "invoice-ninja",
+        "replaces": [
+          "QuickBooks"
+        ]
+      }
+    ],
+    "disclosures": [
+      "fictional-family",
+      "scripted-scenes",
+      "stylised-art",
+      "names-owners",
+      "attribution-agents"
+    ],
+    "cta": {
+      "label": "See Companion Core",
+      "url": "https://ci.computer/core"
+    },
+    "aspects": [
+      "9x16",
+      "1x1",
+      "4x5",
+      "16x9"
+    ],
+    "durationS": 15,
+    "frames": 450,
+    "timeline": {
+      "parts": [
+        {
+          "beat": "living-invoice",
+          "kind": "hook",
+          "at": 0,
+          "end": 10.8,
+          "narrAt": 2,
+          "narrEnd": 10,
+          "sentences": "2/2",
+          "tour": {
+            "from": 184.321,
+            "to": 195.121
+          }
+        }
+      ],
+      "pads": [
+        {
+          "t0": 10.8,
+          "t1": 11.15,
+          "to": "end"
+        }
+      ],
+      "end": {
+        "t0": 11.15,
+        "t1": 15,
+        "panelAt": 11.35
+      }
+    },
+    "notes": [],
+    "hash": "ede8c9eefe99c7086ddacc9dfc46dc8b4343470d63a982ccbf7eadbb1dc162b5",
+    "verdict": "Revise",
+    "issue": "The manifest selects living-invoice, including a named digital agent in the hook/body. The school-order purpose and human review are sound; the Core CTA matches its destination.",
+    "recommendation": "Regenerate from generic-agent source with Nasrin supplying and approving the invoice. Preserve disclosures and avoid claims of payment processing or automatic sending."
+  },
+  {
+    "family": "tehrani",
+    "id": "tehrani-saeed",
+    "member": "saeed",
+    "name": "Saeed",
+    "archetype": "journalist",
+    "status": "ready",
+    "hook": {
+      "beat": "nook-vault",
+      "kind": "title",
+      "text": "Checking the sources",
+      "rule": "flagged"
+    },
+    "beats": [
+      "nook-vault"
+    ],
+    "captions": [
+      "Saeed moved his reporting notes from Evernote to plain files in Obsidian on his Core. Barberry flags missing sources. Saeed checks each one."
+    ],
+    "chips": [
+      "Obsidian",
+      "alternative to Evernote"
+    ],
+    "apps": [
+      {
+        "id": "obsidian",
+        "replaces": [
+          "Evernote"
+        ]
+      }
+    ],
+    "disclosures": [
+      "fictional-family",
+      "scripted-scenes",
+      "stylised-art",
+      "names-owners",
+      "attribution-agents"
+    ],
+    "cta": {
+      "label": "See Companion Core",
+      "url": "https://ci.computer/core"
+    },
+    "aspects": [
+      "9x16",
+      "1x1",
+      "4x5",
+      "16x9"
+    ],
+    "durationS": 15.866666666666667,
+    "frames": 476,
+    "timeline": {
+      "parts": [
+        {
+          "beat": "nook-vault",
+          "kind": "hook",
+          "at": 0,
+          "end": 12,
+          "narrAt": 2,
+          "narrEnd": 11.2,
+          "sentences": "3/3",
+          "tour": {
+            "from": 116.192,
+            "to": 126.49
+          }
+        }
+      ],
+      "pads": [
+        {
+          "t0": 12,
+          "t1": 12.35,
+          "to": "end"
+        }
+      ],
+      "end": {
+        "t0": 12.35,
+        "t1": 15.867,
+        "panelAt": 12.55
+      }
+    },
+    "notes": [],
+    "hash": "7ae2f34a1c2972feb1b43c2ed49b6eb21fd049bf0c4bfe2a5034f65a7ed8439d",
+    "verdict": "Revise",
+    "issue": "The manifest selects nook-vault, inheriting the personal identity and an unverified configured vault route. An empty manifest notes array does not prove the actual renderer dropped the source chat-service note.",
+    "recommendation": "Regenerate after identity/context scoping, retaining Saeed's source check, existing channel disclosure and Core CTA."
+  },
+  {
+    "family": "steyn",
+    "id": "steyn-lindiwe",
+    "member": "lindiwe",
+    "name": "Lindiwe",
+    "archetype": "marketer",
+    "status": "ready",
+    "hook": {
+      "beat": "alcove-list",
+      "kind": "title",
+      "text": "The supporter list comes home",
+      "rule": "flagged"
+    },
+    "beats": [
+      "alcove-list"
+    ],
+    "captions": [
+      "Lindiwe brings the charity’s supporter list in from the old mailing tool. Listmonk on the Core now holds the list and the draft of Thursday’s newsletter."
+    ],
+    "chips": [
+      "Listmonk",
+      "alternative to Mailchimp"
+    ],
+    "apps": [
+      {
+        "id": "listmonk",
+        "replaces": [
+          "Mailchimp"
+        ]
+      }
+    ],
+    "disclosures": [
+      "fictional-family",
+      "scripted-scenes",
+      "stylised-art",
+      "names-owners"
+    ],
+    "cta": {
+      "label": "See Companion Core",
+      "url": "https://ci.computer/core"
+    },
+    "aspects": [
+      "9x16",
+      "1x1",
+      "4x5",
+      "16x9"
+    ],
+    "durationS": 17.066666666666666,
+    "frames": 512,
+    "timeline": {
+      "parts": [
+        {
+          "beat": "alcove-list",
+          "kind": "hook",
+          "at": 0,
+          "end": 13.2,
+          "narrAt": 2,
+          "narrEnd": 12.4,
+          "sentences": "2/2",
+          "tour": {
+            "from": 323.988,
+            "to": 336.186
+          }
+        }
+      ],
+      "pads": [
+        {
+          "t0": 13.2,
+          "t1": 13.55,
+          "to": "end"
+        }
+      ],
+      "end": {
+        "t0": 13.55,
+        "t1": 17.067,
+        "panelAt": 13.75
+      }
+    },
+    "notes": [],
+    "hash": "5d0cac2a520fd17f335a300e2c6ec3dcc238dac558ae71ecb7552fc9029e4882",
+    "verdict": "Keep",
+    "issue": "The actual hook/caption is the supporter list and newsletter draft, fitting Lindiwe and Listmonk. It is not an agent-persona excerpt or a claim of delivered mail.",
+    "recommendation": "Keep the current Core CTA, task-specific Mailchimp mapping and source mail-transport qualification in future renders. Ready status is not audiovisual certification."
+  },
+  {
+    "family": "steyn",
+    "id": "steyn-matthias",
+    "member": "matthias",
+    "name": "Matthias",
+    "archetype": "journalist",
+    "status": "ready",
+    "hook": {
+      "beat": "dining-clip",
+      "kind": "title",
+      "text": "The council reworded its minutes",
+      "rule": "flagged"
+    },
+    "beats": [
+      "dining-clip"
+    ],
+    "captions": [
+      "A council page was reworded overnight, but Matthias had saved it earlier. Linkwarden on the Core kept a screenshot and a PDF of the original wording."
+    ],
+    "chips": [
+      "Linkwarden",
+      "alternative to Raindrop.io"
+    ],
+    "apps": [
+      {
+        "id": "linkwarden",
+        "replaces": [
+          "Raindrop.io"
+        ]
+      }
+    ],
+    "disclosures": [
+      "fictional-family",
+      "scripted-scenes",
+      "stylised-art",
+      "names-owners"
+    ],
+    "cta": {
+      "label": "See Companion Core",
+      "url": "https://ci.computer/core"
+    },
+    "aspects": [
+      "9x16",
+      "1x1",
+      "4x5",
+      "16x9"
+    ],
+    "durationS": 17.066666666666666,
+    "frames": 512,
+    "timeline": {
+      "parts": [
+        {
+          "beat": "dining-clip",
+          "kind": "hook",
+          "at": 0,
+          "end": 13.2,
+          "narrAt": 2,
+          "narrEnd": 12.4,
+          "sentences": "2/2",
+          "tour": {
+            "from": 127.367,
+            "to": 138.865
+          }
+        }
+      ],
+      "pads": [
+        {
+          "t0": 13.2,
+          "t1": 13.55,
+          "to": "end"
+        }
+      ],
+      "end": {
+        "t0": 13.55,
+        "t1": 17.067,
+        "panelAt": 13.75
+      }
+    },
+    "notes": [],
+    "hash": "31ee5c1aab1b4f461eab57a2b0b2dfb453e4468a100fccb00a1a19c382d50de4",
+    "verdict": "Keep",
+    "issue": "The actual saved-council-page hook/caption fits Matthias's work and Linkwarden's archive features, with no claim that a live session was recorded.",
+    "recommendation": "Keep the specific archived-page story, source disclosures and Core CTA; avoid general claims about competitor archival limits."
+  },
+  {
+    "family": "steyn",
+    "id": "steyn-tamsin",
+    "member": "tamsin",
+    "name": "Tamsin",
+    "archetype": "maker",
+    "status": "ready",
+    "hook": {
+      "beat": "living-story",
+      "kind": "title",
+      "text": "Tamsin’s story waits where she stopped",
+      "rule": "flagged"
+    },
+    "beats": [
+      "living-story"
+    ],
+    "captions": [
+      "Tamsin used Audible for bedtime stories. Tonight she opens a recording she owns in Audiobookshelf on the Core. It remembers her place."
+    ],
+    "chips": [
+      "Audiobookshelf",
+      "alternative to Audible"
+    ],
+    "apps": [
+      {
+        "id": "audiobookshelf",
+        "replaces": [
+          "Audible"
+        ]
+      }
+    ],
+    "disclosures": [
+      "fictional-family",
+      "scripted-scenes",
+      "stylised-art",
+      "names-owners"
+    ],
+    "cta": {
+      "label": "See Companion Core",
+      "url": "https://ci.computer/core"
+    },
+    "aspects": [
+      "9x16",
+      "1x1",
+      "4x5",
+      "16x9"
+    ],
+    "durationS": 15.466666666666667,
+    "frames": 464,
+    "timeline": {
+      "parts": [
+        {
+          "beat": "living-story",
+          "kind": "hook",
+          "at": 0,
+          "end": 11.6,
+          "narrAt": 2,
+          "narrEnd": 10.8,
+          "sentences": "3/3",
+          "tour": {
+            "from": 87.828,
+            "to": 97.726
+          }
+        }
+      ],
+      "pads": [
+        {
+          "t0": 11.6,
+          "t1": 11.95,
+          "to": "end"
+        }
+      ],
+      "end": {
+        "t0": 11.95,
+        "t1": 15.467,
+        "panelAt": 12.15
+      }
+    },
+    "notes": [],
+    "hash": "c58fd402c8545a6d477c79de53d8f3bde4284aabae33d7f454ae552355b3e40f",
+    "verdict": "Keep",
+    "issue": "The actual audiobook resume hook suits Tamsin's age and established story interest, using an owned recording rather than a new content entitlement.",
+    "recommendation": "Keep the caption/chips/Core CTA and human family context; no agent, invented age restriction or catalogue import is needed."
+  },
+  {
+    "family": "voss",
+    "id": "voss-esperanza",
+    "member": "esperanza",
+    "name": "Esperanza",
+    "archetype": "lawyer",
+    "status": "ready",
+    "hook": {
+      "beat": "kitchen-draft",
+      "kind": "title",
+      "text": "Esperanza checks the summary",
+      "rule": "flagged"
+    },
+    "beats": [
+      "kitchen-draft"
+    ],
+    "captions": [
+      "Paprika drafts a summary of letters from a client folder Esperanza connected to Companion Memory. In the kitchen, Esperanza checks each line against the originals."
+    ],
+    "chips": [
+      "Companion Memory"
+    ],
+    "apps": [
+      {
+        "id": "ci-memory",
+        "replaces": []
+      }
+    ],
+    "disclosures": [
+      "fictional-family",
+      "scripted-scenes",
+      "stylised-art",
+      "attribution-agents"
+    ],
+    "cta": {
+      "label": "See Companion Core",
+      "url": "https://ci.computer/core"
+    },
+    "aspects": [
+      "9x16",
+      "1x1",
+      "4x5",
+      "16x9"
+    ],
+    "durationS": 16.666666666666668,
+    "frames": 500,
+    "timeline": {
+      "parts": [
+        {
+          "beat": "kitchen-draft",
+          "kind": "hook",
+          "at": 0,
+          "end": 12.8,
+          "narrAt": 2,
+          "narrEnd": 12,
+          "sentences": "2/2",
+          "tour": {
+            "from": 200.759,
+            "to": 211.857
+          }
+        }
+      ],
+      "pads": [
+        {
+          "t0": 12.8,
+          "t1": 13.15,
+          "to": "end"
+        }
+      ],
+      "end": {
+        "t0": 13.15,
+        "t1": 16.667,
+        "panelAt": 13.35
+      }
+    },
+    "notes": [],
+    "hash": "8462e6471b6c1000f8695a46c6a0b81964b158af457e40bf4357d5429730bfd8",
+    "verdict": "Revise",
+    "issue": "The manifest selects kitchen-draft and inherits the persona in its caption. Connected client context and her line-by-line review fit the role.",
+    "recommendation": "Carry source identity removal and bounded review/permission wording. Preserve the source chat-service qualification and attribution; the manifest's notes array is not a reliable substitute for render-plan card notes."
+  },
+  {
+    "family": "voss",
+    "id": "voss-takumi",
+    "member": "takumi",
+    "name": "Takumi",
+    "archetype": "business-owner",
+    "status": "ready",
+    "hook": {
+      "beat": "nook-invoice",
+      "kind": "title",
+      "text": "Invoicing the repairs",
+      "rule": "flagged"
+    },
+    "beats": [
+      "nook-invoice"
+    ],
+    "captions": [
+      "Takumi used FreshBooks for bike repairs. At his desk, he turns today’s repair tags into invoices with Invio on his Core."
+    ],
+    "chips": [
+      "Invio",
+      "alternative to FreshBooks"
+    ],
+    "apps": [
+      {
+        "id": "invio",
+        "replaces": [
+          "FreshBooks"
+        ]
+      }
+    ],
+    "disclosures": [
+      "fictional-family",
+      "scripted-scenes",
+      "stylised-art",
+      "names-owners"
+    ],
+    "cta": {
+      "label": "See Companion Core",
+      "url": "https://ci.computer/core"
+    },
+    "aspects": [
+      "9x16",
+      "1x1",
+      "4x5",
+      "16x9"
+    ],
+    "durationS": 15.066666666666666,
+    "frames": 452,
+    "timeline": {
+      "parts": [
+        {
+          "beat": "nook-invoice",
+          "kind": "hook",
+          "at": 0,
+          "end": 11.2,
+          "narrAt": 2,
+          "narrEnd": 10.4,
+          "sentences": "2/2",
+          "tour": {
+            "from": 214.656,
+            "to": 224.154
+          }
+        }
+      ],
+      "pads": [
+        {
+          "t0": 11.2,
+          "t1": 11.55,
+          "to": "end"
+        }
+      ],
+      "end": {
+        "t0": 11.55,
+        "t1": 15.067,
+        "panelAt": 11.75
+      }
+    },
+    "notes": [],
+    "hash": "52044d72facb4d6e4f4ada55e847ad93af33d957d389eea8ed2657fac1095b52",
+    "verdict": "Keep",
+    "issue": "The manifest selects repair-tag invoicing, fitting Takumi, Invio and the writing desk. No digital persona appears in this excerpt.",
+    "recommendation": "Keep the caption, client-access qualification, FreshBooks chips, disclosures and Core CTA; ready status is not a configured-app test."
+  },
+  {
+    "family": "voss",
+    "id": "voss-anouk",
+    "member": "anouk",
+    "name": "Anouk",
+    "archetype": "gamer",
+    "status": "ready",
+    "hook": {
+      "beat": "living-game",
+      "kind": "title",
+      "text": "The match starts on the sofa",
+      "rule": "flagged"
+    },
+    "beats": [
+      "living-game"
+    ],
+    "captions": [
+      "Anouk's game runs on the Core, and her laptop shows it in a browser tab. She signs in with her own Valve account."
+    ],
+    "chips": [
+      "Steam Headless",
+      "alternative to GeForce Now"
+    ],
+    "apps": [
+      {
+        "id": "steam-headless",
+        "replaces": [
+          "GeForce Now"
+        ]
+      }
+    ],
+    "disclosures": [
+      "fictional-family",
+      "scripted-scenes",
+      "stylised-art",
+      "names-owners"
+    ],
+    "cta": {
+      "label": "See Companion Core",
+      "url": "https://ci.computer/core"
+    },
+    "aspects": [
+      "9x16",
+      "1x1",
+      "4x5",
+      "16x9"
+    ],
+    "durationS": 15.866666666666667,
+    "frames": 476,
+    "timeline": {
+      "parts": [
+        {
+          "beat": "living-game",
+          "kind": "hook",
+          "at": 0,
+          "end": 12,
+          "narrAt": 2,
+          "narrEnd": 11.2,
+          "sentences": "2/2",
+          "tour": {
+            "from": 121.258,
+            "to": 133.258
+          }
+        }
+      ],
+      "pads": [
+        {
+          "t0": 12,
+          "t1": 12.35,
+          "to": "end"
+        }
+      ],
+      "end": {
+        "t0": 12.35,
+        "t1": 15.867,
+        "panelAt": 12.55
+      }
+    },
+    "notes": [],
+    "hash": "8edea3fc4ae86c5c92ce033254a353d1e9a5cc3ad88b42ae99d09b16bef2036d",
+    "verdict": "Verify",
+    "issue": "The manifest selects Steam browser gameplay and explicitly retains her Valve account. Hardware/game suitability remains unverified; the source card carries the graphics qualification.",
+    "recommendation": "Keep that source qualification in the render plan and preserve current disclosures/CTA. Do not claim tested gameplay or assume the manifest's diagnostic notes array contains all card notes."
+  },
+  {
+    "family": "voss",
+    "id": "voss-yara",
+    "member": "yara",
+    "name": "Yara",
+    "archetype": "learner",
+    "status": "ready",
+    "hook": {
+      "beat": "terrace-read",
+      "kind": "title",
+      "text": "Book club out on the terrace",
+      "rule": "flagged"
+    },
+    "beats": [
+      "terrace-read"
+    ],
+    "captions": [
+      "Yara's book club picks a novel as an ebook. She keeps it in BookLore on the Core and reads it on the terrace."
+    ],
+    "chips": [
+      "BookLore",
+      "alternative to Apple Books"
+    ],
+    "apps": [
+      {
+        "id": "booklore",
+        "replaces": [
+          "Apple Books"
+        ]
+      }
+    ],
+    "disclosures": [
+      "fictional-family",
+      "scripted-scenes",
+      "stylised-art",
+      "names-owners"
+    ],
+    "cta": {
+      "label": "See Companion Core",
+      "url": "https://ci.computer/core"
+    },
+    "aspects": [
+      "9x16",
+      "1x1",
+      "4x5",
+      "16x9"
+    ],
+    "durationS": 15.866666666666667,
+    "frames": 476,
+    "timeline": {
+      "parts": [
+        {
+          "beat": "terrace-read",
+          "kind": "hook",
+          "at": 0,
+          "end": 12,
+          "narrAt": 2,
+          "narrEnd": 11.2,
+          "sentences": "2/2",
+          "tour": {
+            "from": 369.24,
+            "to": 380.538
+          }
+        }
+      ],
+      "pads": [
+        {
+          "t0": 12,
+          "t1": 12.35,
+          "to": "end"
+        }
+      ],
+      "end": {
+        "t0": 12.35,
+        "t1": 15.867,
+        "panelAt": 12.55
+      }
+    },
+    "notes": [],
+    "hash": "0f0ec42ee9abe560fabbdee6cd35da8f69484201197a4e08249d39f4492935ef",
+    "verdict": "Revise",
+    "issue": "The manifest selects the terrace ebook scene and inherits its implicit file input.",
+    "recommendation": "Carry the compatible imported-file wording while retaining the metadata-fetch disclosure, BookLore/Apple Books comparison and Core CTA."
+  },
+  {
+    "family": "penhallow",
+    "id": "penhallow-wilfred",
+    "member": "wilfred",
+    "name": "Wilfred",
+    "archetype": "lawyer",
+    "status": "ready",
+    "hook": {
+      "beat": "dining-merge",
+      "kind": "title",
+      "text": "Anwen adds to Wilfred’s outline",
+      "rule": "flagged"
+    },
+    "beats": [
+      "dining-merge"
+    ],
+    "captions": [
+      "At the round table, Wilfred outlines his law society talk in CryptPad. Anwen reads along on her tablet and adds a line to the same document."
+    ],
+    "chips": [
+      "CryptPad",
+      "alternative to Microsoft Office"
+    ],
+    "apps": [
+      {
+        "id": "cryptpad",
+        "replaces": [
+          "Microsoft Office"
+        ]
+      }
+    ],
+    "disclosures": [
+      "fictional-family",
+      "scripted-scenes",
+      "stylised-art",
+      "names-owners"
+    ],
+    "cta": {
+      "label": "See Companion Core",
+      "url": "https://ci.computer/core"
+    },
+    "aspects": [
+      "9x16",
+      "1x1",
+      "4x5",
+      "16x9"
+    ],
+    "durationS": 17.066666666666666,
+    "frames": 512,
+    "timeline": {
+      "parts": [
+        {
+          "beat": "dining-merge",
+          "kind": "hook",
+          "at": 0,
+          "end": 13.2,
+          "narrAt": 2,
+          "narrEnd": 12.4,
+          "sentences": "2/2",
+          "tour": {
+            "from": 136.811,
+            "to": 148.309
+          }
+        }
+      ],
+      "pads": [
+        {
+          "t0": 13.2,
+          "t1": 13.55,
+          "to": "end"
+        }
+      ],
+      "end": {
+        "t0": 13.55,
+        "t1": 17.067,
+        "panelAt": 13.75
+      }
+    },
+    "notes": [],
+    "hash": "33d226e2111e525f0971aa8eda1245b6aaa8a72bfdb6e957efa1db7e4b76632d",
+    "verdict": "Keep",
+    "issue": "The exact ad uses the complete CryptPad outline caption, existing comparison chips and Core CTA. It includes no named-agent, local-inference, signing or backup assertion.",
+    "recommendation": "Keep the shared outline and Anwen's contribution. Treat the estimated script/poses as a plan, not a verified voiced master."
+  },
+  {
+    "family": "penhallow",
+    "id": "penhallow-anwen",
+    "member": "anwen",
+    "name": "Anwen",
+    "archetype": "host",
+    "status": "ready",
+    "hook": {
+      "beat": "kitchen-recipes",
+      "kind": "title",
+      "text": "What can Anwen make with rhubarb?",
+      "rule": "flagged"
+    },
+    "beats": [
+      "kitchen-recipes"
+    ],
+    "captions": [
+      "Anwen links recipes to ingredients in her Logseq notebook. At the range, she searches for rhubarb and finds her pudding recipes."
+    ],
+    "chips": [
+      "Logseq",
+      "alternative to Notion"
+    ],
+    "apps": [
+      {
+        "id": "logseq",
+        "replaces": [
+          "Notion"
+        ]
+      }
+    ],
+    "disclosures": [
+      "fictional-family",
+      "scripted-scenes",
+      "stylised-art",
+      "names-owners"
+    ],
+    "cta": {
+      "label": "See Companion Core",
+      "url": "https://ci.computer/core"
+    },
+    "aspects": [
+      "9x16",
+      "1x1",
+      "4x5",
+      "16x9"
+    ],
+    "durationS": 15.066666666666666,
+    "frames": 452,
+    "timeline": {
+      "parts": [
+        {
+          "beat": "kitchen-recipes",
+          "kind": "hook",
+          "at": 0,
+          "end": 11.2,
+          "narrAt": 2,
+          "narrEnd": 10.4,
+          "sentences": "2/2",
+          "tour": {
+            "from": 250.574,
+            "to": 260.072
+          }
+        }
+      ],
+      "pads": [
+        {
+          "t0": 11.2,
+          "t1": 11.55,
+          "to": "end"
+        }
+      ],
+      "end": {
+        "t0": 11.55,
+        "t1": 15.067,
+        "panelAt": 11.75
+      }
+    },
+    "notes": [],
+    "hash": "6316286446e9b4299aa70db201105c51624de5cb9d49623f3e1d29e75f26bf2c",
+    "verdict": "Keep",
+    "issue": "The exact ad uses the linked-recipe/rhubarb caption. The full tour's stronger Markdown-on-Core detail is not spoken or shown in this ad plan.",
+    "recommendation": "Keep the recipe search and Notion mapping. Do not propagate the unverified detail storage guarantee into regeneration."
+  },
+  {
+    "family": "penhallow",
+    "id": "penhallow-petra",
+    "member": "petra",
+    "name": "Petra",
+    "archetype": "learner",
+    "status": "ready",
+    "hook": {
+      "beat": "kids-reader",
+      "kind": "title",
+      "text": "One more chapter for Petra",
+      "rule": "flagged"
+    },
+    "beats": [
+      "kids-reader"
+    ],
+    "captions": [
+      "Petra used Apple Books on one tablet. Now she opens a book from the family’s Core in Koodo Reader and turns on read-aloud."
+    ],
+    "chips": [
+      "Koodo Reader",
+      "alternative to Apple Books"
+    ],
+    "apps": [
+      {
+        "id": "koodo-reader",
+        "replaces": [
+          "Apple Books"
+        ]
+      }
+    ],
+    "disclosures": [
+      "fictional-family",
+      "scripted-scenes",
+      "stylised-art",
+      "names-owners"
+    ],
+    "cta": {
+      "label": "See Companion Core",
+      "url": "https://ci.computer/core"
+    },
+    "aspects": [
+      "9x16",
+      "1x1",
+      "4x5",
+      "16x9"
+    ],
+    "durationS": 15.866666666666667,
+    "frames": 476,
+    "timeline": {
+      "parts": [
+        {
+          "beat": "kids-reader",
+          "kind": "hook",
+          "at": 0,
+          "end": 12,
+          "narrAt": 2,
+          "narrEnd": 11.2,
+          "sentences": "2/2",
+          "tour": {
+            "from": 101.845,
+            "to": 112.143
+          }
+        }
+      ],
+      "pads": [
+        {
+          "t0": 12,
+          "t1": 12.35,
+          "to": "end"
+        }
+      ],
+      "end": {
+        "t0": 12.35,
+        "t1": 15.867,
+        "panelAt": 12.55
+      }
+    },
+    "notes": [],
+    "hash": "171021811f37643df6a8a421aea5faae68716f85a719e5816de8d1643d83c3b1",
+    "verdict": "Verify",
+    "issue": "The exact ad inherits the Core-library/read-aloud premise; library data-source connection and device/voice remain unverified. It contains no detail panel qualification.",
+    "recommendation": "Reuse the scoped reader caption/note after the library route is clarified. Keep the reading task, existing apps and CTA."
+  }
+]

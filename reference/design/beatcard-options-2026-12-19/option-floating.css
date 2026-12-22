@@ -1,0 +1,7 @@
+.option-floating .beat { position: absolute; inset-block-start: 104px; inset-inline-end: var(--bc-inset); inline-size: var(--bc-panel-width); max-block-size: calc(100svh - 224px); }
+.option-floating .transport { max-inline-size: 760px; inset-inline-end: auto; inline-size: calc(100% - 2 * var(--bc-inset)); }
+@media(max-width:899px) {
+ .option-floating .beat { inset-block-start: auto; inset-block-end: 104px; inset-inline: var(--bc-inset); inline-size: auto; max-block-size: calc(100svh - 192px); }
+ .option-floating .transport { inset-inline: var(--bc-inset); inline-size: auto; }
+}
+@media(max-height:560px) and (min-width:900px) { .option-floating .beat { inset-block-start: 84px; max-block-size: calc(100svh - 176px); } }

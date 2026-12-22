@@ -30,11 +30,16 @@ export function showcaseShots(id: Home['id']) {
 
 // Bump for changes to the offline capture/encode recipe or scene code outside
 // this stable set. A player bootstrap edit or a new Git HEAD cannot age a still.
-const rendererRevision = 1;
+const rendererRevision = 2;
 function rendererSha() {
-  const sources = ['house-builder.ts', 'hero-build.ts', 'rooms-build.ts', 'props/office.ts', 'environment.ts', 'visibility.ts', 'shot-doors.ts',
+  const sources = ['house-builder.ts', 'hero-build.ts', 'rooms-build.ts', 'stairs.ts', 'floor-junctions.ts', 'featured-surfaces.ts', 'props/office.ts', 'props/soft.ts', 'props/procedural-art.ts', 'environment.ts', 'visibility.ts', 'shot-doors.ts',
     'story/runtime.ts', 'story/track.ts', 'vendor/three/three.module.min.js'];
-  return sha(JSON.stringify([rendererRevision, ...sources.map(f => [f, sha(fs.readFileSync(path.join(ROOT, 'assets', f)))])]));
+  const page = fs.readFileSync(path.join(ROOT, 'room-creator.html'), 'utf8');
+  const bootstrap = page.match(/result = houseBuilder\.build\(spec\);[\s\S]*?\} finally \{/);
+  if (!bootstrap) throw new Error('Missing house geometry bootstrap for capture provenance');
+  return sha(JSON.stringify([rendererRevision, ...sources.map(f => [f, sha(fs.readFileSync(path.join(ROOT, 'assets', f)))]),
+    ['room-creator:geometry-bootstrap', sha(bootstrap[0])],
+    ['scripts/build-thumbs.mts', sha(fs.readFileSync(path.join(ROOT, 'scripts/build-thumbs.mts')))]]));
 }
 
 function entry({ id, slug, beat }: Home, renderer: string, dir: string, familyDir: string) {

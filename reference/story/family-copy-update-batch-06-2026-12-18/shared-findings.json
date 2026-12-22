@@ -1,0 +1,38 @@
+[
+  {
+    "id": "B6-SH-01",
+    "priority": "P1",
+    "location": "All five family sources and inherited video copy",
+    "issue": "Ten personal agent identities/personality records remain; 16 tour stops contain agent names. A neutral UI label does not remove these authored personas.",
+    "recommendation": "In the later copy pass, remove name/personality fields and use the agent or the actual software name. Preserve human names, roles, runtime, memory, voice, approval and stable beat IDs.",
+    "status": "Resolved in current copy; original audit retained as history",
+    "resolutionFile": "resolutions.json"
+  },
+  {
+    "id": "B6-SH-02",
+    "priority": "P2",
+    "location": "Imports, client/server sync, model drafts, backups, reading and connected devices",
+    "issue": "Several claims skip a human handoff or depend on storage, a model, file access, notification configuration or compatible hardware. App capability alone does not verify this household setup.",
+    "recommendation": "Name the relevant import, supplied text, checked result, manual step or configured connection while retaining each app and family purpose. Keep necessary on-card notes in standalone cuts; avoid blanket local/free/privacy assertions.",
+    "status": "Resolved in current copy; original audit retained as history",
+    "resolutionFile": "resolutions.json"
+  },
+  {
+    "id": "B6-SH-03",
+    "priority": "P2",
+    "location": "All five closing invitations",
+    "issue": "The closing prose invites viewers to pick apps in the Companion Hub store, but the existing button is See Companion Core and opens ci.computer/core.",
+    "recommendation": "Align the closing prose with the existing Core button during the copy update. Preserve its label and destination unless a separate navigation change is requested.",
+    "status": "Resolved in current copy; original audit retained as history",
+    "resolutionFile": "resolutions.json"
+  },
+  {
+    "id": "B6-SH-04",
+    "priority": "P2",
+    "location": "116 tour stops, 50 scene-cut plans, 10 character ads and five films",
+    "issue": "The captured scenes show captions around furniture and props. This batch has no dedicated prop/app demos, expandable More panels or new audiovisual masters.",
+    "recommendation": "Treat the screenshots as scene/copy evidence rather than proof of operating apps, household equipment, all camera transitions or approved rendered videos. Preserve warm named human participation in first-run/outro; their generic phase headings are intentional.",
+    "status": "Resolved in current copy; original audit retained as history",
+    "resolutionFile": "resolutions.json"
+  }
+]

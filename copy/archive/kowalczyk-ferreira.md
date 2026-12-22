@@ -17,24 +17,18 @@ Script source `content/families-retired/kowalczyk-ferreira.json`
 
 - **Work** furniture restorer
 
-**Bartek** · OpenClaw
+**Agent** · OpenClaw
 
 - **Job** Opens Twenty in its own browser and logs each new commission.
-- **[Trait 1](../shared.md#practical-2e57a032)** practical
-- **[Trait 2](../shared.md#patient-2295ff7a)** patient
-- **[Trait 3](../shared.md#steady-57e1f047)** steady
 - **Limits** Logs what Wojtek dictates. He reviews the entry.
 
 ### Beatriz · 45 · parent
 
 - **Work** dental office manager, hybrid
 
-**Lia** · Hermes
+**Agent** · Hermes
 
 - **Job** Drafts the family calendar and appointment notes from what Beatriz texts it.
-- **[Trait 1](../shared.md#organized-94fe812e)** organized
-- **[Trait 2](../shared.md#brisk-201cd0cd)** brisk
-- **Trait 3** clear
 - **Limits** Drafts only. Beatriz confirms every date.
 
 ### Davi · 16 · teen
@@ -106,7 +100,7 @@ Script source `content/families-retired/kowalczyk-ferreira.json`
 
 - **Headline** Bartek reports for work
 - **Caption** Wojtek sends the first message to Bartek, the agent he named. Bartek answers, and the Core is running.
-- **Dialogue · Bartek** Good morning, Wojtek. I am Bartek. What is the first job?
+- **Dialogue · Agent** Good morning, Wojtek. I am Bartek. What is the first job?
 
 ### Chapter 2
 
@@ -119,7 +113,7 @@ Script source `content/families-retired/kowalczyk-ferreira.json`
 - **Headline** Lia drafts the week
 - **Caption** Beatriz texts Lia the week's appointments. Lia drafts the calendar, and Beatriz confirms every date in Baikal.
 - **[Note](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
-- **Dialogue · Lia** Here is the week as a draft. Please check each date.
+- **Dialogue · Agent** Here is the week as a draft. Please check each date.
 
 #### 08 · Beatriz
 
@@ -189,7 +183,7 @@ Script source `content/families-retired/kowalczyk-ferreira.json`
 - **Caption** A walnut sideboard arrives. Wojtek dictates the job, and Bartek opens Twenty in its own browser to log it. Wojtek reviews the entry.
 - **[Chip 1](../shared.md#twenty-2d4cf62b)** Twenty
 - **[Chip 2](../shared.md#replaces-salesforce-cd0e3db6)** replaces Salesforce
-- **Dialogue · Bartek** Commission logged. Please check the entry.
+- **Dialogue · Agent** Commission logged. Please check the entry.
 
 #### 15 · Wojtek
 

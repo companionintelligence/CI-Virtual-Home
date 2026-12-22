@@ -1,0 +1,91 @@
+{
+  "family": "mbatha",
+  "resolutions": [
+    {
+      "id": "mbatha-01",
+      "status": "Resolved in copy",
+      "change": "Removed both companion names and personality fields; replaced self-naming and named-agent copy with functional wording.",
+      "evidence": [
+        "content/families/mbatha.json: members; beats.ftue-hello; beats.lib-late; beats.green-courier; notes"
+      ]
+    },
+    {
+      "id": "mbatha-02",
+      "status": "Resolved in copy",
+      "change": "Sipho supplies tracking numbers and decides which emails to write. Thandi supplies booking notes, checks the slot and submits the courier form herself.",
+      "evidence": [
+        "content/families/mbatha.json: beats.lib-late; beats.green-courier"
+      ]
+    },
+    {
+      "id": "mbatha-03",
+      "status": "Resolved in copy",
+      "change": "Kept the greenhouse opening-hours schedule, scoped to compatible connected lights and configured schedule/timezone.",
+      "evidence": [
+        "content/families/mbatha.json: beats.green-lamps; notes"
+      ]
+    },
+    {
+      "id": "mbatha-04",
+      "status": "Resolved in copy",
+      "change": "Scoped order alerts to the configured shop trigger and subscribed phone; delivery depends on phone platform and route.",
+      "evidence": [
+        "content/families/mbatha.json: beats.kitchen-ping; notes"
+      ]
+    },
+    {
+      "id": "mbatha-05",
+      "status": "Resolved in copy",
+      "change": "Sipho pastes notebook figures into Open WebUI using their configured local model and checks the explanation against his notebook.",
+      "evidence": [
+        "content/families/mbatha.json: beats.garden-deck"
+      ]
+    },
+    {
+      "id": "mbatha-06",
+      "status": "Resolved in copy",
+      "change": "Closing now invites exploring Companion Core, matching the existing button and destination.",
+      "evidence": [
+        "content/families/mbatha.json: closing.body"
+      ]
+    },
+    {
+      "id": "B7-SH-01",
+      "status": "Resolved in copy",
+      "change": "Removed agent identities from source prose and operational notes without changing runtime, attribution or limits.",
+      "evidence": [
+        "content/families/mbatha.json: members; beats; notes"
+      ]
+    },
+    {
+      "id": "B7-SH-02",
+      "status": "Resolved in copy",
+      "change": "Clarified supplied tracking/booking inputs, configured lights and order alerts, and the selected local-model backend; retained human checks and approvals.",
+      "evidence": [
+        "content/families/mbatha.json: beats.lib-late, green-courier, green-lamps, kitchen-ping, garden-deck"
+      ]
+    },
+    {
+      "id": "B7-SH-03",
+      "status": "Resolved in copy",
+      "change": "Aligned the closing invitation to Companion Core with the existing See Companion Core label and URL.",
+      "evidence": [
+        "content/families/mbatha.json: closing"
+      ]
+    },
+    {
+      "id": "B7-SH-04",
+      "status": "Resolved in copy",
+      "change": "Tour source drives refreshed scene/ad/film scripts and 46 desktop/mobile caption views. Mbatha has no More panels; screenshots do not certify app operations or new media.",
+      "evidence": [
+        "content/families/mbatha.json",
+        "verification.json",
+        "capture-coverage.json"
+      ]
+    }
+  ],
+  "notes": [
+    "Actual shop triggers, ntfy client/delivery route, connected lamps, schedule/timezone, selected model backend and browser configuration remain deployment verification tasks.",
+    "Screenshots document tour UI and any existing text expansion; no new app or audiovisual execution is certified."
+  ]
+}

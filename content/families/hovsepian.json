@@ -25,14 +25,8 @@
       "colour": "chart-1",
       "archetype": "organiser",
       "companion": {
-        "name": "Saffron",
         "runtime": "Hermes",
         "job": "Drafts the parish newsletter from the notices Araxi messages to it.",
-        "personality": [
-          "tidy",
-          "cheerful",
-          "exact"
-        ],
         "voice": "v-warm-f",
         "memory": false,
         "limits": "Drafts only. Araxi reads every line and sends the newsletter herself."
@@ -47,14 +41,8 @@
       "colour": "chart-2",
       "archetype": "builder",
       "companion": {
-        "name": "Walnut",
         "runtime": "Hermes",
         "job": "Drafts progress notes for Hagop’s two clients from the points he sends.",
-        "personality": [
-          "dry",
-          "steady",
-          "thorough"
-        ],
         "voice": "v-deep-m",
         "memory": false,
         "limits": "Drafts only. Hagop reads each note and sends it himself."
@@ -252,13 +240,13 @@
         "framing": "medium"
       },
       "popup": {
-        "title": "Saffron says hello",
-        "body": "Araxi messages the agent she named after her favourite spice, and Saffron answers from the Core.",
+        "title": "Araxi starts a conversation",
+        "body": "Araxi sends a greeting to her agent on the Core.",
         "note": "Messages pass through the chat service you choose."
       },
       "say": {
         "speaker": "araxi",
-        "text": "Hello, Araxi. I am Saffron. Where shall we start?"
+        "text": "Hello, Araxi. Where shall we start?"
       },
       "film": true
     },
@@ -324,10 +312,11 @@
       },
       "popup": {
         "title": "Five notices for the parish newsletter",
-        "body": "Araxi sends Saffron five public notices for Friday’s issue. Saffron drafts the page using a local model. Araxi checks each sponsor’s name before sending.",
+        "body": "Araxi sends five public notices for Friday’s issue. The agent drafts with her chosen local model. She checks every sponsor’s name before sending.",
         "chips": [
           "Hermes"
-        ]
+        ],
+        "note": "Messages pass through the chat service you choose."
       },
       "say": {
         "speaker": "araxi",
@@ -358,7 +347,7 @@
       },
       "popup": {
         "title": "When does the contract renew?",
-        "body": "Araxi moved the contracts from Google Drive to Paperless-ngx on her Core. Hagop calls upstairs for a renewal date. She searches the scans and calls back.",
+        "body": "Araxi keeps contract scans in Paperless-ngx on her Core. Hagop calls upstairs for a renewal date. She finds the scan, checks the date and calls back.",
         "chips": [
           "Paperless-ngx",
           "alternative to Google Drive"
@@ -400,7 +389,7 @@
       },
       "popup": {
         "title": "The month’s hours become an invoice",
-        "body": "At month’s end Araxi takes the hours from Kimai and writes the invoice in LibreOffice, in her browser. The finished invoice is saved on the Core.",
+        "body": "At month’s end Araxi copies Kimai hours into a LibreOffice invoice in her browser. She checks the total and saves it on the Core.",
         "chips": [
           "LibreOffice",
           "alternative to Microsoft Office"
@@ -435,11 +424,12 @@
       },
       "popup": {
         "title": "Dinner between client calls",
-        "body": "At the kitchen counter, Araxi checks the calendar Baikal keeps in sync on both phones. Hagop’s last call ends at six, just in time for dinner.",
+        "body": "At the counter, Araxi checks her calendar app, synced through Baikal. Hagop’s last call ends at six, just in time for dinner.",
         "chips": [
           "Baikal",
           "alternative to Google Calendar"
-        ]
+        ],
+        "note": "Both phones need calendar apps connected to the shared Baikal calendar."
       }
     },
     {
@@ -621,10 +611,11 @@
       },
       "popup": {
         "title": "A missing date in the draft",
-        "body": "Hagop sends Walnut three points for a client note. Walnut drafts it using the Core’s local model. Hagop adds the missing date and sends it himself.",
+        "body": "Hagop sends three points for a client note. His agent drafts with his chosen local model. Hagop adds the missing date and sends it himself.",
         "chips": [
           "Hermes"
-        ]
+        ],
+        "note": "Messages pass through the chat service you choose."
       },
       "say": {
         "speaker": "hagop",
@@ -683,7 +674,7 @@
         ]
       },
       "service": "plex",
-      "capability": "stream your own movies, shows and music to every screen in the house",
+      "capability": "stream your own movies, shows and music to compatible devices",
       "anchor": {
         "role": "tv",
         "room": "living",
@@ -702,11 +693,12 @@
       },
       "popup": {
         "title": "Nare picks the next clip",
-        "body": "On Saturday morning Nare picks a clip from Hagop’s digitised holiday tapes. Jellyfin plays it from the Core to the family room TV.",
+        "body": "On Saturday morning Nare picks a clip from Hagop’s digitized holiday tapes. Jellyfin plays it from the Core to the family room TV.",
         "chips": [
           "Jellyfin",
           "alternative to Plex"
-        ]
+        ],
+        "note": "Playback needs a loaded Jellyfin library and a compatible TV app."
       },
       "film": true
     },
@@ -723,7 +715,7 @@
         ]
       },
       "service": "backblaze",
-      "capability": "back up your files with encryption before they leave your Core",
+      "capability": "encrypt selected files for backup to an accessible local disk or another configured destination",
       "anchor": {
         "role": "couch",
         "room": "living",
@@ -742,11 +734,12 @@
       },
       "popup": {
         "title": "A second copy of the tapes",
-        "body": "One of the old tapes snapped during the transfer. Hagop uses Duplicati to back up the finished films to a separate disk beside the Core.",
+        "body": "An old tape snapped during transfer. Hagop plans an encrypted Duplicati backup of the finished films to a separate local disk.",
         "chips": [
           "Duplicati",
           "alternative to Backblaze"
-        ]
+        ],
+        "note": "Backups need film and destination-disk access, configured encryption and a restore check."
       }
     },
     {
@@ -781,7 +774,8 @@
         "body": "From her room, Nare hosts a lighthouse quiz she wrote in Razzia. The Core runs the game. Araxi and Hagop answer on their own devices.",
         "chips": [
           "Razzia"
-        ]
+        ],
+        "note": "Prepare the quiz and sign in as its manager; players join with the game code."
       },
       "film": true
     },
@@ -852,7 +846,7 @@
       },
       "popup": {
         "title": "A letter to a pen pal",
-        "body": "Nare writes her pen pal a letter in Spanish. Then she uses LibreTranslate on the Core to check a few sentences.",
+        "body": "Nare writes to her pen pal in Spanish. She compares a few sentences with an English translation in LibreTranslate before choosing her wording.",
         "chips": [
           "LibreTranslate",
           "alternative to Google Translate"
@@ -887,12 +881,13 @@
         "side": "left"
       },
       "popup": {
-        "title": "Did the recycling lorry come?",
-        "body": "Hagop and Araxi remember Tuesday differently. Hagop checks the driveway footage in Frigate on the Core to see whether the recycling lorry came.",
+        "title": "Did the recycling truck come?",
+        "body": "Hagop and Araxi remember Tuesday differently. Hagop checks any retained driveway footage in Frigate to see whether the recycling truck came.",
         "chips": [
           "Frigate",
           "alternative to Ring"
-        ]
+        ],
+        "note": "Needs a compatible IP camera with recording and retention enabled; camera not included."
       }
     },
     {
@@ -916,19 +911,20 @@
     }
   ],
   "closing": {
-    "body": "Your newsletter, client files, old films and homework can sit on a Companion Core at home. Browse the Companion Hub store and pick your first apps.",
+    "body": "Explore Companion Core for your own drafts, client work and family films. See how it could fit your home.",
     "cta": {
       "label": "See Companion Core",
       "url": "https://ci.computer/core"
     }
   },
   "notes": [
-    "The Study has no desk item in the spec; the Core stands on its own desk there. Araxi anchors on the sofa, the room and the Core, and no beat names a second desk.",
-    "The Family Room has a loveseat, a wall TV and a ladder shelf but no desk: Hagop works from the loveseat, and Nare reads there in one beat. His other anchors are the shelf and the room. The TV beat is the Family Room TV.",
-    "The Guest Bedroom has a bed and a chest of drawers only: Nare anchors on the bed and the room, and no beat names a desk or a screen there. She is never shown asleep.",
-    "Both agents are Hermes. The chat-service note rides on ftue-hello, the first Hermes beat. Companion Memory is not named anywhere.",
-    "living-tapes assumes old holiday tapes digitised to files by the family: Jellyfin plays the family’s own files only. garden-drive assumes an IP camera the family owns (not part of the Core).",
-    "BookLore fetches covers and metadata from outside (catalog caveat), so nare-reads says the books sit on the Core and claims no more.",
-    "nare-lookup is a Razzia quiz (one manager login, no account per person; no replaces chip). The family already reads books in BookLore (nare-reads), so no second ebook app appears. office-notes carries the privacy topic."
+    "The Core stands on its own desk in the Study; Araxi’s other anchors are the sofa and room. The Family Room has a loveseat, wall TV and ladder shelf, not a work desk. Its TV is used for family films.",
+    "The Guest Bedroom has a bed, chest, lamp, vase and plant; no desk or screen is named. The ice experiment is narrated offscreen. Nare is not shown asleep; the digital question and separate Obsidian note need no new props.",
+    "Both agents use Hermes with the selected local model. Messaging beats carry the chat-service transit note. Companion Memory is not named; people supply draft inputs and check and send the results.",
+    "Jellyfin uses already digitized family files in a loaded library and a compatible TV client. BookLore needs an imported supported class-novel file; covers and metadata may be fetched online. No Kindle-library transfer is assumed.",
+    "garden-drive assumes an owned IP camera, not included with the Core, providing a compatible stream. Recording and retention must cover the day Hagop checks.",
+    "nare-lookup uses one manager sign-in and a prepared quiz; players join with a game code, without individual accounts. The packaged manager flow still needs verification.",
+    "living-archive is a backup plan. Duplicati needs access to the films and separate local destination, a configured encrypted job and a restore check; other app files are not mounted by default.",
+    "Joplin’s client syncs with Joplin Server; both phone calendar clients connect to Baikal. Araxi saves her invoice in LibreOffice’s persistent folder. Kimai and Grist comparisons are manual; no calendar invitation workflow is described."
   ]
 }

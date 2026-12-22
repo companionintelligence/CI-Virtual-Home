@@ -25,14 +25,8 @@
       "colour": "chart-1",
       "archetype": "maker",
       "companion": {
-        "name": "Hazel",
         "runtime": "OpenClaw",
         "job": "Fills in the framer’s order form in its own browser from Valeria’s list.",
-        "personality": [
-          "gentle",
-          "tidy",
-          "curious"
-        ],
         "voice": "v-warm-f",
         "memory": false,
         "limits": "Prepares the form only. Valeria checks every field and presses send."
@@ -47,14 +41,8 @@
       "colour": "chart-2",
       "archetype": "builder",
       "companion": {
-        "name": "Aspen",
         "runtime": "OpenClaw",
         "job": "Reads library release pages in its own browser and lists what changed.",
-        "personality": [
-          "patient",
-          "practical",
-          "dry"
-        ],
         "voice": "v-steady-m",
         "memory": false,
         "limits": "Reads and lists only. Rafael decides what gets upgraded."
@@ -243,12 +231,12 @@
         "framing": "medium"
       },
       "popup": {
-        "title": "Hazel says hello",
-        "body": "Valeria sends her first message to Hazel, the agent she named. Hazel replies from the Core beside her."
+        "title": "Valeria starts a conversation",
+        "body": "Valeria sends her first message to the agent. It replies from the Core beside her."
       },
       "say": {
         "speaker": "valeria",
-        "text": "Hello, Valeria. I am Hazel. Tell me where to start."
+        "text": "Hello, Valeria. Where shall we start?"
       },
       "film": true
     },
@@ -306,7 +294,7 @@
       },
       "popup": {
         "title": "Which libraries need an upgrade?",
-        "body": "Rafael asks Aspen to check three software libraries. Aspen reads the release notes in its browser and summarises the changes. Rafael decides which upgrades to make.",
+        "body": "Rafael asks his agent to check three software libraries. It reads the release notes in its browser and summarizes changes. Rafael decides which upgrades to make.",
         "chips": [
           "OpenClaw"
         ],
@@ -348,7 +336,8 @@
         "chips": [
           "Open WebUI",
           "alternative to ChatGPT"
-        ]
+        ],
+        "note": "Rafael reviews the suggested test and copies it into JupyterLab."
       }
     },
     {
@@ -364,7 +353,7 @@
         ]
       },
       "service": "zapier",
-      "capability": "connect your apps with workflows, with the data staying on your Core",
+      "capability": "run workflows on your Core using the inputs and connections you configure",
       "anchor": {
         "role": "room",
         "room": "office"
@@ -375,11 +364,12 @@
       },
       "popup": {
         "title": "Valeria’s order becomes a packing slip",
-        "body": "Valeria adds a print order, and a flow Rafael built in n8n writes the packing slip. It runs on the Core, with no connector service in the middle.",
+        "body": "Valeria enters a print order into the n8n workflow Rafael built on the Core. She checks its packing slip before packing the prints.",
         "chips": [
           "n8n",
           "alternative to Zapier"
-        ]
+        ],
+        "note": "Order input, slip template and output destination need a configured workflow."
       }
     },
     {
@@ -426,7 +416,7 @@
         ]
       },
       "service": "google-home",
-      "capability": "control and automate your smart home from one place, locally",
+      "capability": "control compatible devices through configured local integrations",
       "anchor": {
         "role": "couch",
         "room": "living",
@@ -442,7 +432,8 @@
         "chips": [
           "Home Assistant",
           "alternative to Google Home"
-        ]
+        ],
+        "note": "Requires a compatible bulb and TV with local control configured."
       }
     },
     {
@@ -458,7 +449,7 @@
         ]
       },
       "service": "plex",
-      "capability": "stream your own movies, shows and music to every screen in the house",
+      "capability": "stream your own movies, shows and music to compatible devices",
       "anchor": {
         "role": "tv",
         "fallback": [
@@ -479,7 +470,8 @@
         "chips": [
           "Jellyfin",
           "alternative to Plex"
-        ]
+        ],
+        "note": "Needs a loaded media library and a compatible TV client."
       }
     },
     {
@@ -584,11 +576,12 @@
       },
       "popup": {
         "title": "Valeria redraws the sketch",
-        "body": "Valeria used Adobe Illustrator for print editions. Today she traces her pencil sketch in Inkscape and saves the vector file on her Core.",
+        "body": "Valeria used Adobe Illustrator for print editions. She imports an image of her pencil sketch into Inkscape, traces it and exports the vector file.",
         "chips": [
           "Inkscape",
           "alternative to Adobe Illustrator"
-        ]
+        ],
+        "note": "Export needs a chosen destination; saving on the Core needs a persistent folder."
       },
       "film": true
     },
@@ -664,8 +657,8 @@
         "side": "right"
       },
       "popup": {
-        "title": "The print catalogue",
-        "body": "At Valeria’s desk, Rafael adds the smaller photos to a WordPress page. Valeria checks the draft on the Core to see how the prints look.",
+        "title": "The print catalog",
+        "body": "At Valeria’s desk, Rafael uploads the smaller photos to a WordPress draft. Valeria checks the page on the Core to see how the prints look.",
         "chips": [
           "WordPress",
           "alternative to Squarespace"
@@ -700,12 +693,12 @@
         "side": "left"
       },
       "popup": {
-        "title": "Valeria checks Hazel’s order form",
-        "body": "Six prints need frames. Valeria’s agent, Hazel, fills in the framer’s order form in its own browser. Valeria checks each field and presses send herself.",
+        "title": "Valeria checks the order form",
+        "body": "Valeria supplies a list of six prints. The agent prepares the framer’s form in its browser. She checks each field and presses send herself.",
         "chips": [
           "OpenClaw"
         ],
-        "note": "OpenClaw reaches websites over your home internet."
+        "note": "OpenClaw reaches websites over your home internet. Review needs a shared browser session."
       },
       "film": true
     },
@@ -810,11 +803,12 @@
       },
       "popup": {
         "title": "Friday’s ride gets a route",
-        "body": "From the meadow bench, Valeria compares two lake rides in Endurain. She opens the shorter route in Wanderer and adds a boathouse stop for Friday.",
+        "body": "From the meadow bench, Valeria compares two recorded lake rides in Endurain. She imports the shorter ride’s file into Wanderer and adds Friday’s boathouse stop.",
         "chips": [
           "Endurain",
           "alternative to Strava"
-        ]
+        ],
+        "note": "Maps and routing use outside services; the ride needs a compatible GPS file."
       }
     },
     {
@@ -838,20 +832,20 @@
     }
   ],
   "closing": {
-    "body": "Your drawings, repositories and pantry list can live on a Companion Core at home. Browse the Companion Hub store and pick your first apps.",
+    "body": "Explore Companion Core for the art, client work and everyday routines you share. See how it could fit your home.",
     "cta": {
       "label": "See Companion Core",
       "url": "https://ci.computer/core"
     }
   },
   "notes": [
-    "The Nook has a sleigh bed and no desk item; the Core stands on a desk there. Rafael's desk beats fall back to the Core, and no beat names a monitor or a second screen.",
-    "WordPress carries a public-access caveat: loft-shop tells a draft that stays on the Core and never says a visitor can open the page. Remote access is not claimed.",
-    "Both companions are OpenClaw (the plan's agent app). nook-aspen and loft-hazel open websites and carry the OpenClaw note; Valeria presses send on the framer's form herself.",
-    "Walk: front steps, the Nook with the Core, the hearth room and kitchen on the same level, up to the studio loft, then the tulip planter on the deck and the ground-level bench in the meadow. The lot has planters on decks, no ground garden.",
-    "Home Assistant switches a bulb and the TV only (network devices); no Zigbee stick and no energy claim. The kitchen has a counter and a bistro table, never an island.",
-    "Extra apps beyond the plan: Open WebUI with JupyterLab, n8n, Stirling-PDF, Jellyfin, Obsidian, LibreOffice. Rafael asks a model on the Core for a test and runs it in JupyterLab.",
-    "No Companion Memory, no Hermes: nothing here needs the chat-service note. Hello, Valeria's agent line, is the only say beside Aspen's.",
-    "garden-ride anchors on the meadow bench, not the roof-terrace umbrella table. loft-shop anchors on the loft desk, since the bedroom role alone picks the Tree Bedroom. Mazanoke claims no storage."
+    "The Nook has a sleigh bed and no desk item in the spec; the Core has its own desk. Other nook beats use that desk or room; no second screen is named.",
+    "loft-shop is a WordPress draft on the Core, not a public storefront. Rafael uploads the resized photos at the loft desk. PairDrop transfers to Valeria’s laptop; Mazanoke makes browser copies, with no Core-storage claim.",
+    "Both OpenClaw agents use the web interface; website tasks carry the internet note. Valeria supplies the list and submits after checking. Site access and a reviewable browser handoff need setup. No Companion Memory is named.",
+    "Walk: front steps, nook/Core, hearth room, kitchen, studio loft, deck planter, then the ground-level meadow bench. The kitchen has a counter and bistro table, not an island; the loft’s desk is separate from the Tree Bedroom.",
+    "Home Assistant needs a compatible network bulb and TV with local control configured; no USB/Zigbee hardware or energy saving is assumed. Jellyfin needs Valeria’s time-lapse in its media library and a compatible TV client.",
+    "Rafael reviews and copies the model’s suggested test into JupyterLab before running it. The n8n example needs configured order input, slip template and output; Valeria checks the slip. Workflow endpoints determine where order data goes.",
+    "Inkscape imports a sketch image and exports a vector file; its manifest declares no project volume. A durable Core path still needs verification. Obsidian and LibreOffice files use their persistent application folders.",
+    "Endurain compares recorded rides. Valeria imports a compatible ride file into Wanderer herself; no direct connector is assumed. Verify transfer and route editing in the installed versions. Packaged map/routing providers are external."
   ]
 }

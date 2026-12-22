@@ -1,0 +1,597 @@
+{
+  "family": "watanabe",
+  "home": "Riverbend Drive",
+  "sourceHome": "riverbend",
+  "overview": "Reviewed all 24 authored stops, five cast records, three agent jobs/limits, all capabilities, dialogue, author notes and closing, ten exact derived scene scripts, four character-ad plans and the eight-beat film selection. The affectionate three-generation story fits the stated roles: Yoshiko cooks, retired surveyor Haruo keeps music and photographs, developer Emi writes the quiz with nine-year-old Kenji, and adults care for baby Sora. Both contact sheets and selected full frames were inspected independently of automation labels. Main recommendations remove agent personas, scope concrete device/storage/access assumptions, correct a hidden fireplace note and align the closing with its Core button. The river behind the house is explicitly modeled in the lot context; the visible pond is a separate feature, not a contradiction.",
+  "strengths": [
+    "The river word, water-wheel sketch, shared quiz and earlier sound recordings form a coherent learning thread. Haruo contributes relevant surveying experience and Emi contributes programming skills without an inferred cultural biography.",
+    "Yoshiko supplies remembered recipe steps, Haruo supplies date/lighting notes and Emi supplies an error. Each adult checks the draft and saves or files it personally; no agent is said to discover private material or publish independently.",
+    "Haruo already owns a digital music copy, so the Navidrome example need not imply vinyl digitization, scratch repair or Spotify catalogue access. BookStack explicitly receives typed notes rather than automatically reading a field book.",
+    "The nursery caption clearly makes Emi add nappies and Yoshiko read the list. Sora's contextual badge does not say that the baby operates Jotty; no invented child-access rule or attribution change is required.",
+    "HomeHub's manual shared expense record suits the household and its real target market. Super Productivity suits Emi's planning, and Gitea version history is distinct from recovering audio files from a separately configured backup.",
+    "The record player, low bookshelf, child desk/toy box, crib/changing table, adult writing desk/bed, kitchen range and pond/willow all have source and visual support. Offscreen people and portable screens do not require new props.",
+    "Installation and chat-transport disclosures are authored. The exact scene-07 caption part retains its chat-service note; the Immich first-indexing note is also present. There are no invented savings or task-wide privacy guarantees to preserve."
+  ],
+  "sources": [
+    {
+      "label": "HomeHub official README: household tools and expenses",
+      "url": "https://github.com/surajverma/homehub#features",
+      "verifies": "Establishes the family/shared-household target market and expense-tracking function. Supports keeping Yoshiko manually entering the market expense for Emi to inspect. Does not establish receipt OCR, bank import, payment, savings or this household's actual access. The packaged 0.2.3.4 app has persistent data directories; it was not operated."
+    },
+    {
+      "label": "Home Assistant: Automating Home Assistant",
+      "url": "https://www.home-assistant.io/docs/automation/",
+      "verifies": "Automations act on configured devices/entities. Supports a timed nursery light after compatible hardware and integrations are configured, not color-temperature capability or cloud-free operation of an arbitrary bulb. The Hub package has no default USB/Bluetooth/D-Bus mounts and includes a separate host-networked Matter server; neither proves this lamp is paired."
+    },
+    {
+      "label": "Duplicati: Using Duplicati from Docker",
+      "url": "https://docs.duplicati.com/platform-specific-guides/using-duplicati-from-docker.md",
+      "verifies": "Explains persistent configuration and the need to expose host files through container mounts. The inspected 2.3.0.4 package mounts its configuration directory only, so recordings and a separate local destination disk are not already exposed by that default manifest. A separately configured route may work; no backup or restore was tested. Newer-version examples in the current docs are not assumed to describe the pinned image exactly."
+    },
+    {
+      "label": "Jotty official README: checklists and sharing",
+      "url": "https://github.com/fccview/jotty#features",
+      "verifies": "Supports checklists and explicit sharing with other users on an instance, with file-based persistence. Makes Emi/Yoshiko's nursery list plausible after access is set up. Does not establish this list's sharing, instant delivery to a particular device or an operated household session. The local package and catalog snapshot name different release versions; installed behavior remains untested."
+    },
+    {
+      "label": "Memos: Sharing and visibility",
+      "url": "https://usememos.com/docs/usage/sharing",
+      "verifies": "Distinguishes author-only notes from access granted through selected visibility or sharing. Supports deliberately giving Haruo access to the boiler note, rather than assuming all Yoshiko's notes are communal. Current documentation options must be checked against the installed version; no public link, exact sharing mode or authenticated household setup is presumed."
+    },
+    {
+      "label": "Excalidraw Persist official README",
+      "url": "https://github.com/ozencb/excalidraw-persist#features",
+      "verifies": "The upstream named in local metadata documents a SQLite-backed persistence variant. The inspected compose instead names the Excalidraw frontend, room service and nginx, with no such persistence service shown. Therefore serving the app, a live collaboration session and durable drawing storage must be distinguished. This mismatch does not prove drawing together is impossible or that another deployed build lacks persistence."
+    },
+    {
+      "label": "Frigate: Recording configuration",
+      "url": "https://docs.frigate.video/configuration/record/",
+      "verifies": "Documents recording enablement, retained camera streams and configured retention. The package persists /media/frigate, supporting local saved clips after a compatible camera is configured. Does not establish the family's camera stream, recordings, coverage, geese recognition or a successful review session. No paid detection service is needed by the authored manual clip-review premise."
+    }
+  ],
+  "findings": [
+    {
+      "id": "watanabe-01",
+      "priority": "P1",
+      "location": "Three companion records; ftue-hello; living-caption; emi-issue; kitchen-pickles; inherited scene-07 and film greeting",
+      "issue": "Three personal agent identities/personality arrays remain, and four stops repeat their names, including a self-naming spoken greeting. Generic rendered agent badges do not remove those visible and hidden authored personas.",
+      "recommendation": "Remove companion name/personality fields and every digital personal-name reference in titles, bodies, dialogue and hidden prose. Use an operational agent reference or Hermes as the real software name. Preserve human names, product names, IDs, runtime/voice/memory, supplied inputs, bounded jobs and human check/save/file limits. Keep family participation and the existing interactions.",
+      "evidence": [
+        "content/families/watanabe.json:28",
+        "content/families/watanabe.json:31",
+        "content/families/watanabe.json:50",
+        "content/families/watanabe.json:53",
+        "content/families/watanabe.json:72",
+        "content/families/watanabe.json:75",
+        "content/families/watanabe.json:288",
+        "content/families/watanabe.json:293",
+        "content/families/watanabe.json:447",
+        "content/families/watanabe.json:716",
+        "content/families/watanabe.json:795",
+        "reference/story/family-audit-batch-05-2026-12-18/script-snapshot.json:2697"
+      ]
+    },
+    {
+      "id": "watanabe-02",
+      "priority": "P2",
+      "location": "nursery-light capability/body/author note; scene-09",
+      "issue": "The globe lamp exists, but coming up warm at seven requires a compatible controllable bulb, an integration with that capability and a configured automation. The app itself can work without a cloud account; that statement does not establish the lamp's integration or local path. The author note partly scopes the hardware, but the standalone body is more definite.",
+      "recommendation": "Keep Yoshiko's morning-light purpose and the actual lamp. Scope the action to a connected compatible lamp and a configured local automation, with a short on-card note if needed. Keep pairing, color-temperature support, schedule and account dependencies under Verify; do not add a hub, radio stick, new prop or universal cloud-free guarantee.",
+      "evidence": [
+        "content/families/watanabe.json:549",
+        "content/families/watanabe.json:565",
+        "content/families/watanabe.json:984",
+        "/home/liam/devel/ci/CI-Marketplace/apps/home-assistant/config.json:18",
+        "/home/liam/devel/ci/CI-Marketplace/apps/home-assistant/docker-compose.json:15",
+        "/home/liam/devel/ci/CI-Marketplace/apps/home-assistant/docker-compose.json:29",
+        "reference/story/family-audit-batch-05-2026-12-18/script-snapshot.json:2755",
+        "/home/liam/Desktop/Featured family script review/Batch 05 - 2026-12-18/screenshots/watanabe/frames.json:969"
+      ]
+    },
+    {
+      "id": "watanabe-03",
+      "priority": "P2",
+      "location": "emi-copies capability/body",
+      "issue": "Recovering the earlier quiz recordings is a sensible backup use, but the default Duplicati package exposes only configuration storage, not the original recordings or the claimed separate disk. The story assumes a successful earlier backup and accessible destination without identifying that additional setup. This is a packaging/configuration gap, not proof Duplicati cannot restore local files.",
+      "recommendation": "Retain Emi's restore and the separate-disk premise, qualified by a concise note that the recordings and destination disk must be accessible to the configured backup job. Scope the capability to the configured backup rather than implying files necessarily leave the Core. Keep source access, destination mapping, retained backup and restoration under Verify; no server/package change is authorized by this audit.",
+      "evidence": [
+        "content/families/watanabe.json:741",
+        "content/families/watanabe.json:753",
+        "/home/liam/devel/ci/CI-Marketplace/apps/duplicati/config.json:14",
+        "/home/liam/devel/ci/CI-Marketplace/apps/duplicati/docker-compose.json:10",
+        "/home/liam/Desktop/Featured family script review/Batch 05 - 2026-12-18/screenshots/watanabe/frames.json:1374"
+      ]
+    },
+    {
+      "id": "watanabe-04",
+      "priority": "P2",
+      "location": "nursery-list; kitchen-boiler; scene-10",
+      "issue": "Jotty supports sharing, and Memos distinguishes private from shared/visible notes. Yoshiko seeing Emi's checklist and Haruo reading Yoshiko's instructions require deliberate access. Neither is a product mismatch, but the current bodies leave the shared scope implicit; they should not imply every personal note is automatically household-wide.",
+      "recommendation": "Call the nursery checklist shared with Yoshiko and the boiler note shared with Haruo, using ordinary family language or a concise access note. Verify the actual accounts/access separately. Preserve Sora as the baby context and Emi as the adult operator; do not change attribution, demand a baby account or publish all notes to make the example work.",
+      "evidence": [
+        "content/families/watanabe.json:597",
+        "content/families/watanabe.json:881",
+        "content/families/watanabe.json:982",
+        "/home/liam/devel/ci/CI-Marketplace/apps/jotty/config.json:14",
+        "/home/liam/devel/ci/CI-Marketplace/apps/jotty/docker-compose.json:17",
+        "/home/liam/devel/ci/CI-Marketplace/apps/memos/config.json:13",
+        "reference/story/family-audit-batch-05-2026-12-18/script-snapshot.json:2785",
+        "/home/liam/Desktop/Featured family script review/Batch 05 - 2026-12-18/screenshots/watanabe/frames.json:1050"
+      ]
+    },
+    {
+      "id": "watanabe-05",
+      "priority": "P2",
+      "location": "kenji-bridge; scene-08; Excalidraw metadata/package boundary",
+      "issue": "The school drawing and Haruo's measurements fit. 'The board is served from the Core' can nevertheless conflate the served application with a saved server-side board. Metadata points to Excalidraw Persist, while the inspected compose runs the frontend and room service rather than the documented persistence server. Household session, save path and deployed variant are unverified.",
+      "recommendation": "Keep Kenji and Haruo drawing together beside the toy box. Say the Excalidraw app runs from the Core, or simply retain the drawing action, without claiming durable server storage. Verify the deployed variant and save/export behavior before asserting persistence or automatic cross-device restoration. Preserve the app, architecture caveat, scenes and controls; no new storage service is proposed.",
+      "evidence": [
+        "content/families/watanabe.json:506",
+        "content/families/watanabe.json:529",
+        "content/families/watanabe.json:986",
+        "/home/liam/devel/ci/CI-Marketplace/apps/excalidraw/config.json:18",
+        "/home/liam/devel/ci/CI-Marketplace/apps/excalidraw/docker-compose.json:25",
+        "/home/liam/devel/ci/CI-Marketplace/apps/excalidraw/docker-compose.json:31",
+        "/home/liam/devel/ci/CI-Marketplace/apps/excalidraw/data/nginx/nginx.conf:15",
+        "reference/story/family-audit-batch-05-2026-12-18/script-snapshot.json:2725"
+      ]
+    },
+    {
+      "id": "watanabe-06",
+      "priority": "P2",
+      "location": "garden-geese and its author note",
+      "issue": "The source already identifies an independently owned IP camera, so the story does not claim that a Core contains a camera. Saved clips still require a configured compatible stream, recording enablement and retention. The lawn frame proves neither those settings nor a review session; it also does not imply automatic goose classification.",
+      "recommendation": "Retain Yoshiko manually reviewing the family's camera clips. Extend the concise configuration note to cover the stream and recording/retention setup, leaving actual footage and compatibility under Verify. Do not add camera props, paid detection, an automatic goose alert or a whole-property privacy claim.",
+      "evidence": [
+        "content/families/watanabe.json:933",
+        "content/families/watanabe.json:946",
+        "content/families/watanabe.json:983",
+        "/home/liam/devel/ci/CI-Marketplace/apps/frigate/config.json:17",
+        "/home/liam/devel/ci/CI-Marketplace/apps/frigate/docker-compose.json:9",
+        "/home/liam/Desktop/Featured family script review/Batch 05 - 2026-12-18/screenshots/watanabe/frames.json:1779"
+      ]
+    },
+    {
+      "id": "watanabe-07",
+      "priority": "P3",
+      "location": "Author notes[0] scene inventory; living-chapter visual evidence",
+      "issue": "The hidden author note says the house has no fireplace. The actual house and plan contain a mantel fireplace in the Family Room and a second fireplace upstairs; 08-desktop.jpg visibly shows the Family Room mantel and firebox. The audiobook body itself makes no false fireplace claim.",
+      "recommendation": "Correct the source-only inventory note to acknowledge the actual fireplaces or remove the false absence statement. Keep the sofa audiobook example, all geometry and cameras. Do not add a hearth action or treat this note error as failed app operation.",
+      "evidence": [
+        "content/families/watanabe.json:981",
+        "content/houses/riverbend.json:4013",
+        "content/houses/riverbend.json:4026",
+        "content/houses/riverbend.plan.json:1",
+        "/home/liam/Desktop/Featured family script review/Batch 05 - 2026-12-18/screenshots/watanabe/frames.json:564"
+      ]
+    },
+    {
+      "id": "watanabe-08",
+      "priority": "P2",
+      "location": "closing.body versus closing.cta",
+      "issue": "The closing tells viewers to browse the Companion Hub store and pick apps, while the actual button says See Companion Core and opens the Core hardware page. This is a confirmed copy/destination mismatch.",
+      "recommendation": "Make the closing invite viewers to see how a Companion Core could fit their household, using the records/recipes/photos/code benefits already established. Preserve the exact label and URL; add no saving figure, blanket privacy claim or engine-supplied signoff.",
+      "evidence": [
+        "content/families/watanabe.json:974",
+        "content/families/watanabe.json:976",
+        "content/families/watanabe.json:977"
+      ]
+    }
+  ],
+  "stops": [
+    {
+      "id": "ftue-delivery",
+      "verdict": "Keep",
+      "characterFit": "Nine-year-old Kenji holds the door while Haruo carries the parcel; both generations contribute without an age stereotype.",
+      "appFit": "Introduces hardware arrival, not app operation.",
+      "sceneFit": "Frame 01 shows the entrance/stair-hall approach with the Family Room beyond; delivery and people are narrated offscreen.",
+      "issue": "A generic First run header is a phase label and valid with named family participation.",
+      "recommendation": "Keep the warm setup action and destination in the Family Room.",
+      "findings": []
+    },
+    {
+      "id": "ftue-unbox",
+      "verdict": "Keep",
+      "characterFit": "Yoshiko clears space and Emi lifts out the Core; this is ordinary shared family setup.",
+      "appFit": "The packaging inventory makes no live software or storage assertion.",
+      "sceneFit": "Frame 02 shows the Core on the Family Room credenza, consistent with the house hero placement.",
+      "issue": "No material copy contradiction. The caption need not animate unboxing or render people.",
+      "recommendation": "Keep the human names, setup contents and existing controls.",
+      "findings": []
+    },
+    {
+      "id": "ftue-plug-in",
+      "verdict": "Keep",
+      "characterFit": "Haruo handles the cable and Kenji presses the button with him present.",
+      "appFit": "The Core setup-network premise is separate from later installed-app claims.",
+      "sceneFit": "Frame 03 closely shows the Core on the credenza; the still does not demonstrate a button press or network creation.",
+      "issue": "No attribution or child-access problem in this first-run beat.",
+      "recommendation": "Keep the concise cooperative action.",
+      "findings": []
+    },
+    {
+      "id": "ftue-join",
+      "verdict": "Keep",
+      "characterFit": "Emi completes the phone/network step, compatible with her adult role.",
+      "appFit": "The body and phone checklist agree about joining the Core and then choosing the household network.",
+      "sceneFit": "Frame 04 shows the Core. The phone rows are illustrative caption controls rather than actual device settings.",
+      "issue": "No copy contradiction; real onboarding was not tested.",
+      "recommendation": "Keep the order, human participation and phone structure.",
+      "findings": []
+    },
+    {
+      "id": "ftue-pick",
+      "verdict": "Keep",
+      "characterFit": "Yoshiko chooses the agent software and the family chooses shared home/photo tools.",
+      "appFit": "Hermes, HomeHub and Immich match later drafting, household and photo examples; installation-internet disclosure exists.",
+      "sceneFit": "Frame 05 remains at the Core credenza with a caption store list, not a live app installation.",
+      "issue": "The choices are sound. A successful capture does not establish accounts, backend settings or an indexed library.",
+      "recommendation": "Keep the selections, warm collective setup and sacred installation note.",
+      "findings": []
+    },
+    {
+      "id": "ftue-hello",
+      "verdict": "Revise",
+      "characterFit": "Yoshiko trying a recipe-oriented first exchange fits the stated cooking role.",
+      "appFit": "Hermes can answer after account/channel setup; the selected chat-service disclosure is already present.",
+      "sceneFit": "Frame 06 shows the Core/credenza and legacy identity in the actual caption despite the neutral agent badge.",
+      "issue": "The title, body and spoken greeting personalize and self-name the agent.",
+      "recommendation": "Use an unnamed operational agent and a brief drafting greeting, retaining Yoshiko, Hermes, IDs and transport disclosure.",
+      "findings": [
+        "watanabe-01"
+      ]
+    },
+    {
+      "id": "living-scratch",
+      "verdict": "Keep",
+      "characterFit": "Haruo choosing his own digital copy fits his established record-collecting interest.",
+      "appFit": "Navidrome serves supplied music files. The body already says his own digital copy, not a vinyl repair or Spotify import.",
+      "sceneFit": "Frame 07 desktop and the inspected mobile full frame clearly show the actual turntable on the sideboard.",
+      "issue": "The scratch motivates switching sources; it does not require a new digitization or restoration feature.",
+      "recommendation": "Keep the example and task-specific Spotify mapping. Do not add catalogue, scratch-repair or automatic record-transfer claims.",
+      "findings": []
+    },
+    {
+      "id": "living-chapter",
+      "verdict": "Keep",
+      "characterFit": "Kenji's after-school audiobook is suitable at nine and separate from his later word practice.",
+      "appFit": "Audiobookshelf resume/progress suits the family's own files, without promising Audible catalogue access.",
+      "sceneFit": "08-desktop.jpg shows the Family Room sofa and an actual mantel fireplace. The body correctly locates listening on the sofa.",
+      "issue": "The authored listening example is sound. Only the separate hidden note denying a fireplace is contradicted.",
+      "recommendation": "Keep the stop's narration and path; correct the source inventory note under watanabe-07.",
+      "findings": [
+        "watanabe-07"
+      ]
+    },
+    {
+      "id": "living-field",
+      "verdict": "Keep",
+      "characterFit": "Haruo organizing his old survey notes follows directly from his retired-surveyor role.",
+      "appFit": "Typing notes into searchable BookStack pages is appropriate; no OCR, document scan or automatic archival import is implied.",
+      "sceneFit": "Frame 09 shows the Family Room's actual low bookshelf with books, supporting the named physical object.",
+      "issue": "The physical-book-to-typed-wiki handoff is already explicit.",
+      "recommendation": "Keep the manual transcription and survey-based search example.",
+      "findings": []
+    },
+    {
+      "id": "living-caption",
+      "verdict": "Revise",
+      "characterFit": "Haruo supplies date/lighting context, checks the lens detail and saves the caption himself after Kenji asks.",
+      "appFit": "Drafting from supplied notes fits Hermes. The text does not require automatic image analysis or direct Immich access.",
+      "sceneFit": "Frame 10 shows the Family Room toy box and shelf area; the family photo discussion can occur here without a displayed photograph.",
+      "issue": "The legacy agent name appears twice; the manual input/correction/save sequence is otherwise strong.",
+      "recommendation": "Replace only the digital identity with an operational reference, preserving Haruo's correction and the chat-service note.",
+      "findings": [
+        "watanabe-01"
+      ]
+    },
+    {
+      "id": "kenji-river",
+      "verdict": "Keep",
+      "characterFit": "Haruo introduces a word and Kenji writes, listens and tries speaking it, an age-appropriate learning action.",
+      "appFit": "Kokoro reads supplied sentence text. This is text-to-speech practice, not a pronunciation assessment, AI tutor or automatic reading of paper.",
+      "sceneFit": "11-desktop.jpg shows the real child desk, chair and toy box in Bedroom Three. The browser/audio device is offscreen.",
+      "issue": "No special hardware, own-device ownership or Core speaker is asserted. A still cannot demonstrate speech output.",
+      "recommendation": "Keep the short sentence/listen/try sequence and no-comparison chip contract; do not add scored tutoring or automated feedback.",
+      "findings": []
+    },
+    {
+      "id": "kenji-bridge",
+      "verdict": "Verify",
+      "characterFit": "Kenji sketches a school model and Haruo contributes measurements from relevant experience.",
+      "appFit": "Excalidraw drawing together is plausible. Serving the app and persisting a particular board depend on the actual package/session.",
+      "sceneFit": "12-desktop.jpg visibly includes the toy box, desk and house bed in Kenji's room; the portable drawing screen need not be rendered.",
+      "issue": "The Core-served-board phrase is ambiguous against the differing persistence metadata and compose services.",
+      "recommendation": "Say the app is served from the Core or focus on their drawing; verify deployed save/persistence behavior without altering apps or scenes.",
+      "findings": [
+        "watanabe-05"
+      ]
+    },
+    {
+      "id": "nursery-light",
+      "verdict": "Verify",
+      "characterFit": "Yoshiko arranging a gentle morning light fits adult care; Sora is not the operator.",
+      "appFit": "A scheduled light is supported after a compatible dimmable/color-temperature entity and local automation are configured.",
+      "sceneFit": "Frame 13 emphasizes the crib; the globe lamp exists elsewhere in this same nursery. Its absence from this framing is not a missing-room-prop error.",
+      "issue": "The lamp's actual connection, warm-light feature and account dependencies remain unverified despite the app-level no-cloud-account statement.",
+      "recommendation": "Scope the configured lamp/local rule and retain hardware verification in a short note, not a tutorial or new demo.",
+      "findings": [
+        "watanabe-02"
+      ]
+    },
+    {
+      "id": "nursery-list",
+      "verdict": "Verify",
+      "characterFit": "Emi adds nappies and Yoshiko checks the list; Sora is the baby whose supplies are involved, not a software user.",
+      "appFit": "Jotty supports shared checklists after access is granted. No notification or instant synchronization mechanism is demonstrated.",
+      "sceneFit": "14-mobile.jpg shows the actual changing table beside the crib, directly supporting the named nursery prop.",
+      "issue": "Shared access is implicit. The Sora badge and explicit adult action are not an attribution contradiction.",
+      "recommendation": "Call it their shared nursery checklist and verify Yoshiko's access; preserve member/speaker metadata and adult participation.",
+      "findings": [
+        "watanabe-04"
+      ]
+    },
+    {
+      "id": "emi-hours",
+      "verdict": "Keep",
+      "characterFit": "A developer planning test work between calls and the baby's nap is plausible family/work coordination.",
+      "appFit": "Super Productivity suits manual task ordering and planning. No cross-device sync, server-saved plan or automatic test execution is claimed.",
+      "sceneFit": "Frame 15 establishes Bedroom Two; working with an offscreen portable device does not require another visible workstation.",
+      "issue": "The local package normally stores the plan in browser storage, but this body makes no contrary persistence promise.",
+      "recommendation": "Keep the planning example; avoid expanding it into automatic integration or a Core-backed task archive.",
+      "findings": []
+    },
+    {
+      "id": "emi-quiz",
+      "verdict": "Keep",
+      "characterFit": "Emi helps Kenji turn his river interest into code; the adult handles version control.",
+      "appFit": "Gitea repository history fits looking back at versions. The source does not claim a bundled CI runner or automatic GitHub synchronization.",
+      "sceneFit": "Frame 16 shows the actual bed in Emi's Bedroom Two, matching the explicitly seated shared activity.",
+      "issue": "A backend developer and child can work on a small family quiz here; an offscreen laptop is not a prop contradiction.",
+      "recommendation": "Keep the shared coding and version-history action in the tour, scene-03, Emi ad and film.",
+      "findings": []
+    },
+    {
+      "id": "emi-issue",
+      "verdict": "Revise",
+      "characterFit": "Emi checks and files the issue herself, appropriate for the developer and her stated agent limits.",
+      "appFit": "A custom configured n8n workflow can receive a test error; she manually supplies it for a Hermes draft. No default Gitea runner or automatic agent filing is asserted.",
+      "sceneFit": "17-desktop.jpg shows the real writing desk in Bedroom Two. The bare desk is contextual, not evidence that a workflow or chat was operated.",
+      "issue": "The agent is still named. Actual workflow trigger and authorized messaging configuration are untested, rather than proven broken.",
+      "recommendation": "Use an unnamed drafting agent; preserve the explicit supplied error, human read/file action and transport note. Keep any trigger configuration qualification concise and retain the exact chips.",
+      "findings": [
+        "watanabe-01"
+      ]
+    },
+    {
+      "id": "emi-copies",
+      "verdict": "Verify",
+      "characterFit": "Emi restores media because Kenji prefers their earlier quiz, a useful distinction from code version history.",
+      "appFit": "Duplicati can restore backed-up files, but the default container does not expose the recordings or separate destination disk.",
+      "sceneFit": "Frame 18 establishes Emi's room and bed; a storage disk need not appear in this wide contextual shot.",
+      "issue": "The missing evidence is configured file/destination access and a retained backup, not an absent visible disk prop.",
+      "recommendation": "Retain the restore with a concise configured-source/disk note and leave actual restoration unverified.",
+      "findings": [
+        "watanabe-03"
+      ]
+    },
+    {
+      "id": "kitchen-pickles",
+      "verdict": "Revise",
+      "characterFit": "Yoshiko records her own remembered family recipe and corrects it; this is authored biography, not an inference from the family name.",
+      "appFit": "Hermes drafts from the supplied steps, with Yoshiko checking and saving. No autonomous cooking, sensory access or direct recipe-app integration is claimed.",
+      "sceneFit": "19-desktop.jpg shows the actual range and pot. Mobile emphasizes a nearby counter foreground; not every kitchen item must be visible in both framings.",
+      "issue": "The legacy digital identity is repeated in an otherwise coherent human-input/check/save action.",
+      "recommendation": "Replace the agent name operationally and retain Yoshiko's recipe, corrections and chat disclosure; do not add a new app or appliance action.",
+      "findings": [
+        "watanabe-01"
+      ]
+    },
+    {
+      "id": "kitchen-split",
+      "verdict": "Keep",
+      "characterFit": "Yoshiko records the shopping expense and Emi can review it, a shared household task rather than professional financial advice.",
+      "appFit": "HomeHub genuinely includes shared expense tracking for families. 'Enters the receipt' is a manual record, not OCR or bank access.",
+      "sceneFit": "Frame 20 shows the real kitchen counter/sink/cupboard area and supports the named location.",
+      "issue": "No savings, payment, bill splitting or specialized Cozi-equivalence claim is made.",
+      "recommendation": "Keep the manual shared expense example and existing Cozi mapping, including scene-04, Yoshiko ad and film.",
+      "findings": []
+    },
+    {
+      "id": "kitchen-boiler",
+      "verdict": "Verify",
+      "characterFit": "Yoshiko saves household instructions and Haruo retrieves them; both adults have a concrete practical purpose.",
+      "appFit": "Memos suits copied searchable text, but Haruo needs access to this particular note rather than all notes becoming shared automatically.",
+      "sceneFit": "Frame 21 shows the actual fridge/kitchen context. The boiler is referenced by its instructions and need not be physically in the kitchen or visible.",
+      "issue": "The access handoff is implicit; the caption does not claim app control or repair of the boiler.",
+      "recommendation": "Identify the boiler note as deliberately shared with Haruo, keeping access verification separate and avoiding a new device integration.",
+      "findings": [
+        "watanabe-04"
+      ]
+    },
+    {
+      "id": "garden-willow",
+      "verdict": "Keep",
+      "characterFit": "Monthly photography follows Haruo's established interest and gives Kenji's earlier photo question context.",
+      "appFit": "Immich timeline comparison fits uploaded/indexed family pictures; the existing first-indexing caveat is present.",
+      "sceneFit": "22-desktop.jpg shows the pond, flowers and actual willow branches/trunk at right. The river behind the lot is separately specified in house JSON.",
+      "issue": "No invented tree, automatic camera capture or Google Photos import is asserted. Actual library upload/indexing remains untested.",
+      "recommendation": "Keep the seasonal picture example and indexing note; if editing for flow, an explicit upload can be brief without implying a new integration.",
+      "findings": []
+    },
+    {
+      "id": "garden-geese",
+      "verdict": "Verify",
+      "characterFit": "Yoshiko checking when visiting birds returned is a benign family garden interest; no surveillance biography is inferred.",
+      "appFit": "Frigate can retain a configured IP-camera stream. Manual reviewing does not require a goose-specific model or paid service.",
+      "sceneFit": "23-desktop.jpg shows the lawn, flower bed and pond. A camera and geese are not visible, but both can be narrated/offscreen; this is not a live camera feed.",
+      "issue": "Camera ownership is already explicitly an author assumption; compatible stream, recording and retention configuration still need verification.",
+      "recommendation": "Retain manual clip review and the independently owned camera boundary; scope recording setup in concise notes without new props.",
+      "findings": [
+        "watanabe-06"
+      ]
+    },
+    {
+      "id": "outro-street",
+      "verdict": "Keep",
+      "characterFit": "Records, recipes, code and homework accurately recap the three generations' established activities.",
+      "appFit": "The recap does not promise automatic app-to-app integration or that every browser document is persisted on the Core.",
+      "sceneFit": "Frame 24 shows the brick house exterior. Riverbend's lot explicitly has a river on the north side, so 'beside the river' is supported even when not in this view.",
+      "issue": "No contradiction in the warm household recap. Outro participation need not have a member attribution.",
+      "recommendation": "Keep the recap and aerial endpoint; revise the separate closing invitation to match its button.",
+      "findings": []
+    }
+  ],
+  "videos": [
+    {
+      "number": 1,
+      "id": "watanabe-scene-01-living-scratch",
+      "verdict": "Keep",
+      "issue": "The exact part already names Haruo's own digital copy; the visible turntable motivates switching playback sources. No digitization or scratch-repair operation is promised.",
+      "recommendation": "Keep the music example, Spotify mapping and current end card; treat the roughly 15.5-second duration as a plan, not a verified master.",
+      "findings": []
+    },
+    {
+      "number": 2,
+      "id": "watanabe-scene-02-kenji-river",
+      "verdict": "Keep",
+      "issue": "The supplied-sentence/listen/try learning excerpt fits Kenji and Kokoro. It asserts no scoring, voice imitation or Core speaker.",
+      "recommendation": "Keep the text-to-speech practice and current no-comparison chip/end disclosures; do not require a new screen prop.",
+      "findings": []
+    },
+    {
+      "number": 3,
+      "id": "watanabe-scene-03-emi-quiz",
+      "verdict": "Keep",
+      "issue": "Emi and Kenji creating the quiz and using Gitea history is coherent; no bundled test runner is claimed.",
+      "recommendation": "Keep the code-version example and existing Core end card, path and disclosures.",
+      "findings": []
+    },
+    {
+      "number": 4,
+      "id": "watanabe-scene-04-kitchen-split",
+      "verdict": "Keep",
+      "issue": "HomeHub's real shared expense function fits the exact manual market-receipt caption. The current end card is Download Companion.",
+      "recommendation": "Keep the excerpt and task-local comparison; do not add automatic scanning, bank access or cost savings.",
+      "findings": []
+    },
+    {
+      "number": 5,
+      "id": "watanabe-scene-05-living-chapter",
+      "verdict": "Keep",
+      "issue": "The own-audiobook/resume excerpt matches the Family Room sofa. The incorrect fireplace absence is in a hidden author note, not this narration.",
+      "recommendation": "Keep the cut's caption and chips; correct only the source inventory note under watanabe-07.",
+      "findings": [
+        "watanabe-07"
+      ]
+    },
+    {
+      "number": 6,
+      "id": "watanabe-scene-06-living-field",
+      "verdict": "Keep",
+      "issue": "The physical field book, manual typing and BookStack search are already explicit and match the actual low shelf.",
+      "recommendation": "Keep the retired-surveyor example and its current end card; no scan/OCR integration is needed.",
+      "findings": []
+    },
+    {
+      "number": 7,
+      "id": "watanabe-scene-07-living-caption",
+      "verdict": "Revise",
+      "issue": "The current body inherits the named agent twice. Its per-part chat-service note is present in the exact snapshot, not omitted.",
+      "recommendation": "Replace the digital identity while retaining supplied date/lighting notes, Haruo's lens correction and manual save, plus the existing transport disclosure.",
+      "findings": [
+        "watanabe-01"
+      ]
+    },
+    {
+      "number": 8,
+      "id": "watanabe-scene-08-kenji-bridge",
+      "verdict": "Verify",
+      "issue": "The family drawing example is sound, but the server-served-board wording inherits the app-versus-persistence ambiguity.",
+      "recommendation": "Clarify that the Excalidraw app is served from the Core or focus on drawing together; verify the deployed variant and save behavior separately.",
+      "findings": [
+        "watanabe-05"
+      ]
+    },
+    {
+      "number": 9,
+      "id": "watanabe-scene-09-nursery-light",
+      "verdict": "Verify",
+      "issue": "The definite warm-at-seven and no-cloud wording inherits the unverified bulb/integration setup. No per-part hardware qualification currently accompanies it.",
+      "recommendation": "Carry through concise compatible/configured local-lamp wording and its note, preserving the app, path, chips and end card.",
+      "findings": [
+        "watanabe-02"
+      ]
+    },
+    {
+      "number": 10,
+      "id": "watanabe-scene-10-nursery-list",
+      "verdict": "Verify",
+      "issue": "Emi is explicitly the operator, with Sora as baby context. Jotty's shared-access setting remains implicit in the inherited part.",
+      "recommendation": "Call it a shared nursery checklist and verify Yoshiko's access. Preserve adult participation and stable attribution rather than imposing an invented child-account restriction.",
+      "findings": [
+        "watanabe-04"
+      ]
+    }
+  ],
+  "derivedAds": [
+    {
+      "id": "watanabe-yoshiko",
+      "verdict": "Keep",
+      "issue": "The current market-expense hook/caption fits Yoshiko and HomeHub's family target/features. The manifest's ready label is not proof of a rendered or operated session.",
+      "recommendation": "Keep the manual expense record, shared review and See Companion Core CTA; no invented price, savings or banking claim.",
+      "findings": []
+    },
+    {
+      "id": "watanabe-haruo",
+      "verdict": "Keep",
+      "issue": "The record-collector hook and existing digital-copy caption are well matched to Haruo and Navidrome. They do not claim conversion of the damaged vinyl.",
+      "recommendation": "Keep the current caption/chips/Core CTA; no new digitizer or audio-restoration feature is required.",
+      "findings": []
+    },
+    {
+      "id": "watanabe-emi",
+      "verdict": "Keep",
+      "issue": "Although Kenji supplies the quiz interest, Emi writes with him and saves code in Gitea, fitting her developer ad attribution.",
+      "recommendation": "Keep the intergenerational coding example and Core CTA without inventing remote work integrations or a test runner.",
+      "findings": []
+    },
+    {
+      "id": "watanabe-kenji",
+      "verdict": "Keep",
+      "issue": "The word-practice hook is appropriate for a nine-year-old and Kokoro's text-to-speech feature; it is not a claim of evaluated pronunciation.",
+      "recommendation": "Keep the sentence/listen/speak sequence and Core CTA. Do not equate its script/ready status with a voiced audiovisual render.",
+      "findings": []
+    }
+  ],
+  "filmReview": {
+    "verdict": "Revise",
+    "issue": "The selected eight beats tell a coherent introduction and family payoff: delivery, button, greeting, own music, Kenji's word, shared quiz, market expense and exterior recap. The greeting still contains a named/self-naming agent. The 95.304-second bake/snapshot is estimated and voiceSha is null; it is not verified voiced timing or a new 18-second master.",
+    "recommendation": "Apply watanabe-01 to the inherited greeting, retaining all selected beats, film flags, cameras and spatial paths. Preserve warm human setup and the sound music/learning/coding/expense excerpts. Correct the separate closing under watanabe-08 and let the parent regenerate timing and derived plans after authorized copy changes."
+  },
+  "closingReview": {
+    "verdict": "Revise",
+    "issue": "The own-records/recipes/photos/code benefit is appropriate, but the Hub-store invitation does not match the See Companion Core button and hardware destination. The exterior river recap itself is supported by the house lot metadata.",
+    "recommendation": "Apply watanabe-08: invite viewers to see how a Core could fit their household, preserving the exact label and URL. Keep the family recap and let the engine supply its signoff; do not add blanket privacy, price or savings promises."
+  },
+  "nextUpdate": [
+    "Remove all three digital identity/personality fields and named-agent prose while preserving human/software names, runtime/voice/memory, operational jobs/limits, stable IDs and supplied-input/human-approval actions.",
+    "Scope the compatible nursery lamp, Duplicati source/disk access, Jotty/Memos sharing, Excalidraw app-versus-board storage and Frigate recording setup with concise notes or task wording. Leave actual household configuration under Verify, without new apps, hardware, panels or demonstrations.",
+    "Correct the hidden no-fireplace inventory note under watanabe-07 and align the closing under watanabe-08. Preserve the confirmed river/pond distinction, actual room assignments and all spatial paths.",
+    "Keep the sound separate music, audiobook, typed-survey, word-practice, coding, planning and expense examples. Do not anonymize warm first-run actions or change Sora's contextual attribution when Emi clearly acts.",
+    "After authorized source edits, parent regeneration should carry text and existing notes/chips into all ten scene plans, four character ads and film timing. Captures and manifest ready statuses remain evidence of copy/layout, not verified app sessions or approved audiovisual masters."
+  ],
+  "limits": [
+    "Read-only audit of Watanabe: the sole written phase-two file is this report. Production source, bake, house/plan, packages, manifests, code, captures and Desktop material were not modified. No tests of real apps, builds, captures, renders or new media discovery were run.",
+    "The complete source has no separate day outline, member profile bios or detail panels. The family story, five cast records, three complete agent jobs/limits, all 24 popups and existing capabilities, four dialogue records, seven author notes and closing were reviewed; absent optional sections are not defects.",
+    "Inspected both /home/liam/Desktop/Featured family script review/Batch 05 - 2026-12-18/contact-sheets/watanabe-desktop.jpg and watanabe-mobile.jpg. Full frames inspected under screenshots/watanabe/: 07 mobile; 08 desktop; 11 desktop; 12 desktop; 13 desktop; 14 mobile; 17 desktop; 19 desktop; 22 desktop; 23 desktop.",
+    "frames.json records 24 stops in each viewport (1280x720 and 390x844), all cards shown, no horizontal viewport overflow, zero recorded overlap, no More panels and zero demo pins. These are parent harness measurements, not independent geometry, app, accessibility, timing, transition or release certification. Caption controls do not operate the real apps or props.",
+    "Visible scenes establish the record player, sofa/fireplace, low shelf, child desk/toy box, crib/changing table, adult desk, range and pond/willow context. They do not establish music playback, TTS, drawing storage, a lamp changing, restored files, OCR, code execution, shared access, indexed photos or camera recordings. Rendered people and every portable screen/item in every shot are not required.",
+    "The river is explicit in riverbend.json lot.water and style metadata, while the willow and lily pond are on the west lawn. No river-versus-pond contradiction is asserted from a camera view that shows only the pond. The hidden fireplace absence is independently contradicted by house features, plan and the actual Family Room full frame.",
+    "Seven focused primary sources and relevant catalog/media/package configurations were consulted. Installed variants, versions, account authorization, local backend, source/disk mappings, retention, compatible hardware and actual household data remain untested. Catalog and sibling package release labels can differ; upstream documentation does not certify the deployed release.",
+    "The local Excalidraw metadata names the persistence fork while compose supplies the frontend/room services. That evidence justifies scoped wording and verification; it does not establish a tested product failure. Super Productivity's default browser storage is compatible with the narrowly authored planning task, which does not promise server persistence.",
+    "Reviewed the exact snapshot's ten derived scripts, including per-part notes/chips, alternating end CTAs and disclosures; all four current ad IDs and the eight film selections were also checked. These are plans, not ten independent voiced 18-second masters. Parent reports no local MP4/WebM matches for these families, so no current video/caption synchronization claim is made.",
+    "Watanabe source, bake and riverbend house/plan hashes matched the Batch 05 inputs inventory when checked. This identifies the local reviewed evidence, not a later export or deployment. Keep is an editorial decision; Verify identifies specific untested setup rather than certifying or rejecting the product.",
+    "Cardoso phase-one copy and resolutions were saved and frozen before this audit. Parent owns subsequent copy refinements, rebakes, generated views, timing and Desktop exports. No construction-cost estimate, income, cultural biography or outside SaaS mapping was added to Watanabe's story."
+  ]
+}

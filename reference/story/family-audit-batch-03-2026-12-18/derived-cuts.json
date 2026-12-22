@@ -1,0 +1,1878 @@
+[
+  {
+    "family": "tesfaye",
+    "home": "The Mirage",
+    "number": 1,
+    "id": "tesfaye-scene-01-kitchen-gitea",
+    "hook": "Dawit's boat rota",
+    "parts": [
+      {
+        "beat": "kitchen-gitea",
+        "text": "At the round table, Dawit works on the lake club's boat rota. Gitea keeps the script and its history on the Core.",
+        "note": null,
+        "chips": [
+          "Gitea",
+          "alternative to GitHub"
+        ]
+      }
+    ],
+    "duration": 15.466666666666667,
+    "chips": [
+      "Gitea",
+      "alternative to GitHub"
+    ],
+    "end": {
+      "cta": "Buy Companion Core",
+      "url": "ci.computer/core",
+      "fictional": "Fictional family. Real software.",
+      "lines": [
+        "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+        "The Companion Core is drawn as a stylised illustration, not a photograph.",
+        "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+      ]
+    },
+    "verdict": "Keep",
+    "issue": "Dawit’s personal boat-rota script and repository history fit his role and the round table. The single part matches the source, with Gitea/GitHub chips and no added operation note.",
+    "recommendation": "Keep the existing hook, task comparison and scripted-scene end card. Do not infer that Gitea executes the rota or automatically imports GitHub.",
+    "findings": []
+  },
+  {
+    "family": "tesfaye",
+    "home": "The Mirage",
+    "number": 2,
+    "id": "tesfaye-scene-02-living-photos",
+    "hook": "Bruk chooses a portfolio photo",
+    "parts": [
+      {
+        "beat": "living-photos",
+        "text": "Bruk chose PhotoPrism over Google Photos for his portfolio. It tags the originals on his Core. From the sofa, he compares his favourites.",
+        "note": null,
+        "chips": [
+          "PhotoPrism",
+          "alternative to Google Photos"
+        ]
+      }
+    ],
+    "duration": 15.866666666666667,
+    "chips": [
+      "PhotoPrism",
+      "alternative to Google Photos"
+    ],
+    "end": {
+      "cta": "Download Companion",
+      "url": "ci.computer/download",
+      "fictional": "Fictional family. Real software.",
+      "lines": [
+        "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+        "The Companion Core is drawn as a stylised illustration, not a photograph.",
+        "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+      ]
+    },
+    "verdict": "Revise",
+    "issue": "The exact part uses “tags the originals”; it does not repeat the hidden “without uploading anywhere” capability. Bruk’s choice and sofa setting fit; no library image is demonstrated.",
+    "recommendation": "Clarify labels in the local library and preserve his human comparison/choice. Keep the mapped chips/end disclosure and scope the source capability separately.",
+    "findings": [
+      "tesfaye-03"
+    ]
+  },
+  {
+    "family": "tesfaye",
+    "home": "The Mirage",
+    "number": 3,
+    "id": "tesfaye-scene-03-den-tasks",
+    "hook": "Who's picking up Hana's mother?",
+    "parts": [
+      {
+        "beat": "den-tasks",
+        "text": "Hana's mother is flying in. From the den sofa, Hana assigns the airport pickup to Dawit on the family's shared Vikunja board.",
+        "note": null,
+        "chips": [
+          "Vikunja",
+          "alternative to Todoist"
+        ]
+      }
+    ],
+    "duration": 15.466666666666667,
+    "chips": [
+      "Vikunja",
+      "alternative to Todoist"
+    ],
+    "end": {
+      "cta": "Buy Companion Core",
+      "url": "ci.computer/core",
+      "fictional": "Fictional family. Real software.",
+      "lines": [
+        "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+        "The Companion Core is drawn as a stylised illustration, not a photograph.",
+        "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+      ]
+    },
+    "verdict": "Keep",
+    "issue": "The pickup task is specific, warm and supported by Vikunja’s household task use. No destination, flight integration or real assignment is demonstrated.",
+    "recommendation": "Keep the hook, shared board, Dawit assignment and Todoist task comparison, with the supplied end disclosure.",
+    "findings": []
+  },
+  {
+    "family": "tesfaye",
+    "home": "The Mirage",
+    "number": 4,
+    "id": "tesfaye-scene-04-loft-lookup",
+    "hook": "Selam's poetry homework",
+    "parts": [
+      {
+        "beat": "loft-lookup",
+        "text": "At the low bookshelf, Selam opens the family's poetry collection in BookLore. She turns to the Spanish poem she needs for Friday.",
+        "note": "BookLore fetches covers and details from outside.",
+        "chips": [
+          "BookLore",
+          "alternative to Kindle"
+        ]
+      }
+    ],
+    "duration": 15.466666666666667,
+    "chips": [
+      "BookLore",
+      "alternative to Kindle"
+    ],
+    "end": {
+      "cta": "Download Companion",
+      "url": "ci.computer/download",
+      "fictional": "Fictional family. Real software.",
+      "lines": [
+        "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+        "The Companion Core is drawn as a stylised illustration, not a photograph.",
+        "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+      ]
+    },
+    "verdict": "Keep",
+    "issue": "The single part fits Selam and the low shelf. Its part.note explicitly contains the external covers/details disclosure; the older omission is not present in this snapshot.",
+    "recommendation": "Keep the poem/Friday thread, BookLore/Kindle task chips, per-part note and download end card. Add no automatic Kindle-library import claim.",
+    "findings": []
+  },
+  {
+    "family": "tesfaye",
+    "home": "The Mirage",
+    "number": 5,
+    "id": "tesfaye-scene-05-kitchen-paper",
+    "hook": "Hana finds the boiler letter",
+    "parts": [
+      {
+        "beat": "kitchen-paper",
+        "text": "Hana scans the boiler letter and a school trip form into Paperless-ngx. It reads and tags the pages. Now she can search for ‘boiler’.",
+        "note": null,
+        "chips": [
+          "Paperless-ngx",
+          "alternative to Google Drive"
+        ]
+      }
+    ],
+    "duration": 16.266666666666666,
+    "chips": [
+      "Paperless-ngx",
+      "alternative to Google Drive"
+    ],
+    "end": {
+      "cta": "Buy Companion Core",
+      "url": "ci.computer/core",
+      "fictional": "Fictional family. Real software.",
+      "lines": [
+        "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+        "The Companion Core is drawn as a stylised illustration, not a photograph.",
+        "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+      ]
+    },
+    "verdict": "Revise",
+    "issue": "The part repeats assured reading/tagging of the boiler letter and school form; the captured counter supplies no OCR/tag proof.",
+    "recommendation": "Keep the records and search motivation, add Hana checking text/tags, and avoid guaranteed automatic matching before setup. Retain the existing app/service chips and end card.",
+    "findings": [
+      "tesfaye-02"
+    ]
+  },
+  {
+    "family": "tesfaye",
+    "home": "The Mirage",
+    "number": 6,
+    "id": "tesfaye-scene-06-kitchen-errand",
+    "hook": "Bramble fills in the slot form",
+    "parts": [
+      {
+        "beat": "kitchen-errand",
+        "text": "In its own browser, Bramble opens the lake club's booking page and fills in Saturday's boat slot. Dawit reads every field and sends the form himself.",
+        "note": "OpenClaw reaches websites over your home internet.",
+        "chips": [
+          "OpenClaw WebCLI"
+        ]
+      }
+    ],
+    "duration": 17.066666666666666,
+    "chips": [
+      "OpenClaw WebCLI"
+    ],
+    "end": {
+      "cta": "Download Companion",
+      "url": "ci.computer/download",
+      "fictional": "Fictional family. Real software.",
+      "lines": [
+        "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+        "The Companion Core is drawn as a stylised illustration, not a photograph.",
+        "Hermes is from Nous Research. OpenClaw is from the OpenClaw Foundation. Companion Hub packages both."
+      ]
+    },
+    "verdict": "Revise",
+    "issue": "The hook and part still name the helper. The part.note correctly says OpenClaw reaches websites over the home internet, and Dawit reviews/sends the form himself.",
+    "recommendation": "Use a generic agent identity, retain the website note and human submission. Preserve real OpenClaw/Hermes attribution and the supplied end card; do not claim the tour books a slot.",
+    "findings": [
+      "tesfaye-01"
+    ]
+  },
+  {
+    "family": "tesfaye",
+    "home": "The Mirage",
+    "number": 7,
+    "id": "tesfaye-scene-07-kitchen-model",
+    "hook": "January’s rota slips a week",
+    "parts": [
+      {
+        "beat": "kitchen-model",
+        "text": "The boat rota is out by a week. Dawit asks the Core's model for help through Open WebUI. He saves his fix in Gitea.",
+        "note": null,
+        "chips": [
+          "Open WebUI",
+          "alternative to ChatGPT"
+        ]
+      }
+    ],
+    "duration": 16.266666666666666,
+    "chips": [
+      "Open WebUI",
+      "alternative to ChatGPT"
+    ],
+    "end": {
+      "cta": "Buy Companion Core",
+      "url": "ci.computer/core",
+      "fictional": "Fictional family. Real software.",
+      "lines": [
+        "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+        "The Companion Core is drawn as a stylised illustration, not a photograph.",
+        "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+      ]
+    },
+    "verdict": "Verify",
+    "issue": "The part has Dawit saving his own fix and declares Open WebUI plus Gitea. Actual model endpoint, supplied code/date context and correctness are unverified, not a product failure.",
+    "recommendation": "Retain the mapped ChatGPT task comparison and human ownership. If revising later, name the supplied calculation and date check before saving; do not imply automatic repo access.",
+    "findings": []
+  },
+  {
+    "family": "tesfaye",
+    "home": "The Mirage",
+    "number": 8,
+    "id": "tesfaye-scene-08-loggia-meals",
+    "hook": "Teff flour joins the list",
+    "parts": [
+      {
+        "beat": "loggia-meals",
+        "text": "At the long loggia table on Saturday morning, Hana plans the week’s dinners. Dawit adds teff flour and lentils to their shared HomeHub list on the Core.",
+        "note": null,
+        "chips": [
+          "HomeHub",
+          "alternative to Cozi"
+        ]
+      }
+    ],
+    "duration": 17.466666666666665,
+    "chips": [
+      "HomeHub",
+      "alternative to Cozi"
+    ],
+    "end": {
+      "cta": "Download Companion",
+      "url": "ci.computer/download",
+      "fictional": "Fictional family. Real software.",
+      "lines": [
+        "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+        "The Companion Core is drawn as a stylised illustration, not a photograph.",
+        "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+      ]
+    },
+    "verdict": "Keep",
+    "issue": "The loggia, shared shopping list and existing ingredients fit. This does not require a meal-generation feature or cultural explanation.",
+    "recommendation": "Keep the collaboration, HomeHub/Cozi task chips and end card. Do not invent a saving or a biography from the food items.",
+    "findings": []
+  },
+  {
+    "family": "tesfaye",
+    "home": "The Mirage",
+    "number": 9,
+    "id": "tesfaye-scene-09-garden-herbs",
+    "hook": "Dawit sows the balcony herbs",
+    "parts": [
+      {
+        "beat": "garden-herbs",
+        "text": "On the balcony off the primary bedroom, Dawit sows herbs in the planter. He sets a recurring job in Donetick to check the soil every morning.",
+        "note": null,
+        "chips": [
+          "Donetick",
+          "alternative to Tody"
+        ]
+      }
+    ],
+    "duration": 17.066666666666666,
+    "chips": [
+      "Donetick",
+      "alternative to Tody"
+    ],
+    "end": {
+      "cta": "Buy Companion Core",
+      "url": "ci.computer/core",
+      "fictional": "Fictional family. Real software.",
+      "lines": [
+        "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+        "The Companion Core is drawn as a stylised illustration, not a photograph.",
+        "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+      ]
+    },
+    "verdict": "Keep",
+    "issue": "The balcony planter is visible in both inspected full frames. Donetick tracks a recurring soil check, not a sensor or an animated sowing action.",
+    "recommendation": "Keep the existing planter location, human check, task comparison and end card; add no automatic watering or species-identification claim.",
+    "findings": []
+  },
+  {
+    "family": "tesfaye",
+    "home": "The Mirage",
+    "number": 10,
+    "id": "tesfaye-scene-10-living-scene",
+    "hook": "A scene for Bruk's practice hour",
+    "parts": [
+      {
+        "beat": "living-scene",
+        "text": "Before Bruk's practice, Dawit saves the pendant lamp and the floor lamp as one scene in Home Assistant. Home Assistant runs on the Core and needs no cloud account.",
+        "note": null,
+        "chips": [
+          "Home Assistant",
+          "alternative to Google Home"
+        ]
+      }
+    ],
+    "duration": 18.266666666666666,
+    "chips": [
+      "Home Assistant",
+      "alternative to Google Home"
+    ],
+    "end": {
+      "cta": "Download Companion",
+      "url": "ci.computer/download",
+      "fictional": "Fictional family. Real software.",
+      "lines": [
+        "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+        "The Companion Core is drawn as a stylised illustration, not a photograph.",
+        "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+      ]
+    },
+    "verdict": "Revise",
+    "issue": "The exact part repeats the scene/no-cloud-account wording while no compatible lamp integration has been evidenced. The visible props support the practice setting but not a working smart-home scene.",
+    "recommendation": "Make the two-lamp scene conditional on compatible configured entities/local integration. Keep the Home Assistant/Google Home mapping and end disclosure; do not claim a demonstrated switch.",
+    "findings": [
+      "tesfaye-04"
+    ]
+  },
+  {
+    "family": "moreau",
+    "home": "Modern Studio House",
+    "number": 1,
+    "id": "moreau-scene-01-lounge-forms",
+    "hook": "Claire finds an invoice",
+    "parts": [
+      {
+        "beat": "lounge-forms",
+        "text": "Claire used Google Drive for scans. Now Paperless-ngx reads and tags the morning post on her Core. She searches for the invoice.",
+        "note": null,
+        "chips": [
+          "Paperless-ngx",
+          "alternative to Google Drive"
+        ]
+      }
+    ],
+    "duration": 15.466666666666667,
+    "chips": [
+      "Paperless-ngx",
+      "alternative to Google Drive"
+    ],
+    "end": {
+      "cta": "Buy Companion Core",
+      "url": "ci.computer/core",
+      "fictional": "Fictional family. Real software.",
+      "lines": [
+        "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+        "The Companion Core is drawn as a stylised illustration, not a photograph.",
+        "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+      ]
+    },
+    "verdict": "Revise",
+    "issue": "The exact hook promises an invoice found; the part stops at searching and skips supplying scans. No per-part note is present.",
+    "recommendation": "Give Claire a household-scan search payoff and original-document check. Keep Paperless-ngx/Google Drive chips, Core CTA and scripted-scene disclosure.",
+    "findings": [
+      "moreau-04"
+    ]
+  },
+  {
+    "family": "moreau",
+    "home": "Modern Studio House",
+    "number": 2,
+    "id": "moreau-scene-02-gardenroom-repos",
+    "hook": "A door sticks in Etienne’s game",
+    "parts": [
+      {
+        "beat": "gardenroom-repos",
+        "text": "A playtester finds a door that won’t open. From the chaise, Etienne logs the bug in Forgejo and keeps the fix alongside it on the Core.",
+        "note": null,
+        "chips": [
+          "Forgejo",
+          "alternative to GitHub"
+        ]
+      }
+    ],
+    "duration": 17.066666666666666,
+    "chips": [
+      "Forgejo",
+      "alternative to GitHub"
+    ],
+    "end": {
+      "cta": "Download Companion",
+      "url": "ci.computer/download",
+      "fictional": "Fictional family. Real software.",
+      "lines": [
+        "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+        "The Companion Core is drawn as a stylised illustration, not a photograph.",
+        "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+      ]
+    },
+    "verdict": "Revise",
+    "issue": "The cut's completed-sounding fix needs to match the full tour's still-unfixed door.",
+    "recommendation": "Make the branch a proposed fix or keep a consistent completed-fix payoff. Preserve the chaise, Forgejo/GitHub task mapping, download end and existing disclosures.",
+    "findings": [
+      "moreau-06"
+    ]
+  },
+  {
+    "family": "moreau",
+    "home": "Modern Studio House",
+    "number": 3,
+    "id": "moreau-scene-03-hugo-play",
+    "hook": "Hugo opens his Steam library",
+    "parts": [
+      {
+        "beat": "hugo-play",
+        "text": "From his bed, Hugo opens Steam in a browser. Steam Headless runs the session on the Core, where his games are installed.",
+        "note": "Steam needs a Valve account. A Core may lack the graphics power a game wants.",
+        "chips": [
+          "Steam Headless",
+          "alternative to GeForce Now"
+        ]
+      }
+    ],
+    "duration": 15.466666666666667,
+    "chips": [
+      "Steam Headless",
+      "alternative to GeForce Now"
+    ],
+    "end": {
+      "cta": "Buy Companion Core",
+      "url": "ci.computer/core",
+      "fictional": "Fictional family. Real software.",
+      "lines": [
+        "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+        "The Companion Core is drawn as a stylised illustration, not a photograph.",
+        "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+      ]
+    },
+    "verdict": "Verify",
+    "issue": "The per-part note explicitly retains Valve-account and Core-graphics restrictions. The particular game/hardware/browser remains unverified.",
+    "recommendation": "Keep the note/chips/Core end; describe trying a compatible game if narrowing the success assertion. Do not claim disclaimer propagation was missing.",
+    "findings": [
+      "moreau-08"
+    ]
+  },
+  {
+    "family": "moreau",
+    "home": "Modern Studio House",
+    "number": 4,
+    "id": "moreau-scene-04-lea-saved-article",
+    "hook": "What makes a balloon rise?",
+    "parts": [
+      {
+        "beat": "lea-saved-article",
+        "text": "Lea remembers an article about hot-air balloons. For her science homework, she opens the copy Readeck saved on the Core.",
+        "note": null,
+        "chips": [
+          "Readeck",
+          "alternative to Instapaper"
+        ]
+      }
+    ],
+    "duration": 15,
+    "chips": [
+      "Readeck",
+      "alternative to Instapaper"
+    ],
+    "end": {
+      "cta": "Download Companion",
+      "url": "ci.computer/download",
+      "fictional": "Fictional family. Real software.",
+      "lines": [
+        "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+        "The Companion Core is drawn as a stylised illustration, not a photograph.",
+        "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+      ]
+    },
+    "verdict": "Keep",
+    "issue": "Lea's previously saved article and homework purpose are coherent; the bookshelf is contextual.",
+    "recommendation": "Keep Readeck/Instapaper mapping, prior-save wording and scripted download end; no live retrieval or scientific correctness certification.",
+    "findings": []
+  },
+  {
+    "family": "moreau",
+    "home": "Modern Studio House",
+    "number": 5,
+    "id": "moreau-scene-05-lounge-reading",
+    "hook": "Lea and Claire share a novel",
+    "parts": [
+      {
+        "beat": "lounge-reading",
+        "text": "After school, Lea and Claire share the chesterfield and one novel. Koodo Reader opens the family’s ebooks in a browser, from a library that sits on the Core.",
+        "note": null,
+        "chips": [
+          "Koodo Reader",
+          "alternative to Kindle"
+        ]
+      }
+    ],
+    "duration": 17.866666666666667,
+    "chips": [
+      "Koodo Reader",
+      "alternative to Kindle"
+    ],
+    "end": {
+      "cta": "Buy Companion Core",
+      "url": "ci.computer/core",
+      "fictional": "Fictional family. Real software.",
+      "lines": [
+        "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+        "The Companion Core is drawn as a stylised illustration, not a photograph.",
+        "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+      ]
+    },
+    "verdict": "Verify",
+    "issue": "The warm shared-reading hook works, but the exact part asserts a Core library with no data-source qualification.",
+    "recommendation": "Retain the novel and own-file reading while qualifying/omitting persistent Core storage. Keep the Kindle task comparison, Core CTA and disclosures.",
+    "findings": [
+      "moreau-03"
+    ]
+  },
+  {
+    "family": "moreau",
+    "home": "Modern Studio House",
+    "number": 6,
+    "id": "moreau-scene-06-lounge-tansy",
+    "hook": "The dentist gets an answer",
+    "parts": [
+      {
+        "beat": "lounge-tansy",
+        "text": "The dentist asks Claire to confirm a time. She tells Tansy yes, and Tansy writes the reply on the Core’s local model. Claire reads it, then sends it herself.",
+        "note": "Messages pass through the chat service you choose.",
+        "chips": [
+          "Hermes"
+        ]
+      }
+    ],
+    "duration": 18.266666666666666,
+    "chips": [
+      "Hermes"
+    ],
+    "end": {
+      "cta": "Download Companion",
+      "url": "ci.computer/download",
+      "fictional": "Fictional family. Real software.",
+      "lines": [
+        "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+        "The Companion Core is drawn as a stylised illustration, not a photograph.",
+        "Hermes is from Nous Research. OpenClaw is from the OpenClaw Foundation. Companion Hub packages both."
+      ]
+    },
+    "verdict": "Revise",
+    "issue": "Personal identity and specific local-model wording remain. The corrected per-part note does preserve the external chat-service disclosure.",
+    "recommendation": "Use a generic agent and scoped draft/review/send wording. Retain Hermes, the existing note, download destination and product attribution.",
+    "findings": [
+      "moreau-01",
+      "moreau-02"
+    ]
+  },
+  {
+    "family": "moreau",
+    "home": "Modern Studio House",
+    "number": 7,
+    "id": "moreau-scene-07-lounge-week",
+    "hook": "Claire reschedules her rota review",
+    "parts": [
+      {
+        "beat": "lounge-week",
+        "text": "The staff meeting moves to Monday. Claire shifts her review time in Super Productivity and leaves the rest of the morning free for the meeting.",
+        "note": null,
+        "chips": [
+          "Super Productivity",
+          "alternative to Todoist"
+        ]
+      }
+    ],
+    "duration": 16.666666666666668,
+    "chips": [
+      "Super Productivity",
+      "alternative to Todoist"
+    ],
+    "end": {
+      "cta": "Buy Companion Core",
+      "url": "ci.computer/core",
+      "fictional": "Fictional family. Real software.",
+      "lines": [
+        "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+        "The Companion Core is drawn as a stylised illustration, not a photograph.",
+        "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+      ]
+    },
+    "verdict": "Keep",
+    "issue": "Claire moving her own review block fits her job and Super Productivity; no hospital calendar integration is stated.",
+    "recommendation": "Keep the personal-planning/Todoist task comparison, Core end and scripted disclosure; do not claim the app reschedules colleagues.",
+    "findings": []
+  },
+  {
+    "family": "moreau",
+    "home": "Modern Studio House",
+    "number": 8,
+    "id": "moreau-scene-08-kitchen-budget",
+    "hook": "A rule for lunch spending",
+    "parts": [
+      {
+        "beat": "kitchen-budget",
+        "text": "At the island, Claire sets a rule in Firefly III. It sorts lunch transactions into the right budget in her ledger on the Core.",
+        "note": null,
+        "chips": [
+          "Firefly III",
+          "alternative to YNAB"
+        ]
+      }
+    ],
+    "duration": 16.266666666666666,
+    "chips": [
+      "Firefly III",
+      "alternative to YNAB"
+    ],
+    "end": {
+      "cta": "Download Companion",
+      "url": "ci.computer/download",
+      "fictional": "Fictional family. Real software.",
+      "lines": [
+        "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+        "The Companion Core is drawn as a stylised illustration, not a photograph.",
+        "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+      ]
+    },
+    "verdict": "Keep",
+    "issue": "The Firefly III rule is supported for transactions that meet configured triggers. No bank import or saving figure is promised.",
+    "recommendation": "Keep the chosen lunch-budget task and existing YNAB/download end. A checked sample match can supply a human check if copy is refined.",
+    "findings": []
+  },
+  {
+    "family": "moreau",
+    "home": "Modern Studio House",
+    "number": 9,
+    "id": "moreau-scene-09-kitchen-dns",
+    "hook": "Fewer ads beside the cake recipe",
+    "parts": [
+      {
+        "beat": "kitchen-dns",
+        "text": "Lea spots fewer ads on her recipe page. Etienne explains that her tablet uses Pi-hole on the Core for DNS. It blocks domains on its lists.",
+        "note": null,
+        "chips": [
+          "Pi-hole",
+          "alternative to NextDNS"
+        ]
+      }
+    ],
+    "duration": 17.066666666666666,
+    "chips": [
+      "Pi-hole",
+      "alternative to NextDNS"
+    ],
+    "end": {
+      "cta": "Buy Companion Core",
+      "url": "ci.computer/core",
+      "fictional": "Fictional family. Real software.",
+      "lines": [
+        "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+        "The Companion Core is drawn as a stylised illustration, not a photograph.",
+        "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+      ]
+    },
+    "verdict": "Keep",
+    "issue": "The exact text limits Pi-hole to the tablet's DNS and domains on its lists.",
+    "recommendation": "Keep the explanation, NextDNS task mapping, Core CTA and scripted disclosure; add no all-ad, all-device or safety guarantee.",
+    "findings": []
+  },
+  {
+    "family": "moreau",
+    "home": "Modern Studio House",
+    "number": 10,
+    "id": "moreau-scene-10-kitchen-list",
+    "hook": "The pesto jar joins the list",
+    "parts": [
+      {
+        "beat": "kitchen-list",
+        "text": "The pesto jar is empty again. Hugo adds it to the family’s Jotty list, and Claire sees the new line before she leaves for the shops.",
+        "note": null,
+        "chips": [
+          "Jotty",
+          "alternative to Trello"
+        ]
+      }
+    ],
+    "duration": 17.066666666666666,
+    "chips": [
+      "Jotty",
+      "alternative to Trello"
+    ],
+    "end": {
+      "cta": "Download Companion",
+      "url": "ci.computer/download",
+      "fictional": "Fictional family. Real software.",
+      "lines": [
+        "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+        "The Companion Core is drawn as a stylised illustration, not a photograph.",
+        "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+      ]
+    },
+    "verdict": "Keep",
+    "issue": "Hugo's addition to a shared grocery list and Claire's later view fit Jotty's features.",
+    "recommendation": "Keep the existing Trello/download mapping and scripted end; make it a shared checklist, without implying public links, push alerts or automatic jar detection.",
+    "findings": []
+  },
+  {
+    "family": "quintero",
+    "home": "Cocoon",
+    "number": 1,
+    "id": "quintero-scene-01-dining-forms",
+    "hook": "Searchable school forms",
+    "parts": [
+      {
+        "beat": "dining-forms",
+        "text": "Marisol kept school forms in Evernote. Now Paperless-ngx reads and tags the scans on her Core. She can search them from the table.",
+        "note": null,
+        "chips": [
+          "Paperless-ngx",
+          "alternative to Evernote"
+        ]
+      }
+    ],
+    "duration": 15.866666666666667,
+    "chips": [
+      "Paperless-ngx",
+      "alternative to Evernote"
+    ],
+    "end": {
+      "cta": "Buy Companion Core",
+      "url": "ci.computer/core",
+      "fictional": "Fictional family. Real software.",
+      "lines": [
+        "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+        "The Companion Core is drawn as a stylised illustration, not a photograph.",
+        "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+      ]
+    },
+    "verdict": "Revise",
+    "issue": "The exact one-part text repeats unqualified scan tagging without Marisol's document check. Paperless/Evernote chips address archiving; the table is context. The part has no note, and the Core end card correctly discloses scripted scenes.",
+    "recommendation": "Make import, document-label review and retrieval the payoff. Preserve the app, scene, comparison and Core ending.",
+    "findings": [
+      "quintero-06"
+    ]
+  },
+  {
+    "family": "quintero",
+    "home": "Cocoon",
+    "number": 2,
+    "id": "quintero-scene-02-camila-pages",
+    "hook": "Camila sorts her bee research",
+    "parts": [
+      {
+        "beat": "camila-pages",
+        "text": "At her desk, Camila tags each page in Linkwarden by topic. When she needs the one about the queen, she can open the saved PDF.",
+        "note": null,
+        "chips": [
+          "Linkwarden",
+          "alternative to Raindrop.io"
+        ]
+      }
+    ],
+    "duration": 16.666666666666668,
+    "chips": [
+      "Linkwarden",
+      "alternative to Raindrop.io"
+    ],
+    "end": {
+      "cta": "Download Companion",
+      "url": "ci.computer/download",
+      "fictional": "Fictional family. Real software.",
+      "lines": [
+        "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+        "The Companion Core is drawn as a stylised illustration, not a photograph.",
+        "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+      ]
+    },
+    "verdict": "Keep",
+    "issue": "Camila, bee-topic tags and an already saved PDF form a specific Linkwarden use at her desk. The Raindrop.io comparison and Download Companion ending do not add an instant-preservation claim.",
+    "recommendation": "Keep the saved-PDF prerequisite, manual tags and scripted-scene disclosure.",
+    "findings": []
+  },
+  {
+    "family": "quintero",
+    "home": "Cocoon",
+    "number": 3,
+    "id": "quintero-scene-03-mateo-paint",
+    "hook": "A portrait of Mateo’s dragon",
+    "parts": [
+      {
+        "beat": "mateo-paint",
+        "text": "Mateo finishes a dragon at his easel. Marisol takes a photo, and LibrePhotos adds it to an album by date on the Core.",
+        "note": null,
+        "chips": [
+          "LibrePhotos",
+          "alternative to Google Photos"
+        ]
+      }
+    ],
+    "duration": 15.866666666666667,
+    "chips": [
+      "LibrePhotos",
+      "alternative to Google Photos"
+    ],
+    "end": {
+      "cta": "Buy Companion Core",
+      "url": "ci.computer/core",
+      "fictional": "Fictional family. Real software.",
+      "lines": [
+        "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+        "The Companion Core is drawn as a stylised illustration, not a photograph.",
+        "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+      ]
+    },
+    "verdict": "Revise",
+    "issue": "The exact caption jumps from a camera photo to a date album; the partly seen easel does not show an identifiable dragon or digital result. LibrePhotos/Google Photos chips and the Core ending otherwise fit the family-photo task.",
+    "recommendation": "Keep the dragon as the narrated subject and show the human file import/album choice in copy. Do not promise a visible canvas change or automatic camera integration.",
+    "findings": [
+      "quintero-03"
+    ]
+  },
+  {
+    "family": "quintero",
+    "home": "Cocoon",
+    "number": 4,
+    "id": "quintero-scene-04-den-repo",
+    "hook": "Andres tracks his script changes",
+    "parts": [
+      {
+        "beat": "den-repo",
+        "text": "From the den sofa, Andres saves the scripts he writes for the house in Forgejo. He keeps the code and its issues together on the Core.",
+        "note": null,
+        "chips": [
+          "Forgejo",
+          "alternative to GitHub"
+        ]
+      }
+    ],
+    "duration": 17.066666666666666,
+    "chips": [
+      "Forgejo",
+      "alternative to GitHub"
+    ],
+    "end": {
+      "cta": "Download Companion",
+      "url": "ci.computer/download",
+      "fictional": "Fictional family. Real software.",
+      "lines": [
+        "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+        "The Companion Core is drawn as a stylised illustration, not a photograph.",
+        "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+      ]
+    },
+    "verdict": "Keep",
+    "issue": "Andres's home scripts and Forgejo issues fit his role and den-sofa context. The GitHub chip and Download Companion ending remain a hosting-task comparison, not a CI or deployment demonstration.",
+    "recommendation": "Keep the manual save/issue wording and existing disclaimer; add no runner, employer project or automatic fix.",
+    "findings": []
+  },
+  {
+    "family": "quintero",
+    "home": "Cocoon",
+    "number": 5,
+    "id": "quintero-scene-05-living-plan",
+    "hook": "Marisol blocks out her shifts",
+    "parts": [
+      {
+        "beat": "living-plan",
+        "text": "On Saturday morning, from the chesterfield, Marisol blocks out her clinic shifts. Companion Planning keeps the time blocks in one local file on the Core.",
+        "note": null,
+        "chips": [
+          "Companion Planning"
+        ]
+      }
+    ],
+    "duration": 16.666666666666668,
+    "chips": [
+      "Companion Planning"
+    ],
+    "end": {
+      "cta": "Buy Companion Core",
+      "url": "ci.computer/core",
+      "fictional": "Fictional family. Real software.",
+      "lines": [
+        "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+        "The Companion Core is drawn as a stylised illustration, not a photograph."
+      ]
+    },
+    "verdict": "Verify",
+    "issue": "The shift-blocking task and chesterfield fit Marisol. Exact one-local-file narration inherits the package/upstream version question. The Companion Planning chip has no external-service comparison; the Core ending adds none.",
+    "recommendation": "Retain the personal time blocks on the Core and omit or version-verify the storage architecture. Do not add patient data, AI briefings or calendar integration.",
+    "findings": [
+      "quintero-02"
+    ]
+  },
+  {
+    "family": "quintero",
+    "home": "Cocoon",
+    "number": 6,
+    "id": "quintero-scene-06-living-film",
+    "hook": "Who picks the next film?",
+    "parts": [
+      {
+        "beat": "living-film",
+        "text": "Camila gets to choose a film before lunch. Afterwards it’s Mateo’s turn. Jellyfin streams their picks from the Core to the family room TV.",
+        "note": null,
+        "chips": [
+          "Jellyfin",
+          "alternative to Plex"
+        ]
+      }
+    ],
+    "duration": 16.266666666666666,
+    "chips": [
+      "Jellyfin",
+      "alternative to Plex"
+    ],
+    "end": {
+      "cta": "Download Companion",
+      "url": "ci.computer/download",
+      "fictional": "Fictional family. Real software.",
+      "lines": [
+        "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+        "The Companion Core is drawn as a stylised illustration, not a photograph.",
+        "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+      ]
+    },
+    "verdict": "Keep",
+    "issue": "Both children take turns choosing from their Core-hosted library. Jellyfin/Plex chips, Family Room TV context and Download Companion ending fit; the blank screen is not proof of playback.",
+    "recommendation": "Keep the turns and stored-file context, with no unrelated subscription catalogue or new film titles.",
+    "findings": []
+  },
+  {
+    "family": "quintero",
+    "home": "Cocoon",
+    "number": 7,
+    "id": "quintero-scene-07-kitchen-bar",
+    "hook": "Basil for the next shop",
+    "parts": [
+      {
+        "beat": "kitchen-bar",
+        "text": "At the breakfast bar, Andres adds basil to the family’s shopping list in HomeHub. Whoever does the shopping can see it there.",
+        "note": null,
+        "chips": [
+          "HomeHub",
+          "alternative to Cozi"
+        ]
+      }
+    ],
+    "duration": 15.466666666666667,
+    "chips": [
+      "HomeHub",
+      "alternative to Cozi"
+    ],
+    "end": {
+      "cta": "Buy Companion Core",
+      "url": "ci.computer/core",
+      "fictional": "Fictional family. Real software.",
+      "lines": [
+        "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+        "The Companion Core is drawn as a stylised illustration, not a photograph.",
+        "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+      ]
+    },
+    "verdict": "Keep",
+    "issue": "Andres manually adds basil to a shared HomeHub list at the breakfast bar. The Cozi comparison and Core ending are appropriate to that task; no purchase or pantry scan is implied.",
+    "recommendation": "Keep the manual ingredient/list action and scripted disclosure without inventing HomeHub/Yuvomi syncing.",
+    "findings": []
+  },
+  {
+    "family": "quintero",
+    "home": "Cocoon",
+    "number": 8,
+    "id": "quintero-scene-08-kitchen-fridge",
+    "hook": "The fee for recorder lessons",
+    "parts": [
+      {
+        "beat": "kitchen-fridge",
+        "text": "By the fridge, Marisol remembers the recorder lesson fee is due on Friday. She checks how much she’s set aside for it in monetr.",
+        "note": null,
+        "chips": [
+          "monetr",
+          "alternative to YNAB"
+        ]
+      }
+    ],
+    "duration": 16.266666666666666,
+    "chips": [
+      "monetr",
+      "alternative to YNAB"
+    ],
+    "end": {
+      "cta": "Download Companion",
+      "url": "ci.computer/download",
+      "fictional": "Fictional family. Real software.",
+      "lines": [
+        "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+        "The Companion Core is drawn as a stylised illustration, not a photograph.",
+        "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+      ]
+    },
+    "verdict": "Keep",
+    "issue": "The lesson-fee allocation is a sensible monetr/YNAB budgeting example for Marisol. Neither the part nor the Download Companion ending says a bank account is linked, money moved or the lesson paid.",
+    "recommendation": "Keep the allocation check. Maintain task-specific cost/privacy wording and avoid converting a recorded budget into a live bank-balance guarantee.",
+    "findings": []
+  },
+  {
+    "family": "quintero",
+    "home": "Cocoon",
+    "number": 9,
+    "id": "quintero-scene-09-dining-thimble",
+    "hook": "Andres explains what changed",
+    "parts": [
+      {
+        "beat": "dining-thimble",
+        "text": "Andres sends Thimble three lines about this week’s changes to the Core. Thimble drafts a note for the family. Andres edits and sends it himself.",
+        "note": "Messages pass through the chat service you choose.",
+        "chips": [
+          "Hermes"
+        ]
+      }
+    ],
+    "duration": 16.666666666666668,
+    "chips": [
+      "Hermes"
+    ],
+    "end": {
+      "cta": "Buy Companion Core",
+      "url": "ci.computer/core",
+      "fictional": "Fictional family. Real software.",
+      "lines": [
+        "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+        "The Companion Core is drawn as a stylised illustration, not a photograph.",
+        "Hermes is from Nous Research. OpenClaw is from the OpenClaw Foundation. Companion Hub packages both."
+      ]
+    },
+    "verdict": "Revise",
+    "issue": "The exact part still names the agent, although Andres supplying three lines and editing/sending is sound. The snapshot includes the real per-part chat-service note and Hermes chip; its agent-attribution Core end card is separate from that note.",
+    "recommendation": "Remove the personal agent identity, retain the supplied-notes and human-send boundaries, and preserve the existing per-part channel disclosure. Do not report or fix a missing note that is actually present.",
+    "findings": [
+      "quintero-01",
+      "quintero-09"
+    ]
+  },
+  {
+    "family": "quintero",
+    "home": "Cocoon",
+    "number": 10,
+    "id": "quintero-scene-10-dining-vault",
+    "hook": "One vault for three passwords",
+    "parts": [
+      {
+        "beat": "dining-vault",
+        "text": "Marisol keeps the school, library and swim club passwords in VaultWarden on the Core. She can use the Bitwarden apps to look them up.",
+        "note": null,
+        "chips": [
+          "VaultWarden",
+          "alternative to LastPass"
+        ]
+      }
+    ],
+    "duration": 16.266666666666666,
+    "chips": [
+      "VaultWarden",
+      "alternative to LastPass"
+    ],
+    "end": {
+      "cta": "Download Companion",
+      "url": "ci.computer/download",
+      "fictional": "Fictional family. Real software.",
+      "lines": [
+        "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+        "The Companion Core is drawn as a stylised illustration, not a photograph.",
+        "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+      ]
+    },
+    "verdict": "Keep",
+    "issue": "Marisol looking up three household credentials fits VaultWarden and its compatible clients. LastPass chips and Download Companion ending do not claim automatic migration, shared child access or a live vault demonstration.",
+    "recommendation": "Keep the limited lookup task and correct distinction between VaultWarden and Bitwarden clients.",
+    "findings": []
+  },
+  {
+    "family": "nguyen",
+    "home": "Black Tower Modern",
+    "number": 1,
+    "id": "nguyen-scene-01-garage-repo",
+    "hook": "A weekend project for Duc",
+    "parts": [
+      {
+        "beat": "garage-repo",
+        "text": "Duc spends the week building cloud systems. On Saturday, beside his bike, he pushes his cycling script to Gitea on the Core.",
+        "note": null,
+        "chips": [
+          "Gitea",
+          "alternative to GitHub"
+        ]
+      }
+    ],
+    "duration": 15.466666666666667,
+    "chips": [
+      "Gitea",
+      "alternative to GitHub"
+    ],
+    "end": {
+      "cta": "Buy Companion Core",
+      "url": "ci.computer/core",
+      "fictional": "Fictional family. Real software.",
+      "lines": [
+        "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+        "The Companion Core is drawn as a stylised illustration, not a photograph.",
+        "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+      ]
+    },
+    "verdict": "Revise",
+    "issue": "The exact hook/body keep a good cycling-code task but assert the unseen bicycle beside Duc. This same selection drives his character ad.",
+    "recommendation": "Keep Gitea/GitHub chips and the Core CTA; remove the literal bicycle placement from the source narration without changing the driveway shot.",
+    "findings": [
+      "nguyen-02"
+    ]
+  },
+  {
+    "family": "nguyen",
+    "home": "Black Tower Modern",
+    "number": 2,
+    "id": "nguyen-scene-02-dining-vault",
+    "hook": "Linh finds the forgotten password",
+    "parts": [
+      {
+        "beat": "dining-vault",
+        "text": "Mai forgets her reading-site password. Linh finds it in VaultWarden, a vault the family hosts on the Core. It works with the Bitwarden apps.",
+        "note": null,
+        "chips": [
+          "VaultWarden",
+          "alternative to LastPass"
+        ]
+      }
+    ],
+    "duration": 16.266666666666666,
+    "chips": [
+      "VaultWarden",
+      "alternative to LastPass"
+    ],
+    "end": {
+      "cta": "Download Companion",
+      "url": "ci.computer/download",
+      "fictional": "Fictional family. Real software.",
+      "lines": [
+        "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+        "The Companion Core is drawn as a stylised illustration, not a photograph.",
+        "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+      ]
+    },
+    "verdict": "Keep",
+    "issue": "The full three-sentence caption retains Linh retrieving Mai's stored password and the Bitwarden-app compatibility wording. No actual credential is displayed.",
+    "recommendation": "Keep the narrow saved-password task, VaultWarden/LastPass mapping and scripted-scene end disclosure.",
+    "findings": []
+  },
+  {
+    "family": "nguyen",
+    "home": "Black Tower Modern",
+    "number": 3,
+    "id": "nguyen-scene-03-kids-bridge",
+    "hook": "Bao sketches the marble run",
+    "parts": [
+      {
+        "beat": "kids-bridge",
+        "text": "At their desk, Bao sketches ramps in Excalidraw for the school fair. Mai adds labels so visitors can follow the marble’s path.",
+        "note": null,
+        "chips": [
+          "Excalidraw",
+          "alternative to Miro"
+        ]
+      }
+    ],
+    "duration": 15.466666666666667,
+    "chips": [
+      "Excalidraw",
+      "alternative to Miro"
+    ],
+    "end": {
+      "cta": "Buy Companion Core",
+      "url": "ci.computer/core",
+      "fictional": "Fictional family. Real software.",
+      "lines": [
+        "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+        "The Companion Core is drawn as a stylised illustration, not a photograph.",
+        "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+      ]
+    },
+    "verdict": "Keep",
+    "issue": "The sketch-and-label sequence fits both children and the real desk/laptop. Its complete caption needs no manufactured app result or cardboard prop.",
+    "recommendation": "Keep Excalidraw/Miro chips, sibling cooperation and the existing Core CTA.",
+    "findings": []
+  },
+  {
+    "family": "nguyen",
+    "home": "Black Tower Modern",
+    "number": 4,
+    "id": "nguyen-scene-04-kids-welcome",
+    "hook": "A welcome for a new classmate",
+    "parts": [
+      {
+        "beat": "kids-welcome",
+        "text": "Mai wants the welcome sign in Portuguese. She tries LibreTranslate in place of Google Translate. The downloaded language model runs on the Core.",
+        "note": null,
+        "chips": [
+          "LibreTranslate",
+          "alternative to Google Translate"
+        ]
+      }
+    ],
+    "duration": 15.866666666666667,
+    "chips": [
+      "LibreTranslate",
+      "alternative to Google Translate"
+    ],
+    "end": {
+      "cta": "Download Companion",
+      "url": "ci.computer/download",
+      "fictional": "Fictional family. Real software.",
+      "lines": [
+        "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+        "The Companion Core is drawn as a stylised illustration, not a photograph.",
+        "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+      ]
+    },
+    "verdict": "Keep",
+    "issue": "The complete caption identifies a Portuguese welcome sign, LibreTranslate and a downloaded model. No personal language history or paid translation feature is required.",
+    "recommendation": "Keep the task and downloaded-model boundary; a later tightening can replace the brand-switch sentence with the actual typing/checking action.",
+    "findings": []
+  },
+  {
+    "family": "nguyen",
+    "home": "Black Tower Modern",
+    "number": 5,
+    "id": "nguyen-scene-05-living-music",
+    "hook": "An album for the afternoon",
+    "parts": [
+      {
+        "beat": "living-music",
+        "text": "From the sofa, Duc picks an album from his own collection. Navidrome streams it from the Core to his phone.",
+        "note": null,
+        "chips": [
+          "Navidrome",
+          "alternative to Spotify"
+        ]
+      }
+    ],
+    "duration": 15,
+    "chips": [
+      "Navidrome",
+      "alternative to Spotify"
+    ],
+    "end": {
+      "cta": "Buy Companion Core",
+      "url": "ci.computer/core",
+      "fictional": "Fictional family. Real software.",
+      "lines": [
+        "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+        "The Companion Core is drawn as a stylised illustration, not a photograph.",
+        "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+      ]
+    },
+    "verdict": "Keep",
+    "issue": "The hook/body specify Duc's own music collection and phone playback, avoiding Spotify-catalogue parity.",
+    "recommendation": "Keep the personal-library task and existing comparison/CTA/disclosures.",
+    "findings": []
+  },
+  {
+    "family": "nguyen",
+    "home": "Black Tower Modern",
+    "number": 6,
+    "id": "nguyen-scene-06-living-album",
+    "hook": "Bao finds the ferry photo",
+    "parts": [
+      {
+        "beat": "living-album",
+        "text": "Immich took a while to start the first time. Now Bao browses the family photos on the Core and picks his favourite from last summer’s ferry trip.",
+        "note": null,
+        "chips": [
+          "Immich",
+          "alternative to Google Photos"
+        ]
+      }
+    ],
+    "duration": 17.466666666666665,
+    "chips": [
+      "Immich",
+      "alternative to Google Photos"
+    ],
+    "end": {
+      "cta": "Download Companion",
+      "url": "ci.computer/download",
+      "fictional": "Fictional family. Real software.",
+      "lines": [
+        "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+        "The Companion Core is drawn as a stylised illustration, not a photograph.",
+        "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+      ]
+    },
+    "verdict": "Keep",
+    "issue": "Bao selecting a ferry-trip photo is coherent. The startup-time opening is extraneous technical framing; it is not proof of a recorded installation.",
+    "recommendation": "Lead with Bao's existing photo choice in any later tightening, retaining Immich and the family collection without inventing a backup/sharing workflow.",
+    "findings": []
+  },
+  {
+    "family": "nguyen",
+    "home": "Black Tower Modern",
+    "number": 7,
+    "id": "nguyen-scene-07-garage-roller",
+    "hook": "Ember drafts the landlord note",
+    "parts": [
+      {
+        "beat": "garage-roller",
+        "text": "The garage door sticks. Duc messages Ember the details. Ember drafts a note for the landlord on the Core's local model. Duc reads it and sends it himself.",
+        "note": "Messages pass through the chat service you choose.",
+        "chips": [
+          "Hermes"
+        ]
+      }
+    ],
+    "duration": 17.866666666666667,
+    "chips": [
+      "Hermes"
+    ],
+    "end": {
+      "cta": "Buy Companion Core",
+      "url": "ci.computer/core",
+      "fictional": "Fictional family. Real software.",
+      "lines": [
+        "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+        "The Companion Core is drawn as a stylised illustration, not a photograph.",
+        "Hermes is from Nous Research. OpenClaw is from the OpenClaw Foundation. Companion Hub packages both."
+      ]
+    },
+    "verdict": "Revise",
+    "issue": "The hook/body inherit the personal agent name. The real per-part chat-service note is present, and Duc's read/send decision survives.",
+    "recommendation": "Use the agent's role, retain Hermes and the existing note, and keep the landlord draft as Duc's decision. The attribution footer is not configuration proof.",
+    "findings": [
+      "nguyen-01"
+    ]
+  },
+  {
+    "family": "nguyen",
+    "home": "Black Tower Modern",
+    "number": 8,
+    "id": "nguyen-scene-08-garage-ping",
+    "hook": "A reminder before bin day",
+    "parts": [
+      {
+        "beat": "garage-ping",
+        "text": "Duc keeps forgetting the bins on Thursday mornings. He sets up an n8n workflow on the Core to send a reminder through ntfy the afternoon before.",
+        "note": null,
+        "chips": [
+          "n8n",
+          "alternative to Zapier"
+        ]
+      }
+    ],
+    "duration": 17.066666666666666,
+    "chips": [
+      "n8n",
+      "alternative to Zapier"
+    ],
+    "end": {
+      "cta": "Download Companion",
+      "url": "ci.computer/download",
+      "fictional": "Fictional family. Real software.",
+      "lines": [
+        "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+        "The Companion Core is drawn as a stylised illustration, not a photograph.",
+        "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+      ]
+    },
+    "verdict": "Verify",
+    "issue": "The full caption includes both n8n and ntfy, but its per-part note is null and authored chips name only n8n/Zapier. Delivery remains a configured workflow.",
+    "recommendation": "Retain the planned reminder and existing mappings; use concise note text for ntfy's role or delivery qualification, preserving the source transport boundary without inventing an alert demonstration.",
+    "findings": [
+      "nguyen-05"
+    ]
+  },
+  {
+    "family": "nguyen",
+    "home": "Black Tower Modern",
+    "number": 9,
+    "id": "nguyen-scene-09-kitchen-chores",
+    "hook": "Mai sets the table tonight",
+    "parts": [
+      {
+        "beat": "kitchen-chores",
+        "text": "Mai swaps chores with Bao by the fridge. She’ll set the table and he’ll dry the dishes. Their parents can check the swap in Donetick.",
+        "note": null,
+        "chips": [
+          "Donetick",
+          "alternative to Tody"
+        ]
+      }
+    ],
+    "duration": 16.666666666666668,
+    "chips": [
+      "Donetick",
+      "alternative to Tody"
+    ],
+    "end": {
+      "cta": "Buy Companion Core",
+      "url": "ci.computer/core",
+      "fictional": "Fictional family. Real software.",
+      "lines": [
+        "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+        "The Companion Core is drawn as a stylised illustration, not a photograph.",
+        "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+      ]
+    },
+    "verdict": "Revise",
+    "issue": "The full caption carries the same verbal-to-app gap as the tour: agreement is followed by parental checking without recording the assignments.",
+    "recommendation": "Add the deliberate Donetick update while retaining table-setting, dishes, parents' review and the existing Tody comparison.",
+    "findings": [
+      "nguyen-06"
+    ]
+  },
+  {
+    "family": "nguyen",
+    "home": "Black Tower Modern",
+    "number": 10,
+    "id": "nguyen-scene-10-kitchen-list",
+    "hook": "Bao adds eggs to the list",
+    "parts": [
+      {
+        "beat": "kitchen-list",
+        "text": "At the breakfast bar, Bao adds eggs to the HomeHub shopping list. Mai adds oranges. Both appear on the same list on the Core.",
+        "note": null,
+        "chips": [
+          "HomeHub",
+          "alternative to Cozi"
+        ]
+      }
+    ],
+    "duration": 16.266666666666666,
+    "chips": [
+      "HomeHub",
+      "alternative to Cozi"
+    ],
+    "end": {
+      "cta": "Download Companion",
+      "url": "ci.computer/download",
+      "fictional": "Fictional family. Real software.",
+      "lines": [
+        "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+        "The Companion Core is drawn as a stylised illustration, not a photograph.",
+        "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+      ]
+    },
+    "verdict": "Keep",
+    "issue": "Both children's deliberate additions and the shared HomeHub list survive intact; this is distinct from their chore assignments.",
+    "recommendation": "Keep the HomeHub/Cozi mapping, existing Download Companion CTA and fictional/scripted disclosures.",
+    "findings": []
+  },
+  {
+    "family": "hwang",
+    "home": "Palm Knoll",
+    "number": 1,
+    "id": "hwang-scene-01-dining-manual",
+    "hook": "A pool guide for guests",
+    "parts": [
+      {
+        "beat": "dining-manual",
+        "text": "At the glass table, Minjung writes a guest manual in BookStack. Page one covers the water shutoff and restarting the pool pump.",
+        "note": null,
+        "chips": [
+          "BookStack",
+          "alternative to Notion"
+        ]
+      }
+    ],
+    "duration": 15.466666666666667,
+    "chips": [
+      "BookStack",
+      "alternative to Notion"
+    ],
+    "end": {
+      "cta": "Buy Companion Core",
+      "url": "ci.computer/core",
+      "fictional": "Fictional family. Real software.",
+      "lines": [
+        "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+        "The Companion Core is drawn as a stylised illustration, not a photograph.",
+        "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+      ]
+    },
+    "verdict": "Keep",
+    "issue": "The exact single part, BookStack/Notion chips and glass-table context fit Minjung. There is no per-part note to restore.",
+    "recommendation": "Keep the manual task and Core CTA. If polishing, name the first manual page; do not imply BookStack runs the pool.",
+    "findings": []
+  },
+  {
+    "family": "hwang",
+    "home": "Palm Knoll",
+    "number": 2,
+    "id": "hwang-scene-02-garden-otter",
+    "hook": "Who moved the cushion?",
+    "parts": [
+      {
+        "beat": "garden-otter",
+        "text": "Another cushion in the pool. Jiho chose Frigate over Ring to record terrace footage on his Core. He replays the clip. An otter.",
+        "note": null,
+        "chips": [
+          "Frigate",
+          "alternative to Ring"
+        ]
+      }
+    ],
+    "duration": 15.866666666666667,
+    "chips": [
+      "Frigate",
+      "alternative to Ring"
+    ],
+    "end": {
+      "cta": "Download Companion",
+      "url": "ci.computer/download",
+      "fictional": "Fictional family. Real software.",
+      "lines": [
+        "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+        "The Companion Core is drawn as a stylised illustration, not a photograph.",
+        "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+      ]
+    },
+    "verdict": "Keep",
+    "issue": "The exact part has Jiho replaying/identifying the otter; Frigate/Ring chips compare the recording task. The underlying frame is a pool setting, not footage.",
+    "recommendation": "Keep the human identification, camera-configuration prerequisite and Download Companion destination; do not advertise a working otter detector.",
+    "findings": []
+  },
+  {
+    "family": "hwang",
+    "home": "Palm Knoll",
+    "number": 3,
+    "id": "hwang-scene-03-study-forge",
+    "hook": "Jiho fixes his tide table app",
+    "parts": [
+      {
+        "beat": "study-forge",
+        "text": "Upstairs, Jiho pushes a fix for his tide table app. Forgejo keeps the code beside the original bug report on the Core.",
+        "note": null,
+        "chips": [
+          "Forgejo",
+          "alternative to GitHub"
+        ]
+      }
+    ],
+    "duration": 15.466666666666667,
+    "chips": [
+      "Forgejo",
+      "alternative to GitHub"
+    ],
+    "end": {
+      "cta": "Buy Companion Core",
+      "url": "ci.computer/core",
+      "fictional": "Fictional family. Real software.",
+      "lines": [
+        "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+        "The Companion Core is drawn as a stylised illustration, not a photograph.",
+        "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+      ]
+    },
+    "verdict": "Keep",
+    "issue": "Jiho's personal fix/issue history fits Forgejo. The part makes no visible-laptop claim; that claim is confined to an author note.",
+    "recommendation": "Keep the part, GitHub repository comparison and Core CTA. Correct the separate room note without adding a prop.",
+    "findings": [
+      "hwang-07"
+    ]
+  },
+  {
+    "family": "hwang",
+    "home": "Palm Knoll",
+    "number": 4,
+    "id": "hwang-scene-04-kids-otter",
+    "hook": "Yuna hears her otter story",
+    "parts": [
+      {
+        "beat": "kids-otter",
+        "text": "Yuna writes three lines about the otter and the cushion. Kokoro reads them aloud from the Core. She changes the last line to make it funnier.",
+        "note": null,
+        "chips": [
+          "Kokoro"
+        ]
+      }
+    ],
+    "duration": 17.066666666666666,
+    "chips": [
+      "Kokoro"
+    ],
+    "end": {
+      "cta": "Download Companion",
+      "url": "ci.computer/download",
+      "fictional": "Fictional family. Real software.",
+      "lines": [
+        "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+        "The Companion Core is drawn as a stylised illustration, not a photograph."
+      ]
+    },
+    "verdict": "Keep",
+    "issue": "Yuna authors the short text, Kokoro reads it, and she changes the ending. The bookshelf setting fits.",
+    "recommendation": "Keep the writing-to-listening payoff and Download Companion card. Do not introduce a child chat agent or automatic video-to-story generation.",
+    "findings": []
+  },
+  {
+    "family": "hwang",
+    "home": "Palm Knoll",
+    "number": 5,
+    "id": "hwang-scene-05-living-music",
+    "hook": "Jiho queues the weekend playlist",
+    "parts": [
+      {
+        "beat": "living-music",
+        "text": "Saturday morning light crosses the grand piano as Jiho chooses the weekend playlist from the sofa. Navidrome plays the family’s own music files from the Core.",
+        "note": null,
+        "chips": [
+          "Navidrome",
+          "alternative to Spotify"
+        ]
+      }
+    ],
+    "duration": 17.066666666666666,
+    "chips": [
+      "Navidrome",
+      "alternative to Spotify"
+    ],
+    "end": {
+      "cta": "Buy Companion Core",
+      "url": "ci.computer/core",
+      "fictional": "Fictional family. Real software.",
+      "lines": [
+        "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+        "The Companion Core is drawn as a stylised illustration, not a photograph.",
+        "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+      ]
+    },
+    "verdict": "Keep",
+    "issue": "Own-file music, Jiho's sofa and the house's grand piano are compatible. The part does not promise Spotify's catalogue.",
+    "recommendation": "Keep the task-specific chips and Core CTA; do not invent a piano/music-service integration.",
+    "findings": []
+  },
+  {
+    "family": "hwang",
+    "home": "Palm Knoll",
+    "number": 6,
+    "id": "hwang-scene-06-living-dns",
+    "hook": "Fewer ads on the home network",
+    "parts": [
+      {
+        "beat": "living-dns",
+        "text": "From the loveseat, Jiho sets the router to use Pi-hole on the Core. It blocks ad and tracker domains for devices using it for DNS.",
+        "note": null,
+        "chips": [
+          "Pi-hole",
+          "alternative to AdGuard"
+        ]
+      }
+    ],
+    "duration": 16.666666666666668,
+    "chips": [
+      "Pi-hole",
+      "alternative to AdGuard"
+    ],
+    "end": {
+      "cta": "Download Companion",
+      "url": "ci.computer/download",
+      "fictional": "Fictional family. Real software.",
+      "lines": [
+        "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+        "The Companion Core is drawn as a stylised illustration, not a photograph.",
+        "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+      ]
+    },
+    "verdict": "Keep",
+    "issue": "The exact part limits DNS blocking to devices configured to use Pi-hole. Its AdGuard comparison is already task-local.",
+    "recommendation": "Keep that condition and Download Companion CTA; avoid all-ads or parental-safety guarantees.",
+    "findings": []
+  },
+  {
+    "family": "hwang",
+    "home": "Palm Knoll",
+    "number": 7,
+    "id": "hwang-scene-07-kitchen-pantry",
+    "hook": "Minjung adds rice to the list",
+    "parts": [
+      {
+        "beat": "kitchen-pantry",
+        "text": "At the breakfast bar, Minjung notices the rice is running low. She updates the pantry count in Grocy and adds rice to the shopping list.",
+        "note": null,
+        "chips": [
+          "Grocy",
+          "alternative to AnyList"
+        ]
+      }
+    ],
+    "duration": 16.666666666666668,
+    "chips": [
+      "Grocy",
+      "alternative to AnyList"
+    ],
+    "end": {
+      "cta": "Buy Companion Core",
+      "url": "ci.computer/core",
+      "fictional": "Fictional family. Real software.",
+      "lines": [
+        "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+        "The Companion Core is drawn as a stylised illustration, not a photograph.",
+        "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+      ]
+    },
+    "verdict": "Keep",
+    "issue": "Manual rice-count and shopping-list updates fit Minjung, Grocy and the breakfast bar.",
+    "recommendation": "Keep the actions, AnyList task comparison and Core CTA; no automatic pantry sensor is needed.",
+    "findings": []
+  },
+  {
+    "family": "hwang",
+    "home": "Palm Knoll",
+    "number": 8,
+    "id": "hwang-scene-08-kitchen-chores",
+    "hook": "Yuna’s turn to set out fruit",
+    "parts": [
+      {
+        "beat": "kitchen-chores",
+        "text": "Yuna sets out the fruit bowl every Wednesday. She taps the tag on the fridge with the family phone to mark the job done in Donetick.",
+        "note": null,
+        "chips": [
+          "Donetick",
+          "alternative to Tody"
+        ]
+      }
+    ],
+    "duration": 17.066666666666666,
+    "chips": [
+      "Donetick",
+      "alternative to Tody"
+    ],
+    "end": {
+      "cta": "Download Companion",
+      "url": "ci.computer/download",
+      "fictional": "Fictional family. Real software.",
+      "lines": [
+        "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+        "The Companion Core is drawn as a stylised illustration, not a photograph.",
+        "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+      ]
+    },
+    "verdict": "Verify",
+    "issue": "The exact part names an NFC tag on the fridge, but the captured source scene shows no distinct tag and configuration is unproved.",
+    "recommendation": "Use the family-phone task-completion wording, or retain NFC only as a configured option. Keep Donetick/Tody and the Download Companion card.",
+    "findings": [
+      "hwang-03"
+    ]
+  },
+  {
+    "family": "hwang",
+    "home": "Palm Knoll",
+    "number": 9,
+    "id": "hwang-scene-09-dining-poppy",
+    "hook": "Poppy drafts the reply",
+    "parts": [
+      {
+        "beat": "dining-poppy",
+        "text": "The piano teacher asks to move Thursday’s lesson. Poppy drafts the reply on the Core’s local model. Minjung reads it, changes one word and sends it herself.",
+        "note": "Messages pass through the chat service you choose.",
+        "chips": [
+          "Hermes"
+        ]
+      }
+    ],
+    "duration": 17.466666666666665,
+    "chips": [
+      "Hermes"
+    ],
+    "end": {
+      "cta": "Buy Companion Core",
+      "url": "ci.computer/core",
+      "fictional": "Fictional family. Real software.",
+      "lines": [
+        "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+        "The Companion Core is drawn as a stylised illustration, not a photograph.",
+        "Hermes is from Nous Research. OpenClaw is from the OpenClaw Foundation. Companion Hub packages both."
+      ]
+    },
+    "verdict": "Revise",
+    "issue": "Hook and part retain the personal agent name. The new snapshot explicitly includes 'Messages pass through the chat service you choose.' in the part; this disclosure is not missing.",
+    "recommendation": "Neutralize the hook/text while retaining Minjung's review/send, the per-part message note, Hermes chip, runtime end attribution and Core CTA.",
+    "findings": [
+      "hwang-01"
+    ]
+  },
+  {
+    "family": "hwang",
+    "home": "Palm Knoll",
+    "number": 10,
+    "id": "hwang-scene-10-dining-paper",
+    "hook": "Minjung scans the mooring letter",
+    "parts": [
+      {
+        "beat": "dining-paper",
+        "text": "Minjung scans a mooring letter at the table and files it in Papra on the Core. When the next bill comes, she pulls up last year’s fee.",
+        "note": null,
+        "chips": [
+          "Papra",
+          "alternative to Evernote"
+        ]
+      }
+    ],
+    "duration": 17.466666666666665,
+    "chips": [
+      "Papra",
+      "alternative to Evernote"
+    ],
+    "end": {
+      "cta": "Download Companion",
+      "url": "ci.computer/download",
+      "fictional": "Fictional family. Real software.",
+      "lines": [
+        "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+        "The Companion Core is drawn as a stylised illustration, not a photograph.",
+        "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+      ]
+    },
+    "verdict": "Keep",
+    "issue": "The exact part archives/retrieves a mooring-letter scan in Papra. It does not promise fee reductions or payment.",
+    "recommendation": "Keep the Evernote comparison about the document archive and the Download Companion card. Optionally say 'files a scan' to separate capture from storage.",
+    "findings": []
+  }
+]

@@ -5,10 +5,10 @@
   "fictional": true,
   "family": {
     "surname": "Halvorsen",
-    "tagline": "Two studies, two small businesses and one Companion Core.",
+    "tagline": "Two studies, one Core, an evening together.",
     "household": "solo-or-couple",
     "business": true,
-    "story": "Ingrid runs an events consultancy from the study beside the front door, where the Companion Core sits. Mats writes backend code for his own clients in the study upstairs. One Core holds the files, code and hours of both businesses.",
+    "story": "Ingrid runs an events consultancy downstairs; Mats writes backend code for his own clients in the upstairs study. Their Companion Core holds her anniversary dinner booking and his code while they plan an evening together.",
     "address": {
       "line": "8 Saltbarge Quay",
       "place": "Linden Reach"
@@ -25,17 +25,11 @@
       "colour": "chart-1",
       "archetype": "organiser",
       "companion": {
-        "name": "Rosemary",
         "runtime": "OpenClaw",
         "job": "Opens Twenty in its own browser and edits the deals Ingrid lists.",
-        "personality": [
-          "calm",
-          "exact",
-          "kind"
-        ],
         "voice": "v-warm-f",
         "memory": true,
-        "limits": "Edits deals only. Ingrid checks every field before it stands."
+        "limits": "Edits deals only. Ingrid checks every changed field before accepting the update."
       }
     },
     {
@@ -47,14 +41,8 @@
       "colour": "chart-2",
       "archetype": "builder",
       "companion": {
-        "name": "Thyme",
         "runtime": "OpenClaw",
         "job": "Opens Kimai in its own browser and enters the hours Mats lists.",
-        "personality": [
-          "curious",
-          "gentle",
-          "bright"
-        ],
         "voice": "v-light-m",
         "memory": false,
         "limits": "Enters hours only. Mats reads every line before he invoices."
@@ -161,8 +149,8 @@
         "wake": true
       },
       "popup": {
-        "title": "Ingrid switches on the Core",
-        "body": "Mats connects the power cable. Ingrid presses the button, and the Companion Core opens its own Wi-Fi network."
+        "title": "Power on, ready to join",
+        "body": "Together they connect power and press the button. The Companion Core opens its own Wi-Fi network."
       },
       "film": true
     },
@@ -212,13 +200,13 @@
       },
       "popup": {
         "kind": "phone",
-        "title": "Rosemary for Ingrid, Thyme for Mats",
-        "body": "They choose OpenClaw, Twenty and Kimai in the Companion Hub store. Ingrid names her agent Rosemary and connects Companion Memory. Mats calls his agent Thyme.",
+        "title": "Tools for each working day",
+        "body": "They choose OpenClaw WebCLI, Twenty and Kimai in Companion Hub. Ingrid connects Companion Memory for the agent; Mats leaves memory off.",
         "note": "Installing apps uses the internet.",
         "phone": {
           "header": "Companion Hub",
           "rows": [
-            "Agent: OpenClaw",
+            "Agent: OpenClaw WebCLI",
             "Companion Memory",
             "Apps: Twenty, Kimai"
           ]
@@ -245,8 +233,8 @@
         "framing": "medium"
       },
       "popup": {
-        "title": "Rosemary says hello",
-        "body": "Ingrid has changes to make after a client meeting. She sends her first message to Rosemary, her new agent."
+        "title": "Ingrid messages the agent",
+        "body": "After a client meeting, Ingrid messages the agent about the anniversary dinner’s changed date and headcount."
       },
       "say": {
         "speaker": "ingrid",
@@ -279,7 +267,7 @@
       },
       "popup": {
         "title": "The guest count changes",
-        "body": "After the venue visit, Ingrid gives Rosemary a new date and headcount. Rosemary updates the deal in Twenty on Ingrid’s Core. Ingrid checks both fields.",
+        "body": "After the venue visit, Ingrid gives the agent the anniversary dinner’s new date and headcount. The agent updates Twenty; Ingrid checks both fields.",
         "chips": [
           "Twenty",
           "alternative to Salesforce"
@@ -354,7 +342,7 @@
       },
       "popup": {
         "title": "One PDF for the venue",
-        "body": "Ingrid combines the schedule, floor plan and supplier list with Stirling-PDF on her Core. The venue gets one file. She prints a copy for herself.",
+        "body": "Ingrid combines the anniversary dinner’s schedule, floor plan and supplier list in Stirling-PDF. She sends one PDF to the venue and prints her copy.",
         "chips": [
           "Stirling-PDF",
           "alternative to Adobe Acrobat"
@@ -414,7 +402,7 @@
       },
       "popup": {
         "title": "Site visits and client calls",
-        "body": "On Sunday they compare diaries on the sofa. Mats adds his calls to their calendar. Baikal syncs both phones so they can spot clashes with Ingrid’s site visits.",
+        "body": "On Sunday they compare diaries on the sofa. Mats adds his client calls alongside Ingrid’s site visits. Their calendar apps are set up to sync through Baikal.",
         "chips": [
           "Baikal",
           "alternative to Google Calendar"
@@ -449,7 +437,8 @@
       },
       "popup": {
         "title": "One tap for movie night",
-        "body": "Mats used Google Home for movie night. Now one tap in Home Assistant closes the curtains, dims the lights and starts the film. The scene runs locally.",
+        "body": "Mats previews a movie-night routine in Home Assistant. One tap closes the curtains, dims the lights and starts the film.",
+        "note": "“Reset preview” restores this simulation to its starting state.",
         "chips": [
           "Home Assistant",
           "alternative to Google Home"
@@ -520,7 +509,7 @@
       },
       "popup": {
         "title": "Splitting the crew’s lunch bill",
-        "body": "Who owes what for lunch? Ingrid used to put the bill in Splitwise. Now Spliit on her Core works out who pays whom.",
+        "body": "After the anniversary dinner, Ingrid enters the crew’s lunch bill in Spliit. She checks the split before they settle up.",
         "chips": [
           "Spliit",
           "alternative to Splitwise"
@@ -598,7 +587,7 @@
       },
       "popup": {
         "title": "Mats investigates a failing test",
-        "body": "A test fails in JupyterLab. Mats reruns it on one screen and asks a local model for help through Open WebUI. The chat stays on his Core by default.",
+        "body": "A test fails in JupyterLab. Mats reruns it on one screen and asks his local model for help through Open WebUI on the other.",
         "chips": [
           "Open WebUI",
           "alternative to ChatGPT"
@@ -635,7 +624,7 @@
       },
       "popup": {
         "title": "A one-page seating plan",
-        "body": "Ingrid calls up the stairs. Can the seating plan fit on one printed page? Mats adds her request to Forgejo alongside the code.",
+        "body": "Mats is helping Ingrid with her booking tools. When she asks for a one-page seating plan, he records the request as a Forgejo issue.",
         "chips": [
           "Forgejo",
           "alternative to GitLab"
@@ -712,7 +701,7 @@
       },
       "popup": {
         "title": "The afternoon without a timer",
-        "body": "Mats forgot to start the timer. He lists Thursday’s hours for Thyme. The agent enters them in Kimai, ready for Mats to check before invoicing.",
+        "body": "Mats forgot Thursday’s timer, so he lists the hours for the agent. It enters them in Kimai; Mats checks each entry against his notes before invoicing.",
         "chips": [
           "Kimai"
         ]
@@ -746,7 +735,7 @@
       },
       "popup": {
         "title": "Watering the planters before work",
-        "body": "Ingrid sets a seven o’clock start in Home Assistant for the planters by the front door. The Core switches on the drip pump through a Wi-Fi plug.",
+        "body": "Ingrid sets a seven o’clock watering schedule in Home Assistant. The pump’s plug is already connected through a supported local integration.",
         "chips": [
           "Home Assistant",
           "alternative to Amazon Alexa"
@@ -809,17 +798,20 @@
     }
   ],
   "closing": {
-    "body": "Which routine would you run at home? Compare apps in Companion Hub and check which devices they support.",
+    "body": "Explore Companion Core and make room for work, plans and evenings together.",
     "cta": {
       "label": "See Companion Core",
       "url": "https://ci.computer/core"
     }
   },
   "notes": [
-    "The ground-floor Study has no desk item in the spec: the Core stands on its own desk there. Ingrid's beats anchor on the core, the bookshelf and the room; Mats's use the writing desk and the dual-monitor arm upstairs.",
-    "In up-model Mats reruns the test in JupyterLab and asks a local model for help through Open WebUI. No cloud key is mentioned; the model is the one on the Core.",
-    "Both agents are OpenClaw and work only in Twenty and Kimai, apps on the Core with a web interface; no beat opens an outside website, so the OpenClaw website note is not carried.",
-    "garden-plants assumes a Wi-Fi plug on a drip line for the forecourt planters; it is not in the 3D scene. Home Assistant is network devices only, no Zigbee stick.",
-    "Sleeping is never told. Nobody is shown asleep and no beat frames the bed."
+    "Halvorsen stays in Aurora. The planned Lake Cabin move remains review-only; retain both studies, upstairs monitors and the current pool references.",
+    "The Core has its own desk downstairs. At ftue-plug-in, Mats connects power and Ingrid presses the button. Ingrid uses downstairs anchors; Mats uses the upstairs desk and monitors.",
+    "OpenClaw agents edit only the assigned Core apps: Twenty for Ingrid, Kimai for Mats. Both owners check changes; these beats open no outside websites.",
+    "up-model uses the local model through Open WebUI; Mats reruns the test himself in JupyterLab. Choosing a cloud provider sends prompts there.",
+    "Movie night is a simulated routine; Reset preview restores its starting state. Device/player integration checks remain pending in media notes.",
+    "garden-plants schedules a compatible plug already connected through a supported local integration. The plug and pump are not modeled; no Zigbee stick or water animation is added.",
+    "Films 02–10 reveal scripted text over existing tour views. Optional app and event examples stay separate from the tour’s usual tools. Technical deployment checks are in the media notes.",
+    "Twenty holds booking details, Baserow guest tables and Vikunja callback reminders. Forgejo records Ingrid’s request as an issue. No beat frames the bed or shows anyone asleep."
   ]
 }

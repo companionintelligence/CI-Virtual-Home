@@ -189,8 +189,8 @@ def family(file, name, archived=False):
             doc.fields(file, path + ('profile',), {'bio':'Profile'})
         if m.get('companion'):
             c = m['companion']
-            doc.note(f"\n**{c['name']}** · {c['runtime']}")
-            doc.fields(file, path + ('companion',), dict(job='Job', personality='Trait', limits='Limits'))
+            doc.note(f"\n**Agent** · {c['runtime']}")
+            doc.fields(file, path + ('companion',), dict(job='Job', limits='Limits'))
     doc.heading('Tour script')
     prior = None
     chapter = {c['id']:i for i,c in enumerate(s['chapters'])}
@@ -242,15 +242,14 @@ def family(file, name, archived=False):
             doc.fields(file, p+('popup','phone'), dict(header='Phone title',rows='Phone row'))
         if b.get('say'):
             speaker = b['say']['speaker']
-            c = next((m.get('companion',{}).get('name') for m in s['members'] if m['id']==speaker), None)
-            doc.field(file, p+('say','text'), 'Dialogue · ' + (c or speaker))
+            doc.field(file, p+('say','text'), 'Dialogue · Agent')
         if b.get('detail'):
             doc.fields(file, p+('detail',), dict(before='Before',after='After',steps='Step',fact='Fact'))
     doc.heading('Closing')
     doc.field(file, ('closing','body'), 'Closing line')
     doc.field(file, ('closing','cta','label'), 'Button')
     doc.note('\n' + s['closing']['cta']['url'])
-    for track in sorted((ROOT/file).with_suffix('').glob('film/*.vtt')):
+    for track in sorted((ROOT/file).with_suffix('').glob('film/*.vtt')) if archived else []:
         doc.heading('Previous film captions')
         doc.note(f'Original subtitle track · `{track.name}` · Kept for comparison.')
         for block in re.split(r'\n\s*\n',track.read_text()):
@@ -273,6 +272,10 @@ def family(file, name, archived=False):
         doc.add('Hook',variant['hook'])
         for j,part in enumerate(variant['parts']):
             doc.add(f'Caption {j+1}',part['text'])
+            if part.get('note'):
+                doc.add(f'Note {j+1}',part['note'])
+            for chip in part.get('chips', []):
+                doc.add(f'Caption {j+1} chip',chip)
         for chip in variant['chips']:
             doc.add('Chip',chip)
         end = variant['end']
@@ -289,6 +292,10 @@ def family(file, name, archived=False):
         doc.add('Hook',cut['hook']['text'])
         for j, caption in enumerate(cut['captions']):
             doc.add(f'Caption {j+1}',caption)
+        for bid in cut['beats']:
+            note = beats[bid][1]['popup'].get('note')
+            if note:
+                doc.add('On-card note',note)
         for chip in cut['chips']:
             doc.add('Chip',chip)
         doc.add('Button',cut['cta']['label'])
@@ -666,6 +673,7 @@ def guide():
              '[Review notes](review.md) · [Camera checks](framing.md)','',
              ' · '.join(f'{n} {k}' for k,n in STATS.items()),'',
              '## How to edit','',
+             'Refer to digital agents by their function ("the agent" or the app name). Do not give the device or agents personal names or personality traits in marketing copy. Keep the family members as the people who ask, decide and act.','',
              '1. Open a house, office or video below. In a Markdown editor, change the words after the pencil (✎) on one line. Keep the label, pencil and line breaks.',
              '2. Follow a linked label to edit repeated wording once in [shared.md](shared.md). Keep variables like `{person}` intact. The copies beside linked labels show the current wording for context.',
              '3. In the repository run `pnpm run copy:check` to review changes, then `pnpm run copy:apply` to update authored files. Use `-- --out "/path/to/folder"` for a separate review copy.',

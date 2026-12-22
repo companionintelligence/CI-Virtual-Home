@@ -1,0 +1,532 @@
+{
+  "family": "adler",
+  "home": "Sunny Home",
+  "sourceHome": "sunnyhome",
+  "overview": "A credible couple balances Ruth’s small design agency with Noam’s robotics work and weekend rover. The bakery brief, client records and delay note form a useful business thread; the rover notebook, Git repository, parts order and wiring pictures fit Noam’s interests. Keep the many sound tasks and actual locations. Five targeted findings address digital personas, the configured n8n folder action, inherited blanket data-locality wording, Pi-hole’s published DNS route and the closing invitation. Reviewed all 24 stops, ten exact derived cuts, both character ads and the eight-beat film independently of capture labels.",
+  "strengths": [
+    "Ruth’s client selection, file storage, receipt check and bakery design fit an agency owner. Noam’s plots, Git push and supplied parts list fit a robotics engineer with an explicitly separate weekend hobby.",
+    "The partners cooperate during setup, Noam configures a workflow for Ruth, and Ruth makes time for his sister’s visit. Named first-run/outro participation is appropriate under phase headings.",
+    "Ruth supplies the new print date, reads the draft and sends it herself. Noam supplies a parts list, checks the form and places the order. Existing jobs/limits and channel/website disclosures retain human authority.",
+    "The actual lounge sofa, credenza, trestle table, kitchen appliances, upstairs standing desk, loft sofa, deck table and front orange daisies support the prose. No rendered people, rover animation, app screen or new desk in Ruth’s lounge is required.",
+    "The Pi-hole body already limits blocking to known domains and devices using its DNS. The photo, music and design tasks use owned or supplied material rather than promising access to commercial catalogs.",
+    "EspoCRM keeps inquiry records while Ruth quotes and declines clients herself; this does not promise a paid quoting extension. The password task is supported by VaultWarden’s bundled web vault and compatible clients. Paperless-ngx’s supplier search already leaves checking the amount to Ruth."
+  ],
+  "sources": [
+    {
+      "label": "n8n: Nextcloud node",
+      "url": "https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.nextcloud/",
+      "verifies": "The node supports creating folders and other file/folder operations with configured credentials. This supports a project-folder workflow; it does not establish the brief-arrival trigger, naming rule, authentication or an automatic browser-opening action in this household."
+    },
+    {
+      "label": "n8n: privacy",
+      "url": "https://docs.n8n.io/privacy-and-security/privacy.md",
+      "verifies": "Self-hosted workflow payloads and credentials are distinct from default-enabled usage telemetry. Connected services also receive the data their nodes send. Local workflow execution is not a blanket assurance that all data stays on the Core; household workflow destinations and settings remain unverified."
+    },
+    {
+      "label": "Pi-hole: prerequisites",
+      "url": "https://docs.pi-hole.net/main/prerequisites/",
+      "verifies": "Pi-hole DNS normally uses TCP/UDP port 53 and needs a reachable stable address. The examined Hub compose publishes that service at host port 8053, so a compatible router/forwarder or other verified DNS route is needed. The scene does not prove that route exists."
+    },
+    {
+      "label": "Vaultwarden: upstream README",
+      "url": "https://github.com/dani-garcia/vaultwarden",
+      "verifies": "Vaultwarden is an unofficial compatible server with a modified web-vault client bundled in its containers; web-vault access needs a secure context. This supports the existing vault/client task without treating the server as the official Bitwarden service. Installed endpoint/client compatibility was not tested."
+    },
+    {
+      "label": "Bitwarden: password generator",
+      "url": "https://bitwarden.com/help/generator/",
+      "verifies": "Web, browser-extension, desktop and mobile clients expose password-generation tools, including in a login item. Together with the bundled compatible web vault, this supports Ruth’s ordinary password task. It does not prove a password was saved or changed at the external client portal."
+    },
+    {
+      "label": "Paperless-ngx: basic usage",
+      "url": "https://docs.paperless-ngx.com/usage/",
+      "verifies": "Imported documents can receive OCR, searchable archive versions and metadata matching. Supplier lookup in an existing archive is a supported task; it need not imply a live scanner or automatic receipt-amount extraction. Ruth’s explicit check of the total remains useful."
+    },
+    {
+      "label": "Paperless-ngx: advanced matching",
+      "url": "https://docs.paperless-ngx.com/advanced_usage/",
+      "verifies": "Tags and correspondents can use configured rules or learned matching, with training and data-dependent limitations. This supports the catalog capability in ordinary terms, without certifying every OCR result or assigned supplier. No household matching configuration was tested."
+    }
+  ],
+  "findings": [
+    {
+      "id": "adler-01",
+      "priority": "P1",
+      "location": "members[].companion; ftue-hello; ruth-draft; landing-lupin; authored dialogue and notes; derived cuts 03/09; selected film",
+      "issue": "Two agent names and personality arrays remain in source. Names appear in titles, bodies, the self-introduction and hidden author notes, even if current UI agent labels are generic. The operational jobs, supplied inputs and human approval limits are already appropriate.",
+      "recommendation": "Remove companion name and personality keys completely and replace personal identities in visible/hidden prose with each person’s agent or the real product name. Remove the self-naming greeting. Preserve human names, Hermes/OpenClaw, runtime/voice/memory/jobs/limits, all attribution, the stable landing-lupin ID, and existing chat-service/website disclosures.",
+      "evidence": [
+        "content/families/adler.json:28",
+        "content/families/adler.json:31",
+        "content/families/adler.json:50",
+        "content/families/adler.json:53",
+        "content/families/adler.json:253",
+        "content/families/adler.json:258",
+        "content/families/adler.json:449",
+        "content/families/adler.json:737",
+        "content/families/adler.json:871",
+        "content/families/adler.json:872",
+        "reference/story/family-audit-batch-06-2026-12-18/script-snapshot.json:291",
+        "reference/story/family-audit-batch-06-2026-12-18/script-snapshot.json:469"
+      ]
+    },
+    {
+      "id": "adler-02",
+      "priority": "P2",
+      "location": "ruth-flow popup; derived scene 08",
+      "issue": "The workflow premise is supported, but opens the matching folder leaves the operation ambiguous: creating a project folder versus opening a browser view. The brief-arrival event and client-to-folder matching rule are not specified. Noam explicitly setting up a workflow is sound; neither the package nor the still proves its configured trigger, credentials or route.",
+      "recommendation": "Keep Noam configuring n8n for Ruth and the existing Nextcloud mapping. State the intended folder operation plainly: creating a client/project folder from the client name supplied with a brief is supported. Briefly identify the configured intake trigger/rule in existing copy or a concise note. Keep authentication and actual execution as Verify; do not invent a new mail app, agent access or automatic desktop control.",
+      "evidence": [
+        "content/families/adler.json:398",
+        "content/families/adler.json:404",
+        "content/families/adler.json:418",
+        "../CI-Marketplace/apps/n8n/docker-compose.json:7",
+        "../CI-Marketplace/apps/n8n/docker-compose.json:9",
+        "reference/story/family-audit-batch-06-2026-12-18/script-snapshot.json:439",
+        "/home/liam/Desktop/Featured family script review/Batch 06 - 2026-12-18/screenshots/adler/frames.json:807",
+        "/home/liam/Desktop/Featured family script review/Batch 06 - 2026-12-18/screenshots/adler/11-desktop.jpg"
+      ]
+    },
+    {
+      "id": "adler-03",
+      "priority": "P2",
+      "location": "ruth-flow capability inherited from n8n catalog",
+      "issue": "The capability says workflows keep the data on the Core without limiting the statement to this configured task. The actual popup/derived part describes a Core folder action and does not make that blanket claim. Default telemetry is separate from workflow contents, and connected nodes can communicate with their chosen services; the examined package does not explicitly disable diagnostics.",
+      "recommendation": "Scope the capability to running the configured client-folder workflow on the Core. Avoid an all-data or zero-network assurance. Preserve the useful n8n/Nextcloud task and existing service metadata; no public telemetry tutorial or unrelated service comparison is needed.",
+      "evidence": [
+        "content/families/adler.json:407",
+        "content/families/adler.json:418",
+        "content/story/catalog-apps.json:4757",
+        "../CI-Marketplace/apps/n8n/docker-compose.json:9",
+        "reference/story/family-audit-batch-06-2026-12-18/script-snapshot.json:439"
+      ]
+    },
+    {
+      "id": "adler-04",
+      "priority": "P2",
+      "location": "living-dns; derived scene 06",
+      "issue": "The domain/device wording is already appropriately bounded. The material Verify question is routing: this Hub compose maps DNS container port 53 to host port 8053 for both TCP and UDP. A router setting that accepts only a DNS IP is not by itself evidence of a working route to that published endpoint. Existing Hub/router forwarding might supply it, but it has not been verified.",
+      "recommendation": "Keep the weather-page motivation and known-domain/device scope. Use a concise note to require a compatible DNS route from the router/forwarder to the Core, and retain verification of the published endpoint and a client query. Do not claim the package cannot work, that all routers support a custom DNS port, that every banner disappears, or that DNS blocking guarantees safety. No router/app configuration should be changed for this copy review.",
+      "evidence": [
+        "content/families/adler.json:307",
+        "content/families/adler.json:320",
+        "../CI-Marketplace/apps/pi-hole/docker-compose.json:13",
+        "../CI-Marketplace/apps/pi-hole/docker-compose.json:16",
+        "../CI-Marketplace/apps/pi-hole/docker-compose.json:21",
+        "reference/story/family-audit-batch-06-2026-12-18/script-snapshot.json:379",
+        "/home/liam/Desktop/Featured family script review/Batch 06 - 2026-12-18/screenshots/adler/frames.json:564"
+      ]
+    },
+    {
+      "id": "adler-05",
+      "priority": "P2",
+      "location": "closing.body versus closing.cta",
+      "issue": "The closing invites browsing the Companion Hub store and selecting apps, but the sole See Companion Core button leads to https://ci.computer/core. This is a concrete invitation/destination mismatch even without a price or privacy claim. The separate bakery/rover outro is sound.",
+      "recommendation": "End the closing by inviting exploration of Companion Core for the household’s client files and parts lists. Preserve the exact button label and destination and the warm outro. Do not add another CTA or type the engine-added signoff into source.",
+      "evidence": [
+        "content/families/adler.json:856",
+        "content/families/adler.json:862",
+        "content/families/adler.json:864",
+        "content/families/adler.json:865"
+      ]
+    }
+  ],
+  "stops": [
+    {
+      "id": "ftue-delivery",
+      "verdict": "Keep",
+      "characterFit": "Noam carries the parcel into the couple’s home.",
+      "appFit": "Core setup, not a new app feature.",
+      "sceneFit": "Entry/kitchen/lounge arrangement supports the narrated route and actual credenza.",
+      "issue": "No rendered person or parcel is required; full route geometry is not certified by a still.",
+      "recommendation": "Keep the named setup and route narration.",
+      "findings": []
+    },
+    {
+      "id": "ftue-unbox",
+      "verdict": "Keep",
+      "characterFit": "Ruth participates practically alongside Noam.",
+      "appFit": "Ordinary authored unboxing explanation.",
+      "sceneFit": "Core credenza exists; unpacked contents can be narrated offscreen.",
+      "issue": "First run is a valid phase heading despite absent member attribution.",
+      "recommendation": "Keep Ruth’s warm participation and existing control structure.",
+      "findings": []
+    },
+    {
+      "id": "ftue-plug-in",
+      "verdict": "Keep",
+      "characterFit": "Noam connects power and Ruth presses the button.",
+      "appFit": "Fits the existing Core wake/network sequence.",
+      "sceneFit": "Core close-up and ring/wake emphasis support setup.",
+      "issue": "No room-beat actor rule should anonymise this joint first-run action.",
+      "recommendation": "Keep both participants and emphasis.",
+      "findings": []
+    },
+    {
+      "id": "ftue-join",
+      "verdict": "Keep",
+      "characterFit": "Ruth performs phone setup plausibly.",
+      "appFit": "The stated Wi-Fi steps match the phone-style setup rows.",
+      "sceneFit": "Actual Core and illustrative caption; no real network operation was tested.",
+      "issue": "No attribution issue arises from the generic phase header.",
+      "recommendation": "Keep Ruth’s action and phone header/rows.",
+      "findings": []
+    },
+    {
+      "id": "ftue-pick",
+      "verdict": "Keep",
+      "characterFit": "Each partner selects a runtime and tools relevant to their tasks.",
+      "appFit": "Hermes, OpenClaw, Nextcloud and Gitea are existing named setup choices.",
+      "sceneFit": "Continues setup at the credenza.",
+      "issue": "No digital personal name appears here; walking away is ordinary narrative shorthand.",
+      "recommendation": "Keep the choices, warm joint setup and exact installation disclosure.",
+      "findings": []
+    },
+    {
+      "id": "ftue-hello",
+      "verdict": "Revise",
+      "characterFit": "Ruth initiating contact fits her later client-draft task.",
+      "appFit": "Hermes messaging is supported; the channel is correctly disclosed.",
+      "sceneFit": "Core is nearby; no phone/app prop demo is required.",
+      "issue": "Title/body/self-introduction retain the agent’s personal identity.",
+      "recommendation": "Apply adler-01 while preserving Ruth’s greeting and the chat-service note.",
+      "findings": [
+        "adler-01"
+      ]
+    },
+    {
+      "id": "living-music",
+      "verdict": "Keep",
+      "characterFit": "Ruth taking a music break gives her a life beyond agency administration.",
+      "appFit": "Navidrome streams her own ripped albums to a client phone; no Spotify catalog import is claimed.",
+      "sceneFit": "Sofa, rug and windows fit the sunlight/music setting.",
+      "issue": "Owned-file premise and home-Wi-Fi route are already bounded; no TV is needed.",
+      "recommendation": "Keep the album source, phone listening and task-specific Spotify mapping.",
+      "findings": []
+    },
+    {
+      "id": "living-dns",
+      "verdict": "Verify",
+      "characterFit": "Noam troubleshooting a cluttered page fits his technical interests.",
+      "appFit": "Pi-hole blocks known domains for clients using its DNS; the package’s host-8053 route needs verification.",
+      "sceneFit": "Lounge setting is plausible for a router/DNS task; no visible router demo is promised.",
+      "issue": "The body scope is sound, but a router DNS IP setting alone may not reach this published endpoint.",
+      "recommendation": "Apply adler-04 with a short compatible-route note and retain DNS/device limitations.",
+      "findings": [
+        "adler-04"
+      ]
+    },
+    {
+      "id": "ruth-pipeline",
+      "verdict": "Keep",
+      "characterFit": "Ruth choosing one inquiry for limited agency capacity is a concrete business decision.",
+      "appFit": "EspoCRM stores customer/lead records; the text does not claim its quoting extension generates the quote.",
+      "sceneFit": "Lounge sofa is the established work location, not an invented office desk.",
+      "issue": "No paid quotation-pack or automatic acceptance/decline workflow is asserted.",
+      "recommendation": "Keep her judgment, two records and scoped Salesforce comparison.",
+      "findings": []
+    },
+    {
+      "id": "ruth-clients",
+      "verdict": "Keep",
+      "characterFit": "Bakery artwork fits Ruth’s agency work and the later label/printing thread.",
+      "appFit": "Nextcloud client-file storage fits the Google Drive alternative; ordinary receipt of files need not imply automatic email integration.",
+      "sceneFit": "Actual lounge/Core location matches where her working files are stored.",
+      "issue": "No sole-copy, zero-sharing or automatic Drive migration promise is made.",
+      "recommendation": "Keep the supplied artwork and storage task without adding an unrelated client service.",
+      "findings": []
+    },
+    {
+      "id": "ruth-flow",
+      "verdict": "Verify",
+      "characterFit": "Noam helping configure Ruth’s client workflow fits both partners’ roles.",
+      "appFit": "Native n8n Nextcloud folder operations are supported after trigger/credentials/rule configuration.",
+      "sceneFit": "The actual lounge is correctly used; Noam may appear in Ruth’s chapter because he is the declared actor.",
+      "issue": "Creates a project folder versus opens a folder view is ambiguous; actual intake/authentication is unverified. The separate capability overstates locality.",
+      "recommendation": "Apply adler-02 to the operation/setup scope and adler-03 only to the inherited locality claim.",
+      "findings": [
+        "adler-02",
+        "adler-03"
+      ]
+    },
+    {
+      "id": "ruth-draft",
+      "verdict": "Revise",
+      "characterFit": "Ruth supplies the changed print date and reads/sends the bakery note herself.",
+      "appFit": "A local-model Hermes draft from supplied notes fits the job and limits; chat remains separately disclosed.",
+      "sceneFit": "Sofa work continues the bakery thread.",
+      "issue": "Personal agent names remain in title/body; the human handoff is already sound.",
+      "recommendation": "Apply adler-01 and keep the supplied date, review/send, bounded say line and exact disclosure.",
+      "findings": [
+        "adler-01"
+      ]
+    },
+    {
+      "id": "ruth-vault",
+      "verdict": "Keep",
+      "characterFit": "A client-portal credential fits an agency owner’s practical work.",
+      "appFit": "VaultWarden’s bundled web vault/compatible clients support password generation and vault access.",
+      "sceneFit": "Core close-up is a storage metaphor, not a demonstrated credential screen.",
+      "issue": "No concrete feature contradiction; a real secure endpoint, client connection and portal update were not tested.",
+      "recommendation": "Keep VaultWarden as the server/product name and the existing Bitwarden apps reference; do not claim an automatic portal change.",
+      "findings": []
+    },
+    {
+      "id": "ruth-print",
+      "verdict": "Keep",
+      "characterFit": "Ruth assembling artwork and a spec sheet fits the bakery print job.",
+      "appFit": "Stirling-PDF can combine supplied PDF material. No shared-folder automation or press-ready colour certification is claimed.",
+      "sceneFit": "Actual dining trestle table matches the text.",
+      "issue": "The One PDF title gives a reasonable document-merging context; no new format service or print integration is needed.",
+      "recommendation": "Keep the manual merge and one-file payoff for the printer.",
+      "findings": []
+    },
+    {
+      "id": "kitchen-lemons",
+      "verdict": "Keep",
+      "characterFit": "Noam notices low oil while cooking; Ruth sees the shared list.",
+      "appFit": "HomeHub’s actual package includes a collaborative household shopping list.",
+      "sceneFit": "Range, pot and oil props fit; the legacy beat ID need not match the current ingredient.",
+      "issue": "No missing-lemons finding: the stable ID is not narration and the body is about olive oil.",
+      "recommendation": "Keep the shopping action, HomeHub/Cozi mapping and stable ID.",
+      "findings": []
+    },
+    {
+      "id": "kitchen-receipts",
+      "verdict": "Keep",
+      "characterFit": "Ruth retrieving an agency expense for her accountant fits her role.",
+      "appFit": "Paperless-ngx supports searchable imported receipts and supplier metadata/text; she checks the amount herself.",
+      "sceneFit": "Kitchen counter exists; no scanner or live app screen is required.",
+      "issue": "The actual body is a bounded existing-archive lookup. Catalog OCR/tagging shorthand is not treated as proof of perfect recognition.",
+      "recommendation": "Keep the lookup and human total check; do not add bank/accounting automation or a receipt-scanning demo.",
+      "findings": []
+    },
+    {
+      "id": "kitchen-visit",
+      "verdict": "Keep",
+      "characterFit": "Ruth reschedules proof work to make room for Noam’s sister, a warm household decision.",
+      "appFit": "Baikal is a sync server for compatible calendar clients; the text does not present it as a phone editor.",
+      "sceneFit": "Fridge/kitchen location fits an offscreen phone calendar check.",
+      "issue": "Client configuration is untested, but the independent calendar example is sensible.",
+      "recommendation": "Keep the Friday/Saturday coordination and existing comparison.",
+      "findings": []
+    },
+    {
+      "id": "landing-notebook",
+      "verdict": "Keep",
+      "characterFit": "Plotting wheel speeds and asking about the slower wheel fits a robotics engineer’s garden project.",
+      "appFit": "JupyterLab handles plots; Open WebUI handles a local-model question. A human can describe the observation without an automatic notebook integration.",
+      "sceneFit": "Actual upper-landing bookshelf is the declared anchor, near the standing desk.",
+      "issue": "No automatic diagnosis, guaranteed fix or model reading of private notebooks is claimed. Local model availability remains a setup assumption.",
+      "recommendation": "Keep the human-led plot/question sequence and both declared apps; no new data bridge or code-writing agent is needed.",
+      "findings": []
+    },
+    {
+      "id": "landing-repo",
+      "verdict": "Keep",
+      "characterFit": "Noam pushing his own steering change follows the rover investigation and his software skills.",
+      "appFit": "Gitea Git hosting fits. No CI runner, Mirror or GitHub synchronization is claimed.",
+      "sceneFit": "Full frame 19 confirms the upstairs standing desk; Core is actually downstairs.",
+      "issue": "No specific contradiction or reason to replace a weekend project with employer code.",
+      "recommendation": "Keep the Git push, hobby scope and downstairs storage.",
+      "findings": []
+    },
+    {
+      "id": "landing-lupin",
+      "verdict": "Revise",
+      "characterFit": "Noam supplies motor parts, checks the form and places the order, fitting his rover hobby.",
+      "appFit": "OpenClaw’s browser errand fits its operational job; no autonomous purchasing or coding is asserted.",
+      "sceneFit": "Actual loft sofa matches the resolved couch anchor; a supplier form need not be rendered.",
+      "issue": "Personal agent identities remain in title/body. Website compatibility, login and actual approval enforcement are untested.",
+      "recommendation": "Apply adler-01; retain the supplied list, human order approval and exact home-internet note.",
+      "findings": [
+        "adler-01"
+      ]
+    },
+    {
+      "id": "garden-deck",
+      "verdict": "Keep",
+      "characterFit": "Ruth revising a bakery logo continues her agency work in a different comfortable setting.",
+      "appFit": "Penpot’s design/vector workflow fits a logo revision and hosted save; no full print-production feature claim is made.",
+      "sceneFit": "Full frame 21 confirms an actual deck dining table and seating.",
+      "issue": "No patio/deck mismatch here. A laptop or completed logo need not be a rendered app demo.",
+      "recommendation": "Keep the outdoor design moment, Penpot/Figma mapping and local project save.",
+      "findings": []
+    },
+    {
+      "id": "garden-border",
+      "verdict": "Keep",
+      "characterFit": "A dated flower photo is a plausible household interest beyond Ruth’s agency role.",
+      "appFit": "HortusFox notes/photos/history fit tracking flowering observations.",
+      "sceneFit": "Full mobile frame 22 and house data show the actual orange daisy bed.",
+      "issue": "No automatic species identification, sensor reading or guaranteed bloom prediction is claimed.",
+      "recommendation": "Keep the human observation and note for comparison next year.",
+      "findings": []
+    },
+    {
+      "id": "garden-rover",
+      "verdict": "Keep",
+      "characterFit": "Noam finding a connector photo for a repair shop fits an engineer who may use a specialist repairer.",
+      "appFit": "Immich can search his supplied photo library; he chooses and sends the close view.",
+      "sceneFit": "The second daisy bed is an actual garden location; the rover/photo can be offscreen.",
+      "issue": "No need to infer a new professional obligation or an autonomous repair diagnosis.",
+      "recommendation": "Keep his selected wiring photo and human send; no extra photo/model integration is needed.",
+      "findings": []
+    },
+    {
+      "id": "outro-street",
+      "verdict": "Keep",
+      "characterFit": "Ruth’s bakery files and Noam’s rover code recap both partners’ interests.",
+      "appFit": "Repeats established storage rather than adding a capability.",
+      "sceneFit": "Street/aerial home view suits the closing overview.",
+      "issue": "No household-doer correction applies to this outro. The separate closing invitation has adler-05.",
+      "recommendation": "Keep the affectionate shared-Core recap and film flag; adjust only the separate invitation.",
+      "findings": []
+    }
+  ],
+  "videos": [
+    {
+      "number": 1,
+      "id": "adler-scene-01-ruth-clients",
+      "verdict": "Keep",
+      "issue": "Client artwork stored in Nextcloud fits Ruth’s agency and the existing lounge/Core setting.",
+      "recommendation": "Keep the supplied-file storage task and Google Drive mapping.",
+      "findings": []
+    },
+    {
+      "number": 2,
+      "id": "adler-scene-02-landing-repo",
+      "verdict": "Keep",
+      "issue": "The Git push fits Noam’s hobby, software role and visible standing desk.",
+      "recommendation": "Keep the Gitea/GitHub task comparison without CI or synchronization claims.",
+      "findings": []
+    },
+    {
+      "number": 3,
+      "id": "adler-scene-03-landing-lupin",
+      "verdict": "Revise",
+      "issue": "The hook/body retain the agent identity. Supplied parts and Noam’s final order placement are sound; this exact part includes the websites note.",
+      "recommendation": "Apply adler-01 while retaining the browser errand, human check/order and existing disclosure/credits.",
+      "findings": [
+        "adler-01"
+      ]
+    },
+    {
+      "number": 4,
+      "id": "adler-scene-04-garden-deck",
+      "verdict": "Keep",
+      "issue": "The actual deck table supports Ruth’s Penpot logo revision.",
+      "recommendation": "Keep the design task and Figma mapping without an unsupported press-ready promise.",
+      "findings": []
+    },
+    {
+      "number": 5,
+      "id": "adler-scene-05-living-music",
+      "verdict": "Keep",
+      "issue": "Owned CD rips, home Wi-Fi and phone listening fit Navidrome.",
+      "recommendation": "Keep the own-collection premise and scoped Spotify alternative.",
+      "findings": []
+    },
+    {
+      "number": 6,
+      "id": "adler-scene-06-living-dns",
+      "verdict": "Verify",
+      "issue": "The known-domain/client wording is good; the Hub package’s host-8053 DNS route remains unverified.",
+      "recommendation": "Apply adler-04 with a short compatible-router/forwarder qualification; keep the weather motivation.",
+      "findings": [
+        "adler-04"
+      ]
+    },
+    {
+      "number": 7,
+      "id": "adler-scene-07-ruth-pipeline",
+      "verdict": "Keep",
+      "issue": "Ruth’s capacity decision and EspoCRM records fit a small agency. No in-app quote-generation feature is asserted.",
+      "recommendation": "Keep her choice and the existing Salesforce task mapping.",
+      "findings": []
+    },
+    {
+      "number": 8,
+      "id": "adler-scene-08-ruth-flow",
+      "verdict": "Verify",
+      "issue": "The native folder task is possible, but the intended operation and configured brief trigger/matching rule need scope. The all-data capability is not part of this narrower narration.",
+      "recommendation": "Apply adler-02 here; apply adler-03 only where the inherited capability is used. Keep both declared apps.",
+      "findings": [
+        "adler-02",
+        "adler-03"
+      ]
+    },
+    {
+      "number": 9,
+      "id": "adler-scene-09-ruth-draft",
+      "verdict": "Revise",
+      "issue": "The hook/body still name the agent; supplied date and human read/send are appropriate. This exact part carries the chat-service note.",
+      "recommendation": "Apply adler-01, retaining the delay motivation, human approval, note and real software credits.",
+      "findings": [
+        "adler-01"
+      ]
+    },
+    {
+      "number": 10,
+      "id": "adler-scene-10-ruth-vault",
+      "verdict": "Keep",
+      "issue": "A compatible bundled web vault/client can generate and save a credential for Ruth’s portal task.",
+      "recommendation": "Keep the VaultWarden/LastPass comparison and existing client reference; do not recast it as the official Bitwarden server.",
+      "findings": []
+    }
+  ],
+  "derivedAds": [
+    {
+      "id": "adler-ruth",
+      "verdict": "Keep",
+      "issue": "The single ruth-clients excerpt fits the agency owner, supplied bakery artwork and Nextcloud file-hosting target. It does not contain an agent identity or an automatic mail/Drive migration claim.",
+      "recommendation": "Keep hook, caption, Nextcloud/Google Drive comparison, disclosures and See Companion Core CTA. Ready is planning metadata; no independently voiced master is certified.",
+      "findings": []
+    },
+    {
+      "id": "adler-noam",
+      "verdict": "Keep",
+      "issue": "The landing-repo excerpt matches Noam’s software skills, weekend rover and actual upstairs standing desk. Core storage downstairs is consistent.",
+      "recommendation": "Keep the Git push, Gitea/GitHub mapping, disclosures and existing Core CTA. Do not add CI, Mirror or employer-code claims.",
+      "findings": []
+    }
+  ],
+  "filmReview": {
+    "verdict": "Revise",
+    "issue": "The selected beats are ftue-delivery, ftue-plug-in, ftue-hello, ruth-clients, landing-repo, landing-lupin, garden-deck and outro-street. They balance the couple’s agency and rover threads. The greeting and parts-order beat retain digital identities. The bake/snapshot estimate is 93.032 seconds with voiceSha null; that is a plan, not approved speech or an independently voiced short master.",
+    "recommendation": "Keep all eight film flags and their order. Propagate adler-01 into greeting/order text and adler-05 into the closing. Preserve human inputs and order approval, existing disclosures, warm joint setup and actual scene paths. Parent can refresh speech and captions from final authorized copy."
+  },
+  "closingReview": {
+    "verdict": "Revise",
+    "issue": "The client-files/parts-list benefit fits. The Hub-store invitation conflicts with the existing See Companion Core hardware button.",
+    "recommendation": "Apply adler-05 to the invitation while preserving its CTA label/URL and engine-managed signoff. Keep outro-street’s bakery-and-rover recap."
+  },
+  "nextUpdate": [
+    "Apply adler-01 to both companion objects, all three named-agent stops, self-introduction and hidden notes. Preserve operational fields, attribution and the legacy landing-lupin ID.",
+    "Clarify the configured n8n brief-to-folder operation and trigger/rule under adler-02, and replace the inherited broad data-residence capability under adler-03. Keep both apps and Noam helping Ruth.",
+    "Add a concise compatible-DNS-route qualification under adler-04. Leave the actual Hub/router/client route as Verify rather than attempting configuration during editorial work.",
+    "Align the closing invitation to the unchanged Core hardware CTA under adler-05. Preserve warm named setup/outro participants.",
+    "Retain sound tasks without new setup tutorials: owned music, CRM records, supplied client files, manual PDF merge, household shopping, checked receipt totals, calendar sync, notebook/model question, Git push, reviewed order, vector logo and garden/photo records.",
+    "After authorized text edits, parent can regenerate the ten derived plans, both ads and film timing, preserving exact notes/chips and existing paths/controls. No new audiovisual master or running app session is established by those plans."
+  ],
+  "limits": [
+    "This phase was read-only except for this audit JSON. Adler production source, bake, house/plan, catalog, packages, manifests, shared code and Desktop captures were not edited. Nwachukwu phase-one source/resolutions were already saved, validated and frozen; no later source edits were made during this audit.",
+    "Reviewed the full family story, two cast/companion records, bounded jobs/limits/runtime/voice/memory, eight chapters, all 24 stops, two authored say lines, six author notes, closing, ten exact snapshot cuts, both current character ads and the eight-beat film. This legacy source has no separate profile-bio/day-outline field or detail panels; none was invented or required.",
+    "Viewed both /home/liam/Desktop/Featured family script review/Batch 06 - 2026-12-18/contact-sheets/adler-desktop.jpg and adler-mobile.jpg. Full frames inspected in the same Batch06 screenshots/adler folder: 11-desktop.jpg, 18-mobile.jpg, 19-desktop.jpg, 21-desktop.jpg and 22-mobile.jpg.",
+    "frames.json records all 24 IDs in desktop and mobile: 48 base frames, no More panels, no demo pins, zero reported horizontal overflow and zero target overlap. Parent reports zero page overflow. Bounded cards can scroll; initial footer cropping is not automatically inaccessible text. These measurements and still views do not certify all transitions, accessibility, geometry, app behavior or release readiness.",
+    "House/plan/bake and views agree on the credenza Core, lounge sofa, dining trestle table, upstairs standing desk/bookshelves, loft sofa, outdoor deck table and orange front-lawn daisies. The deck is an actual modelled deck here, unlike a patio-only home. Ruth’s lounge has no desk; the visible neighboring cube-storage unit is not proof that her authored work location is wrong.",
+    "No rendered humans, phones, laptops at every action, supplier web page, live DNS test, wheel plot or rover animation is required. The script narrates offscreen tasks; captions and navigation do not operate apps or change props. The standing-desk monitor is visible furniture, not evidence of Gitea running.",
+    "Seven focused primary sources cover the native folder action, locality, DNS endpoint, vault/client generation and document matching. Other app-fit decisions use the catalog, media and relevant packages; every app was not independently tested or researched. No installed app, model, router, credential, library, supplier form or household setup was operated or configured.",
+    "Pi-hole’s published 8053 endpoint is a specific routing question, not proof the app or household router is incapable. n8n’s native Nextcloud folder operation is supported, but the intake trigger, credentials, matching rule and workflow results remain Verify. The narrower actual scene text is distinguished from the inherited broad capability.",
+    "VaultWarden’s generator wording is reasonable application shorthand because its container includes a compatible web-vault client and the body names the client apps. No unsupported server-side generation or automatic portal-password change was inferred. Secure-context/client setup remains untested; the unofficial server must not be renamed as the official Bitwarden service.",
+    "EspoCRM record keeping does not imply its paid quotation/sales-pack features: Ruth can quote outside the CRM and retain inquiry records. HomeHub’s actual household-list target matches the oil task. Paperless-ngx supports OCR/search/matching, but Ruth checks the amount and no perfect OCR or automatic accounting export is certified.",
+    "The JupyterLab plot followed by a question about the slower wheel is a sensible human-led sequence, not a claim Open WebUI automatically reads a notebook or generates a verified steering fix. Noam pushing his own fix is separate from a CI run, Gitea Mirror or automatic GitHub synchronization. The rover remains his stated weekend hobby, not newly invented employer/client code.",
+    "The business and garden scenes can be separate stages of the bakery project and ordinary household moments. Monday inquiries, Friday proof work, a Saturday visitor and later design revisions do not establish a single continuous-day contradiction or a new deadline. No cultural biography, dietary identity, household income or additional occupation was inferred.",
+    "The source’s no-cloud-key author note is a scenario assumption, not configuration proof or a zero-network guarantee. Hermes chat uses the chosen service, OpenClaw visits supplier sites, and other optional cloud routes depend on setup. Keep the actual chat-service and websites notes; no unrestricted file access, agent posting or autonomous purchasing was inferred.",
+    "The exact snapshot includes part text, note, chips, hook and end panel. Cuts 03 and 09 already carry their website/chat disclosures and real software attribution. Cut 08 has a narrower folder narrative than the source capability. No missing-note finding was manufactured from an older export.",
+    "Ten cuts have estimated durations from 15 to 18.67 seconds; they are derived scripts, not ten existing independent 18-second UnCloud masters. Current ads are only adler-ruth and adler-noam; ready is planning metadata. existing-media.json is empty and parent reports no matching local MP4/WebM from its repository/Desktop search. No media discovery, build or new render was run here.",
+    "app-media.json has general QA assets such as Pi-hole sign-in, HortusFox dashboard and Immich welcome images, not this family’s task recordings. Most other relevant entries have logos without accepted task screenshots. These assets do not prove client-file intake, DNS routing, saved passwords or a supplier order.",
+    "cost-reference.json is a historical modelled house-construction comparison, not a current quote, household income or fixed family fact. No savings figure or unrelated service comparison is recommended. Hub app $0/Privacy & costs UI does not certify hardware, optional services, client compatibility or every paid feature as free.",
+    "Keep is an editorial judgment; Verify preserves a concrete untested setup question; Revise identifies a copy issue. Neither automated capture success nor a Keep row is a real-app, geometry, speech, media or deployment certification."
+  ]
+}

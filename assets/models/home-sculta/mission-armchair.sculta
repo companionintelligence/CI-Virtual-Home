@@ -1,0 +1,18 @@
+# REVIEW PROTOTYPE; strict results are recorded separately. Metres, Y up, front +Z. Keep all three native mats.
+units("m")
+def eased(w,h,d,r) = box(w,h,d) | bevel(all,r,segs=1)
+_front = [eased(0.050,0.623,0.050,0.002) | move((2*i-1)*0.365,0.3115,0.395) for i in range(2)]
+_rear = [eased(0.050,0.950,0.050,0.002) | move((2*i-1)*0.365,0.475,-0.395) for i in range(2)]
+_arms = [eased(0.110,0.030,0.830,0.004) | move((2*i-1)*0.360,0.635,0.045) for i in range(2)]
+_side_rails = [eased(0.030,0.050,0.750,0.002) | move((2*i-1)*0.365,0.220,0) for i in range(2)]
+_side_slats = [eased(0.012,0.378,0.050,0.002) | move((2*(i%2)-1)*0.365,0.435,-0.200+0.200*floor(i/2)) for i in range(6)]
+_deck = eased(0.688,0.050,0.748,0.003) | move(0,0.330,0)
+_rear_rail = eased(0.688,0.054,0.050,0.002) | move(0,0.330,-0.395)
+_back_slats = [eased(0.050,0.524,0.012,0.002) | move(-0.240+0.120*i,0.615,-0.395) for i in range(5)]
+_crest = eased(0.688,0.070,0.030,0.003) | move(0,0.910,-0.395)
+wood = union([_deck,_rear_rail,_crest]+_front+_rear+_arms+_side_rails+_side_slats+_back_slats) | smooth(angle=32)
+# A shallow multi-section crown stays at the native .475 m seat support plane.
+def rim(w,d,r) = [(-w/2+r,-d/2),(w/2-r,-d/2),(w/2,-d/2+r),(w/2,d/2-r),(w/2-r,d/2),(-w/2+r,d/2),(-w/2,d/2-r),(-w/2,-d/2+r)]
+fabric_seat = loft([(0.355,rim(0.620,0.640,0.030)),(0.380,rim(0.660,0.680,0.040)),(0.450,rim(0.660,0.680,0.040)),(0.475,rim(0.600,0.620,0.040))],segs=8) | rot(-90,0,0) | move(0,0,0.030) | smooth(angle=38)
+# Top leans back 53 mm; rear face remains clear of the wood slats.
+fabric_back = box(0.600,0.440,0.100) | bevel(all,0.025,segs=2) | rot(-6.8755,0,0) | move(0,0.695,-0.3014) | smooth(angle=38)

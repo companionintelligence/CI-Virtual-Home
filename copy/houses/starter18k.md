@@ -4,7 +4,7 @@
 
 [Play tour](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=starter18k&family=cardoso) · [Family page](../pages/family-cardoso.md) · [Home page](../pages/homes-starter18k.md) · [App stories](#app-stories)
 
-24 stops · 5:24 estimated. Times include the camera move. The subject is the camera target. Dialogue is marked separately.
+24 stops · 5:14 estimated. Times include the camera move. The subject is the camera target. Dialogue is marked separately.
 
 Script source `content/families/cardoso.json`
 
@@ -19,24 +19,18 @@ Script source `content/families/cardoso.json`
 
 - **Work** ✎ charity coordinator
 
-**Tuppence** · Hermes
+**Agent** · Hermes
 
-- **Job** ✎ Drafts emails to the charity’s volunteers from Beatriz’s notes.
-- **[Trait 1](../shared.md#brisk-201cd0cd)** brisk
-- **[Trait 2](../shared.md#tidy-118a1de5)** tidy
-- **Trait 3** ✎ clear
+- **Job** ✎ Drafts volunteer emails from the notes Beatriz supplies.
 - **Limits** ✎ Drafts only. Beatriz reads and sends every message.
 
 ### Tiago · 35 · parent
 
 - **Work** ✎ at home with Leo
 
-**Dumpling** · Hermes
+**Agent** · Hermes
 
-- **Job** ✎ Drafts Tiago’s replies to school and playdate messages.
-- **[Trait 1](../shared.md#gentle-dca13388)** gentle
-- **[Trait 2](../shared.md#curious-a9e7a8af)** curious
-- **[Trait 3](../shared.md#bright-a87b3e34)** bright
+- **Job** ✎ Drafts school and playdate replies from messages Tiago supplies.
 - **Limits** ✎ Drafts only. Tiago reads and sends every reply.
 
 ### Leo · 6 · child
@@ -94,31 +88,31 @@ Script source `content/families/cardoso.json`
 - **[Phone row 1](../shared.md#agent-hermes-6be59dbb)** Agent: Hermes
 - **Phone row 2** ✎ Apps: Yuvomi, KitchenOwl
 
-#### 06 · Beatriz · 0:54–1:04
+#### 06 · Beatriz · 0:54–1:05
 
 `ftue-hello` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=starter18k&family=cardoso&beat=ftue-hello) · Camera on core · Caption at 0:54 · Film cut
 
-- **Headline** ✎ Tuppence says hello
-- **Caption** ✎ Beatriz messages the agent she named Tuppence. Tuppence answers from the Core beside her.
+- **Headline** ✎ Beatriz tries a first message
+- **Caption** ✎ Beatriz opens her chosen chat service and sends a message. The agent answers from the Core beside her.
 - **[Note](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
 - **[Chip 1](../shared.md#hermes-66e0988d)** Hermes
-- **Dialogue · Tuppence** ✎ Hello, Beatriz. I am Tuppence. Where shall we begin?
+- **Dialogue · Agent** ✎ Hello, Beatriz. What would you like to draft?
 
 ### Chapter 2
 
 - **Chapter title** ✎ The family bedroom
 
-#### 07 · Beatriz · 1:04–1:23
+#### 07 · Beatriz · 1:05–1:23
 
-`bedroom-rota` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=starter18k&family=cardoso&beat=bedroom-rota) · Camera on core · Caption at 1:08 · Arrives at 1:09
+`bedroom-rota` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=starter18k&family=cardoso&beat=bedroom-rota) · Camera on core · Caption at 1:09 · Arrives at 1:10
 
-- **Headline** ✎ Thursday’s rota needs a volunteer
-- **Caption** ✎ A volunteer drops out. Beatriz copies Thursday’s shift from her Obsidian notes into a message to Tuppence. She checks the names in the draft and sends it herself.
+- **Headline** ✎ Thursday’s shift needs a volunteer
+- **Caption** ✎ A volunteer drops out. Beatriz copies Thursday’s shift from Obsidian into a message for the agent. She checks the draft’s names and sends it herself.
 - **[Note](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
 - **[Chip 1](../shared.md#obsidian-9db22d41)** Obsidian
 - **[Chip 2](../shared.md#hermes-66e0988d)** Hermes
 - **[Chip 3](../shared.md#alternative-to-evernote-ca75ad69)** alternative to Evernote
-- **Dialogue · Tuppence** ✎ Draft ready. Check the names before you send it.
+- **Dialogue · Agent** ✎ Draft ready. Check the names before you send it.
 
 #### 08 · Leo · 1:23–1:34
 
@@ -129,30 +123,31 @@ Script source `content/families/cardoso.json`
 - **[Chip 1](../shared.md#audiobookshelf-d7f06482)** Audiobookshelf
 - **[Chip 2](../shared.md#alternative-to-audible-9e4e760b)** alternative to Audible
 
-#### 09 · Beatriz · 1:34–1:56
+#### 09 · Beatriz · 1:34–1:48
 
-`bedroom-forms` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=starter18k&family=cardoso&beat=bedroom-forms) · Camera on headboard bed · Caption at 1:47 · Arrives at 1:47 · Bedroom
+`bedroom-forms` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=starter18k&family=cardoso&beat=bedroom-forms) · Camera on headboard bed · Caption at 1:39 · Arrives at 1:39 · Bedroom
 
 - **Headline** ✎ Three scans become one form
 - **Caption** ✎ On the edge of the bed, Beatriz joins the swimming lesson form’s three scans into one file. BentoPDF runs in her browser, from the Core.
 - **[Chip 1](../shared.md#bentopdf-7d7e8a31)** BentoPDF
 - **[Chip 2](../shared.md#alternative-to-adobe-acrobat-334ba715)** alternative to Adobe Acrobat
 
-#### 10 · Beatriz · 1:56–2:08
+#### 10 · Beatriz · 1:48–1:59
 
-`bedroom-shifts` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=starter18k&family=cardoso&beat=bedroom-shifts) · Camera on core · Caption at 1:59 · Arrives at 1:59
+`bedroom-shifts` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=starter18k&family=cardoso&beat=bedroom-shifts) · Camera on core · Caption at 1:51 · Arrives at 1:51
 
 - **Headline** ✎ Thursday’s shift is covered
 - **Caption** ✎ A volunteer calls back before lunch. Beatriz moves the Thursday shift across the rota board in Planka. Only Saturday still needs a name.
 - **[Chip 1](../shared.md#planka-d750bbf1)** Planka
 - **[Chip 2](../shared.md#alternative-to-trello-53846213)** alternative to Trello
 
-#### 11 · Beatriz · 2:08–2:16
+#### 11 · Beatriz · 1:59–2:11
 
-`bedroom-renewals` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=starter18k&family=cardoso&beat=bedroom-renewals) · Camera on core · Caption at 2:09 · Arrives at 2:09 · Film cut
+`bedroom-renewals` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=starter18k&family=cardoso&beat=bedroom-renewals) · Camera on core · Caption at 2:01 · Arrives at 2:01 · Film cut
 
 - **Headline** ✎ Is the broadband worth keeping?
-- **Caption** ✎ Beatriz enters the household renewals in Wallos. A reminder gives her time to decide whether to keep the broadband plan.
+- **Caption** ✎ Beatriz records the household renewals in Wallos and sets a reminder for the broadband plan. She decides whether to renew.
+- **Note** ✎ Reminders need a saved due date, lead time and notification method.
 - **[Chip 1](../shared.md#wallos-f7e32d46)** Wallos
 - **[Chip 2](../shared.md#alternative-to-rocket-money-1d61c4e9)** alternative to Rocket Money
 
@@ -160,20 +155,21 @@ Script source `content/families/cardoso.json`
 
 - **Chapter title** ✎ Leo’s play zone
 
-#### 12 · Leo · 2:16–2:33
+#### 12 · Leo · 2:11–2:25
 
-`kids-snail` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=starter18k&family=cardoso&beat=kids-snail) · Camera on play tent · Caption at 2:22 · Arrives at 2:23 · Kids · Film cut
+`kids-snail` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=starter18k&family=cardoso&beat=kids-snail) · Camera on play tent · Caption at 2:17 · Arrives at 2:17 · Kids · Film cut
 
 - **Headline** ✎ A snail story in the tent
-- **Caption** ✎ Leo wants to hear the story Tiago invented at breakfast. Tiago types it up. Kokoro reads it aloud from the Core as Leo plays in the tent.
+- **Caption** ✎ Tiago types his breakfast snail story into Kokoro and generates the audio. He plays it on his phone while Leo enjoys the tent.
 - **[Chip 1](../shared.md#kokoro-31ec7a4f)** Kokoro
 
-#### 13 · Leo · 2:33–2:44
+#### 13 · Leo · 2:25–2:37
 
-`kids-lamps` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=starter18k&family=cardoso&beat=kids-lamps) · Camera on kids table · Caption at 2:35 · Arrives at 2:36 · Kids
+`kids-lamps` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=starter18k&family=cardoso&beat=kids-lamps) · Camera on kids table · Caption at 2:28 · Arrives at 2:28 · Kids
 
 - **Headline** ✎ More light for Leo’s puzzle
-- **Caption** ✎ Leo wants more light for his puzzle. Tiago switches on the floor lamp and table lamp together with a scene in Home Assistant.
+- **Caption** ✎ Leo wants more light for his puzzle. Tiago activates a Home Assistant scene for the connected floor lamp and table lamp.
+- **Note** ✎ Both lamps need compatible local connections and a configured scene.
 - **[Chip 1](../shared.md#home-assistant-2a366abb)** Home Assistant
 - **[Chip 2](../shared.md#alternative-to-google-home-ce8c64e4)** alternative to Google Home
 
@@ -181,27 +177,27 @@ Script source `content/families/cardoso.json`
 
 - **[Chapter title](../shared.md#the-living-room-82bbccbc)** The living room
 
-#### 14 · Tiago · 2:44–3:04
+#### 14 · Tiago · 2:37–2:56
 
-`living-cartoon` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=starter18k&family=cardoso&beat=living-cartoon) · Camera on mid century sofa · Caption at 2:54 · Arrives at 2:54 · Living
+`living-cartoon` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=starter18k&family=cardoso&beat=living-cartoon) · Camera on mid century sofa · Caption at 2:47 · Arrives at 2:47 · Living
 
 - **Headline** ✎ Tiago sets up Pi-hole
 - **Caption** ✎ Leo settles on the sofa for a nature programme. Tiago sets the router to use Pi-hole for DNS to block known ad and tracker domains.
 - **[Chip 1](../shared.md#pi-hole-9e8f280a)** Pi-hole
 - **[Chip 2](../shared.md#alternative-to-adguard-66efbc72)** alternative to AdGuard
 
-#### 15 · Leo · 3:04–3:18
+#### 15 · Leo · 2:56–3:11
 
-`living-film` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=starter18k&family=cardoso&beat=living-film) · Camera on tv stand · Caption at 3:09 · Arrives at 3:09
+`living-film` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=starter18k&family=cardoso&beat=living-film) · Camera on tv stand · Caption at 3:01 · Arrives at 3:01
 
 - **Headline** ✎ Leo watches himself learn to walk
 - **Caption** ✎ On Sunday, Beatriz sits down beside Leo. Jellyfin plays the family’s home videos from the Core to the TV, starting with Leo learning to walk.
 - **[Chip 1](../shared.md#jellyfin-8e03b3c2)** Jellyfin
 - **[Chip 2](../shared.md#alternative-to-plex-cade3e94)** alternative to Plex
 
-#### 16 · Tiago · 3:18–3:32
+#### 16 · Tiago · 3:11–3:24
 
-`living-snail` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=starter18k&family=cardoso&beat=living-snail) · Camera on mid century sofa · Caption at 3:23 · Arrives at 3:23 · Living
+`living-snail` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=starter18k&family=cardoso&beat=living-snail) · Camera on mid century sofa · Caption at 3:15 · Arrives at 3:16 · Living
 
 - **Headline** ✎ A voice for the snail
 - **Caption** ✎ Leo wants the snail to sound like Dad. Tiago records a line, trims a cough in AudioMass and downloads the clip to his laptop.
@@ -212,9 +208,9 @@ Script source `content/families/cardoso.json`
 
 - **[Chapter title](../shared.md#the-kitchen-c1fe1d9c)** The kitchen
 
-#### 17 · Tiago · 3:32–3:59
+#### 17 · Tiago · 3:24–3:51
 
-`kitchen-list` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=starter18k&family=cardoso&beat=kitchen-list) · Camera on fridge · Caption at 3:49 · Arrives at 3:49
+`kitchen-list` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=starter18k&family=cardoso&beat=kitchen-list) · Camera on fridge · Caption at 3:41 · Arrives at 3:41
 
 - **Headline** ✎ Milk and oat biscuits
 - **Caption** ✎ Tiago checks the milk in the fridge against his pantry count in Grocy. He adds milk to the KitchenOwl list. From her desk, Beatriz adds oat biscuits.
@@ -222,36 +218,37 @@ Script source `content/families/cardoso.json`
 - **[Chip 2](../shared.md#kitchenowl-91722405)** KitchenOwl
 - **[Chip 3](../shared.md#alternative-to-anylist-ac1d2f41)** alternative to AnyList
 
-#### 18 · Tiago · 3:59–4:11
+#### 18 · Tiago · 3:51–4:03
 
-`kitchen-week` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=starter18k&family=cardoso&beat=kitchen-week) · Camera on breakfast bar · Caption at 4:01 · Arrives at 4:02 · Film cut
+`kitchen-week` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=starter18k&family=cardoso&beat=kitchen-week) · Camera on breakfast bar · Caption at 3:54 · Arrives at 3:54 · Film cut
 
 - **Headline** ✎ The school trip moves shopping day
 - **Caption** ✎ Beatriz puts the school trip in Yuvomi, the family calendar on the Core. At the breakfast bar, Tiago moves the shopping day to Wednesday.
 - **[Chip 1](../shared.md#yuvomi-842e3509)** Yuvomi
 
-#### 19 · Beatriz · 4:11–4:27
+#### 19 · Beatriz · 4:03–4:19
 
-`kitchen-vault` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=starter18k&family=cardoso&beat=kitchen-vault) · Camera on counter run · Caption at 4:17 · Arrives at 4:17 · Kitchen
+`kitchen-vault` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=starter18k&family=cardoso&beat=kitchen-vault) · Camera on counter run · Caption at 4:09 · Arrives at 4:10 · Kitchen
 
 - **Headline** ✎ The school sign-in joins the vault
-- **Caption** ✎ The school portal wants a new sign-in. Beatriz saves it in the VaultWarden vault on the Core. Tiago finds it through the Bitwarden apps on his phone.
+- **Caption** ✎ The school portal needs a new sign-in. Beatriz saves a shared household entry in VaultWarden. Tiago opens it through the Bitwarden apps on his phone.
+- **Note** ✎ Shared entries need an authorized collection and compatible clients on this server.
 - **[Chip 1](../shared.md#vaultwarden-579e4d52)** VaultWarden
 - **[Chip 2](../shared.md#alternative-to-lastpass-02d3bdf0)** alternative to LastPass
 
-#### 20 · Tiago · 4:27–4:44
+#### 20 · Tiago · 4:19–4:33
 
-`kitchen-reply` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=starter18k&family=cardoso&beat=kitchen-reply) · Camera on counter run · Caption at 4:28 · Arrives at 4:29 · Kitchen
+`kitchen-reply` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=starter18k&family=cardoso&beat=kitchen-reply) · Camera on counter run · Caption at 4:20 · Arrives at 4:20 · Kitchen
 
 - **Headline** ✎ Tiago chooses which playdate to accept
-- **Caption** ✎ Two playdate invitations land for one Friday. Tiago tells Dumpling which to accept, and Dumpling drafts both replies on the Core’s local model. Tiago reads both, then sends them himself.
+- **Caption** ✎ Two playdates fall on Friday. Tiago supplies the invitations and chooses one. The agent drafts both replies; Tiago checks and sends them himself.
 - **[Note](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
 - **[Chip 1](../shared.md#hermes-66e0988d)** Hermes
-- **Dialogue · Dumpling** ✎ Both replies are ready. Shall I make either one warmer?
+- **Dialogue · Agent** ✎ Both replies are ready. Shall I make either one warmer?
 
-#### 21 · Leo · 4:44–4:55
+#### 21 · Leo · 4:33–4:43
 
-`kitchen-recipe` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=starter18k&family=cardoso&beat=kitchen-recipe) · Camera on range · Caption at 4:45 · Arrives at 4:46
+`kitchen-recipe` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=starter18k&family=cardoso&beat=kitchen-recipe) · Camera on range · Caption at 4:34 · Arrives at 4:34
 
 - **Headline** ✎ Leo chooses supper from the book
 - **Caption** ✎ Leo chooses bean chilli from the family cookbook in BookStack. Tiago reads the steps while the hob warms, and Leo hands him the tins.
@@ -262,18 +259,19 @@ Script source `content/families/cardoso.json`
 
 - **[Chapter title](../shared.md#out-in-the-garden-6b5c7622)** Out in the garden
 
-#### 22 · Tiago · 4:55–5:05
+#### 22 · Tiago · 4:43–4:55
 
-`garden-snail` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=starter18k&family=cardoso&beat=garden-snail) · Camera on patio · Caption at 4:55 · Film cut
+`garden-snail` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=starter18k&family=cardoso&beat=garden-snail) · Camera on patio · Caption at 4:44 · Film cut
 
 - **Headline** ✎ Leo spots a real snail
-- **Caption** ✎ Leo spots a snail. Tiago moved their garden album from Google Photos to PhotoPrism on the Core. The snail goes beside last week’s caterpillar.
+- **Caption** ✎ Leo spots a snail. Tiago photographs it and uploads the picture to their PhotoPrism garden album beside last week’s caterpillar.
+- **Note** ✎ Selected pictures were imported from Google Photos and organized into this album.
 - **[Chip 1](../shared.md#photoprism-9f06965b)** PhotoPrism
 - **[Chip 2](../shared.md#alternative-to-google-photos-492bd6b0)** alternative to Google Photos
 
-#### 23 · Tiago · 5:05–5:16
+#### 23 · Tiago · 4:55–5:06
 
-`garden-water` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=starter18k&family=cardoso&beat=garden-water) · Camera on patio · Caption at 5:06 · Arrives at 5:07
+`garden-water` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=starter18k&family=cardoso&beat=garden-water) · Camera on patio · Caption at 4:56 · Arrives at 4:57
 
 - **Headline** ✎ Leo finds the fern a corner
 - **Caption** ✎ After the rain, a new fern comes home in a pot. Leo picks the shady corner by the fence, and Tiago records the spot in Memos.
@@ -284,16 +282,16 @@ Script source `content/families/cardoso.json`
 
 - **[Chapter title](../shared.md#your-turn-f2d14573)** Your turn
 
-#### 24 · Family · 5:16–5:24
+#### 24 · Family · 5:06–5:14
 
-`outro-street` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=starter18k&family=cardoso&beat=outro-street) · Camera on street · Caption at 5:16 · Film cut
+`outro-street` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=starter18k&family=cardoso&beat=outro-street) · Camera on street · Caption at 5:06 · Film cut
 
 - **Headline** ✎ From the tent to the garden
-- **Caption** ✎ The Core on Beatriz’s desk reads Leo’s snail story aloud and holds the family’s garden photos.
+- **Caption** ✎ The Core on Beatriz’s desk generates Leo’s snail-story audio and holds the garden photos Tiago uploads.
 
 ## Closing
 
-- **Closing line** ✎ Your calendar, shopping list and sign-ins can run on a Companion Core at home. Browse the Companion Hub store for your first apps.
+- **Closing line** ✎ A Companion Core can host your family calendar, shopping list and shared sign-ins at home. See how it could fit your household.
 - **[Button](../shared.md#core-cta)** See Companion Core
 
 https://ci.computer/core
@@ -302,12 +300,12 @@ https://ci.computer/core
 
 - 0:00 · Stop 01 · Tiago finds the parcel waiting
 - 0:14 · Stop 03 · Leo presses the button
-- 0:24 · Stop 06 · Tuppence says hello
-- 0:34 · Stop 11 · Is the broadband worth keeping?
-- 0:44 · Stop 12 · A snail story in the tent
-- 1:00 · Stop 18 · The school trip moves shopping day
-- 1:11 · Stop 22 · Leo spots a real snail
-- 1:22 · Stop 24 · From the tent to the garden
+- 0:24 · Stop 06 · Beatriz tries a first message
+- 0:36 · Stop 11 · Is the broadband worth keeping?
+- 0:47 · Stop 12 · A snail story in the tent
+- 1:02 · Stop 18 · The school trip moves shopping day
+- 1:13 · Stop 22 · Leo spots a real snail
+- 1:25 · Stop 24 · From the tent to the garden
 
 ## Social videos
 
@@ -318,7 +316,10 @@ Current short scripts from the tour. Previously rendered videos may have differe
 15.0s · bedroom-renewals
 
 - **Hook** Is the broadband worth keeping?
-- **Caption 1** Beatriz enters the household renewals in Wallos. A reminder gives her time to decide whether to keep the broadband plan.
+- **Caption 1** Beatriz records the household renewals in Wallos and sets a reminder for the broadband plan. She decides whether to renew.
+- **Note 1** Reminders need a saved due date, lead time and notification method.
+- **[Caption 1 chip](../shared.md#wallos-f7e32d46)** Wallos
+- **[Caption 1 chip](../shared.md#alternative-to-rocket-money-1d61c4e9)** alternative to Rocket Money
 - **[Chip](../shared.md#wallos-f7e32d46)** Wallos
 - **[Chip](../shared.md#alternative-to-rocket-money-1d61c4e9)** alternative to Rocket Money
 - **[End card](../shared.md#buy-companion-core-93138143)** Buy Companion Core
@@ -332,10 +333,11 @@ ci.computer/core
 
 ### cardoso-scene-02-kids-snail
 
-17.5s · kids-snail
+15.9s · kids-snail
 
 - **Hook** A snail story in the tent
-- **Caption 1** Leo wants to hear the story Tiago invented at breakfast. Tiago types it up. Kokoro reads it aloud from the Core as Leo plays in the tent.
+- **Caption 1** Tiago types his breakfast snail story into Kokoro and generates the audio. He plays it on his phone while Leo enjoys the tent.
+- **[Caption 1 chip](../shared.md#kokoro-31ec7a4f)** Kokoro
 - **[Chip](../shared.md#kokoro-31ec7a4f)** Kokoro
 - **[End card](../shared.md#download-companion-9135e363)** Download Companion
 
@@ -351,6 +353,7 @@ ci.computer/download
 
 - **Hook** The school trip moves shopping day
 - **Caption 1** Beatriz puts the school trip in Yuvomi, the family calendar on the Core. At the breakfast bar, Tiago moves the shopping day to Wednesday.
+- **[Caption 1 chip](../shared.md#yuvomi-842e3509)** Yuvomi
 - **[Chip](../shared.md#yuvomi-842e3509)** Yuvomi
 - **[End card](../shared.md#buy-companion-core-93138143)** Buy Companion Core
 
@@ -362,10 +365,13 @@ ci.computer/core
 
 ### cardoso-scene-04-garden-snail
 
-16.3s · garden-snail
+15.0s · garden-snail
 
 - **Hook** Leo spots a real snail
-- **Caption 1** Leo spots a snail. Tiago moved their garden album from Google Photos to PhotoPrism on the Core. The snail goes beside last week’s caterpillar.
+- **Caption 1** Leo spots a snail. Tiago photographs it and uploads the picture to their PhotoPrism garden album beside last week’s caterpillar.
+- **Note 1** Selected pictures were imported from Google Photos and organized into this album.
+- **[Caption 1 chip](../shared.md#photoprism-9f06965b)** PhotoPrism
+- **[Caption 1 chip](../shared.md#alternative-to-google-photos-492bd6b0)** alternative to Google Photos
 - **[Chip](../shared.md#photoprism-9f06965b)** PhotoPrism
 - **[Chip](../shared.md#alternative-to-google-photos-492bd6b0)** alternative to Google Photos
 - **[End card](../shared.md#download-companion-9135e363)** Download Companion
@@ -379,10 +385,13 @@ ci.computer/download
 
 ### cardoso-scene-05-bedroom-rota
 
-17.9s · bedroom-rota
+16.7s · bedroom-rota
 
-- **Hook** Thursday’s rota needs a volunteer
-- **Caption 1** A volunteer drops out. Beatriz copies Thursday’s shift from her Obsidian notes into a message to Tuppence. She checks the names in the draft and sends it herself.
+- **Hook** Thursday’s shift needs a volunteer
+- **Caption 1** A volunteer drops out. Beatriz copies Thursday’s shift from Obsidian into a message for the agent. She checks the draft’s names and sends it herself.
+- **[Note 1](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
+- **[Caption 1 chip](../shared.md#obsidian-9db22d41)** Obsidian
+- **[Caption 1 chip](../shared.md#alternative-to-evernote-ca75ad69)** alternative to Evernote
 - **[Chip](../shared.md#obsidian-9db22d41)** Obsidian
 - **[Chip](../shared.md#alternative-to-evernote-ca75ad69)** alternative to Evernote
 - **[End card](../shared.md#buy-companion-core-93138143)** Buy Companion Core
@@ -401,6 +410,8 @@ ci.computer/core
 
 - **Hook** Leo’s place in the story
 - **Caption 1** After lunch, Leo climbs into the loft bed. Audiobookshelf resumes his story where he left off, partway through a chapter.
+- **[Caption 1 chip](../shared.md#audiobookshelf-d7f06482)** Audiobookshelf
+- **[Caption 1 chip](../shared.md#alternative-to-audible-9e4e760b)** alternative to Audible
 - **[Chip](../shared.md#audiobookshelf-d7f06482)** Audiobookshelf
 - **[Chip](../shared.md#alternative-to-audible-9e4e760b)** alternative to Audible
 - **[End card](../shared.md#download-companion-9135e363)** Download Companion
@@ -418,6 +429,8 @@ ci.computer/download
 
 - **Hook** Three scans become one form
 - **Caption 1** On the edge of the bed, Beatriz joins the swimming lesson form’s three scans into one file. BentoPDF runs in her browser, from the Core.
+- **[Caption 1 chip](../shared.md#bentopdf-7d7e8a31)** BentoPDF
+- **[Caption 1 chip](../shared.md#alternative-to-adobe-acrobat-334ba715)** alternative to Adobe Acrobat
 - **[Chip](../shared.md#bentopdf-7d7e8a31)** BentoPDF
 - **[Chip](../shared.md#alternative-to-adobe-acrobat-334ba715)** alternative to Adobe Acrobat
 - **[End card](../shared.md#buy-companion-core-93138143)** Buy Companion Core
@@ -435,6 +448,8 @@ ci.computer/core
 
 - **Hook** Thursday’s shift is covered
 - **Caption 1** A volunteer calls back before lunch. Beatriz moves the Thursday shift across the rota board in Planka. Only Saturday still needs a name.
+- **[Caption 1 chip](../shared.md#planka-d750bbf1)** Planka
+- **[Caption 1 chip](../shared.md#alternative-to-trello-53846213)** alternative to Trello
 - **[Chip](../shared.md#planka-d750bbf1)** Planka
 - **[Chip](../shared.md#alternative-to-trello-53846213)** alternative to Trello
 - **[End card](../shared.md#download-companion-9135e363)** Download Companion
@@ -448,10 +463,13 @@ ci.computer/download
 
 ### cardoso-scene-09-kids-lamps
 
-15.9s · kids-lamps
+15.1s · kids-lamps
 
 - **Hook** More light for Leo’s puzzle
-- **Caption 1** Leo wants more light for his puzzle. Tiago switches on the floor lamp and table lamp together with a scene in Home Assistant.
+- **Caption 1** Leo wants more light for his puzzle. Tiago activates a Home Assistant scene for the connected floor lamp and table lamp.
+- **Note 1** Both lamps need compatible local connections and a configured scene.
+- **[Caption 1 chip](../shared.md#home-assistant-2a366abb)** Home Assistant
+- **[Caption 1 chip](../shared.md#alternative-to-google-home-ce8c64e4)** alternative to Google Home
 - **[Chip](../shared.md#home-assistant-2a366abb)** Home Assistant
 - **[Chip](../shared.md#alternative-to-google-home-ce8c64e4)** alternative to Google Home
 - **[End card](../shared.md#buy-companion-core-93138143)** Buy Companion Core
@@ -469,6 +487,8 @@ ci.computer/core
 
 - **Hook** Tiago sets up Pi-hole
 - **Caption 1** Leo settles on the sofa for a nature programme. Tiago sets the router to use Pi-hole for DNS to block known ad and tracker domains.
+- **[Caption 1 chip](../shared.md#pi-hole-9e8f280a)** Pi-hole
+- **[Caption 1 chip](../shared.md#alternative-to-adguard-66efbc72)** alternative to AdGuard
 - **[Chip](../shared.md#pi-hole-9e8f280a)** Pi-hole
 - **[Chip](../shared.md#alternative-to-adguard-66efbc72)** alternative to AdGuard
 - **[End card](../shared.md#download-companion-9135e363)** Download Companion
@@ -487,7 +507,8 @@ ci.computer/download
 bedroom-renewals · 15s
 
 - **Hook** Is the broadband worth keeping?
-- **Caption 1** Beatriz enters the household renewals in Wallos. A reminder gives her time to decide whether to keep the broadband plan.
+- **Caption 1** Beatriz records the household renewals in Wallos and sets a reminder for the broadband plan. She decides whether to renew.
+- **On-card note** Reminders need a saved due date, lead time and notification method.
 - **[Chip](../shared.md#wallos-f7e32d46)** Wallos
 - **[Chip](../shared.md#alternative-to-rocket-money-1d61c4e9)** alternative to Rocket Money
 - **[Button](../shared.md#core-cta)** See Companion Core
@@ -516,10 +537,10 @@ https://ci.computer/core
 
 ### Ad · Leo
 
-kids-snail · 17.466666666666665s
+kids-snail · 15.866666666666667s
 
 - **Hook** A snail story in the tent
-- **Caption 1** Leo wants to hear the story Tiago invented at breakfast. Tiago types it up. Kokoro reads it aloud from the Core as Leo plays in the tent.
+- **Caption 1** Tiago types his breakfast snail story into Kokoro and generates the audio. He plays it on his phone while Leo enjoys the tent.
 - **[Chip](../shared.md#kokoro-31ec7a4f)** Kokoro
 - **[Button](../shared.md#core-cta)** See Companion Core
 

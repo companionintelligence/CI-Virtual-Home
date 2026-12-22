@@ -5,8 +5,8 @@
 
   const HOMES = [
     { id: "lakecabin", label: "Lake Cabin" },
-    { id: "aurora", label: "Aurora" },
-    { id: "seraphine", label: "Winthrop" },
+    { id: "aurora", label: "Aurora Villa" },
+    { id: "seraphine", label: "Winthrop Farmhouse" },
     { id: "studio-loft", label: "Warehouse Loft" },
     { id: "mesamariposa", label: "Villa Mesa Mariposa" },
   ];
@@ -391,7 +391,7 @@
 
   function frameURL(homeId) {
     const url = new URL("/room-creator.html", location.origin);
-    url.search = new URLSearchParams({ mode: "view", house: homeId, play: "0", materialReview: "1" }).toString();
+    url.search = new URLSearchParams({ mode: "view", house: homeId, play: "0", materialReview: "1", homeModels: "review" }).toString();
     return url;
   }
 

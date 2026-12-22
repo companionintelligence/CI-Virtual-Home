@@ -604,6 +604,9 @@ test('L5 (control): epiphany\'s mushroom lamp, 18 mm from the herb pots of the n
   // the first cut's pair (the skeptic's last miss): the lamp at the end of one counter unit, the authored herb pots on the next, 18 mm apart by their boxes, 12 mm by their meshes
   const spec = load(path.join(ROOT, 'content', 'houses', 'epiphany.json')), room = rooms(spec).find(({ room }: any) => room.name === 'Kitchen')!.room;
   const pots = (room.items as any[]).find(x => x.type === 'herb-pots'), lamp = { type: 'mushroom-lamp', at: [2.13, -5.67], y: 0.9, src: DRESS_SRC, dk: 'x:control:0' };
+  // Keep the original 18 mm control gap when catalogue sampling updates the pot's measured reach.
+  const initialGap = obbGap(itemObb(lamp)!, itemObb(pots)!);
+  lamp.at[0] += Math.sign(lamp.at[0] - pots.at[0]) * (0.018 - initialGap);
   const items = [...(room.items as any[]), lamp], hosts = items.map(hostOf).filter((h: any) => !!h) as any[];
   const lampHost = hosts.find((h: any) => standingOnHost(h, items).includes(lamp))!;
   assert.ok(lampHost, 'the lamp stands on a host');

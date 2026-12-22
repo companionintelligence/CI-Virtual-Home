@@ -1,0 +1,3 @@
+/* Variant 1: closest to the selected Quiet card, with tighter space. */
+html[data-review='compact'] .st-card { width:440px!important; }
+@media(max-width:899px) { html[data-review='compact'] .st-card { width:auto!important; } }

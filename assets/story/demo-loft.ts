@@ -209,7 +209,7 @@ export function loftProp(ctx: DemoContext): Demo {
 export function loft(ctx: DemoContext): Demo {
   if (ctx.signal.aborted) return { dispose() {} };
   const print = prints.get(ctx.api.scene);
-  const panel = el('div', 'ci-demo-loft', 'Prepared ComfyUI proofs · Same red ink');
+  const panel = el('div', 'ci-demo-loft', 'Illustrated paper samples · Same artwork');
   // The three buttons double as the renderer's indexed paper controls.
   // Keep the visitor's favourites separate from that ordered set.
   const comparison = el('div', 'loft-comparison');

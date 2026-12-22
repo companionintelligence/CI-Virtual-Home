@@ -38,10 +38,16 @@ test('the schema stays inside the keywords the checker enforces, and is the fami
   for (const k of ['family', 'household', 'segment', 'archetype', 'age']) assert.ok(!JSON.stringify(company).includes(`"${k}"`), `a family word in the company schema: ${k}`);
 });
 
-test('the definitions the two schemas share are equal, descriptions apart', () => {
-  for (const k of ['id', 'appId', 'voiceKey', 'companion', 'camera', 'anchorLeaf', 'anchor', 'popup', 'detail', 'say', 'profile', 'closing', 'spot', 'chapter']) {
+test('the shared definitions are equal apart from descriptions and optional family companion identity', () => {
+  for (const k of ['id', 'appId', 'voiceKey', 'camera', 'anchorLeaf', 'anchor', 'popup', 'detail', 'say', 'profile', 'closing', 'spot', 'chapter']) {
     assert.deepEqual(stripDescriptions(company.$defs[k]), stripDescriptions(family.$defs[k]), `$defs.${k}`);
   }
+  // Only family companions may omit legacy identity; all field constraints stay shared.
+  const { required: companyRequired, ...companyCompanion } = company.$defs.companion;
+  const { required: familyRequired, ...familyCompanion } = family.$defs.companion;
+  assert.deepEqual(stripDescriptions(companyCompanion), stripDescriptions(familyCompanion), '$defs.companion field constraints');
+  assert.deepEqual(familyRequired, ['runtime', 'job', 'voice', 'memory', 'limits'], 'family legacy identity is optional; operational fields are required');
+  assert.deepEqual(companyRequired, ['name', 'runtime', 'job', 'personality', 'voice', 'memory', 'limits'], 'company identity and operational fields remain required');
   // every $ref resolves
   const refs = [...JSON.stringify(company).matchAll(/"\$ref":\s*"#\/\$defs\/([A-Za-z]+)"/g)].map((m) => m[1]);
   for (const r of refs) assert.ok(company.$defs[r], `$ref ${r}`);

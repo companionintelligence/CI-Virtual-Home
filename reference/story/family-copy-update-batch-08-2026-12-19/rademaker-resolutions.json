@@ -1,0 +1,134 @@
+{
+  "family": "rademaker",
+  "resolutions": [
+    {
+      "id": "rademaker-01",
+      "status": "Resolved in copy",
+      "change": "Removed both companion names/personality fields, self-naming, profile references and naming instructions. Replaced them with functional agents and preserved human checks and runtime metadata.",
+      "evidence": [
+        {
+          "file": "content/families/rademaker.json",
+          "field": "members"
+        },
+        {
+          "file": "content/families/rademaker.json",
+          "field": "beats.ftue-hello"
+        },
+        {
+          "file": "content/families/rademaker.json",
+          "field": "beats.kitchen-draft"
+        },
+        {
+          "file": "content/families/rademaker.json",
+          "field": "beats.study-permit"
+        },
+        {
+          "file": "content/families/rademaker.json",
+          "field": "notes"
+        }
+      ]
+    },
+    {
+      "id": "rademaker-02",
+      "status": "Resolved in copy",
+      "change": "Dmitri models in a browser served by the Core, then explicitly exports, saves and reopens his project. Fernanda exports her lesson diagram and chooses where to save it; unsupported shared/Core-folder claims are removed.",
+      "evidence": [
+        {
+          "file": "content/families/rademaker.json",
+          "field": "members.dmitri.profile.bio"
+        },
+        {
+          "file": "content/families/rademaker.json",
+          "field": "members.fernanda.profile.bio"
+        },
+        {
+          "file": "content/families/rademaker.json",
+          "field": "beats.living-model"
+        },
+        {
+          "file": "content/families/rademaker.json",
+          "field": "beats.kitchen-diagram"
+        },
+        {
+          "file": "content/families/rademaker.json",
+          "field": "notes"
+        }
+      ]
+    },
+    {
+      "id": "rademaker-03",
+      "status": "Resolved in copy",
+      "change": "The marking list and timer are together in Super Productivity in Fernanda’s browser; sync requires configuration. The five-essay rounds and breaks remain.",
+      "evidence": [
+        {
+          "file": "content/families/rademaker.json",
+          "field": "beats.kitchen-merge.detail.after"
+        },
+        {
+          "file": "content/families/rademaker.json",
+          "field": "notes"
+        }
+      ]
+    },
+    {
+      "id": "rademaker-04",
+      "status": "Resolved in copy",
+      "change": "Memory capability/fact are scoped to selected imported documents made available to an authorized agent. Fernanda checks dates, rewrites and sends the reminder herself; messaging disclosure is retained in the standalone card.",
+      "evidence": [
+        {
+          "file": "content/families/rademaker.json",
+          "field": "beats.kitchen-draft"
+        },
+        {
+          "file": "content/families/rademaker.json",
+          "field": "notes"
+        }
+      ]
+    },
+    {
+      "id": "rademaker-05",
+      "status": "Resolved in copy",
+      "change": "DNS filtering applies to devices using the configured Pi-hole route. Setup steps require a compatible route and retain the upstream-provider disclosure; host-port deployment remains unverified.",
+      "evidence": [
+        {
+          "file": "content/families/rademaker.json",
+          "field": "beats.living-dns"
+        },
+        {
+          "file": "content/families/rademaker.json",
+          "field": "notes"
+        }
+      ]
+    },
+    {
+      "id": "rademaker-06",
+      "status": "Resolved in copy",
+      "change": "Chike explicitly rebuilds workflows, connects configured local apps and checks results. Copy distinguishes payload destinations from diagnostic settings and drops general local-retention guarantees.",
+      "evidence": [
+        {
+          "file": "content/families/rademaker.json",
+          "field": "beats.study-flow"
+        },
+        {
+          "file": "content/families/rademaker.json",
+          "field": "notes"
+        }
+      ]
+    },
+    {
+      "id": "rademaker-07",
+      "status": "Resolved in copy",
+      "change": "Closing invites exploring Companion Core for lessons, projects and household plans, matching the existing See Companion Core label and URL.",
+      "evidence": [
+        {
+          "file": "content/families/rademaker.json",
+          "field": "closing.body"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Actual agent/model permissions, Memory imports, exported-file destinations, browser sync, DNS route, workflow credentials/endpoints, diagnostics, compatible games/hardware and notification routes remain deployment verification tasks.",
+    "Existing apps, cast, scenes, anchors, camera hints, controls, More-panel presence/step counts, selected film stops and CTA are retained. Fresh stills establish UI copy and text expansion; recorded MP4s and audio need separate renders."
+  ]
+}

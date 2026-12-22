@@ -1,0 +1,90 @@
+{
+  "family": "quintero",
+  "resolutions": [
+    {
+      "id": "quintero-01",
+      "status": "copy-updated",
+      "change": "Removed both companion name/personality keys and personal agent identities from the greeting, both drafting captions and author notes. Replaced the pipeline joke with a plain review prompt. Human names, Hermes, operational jobs/limits, runtime, voice, memory and stable IDs remain.",
+      "evidence": ["members[0].companion", "members[1].companion", "beats[5].popup.title", "beats[5].popup.body", "beats[5].say.text", "beats[11].popup.body", "beats[11].say.text", "beats[13].popup.body", "notes[0]", "notes[3]"]
+    },
+    {
+      "id": "quintero-02",
+      "status": "claim-scoped",
+      "change": "Kept Marisol blocking her own clinic shifts in Companion Planning on the Core and removed the exact single-file claim from narration/capability. Author notes distinguish her personal time blocks from family planning and retain storage-version verification.",
+      "evidence": ["beats[6].capability", "beats[6].popup.body", "notes[4]"]
+    },
+    {
+      "id": "quintero-03",
+      "status": "copy-updated",
+      "change": "Marisol now photographs the dragon drawing, uploads the photo to LibrePhotos and adds it to the family album. The outro explicitly refers to the uploaded picture. Removed automatic date-album creation from the task/capability; preserved Mateo's narrated dragon and Blockbench continuation without claiming the pictured canvas changes.",
+      "evidence": ["beats[17].capability", "beats[17].popup.body", "beats[23].popup.body", "notes[2]", "notes[7]"]
+    },
+    {
+      "id": "quintero-04",
+      "status": "claim-scoped",
+      "change": "Camila records and labels moon phases in Obsidian; the Markdown statement now applies to her written notes. No drawing plugin, attachment workflow, new app or changed wall picture was invented.",
+      "evidence": ["beats[16].popup.body"]
+    },
+    {
+      "id": "quintero-05",
+      "status": "claim-scoped",
+      "change": "Andres checks Uptime Kuma app monitors on the Core. Alert delivery is conditional on notifications being set up and tested; capability wording specifies a configured notification route. Actual endpoints, chosen channel and successful delivery remain verification questions.",
+      "evidence": ["beats[20].capability", "beats[20].popup.body", "notes[5]"]
+    },
+    {
+      "id": "quintero-06",
+      "status": "copy-updated",
+      "change": "Marisol imports school-form scans, checks their document labels and searches for the needed form. Replaced the every-page reading/tagging capability with searchable imported documents and reviewed tags. No scanner or real app transaction is claimed by the scene.",
+      "evidence": ["beats[10].capability", "beats[10].popup.body"]
+    },
+    {
+      "id": "quintero-07",
+      "status": "copy-updated",
+      "change": "The overview frames moments across the family's week. App selection now leads through installation and a return to messaging. Retained beat order, the existing separate school/weekend examples and warm named setup participation; the first four setup beats are unchanged.",
+      "evidence": ["family.story", "beats[4].popup.body", "beats[5].popup.body"]
+    },
+    {
+      "id": "quintero-08",
+      "status": "copy-updated",
+      "change": "The closing now invites visitors to see the Companion Core for family forms, photos, schoolwork and home projects. The unchanged See Companion Core label/destination matches that invitation; the outro retains the imported-picture archive payoff.",
+      "evidence": ["beats[23].popup.body", "closing.body", "closing.cta"]
+    },
+    {
+      "id": "quintero-09",
+      "status": "claim-scoped",
+      "change": "The greeting follows channel pairing, and the swim-note caption identifies the selected local model. Both parents still supply information, review drafts and send messages. All sacred chat-service disclosures remain exact; author notes retain trusted-user/backend verification and exclude automatic access to other records.",
+      "evidence": ["beats[5].popup.body", "beats[5].popup.note", "beats[11].popup.body", "beats[11].popup.note", "beats[13].popup.body", "beats[13].popup.note", "notes[3]"]
+    },
+    {
+      "id": "B3-SH-01",
+      "status": "copy-updated",
+      "change": "Removed Quintero's two legacy agent identity/personality records and their prose references while preserving human identities, functional settings and legacy beat IDs.",
+      "evidence": ["members[0].companion", "members[1].companion", "beats[5].popup", "beats[5].say.text", "beats[11].popup.body", "beats[13].popup.body", "notes[0]"]
+    },
+    {
+      "id": "B3-SH-02",
+      "status": "metadata-corrected",
+      "change": "Kept the actual den-sofa/dining-table, mantel, children's desk/easel/toy-box and separate-TV contexts. Notes clarify that the dragon is narrated rather than an identified visible canvas image, and distinguish a browser-saved model from a Core backup. No furniture, camera, app or scene changed.",
+      "evidence": ["notes[0]", "notes[1]", "notes[2]", "notes[6]"]
+    },
+    {
+      "id": "B3-SH-03",
+      "status": "claim-scoped",
+      "change": "Made the photo import/album choice and document-label check human actions. Scoped planner storage, selected model, paired messaging and notification delivery without treating an unverified configuration as a product failure or promising a free/local optional service.",
+      "evidence": ["beats[5].popup.body", "beats[6].popup.body", "beats[10].popup.body", "beats[13].popup.body", "beats[17].popup.body", "beats[20].popup.body", "notes[3]", "notes[4]", "notes[5]", "notes[7]"]
+    },
+    {
+      "id": "B3-SH-04",
+      "status": "metadata-corrected",
+      "change": "Author notes distinguish tour/screenshot evidence from real tasks and leave derived media regeneration to the parent. Existing per-part source notes/chips remain intact. Named human setup participation is preserved; First run remains a phase heading rather than an actor restriction.",
+      "evidence": ["beats[0].popup.body", "beats[1].popup.body", "beats[2].popup.body", "beats[3].popup.body", "beats[4].popup.body", "beats[5].popup.note", "beats[11].popup.note", "beats[13].popup.note", "notes[7]"]
+    }
+  ],
+  "notes": [
+    "pnpm run story:validate -- quintero passed: 24 beats, 0 errors, 0 review findings, 0 warnings and 0 allow-listed. Selected film speech is 203 words, estimated about 97 seconds.",
+    "Protected fields were compared against /tmp/ci-batch03-copy-before.json. House/slug, all cast identities/ages/roles/work/archetypes, chapter/beat order and IDs, app/replaces/with/service metadata, attribution/approval/speaker IDs, anchors/cameras/emphasis, film flags, controls and CTA label/destination are unchanged. All chips and sacred disclosure notes are unchanged.",
+    "No detail panels, profile sections, day outline, apps, devices, family facts or interactions were added. The first four setup beats retain their exact named-family actions. Existing library, shopping, budget, translation, bee research, browser modelling, DNS and bean-count premises remain intact.",
+    "Both parents' trusted messaging identities and selected local backend; Planning's installed storage architecture; LibrePhotos upload/library permissions and installed album behaviour; and Uptime Kuma endpoints, notification route and delivery remain unverified. No actual application, hardware, licence, bank integration or server setup was run, configured or certified.",
+    "All nine family findings and all four shared findings are accounted for. Parent owns bakes, timing, derived cut/ad/film regeneration, caveat propagation, manifests, packets, captures and audiovisual release review. Only content/families/quintero.json and this resolution JSON were written in this copy phase. Both are now frozen for the parent integration."
+  ]
+}

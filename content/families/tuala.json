@@ -25,14 +25,8 @@
       "colour": "chart-1",
       "archetype": "maker",
       "companion": {
-        "name": "Marigold",
         "runtime": "Hermes",
         "job": "Drafts replies to print customers from the notes Malia sends it.",
-        "personality": [
-          "gentle",
-          "patient",
-          "warm"
-        ],
         "voice": "v-warm-f",
         "memory": true,
         "limits": "Drafts only. Malia reads and sends every message."
@@ -47,14 +41,8 @@
       "colour": "chart-2",
       "archetype": "builder",
       "companion": {
-        "name": "Chai",
         "runtime": "OpenClaw",
         "job": "Walks the pages of Sione’s draft sites and lists what needs fixing.",
-        "personality": [
-          "dry",
-          "calm",
-          "wry"
-        ],
         "voice": "v-deep-m",
         "memory": false,
         "limits": "Lists only. Sione reads every list and makes the changes."
@@ -226,7 +214,7 @@
           ]
         },
         "title": "Pick the first agents and apps",
-        "body": "In the Companion Hub store, Malia and Sione pick Hermes and OpenClaw, then add Inkscape and WordPress. They name the agents Marigold and Chai.",
+        "body": "In the Companion Hub store, Malia and Sione pick Hermes and OpenClaw, then add Inkscape and WordPress.",
         "note": "Installing apps uses the internet."
       }
     },
@@ -250,12 +238,12 @@
         "framing": "medium"
       },
       "popup": {
-        "title": "Chai says hello",
-        "body": "Sione greets Chai, the agent he named. Chai answers from the Core on the desk."
+        "title": "Sione sends his first greeting",
+        "body": "Sione sends OpenClaw a greeting from the writing desk. The reply arrives from the Core beside him."
       },
       "say": {
         "speaker": "sione",
-        "text": "Good morning, Sione. This is Chai. What shall we open first?"
+        "text": "Good morning, Sione. What would you like to open?"
       },
       "film": true
     },
@@ -307,7 +295,7 @@
       "with": [
         "grist"
       ],
-      "capability": "chat with models running on your own Core, from any browser",
+      "capability": "chat with a configured local model through your browser",
       "anchor": {
         "role": "room",
         "room": "office"
@@ -318,11 +306,12 @@
       },
       "popup": {
         "title": "Why is the total wrong?",
-        "body": "A client’s price list in Grist doesn’t add up. Sione uses Open WebUI to ask a model on the Core about the formula.",
+        "body": "A client's price list in Grist doesn't add up. Sione pastes the formula and sample values into Open WebUI, then checks the local model's suggestion in Grist.",
         "chips": [
           "Open WebUI",
           "alternative to ChatGPT"
-        ]
+        ],
+        "note": "Uses a configured local model for this task."
       }
     },
     {
@@ -353,7 +342,7 @@
       },
       "popup": {
         "title": "Which pictures need descriptions?",
-        "body": "Chai checks the cheesemaker’s draft pages in WordPress and lists pictures without descriptions. Sione checks the list before editing the pages.",
+        "body": "OpenClaw reviews the cheesemaker's draft WordPress pages and lists pictures without descriptions. Sione checks the list before editing the pages.",
         "chips": [
           "WordPress",
           "alternative to Medium"
@@ -377,7 +366,7 @@
         ]
       },
       "service": "rocket-money",
-      "capability": "track every subscription you pay for and get a reminder before it renews",
+      "capability": "track subscriptions and set renewal reminders",
       "anchor": {
         "role": "fireplace",
         "fallback": [
@@ -392,12 +381,13 @@
         "side": "right"
       },
       "popup": {
-        "title": "Malia asks about the font licence",
-        "body": "Malia asks when the font licence renews. Sione looks it up in Wallos by the fireplace. The date sits on the Core, with a reminder before it.",
+        "title": "Malia asks about the font license",
+        "body": "Malia asks when the font license renews. Sione checks the date he entered in Wallos by the fireplace and sets a reminder.",
         "chips": [
           "Wallos",
           "alternative to Rocket Money"
-        ]
+        ],
+        "note": "Reminder delivery needs a configured notification channel."
       }
     },
     {
@@ -428,11 +418,12 @@
       },
       "popup": {
         "title": "Two rooms on one dashboard",
-        "body": "From the sofa, Sione sketches both rooms in draw.io. He uses the plan to arrange the lights on his GlassHome dashboard, with the sunroom lamps together.",
+        "body": "From the sofa, Sione sketches both rooms in draw.io. Using it as a guide, he groups the sunroom's light widgets on his GlassHome dashboard.",
         "chips": [
           "draw.io",
           "alternative to Lucidchart"
-        ]
+        ],
+        "note": "Live controls need a connected home controller and compatible lights."
       }
     },
     {
@@ -464,7 +455,8 @@
         "chips": [
           "Joplin Server",
           "alternative to Evernote"
-        ]
+        ],
+        "note": "Sync needs Joplin clients connected to the same server account."
       }
     },
     {
@@ -622,7 +614,7 @@
         ]
       },
       "service": "zapier",
-      "capability": "connect your apps with workflows, with the data staying on your Core",
+      "capability": "connect your apps with workflows hosted on your Core",
       "anchor": {
         "role": "dining-table",
         "fallback": [
@@ -638,11 +630,12 @@
       },
       "popup": {
         "title": "A packing list from order emails",
-        "body": "At the farmhouse table, Sione checks which prints to pack. His n8n workflow on the Core adds a line to the packing list for each order email.",
+        "body": "Sione's n8n workflow turns connected order emails into a packing list. At the farmhouse table, he checks print names and quantities against the emails before packing.",
         "chips": [
           "n8n",
           "alternative to Zapier"
-        ]
+        ],
+        "note": "Email access and list output need a configured workflow."
       }
     },
     {
@@ -675,11 +668,12 @@
       },
       "popup": {
         "title": "A fern to fit",
-        "body": "A customer sends the measurements of a narrow frame. Malia traces her pencil fern in Inkscape and sizes the print to fit.",
+        "body": "A customer sends measurements for a narrow frame. Malia imports a scan of her pencil fern into Inkscape, traces and sizes it, then exports the print.",
         "chips": [
           "Inkscape",
           "alternative to Adobe Illustrator"
-        ]
+        ],
+        "note": "Save exports to a chosen destination; app-session storage may be temporary."
       },
       "film": true
     },
@@ -748,7 +742,7 @@
       },
       "popup": {
         "title": "Which print fits a narrow hall?",
-        "body": "A customer needs a print for a narrow hall. Marigold drafts a reply using notes Malia connected to Companion Memory. Malia checks it and sends it herself.",
+        "body": "A customer needs a print for a narrow hall. Hermes drafts a reply using notes Malia connected to Companion Memory. Malia checks it and sends it herself.",
         "chips": [
           "Hermes"
         ],
@@ -801,13 +795,13 @@
       },
       "popup": {
         "title": "From the study to the sunroom",
-        "body": "One Companion Core in the cottage holds Sione’s draft websites, Malia’s drawings and their shared shopping list."
+        "body": "One Companion Core supports Sione's draft websites, Malia's illustration work and their shared shopping list."
       },
       "film": true
     }
   ],
   "closing": {
-    "body": "Your drawings, draft sites and shopping list can run on a Companion Core at home. Browse the Companion Hub store and pick your first apps.",
+    "body": "Explore Companion Core for your illustration work, draft sites and shared shopping list at home.",
     "cta": {
       "label": "See Companion Core",
       "url": "https://ci.computer/core"
@@ -817,10 +811,10 @@
     "The spec has no bedroom: nobody is shown asleep, every beat is daytime.",
     "The Study has no desk item in the spec (the Core stands on its own writing desk), so Sione’s desk beats anchor on the core, the room and the fireplace.",
     "WordPress beats stay on the Core and the home network: no beat says a client or customer can reach a site from outside, and no beat sells from a shop page.",
-    "Hermes (Marigold) is the first Hermes beat at sunroom-reply and carries the chat-service note; Chai is OpenClaw and opens only apps on the Core.",
+    "Malia uses Hermes for replies from connected notes. Sione uses OpenClaw to review accessible local draft pages. Both check results and handle edits or sending themselves.",
     "Companion Memory is named once, in the film beat sunroom-reply; only the notes Malia connected are claimed, nothing else.",
-    "Every app used has a QA screenshot, so reviewed.json needs no entry for tuala.",
-    "GlassHome and Jellyfin stay on the home network; no beat says the lights or the TV need no cloud account.",
-    "The garden beds hold no alliums in the spec (they are on the sunroom roof), so the garden beat says only a new planting."
+    "QA captures include welcome, editor, sample-data and login/setup views. They do not establish this family's workflows or remove the need for review.",
+    "GlassHome uses the sketch as a manual guide; live light widgets need a connected controller. Jellyfin plays their own files on the home network. Neither task promises cloud-free devices.",
+    "garden-alliums shows Malia taking botanical reference pictures of the garden beds. The caption names no specific plant species; keep the legacy ID and existing garden anchor."
   ]
 }

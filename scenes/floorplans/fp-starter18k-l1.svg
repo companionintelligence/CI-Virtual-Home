@@ -123,7 +123,7 @@
 <rect class="item" x="527.65" y="425.52" width="80.9" height="32.36" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-wall-art">
-<rect class="item" x="526.3" y="413.11" width="29.66" height="32.36" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+<rect class="item" x="496.1" y="413.54" width="29.66" height="32.36" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-round-mirror">
 <rect class="item" x="581.58" y="413.11" width="32.36" height="32.36" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
@@ -154,6 +154,9 @@
 </g>
 <g class="item item-zz-plant">
 <rect class="item" x="481.81" y="684.39" width="32.36" height="32.36" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+</g>
+<g class="item item-wall-art">
+<rect class="item" x="541.4" y="413.54" width="39.91" height="32.36" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-fridge">
 <rect class="item" x="483.42" y="379.68" width="32.36" height="32.36" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
@@ -197,6 +200,9 @@
 <g class="item item-breakfast-bar">
 <rect class="item" x="659.78" y="371.59" width="53.93" height="32.36" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
+<g class="item item-wall-art">
+<rect class="item" x="555.69" y="405.13" width="39.91" height="32.36" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+</g>
 <g class="item item-glass-dining-table">
 <rect class="item" x="748.77" y="366.19" width="48.54" height="97.08" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
@@ -222,13 +228,16 @@
 <rect class="item" x="876.58" y="360.8" width="32.36" height="32.36" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-canvas-art">
-<rect class="item" x="887.91" y="336.53" width="32.36" height="48.54" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+<rect class="item" x="887.48" y="336.53" width="32.36" height="48.54" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+</g>
+<g class="item item-wall-art">
+<rect class="item" x="850.43" y="305.68" width="39.91" height="32.36" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-runner-rug">
 <rect class="item" x="789.21" y="479.45" width="48.54" height="107.86" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-canvas-art">
-<rect class="item" x="887.91" y="521.24" width="32.36" height="51.23" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+<rect class="item" x="887.48" y="523.81" width="32.36" height="46.11" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-zz-plant">
 <rect class="item" x="713.71" y="476.75" width="32.36" height="32.36" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
@@ -241,9 +250,6 @@
 </g>
 <g class="item item-vanity-sink">
 <rect class="item" x="724.5" y="201.7" width="32.36" height="48.54" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
-</g>
-<g class="item item-mirror-cabinet">
-<rect class="item" x="706.7" y="209.79" width="32.36" height="32.36" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-bathtub">
 <rect class="item" x="817.53" y="270.74" width="83.59" height="43.14" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
@@ -282,13 +288,16 @@
 <rect class="item" x="909.48" y="236.76" width="32.36" height="32.36" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-canvas-art">
-<rect class="item" x="896" y="282.6" width="32.36" height="37.75" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+<rect class="item" x="895.89" y="282.6" width="32.36" height="37.75" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-rubber-plant">
 <rect class="item" x="913.26" y="166.65" width="32.36" height="32.36" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-peace-lily">
 <rect class="item" x="1095.54" y="151.55" width="32.36" height="32.36" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+</g>
+<g class="item item-wall-art">
+<rect class="item" x="1102.66" y="272.62" width="32.36" height="39.91" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-runner-rug">
 <rect class="item" x="924.04" y="614.28" width="70.11" height="75.5" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
@@ -318,7 +327,7 @@
 <rect class="item" x="910.56" y="571.13" width="32.36" height="32.36" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-wall-art">
-<rect class="item" x="896" y="625.06" width="32.36" height="32.36" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+<rect class="item" x="896.43" y="625.06" width="32.36" height="32.36" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 </g>
 <g class="arch-feature arch-porch"><polygon points="719.1,591.62 907.86,591.62 907.86,677.91 719.1,677.91" fill="url(#deckBoards)" fill-opacity="0.4" stroke="#72ddd4" stroke-width="1.2" stroke-dasharray="6,4"/><polygon points="767.64,677.91 859.32,677.91 859.32,710.27 767.64,710.27" fill="rgba(20, 52, 77, 0.45)" stroke="#72ddd4" stroke-width="1.1"/><line x1="767.64" y1="694.09" x2="859.32" y2="694.09" stroke="#72ddd4" stroke-width="0.8" opacity="0.8"/><polygon points="704,587.31 922.96,587.31 922.96,693.02 704,693.02" fill="none" stroke="#a4c2db" stroke-width="0.9" stroke-dasharray="10,3,2,3" opacity="0.7"/><circle cx="725.58" cy="669.82" r="4.85" fill="#081c2d" stroke="#72ddd4" stroke-width="1.2"/><circle cx="901.39" cy="669.82" r="4.85" fill="#081c2d" stroke="#72ddd4" stroke-width="1.2"/><text x="813.48" y="638.27" fill="#a4c2db" font-family="'Space Grotesk', monospace" font-size="8.5" font-weight="700" text-anchor="middle">PORCH · SHED ROOF</text></g>

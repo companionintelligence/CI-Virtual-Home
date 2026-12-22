@@ -1,0 +1,47 @@
+[
+  {
+    "family": "tesfaye",
+    "legacyAgentIdentities": 2,
+    "stopsContainingAgentNames": [
+      "ftue-hello",
+      "kitchen-errand",
+      "den-memory"
+    ]
+  },
+  {
+    "family": "moreau",
+    "legacyAgentIdentities": 2,
+    "stopsContainingAgentNames": [
+      "ftue-hello",
+      "lounge-tansy",
+      "gardenroom-sparrow"
+    ]
+  },
+  {
+    "family": "quintero",
+    "legacyAgentIdentities": 2,
+    "stopsContainingAgentNames": [
+      "ftue-hello",
+      "dining-thimble",
+      "dining-willow"
+    ]
+  },
+  {
+    "family": "nguyen",
+    "legacyAgentIdentities": 2,
+    "stopsContainingAgentNames": [
+      "ftue-hello",
+      "garage-roller",
+      "dining-form"
+    ]
+  },
+  {
+    "family": "hwang",
+    "legacyAgentIdentities": 2,
+    "stopsContainingAgentNames": [
+      "ftue-hello",
+      "dining-poppy",
+      "study-linnet"
+    ]
+  }
+]

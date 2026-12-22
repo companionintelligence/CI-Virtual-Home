@@ -1,0 +1,48 @@
+[
+  {
+    "family": "adler",
+    "legacyAgentIdentities": 2,
+    "stopsContainingAgentNames": [
+      "ftue-hello",
+      "ruth-draft",
+      "landing-lupin"
+    ]
+  },
+  {
+    "family": "banerjee",
+    "legacyAgentIdentities": 2,
+    "stopsContainingAgentNames": [
+      "ftue-hello",
+      "study-notes",
+      "living-sample"
+    ]
+  },
+  {
+    "family": "jankowski",
+    "legacyAgentIdentities": 2,
+    "stopsContainingAgentNames": [
+      "ftue-hello",
+      "table-gadget",
+      "desk-deal"
+    ]
+  },
+  {
+    "family": "tuala",
+    "legacyAgentIdentities": 2,
+    "stopsContainingAgentNames": [
+      "ftue-pick",
+      "ftue-hello",
+      "study-chai",
+      "sunroom-reply"
+    ]
+  },
+  {
+    "family": "gill",
+    "legacyAgentIdentities": 2,
+    "stopsContainingAgentNames": [
+      "ftue-hello",
+      "reading-cumin",
+      "kitchen-range"
+    ]
+  }
+]

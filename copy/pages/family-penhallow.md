@@ -42,10 +42,10 @@
 - **[Text](../shared.md#study-3ff5620b)** Study
 - **[Link](../shared.md#start-with-a78c1dbf)** Start with
 - **[Link](../shared.md#wilfred-43a00c80)** Wilfred
-- **Text** Wilfred is a retired solicitor who still advises two clients from the Study, where the Core sits. His folders and drafts sit on the Core, and Tamarind prepares the chores he approves.
-- **Text** Tamarind
-- **Text** is Wilfred’s OpenClaw agent. Opens Nextcloud in its own browser and files the letters Wilfred lists.
-- **Text** Files and drafts only. Wilfred reads every page before it stands.
+- **Text** Wilfred is a retired solicitor who still advises two clients from the Study, where the Core sits. He checks every draft and filed letter.
+- **[Text](../shared.md#openclaw-agent-dd024b66)** OpenClaw agent
+- **Text** . Drafts from Wilfred's connected documents and files listed letters in Nextcloud.
+- **Text** Files and drafts only. Wilfred checks originals and every filed letter.
 - **[H3](../shared.md#rented-before-on-the-core-now-9ba6aabf)** Rented before, on the Core now
 - **[Text](../shared.md#rented-before-984cc25e)** Rented before
 - **Item** OneDrive
@@ -64,53 +64,55 @@
 - **[Link](../shared.md#cryptgeon-009fb4d2)** Cryptgeon
 - **[Link](../shared.md#monetr-bc2f908f)** monetr
 - **H3** Wilfred checks the lease summary
-- **Text** Tamarind drafts a summary from the lease folder Wilfred connected to Companion Memory. Wilfred checks each point against the original lease.
+- **Text** Using his chosen local model, the agent drafts from the lease Wilfred connected to Companion Memory. Wilfred checks every point against the original.
 - **[Link](../shared.md#companion-memory-007f97ae)** Companion Memory
 - **[Text](../shared.md#scripted-fd4f9ff2)** Scripted
-- **Text** Tamarind: “Here is the summary. Please check it against the lease before you rely on it.”
+- **Text** Agent: “Here is the summary. Please check it against the lease before you rely on it.”
 - **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
 - **[Item](../shared.md#before-9bb72500)** Before
 - **Item** A new lease meant reading every page before Wilfred could judge what it said.
 - **[Item](../shared.md#now-fe18013d)** Now
-- **Item** Tamarind drafts a summary on the Core from the folder in Companion Memory. Wilfred reads the lease itself and corrects the draft.
+- **Item** Using Wilfred's chosen local model, the agent drafts from his connected lease. Wilfred checks the original and corrects the summary.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
-- **Item** Connect the lease folder to Companion Memory
-- **Item** Ask Tamarind for a first-pass summary
-- **Item** Check each point against the lease
+- **Item** Connect Wilfred's lease documents to Companion Memory
+- **Item** Request a first-pass summary with his chosen local model
+- **Item** Check each point against the original lease
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
-- **Text** Companion Memory gives OpenClaw and Hermes individual context from what you connect, and nothing is connected by default.
+- **Text** Companion Memory supplies context from connected documents to authorized agents. Nothing is connected by default.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** Two clients, two folders
-- **Text** When the firm's shared drive closed, Wilfred kept his two clients' folders in Nextcloud. Tamarind files the scanned letters, and Wilfred checks each one.
+- **Text** When the firm's shared drive closed, Wilfred kept his two clients' folders in Nextcloud. The agent files listed letters; Wilfred checks each one.
 - **[Link](../shared.md#nextcloud-337128aa)** Nextcloud
 - **[Text](../shared.md#alternative-to-onedrive-8fa0a970)** alternative to OneDrive
+- **Text** Requires Wilfred's authorized browser access to the client folders.
 - **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
 - **[Item](../shared.md#before-9bb72500)** Before
 - **Item** Wilfred's client folders lived in a OneDrive the firm ran, and the drive closed when he retired.
 - **[Item](../shared.md#now-fe18013d)** Now
-- **Item** Nextcloud keeps one folder per client on the Core. Tamarind files each scanned letter, and Wilfred opens it before it stays.
+- **Item** Nextcloud holds one folder per client. Through Wilfred's authorized browser session, the agent files the letters he lists; Wilfred checks every result.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
-- **[Item](../shared.md#create-a-folder-for-each-client-e38f4c37)** Create a folder for each client
-- **Item** Tell Tamarind which letters to file
-- **Item** Check each filed letter
+- **Item** Create a folder for each client
+- **Item** List the letters for the agent to file
+- **Item** Open and check each filed letter
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
-- **[Text](../shared.md#nextcloud-keeps-your-files-calendar-an-3b754d31)** Nextcloud keeps your files, calendar and contacts on your own Core, synced to your devices.
+- **Text** Nextcloud stores files on the Core and can sync them to connected devices.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** A backup on the study shelf
-- **Text** Duplicati encrypts the client folders before copying them to a local USB drive. Wilfred keeps the drive on the study shelf.
+- **Text** With the backup job configured, Duplicati encrypts the client folders and copies them to a USB drive. Wilfred keeps it on the study shelf.
 - **[Link](../shared.md#duplicati-def890a2)** Duplicati
 - **[Text](../shared.md#alternative-to-carbonite-183ad62a)** alternative to Carbonite
+- **Text** Client folders and USB destination need access setup; choose backup encryption.
 - **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
 - **[Item](../shared.md#before-9bb72500)** Before
 - **Item** Wilfred's client folders were copied to Carbonite, and the copy sat out of his sight.
 - **[Item](../shared.md#now-fe18013d)** Now
-- **Item** Duplicati encrypts the folders and copies them to a local USB drive. Wilfred keeps the drive on the Study shelf.
+- **Item** With folder and USB access configured, Duplicati runs Wilfred's encrypted backup. He checks the result and restores a file before shelving the drive.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
-- **Item** Choose the client folders
-- **Item** Pick the USB drive as the destination
-- **Item** Look at the drive each Friday
+- **Item** Choose accessible client folders and enable backup encryption
+- **Item** Select the accessible USB destination
+- **Item** Check the completed backup and restore a file
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
-- **[Text](../shared.md#duplicati-backs-up-your-files-with-enc-b34ba5be)** Duplicati backs up your files with encryption before they leave your Core.
+- **Text** Duplicati can encrypt backup jobs. Folder access and destinations need configuration; its settings encryption alone does not configure a backup.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **Text** The round table
 - **H3** Anwen adds to Wilfred’s outline
@@ -191,9 +193,9 @@
 - **[Text](../shared.md#kitchen-d98e82ae)** Kitchen
 - **[Link](../shared.md#start-with-a78c1dbf)** Start with
 - **[Link](../shared.md#anwen-7be5d071)** Anwen
-- **Text** Anwen cooks for the family and keeps the terrace. Her recipes, lists and photographs sit on the Core, and Fenugreek drafts the messages she approves.
-- **Text** Fenugreek
-- **Text** is Anwen’s Hermes agent. Drafts the messages Anwen lists and waits for her to send them.
+- **Text** Anwen cooks for the family and keeps the terrace. She plans meals, compares garden photos and reviews each message before sending it.
+- **[Text](../shared.md#hermes-agent-7d817284)** Hermes agent
+- **Text** . Drafts the messages Anwen lists and waits for her to send them.
 - **Text** Drafts only. Anwen reads each message and sends it herself.
 - **[H3](../shared.md#rented-before-on-the-core-now-9ba6aabf)** Rented before, on the Core now
 - **[Text](../shared.md#rented-before-984cc25e)** Rented before
@@ -242,71 +244,73 @@
 - **Item** Add what the pantry lacks
 - **Item** Let the others add to the list
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
-- **[Text](../shared.md#kitchenowl-is-a-shared-grocery-list-re-130a644d)** KitchenOwl is a shared grocery list, recipe book, meal planner and expense tracker for the household.
+- **Text** KitchenOwl is a shared grocery list, recipe book, meal planner and expense tracker for the household.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** What can Anwen make with rhubarb?
 - **Text** Anwen links recipes to ingredients in her Logseq notebook. At the range, she searches for rhubarb and finds her pudding recipes.
 - **[Link](../shared.md#logseq-56b4324f)** Logseq
 - **[Text](../shared.md#alternative-to-notion-a122890a)** alternative to Notion
+- **Text** The graph's storage location depends on Anwen's client setup.
 - **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
 - **[Item](../shared.md#before-9bb72500)** Before
 - **Item** Anwen's recipes were scattered across a Notion page, a few texts and a card box.
 - **[Item](../shared.md#now-fe18013d)** Now
-- **Item** Logseq writes each recipe as a Markdown page on the Core, with links between the pages and a daily journal.
+- **Item** Anwen links recipe pages to ingredient notes in Logseq. Searching rhubarb brings her pudding recipes together.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
-- **Item** Start a page for the stew
+- **Item** Start a page for the pudding
 - **Item** Link the ingredients on the page
-- **Item** Search an ingredient to find the dishes
+- **Item** Search rhubarb to find her pudding recipes
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
-- **[Text](../shared.md#logseq-lets-you-write-notes-and-a-dail-25c8c0c2)** Logseq lets you write notes and a daily journal in plain Markdown files.
+- **Text** Logseq links notes and supports a daily journal. File format and storage location depend on the graph and client in use.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
-- **H3** Fenugreek drafts the invitation
-- **Text** Fenugreek drafts a message inviting the neighbours to Saturday's plant swap on the terrace. Anwen reads it, changes a word and sends it herself.
+- **H3** Anwen checks the invitation
+- **Text** Using Anwen's details, the agent drafts Saturday's plant-swap invitation for the neighbors. Anwen reads it, changes a word and sends it herself.
 - **[Link](../shared.md#hermes-66e0988d)** Hermes
 - **[Text](../shared.md#scripted-fd4f9ff2)** Scripted
-- **Text** Fenugreek: “Here is a draft for the neighbours. Please read it before you send it.”
+- **Text** Agent: “Here is a draft for the neighbors. Please read it before you send it.”
 - **[Text](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
 - **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
 - **[Item](../shared.md#before-9bb72500)** Before
 - **Item** Every invitation was typed out by hand on Anwen's phone.
 - **[Item](../shared.md#now-fe18013d)** Now
-- **Item** Fenugreek runs in a sandbox on the Core and replies through the messaging app Anwen picked. Those messages travel through that chat service.
+- **Item** Hermes drafts from the details Anwen supplies through her chosen chat app. She checks the invitation and sends it; messages travel through that service.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
-- **Item** Ask Fenugreek for a draft
-- **Item** Read it and change a word
-- **Item** Send it herself
+- **Item** Supply the plant-swap details for a draft
+- **Item** Read the invitation and change a word
+- **Item** Send the invitation herself
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
-- **[Text](../shared.md#hermes-runs-in-its-own-sandbox-on-your-09c550c2)** Hermes runs in its own sandbox on your Core and talks to you through the messaging platform you pick.
+- **Text** Hermes runs on the Core and can draft through configured messaging channels. Messages use the selected chat service.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** The school run joins the calendar
-- **Text** Anwen puts the school run, the dentist and the plant swap on one calendar in Baikal. Wilfred's phone shows the same week.
+- **Text** Anwen adds the school run, dentist and plant swap in her calendar app synced through Baikal. Wilfred's phone shows the same week.
 - **[Link](../shared.md#baikal-80f2c434)** Baikal
 - **[Text](../shared.md#alternative-to-google-calendar-6ba3f604)** alternative to Google Calendar
+- **Text** Both phones need compatible calendar clients connected to the same Baikal calendar.
 - **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
 - **[Item](../shared.md#before-9bb72500)** Before
 - **Item** Anwen kept the family's dates in Google Calendar and copied them to Wilfred by hand.
 - **[Item](../shared.md#now-fe18013d)** Now
-- **Item** Baikal is a small CalDAV and CardDAV server on the Core. The phones read the one family calendar from it.
+- **Item** Baikal hosts the family calendar on the Core. Anwen and Wilfred's connected calendar apps show the same dates.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
-- **Item** Add the Core's calendar to each phone
+- **Item** Connect both calendar apps to the Core's shared calendar
 - **Item** Enter the school run and the dentist
-- **Item** Let Wilfred's phone read the same week
+- **Item** Check that both phones show the same week
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
-- **[Text](../shared.md#baikal-is-a-small-caldav-and-carddav-s-df88e52f)** Baikal is a small CalDAV and CardDAV server for your calendars and contacts.
+- **Text** Baikal is a CalDAV and CardDAV server. Compatible calendar and contacts apps connect to its calendars and address books.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[Text](../shared.md#out-on-the-terrace-c3441297)** Out on the terrace
 - **H3** Three springs in the herb garden
-- **Text** Each April, Anwen takes a picture of the same patch of thyme. She compares three years of growth in LibrePhotos albums organised by date.
+- **Text** Each April, Anwen takes a picture of the same patch of thyme. She compares three years of growth in LibrePhotos albums organized by date.
 - **[Link](../shared.md#librephotos-76dd3f37)** LibrePhotos
 - **[Text](../shared.md#alternative-to-icloud-photos-b84c99ac)** alternative to iCloud Photos
 - **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
 - **[Item](../shared.md#before-9bb72500)** Before
 - **Item** The planter's pictures were in iCloud Photos, mixed with everything else on Anwen's phone.
 - **[Item](../shared.md#now-fe18013d)** Now
-- **Item** LibrePhotos keeps the photos on the Core and builds albums by date and place. Anwen opens the April album and finds all three years side by side.
+- **Item** Anwen adds the terrace photos to LibrePhotos on the Core. She selects April pictures across three years and compares the thyme's growth.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
 - **Item** Add the photos to LibrePhotos
-- **Item** Open the album sorted by date
+- **Item** Select April photos from all three years
 - **Item** Compare the thyme year by year
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
 - **Text** LibrePhotos finds photos by face, object and place, with albums built by date and location.
@@ -330,20 +334,21 @@
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[Text](../shared.md#out-on-the-terrace-c3441297)** Out on the terrace
 - **H3** Whose turn to water the pots?
-- **Text** Anwen checks the rota in Donetick. After watering the pots, Wilfred taps the tag on the can with his phone to mark the job done.
+- **Text** Anwen checks the rota in Donetick. After watering, Wilfred taps the can's configured task tag with his compatible phone to mark it done.
 - **[Link](../shared.md#donetick-51d1f15f)** Donetick
 - **[Text](../shared.md#alternative-to-tody-077bc7e9)** alternative to Tody
+- **Text** Requires a programmed NFC task tag, a compatible phone and access to Donetick.
 - **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
 - **[Item](../shared.md#before-9bb72500)** Before
 - **Item** Anwen's chores were in Tody, and the terrace jobs lived on a chart nobody updated.
 - **[Item](../shared.md#now-fe18013d)** Now
-- **Item** Donetick assigns each job and its turn on the Core, and a tag on the can marks it done.
+- **Item** Donetick tracks turns for the terrace jobs. After watering, Wilfred scans the configured task tag with a compatible phone to record completion.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
-- **Item** Add the terrace jobs and who has them
-- **Item** Stick a tag on the watering can
-- **Item** Tap it to mark the job done
+- **Item** Assign the terrace jobs and their turns
+- **Item** Program the can's NFC tag with the watering task link
+- **Item** Scan with a compatible phone and check completion
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
-- **Text** Donetick assigns and tracks household chores and recurring tasks, with NFC tag completion.
+- **Text** Donetick supports recurring chores and NFC completion. Tags need a configured task action and a compatible phone with server access.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[Text](../shared.md#p-5c62e091)** P
 - **[H2](../shared.md#petra-d2bfbb71)** Petra
@@ -364,36 +369,38 @@
 - **[Link](../shared.md#razzia-fe1e44e9)** Razzia
 - **[Link](../shared.md#excalidraw-70eabea3)** Excalidraw
 - **H3** One more chapter for Petra
-- **Text** Petra used Apple Books on one tablet. Now she opens a book from the family’s Core in Koodo Reader and turns on read-aloud.
+- **Text** Petra opens a family ebook in Koodo Reader's connected library on the Core. She chooses a reading voice and listens to another chapter.
 - **[Link](../shared.md#koodo-reader-d473d3e0)** Koodo Reader
 - **[Text](../shared.md#alternative-to-apple-books-7c863a32)** alternative to Apple Books
+- **Text** Requires a connected Core data source and a supported reading voice.
 - **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
 - **[Item](../shared.md#before-9bb72500)** Before
 - **Item** Petra's picture books lived in Apple Books, on one tablet.
 - **[Item](../shared.md#now-fe18013d)** Now
-- **Item** Koodo Reader opens the family's own ebooks in a browser, with notes, highlights and read-aloud. The library sits on the Core.
+- **Item** Koodo Reader opens the family's ebooks from its connected Core library. Petra chooses a supported voice for read-aloud.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
-- **Item** Open Koodo Reader in a browser
-- **Item** Pick the book
-- **Item** Turn on read-aloud
+- **Item** Connect Koodo Reader to the Core's ebook data source
+- **Item** Pick a family ebook
+- **Item** Choose an available voice and start read-aloud
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
-- **Text** Koodo Reader reads ebooks in your browser, with notes, highlights and text-to-speech, and your library lives on your Core.
+- **Text** Koodo Reader supports server-connected libraries and read-aloud. Books need a working data-source connection; voices can use local or online services.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** Petra cuts out a cough
-- **Text** Petra records her own story on the tablet. She trims the cough at the start in AudioMass and saves the edited file to her folder on the Core.
+- **Text** Petra records her story on the tablet and trims a cough in AudioMass. She exports the edit, then saves it to her chosen folder.
 - **[Link](../shared.md#audiomass-1ea23e04)** AudioMass
 - **[Text](../shared.md#alternative-to-twistedwave-ff1da698)** alternative to TwistedWave
+- **Text** AudioMass exports in the browser; saving to a Core folder is a separate step.
 - **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
 - **[Item](../shared.md#before-9bb72500)** Before
 - **Item** Petra's first recordings were TwistedWave files on Wilfred's old laptop.
 - **[Item](../shared.md#now-fe18013d)** Now
-- **Item** AudioMass opens in a browser tab served from the Core. Petra cuts, fades and exports, and the file goes where she chooses.
+- **Item** AudioMass edits the recording in Petra's browser. She exports the result, then saves it to her chosen folder.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
-- **Item** Open the recording in AudioMass
+- **Item** Open Petra's recording in AudioMass
 - **Item** Cut the cough at the start
-- **Item** Export to her folder on the Core
+- **Item** Export, then save the file to her chosen folder
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
-- **[Text](../shared.md#audiomass-edits-audio-in-a-browser-tab-575432cd)** AudioMass edits audio in a browser tab: cut, fade, normalise and export.
+- **Text** AudioMass cuts, fades and exports audio in the browser. Saving an export to a Core folder requires a separate file transfer.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[Text](../shared.md#the-living-room-82bbccbc)** The living room
 - **H3** Petra writes the family quiz
@@ -438,15 +445,15 @@
 - **Text** Over morning tea, the family watches a clip from the terrace camera. Frigate saved it on the Core. A fox noses around the planters.
 - **[Link](../shared.md#frigate-744634a2)** Frigate
 - **[Text](../shared.md#alternative-to-nest-cam-b8ffc878)** alternative to Nest Cam
-- **Text** Frigate needs IP cameras, which are not part of the Core.
+- **Text** Frigate needs a configured IP camera; cameras aren't included with the Core.
 - **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
 - **[Item](../shared.md#before-9bb72500)** Before
 - **Item** The terrace had no camera of its own, and the fox was known only by what it left in the planters.
 - **[Item](../shared.md#now-fe18013d)** Now
-- **Item** Frigate stores the clips on the Core and tags the ones where something moved, so Anwen can watch the fox in the morning.
+- **Item** With recording enabled, Frigate keeps the terrace clips on the Core. Over morning tea, the family spots the fox by the planters.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
-- **Item** Point Frigate at the terrace camera
-- **Item** Let it keep a clip when something moves
+- **Item** Connect the compatible terrace camera to Frigate
+- **Item** Enable recording for movement at the planters
 - **Item** Watch the morning's clips over tea
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
 - **Text** Frigate is a local video recorder with object detection for your IP cameras.
@@ -462,7 +469,7 @@
 - **[Item](../shared.md#now-fe18013d)** Now
 - **Item** PairDrop sends files between phones, tablets and laptops on the same Wi-Fi, in a browser tab on each.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
-- **Item** Open PairDrop on both devices
+- **[Item](../shared.md#open-pairdrop-on-both-devices-a018a5e0)** Open PairDrop on both devices
 - **Item** Pick the photo
 - **Item** Send it to the other device
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
@@ -470,27 +477,28 @@
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[Text](../shared.md#the-kitchen-c1fe1d9c)** The kitchen
 - **H3** The kitchen password note comes down
-- **Text** The family moves the Wi-Fi password and energy account details into VaultWarden on the Core. The handwritten note by the fridge comes down.
+- **Text** The family shares Wi-Fi and energy account passwords through a VaultWarden collection on the Core. The note by the fridge comes down.
 - **[Link](../shared.md#vaultwarden-579e4d52)** VaultWarden
 - **[Text](../shared.md#alternative-to-lastpass-02d3bdf0)** alternative to LastPass
+- **Text** Grant both vault accounts access; connect compatible clients to the Core's vault server.
 - **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
 - **[Item](../shared.md#before-9bb72500)** Before
 - **Item** The passwords lived on a note by the fridge and in a LastPass account that only Wilfred understood.
 - **[Item](../shared.md#now-fe18013d)** Now
-- **Item** VaultWarden keeps each password in a vault on the Core, and Wilfred and Anwen both open it from their phones.
+- **Item** VaultWarden keeps shared household entries on the Core. Wilfred and Anwen sign in with their vault accounts, each granted access to the collection.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
-- **Item** Move each password into the vault
-- **Item** Add the vault to both phones
-- **Item** Take the note off the fridge
+- **Item** Connect compatible clients to the Core's vault server
+- **Item** Share household entries in a collection with both accounts
+- **Item** Check access before removing the fridge note
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
-- **Text** VaultWarden stores every password in a vault you host.
+- **Text** VaultWarden serves compatible password-manager clients. Shared collections grant chosen accounts access to selected entries; a personal vault is not automatically shared.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[H2](../shared.md#a-day-in-the-house-1c4cced5)** A day in the house
 - **[Text](../shared.md#one-ordinary-day-in-the-order-it-happe-119b37f8)** One ordinary day, in the order it happens. Each line opens the moment above.
 - **[H3](../shared.md#morning-e9376a28)** Morning
 - **[Item](../shared.md#w-fcb5f40d)** W
 - **[Text](../shared.md#wilfred-43a00c80)** Wilfred
-- **Text** Wilfred starts the day with Tamarind's first read of a lease.
+- **Text** Wilfred checks a first-pass lease summary against the original.
 - **Link** Wilfred checks the lease summary
 - **[Item](../shared.md#a-559aead0)** A
 - **[Text](../shared.md#anwen-7be5d071)** Anwen
@@ -499,7 +507,7 @@
 - **[H3](../shared.md#midday-66c33cf7)** Midday
 - **[Item](../shared.md#w-fcb5f40d)** W
 - **[Text](../shared.md#wilfred-43a00c80)** Wilfred
-- **Text** A client calls round and signs at the table.
+- **Text** A client visits and signs at the table.
 - **Link** Wilfred passes the tablet
 - **[H3](../shared.md#afternoon-fb847b43)** Afternoon
 - **[Item](../shared.md#w-fcb5f40d)** W
@@ -662,7 +670,7 @@
 - **[Link](../shared.md#next-family-540b4600)** Next family
 - **[Link](../shared.md#the-rademaker-family-c0e1a91b)** The Rademaker family
 - **[H2](../shared.md#signoff-text)** UnCloud your life.
-- **Text** Your letters, recipes and family photographs can sit on a Companion Core at home. Browse the Companion Hub store and pick your first apps.
+- **Text** Your family has letters to file, recipes to find and photographs to keep. See how a Companion Core could help.
 - **[Link](../shared.md#compare-alternatives)** Compare alternatives
 - **[Link](../shared.md#core-cta)** See Companion Core
 - **[Link](../shared.md#open-the-picture-at-full-size-f0d3b002)** Open the picture at full size
@@ -777,7 +785,7 @@
 - **aria-label** Watch this moment, What can Anwen make with rhubarb?
 - **[aria-label](../shared.md#hermes-on-companion-hub-opens-in-a-new-c80a0ba2)** Hermes on Companion Hub (opens in a new tab)
 - **[alt](../shared.md#hermes-logo-e05baf22)** Hermes logo
-- **aria-label** Watch this moment, Fenugreek drafts the invitation
+- **aria-label** Watch this moment, Anwen checks the invitation
 - **[aria-label](../shared.md#baikal-on-companion-hub-opens-in-a-new-ed54b178)** Baikal on Companion Hub (opens in a new tab)
 - **[alt](../shared.md#baikal-logo-c4526032)** Baikal logo
 - **aria-label** Watch this moment, The school run joins the calendar

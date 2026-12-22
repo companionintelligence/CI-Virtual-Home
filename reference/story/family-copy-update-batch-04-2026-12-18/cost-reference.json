@@ -1,0 +1,157 @@
+{
+  "basis": "Same historical comparison used for the first review packet: modeled indoor room rectangles at the NAHB 2024 survey ratio. Union rectangles per level to avoid double counts; exclude garages and exterior rooms. Rounded to USD 10,000. Not a current quote, property value, household income or fixed narrative fact. Land, local conditions and unmodeled space are excluded.",
+  "benchmark": {
+    "constructionUSD": 428215,
+    "finishedSqFt": 2647,
+    "year": 2024,
+    "source": "https://www.nahb.org/-/media/NAHB/news-and-economics/docs/housing-economics-plus/special-studies/2025/special-study-cost-of-constructing-a-home-2024-january-2025.pdf"
+  },
+  "homes": [
+    {
+      "slug": "kamau",
+      "family": "Kamau",
+      "house": "gardennook",
+      "home": "Garden Nook",
+      "stops": 24,
+      "batch": 4,
+      "status": "Queued",
+      "report": null,
+      "interiorAreaM2": 136.3,
+      "interiorAreaSqFt": 1467,
+      "illustrative2024ConstructionUSD": 240000,
+      "includedRooms": [
+        "l1/Entry",
+        "l1/Kitchen",
+        "l1/Dining",
+        "l1/Garden Nook",
+        "l1/Living Room",
+        "l1/Bathroom",
+        "l1/Playroom",
+        "l1/Bedroom & Nursery"
+      ],
+      "excludedRooms": [
+        "l1/Front Porch"
+      ]
+    },
+    {
+      "slug": "petrov",
+      "family": "Petrov",
+      "house": "newcrest",
+      "home": "Newcrest House",
+      "stops": 23,
+      "batch": 4,
+      "status": "Queued",
+      "report": null,
+      "interiorAreaM2": 330.35,
+      "interiorAreaSqFt": 3556,
+      "illustrative2024ConstructionUSD": 580000,
+      "includedRooms": [
+        "l1/Family Room & Kitchenette",
+        "l1/Dressing",
+        "l1/Dining",
+        "l1/Bath",
+        "l1/Primary Bedroom",
+        "l1/Nursery",
+        "l1/Laundry",
+        "l1/Garden Lamp",
+        "l2/Living Room",
+        "l2/Kitchen",
+        "l2/Kitchen Steps",
+        "l2/Dining Nook",
+        "l2/Hall",
+        "l2/Entry Vestibule",
+        "l2/Powder Room",
+        "l3/Loft"
+      ],
+      "excludedRooms": []
+    },
+    {
+      "slug": "cardoso",
+      "family": "Cardoso",
+      "house": "starter18k",
+      "home": "Grey Starter Cottage",
+      "stops": 24,
+      "batch": 4,
+      "status": "Queued",
+      "report": null,
+      "interiorAreaM2": 115.25,
+      "interiorAreaSqFt": 1241,
+      "illustrative2024ConstructionUSD": 200000,
+      "includedRooms": [
+        "l1/Living Room",
+        "l1/Kitchen",
+        "l1/Dining",
+        "l1/Entry Vestibule",
+        "l1/Bathroom",
+        "l1/Family Bedroom",
+        "l1/Kids Zone"
+      ],
+      "excludedRooms": []
+    },
+    {
+      "slug": "whitaker",
+      "family": "Whitaker",
+      "house": "familyhome",
+      "home": "Yellow Family Home",
+      "stops": 24,
+      "batch": 4,
+      "status": "Queued",
+      "report": null,
+      "interiorAreaM2": 179.08,
+      "interiorAreaSqFt": 1928,
+      "illustrative2024ConstructionUSD": 310000,
+      "includedRooms": [
+        "l1/Entry & Stair Hall",
+        "l1/Living Room",
+        "l1/Kitchen",
+        "l1/Dining Room",
+        "l1/Playroom",
+        "l1/Mudroom",
+        "l1/Powder Room",
+        "l1/Veranda",
+        "l1/Path Lights",
+        "l2/Kids' Bedroom",
+        "l2/Nursery",
+        "l2/Family Bathroom",
+        "l2/Upper Hall",
+        "l2/Primary Bedroom",
+        "l2/Primary Ensuite"
+      ],
+      "excludedRooms": [
+        "l1/Wrap Porch",
+        "l1/Back Porch"
+      ]
+    },
+    {
+      "slug": "hovsepian",
+      "family": "Hovsepian",
+      "house": "bghouse-olcia",
+      "home": "Twin Gable House",
+      "stops": 24,
+      "batch": 4,
+      "status": "Queued",
+      "report": null,
+      "interiorAreaM2": 182.8,
+      "interiorAreaSqFt": 1968,
+      "illustrative2024ConstructionUSD": 320000,
+      "includedRooms": [
+        "l1/Mud Room",
+        "l1/Lower Hall",
+        "l1/Primary Bedroom",
+        "l1/Primary Bath",
+        "l1/Laundry",
+        "l1/Family Room",
+        "l1/Lower Bath",
+        "l1/Guest Bedroom",
+        "l2/Living & Dining",
+        "l2/Kitchen",
+        "l2/Stair Hall",
+        "l2/Entry Hall",
+        "l2/Study"
+      ],
+      "excludedRooms": [
+        "l1/Garage"
+      ]
+    }
+  ]
+}

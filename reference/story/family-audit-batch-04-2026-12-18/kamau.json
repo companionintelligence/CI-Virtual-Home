@@ -1,0 +1,600 @@
+{
+  "family": "kamau",
+  "home": "Garden Nook",
+  "sourceHome": "gardennook",
+  "overview": "A warm, credible young-family story: Wanjiru develops and rehearses a talk, Juma keeps garden and household records, and both parents care for Zuri. The room-led examples need targeted copy changes, not a new plot or different apps. Remove the two authored digital identities; correct literal disk/fridge-list references unsupported by the captures, the watering decision, the seedling-request logic and the closing invitation. Treat connected devices, backup access and the selected ebook storage/licence as setup verification. All 24 stops, ten derived cuts, two character ads and the eight-beat film selection were reviewed independently of automation Keep labels.",
+  "strengths": [
+    "The software demo, supplied sketch points, human rewrite and edited rehearsal form a coherent talk-development thread suited to Wanjiru’s established work. No automatic Excalidraw-to-agent access is claimed.",
+    "Juma’s gardening and household tasks fit his stated role without inferring a cultural biography. Grocy pantry checking and manual additions to KitchenOwl are sensible separate actions, not a claimed integration.",
+    "Both parents participate warmly in setup, the album and shared calendar. First run is a phase heading; collective setup and outro do not require room-beat attribution rules.",
+    "The actual rattan chair and lamp, trestle table, fridge/range/counter, crib, pergola and patio support the principal locations. The author correctly avoids inventing a nook desk, TV or kitchen island.",
+    "Agent jobs and limits already bound drafts to user-supplied inputs and human rewriting or posting. Preserve those limits, the installation disclosure and all three chat-service notes.",
+    "Comparisons remain specific to albums, Git hosting, backups, notes, audio editing and household records. No household saving figure, energy saving, paid-feature equivalence or automatic service migration is promised."
+  ],
+  "sources": [
+    {
+      "label": "Duplicati: restoring files",
+      "url": "https://docs.duplicati.com/getting-started/restoring-files",
+      "verifies": "Restoration needs an accessible backup destination and, for encrypted backups, its passphrase. This supports the task in living-backup; it does not establish a configured backup job, accessible source/destination disk, key or successful restore in this installation."
+    },
+    {
+      "label": "Home Assistant: scenes",
+      "url": "https://www.home-assistant.io/docs/scene/",
+      "verifies": "Scenes apply chosen states to configured entities, supporting the one-tap lamp/plug premise. Device compatibility, entity setup, the local integration path and n8n credentials/scheduling still require verification; a modelled lamp is not a connected entity."
+    },
+    {
+      "label": "n8n: privacy",
+      "url": "https://docs.n8n.io/privacy-and-security/privacy.md",
+      "verifies": "Self-hosted workflow payloads and credentials are not collected as n8n telemetry; telemetry is enabled by default and can be disabled. This distinguishes local workflow execution from a blanket claim that all data stays on the Core. It does not establish the configured destinations of this household’s workflow."
+    },
+    {
+      "label": "Koodo Reader: Docker deployment",
+      "url": "https://koodoreader.com/en/document/deploy-docker",
+      "verifies": "The web frontend defaults to browser storage; Docker can provide server storage when enabled and selected as the data source, with suitable credentials/origins. The sibling Hub package enables that server and mounts uploads, so Core storage is supported rather than a product failure. Selection, uploads and persistence remain unverified."
+    },
+    {
+      "label": "Koodo Reader: FAQ",
+      "url": "https://koodoreader.com/en/faq",
+      "verifies": "The current FAQ distinguishes optional cloud Koodo Sync and states that web/desktop synchronization stops after a trial without upgrading. Check the installed image’s applicable sync/data-source licence before promising Core-backed library storage as an included free feature; basic ebook reading and a configured Docker data source are distinct."
+    },
+    {
+      "label": "HortusFox: upstream README",
+      "url": "https://github.com/danielbrendel/hortusfox-web",
+      "verifies": "Plant management covers custom locations, notes/logs and history, supporting Juma’s saved garden journal and planting decision. It is not limited to indoor decorative plants and does not diagnose a planting site or prove these records exist."
+    },
+    {
+      "label": "RHS: growing peace lilies",
+      "url": "https://www.rhs.org.uk/plants/peace-lilies/how-to-grow-peace-lilies",
+      "verifies": "Watering should follow a check that the top compost has dried; brown leaves can also arise from overwatering or dry air. A brown leaf plus ten days since watering is insufficient by itself. This supports adding Juma’s soil check, not a new sensor or app diagnosis."
+    }
+  ],
+  "findings": [
+    {
+      "id": "kamau-01",
+      "priority": "P1",
+      "location": "members[].companion; ftue-pick; ftue-hello; nook-rowan; garden-seeds; dialogue; derived scene 08 and film",
+      "issue": "The authored source still assigns two agents personal names and personality traits. Those names reach popup titles/bodies and the introductory say line; generic UI agent labels do not remove this source identity. Operational jobs and human approval limits are already sound.",
+      "recommendation": "Remove companion name and personality fields entirely. Use each person’s agent or Hermes where appropriate in titles, bodies and dialogue; remove the self-introduction by personal name. Keep runtime, voice, memory, bounded jobs/limits, human names and real product names. Preserve legacy beat IDs, especially nook-rowan, all speaker/approval IDs and the chat-service disclosures. Regenerate affected derived text later.",
+      "evidence": [
+        "content/families/kamau.json:28",
+        "content/families/kamau.json:31",
+        "content/families/kamau.json:50",
+        "content/families/kamau.json:53",
+        "content/families/kamau.json:226",
+        "content/families/kamau.json:257",
+        "content/families/kamau.json:263",
+        "content/families/kamau.json:456",
+        "content/families/kamau.json:804",
+        "reference/story/family-audit-batch-04-2026-12-18/script-snapshot.json:1280"
+      ]
+    },
+    {
+      "id": "kamau-02",
+      "priority": "P2",
+      "location": "living-backup capability/body; author note about Duplicati; derived scene 05",
+      "issue": "The encrypted restore is a supported Duplicati task, but the source makes its disk literally sit beside the Core. The inspected console close-up shows the Core and a blue dish, with no identifiable backup disk. Separately, the sibling compose declares only Duplicati state under /data, not the household source or local backup disk; installed mounts, a completed encrypted backup and the key are unverified. Naming a disk to satisfy a catalog caveat is not setup evidence.",
+      "recommendation": "Keep the deleted-folder recovery motivation and existing Backblaze mapping. Remove the unsupported beside-the-Core location; refer to a configured local backup disk without implying the visible console proves it. Use a concise note to condition restoration on an accessible completed backup and retained key, and verify source/destination access separately. Do not promise automatic protection of every app or successful restoration from installation alone.",
+      "evidence": [
+        "content/families/kamau.json:313",
+        "content/families/kamau.json:323",
+        "content/families/kamau.json:878",
+        "../CI-Marketplace/apps/duplicati/docker-compose.json:12",
+        "content/houses/gardennook.json:2011",
+        "reference/story/family-audit-batch-04-2026-12-18/script-snapshot.json:1190",
+        "/home/liam/Desktop/Featured family script review/Batch 04 - 2026-12-18/screenshots/kamau/frames.json:564",
+        "/home/liam/Desktop/Featured family script review/Batch 04 - 2026-12-18/screenshots/kamau/08-desktop.jpg"
+      ]
+    },
+    {
+      "id": "kamau-03",
+      "priority": "P2",
+      "location": "living-out and nook-flow; derived scenes 06–07",
+      "issue": "A Home Assistant scene and an n8n weekday trigger are plausible, but compatible connected lamps/plug, their entities, credentials and local scheduling are not established. The visible lamps and kitchen kettle do not prove smart-device control. Home Assistant itself needs no cloud account; the current sentence can nevertheless overextend that fact to unspecified device integrations. The Hub package lacks default direct USB/Bluetooth/D-Bus access.",
+      "recommendation": "Keep the same lamps, kettle-plug task and office-hours routine. Scope actions to compatible devices already connected in Home Assistant, with the scene/workflow configured. If retaining the no-cloud-account distinction, tie it to Home Assistant and the chosen local device route. Put brief setup qualifications in existing text/notes; do not add controls, hardware, a demo or energy-saving claims. Verify integration credentials, device entities and schedule timezone rather than declaring these apps defective.",
+      "evidence": [
+        "content/families/kamau.json:343",
+        "content/families/kamau.json:354",
+        "content/families/kamau.json:407",
+        "content/families/kamau.json:421",
+        "content/story/catalog-apps.json:1277",
+        "../CI-Marketplace/apps/home-assistant/docker-compose.json:6",
+        "../CI-Marketplace/apps/home-assistant/docker-compose.json:28",
+        "reference/story/family-audit-batch-04-2026-12-18/script-snapshot.json:1220",
+        "reference/story/family-audit-batch-04-2026-12-18/script-snapshot.json:1250",
+        "/home/liam/Desktop/Featured family script review/Batch 04 - 2026-12-18/screenshots/kamau/09-desktop.jpg",
+        "/home/liam/Desktop/Featured family script review/Batch 04 - 2026-12-18/screenshots/kamau/11-mobile.jpg"
+      ]
+    },
+    {
+      "id": "kamau-04",
+      "priority": "P2",
+      "location": "nook-flow capability, inherited from app catalog",
+      "issue": "The capability says workflows keep the data on the Core without limiting that claim to the lamp workflow. It inherits the catalog’s broad residence wording. The actual popup and derived cut describe only the local workflow and do not make that blanket claim. n8n’s telemetry is separate from workflow payloads, and connected nodes can contact their configured destinations; the sibling package does not explicitly disable diagnostics.",
+      "recommendation": "Replace the inherited capability with a task-specific description of running the configured lamp workflow on the Core. Avoid all-data or zero-network language. Preserve the useful n8n-to-Home Assistant explanation and existing app/service metadata; no unrelated SaaS comparison or public telemetry tutorial is needed.",
+      "evidence": [
+        "content/families/kamau.json:410",
+        "content/families/kamau.json:421",
+        "content/story/catalog-apps.json:4757",
+        "../CI-Marketplace/apps/n8n/docker-compose.json:9",
+        "reference/story/family-audit-batch-04-2026-12-18/script-snapshot.json:1250"
+      ]
+    },
+    {
+      "id": "kamau-05",
+      "priority": "P2",
+      "location": "dining-plant",
+      "issue": "A brown leaf and the last watering date lead straight to watering. Neither establishes that the soil needs water; brown leaves have several causes. The dining plant exists, but no brown-leaf change is discernible in the inspected frame. Memos is a manual journal, not a moisture sensor or diagnosis.",
+      "recommendation": "Have Juma consult his saved watering date, check the soil, and water only if it is dry before recording the action. Use the existing peace lily without depending on a visibly brown leaf. Keep the date-checking purpose, Memos/Google Keep mapping and current dining scene.",
+      "evidence": [
+        "content/families/kamau.json:550",
+        "content/families/kamau.json:562",
+        "content/houses/gardennook.json:1365",
+        "/home/liam/Desktop/Featured family script review/Batch 04 - 2026-12-18/screenshots/kamau/frames.json:1131",
+        "/home/liam/Desktop/Featured family script review/Batch 04 - 2026-12-18/screenshots/kamau/15-desktop.jpg"
+      ]
+    },
+    {
+      "id": "kamau-06",
+      "priority": "P3",
+      "location": "kitchen-list; derived scene 03; selected film kitchen beat",
+      "issue": "The source explicitly copies from a fridge list, but the full kitchen frame and mobile contact sheet show an unmarked fridge, range and counter, with no visible list prop. A shared KitchenOwl list is a good household task; the literal physical source is the unsupported detail, not the offscreen parents or phones.",
+      "recommendation": "Keep Juma adding the same shopping items and Wanjiru seeing the shared list. Phrase the motivation as making or checking their shopping list at the fridge, without claiming to read a visible paper list. Preserve the fridge anchor, KitchenOwl and film selection; do not add a list prop or device interaction.",
+      "evidence": [
+        "content/families/kamau.json:581",
+        "content/families/kamau.json:594",
+        "content/houses/gardennook.json:549",
+        "reference/story/family-audit-batch-04-2026-12-18/script-snapshot.json:1136",
+        "/home/liam/Desktop/Featured family script review/Batch 04 - 2026-12-18/screenshots/kamau/frames.json:1212",
+        "/home/liam/Desktop/Featured family script review/Batch 04 - 2026-12-18/screenshots/kamau/16-desktop.jpg"
+      ]
+    },
+    {
+      "id": "kamau-07",
+      "priority": "P2",
+      "location": "garden-read capability/body; inherited Koodo Reader storage premise",
+      "issue": "Core-backed ebook storage is a configured possibility, not the default consequence of opening the self-hosted web reader. Importantly, this Hub compose enables the HTTP data source and OPDS, supplies origins/credentials and persists /app/uploads, so it must not be described as merely an unbacked static reader. The selected data source, successful persisted upload, installed version and applicable sync/licence remain unverified. Current upstream documentation distinguishes browser storage, Docker storage and optional cloud sync.",
+      "recommendation": "Retain Wanjiru’s programming-book break and existing Kindle comparison. Scope Core storage to her configured Docker library or use a concise existing note explaining that the Core data source must be selected. Verify the installed image’s storage/sync licence and persistence before implying it is included at no further cost. Basic reading needs no broader paid-feature promise; do not invent an app failure, DRM conversion or a new storage service.",
+      "evidence": [
+        "content/families/kamau.json:756",
+        "content/families/kamau.json:774",
+        "content/story/catalog-apps.json:6481",
+        "../CI-Marketplace/apps/koodo-reader/docker-compose.json:12",
+        "../CI-Marketplace/apps/koodo-reader/docker-compose.json:36",
+        "../CI-Marketplace/apps/koodo-reader/docker-compose.json:43",
+        "/home/liam/Desktop/Featured family script review/Batch 04 - 2026-12-18/screenshots/kamau/frames.json:1617",
+        "/home/liam/Desktop/Featured family script review/Batch 04 - 2026-12-18/screenshots/kamau/21-mobile.jpg"
+      ]
+    },
+    {
+      "id": "kamau-08",
+      "priority": "P3",
+      "location": "garden-swap",
+      "issue": "The opening states that two neighbours ask for the last tomato seedling, then resolves the conflict by saying the first wanted peppers. It is unclear whether the list corrects Juma’s recollection or changes an actual request. Baserow suits a small request table; the problem is the stated sequence.",
+      "recommendation": "Make the apparent clash a mistaken recollection before Juma checks the list: one recorded request is for peppers and the remaining tomato can go to the other neighbour. Keep his human check/posting responsibility, existing people count, crops, Baserow and front-garden scene. Do not imply Baserow negotiated or contacted anyone.",
+      "evidence": [
+        "content/families/kamau.json:828",
+        "content/families/kamau.json:840"
+      ]
+    },
+    {
+      "id": "kamau-09",
+      "priority": "P2",
+      "location": "closing.body versus closing.cta",
+      "issue": "The closing invites browsing the Companion Hub store and picking apps, but its sole button is See Companion Core and links to https://ci.computer/core. This is a concrete invitation/destination mismatch even without a privacy or price claim. The separate outro card’s family summary is sound.",
+      "recommendation": "Keep the existing button label and destination. End the closing body by inviting exploration of Companion Core for this household’s photos, code and garden notes. Do not add another CTA or type the engine-added signoff into the source. Preserve the warm outro and named human participation.",
+      "evidence": [
+        "content/families/kamau.json:862",
+        "content/families/kamau.json:868",
+        "content/families/kamau.json:870",
+        "content/families/kamau.json:871"
+      ]
+    }
+  ],
+  "stops": [
+    {
+      "id": "ftue-delivery",
+      "verdict": "Keep",
+      "characterFit": "Both parents share the practical setup; Wanjiru carries the parcel and Juma makes space.",
+      "appFit": "Core delivery/setup, without an app capability claim.",
+      "sceneFit": "Porch entry leads to the actual living console.",
+      "issue": "No correction required for named joint participation in first-run. The title naming Juma and Wanjiru member metadata do not make this setup incoherent.",
+      "recommendation": "Keep the warm two-parent action and setup order.",
+      "findings": []
+    },
+    {
+      "id": "ftue-unbox",
+      "verdict": "Keep",
+      "characterFit": "Juma reads while baby Zuri engages with packing paper; age zero does not establish a more specific developmental age.",
+      "appFit": "Unboxing contents are authored setup, not an app demo.",
+      "sceneFit": "Core on the console; the story may narrate unpacking offscreen.",
+      "issue": "No app/character contradiction. Missing rendered people or loose packaging is not a reason to replace this warm setup.",
+      "recommendation": "Keep the narrated family moment; do not infer a new baby age or add prop interactions.",
+      "findings": []
+    },
+    {
+      "id": "ftue-plug-in",
+      "verdict": "Keep",
+      "characterFit": "Wanjiru and Juma cooperate on power/setup.",
+      "appFit": "The Core setup sequence is coherent after unboxing.",
+      "sceneFit": "Core close-up and existing wake/ring emphasis suit the action.",
+      "issue": "No independent app operation is demonstrated.",
+      "recommendation": "Keep text, people and existing emphasis.",
+      "findings": []
+    },
+    {
+      "id": "ftue-join",
+      "verdict": "Keep",
+      "characterFit": "Juma can perform the phone setup regardless of which parent writes software.",
+      "appFit": "The stated network steps fit the existing setup illustration.",
+      "sceneFit": "Core and phone-style caption support the explanation; no real network join was tested.",
+      "issue": "First run is a valid phase heading, not a missing actor badge.",
+      "recommendation": "Keep Juma’s named action and the current phone rows/controls.",
+      "findings": []
+    },
+    {
+      "id": "ftue-pick",
+      "verdict": "Revise",
+      "characterFit": "Both parents choose tools relevant to their work/home tasks.",
+      "appFit": "Hermes, Gitea and Home Assistant are existing declared setup choices.",
+      "sceneFit": "Core/phone setup follows joining the network.",
+      "issue": "The final sentence assigns personal identities to agents.",
+      "recommendation": "Remove the naming sentence; retain the parents’ choices, actual product names and installation disclosure.",
+      "findings": [
+        "kamau-01"
+      ]
+    },
+    {
+      "id": "ftue-hello",
+      "verdict": "Revise",
+      "characterFit": "Juma’s garden-focused first message fits his existing interest.",
+      "appFit": "Hermes can receive supplied messages and draft a response; the chosen chat service remains external.",
+      "sceneFit": "Loveseat and Core are both present; offscreen messaging is narrated.",
+      "issue": "Title/body/say line retain a digital personal name.",
+      "recommendation": "Use Juma’s agent or Hermes and a bounded garden prompt without self-naming; retain the chat-service note.",
+      "findings": [
+        "kamau-01"
+      ]
+    },
+    {
+      "id": "living-album",
+      "verdict": "Keep",
+      "characterFit": "Juma chooses the album tool and Wanjiru opens their baby’s pictures: a sensible shared-parent moment.",
+      "appFit": "LibrePhotos date/album browsing fits family photos; Google Photos comparison is confined to the album task.",
+      "sceneFit": "Actual loveseat/living area fits shared viewing without requiring a TV or rendered people.",
+      "issue": "No need to turn Juma’s ad into a sole-person action; both parents’ participation is coherent. No library operation is evidenced by the scene.",
+      "recommendation": "Keep the first-month album and tiny-socks detail; do not add facial-recognition or migration claims.",
+      "findings": []
+    },
+    {
+      "id": "living-backup",
+      "verdict": "Revise",
+      "characterFit": "Recovering a mistakenly deleted folder suits Wanjiru’s developer habits without limiting backup use to developers.",
+      "appFit": "Encrypted restoration is supported; actual source/destination access, backup and key are Verify.",
+      "sceneFit": "Full frame 08 shows the Core and dish on the console, not a disk beside it.",
+      "issue": "The literal disk location is unsupported and the package’s state mount is not proof of household backup access.",
+      "recommendation": "Apply kamau-02: keep the recovery task, remove the visible disk placement and scope a configured local backup.",
+      "findings": [
+        "kamau-02"
+      ]
+    },
+    {
+      "id": "living-out",
+      "verdict": "Verify",
+      "characterFit": "A one-tap departure routine fits Juma preparing for a walk with Zuri.",
+      "appFit": "A Home Assistant scene can set configured lamps/plug states; exact devices/local routes are unverified.",
+      "sceneFit": "Living lamps exist; the kitchen kettle exists, but neither shows a configured smart plug or live state change.",
+      "issue": "Supported scenario after setup; no evidence these props are controlled or their integrations avoid cloud accounts.",
+      "recommendation": "Use compatible connected-device wording and a short setup qualification under kamau-03; keep the walk and scene.",
+      "findings": [
+        "kamau-03"
+      ]
+    },
+    {
+      "id": "nook-repos",
+      "verdict": "Keep",
+      "characterFit": "A demo update and pull request fit Wanjiru’s software job and introduce the later talk outline/rehearsal.",
+      "appFit": "Gitea Git hosting and pull requests fit the task; no CI runner or GitHub synchronization is claimed.",
+      "sceneFit": "Actual rattan armchair in the glass nook supports seated work; no invented desk is needed.",
+      "issue": "No specific contradiction; an offscreen computer is not a missing mandatory prop demo.",
+      "recommendation": "Keep this strong opening to the talk thread and the scoped GitHub comparison.",
+      "findings": []
+    },
+    {
+      "id": "nook-flow",
+      "verdict": "Verify",
+      "characterFit": "A developer configuring her work light is plausible and has a concrete daily purpose.",
+      "appFit": "n8n can schedule a configured Home Assistant action; authentication, entity and timezone remain Verify.",
+      "sceneFit": "Full mobile frame 11 clearly shows the lamp beside the chair; it is not live automation evidence.",
+      "issue": "The task premise is sound after setup, while the separate inherited capability overstates universal data residence.",
+      "recommendation": "Apply kamau-03 to connected-device setup and kamau-04 to the capability. Keep the actual lamp, both apps and schedule example.",
+      "findings": [
+        "kamau-03",
+        "kamau-04"
+      ]
+    },
+    {
+      "id": "nook-rowan",
+      "verdict": "Revise",
+      "characterFit": "Wanjiru supplies three points, evaluates the outline and rewrites it; this fits her talk and operational limits.",
+      "appFit": "Excalidraw sketching plus a separately supplied Hermes prompt is credible; no automatic sketch-reading integration is claimed.",
+      "sceneFit": "Same nook/chair/lamp continues the talk thread.",
+      "issue": "Only the agent’s personal identity needs removal; the manual handoff and human rewrite are already good.",
+      "recommendation": "Use her agent in title/body; keep the supplied points, rewrite, bounded dialogue and exact chat-service note.",
+      "findings": [
+        "kamau-01"
+      ]
+    },
+    {
+      "id": "nook-rehearsal",
+      "verdict": "Keep",
+      "characterFit": "Recording and shortening a talk opening follows the demo/outline and motivates comparing versions on a walk.",
+      "appFit": "AudioMass browser editing/export fits a simple introduction trim; it need not reproduce every Audition feature.",
+      "sceneFit": "Seated nook work remains credible without a recording studio prop.",
+      "issue": "No specific contradiction or unsupported automation.",
+      "recommendation": "Keep the simple edit and self-review; retain a task-specific Audition alternative.",
+      "findings": []
+    },
+    {
+      "id": "dining-note",
+      "verdict": "Keep",
+      "characterFit": "A parent finding an old paint code for a home touch-up is a sensible separate household example.",
+      "appFit": "The body correctly identifies Joplin Server as the sync backend rather than an in-browser note editor.",
+      "sceneFit": "The trestle table is visible and resolved by the bake.",
+      "issue": "No business-licence issue is inferred for this explicitly personal household task; configured clients are assumed, not tested.",
+      "recommendation": "Keep the old-note retrieval and exact Server naming; do not invent paint scanning or automatic colour matching.",
+      "findings": []
+    },
+    {
+      "id": "dining-plant",
+      "verdict": "Revise",
+      "characterFit": "The garden-minded parent consulting his own care notes fits.",
+      "appFit": "Memos stores a manual date; it does not determine watering need.",
+      "sceneFit": "A dining peace lily exists; frame 15 does not establish a brown leaf or dry soil.",
+      "issue": "The date/brown-leaf-to-watering inference needs a human soil check.",
+      "recommendation": "Apply kamau-05: consult the note, feel/check the soil, water only if dry, and record the result.",
+      "findings": [
+        "kamau-05"
+      ]
+    },
+    {
+      "id": "kitchen-list",
+      "verdict": "Revise",
+      "characterFit": "Juma’s grocery planning and Wanjiru viewing a shared list fit their cooperative household.",
+      "appFit": "KitchenOwl is a household grocery/list app and supports this manual shared-list task.",
+      "sceneFit": "The fridge/range/counter exist; full frame 16 shows no physical fridge list.",
+      "issue": "The specific copied-from-fridge-list source is not visible.",
+      "recommendation": "Keep the items and shared list; motivate adding them at the fridge without a nonexistent paper-list prop.",
+      "findings": [
+        "kamau-06"
+      ]
+    },
+    {
+      "id": "kitchen-plan",
+      "verdict": "Keep",
+      "characterFit": "Juma’s garden produce informs an ordinary meal and grocery decision; no cultural biography is inferred.",
+      "appFit": "Grocy checks recipe/pantry stock and Juma manually adds flour to declared KitchenOwl. These are sensible separate tools, not implied automatic sync.",
+      "sceneFit": "Range/counter and outside garden suit cooking/planning; narrated crops need no new interactive vegetable prop.",
+      "issue": "No app mismatch or evidence of automatic integration. Wednesday is an example, not a required continuation of an afternoon clock.",
+      "recommendation": "Keep the recipe/stock/list sequence, existing foods and task-specific AnyList comparison.",
+      "findings": []
+    },
+    {
+      "id": "kitchen-swap",
+      "verdict": "Keep",
+      "characterFit": "Both parents coordinate a work call and lunch; Juma’s role and Wanjiru’s software work fit.",
+      "appFit": "A shared Nextcloud calendar can support this phone check; no automatic childcare reassignment is claimed.",
+      "sceneFit": "Actual kitchen counter supports the offscreen phone action.",
+      "issue": "No first-run/outro attribution issue applies, and this room beat does include Juma acting after Wanjiru’s calendar entry.",
+      "recommendation": "Keep the shared-calendar motivation and human decision; configured calendar/client access is not independently tested.",
+      "findings": []
+    },
+    {
+      "id": "nursery-rhymes",
+      "verdict": "Keep",
+      "characterFit": "Zuri is the infant beneficiary, not the app operator; Juma is explicitly the adult who downloaded the episode.",
+      "appFit": "Audiobookshelf supports downloaded podcast episodes and per-user listening progress. The text does not claim sleep detection.",
+      "sceneFit": "Full mobile frame 19 shows the crib. No rendered infant or parent is required.",
+      "issue": "No concrete contradiction. Do not infer that the app detects sleep or automatically pauses, and do not invent an age-driven app action for Zuri.",
+      "recommendation": "Keep the parent-curated rhyme and progress premise. The author note about a validator quota can be editorially restated as infant listening through a parent, without changing member metadata.",
+      "findings": []
+    },
+    {
+      "id": "garden-beans",
+      "verdict": "Keep",
+      "characterFit": "Juma consults his own previous garden notes before choosing a bean location, fitting his established gardening.",
+      "appFit": "HortusFox custom locations, notes/logs and history support a garden journal; no plant diagnosis or site optimization is promised.",
+      "sceneFit": "Contact sheets show the actual pergola/terrace and planting context.",
+      "issue": "No indoor-only target-market mismatch; saved records are the scenario, not a demonstrated running app.",
+      "recommendation": "Keep the past-notes decision and pergola scene; do not invent an automated garden plan.",
+      "findings": []
+    },
+    {
+      "id": "garden-read",
+      "verdict": "Verify",
+      "characterFit": "A programming-book break fits Wanjiru’s existing work and is distinct from the talk tasks.",
+      "appFit": "Koodo reads owned ebooks; Core storage depends on selected Docker data source and applicable installed sync/licence. The package supports that route.",
+      "sceneFit": "Full mobile frame 21 shows the patio loungers, matching the narrated break.",
+      "issue": "Default browser storage and optional cloud sync must be distinguished from configured Core storage.",
+      "recommendation": "Apply kamau-07: keep the reading break and Kindle mapping, scope the configured library and retain installation/licence verification.",
+      "findings": [
+        "kamau-07"
+      ]
+    },
+    {
+      "id": "garden-seeds",
+      "verdict": "Revise",
+      "characterFit": "Juma supplies spare seedlings, reviews the draft and posts himself; the task fits his garden and existing agent limits.",
+      "appFit": "Hermes local drafting is supported by the catalog’s default backend; the chat route still needs its disclosure. No Baserow access or autonomous posting is asserted.",
+      "sceneFit": "Front shrub/garden location supports talking about a swap; no app demo or rendered seedling exchange is required.",
+      "issue": "The personal agent name remains in the body; current inputs and approval boundary are sound.",
+      "recommendation": "Replace the digital name with his agent or Hermes; retain human reading/posting and the exact chat-service note.",
+      "findings": [
+        "kamau-01"
+      ]
+    },
+    {
+      "id": "garden-swap",
+      "verdict": "Revise",
+      "characterFit": "Juma checking neighbour requests fits the swap he has just drafted and his gardening interest.",
+      "appFit": "Baserow is a credible simple request/inventory table; no premium feature or outreach automation is needed.",
+      "sceneFit": "Front garden continues the swap topic; people need not be rendered.",
+      "issue": "Two stated tomato requests are resolved as though one had been a pepper request all along.",
+      "recommendation": "Apply kamau-08: mark the initial apparent clash as Juma’s uncertainty, then let his list check resolve it.",
+      "findings": [
+        "kamau-08"
+      ]
+    },
+    {
+      "id": "outro-street",
+      "verdict": "Keep",
+      "characterFit": "The baby’s album and Juma’s journal provide a warm family recap; Wanjiru’s code remains in the story/closing.",
+      "appFit": "The recap repeats established photo/journal storage without a new capability.",
+      "sceneFit": "The aerial street/home view suits a closing overview.",
+      "issue": "No household-doer rule applies to the outro. Its body is sound; the separate closing invitation has kamau-09.",
+      "recommendation": "Keep this recap and its film flag. Align only the separate closing body with its existing Core CTA.",
+      "findings": []
+    }
+  ],
+  "videos": [
+    {
+      "number": 1,
+      "id": "kamau-scene-01-living-album",
+      "verdict": "Keep",
+      "issue": "The date-based family album is appropriate. Juma chooses the tool and Wanjiru opens their shared photos; this is coherent joint participation.",
+      "recommendation": "Keep exact task and LibrePhotos/Google Photos chips; no new migration, recognition or savings claim.",
+      "findings": []
+    },
+    {
+      "number": 2,
+      "id": "kamau-scene-02-nook-repos",
+      "verdict": "Keep",
+      "issue": "The seated Gitea demo/PR task fits the developer and visible rattan chair.",
+      "recommendation": "Keep this bounded GitHub alternative and the talk setup.",
+      "findings": []
+    },
+    {
+      "number": 3,
+      "id": "kamau-scene-03-kitchen-list",
+      "verdict": "Revise",
+      "issue": "The actual caption repeats the physical fridge-list reference absent from the inspected kitchen frame.",
+      "recommendation": "Apply kamau-06 to this part and hook if needed, retaining KitchenOwl, shopping items and shared-list purpose.",
+      "findings": [
+        "kamau-06"
+      ]
+    },
+    {
+      "number": 4,
+      "id": "kamau-scene-04-garden-beans",
+      "verdict": "Keep",
+      "issue": "The pergola garden-journal decision fits Juma and HortusFox’s notes/history/custom-location scope.",
+      "recommendation": "Keep the saved-note check; do not imply planting automation or an independently recorded app session.",
+      "findings": []
+    },
+    {
+      "number": 5,
+      "id": "kamau-scene-05-living-backup",
+      "verdict": "Revise",
+      "issue": "The part repeats a disk literally beside the Core, which is absent from the close-up; encrypted backup paths/key remain unverified.",
+      "recommendation": "Apply kamau-02: remove the prop location and scope the configured local backup without implying a successful real restore.",
+      "findings": [
+        "kamau-02"
+      ]
+    },
+    {
+      "number": 6,
+      "id": "kamau-scene-06-living-out",
+      "verdict": "Verify",
+      "issue": "The scene can control configured entities, but lamp/plug compatibility and the local integration route are unverified. The no-cloud-account phrase needs task scope.",
+      "recommendation": "Apply kamau-03 while retaining the departure routine and current Home Assistant/Google Home mapping.",
+      "findings": [
+        "kamau-03"
+      ]
+    },
+    {
+      "number": 7,
+      "id": "kamau-scene-07-nook-flow",
+      "verdict": "Verify",
+      "issue": "The visible lamp is appropriate; n8n-to-Home Assistant action, entity, credentials and schedule still require setup. The source’s broad capability is not part of this narrower narration.",
+      "recommendation": "Retain the manual configuration premise and both declared apps; apply kamau-03 here and kamau-04 only where that inherited capability is used.",
+      "findings": [
+        "kamau-03",
+        "kamau-04"
+      ]
+    },
+    {
+      "number": 8,
+      "id": "kamau-scene-08-nook-rowan",
+      "verdict": "Revise",
+      "issue": "The hook/part still use a personal agent identity. The three supplied sketch points and human rewrite are already sound. This exact part DOES include the chat-service note.",
+      "recommendation": "Apply kamau-01 to the name only; retain manual input, rewrite, existing note/chips and real software attribution.",
+      "findings": [
+        "kamau-01"
+      ]
+    },
+    {
+      "number": 9,
+      "id": "kamau-scene-09-nook-rehearsal",
+      "verdict": "Keep",
+      "issue": "AudioMass editing and downloading two rehearsal versions fit the talk thread and a simple Audition alternative.",
+      "recommendation": "Keep the task and existing hook/chips; no studio or automated feedback claim is needed.",
+      "findings": []
+    },
+    {
+      "number": 10,
+      "id": "kamau-scene-10-dining-note",
+      "verdict": "Keep",
+      "issue": "The paint-code retrieval correctly says the note synced through Joplin Server.",
+      "recommendation": "Keep the personal household task and Server/Evernote chips; do not turn the backend into a browser editor.",
+      "findings": []
+    }
+  ],
+  "derivedAds": [
+    {
+      "id": "kamau-wanjiru",
+      "verdict": "Keep",
+      "issue": "Single-part nook-repos ad matches Wanjiru’s developer role, talk motivation and visible seated nook. No agent identity or broad integration claim appears. Ready is manifest metadata, not rendered-media proof.",
+      "recommendation": "Keep hook, caption, Gitea/GitHub task comparison, disclosures and See Companion Core CTA. Parent may refresh timing from final source; no independent voiced master is established.",
+      "findings": []
+    },
+    {
+      "id": "kamau-juma",
+      "verdict": "Keep",
+      "issue": "Single-part living-album ad gives Juma the software choice and Wanjiru the album-opening action for their baby. That is a loving shared-family example, not a contradiction with his ad attribution.",
+      "recommendation": "Keep the family album, tiny-socks detail, LibrePhotos/Google Photos comparison, disclosures and Core CTA. Do not force an exclusive actor or add facial-recognition and free-storage promises.",
+      "findings": []
+    }
+  ],
+  "filmReview": {
+    "verdict": "Revise",
+    "issue": "The selected eight beats are ftue-delivery, ftue-plug-in, ftue-hello, living-album, nook-repos, kitchen-list, garden-beans and outro-street. They give a coherent setup-to-family/work/garden arc, but ftue-hello retains a digital personal identity in its caption and authored dialogue, and kitchen-list relies on an absent fridge list. The bake/snapshot estimate is 91.64 seconds with voiceSha null; this is a plan, not verified final narration or an existing independent 18-second master.",
+    "recommendation": "Retain the eight film flags and order. Propagate findings kamau-01 and kamau-06 into later captions/narration and align the closing body with its hardware CTA under kamau-09. Keep setup warmth, installation/chat disclosures where applicable, and the engine signoff. Parent should refresh speech timing from the final copy without changing spatial paths."
+  },
+  "closingReview": {
+    "verdict": "Revise",
+    "issue": "The household benefit sentence fits. The second sentence sends the reader to a Hub-store action that the only CTA, See Companion Core at https://ci.computer/core, does not provide.",
+    "recommendation": "Apply kamau-09: invite exploring the Companion Core hardware for this household while preserving the current CTA label/destination. Keep outro-street’s album/journal summary and do not add the engine signoff to source."
+  },
+  "nextUpdate": [
+    "Apply kamau-01 across both companion objects, four affected stops and the introductory dialogue; keep all stable IDs and the already bounded operational jobs/limits.",
+    "Correct the literal backup-disk placement and fridge-list reference (kamau-02, kamau-06) in existing copy. Retain the recovery and shared-shopping motivations and all scenes/controls.",
+    "Scope Home Assistant/n8n claims to configured compatible devices and this workflow (kamau-03, kamau-04); retain Verify for installed device routes, authentication and schedule timezone.",
+    "Add Juma’s soil check before watering (kamau-05), scope the configured Koodo library and verify applicable storage/licence (kamau-07), and clarify the mistaken seedling-request clash (kamau-08).",
+    "Align closing invitation with See Companion Core (kamau-09). Preserve the warm joint setup/outro; no household-doer correction is required for those phases.",
+    "After authorized copy edits, parent can regenerate the ten derived cuts, the two ads and film timing from source. Preserve per-part notes/chips, existing product comparisons, disclosure lines and CTA destinations. Do not claim generated plans are existing voiced masters."
+  ],
+  "limits": [
+    "Read-only production review. Only this audit JSON was written in Batch 04; no family source, bake, house/plan, catalog, package, manifest, Desktop file or screenshot was changed. No builds, captures or real app configuration/operation were run.",
+    "Reviewed all 24 authored stops, full family story/cast/companion jobs and limits, eight chapter headings, three say lines, eight author notes, closing, all ten snapshot variants and both current ads. This legacy source has no additional profile biographies, day-outline field or detail panels to review; their absence is not a defect or authorization to add interactions.",
+    "Inspected both contact sheets at /home/liam/Desktop/Featured family script review/Batch 04 - 2026-12-18/contact-sheets/kamau-desktop.jpg and kamau-mobile.jpg. Also inspected full frames screenshots/kamau/08-desktop.jpg, 09-desktop.jpg, 11-mobile.jpg, 15-desktop.jpg, 16-desktop.jpg, 19-mobile.jpg and 21-mobile.jpg under the same Batch 04 folder. These establish visible console/dish/Core, lamps, dining plant/table, blank fridge/range/counter, crib and patio loungers; they do not depict app operation, moving props or fictional people.",
+    "frames.json has all 24 stop IDs in desktop and mobile, 48 base captures, no More panels and no demo pins. It reports zero target overlap and horizontal overflow for these poses. Inspection and those measurements are UI evidence, not geometry, accessibility, device, app-operation or release certification. Caption navigation changes UI, not external apps or 3D props. No rendered humans are expected.",
+    "The home and generated plan were cross-checked with the bake. Room:office resolves to the glass nook with chair/lamp, not a desk. The nursery resolves to an actual crib; garden-beans resolves to the pergola terrace and garden-read to the patio. Garden crops, existing records, phones and people can be narrated offscreen; their absence as literal human/device renders is not a contradiction. The explicitly located backup disk and physical fridge list are narrower visual mismatches.",
+    "This is a room-led montage of routines, not an asserted continuous day: weekday nine, naptime, an afternoon walk, Wednesday food, a Thursday calendar entry and prior-year garden notes can be separate examples. Do not invent a timetable, extra household interests or a cultural biography to connect them.",
+    "Seven targeted primary sources are listed for disputed restoration, device scenes, data locality, ebook storage/licence, plant journal scope and watering logic. Catalog entries supported the other app-fit judgments; they were not all independently tested. Reading a current sibling package describes a configured possibility, not the installed version or a deployed family session. Catalog Duplicati 2.4.0.0 and sibling package 2.3.0.4 also differ; no version-specific restore feature is certified.",
+    "The Hermes catalog and sibling package support a local-model backend plus a separately configured messaging gateway. The garden draft supplies its own inputs and explicitly leaves posting to Juma. Preserve the chat-service caveats; local inference does not make the chosen messaging channel local or establish zero outbound traffic. No third-party chat credentials, local model or approval enforcement was tested.",
+    "Koodo’s current upstream synchronization/trial boundary is a Verify item for the pinned master image and selected data source, not proof that basic reading is paid or that the bundled server cannot persist books. Duplicati additionally needs accessible source/destination paths, a completed backup and an encryption key; Home Assistant/n8n need compatible device entities and configured routes. These setup questions are not app defects.",
+    "The ten snapshot plans use exact per-part text/note/chips and current end panels, with estimated durations of 15–17.87 seconds. Scene 08 does carry its chat-service note and real software attribution; no missing-disclosure finding was inferred from the older export. A source capability such as nook-flow’s broad locality line is distinguished from the narrower actual part text.",
+    "content/story/ads.json has only kamau-wanjiru and kamau-juma; both ready labels are planning metadata. No baby ad is required. existing-media.json is an empty array, so it supplies no linked independent voiced master for this family. The ten derived plans and the estimated film were reviewed as scripts; no actual video/audio render or speech timing was certified.",
+    "app-media.json lists general QA screenshots for Home Assistant and HortusFox, not this household’s tasks; the disputed Duplicati, Koodo Reader and n8n entries have logos without accepted task screenshots. No media item proves restoration, device control or library persistence here. Shared Hub app $0/Privacy & costs UI is not a finding that hardware, disks, licences, optional sync or every compared service costs nothing.",
+    "Keep means the reviewed editorial premise is sound within the stated scenario; Verify retains a material setup question; Revise identifies a concrete copy issue. Neither automated capture success nor a Keep row certifies configuration or a release."
+  ]
+}

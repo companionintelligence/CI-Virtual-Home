@@ -83,7 +83,7 @@ async function prepare({id,res}: {id:string,res:string}) {
   const cables=['Hero Power Cord','Hero Display Lead'].map(n=>scene.getObjectByName(n)).filter(Boolean);
   const piano=house.anchors.placed.find((o:any)=>o.userData.itemType==='grand-piano');
   const music=piano?(await mod('receipts')).mountPiano(ctx):null;
-  if(piano&&!music)throw Error('Missing grand piano for Seraphine');
+  if(piano&&!music)throw Error('Missing grand piano for Winthrop');
   const tuning={date:'18 Oct 2026',title:'Piano tuning',detail:'Grand piano · Annual service',total:'$185'};
   await w.__houseComposerWarm(settings);
   // Only moving subjects and product swaps invalidate the baked shadow map.

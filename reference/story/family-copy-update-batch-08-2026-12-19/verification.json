@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-19",
+  "families": [
+    {
+      "family": "rademaker",
+      "stops": 27,
+      "castAndAppMetadataUnchanged": true,
+      "cameraPathsAndPosesUnchanged": true,
+      "agentIdentitiesRemoved": true,
+      "sourceSha256": "b60b533b87452bcebcea81b51ed4ff6969e04a876a9dccc4b25d8b238a18bde0"
+    }
+  ],
+  "totalStops": 27,
+  "sceneVideoScripts": 10,
+  "characterAdScripts": 4,
+  "filmScripts": 1,
+  "otherFamilyFilesVerifiedUnchanged": 71,
+  "houseFilesVerifiedUnchanged": 73,
+  "agentIdentityRecordsRemoved": 2,
+  "storyValidation": "36 families, zero errors/reviews/warnings",
+  "typecheckPassed": true,
+  "testsPassed": 141,
+  "testsFailed": 0,
+  "copyBookRoundTripTestsPassed": 5,
+  "freshScreenshots": 96,
+  "newVideoOrVoiceoverRenders": false,
+  "cloudflareDeployed": false,
+  "remainingSetupVerification": "Copy claims scoped; actual server apps, equipment, file routes, models, licences and integrations were not configured or certified.",
+  "currentSceneCaptionDifferences": 0,
+  "onCardNotesMatchSource": true,
+  "allCaptionBoundsInsideViewport": true,
+  "captionNavigationBarOverlaps": 0,
+  "sourceOnlyDetailFieldsReviewed": true,
+  "visualReview": "Current desktop/mobile contact sheets and selected full main/More views inspected; all stop states verified against source metadata."
+}

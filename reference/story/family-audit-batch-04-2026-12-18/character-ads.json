@@ -1,0 +1,1082 @@
+[
+  {
+    "family": "kamau",
+    "id": "kamau-wanjiru",
+    "member": "wanjiru",
+    "name": "Wanjiru",
+    "archetype": "builder",
+    "status": "ready",
+    "hook": {
+      "beat": "nook-repos",
+      "kind": "title",
+      "text": "A code change during naptime",
+      "rule": "flagged"
+    },
+    "beats": [
+      "nook-repos"
+    ],
+    "captions": [
+      "While Zuri naps, Wanjiru settles into the rattan chair and updates her demo for a talk. Gitea keeps the code and pull requests together on the Core."
+    ],
+    "chips": [
+      "Gitea",
+      "alternative to GitHub"
+    ],
+    "apps": [
+      {
+        "id": "gitea",
+        "replaces": [
+          "GitHub"
+        ]
+      }
+    ],
+    "disclosures": [
+      "fictional-family",
+      "scripted-scenes",
+      "stylised-art",
+      "names-owners"
+    ],
+    "cta": {
+      "label": "See Companion Core",
+      "url": "https://ci.computer/core"
+    },
+    "aspects": [
+      "9x16",
+      "1x1",
+      "4x5",
+      "16x9"
+    ],
+    "durationS": 17.466666666666665,
+    "frames": 524,
+    "timeline": {
+      "parts": [
+        {
+          "beat": "nook-repos",
+          "kind": "hook",
+          "at": 0,
+          "end": 13.6,
+          "narrAt": 2,
+          "narrEnd": 12.8,
+          "sentences": "2/2",
+          "tour": {
+            "from": 120.747,
+            "to": 132.645
+          }
+        }
+      ],
+      "pads": [
+        {
+          "t0": 13.6,
+          "t1": 13.95,
+          "to": "end"
+        }
+      ],
+      "end": {
+        "t0": 13.95,
+        "t1": 17.467,
+        "panelAt": 14.15
+      }
+    },
+    "notes": [],
+    "hash": "6fd1468df6483c019443b7539cf7fa1fac474fcc3813389a3f3db5db60e26182",
+    "verdict": "Keep",
+    "issue": "Single-part nook-repos ad matches Wanjiru’s developer role, talk motivation and visible seated nook. No agent identity or broad integration claim appears. Ready is manifest metadata, not rendered-media proof.",
+    "recommendation": "Keep hook, caption, Gitea/GitHub task comparison, disclosures and See Companion Core CTA. Parent may refresh timing from final source; no independent voiced master is established."
+  },
+  {
+    "family": "kamau",
+    "id": "kamau-juma",
+    "member": "juma",
+    "name": "Juma",
+    "archetype": "host",
+    "status": "ready",
+    "hook": {
+      "beat": "living-album",
+      "kind": "title",
+      "text": "Zuri’s first month in pictures",
+      "rule": "flagged"
+    },
+    "beats": [
+      "living-album"
+    ],
+    "captions": [
+      "Juma chose LibrePhotos over Google Photos for the family album on the Core. Wanjiru opens Zuri’s first month. Same tiny socks in every picture."
+    ],
+    "chips": [
+      "LibrePhotos",
+      "alternative to Google Photos"
+    ],
+    "apps": [
+      {
+        "id": "librephotos",
+        "replaces": [
+          "Google Photos"
+        ]
+      }
+    ],
+    "disclosures": [
+      "fictional-family",
+      "scripted-scenes",
+      "stylised-art",
+      "names-owners"
+    ],
+    "cta": {
+      "label": "See Companion Core",
+      "url": "https://ci.computer/core"
+    },
+    "aspects": [
+      "9x16",
+      "1x1",
+      "4x5",
+      "16x9"
+    ],
+    "durationS": 16.266666666666666,
+    "frames": 488,
+    "timeline": {
+      "parts": [
+        {
+          "beat": "living-album",
+          "kind": "hook",
+          "at": 0,
+          "end": 12.4,
+          "narrAt": 2,
+          "narrEnd": 11.6,
+          "sentences": "3/3",
+          "tour": {
+            "from": 66.94,
+            "to": 77.638
+          }
+        }
+      ],
+      "pads": [
+        {
+          "t0": 12.4,
+          "t1": 12.75,
+          "to": "end"
+        }
+      ],
+      "end": {
+        "t0": 12.75,
+        "t1": 16.267,
+        "panelAt": 12.95
+      }
+    },
+    "notes": [],
+    "hash": "f7c46964ed71cc6d09d34a7bc80ec6a60d9fff877f702dffdd00d20c26f1a1b0",
+    "verdict": "Keep",
+    "issue": "Single-part living-album ad gives Juma the software choice and Wanjiru the album-opening action for their baby. That is a loving shared-family example, not a contradiction with his ad attribution.",
+    "recommendation": "Keep the family album, tiny-socks detail, LibrePhotos/Google Photos comparison, disclosures and Core CTA. Do not force an exclusive actor or add facial-recognition and free-storage promises."
+  },
+  {
+    "family": "petrov",
+    "id": "petrov-elena",
+    "member": "elena",
+    "name": "Elena",
+    "archetype": "organiser",
+    "status": "ready",
+    "hook": {
+      "beat": "loft-paper",
+      "kind": "title",
+      "text": "A gas bill for the permit",
+      "rule": "flagged"
+    },
+    "beats": [
+      "loft-paper"
+    ],
+    "captions": [
+      "Nikolai calls upstairs for a utility bill. From the daybed, Elena searches the scans Paperless-ngx tagged on the Core and finds last winter’s gas bill."
+    ],
+    "chips": [
+      "Paperless-ngx",
+      "alternative to Google Drive"
+    ],
+    "apps": [
+      {
+        "id": "paperless",
+        "replaces": [
+          "Google Drive"
+        ]
+      }
+    ],
+    "disclosures": [
+      "fictional-family",
+      "scripted-scenes",
+      "stylised-art",
+      "names-owners"
+    ],
+    "cta": {
+      "label": "See Companion Core",
+      "url": "https://ci.computer/core"
+    },
+    "aspects": [
+      "9x16",
+      "1x1",
+      "4x5",
+      "16x9"
+    ],
+    "durationS": 16.666666666666668,
+    "frames": 500,
+    "timeline": {
+      "parts": [
+        {
+          "beat": "loft-paper",
+          "kind": "hook",
+          "at": 0,
+          "end": 12.8,
+          "narrAt": 2,
+          "narrEnd": 12,
+          "sentences": "2/2",
+          "tour": {
+            "from": 146.497,
+            "to": 157.595
+          }
+        }
+      ],
+      "pads": [
+        {
+          "t0": 12.8,
+          "t1": 13.15,
+          "to": "end"
+        }
+      ],
+      "end": {
+        "t0": 13.15,
+        "t1": 16.667,
+        "panelAt": 13.35
+      }
+    },
+    "notes": [],
+    "hash": "2495606debdfa39703afe3151a88beec65372d491855617facbe07bd40c476c6",
+    "verdict": "Keep",
+    "issue": "The household utility-bill search fits Elena and gives the titled payoff. The daybed is contextual rather than a Paperless screen.",
+    "recommendation": "Keep the prior-scan/search result, existing archive-task chips and See Companion Core CTA; do not certify permit acceptance or a live app operation."
+  },
+  {
+    "family": "petrov",
+    "id": "petrov-nikolai",
+    "member": "nikolai",
+    "name": "Nikolai",
+    "archetype": "host",
+    "status": "ready",
+    "hook": {
+      "beat": "kitchen-shelf",
+      "kind": "title",
+      "text": "A week of playground photos",
+      "rule": "flagged"
+    },
+    "beats": [
+      "kitchen-shelf"
+    ],
+    "captions": [
+      "Nikolai switched from Google Photos to Immich. Back in the kitchen, his phone backs up the playground pictures to their Core."
+    ],
+    "chips": [
+      "Immich",
+      "alternative to Google Photos"
+    ],
+    "apps": [
+      {
+        "id": "immich",
+        "replaces": [
+          "Google Photos"
+        ]
+      }
+    ],
+    "disclosures": [
+      "fictional-family",
+      "scripted-scenes",
+      "stylised-art",
+      "names-owners"
+    ],
+    "cta": {
+      "label": "See Companion Core",
+      "url": "https://ci.computer/core"
+    },
+    "aspects": [
+      "9x16",
+      "1x1",
+      "4x5",
+      "16x9"
+    ],
+    "durationS": 15.066666666666666,
+    "frames": 452,
+    "timeline": {
+      "parts": [
+        {
+          "beat": "kitchen-shelf",
+          "kind": "hook",
+          "at": 0,
+          "end": 11.2,
+          "narrAt": 2,
+          "narrEnd": 10.4,
+          "sentences": "2/2",
+          "tour": {
+            "from": 69.292,
+            "to": 78.79
+          }
+        }
+      ],
+      "pads": [
+        {
+          "t0": 11.2,
+          "t1": 11.55,
+          "to": "end"
+        }
+      ],
+      "end": {
+        "t0": 11.55,
+        "t1": 15.067,
+        "panelAt": 11.75
+      }
+    },
+    "notes": [],
+    "hash": "d156c8be1a52258abd147588ea60f05590a2a015dc597591f54e8f54c224ecd6",
+    "verdict": "Keep",
+    "issue": "Playground photos fit Nikolai's care routine; his phone backup does not itself demonstrate migration or family-sharing settings.",
+    "recommendation": "Keep the current-photo backup and source startup note with existing chips, disclosures and Core CTA. Do not infer missing renderer notes from abbreviated ad metadata."
+  },
+  {
+    "family": "cardoso",
+    "id": "cardoso-beatriz",
+    "member": "beatriz",
+    "name": "Beatriz",
+    "archetype": "organiser",
+    "status": "ready",
+    "hook": {
+      "beat": "bedroom-renewals",
+      "kind": "title",
+      "text": "Is the broadband worth keeping?",
+      "rule": "flagged"
+    },
+    "beats": [
+      "bedroom-renewals"
+    ],
+    "captions": [
+      "Beatriz enters the household renewals in Wallos. A reminder gives her time to decide whether to keep the broadband plan."
+    ],
+    "chips": [
+      "Wallos",
+      "alternative to Rocket Money"
+    ],
+    "apps": [
+      {
+        "id": "wallos",
+        "replaces": [
+          "Rocket Money"
+        ]
+      }
+    ],
+    "disclosures": [
+      "fictional-family",
+      "scripted-scenes",
+      "stylised-art",
+      "names-owners"
+    ],
+    "cta": {
+      "label": "See Companion Core",
+      "url": "https://ci.computer/core"
+    },
+    "aspects": [
+      "9x16",
+      "1x1",
+      "4x5",
+      "16x9"
+    ],
+    "durationS": 15,
+    "frames": 450,
+    "timeline": {
+      "parts": [
+        {
+          "beat": "bedroom-renewals",
+          "kind": "hook",
+          "at": 0,
+          "end": 10.8,
+          "narrAt": 2,
+          "narrEnd": 10,
+          "sentences": "2/2",
+          "tour": {
+            "from": 128.074,
+            "to": 136.984
+          }
+        }
+      ],
+      "pads": [
+        {
+          "t0": 10.8,
+          "t1": 11.15,
+          "to": "end"
+        }
+      ],
+      "end": {
+        "t0": 11.15,
+        "t1": 15,
+        "panelAt": 11.35
+      }
+    },
+    "notes": [],
+    "hash": "340a88f772896eeb3c8aa29f7ff1177e40c8b60ed77ce7d393fe74f9073c2fb8",
+    "verdict": "Verify",
+    "issue": "The current hook/body sensibly place Beatriz reviewing broadband renewal, but inherit the unverified reminder configuration. No local rendered ad is listed in the batch inventory.",
+    "recommendation": "Carry through the records/reminder wording and task-specific Rocket Money comparison. Preserve the Core CTA and do not promise negotiation, cancellation or a saving amount."
+  },
+  {
+    "family": "cardoso",
+    "id": "cardoso-tiago",
+    "member": "tiago",
+    "name": "Tiago",
+    "archetype": "host",
+    "status": "ready",
+    "hook": {
+      "beat": "kitchen-week",
+      "kind": "title",
+      "text": "The school trip moves shopping day",
+      "rule": "flagged"
+    },
+    "beats": [
+      "kitchen-week"
+    ],
+    "captions": [
+      "Beatriz puts the school trip in Yuvomi, the family calendar on the Core. At the breakfast bar, Tiago moves the shopping day to Wednesday."
+    ],
+    "chips": [
+      "Yuvomi"
+    ],
+    "apps": [
+      {
+        "id": "yuvomi",
+        "replaces": []
+      }
+    ],
+    "disclosures": [
+      "fictional-family",
+      "scripted-scenes",
+      "stylised-art"
+    ],
+    "cta": {
+      "label": "See Companion Core",
+      "url": "https://ci.computer/core"
+    },
+    "aspects": [
+      "9x16",
+      "1x1",
+      "4x5",
+      "16x9"
+    ],
+    "durationS": 16.266666666666666,
+    "frames": 488,
+    "timeline": {
+      "parts": [
+        {
+          "beat": "kitchen-week",
+          "kind": "hook",
+          "at": 0,
+          "end": 12.4,
+          "narrAt": 2,
+          "narrEnd": 11.6,
+          "sentences": "2/2",
+          "tour": {
+            "from": 240.301,
+            "to": 250.999
+          }
+        }
+      ],
+      "pads": [
+        {
+          "t0": 12.4,
+          "t1": 12.75,
+          "to": "end"
+        }
+      ],
+      "end": {
+        "t0": 12.75,
+        "t1": 16.267,
+        "panelAt": 12.95
+      }
+    },
+    "notes": [],
+    "hash": "00a208011554809c87dc858f5309731b5438352b014e4b7c0cc521e19923cd8f",
+    "verdict": "Keep",
+    "issue": "Although Beatriz adds the school trip, Tiago changes shopping day, so the Tiago ad's attribution is sound. Yuvomi fits the shared family-calendar task.",
+    "recommendation": "Keep the current joint action and Core CTA. Do not infer a school-system integration, live calendar render or personal ownership conflict."
+  },
+  {
+    "family": "cardoso",
+    "id": "cardoso-leo",
+    "member": "leo",
+    "name": "Leo",
+    "archetype": "learner",
+    "status": "ready",
+    "hook": {
+      "beat": "kids-snail",
+      "kind": "title",
+      "text": "A snail story in the tent",
+      "rule": "flagged"
+    },
+    "beats": [
+      "kids-snail"
+    ],
+    "captions": [
+      "Leo wants to hear the story Tiago invented at breakfast. Tiago types it up. Kokoro reads it aloud from the Core as Leo plays in the tent."
+    ],
+    "chips": [
+      "Kokoro"
+    ],
+    "apps": [
+      {
+        "id": "kokoro",
+        "replaces": []
+      }
+    ],
+    "disclosures": [
+      "fictional-family",
+      "scripted-scenes",
+      "stylised-art"
+    ],
+    "cta": {
+      "label": "See Companion Core",
+      "url": "https://ci.computer/core"
+    },
+    "aspects": [
+      "9x16",
+      "1x1",
+      "4x5",
+      "16x9"
+    ],
+    "durationS": 17.466666666666665,
+    "frames": 524,
+    "timeline": {
+      "parts": [
+        {
+          "beat": "kids-snail",
+          "kind": "hook",
+          "at": 0,
+          "end": 13.6,
+          "narrAt": 2,
+          "narrEnd": 12.8,
+          "sentences": "3/3",
+          "tour": {
+            "from": 141.394,
+            "to": 153.292
+          }
+        }
+      ],
+      "pads": [
+        {
+          "t0": 13.6,
+          "t1": 13.95,
+          "to": "end"
+        }
+      ],
+      "end": {
+        "t0": 13.95,
+        "t1": 17.467,
+        "panelAt": 14.15
+      }
+    },
+    "notes": [],
+    "hash": "0827ec3dd5bfd0ba1c40f0d4edc94591f0430c47a420b86f1ae164a1f6591d98",
+    "verdict": "Revise",
+    "issue": "Leo's child-oriented hook fits, and Tiago supplies the text, but the inherited caption leaves the playback route unclear. No current local rendered ad is listed.",
+    "recommendation": "Carry through Tiago generating and playing the story audio, keeping Leo in the tent, Kokoro as software and the existing Core CTA."
+  },
+  {
+    "family": "whitaker",
+    "id": "whitaker-hannah",
+    "member": "hannah",
+    "name": "Hannah",
+    "archetype": "organiser",
+    "status": "ready",
+    "hook": {
+      "beat": "dining-invoice",
+      "kind": "title",
+      "text": "Hannah bills the bakery",
+      "rule": "flagged"
+    },
+    "beats": [
+      "dining-invoice"
+    ],
+    "captions": [
+      "Hannah has finished balancing the bakery's books. At the trestle table, she prepares her invoice in Akaunting on the Core."
+    ],
+    "chips": [
+      "Akaunting",
+      "alternative to QuickBooks"
+    ],
+    "apps": [
+      {
+        "id": "akaunting",
+        "replaces": [
+          "QuickBooks"
+        ]
+      }
+    ],
+    "disclosures": [
+      "fictional-family",
+      "scripted-scenes",
+      "stylised-art",
+      "names-owners"
+    ],
+    "cta": {
+      "label": "See Companion Core",
+      "url": "https://ci.computer/core"
+    },
+    "aspects": [
+      "9x16",
+      "1x1",
+      "4x5",
+      "16x9"
+    ],
+    "durationS": 15,
+    "frames": 450,
+    "timeline": {
+      "parts": [
+        {
+          "beat": "dining-invoice",
+          "kind": "hook",
+          "at": 0,
+          "end": 10.8,
+          "narrAt": 2,
+          "narrEnd": 10,
+          "sentences": "2/2",
+          "tour": {
+            "from": 175.347,
+            "to": 184.445
+          }
+        }
+      ],
+      "pads": [
+        {
+          "t0": 10.8,
+          "t1": 11.15,
+          "to": "end"
+        }
+      ],
+      "end": {
+        "t0": 11.15,
+        "t1": 15,
+        "panelAt": 11.35
+      }
+    },
+    "notes": [],
+    "hash": "d7f1f41adaf15110fe5cc78a854d4446c27b4b0b5778bdb200836c27be19087b",
+    "verdict": "Keep",
+    "issue": "The current cut selects dining-invoice and identifies Hannah billing the bakery. It fits her occupation, the trestle-table setting and Akaunting's manual invoicing feature.",
+    "recommendation": "Keep the caption, task-scoped QuickBooks comparison, disclosures and See Companion Core destination. 'Ready' in the manifest is not operational approval."
+  },
+  {
+    "family": "whitaker",
+    "id": "whitaker-callum",
+    "member": "callum",
+    "name": "Callum",
+    "archetype": "host",
+    "status": "ready",
+    "hook": {
+      "beat": "living-photos",
+      "kind": "title",
+      "text": "Alfie's first steps",
+      "rule": "flagged"
+    },
+    "beats": [
+      "living-photos"
+    ],
+    "captions": [
+      "Alfie takes his first steps towards the loveseat. Callum films them. He chose Immich over Google Photos to back up family videos on his Core."
+    ],
+    "chips": [
+      "Immich",
+      "alternative to Google Photos"
+    ],
+    "apps": [
+      {
+        "id": "immich",
+        "replaces": [
+          "Google Photos"
+        ]
+      }
+    ],
+    "disclosures": [
+      "fictional-family",
+      "scripted-scenes",
+      "stylised-art",
+      "names-owners"
+    ],
+    "cta": {
+      "label": "See Companion Core",
+      "url": "https://ci.computer/core"
+    },
+    "aspects": [
+      "9x16",
+      "1x1",
+      "4x5",
+      "16x9"
+    ],
+    "durationS": 16.666666666666668,
+    "frames": 500,
+    "timeline": {
+      "parts": [
+        {
+          "beat": "living-photos",
+          "kind": "hook",
+          "at": 0,
+          "end": 12.8,
+          "narrAt": 2,
+          "narrEnd": 12,
+          "sentences": "3/3",
+          "tour": {
+            "from": 79.425,
+            "to": 90.523
+          }
+        }
+      ],
+      "pads": [
+        {
+          "t0": 12.8,
+          "t1": 13.15,
+          "to": "end"
+        }
+      ],
+      "end": {
+        "t0": 13.15,
+        "t1": 16.667,
+        "panelAt": 13.35
+      }
+    },
+    "notes": [],
+    "hash": "9db059ff274918aa3bac8988c3e4fdf1a61107604bf70f746d0a556e4be18972",
+    "verdict": "Revise",
+    "issue": "The current cut selects living-photos and inherits the implicit capture-to-backup step.",
+    "recommendation": "Carry the explicit clip backup from the source while retaining Callum's caring role, Immich comparison and Core CTA."
+  },
+  {
+    "family": "whitaker",
+    "id": "whitaker-nell",
+    "member": "nell",
+    "name": "Nell",
+    "archetype": "learner",
+    "status": "ready",
+    "hook": {
+      "beat": "kids-lookup",
+      "kind": "title",
+      "text": "Nell practises for her spelling test",
+      "rule": "flagged"
+    },
+    "beats": [
+      "kids-lookup"
+    ],
+    "captions": [
+      "At Nell's desk, Callum types Friday's spelling words into Kokoro. Nell listens as the Core reads each word aloud, then says it back."
+    ],
+    "chips": [
+      "Kokoro"
+    ],
+    "apps": [
+      {
+        "id": "kokoro",
+        "replaces": []
+      }
+    ],
+    "disclosures": [
+      "fictional-family",
+      "scripted-scenes",
+      "stylised-art"
+    ],
+    "cta": {
+      "label": "See Companion Core",
+      "url": "https://ci.computer/core"
+    },
+    "aspects": [
+      "9x16",
+      "1x1",
+      "4x5",
+      "16x9"
+    ],
+    "durationS": 15.866666666666667,
+    "frames": 476,
+    "timeline": {
+      "parts": [
+        {
+          "beat": "kids-lookup",
+          "kind": "hook",
+          "at": 0,
+          "end": 12,
+          "narrAt": 2,
+          "narrEnd": 11.2,
+          "sentences": "2/2",
+          "tour": {
+            "from": 269.022,
+            "to": 279.07
+          }
+        }
+      ],
+      "pads": [
+        {
+          "t0": 12,
+          "t1": 12.35,
+          "to": "end"
+        }
+      ],
+      "end": {
+        "t0": 12.35,
+        "t1": 15.867,
+        "panelAt": 12.55
+      }
+    },
+    "notes": [],
+    "hash": "455664140842de607d55ecab5e5bf1167da5fab91bf273ca9731cea48d6202de",
+    "verdict": "Revise",
+    "issue": "The current cut selects kids-lookup and inherits the spelling-versus-repetition gap. Callum's assistance is already explicit.",
+    "recommendation": "Carry Nell spelling and Callum checking into the caption. Keep Kokoro as a read-aloud tool and preserve the child-focused scene."
+  },
+  {
+    "family": "hovsepian",
+    "id": "hovsepian-araxi",
+    "member": "araxi",
+    "name": "Araxi",
+    "archetype": "organiser",
+    "status": "ready",
+    "hook": {
+      "beat": "office-contract",
+      "kind": "title",
+      "text": "When does the contract renew?",
+      "rule": "flagged"
+    },
+    "beats": [
+      "office-contract"
+    ],
+    "captions": [
+      "Araxi moved the contracts from Google Drive to Paperless-ngx on her Core. Hagop calls upstairs for a renewal date. She searches the scans and calls back."
+    ],
+    "chips": [
+      "Paperless-ngx",
+      "alternative to Google Drive"
+    ],
+    "apps": [
+      {
+        "id": "paperless",
+        "replaces": [
+          "Google Drive"
+        ]
+      }
+    ],
+    "disclosures": [
+      "fictional-family",
+      "scripted-scenes",
+      "stylised-art",
+      "names-owners"
+    ],
+    "cta": {
+      "label": "See Companion Core",
+      "url": "https://ci.computer/core"
+    },
+    "aspects": [
+      "9x16",
+      "1x1",
+      "4x5",
+      "16x9"
+    ],
+    "durationS": 17.066666666666666,
+    "frames": 512,
+    "timeline": {
+      "parts": [
+        {
+          "beat": "office-contract",
+          "kind": "hook",
+          "at": 0,
+          "end": 13.2,
+          "narrAt": 2,
+          "narrEnd": 12.4,
+          "sentences": "3/3",
+          "tour": {
+            "from": 104.946,
+            "to": 116.444
+          }
+        }
+      ],
+      "pads": [
+        {
+          "t0": 13.2,
+          "t1": 13.55,
+          "to": "end"
+        }
+      ],
+      "end": {
+        "t0": 13.55,
+        "t1": 17.067,
+        "panelAt": 13.75
+      }
+    },
+    "notes": [],
+    "hash": "b26019336b036e6c4a5dbaa58d2798d3e16807bf5811752b717b6fc9ac8dd32f",
+    "verdict": "Keep",
+    "issue": "The ready manifest cut uses office-contract only: Araxi searches uploaded scans and calls a renewal date back. Its 17.07-second estimated timeline and accepted status are not app-operation evidence. The shared closing-body issue does not change this cut’s current sole Core CTA.",
+    "recommendation": "Keep the contract-search premise, existing source beat, task-local Google Drive chips and Core CTA. Regenerate only when parent integrates approved copy; do not describe it as an independently voiced master."
+  },
+  {
+    "family": "hovsepian",
+    "id": "hovsepian-hagop",
+    "member": "hagop",
+    "name": "Hagop",
+    "archetype": "builder",
+    "status": "ready",
+    "hook": {
+      "beat": "living-repo",
+      "kind": "title",
+      "text": "Reporting scripts due by noon",
+      "rule": "flagged"
+    },
+    "beats": [
+      "living-repo"
+    ],
+    "captions": [
+      "A client needs Hagop’s reporting scripts by noon. From the loveseat, he pushes them to Forgejo on the Core upstairs."
+    ],
+    "chips": [
+      "Forgejo",
+      "alternative to GitHub"
+    ],
+    "apps": [
+      {
+        "id": "forgejo",
+        "replaces": [
+          "GitHub"
+        ]
+      }
+    ],
+    "disclosures": [
+      "fictional-family",
+      "scripted-scenes",
+      "stylised-art",
+      "names-owners"
+    ],
+    "cta": {
+      "label": "See Companion Core",
+      "url": "https://ci.computer/core"
+    },
+    "aspects": [
+      "9x16",
+      "1x1",
+      "4x5",
+      "16x9"
+    ],
+    "durationS": 15,
+    "frames": 450,
+    "timeline": {
+      "parts": [
+        {
+          "beat": "living-repo",
+          "kind": "hook",
+          "at": 0,
+          "end": 10.8,
+          "narrAt": 2,
+          "narrEnd": 10,
+          "sentences": "2/2",
+          "tour": {
+            "from": 183.447,
+            "to": 192.545
+          }
+        }
+      ],
+      "pads": [
+        {
+          "t0": 10.8,
+          "t1": 11.15,
+          "to": "end"
+        }
+      ],
+      "end": {
+        "t0": 11.15,
+        "t1": 15,
+        "panelAt": 11.35
+      }
+    },
+    "notes": [],
+    "hash": "053b8617b19dfb04e1c2b62ff6c2a50adccc149b4b0d5f46e7931c4e3404112e",
+    "verdict": "Keep",
+    "issue": "The ready cut uses living-repo only. Saving client scripts fits Hagop and the loveseat scene; nothing establishes automatic delivery to the client. Duration is estimated at 15 seconds.",
+    "recommendation": "Keep the human source-control checkpoint and existing Forgejo/GitHub comparison. Preserve the Core CTA and scripted-scene disclosures."
+  },
+  {
+    "family": "hovsepian",
+    "id": "hovsepian-nare",
+    "member": "nare",
+    "name": "Nare",
+    "archetype": "learner",
+    "status": "ready",
+    "hook": {
+      "beat": "living-tapes",
+      "kind": "title",
+      "text": "Nare picks the next clip",
+      "rule": "flagged"
+    },
+    "beats": [
+      "living-tapes"
+    ],
+    "captions": [
+      "On Saturday morning Nare picks a clip from Hagop’s digitised holiday tapes. Jellyfin plays it from the Core to the family room TV."
+    ],
+    "chips": [
+      "Jellyfin",
+      "alternative to Plex"
+    ],
+    "apps": [
+      {
+        "id": "jellyfin",
+        "replaces": [
+          "Plex"
+        ]
+      }
+    ],
+    "disclosures": [
+      "fictional-family",
+      "scripted-scenes",
+      "stylised-art",
+      "names-owners"
+    ],
+    "cta": {
+      "label": "See Companion Core",
+      "url": "https://ci.computer/core"
+    },
+    "aspects": [
+      "9x16",
+      "1x1",
+      "4x5",
+      "16x9"
+    ],
+    "durationS": 15.866666666666667,
+    "frames": 476,
+    "timeline": {
+      "parts": [
+        {
+          "beat": "living-tapes",
+          "kind": "hook",
+          "at": 0,
+          "end": 12,
+          "narrAt": 2,
+          "narrEnd": 11.2,
+          "sentences": "2/2",
+          "tour": {
+            "from": 251.913,
+            "to": 262.211
+          }
+        }
+      ],
+      "pads": [
+        {
+          "t0": 12,
+          "t1": 12.35,
+          "to": "end"
+        }
+      ],
+      "end": {
+        "t0": 12.35,
+        "t1": 15.867,
+        "panelAt": 12.55
+      }
+    },
+    "notes": [],
+    "hash": "fa636febf9e268b9030656871f3fb07ab9072dae59bd89c580cc077a1841f0f4",
+    "verdict": "Verify",
+    "issue": "The ready cut uses living-tapes only and shows the correct TV context. It is a 15.87-second estimated plan, with no evidence of media loading or client playback.",
+    "recommendation": "Retain Nare’s choice of a digitised family clip. Scope capability and retain compatible-client/loaded-library prerequisites, without implying tape conversion or demonstrated playback."
+  }
+]

@@ -103,6 +103,9 @@
 <g class="item item-runner-rug">
 <rect class="item" x="852.13" y="554.44" width="37.24" height="111.71" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
+<g class="item item-wall-art">
+<rect class="item" x="925.19" y="620.16" width="22.34" height="27.56" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+</g>
 <g class="item item-pedestal-dining-table">
 <rect class="item" x="759.04" y="662.43" width="22.34" height="22.34" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
@@ -131,7 +134,7 @@
 <rect class="item" x="726.64" y="496.23" width="22.34" height="22.34" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-canvas-art">
-<rect class="item" x="730.35" y="486.4" width="37.28" height="22.34" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+<rect class="item" x="730.35" y="486.59" width="37.28" height="22.34" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-pantry">
 <rect class="item" x="680.84" y="275.15" width="33.51" height="22.34" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
@@ -239,10 +242,13 @@
 <rect class="item" x="655.29" y="436.02" width="22.34" height="22.34" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-canvas-art">
-<rect class="item" x="665.09" y="439.73" width="22.34" height="37.28" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+<rect class="item" x="491.09" y="480.78" width="37.28" height="22.34" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-zz-plant">
 <rect class="item" x="464.75" y="280.7" width="22.34" height="22.34" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+</g>
+<g class="item item-wall-art">
+<rect class="item" x="472.12" y="263.53" width="27.56" height="22.34" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-l-sectional">
 <rect class="item" x="494.65" y="532.1" width="22.34" height="104.27" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
@@ -251,11 +257,8 @@
 <rect class="item" x="513.27" y="539.54" width="111.71" height="93.1" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-octagonal-table">
-<rect class="item" x="559.81" y="563.75" width="44.69" height="44.69" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
-<text x="582.16" y="589.09" fill="#a4c2db" font-family="'Space Grotesk', monospace" font-size="7.5" font-weight="700" text-anchor="middle">TABLE</text>
-</g>
-<g class="item item-bird-of-paradise">
-<rect class="item" x="570.99" y="574.92" width="22.34" height="22.34" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+<rect class="item" x="559.81" y="552.58" width="44.69" height="44.69" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+<text x="582.16" y="577.92" fill="#a4c2db" font-family="'Space Grotesk', monospace" font-size="7.5" font-weight="700" text-anchor="middle">TABLE</text>
 </g>
 <g class="item item-cube-storage">
 <rect class="item" x="546.78" y="706.37" width="40.96" height="8.94" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
@@ -285,7 +288,10 @@
 <rect class="item" x="651.05" y="506.03" width="22.34" height="22.34" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-wall-art">
-<rect class="item" x="610.09" y="486.66" width="55.86" height="22.34" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+<rect class="item" x="472.49" y="486.59" width="55.86" height="22.34" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+</g>
+<g class="item item-wall-art">
+<rect class="item" x="635.97" y="486.59" width="27.56" height="22.34" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 </g>
 <g class="arch-stoop"><polygon points="822.34,721.26 915.44,721.26 915.44,780.85 822.34,780.85" fill="url(#stoneTile)" stroke="#72ddd4" stroke-width="1.2"/><polygon points="822.34,780.85 915.44,780.85 915.44,825.53 822.34,825.53" fill="rgba(20, 52, 77, 0.45)" stroke="#72ddd4" stroke-width="1.1"/><line x1="822.34" y1="792.02" x2="915.44" y2="792.02" stroke="#72ddd4" stroke-width="0.8" opacity="0.8"/><line x1="822.34" y1="803.19" x2="915.44" y2="803.19" stroke="#72ddd4" stroke-width="0.8" opacity="0.8"/><line x1="822.34" y1="814.36" x2="915.44" y2="814.36" stroke="#72ddd4" stroke-width="0.8" opacity="0.8"/><text x="868.89" y="754.06" fill="#a4c2db" font-family="'Space Grotesk', monospace" font-size="7.5" font-weight="700" text-anchor="middle">STOOP</text></g>
@@ -308,7 +314,7 @@
 <polygon points="917.3,524.28 923.26,535.45 911.34,535.45" fill="#ffb900"/>
 <text x="917.3" y="639.86" fill="#ffb900" font-family="'Space Grotesk', monospace" font-size="9.5" font-weight="800" text-anchor="middle">UP</text>
 </g>
-<g class="stairs stairs-closed stairs-dn" opacity="0.7"><polygon points="986.19,514.41 986.19,549.78 935.92,549.78 935.92,514.41" fill="rgba(20, 52, 77, 0.45)" stroke="#72ddd4" stroke-width="1.4" stroke-dasharray="4,3"/><line x1="969.43" y1="514.41" x2="969.43" y2="549.78" stroke="#72ddd4" stroke-width="0.8" opacity="0.8"/><line x1="952.68" y1="514.41" x2="952.68" y2="549.78" stroke="#72ddd4" stroke-width="0.8" opacity="0.8"/><line x1="948.95" y1="532.1" x2="969.43" y2="532.1" stroke="#ffb900" stroke-width="1.6"/><polygon points="980.6,532.1 969.43,526.14 969.43,538.05" fill="#ffb900"/><text x="943.37" y="535.6" fill="#ffb900" font-family="'Space Grotesk', monospace" font-size="9.5" font-weight="800" text-anchor="middle">DN</text></g>
+<g class="stairs stairs-closed stairs-dn" opacity="0.7"><polygon points="992.89,514.41 992.89,549.78 942.62,549.78 942.62,514.41" fill="rgba(20, 52, 77, 0.45)" stroke="#72ddd4" stroke-width="1.4" stroke-dasharray="4,3"/><line x1="976.14" y1="514.41" x2="976.14" y2="549.78" stroke="#72ddd4" stroke-width="0.8" opacity="0.8"/><line x1="959.38" y1="514.41" x2="959.38" y2="549.78" stroke="#72ddd4" stroke-width="0.8" opacity="0.8"/><line x1="955.66" y1="532.1" x2="976.14" y2="532.1" stroke="#ffb900" stroke-width="1.6"/><polygon points="987.31,532.1 976.14,526.14 976.14,538.05" fill="#ffb900"/><text x="950.07" y="535.6" fill="#ffb900" font-family="'Space Grotesk', monospace" font-size="9.5" font-weight="800" text-anchor="middle">DN</text></g>
 <g class="walls-int">
 <line x1="678.98" y1="271.43" x2="678.98" y2="320.56" stroke="#4facbe" stroke-width="8.4" stroke-linecap="square"/>
 <line x1="678.98" y1="415.93" x2="678.98" y2="494.86" stroke="#4facbe" stroke-width="8.4" stroke-linecap="square"/>
@@ -400,7 +406,7 @@
 <line x1="453.31" y1="334.73" x2="453.31" y2="394.31" stroke="#72ddd4" stroke-width="1.5"/><line x1="457.78" y1="334.73" x2="457.78" y2="394.31" stroke="#72ddd4" stroke-width="1.5"/><line x1="449.96" y1="334.73" x2="461.13" y2="334.73" stroke="#72ddd4" stroke-width="1.6"/><line x1="449.96" y1="394.31" x2="461.13" y2="394.31" stroke="#72ddd4" stroke-width="1.6"/>
 </g>
 <g class="entry-marker"><polygon points="868.89,729.87 862.89,741.87 874.89,741.87" fill="#ffb900"/><text x="868.89" y="755.87" fill="#ffb900" font-family="'Space Grotesk', monospace" font-size="9" font-weight="800" text-anchor="middle">ENTRY</text></g>
-<g class="hero-marker" filter="url(#blueprintGlow)"><polygon points="567.26,697.39 573.26,703.39 567.26,709.39 561.26,703.39" fill="#ffb900" stroke="#ffffff" stroke-width="0.8"/><text x="567.26" y="719.39" fill="#ffb900" font-family="'Space Grotesk', monospace" font-size="7.5" font-weight="800" text-anchor="middle">CI CORE</text></g>
+<g class="hero-marker" filter="url(#blueprintGlow)"><polygon points="567.26,694.15 573.26,700.15 567.26,706.15 561.26,700.15" fill="#ffb900" stroke="#ffffff" stroke-width="0.8"/><text x="567.26" y="716.15" fill="#ffb900" font-family="'Space Grotesk', monospace" font-size="7.5" font-weight="800" text-anchor="middle">CI CORE</text></g>
 
   <g class="room-tag-group" transform="translate(880.06, 606.57) scale(0.7)">
     <rect x="-117.95" y="-24" width="235.9" height="48" rx="6" fill="rgba(8, 26, 42, 0.88)" stroke="#72ddd4" stroke-width="1.2"/>

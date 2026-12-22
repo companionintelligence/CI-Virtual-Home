@@ -166,6 +166,9 @@
 <g class="item item-column">
 <rect class="item" x="951.64" y="593.14" width="17.54" height="17.54" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
+<g class="item item-wall-art">
+<rect class="item" x="780.2" y="620.06" width="37.09" height="30.08" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+</g>
 <g class="item item-fridge">
 <rect class="item" x="581.94" y="544.27" width="30.08" height="30.08" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
@@ -180,9 +183,6 @@
 </g>
 <g class="item item-herb-pots">
 <rect class="item" x="648.61" y="548.28" width="30.08" height="30.08" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
-</g>
-<g class="item item-open-shelving">
-<rect class="item" x="627.06" y="567.08" width="45.12" height="12.53" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-sink-run">
 <rect class="item" x="578.43" y="476.6" width="30.08" height="60.15" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
@@ -241,6 +241,9 @@
 <g class="item item-zz-plant">
 <rect class="item" x="972.94" y="604.42" width="30.08" height="30.08" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
+<g class="item item-wall-art">
+<rect class="item" x="1153.15" y="620.06" width="37.09" height="30.08" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+</g>
 <g class="item item-rattan-armchair">
 <polygon class="item" points="1148.72,208.29 1143.5,178.67 1173.12,173.44 1178.34,203.06" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
@@ -255,6 +258,9 @@
 </g>
 <g class="item item-bird-of-paradise">
 <rect class="item" x="1216.06" y="210.92" width="30.08" height="30.08" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+</g>
+<g class="item item-wall-art">
+<rect class="item" x="1105.18" y="176.83" width="30.08" height="37.09" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-area-rug">
 <rect class="item" x="992.99" y="286.11" width="170.44" height="120.31" rx="3" fill="rgba(27, 61, 82, 0.35)" stroke="#ffb900" stroke-width="1.0"/>
@@ -298,7 +304,10 @@
 <rect class="item" x="980.46" y="252.52" width="30.08" height="30.08" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-wall-art">
-<rect class="item" x="1251.15" y="306.16" width="30.08" height="45.12" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+<rect class="item" x="1251.76" y="306.16" width="30.08" height="45.12" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+</g>
+<g class="item item-wall-art">
+<rect class="item" x="1251.76" y="359.05" width="30.08" height="37.09" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-bathtub">
 <rect class="item" x="583.7" y="270.07" width="30.08" height="30.08" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
@@ -395,13 +404,16 @@
 <rect class="item" x="499.23" y="240.99" width="30.08" height="30.08" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-wall-art">
-<rect class="item" x="499.23" y="227.46" width="30.08" height="30.08" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+<rect class="item" x="449.35" y="227.86" width="30.08" height="30.08" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-nursery-glider">
 <polygon class="item" points="438.59,369.31 453.62,343.26 479.67,358.3 464.63,384.35" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-zz-plant">
 <rect class="item" x="541.84" y="258.54" width="30.08" height="30.08" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+</g>
+<g class="item item-wall-art">
+<rect class="item" x="555.22" y="392.38" width="30.08" height="37.09" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 </g>
 <g class="arch-feature arch-fireplace"><rect class="hearth" x="1035.6" y="239.74" width="85.22" height="27.57" rx="3" fill="rgba(200, 157, 85, 0.16)" stroke="#c89d55" stroke-width="1.1"/><rect class="breast" x="1043.12" y="231.97" width="70.18" height="21.05" rx="3" fill="rgba(20, 52, 77, 0.6)" stroke="#72ddd4" stroke-width="1.2"/><text x="1078.21" y="256.53" fill="#c89d55" font-family="'Space Grotesk', monospace" font-size="7.5" font-weight="700" text-anchor="middle">FIRE</text></g>

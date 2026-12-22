@@ -40,9 +40,9 @@
 - **[Link](../shared.md#start-with-a78c1dbf)** Start with
 - **[Link](../shared.md#agnieszka-6bf0e3e9)** Agnieszka
 - **Text** Runs a bookkeeping and HR service.
-- **Text** Truffle
-- **Text** is Agnieszka’s OpenClaw agent. Opens Twenty in its own browser and moves the deals Agnieszka names.
-- **Text** Prepares entries only. Agnieszka checks every field before it stands.
+- **[Text](../shared.md#openclaw-agent-dd024b66)** OpenClaw agent
+- **Text** . Opens the Twenty deals Agnieszka names and prepares proposed stage changes.
+- **Text** Prepares changes only. Agnieszka checks and approves every field before saving.
 - **[H3](../shared.md#rented-before-on-the-core-now-9ba6aabf)** Rented before, on the Core now
 - **[Text](../shared.md#rented-before-984cc25e)** Rented before
 - **[Item](../shared.md#amazon-kindle-c3175cee)** Amazon Kindle
@@ -63,9 +63,10 @@
 - **[Link](../shared.md#libreoffice-4aa3f3b3)** LibreOffice
 - **Text** The sunroom lounge
 - **H3** Agnieszka picks up where she stopped
-- **Text** After lunch, Agnieszka stretches along the sectional with a thick biography from the family’s ebook library. Koodo Reader keeps her place and her margin notes on the Core.
+- **Text** After lunch, Agnieszka settles on the sectional with a biography in Koodo Reader. Her configured library keeps her place and margin notes on the Core.
 - **[Link](../shared.md#koodo-reader-d473d3e0)** Koodo Reader
 - **[Text](../shared.md#alternative-to-kindle-8c86e5ad)** alternative to Kindle
+- **Text** On-Core reading data uses the reader’s configured Docker data source.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[Text](../shared.md#the-kitchen-c1fe1d9c)** The kitchen
 - **H3** Tomasz takes the deck job
@@ -75,7 +76,7 @@
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[Text](../shared.md#the-kitchen-c1fe1d9c)** The kitchen
 - **H3** The oldest mackerel goes first
-- **Text** A neighbour’s boat lands more mackerel than the street can eat. Agnieszka dates the spare bags in HomeHub’s expiry tracker on the Core, so the oldest gets cooked first.
+- **Text** A neighbor’s boat lands more mackerel than the street can eat. Agnieszka dates the spare bags in HomeHub’s expiry tracker on the Core, so the oldest gets cooked first.
 - **[Link](../shared.md#homehub-666510a5)** HomeHub
 - **[Text](../shared.md#alternative-to-cozi-829991a6)** alternative to Cozi
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
@@ -91,14 +92,15 @@
 - **[Text](../shared.md#alternative-to-google-drive-c6055f0d)** alternative to Google Drive
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** The boatyard signs on
-- **Text** The boatyard has signed its letter. Truffle opens the deal in Twenty on the Core. Agnieszka checks the new stage before the deal moves forward.
+- **Text** The boatyard has signed its letter. The agent proposes a stage change in Twenty; Agnieszka checks, approves and saves it.
 - **[Link](../shared.md#twenty-2d4cf62b)** Twenty
 - **[Text](../shared.md#alternative-to-salesforce-140ff872)** alternative to Salesforce
 - **[Text](../shared.md#scripted-fd4f9ff2)** Scripted
-- **Text** Truffle: “The stage is ready. Please check it before it moves on.”
+- **Text** Agent: “Please check the proposed stage before saving.”
+- **Text** Opening the deal requires an authenticated agent browser session in Twenty.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** The boatyard gets its first invoice
-- **Text** This week the boatyard’s first invoice goes out. Agnieszka raises it in Akaunting on the Core, beside her other clients’ invoices and expenses.
+- **Text** Agnieszka creates the boatyard’s first service invoice in Akaunting. It joins her firm’s other invoices to clients and business expenses.
 - **[Link](../shared.md#akaunting-37444b68)** Akaunting
 - **[Text](../shared.md#alternative-to-quickbooks-0b31ffdc)** alternative to QuickBooks
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
@@ -119,8 +121,8 @@
 - **[Link](../shared.md#start-with-a78c1dbf)** Start with
 - **[Link](../shared.md#tomasz-db3c2fe2)** Tomasz
 - **Text** IoT consultant.
-- **Text** Gadget
-- **Text** is Tomasz’s Hermes agent. Drafts the handover notes Tomasz sends to clients after an install.
+- **[Text](../shared.md#hermes-agent-7d817284)** Hermes agent
+- **Text** . Drafts client handovers from installation notes Tomasz supplies.
 - **Text** Drafts only. Tomasz reads every note and sends it himself.
 - **[H3](../shared.md#rented-before-on-the-core-now-9ba6aabf)** Rented before, on the Core now
 - **[Text](../shared.md#rented-before-984cc25e)** Rented before
@@ -145,16 +147,17 @@
 - **[Text](../shared.md#alternative-to-github-723cea80)** alternative to GitHub
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** Where are the missing readings?
-- **Text** In JupyterLab, Tomasz sorts a client’s sensor readings. He asks about the gaps through Open WebUI. By default, the question stays on the Core.
+- **Text** Tomasz sorts readings in JupyterLab, then pastes a selected summary into Open WebUI. He checks its explanation of the gaps against the notebook.
 - **[Link](../shared.md#open-webui-771dded9)** Open WebUI
 - **[Link](../shared.md#jupyterlab-52187420)** JupyterLab
 - **[Text](../shared.md#alternative-to-chatgpt-b513be6c)** alternative to ChatGPT
+- **Text** The summary stays local when the selected model and enabled tools run locally.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** A handover for the client
-- **Text** Tomasz sends Gadget his installation notes. Gadget drafts a handover using the Core’s local model. Tomasz reads it and sends it to the client himself.
+- **Text** Tomasz supplies the agent with installation notes for a handover draft. He checks it, then sends it to the client himself.
 - **[Link](../shared.md#hermes-66e0988d)** Hermes
 - **[Text](../shared.md#scripted-fd4f9ff2)** Scripted
-- **Text** Gadget: “Here is the handover note. Please read it before you send it.”
+- **Text** Agent: “Here is the handover note. Please read it before you send it.”
 - **[Text](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[Text](../shared.md#the-kitchen-c1fe1d9c)** The kitchen
@@ -162,6 +165,7 @@
 - **Text** One Wi-Fi sensor sits in the kitchen and another in the sunroom. Tomasz compares readings in Home Assistant, which needs no cloud account of its own.
 - **[Link](../shared.md#home-assistant-2a366abb)** Home Assistant
 - **[Text](../shared.md#alternative-to-google-home-ce8c64e4)** alternative to Google Home
+- **Text** Readings need compatible Wi-Fi sensors configured in Home Assistant.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[Text](../shared.md#the-dining-room-3c9fc9c2)** The dining room
 - **H3** Money set aside for the van
@@ -171,21 +175,23 @@
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **Text** Agnieszka at her desk
 - **H3** Friday’s reports are ready for billing
-- **Text** Tomasz set up Activepieces on the Core to gather clients’ device reports each Friday. Agnieszka has them to hand when she prepares invoices.
+- **Text** Tomasz’s configured Activepieces flow gathers approved client device reports each Friday. Agnieszka reviews them before preparing invoices.
 - **[Link](../shared.md#activepieces-5421e62f)** Activepieces
 - **[Text](../shared.md#alternative-to-zapier-e076ea1f)** alternative to Zapier
+- **Text** Collection needs configured report access, actions and a Friday schedule.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **Text** Deck and drive
 - **H3** An album on the deck
-- **Text** After a client call, Tomasz takes his phone to the deck bench. Over home Wi-Fi, Navidrome streams the album Agnieszka mentioned at breakfast.
+- **Text** After a client call, Tomasz takes his phone to the deck bench. Over home Wi-Fi, Navidrome streams their copy of the album Agnieszka mentioned at breakfast.
 - **[Link](../shared.md#navidrome-247ec43d)** Navidrome
 - **[Text](../shared.md#alternative-to-spotify-e10fc78e)** alternative to Spotify
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **Text** Deck and drive
 - **H3** Tomasz marks the driveway boundary
-- **Text** Cars on the lane keep triggering clips. Tomasz marks his own driveway as a zone in Frigate. Recordings from his camera stay on the Core.
+- **Text** Passing cars clutter the review alerts. Tomasz sets Frigate alerts to require his driveway zone. Recordings stay on the Core.
 - **[Link](../shared.md#frigate-744634a2)** Frigate
 - **[Text](../shared.md#alternative-to-ring-3d4a4c1e)** alternative to Ring
+- **Text** Zones filter review events; recording and retention settings are separate.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[H3](../shared.md#real-screenshots-of-6bc05d3b)** Real screenshots of
 - **[H3](../shared.md#tomasz-db3c2fe2)** Tomasz
@@ -307,7 +313,7 @@
 - **[Link](../shared.md#next-family-540b4600)** Next family
 - **[Link](../shared.md#the-tuala-family-926e44df)** The Tuala family
 - **[H2](../shared.md#signoff-text)** UnCloud your life.
-- **Text** Your client files, invoices and device settings can sit on a Companion Core at home. Browse the Companion Hub store and pick your first apps.
+- **Text** Your client files and device settings can have a home on a Companion Core. See how it could fit your work and family life.
 - **[Link](../shared.md#compare-alternatives)** Compare alternatives
 - **[Link](../shared.md#core-cta)** See Companion Core
 - **[Link](../shared.md#open-the-picture-at-full-size-f0d3b002)** Open the picture at full size

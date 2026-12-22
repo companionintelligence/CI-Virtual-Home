@@ -5,211 +5,896 @@
   "description": "FINAL contract (story v2 fields are optional additions: reference/story/story-v2.md). Authored by humans and agents; everything generated (voice clips, poses, timeline, track) lives in <slug>.voice.json and <slug>.bake.json, never here. Only the JSON Schema keywords listed in STORY-BIBLE section 12 are used, so a zero-dependency checker can enforce this file. Rules a schema cannot say (word counts, dashes, banned phrases, app and anchor existence, disclosures, cross-field and cross-family rules) are enforced by scripts/validate-stories.mts. Enumerations are mirrored as constants in assets/story/types.ts and a test keeps the two equal.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schema", "slug", "house", "fictional", "family", "members", "chapters", "beats", "closing"],
+  "required": [
+    "schema",
+    "slug",
+    "house",
+    "fictional",
+    "family",
+    "members",
+    "chapters",
+    "beats",
+    "closing"
+  ],
   "properties": {
-    "schema": { "const": "family/v1" },
-    "slug": { "type": "string", "pattern": "^[a-z]+(-[a-z]+){0,2}$", "maxLength": 32, "description": "Public URL slug (/family/<slug>), from the fictional surname(s). Must equal the casting.json slug for this house. Never derived from the house id." },
-    "house": { "type": "string", "pattern": "^[a-z0-9-]+$", "maxLength": 32, "description": "INTERNAL HouseSpec id (content/houses/<id>.json). Build-time only. It never appears in a URL, a file name, a title, an og tag, alt text or any displayed string." },
-    "fictional": { "const": true },
-    "family": { "$ref": "#/$defs/family" },
-    "members": { "type": "array", "minItems": 2, "maxItems": 6, "items": { "$ref": "#/$defs/member" } },
-    "chapters": { "type": "array", "minItems": 7, "maxItems": 12, "items": { "$ref": "#/$defs/chapter" } },
-    "beats": { "type": "array", "minItems": 22, "maxItems": 40, "items": { "$ref": "#/$defs/beat" } },
-    "closing": { "$ref": "#/$defs/closing" },
-    "notes": { "type": "array", "maxItems": 8, "items": { "type": "string", "maxLength": 240 }, "description": "Build-only notes for reviewers and the owner (for example 'beat X needs owner sign-off'). Never shipped, never displayed." }
+    "schema": {
+      "const": "family/v1"
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z]+(-[a-z]+){0,2}$",
+      "maxLength": 32,
+      "description": "Public URL slug (/family/<slug>), from the fictional surname(s). Must equal the casting.json slug for this house. Never derived from the house id."
+    },
+    "house": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$",
+      "maxLength": 32,
+      "description": "INTERNAL HouseSpec id (content/houses/<id>.json). Build-time only. It never appears in a URL, a file name, a title, an og tag, alt text or any displayed string."
+    },
+    "fictional": {
+      "const": true
+    },
+    "family": {
+      "$ref": "#/$defs/family"
+    },
+    "members": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 6,
+      "items": {
+        "$ref": "#/$defs/member"
+      }
+    },
+    "chapters": {
+      "type": "array",
+      "minItems": 7,
+      "maxItems": 12,
+      "items": {
+        "$ref": "#/$defs/chapter"
+      }
+    },
+    "beats": {
+      "type": "array",
+      "minItems": 22,
+      "maxItems": 40,
+      "items": {
+        "$ref": "#/$defs/beat"
+      }
+    },
+    "closing": {
+      "$ref": "#/$defs/closing"
+    },
+    "notes": {
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+        "type": "string",
+        "maxLength": 240
+      },
+      "description": "Build-only notes for reviewers and the owner (for example 'beat X needs owner sign-off'). Never shipped, never displayed."
+    }
   },
   "$defs": {
-    "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]{1,31}$" },
-    "appId": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,40}$", "description": "A Companion Hub store id from content/story/catalog-apps.json (r-catalog: live store AND manifest on main). Unknown ids fail." },
-    "voiceKey": { "enum": ["v-warm-f", "v-clear-f", "v-bright-f", "v-young-f", "v-steady-m", "v-storyteller-m", "v-deep-m", "v-light-m"], "description": "Key of content/story/voices.json. Never an engine voice name." },
-    "household": { "enum": ["solo-or-couple", "young-family", "older-kids", "grandparents"] },
-    "category": { "enum": ["setup", "home", "food", "iot", "productivity", "money", "privacy", "kids", "media", "creative", "small-business"], "description": "The beat's topic. The landing page topic chips are these minus 'setup'. home = household logistics (planner, inventory, paperwork); iot = devices on the home network; media = photos, music, film, books; kids = children's learning and play; small-business = running a business or self-employed work." },
-    "segment": { "enum": ["consumer", "small-business"] },
-    "roomRole": { "enum": ["entry", "living", "kitchen", "dining", "office", "bedroom", "kids", "garage", "laundry", "bath", "garden", "patio", "street"] },
-    "roleId": { "enum": ["street", "front-door", "core", "room", "couch", "tv", "fireplace", "bookshelf", "fridge", "range", "kitchen-island", "counter", "dining-table", "desk", "bed", "crib", "toys", "music", "laundry", "bicycle", "easel", "telescope", "patio-seat", "garden", "driveway", "pool", "deck"], "description": "Semantic anchor roles (content/story/roles.json). Closed set." },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{1,31}$"
+    },
+    "appId": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{1,40}$",
+      "description": "A Companion Hub store id from content/story/catalog-apps.json (r-catalog: live store AND manifest on main). Unknown ids fail."
+    },
+    "voiceKey": {
+      "enum": [
+        "v-warm-f",
+        "v-clear-f",
+        "v-bright-f",
+        "v-young-f",
+        "v-steady-m",
+        "v-storyteller-m",
+        "v-deep-m",
+        "v-light-m"
+      ],
+      "description": "Key of content/story/voices.json. Never an engine voice name."
+    },
+    "household": {
+      "enum": [
+        "solo-or-couple",
+        "young-family",
+        "older-kids",
+        "grandparents"
+      ]
+    },
+    "category": {
+      "enum": [
+        "setup",
+        "home",
+        "food",
+        "iot",
+        "productivity",
+        "money",
+        "privacy",
+        "kids",
+        "media",
+        "creative",
+        "small-business"
+      ],
+      "description": "The beat's topic. The landing page topic chips are these minus 'setup'. home = household logistics (planner, inventory, paperwork); iot = devices on the home network; media = photos, music, film, books; kids = children's learning and play; small-business = running a business or self-employed work."
+    },
+    "segment": {
+      "enum": [
+        "consumer",
+        "small-business"
+      ]
+    },
+    "roomRole": {
+      "enum": [
+        "entry",
+        "living",
+        "kitchen",
+        "dining",
+        "office",
+        "bedroom",
+        "kids",
+        "garage",
+        "laundry",
+        "bath",
+        "garden",
+        "patio",
+        "street"
+      ]
+    },
+    "roleId": {
+      "enum": [
+        "street",
+        "front-door",
+        "core",
+        "room",
+        "couch",
+        "tv",
+        "fireplace",
+        "bookshelf",
+        "fridge",
+        "range",
+        "kitchen-island",
+        "counter",
+        "dining-table",
+        "desk",
+        "bed",
+        "crib",
+        "toys",
+        "music",
+        "laundry",
+        "bicycle",
+        "easel",
+        "telescope",
+        "patio-seat",
+        "garden",
+        "driveway",
+        "pool",
+        "deck",
+        "art"
+      ],
+      "description": "Semantic anchor roles (content/story/roles.json). Closed set."
+    },
     "family": {
-      "type": "object", "additionalProperties": false,
-      "required": ["surname", "tagline", "household", "business", "story", "address", "narrator"],
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "surname",
+        "tagline",
+        "household",
+        "business",
+        "story",
+        "address",
+        "narrator"
+      ],
       "properties": {
-        "surname": { "type": "string", "pattern": "^[A-Z][A-Za-z'’]+(-[A-Z][A-Za-z'’]+)?$", "maxLength": 32, "description": "Fictional surname, one or two parts. Shown as 'The <surname> family'." },
-        "tagline": { "type": "string", "minLength": 20, "maxLength": 80, "description": "One sentence, sentence case, no dashes, ends with a full stop, no price, no guarantee. Shown on the card and in the share title." },
-        "household": { "$ref": "#/$defs/household" },
-        "business": { "type": "boolean", "description": "True when someone in the household runs a business or is self-employed from home. Drives the small-business beat quota." },
-        "story": { "type": "string", "minLength": 80, "maxLength": 320, "description": "Two to three short sentences that open the family page. Third person. Who they are and what they do. Never a testimonial: no quote, no 'says', no result claim." },
+        "surname": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Za-z'\u2019]+(-[A-Z][A-Za-z'\u2019]+)?$",
+          "maxLength": 32,
+          "description": "Fictional surname, one or two parts. Shown as 'The <surname> family'."
+        },
+        "tagline": {
+          "type": "string",
+          "minLength": 20,
+          "maxLength": 80,
+          "description": "One sentence, sentence case, no dashes, ends with a full stop, no price, no guarantee. Shown on the card and in the share title."
+        },
+        "household": {
+          "$ref": "#/$defs/household"
+        },
+        "business": {
+          "type": "boolean",
+          "description": "True when someone in the household runs a business or is self-employed from home. Drives the small-business beat quota."
+        },
+        "story": {
+          "type": "string",
+          "minLength": 80,
+          "maxLength": 320,
+          "description": "Two to three short sentences that open the family page. Third person. Who they are and what they do. Never a testimonial: no quote, no 'says', no result claim."
+        },
         "address": {
-          "type": "object", "additionalProperties": false, "required": ["line", "place"],
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "line",
+            "place"
+          ],
           "properties": {
-            "line": { "type": "string", "pattern": "^[0-9]{1,3} [A-Z][A-Za-z' ]{3,30}$", "description": "House number and an INVENTED street, for example '14 Larkfield Lane'. No ZIP, no postal code, no region." },
-            "place": { "type": "string", "pattern": "^[A-Z][A-Za-z' ]{3,30}$", "description": "An INVENTED town or neighbourhood. Not a real place. Unique across the fleet." }
+            "line": {
+              "type": "string",
+              "pattern": "^[0-9]{1,3} [A-Z][A-Za-z' ]{3,30}$",
+              "description": "House number and an INVENTED street, for example '14 Larkfield Lane'. No ZIP, no postal code, no region."
+            },
+            "place": {
+              "type": "string",
+              "pattern": "^[A-Z][A-Za-z' ]{3,30}$",
+              "description": "An INVENTED town or neighbourhood. Not a real place. Unique across the fleet."
+            }
           }
         },
-        "narrator": { "$ref": "#/$defs/voiceKey" },
-        "home": { "$ref": "#/$defs/home" },
-        "day": { "type": "array", "minItems": 5, "maxItems": 10, "items": { "$ref": "#/$defs/dayEntry" }, "description": "Optional (story v2). A day in the house: 5 to 10 entries in time order, each pointing at an existing beat. Each adult or teen member appears at least once (warning otherwise)." }
+        "narrator": {
+          "$ref": "#/$defs/voiceKey"
+        },
+        "home": {
+          "$ref": "#/$defs/home"
+        },
+        "day": {
+          "type": "array",
+          "minItems": 5,
+          "maxItems": 10,
+          "items": {
+            "$ref": "#/$defs/dayEntry"
+          },
+          "description": "Optional (story v2). A day in the house: 5 to 10 entries in time order, each pointing at an existing beat. Each adult or teen member appears at least once (warning otherwise)."
+        }
       }
     },
     "home": {
-      "type": "object", "additionalProperties": false, "required": ["lede", "spots"],
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "lede",
+        "spots"
+      ],
       "description": "Optional (story v2). The house, told true to its spec. No builder, no game, no real place, no address, no numbers: the page derives storeys, area and room count itself.",
       "properties": {
-        "lede": { "type": "string", "minLength": 40, "maxLength": 420, "description": "At most 50 words (validator counts) in two or three sentences, each at most 22 words. True to the house spec: storeys, materials, rooms, garden, light. No fireplace, TV, crib or island the house lacks; no house name or id." },
-        "spots": { "type": "array", "minItems": 2, "maxItems": 5, "items": { "$ref": "#/$defs/spot" } }
+        "lede": {
+          "type": "string",
+          "minLength": 40,
+          "maxLength": 420,
+          "description": "At most 50 words (validator counts) in two or three sentences, each at most 22 words. True to the house spec: storeys, materials, rooms, garden, light. No fireplace, TV, crib or island the house lacks; no house name or id."
+        },
+        "spots": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 5,
+          "items": {
+            "$ref": "#/$defs/spot"
+          }
+        }
       }
     },
     "spot": {
-      "type": "object", "additionalProperties": false, "required": ["room", "line"],
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "room",
+        "line"
+      ],
       "properties": {
-        "room": { "type": "string", "minLength": 2, "maxLength": 40, "description": "An exact room name of the house (the validator checks it against the spec)." },
-        "line": { "type": "string", "minLength": 8, "maxLength": 150, "description": "At most 16 words (validator counts), true to that room's furniture." }
+        "room": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40,
+          "description": "An exact room name of the house (the validator checks it against the spec)."
+        },
+        "line": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 150,
+          "description": "At most 16 words (validator counts), true to that room's furniture."
+        }
       }
     },
     "dayEntry": {
-      "type": "object", "additionalProperties": false, "required": ["at", "beat", "line"],
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "at",
+        "beat",
+        "line"
+      ],
       "properties": {
-        "at": { "enum": ["morning", "midday", "afternoon", "after-school", "weekend"], "description": "Part of the day, daylight only. Entries run in this order and never go back." },
-        "beat": { "$ref": "#/$defs/id", "description": "An existing beat id of this file." },
-        "line": { "type": "string", "minLength": 8, "maxLength": 130, "description": "At most 14 words (validator counts); a different sentence from the beat's own title and body." }
+        "at": {
+          "enum": [
+            "morning",
+            "midday",
+            "afternoon",
+            "after-school",
+            "weekend"
+          ],
+          "description": "Part of the day, daylight only. Entries run in this order and never go back."
+        },
+        "beat": {
+          "$ref": "#/$defs/id",
+          "description": "An existing beat id of this file."
+        },
+        "line": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 130,
+          "description": "At most 14 words (validator counts); a different sentence from the beat's own title and body."
+        }
       }
     },
     "detail": {
-      "type": "object", "additionalProperties": false, "required": ["before", "after", "steps", "fact"],
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "before",
+        "after",
+        "steps",
+        "fact"
+      ],
       "description": "Optional (story v2). What a visitor who stays opens up: how it worked with the service it replaces, how it works now, the steps, one true fact. The popup's title and body (the narration, the film, the ads) are not touched.",
       "properties": {
-        "before": { "type": "string", "minLength": 12, "maxLength": 240, "description": "At most 28 words (validator counts). How it works with the service it replaces: neutral and factual. Names a service only if it is in the beat's app.replaces or the catalog entry's replaces; never an attack on a company." },
-        "after": { "type": "string", "minLength": 12, "maxLength": 240, "description": "At most 28 words. What the person does now and where it lives (the mechanism), not an adjective." },
-        "steps": { "type": "array", "minItems": 2, "maxItems": 4, "items": { "type": "string", "minLength": 3, "maxLength": 110 }, "description": "What the person actually does, in order; each at most 12 words. No UI described as seen on a screen." },
-        "fact": { "type": "string", "minLength": 12, "maxLength": 240, "description": "At most 28 words. One true fact about the app in the words of its catalog description (the validator warns when it shares no word with it)." }
+        "before": {
+          "type": "string",
+          "minLength": 12,
+          "maxLength": 240,
+          "description": "At most 28 words (validator counts). How it works with the service it replaces: neutral and factual. Names a service only if it is in the beat's app.replaces or the catalog entry's replaces; never an attack on a company."
+        },
+        "after": {
+          "type": "string",
+          "minLength": 12,
+          "maxLength": 240,
+          "description": "At most 28 words. What the person does now and where it lives (the mechanism), not an adjective."
+        },
+        "steps": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 4,
+          "items": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 110
+          },
+          "description": "What the person actually does, in order; each at most 12 words. No UI described as seen on a screen."
+        },
+        "fact": {
+          "type": "string",
+          "minLength": 12,
+          "maxLength": 240,
+          "description": "At most 28 words. One true fact about the app in the words of its catalog description (the validator warns when it shares no word with it)."
+        }
       }
     },
     "profile": {
-      "type": "object", "additionalProperties": false, "required": ["bio"],
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "bio"
+      ],
       "properties": {
-        "bio": { "type": "string", "minLength": 20, "maxLength": 360, "description": "At most 45 words (validator counts). Who they are and how they use the Core: third person, present tense, no age (the page shows it), no health, legal or financial claim." }
+        "bio": {
+          "type": "string",
+          "minLength": 20,
+          "maxLength": 360,
+          "description": "At most 45 words (validator counts). Who they are and how they use the Core: third person, present tense, no age (the page shows it), no health, legal or financial claim."
+        }
       }
     },
     "companion": {
-      "type": "object", "additionalProperties": false,
-      "required": ["name", "runtime", "job", "personality", "voice", "memory", "limits"],
+      "type": "object",
+      "additionalProperties": false,
+      "description": "An agent's runtime and task settings. Personal names and personality traits are optional legacy identity fields; they are not required or shown as personas.",
+      "required": [
+        "runtime",
+        "job",
+        "voice",
+        "memory",
+        "limits"
+      ],
       "properties": {
-        "name": { "type": "string", "pattern": "^[A-Z][a-z]{2,13}$", "description": "The name the member gave their agent. A story device, not a product setting. Unique across the fleet." },
-        "runtime": { "enum": ["Hermes", "OpenClaw"], "description": "Hermes = messaging gateway (text it); OpenClaw = browser automation and tool use. First-party store ids ci-hermes and ci-openclaw." },
-        "job": { "type": "string", "minLength": 20, "maxLength": 90, "description": "One sentence naming tasks the listed apps can really do. Third person, present tense." },
-        "personality": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "string", "pattern": "^[a-z]{3,14}$" }, "description": "Three plain words. They colour the caption tone, never a capability." },
-        "voice": { "$ref": "#/$defs/voiceKey", "description": "The agent's voice for beat.say lines. Different from the narrator and from every other companion in the family." },
-        "memory": { "type": "boolean", "description": "True when this member has connected Companion Memory to the agent, opt-in." },
-        "limits": { "type": "string", "minLength": 12, "maxLength": 80, "description": "What it will not do alone, for example 'Drafts only. Dad sends every message.'" }
+        "name": {
+          "type": "string",
+          "pattern": "^[A-Z][a-z]{2,13}$",
+          "description": "Optional legacy agent name, not required or shown as a persona. Unique across the fleet when supplied."
+        },
+        "runtime": {
+          "enum": [
+            "Hermes",
+            "OpenClaw"
+          ],
+          "description": "Hermes = messaging gateway (text it); OpenClaw = browser automation and tool use. First-party store ids ci-hermes and ci-openclaw."
+        },
+        "job": {
+          "type": "string",
+          "minLength": 20,
+          "maxLength": 90,
+          "description": "One sentence naming tasks the listed apps can really do. Third person, present tense."
+        },
+        "personality": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z]{3,14}$"
+          },
+          "description": "Optional legacy traits: three plain words, not required or shown as a persona. Never a capability."
+        },
+        "voice": {
+          "$ref": "#/$defs/voiceKey",
+          "description": "The agent's voice for beat.say lines. Different from the narrator and from every other companion in the family."
+        },
+        "memory": {
+          "type": "boolean",
+          "description": "True when this member has connected Companion Memory to the agent, opt-in."
+        },
+        "limits": {
+          "type": "string",
+          "minLength": 12,
+          "maxLength": 80,
+          "description": "What it will not do alone, for example 'Drafts only. Dad sends every message.'"
+        }
       }
     },
     "member": {
-      "type": "object", "additionalProperties": false,
-      "required": ["id", "name", "age", "role", "colour"],
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "age",
+        "role",
+        "colour"
+      ],
       "properties": {
-        "id": { "$ref": "#/$defs/id" },
-        "name": { "type": "string", "pattern": "^[A-Z][a-zA-Z'’]{1,19}$" },
-        "age": { "type": "integer", "minimum": 0, "maximum": 99 },
-        "role": { "enum": ["parent", "partner", "adult-child", "teen", "child", "baby", "grandparent", "housemate", "visitor"] },
-        "work": { "type": "string", "maxLength": 60, "description": "Occupation or school, a short noun phrase: 'bakery owner', 'secondary-school teacher', 'second grade'. Not a medical, legal or financial qualification claim." },
-        "colour": { "enum": ["chart-1", "chart-2", "chart-3", "chart-4", "chart-5"], "description": "CI-Common chart token for the monogram disc. Distinct within a family where possible. Never a hex." },
-        "archetype": { "enum": ["organiser", "builder", "gamer", "learner", "maker", "host", "tech-family", "business-owner", "creative", "contractor", "marketer", "lawyer", "journalist", "educator", "money-keeper", "housemate", "carer", "community-lead", "researcher", "seller", "translator", "archivist", "traveller", "athlete", "collector", "shift-worker"], "description": "Optional. The job this member does on the family's one Companion Core (reference/story/personas.md, content/story/personas.json): organiser, builder, gamer, learner, maker, host, tech-family, business-owner, creative, contractor, marketer, lawyer, journalist, educator, money-keeper, housemate, carer, community-lead, researcher, seller, translator, archivist, traveller, athlete, collector or shift-worker. A member with an archetype needs a beat in one of its rooms and a beat whose app is in its pool; a family with archetypes covers at least two. Members without one are not held to the persona rules." },
-        "profile": { "$ref": "#/$defs/profile" },
-        "companion": { "$ref": "#/$defs/companion", "description": "Optional. At least one member has one; at most three do. Members under 16 never have one (rule age-companion); babies, children and visitors never do." }
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "type": "string",
+          "pattern": "^[A-Z][a-zA-Z'\u2019]{1,19}$"
+        },
+        "age": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 99
+        },
+        "role": {
+          "enum": [
+            "parent",
+            "partner",
+            "adult-child",
+            "teen",
+            "child",
+            "baby",
+            "grandparent",
+            "housemate",
+            "visitor"
+          ]
+        },
+        "work": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "Occupation or school, a short noun phrase: 'bakery owner', 'secondary-school teacher', 'second grade'. Not a medical, legal or financial qualification claim."
+        },
+        "colour": {
+          "enum": [
+            "chart-1",
+            "chart-2",
+            "chart-3",
+            "chart-4",
+            "chart-5"
+          ],
+          "description": "CI-Common chart token for the monogram disc. Distinct within a family where possible. Never a hex."
+        },
+        "archetype": {
+          "enum": [
+            "organiser",
+            "builder",
+            "gamer",
+            "learner",
+            "maker",
+            "host",
+            "tech-family",
+            "business-owner",
+            "creative",
+            "contractor",
+            "marketer",
+            "lawyer",
+            "journalist",
+            "educator",
+            "money-keeper",
+            "housemate",
+            "carer",
+            "community-lead",
+            "researcher",
+            "seller",
+            "translator",
+            "archivist",
+            "traveller",
+            "athlete",
+            "collector",
+            "shift-worker"
+          ],
+          "description": "Optional. The job this member does on the family's one Companion Core (reference/story/personas.md, content/story/personas.json): organiser, builder, gamer, learner, maker, host, tech-family, business-owner, creative, contractor, marketer, lawyer, journalist, educator, money-keeper, housemate, carer, community-lead, researcher, seller, translator, archivist, traveller, athlete, collector or shift-worker. A member with an archetype needs a beat in one of its rooms and a beat whose app is in its pool; a family with archetypes covers at least two. Members without one are not held to the persona rules."
+        },
+        "profile": {
+          "$ref": "#/$defs/profile"
+        },
+        "companion": {
+          "$ref": "#/$defs/companion",
+          "description": "Optional. At least one member has one; at most three do. Members under 16 never have one (rule age-companion); babies, children and visitors never do."
+        }
       }
     },
     "chapter": {
-      "type": "object", "additionalProperties": false, "required": ["id", "kind", "title"],
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "title"
+      ],
       "properties": {
-        "id": { "$ref": "#/$defs/id" },
-        "kind": { "enum": ["ftue", "room", "outside", "outro"] },
-        "room": { "$ref": "#/$defs/roomRole", "description": "Required for kind room and outside." },
-        "title": { "type": "string", "minLength": 3, "maxLength": 28, "description": "Sentence case. 'The kitchen', 'Out in the garden'." }
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "enum": [
+            "ftue",
+            "room",
+            "outside",
+            "outro"
+          ]
+        },
+        "room": {
+          "$ref": "#/$defs/roomRole",
+          "description": "Required for kind room and outside."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 28,
+          "description": "Sentence case. 'The kitchen', 'Out in the garden'."
+        }
       }
     },
     "anchorLeaf": {
-      "type": "object", "additionalProperties": false, "required": ["role"],
-      "properties": { "role": { "$ref": "#/$defs/roleId" }, "room": { "$ref": "#/$defs/roomRole" }, "nth": { "type": "integer", "minimum": 0, "maximum": 5 } }
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "role"
+      ],
+      "properties": {
+        "role": {
+          "$ref": "#/$defs/roleId"
+        },
+        "room": {
+          "$ref": "#/$defs/roomRole"
+        },
+        "nth": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        }
+      }
     },
     "anchor": {
-      "type": "object", "additionalProperties": false, "required": ["role"],
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "role"
+      ],
       "properties": {
-        "role": { "$ref": "#/$defs/roleId" },
-        "room": { "$ref": "#/$defs/roomRole", "description": "Narrow to this room when the house has several instances." },
-        "nth": { "type": "integer", "minimum": 0, "maximum": 5, "description": "Which instance, in the resolver's stable order." },
-        "fallback": { "type": "array", "maxItems": 3, "items": { "$ref": "#/$defs/anchorLeaf" }, "description": "Tried in order when the role is missing in this house. Required for every role that is not in roles.json universal. The validator FAILS when neither the role nor a fallback resolves in the beat's house." }
+        "role": {
+          "$ref": "#/$defs/roleId"
+        },
+        "room": {
+          "$ref": "#/$defs/roomRole",
+          "description": "Narrow to this room when the house has several instances."
+        },
+        "nth": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5,
+          "description": "Which instance, in the resolver's stable order."
+        },
+        "fallback": {
+          "type": "array",
+          "maxItems": 3,
+          "items": {
+            "$ref": "#/$defs/anchorLeaf"
+          },
+          "description": "Tried in order when the role is missing in this house. Required for every role that is not in roles.json universal. The validator FAILS when neither the role nor a fallback resolves in the beat's house."
+        }
       }
     },
     "camera": {
-      "type": "object", "additionalProperties": false,
+      "type": "object",
+      "additionalProperties": false,
       "description": "Semantic hints only. The pose solver still picks a collision-free eye with a clear sight line.",
       "properties": {
-        "framing": { "enum": ["wide", "medium", "close"] },
-        "fit": { "enum": ["subject"], "description": "Fit the entire subject through the hold, including the portrait view with the phone sheet." },
-        "from": { "enum": ["front", "left", "right", "behind", "above"] },
-        "side": { "enum": ["left", "right", "auto"], "description": "Which third of the frame the anchor sits on; the popup takes the other." },
-        "eye": { "enum": ["standing", "seated", "low", "aerial"] }
+        "framing": {
+          "enum": [
+            "wide",
+            "medium",
+            "close"
+          ]
+        },
+        "fit": {
+          "enum": [
+            "subject"
+          ],
+          "description": "Fit the entire subject through the hold, including the portrait view with the phone sheet."
+        },
+        "from": {
+          "enum": [
+            "front",
+            "left",
+            "right",
+            "behind",
+            "above"
+          ]
+        },
+        "side": {
+          "enum": [
+            "left",
+            "right",
+            "auto"
+          ],
+          "description": "Which third of the frame the anchor sits on; the popup takes the other."
+        },
+        "eye": {
+          "enum": [
+            "standing",
+            "seated",
+            "low",
+            "aerial"
+          ]
+        }
       }
     },
     "popup": {
-      "type": "object", "additionalProperties": false, "required": ["title", "body"],
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "body"
+      ],
       "properties": {
-        "kind": { "enum": ["card", "phone"], "description": "'phone' draws a stylised phone with the `phone` rows. Never a screenshot, never an SSID, a password or a pairing code." },
-        "title": { "type": "string", "minLength": 3, "maxLength": 48, "description": "At most 6 words (validator counts). Sentence case. A complete thought, not a label." },
-        "body": { "type": "string", "minLength": 30, "maxLength": 260, "description": "At most 30 words (validator counts), each sentence at most 20 words, no digits except inside an app name. THIS TEXT IS THE NARRATION: the voice tool reads it word for word and the caption shows it. Third person, present tense." },
-        "chips": { "type": "array", "maxItems": 3, "items": { "type": "string", "maxLength": 48 }, "description": "The app name, then (story v3) 'alternative to <Service>' for a beat that has `service`: exactly two items, the second naming the registry service (content/story/services.json) or the alias app.replaces[0] uses. The pass 1 form 'replaces <X>' (X one of the app's catalog `replaces` names) is accepted with a warning (chips-legacy). Nothing else." },
-        "note": { "type": "string", "maxLength": 90, "description": "A required disclosure line for this beat, see STORY-BIBLE section 8 (ftue-pick carries 'Installing apps uses the internet.')." },
+        "kind": {
+          "enum": [
+            "card",
+            "phone"
+          ],
+          "description": "'phone' draws a stylised phone with the `phone` rows. Never a screenshot, never an SSID, a password or a pairing code."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 48,
+          "description": "At most 6 words (validator counts). Sentence case. A complete thought, not a label."
+        },
+        "body": {
+          "type": "string",
+          "minLength": 30,
+          "maxLength": 260,
+          "description": "At most 30 words (validator counts), each sentence at most 20 words, no digits except inside an app name. THIS TEXT IS THE NARRATION: the voice tool reads it word for word and the caption shows it. Third person, present tense."
+        },
+        "chips": {
+          "type": "array",
+          "maxItems": 3,
+          "items": {
+            "type": "string",
+            "maxLength": 48
+          },
+          "description": "The app name, then (story v3) 'alternative to <Service>' for a beat that has `service`: exactly two items, the second naming the registry service (content/story/services.json) or the alias app.replaces[0] uses. The pass 1 form 'replaces <X>' (X one of the app's catalog `replaces` names) is accepted with a warning (chips-legacy). Nothing else."
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 90,
+          "description": "A required disclosure line for this beat, see STORY-BIBLE section 8 (ftue-pick carries 'Installing apps uses the internet.')."
+        },
         "phone": {
-          "type": "object", "additionalProperties": false, "required": ["header", "rows"],
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "header",
+            "rows"
+          ],
           "properties": {
-            "header": { "type": "string", "maxLength": 24 },
-            "rows": { "type": "array", "minItems": 1, "maxItems": 4, "items": { "type": "string", "maxLength": 44 } }
+            "header": {
+              "type": "string",
+              "maxLength": 24
+            },
+            "rows": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 4,
+              "items": {
+                "type": "string",
+                "maxLength": 44
+              }
+            }
           }
         }
       }
     },
     "say": {
-      "type": "object", "additionalProperties": false, "required": ["speaker", "text"],
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "speaker",
+        "text"
+      ],
       "properties": {
-        "speaker": { "$ref": "#/$defs/id", "description": "A member id whose companion speaks. Must have a companion." },
-        "text": { "type": "string", "minLength": 8, "maxLength": 110, "description": "At most 16 words, first person, one or two short sentences. SCRIPTED: no claim about what the agent is or knows, no product fact, no number. Shown in the popup as a quote labelled 'Scripted'. At most 6 beats per family have one." }
+        "speaker": {
+          "$ref": "#/$defs/id",
+          "description": "A member id whose companion speaks. Must have a companion."
+        },
+        "text": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 110,
+          "description": "At most 16 words, first person, one or two short sentences. SCRIPTED: no claim about what the agent is or knows, no product fact, no number. Shown in the popup as a quote labelled 'Scripted'. At most 6 beats per family have one."
+        }
       }
     },
     "beat": {
-      "type": "object", "additionalProperties": false,
-      "required": ["id", "chapter", "category", "segment", "anchor", "popup"],
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "chapter",
+        "category",
+        "segment",
+        "anchor",
+        "popup"
+      ],
       "properties": {
-        "id": { "$ref": "#/$defs/id" },
-        "chapter": { "$ref": "#/$defs/id" },
-        "member": { "$ref": "#/$defs/id", "description": "Whose life this beat is about. Omit for household beats (FTUE, outro)." },
-        "agent": { "$ref": "#/$defs/id", "description": "A member id whose companion acts in this beat. Requires `approval`." },
-        "approval": { "$ref": "#/$defs/id", "description": "The member who reads, decides or sends. Every beat with an `agent` has one: an agent prepares, a person approves." },
-        "category": { "$ref": "#/$defs/category" },
-        "segment": { "$ref": "#/$defs/segment" },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "chapter": {
+          "$ref": "#/$defs/id"
+        },
+        "member": {
+          "$ref": "#/$defs/id",
+          "description": "Whose life this beat is about. Omit for household beats (FTUE, outro)."
+        },
+        "agent": {
+          "$ref": "#/$defs/id",
+          "description": "A member id whose companion acts in this beat. Requires `approval`."
+        },
+        "approval": {
+          "$ref": "#/$defs/id",
+          "description": "The member who reads, decides or sends. Every beat with an `agent` has one: an agent prepares, a person approves."
+        },
+        "category": {
+          "$ref": "#/$defs/category"
+        },
+        "segment": {
+          "$ref": "#/$defs/segment"
+        },
         "app": {
-          "type": "object", "additionalProperties": false, "required": ["id", "replaces"],
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "replaces"
+          ],
           "properties": {
-            "id": { "$ref": "#/$defs/appId" },
-            "replaces": { "type": "array", "maxItems": 3, "items": { "type": "string", "maxLength": 32 }, "description": "A subset of the catalog `replaces` of this app (empty for first-party apps and for apps that replace nothing)." }
+            "id": {
+              "$ref": "#/$defs/appId"
+            },
+            "replaces": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "string",
+                "maxLength": 32
+              },
+              "description": "A subset of the catalog `replaces` of this app (empty for first-party apps and for apps that replace nothing)."
+            }
           }
         },
-        "with": { "type": "array", "maxItems": 4, "items": { "$ref": "#/$defs/appId" }, "description": "Other store apps named in this beat's text. Every Hub app named in a beat must be `app.id` or listed here. Companion Memory, Hermes and OpenClaw are exempt (the first-party trio)." },
-        "capability": { "type": "string", "minLength": 10, "maxLength": 100, "description": "The ONE thing the app does in this scene, in the words of its catalog description. Build-only audit trail (never shipped). The validator warns when it shares no word with the app's catalog description." },
-        "service": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,38}$", "description": "Optional (story v3). The id of the replaced service this beat's app is the alternative to, from content/story/services.json. At most one. Present exactly when app.replaces is not empty; app.replaces[0] is then the service's name or one of its aliases. A family with at least one beat that has `service` is a v3 family: the v3 rules (age-chat, age-companion, app-avoid, service-missing, household-beats, household-doer, persona-band, pair-share, pair-budget, chips-legacy) are errors there and warnings in every other family (scripts/story/lib/v3.mts isV3Story). reference/story/story-v3.md." },
-        "anchor": { "$ref": "#/$defs/anchor" },
-        "camera": { "$ref": "#/$defs/camera" },
-        "popup": { "$ref": "#/$defs/popup" },
-        "detail": { "$ref": "#/$defs/detail" },
-        "say": { "$ref": "#/$defs/say" },
-        "emphasis": { "type": "object", "additionalProperties": false, "properties": { "ring": { "type": "boolean" }, "wake": { "type": "boolean", "description": "FTUE plug-in beat only: the Core's LED, fan and screen wake." } } },
-        "film": { "type": "boolean", "description": "In the film (see STORY-BIBLE section 7 for the film quota)." },
-        "minSeconds": { "type": "number", "minimum": 3, "maximum": 20, "description": "Reading floor. The beat lasts max(voice + 0.6 s, popup read time, minSeconds)." }
+        "with": {
+          "type": "array",
+          "maxItems": 4,
+          "items": {
+            "$ref": "#/$defs/appId"
+          },
+          "description": "Other store apps named in this beat's text. Every Hub app named in a beat must be `app.id` or listed here. Companion Memory, Hermes and OpenClaw are exempt (the first-party trio)."
+        },
+        "capability": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 100,
+          "description": "The ONE thing the app does in this scene, in the words of its catalog description. Build-only audit trail (never shipped). The validator warns when it shares no word with the app's catalog description."
+        },
+        "service": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{1,38}$",
+          "description": "Optional (story v3). The id of the replaced service this beat's app is the alternative to, from content/story/services.json. At most one. Present exactly when app.replaces is not empty; app.replaces[0] is then the service's name or one of its aliases. A family with at least one beat that has `service` is a v3 family: the v3 rules (age-chat, age-companion, app-avoid, service-missing, household-beats, household-doer, persona-band, pair-share, pair-budget, chips-legacy) are errors there and warnings in every other family (scripts/story/lib/v3.mts isV3Story). reference/story/story-v3.md."
+        },
+        "anchor": {
+          "$ref": "#/$defs/anchor"
+        },
+        "camera": {
+          "$ref": "#/$defs/camera"
+        },
+        "popup": {
+          "$ref": "#/$defs/popup"
+        },
+        "detail": {
+          "$ref": "#/$defs/detail"
+        },
+        "say": {
+          "$ref": "#/$defs/say"
+        },
+        "emphasis": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "ring": {
+              "type": "boolean"
+            },
+            "wake": {
+              "type": "boolean",
+              "description": "FTUE plug-in beat only: the Core's LED, fan and screen wake."
+            }
+          }
+        },
+        "film": {
+          "type": "boolean",
+          "description": "In the film (see STORY-BIBLE section 7 for the film quota)."
+        },
+        "minSeconds": {
+          "type": "number",
+          "minimum": 3,
+          "maximum": 20,
+          "description": "Reading floor. The beat lasts max(voice + 0.6 s, popup read time, minSeconds)."
+        }
       }
     },
     "closing": {
-      "type": "object", "additionalProperties": false, "required": ["body", "cta"],
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "body",
+        "cta"
+      ],
       "properties": {
-        "body": { "type": "string", "minLength": 30, "maxLength": 220, "description": "At most 30 words. Second person to the viewer. Names Companion Core and one concrete thing the family now does at home. The sign-off 'UnCloud your life.' is added by the site and the film; never type it here." },
+        "body": {
+          "type": "string",
+          "minLength": 30,
+          "maxLength": 220,
+          "description": "At most 30 words. Second person to the viewer. Names Companion Core and one concrete thing the family now does at home. The sign-off 'UnCloud your life.' is added by the site and the film; never type it here."
+        },
         "cta": {
-          "type": "object", "additionalProperties": false, "required": ["label", "url"],
-          "properties": { "label": { "type": "string", "maxLength": 28 }, "url": { "const": "https://ci.computer/core" } }
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "label",
+            "url"
+          ],
+          "properties": {
+            "label": {
+              "type": "string",
+              "maxLength": 28
+            },
+            "url": {
+              "const": "https://ci.computer/core"
+            }
+          }
         }
       }
     }

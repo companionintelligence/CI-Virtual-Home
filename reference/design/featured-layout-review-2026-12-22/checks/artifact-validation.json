@@ -1,0 +1,18 @@
+{
+  "sourceHashChecks": 15,
+  "helperHashChecks": 89,
+  "SVG_XML_and_finite": 99,
+  "localStaticLinks": 117,
+  "uniqueFootprintIDs": 851,
+  "redFlaggedFootprints": 63,
+  "CSV_findings": 64,
+  "cameraStops": 127,
+  "rugAdvisories": 2,
+  "sourceSHA256": {
+    "lakecabin": "14823f3872e5b7ba3b7d641b51878e8113c6504f4b0527ec7302d7a3b3f597c0",
+    "mesamariposa": "79c4249211e14b4f94bd241550656b618f12b32f6b75dc639d12c68b4a61db0a",
+    "aurora": "584979c3759ed99e207879355b5c39ce07eaffd4d8a00dc912fce55b5645d31a",
+    "seraphine": "4a78ff242898ea0e1824b39d4dc90f9a43af0d7b0e24c2e37c0e8e48fc21db95",
+    "studio-loft": "aaf0921ccba9b795c2f2f215e87b6ff74e62383b229dc6c769f09fc74fe1d410"
+  }
+}

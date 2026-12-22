@@ -4,7 +4,7 @@
 
 [Play tour](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=modernhouse-nora&family=rahimi) · [Family page](../pages/family-rahimi.md) · [Home page](../pages/homes-modernhouse-nora.md) · [App stories](#app-stories)
 
-23 stops · 5:22 estimated. Times include the camera move. The subject is the camera target. Dialogue is marked separately.
+23 stops · 5:19 estimated. Times include the camera move. The subject is the camera target. Dialogue is marked separately.
 
 Script source `content/families/rahimi.json`
 
@@ -19,25 +19,19 @@ Script source `content/families/rahimi.json`
 
 - **Work** ✎ runs an online music school
 
-**Quince** · Hermes
+**Agent** · Hermes
 
 - **Job** ✎ Drafts lesson notices and reschedule messages from what Parisa sends it.
-- **[Trait 1](../shared.md#precise-704a1142)** precise
-- **[Trait 2](../shared.md#brisk-201cd0cd)** brisk
-- **[Trait 3](../shared.md#kind-0b27c158)** kind
 - **Limits** ✎ Drafts only. Parisa reads and sends every message.
 
 ### Kian · 43 · partner
 
 - **Work** ✎ guitarist and teacher
 
-**Plum** · OpenClaw
+**Agent** · OpenClaw
 
-- **Job** ✎ Opens websites in its own browser and fills in the forms Kian asks for.
-- **[Trait 1](../shared.md#gentle-dca13388)** gentle
-- **Trait 2** ✎ thoughtful
-- **[Trait 3](../shared.md#patient-2295ff7a)** patient
-- **Limits** ✎ Fills in forms only. Kian checks and sends every one.
+- **Job** ✎ Opens websites and prepares order details from Kian's instructions.
+- **Limits** ✎ Prepares details only. Kian checks them, then places the order himself.
 
 ## Tour script
 
@@ -94,11 +88,11 @@ Script source `content/families/rahimi.json`
 
 `ftue-hello` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=modernhouse-nora&family=rahimi&beat=ftue-hello) · Camera on core · Caption at 0:53 · Film cut
 
-- **Headline** ✎ Quince says good morning
-- **Caption** ✎ From the hall desk, Parisa messages the agent she named Quince. Quince answers from the Core beside her, and the day's lessons begin.
+- **Headline** ✎ Parisa sends a morning greeting
+- **Caption** ✎ From the hall desk, Parisa sends Hermes a greeting. The reply arrives from the Core beside her before the day's lessons begin.
 - **[Note](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
 - **[Chip 1](../shared.md#hermes-66e0988d)** Hermes
-- **Dialogue · Quince** ✎ Good morning, Parisa. Quince here. Which student first?
+- **Dialogue · Agent** ✎ Good morning, Parisa. What would you like to draft?
 
 ### Chapter 2
 
@@ -113,19 +107,19 @@ Script source `content/families/rahimi.json`
 - **[Chip 1](../shared.md#baikal-80f2c434)** Baikal
 - **[Chip 2](../shared.md#alternative-to-google-calendar-6ba3f604)** alternative to Google Calendar
 
-#### 08 · Parisa · 1:21–1:39
+#### 08 · Parisa · 1:21–1:38
 
 `office-quince` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=modernhouse-nora&family=rahimi&beat=office-quince) · Camera on core · Caption at 1:22 · Arrives at 1:23
 
-- **Headline** ✎ Quince drafts the holiday notices
-- **Caption** ✎ Three lessons move for a holiday. Parisa messages Quince the new times, and Quince drafts a note for each student. Parisa reads each one and sends it herself.
+- **Headline** ✎ Parisa checks the holiday notices
+- **Caption** ✎ Three lessons move for a holiday. Parisa gives Hermes the new times and asks for a notice per student. She checks each draft and sends it herself.
 - **[Note](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
 - **[Chip 1](../shared.md#hermes-66e0988d)** Hermes
-- **Dialogue · Quince** ✎ Three drafts, one for each student. Each is yours to read and send.
+- **Dialogue · Agent** ✎ Three drafts, one for each student. Each is yours to read and send.
 
-#### 09 · Parisa · 1:39–1:49
+#### 09 · Parisa · 1:38–1:48
 
-`office-vault` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=modernhouse-nora&family=rahimi&beat=office-vault) · Camera on room · Caption at 1:40 · Arrives at 1:40 · Office
+`office-vault` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=modernhouse-nora&family=rahimi&beat=office-vault) · Camera on room · Caption at 1:39 · Arrives at 1:40 · Office
 
 - **Headline** ✎ The school's passwords in one vault
 - **Caption** ✎ Parisa copies the school's sign-ins from the paper notebook into VaultWarden on the Core. She can look them up with the Bitwarden apps.
@@ -136,9 +130,9 @@ Script source `content/families/rahimi.json`
 
 - **[Chapter title](../shared.md#the-living-room-82bbccbc)** The living room
 
-#### 10 · Parisa · 1:49–2:12
+#### 10 · Parisa · 1:48–2:11
 
-`living-photos` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=modernhouse-nora&family=rahimi&beat=living-photos) · Camera on sofa · Caption at 2:02 · Arrives at 2:02 · Living
+`living-photos` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=modernhouse-nora&family=rahimi&beat=living-photos) · Camera on sofa · Caption at 2:01 · Arrives at 2:02 · Living
 
 - **Headline** ✎ The holiday by the sea
 - **Caption** ✎ Both phones back up photos to Immich on the Core over home Wi-Fi. On the sofa, Parisa searches for the sea and finds their holiday pictures.
@@ -146,7 +140,7 @@ Script source `content/families/rahimi.json`
 - **[Chip 1](../shared.md#immich-9412e72e)** Immich
 - **[Chip 2](../shared.md#alternative-to-google-photos-492bd6b0)** alternative to Google Photos
 
-#### 11 · Kian · 2:12–2:35
+#### 11 · Kian · 2:11–2:34
 
 `living-tv` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=modernhouse-nora&family=rahimi&beat=living-tv) · Camera on tv stand · Caption at 2:26 · Arrives at 2:26 · Film cut
 
@@ -159,7 +153,7 @@ Script source `content/families/rahimi.json`
 
 - **[Chapter title](../shared.md#the-kitchen-c1fe1d9c)** The kitchen
 
-#### 12 · Parisa · 2:35–2:53
+#### 12 · Parisa · 2:34–2:52
 
 `kitchen-intake` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=modernhouse-nora&family=rahimi&beat=kitchen-intake) · Camera on counter run · Caption at 2:43 · Arrives at 2:43 · Kitchen
 
@@ -169,9 +163,9 @@ Script source `content/families/rahimi.json`
 - **[Chip 1](../shared.md#opnform-7df2cf8e)** OpnForm
 - **[Chip 2](../shared.md#alternative-to-typeform-5cb181bc)** alternative to Typeform
 
-#### 13 · Kian · 2:53–3:03
+#### 13 · Kian · 2:52–3:03
 
-`kitchen-stew` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=modernhouse-nora&family=rahimi&beat=kitchen-stew) · Camera on range · Caption at 2:54 · Arrives at 2:54 · Film cut
+`kitchen-stew` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=modernhouse-nora&family=rahimi&beat=kitchen-stew) · Camera on range · Caption at 2:53 · Arrives at 2:54 · Film cut
 
 - **Headline** ✎ Kian saves a family recipe
 - **Caption** ✎ Kian's aunt never wrote down her herb stew recipe. At the stove, he adds it to the HomeHub recipe book beside the shopping list.
@@ -180,7 +174,7 @@ Script source `content/families/rahimi.json`
 
 #### 14 · Parisa · 3:03–3:17
 
-`kitchen-papers` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=modernhouse-nora&family=rahimi&beat=kitchen-papers) · Camera on round dining table · Caption at 3:06 · Arrives at 3:07
+`kitchen-papers` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=modernhouse-nora&family=rahimi&beat=kitchen-papers) · Camera on round dining table · Caption at 3:06 · Arrives at 3:06
 
 - **Headline** ✎ Parisa finds the guitar repair bill
 - **Caption** ✎ The school’s insurer wants the bill for a cracked guitar neck. At the round table, Parisa searches Paperless-ngx on the Core for the repairer’s name and finds the scan.
@@ -189,7 +183,7 @@ Script source `content/families/rahimi.json`
 
 #### 15 · Parisa · 3:17–3:31
 
-`kitchen-fridge` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=modernhouse-nora&family=rahimi&beat=kitchen-fridge) · Camera on fridge · Caption at 3:22 · Arrives at 3:22
+`kitchen-fridge` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=modernhouse-nora&family=rahimi&beat=kitchen-fridge) · Camera on fridge · Caption at 3:21 · Arrives at 3:22
 
 - **Headline** ✎ What needs using up first?
 - **Caption** ✎ At the counter, Parisa checks the fridge against her stock list in Grocy. Spinach and two tubs of yoghurt go into this week’s meal plan.
@@ -200,20 +194,20 @@ Script source `content/families/rahimi.json`
 
 - **[Chapter title](../shared.md#out-by-the-pool-4beb53f4)** Out by the pool
 
-#### 16 · Parisa · 3:31–3:45
+#### 16 · Parisa · 3:31–3:43
 
 `garden-ntfy` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=modernhouse-nora&family=rahimi&beat=garden-ntfy) · Camera on deck · Caption at 3:31
 
 - **Headline** ✎ A sound check before class
-- **Caption** ✎ On the deck, Parisa gets a reminder to test the microphone before class. Her Activepieces workflow on the Core sends it through ntfy before each trial lesson.
-- **Note** ✎ On an iPhone, ntfy relays the push through an upstream server.
+- **Caption** ✎ Parisa adds trial-lesson times to her Activepieces workflow on the Core. Later, on the deck, ntfy reminds her to check the microphone before class.
+- **Note** ✎ Phone subscription required; instant iPhone push needs a configured upstream relay.
 - **[Chip 1](../shared.md#activepieces-5421e62f)** Activepieces
 - **[Chip 2](../shared.md#ntfy-1d8ada3e)** ntfy
 - **[Chip 3](../shared.md#alternative-to-zapier-e076ea1f)** alternative to Zapier
 
-#### 17 · Kian · 3:45–4:04
+#### 17 · Kian · 3:43–4:03
 
-`garden-flowers` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=modernhouse-nora&family=rahimi&beat=garden-flowers) · Camera on bed · Caption at 3:55 · Arrives at 3:55
+`garden-flowers` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=modernhouse-nora&family=rahimi&beat=garden-flowers) · Camera on bed · Caption at 3:54 · Arrives at 3:54
 
 - **Headline** ✎ Watering between lessons
 - **Caption** ✎ Kian waters the flower bed between two Saturday lessons. He puts the date in Memos so he can check when he last watered it.
@@ -224,27 +218,27 @@ Script source `content/families/rahimi.json`
 
 - **Chapter title** ✎ Kian and the guitar stand
 
-#### 18 · Kian · 4:04–4:15
+#### 18 · Kian · 4:03–4:13
 
-`bed-demo` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=modernhouse-nora&family=rahimi&beat=bed-demo) · Camera on guitar stand · Caption at 4:04 · Bedroom · Film cut
+`bed-demo` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=modernhouse-nora&family=rahimi&beat=bed-demo) · Camera on guitar stand · Caption at 4:03 · Bedroom · Film cut
 
 - **Headline** ✎ A tricky chord change
-- **Caption** ✎ Beside the guitar stand, Kian records a tricky chord change for Friday's lesson. He opens AudioMass from the Core and trims the clip in his browser.
+- **Caption** ✎ Beside the guitar stand, Kian opens AudioMass from the Core. In his browser, he records and trims a tricky chord change for Friday's lesson.
 - **[Chip 1](../shared.md#audiomass-1ea23e04)** AudioMass
 - **[Chip 2](../shared.md#alternative-to-adobe-audition-0fa789ec)** alternative to Adobe Audition
 
-#### 19 · Kian · 4:15–4:29
+#### 19 · Kian · 4:13–4:27
 
-`bed-notes` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=modernhouse-nora&family=rahimi&beat=bed-notes) · Camera on room · Caption at 4:18 · Arrives at 4:19 · Bedroom
+`bed-notes` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=modernhouse-nora&family=rahimi&beat=bed-notes) · Camera on room · Caption at 4:16 · Arrives at 4:17 · Bedroom
 
 - **Headline** ✎ Kian plans a week of lessons
 - **Caption** ✎ From the lounge chair, Kian writes next week's lesson plan in Obsidian. It runs in a browser session, and the notes are plain Markdown files on the Core.
 - **[Chip 1](../shared.md#obsidian-9db22d41)** Obsidian
 - **[Chip 2](../shared.md#alternative-to-notion-a122890a)** alternative to Notion
 
-#### 20 · Parisa · 4:29–4:41
+#### 20 · Parisa · 4:27–4:39
 
-`bed-term` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=modernhouse-nora&family=rahimi&beat=bed-term) · Camera on room · Caption at 4:30 · Arrives at 4:30 · Bedroom
+`bed-term` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=modernhouse-nora&family=rahimi&beat=bed-term) · Camera on room · Caption at 4:28 · Arrives at 4:28 · Bedroom
 
 - **Headline** ✎ Time for reports and enrolment
 - **Caption** ✎ Parisa sets aside time for reports and enrolment in Companion Planning. She lists the forms in Vikunja and ticks them off as they come in.
@@ -253,39 +247,39 @@ Script source `content/families/rahimi.json`
 - **[Chip 2](../shared.md#companion-planning-7916aff5)** Companion Planning
 - **[Chip 3](../shared.md#alternative-to-todoist-1aaf6431)** alternative to Todoist
 
-#### 21 · Kian · 4:41–4:54
+#### 21 · Kian · 4:39–4:52
 
-`bed-backing` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=modernhouse-nora&family=rahimi&beat=bed-backing) · Camera on platform bed · Caption at 4:42 · Arrives at 4:43 · Bedroom
+`bed-backing` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=modernhouse-nora&family=rahimi&beat=bed-backing) · Camera on platform bed · Caption at 4:40 · Arrives at 4:41 · Bedroom
 
 - **Headline** ✎ Kian tries the slower take
 - **Caption** ✎ Navidrome streams two backing tracks from the Core to Kian’s phone. Sitting on the bed, he picks the slower take for Friday’s class. There’s time for that chord change.
 - **[Chip 1](../shared.md#navidrome-247ec43d)** Navidrome
 - **[Chip 2](../shared.md#alternative-to-spotify-e10fc78e)** alternative to Spotify
 
-#### 22 · Kian · 4:54–5:14
+#### 22 · Kian · 4:52–5:11
 
-`bed-strings` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=modernhouse-nora&family=rahimi&beat=bed-strings) · Camera on guitar stand · Caption at 4:58 · Arrives at 4:58 · Bedroom
+`bed-strings` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=modernhouse-nora&family=rahimi&beat=bed-strings) · Camera on guitar stand · Caption at 4:55 · Arrives at 4:56 · Bedroom
 
-- **Headline** ✎ Plum fills in the string order
-- **Caption** ✎ The old strings have gone dull. Kian asks Plum to open the supplier's website and fill in the order form. He checks every field and sends it himself.
+- **Headline** ✎ Kian checks his string order
+- **Caption** ✎ The strings have gone dull. OpenClaw opens the supplier's page and prepares Kian's order details. Kian checks them, then enters and submits the order himself.
 - **[Note](../shared.md#openclaw-reaches-websites-over-your-ho-782b6097)** OpenClaw reaches websites over your home internet.
 - **[Chip 1](../shared.md#openclaw-a7b90ee8)** OpenClaw
-- **Dialogue · Plum** ✎ The order form is filled in. The address is the field to check.
+- **Dialogue · Agent** ✎ The order details are ready. Please check them before entering the order yourself.
 
 ### Chapter 7
 
 - **[Chapter title](../shared.md#your-turn-f2d14573)** Your turn
 
-#### 23 · Family · 5:14–5:22
+#### 23 · Family · 5:11–5:19
 
-`outro-street` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=modernhouse-nora&family=rahimi&beat=outro-street) · Camera on street · Caption at 5:14 · Film cut
+`outro-street` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=modernhouse-nora&family=rahimi&beat=outro-street) · Camera on street · Caption at 5:11 · Film cut
 
 - **Headline** ✎ The music school in the hall
 - **Caption** ✎ From the hall desk, one Companion Core serves Parisa's lesson calendar and Kian's collection of backing tracks.
 
 ## Closing
 
-- **Closing line** ✎ Your lesson calendar, forms and music can run on a Companion Core at home. Browse the Companion Hub store and pick your first apps.
+- **Closing line** ✎ Bring your lesson calendar, forms and music together at home. Explore Companion Core for the schoolwork and everyday moments you share.
 - **[Button](../shared.md#core-cta)** See Companion Core
 
 https://ci.computer/core
@@ -294,12 +288,12 @@ https://ci.computer/core
 
 - 0:00 · Stop 01 · A delivery for the music school
 - 0:15 · Stop 03 · The Core wakes in the hall
-- 0:24 · Stop 06 · Quince says good morning
+- 0:24 · Stop 06 · Parisa sends a morning greeting
 - 0:38 · Stop 07 · Parisa moves two lessons
 - 0:52 · Stop 11 · Kian picks a concert film
 - 1:02 · Stop 13 · Kian saves a family recipe
 - 1:13 · Stop 18 · A tricky chord change
-- 1:25 · Stop 23 · The music school in the hall
+- 1:24 · Stop 23 · The music school in the hall
 
 ## Social videos
 
@@ -311,6 +305,8 @@ Current short scripts from the tour. Previously rendered videos may have differe
 
 - **Hook** Parisa moves two lessons
 - **Caption 1** Two students swap their Thursday slots, and Parisa moves both lessons in her calendar app. Baikal serves the timetable and contacts from the Core.
+- **[Caption 1 chip](../shared.md#baikal-80f2c434)** Baikal
+- **[Caption 1 chip](../shared.md#alternative-to-google-calendar-6ba3f604)** alternative to Google Calendar
 - **[Chip](../shared.md#baikal-80f2c434)** Baikal
 - **[Chip](../shared.md#alternative-to-google-calendar-6ba3f604)** alternative to Google Calendar
 - **[End card](../shared.md#buy-companion-core-93138143)** Buy Companion Core
@@ -328,6 +324,8 @@ ci.computer/core
 
 - **Hook** Kian picks a concert film
 - **Caption 1** Kian used Plex for the family’s concert films. This Sunday he streams one from his Core to the living room TV with Jellyfin.
+- **[Caption 1 chip](../shared.md#jellyfin-8e03b3c2)** Jellyfin
+- **[Caption 1 chip](../shared.md#alternative-to-plex-cade3e94)** alternative to Plex
 - **[Chip](../shared.md#jellyfin-8e03b3c2)** Jellyfin
 - **[Chip](../shared.md#alternative-to-plex-cade3e94)** alternative to Plex
 - **[End card](../shared.md#download-companion-9135e363)** Download Companion
@@ -345,6 +343,8 @@ ci.computer/download
 
 - **Hook** Kian saves a family recipe
 - **Caption 1** Kian's aunt never wrote down her herb stew recipe. At the stove, he adds it to the HomeHub recipe book beside the shopping list.
+- **[Caption 1 chip](../shared.md#homehub-666510a5)** HomeHub
+- **[Caption 1 chip](../shared.md#alternative-to-cozi-829991a6)** alternative to Cozi
 - **[Chip](../shared.md#homehub-666510a5)** HomeHub
 - **[Chip](../shared.md#alternative-to-cozi-829991a6)** alternative to Cozi
 - **[End card](../shared.md#buy-companion-core-93138143)** Buy Companion Core
@@ -358,10 +358,12 @@ ci.computer/core
 
 ### rahimi-scene-04-bed-demo
 
-17.1s · bed-demo
+16.3s · bed-demo
 
 - **Hook** A tricky chord change
-- **Caption 1** Beside the guitar stand, Kian records a tricky chord change for Friday's lesson. He opens AudioMass from the Core and trims the clip in his browser.
+- **Caption 1** Beside the guitar stand, Kian opens AudioMass from the Core. In his browser, he records and trims a tricky chord change for Friday's lesson.
+- **[Caption 1 chip](../shared.md#audiomass-1ea23e04)** AudioMass
+- **[Caption 1 chip](../shared.md#alternative-to-adobe-audition-0fa789ec)** alternative to Adobe Audition
 - **[Chip](../shared.md#audiomass-1ea23e04)** AudioMass
 - **[Chip](../shared.md#alternative-to-adobe-audition-0fa789ec)** alternative to Adobe Audition
 - **[End card](../shared.md#download-companion-9135e363)** Download Companion
@@ -375,10 +377,12 @@ ci.computer/download
 
 ### rahimi-scene-05-office-quince
 
-17.9s · office-quince
+17.5s · office-quince
 
-- **Hook** Quince drafts the holiday notices
-- **Caption 1** Three lessons move for a holiday. Parisa messages Quince the new times, and Quince drafts a note for each student. Parisa reads each one and sends it herself.
+- **Hook** Parisa checks the holiday notices
+- **Caption 1** Three lessons move for a holiday. Parisa gives Hermes the new times and asks for a notice per student. She checks each draft and sends it herself.
+- **[Note 1](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
+- **[Caption 1 chip](../shared.md#hermes-66e0988d)** Hermes
 - **[Chip](../shared.md#hermes-66e0988d)** Hermes
 - **[End card](../shared.md#buy-companion-core-93138143)** Buy Companion Core
 
@@ -395,6 +399,8 @@ ci.computer/core
 
 - **Hook** The school's passwords in one vault
 - **Caption 1** Parisa copies the school's sign-ins from the paper notebook into VaultWarden on the Core. She can look them up with the Bitwarden apps.
+- **[Caption 1 chip](../shared.md#vaultwarden-579e4d52)** VaultWarden
+- **[Caption 1 chip](../shared.md#alternative-to-lastpass-02d3bdf0)** alternative to LastPass
 - **[Chip](../shared.md#vaultwarden-579e4d52)** VaultWarden
 - **[Chip](../shared.md#alternative-to-lastpass-02d3bdf0)** alternative to LastPass
 - **[End card](../shared.md#download-companion-9135e363)** Download Companion
@@ -412,6 +418,9 @@ ci.computer/download
 
 - **Hook** The holiday by the sea
 - **Caption 1** Both phones back up photos to Immich on the Core over home Wi-Fi. On the sofa, Parisa searches for the sea and finds their holiday pictures.
+- **Note 1** The first start can take a while as Immich indexes the library.
+- **[Caption 1 chip](../shared.md#immich-9412e72e)** Immich
+- **[Caption 1 chip](../shared.md#alternative-to-google-photos-492bd6b0)** alternative to Google Photos
 - **[Chip](../shared.md#immich-9412e72e)** Immich
 - **[Chip](../shared.md#alternative-to-google-photos-492bd6b0)** alternative to Google Photos
 - **[End card](../shared.md#buy-companion-core-93138143)** Buy Companion Core
@@ -429,6 +438,9 @@ ci.computer/core
 
 - **Hook** Parisa builds the trial lesson form
 - **Caption 1** At the kitchen counter, Parisa builds a trial lesson form in OpnForm, with a question for each instrument. The answers are collected on the Core.
+- **Note 1** A form shared with the public needs outside access to the Core.
+- **[Caption 1 chip](../shared.md#opnform-7df2cf8e)** OpnForm
+- **[Caption 1 chip](../shared.md#alternative-to-typeform-5cb181bc)** alternative to Typeform
 - **[Chip](../shared.md#opnform-7df2cf8e)** OpnForm
 - **[Chip](../shared.md#alternative-to-typeform-5cb181bc)** alternative to Typeform
 - **[End card](../shared.md#download-companion-9135e363)** Download Companion
@@ -446,6 +458,8 @@ ci.computer/download
 
 - **Hook** Parisa finds the guitar repair bill
 - **Caption 1** The school’s insurer wants the bill for a cracked guitar neck. At the round table, Parisa searches Paperless-ngx on the Core for the repairer’s name and finds the scan.
+- **[Caption 1 chip](../shared.md#paperless-ngx-e38793a5)** Paperless-ngx
+- **[Caption 1 chip](../shared.md#alternative-to-google-drive-c6055f0d)** alternative to Google Drive
 - **[Chip](../shared.md#paperless-ngx-e38793a5)** Paperless-ngx
 - **[Chip](../shared.md#alternative-to-google-drive-c6055f0d)** alternative to Google Drive
 - **[End card](../shared.md#buy-companion-core-93138143)** Buy Companion Core
@@ -463,6 +477,8 @@ ci.computer/core
 
 - **Hook** What needs using up first?
 - **Caption 1** At the counter, Parisa checks the fridge against her stock list in Grocy. Spinach and two tubs of yoghurt go into this week’s meal plan.
+- **[Caption 1 chip](../shared.md#grocy-7a4e73fc)** Grocy
+- **[Caption 1 chip](../shared.md#alternative-to-anylist-ac1d2f41)** alternative to AnyList
 - **[Chip](../shared.md#grocy-7a4e73fc)** Grocy
 - **[Chip](../shared.md#alternative-to-anylist-ac1d2f41)** alternative to AnyList
 - **[End card](../shared.md#download-companion-9135e363)** Download Companion

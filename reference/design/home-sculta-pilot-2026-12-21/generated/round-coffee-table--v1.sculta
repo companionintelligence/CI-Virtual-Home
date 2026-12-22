@@ -1,0 +1,10 @@
+# REVIEW PROTOTYPE; strict results are recorded separately. Metres, Y up. R is the existing r parameter.
+units("m")
+R = 0.3
+# Lathe profiles use (radius,height), then rotate engine Z up into source Y up.
+_top = revolve([(0,0.385),(R-0.003,0.385),(R,0.388),(R,0.417),(R-0.003,0.420),(0,0.420)],segs=32) | rot(-90,0,0)
+_shelf = revolve([(0,0.1075),(R*0.78-0.002,0.1075),(R*0.78,0.1095),(R*0.78,0.1305),(R*0.78-0.002,0.1325),(0,0.1325)],segs=24) | rot(-90,0,0)
+# Concealed 2 mm top overlap; original leg centres and foot contact retained.
+_leg = revolve([(0,0),(0.016,0),(0.018,0.002),(0.022,0.383),(0.020,0.387),(0,0.387)],segs=10) | rot(-90,0,0)
+_legs = [_leg | move(cos(pi/2+2*pi*i/3)*R*0.72,0,sin(pi/2+2*pi*i/3)*R*0.72) for i in range(3)]
+wood = union([_top,_shelf]+_legs) | smooth(angle=35)

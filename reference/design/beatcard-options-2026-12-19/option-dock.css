@@ -1,0 +1,84 @@
+.option-dock {
+  --bc-inset: var(--grid-margin);
+}
+.option-dock .scene-header {
+  top: 24px;
+  left: var(--bc-inset);
+  right: var(--bc-inset);
+  align-items: flex-start;
+  gap: 24px;
+}
+.option-dock .scene-tools { margin-left: auto; }
+.option-dock .beat {
+  position: absolute;
+  top: auto;
+  left: var(--bc-inset);
+  right: var(--bc-inset);
+  bottom: 112px;
+  width: auto;
+  max-width: none;
+  max-height: min(44svh, calc(100svh - 216px));
+  padding: 24px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--card);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-card);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+.option-dock .beat-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+.option-dock .beat-actions { align-self: start; justify-self: end; }
+.option-dock .beat-copy {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: start;
+  column-gap: 24px;
+  row-gap: 16px;
+}
+.option-dock .beat-title { grid-column: span 5; margin: 0; min-width: 0; }
+.option-dock .narrative {
+  grid-column: span 7;
+  display: grid;
+  align-content: start;
+  gap: 16px;
+  min-width: 0;
+}
+.option-dock .narrative > p { margin: 0; }
+.option-dock .more-content[hidden] { display: none; }
+.option-dock .beat-meta { margin-top: 24px; }
+.option-dock .transport {
+  left: var(--bc-inset);
+  right: var(--bc-inset);
+  bottom: 24px;
+  height: 64px;
+  box-shadow: none;
+}
+@media (max-width: 899px) {
+  .option-dock { --bc-inset: 16px; }
+  .option-dock .beat {
+    left: 0;
+    right: 0;
+    bottom: 88px;
+    max-height: calc(100svh - 176px);
+    padding: 24px;
+    border: 0;
+    border-top: 1px solid var(--hairline);
+    border-radius: 0;
+  }
+  .option-dock .beat-header { column-gap: 16px; }
+  .option-dock .beat-copy { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .option-dock .beat-title,
+  .option-dock .narrative { grid-column: 1; }
+  .option-dock .transport { left: 16px; right: 16px; bottom: 16px; }
+}
+@media (min-width: 900px) {
+  .option-dock .scene { inset-block-end: 35svh; }
+  .option-dock .scene img { object-position: center bottom; }
+}

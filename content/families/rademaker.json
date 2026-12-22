@@ -92,20 +92,14 @@
       "colour": "chart-1",
       "archetype": "educator",
       "companion": {
-        "name": "Clove",
         "runtime": "Hermes",
         "job": "Drafts reminders and letters for Fernanda's lessons from the context she connected.",
-        "personality": [
-          "warm",
-          "patient",
-          "careful"
-        ],
         "voice": "v-warm-f",
         "memory": true,
         "limits": "Drafts only. Fernanda rewrites and sends every message."
       },
       "profile": {
-        "bio": "Fernanda teaches secondary school and plans her lessons at the long table. Her handouts, diagrams and notes are files on the Core, and Clove drafts the letters she rewrites and sends herself."
+        "bio": "Fernanda teaches secondary school and plans lessons at the long table. She writes handouts, sketches diagrams and checks every letter her agent drafts before sending it herself."
       }
     },
     {
@@ -117,20 +111,14 @@
       "colour": "chart-2",
       "archetype": "builder",
       "companion": {
-        "name": "Cassia",
         "runtime": "OpenClaw",
         "job": "Opens the council's web forms and fills in the details Chike typed.",
-        "personality": [
-          "dry",
-          "calm",
-          "exact"
-        ],
         "voice": "v-deep-m",
         "memory": false,
         "limits": "One form at a time. Chike reads each field and submits it himself."
       },
       "profile": {
-        "bio": "Chike builds backend software for a team that works by video and keeps a weekend project on the landing desk. His repositories sit in Forgejo on the Core, and Cassia fills in the forms that he checks and submits himself."
+        "bio": "Chike builds backend software for a team that works by video and keeps a weekend project on the landing desk. His repositories sit in Forgejo on the Core, and his agent fills in the forms that he checks and submits himself."
       }
     },
     {
@@ -154,7 +142,7 @@
       "colour": "chart-4",
       "archetype": "gamer",
       "profile": {
-        "bio": "Dmitri is in sixth form, plays Steam from the desk by the door and models in his spare time. His games, his models and his music all run on the Core."
+        "bio": "Dmitri plays Steam from the desk by the door and designs low-poly models in his browser. The Core serves Blockbench and the family’s own music."
       }
     }
   ],
@@ -346,8 +334,8 @@
         "framing": "medium"
       },
       "popup": {
-        "title": "Clove says hello",
-        "body": "Fernanda messages the agent she named Clove. The reply comes from the Core, on the desk by the door.",
+        "title": "Fernanda sends her first message",
+        "body": "At the desk by the door, Fernanda sends her agent a first message. She reads the reply before choosing a task.",
         "chips": [
           "Hermes"
         ],
@@ -355,16 +343,16 @@
       },
       "say": {
         "speaker": "fernanda",
-        "text": "Hello, Fernanda. I am Clove. What should we start with?"
+        "text": "Hello, Fernanda. What would you like to work on?"
       },
       "film": true,
       "detail": {
         "before": "Without an agent, Fernanda wrote every reminder and letter herself, one app at a time.",
-        "after": "Clove runs in a sandbox on the Core and replies through the messaging app Fernanda picked. Those messages travel through that chat service.",
+        "after": "Hermes runs in a sandbox on the Core and replies through Fernanda’s chosen chat service. That service carries the messages.",
         "steps": [
           "Pick Hermes in the Companion Hub store",
-          "Give the agent a name",
-          "Send it a first message"
+          "Connect the messaging service Fernanda chooses",
+          "Send a first message and read the reply"
         ],
         "fact": "Hermes runs in its own sandbox on your Core and talks to you through the messaging platform you pick."
       }
@@ -563,7 +551,7 @@
       },
       "popup": {
         "title": "Dmitri builds a boat in blocks",
-        "body": "Dmitri builds a low-poly boat in Blockbench for his design course. He works in his browser and saves the model to his coursework folder on the Core.",
+        "body": "Dmitri builds a low-poly boat in Blockbench for his design course. The Core serves the browser editor; he exports the project and saves it himself.",
         "chips": [
           "Blockbench",
           "alternative to MagicaVoxel"
@@ -571,13 +559,13 @@
       },
       "detail": {
         "before": "Dmitri's models lived in MagicaVoxel on one laptop, so each file stayed where he had made it.",
-        "after": "Blockbench opens in a browser tab served by the Core. He builds the boat there, and every laptop in the flat opens the same file.",
+        "after": "The Core serves Blockbench to Dmitri’s browser. He exports the project file and saves it, then reopens it when he wants to continue.",
         "steps": [
-          "Open Blockbench in a browser tab",
+          "Launch Blockbench in a browser tab",
           "Build the boat from blocks",
-          "Save the model to the coursework folder"
+          "Export, save and reopen the project file"
         ],
-        "fact": "Blockbench models low-poly art in your browser."
+        "fact": "Blockbench models low-poly art in the browser. Choose where to save each exported project file."
       }
     },
     {
@@ -593,7 +581,7 @@
         ]
       },
       "service": "nextdns",
-      "capability": "block ads, trackers and bad domains for every device on your network at the DNS level",
+      "capability": "filter DNS requests to blocked domains for devices using the configured Pi-hole server",
       "anchor": {
         "role": "core",
         "fallback": [
@@ -616,22 +604,22 @@
       },
       "popup": {
         "title": "The new router needs one change",
-        "body": "After the provider replaces the router, Chike sets it to use Pi-hole on the Core. Devices using that DNS setting get the family's filter again.",
+        "body": "After a router replacement, Chike restores the family’s configured Pi-hole connection. Devices using that DNS route get the filter again.",
         "chips": [
           "Pi-hole",
           "alternative to NextDNS"
         ],
-        "note": "Lookups it does not block still go to the DNS provider the family picked."
+        "note": "Requires a compatible DNS route. Unblocked lookups still reach their DNS provider."
       },
       "detail": {
         "before": "The flat's DNS filter was a NextDNS profile, and the new router did not carry it over.",
-        "after": "Chike sets the new router to use Pi-hole on the Core. It filters DNS requests from devices using that setting.",
+        "after": "Chike restores the new router’s configured DNS route to Pi-hole on the Core. It filters requests from devices using that route.",
         "steps": [
-          "Open the new router's settings",
-          "Set its DNS to the Core",
+          "Open the new router’s DNS settings",
+          "Use the configured route to Pi-hole on the Core",
           "Check that a blocked ad domain stays blocked"
         ],
-        "fact": "Pi-hole blocks ads, trackers and bad domains for every device on your network at the DNS level."
+        "fact": "Pi-hole filters DNS requests to blocked domains for devices using it as their DNS server."
       }
     },
     {
@@ -728,7 +716,7 @@
       },
       "popup": {
         "title": "A sketch of the water cycle",
-        "body": "For Friday's lesson, Fernanda sketches the water cycle in Excalidraw. She saves the drawing beside Thursday's handout in her lesson folder on the Core.",
+        "body": "For Friday’s lesson, Fernanda sketches the water cycle in Excalidraw. She exports the drawing from her browser, then saves it with her lesson materials.",
         "chips": [
           "Excalidraw",
           "alternative to Miro"
@@ -736,11 +724,11 @@
       },
       "detail": {
         "before": "Fernanda sketched her lesson diagrams on Miro boards, and the boards stayed there.",
-        "after": "Excalidraw opens in her browser from the Core. She sketches the diagram with its hand-drawn look and saves it in the lesson folder.",
+        "after": "The Core serves Excalidraw to her browser. Fernanda sketches the diagram, exports it and saves the file herself.",
         "steps": [
-          "Open a fresh board in Excalidraw",
+          "Launch a fresh board in Excalidraw",
           "Sketch the water cycle",
-          "Save the drawing beside the handout"
+          "Export and save the drawing with her lesson materials"
         ],
         "fact": "Excalidraw is a whiteboard with a hand-drawn look. Sketch ideas together."
       }
@@ -789,7 +777,7 @@
       },
       "detail": {
         "before": "Marking ran on in long stretches, and the to-do list lived in Todoist apart from the timer.",
-        "after": "Super Productivity keeps the marking list and a Pomodoro timer together on the Core, so each round starts with the next batch.",
+        "after": "Super Productivity keeps Fernanda’s marking list and timer together in her browser. Each round starts with the next batch; syncing the data needs configuration.",
         "steps": [
           "Add a task for each batch",
           "Start the timer for the round",
@@ -810,7 +798,7 @@
         "id": "ci-memory",
         "replaces": []
       },
-      "capability": "keeps your digital life on your own disk and gives your agents individual context",
+      "capability": "supply authorized agents with context from selected imported documents",
       "anchor": {
         "role": "dining-table",
         "nth": 0,
@@ -834,21 +822,22 @@
         "side": "left"
       },
       "popup": {
-        "title": "Clove drafts, Fernanda rewrites",
-        "body": "Clove drafts the trip reminder from last year's letter, which Fernanda connected to Companion Memory. She rewrites it in her own words, then sends it herself.",
+        "title": "Fernanda checks the trip reminder",
+        "body": "Her agent drafts a trip reminder from last year’s letter, which Fernanda connected to Companion Memory. She checks the dates, rewrites it and sends it herself.",
         "chips": [
           "Companion Memory"
-        ]
+        ],
+        "note": "Messages pass through the chat service you choose."
       },
       "detail": {
         "before": "A trip reminder meant digging out last year's letter and retyping the dates.",
-        "after": "Clove drafts the reminder on the Core from the letter Fernanda connected in Companion Memory. She rewrites it and sends it herself.",
+        "after": "The agent drafts from Fernanda’s connected letter. She checks the trip dates, rewrites the reminder in her own words and sends it herself.",
         "steps": [
-          "Ask Clove for the trip reminder",
+          "Ask the agent to draft from the connected letter",
           "Check the dates against the trip sheet",
           "Rewrite it and send it herself"
         ],
-        "fact": "Companion Memory keeps your digital life on your disk, so your agents know your context."
+        "fact": "Companion Memory supplies context from documents the owner chooses to import and make available to an authorized agent."
       }
     },
     {
@@ -1142,21 +1131,22 @@
       },
       "popup": {
         "title": "Three automations move to the Core",
-        "body": "Chike moves three small automations out of a rented service and into n8n. They run on the Core and pass data between the apps he installed.",
+        "body": "Chike rebuilds three small automations in n8n on the Core. He connects the apps he installed, then checks each result.",
         "chips": [
           "n8n",
           "alternative to Zapier"
-        ]
+        ],
+        "note": "Data routes depend on connected services; usage reporting has separate settings."
       },
       "detail": {
         "before": "Chike built his small automations in Zapier, one rented step after another.",
-        "after": "n8n runs the same workflows on the Core. The data they pass between his installed apps stays on the Core.",
+        "after": "Chike rebuilds the workflows in n8n and connects the local apps he chose. He checks the result; data routes depend on those connections.",
         "steps": [
           "Rebuild the first workflow in n8n",
-          "Connect it to an installed app",
-          "Run it once and read the result"
+          "Connect the chosen local app with authorized access",
+          "Run it once and check the result"
         ],
-        "fact": "n8n connects your apps with workflows, with the data staying on your Core."
+        "fact": "n8n connects configured apps. Workflow data follows the chosen endpoints; usage reporting uses separate settings."
       }
     },
     {
@@ -1194,8 +1184,8 @@
         "eye": "seated"
       },
       "popup": {
-        "title": "Cassia fills in the permit form",
-        "body": "Cassia opens the council's parking page and fills in the renewal form for the flat's bay. Chike checks every field, then submits it himself.",
+        "title": "Chike checks the parking renewal",
+        "body": "Chike supplies the bay and vehicle details. His agent fills in the council’s parking renewal form. He checks every field, then submits it himself.",
         "chips": [
           "OpenClaw"
         ],
@@ -1207,10 +1197,10 @@
       },
       "detail": {
         "before": "Renewing the parking permit meant typing the same details into the council's form each year.",
-        "after": "Cassia opens the council's page in its browser and fills in the form from what Chike typed. Chike reads every field and submits it himself.",
+        "after": "OpenClaw fills the council’s form in its browser using Chike’s supplied details. He checks every field and submits it himself.",
         "steps": [
-          "Type the bay and the vehicle details",
-          "Let Cassia fill in the form",
+          "Supply the bay and vehicle details",
+          "Have the agent fill in the council’s form",
           "Read every field, then submit it"
         ],
         "fact": "OpenClaw is an agent with browser automation and tool use, running in a sandboxed app on your Core."
@@ -1434,7 +1424,7 @@
     }
   ],
   "closing": {
-    "body": "A teacher's lessons, a developer's repositories and two teenagers' schoolwork can live on a Companion Core. Browse the Companion Hub store and pick your first apps.",
+    "body": "See how Companion Core could support your family’s lessons, projects and everyday plans.",
     "cta": {
       "label": "See Companion Core",
       "url": "https://ci.computer/core"
@@ -1442,11 +1432,12 @@
   },
   "notes": [
     "Seventeen of twenty room beats name a service. The Companion Memory draft, the OpenClaw permit form and Kokoro reading an essay aloud have no comparison.",
-    "The file is rademaker.json because the slug is the family's (cast plan: rademaker lives in the home with the long table); the home is the walkup-duplex apartment.",
-    "Dmitri runs his own Steam session on the Core. The GeForce Now comparison stays off the landing page under the existing hold in lander.json.",
-    "Age rule 16: Ayaan (13) and Dmitri (16) use no chat model or agent in their own beats; Clove and Cassia work only for Fernanda and Chike, who approve every result.",
-    "Honest edges carried: Steam needs a Valve account; Pi-hole forwards unblocked lookups to the family DNS provider; Donetick reminders use an outside notification service; BookLore fetches covers from outside; Spliit does not move money.",
-    "The home has no TV: the media beat at the couch is Dmitri's Navidrome playlist; he plays Steam in a browser tab at the desk by the door.",
-    "No third-party app is in more than two of the six apartments: Uptime Kuma, Super Productivity, Navidrome and Readeck are this flat's."
+    "The home has no TV: Dmitri listens to Navidrome on the sofa and plays Steam in a browser at the door desk. The existing GeForce Now comparison hold on the landing page remains.",
+    "Ayaan (13) and Dmitri (16) use no chat model or agent in their own beats. The agents work only for Fernanda and Chike, who check every result and send or submit themselves.",
+    "Honest edges: Steam needs a Valve account; Pi-hole forwards unblocked lookups to the selected DNS provider; Donetick reminders use an outside service; BookLore fetches covers from outside; Spliit does not move money.",
+    "Blockbench and Excalidraw run in the browser served by the Core; exports need an explicit save. Super Productivity stores data in the accessing browser unless sync is configured.",
+    "Companion Memory context comes from selected imports authorized for Fernanda’s agent. She checks dates, rewrites and sends. Chike supplies form details, checks every field and submits himself.",
+    "Pi-hole setup needs a reachable household DNS route. The reviewed package maps port 53 to host 8053; router/forwarder configuration remains unverified. Upstream lookups still use the selected provider.",
+    "n8n examples use rebuilt workflows and configured local app access. Payload routing and diagnostic settings are separate checks; no automatic migration or zero outside traffic is promised."
   ]
 }

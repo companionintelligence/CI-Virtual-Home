@@ -8,6 +8,8 @@
 
 ## How to edit
 
+Refer to digital agents by their function ("the agent" or the app name). Do not give the device or agents personal names or personality traits in marketing copy. Keep the family members as the people who ask, decide and act.
+
 1. Open a house, office or video below. In a Markdown editor, change the words after the pencil (✎) on one line. Keep the label, pencil and line breaks.
 2. Follow a linked label to edit repeated wording once in [shared.md](shared.md). Keep variables like `{person}` intact. The copies beside linked labels show the current wording for context.
 3. In the repository run `pnpm run copy:check` to review changes, then `pnpm run copy:apply` to update authored files. Use `-- --out "/path/to/folder"` for a separate review copy.
@@ -38,7 +40,7 @@ Tour times are estimates from the player. Scene links open the preview. The film
 
 36 files
 
-- [Aurora · Halvorsen](houses/aurora.md) · `aurora`
+- [Aurora Villa · Halvorsen](houses/aurora.md) · `aurora`
 - [Black Tower Modern · Nguyen](houses/modernhome-nora.md) · `modernhome-nora`
 - [Blue Dormer Cottage · Dekker](houses/onestory.md) · `onestory`
 - [City One-Bedroom · Tehrani](houses/city-one-bed.md) · `city-one-bed`
@@ -60,7 +62,6 @@ Tour times are estimates from the player. Scene links open the preview. The film
 - [Palm Knoll · Hwang](houses/palnknoll.md) · `palnknoll`
 - [Payorote · Salazar](houses/payorote.md) · `payorote`
 - [Riverbend Drive · Watanabe](houses/riverbend.md) · `riverbend`
-- [Seraphine · Brennan](houses/seraphine.md) · `seraphine`
 - [Split-Level Family House · Brennan](houses/familyhouse-nora.md) · `familyhouse-nora`
 - [Stone Gable House · Brennan](houses/bgfamily.md) · `bgfamily`
 - [Sunny Home · Adler](houses/sunnyhome.md) · `sunnyhome`
@@ -73,6 +74,7 @@ Tour times are estimates from the player. Scene links open the preview. The film
 - [Villa Mesa Mariposa · Iyer](houses/mesamariposa.md) · `mesamariposa`
 - [Walk-up Duplex · Rademaker](houses/walkup-duplex.md) · `walkup-duplex`
 - [Warehouse Loft · Valdivia](houses/studio-loft.md) · `studio-loft`
+- [Winthrop Farmhouse · Brennan](houses/seraphine.md) · `seraphine`
 - [Yellow Family Home · Whitaker](houses/familyhome.md) · `familyhome`
 
 ## Offices
@@ -131,7 +133,7 @@ Tour times are estimates from the player. Scene links open the preview. The film
 - [The Watanabe family · Virtual homes · Companion Intelligence](pages/family-watanabe.md) · `family-watanabe`
 - [The Whitaker family · Virtual homes · Companion Intelligence](pages/family-whitaker.md) · `family-whitaker`
 - [Modern Asymmetry House · Virtual homes](pages/homes-asymmetry.md) · `homes-asymmetry`
-- [Aurora · Virtual homes · Companion Intelligence](pages/homes-aurora.md) · `homes-aurora`
+- [Aurora Villa · Virtual homes · Companion Intelligence](pages/homes-aurora.md) · `homes-aurora`
 - [Stone Gable House · Virtual homes · Companion Intelligence](pages/homes-bgfamily.md) · `homes-bgfamily`
 - [Twin Gable House · Virtual homes · Companion Intelligence](pages/homes-bghouse-olcia.md) · `homes-bghouse-olcia`
 - [City One-Bedroom · Virtual homes · Companion Intelligence](pages/homes-city-one-bed.md) · `homes-city-one-bed`
@@ -158,7 +160,7 @@ Tour times are estimates from the player. Scene links open the preview. The film
 - [Palm Knoll · Virtual homes · Companion Intelligence](pages/homes-palnknoll.md) · `homes-palnknoll`
 - [Payorote · Virtual homes · Companion Intelligence](pages/homes-payorote.md) · `homes-payorote`
 - [Riverbend Drive · Virtual homes · Companion Intelligence](pages/homes-riverbend.md) · `homes-riverbend`
-- [Seraphine · Virtual homes · Companion Intelligence](pages/homes-seraphine.md) · `homes-seraphine`
+- [Winthrop Farmhouse · Virtual homes · Companion Intelligence](pages/homes-seraphine.md) · `homes-seraphine`
 - [Grey Starter Cottage · Virtual homes](pages/homes-starter18k.md) · `homes-starter18k`
 - [Warehouse Loft · Virtual homes · Companion Intelligence](pages/homes-studio-loft.md) · `homes-studio-loft`
 - [Sunny Home · Virtual homes · Companion Intelligence](pages/homes-sunnyhome.md) · `homes-sunnyhome`
@@ -191,16 +193,16 @@ Tour times are estimates from the player. Scene links open the preview. The film
 
 50 files
 
-- [Aurora · 01 · Home Assistant](videos/aurora-01-home-assistant.md) · `aurora-01-home-assistant`
-- [Aurora · 02 · Twenty](videos/aurora-02-twenty.md) · `aurora-02-twenty`
-- [Aurora · 03 · Stirling-PDF](videos/aurora-03-stirling-pdf.md) · `aurora-03-stirling-pdf`
-- [Aurora · 04 · Mealie](videos/aurora-04-mealie.md) · `aurora-04-mealie`
-- [Aurora · 05 · Spliit](videos/aurora-05-spliit.md) · `aurora-05-spliit`
-- [Aurora · 06 · Forgejo](videos/aurora-06-forgejo.md) · `aurora-06-forgejo`
-- [Aurora · 07 · Solidtime](videos/aurora-07-solidtime.md) · `aurora-07-solidtime`
-- [Aurora · 08 · Radicale](videos/aurora-08-radicale.md) · `aurora-08-radicale`
-- [Aurora · 09 · n8n](videos/aurora-09-n8n.md) · `aurora-09-n8n`
-- [Aurora · 10 · Rallly](videos/aurora-10-rallly.md) · `aurora-10-rallly`
+- [Aurora Villa · 01 · Home Assistant](videos/aurora-01-home-assistant.md) · `aurora-01-home-assistant`
+- [Aurora Villa · 02 · Twenty](videos/aurora-02-twenty.md) · `aurora-02-twenty`
+- [Aurora Villa · 03 · Stirling-PDF](videos/aurora-03-stirling-pdf.md) · `aurora-03-stirling-pdf`
+- [Aurora Villa · 04 · Mealie](videos/aurora-04-mealie.md) · `aurora-04-mealie`
+- [Aurora Villa · 05 · Spliit](videos/aurora-05-spliit.md) · `aurora-05-spliit`
+- [Aurora Villa · 06 · Forgejo](videos/aurora-06-forgejo.md) · `aurora-06-forgejo`
+- [Aurora Villa · 07 · Solidtime](videos/aurora-07-solidtime.md) · `aurora-07-solidtime`
+- [Aurora Villa · 08 · Radicale](videos/aurora-08-radicale.md) · `aurora-08-radicale`
+- [Aurora Villa · 09 · n8n](videos/aurora-09-n8n.md) · `aurora-09-n8n`
+- [Aurora Villa · 10 · Rallly](videos/aurora-10-rallly.md) · `aurora-10-rallly`
 - [Lake Cabin · 01 · Frigate](videos/lakecabin-01-frigate.md) · `lakecabin-01-frigate`
 - [Lake Cabin · 02 · Immich](videos/lakecabin-02-immich.md) · `lakecabin-02-immich`
 - [Lake Cabin · 03 · Navidrome](videos/lakecabin-03-navidrome.md) · `lakecabin-03-navidrome`
@@ -211,16 +213,6 @@ Tour times are estimates from the player. Scene links open the preview. The film
 - [Lake Cabin · 08 · Open WebUI](videos/lakecabin-08-open-webui.md) · `lakecabin-08-open-webui`
 - [Lake Cabin · 09 · Jellyfin](videos/lakecabin-09-jellyfin.md) · `lakecabin-09-jellyfin`
 - [Lake Cabin · 10 · AdventureLog](videos/lakecabin-10-adventurelog.md) · `lakecabin-10-adventurelog`
-- [Seraphine · 01 · Paperless-ngx](videos/seraphine-01-paperless.md) · `seraphine-01-paperless`
-- [Seraphine · 02 · HomeBox](videos/seraphine-02-homebox.md) · `seraphine-02-homebox`
-- [Seraphine · 03 · Habitica](videos/seraphine-03-habitica.md) · `seraphine-03-habitica`
-- [Seraphine · 04 · BookStack](videos/seraphine-04-bookstack.md) · `seraphine-04-bookstack`
-- [Seraphine · 05 · BookLore](videos/seraphine-05-booklore.md) · `seraphine-05-booklore`
-- [Seraphine · 06 · Audiobookshelf](videos/seraphine-06-audiobookshelf.md) · `seraphine-06-audiobookshelf`
-- [Seraphine · 07 · Karakeep](videos/seraphine-07-karakeep.md) · `seraphine-07-karakeep`
-- [Seraphine · 08 · Memos](videos/seraphine-08-memos.md) · `seraphine-08-memos`
-- [Seraphine · 09 · Miniflux](videos/seraphine-09-miniflux.md) · `seraphine-09-miniflux`
-- [Seraphine · 10 · Baikal](videos/seraphine-10-baikal.md) · `seraphine-10-baikal`
 - [Villa Mesa Mariposa · 01 · AudioMass](videos/mesamariposa-01-audiomass.md) · `mesamariposa-01-audiomass`
 - [Villa Mesa Mariposa · 02 · LibreTranslate](videos/mesamariposa-02-libretranslate.md) · `mesamariposa-02-libretranslate`
 - [Villa Mesa Mariposa · 03 · HomeHub](videos/mesamariposa-03-homehub.md) · `mesamariposa-03-homehub`
@@ -241,6 +233,16 @@ Tour times are estimates from the player. Scene links open the preview. The film
 - [Warehouse Loft · 08 · Docuseal](videos/studio-loft-08-docuseal.md) · `studio-loft-08-docuseal`
 - [Warehouse Loft · 09 · Linkwarden](videos/studio-loft-09-linkwarden.md) · `studio-loft-09-linkwarden`
 - [Warehouse Loft · 10 · Ghost](videos/studio-loft-10-ghost.md) · `studio-loft-10-ghost`
+- [Winthrop Farmhouse · 01 · Paperless-ngx](videos/seraphine-01-paperless.md) · `seraphine-01-paperless`
+- [Winthrop Farmhouse · 02 · HomeBox](videos/seraphine-02-homebox.md) · `seraphine-02-homebox`
+- [Winthrop Farmhouse · 03 · Habitica](videos/seraphine-03-habitica.md) · `seraphine-03-habitica`
+- [Winthrop Farmhouse · 04 · BookStack](videos/seraphine-04-bookstack.md) · `seraphine-04-bookstack`
+- [Winthrop Farmhouse · 05 · BookLore](videos/seraphine-05-booklore.md) · `seraphine-05-booklore`
+- [Winthrop Farmhouse · 06 · Audiobookshelf](videos/seraphine-06-audiobookshelf.md) · `seraphine-06-audiobookshelf`
+- [Winthrop Farmhouse · 07 · Karakeep](videos/seraphine-07-karakeep.md) · `seraphine-07-karakeep`
+- [Winthrop Farmhouse · 08 · Memos](videos/seraphine-08-memos.md) · `seraphine-08-memos`
+- [Winthrop Farmhouse · 09 · Miniflux](videos/seraphine-09-miniflux.md) · `seraphine-09-miniflux`
+- [Winthrop Farmhouse · 10 · Baikal](videos/seraphine-10-baikal.md) · `seraphine-10-baikal`
 
 ## Tools
 

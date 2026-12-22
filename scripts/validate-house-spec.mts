@@ -91,7 +91,7 @@ function outdoorBoundary(spec, lv, bounds): string | null {
   const { x, z, w, d } = bounds;
   const { groundAt } = createSiteContext(spec);
   for (const deck of spec.site || []) {
-    if (deck?.type !== 'deck' || !Array.isArray(deck.at)) continue;
+    if (deck?.enabled === false || deck?.type !== 'deck' || !Array.isArray(deck.at)) continue;
     const [cx, cz] = deck.at;
     const top = (deck.y ?? groundAt(cx, cz)) + (deck.h || 0.12);
     if (Math.abs(top - lv.y) > 0.05) continue;
@@ -216,6 +216,8 @@ export function validate(spec, file = '<spec>', { flags = new Set<string>() }: {
     if (typeof rf.y !== 'number') err('roof.y (eave elevation) required');
   }
   for (const s of spec.site || []) {
+    if (s.enabled !== undefined && typeof s.enabled !== 'boolean') err('site.enabled must be boolean');
+    if (s.enabled === false) continue;
     if (!SITE_TYPES.includes(s.type)) err(`site type "${s.type}" unknown`);
     if (!core('site-needs')) continue;
     const needs = ['fence', 'wall-low'].includes(s.type) ? 'from/to' : ['path', 'hedge'].includes(s.type) ? 'path' : s.type === 'bed' ? 'poly or at' : 'at';

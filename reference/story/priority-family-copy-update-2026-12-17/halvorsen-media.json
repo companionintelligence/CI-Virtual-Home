@@ -1,0 +1,363 @@
+[
+  {
+    "house": "aurora",
+    "number": 1,
+    "app": "home-assistant",
+    "series": {
+      "hook": "Who’s getting the lights?",
+      "alternate": "Can one tap do all three?",
+      "subject": "Movie-night routine",
+      "steps": [
+        "Draw the curtains",
+        "Dim the lights",
+        "Roll the film"
+      ],
+      "payoff": "Curtains drawn. Lights dimmed. Film on."
+    },
+    "voiceLines": [
+      [
+        0.63,
+        "Who gets the lights?"
+      ],
+      [
+        2.54,
+        "Mats tries Home Assistant instead of Google Home."
+      ],
+      [
+        5.98,
+        "One tap previews the movie-night routine."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "post": "Mats tries a Home Assistant routine for movie night, his Google Home alternative. One tap in the preview closes the curtains, dims the lights and starts the film. Ingrid has already claimed the sofa.",
+    "notes": "halvorsen-03, SH-04: Uses routine and Reset preview for the existing animation. Pending: verify configured local device and media-player integrations before claiming tested operation. Retains all three animated actions."
+  },
+  {
+    "house": "aurora",
+    "number": 2,
+    "app": "twenty",
+    "series": {
+      "hook": "Who booked dinner for 24?",
+      "subject": "Juniper Events booking",
+      "steps": [
+        "Meet Lena",
+        "Menu sent",
+        "24 seats confirmed"
+      ],
+      "payoff": "Lena’s date and headcount, together on Ingrid’s server."
+    },
+    "voiceLines": [
+      [
+        0.63,
+        "A table for twenty-four?"
+      ],
+      [
+        2.67,
+        "Ingrid keeps the booking in Twenty."
+      ],
+      [
+        5.98,
+        "Her Salesforce alternative holds the date and headcount."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "post": "Lena needs dinner for 24. Ingrid keeps the date and headcount in Twenty on her Core, her Salesforce alternative for bookings. Guest seating stays in Baserow; callback reminders belong in Vikunja.",
+    "notes": "halvorsen-05, SH-04: Corrects guest list to booking details. Keeps Lena, Juniper Events and 24 seats. Text steps record an example; Baserow guests and Vikunja reminders remain separate in the tour."
+  },
+  {
+    "house": "aurora",
+    "number": 3,
+    "app": "stirling-pdf",
+    "series": {
+      "hook": "Three PDFs for one dinner?",
+      "subject": "Dinner packet",
+      "steps": [
+        "Menu.pdf",
+        "Map.pdf",
+        "Seating.pdf"
+      ],
+      "payoff": "Three files. One dinner packet."
+    },
+    "voiceLines": [
+      [
+        0.63,
+        "Menu, map, seating plan."
+      ],
+      [
+        2.82,
+        "Ingrid merges them in Stirling-PDF.",
+        "Ingrid merges them in Stirling P D F."
+      ],
+      [
+        5.98,
+        "Her Adobe Acrobat alternative for this packet."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "post": "Ingrid already uses Stirling-PDF for venue paperwork. Tonight it brings Menu.pdf, Map.pdf and Seating.pdf into one dinner packet. Her Adobe Acrobat alternative keeps this merge on the Core.",
+    "notes": "halvorsen-08, SH-04: Preserves the illustrated Menu, Map and Seating files as a separate example. The tour keeps schedule, floor plan and supplier list. Text reveals illustrate merging; sending remains a human choice."
+  },
+  {
+    "house": "aurora",
+    "number": 4,
+    "app": "mealie",
+    "series": {
+      "hook": "Four more people for dinner?",
+      "subject": "Lemon risotto",
+      "steps": [
+        "4 servings",
+        "Double it",
+        "8 servings"
+      ],
+      "payoff": "Four servings become eight. Room for everyone."
+    },
+    "voiceLines": [
+      [
+        0.63,
+        "Four extra guests?"
+      ],
+      [
+        2.54,
+        "Ingrid doubles the risotto in Mealie.",
+        "Ingrid doubles the risotto in Meal ee."
+      ],
+      [
+        5.98,
+        "Her Paprika alternative. Four servings become eight."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "post": "Four more people for dinner. Ingrid tries Mealie, a Paprika alternative, to double the lemon risotto from four servings to eight. Their Grocy list still handles the shopping.",
+    "notes": "halvorsen-06, SH-03/04: Makes Mealie an optional recipe example beside Grocy’s shopping list. Keeps 4 servings, doubling and 8 servings. The buttons reveal scripted text."
+  },
+  {
+    "house": "aurora",
+    "number": 5,
+    "app": "spliit",
+    "series": {
+      "hook": "Who paid for pool night?",
+      "subject": "Four friends, one pool night",
+      "steps": [
+        "Food   $64",
+        "Drinks   $16",
+        "$20 each"
+      ],
+      "payoff": "Food and drinks: $20 each."
+    },
+    "voiceLines": [
+      [
+        0.63,
+        "Who owes what?"
+      ],
+      [
+        2.54,
+        "Ingrid enters the pool-night bill in Spliit.",
+        "Ingrid enters the pool-night bill in Split."
+      ],
+      [
+        5.98,
+        "Her Splitwise alternative. Twenty dollars each.",
+        "Her Split Wise alternative. Twenty dollars each."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "post": "Ingrid uses Spliit for the crew’s lunch. This time it is four friends by the pool: $64 for food and $16 for drinks. Her Splitwise alternative works out $20 each; she checks before they settle up.",
+    "notes": "halvorsen-01/08, SH-04: Retains Aurora’s existing pool backdrop and $64/$16/$20 example, separate from the crew lunch. Ingrid checks the calculated shares. The text preview performs no payment."
+  },
+  {
+    "house": "aurora",
+    "number": 6,
+    "app": "forgejo",
+    "series": {
+      "hook": "Sign-up broke. Review before six.",
+      "subject": "Client sign-up fix",
+      "steps": [
+        "Patch the form",
+        "Review changes",
+        "Merge the fix"
+      ],
+      "payoff": "Mats reviews the patch, then merges it."
+    },
+    "voiceLines": [
+      [
+        0.63,
+        "The sign-up form broke."
+      ],
+      [
+        2.58,
+        "Mats reviews the patch in Forgejo.",
+        "Mats reviews the patch in for jay oh."
+      ],
+      [
+        5.98,
+        "His GitHub alternative keeps the code review at home."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "post": "A client’s sign-up form breaks. Mats reviews the patch in Forgejo, his GitHub alternative for code review, then merges it. The code is ready for deployment; the client still needs to test the form.",
+    "notes": "halvorsen-04, SH-04: Limits the example to review and merge. Joined is the existing intended-result illustration. Deployment remains unverified; no Baserow connection or seating-plan generator is established."
+  },
+  {
+    "house": "aurora",
+    "number": 7,
+    "app": "solidtime",
+    "series": {
+      "hook": "Where did six hours go?",
+      "subject": "Ingrid’s event-planning hours",
+      "steps": [
+        "Design   4h",
+        "Calls   2h",
+        "6h logged"
+      ],
+      "payoff": "Six hours logged. Ingrid checks the total."
+    },
+    "voiceLines": [
+      [
+        0.63,
+        "Where did six hours go?"
+      ],
+      [
+        2.54,
+        "Ingrid tries Solidtime for her event-planning hours.",
+        "Ingrid tries Solid Time for her event-planning hours."
+      ],
+      [
+        5.98,
+        "Her Toggl Track alternative shows six.",
+        "Her Toggle Track alternative shows six."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "post": "Ingrid tries Solidtime for her own event-planning hours: four on design and two on calls. Six hours to check in her Toggl Track alternative. Mats keeps his client timers in Kimai.",
+    "notes": "halvorsen-06/10, SH-03/04: Makes Solidtime Ingrid’s optional event-planning log. Keeps Design 4h, Calls 2h and 6h. Mats’s Kimai and Invoice Ninja routine stays distinct; existing desk shots stay unchanged."
+  },
+  {
+    "house": "aurora",
+    "number": 8,
+    "app": "radicale",
+    "series": {
+      "hook": "Pool party rained out?",
+      "subject": "Pool-party calendar",
+      "steps": [
+        "Saturday",
+        "Rain delay",
+        "Sunday 2 PM"
+      ],
+      "payoff": "Sunday, 2 PM. Mats’s calendar apps sync the change."
+    },
+    "voiceLines": [
+      [
+        0.63,
+        "Rain on Saturday."
+      ],
+      [
+        2.54,
+        "Mats tries Radicale for the pool-party calendar.",
+        "Mats tries Radical for the pool-party calendar."
+      ],
+      [
+        5.98,
+        "His Google Calendar alternative syncs Sunday’s new time."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "post": "Rain has other plans for Saturday. Mats tries Radicale, a Google Calendar alternative, for the pool-party calendar and moves it to Sunday at 2 PM. His configured calendar apps sync the change; the couple’s usual diary stays in Baikal.",
+    "notes": "halvorsen-01/06/10, SH-03/04: Optional calendar example beside Baikal; preserves Saturday and Sunday 2 PM. Mats chooses the change. Pending: verify compatible CalDAV client configuration before claiming live phone sync."
+  },
+  {
+    "house": "aurora",
+    "number": 9,
+    "app": "n8n",
+    "series": {
+      "hook": "Another dinner RSVP to copy?",
+      "subject": "Dinner RSVP workflow",
+      "steps": [
+        "RSVP received",
+        "Add to dinner list",
+        "Notify Mats, the cook"
+      ],
+      "payoff": "One more yes. The guest list and cook get the news."
+    },
+    "voiceLines": [
+      [
+        0.63,
+        "Another yes for dinner."
+      ],
+      [
+        2.54,
+        "Ingrid previews an n8n RSVP workflow."
+      ],
+      [
+        5.98,
+        "Her Zapier alternative would notify Mats, tonight’s cook.",
+        "Her Zap year alternative would notify Mats, tonight’s cook."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "post": "Ingrid sketches an n8n workflow for dinner replies: an RSVP adds a name to the dinner list and sends Mats a note while he cooks. This Zapier alternative would save her copying the same reply twice. Her Twenty booking stays separate.",
+    "notes": "halvorsen-06/07, SH-03/04: Optional configured-flow example; Mats is the established dinner cook. The list belongs to this vignette. Pending: verify RSVP input, list destination and notification channel before claiming live operation."
+  },
+  {
+    "house": "aurora",
+    "number": 10,
+    "app": "rallly",
+    "series": {
+      "hook": "Can six friends agree on a night?",
+      "subject": "Movie-night poll",
+      "steps": [
+        "Fri   3 votes",
+        "Sat   5 votes",
+        "Sun   6 votes"
+      ],
+      "payoff": "Sunday has six votes. Mats picks the night."
+    },
+    "voiceLines": [
+      [
+        0.63,
+        "Six friends. Which night?"
+      ],
+      [
+        2.68,
+        "Mats tries Rallly instead of Doodle.",
+        "Mats tries Rally instead of Doodle."
+      ],
+      [
+        6.37,
+        "Six votes for Sunday. Mats picks the night."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "post": "Six friends would like a film. Rallly, a Doodle alternative, gives Friday three votes, Saturday five and Sunday six. Mats picks Sunday, ready to add it to their usual calendar.",
+    "notes": "halvorsen-01/06, SH-03/04: Retains the 3/5/6 vote progression and existing pool illustration. Adds the optional-example handoff to Baikal. Mats chooses Sunday after reviewing the example votes; buttons reveal text."
+  }
+]

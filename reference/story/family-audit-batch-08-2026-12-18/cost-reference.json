@@ -1,0 +1,51 @@
+{
+  "basis": "Same historical comparison used for the first review packet: modeled indoor room rectangles at the NAHB 2024 survey ratio. Union rectangles per level to avoid double counts; exclude garages and exterior rooms. Rounded to USD 10,000. Not a current quote, property value, household income or fixed narrative fact. Land, local conditions and unmodeled space are excluded. Outdoor pool/terrace areas and decorative portal, column and planting annotation rectangles are excluded by name. For apartment buildings, only the occupied household level and detailed apartment rooms are counted. Other flats, retail/service premises, shared stair/lobby/landing areas and roof access are excluded. These unit-only comparisons exclude a share of building/common-area costs and remain illustrative, not property prices.",
+  "benchmark": {
+    "constructionUSD": 428215,
+    "finishedSqFt": 2647,
+    "year": 2024,
+    "source": "https://www.nahb.org/-/media/NAHB/news-and-economics/docs/housing-economics-plus/special-studies/2025/special-study-cost-of-constructing-a-home-2024-january-2025.pdf"
+  },
+  "homes": [
+    {
+      "slug": "rademaker",
+      "family": "Rademaker",
+      "house": "walkup-duplex",
+      "home": "Walk-up Duplex",
+      "stops": 27,
+      "batch": 8,
+      "status": "Queued",
+      "report": null,
+      "interiorAreaM2": 106.92,
+      "interiorAreaSqFt": 1151,
+      "illustrative2024ConstructionUSD": 190000,
+      "includedRooms": [
+        "l2/Entry",
+        "l2/Stair Hall",
+        "l2/Living Room",
+        "l2/Kitchen & Dining",
+        "l2/Powder Room",
+        "l3/Primary Bedroom",
+        "l3/Bedroom Three",
+        "l3/Upper Hall",
+        "l3/Bedroom Two",
+        "l3/Family Bath",
+        "l3/Study Landing"
+      ],
+      "excludedRooms": [
+        "l1/Parking West",
+        "l1/Parking Centre",
+        "l1/Tower Lobby",
+        "l2/Back Balcony",
+        "l2/Neighbour Flat West",
+        "l2/Tower Gallery Hall",
+        "l3/Upper Flat West",
+        "l3/Tower Upper Hall",
+        "l4/Top Flat West",
+        "l4/Top Flat Centre",
+        "l4/Tower Top Hall"
+      ],
+      "householdLevel": "l2 and l3 duplex rooms"
+    }
+  ]
+}

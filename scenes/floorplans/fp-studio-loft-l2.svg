@@ -77,31 +77,31 @@
 <g class="void"><rect x="451.65" y="507.72" width="33.18" height="81.94" fill="#040f1a"/><rect x="451.65" y="507.72" width="33.18" height="81.94" fill="url(#wallHatch)" stroke="#c89d55" stroke-dasharray="4,4" stroke-width="1.5"/></g><g class="void"><rect x="1103.32" y="495.4" width="56.87" height="125.12" fill="#040f1a"/><rect x="1103.32" y="495.4" width="56.87" height="125.12" fill="url(#wallHatch)" stroke="#c89d55" stroke-dasharray="4,4" stroke-width="1.5"/></g><g class="void"><rect x="420.85" y="498.24" width="189.58" height="236.97" fill="#040f1a"/><rect x="420.85" y="498.24" width="189.58" height="236.97" fill="url(#wallHatch)" stroke="#c89d55" stroke-dasharray="4,4" stroke-width="1.5"/></g><text x="515.64" y="510.24" fill="#c89d55" font-family="'Space Grotesk', monospace" font-size="8" font-weight="700" text-anchor="middle">OPEN TO BELOW</text><g class="void"><rect x="610.42" y="498.24" width="118.48" height="236.97" fill="#040f1a"/><rect x="610.42" y="498.24" width="118.48" height="236.97" fill="url(#wallHatch)" stroke="#c89d55" stroke-dasharray="4,4" stroke-width="1.5"/></g><text x="669.67" y="510.24" fill="#c89d55" font-family="'Space Grotesk', monospace" font-size="8" font-weight="700" text-anchor="middle">OPEN TO BELOW</text>
 <g class="rooms">
 <rect x="420.85" y="356.06" width="308.06" height="142.18" fill="none" stroke="#72ddd4" stroke-width="0.6" stroke-dasharray="2,4" opacity="0.35"/>
-<rect x="534.59" y="299.19" width="85.31" height="56.87" fill="none" stroke="#72ddd4" stroke-width="0.6" stroke-dasharray="2,4" opacity="0.35"/>
+<rect x="534.59" y="295.4" width="85.31" height="56.87" fill="none" stroke="#72ddd4" stroke-width="0.6" stroke-dasharray="2,4" opacity="0.35"/>
 <rect x="728.91" y="356.06" width="236.97" height="379.15" fill="none" stroke="#72ddd4" stroke-width="0.6" stroke-dasharray="2,4" opacity="0.35"/>
 <rect x="965.88" y="356.06" width="213.27" height="379.15" fill="none" stroke="#72ddd4" stroke-width="0.6" stroke-dasharray="2,4" opacity="0.35"/>
 </g>
 <g class="furniture">
 <g class="item item-tall-cabinet">
-<rect class="item" x="499.05" y="356.06" width="28.44" height="28.44" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+<rect class="item" x="499.05" y="360.8" width="28.44" height="28.44" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-sleigh-bed">
 <rect class="item" x="652.84" y="406.3" width="28.44" height="56.87" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
-<g class="item item-nightstand">
+<g class="item item-bedside-cabinet">
 <rect class="item" x="699.76" y="374.07" width="28.44" height="28.44" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-ginger-lamp">
-<rect class="item" x="700.76" y="374.07" width="28.44" height="28.44" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+<rect class="item" x="699.76" y="374.07" width="28.44" height="28.44" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
-<g class="item item-nightstand">
+<g class="item item-bedside-cabinet">
 <rect class="item" x="699.76" y="466.96" width="28.44" height="28.44" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-ginger-lamp">
-<rect class="item" x="700.76" y="466.96" width="28.44" height="28.44" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+<rect class="item" x="699.76" y="466.96" width="28.44" height="28.44" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-canvas-art">
-<rect class="item" x="711.23" y="417.01" width="28.44" height="35.45" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+<rect class="item" x="710.99" y="417.01" width="28.44" height="35.45" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-area-rug">
 <rect class="item" x="585.52" y="374.07" width="95.4" height="121.33" rx="3" fill="rgba(27, 61, 82, 0.35)" stroke="#ffb900" stroke-width="1.0"/>
@@ -117,10 +117,13 @@
 <rect class="item" x="422.79" y="388.29" width="28.44" height="28.44" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-record-player">
-<rect class="item" x="422.79" y="402.51" width="28.44" height="28.44" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+<rect class="item" x="422.79" y="406.77" width="28.44" height="28.44" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-plant-stand">
 <rect class="item" x="420.94" y="459.85" width="28.44" height="28.44" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+</g>
+<g class="item item-wall-art">
+<rect class="item" x="656.4" y="346.01" width="35.07" height="28.44" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-flatweave-rug">
 <rect class="item" x="1048.82" y="479.28" width="47.39" height="142.18" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
@@ -262,7 +265,7 @@
     <text x="0" y="12" fill="#72ddd4" font-family="'Space Grotesk', monospace" font-size="10" font-weight="600" text-anchor="middle">19.5 m² [210 SQ FT] · ELEV +2.90m</text>
   </g>
 
-  <g class="room-tag-group" transform="translate(577.25, 327.62) scale(0.7)">
+  <g class="room-tag-group" transform="translate(577.25, 323.83) scale(0.7)">
     <rect x="-111.65" y="-24" width="223.3" height="48" rx="6" fill="rgba(8, 26, 42, 0.88)" stroke="#72ddd4" stroke-width="1.2"/>
     <text x="0" y="-6" fill="#ffffff" font-family="'Space Grotesk', sans-serif" font-size="12.5" font-weight="800" text-anchor="middle" letter-spacing="0.6">06 / BACK BALCONY</text>
     <text x="0" y="12" fill="#72ddd4" font-family="'Space Grotesk', monospace" font-size="10" font-weight="600" text-anchor="middle">2.2 m² [24 SQ FT] · ELEV +2.90m</text>

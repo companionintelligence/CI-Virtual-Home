@@ -1,0 +1,650 @@
+{
+  "family": "whitaker",
+  "home": "Yellow Family Home",
+  "sourceHome": "familyhome",
+  "overview": "The family story fits Hannah's bookkeeping, Callum's care of Alfie, and seven-year-old Nell's learning. The room sequence and inspected desktop/mobile views support the domestic setting. Retain the existing apps, scenes and interactions. Revise the two digital personas, several small story-payoff and locale details, and the Hub-store invitation that leads to Core hardware. Calendar sharing, invoice workflow input, fan control and reader storage remain household-setup verification questions. These are script recommendations, not findings that the products failed.",
+  "strengths": [
+    "Both parents contribute to work, care and family life. Nell participates with adult help; Callum explicitly operates the music app for baby Alfie.",
+    "The PDF split, saved monthly statement and later file retrieval form a sensible manual sequence. No automatic Stirling-PDF/Nextcloud integration needs to be inferred.",
+    "Akaunting prepares Hannah's own service invoice; VaultWarden retrieves a password before Hannah reads a separate statement. Neither app is credited with doing the other's work.",
+    "BookStack holds cookbook pages while Callum separately adds ingredients to KitchenOwl. A family wiki is a reasonable use of its book/chapter/page features.",
+    "The living-room crib, loveseat, dining trestle table, kitchen fixtures, raised beds, greenhouse, children's desk, bed/teddy and nursery crib have house or visual support.",
+    "The selected scenes retain human approval of drafted messages and avoid invented subscription savings. Existing comparisons are useful at the task level.",
+    "The setup is warm and coherent: Callum brings the Core in, Nell helps with the guide and button, and Hannah connects it. First-run and outro participation needs no actor-badge correction."
+  ],
+  "sources": [
+    {
+      "label": "Baikal official overview",
+      "url": "https://sabre.io/baikal/",
+      "verifies": "Baikal is a CalDAV/CardDAV server used through compatible clients. This supports family calendar access; it does not establish the household's client accounts, sharing permissions or phone configuration."
+    },
+    {
+      "label": "Immich mobile backup documentation",
+      "url": "https://docs.immich.app/features/mobile-backup/",
+      "verifies": "Photo/video backup uses enabled backup and selected albums, with platform and background-operation requirements. It supports the first-steps clip task, but does not establish that this fictional clip was uploaded."
+    },
+    {
+      "label": "Akaunting: creating an invoice",
+      "url": "https://akaunting.com/hc/docs/invoices-and-estimates/creating-an-invoice/",
+      "verifies": "The documented manual flow selects a customer, adds services/products and saves an invoice. This supports Hannah billing for her work; it does not establish bank feeds, paid modules or an n8n connection."
+    },
+    {
+      "label": "n8n: Read/Write Files from Disk",
+      "url": "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.readwritefile",
+      "verifies": "File access depends on deployment permissions and paths. Docker paths belong to the container, with host files requiring mounts. This establishes an input boundary, not a preconfigured overdue-invoice workflow."
+    },
+    {
+      "label": "Home Assistant fan integration",
+      "url": "https://www.home-assistant.io/integrations/fan/",
+      "verifies": "Fan entities supplied by device integrations support control and timed automation. Available actions depend on the device. This does not identify a connected greenhouse fan or establish that its integration is cloud-free."
+    },
+    {
+      "label": "Kokoro FastAPI upstream project",
+      "url": "https://github.com/remsky/Kokoro-FastAPI",
+      "verifies": "The project provides text-to-speech and an optional web interface. It supports reading supplied spelling words aloud, not automatic spelling assessment. Current upstream features do not certify the older packaged image."
+    },
+    {
+      "label": "Koodo Reader: Docker deployment",
+      "url": "https://koodoreader.com/en/document/deploy-docker",
+      "verifies": "The web version defaults to browser storage; server data sources require enabled services, credentials, origins and client selection. This supports configured Core storage, not an unconditional claim that installing the reader puts every book or bookmark there."
+    }
+  ],
+  "findings": [
+    {
+      "id": "whitaker-01",
+      "priority": "P1",
+      "location": "members[].companion; ftue-hello; kitchen-lunch; dining-reminder; associated dialogue and derived copy",
+      "issue": "Confirmed editorial conflict: both companion profiles retain personal names and personality traits. The greeting and two later scenes use those identities in visible titles, narration or dialogue, even if the UI labels the speaker generically.",
+      "recommendation": "Remove companion name and personality keys. Use an unnamed agent or the real product name Hermes in prose. Retain operational jobs, runtime, voice, memory, limits, human names and all IDs. Keep the greeting warm and preserve Hannah's and Callum's review-and-send responsibility.",
+      "evidence": [
+        "content/families/whitaker.json:28",
+        "content/families/whitaker.json:31",
+        "content/families/whitaker.json:50",
+        "content/families/whitaker.json:53",
+        "content/families/whitaker.json:240",
+        "content/families/whitaker.json:489",
+        "content/families/whitaker.json:613",
+        "reference/story/family-audit-batch-04-2026-12-18/mechanical-findings.json:1"
+      ]
+    },
+    {
+      "id": "whitaker-02",
+      "priority": "P2",
+      "location": "living-week.popup.body; derived scene 05",
+      "issue": "Setup unverified: Baikal can serve calendars to compatible clients, but the package and scene do not establish the shared calendar, permissions or configured phone client behind 'syncs the calendar to Callum's phone'.",
+      "recommendation": "Keep the school-run motivation. Describe Hannah and Callum checking their shared calendar through connected calendar clients, or briefly qualify that connection in a note. Verify client setup separately; do not imply that installing the server connects phones or exposes Hannah's client records.",
+      "evidence": [
+        "content/families/whitaker.json:300",
+        "content/story/catalog-apps.json:2558",
+        "../CI-Marketplace/apps/baikal/docker-compose.json:34",
+        "../CI-Marketplace/apps/baikal/docker-compose.json:40",
+        "reference/story/family-audit-batch-04-2026-12-18/script-snapshot.json:2134"
+      ]
+    },
+    {
+      "id": "whitaker-03",
+      "priority": "P3",
+      "location": "living-photos; outro-street; scene 01; Callum ad; selected film",
+      "issue": "Small narrative gap: Callum films the first steps and says why he chose Immich, while the outro treats that particular film as already on the Core. The upload or backup step remains implicit.",
+      "recommendation": "Make Callum back up this clip, or select its album for backup, before the closing payoff. Retain the first-steps moment and loveseat. Do not claim instant background completion or that choosing Immich migrates existing videos.",
+      "evidence": [
+        "content/families/whitaker.json:343",
+        "content/families/whitaker.json:908",
+        "content/story/ads.json:8707",
+        "reference/story/family-audit-batch-04-2026-12-18/script-snapshot.json:2020"
+      ]
+    },
+    {
+      "id": "whitaker-04",
+      "priority": "P3",
+      "location": "kitchen-list.popup.body; scene 02; selected film",
+      "issue": "Minor clarity/polish: the caption already shows Nell suggesting bananas and Callum adding them. Its broad second sentence about everyone adds little and is less precise than the named action; this is not evidence that baby Alfie operates an app.",
+      "recommendation": "Keep Nell calling out bananas and Callum adding them. Use the remaining words for the shared-list benefit on the Core. Do not impose an unsupported age restriction or remove Alfie from the family context.",
+      "evidence": [
+        "content/families/whitaker.json:421",
+        "reference/story/family-audit-batch-04-2026-12-18/script-snapshot.json:2050"
+      ]
+    },
+    {
+      "id": "whitaker-05",
+      "priority": "P2",
+      "location": "dining-reminder.popup; scene 10",
+      "issue": "Setup unverified: the n8n package supplies an automation runtime and database, not this invoice input or a ready-made connection to the preceding billing example. The existing human checks and manual sending are sound.",
+      "recommendation": "Identify a supplied, checked overdue-invoice list as the configured workflow's input. Keep Hannah checking each amount and sending every reminder. Use Hermes to identify the existing secondary app after removing its persona. Do not add an undeclared app name, automatic billing integration or automatic sender. Older overdue invoices can remain separate from the newly prepared bakery invoice.",
+      "evidence": [
+        "content/families/whitaker.json:579",
+        "content/families/whitaker.json:614",
+        "content/families/whitaker.json:619",
+        "../CI-Marketplace/apps/n8n/docker-compose.json:5",
+        "../CI-Marketplace/apps/n8n/docker-compose.json:67",
+        "reference/story/family-audit-batch-04-2026-12-18/script-snapshot.json:2282"
+      ]
+    },
+    {
+      "id": "whitaker-06",
+      "priority": "P2",
+      "location": "garden-fan.popup.body and related author note",
+      "issue": "Setup unverified: the greenhouse is real scene context, but no connected fan, supported integration or working ten-o'clock automation is established. Home Assistant itself can run locally; an attached device's cloud requirements are a separate question.",
+      "recommendation": "Keep the greenhouse and timed ventilation purpose. Scope the action to a compatible connected fan, with a short configuration note if needed. Keep the no-cloud statement limited to Home Assistant and verify the device path and local schedule separately. Do not promise energy savings or add a prop demonstration.",
+      "evidence": [
+        "content/families/whitaker.json:781",
+        "content/families/whitaker.json:940",
+        "content/houses/familyhome.json:3543",
+        "content/story/catalog-apps.json:1277",
+        "../CI-Marketplace/apps/home-assistant/docker-compose.json:6",
+        "../CI-Marketplace/apps/home-assistant/docker-compose.json:15"
+      ]
+    },
+    {
+      "id": "whitaker-07",
+      "priority": "P3",
+      "location": "kids-lookup; scene 04; Nell ad; selected film",
+      "issue": "The title promises spelling-test practice, but the described payoff is only repeating a spoken word. Kokoro provides the read-aloud step; it is not described or packaged as a spelling assessor.",
+      "recommendation": "Keep Callum entering the words and Nell listening. Have Nell spell a word after hearing it, with Callum checking the supplied list, or narrow the title to pronunciation practice. Prefer the former to preserve the established spelling-test motivation. Do not give Kokoro grading or speech-recognition powers.",
+      "evidence": [
+        "content/families/whitaker.json:816",
+        "content/families/whitaker.json:817",
+        "content/story/catalog-apps.json:8214",
+        "../CI-Marketplace/apps/kokoro/docker-compose.json:6",
+        "content/story/ads.json:8787",
+        "reference/story/family-audit-batch-04-2026-12-18/script-snapshot.json:2107"
+      ]
+    },
+    {
+      "id": "whitaker-08",
+      "priority": "P2",
+      "location": "kids-story.popup.body",
+      "issue": "Setup unverified: Core-hosted Koodo Reader does not by itself establish where the imported library or reading position is stored. The Hub package enables a persistent server path, but client data-source selection and reachable storage routes still matter.",
+      "recommendation": "Keep Nell reading to her teddy and the existing room/anchor. Say she reads an imported family book and returns to her saved place; make any Core-storage assertion conditional on the configured local data source. Verify book and progress persistence separately. Do not imply access to the Kindle catalogue or that a Pro upsell proves basic reading requires payment.",
+      "evidence": [
+        "content/families/whitaker.json:861",
+        "content/story/catalog-apps.json:6481",
+        "../CI-Marketplace/apps/koodo-reader/docker-compose.json:12",
+        "../CI-Marketplace/apps/koodo-reader/docker-compose.json:40",
+        "../CI-Marketplace/apps/koodo-reader/README.md:39",
+        "../CI-Marketplace/apps/koodo-reader/README.md:81",
+        "content/story/app-media.json:841"
+      ]
+    },
+    {
+      "id": "whitaker-09",
+      "priority": "P2",
+      "location": "notes[5]: QA screenshots and 'no review items expected'",
+      "issue": "The internal author note treats QA screenshots as grounds to expect no review questions. Current approved media has no Memos screenshot; its rejected source is an account-creation form. The accepted Home Assistant image is a welcome page, not greenhouse fan operation. Historical QA capture existence is compatible with these limits.",
+      "recommendation": "Replace the blanket expectation with a precise internal evidence note: Memos account setup and Home Assistant welcome imagery do not verify these family workflows. Retain the correct nearest-garden-bed anchor explanation. This is an author-note correction, not a claim that the public Memos task is wrong.",
+      "evidence": [
+        "content/families/whitaker.json:940",
+        "content/story/catalog-apps.json:7795",
+        "content/story/app-media.json:987",
+        "content/story/app-media.json:4369",
+        "content/story/app-media.json:626",
+        "reference/story/family-audit-batch-04-2026-12-18/existing-media.json:1"
+      ]
+    },
+    {
+      "id": "whitaker-10",
+      "priority": "P2",
+      "location": "closing.body versus closing.cta",
+      "issue": "Confirmed destination mismatch: the closing invites browsing the Companion Hub store and choosing apps, but the actual button says 'See Companion Core' and opens https://ci.computer/core.",
+      "recommendation": "Change the invitation to exploring Companion Core for the household's invoices, photos, lists and books. Preserve the existing CTA label and destination. Avoid blanket privacy, price or migration promises, and leave the engine's signoff to the engine.",
+      "evidence": [
+        "content/families/whitaker.json:928",
+        "content/families/whitaker.json:930",
+        "content/families/whitaker.json:931"
+      ]
+    },
+    {
+      "id": "whitaker-11",
+      "priority": "P2",
+      "location": "kitchen-lunch.popup; standalone derived scene 08",
+      "issue": "The whole tour discloses chat-service transport at ftue-hello, and scene 10 carries that note explicitly. Scene 08's actual per-part note is null, so the standalone invitation example loses the existing transport qualification. Its runtime attribution footer does not explain message transport.",
+      "recommendation": "Carry the existing concise chat-service disclosure into kitchen-lunch so its derived standalone cut retains it. Preserve the disclosures already present on the greeting and reminder, and keep Callum reading and sending the invitation himself.",
+      "evidence": [
+        "content/families/whitaker.json:261",
+        "content/families/whitaker.json:461",
+        "content/families/whitaker.json:619",
+        "content/families/whitaker.json:939",
+        "reference/story/family-audit-batch-04-2026-12-18/script-snapshot.json:2224",
+        "reference/story/family-audit-batch-04-2026-12-18/script-snapshot.json:2282"
+      ]
+    },
+    {
+      "id": "whitaker-12",
+      "priority": "P3",
+      "location": "kitchen-vault.popup.body; derived scene 07",
+      "issue": "The phrase 'a few pounds short' introduces a currency-specific locale that conflicts with the requested American-family editorial brief. Names and the fictional address do not establish a different biography.",
+      "recommendation": "Use neutral wording such as 'a small shortfall'. Preserve the password lookup, Hannah's statement check and the fee explanation. Do not invent a currency conversion, new amount or location.",
+      "evidence": [
+        "content/families/whitaker.json:429",
+        "reference/story/family-audit-batch-04-2026-12-18/script-snapshot.json:2194"
+      ]
+    }
+  ],
+  "stops": [
+    {
+      "id": "ftue-delivery",
+      "verdict": "Keep",
+      "characterFit": "Callum bringing the Core home while caring for Alfie fits his established role.",
+      "appFit": "Product arrival; no app capability is asserted.",
+      "sceneFit": "Front-door arrival matches the entry view.",
+      "issue": "No concrete contradiction. Offscreen fictional people are expected.",
+      "recommendation": "Keep the warm arrival and existing controls. First-run is a phase label and needs no individual member tag.",
+      "findings": []
+    },
+    {
+      "id": "ftue-unbox",
+      "verdict": "Keep",
+      "characterFit": "Nell helping with the guide while Hannah lifts the Core is plausible family participation.",
+      "appFit": "Setup contents are described; there is no software-operation claim.",
+      "sceneFit": "The living-room Core location supports setup context; loose packaging need not be modeled.",
+      "issue": "No editorial change identified.",
+      "recommendation": "Keep the shared setup. Do not remove the named human participation.",
+      "findings": []
+    },
+    {
+      "id": "ftue-plug-in",
+      "verdict": "Keep",
+      "characterFit": "Hannah handles power while Nell presses the button with family support.",
+      "appFit": "The authored wake sequence fits the setup story.",
+      "sceneFit": "Core placement and ring emphasis are supported by the scene.",
+      "issue": "The capture shows the illustration and caption, not a hardware startup test.",
+      "recommendation": "Keep the copy and interaction values.",
+      "findings": []
+    },
+    {
+      "id": "ftue-join",
+      "verdict": "Keep",
+      "characterFit": "Hannah connecting the household device is clear and age-appropriate.",
+      "appFit": "Joining the Core network and choosing home Wi-Fi form a coherent sequence.",
+      "sceneFit": "The phone setup control is part of the tour UI.",
+      "issue": "No editorial contradiction; UI success does not prove a real network connection.",
+      "recommendation": "Keep the existing setup wording and phone rows.",
+      "findings": []
+    },
+    {
+      "id": "ftue-pick",
+      "verdict": "Keep",
+      "characterFit": "The family chooses apps relevant to messages, paperwork and shopping.",
+      "appFit": "Hermes, Paperless-ngx and KitchenOwl match their later uses; installation's internet requirement is disclosed.",
+      "sceneFit": "Continues at the Core before the household tour.",
+      "issue": "No material contradiction. 'Walk away' is a transition, not proof of unattended app operation.",
+      "recommendation": "Retain the family choice and installation disclosure; preserve the existing apps and controls.",
+      "findings": []
+    },
+    {
+      "id": "ftue-hello",
+      "verdict": "Revise",
+      "characterFit": "Hannah initiating a greeting fits her operational drafting job.",
+      "appFit": "Hermes chat fits; the transport note and human limits are appropriate.",
+      "sceneFit": "The Core remains in the living-room setup context.",
+      "issue": "The title, body and spoken greeting introduce a named digital persona.",
+      "recommendation": "Use an unnamed agent or Hermes and retain the greeting, human identity, speaker/approval IDs and transport note.",
+      "findings": [
+        "whitaker-01"
+      ]
+    },
+    {
+      "id": "living-week",
+      "verdict": "Verify",
+      "characterFit": "Hannah coordinating paid bookkeeping time with Callum and the school run fits both parents.",
+      "appFit": "Baikal can serve calendars to configured clients; household sharing and phone setup remain unverified.",
+      "sceneFit": "The inspected sofa view supports the coffee/planning setting without promising a visible calendar demo.",
+      "issue": "Phone sync is presented as established configuration.",
+      "recommendation": "Keep the school-run check and scope the shared-calendar connection concisely.",
+      "findings": [
+        "whitaker-02"
+      ]
+    },
+    {
+      "id": "living-photos",
+      "verdict": "Revise",
+      "characterFit": "Callum filming Alfie's first steps is a concrete, affectionate family purpose.",
+      "appFit": "Immich supports family video upload and backup.",
+      "sceneFit": "The loveseat exists and is visible; a rendered walking baby is not required.",
+      "issue": "The clip's move from phone capture to the Core is implicit before the outro payoff.",
+      "recommendation": "Add a short backup/upload action for this clip, retaining the moment and existing comparison.",
+      "findings": [
+        "whitaker-03"
+      ]
+    },
+    {
+      "id": "living-pdf",
+      "verdict": "Keep",
+      "characterFit": "A bookkeeper selecting only the requested month has a clear work purpose.",
+      "appFit": "Splitting a PDF into monthly files fits Stirling-PDF and the task-specific Acrobat comparison.",
+      "sceneFit": "The living-room crib exists; Hannah can use a device beside it without a separate office prop.",
+      "issue": "No contradiction or automatic downstream integration is asserted.",
+      "recommendation": "Keep the manual split and limited-send motivation.",
+      "findings": []
+    },
+    {
+      "id": "kitchen-list",
+      "verdict": "Revise",
+      "characterFit": "Nell dictating bananas while Callum adds them is age-appropriate.",
+      "appFit": "A shared shopping list fits KitchenOwl.",
+      "sceneFit": "The breakfast bar is present in the kitchen view.",
+      "issue": "The named Nell/Callum exchange is sound; the generic second sentence is redundant and less precise.",
+      "recommendation": "Keep the named exchange and tighten the second sentence around the shared list on the Core; no new household access rule is needed.",
+      "findings": [
+        "whitaker-04"
+      ]
+    },
+    {
+      "id": "kitchen-vault",
+      "verdict": "Revise",
+      "characterFit": "Hannah checking a client's statement fits her bookkeeping work.",
+      "appFit": "VaultWarden retrieves a credential; Hannah separately reads the statement and understands the fees.",
+      "sceneFit": "The counter supports an ordinary offscreen device task.",
+      "issue": "The monetary phrase introduces an unnecessary pounds-based locale. The app/task separation itself is sound.",
+      "recommendation": "Use 'a small shortfall'; retain the human statement check and password-only role.",
+      "findings": [
+        "whitaker-12"
+      ]
+    },
+    {
+      "id": "kitchen-lunch",
+      "verdict": "Revise",
+      "characterFit": "Callum inviting his parents while preparing food fits family life and his drafting job.",
+      "appFit": "An invitation draft with manual review/send fits Hermes.",
+      "sceneFit": "The range and pot support the pasta-water context.",
+      "issue": "Named digital persona; the standalone cut lacks the tour's existing chat-transport note.",
+      "recommendation": "Remove the persona, keep Callum checking and sending, and carry the concise chat-service note.",
+      "findings": [
+        "whitaker-01",
+        "whitaker-11"
+      ]
+    },
+    {
+      "id": "kitchen-meals",
+      "verdict": "Keep",
+      "characterFit": "Callum maintaining Alfie's food notes while shopping is a practical care task.",
+      "appFit": "BookStack's pages can hold a family cookbook; Callum separately adds carrots to KitchenOwl.",
+      "sceneFit": "The refrigerator context matches the kitchen stop.",
+      "issue": "No automatic integration or medical/feeding advice is claimed. Confluence is a wiki-task comparison.",
+      "recommendation": "Keep both separate manual actions. KitchenOwl is already declared with this beat and named in its body.",
+      "findings": []
+    },
+    {
+      "id": "dining-invoice",
+      "verdict": "Keep",
+      "characterFit": "Hannah bills for her own completed bookkeeping work.",
+      "appFit": "Preparing a manual service invoice fits Akaunting's small-business target and basic invoice flow.",
+      "sceneFit": "The trestle table exists and fits the established dining-table workspace.",
+      "issue": "No bank feed, tax judgment, paid module or automatic billing integration is promised.",
+      "recommendation": "Keep the invoice task and scoped QuickBooks comparison.",
+      "findings": []
+    },
+    {
+      "id": "dining-reminder",
+      "verdict": "Revise",
+      "characterFit": "Hannah checks amounts and sends client reminders herself, fitting her professional responsibility.",
+      "appFit": "n8n can process supplied invoice data and Hermes can draft; input/workflow configuration remains Verify.",
+      "sceneFit": "The table view supports work context but contains no demonstrated invoice list or automation.",
+      "issue": "A named agent remains, and the workflow's input is unspecified.",
+      "recommendation": "Remove the persona, identify a checked supplied list and retain manual sending and the actual transport note.",
+      "findings": [
+        "whitaker-01",
+        "whitaker-05"
+      ]
+    },
+    {
+      "id": "dining-receipt",
+      "verdict": "Keep",
+      "characterFit": "Callum helping Hannah find a previously scanned receipt is ordinary cooperation.",
+      "appFit": "Finding an archived receipt fits Paperless-ngx; the Evernote comparison stays local to document retrieval.",
+      "sceneFit": "The dining-room setting is appropriate; a modeled receipt is unnecessary.",
+      "issue": "The florist receipt can be a separate example; no new client biography or integration is needed.",
+      "recommendation": "Keep the search and existing scanned-receipt premise.",
+      "findings": []
+    },
+    {
+      "id": "dining-folder",
+      "verdict": "Keep",
+      "characterFit": "Hannah responding to a repeat client request fits her work.",
+      "appFit": "Nextcloud holds the separately saved monthly file; Google Drive is the existing file-storage comparison.",
+      "sceneFit": "The shared work table remains coherent.",
+      "issue": "The scene does not claim an automatic connection to the earlier PDF app.",
+      "recommendation": "Keep the manual save/find sequence and single-month scope.",
+      "findings": []
+    },
+    {
+      "id": "dining-quarter",
+      "verdict": "Keep",
+      "characterFit": "Hannah writes a client summary while Nell colours nearby; neither is reduced to a stereotype.",
+      "appFit": "Writing a document fits LibreOffice. The comparison does not promise complete hosted Microsoft Office parity.",
+      "sceneFit": "The trestle table supports shared household activity; loose colouring materials and people can be offscreen.",
+      "issue": "No editorial contradiction identified.",
+      "recommendation": "Keep Hannah as the author and sender, with local file storage scoped to this document.",
+      "findings": []
+    },
+    {
+      "id": "garden-bed",
+      "verdict": "Keep",
+      "characterFit": "Nell recording a date with Callum's photo is a plausible seven-year-old observation project.",
+      "appFit": "A dated note with a photo fits Memos.",
+      "sceneFit": "Raised beds are visible. Generic plant geometry neither proves nor contradicts a narrated strawberry.",
+      "issue": "The public task is sound; the separate author note overstates what QA imagery establishes.",
+      "recommendation": "Keep the garden note and next-year purpose. Correct only the internal QA assurance.",
+      "findings": [
+        "whitaker-09"
+      ]
+    },
+    {
+      "id": "garden-fan",
+      "verdict": "Verify",
+      "characterFit": "Callum scheduling greenhouse ventilation is a practical household task.",
+      "appFit": "Timed control is supported with a compatible integrated fan; device and cloud path remain unverified.",
+      "sceneFit": "Full desktop frame 20 shows the greenhouse beside the beds. No fan actuation or device demo is shown.",
+      "issue": "Configured hardware and the local-control boundary need verification; internal QA wording is too broad.",
+      "recommendation": "Use a concise compatibility condition and correct the QA note while keeping the existing anchor and schedule.",
+      "findings": [
+        "whitaker-06",
+        "whitaker-09"
+      ]
+    },
+    {
+      "id": "kids-lookup",
+      "verdict": "Revise",
+      "characterFit": "Callum supplies the words and Nell listens; adult help fits her age.",
+      "appFit": "Kokoro reads supplied text aloud. A parent must check spelling.",
+      "sceneFit": "Full desktop frame 21 shows the desk and lamp; an offscreen input device is sufficient context.",
+      "issue": "Repeating a word does not clearly deliver the promised spelling-practice outcome.",
+      "recommendation": "Have Nell spell after listening and Callum check the list, keeping Kokoro's role to speech.",
+      "findings": [
+        "whitaker-07"
+      ]
+    },
+    {
+      "id": "kids-story",
+      "verdict": "Verify",
+      "characterFit": "Nell reading aloud to her teddy is age-appropriate and affectionate.",
+      "appFit": "Reading and saving a place fit Koodo Reader; Core-side library/progress persistence depends on configured storage.",
+      "sceneFit": "Desktop/mobile frame 22 shows the house bed and teddy; the desk exists in the same bedroom. Offscreen reading from the desk is plausible.",
+      "issue": "The storage assertion needs configuration proof. The bed anchor is not a confirmed desk-location contradiction.",
+      "recommendation": "Keep the scene and read-aloud purpose; scope Core storage and verify persistence without changing the path or adding a panel.",
+      "findings": [
+        "whitaker-08"
+      ]
+    },
+    {
+      "id": "kids-lullaby",
+      "verdict": "Keep",
+      "characterFit": "Callum operates playback, Nell chooses a song and Alfie listens. The baby is not assigned app control.",
+      "appFit": "Navidrome streams the family's owned music; it does not supply Spotify's catalogue.",
+      "sceneFit": "The nursery crib matches the nap setting.",
+      "issue": "The stable Alfie member tag represents the beneficiary; the body already identifies the adult operator.",
+      "recommendation": "Keep the explicit adult action, owned-music scope and existing member ID.",
+      "findings": []
+    },
+    {
+      "id": "outro-street",
+      "verdict": "Keep",
+      "characterFit": "Hannah's invoices, Nell's books and Alfie's first-steps film bring the family threads together.",
+      "appFit": "A household recap, with storage qualifications addressed in the earlier app scenes.",
+      "sceneFit": "The street view closes the yellow-house tour coherently.",
+      "issue": "No actor-attribution issue applies to the outro. The separate closing-card invitation has a CTA mismatch.",
+      "recommendation": "Keep the warm recap and human names. Establish the clip's backup earlier and revise the separate closing invitation.",
+      "findings": [
+        "whitaker-03",
+        "whitaker-10"
+      ]
+    }
+  ],
+  "videos": [
+    {
+      "number": 1,
+      "id": "whitaker-scene-01-living-photos",
+      "verdict": "Revise",
+      "issue": "The exact part preserves the first-steps caption but leaves this clip's backup implicit. Immich/Google Photos chips and Core destination fit the task.",
+      "recommendation": "Carry the short upload/backup action from the source. Retain the hook, comparison and existing fiction/stylised-art disclosures.",
+      "findings": [
+        "whitaker-03"
+      ]
+    },
+    {
+      "number": 2,
+      "id": "whitaker-scene-02-kitchen-list",
+      "verdict": "Revise",
+      "issue": "The named shopping exchange is sound. The repeated everyone-at-home sentence is optional copy polish, not demonstrated infant app use. The existing download destination is coherent.",
+      "recommendation": "Carry the succinct Nell/Callum exchange and shared-list benefit into the derived caption, preserving its controls and end card.",
+      "findings": [
+        "whitaker-04"
+      ]
+    },
+    {
+      "number": 3,
+      "id": "whitaker-scene-03-dining-invoice",
+      "verdict": "Keep",
+      "issue": "Hannah prepares her own service invoice. The hook, Akaunting/QuickBooks chips and Core CTA fit; no paid or automatic feature is promised.",
+      "recommendation": "Keep the complete caption and existing ownership/fiction disclosures. Treat this as a derived script.",
+      "findings": []
+    },
+    {
+      "number": 4,
+      "id": "whitaker-scene-04-kids-lookup",
+      "verdict": "Revise",
+      "issue": "The spelling-test hook is stronger than the repeated-word payoff. Kokoro's TTS role is otherwise correctly assigned.",
+      "recommendation": "Carry Nell spelling and Callum checking into the source-derived part, without implying automatic assessment.",
+      "findings": [
+        "whitaker-07"
+      ]
+    },
+    {
+      "number": 5,
+      "id": "whitaker-scene-05-living-week",
+      "verdict": "Verify",
+      "issue": "The cut repeats an established phone-sync claim without household client/sharing evidence. Its calendar comparison and Core CTA fit the purpose.",
+      "recommendation": "Carry a concise connected-calendar qualification or scoped action; verify configuration separately.",
+      "findings": [
+        "whitaker-02"
+      ]
+    },
+    {
+      "number": 6,
+      "id": "whitaker-scene-06-living-pdf",
+      "verdict": "Keep",
+      "issue": "The full caption makes a clear manual monthly-PDF split. Stirling-PDF/Acrobat chips, download CTA and disclosures fit.",
+      "recommendation": "Keep the requested-month motivation and avoid adding automatic filing or sending.",
+      "findings": []
+    },
+    {
+      "number": 7,
+      "id": "whitaker-scene-07-kitchen-vault",
+      "verdict": "Revise",
+      "issue": "The password lookup and human statement check are sound; 'a few pounds short' introduces unnecessary locale specificity.",
+      "recommendation": "Use 'a small shortfall' in the source-derived part. Keep VaultWarden's role limited to credentials and preserve the existing comparison.",
+      "findings": [
+        "whitaker-12"
+      ]
+    },
+    {
+      "number": 8,
+      "id": "whitaker-scene-08-kitchen-lunch",
+      "verdict": "Revise",
+      "issue": "The exact part names a digital persona and has note:null. The Hermes attribution footer does not carry the greeting's chat-service transport disclosure.",
+      "recommendation": "Carry the unnamed-agent/Hermes wording and concise transport note from the source, retaining Callum's manual approval and send.",
+      "findings": [
+        "whitaker-01",
+        "whitaker-11"
+      ]
+    },
+    {
+      "number": 9,
+      "id": "whitaker-scene-09-kitchen-meals",
+      "verdict": "Keep",
+      "issue": "BookStack and KitchenOwl have distinct manual jobs. The authored chips show BookStack/Confluence while the body clearly identifies the declared secondary app.",
+      "recommendation": "Keep the caption and existing chips; no added app, integration or third comparison chip is needed.",
+      "findings": []
+    },
+    {
+      "number": 10,
+      "id": "whitaker-scene-10-dining-reminder",
+      "verdict": "Revise",
+      "issue": "The hook and part retain a digital persona, and invoice input configuration remains Verify. The actual per-part chat-service note is present and must not be described as missing.",
+      "recommendation": "Carry the supplied-list/Hermes wording and human checks from source. Preserve the existing note, n8n/Zapier chips and runtime/ownership disclosures.",
+      "findings": [
+        "whitaker-01",
+        "whitaker-05"
+      ]
+    }
+  ],
+  "derivedAds": [
+    {
+      "id": "whitaker-hannah",
+      "verdict": "Keep",
+      "issue": "The current cut selects dining-invoice and identifies Hannah billing the bakery. It fits her occupation, the trestle-table setting and Akaunting's manual invoicing feature.",
+      "recommendation": "Keep the caption, task-scoped QuickBooks comparison, disclosures and See Companion Core destination. 'Ready' in the manifest is not operational approval.",
+      "findings": []
+    },
+    {
+      "id": "whitaker-callum",
+      "verdict": "Revise",
+      "issue": "The current cut selects living-photos and inherits the implicit capture-to-backup step.",
+      "recommendation": "Carry the explicit clip backup from the source while retaining Callum's caring role, Immich comparison and Core CTA.",
+      "findings": [
+        "whitaker-03"
+      ]
+    },
+    {
+      "id": "whitaker-nell",
+      "verdict": "Revise",
+      "issue": "The current cut selects kids-lookup and inherits the spelling-versus-repetition gap. Callum's assistance is already explicit.",
+      "recommendation": "Carry Nell spelling and Callum checking into the caption. Keep Kokoro as a read-aloud tool and preserve the child-focused scene.",
+      "findings": [
+        "whitaker-07"
+      ]
+    }
+  ],
+  "filmReview": {
+    "verdict": "Revise",
+    "issue": "The eight selected beats are ftue-delivery, ftue-plug-in, ftue-hello, living-photos, kitchen-list, dining-invoice, kids-lookup and outro-street. They give a coherent arrival-to-family-life arc but inherit the named greeting, implicit clip backup, generic shopping-list wording and weak spelling payoff. The bake estimates 85.058 seconds and has voiceSha:null.",
+    "recommendation": "Keep the existing eight film flags, order and spatial path. Carry the relevant source-copy changes, retain the warm setup/outro and fiction disclosures, and let the parent refresh timing. Treat the result as a selected script plan pending audiovisual review, not an existing voiced master."
+  },
+  "closingReview": {
+    "verdict": "Revise",
+    "issue": "The invitation says to browse the Companion Hub store and choose apps, while the actual CTA is See Companion Core at https://ci.computer/core. The household recap is otherwise appropriate.",
+    "recommendation": "Invite exploration of Companion Core using the existing household purposes. Preserve the button label and URL; do not type the engine-added signoff or introduce blanket privacy, migration or savings claims."
+  },
+  "nextUpdate": [
+    "Make a later copy-only source pass for whitaker-01 through whitaker-12. Preserve cast identities/ages/roles, app/service mappings, all IDs, anchors, camera/emphasis values, controls, film selection and CTA.",
+    "Remove companion identities/traits while retaining bounded drafting jobs and every human approval/send step. Preserve existing disclosure notes and carry the chat-service note into the standalone invitation context.",
+    "Keep uncertain calendar, invoice-input, fan and Koodo storage configuration under Verify; scope public wording through short notes or conditional tasks rather than server tutorials or new detail panels.",
+    "Tighten the clip-backup bridge, list participants, spelling payoff, currency wording, closing invitation and internal QA provenance note.",
+    "After source approval, let the parent regenerate the ten derived plans, three character ads and film timing. No capture, scene, app or interaction change is recommended."
+  ],
+  "limits": [
+    "Read-only audit: production source, bake, house/plan, app catalogue/media, exact Batch 04 script snapshot, all three current character cuts and selected sibling package configurations were reviewed. The only audit write is this JSON.",
+    "Inspected both /home/liam/Desktop/Featured family script review/Batch 04 - 2026-12-18/contact-sheets/whitaker-desktop.jpg and whitaker-mobile.jpg, plus full frames 07-desktop, 15-desktop, 20-desktop, 21-desktop, 22-desktop and 22-mobile in screenshots/whitaker/.",
+    "screenshots/whitaker/frames.json records all 24 stops in both viewports: 48 shown cards, no horizontal overflow, recorded overlap 0, no demo pins and no More panels. These measurements and image observations support caption/room review only; Keep does not certify geometry, release readiness or real app operation.",
+    "The new home has no dedicated prop/app demo. Caption navigation and any UI expansion are not app or device control. No missing human figure, phone, paper or other ordinary offscreen action was treated as a scene defect.",
+    "The house and plan support the greenhouse, raised beds, desk and bed/teddy context. The fan's compatibility and actuation are unverified. The desk is in the same bedroom as the bed target, so the reading scene is not a confirmed prop-location contradiction.",
+    "The ten reviewed variants are derived script plans with their actual hooks, part text, notes, chips and ends. The snapshot's per-part qualifications were inspected directly; scene 10 has its transport note and scene 08 does not.",
+    "reference/story/family-audit-batch-04-2026-12-18/existing-media.json is empty. No independent voiced 18-second UnCloud masters, household recordings or new app demonstrations were established. Baked durations are estimates and voiceSha is null.",
+    "Approved app-media imagery includes welcome/start screens rather than these household workflows; rejected or absent approved imagery does not mean the underlying app cannot perform the task. No blanket independent testing claim is made.",
+    "Selected Hub package reads establish packaging possibilities, not installed household state. Baikal's catalogue version differs from the inspected sibling image, and Kokoro's catalogue version differs from its inspected image; installed-version and device questions remain Verify.",
+    "No live apps, calendars, workflows, accounts, licences, private documents, fan hardware or storage routes were configured or tested. Current primary documentation supports bounded capabilities and does not establish the household's deployment.",
+    "No authored profile bios, day outline or detail panels are present to expand. Member work/archetypes, companion jobs/limits, chapter sequence, all dialogue and author notes were reviewed without inventing biography or interactions.",
+    "Household-doer checks were limited to room beats. First-run/outro may name participating humans without member attribution. Alfie's music beat already makes Callum the operator.",
+    "Currency-neutral wording follows the supplied American-family editorial brief; no nationality, culture or location was inferred from names or the fictional address."
+  ]
+}

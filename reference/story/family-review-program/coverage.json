@@ -1,0 +1,1089 @@
+{
+  "date": "2026-12-19",
+  "scope": "36 active authored home experiences; intentional Brennan alternate homes count separately. Offices are a separate series.",
+  "batchSize": 5,
+  "homes": [
+    {
+      "slug": "brennan",
+      "family": "Brennan",
+      "house": "seraphine",
+      "home": "Winthrop",
+      "stops": 27,
+      "batch": 1,
+      "status": "Copy updated; recorded media pending",
+      "report": "../priority-family-copy-update-2026-12-17/README.md",
+      "sceneVideoScripts": 10,
+      "characterAds": 4,
+      "filmScripts": 1,
+      "cast": [
+        {
+          "id": "sally",
+          "name": "Sally"
+        },
+        {
+          "id": "john",
+          "name": "John"
+        },
+        {
+          "id": "steve",
+          "name": "Steve"
+        },
+        {
+          "id": "jean",
+          "name": "Jean"
+        }
+      ],
+      "copyStatus": "Source copy updated",
+      "mediaStatus": "Pending re-render and audiovisual review"
+    },
+    {
+      "slug": "brennan-hollin",
+      "family": "Brennan",
+      "house": "bgfamily",
+      "home": "Stone Gable House",
+      "stops": 26,
+      "batch": 2,
+      "status": "Copy updated; recorded media pending",
+      "report": "../family-copy-update-batch-02-2026-12-18/brennan-hollin.md",
+      "sceneVideoScripts": 10,
+      "characterAds": 4,
+      "filmScripts": 1,
+      "cast": [
+        {
+          "id": "sally",
+          "name": "Sally"
+        },
+        {
+          "id": "john",
+          "name": "John"
+        },
+        {
+          "id": "steve",
+          "name": "Steve"
+        },
+        {
+          "id": "jean",
+          "name": "Jean"
+        }
+      ],
+      "copyStatus": "Source copy updated",
+      "mediaStatus": "Pending re-render and audiovisual review"
+    },
+    {
+      "slug": "brennan-merrow",
+      "family": "Brennan",
+      "house": "familyhouse-nora",
+      "home": "Split-Level Family House",
+      "stops": 28,
+      "batch": 2,
+      "status": "Copy updated; recorded media pending",
+      "report": "../family-copy-update-batch-02-2026-12-18/brennan-merrow.md",
+      "sceneVideoScripts": 10,
+      "characterAds": 4,
+      "filmScripts": 1,
+      "cast": [
+        {
+          "id": "sally",
+          "name": "Sally"
+        },
+        {
+          "id": "john",
+          "name": "John"
+        },
+        {
+          "id": "steve",
+          "name": "Steve"
+        },
+        {
+          "id": "jean",
+          "name": "Jean"
+        }
+      ],
+      "copyStatus": "Source copy updated",
+      "mediaStatus": "Pending re-render and audiovisual review"
+    },
+    {
+      "slug": "adeniran",
+      "family": "Adeniran",
+      "house": "asymmetry",
+      "home": "Modern Asymmetry House",
+      "stops": 24,
+      "batch": 2,
+      "status": "Copy updated; recorded media pending",
+      "report": "../family-copy-update-batch-02-2026-12-18/adeniran.md",
+      "sceneVideoScripts": 10,
+      "characterAds": 4,
+      "filmScripts": 1,
+      "cast": [
+        {
+          "id": "folake",
+          "name": "Folake"
+        },
+        {
+          "id": "kunle",
+          "name": "Kunle"
+        },
+        {
+          "id": "tobi",
+          "name": "Tobi"
+        },
+        {
+          "id": "ife",
+          "name": "Ife"
+        }
+      ],
+      "copyStatus": "Source copy updated",
+      "mediaStatus": "Pending re-render and audiovisual review"
+    },
+    {
+      "slug": "kovacs",
+      "family": "Kovacs",
+      "house": "mediterranean",
+      "home": "Mediterranean Villa",
+      "stops": 24,
+      "batch": 2,
+      "status": "Copy updated; recorded media pending",
+      "report": "../family-copy-update-batch-02-2026-12-18/kovacs.md",
+      "sceneVideoScripts": 10,
+      "characterAds": 4,
+      "filmScripts": 1,
+      "cast": [
+        {
+          "id": "eszter",
+          "name": "Eszter"
+        },
+        {
+          "id": "gabor",
+          "name": "Gabor"
+        },
+        {
+          "id": "bence",
+          "name": "Bence"
+        },
+        {
+          "id": "reka",
+          "name": "Reka"
+        }
+      ],
+      "copyStatus": "Source copy updated",
+      "mediaStatus": "Pending re-render and audiovisual review"
+    },
+    {
+      "slug": "haddad",
+      "family": "Haddad",
+      "house": "epiphany",
+      "home": "Epiphany",
+      "stops": 25,
+      "batch": 2,
+      "status": "Copy updated; recorded media pending",
+      "report": "../family-copy-update-batch-02-2026-12-18/haddad.md",
+      "sceneVideoScripts": 10,
+      "characterAds": 3,
+      "filmScripts": 1,
+      "cast": [
+        {
+          "id": "dalia",
+          "name": "Dalia"
+        },
+        {
+          "id": "samir",
+          "name": "Samir"
+        },
+        {
+          "id": "yasmin",
+          "name": "Yasmin"
+        }
+      ],
+      "copyStatus": "Source copy updated",
+      "mediaStatus": "Pending re-render and audiovisual review"
+    },
+    {
+      "slug": "iyer",
+      "family": "Iyer",
+      "house": "mesamariposa",
+      "home": "Villa Mesa Mariposa",
+      "stops": 25,
+      "batch": 1,
+      "status": "Copy updated; recorded media pending",
+      "report": "../priority-family-copy-update-2026-12-17/README.md",
+      "sceneVideoScripts": 10,
+      "characterAds": 4,
+      "filmScripts": 1,
+      "cast": [
+        {
+          "id": "meenakshi",
+          "name": "Meenakshi"
+        },
+        {
+          "id": "ravi",
+          "name": "Ravi"
+        },
+        {
+          "id": "arjun",
+          "name": "Arjun"
+        },
+        {
+          "id": "kavya",
+          "name": "Kavya"
+        }
+      ],
+      "copyStatus": "Source copy updated",
+      "mediaStatus": "Pending re-render and audiovisual review"
+    },
+    {
+      "slug": "tesfaye",
+      "family": "Tesfaye",
+      "house": "mirage",
+      "home": "The Mirage",
+      "stops": 23,
+      "batch": 3,
+      "status": "Copy updated; recorded media pending",
+      "report": "../family-copy-update-batch-03-2026-12-18/tesfaye.md",
+      "sceneVideoScripts": 10,
+      "characterAds": 4,
+      "filmScripts": 1,
+      "cast": [
+        {
+          "id": "hana",
+          "name": "Hana"
+        },
+        {
+          "id": "dawit",
+          "name": "Dawit"
+        },
+        {
+          "id": "selam",
+          "name": "Selam"
+        },
+        {
+          "id": "bruk",
+          "name": "Bruk"
+        }
+      ],
+      "copyStatus": "Source copy updated",
+      "mediaStatus": "Pending re-render and audiovisual review"
+    },
+    {
+      "slug": "moreau",
+      "family": "Moreau",
+      "house": "modernhouse1",
+      "home": "Modern Studio House",
+      "stops": 24,
+      "batch": 3,
+      "status": "Copy updated; recorded media pending",
+      "report": "../family-copy-update-batch-03-2026-12-18/moreau.md",
+      "sceneVideoScripts": 10,
+      "characterAds": 4,
+      "filmScripts": 1,
+      "cast": [
+        {
+          "id": "claire",
+          "name": "Claire"
+        },
+        {
+          "id": "etienne",
+          "name": "Etienne"
+        },
+        {
+          "id": "hugo",
+          "name": "Hugo"
+        },
+        {
+          "id": "lea",
+          "name": "Lea"
+        }
+      ],
+      "copyStatus": "Source copy updated",
+      "mediaStatus": "Pending re-render and audiovisual review"
+    },
+    {
+      "slug": "quintero",
+      "family": "Quintero",
+      "house": "cocoon",
+      "home": "Cocoon",
+      "stops": 24,
+      "batch": 3,
+      "status": "Copy updated; recorded media pending",
+      "report": "../family-copy-update-batch-03-2026-12-18/quintero.md",
+      "sceneVideoScripts": 10,
+      "characterAds": 4,
+      "filmScripts": 1,
+      "cast": [
+        {
+          "id": "marisol",
+          "name": "Marisol"
+        },
+        {
+          "id": "andres",
+          "name": "Andres"
+        },
+        {
+          "id": "camila",
+          "name": "Camila"
+        },
+        {
+          "id": "mateo",
+          "name": "Mateo"
+        }
+      ],
+      "copyStatus": "Source copy updated",
+      "mediaStatus": "Pending re-render and audiovisual review"
+    },
+    {
+      "slug": "nguyen",
+      "family": "Nguyen",
+      "house": "modernhome-nora",
+      "home": "Black Tower Modern",
+      "stops": 24,
+      "batch": 3,
+      "status": "Copy updated; recorded media pending",
+      "report": "../family-copy-update-batch-03-2026-12-18/nguyen.md",
+      "sceneVideoScripts": 10,
+      "characterAds": 4,
+      "filmScripts": 1,
+      "cast": [
+        {
+          "id": "linh",
+          "name": "Linh"
+        },
+        {
+          "id": "duc",
+          "name": "Duc"
+        },
+        {
+          "id": "mai",
+          "name": "Mai"
+        },
+        {
+          "id": "bao",
+          "name": "Bao"
+        }
+      ],
+      "copyStatus": "Source copy updated",
+      "mediaStatus": "Pending re-render and audiovisual review"
+    },
+    {
+      "slug": "hwang",
+      "family": "Hwang",
+      "house": "palnknoll",
+      "home": "Palm Knoll",
+      "stops": 24,
+      "batch": 3,
+      "status": "Copy updated; recorded media pending",
+      "report": "../family-copy-update-batch-03-2026-12-18/hwang.md",
+      "sceneVideoScripts": 10,
+      "characterAds": 3,
+      "filmScripts": 1,
+      "cast": [
+        {
+          "id": "minjung",
+          "name": "Minjung"
+        },
+        {
+          "id": "jiho",
+          "name": "Jiho"
+        },
+        {
+          "id": "yuna",
+          "name": "Yuna"
+        }
+      ],
+      "copyStatus": "Source copy updated",
+      "mediaStatus": "Pending re-render and audiovisual review"
+    },
+    {
+      "slug": "kamau",
+      "family": "Kamau",
+      "house": "gardennook",
+      "home": "Garden Nook",
+      "stops": 24,
+      "batch": 4,
+      "status": "Copy updated; recorded media pending",
+      "report": "../family-copy-update-batch-04-2026-12-18/kamau.md",
+      "sceneVideoScripts": 10,
+      "characterAds": 2,
+      "filmScripts": 1,
+      "cast": [
+        {
+          "id": "wanjiru",
+          "name": "Wanjiru"
+        },
+        {
+          "id": "juma",
+          "name": "Juma"
+        },
+        {
+          "id": "zuri",
+          "name": "Zuri"
+        }
+      ],
+      "copyStatus": "Source copy updated",
+      "mediaStatus": "Pending re-render and audiovisual review"
+    },
+    {
+      "slug": "chaudhry",
+      "family": "Chaudhry",
+      "house": "lakecabin",
+      "home": "Lake Cabin",
+      "stops": 23,
+      "batch": 1,
+      "status": "Copy updated; recorded media pending",
+      "report": "../priority-family-copy-update-2026-12-17/README.md",
+      "sceneVideoScripts": 10,
+      "characterAds": 2,
+      "filmScripts": 1,
+      "cast": [
+        {
+          "id": "noor",
+          "name": "Noor"
+        },
+        {
+          "id": "imran",
+          "name": "Imran"
+        },
+        {
+          "id": "zara",
+          "name": "Zara"
+        }
+      ],
+      "copyStatus": "Source copy updated",
+      "mediaStatus": "Pending re-render and audiovisual review"
+    },
+    {
+      "slug": "petrov",
+      "family": "Petrov",
+      "house": "newcrest",
+      "home": "Newcrest House",
+      "stops": 23,
+      "batch": 4,
+      "status": "Copy updated; recorded media pending",
+      "report": "../family-copy-update-batch-04-2026-12-18/petrov.md",
+      "sceneVideoScripts": 10,
+      "characterAds": 2,
+      "filmScripts": 1,
+      "cast": [
+        {
+          "id": "elena",
+          "name": "Elena"
+        },
+        {
+          "id": "nikolai",
+          "name": "Nikolai"
+        },
+        {
+          "id": "mila",
+          "name": "Mila"
+        }
+      ],
+      "copyStatus": "Source copy updated",
+      "mediaStatus": "Pending re-render and audiovisual review"
+    },
+    {
+      "slug": "cardoso",
+      "family": "Cardoso",
+      "house": "starter18k",
+      "home": "Grey Starter Cottage",
+      "stops": 24,
+      "batch": 4,
+      "status": "Copy updated; recorded media pending",
+      "report": "../family-copy-update-batch-04-2026-12-18/cardoso.md",
+      "sceneVideoScripts": 10,
+      "characterAds": 3,
+      "filmScripts": 1,
+      "cast": [
+        {
+          "id": "beatriz",
+          "name": "Beatriz"
+        },
+        {
+          "id": "tiago",
+          "name": "Tiago"
+        },
+        {
+          "id": "leo",
+          "name": "Leo"
+        }
+      ],
+      "copyStatus": "Source copy updated",
+      "mediaStatus": "Pending re-render and audiovisual review"
+    },
+    {
+      "slug": "whitaker",
+      "family": "Whitaker",
+      "house": "familyhome",
+      "home": "Yellow Family Home",
+      "stops": 24,
+      "batch": 4,
+      "status": "Copy updated; recorded media pending",
+      "report": "../family-copy-update-batch-04-2026-12-18/whitaker.md",
+      "sceneVideoScripts": 10,
+      "characterAds": 3,
+      "filmScripts": 1,
+      "cast": [
+        {
+          "id": "hannah",
+          "name": "Hannah"
+        },
+        {
+          "id": "callum",
+          "name": "Callum"
+        },
+        {
+          "id": "nell",
+          "name": "Nell"
+        },
+        {
+          "id": "alfie",
+          "name": "Alfie"
+        }
+      ],
+      "copyStatus": "Source copy updated",
+      "mediaStatus": "Pending re-render and audiovisual review"
+    },
+    {
+      "slug": "hovsepian",
+      "family": "Hovsepian",
+      "house": "bghouse-olcia",
+      "home": "Twin Gable House",
+      "stops": 24,
+      "batch": 4,
+      "status": "Copy updated; recorded media pending",
+      "report": "../family-copy-update-batch-04-2026-12-18/hovsepian.md",
+      "sceneVideoScripts": 10,
+      "characterAds": 3,
+      "filmScripts": 1,
+      "cast": [
+        {
+          "id": "araxi",
+          "name": "Araxi"
+        },
+        {
+          "id": "hagop",
+          "name": "Hagop"
+        },
+        {
+          "id": "nare",
+          "name": "Nare"
+        }
+      ],
+      "copyStatus": "Source copy updated",
+      "mediaStatus": "Pending re-render and audiovisual review"
+    },
+    {
+      "slug": "nwachukwu",
+      "family": "Nwachukwu",
+      "house": "cutestarter",
+      "home": "Cute Starter Cottage",
+      "stops": 24,
+      "batch": 5,
+      "status": "Copy updated; recorded media pending",
+      "report": "../family-copy-update-batch-05-2026-12-18/nwachukwu.md",
+      "sceneVideoScripts": 10,
+      "characterAds": 3,
+      "filmScripts": 1,
+      "cast": [
+        {
+          "id": "ngozi",
+          "name": "Ngozi"
+        },
+        {
+          "id": "emeka",
+          "name": "Emeka"
+        },
+        {
+          "id": "chidi",
+          "name": "Chidi"
+        }
+      ],
+      "copyStatus": "Source copy updated",
+      "mediaStatus": "Pending re-render and audiovisual review"
+    },
+    {
+      "slug": "dekker",
+      "family": "Dekker",
+      "house": "onestory",
+      "home": "Blue Dormer Cottage",
+      "stops": 23,
+      "batch": 5,
+      "status": "Copy updated; recorded media pending",
+      "report": "../family-copy-update-batch-05-2026-12-18/dekker.md",
+      "sceneVideoScripts": 10,
+      "characterAds": 3,
+      "filmScripts": 1,
+      "cast": [
+        {
+          "id": "willem",
+          "name": "Willem"
+        },
+        {
+          "id": "greet",
+          "name": "Greet"
+        },
+        {
+          "id": "joris",
+          "name": "Joris"
+        }
+      ],
+      "copyStatus": "Source copy updated",
+      "mediaStatus": "Pending re-render and audiovisual review"
+    },
+    {
+      "slug": "watanabe",
+      "family": "Watanabe",
+      "house": "riverbend",
+      "home": "Riverbend Drive",
+      "stops": 24,
+      "batch": 5,
+      "status": "Copy updated; recorded media pending",
+      "report": "../family-copy-update-batch-05-2026-12-18/watanabe.md",
+      "sceneVideoScripts": 10,
+      "characterAds": 4,
+      "filmScripts": 1,
+      "cast": [
+        {
+          "id": "yoshiko",
+          "name": "Yoshiko"
+        },
+        {
+          "id": "haruo",
+          "name": "Haruo"
+        },
+        {
+          "id": "emi",
+          "name": "Emi"
+        },
+        {
+          "id": "kenji",
+          "name": "Kenji"
+        },
+        {
+          "id": "sora",
+          "name": "Sora"
+        }
+      ],
+      "copyStatus": "Source copy updated",
+      "mediaStatus": "Pending re-render and audiovisual review"
+    },
+    {
+      "slug": "halvorsen",
+      "family": "Halvorsen",
+      "house": "aurora",
+      "home": "Aurora",
+      "stops": 22,
+      "batch": 1,
+      "status": "Copy updated; recorded media pending",
+      "report": "../priority-family-copy-update-2026-12-17/README.md",
+      "sceneVideoScripts": 10,
+      "characterAds": 2,
+      "filmScripts": 1,
+      "cast": [
+        {
+          "id": "ingrid",
+          "name": "Ingrid"
+        },
+        {
+          "id": "mats",
+          "name": "Mats"
+        }
+      ],
+      "copyStatus": "Source copy updated",
+      "mediaStatus": "Pending re-render and audiovisual review"
+    },
+    {
+      "slug": "rahimi",
+      "family": "Rahimi",
+      "house": "modernhouse-nora",
+      "home": "Modern Pavilion",
+      "stops": 23,
+      "batch": 5,
+      "status": "Copy updated; recorded media pending",
+      "report": "../family-copy-update-batch-05-2026-12-18/rahimi.md",
+      "sceneVideoScripts": 10,
+      "characterAds": 2,
+      "filmScripts": 1,
+      "cast": [
+        {
+          "id": "parisa",
+          "name": "Parisa"
+        },
+        {
+          "id": "kian",
+          "name": "Kian"
+        }
+      ],
+      "copyStatus": "Source copy updated",
+      "mediaStatus": "Pending re-render and audiovisual review"
+    },
+    {
+      "slug": "salazar",
+      "family": "Salazar",
+      "house": "payorote",
+      "home": "Payorote",
+      "stops": 23,
+      "batch": 5,
+      "status": "Copy updated; recorded media pending",
+      "report": "../family-copy-update-batch-05-2026-12-18/salazar.md",
+      "sceneVideoScripts": 10,
+      "characterAds": 2,
+      "filmScripts": 1,
+      "cast": [
+        {
+          "id": "valeria",
+          "name": "Valeria"
+        },
+        {
+          "id": "rafael",
+          "name": "Rafael"
+        }
+      ],
+      "copyStatus": "Source copy updated",
+      "mediaStatus": "Pending re-render and audiovisual review"
+    },
+    {
+      "slug": "adler",
+      "family": "Adler",
+      "house": "sunnyhome",
+      "home": "Sunny Home",
+      "stops": 24,
+      "batch": 6,
+      "status": "Copy updated; recorded media pending",
+      "report": "../family-copy-update-batch-06-2026-12-18/adler.md",
+      "sceneVideoScripts": 10,
+      "characterAds": 2,
+      "filmScripts": 1,
+      "cast": [
+        {
+          "id": "ruth",
+          "name": "Ruth"
+        },
+        {
+          "id": "noam",
+          "name": "Noam"
+        }
+      ],
+      "copyStatus": "Source copy updated",
+      "mediaStatus": "Pending re-render and audiovisual review"
+    },
+    {
+      "slug": "banerjee",
+      "family": "Banerjee",
+      "house": "palms",
+      "home": "The Palms",
+      "stops": 23,
+      "batch": 6,
+      "status": "Copy updated; recorded media pending",
+      "report": "../family-copy-update-batch-06-2026-12-18/banerjee.md",
+      "sceneVideoScripts": 10,
+      "characterAds": 2,
+      "filmScripts": 1,
+      "cast": [
+        {
+          "id": "ananya",
+          "name": "Ananya"
+        },
+        {
+          "id": "rohan",
+          "name": "Rohan"
+        }
+      ],
+      "copyStatus": "Source copy updated",
+      "mediaStatus": "Pending re-render and audiovisual review"
+    },
+    {
+      "slug": "jankowski",
+      "family": "Jankowski",
+      "house": "neweco",
+      "home": "New Eco House",
+      "stops": 23,
+      "batch": 6,
+      "status": "Copy updated; recorded media pending",
+      "report": "../family-copy-update-batch-06-2026-12-18/jankowski.md",
+      "sceneVideoScripts": 10,
+      "characterAds": 2,
+      "filmScripts": 1,
+      "cast": [
+        {
+          "id": "agnieszka",
+          "name": "Agnieszka"
+        },
+        {
+          "id": "tomasz",
+          "name": "Tomasz"
+        }
+      ],
+      "copyStatus": "Source copy updated",
+      "mediaStatus": "Pending re-render and audiovisual review"
+    },
+    {
+      "slug": "tuala",
+      "family": "Tuala",
+      "house": "flowerycottage",
+      "home": "Flowery Cottage",
+      "stops": 22,
+      "batch": 6,
+      "status": "Copy updated; recorded media pending",
+      "report": "../family-copy-update-batch-06-2026-12-18/tuala.md",
+      "sceneVideoScripts": 10,
+      "characterAds": 2,
+      "filmScripts": 1,
+      "cast": [
+        {
+          "id": "malia",
+          "name": "Malia"
+        },
+        {
+          "id": "sione",
+          "name": "Sione"
+        }
+      ],
+      "copyStatus": "Source copy updated",
+      "mediaStatus": "Pending re-render and audiovisual review"
+    },
+    {
+      "slug": "gill",
+      "family": "Gill",
+      "house": "valleyview",
+      "home": "Valley-View Villa",
+      "stops": 24,
+      "batch": 6,
+      "status": "Copy updated; recorded media pending",
+      "report": "../family-copy-update-batch-06-2026-12-18/gill.md",
+      "sceneVideoScripts": 10,
+      "characterAds": 2,
+      "filmScripts": 1,
+      "cast": [
+        {
+          "id": "harpreet",
+          "name": "Harpreet"
+        },
+        {
+          "id": "jaswinder",
+          "name": "Jaswinder"
+        }
+      ],
+      "copyStatus": "Source copy updated",
+      "mediaStatus": "Pending re-render and audiovisual review"
+    },
+    {
+      "slug": "mbatha",
+      "family": "Mbatha",
+      "house": "vanilla",
+      "home": "Vanilla House",
+      "stops": 23,
+      "batch": 7,
+      "status": "Copy updated; recorded media pending",
+      "report": "../family-copy-update-batch-07-2026-12-18/mbatha.md",
+      "sceneVideoScripts": 10,
+      "characterAds": 2,
+      "filmScripts": 1,
+      "cast": [
+        {
+          "id": "thandi",
+          "name": "Thandi"
+        },
+        {
+          "id": "sipho",
+          "name": "Sipho"
+        }
+      ],
+      "copyStatus": "Source copy updated",
+      "mediaStatus": "Pending re-render and audiovisual review"
+    },
+    {
+      "slug": "valdivia",
+      "family": "Valdivia",
+      "house": "studio-loft",
+      "home": "Warehouse Loft",
+      "stops": 30,
+      "batch": 1,
+      "status": "Copy updated; recorded media pending",
+      "report": "../priority-family-copy-update-2026-12-17/README.md",
+      "sceneVideoScripts": 10,
+      "characterAds": 2,
+      "filmScripts": 1,
+      "cast": [
+        {
+          "id": "zaid",
+          "name": "Zaid"
+        },
+        {
+          "id": "ximena",
+          "name": "Ximena"
+        }
+      ],
+      "copyStatus": "Source copy updated",
+      "mediaStatus": "Pending re-render and audiovisual review"
+    },
+    {
+      "slug": "tehrani",
+      "family": "Tehrani",
+      "house": "city-one-bed",
+      "home": "City One-Bedroom",
+      "stops": 29,
+      "batch": 7,
+      "status": "Copy updated; recorded media pending",
+      "report": "../family-copy-update-batch-07-2026-12-18/tehrani.md",
+      "sceneVideoScripts": 10,
+      "characterAds": 2,
+      "filmScripts": 1,
+      "cast": [
+        {
+          "id": "nasrin",
+          "name": "Nasrin"
+        },
+        {
+          "id": "saeed",
+          "name": "Saeed"
+        }
+      ],
+      "copyStatus": "Source copy updated",
+      "mediaStatus": "Pending re-render and audiovisual review"
+    },
+    {
+      "slug": "steyn",
+      "family": "Steyn",
+      "house": "two-bed-flat",
+      "home": "Two-Bedroom Flat",
+      "stops": 29,
+      "batch": 7,
+      "status": "Copy updated; recorded media pending",
+      "report": "../family-copy-update-batch-07-2026-12-18/steyn.md",
+      "sceneVideoScripts": 10,
+      "characterAds": 3,
+      "filmScripts": 1,
+      "cast": [
+        {
+          "id": "lindiwe",
+          "name": "Lindiwe"
+        },
+        {
+          "id": "matthias",
+          "name": "Matthias"
+        },
+        {
+          "id": "tamsin",
+          "name": "Tamsin"
+        }
+      ],
+      "copyStatus": "Source copy updated",
+      "mediaStatus": "Pending re-render and audiovisual review"
+    },
+    {
+      "slug": "voss",
+      "family": "Voss",
+      "house": "corner-penthouse",
+      "home": "Corner Penthouse",
+      "stops": 28,
+      "batch": 7,
+      "status": "Copy updated; recorded media pending",
+      "report": "../family-copy-update-batch-07-2026-12-18/voss.md",
+      "sceneVideoScripts": 10,
+      "characterAds": 4,
+      "filmScripts": 1,
+      "cast": [
+        {
+          "id": "esperanza",
+          "name": "Esperanza"
+        },
+        {
+          "id": "takumi",
+          "name": "Takumi"
+        },
+        {
+          "id": "anouk",
+          "name": "Anouk"
+        },
+        {
+          "id": "yara",
+          "name": "Yara"
+        }
+      ],
+      "copyStatus": "Source copy updated",
+      "mediaStatus": "Pending re-render and audiovisual review"
+    },
+    {
+      "slug": "penhallow",
+      "family": "Penhallow",
+      "house": "garden-flat",
+      "home": "Garden Flat",
+      "stops": 29,
+      "batch": 7,
+      "status": "Copy updated; recorded media pending",
+      "report": "../family-copy-update-batch-07-2026-12-18/penhallow.md",
+      "sceneVideoScripts": 10,
+      "characterAds": 3,
+      "filmScripts": 1,
+      "cast": [
+        {
+          "id": "wilfred",
+          "name": "Wilfred"
+        },
+        {
+          "id": "anwen",
+          "name": "Anwen"
+        },
+        {
+          "id": "petra",
+          "name": "Petra"
+        }
+      ],
+      "copyStatus": "Source copy updated",
+      "mediaStatus": "Pending re-render and audiovisual review"
+    },
+    {
+      "slug": "rademaker",
+      "family": "Rademaker",
+      "house": "walkup-duplex",
+      "home": "Walk-up Duplex",
+      "stops": 27,
+      "batch": 8,
+      "status": "Copy updated; recorded media pending",
+      "report": "../family-copy-update-batch-08-2026-12-19/rademaker.md",
+      "sceneVideoScripts": 10,
+      "characterAds": 4,
+      "filmScripts": 1,
+      "cast": [
+        {
+          "id": "fernanda",
+          "name": "Fernanda"
+        },
+        {
+          "id": "chike",
+          "name": "Chike"
+        },
+        {
+          "id": "ayaan",
+          "name": "Ayaan"
+        },
+        {
+          "id": "dmitri",
+          "name": "Dmitri"
+        }
+      ],
+      "copyStatus": "Source copy updated",
+      "mediaStatus": "Pending re-render and audiovisual review"
+    }
+  ],
+  "summary": {
+    "homesReviewed": 36,
+    "homesWithCopyUpdated": 36,
+    "homesAwaitingCopyUpdates": 0,
+    "remainingHomesQueued": 0,
+    "distinctFamilies": 34,
+    "tourStops": 890,
+    "sceneVideoScripts": 360,
+    "characterAds": 107,
+    "filmScripts": 36,
+    "homesWithRecordedMediaPending": 36
+  },
+  "countSources": {
+    "tourStops": "content/families/<slug>.json: one stop per authored beat",
+    "sceneVideoScripts": "scripts/film/ads-lib.mts: buildSceneVariantPlans(loadAdFamily(slug), 10); ten actual derived plans per home",
+    "characterAds": "content/story/ads.json: families[slug].cuts; count script plans, not household members or aspect-ratio renders",
+    "filmScripts": "content/families/<slug>.json: one film selection per home from beats with film=true, checked against the bake timeline",
+    "cast": "content/families/<slug>.json: member ID/name pairs checked against content/story/casting.json and content/story/cast-plan.json",
+    "homeDisplayNames": "assets/home-names.ts: displayName(content/houses/index.json entry)",
+    "homeCoverage": "36 home IDs and family slugs checked against scenes/manifest.json and dist/story/manifest.json",
+    "recordedMedia": "All 36 home experiences remain pending re-rendering and audiovisual review; script and plan counts do not establish current media renders"
+  }
+}

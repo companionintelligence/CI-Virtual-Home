@@ -1,0 +1,345 @@
+{
+  "family": "jankowski",
+  "home": "New Eco House",
+  "sourceHome": "neweco",
+  "overview": "Reviewed all 23 authored stops, both adult profiles and complete agent jobs/limits, capabilities, dialogue, eight author notes and closing; all ten exact derived scene plans, two character ads and the eight-beat film selection. Agnieszka's bookkeeping/HR work and Tomasz's IoT consulting motivate the business tools, with shared chores, food and music providing ordinary loving household life. Both contact sheets and selected full frames support the locations. Main copy work removes digital personas, aligns the browser agent's job with approval limits, scopes local-model and ebook-storage claims, distinguishes camera zones from recording filters, clarifies configured report collection and billing ownership, and fixes the closing destination. Untested household setup is not treated as product failure.",
+  "strengths": [
+    "The role fit is strong: Agnieszka handles client files, engagement letters, service invoices and an HR handbook; Tomasz versions sensor settings, examines readings and prepares installation handovers.",
+    "The boatyard's visit and signed letter precede its CRM update and first invoice. Friday's device reports are a separate configured workflow. Independent after-lunch and household examples need not describe one continuously chronological day.",
+    "The shelf/Core is on the main living level, while the only writing desk is one floor above. The payroll body's upstairs/downstairs relationship is correct; the garage is the lower level.",
+    "Forgejo branch/history use is appropriate and does not promise GitHub synchronization, automatic client deployment or a bundled Actions runner. Nextcloud receives a manually saved payroll report rather than an asserted automatic Google Drive migration.",
+    "Docuseal signing occurs during an in-person visit over home Wi-Fi, so no unsupported away-from-home access is needed. The story makes no legal-enforceability claim or promise of paid verification features.",
+    "Monetr can support a proprietor allocating a budget for upcoming work expenses without becoming a full accounting suite or moving real bank funds. HomeHub's chore and expiry examples are distinct supported household uses.",
+    "Tomasz supplies handover notes and reads/sends the draft himself. The exact scene-07 part retains its chat-service disclosure. JupyterLab is already named in the Open WebUI body and declared as a secondary app; a third source chip is not required.",
+    "The actual octagonal sunroom table, sectional, kitchen counters, dining-room table, upstairs desk, deck bench and driveway match the locations. A portable browser, visiting client, small sensor or offscreen camera need not be modeled in every shot."
+  ],
+  "sources": [
+    {
+      "label": "Koodo Reader: Deploy with Docker",
+      "url": "https://koodoreader.com/en/document/deploy-docker",
+      "verifies": "Distinguishes default browser-cache data from a configured Docker data source. The package enables its HTTP server/OPDS, credentials, allowed origins and persistent uploads, so server storage is possible. The client still needs the appropriate data source and sync choice. Supports Verify for on-Core notes/progress, not a claim the package cannot store them or that a paid plan is necessarily required."
+    },
+    {
+      "label": "Open WebUI: Connect Local and Cloud Models",
+      "url": "https://docs.openwebui.com/getting-started/quick-start/connect-a-provider/",
+      "verifies": "Explains that the selected provider receives the prompt and that local and cloud providers can coexist. The package follows Hub AI settings and accepts both local and external endpoints. Supports conditioning the sensor-question privacy claim on the selected local route, not assuming every saved deployment is local or that JupyterLab is automatically connected."
+    },
+    {
+      "label": "Frigate: Zones",
+      "url": "https://docs.frigate.video/configuration/zones/",
+      "verifies": "Explains zone geometry and required-zone filtering for review alerts/detections and snapshots. Merely drawing a zone does not by itself suppress every passing-car recording or create a privacy crop. Supports the driveway task after configuration, not proof of this camera, footage, retention settings or resulting reduction in review items."
+    },
+    {
+      "label": "DocuSeal official README: document signing and editions",
+      "url": "https://github.com/docusealco/docuseal#features",
+      "verifies": "Documents PDF filling/signing, mobile-optimized signing and self-hosted storage. Separates core features from Pro features such as automated reminders and SMS identity verification. Supports keeping the visiting client's basic phone-signing example without adding paid features or a legal conclusion. Actual form access, saved submission and network routing were not tested."
+    },
+    {
+      "label": "monetr: Getting Started",
+      "url": "https://monetr.app/documentation/use/getting_started",
+      "verifies": "Documents manual budgets/accounts and optional transaction-file input as well as separate connected-bank routes. Explicitly describes banking access as read-only rather than transferring funds. Supports treating set-aside money as budget allocation for Tomasz's upcoming costs; does not establish a bank connection, actual transfers, business-ledger accounting or verified funding settings."
+    },
+    {
+      "label": "Activepieces: Building Flows",
+      "url": "https://www.activepieces.com/docs/flows/building-flows",
+      "verifies": "Defines configured triggers, including schedules, and subsequent actions. Supports Tomasz's Friday collection workflow once report sources, access and actions are configured. Does not identify an automatic generic client-device connector, prove a run succeeded or supply an unstated Nextcloud integration."
+    },
+    {
+      "label": "Akaunting official README",
+      "url": "https://github.com/akaunting/akaunting",
+      "verifies": "Establishes the small-business/freelancer accounting target and modular app structure. The packaged 3.1.21 description supports invoices and expenses. Supports Agnieszka issuing a service invoice, but not a claim that all extensions, multiple client ledgers or external delivery are already configured. The ownership ambiguity is editorial, not proof of a data leak or product limitation."
+    }
+  ],
+  "findings": [
+    {
+      "id": "jankowski-01", "priority": "P1",
+      "location": "Both companion records; ftue-hello; table-gadget; desk-deal; hidden notes; inherited scene-03/07 and Agnieszka ad",
+      "issue": "Two agents retain personal names and personality arrays. Their identities recur in public bodies, a title, self-naming dialogue and an author note. Generic rendered agent badges do not remove this source copy.",
+      "recommendation": "Remove companion name/personality fields and replace every digital personal-name reference with an operational agent reference. Retain OpenClaw and Hermes as product names, human names, runtime/voice/memory and stable IDs, including table-gadget. Keep supplied installation notes, human checking/sending and bounded operational work; do not introduce new personas.",
+      "evidence": ["content/families/jankowski.json:28", "content/families/jankowski.json:31", "content/families/jankowski.json:50", "content/families/jankowski.json:53", "content/families/jankowski.json:253", "content/families/jankowski.json:258", "content/families/jankowski.json:410", "content/families/jankowski.json:668", "content/families/jankowski.json:890", "reference/story/family-audit-batch-06-2026-12-18/script-snapshot.json:2009", "content/story/ads.json:3736"]
+    },
+    {
+      "id": "jankowski-02", "priority": "P2",
+      "location": "Agnieszka companion.job/limits; desk-deal; scene-03 and Agnieszka ad excerpt",
+      "issue": "The job says the agent moves named deals, while the limits say it prepares entries only and Agnieszka checks every field. The full body includes a check before advancing, but the job omits that boundary. Opening Twenty in an agent browser also requires an authenticated reachable app session; packaging a browser does not establish that session.",
+      "recommendation": "Make the operational job prepare a proposed stage change for the named deal, with Agnieszka checking and approving before saving/advancing. Keep app access and the agent's session under Verify without promising built-in Twenty wiring. Scene-03 and the ad currently stop after opening the record, not after a write; that truncation is not evidence of unapproved mutation. If revised excerpts include a change, keep its human check within the selected text.",
+      "evidence": ["content/families/jankowski.json:30", "content/families/jankowski.json:38", "content/families/jankowski.json:668", "content/families/jankowski.json:677", "/home/liam/devel/ci/CI-Marketplace/apps/ci-openclaw/config.json:15", "/home/liam/devel/ci/CI-Marketplace/apps/twenty/config.json:16", "reference/story/family-audit-batch-06-2026-12-18/script-snapshot.json:2009", "content/story/ads.json:3736"]
+    },
+    {
+      "id": "jankowski-03", "priority": "P2",
+      "location": "table-notebook capability/body/author note; table-gadget local-model claim; scene-06/07",
+      "issue": "The notebook body says the question stays on the Core by default, and the handover body asserts local inference. Hub/package support makes a local route plausible, but the selected model/provider for this household is unverified and external providers are also supported. Moving from notebook analysis to a question does not establish automatic notebook access by Open WebUI.",
+      "recommendation": "Tie the client-question and handover claims to the selected configured local model, retaining the existing chat-transport disclosure for Hermes. Naturally identify Tomasz supplying the relevant readings/summary or installation notes and checking the answer. Avoid a blanket default privacy promise or an invented JupyterLab integration. Use concise notes rather than a server tutorial; provider selection and actual data routes remain Verify.",
+      "evidence": ["content/families/jankowski.json:355", "content/families/jankowski.json:373", "content/families/jankowski.json:410", "content/families/jankowski.json:415", "content/families/jankowski.json:892", "/home/liam/devel/ci/CI-Marketplace/apps/open-webui/config.json:16", "/home/liam/devel/ci/CI-Marketplace/apps/open-webui/docker-compose.json:25", "/home/liam/devel/ci/CI-Marketplace/apps/ci-hermes/config.json:15", "reference/story/family-audit-batch-06-2026-12-18/script-snapshot.json:2109", "reference/story/family-audit-batch-06-2026-12-18/script-snapshot.json:2139"]
+    },
+    {
+      "id": "jankowski-04", "priority": "P2",
+      "location": "living-read capability/body; scene-05",
+      "issue": "The story positively locates the library, place and margin notes on the Core. The Koodo package enables a persistent server data source, but upstream distinguishes this from default browser storage and requires the reader to select the Docker source. That household selection and note/progress sync were not verified.",
+      "recommendation": "Keep Agnieszka's biography reading and saved place/notes, with a short qualification that on-Core storage uses the configured Docker data source. Scope the capability similarly. Leave source selection, uploaded files and progress persistence under Verify; do not claim Koodo cannot store them, require an unproved paid plan or imply a Kindle-book import.",
+      "evidence": ["content/families/jankowski.json:274", "content/families/jankowski.json:293", "/home/liam/devel/ci/CI-Marketplace/apps/koodo-reader/config.json:16", "/home/liam/devel/ci/CI-Marketplace/apps/koodo-reader/docker-compose.json:12", "/home/liam/devel/ci/CI-Marketplace/apps/koodo-reader/docker-compose.json:36", "/home/liam/devel/ci/CI-Marketplace/apps/koodo-reader/docker-compose.json:40", "reference/story/family-audit-batch-06-2026-12-18/script-snapshot.json:2079"]
+    },
+    {
+      "id": "jankowski-05", "priority": "P2",
+      "location": "garden-zone; author note; scene-04; film",
+      "issue": "Passing cars motivate drawing a driveway zone, but a zone alone does not suppress all recordings. Required-zone review filtering is distinct from raw recording retention and from a privacy mask. The current text does not explicitly promise that all lane footage stops, so this is an incomplete task explanation and unverified configuration, not a demonstrated false result. The existing note correctly identifies a separately owned IP camera.",
+      "recommendation": "If the purpose is fewer irrelevant review events, say Tomasz requires the driveway zone for those events, with a short note that camera stream, review rules and recording/retention settings are configured separately. Preserve the independently owned camera and on-Core recording destination; do not promise a privacy crop, prevention or deletion of every passing-car recording. Keep actual behavior under Verify.",
+      "evidence": ["content/families/jankowski.json:851", "content/families/jankowski.json:889", "/home/liam/devel/ci/CI-Marketplace/apps/frigate/config.json:17", "/home/liam/devel/ci/CI-Marketplace/apps/frigate/docker-compose.json:9", "reference/story/family-audit-batch-06-2026-12-18/script-snapshot.json:2049", "/home/liam/Desktop/Featured family script review/Batch 06 - 2026-12-18/screenshots/jankowski/frames.json:1698"]
+    },
+    {
+      "id": "jankowski-06", "priority": "P2",
+      "location": "desk-flow and its author note",
+      "issue": "Tomasz is said to have set up a Friday workflow, which is a sensible consulting task. Activepieces nevertheless needs specified accessible report inputs, configured actions and a schedule; its installation does not supply a universal client-device report collector. The author note already avoids promising a Nextcloud step.",
+      "recommendation": "Keep the existing configured-workflow premise and Agnieszka's billing payoff. Briefly identify approved/supplied report inputs or add a short note about the configured source connection and Friday schedule. Do not invent a named connector, direct access to all client devices or a Nextcloud integration. Actual credentials, sources and successful runs remain Verify.",
+      "evidence": ["content/families/jankowski.json:710", "content/families/jankowski.json:893", "/home/liam/devel/ci/CI-Marketplace/apps/activepieces/config.json:44", "/home/liam/devel/ci/CI-Marketplace/apps/activepieces/docker-compose.json:86"]
+    },
+    {
+      "id": "jankowski-07", "priority": "P3",
+      "location": "desk-invoice billing ownership",
+      "issue": "The boatyard's first service invoice fits the signed-engagement story, but 'beside her other clients’ invoices and expenses' can mean either her firm's bills to customers or accounting records belonging to multiple client businesses. The source does not establish which organization owns this ledger. This is wording ambiguity, not proof that records are mixed or Akaunting lacks multi-company support.",
+      "recommendation": "Make the existing service-billing purpose explicit: Agnieszka creates the invoice to the boatyard in the relevant business's books alongside its other service invoices and expenses. Avoid implying all clients' own financial records share one ledger or that extra company/paid modules are configured. Preserve Akaunting and the existing QuickBooks mapping.",
+      "evidence": ["content/families/jankowski.json:11", "content/families/jankowski.json:24", "content/families/jankowski.json:551", "content/families/jankowski.json:748", "/home/liam/devel/ci/CI-Marketplace/apps/akaunting/config.json:13", "/home/liam/devel/ci/CI-Marketplace/apps/akaunting/docker-compose.json:54"]
+    },
+    {
+      "id": "jankowski-08", "priority": "P2",
+      "location": "closing.body versus closing.cta",
+      "issue": "The closing invites viewers to browse the Companion Hub store and pick apps, but the actual button says See Companion Core and opens the Core hardware page.",
+      "recommendation": "Align the invitation with seeing how a Companion Core could support the established client-file/device-setting work. Preserve the exact CTA label and destination, add no unsupported saving or privacy promise, and leave the signoff to the engine.",
+      "evidence": ["content/families/jankowski.json:880", "content/families/jankowski.json:882", "content/families/jankowski.json:883"]
+    }
+  ],
+  "stops": [
+    {
+      "id": "ftue-delivery", "verdict": "Keep",
+      "characterFit": "Tomasz carries the parcel while Agnieszka clears its place, a warm shared setup action.",
+      "appFit": "Introduces hardware arrival without an app-operation claim.",
+      "sceneFit": "Frame 01 is the entry approach; the house has the broad steps and double-door entrance. The parcel and people are narrated offscreen.",
+      "issue": "No substantive contradiction; the still need not reenact the delivery.",
+      "recommendation": "Keep the human participation and sunroom-shelf destination.", "findings": []
+    },
+    {
+      "id": "ftue-unbox", "verdict": "Keep",
+      "characterFit": "Agnieszka places the shared device on the shelf they prepared.",
+      "appFit": "The packaging inventory does not imply installed applications are configured.",
+      "sceneFit": "Frame 02 shows the Core on the actual shelf in the Sunroom Lounge; the plan identifies shelf support.",
+      "issue": "No material copy problem. Offscreen packaging and hands are normal narration.",
+      "recommendation": "Keep the setup contents, names and existing interaction structure.", "findings": []
+    },
+    {
+      "id": "ftue-plug-in", "verdict": "Keep",
+      "characterFit": "Tomasz handles the cable and Agnieszka presses the button; both partners contribute.",
+      "appFit": "Describes initial network setup, not proof of model or app readiness.",
+      "sceneFit": "Frame 03 closely frames the shelf/Core; a still is not a button/network demonstration.",
+      "issue": "The named joint action fits the setup phase and does not need attribution changes.",
+      "recommendation": "Retain the concise shared action and emphasis controls.", "findings": []
+    },
+    {
+      "id": "ftue-join", "verdict": "Keep",
+      "characterFit": "Agnieszka performs the ordinary phone step.",
+      "appFit": "The body and phone rows agree about joining the Core network and selecting the home network.",
+      "sceneFit": "Frame 04 shows the Core; phone rows are illustrative caption UI rather than live settings.",
+      "issue": "A generic First run phase header validly accompanies named human participants.",
+      "recommendation": "Keep the warm setup, phone header/rows and order.", "findings": []
+    },
+    {
+      "id": "ftue-pick", "verdict": "Keep",
+      "characterFit": "Agnieszka chooses the agent software and the couple chooses file/code tools matching their work.",
+      "appFit": "OpenClaw, Nextcloud and Forgejo fit later examples; installation-internet disclosure is present.",
+      "sceneFit": "Frame 05 remains at the shelf/Core with a caption store list, not a live installation.",
+      "issue": "Selection does not establish downstream browser sessions, accounts or permissions, but no such result is claimed here.",
+      "recommendation": "Keep the choices, collective participation and sacred disclosure.", "findings": []
+    },
+    {
+      "id": "ftue-hello", "verdict": "Revise",
+      "characterFit": "Agnieszka trying a client-work greeting fits her organizing role.",
+      "appFit": "OpenClaw supports a local app interface/browser, with configured model and session access untested.",
+      "sceneFit": "Frame 06 shows the Core on the sunroom shelf and the legacy identity in the caption despite a neutral agent badge.",
+      "issue": "The title/body and spoken introduction name and personalize the agent.",
+      "recommendation": "Use an unnamed operational greeting while retaining Agnieszka, OpenClaw, runtime and stable IDs.", "findings": ["jankowski-01"]
+    },
+    {
+      "id": "living-read", "verdict": "Verify",
+      "characterFit": "Agnieszka taking a biography break is a plausible personal interest already authored, separate from her work.",
+      "appFit": "Koodo supports reading and annotations; on-Core reading data requires its selected configured data source.",
+      "sceneFit": "Frame 07 shows the sectional in the sunroom. The digital biography and portable browser are offscreen, not a required physical book prop.",
+      "issue": "The storage claim is stronger than evidence of the household's reader/sync settings.",
+      "recommendation": "Keep the reading payoff and qualify the Core storage route in short copy/notes; do not imply Kindle catalogue access.", "findings": ["jankowski-04"]
+    },
+    {
+      "id": "table-repo", "verdict": "Keep",
+      "characterFit": "Versioning a client's sensor configuration fits Tomasz's IoT consulting role.",
+      "appFit": "Forgejo branches and history suit saved configuration files; no remote deployment, hosted GitHub sync or CI runner is claimed.",
+      "sceneFit": "08-desktop.jpg clearly shows the actual octagonal low table beside the sectional, with a separate dining table beyond. The text does not misname it as a desk.",
+      "issue": "No substantive contradiction; portable computer use at this table is plausible.",
+      "recommendation": "Keep the manual save/history example and existing comparison in the tour, scene-01, Tomasz ad and film.", "findings": []
+    },
+    {
+      "id": "table-notebook", "verdict": "Revise",
+      "characterFit": "Sorting readings and asking about missing intervals fits Tomasz's technical work.",
+      "appFit": "JupyterLab supplies notebook analysis and Open WebUI queries the selected model; neither establishes automatic access to the other's data.",
+      "sceneFit": "Frame 09 shows the same octagonal table. The app/data work is narrated offscreen, not visibly executed.",
+      "issue": "The default local-question guarantee depends on provider settings, and the supplied question/context can be clearer.",
+      "recommendation": "Have Tomasz supply a selected readings summary to the configured local model and check the answer. Keep both declared apps and exact source chip contract.", "findings": ["jankowski-03"]
+    },
+    {
+      "id": "table-gadget", "verdict": "Revise",
+      "characterFit": "Tomasz supplies installation notes, reviews a handover and sends it himself, matching his job and approval limit.",
+      "appFit": "Hermes can draft from supplied text; local inference requires the selected backend, while the chat channel remains separate.",
+      "sceneFit": "Frame 10 is the sunroom table context, with no demonstrated chat or model run.",
+      "issue": "The legacy persona and unqualified local-model assertion remain. The transport note is already present.",
+      "recommendation": "Use an unnamed drafting agent, scope the selected local backend concisely and retain the supplied notes, human read/send action and disclosure.", "findings": ["jankowski-01", "jankowski-03"]
+    },
+    {
+      "id": "kitchen-deck-oil", "verdict": "Keep",
+      "characterFit": "The partners coordinate a household chore alongside their businesses; assigning the existing task is not an invented cultural role.",
+      "appFit": "HomeHub's shared chore tracking fits this manual assignment.",
+      "sceneFit": "Frame 11 shows the real kitchen counter; the timber deck is separately present in the site and later full frame.",
+      "issue": "No automation or task-completion result is claimed.",
+      "recommendation": "Keep the shared chore example and current app/Cozi mapping.", "findings": []
+    },
+    {
+      "id": "kitchen-mackerel", "verdict": "Keep",
+      "characterFit": "The neighbor's catch and household food dates are established fictional family life, not inferred biography.",
+      "appFit": "HomeHub includes an expiry tracker; manually recording dated bags fits it without sensors or safety certification.",
+      "sceneFit": "Frame 12 shows the kitchen/fridge and breakfast-bar context. The bags and fish are narrated offscreen.",
+      "issue": "No new app, automatic freshness detection or storage-integration claim.",
+      "recommendation": "Keep the manual date/oldest-first purpose; use American spelling if later polishing the copy, without adding household facts.", "findings": []
+    },
+    {
+      "id": "kitchen-sensors", "verdict": "Verify",
+      "characterFit": "Comparing two room temperatures is a natural home task for an IoT consultant.",
+      "appFit": "Home Assistant can show compatible configured sensor entities. 'No cloud account of its own' is already scoped to the app rather than every sensor vendor.",
+      "sceneFit": "13-desktop.jpg shows the kitchen counter/fridge. No identifiable temperature sensors or live values are shown; small/offscreen hardware is not a prop contradiction.",
+      "issue": "Sensor compatibility, configured entities and their actual local/cloud route remain unverified, not proven broken.",
+      "recommendation": "Keep the comparison and app-level account boundary; a concise compatible/configured-sensor note can carry the remaining setup scope. No radio stick, savings figure or new demo.", "findings": []
+    },
+    {
+      "id": "dining-sign", "verdict": "Keep",
+      "characterFit": "Agnieszka hosts the boatyard owner and handles a service engagement, fitting her business and the warm tea detail.",
+      "appFit": "Basic mobile form signing fits self-hosted Docuseal. The visit/home-network wording avoids an unconfigured remote signer premise.",
+      "sceneFit": "14-desktop.jpg shows the actual dining-room table and chairs. The visitor and phone are narrated offscreen.",
+      "issue": "No legal-enforceability, paid identity-check or automated-reminder promise. Actual form/network access remains untested.",
+      "recommendation": "Keep the in-person signing example, Wednesday chronology and current spelling/mapping; do not add legal or paid-feature claims.", "findings": []
+    },
+    {
+      "id": "dining-budget", "verdict": "Keep",
+      "characterFit": "Tomasz planning for a work-van service and software costs is plausible proprietor budgeting.",
+      "appFit": "Monetr's allocations/goals suit setting money aside in a budget. That ordinary phrase does not itself assert a bank transfer or business accounting suite.",
+      "sceneFit": "Frame 15 shows the actual breakfast-nook table. The van need not be visible in a budget discussion.",
+      "issue": "No return, saving amount, bank integration or investment advice is claimed.",
+      "recommendation": "Keep the budget-allocation example and existing YNAB mapping. Actual account/funding setup remains outside this review.", "findings": []
+    },
+    {
+      "id": "desk-payroll", "verdict": "Keep",
+      "characterFit": "Saving a payroll report fits Agnieszka's bookkeeping/HR service.",
+      "appFit": "Manual saving to Nextcloud is supported; past Google Drive use does not imply a live cross-service integration or full-account migration.",
+      "sceneFit": "16-desktop.jpg shows the only writing desk in Bedroom 2 on l3. The Core is one floor below in the sunroom on l2, so the relative location wording is correct.",
+      "issue": "No substantive copy contradiction or claim that all client access is automatically configured.",
+      "recommendation": "Keep the concise file-save example. Review the appended CRM excerpt separately in scene-03 and the Agnieszka ad.", "findings": []
+    },
+    {
+      "id": "desk-deal", "verdict": "Revise",
+      "characterFit": "Updating the boatyard's stage after its signed letter gives Agnieszka a coherent business payoff.",
+      "appFit": "Twenty supports CRM stages; OpenClaw browser access needs its authenticated reachable app session. The full body contains a human check.",
+      "sceneFit": "Frame 17 remains at Agnieszka's real upstairs desk; there is no live CRM or browser-operation demo.",
+      "issue": "The source retains the agent identity and its profile job is less bounded than the approval limit.",
+      "recommendation": "Remove the persona and describe a proposed stage update checked/approved before saving. Preserve Twenty, IDs, controls and browser-only scope, with actual access under Verify.", "findings": ["jankowski-01", "jankowski-02"]
+    },
+    {
+      "id": "desk-flow", "verdict": "Verify",
+      "characterFit": "Tomasz setting up report collection and Agnieszka using results for billing is compatible with their stated technical/administrative roles.",
+      "appFit": "Activepieces supports scheduled configured flows, but the report source/actions are household setup rather than a universal included collector.",
+      "sceneFit": "Frame 18 shows the upstairs writing desk. Tomasz may use it for this separate task; the family story does not make it exclusive to Agnieszka.",
+      "issue": "The source connection and actual Friday run are not established by app installation or the still.",
+      "recommendation": "Keep the configured-flow premise and billing payoff; identify the approved report input or add a short source/schedule note without naming a new connector.", "findings": ["jankowski-06"]
+    },
+    {
+      "id": "desk-invoice", "verdict": "Revise",
+      "characterFit": "Issuing a service invoice after engagement fits Agnieszka's work.",
+      "appFit": "Akaunting's small-business invoice/expense tools fit. The story need not promise every QuickBooks or paid-extension feature.",
+      "sceneFit": "Frame 19 shows the actual writing desk, consistent with the filing/billing sequence.",
+      "issue": "The possessive wording makes ownership of the surrounding invoices/expenses ambiguous, not demonstrably mixed.",
+      "recommendation": "Clarify the relevant business's service invoice to the boatyard and its own invoice/expense records; retain the existing app and comparison.", "findings": ["jankowski-07"]
+    },
+    {
+      "id": "desk-handbook", "verdict": "Keep",
+      "characterFit": "Drafting a staff handbook fits the explicitly established HR service.",
+      "appFit": "The packaged LibreOffice browser desktop supports ordinary document drafting; the body makes no specific unlisted feature or legal advice claim.",
+      "sceneFit": "Frame 20 shows Bedroom 2 with the actual desk in view; a second workstation is not invented.",
+      "issue": "No substantive role/app/scene mismatch.",
+      "recommendation": "Keep the generic suite/drafting action and existing comparison; do not turn it into legal compliance advice or another office suite.", "findings": []
+    },
+    {
+      "id": "garden-music", "verdict": "Keep",
+      "characterFit": "Tomasz taking a music break and following Agnieszka's breakfast suggestion gives the couple a warm shared interest.",
+      "appFit": "Navidrome serves available music files over home Wi-Fi; it does not supply Spotify's catalogue or every album mentioned aloud.",
+      "sceneFit": "21-desktop.jpg clearly shows the real deck bench, timber decking and sea. The outdoor fire bowl does not contradict the note that there is no indoor fireplace.",
+      "issue": "The phone/home-network route is already explicit; library content and playback are not independently verified.",
+      "recommendation": "Keep the home-library listening premise. If polishing, call it an album in their library without adding a music import or remote-access claim.", "findings": []
+    },
+    {
+      "id": "garden-zone", "verdict": "Verify",
+      "characterFit": "Tomasz configuring a driveway review zone fits his device-consulting expertise and home purpose.",
+      "appFit": "Frigate zones are supported, but drawing one is distinct from requiring it for review events or altering recording retention.",
+      "sceneFit": "22-desktop.jpg and 22-mobile.jpg show the actual driveway, garage and lane. No camera or zone overlay is displayed; this is caption navigation, not a camera demo.",
+      "issue": "The desired reduction in irrelevant events needs the relevant review rule; actual stream/recording behavior remains unverified.",
+      "recommendation": "Scope the required driveway zone to review events and keep camera/retention setup in concise notes, without promising removal of all lane footage.", "findings": ["jankowski-05"]
+    },
+    {
+      "id": "outro-street", "verdict": "Keep",
+      "characterFit": "Sensor settings and payroll files accurately recap the two partners' established work.",
+      "appFit": "Forgejo and Nextcloud support the stated file-hosting benefits. Shared hardware does not itself assert shared access or automatic app integration.",
+      "sceneFit": "Frame 23 shows the house exterior; mentioning the already established indoor shelf in a recap is valid.",
+      "issue": "No contradiction in the warm business recap. The separate closing invitation has the navigation mismatch.",
+      "recommendation": "Keep the recap, exterior endpoint and human context; fix only the closing invitation under jankowski-08.", "findings": []
+    }
+  ],
+  "videos": [
+    {"number": 1, "id": "jankowski-scene-01-table-repo", "verdict": "Keep", "issue": "The exact branch/history excerpt fits Tomasz, Forgejo and the visible octagonal table; no deployment or test run is asserted.", "recommendation": "Keep the current text, comparison and Core end card, treating its roughly 15.9-second duration as planned timing.", "findings": []},
+    {"number": 2, "id": "jankowski-scene-02-kitchen-sensors", "verdict": "Verify", "issue": "The app-level account wording is already bounded. Sensor entities, compatibility and their actual route are not verified by this excerpt or frame.", "recommendation": "Keep the comparison, with a concise configured-compatible-sensor qualification if needed; do not add blanket cloud-free hardware or savings claims.", "findings": []},
+    {"number": 3, "id": "jankowski-scene-03-desk-payroll", "verdict": "Revise", "issue": "This is a two-part 21.6-second plan: all payroll text plus the first two CRM sentences, ending when the named agent opens Twenty. It omits the later check but asserts no completed stage change, so omission alone is not proof of unapproved writing.", "recommendation": "Remove the persona and carry the bounded CRM job into revised copy. Keep any future mutation/check together within the selected excerpt; preserve current apps, path, per-part chips and disclosures.", "findings": ["jankowski-01", "jankowski-02"]},
+    {"number": 4, "id": "jankowski-scene-04-garden-zone", "verdict": "Verify", "issue": "The excerpt inherits the zone-versus-review/recording distinction; the driveway still is not a Frigate operation.", "recommendation": "Specify the required driveway zone for the relevant review events and retain concise camera/retention setup boundaries, without promising every lane recording disappears.", "findings": ["jankowski-05"]},
+    {"number": 5, "id": "jankowski-scene-05-living-read", "verdict": "Verify", "issue": "The exact Koodo part repeats that place/notes live on the Core, which depends on the client's selected Docker data source.", "recommendation": "Keep the biography and saved-place payoff, with concise configured-storage wording and the existing Kindle mapping; no assumed paid plan or protected-book import.", "findings": ["jankowski-04"]},
+    {"number": 6, "id": "jankowski-scene-06-table-notebook", "verdict": "Revise", "issue": "The part retains the default local-question assertion. JupyterLab is already named in the body and declared in source, even though the part's authored chips remain the Open WebUI comparison pair.", "recommendation": "Scope inference to the selected local model and supplied notebook summary. Preserve the two-chip contract and do not invent automatic notebook access.", "findings": ["jankowski-03"]},
+    {"number": 7, "id": "jankowski-scene-07-table-gadget", "verdict": "Revise", "issue": "The part inherits the digital persona and local-model assertion. Its chat-service note is present in the exact snapshot.", "recommendation": "Use an unnamed drafting agent and scoped backend wording while retaining supplied installation notes, Tomasz's read/send check and the transport disclosure.", "findings": ["jankowski-01", "jankowski-03"]},
+    {"number": 8, "id": "jankowski-scene-08-kitchen-deck-oil", "verdict": "Keep", "issue": "A manual shared HomeHub chore assignment fits the couple and actual deck; it claims no automatic work or completion.", "recommendation": "Keep the current household example, Cozi mapping and Download Companion end card.", "findings": []},
+    {"number": 9, "id": "jankowski-scene-09-kitchen-mackerel", "verdict": "Keep", "issue": "The expiry-tracker example is a sound separate HomeHub use, with manual dates rather than sensor-driven freshness detection.", "recommendation": "Keep the dates/oldest-first purpose and current disclosures/end card; no extra safety certification or feature is needed.", "findings": []},
+    {"number": 10, "id": "jankowski-scene-10-dining-sign", "verdict": "Keep", "issue": "The exact in-person mobile-signing excerpt is compatible with Docuseal's core feature set and home-network scope.", "recommendation": "Keep the visit, phone route, tea detail, comparison and current Download Companion end card, without legal or paid-feature additions.", "findings": []}
+  ],
+  "derivedAds": [
+    {"id": "jankowski-agnieszka", "verdict": "Revise", "issue": "The current ad matches the two-part scene-03 plan: Nextcloud payroll plus two of three CRM sentences, ending on opening the deal. The legacy agent name remains. Its 21.6-second plan is not an 18-second voiced master or proof of a CRM write.", "recommendation": "Apply identity removal and bounded CRM wording; if the revised excerpt contains a change, include Agnieszka's check before it is saved. Preserve the current Core CTA, apps and actual two-part structure.", "findings": ["jankowski-01", "jankowski-02"]},
+    {"id": "jankowski-tomasz", "verdict": "Keep", "issue": "The branch/settings hook fits Tomasz's consulting work, Forgejo and the table scene. Ready status does not establish a rendered or operated app session.", "recommendation": "Keep the repository-history example and existing Core CTA without adding deployment, CI or GitHub-sync claims.", "findings": []}
+  ],
+  "filmReview": {
+    "verdict": "Revise",
+    "issue": "The eight selections provide a coherent introduction and two-business payoff: delivery, button, greeting, repository, room readings, payroll, driveway and exterior recap. They inherit the named greeting and driveway task's review-rule ambiguity. Sensor setup remains unverified. The bake/snapshot is estimated at 93.489 seconds with voiceSha null.",
+    "recommendation": "Apply jankowski-01 and jankowski-05 to inherited narration and preserve the already bounded sensor account wording with concise setup scope. Keep film flags, selections, cameras and paths; parent should regenerate timing after approved copy changes. These are script selections, not a tested voiced film or new independent 18-second master."
+  },
+  "closingReview": {
+    "verdict": "Revise",
+    "issue": "The client-file/invoice/device-setting benefit fits the story, but browsing the Hub store is not the action of the See Companion Core hardware button.",
+    "recommendation": "Apply jankowski-08 with a short Core-directed invitation. Keep the exact CTA label/URL, warm exterior recap and engine-supplied signoff; add no total-cost, saving or universal privacy claim."
+  },
+  "nextUpdate": [
+    "Remove both digital identities/personality fields and every named-agent prose reference, retaining human/product names, operational runtime/voice/memory and all stable IDs.",
+    "Align the OpenClaw job with proposed changes plus Agnieszka's approval; retain Tomasz's supplied handover notes and manual read/send. Preserve those boundaries when shortening the actual two-part payroll/CRM cut.",
+    "Scope configured local inference, Koodo Docker data-source storage, Activepieces report inputs and Frigate required-zone review rules. Keep actual models, app sessions, file routes, compatible sensors and recordings under Verify rather than adding services or tutorials.",
+    "Clarify the service invoice's business ownership under jankowski-07 and align the closing under jankowski-08. Preserve sound monetr budget allocation, local visitor signing, repository history and separate household examples.",
+    "Keep all scenes, apps, chip contracts, controls and film flags. Parent regeneration should carry approved text/notes into ten scene plans, both character ads and film timing; screenshots and ready labels do not certify app operation or audiovisual masters."
+  ],
+  "limits": [
+    "Read-only audit: only this Jankowski report was written in phase two. Production source, bake, house/plan, packages, manifests, code and Desktop material were not modified. No installed-app testing, capture, rebake, build, new render or additional media-name search was run.",
+    "Reviewed the complete source: two cast profiles and agents, all 23 popups and existing capabilities, three dialogue records, eight author notes and closing. There is no separate authored day outline, member bio section or detail panel; absent optional sections are not treated as defects.",
+    "Inspected /home/liam/Desktop/Featured family script review/Batch 06 - 2026-12-18/contact-sheets/jankowski-desktop.jpg and jankowski-mobile.jpg. Full frames inspected under screenshots/jankowski/: 08 desktop, 13 desktop, 14 desktop, 16 desktop, 21 desktop and 22 desktop/mobile.",
+    "frames.json identifies story/jankowski.c01de076c6.json and records all 23 stops in both 1280x720 and 390x844 views: cards shown, zero recorded overlap, no page horizontal overflow, no More panels and no demo pins. Bounded panels may scroll; initial footer cropping is not automatically inaccessible copy. Harness success is not independent app, geometry, transition, accessibility or release certification.",
+    "The stills establish room/prop context, not working software. No rendered people, every portable screen, a visiting client, small temperature sensors, camera hardware, live zone overlays or every narrated object in every crop are required. The driveway image is not a recording, and caption navigation does not operate apps or 3D props.",
+    "The house/plan supports a sea-facing lot, three levels with garage below the main living floor, a Core shelf on l2, one writing desk in Bedroom 2 on l3, the low octagonal sunroom table, separate dining/nook tables, deck bench and driveway. No concrete scene/prop contradiction was found. The outdoor fire bowl is distinct from an indoor fireplace.",
+    "Seven focused primary sources were consulted alongside relevant catalog/media and sibling package configurations. This does not mean every product, installed version, paid entitlement, data source, model, permission, bank account, signing form, workflow connector or hardware route was independently tested.",
+    "Koodo's package explicitly enables the HTTP server/OPDS and persistent uploads, so the audit does not label it browser-only or incapable of Core storage. Selecting the Docker data source and reading-data sync are separate unverified household settings. Open WebUI and Hermes support local inference but can use other configured providers.",
+    "Monetr's ordinary set-aside language is treated as budget allocation rather than an invented claim to move real money. Docuseal's in-person phone flow is kept without asserting paid verification/reminder features or legal enforceability. Home Assistant's no-account wording is already limited to the app; sensor integrations still need configuration.",
+    "Reviewed all exact per-part text/notes/chips, actual end cards, ten derived plans, two current ad IDs and eight film selections. Scene-03/ad Agnieszka deliberately combine payroll with two CRM sentences; the human-check sentence is outside that excerpt, which currently stops before a write. No blanket assertion of autonomous mutation follows from that omission.",
+    "Parent reports no local MP4/WebM family/home-name matches for Batch 06. The reviewed plans and still UI are not existing independent voiced 18-second UnCloud masters, verified current audiovisual renders or approved delivery timing.",
+    "Source, bake and neweco house/plan SHA-256 values matched the Batch 06 inputs inventory when checked; the character-ad snapshot matched the current Jankowski manifest. This identifies reviewed local evidence, not a later parent export or deployment. Keep is editorial acceptance, and Verify identifies concrete untested setup rather than product failure.",
+    "Watanabe source and resolution files were validated, saved and frozen before this audit. Parent owns subsequent copy refinements, timing, generated views, captures and Desktop reports. No inferred cultural biography, household income, construction-cost story, saving figure or unrelated SaaS comparison was added."
+  ]
+}

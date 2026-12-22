@@ -1,0 +1,545 @@
+{
+  "family": "tuala",
+  "home": "Flowery Cottage",
+  "sourceHome": "flowerycottage",
+  "overview": "The cottage story fits Malia's botanical illustration and Sione's web development, with warm shared setup, household routines and support for the print business. The actual desk, fireplace, sofa, farmhouse table, sunroom easel/bistro table and garden beds support the settings. Preserve all apps, scenes and interactions. Remove digital personas, make the model and drawing handoffs concrete, scope the email workflow's data claim, correct internal evidence assurances and align the closing with its Core button. Unproved provider, controller, storage and notification configuration remains Verify.",
+  "strengths": [
+    "The partners cooperate with setup, studio preparation, meals and the print business. Jasmine tea and coconut buns are ordinary authored preferences, not grounds for inferring cultural biography.",
+    "Sione checks the browser-generated picture list before editing WordPress himself; his companion's operational limits already restrict it to listing issues.",
+    "WordPress scenes stay with local drafts and captions. They do not promise a public customer site, storefront checkout or automatic order integration.",
+    "Malia manually counts tea before updating Grocy, and Sione separately compares his BookStack recipe with Grocy stock. These are sensible independent tasks.",
+    "Joplin is described as a server receiving synchronised notes, and Companion Memory is limited to notes Malia connected. Neither scene needs an invented all-files integration.",
+    "The rowboat videos are their own media, the plant photographs have a reference purpose, and the shared open-studio board gives both partners a practical goal.",
+    "The sunroom's generic easel artwork is scene dressing. The narration does not identify that rendered picture as the pencil fern or a live Inkscape result."
+  ],
+  "sources": [
+    {
+      "label": "Open WebUI provider connections",
+      "url": "https://docs.openwebui.com/getting-started/quick-start/connect-a-provider/",
+      "verifies": "The selected provider endpoint determines inference location; local and hosted connections can coexist. This supports a configured local-model task but does not establish the household's selected endpoint or automatic access to Grist."
+    },
+    {
+      "label": "n8n Email Trigger (IMAP)",
+      "url": "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.emailimap",
+      "verifies": "Receiving email requires a configured mailbox and credentials. The trigger supplies messages to a workflow; it does not create this packing-list parser/output or guarantee that all exchanged data remains on the Core."
+    },
+    {
+      "label": "GlassHome upstream dashboard documentation",
+      "url": "https://github.com/glasshome/homeassistant-addon",
+      "verifies": "GlassHome arranges dashboard widgets in front of Home Assistant and connects to its controller. It also offers a demo. This supports manual layout planning, not a preconfigured household controller, light entities or draw.io import."
+    },
+    {
+      "label": "Joplin Server documentation",
+      "url": "https://github.com/laurent22/joplin/blob/dev/packages/server/README.md",
+      "verifies": "Joplin clients synchronise with configured server user accounts. This supports the server-sync wording; the Server package is not itself the note-writing client and does not connect every device automatically."
+    },
+    {
+      "label": "Inkscape Beginners' Guide: tracing an image",
+      "url": "https://inkscape-manuals.readthedocs.io/en/latest/tracing-an-image.html",
+      "verifies": "A raster image can be imported and traced into editable vector paths. This supports digitising the existing pencil sketch before tracing and sizing; it does not turn the physical easel into a digital input or verify saved output."
+    },
+    {
+      "label": "Kasm publisher: persistent data",
+      "url": "https://docs.kasm.com/docs/how-to/data-storage/persistent-data",
+      "verifies": "The publisher explains persistent profiles and volume mappings for durable workspace data. This is storage context, not evidence that Hub runs Kasm Workspaces or follows its session policy. Persistence in the standalone Inkscape package remains unverified."
+    },
+    {
+      "label": "Wallos upstream features",
+      "url": "https://github.com/ellite/Wallos",
+      "verifies": "Subscription dates and configurable renewal notifications fit the font-renewal task. This does not establish the household's entered record, enabled delivery channel, automatic bank import or any financial saving."
+    }
+  ],
+  "findings": [
+    {
+      "id": "tuala-01",
+      "priority": "P1",
+      "location": "members[].companion; ftue-pick; ftue-hello; study-chai; sunroom-reply; notes[3]; inherited cut/film copy",
+      "issue": "Confirmed editorial conflict: two companion names and personality records remain. Titles, bodies, a self-introducing greeting and an author note retain those digital identities despite generic UI labels.",
+      "recommendation": "Remove companion name/personality keys and persona prose throughout visible and hidden text. Use an unnamed agent or the actual product names Hermes/OpenClaw. Retain human names, operational jobs/limits, runtime, voice, memory, approval/speaker IDs and legacy study-chai ID.",
+      "evidence": [
+        "content/families/tuala.json:28",
+        "content/families/tuala.json:50",
+        "content/families/tuala.json:229",
+        "content/families/tuala.json:253",
+        "content/families/tuala.json:258",
+        "content/families/tuala.json:356",
+        "content/families/tuala.json:751",
+        "content/families/tuala.json:820"
+      ]
+    },
+    {
+      "id": "tuala-02",
+      "priority": "P2",
+      "location": "study-model.popup.body and capability; derived scene 05",
+      "issue": "The formula's handoff to the model and Sione's check of any suggestion are implicit. No automatic Grist integration is actually stated. Local inference is supported by Hub wiring, but the selected backend remains household configuration; Open WebUI also supports hosted endpoints.",
+      "recommendation": "Have Sione supply the formula and relevant sample values in Open WebUI, use the configured local model and check any suggestion back in Grist. Keep the task a developer's checked investigation. Scope backend selection in a short note if needed; do not imply automatic document access or a guaranteed correct total.",
+      "evidence": [
+        "content/families/tuala.json:295",
+        "content/families/tuala.json:321",
+        "content/story/catalog-apps.json:7337",
+        "../CI-Marketplace/apps/open-webui/docker-compose.json:21",
+        "../CI-Marketplace/apps/open-webui/docker-compose.json:25",
+        "reference/story/family-audit-batch-06-2026-12-18/script-snapshot.json:2642"
+      ]
+    },
+    {
+      "id": "tuala-03",
+      "priority": "P2",
+      "location": "dining-orders.capability and popup",
+      "issue": "Inherited capability copy says the data stays on the Core without limiting that claim to workflow hosting/storage. The actual narration describes an email-based packing workflow, whose mailbox access, parsing and output are unverified; it does not claim fully offline email.",
+      "recommendation": "Replace the blanket data claim with workflows hosted on the Core. Identify Sione's connected order mailbox and configured packing-list output concisely, and make him check print names/quantities against the source orders before packing. Keep email exchanges and credentials as setup requirements, without adding an undeclared service or automatic shop integration.",
+      "evidence": [
+        "content/families/tuala.json:625",
+        "content/families/tuala.json:641",
+        "content/story/catalog-apps.json:4757",
+        "../CI-Marketplace/apps/n8n/docker-compose.json:5",
+        "../CI-Marketplace/apps/n8n/docker-compose.json:69"
+      ]
+    },
+    {
+      "id": "tuala-04",
+      "priority": "P2",
+      "location": "sunroom-line; outro-street's drawing-storage recap; derived scene 03; selected film",
+      "issue": "The physical-pencil-to-digital input and saved output are implicit. Inkscape can trace and size a digitised sketch, but the inspected standalone package has no explicit file-volume mapping establishing durable Core storage. This is a persistence question, not evidence that the editor cannot perform the drawing task.",
+      "recommendation": "Make Malia open/import a digitised copy of her pencil fern, trace/size it and save or export the result. Retain a Core-file-storage payoff only with a verified persistent destination; otherwise recap her drawing work rather than guaranteed stored drawings. Keep the easel as room context and add no storage app, scanner prop or interaction.",
+      "evidence": [
+        "content/families/tuala.json:678",
+        "content/families/tuala.json:790",
+        "content/houses/flowerycottage.json:1237",
+        "../CI-Marketplace/apps/inkscape/docker-compose.json:7",
+        "../CI-Marketplace/apps/inkscape/docker-compose.json:9",
+        "reference/story/family-audit-batch-06-2026-12-18/script-snapshot.json:2584"
+      ]
+    },
+    {
+      "id": "tuala-05",
+      "priority": "P2",
+      "location": "notes[5] and notes[7]",
+      "issue": "The internal QA note treats screenshot existence as a reason to need no review entry. Current approved images include welcome/editor/sample views, while several raw captures were rejected login/setup screens; none establishes this family's workflows. The last note also describes a new-planting beat, while the actual garden copy describes reference photography.",
+      "recommendation": "Replace the blanket review exemption with a precise internal evidence limitation without denying historical QA captures. Refresh the garden note to match the current generic-bed photography. Keep the legacy garden-alliums ID and do not move the scene to the roof or invent a pictured plant species.",
+      "evidence": [
+        "content/families/tuala.json:822",
+        "content/families/tuala.json:824",
+        "content/story/app-media.json:186",
+        "content/story/app-media.json:546",
+        "content/story/app-media.json:702",
+        "content/story/app-media.json:4249",
+        "content/story/app-media.json:4399",
+        "content/story/app-media.json:4447"
+      ]
+    },
+    {
+      "id": "tuala-06",
+      "priority": "P2",
+      "location": "closing.body versus closing.cta",
+      "issue": "Confirmed destination mismatch: the invitation says to browse the Companion Hub store and pick apps, while the button says See Companion Core and opens https://ci.computer/core.",
+      "recommendation": "Invite exploration of Companion Core for drawing work, draft sites and the shared household list. Preserve the existing CTA label and URL. Avoid blanket storage/privacy/savings claims and leave the engine-added signoff out of authored copy.",
+      "evidence": [
+        "content/families/tuala.json:809"
+      ]
+    },
+    {
+      "id": "tuala-07",
+      "priority": "P2",
+      "location": "living-lights.popup.body; derived scene 08",
+      "issue": "Dashboard layout is a sound task, but actual light entities depend on a connected controller. GlassHome is a dashboard layer, not a standalone device controller; the package/scene does not establish that household connection. No automatic draw.io import or live light switching is actually stated.",
+      "recommendation": "Keep the sketch as a manual reference and describe arranging light widgets on the dashboard. If live household entities are implied, use a short connected-controller qualification and retain that setup under Verify. Do not add an app ID, promise automatic diagram transfer or require a new lamp demo.",
+      "evidence": [
+        "content/families/tuala.json:431",
+        "content/families/tuala.json:823",
+        "content/story/catalog-apps.json:1333",
+        "../CI-Marketplace/apps/glasshome/docker-compose.json:6",
+        "../CI-Marketplace/apps/glasshome/docker-compose.json:23",
+        "reference/story/family-audit-batch-06-2026-12-18/script-snapshot.json:2733"
+      ]
+    }
+  ],
+  "stops": [
+    {
+      "id": "ftue-delivery",
+      "verdict": "Keep",
+      "characterFit": "Sione brings the Core in while Malia makes room, giving both partners a useful role.",
+      "appFit": "Product arrival; no app capability is asserted.",
+      "sceneFit": "The cottage entry and generated writing desk in the study support the arrival.",
+      "issue": "No concrete contradiction. Offscreen people are expected.",
+      "recommendation": "Keep the warm setup and named human participation.",
+      "findings": []
+    },
+    {
+      "id": "ftue-unbox",
+      "verdict": "Keep",
+      "characterFit": "Malia places the Core while Sione reads the guide.",
+      "appFit": "Setup contents are described without a software-operation claim.",
+      "sceneFit": "The study desk is visibly present even though it is supplied through hero configuration rather than a room desk item.",
+      "issue": "No missing-desk defect or need for rendered loose packaging.",
+      "recommendation": "Keep the cooperative setup, existing anchor and controls.",
+      "findings": []
+    },
+    {
+      "id": "ftue-plug-in",
+      "verdict": "Keep",
+      "characterFit": "Sione connects power and Malia presses the button.",
+      "appFit": "The authored wake/network sequence is coherent.",
+      "sceneFit": "The Core and existing ring/wake emphasis match the setup setting.",
+      "issue": "A generic First run header is a phase label, not an actor error.",
+      "recommendation": "Keep both human actions and all interaction values.",
+      "findings": []
+    },
+    {
+      "id": "ftue-join",
+      "verdict": "Keep",
+      "characterFit": "Sione connects the household device from his phone.",
+      "appFit": "The network-join sequence fits setup.",
+      "sceneFit": "The phone card is tour UI at the Core, not a real network demonstration.",
+      "issue": "No editorial contradiction.",
+      "recommendation": "Keep the existing phone controls and named action.",
+      "findings": []
+    },
+    {
+      "id": "ftue-pick",
+      "verdict": "Revise",
+      "characterFit": "The partners choose tools for their existing creative and development work.",
+      "appFit": "Hermes, OpenClaw, Inkscape and WordPress fit later tasks; installation's internet note is present.",
+      "sceneFit": "Continues at the writing desk/Core.",
+      "issue": "The final sentence names two digital personas.",
+      "recommendation": "Remove agent naming while retaining product choices, human participation and installation disclosure.",
+      "findings": [
+        "tuala-01"
+      ]
+    },
+    {
+      "id": "ftue-hello",
+      "verdict": "Revise",
+      "characterFit": "Sione initiating a greeting fits his later browser-review task.",
+      "appFit": "OpenClaw's bounded browser role is appropriate.",
+      "sceneFit": "The Core remains on the visible writing desk.",
+      "issue": "The title/body and spoken greeting name and self-introduce a digital persona.",
+      "recommendation": "Use OpenClaw or an unnamed agent, preserving the warm greeting and speaker/approval IDs.",
+      "findings": [
+        "tuala-01"
+      ]
+    },
+    {
+      "id": "study-site",
+      "verdict": "Keep",
+      "characterFit": "Sione preparing client pages for Friday fits freelance web development.",
+      "appFit": "WordPress stores draft pages and images; the Squarespace comparison stays with that task.",
+      "sceneFit": "The study Core/desk supports the work context.",
+      "issue": "No public client access, migration automation or ecommerce feature is promised.",
+      "recommendation": "Keep local draft work and the existing comparison.",
+      "findings": []
+    },
+    {
+      "id": "study-model",
+      "verdict": "Revise",
+      "characterFit": "A developer investigating a client's formula is plausible.",
+      "appFit": "Open WebUI can discuss supplied formula text; Grist remains the place to test the result. Local backend selection remains Verify.",
+      "sceneFit": "Full desktop frame 08 shows the study context, without pretending to display either app.",
+      "issue": "The input and human checking step are implicit.",
+      "recommendation": "Supply formula/sample values, ask the configured local model and check any suggestion in Grist.",
+      "findings": [
+        "tuala-02"
+      ]
+    },
+    {
+      "id": "study-chai",
+      "verdict": "Revise",
+      "characterFit": "Sione checks the issue list and edits the site himself, matching his job and agent limits.",
+      "appFit": "Read-only browser review of accessible draft pages is a reasonable OpenClaw use; WordPress remains the authoring app.",
+      "sceneFit": "The Core/desk context is consistent, with no depicted automated app session.",
+      "issue": "The narrator uses the personal agent name. Draft URL/authentication access is unverified setup, not a product failure.",
+      "recommendation": "Remove the persona, identify the existing secondary product naturally and retain Sione's check/edit boundary.",
+      "findings": [
+        "tuala-01"
+      ]
+    },
+    {
+      "id": "study-renewals",
+      "verdict": "Verify",
+      "characterFit": "Sione helping Malia track a font renewal supports their shared business.",
+      "appFit": "Wallos fits entered subscription dates and configured reminders; no savings or automatic bank import is claimed.",
+      "sceneFit": "The fireplace is present and matches the named location.",
+      "issue": "The record and reminder-delivery configuration were not established by the captures.",
+      "recommendation": "Keep the date lookup and scoped Rocket Money comparison; verify any actual notification route before making stronger delivery claims.",
+      "findings": []
+    },
+    {
+      "id": "living-lights",
+      "verdict": "Verify",
+      "characterFit": "Sione organising a dashboard from a room sketch fits his practical technical interests.",
+      "appFit": "draw.io supplies a reference diagram; GlassHome arranges controller-backed widgets. A live controller/entity connection remains unverified.",
+      "sceneFit": "Full desktop frame 11 supports the sofa and adjoining room/lamps context.",
+      "issue": "Actual light widgets need configured entities; no automatic diagram import or lamp actuation is demonstrated.",
+      "recommendation": "Keep manual planning and dashboard layout, with a concise live-controller boundary.",
+      "findings": [
+        "tuala-07"
+      ]
+    },
+    {
+      "id": "living-notes",
+      "verdict": "Keep",
+      "characterFit": "Malia recording plant development fits her botanical reference work.",
+      "appFit": "Joplin clients write notes and sync them to Joplin Server. The existing wording already describes sync to the server.",
+      "sceneFit": "The sofa and tea context are plausible; an offscreen client device is sufficient.",
+      "issue": "The Server package is not a note editor, but the caption does not say she types in its admin UI.",
+      "recommendation": "Keep the sync distinction; retain separate client/account setup as a deployment limit without inventing automatic device enrolment.",
+      "findings": []
+    },
+    {
+      "id": "living-film",
+      "verdict": "Keep",
+      "characterFit": "Sharing their own rowboat videos gives the partners an affectionate leisure moment.",
+      "appFit": "Jellyfin plays existing files from a Core library; Plex is the existing task comparison.",
+      "sceneFit": "The living-room TV and sofa are supported by the house and contact sheets.",
+      "issue": "No included commercial catalogue or demonstrated video playback is promised.",
+      "recommendation": "Keep the own-media folder and shared-sofa moment.",
+      "findings": []
+    },
+    {
+      "id": "kitchen-stock",
+      "verdict": "Keep",
+      "characterFit": "Malia checks actual tea stock before making the next shopping list.",
+      "appFit": "Manual pantry counts and list updates fit Grocy.",
+      "sceneFit": "The counter and kitchen storage are present.",
+      "issue": "No sensor, automatic stock detection or savings claim is made.",
+      "recommendation": "Keep the clear count/update/list sequence.",
+      "findings": []
+    },
+    {
+      "id": "kitchen-dinner",
+      "verdict": "Keep",
+      "characterFit": "Sione checking flour before baking is a concrete household purpose.",
+      "appFit": "BookStack holds the recipe and Grocy holds stock; Sione compares them manually.",
+      "sceneFit": "The range/kitchen context is present, without requiring modeled flour or finished buns.",
+      "issue": "No automatic cross-app integration or inferred cultural story is needed.",
+      "recommendation": "Keep the two distinct app jobs and existing Confluence comparison.",
+      "findings": []
+    },
+    {
+      "id": "dining-plan",
+      "verdict": "Keep",
+      "characterFit": "Both partners planning an open studio fits their existing print business.",
+      "appFit": "A shared task board and configured reminders fit Vikunja.",
+      "sceneFit": "The farmhouse table is visible in the dining area.",
+      "issue": "No new event biography or automatic external calendar integration is asserted.",
+      "recommendation": "Keep the shared board, Saturday goal and existing task comparison.",
+      "findings": []
+    },
+    {
+      "id": "dining-orders",
+      "verdict": "Revise",
+      "characterFit": "Sione helping check print packing fits cooperation in the established print shop.",
+      "appFit": "n8n can process connected order emails; its parser, credentials and packing-list output remain Verify.",
+      "sceneFit": "The farmhouse table supports packing administration; a physical packing list need not be rendered.",
+      "issue": "Capability metadata overstates data locality; the actual email workflow needs a configured input/output and checked result.",
+      "recommendation": "Scope hosted workflow storage, identify the connected email input and make Sione cross-check the packing list.",
+      "findings": [
+        "tuala-03"
+      ]
+    },
+    {
+      "id": "sunroom-line",
+      "verdict": "Revise",
+      "characterFit": "Malia adapting her own fern illustration to customer measurements strongly fits her work.",
+      "appFit": "Inkscape can trace/import and size vector artwork; digitised input and durable output need clearer handling.",
+      "sceneFit": "Full desktop frame 18 shows the easel/workspace. Its abstract picture is not identified as the pencil fern or digital app output.",
+      "issue": "The drawing import/save path is implicit, and durable Core storage remains Verify.",
+      "recommendation": "Name the digitised sketch and save/export step; bound the later storage recap without changing the easel scene.",
+      "findings": [
+        "tuala-04"
+      ]
+    },
+    {
+      "id": "sunroom-shop",
+      "verdict": "Keep",
+      "characterFit": "Malia writing botanical catalogue captions fits running her print shop.",
+      "appFit": "Editing and retaining draft WordPress content is a sound local CMS task.",
+      "sceneFit": "Full mobile frame 19 confirms the bistro table; the glass sunroom context is appropriate.",
+      "issue": "No live shop, public access, automatic publishing or rendered computer is required.",
+      "recommendation": "Keep the draft-until-happy boundary and existing Wix comparison.",
+      "findings": []
+    },
+    {
+      "id": "sunroom-reply",
+      "verdict": "Revise",
+      "characterFit": "Malia reviews a customer reply before sending it, consistent with her agent's limits.",
+      "appFit": "Hermes drafts from the subset of notes connected to Companion Memory. That explicit opt-in input boundary is sound.",
+      "sceneFit": "The sunroom setting supports customer correspondence alongside illustration work.",
+      "issue": "The body retains a named digital persona. The actual chat-service note is present; retrieval wiring is not proven by the still.",
+      "recommendation": "Remove the persona while preserving connected-note scope, human checking/sending and the existing disclosure.",
+      "findings": [
+        "tuala-01"
+      ]
+    },
+    {
+      "id": "garden-alliums",
+      "verdict": "Keep",
+      "characterFit": "Malia taking plant-reference photographs directly serves her next print.",
+      "appFit": "Immich supports phone backup and indexing; the copy already acknowledges indexing delay.",
+      "sceneFit": "The garden beds are visible. The public copy names no alliums and need not match a particular crop in simplified geometry.",
+      "issue": "The public scene is sound; the internal note's new-planting description is stale.",
+      "recommendation": "Keep generic-bed reference photography and stable ID; update only the stale author note.",
+      "findings": [
+        "tuala-05"
+      ]
+    },
+    {
+      "id": "outro-street",
+      "verdict": "Revise",
+      "characterFit": "The recap brings both partners' work and shared household list together.",
+      "appFit": "Draft websites and the list fit earlier tasks; persistent storage of the drawings remains unverified.",
+      "sceneFit": "The cottage/street view closes the tour coherently.",
+      "issue": "The wording treats drawings as stored on the Core without an established save destination. The separate closing also has a CTA mismatch.",
+      "recommendation": "Recap Malia's drawing work or retain stored drawings only with a verified saved location. Preserve warm human names and the existing path.",
+      "findings": [
+        "tuala-04",
+        "tuala-06"
+      ]
+    }
+  ],
+  "videos": [
+    {
+      "number": 1,
+      "id": "tuala-scene-01-study-site",
+      "verdict": "Keep",
+      "issue": "The full caption presents local client drafts. WordPress/Squarespace chips, Core CTA and ownership/fiction disclosures fit the task.",
+      "recommendation": "Keep the excerpt without adding public access, migration or ecommerce claims.",
+      "findings": []
+    },
+    {
+      "number": 2,
+      "id": "tuala-scene-02-kitchen-stock",
+      "verdict": "Keep",
+      "issue": "The full caption has a clear human stock check and manual Grocy list update. AnyList comparison and download CTA fit.",
+      "recommendation": "Keep the concrete household action and existing disclosures.",
+      "findings": []
+    },
+    {
+      "number": 3,
+      "id": "tuala-scene-03-sunroom-line",
+      "verdict": "Revise",
+      "issue": "The caption inherits the implicit pencil-sketch import and output handoff. Inkscape's tracing/sizing capability and Illustrator comparison fit.",
+      "recommendation": "Carry the digitised-input and save/export clarification from source, without portraying the easel art as a digital result.",
+      "findings": [
+        "tuala-04"
+      ]
+    },
+    {
+      "number": 4,
+      "id": "tuala-scene-04-sunroom-reply",
+      "verdict": "Revise",
+      "issue": "The exact part retains the agent persona. Its connected-memory scope and actual per-part chat-service note are present; the source chips show Hermes while the body names Companion Memory.",
+      "recommendation": "Carry unnamed-agent/Hermes wording from source and retain the existing note, human send step and runtime attribution. No third chip or app change is needed.",
+      "findings": [
+        "tuala-01"
+      ]
+    },
+    {
+      "number": 5,
+      "id": "tuala-scene-05-study-model",
+      "verdict": "Revise",
+      "issue": "The exact part leaves the formula handoff and human result check implicit. Provider choice remains Verify; no automatic Grist integration is actually stated.",
+      "recommendation": "Carry supplied formula/sample inputs and Sione's check into the source-derived part. Keep the Open WebUI/ChatGPT chips and Core destination.",
+      "findings": [
+        "tuala-02"
+      ]
+    },
+    {
+      "number": 6,
+      "id": "tuala-scene-06-study-chai",
+      "verdict": "Revise",
+      "issue": "The caption names a digital persona. Sione's review before editing is sound. WordPress/Medium chips and runtime attribution already exist.",
+      "recommendation": "Identify the declared OpenClaw product in the body after removing the persona, preserving human edits and stable cut ID.",
+      "findings": [
+        "tuala-01"
+      ]
+    },
+    {
+      "number": 7,
+      "id": "tuala-scene-07-study-renewals",
+      "verdict": "Verify",
+      "issue": "Font-renewal tracking fits Wallos and the existing Rocket Money comparison. The actual reminder channel/configuration is unverified.",
+      "recommendation": "Keep the date lookup and Core CTA; verify delivery separately before promising a specific notification route or any saving.",
+      "findings": []
+    },
+    {
+      "number": 8,
+      "id": "tuala-scene-08-living-lights",
+      "verdict": "Verify",
+      "issue": "The exact part reasonably uses a diagram as a dashboard-layout reference; live controller-backed entities are unverified. The body already identifies GlassHome despite primary draw.io/Lucidchart chips.",
+      "recommendation": "Keep the separate manual actions and scope live widgets to a connected controller. Do not add metadata, automatic diagram import or an app demo.",
+      "findings": [
+        "tuala-07"
+      ]
+    },
+    {
+      "number": 9,
+      "id": "tuala-scene-09-living-notes",
+      "verdict": "Keep",
+      "issue": "The caption describes notes syncing to Joplin Server rather than typing in its admin UI. The Evernote comparison stays with note synchronisation.",
+      "recommendation": "Keep the server/client distinction and existing Core CTA/disclosures; configured clients remain a deployment requirement.",
+      "findings": []
+    },
+    {
+      "number": 10,
+      "id": "tuala-scene-10-living-film",
+      "verdict": "Keep",
+      "issue": "Their existing rowboat videos, Core folder, TV and shared sofa form a coherent own-media excerpt. Jellyfin/Plex chips and download CTA fit.",
+      "recommendation": "Keep the personal video moment and current disclosures without implying included streaming content or proved playback.",
+      "findings": []
+    }
+  ],
+  "derivedAds": [
+    {
+      "id": "tuala-malia",
+      "verdict": "Keep",
+      "issue": "The current manifest selects kitchen-stock. Malia's manual pantry/list action fits the household, Grocy and the visible kitchen; this excerpt contains no agent persona.",
+      "recommendation": "Keep the complete caption, Grocy/AnyList comparison, disclosures and See Companion Core destination. Ready status is not operational certification.",
+      "findings": []
+    },
+    {
+      "id": "tuala-sione",
+      "verdict": "Keep",
+      "issue": "The current manifest selects study-site. Sione's WordPress draft pages fit his profession and the local study context, without claiming public hosting.",
+      "recommendation": "Keep the caption, WordPress/Squarespace comparison, disclosures and Core CTA. Treat the cut as a derived plan, not a recorded client session.",
+      "findings": []
+    }
+  ],
+  "filmReview": {
+    "verdict": "Revise",
+    "issue": "The eight selected parts are ftue-delivery, ftue-plug-in, ftue-hello, study-site, kitchen-stock, sunroom-line, sunroom-reply and outro-street. They cover both partners across five chapters, but inherit the named greeting/reply and unresolved drawing input/storage payoff. The bake estimates 90.581 seconds with estimated durations and voiceSha:null.",
+    "recommendation": "Keep the eight flags, order and spatial path. Carry persona removal and the drawing handoff/storage scope into source, preserve connected-note and chat-service qualifications, and let the parent refresh timing. No new audiovisual master or operating-app proof is established."
+  },
+  "closingReview": {
+    "verdict": "Revise",
+    "issue": "The invitation points viewers toward the Hub store while the actual button says See Companion Core and opens https://ci.computer/core. The drawing-storage wording also needs the scope identified earlier.",
+    "recommendation": "Invite exploration of Core for illustration work, draft websites and the shared list. Preserve the CTA label/URL, avoid guaranteed drawing persistence without a verified destination, and omit the engine-added signoff."
+  },
+  "nextUpdate": [
+    "Make a later copy-only pass for tuala-01 through tuala-07, preserving cast, jobs/archetypes, house/slug, app/service/with metadata, IDs, attribution/approval, spatial values, film flags, controls and CTA.",
+    "Remove agent names and personality fields from profiles, titles, narration, dialogue and author notes while retaining bounded operational jobs, voice/runtime/memory and human checks. Legacy beat IDs remain stable.",
+    "Make model inputs/checks and the digitised-drawing save/export handoff concrete. Keep model selection and drawing persistence under Verify rather than adding integrations or storage services.",
+    "Scope the n8n capability to hosted workflows and its email input/output to configured connections. Preserve Sione's source-order check and avoid an implied storefront integration.",
+    "Keep dashboard layout as a manual design task and qualify live controller/light entities. Verify Wallos reminder delivery and Joplin client configuration separately; do not turn every ordinary action into a tutorial.",
+    "Correct internal QA/garden notes and align the closing with Core. The parent owns regenerated scripts, ads, timing, bakes, Desktop material and audiovisual review."
+  ],
+  "limits": [
+    "Read-only production audit. Reviewed the source, all 22 authored beats, companion jobs/limits and capabilities, dialogue, chapters, closing/notes, house/plan, locked poses, relevant catalogue/media and selected sibling packages. Only this phase-two audit JSON is written.",
+    "Viewed both /home/liam/Desktop/Featured family script review/Batch 06 - 2026-12-18/contact-sheets/tuala-desktop.jpg and tuala-mobile.jpg, plus screenshots/tuala/08-desktop.jpg, 11-desktop.jpg, 18-desktop.jpg and 19-mobile.jpg.",
+    "Capture data records 22 stops and 44 desktop/mobile frames, all shown, recorded overlap 0, no page overflow, no More panels and no demo pins. Bounded cards may scroll; an initial footer crop is not evidence that its text is inaccessible or omitted.",
+    "The stills support room and copy review only. Caption navigation is not real app, model, light, TV, email or memory operation, and Keep does not certify geometry, release readiness or live household setup.",
+    "The plan places the Core on a writing-desk surface supplied by hero configuration. The room spec's missing desk item is therefore not a missing desk. All locked poses resolve without anchor fallback and use tier 0; full path/transition quality was not certified.",
+    "The actual sunroom easel has generic abstract art. No finding requires it to depict the pencil fern, a live screen or a finished print. Offscreen people, phones, drawing scans, ingredients and ordinary input devices are not missing-prop defects.",
+    "The exact ten derived scripts were reviewed for hooks, full text, per-part notes/chips and ends. The Hermes/memory cut's chat-service qualification is present. Secondary products already appear in bodies/tour chips; no unsupported third source chip is required.",
+    "Both current character ads and the selected eight-part film plan were reviewed. The parent reports no matching local MP4/WebM assets after its repository/Desktop name search. No render search, capture run or media generation was repeated.",
+    "Plans and still UI are not independent voiced 18-second UnCloud masters. Baked durations are estimates and voiceSha is null.",
+    "Catalogue QA flags and historical raw captures are distinct from current approved media. Approved examples include welcome/editor or sample-data views; these do not verify the family tasks. Rejected setup/login imagery is not evidence that the app cannot perform them.",
+    "Open WebUI's catalogue supports Hub-wired local inference, while the inspected package also exposes a hosted-provider configuration field. Actual backend selection, model availability and formula results remain Verify; no claim of hosted-model parity is made.",
+    "Email credentials, parsing and packing-list output; GlassHome controller/light entities; Wallos notification delivery; Joplin clients/accounts; and agent access to authenticated draft pages remain untested household configuration.",
+    "Companion Memory imports are opt-in, and the source already restricts the reply to notes Malia connected. The actual import/retrieval wiring and model route were not tested. No blanket nothing-leaves-the-Core or free-service claim is adopted.",
+    "The Inkscape standalone compose has no explicit file volume. Image/Hub handling and durable save/export location remain Verify. Kasm Workspaces persistence documentation is background from the image publisher, not proof that Hub uses Workspaces or destroys this standalone container on every session.",
+    "Several sibling image pins differ from catalogue versions, including GlassHome and the first-party agent/memory packages. Current upstream documentation establishes capabilities, not installed-version or licence certification.",
+    "No profile bios, day outline or detail panels are authored. No extra biography, cultural tradition, household income or current property price was inferred. Historical cost-reference figures were not treated as household facts.",
+    "First-run/outro can name human participants under generic phase headings. Separate client draft work, print orders, household recipes and shared family moments were not forced into one automated workflow."
+  ]
+}

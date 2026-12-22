@@ -1,0 +1,97 @@
+{
+  "reviewDate": "2026-12-18",
+  "families": [
+    {
+      "slug": "mbatha",
+      "family": "Mbatha",
+      "house": "vanilla",
+      "home": "Vanilla House",
+      "stops": 23,
+      "batch": 7,
+      "status": "Queued",
+      "report": null
+    },
+    {
+      "slug": "tehrani",
+      "family": "Tehrani",
+      "house": "city-one-bed",
+      "home": "City One-Bedroom",
+      "stops": 29,
+      "batch": 7,
+      "status": "Queued",
+      "report": null
+    },
+    {
+      "slug": "steyn",
+      "family": "Steyn",
+      "house": "two-bed-flat",
+      "home": "Two-Bedroom Flat",
+      "stops": 29,
+      "batch": 7,
+      "status": "Queued",
+      "report": null
+    },
+    {
+      "slug": "voss",
+      "family": "Voss",
+      "house": "corner-penthouse",
+      "home": "Corner Penthouse",
+      "stops": 28,
+      "batch": 7,
+      "status": "Queued",
+      "report": null
+    },
+    {
+      "slug": "penhallow",
+      "family": "Penhallow",
+      "house": "garden-flat",
+      "home": "Garden Flat",
+      "stops": 29,
+      "batch": 7,
+      "status": "Queued",
+      "report": null
+    }
+  ],
+  "sourceHashes": {
+    "content/families/mbatha.json": "64f6b87b0c803796d5149b03cb5d14cd136ee3cdf1b2241de4742159c33710f7",
+    "content/families/mbatha.bake.json": "6e87979722dbe5aa36ba701019ecc46da80cdfc40103a0806fdb9ab6704e0c78",
+    "content/houses/vanilla.json": "7db4208aac8d74ad98194b34e54930ec8f7dc9413a31a81d97e386dc4acf4211",
+    "content/houses/vanilla.plan.json": "9e10bd203b68deca2e3b13e4b760d39831c6365978f9dd8023d190dffd592cf9",
+    "content/families/tehrani.json": "eb874d91d743fc5e072bc3ecd2197445e7910261f76049bce1c3ad4396b266cc",
+    "content/families/tehrani.bake.json": "19cc193e06f4ea51bd80256edc671a944c8bf82528d62730a9b20fe585e34789",
+    "content/houses/city-one-bed.json": "9f002c455e6a392a97b3e655c883d9daff9bce9cd2ebc220fca00f33d7b05cf3",
+    "content/houses/city-one-bed.plan.json": "11d2d8d549ca8d5f2ddc28d2ac73ec9f2c84a24d8bb8edd31db32269c5dbc9b3",
+    "content/families/steyn.json": "0947463e09405a20121c4134a94b9e72a4de8e36632f01daf8c39a1675a69a74",
+    "content/families/steyn.bake.json": "0703cfa03f9468c54c60aa8c70fd095ec560990d7d252f1f7fa77a4ddc015fc8",
+    "content/houses/two-bed-flat.json": "aab2aee2e26248f6041da42d01241c2774eebdfcfde3d430bf17613eb04935c4",
+    "content/houses/two-bed-flat.plan.json": "f34c931ca3b11150a062fce795fd04f19ae1769dd93aee5778a38f79b08d267b",
+    "content/families/voss.json": "5c7b982081cce24fdc18bdb48fd0f203175b55dcd99475b93c24d9d403242c1a",
+    "content/families/voss.bake.json": "91c8badb9d5928f8fef99153fc51f8ecb116500a384b5875869a37bbb52b7ffa",
+    "content/houses/corner-penthouse.json": "66d489d57651b9002bada1c7c5e4bbcf9c2aefaad32a1eec3da92b13b135286e",
+    "content/houses/corner-penthouse.plan.json": "dc66c0d8f9d91bbe0afdd753665c258f1dcd0eda3e8cd1ed7c6779d99e4e6665",
+    "content/families/penhallow.json": "772ae000f2439cd7b28589bad5ea0482ea910a3d7ab7ffb420c286c4a3494bea",
+    "content/families/penhallow.bake.json": "0d6db53d49277d262db5c42731b17aa5d36049a08ce7daa9e6fe19e23c6029d2",
+    "content/houses/garden-flat.json": "36c4e1179f8c0028c7f359c83bc19abac4118d5ada0dd383b37d7b6f9004b462",
+    "content/houses/garden-flat.plan.json": "ccee5cf9a32aa9bf26b5d9eb971bc7f860cf5a22dc0a1cbb7117f3ec2e38b6fb"
+  },
+  "scope": {
+    "tourStops": 138,
+    "derivedSceneScripts": 50,
+    "characterAds": 14,
+    "filmPlans": 5,
+    "mainScreenshotFrames": 276,
+    "authoredDetailPanels": 91,
+    "newVideoRenders": false,
+    "expandedScreenshotFrames": 182,
+    "freshScreenshotFrames": 458,
+    "existingMediaSearch": "No local repo/Desktop MP4/WebM matched these five family/home IDs."
+  },
+  "snapshotHashes": {
+    "content/story/catalog-apps.json": "1ffafbe7b50d55695f7d9d4999952b567410185da39e5d55ee89d8ff36efdbee",
+    "content/story/ads.json": "70f71c01638d80386bc37fc750cce3b7640b9f0b18d6a04f0ea0becad25f1b1f",
+    "scripts/film/uncloud-series.json": "17a3301a159713c5f7740c1a102ab8a210c35460cbfddd60bb3f90cce5d28391",
+    "assets/story/demos.ts": "375809fdcde48fa5af372ccb037dd0d08b09227425d6a608c49f17ecf18a3e42",
+    "scripts/copy-scenes.mts": "359e28b6ab4e33cb8ddeef76f23c70f4b42a0a7f1d0f92a68e260b863588bb61",
+    "dist/story/manifest.json": "11be671c397518f665e6bc42858722363be7c3443d57e554015ad6939d9e5de5"
+  }
+}

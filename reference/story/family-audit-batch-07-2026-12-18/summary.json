@@ -1,0 +1,148 @@
+[
+  {
+    "family": "mbatha",
+    "surname": "Mbatha",
+    "home": "Vanilla House",
+    "stops": 23,
+    "stopVerdicts": {
+      "Keep": 16,
+      "Revise": 3,
+      "Verify": 4
+    },
+    "sceneScripts": 10,
+    "sceneScriptVerdicts": {
+      "Keep": 6,
+      "Revise": 2,
+      "Verify": 2
+    },
+    "characterAds": 2,
+    "findings": 6,
+    "headline": "A plant nursery, a web shop and one Companion Core.",
+    "overview": "A coherent, affectionate business partnership: Thandi grows and sells plants while backend engineer Sipho builds the shop and helps with records, deliveries and household tasks. The actual library desk, greenhouse plants/console, sectional, TV, breakfast bar and poolside garden support the story. Keep the sound nursery and software tasks. Six targeted findings cover authored agent identities, explicit browser-task inputs, connected-light setup, notification delivery, configured local-model scope and the closing CTA. All 23 stops, ten exact derived cuts, both character ads and the eight-beat film were reviewed. Household deployment questions remain Verify rather than app failures.",
+    "nextUpdate": [
+      "Apply mbatha-01 to both companion objects, three affected stops and the greeting dialogue. Preserve operational jobs/limits and all stable IDs, people and actual product names.",
+      "Clarify the selected tracking-number and booking-note inputs under mbatha-02 while retaining Sipho’s review/email decision and Thandi’s final booking approval.",
+      "Scope scheduled lights to compatible connected entities under mbatha-03 and order alerts to a configured trigger/subscribed phone route under mbatha-04. Keep deployment questions as Verify.",
+      "Scope the model question to the selected local backend and supplied/checkable notebook figures under mbatha-05. Do not introduce a new notebook integration.",
+      "Align the closing invitation with the unchanged Core hardware CTA under mbatha-06. Preserve named first-run and outro warmth.",
+      "Keep the explicit Twenty custom-script premise. Its actual shop connection, permissions, field mapping and address accuracy remain Verify; no new API feature, paid requirement or default storefront integration needs to be invented.",
+      "Parent can propagate final source text/notes into all ten derived plans, both ads and film timing. Mbatha has no detail panels or More states to regenerate. Do not turn script plans or successful UI captures into app/media certification."
+    ]
+  },
+  {
+    "family": "tehrani",
+    "surname": "Tehrani",
+    "home": "City One-Bedroom",
+    "stops": 29,
+    "stopVerdicts": {
+      "Keep": 19,
+      "Revise": 3,
+      "Verify": 7
+    },
+    "sceneScripts": 10,
+    "sceneScriptVerdicts": {
+      "Revise": 2,
+      "Keep": 7,
+      "Verify": 1
+    },
+    "characterAds": 2,
+    "findings": 8,
+    "headline": "A stationery shop below, a reporter's desk above, one Companion Core.",
+    "overview": "Reviewed all 29 authored stops, all 23 detail records (before, after, every step and fact), both profiles/jobs/limits, home/day copy, capabilities, dialogue, notes and closing. Also reviewed the ten exact derived scripts, both character ads and eight-part film selection. The shop/reporting tasks fit Nasrin and Saeed, and the flat/desk/shelf/sofa/balcony/laundry/street settings are supported. Main revisions concern personal agent identities, stale annotations and the Core CTA. Specific vault access, backup paths, editor-file persistence, email-to-table flow and reminder/calendar setup remain Verify questions, not established app failures.",
+    "nextUpdate": [
+      "Remove both personal agent identities/personality records from profiles, jobs where applicable, captions, dialogue, all detail fields/naming steps and author notes. Preserve cast, operational settings, attribution and stable IDs.",
+      "Scope chosen Obsidian vault access or supplied story text, Duplicati's accessible file exports/destination and manual editor-file saving. Treat these as deployment prerequisites, not product failures or proof from More navigation.",
+      "Bound the configured Activepieces trigger/table/mapping and preserve Nasrin's review. Clarify Vikunja reminder selection, Wallos delivery settings and Baikal's connected calendar clients in concise existing detail/note copy.",
+      "Keep the already present chat, mail-provider, public-access, logo-fetch and optional-sync boundaries. Retain the sound time reports, archive, print edit, CRM, newsletter, feeds, household list and free-event examples.",
+      "Remove the stale Docuseal annotation, optionally align the ride day summary, and lead closing.body to the existing Core CTA.",
+      "Parent can regenerate ten derived scripts, two character ads and the film plan/timing from approved future copy. Preserve every existing app, pose, scene, More control and comparison mapping."
+    ]
+  },
+  {
+    "family": "steyn",
+    "surname": "Steyn",
+    "home": "Two-Bedroom Flat",
+    "stops": 29,
+    "stopVerdicts": {
+      "Keep": 21,
+      "Revise": 8
+    },
+    "sceneScripts": 10,
+    "sceneScriptVerdicts": {
+      "Keep": 9,
+      "Revise": 1
+    },
+    "characterAds": 3,
+    "findings": 8,
+    "headline": "A rented walk-up flat, an easel and one Companion Core.",
+    "overview": "Reviewed all 29 captions, every field of all 23 authored detail records, three cast/profile records, two agent jobs/limits, dialogue, home description, eight day entries, six author notes and closing; all ten exact derived scene scripts, three character ads and the eight-beat film selection. Lindiwe's campaign work, Matthias's features and six-year-old Tamsin's painting/story activities fit their stated roles. Both main contact sheets and selected main/expanded frames were inspected. Main corrections remove digital personas, scope agent setup, distinguish browser-held data and outputs from Core storage, clarify a Memos storage phrase, bound hidden DNS claims, fix the closing CTA invitation and update an obsolete source count. More displays Before/Now only; steps/fact were audited as authored source, not falsely described as rendered text.",
+    "nextUpdate": [
+      "Remove identities/personality fields and naming instructions everywhere: profiles, bios, day lines, captions, dialogue, Before/Now, steps, facts and author notes. Retain human/software names and bounded operational jobs/limits.",
+      "Correct Super Productivity browser storage, Mazanoke download/copy-back and AudioMass client processing; clarify the Memos searchable-note description. Keep manual tasks active and do not add storage services or interaction panels.",
+      "Scope Grist browser/document/input access and the selected Hermes backend while retaining human checks and the chat disclosure. Carry the configured-DNS condition into hidden capability/fact copy.",
+      "Correct the obsolete pair count under steyn-08 and the closing invitation under steyn-07, without changing app IDs, comparisons, controls, room assignments or film selections.",
+      "Preserve the sound Wi-Fi-only prototype, family art handoff, child-supported planning, archive, reading and manual household examples. Treat before-tool comparisons as this family's earlier workflow, not blanket feature or price claims.",
+      "Parent regeneration should retain actual per-part notes/chips and existing More interactions. Hidden steps/facts remain source-review content; current More renders Before/Now only. Keep script/still review distinct from app and audiovisual verification."
+    ]
+  },
+  {
+    "family": "voss",
+    "surname": "Voss",
+    "home": "Corner Penthouse",
+    "stops": 28,
+    "stopVerdicts": {
+      "Keep": 16,
+      "Revise": 6,
+      "Verify": 6
+    },
+    "sceneScripts": 10,
+    "sceneScriptVerdicts": {
+      "Verify": 2,
+      "Revise": 2,
+      "Keep": 6
+    },
+    "characterAds": 4,
+    "findings": 9,
+    "headline": "One Companion Core for a solicitor, a bike shop owner and two teens.",
+    "overview": "The family story connects Esperanza's legal practice, Takumi's bike shop and the teenagers' schoolwork and leisure without requiring new household facts. The occupied penthouse rooms, desks, hearth and terrace support the settings. Preserve the apps, scenes and controls. Remove digital personas from profiles, captions, dialogue and detail copy; clarify photo-file access and approval, correct Habitica task instructions, and distinguish folder organisation from access control. Collabora hosting, image-generation setup, tldraw deployment/licensing and notification routes remain Verify. The closing invitation needs to match its Core button.",
+    "nextUpdate": [
+      "Make a later copy-only source pass for voss-01 through voss-09, retaining the exact cast/ages/work/archetypes, house/slug, app and service mappings, all IDs, attribution/approval, anchors/cameras/emphasis, film flags, existing More/control structure and CTA.",
+      "Remove identities across profiles, captions, spoken lines, rendered detail before/after, hidden detail steps/facts and notes. Preserve operational runtime/voice/memory and human approval; keep Papra and other real software names.",
+      "Align photo inputs, an approved naming plan and full result checks. Keep actual connected-folder/tool access Verify; do not promise arbitrary file access.",
+      "Correct Habitica native task terminology, distinguish Nextcloud permissions from folder names and qualify Collabora's configured document host.",
+      "Keep verified tldraw wrapper capabilities; leave domain/build/licence state and ComfyUI runtime/model setup under Verify without inventing paid requirements or performance claims.",
+      "Clarify the compatible ebook input, preserve all current source/cut qualifications and align the closing invitation. Respect protected professional/school metadata and avoid invented jurisdiction, grade or cultural biography.",
+      "The parent owns generated cuts/ads/film timing, exports, Desktop packaging and final wording. No operational testing, new props, app wiring, camera changes or media rendering is recommended in this audit."
+    ]
+  },
+  {
+    "family": "penhallow",
+    "surname": "Penhallow",
+    "home": "Garden Flat",
+    "stops": 29,
+    "stopVerdicts": {
+      "Keep": 17,
+      "Revise": 4,
+      "Verify": 8
+    },
+    "sceneScripts": 10,
+    "sceneScriptVerdicts": {
+      "Verify": 3,
+      "Keep": 5,
+      "Revise": 2
+    },
+    "characterAds": 3,
+    "findings": 10,
+    "headline": "A level flat, a quiet terrace and one Companion Core.",
+    "overview": "The 29-stop tour gives Wilfred's two-client work, Anwen's cooking and terrace care, and nine-year-old Petra's reading and creativity distinct purposes. The geographic route and the day outline are coherent; later seasons and weekend examples need not occur on installation day. Both contact sheets support the chosen rooms and major props. The main copy correction is pervasive agent identity language. File destinations, backup access, reading voices and connected clients need scoped setup verification. All 23 detail objects were reviewed, including hidden steps/fact; current More UI displays before/after only. This is an editorial audit of authored scripts and captured UI, not operating-app or audiovisual approval.",
+    "nextUpdate": [
+      "Remove both agent identity/personality fields and all persona prose, including hidden detail steps/fact, profiles, day lines, dialogue and notes; preserve human/product names and stable IDs.",
+      "Keep the supplied lease/letter inputs and human checks. Correct the Nextcloud-only note and scope any local-model claim to the actual chosen backend.",
+      "Clarify configured Duplicati source/USB job, connected Koodo library/voice, AudioMass export/save handoff and Logseq graph destination with concise task-specific wording or notes.",
+      "Keep Baikal's existing server/client explanation, clarify intentional vault sharing and programmed NFC completion, and preserve internet/chat/camera disclosures.",
+      "Align closing copy with the fixed Core CTA and replace the blanket catalog-QA claim with accurate sample-media/review provenance.",
+      "Parent should reconcile the reviewed cost-reference inclusion of the shared Core Hall with the unit-only method; do not turn the historical construction illustration into a property-price or household-income claim.",
+      "After authorized copy changes, parent should regenerate the exact ten cuts, three ads and film timing from current text, carrying actual per-part notes/chips. Preserve scenes, poses, interactions and detail-panel presence."
+    ]
+  }
+]

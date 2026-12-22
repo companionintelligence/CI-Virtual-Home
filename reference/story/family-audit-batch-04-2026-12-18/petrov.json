@@ -1,0 +1,565 @@
+{
+  "family": "petrov",
+  "home": "Newcrest House",
+  "sourceHome": "newcrest",
+  "overview": "Reviewed the 23-stop family source, operational character records, dialogue/notes/closing, bake, Newcrest house/plan, relevant catalog/media and packages, ten derived cuts, two character ads, eight film selections and supplied desktop/mobile captures. Elena's project work and Nikolai's household care fit their stated roles; one-year-old Mila participates as a supervised child and music listener. Recommendations concern agent identities, one model-location claim, configured calendar/lamp/reminder assumptions, the digital form of old recordings, a stale desk annotation and the closing destination. Reasonable setup, nap and separate family moments are preserved.",
+  "strengths": [
+    "Elena, 34, has credible project-manager tasks: reviewing a launch schedule and checking a status draft. Nikolai, 36, has purposeful shopping, pantry, cooking, photos and garden tasks alongside caring for Mila.",
+    "Mila crawling after a parent, pressing a button while held, and drumming while Nikolai plays music are plausible family moments. The first-run header is a phase label; no attribution defect follows from an absent member field there.",
+    "Grocy pantry counts and the shared KitchenOwl list have separate stated jobs. Companion Planning time blocks and the Planka task board are also explicitly separate manual steps, without promised synchronization.",
+    "The full-size desk images and house data support the loft work captions. The sofa, daybed, island, downstairs TV, crib, floor lamp, toy box, willow bed and side deck are credible settings; they are not functioning app demonstrations.",
+    "The family recipe and grandmother's recording are authored details, not inferred cultural biography. The story is affectionate without assigning work or care by stereotype.",
+    "Elena cancels the trial on the provider's site; Wallos is not said to cancel it. Own-file Jellyfin/mStream use, typed agent inputs, adult review and existing chat-service disclosures are useful boundaries."
+  ],
+  "sources": [
+    {
+      "label": "Hermes provider/model selection",
+      "url": "https://raw.githubusercontent.com/NousResearch/hermes-agent/main/README.md",
+      "verifies": "Provider/model selection is configurable. Combined with the CI package's local/backend and optional provider wiring, this supports possibilities, not proof of Nikolai's selected local model."
+    },
+    {
+      "label": "Nextcloud Calendar sharing",
+      "url": "https://docs.nextcloud.com/server/latest/user_manual/en/groupware/calendar.html",
+      "verifies": "Calendar is an app with configured sharing and client synchronization. Does not establish this household's Calendar app, permissions or Elena's phone setup."
+    },
+    {
+      "label": "Home Assistant light integration",
+      "url": "https://www.home-assistant.io/integrations/light/",
+      "verifies": "Light control depends on a hardware integration, with attributes such as brightness depending on the device. A rendered floor lamp is not proof of a compatible dimmable light or a local control path."
+    },
+    {
+      "label": "Wallos reminders",
+      "url": "https://github.com/ellite/Wallos",
+      "verifies": "Subscription tracking and configurable notification methods are supported. Does not prove a recorded trial, reminder delivery, provider cancellation or savings."
+    },
+    {
+      "label": "mStream music files",
+      "url": "https://github.com/IrosTheBeggar/mStream",
+      "verifies": "The server uses a supplied music directory and browser/app playback. Does not digitise an analogue cassette or establish that these family recordings were imported."
+    },
+    {
+      "label": "HortusFox plant records",
+      "url": "https://github.com/danielbrendel/hortusfox-web",
+      "verifies": "Plant photos, notes, logs, locations and care tracking support the gardening vignette. Does not demonstrate a Memos integration, watering sensor or successful photo upload."
+    },
+    {
+      "label": "Joplin Server clients and usage",
+      "url": "https://raw.githubusercontent.com/laurent22/joplin/dev/packages/server/README.md",
+      "verifies": "Server synchronizes separate Joplin clients and distinguishes business/organisation licensing. Does not prove client setup or determine the unspecified committee call's licensing context."
+    }
+  ],
+  "findings": [
+    {
+      "id": "petrov-01",
+      "priority": "P1",
+      "location": "Companion records; ftue-pick/hello; kitchen-barley; loft-nettle; author notes; cuts 03/06 and film",
+      "issue": "Two personal agent names and personality arrays remain. Names also appear in setup, greeting dialogue, draft captions and an author note. Generic UI Agent labels do not remove those source identities. Stable legacy route IDs are separate from public personas.",
+      "recommendation": "Remove companion name/personality fields and replace identity references with 'the agent', retaining Hermes and Companion Memory as products. Preserve functional jobs, voice/runtime/memory/limits, approval/speaker IDs and human checks. Keep named family setup participation and all beat IDs.",
+      "evidence": [
+        "content/families/petrov.json:28",
+        "content/families/petrov.json:31",
+        "content/families/petrov.json:50",
+        "content/families/petrov.json:53",
+        "content/families/petrov.json:220",
+        "content/families/petrov.json:252",
+        "content/families/petrov.json:361",
+        "content/families/petrov.json:528",
+        "content/families/petrov.json:911",
+        "reference/story/family-audit-batch-04-2026-12-18/script-snapshot.json:1605",
+        "reference/story/family-audit-batch-04-2026-12-18/script-snapshot.json:1693"
+      ]
+    },
+    {
+      "id": "petrov-02",
+      "priority": "P2",
+      "location": "kitchen-barley model wording; preserve loft-nettle's explicit context boundary",
+      "issue": "The shopping caption specifically attributes inference to the Core's local model. The package can support local inference and optional external providers; no household setting was verified. Nikolai supplying meals and manually adding the checked draft to KitchenOwl is already clear. Elena's separate five-point/connected-Memory premise need not be recast as automatic employer-file access.",
+      "recommendation": "Keep the supplied meals, draft, human check and manual list entry; omit or qualify the model-location claim unless the local route is established. Preserve Elena's typed points, explicit chosen Memory connection and manual send. Retain chat-service disclosures and do not imply automatic cross-app access or zero network traffic.",
+      "evidence": [
+        "content/families/petrov.json:361",
+        "content/families/petrov.json:528",
+        "content/story/catalog-apps.json:419",
+        "../CI-Marketplace/apps/ci-hermes/config.json:15",
+        "../CI-Marketplace/apps/ci-hermes/config.json:30"
+      ]
+    },
+    {
+      "id": "petrov-03",
+      "priority": "P2",
+      "location": "living-week; derived cut 10",
+      "issue": "Nextcloud can support the family calendar, but a Server install alone does not establish Calendar app setup, sharing and phone synchronization. The inspected package describes Calendar as an extension and does not establish these family settings. This is a configuration question, not a product failure.",
+      "recommendation": "Describe the already shared family calendar and Elena's configured phone client, or briefly qualify those prerequisites. Keep Nikolai entering the event himself, the Saturday story-hour example and the existing iCloud calendar-task comparison.",
+      "evidence": [
+        "content/families/petrov.json:607",
+        "../CI-Marketplace/apps/nextcloud/metadata/description.md:11",
+        "../CI-Marketplace/apps/nextcloud/docker-compose.json:6",
+        "reference/story/family-audit-batch-04-2026-12-18/script-snapshot.json:1811",
+        "/home/liam/Desktop/Featured family script review/Batch 04 - 2026-12-18/screenshots/petrov/frames.json:1131"
+      ]
+    },
+    {
+      "id": "petrov-04",
+      "priority": "P2",
+      "location": "nursery-nap; cut 04; selected film",
+      "issue": "The cot and floor lamp are supported by the scene. Local dimming still requires a compatible dimmable light and a configured local integration/scene. The package supplies Home Assistant/Matter services but not proof of this lamp's connection; direct USB/Bluetooth/D-Bus access is not enabled by default. The existing 'of its own' account wording is appropriately scoped.",
+      "recommendation": "Keep Nikolai dimming a lamp as Mila settles. Qualify it as an already configured compatible local light/scene, preserving the distinction between Home Assistant's account and any device service. Do not invent Zigbee hardware or call the configuration unverified state an app defect.",
+      "evidence": [
+        "content/families/petrov.json:803",
+        "content/families/petrov.json:912",
+        "content/story/catalog-apps.json:1277",
+        "../CI-Marketplace/apps/home-assistant/docker-compose.json:15",
+        "../CI-Marketplace/apps/home-assistant/metadata/description.md:18",
+        "content/houses/newcrest.json:1137",
+        "reference/story/family-audit-batch-04-2026-12-18/script-snapshot.json:1633",
+        "/home/liam/Desktop/Featured family script review/Batch 04 - 2026-12-18/screenshots/petrov/frames.json:1536"
+      ]
+    },
+    {
+      "id": "petrov-05",
+      "priority": "P2",
+      "location": "nursery-songs recording handoff",
+      "issue": "The toy box is present, and the body clearly makes Nikolai the music operator and Mila the listener/drummer. 'Songs from old family tapes through mStream' leaves their digital form unstated. mStream streams files; the inspected package maps a music folder, not an analogue tape-capture integration.",
+      "recommendation": "Say Nikolai plays digitised files from the family recordings already added to mStream's music folder. Keep the grandmother's recorded voice and Mila drumming; preserve her existing attribution as the scene's subject. Add no tape-deck control, automatic digitisation or new family history.",
+      "evidence": [
+        "content/families/petrov.json:766",
+        "content/houses/newcrest.json:1099",
+        "content/families/petrov.bake.json:29",
+        "../CI-Marketplace/apps/mstream/docker-compose.json:31",
+        "../CI-Marketplace/apps/mstream/metadata/description.md:1",
+        "/home/liam/Desktop/Featured family script review/Batch 04 - 2026-12-18/screenshots/petrov/frames.json:1455"
+      ]
+    },
+    {
+      "id": "petrov-06",
+      "priority": "P3",
+      "location": "First author note about living-vault; caption itself is correct",
+      "issue": "Author notes locate living-vault at the main-floor writing desk. The bake resolves it at l3, and full frame 16 shows the same loft desk as the weekly update. The caption already says 'Back at the loft desk', explicitly cueing the return; neither the caption nor scene needs relocation.",
+      "recommendation": "Correct only the stale annotation to the captured loft location. Retain the existing return wording, beat/chapter IDs, desk anchor and camera. Do not rename rooms or introduce a second device to rationalize the note.",
+      "evidence": [
+        "content/families/petrov.json:646",
+        "content/families/petrov.json:907",
+        "content/families/petrov.bake.json:26",
+        "content/houses/newcrest.json:2421",
+        "/home/liam/Desktop/Featured family script review/Batch 04 - 2026-12-18/screenshots/petrov/frames.json:1212"
+      ]
+    },
+    {
+      "id": "petrov-07",
+      "priority": "P2",
+      "location": "living-renewals reminder setup",
+      "issue": "The existing manual cancellation on the provider's site is accurate. The successful reminder presumes that Elena recorded the trial/date and configured a delivery method; the local package explicitly asks users to set notification settings. Those household settings were not verified. No savings amount or automatic cancellation is claimed.",
+      "recommendation": "Anchor the reminder in a trial she recorded and an enabled reminder channel, or qualify it as the intended configured use. Keep Elena checking the date and cancelling at the provider. Do not imply subscription discovery, universal local notification delivery or savings.",
+      "evidence": [
+        "content/families/petrov.json:690",
+        "content/story/catalog-apps.json:2930",
+        "../CI-Marketplace/apps/wallos/metadata/description.md:33",
+        "/home/liam/Desktop/Featured family script review/Batch 04 - 2026-12-18/screenshots/petrov/frames.json:1293"
+      ]
+    },
+    {
+      "id": "petrov-08",
+      "priority": "P2",
+      "location": "closing.body and existing CTA",
+      "issue": "Closing.body invites choosing apps in the Hub store, but its authored button opens the Core hardware page. This is a copy/destination mismatch even without any price or privacy promise.",
+      "recommendation": "Make the final invitation lead to seeing Companion Core through the existing button. Keep app exploration in existing app links, retain the CTA label/destination and leave the signoff to the engine.",
+      "evidence": [
+        "content/families/petrov.json:900",
+        "content/families/petrov.json:902"
+      ]
+    }
+  ],
+  "stops": [
+    {
+      "id": "ftue-delivery",
+      "verdict": "Keep",
+      "characterFit": "Nikolai carrying the parcel, Mila crawling after him and Elena clearing a place is plausible family cooperation.",
+      "appFit": "Arrival, not an app claim.",
+      "sceneFit": "Frame 01 shows the entry/kitchen route; people and parcel movement are narrated.",
+      "issue": "No age or attribution contradiction.",
+      "recommendation": "Preserve the warm named setup participation; no rendered humans or animation are required.",
+      "findings": []
+    },
+    {
+      "id": "ftue-unbox",
+      "verdict": "Keep",
+      "characterFit": "Elena and Nikolai share unpacking.",
+      "appFit": "The established Core/cable/guide/recovery-drive inventory fits.",
+      "sceneFit": "Frame 02 shows the kitchen shelf and Core.",
+      "issue": "No editorial contradiction; unpacking remains narrated.",
+      "recommendation": "Keep the existing task and named parents.",
+      "findings": []
+    },
+    {
+      "id": "ftue-plug-in",
+      "verdict": "Keep",
+      "characterFit": "Elena holds Mila for a supervised button press; Mila does not operate an app.",
+      "appFit": "Uses the established startup sequence.",
+      "sceneFit": "Frame 03 shows the shelf Core, not an animated parent/baby interaction.",
+      "issue": "No need to anonymise this reasonable first-run moment.",
+      "recommendation": "Keep the parent-supported participation and Core Wi-Fi sequence.",
+      "findings": []
+    },
+    {
+      "id": "ftue-join",
+      "verdict": "Keep",
+      "characterFit": "Elena handles phone Wi-Fi setup.",
+      "appFit": "Core network precedes home-network selection.",
+      "sceneFit": "Frame 04 and phone rows provide setup context.",
+      "issue": "Illustrated steps do not prove a live network connection.",
+      "recommendation": "Keep the ordered example and named operator.",
+      "findings": []
+    },
+    {
+      "id": "ftue-pick",
+      "verdict": "Revise",
+      "characterFit": "The parents choose tools for their household tasks.",
+      "appFit": "Hermes, KitchenOwl and Nextcloud have later purposes.",
+      "sceneFit": "Frame 05 shows the Core and illustrative Hub list.",
+      "issue": "The body includes personal agent names.",
+      "recommendation": "Remove only the naming/persona wording; preserve Elena and Nikolai choosing the same apps and the internet note.",
+      "findings": [
+        "petrov-01"
+      ]
+    },
+    {
+      "id": "ftue-hello",
+      "verdict": "Revise",
+      "characterFit": "Elena's first message is appropriate.",
+      "appFit": "Hermes messaging fits, with the existing channel disclosure.",
+      "sceneFit": "Frame 06 visibly retains the named title/body beside the kitchen Core.",
+      "issue": "Agent identity remains in title, body and greeting.",
+      "recommendation": "Use 'the agent' and a generic greeting, retaining human names and the existing owner/speaker IDs.",
+      "findings": [
+        "petrov-01"
+      ]
+    },
+    {
+      "id": "kitchen-shelf",
+      "verdict": "Keep",
+      "characterFit": "Nikolai backing up playground photos fits life with Mila.",
+      "appFit": "Immich fits selected phone-photo backup.",
+      "sceneFit": "Frame 07 shows the shelf Core; the phone backup is narrated.",
+      "issue": "No automatic transfer of the whole Google Photos history or family-wide sharing is promised.",
+      "recommendation": "Keep the current-photo backup task and startup note; selected albums/account setup are premises, not a demonstrated migration.",
+      "findings": []
+    },
+    {
+      "id": "kitchen-lemons",
+      "verdict": "Keep",
+      "characterFit": "Elena adds an item while Nikolai checks stock: both adults have clear roles.",
+      "appFit": "KitchenOwl lists and Grocy inventory are sensible separate uses.",
+      "sceneFit": "Frame 08 shows the island; the upstairs contribution is narrated.",
+      "issue": "No automatic synchronization between the two apps is stated.",
+      "recommendation": "Keep the manual list/stock distinction and existing AnyList mapping. Existing with-app support permits naming KitchenOwl without metadata changes.",
+      "findings": []
+    },
+    {
+      "id": "kitchen-barley",
+      "verdict": "Revise",
+      "characterFit": "Nikolai supplies meals and checks the draft while breakfast cools.",
+      "appFit": "Hermes drafting and manual KitchenOwl entry fit; model routing is unknown.",
+      "sceneFit": "Frame 09 shows the range, not a real generated list.",
+      "issue": "Personal identity and an unverified local-model assertion remain.",
+      "recommendation": "Use the generic agent, keep supplied meals/check/manual entry and retain the chat-service note; scope model-location wording.",
+      "findings": [
+        "petrov-01",
+        "petrov-02"
+      ]
+    },
+    {
+      "id": "kitchen-recipe",
+      "verdict": "Keep",
+      "characterFit": "Nikolai manually preserving his mother's recipe for Elena is warm and specific.",
+      "appFit": "BookStack books/pages suit a family cookbook.",
+      "sceneFit": "Frame 10 shows kitchen/fridge context; the stained card is narrated.",
+      "issue": "The text says he copies it, not that the app reads a physical card.",
+      "recommendation": "Keep the manual transcription and Confluence wiki-task mapping; infer no nationality or extra family biography.",
+      "findings": []
+    },
+    {
+      "id": "loft-plan",
+      "verdict": "Keep",
+      "characterFit": "A project manager adjusting tasks after an earlier review date is a strong fit.",
+      "appFit": "Planning time blocks and Planka board moves have distinct jobs.",
+      "sceneFit": "Frame 11 shows the actual loft sofa.",
+      "issue": "No automatic cross-app schedule update is claimed.",
+      "recommendation": "Keep Elena checking her time and moving tasks herself; do not introduce an integration or single-file storage claim.",
+      "findings": []
+    },
+    {
+      "id": "loft-paper",
+      "verdict": "Keep",
+      "characterFit": "The parents finding a household utility bill is plausible.",
+      "appFit": "Paperless-ngx fits searching previously supplied/tagged scans.",
+      "sceneFit": "Frame 12 shows the loft daybed; no scanner/document search is displayed.",
+      "issue": "The gas bill is found, so the caption has a payoff. Acceptance for a permit is not established.",
+      "recommendation": "Keep the retrieved family bill and configured tagging premise; check its date/requirements before any submission claim. Narrow 'reads every page' if reusing capability text.",
+      "findings": []
+    },
+    {
+      "id": "loft-nettle",
+      "verdict": "Revise",
+      "characterFit": "Elena supplies five points and reviews/sends her own weekly status note.",
+      "appFit": "Explicit connected Memory is a valid chosen-context premise; no automatic employer-file import is stated.",
+      "sceneFit": "Full frame 13 confirms the loft writing desk; typing/output remain narrated.",
+      "issue": "Named agent identity remains.",
+      "recommendation": "Use 'the agent', retaining typed inputs, explicit Memory connection and human send; do not broaden access or privacy claims.",
+      "findings": [
+        "petrov-01"
+      ]
+    },
+    {
+      "id": "loft-files",
+      "verdict": "Keep",
+      "characterFit": "Elena filing a new household warranty is practical.",
+      "appFit": "Nextcloud files suit storing and finding the document.",
+      "sceneFit": "Frame 14 shows the loft desk.",
+      "issue": "No automatic warranty retrieval, validity decision or backup is promised.",
+      "recommendation": "Keep the manual save and Dropbox file-task comparison.",
+      "findings": []
+    },
+    {
+      "id": "living-week",
+      "verdict": "Verify",
+      "characterFit": "Nikolai sharing a child-friendly story-hour plan with Elena fits the family.",
+      "appFit": "Nextcloud Calendar supports this with app/sharing/client setup.",
+      "sceneFit": "Frame 15 shows the main-floor sofa; Mila and the phones are narrated.",
+      "issue": "Phone synchronization and sharing settings remain unverified.",
+      "recommendation": "Briefly establish an already shared calendar and configured phone sync, preserving the iCloud task mapping.",
+      "findings": [
+        "petrov-03"
+      ]
+    },
+    {
+      "id": "living-vault",
+      "verdict": "Keep",
+      "characterFit": "Elena changing a childcare-portal password and saving it is appropriate.",
+      "appFit": "VaultWarden stores the credential; the portal password change is a separate human action.",
+      "sceneFit": "Full frame 16 and bake place the view at the loft desk, matching 'Back at the loft desk'.",
+      "issue": "The caption works; author notes wrongly locate this stop on the main floor.",
+      "recommendation": "Keep the action and return cue; correct only the stale annotation. Do not imply the vault changes the external portal itself.",
+      "findings": [
+        "petrov-06"
+      ]
+    },
+    {
+      "id": "living-renewals",
+      "verdict": "Verify",
+      "characterFit": "Elena deciding whether to keep a trial is plausible household administration.",
+      "appFit": "Wallos fits reminders for recorded subscriptions; cancellation stays with Elena/provider.",
+      "sceneFit": "Frame 17 shows the fireplace/living room, not a notification or cancellation screen.",
+      "issue": "Recorded trial/date and reminder delivery are unverified.",
+      "recommendation": "Scope the reminder to her entered trial and enabled channel; retain manual provider cancellation and no savings figure.",
+      "findings": [
+        "petrov-07"
+      ]
+    },
+    {
+      "id": "living-film",
+      "verdict": "Keep",
+      "characterFit": "Elena has leisure as well as work and care tasks.",
+      "appFit": "Jellyfin fits streaming the family's own video files to a compatible client.",
+      "sceneFit": "Frame 18 shows the garden-level family-room TV as stated.",
+      "issue": "No subscription catalog access or performance claim is made; the screen does not prove playback.",
+      "recommendation": "Keep owned-file wording and the Plex task comparison; avoid expanding capability copy into every possible screen.",
+      "findings": []
+    },
+    {
+      "id": "nursery-songs",
+      "verdict": "Revise",
+      "characterFit": "Mila is the listener/drummer; Nikolai is explicitly the music operator.",
+      "appFit": "mStream fits existing music files, with their digital form needing clarity.",
+      "sceneFit": "Full frame 19 shows the actual toy box.",
+      "issue": "Old tapes are referenced without the digital-file handoff; this is not a baby-operates-software finding.",
+      "recommendation": "Name previously digitised family recordings in the music library and preserve Mila drumming and the recorded grandmother's voice.",
+      "findings": [
+        "petrov-05"
+      ]
+    },
+    {
+      "id": "nursery-nap",
+      "verdict": "Verify",
+      "characterFit": "Nikolai dimming a light as Mila settles is a sensible care routine.",
+      "appFit": "Home Assistant can control a configured compatible dimmable light.",
+      "sceneFit": "Full frame 20 shows the crib and floor lamp; no live dimming is demonstrated.",
+      "issue": "The local light integration/scene is unverified, not a product defect.",
+      "recommendation": "Keep the nap scene and bounded account wording, with a concise configured-light premise.",
+      "findings": [
+        "petrov-04"
+      ]
+    },
+    {
+      "id": "garden-beds",
+      "verdict": "Keep",
+      "characterFit": "Nikolai's observation, watering and record keeping are coherent household interests.",
+      "appFit": "Memos quick notes and HortusFox plant/photo history are distinct manual records.",
+      "sceneFit": "Frame 21 shows the willow/garden-bed setting.",
+      "issue": "No automatic transfer, plant identification or watering sensor is claimed.",
+      "recommendation": "Keep the manual note/photo sequence and existing Google Keep mapping; do not invent a plant species or integration.",
+      "findings": []
+    },
+    {
+      "id": "garden-deck",
+      "verdict": "Keep",
+      "characterFit": "Elena taking a committee call and continuing her notes is plausible; the committee's type is unspecified.",
+      "appFit": "Joplin Server supports synchronization between separate Joplin clients.",
+      "sceneFit": "Full frame 22 shows the side deck; note-taking devices are narrated.",
+      "issue": "No server failure is evidenced. The caption could identify the separate client more clearly.",
+      "recommendation": "Keep the task and Evernote mapping; name the Joplin client separately if refining copy. Check applicable Server terms if organisational use is intended, without inferring a business from her job title.",
+      "findings": []
+    },
+    {
+      "id": "outro-street",
+      "verdict": "Keep",
+      "characterFit": "Mila asleep, saved playground moments and a found household bill give a coherent family payoff.",
+      "appFit": "No new app operation is introduced.",
+      "sceneFit": "Frame 23 shows the exterior; the nursery really is downstairs.",
+      "issue": "No first-run/outro attribution problem. The separate closing-body destination needs revision.",
+      "recommendation": "Keep the quiet family close and named people; align the final invitation with the Core button.",
+      "findings": []
+    }
+  ],
+  "videos": [
+    {
+      "number": 1,
+      "id": "petrov-scene-01-kitchen-shelf",
+      "verdict": "Keep",
+      "issue": "The parent/photo-backup task fits, and the startup note is present in the exact part.",
+      "recommendation": "Keep Immich/Google Photos task scope, startup note, Core end and scripted disclosures; promise no automatic archive migration or sharing.",
+      "findings": []
+    },
+    {
+      "number": 2,
+      "id": "petrov-scene-02-loft-paper",
+      "verdict": "Keep",
+      "issue": "The saved gas-bill search has a concrete actor, purpose and found-document payoff.",
+      "recommendation": "Keep the daybed/Paperless archive example and download end; make no eligibility or scanner-integration promise.",
+      "findings": []
+    },
+    {
+      "number": 3,
+      "id": "petrov-scene-03-loft-nettle",
+      "verdict": "Revise",
+      "issue": "The part retains a personal agent name; its chat-service note and chosen Memory context are present.",
+      "recommendation": "Use the generic agent, preserve typed points/review/send and actual product names. Keep the existing Core end and attribution.",
+      "findings": [
+        "petrov-01"
+      ]
+    },
+    {
+      "number": 4,
+      "id": "petrov-scene-04-nursery-nap",
+      "verdict": "Verify",
+      "issue": "The nap routine fits; the local light connection is a configured possibility, not established by the crib/lamp image.",
+      "recommendation": "Retain the scene and Google Home mapping while briefly qualifying compatible local light setup. Keep the download end and no energy-saving claim.",
+      "findings": [
+        "petrov-04"
+      ]
+    },
+    {
+      "number": 5,
+      "id": "petrov-scene-05-kitchen-lemons",
+      "verdict": "Keep",
+      "issue": "Two parents use two tools for distinct list and pantry jobs; no automatic sync is stated.",
+      "recommendation": "Keep KitchenOwl/Grocy's manual roles, existing AnyList mapping and Core end. Preserve with-app metadata without unrelated comparisons.",
+      "findings": []
+    },
+    {
+      "number": 6,
+      "id": "petrov-scene-06-kitchen-barley",
+      "verdict": "Revise",
+      "issue": "Named agent and specific local-model wording remain; the exact part preserves the channel disclosure.",
+      "recommendation": "Use 'the agent', scope inference location and retain meals/check/manual KitchenOwl entry, existing note, download end and product attribution.",
+      "findings": [
+        "petrov-01",
+        "petrov-02"
+      ]
+    },
+    {
+      "number": 7,
+      "id": "petrov-scene-07-kitchen-recipe",
+      "verdict": "Keep",
+      "issue": "Manual recipe transcription and later family use fit BookStack and Nikolai.",
+      "recommendation": "Keep the recorded family detail and Confluence wiki-task mapping, Core end and scripted disclosure; add no automatic card-reading capability.",
+      "findings": []
+    },
+    {
+      "number": 8,
+      "id": "petrov-scene-08-loft-plan",
+      "verdict": "Keep",
+      "issue": "The earlier review motivates Elena checking time blocks and manually moving board tasks.",
+      "recommendation": "Keep both declared apps, Trello task scope, download end and no automatic Planning/Planka synchronization claim.",
+      "findings": []
+    },
+    {
+      "number": 9,
+      "id": "petrov-scene-09-loft-files",
+      "verdict": "Keep",
+      "issue": "The warranty-save example is specific and appropriate; there is no automatic coverage judgment.",
+      "recommendation": "Keep Nextcloud/Dropbox file-task comparison, Core end and manual save; do not reframe this as a backup or guarantee.",
+      "findings": []
+    },
+    {
+      "number": 10,
+      "id": "petrov-scene-10-living-week",
+      "verdict": "Verify",
+      "issue": "The family-calendar task fits but presumes sharing and phone sync setup.",
+      "recommendation": "Briefly establish the configured shared calendar/client, preserving Nextcloud/iCloud task scope, download end and scripted disclosure.",
+      "findings": [
+        "petrov-03"
+      ]
+    }
+  ],
+  "derivedAds": [
+    {
+      "id": "petrov-elena",
+      "verdict": "Keep",
+      "issue": "The household utility-bill search fits Elena and gives the titled payoff. The daybed is contextual rather than a Paperless screen.",
+      "recommendation": "Keep the prior-scan/search result, existing archive-task chips and See Companion Core CTA; do not certify permit acceptance or a live app operation.",
+      "findings": []
+    },
+    {
+      "id": "petrov-nikolai",
+      "verdict": "Keep",
+      "issue": "Playground photos fit Nikolai's care routine; his phone backup does not itself demonstrate migration or family-sharing settings.",
+      "recommendation": "Keep the current-photo backup and source startup note with existing chips, disclosures and Core CTA. Do not infer missing renderer notes from abbreviated ad metadata.",
+      "findings": []
+    }
+  ],
+  "filmReview": {
+    "verdict": "Revise",
+    "issue": "The 97.283-second plan selects eight beats: delivery, plug-in, hello, photos, gas bill, weekly update, nursery nap and exterior close. It includes both parents and Mila in suitable roles. The greeting/update retain personal agent identities; the nap's local light connection is unverified. Setup and naptime are reasonable scenes, not attribution or app-defect findings.",
+    "recommendation": "Preserve all eight selections and the warm setup/nap/close. Apply generic-agent and configured-light wording, align the final Core invitation, and retain per-part notes/chips and existing disclosures. Parent-owned regeneration and later audiovisual review are separate from this script audit."
+  },
+  "closingReview": {
+    "verdict": "Revise",
+    "issue": "The street caption works, but closing.body sends readers to the Hub store while its actual button opens Companion Core.",
+    "recommendation": "Lead to the existing See Companion Core button with the family benefit, retaining the label/destination and engine-added signoff. Keep app exploration in existing links."
+  },
+  "nextUpdate": [
+    "Remove both personal agent identity/personality records and prose references, including the hidden author note. Preserve operational settings, stable IDs, actual software names and warm named family setup.",
+    "Scope the shopping draft's local-model assertion; retain supplied meals, human review/manual list entry, Elena's typed points and explicit chosen Memory context.",
+    "Qualify shared-calendar phone sync, local nursery-light control and Wallos reminders as configured uses. Do not call untested household configuration a product failure.",
+    "Clarify that the old family recordings are already digitised music files, keeping Nikolai as operator and Mila as the scene's subject.",
+    "Correct the stale living-vault annotation; its loft caption and captured desk already agree. Leave scene paths and furniture unchanged.",
+    "Align closing.body with the existing Core button. Keep sound photo, recipe, warranty, planning, film and garden examples scoped to their actual tasks.",
+    "Parent can later regenerate the ten cuts, two ads, film plan and timing from approved copy. No new independent master or operating-app demonstration is established by those plans."
+  ],
+  "limits": [
+    "Only this assigned Batch 04 Petrov audit JSON was written during phase two. Production Petrov source, bake, house/plan, apps, scenes, controls, shared code, captures and generated material were not edited. Moreau copy/resolutions were frozen before this audit; parent owns later integration/refinements.",
+    "Read the authored source and bake, Newcrest house/plan, relevant catalog/app-media, and targeted sibling packages. This older family has no individual profile bios, family day outline or per-beat detail panels; the full story, jobs/limits, ages/roles, dialogue, chapter sequence and all author notes were reviewed.",
+    "Inspected both complete 23-stop sheets: /home/liam/Desktop/Featured family script review/Batch 04 - 2026-12-18/contact-sheets/petrov-desktop.jpg and petrov-mobile.jpg.",
+    "Inspected full frames under /home/liam/Desktop/Featured family script review/Batch 04 - 2026-12-18/screenshots/petrov/: 13-desktop.jpg, 16-desktop.jpg, 19-mobile.jpg, 20-desktop.jpg and 22-mobile.jpg. These directly support the loft-desk annotation finding, toy-box context and cot/lamp setting.",
+    "Read frames.json: all 46 base desktop/mobile views are shown, with no recorded horizontal overflow or target overlap, no demo pins and no More panels. This supports those captured 1280x720/390x844 layouts, not every pose, hidden mesh, transition, real app or release. Editorial Keep does not certify geometry or operation.",
+    "No rendered humans are required. Phones, typing, family members and app tasks may be narrated offscreen. The captured toy box, lamp, desk and TV do not demonstrate playback, dimming, messages, document retrieval, backup or synchronization.",
+    "First-run and outro are excluded from household-doer rules. Named family cooperation and Mila's supported button press are kept; no object-led/anonymised setup rewrite is recommended.",
+    "Used the corrected script-snapshot with exact per-part notes/chips. Immich's startup note and the agent chat-service notes are present. With-app software is declared in source and visible in relevant tour cards; abbreviated ad fields are not evidence of missing renderer qualifications.",
+    "All ten derived plans and both current character ads were reviewed. Cuts run about 15.07–17.87 seconds, not independent voiced 18-second UnCloud masters. The eight-part film plan is 97.283 seconds; bake durations are estimated and voiceSha is null. No audio/video master was watched, rendered or approved.",
+    "Batch 04 existing-media.json was an empty array at review time. This records the supplied local-media inventory, not a global search for media elsewhere.",
+    "Seven targeted primary sources and relevant package settings support feature classes and configuration boundaries. No live apps, accounts, lamps, notification channels, provider selections or phone clients were tested. Local package files and dated catalog metadata are not proof of the household's installed version.",
+    "Home Assistant's compatible local light/integration, Nextcloud Calendar/sharing/client setup and Wallos reminder configuration remain Verify. Joplin uses separate clients; the committee's type and applicable Server terms are unspecified, so no business entitlement or licence violation was inferred from Elena's profession.",
+    "Accepted catalog media include sample Memory/Planning views, an Immich welcome page, a Home Assistant welcome page and a HortusFox dashboard; these are not this family's sessions. Other relevant app shots are absent/rejected. There are no dedicated app/prop demonstrations in these homes.",
+    "Existing app/service mappings only were considered. No total-free promise, savings figure, cloud-free optional-service claim, employer-file access, inferred nationality/cuisine or additional family history is recommended. The recipe and grandmother recording are already authored facts.",
+    "The scenes are separate family moments: breakfast, playground photos, work, an afternoon off, a future Saturday event and naptime need not occur in one uninterrupted day. Mila's badge at nursery-songs identifies the subject, while the body names Nikolai as the music operator."
+  ]
+}

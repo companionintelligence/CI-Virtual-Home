@@ -1,0 +1,146 @@
+[
+  {
+    "family": "brennan-hollin",
+    "surname": "Brennan",
+    "home": "Stone Gable House",
+    "stops": 26,
+    "stopVerdicts": {
+      "Keep": 18,
+      "Revise": 5,
+      "Verify": 3
+    },
+    "sceneScripts": 10,
+    "sceneScriptVerdicts": {
+      "Verify": 3,
+      "Keep": 6,
+      "Revise": 1
+    },
+    "characterAds": 4,
+    "findings": 5,
+    "headline": "Two studies, a wisteria porch and one Companion Core.",
+    "overview": "Reviewed all 26 authored stops, profiles, dialogue, day outline and closing; all 10 supplied derived scene cuts; all four character ads; and the eight-part, estimated 86.286-second family film selection. The same Sally/John/Steve/Jean family has a credible alternate-home story: consultancy work, software work, school projects and shared leisure fit the existing rooms. The principal copy fixes are the remaining named agent personas, an ambiguous review-versus-saving sequence, an inherited n8n locality claim and Jean’s missing established musical interests. Both complete desktop/mobile contact sheets and ten relevant full frames were inspected. Verdicts are editorial judgments, independent of capture automation statuses; the captures show contextual scenery and captions, not operating applications.",
+    "nextUpdate": [
+      "Remove source agent names/personality fields and all related prose, instructions and greeting text; propagate the same approved words to Sally’s ad, derived cut 03 and selected film segments (brennan-hollin-01).",
+      "Align agent jobs, limits and scene details around proposed text, human review, then saving; retain Sally’s decision and John’s title correction (brennan-hollin-03).",
+      "Scope n8n’s capability/fact to locally running workflows; keep its current short caption free of blanket locality or unverified integration claims (brennan-hollin-04).",
+      "Add Jean’s established teaching/performing interest at biography level, using Friday if the recital is mentioned. Preserve the independent school-fair, notes, art and quiz stories (brennan-hollin-02).",
+      "Correct the upstairs workstation annotation to the captured shared vanity surface. Preserve apps, room/prop anchors, camera paths and interactions (brennan-hollin-05).",
+      "Carry unresolved Steam TV/device, n8n workflow, Wallos notification and Frigate camera configuration questions as Verify. Use the existing copy as an illustrative scenario until stronger configuration evidence is supplied; do not run real apps to finish this audit.",
+      "Recheck affected derived text and captions when a later copy update occurs. Keep all 26 stop rows, 10 derived-cut rows and four ad rows; no screenshot recapture, shared-file edit, build or render is requested by this report."
+    ]
+  },
+  {
+    "family": "brennan-merrow",
+    "surname": "Brennan",
+    "home": "Split-Level Family House",
+    "stops": 28,
+    "stopVerdicts": {
+      "Keep": 19,
+      "Revise": 5,
+      "Verify": 4
+    },
+    "sceneScripts": 10,
+    "sceneScriptVerdicts": {
+      "Keep": 8,
+      "Revise": 2
+    },
+    "characterAds": 4,
+    "findings": 8,
+    "headline": "One Companion Core, one kitchen whiteboard, and two teens sharing a room.",
+    "overview": "The intentional alternate home for the same Sally, John, Steve and Jean family has strong everyday tasks and a loving shared-room story. The 28-stop tour, 10 supplied derived scene cuts, four character ads and nine selected film beats were reviewed against authored/baked data, house/plan, catalog/media, relevant app stories, supplied desktop/mobile captures and targeted upstream documentation. Main changes concern named agent identities, Jean's established musical interests, backup access, reader storage configuration, Joplin business licensing, short-form gaming caveats and the closing destination. Visual review supports the settings, not operation of the apps.",
+    "nextUpdate": [
+      "In a later copy-only pass, remove agent personal names/personality fields and identity references from profiles, captions, dialogue, details, notes, derived cut 03, Sally's ad and film text. Keep actual software product names and functional approval settings.",
+      "Update Jean's profile for piano teaching, performing and Friday's recital. Preserve French, diagrams, books, computing club and annual photos; do not transplant Winthrop's piano or rehearsal into this house.",
+      "Resolve the Duplicati source/destination-mount and exported-invoice assumptions before stating a completed backup; qualify the example if they remain unverified.",
+      "Verify Koodo's installed storage configuration and Sally's applicable Joplin Server business-use entitlement; make their copy conditional until resolved.",
+      "Carry the full tour's Steam hardware/account restrictions into standalone scene/ad copy and confirm them in any later film export.",
+      "Narrow inherited PhotoPrism fact wording, preserve task-specific existing comparisons and external-service disclosures, and align the final invitation with the Core button.",
+      "After an approved copy pass, let the owning workflow refresh bake/derived material and check timing. This audit changes none of those sources, interactions, captures or shared packets."
+    ]
+  },
+  {
+    "family": "adeniran",
+    "surname": "Adeniran",
+    "home": "Modern Asymmetry House",
+    "stops": 24,
+    "stopVerdicts": {
+      "Revise": 10,
+      "Keep": 12,
+      "Verify": 2
+    },
+    "sceneScripts": 10,
+    "sceneScriptVerdicts": {
+      "Revise": 4,
+      "Keep": 5,
+      "Verify": 1
+    },
+    "characterAds": 4,
+    "findings": 12,
+    "headline": "A tall lakeside house, four people and one Companion Core on a credenza.",
+    "overview": "Reviewed all 24 authored stops, dialogue, role/work profiles, chronology, closing, all 10 current derived scene-video scripts, four current character-ad plans and their four legacy video contact sheets. The household is warm and the main pairings work: Folake's bookkeeping, Kunle's firmware and cycling, Tobi's gaming and cooking, and Ife's study and plant care. The principal copy fixes are inherited agent identities, an invoice hook without an invoice action, ambiguous ownership of accounting records, overconfident receipt tagging and leftover-food outcomes, and the closing destination. Installed AI/channel and camera configurations remain verification questions. Both tour contact sheets and selected full frames were inspected; layout success is separate from editorial or app-operation approval. Legacy ads have visible copy drift as well as stale hashes.",
+    "nextUpdate": [
+      "Remove inherited personal agent identities and traits from approved source copy and casting inputs, while keeping product names, functional limits and all existing IDs/routes.",
+      "Resolve Folake's invoice action and the ownership of practice/client/Kunle records. Keep the existing app mappings and verify paid professional-accounting boundaries before any broader claim.",
+      "Qualify receipt tagging and HomeHub's leftover payoff; preserve human checks and choices.",
+      "Add a light installation/weekly-moments bridge and align the closing with its existing Core destination; avoid rewriting every sound vignette.",
+      "Keep messaging trust/provider choices and driveway camera/recording setup under Verify. No installed-version or device question blocks completion of this editorial audit.",
+      "Correct internal provenance notes. After later copy approval, refresh derived scripts and separately regenerate/review stale character ads; preserve the legacy references and do not claim numbered scene-cut masters exist."
+    ]
+  },
+  {
+    "family": "kovacs",
+    "surname": "Kovacs",
+    "home": "Mediterranean Villa",
+    "stops": 24,
+    "stopVerdicts": {
+      "Keep": 17,
+      "Revise": 5,
+      "Verify": 2
+    },
+    "sceneScripts": 10,
+    "sceneScriptVerdicts": {
+      "Keep": 7,
+      "Revise": 3
+    },
+    "characterAds": 4,
+    "findings": 8,
+    "headline": "Four rooms of their own, one Companion Core, and a fountain out front.",
+    "overview": "The 24-stop spatial tour largely suits this affectionate household: Eszter's organisational skills support home administration, Gabor's engineering supports a weather-station hobby, and both teenagers have school, creative, leisure and family responsibilities. The supplied desktop/mobile images support the principal room and furniture references. Required copy corrections concern named agent personas, a card asserted beside the range but absent from the captured view, and an inherited QA assurance that overstates current functional evidence. Memory, document ingestion and connected-device operation remain configuration questions. The ten supplied scene variants and four character ads were reviewed independently of their generated ready statuses.",
+    "nextUpdate": [
+      "Make the later copy pass remove agent names/personality fields and personal naming from the three agent stops, greeting dialogue and derived cuts 07/09; preserve the existing functional roles, product names, IDs and approval actions.",
+      "Remove the asserted card placement and state typed translation input. Clarify PhotoPrism library indexing and JupyterLab's separate plotting role using the existing apps and anchors.",
+      "Keep unresolved Hermes/Memory, AnythingLLM document-provider and Home Assistant device questions under Verify. Conditional or supplied-input wording can make the examples accurate without running real apps.",
+      "Replace the internal blanket QA-screenshot assertion with the evidence actually available. Preserve accepted media captions' distinction between QA/sample screens and this fictional family.",
+      "Carry source notes and task-specific comparisons through later copy/video exports. The planner already retains notes; their absence from the supplied condensed transcript is not evidence of omission from a rendered card.",
+      "Retain the present tour, ten variant IDs, four ad IDs, film stop selection and closing. A later owner can refresh derived words/timing after copy approval; this audit requests no app, interaction, geometry or scene changes."
+    ]
+  },
+  {
+    "family": "haddad",
+    "surname": "Haddad",
+    "home": "Epiphany",
+    "stops": 25,
+    "stopVerdicts": {
+      "Keep": 16,
+      "Revise": 8,
+      "Verify": 1
+    },
+    "sceneScripts": 10,
+    "sceneScriptVerdicts": {
+      "Revise": 2,
+      "Keep": 8
+    },
+    "characterAds": 3,
+    "findings": 6,
+    "headline": "A visualisation studio, three people and one Companion Core in the Den.",
+    "overview": "Reviewed all 25 authored stops, profiles, both agent dialogue lines, day markers, closing, 10 current derived scene cuts, three character ads and the eight selected family-film beats. The architectural visualisation studio and Yasmin's geography work fit the adults' roles and the existing home. Both desktop/mobile contact sheets and selected full frames support the main prop choices. The copy needs neutral agent identities, explicit review before saving an enquiry, clearer room-led chronology, a narrower inherited Koodo storage claim, a river headline that matches its date-check payoff, and a closing sentence aligned with its hardware CTA. None of these recommendations requires a different app, scene, interaction or film selection.",
+    "nextUpdate": [
+      "Apply haddad-01 to the companion profiles and the few affected public strings, including the hello dialogue and source notes. Preserve human names and software product names; do not create new device or agent identities.",
+      "Make the enquiry explicitly prepare, check, then save, and propagate it to derived scene 01, Dalia's ad and the selected film text. Keep the same Twenty mapping and existing caption-only interaction.",
+      "Add a concise first-week/room-montage cue and a return-to-Core cue; clarify the Saturday reference without changing stop order, anchors, camera paths or film flags.",
+      "Narrow the inherited Koodo capability unless its actual library data source is verified; leave the sound reading/bookmarking popup and scene 07 part intact.",
+      "Retitle the Grist scene around its existing same-flood finding, and align the closing's final sentence with its unchanged Core CTA.",
+      "Later, refresh derived scripts/ads and estimated text timing after approved copy edits. Keep current apps, scenes, props, controls and film selections. Preserve the existing price/privacy cost caveats and fictional/scripted disclosures."
+    ]
+  }
+]

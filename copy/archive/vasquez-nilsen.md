@@ -17,12 +17,9 @@ Script source `content/families-retired/vasquez-nilsen.json`
 
 - **Work** solar installer, self-employed
 
-**Dalia** · Hermes
+**Agent** · Hermes
 
 - **Job** Drafts site-visit notes and quote cover letters from what Rosa texts it.
-- **[Trait 1](../shared.md#precise-704a1142)** precise
-- **[Trait 2](../shared.md#organised-44a9f14d)** organised
-- **[Trait 3](../shared.md#brisk-201cd0cd)** brisk
 - **Limits** Drafts only. Rosa sends every quote.
 
 ### Kari · 43 · parent
@@ -33,12 +30,9 @@ Script source `content/families-retired/vasquez-nilsen.json`
 
 - **Work** robotics club, bicycle commuter
 
-**Wick** · Hermes
+**Agent** · Hermes
 
 - **Job** Drafts parts lists and build notes for the robotics club from Idris's texts.
-- **[Trait 1](../shared.md#curious-a9e7a8af)** curious
-- **[Trait 2](../shared.md#bright-a87b3e34)** bright
-- **[Trait 3](../shared.md#gentle-dca13388)** gentle
 - **Limits** Drafts only. Idris decides what to build.
 
 ## Tour script
@@ -99,7 +93,7 @@ Script source `content/families-retired/vasquez-nilsen.json`
 - **Headline** Wick says hello
 - **Caption** Idris texts the agent he named Wick. Wick answers, and the Core is running.
 - **[Note](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
-- **Dialogue · Wick** Hello, Idris. Wick here. What are we building?
+- **Dialogue · Agent** Hello, Idris. Wick here. What are we building?
 
 ### Chapter 2
 
@@ -179,7 +173,7 @@ Script source `content/families-retired/vasquez-nilsen.json`
 
 - **Headline** Dalia drafts the cover letter
 - **Caption** Rosa texts Dalia her site notes. Dalia drafts the cover letter from context in Companion Memory, and Rosa reads it and sends it herself.
-- **Dialogue · Dalia** Draft ready. Please read it first.
+- **Dialogue · Agent** Draft ready. Please read it first.
 
 #### 15 · Rosa
 
@@ -236,7 +230,7 @@ Script source `content/families-retired/vasquez-nilsen.json`
 
 - **Headline** Wick drafts the parts list
 - **Caption** The robotics club needs a parts list. Idris texts Wick his build notes, and Wick drafts it. Idris checks every line and orders the parts himself.
-- **Dialogue · Wick** Parts list drafted. Please check it before you order.
+- **Dialogue · Agent** Parts list drafted. Please check it before you order.
 
 #### 21 · Idris
 

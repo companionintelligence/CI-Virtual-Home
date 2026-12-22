@@ -1,0 +1,345 @@
+{
+  "status": "passed",
+  "scope": "Isolated Core coating pilot; no production rollout",
+  "variants": [
+    {
+      "finish": "chalk",
+      "before": {
+        "subject": "core",
+        "version": "before",
+        "finish": "chalk",
+        "view": "hero",
+        "meshCount": 148,
+        "materialCount": 39,
+        "triangles": 7135,
+        "textureCount": 3,
+        "textureBytes": 14462640,
+        "geometryBytes": 420026,
+        "interiorCasters": 0,
+        "maskedPanels": 3,
+        "coatedShells": 0,
+        "textureGenerationMs": 0,
+        "coating": null,
+        "drawCalls": 149,
+        "renderTriangles": 7137,
+        "pixelRatio": 1,
+        "bufferWidth": 1000,
+        "bufferHeight": 633
+      },
+      "after": {
+        "subject": "core",
+        "version": "after",
+        "finish": "chalk",
+        "view": "hero",
+        "meshCount": 148,
+        "materialCount": 39,
+        "triangles": 7135,
+        "textureCount": 5,
+        "textureBytes": 15161688,
+        "geometryBytes": 466586,
+        "interiorCasters": 0,
+        "maskedPanels": 3,
+        "coatedShells": 6,
+        "textureGenerationMs": 8.199999988079071,
+        "coating": {
+          "parameters": {
+            "seed": 1729,
+            "resolution": 256,
+            "tileSizeMm": 12,
+            "grainSizeMm": 0.35,
+            "heightMicrons": 18,
+            "normalStrength": 0.3,
+            "roughnessVariation": 0.045
+          },
+          "baseRoughness": 0.7,
+          "generationMs": 0,
+          "cacheHit": true,
+          "textureBytes": 699048,
+          "textureCount": 2,
+          "shellMeshes": 6,
+          "materialCount": 3,
+          "trianglesAdded": 0,
+          "drawCallsAdded": 0
+        },
+        "drawCalls": 149,
+        "renderTriangles": 7137,
+        "pixelRatio": 1,
+        "bufferWidth": 1000,
+        "bufferHeight": 633
+      },
+      "boundsUnchanged": true,
+      "positionsUnchanged": true,
+      "uv0Unchanged": true,
+      "transformsUnchanged": true,
+      "shadowFlagsUnchanged": true,
+      "maskUnchanged": true,
+      "paintOnly": true,
+      "deterministic": true,
+      "seedChanges": true,
+      "flatNormal": true,
+      "flatRoughness": true,
+      "normalStrengthUniformOnly": true,
+      "filename": "core-chalk-after.glb",
+      "bytes": 1469816,
+      "reload": {
+        "meshes": 148,
+        "shells": 6,
+        "interiors": 48,
+        "masks": 3,
+        "coated": 6,
+        "maps": [
+          {
+            "channel": 1,
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              83.33333333333333,
+              83.33333333333333
+            ],
+            "colorSpace": "",
+            "wrapS": 1000,
+            "wrapT": 1000
+          },
+          {
+            "channel": 1,
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              83.33333333333333,
+              83.33333333333333
+            ],
+            "colorSpace": "",
+            "wrapS": 1000,
+            "wrapT": 1000
+          },
+          {
+            "channel": 1,
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              83.33333333333333,
+              83.33333333333333
+            ],
+            "colorSpace": "",
+            "wrapS": 1000,
+            "wrapT": 1000
+          },
+          {
+            "channel": 1,
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              83.33333333333333,
+              83.33333333333333
+            ],
+            "colorSpace": "",
+            "wrapS": 1000,
+            "wrapT": 1000
+          },
+          {
+            "channel": 1,
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              83.33333333333333,
+              83.33333333333333
+            ],
+            "colorSpace": "",
+            "wrapS": 1000,
+            "wrapT": 1000
+          },
+          {
+            "channel": 1,
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              83.33333333333333,
+              83.33333333333333
+            ],
+            "colorSpace": "",
+            "wrapS": 1000,
+            "wrapT": 1000
+          }
+        ],
+        "bounds": [
+          -0.11690000000000005,
+          -0.004000000094994903,
+          -0.1035,
+          0.11690000000000002,
+          0.09000000178813934,
+          0.1041
+        ]
+      }
+    },
+    {
+      "finish": "charcoal",
+      "before": {
+        "subject": "core",
+        "version": "before",
+        "finish": "charcoal",
+        "view": "hero",
+        "meshCount": 148,
+        "materialCount": 39,
+        "triangles": 7135,
+        "textureCount": 3,
+        "textureBytes": 14462640,
+        "geometryBytes": 420026,
+        "interiorCasters": 0,
+        "maskedPanels": 3,
+        "coatedShells": 0,
+        "textureGenerationMs": 0,
+        "coating": null,
+        "drawCalls": 149,
+        "renderTriangles": 7137,
+        "pixelRatio": 1,
+        "bufferWidth": 1000,
+        "bufferHeight": 633
+      },
+      "after": {
+        "subject": "core",
+        "version": "after",
+        "finish": "charcoal",
+        "view": "hero",
+        "meshCount": 148,
+        "materialCount": 39,
+        "triangles": 7135,
+        "textureCount": 5,
+        "textureBytes": 15161688,
+        "geometryBytes": 466586,
+        "interiorCasters": 0,
+        "maskedPanels": 3,
+        "coatedShells": 6,
+        "textureGenerationMs": 10.699999988079071,
+        "coating": {
+          "parameters": {
+            "seed": 1729,
+            "resolution": 256,
+            "tileSizeMm": 12,
+            "grainSizeMm": 0.35,
+            "heightMicrons": 18,
+            "normalStrength": 0.3,
+            "roughnessVariation": 0.045
+          },
+          "baseRoughness": 0.66,
+          "generationMs": 0,
+          "cacheHit": true,
+          "textureBytes": 699048,
+          "textureCount": 2,
+          "shellMeshes": 6,
+          "materialCount": 3,
+          "trianglesAdded": 0,
+          "drawCallsAdded": 0
+        },
+        "drawCalls": 149,
+        "renderTriangles": 7137,
+        "pixelRatio": 1,
+        "bufferWidth": 1000,
+        "bufferHeight": 633
+      },
+      "boundsUnchanged": true,
+      "positionsUnchanged": true,
+      "uv0Unchanged": true,
+      "transformsUnchanged": true,
+      "shadowFlagsUnchanged": true,
+      "maskUnchanged": true,
+      "paintOnly": true,
+      "deterministic": true,
+      "seedChanges": true,
+      "flatNormal": true,
+      "flatRoughness": true,
+      "normalStrengthUniformOnly": true,
+      "filename": "core-charcoal-after.glb",
+      "bytes": 1470632,
+      "reload": {
+        "meshes": 148,
+        "shells": 6,
+        "interiors": 48,
+        "masks": 3,
+        "coated": 6,
+        "maps": [
+          {
+            "channel": 1,
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              83.33333333333333,
+              83.33333333333333
+            ],
+            "colorSpace": "",
+            "wrapS": 1000,
+            "wrapT": 1000
+          },
+          {
+            "channel": 1,
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              83.33333333333333,
+              83.33333333333333
+            ],
+            "colorSpace": "",
+            "wrapS": 1000,
+            "wrapT": 1000
+          },
+          {
+            "channel": 1,
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              83.33333333333333,
+              83.33333333333333
+            ],
+            "colorSpace": "",
+            "wrapS": 1000,
+            "wrapT": 1000
+          },
+          {
+            "channel": 1,
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              83.33333333333333,
+              83.33333333333333
+            ],
+            "colorSpace": "",
+            "wrapS": 1000,
+            "wrapT": 1000
+          },
+          {
+            "channel": 1,
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              83.33333333333333,
+              83.33333333333333
+            ],
+            "colorSpace": "",
+            "wrapS": 1000,
+            "wrapT": 1000
+          },
+          {
+            "channel": 1,
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              83.33333333333333,
+              83.33333333333333
+            ],
+            "colorSpace": "",
+            "wrapS": 1000,
+            "wrapT": 1000
+          }
+        ],
+        "bounds": [
+          -0.11690000000000005,
+          -0.004000000094994903,
+          -0.1035,
+          0.11690000000000002,
+          0.09000000178813934,
+          0.1041
+        ]
+      }
+    }
+  ],
+  "errors": []
+}

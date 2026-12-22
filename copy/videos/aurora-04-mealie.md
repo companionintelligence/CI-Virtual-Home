@@ -1,4 +1,4 @@
-# Aurora · 04 · Mealie
+# Aurora Villa · 04 · Mealie
 
 [Index](../README.md) · [Shared copy](../shared.md)
 
@@ -13,7 +13,7 @@ Alternative to Paprika · Shots kitchen-dinner → kitchen-crew
 - **Beat 1** ✎ 4 servings
 - **Beat 2** ✎ Double it
 - **Beat 3** ✎ 8 servings
-- **Payoff** ✎ Scale dinner in your home cookbook.
+- **Payoff** ✎ Four servings become eight. Room for everyone.
 - **[Button](../shared.md#explore-server-on-a-stick-2856291b)** Explore Server on a Stick
 
 https://ci.computer/store/p/server-on-a-stick
@@ -21,8 +21,8 @@ https://ci.computer/store/p/server-on-a-stick
 ## Voiceover
 
 - **0.63s** ✎ Four extra guests?
-- **2.54s** ✎ Mealie doubles the risotto, right at home.
-- **5.98s** ✎ It’s Ingrid’s alternative to Paprika.
+- **2.54s** ✎ Ingrid doubles the risotto in Mealie.
+- **5.98s** ✎ Her Paprika alternative. Four servings become eight.
 - **[9.49s](../shared.md#signoff-text)** UnCloud your life.
 
 ## Sound captions
@@ -35,7 +35,7 @@ https://ci.computer/store/p/server-on-a-stick
 Draft for a cut with synthetic narration. Check the destination and voice credit against the final video.
 
 - **Post** Four more people for dinner?
-- **Post** ✎ Four more chairs, twice the risotto. Mealie doubles the recipe in the family’s home cookbook. It’s their alternative to Paprika for planning dinner.
+- **Post** ✎ Four more people for dinner. Ingrid tries Mealie, a Paprika alternative, to double the lemon risotto from four servings to eight. Their Grocy list still handles the shopping.
 - **[Post](../shared.md#companion-hub-lists-the-app-at-0-other-520cfa0a)** Companion Hub lists the app at $0. Other costs can apply. Check the privacy label.
 - **[Post](../shared.md#uncloud-your-life-compare-alternatives-9f5b6814)** UnCloud your life. Compare alternatives https://hub.ci.computer/store?category=alternatives
 - **Post** Try the interactive scene https://homes.ci.computer/s/mealie

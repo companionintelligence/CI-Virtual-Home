@@ -1,0 +1,59 @@
+{
+  "storyValidation": {
+    "scope": "complete 36-family set",
+    "errors": 0,
+    "reviews": 0,
+    "warnings": 0,
+    "passed": true
+  },
+  "typecheck": {
+    "passed": true
+  },
+  "storySchemaAndCompanyTests": {
+    "passed": 139,
+    "failed": 0
+  },
+  "sceneVideoBrandStudioAndClipTests": {
+    "passed": 15,
+    "failed": 0
+  },
+  "copyBookRoundTripTests": {
+    "passed": 4,
+    "failed": 0
+  },
+  "strictPortalBuild": {
+    "passed": true
+  },
+  "featuredDesktopMobileRuns": {
+    "passed": 10,
+    "failed": 0,
+    "latestCopyRechecked": [
+      "aurora",
+      "mesamariposa"
+    ],
+    "latestRechecksPassed": 4
+  },
+  "canonicalSceneLinks": {
+    "passed": 50,
+    "failed": 0,
+    "layouts": "alternating desktop/mobile"
+  },
+  "finalButtonLabelRechecks": {
+    "apps": [
+      "grocy",
+      "nextcloud",
+      "baserow"
+    ],
+    "passed": 3,
+    "failed": 0
+  },
+  "desktopReview": {
+    "familyFiles": 5,
+    "stops": 127,
+    "videoScripts": 50,
+    "freshHeroScreenshots": 60,
+    "sceneEntryScreenshots": 50
+  },
+  "mediaRerendered": false,
+  "cloudflareDeployed": false
+}

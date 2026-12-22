@@ -1,0 +1,620 @@
+{
+  "family": "adeniran",
+  "home": "Modern Asymmetry House",
+  "sourceHome": "asymmetry",
+  "overview": "Reviewed all 24 authored stops, dialogue, role/work profiles, chronology, closing, all 10 current derived scene-video scripts, four current character-ad plans and their four legacy video contact sheets. The household is warm and the main pairings work: Folake's bookkeeping, Kunle's firmware and cycling, Tobi's gaming and cooking, and Ife's study and plant care. The principal copy fixes are inherited agent identities, an invoice hook without an invoice action, ambiguous ownership of accounting records, overconfident receipt tagging and leftover-food outcomes, and the closing destination. Installed AI/channel and camera configurations remain verification questions. Both tour contact sheets and selected full frames were inspected; layout success is separate from editorial or app-operation approval. Legacy ads have visible copy drift as well as stale hashes.",
+  "strengths": [
+    "The parents read and send their own client messages; neither agent is credited with deciding financial dates or fixing firmware.",
+    "Folake operates the chat model with fifteen-year-old Ife, and they check the chemistry answer against a textbook. Ife's independent translation task uses a non-chat tool.",
+    "The actual captures support the green bedroom desk, kitchen fridge/island, garage bicycle and lavender planter. Portable-device use can remain an offscreen part of these fictional scenes.",
+    "Navidrome uses an existing choir recording rather than promising a streaming subscription catalogue. Steam retains the Valve-account boundary and makes no game-performance claim.",
+    "HomeHub's leftover record and Grocy's recipe/shopping list have distinct purposes. Wingfit logging and Endurain ride comparison can also remain separate examples; neither pair needs an invented integration.",
+    "The authored family recipe, choir recording, shared setup and aunt's photo request add affectionate specificity. Keep them without inferring ethnicity, migration, religion or additional cultural biography from the surname."
+  ],
+  "sources": [
+    {
+      "label": "Akaunting on-premise plans",
+      "url": "https://akaunting.com/hc/docs/getting-started/plans/on-premise-pricing-plans/",
+      "verifies": "Self-hosted invoicing and everyday bookkeeping are appropriate; free Standard and paid editions serve different business needs, including accountants. This does not establish the Hub package's company entitlements, enabled add-ons, client separation or parity with QuickBooks/Xero. No price or savings calculation is recommended."
+    },
+    {
+      "label": "Akaunting Double-Entry add-on",
+      "url": "https://akaunting.com/apps/double-entry",
+      "verifies": "General ledger, manual journals, trial balance and balance sheet are advertised in a separately priced add-on. Ordinary invoice/expense scenes need not claim those features; installing the base app does not prove the add-on is licensed or present."
+    },
+    {
+      "label": "Paperless-ngx basic usage",
+      "url": "https://docs.paperless-ngx.com/usage/",
+      "verifies": "Imported scans can be OCRed and searched; tags, correspondents and types attach to documents through configured matching or review. This does not guarantee correct tagging of each receipt page, a connected scanner, local-only OCR configuration or any agent integration in this household."
+    },
+    {
+      "label": "AnythingLLM model configuration",
+      "url": "https://docs.anythingllm.com/setup/llm-configuration/overview",
+      "verifies": "AnythingLLM supports local and cloud providers, including workspace overrides of the system model. The local chemistry example is plausible, but the selected installed provider/model and any document access still need configuration evidence; co-listing Obsidian is not proof of a connected vault."
+    },
+    {
+      "label": "HomeHub upstream features",
+      "url": "https://github.com/surajverma/homehub",
+      "verifies": "This is a household utility with an expiry tracker, recipes, chores and shopping. It supports the family task; the feature list does not establish food-condition sensing, a fridge integration or a guarantee that a recorded lunch will be eaten. The installed package version was not checked."
+    },
+    {
+      "label": "Frigate getting started",
+      "url": "https://docs.frigate.video/guides/getting_started/",
+      "verifies": "A camera stream must be configured and recording enabled to review recorded activity. This establishes the class of task, not this home's camera, retained delivery clip, viewpoint, planter visibility or delivery recognition."
+    },
+    {
+      "label": "Endurain upstream activity inputs",
+      "url": "https://github.com/endurain-project/endurain",
+      "verifies": "Activity files can be uploaded manually; outside-service connections are separate options. An already recorded/imported ride can be compared locally. This is not evidence of a Wingfit-to-Endurain connection or the family's installed version."
+    }
+  ],
+  "findings": [
+    {
+      "id": "adeniran-01",
+      "priority": "P1",
+      "location": "member companion fields; ftue-hello; living-marlow; garage-tilly; derived scene 07; casting inputs",
+      "issue": "Confirmed inherited source identities remain: Folake's agent is named Marlow and Kunle's Tilly, with personality triples. Titles, popup bodies and the greeting still name them. The UI's generic Agent label and generic profile heading do not remove those authored identities; scene 07 directly inherits the named narration.",
+      "recommendation": "In a later copy pass remove personal agent names and personality traits, using the agent or her/his agent in public prose and dialogue. Retain Hermes as the actual product name and preserve functional jobs, review/send limits, voices and memory settings. Reconcile legacy casting names as source copy, while retaining existing beat/member IDs and routes.",
+      "evidence": [
+        "content/families/adeniran.json:27",
+        "content/families/adeniran.json:49",
+        "content/families/adeniran.json:268",
+        "content/families/adeniran.json:413",
+        "content/families/adeniran.json:724",
+        "content/story/casting.json:466",
+        "content/story/cast-plan.json:98",
+        "assets/story/popup.ts:319",
+        "scripts/story/pages.mts:364"
+      ]
+    },
+    {
+      "id": "adeniran-02",
+      "priority": "P2",
+      "location": "living-books; derived scene 01; adeniran-folake ad; selected family film",
+      "issue": "Confirmed hook/payoff mismatch: Thursday's invoice deadline leads only to opening Akaunting and saying where the books are stored. No draft invoice, check or completion addresses the deadline. This is the principal Folake ad and a selected film beat, so the missing action is repeated.",
+      "recommendation": "Give Folake one concrete practice-billing action, such as checking her draft invoice before Thursday, or soften the hook to opening her practice's books. Keep her as the operator and describe a scripted task rather than a demonstrated invoice transaction.",
+      "evidence": [
+        "content/families/adeniran.json:310",
+        "content/story/ads.json:31",
+        "content/families/adeniran.bake.json:64",
+        "/tmp/ci-family-audit-batch-02-scenes.json:1 (houses.adeniran.variants[0])"
+      ]
+    },
+    {
+      "id": "adeniran-03",
+      "priority": "P2",
+      "location": "family story/casting care; living-books; kitchen-hours; accounting comparisons",
+      "issue": "The introduction says Folake keeps clients' books, living-books describes invoicing her own clients, and kitchen-hours adds Kunle's probe as an unspecified contract expense. These are all plausible bookkeeping jobs, but the owning business/account is unclear. The QuickBooks and Xero mappings are permitted separate examples, not proof of two migrations or complete professional-accounting parity. Multi-client arrangements and paid accounting extensions are unverified, not proven unavailable.",
+      "recommendation": "Identify Folake's practice invoice separately from the probe entry in Kunle's contract records. Preserve her bookkeeping profession without suggesting all client ledgers, statutory work or professional add-ons come with a base installation. Keep each existing comparison specific to invoicing or expense recording; verify company separation and any paid Double-Entry functionality only if stronger copy is later proposed.",
+      "evidence": [
+        "content/families/adeniran.json:11",
+        "content/families/adeniran.json:311",
+        "content/families/adeniran.json:660",
+        "content/story/casting.json:449",
+        "content/story/catalog-apps.json:3459",
+        "assets/story/app-stories.ts:19",
+        "assets/story/app-stories.ts:64"
+      ]
+    },
+    {
+      "id": "adeniran-04",
+      "priority": "P3",
+      "location": "ftue-pick to ftue-hello; full-tour weekly chronology; absent family.day",
+      "issue": "The family walks away immediately before Folake's first greeting, with no installation/return bridge. Later room-ordered scenes move among Tuesday leftovers, Wednesday lunch, breakfast, after lessons and Wednesday before school. They work as separate weekly moments, but lack a framing transition. There is no authored family.day timeline; this is not a confirmed impossible single-day schedule.",
+      "recommendation": "Replace the abrupt walk-away ending with a brief installation/return transition, then introduce the room tour as moments across the family's week. Preserve room order and sensible separate examples. If a day timeline is later authored, order its morning and after-school entries explicitly without moving scenes.",
+      "evidence": [
+        "content/families/adeniran.json:236",
+        "content/families/adeniran.json:269",
+        "content/families/adeniran.json:579",
+        "content/families/adeniran.json:660",
+        "content/families/adeniran.json:806",
+        "content/families/adeniran.json:911",
+        "scripts/story/pages.mts:375"
+      ]
+    },
+    {
+      "id": "adeniran-05",
+      "priority": "P2",
+      "location": "living-paper; derived scene 06",
+      "issue": "Reads and tags each page overstates both granularity and reliability: Paperless matches document metadata after OCR, with rules/training and human review. A multi-page receipt batch is not automatically a set of separately tagged receipt records. The full frame shows the Core, not a scanner or receipt-processing result.",
+      "recommendation": "Describe importing receipt scans, searching the extracted shop name and Folake checking document tags. If each receipt must be individually searchable/tagged, make clear the inputs are separate scans. Keep processing on the Core as the configured scenario; do not imply that the Core scans physical paper or that classification is infallible.",
+      "evidence": [
+        "content/families/adeniran.json:372",
+        "content/families/adeniran.json:382",
+        "content/story/catalog-apps.json:3106",
+        "content/story/app-media.json:1168",
+        "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/screenshots/adeniran/09-desktop.jpg"
+      ]
+    },
+    {
+      "id": "adeniran-06",
+      "priority": "P2",
+      "location": "ftue-hello; living-marlow; garage-tilly; green-revision; derived scenes 07 and 08",
+      "issue": "Setup verification, not a confirmed capability contradiction: choosing Hermes in the store does not establish that both parents' messaging identities are configured. The catalogue describes one initially trusted messaging user ID. AnythingLLM can use local or cloud models; its empty-chat QA image does not verify the local chemistry conversation or an Obsidian connection. The adult-operated textbook check is already appropriate.",
+      "recommendation": "Frame messaging as happening after the chosen channel is paired, without claiming a particular shared/two-instance arrangement. Retain the chat-service note and read/send limits. For chemistry, keep Folake typing the question into a configured local model and checking the textbook; describe Obsidian notes as a separate activity. Leave installed provider, workspace override and trusted-user questions under Verify, without adding integrations or claiming nothing leaves the Core.",
+      "evidence": [
+        "content/families/adeniran.json:270",
+        "content/families/adeniran.json:414",
+        "content/families/adeniran.json:460",
+        "content/families/adeniran.json:728",
+        "content/story/catalog-apps.json:456",
+        "content/story/catalog-apps.json:7427",
+        "content/story/app-media.json:47"
+      ]
+    },
+    {
+      "id": "adeniran-07",
+      "priority": "P2",
+      "location": "kitchen-fridge; derived scene 10",
+      "issue": "The date-recording task fits Ife and HomeHub, but entering the tray does not ensure Wednesday's lunch gets eaten before it turns. That payoff conflates a recorded date with a person's later action and the condition of food. The visible fridge is contextual; there is no live expiry result or fridge sensor demo.",
+      "recommendation": "Say Ife records when the leftovers were put away and checks the date when planning Wednesday's lunch. Let the family choose and eat the lunch. Avoid implying that HomeHub detects spoilage, determines safety or guarantees consumption.",
+      "evidence": [
+        "content/families/adeniran.json:560",
+        "content/families/adeniran.json:579",
+        "/tmp/ci-family-audit-batch-02-scenes.json:1 (houses.adeniran.variants[9])",
+        "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/screenshots/adeniran/14-mobile.jpg"
+      ]
+    },
+    {
+      "id": "adeniran-08",
+      "priority": "P2",
+      "location": "garden-drive",
+      "issue": "The driveway/parts-delivery story fits Kunle, but a configured compatible camera, enabled recording, retained clip and a view of the parcel behind the planter are unverified. The actual capture shows the house, drive/street context and planting, not a camera feed, courier or parcel. Frigate is not being demonstrated operating.",
+      "recommendation": "Describe Kunle reviewing a saved clip from an already configured driveway camera. Keep his interpretation of the footage human. Retain the planter detail only as a scripted event, not a claim that the present view or a generic Ring replacement proves that camera angle, parcel detection or prevention. Leave camera/recording/version questions under Verify.",
+      "evidence": [
+        "content/families/adeniran.json:867",
+        "content/families/adeniran.json:882",
+        "content/story/catalog-apps.json:1693",
+        "content/families/adeniran.bake.json:32",
+        "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/screenshots/adeniran/22-desktop.jpg"
+      ]
+    },
+    {
+      "id": "adeniran-09",
+      "priority": "P2",
+      "location": "outro-street and closing; family film ending",
+      "issue": "Confirmed destination mismatch: the closing tells visitors to start in the Hub store and pick apps, but the button opens the Core product page. The preceding outro's garage-to-loft connection is sound, though it leaves Folake and Ife out of the final household recap.",
+      "recommendation": "Keep the existing Core button and end with an invitation to see the Core that supports the family's work, study and leisure. Optionally echo Folake's invoice check and Ife's saved reading alongside Kunle and Tobi. Keep app comparisons in their existing task-specific links.",
+      "evidence": [
+        "content/families/adeniran.json:932",
+        "content/families/adeniran.json:938",
+        "content/families/adeniran.json:940",
+        "content/families/adeniran.bake.json:136"
+      ]
+    },
+    {
+      "id": "adeniran-10",
+      "priority": "P3",
+      "location": "ftue-delivery; selected film opening",
+      "issue": "At the supplied captured time, both desktop and mobile are already inside facing the kitchen/passage, while the hook foregrounds the timber steps. The steps do exist in the house data; this is a mismatch between the pictured moment and the copy emphasis, not a claim that the house lacks them or that the entire opening path was inspected.",
+      "recommendation": "Use an arrival/bringing-the-parcel-inside hook and let the body place Kunle just inside after carrying it upstairs. Preserve the camera, anchor and delivery action; avoid presenting this sampled frame as a view of the exterior steps.",
+      "evidence": [
+        "content/families/adeniran.json:149",
+        "content/houses/asymmetry.json:360",
+        "content/families/adeniran.bake.json:11",
+        "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/screenshots/adeniran/frames.json:7",
+        "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/screenshots/adeniran/01-desktop.jpg",
+        "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/screenshots/adeniran/01-mobile.jpg"
+      ]
+    },
+    {
+      "id": "adeniran-11",
+      "priority": "P2",
+      "location": "all four legacy character-ad MP4s versus current content/story/ads.json",
+      "issue": "All four inventory planHashMatches values are false. Independently, inspected frames prove visible copy drift: Folake's old hook is Folake closes the month and captions refer to her clients' invoices and other people's books; Ife's old hook is Ife reads a saved article; Kunle's older captions end with the issue and code sitting together on the Core. Current hooks/body wording differ. All four old chips say replaces where current plans say alternative to. Tobi's sampled narrative excerpts otherwise agree with current copy; no additional body mismatch is established from those samples.",
+      "recommendation": "Keep the four MP4s labelled stale silent references. After the later copy decision, regenerate ads from approved plans and review their complete captions and timing before using them as current deliverables. Do not treat equal durations, a matching hook, metadata status ready or four sampled frames as render certification. No new rendering is requested by this audit.",
+      "evidence": [
+        "reference/story/family-audit-batch-02-2026-12-18/existing-media.json:3",
+        "reference/story/family-audit-batch-02-2026-12-18/existing-media.json:28",
+        "reference/story/family-audit-batch-02-2026-12-18/existing-media.json:53",
+        "reference/story/family-audit-batch-02-2026-12-18/existing-media.json:78",
+        "content/story/ads.json:35",
+        "content/story/ads.json:120",
+        "content/story/ads.json:200",
+        "content/story/ads.json:275",
+        "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/video-frames/adeniran-folake.9x16.r360-sheet.jpg",
+        "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/video-frames/adeniran-ife.9x16.r360-sheet.jpg",
+        "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/video-frames/adeniran-kunle.9x16.r360-sheet.jpg",
+        "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/video-frames/adeniran-tobi.9x16.r360-sheet.jpg"
+      ]
+    },
+    {
+      "id": "adeniran-12",
+      "priority": "P3",
+      "location": "non-rendered authored notes; catalogue/media provenance",
+      "issue": "The internal Frigate note still says the cat is the subject, although current narration is a parts delivery. The no-QA-screenshot-gaps note refers to origin/main, whereas published app-media entries for most used apps have shot:null. Those are different evidence layers, not proof the upstream screenshots never existed. Only AnythingLLM, Immich and HortusFox among the used apps have published shots, depicting an empty chat, welcome library and dashboard rather than these family actions.",
+      "recommendation": "Later update the stale cat note and distinguish upstream QA references, published app screenshots, tour captures and actual action evidence. Keep this as an internal provenance correction; do not report the cat as rendered dialogue or claim the current tours operate real apps.",
+      "evidence": [
+        "content/families/adeniran.json:945",
+        "content/families/adeniran.json:950",
+        "content/story/catalog-apps.json:15",
+        "content/story/app-media.json:47",
+        "content/story/app-media.json:1168",
+        "assets/story/runtime.ts:27",
+        "assets/story/app-stories.ts:69"
+      ]
+    }
+  ],
+  "stops": [
+    {
+      "id": "ftue-delivery",
+      "verdict": "Revise",
+      "characterFit": "Kunle carrying the parcel while Folake makes space is natural shared setup.",
+      "appFit": "Arrival story; no app capability is claimed.",
+      "sceneFit": "01 desktop/mobile show the interior passage and kitchen; timber steps exist but are offscreen in these frames.",
+      "issue": "The hook emphasizes an exterior view the sampled moment does not supply.",
+      "recommendation": "Describe arriving inside after carrying the parcel upstairs; retain the route and action.",
+      "findings": ["adeniran-10"]
+    },
+    {
+      "id": "ftue-unbox",
+      "verdict": "Keep",
+      "characterFit": "Seventeen-year-old Tobi and fifteen-year-old Ife can share unboxing and reading the guide.",
+      "appFit": "No app-operation claim.",
+      "sceneFit": "02 desktop/mobile show the Core on its living-room surface; packaging and people remain narrated.",
+      "issue": "No editorial contradiction; the image does not certify box contents.",
+      "recommendation": "Keep the cooperative setup wording.",
+      "findings": []
+    },
+    {
+      "id": "ftue-plug-in",
+      "verdict": "Keep",
+      "characterFit": "Tobi and Folake share simple setup tasks.",
+      "appFit": "Uses the existing Core setup story in the correct order.",
+      "sceneFit": "03 desktop/mobile focus on the Core; the narrated cable/button actions are not live hardware tests.",
+      "issue": "No additional copy contradiction found.",
+      "recommendation": "Keep; do not turn the illustration into hardware-operation proof.",
+      "findings": []
+    },
+    {
+      "id": "ftue-join",
+      "verdict": "Keep",
+      "characterFit": "Kunle choosing Wi-Fi on a phone is ordinary household setup.",
+      "appFit": "The steps distinguish joining the Core network from selecting home Wi-Fi.",
+      "sceneFit": "04 shows the Core; desktop includes the scripted phone rows, while mobile prioritizes the caption.",
+      "issue": "No scene or role contradiction; no real phone/network operation was verified.",
+      "recommendation": "Keep the short sequence.",
+      "findings": []
+    },
+    {
+      "id": "ftue-pick",
+      "verdict": "Revise",
+      "characterFit": "Paperless for Folake and Gitea for Kunle suit their work.",
+      "appFit": "Hermes and the named apps are existing catalogue products; store selection is not completed channel configuration.",
+      "sceneFit": "05 desktop/mobile show the Core and readable app/setup copy.",
+      "issue": "Walking away is followed immediately by a first message, without a return/install bridge.",
+      "recommendation": "Briefly bridge installation and the return to messaging, then frame later scenes as moments across the week.",
+      "findings": ["adeniran-04", "adeniran-06"]
+    },
+    {
+      "id": "ftue-hello",
+      "verdict": "Revise",
+      "characterFit": "A first greeting suits Folake, though it is not yet a useful bookkeeping example.",
+      "appFit": "A paired Hermes channel can supply the reply; its local runtime does not make the channel local.",
+      "sceneFit": "06 is a Core/context card, not a live chat session.",
+      "issue": "The title, narration and dialogue introduce a personal agent name; pairing remains unverified.",
+      "recommendation": "Use generic agent wording and a brief after-pairing context; preserve the chat-service note.",
+      "findings": ["adeniran-01", "adeniran-06"]
+    },
+    {
+      "id": "living-books",
+      "verdict": "Revise",
+      "characterFit": "Billing for her own practice is a good use for Folake; client ledgers are a separate responsibility.",
+      "appFit": "Akaunting fits invoice work, within the installed edition's scope.",
+      "sceneFit": "07 shows the couch and coffee table; there is no invoice screen or transaction.",
+      "issue": "The deadline has no concrete payoff and the books' business ownership is vague.",
+      "recommendation": "Have her check a draft practice invoice before Thursday, or soften the hook; retain a task-specific QuickBooks comparison.",
+      "findings": ["adeniran-02", "adeniran-03"]
+    },
+    {
+      "id": "living-music",
+      "verdict": "Keep",
+      "characterFit": "Kunle enjoying Folake's choir recording adds affectionate leisure beyond work.",
+      "appFit": "Streaming an existing audio file is a sound Navidrome use; no Spotify catalogue entitlement is implied.",
+      "sceneFit": "08 supports the couch setting; phone playback is narrated rather than shown operating.",
+      "issue": "No substantive editorial contradiction.",
+      "recommendation": "Keep the existing-recording wording and task-specific comparison.",
+      "findings": []
+    },
+    {
+      "id": "living-paper",
+      "verdict": "Revise",
+      "characterFit": "Receipt archiving and shop-name retrieval fit Folake's bookkeeping.",
+      "appFit": "OCR/search fit Paperless; document tags need configured matching and review.",
+      "sceneFit": "09 full desktop shows the Core and surface, without scanner, receipts or app results.",
+      "issue": "Each-page tagging sounds automatic and guaranteed.",
+      "recommendation": "Describe imported scans and Folake checking their document tags before retrieving a receipt.",
+      "findings": ["adeniran-05"]
+    },
+    {
+      "id": "living-marlow",
+      "verdict": "Revise",
+      "characterFit": "Folake supplies the date, reviews the draft and sends it; that correctly preserves her judgement.",
+      "appFit": "Hermes drafting from typed notes is plausible; no automatic access to accounting records is claimed.",
+      "sceneFit": "10 shows living-room context, without a live reply editor.",
+      "issue": "Personal agent identity persists in title/body; the paired messaging setup is not demonstrated.",
+      "recommendation": "Replace the agent's personal name with generic wording and preserve manual review/send and channel disclosure.",
+      "findings": ["adeniran-01", "adeniran-06"]
+    },
+    {
+      "id": "green-revision",
+      "verdict": "Verify",
+      "characterFit": "Folake is correctly the adult operator while Ife studies chemistry; checking a textbook is useful shared learning.",
+      "appFit": "Obsidian notes and an AnythingLLM question are distinct plausible tasks. The actual local provider/workspace is unverified.",
+      "sceneFit": "11 desktop/mobile show the green bedroom writing desk and both app labels; no notes or chat are operating onscreen.",
+      "issue": "Local-model setup needs evidence; co-listing the apps must not become an automatic-vault-access claim.",
+      "recommendation": "Keep the adult-operated check and describe opening the two tools separately; leave installed-model questions under Verify.",
+      "findings": ["adeniran-06"]
+    },
+    {
+      "id": "green-lookup",
+      "verdict": "Keep",
+      "characterFit": "A saved article about the nearby lake suits Ife's age and curiosity.",
+      "appFit": "Reading a previously saved article fits Readeck and the Instapaper task mapping.",
+      "sceneFit": "12 shows her desk, not a displayed article or flood-measuring instrument.",
+      "issue": "No false recovery or live lake-data claim.",
+      "recommendation": "Keep she saved; preserve the distinction between a saved article and current measurements.",
+      "findings": []
+    },
+    {
+      "id": "green-translate",
+      "verdict": "Keep",
+      "characterFit": "Writing and checking a German postcard is plausible school/language practice, without an invented cultural biography.",
+      "appFit": "LibreTranslate text translation after model downloads fits; back-translation is a check rather than proof of accuracy.",
+      "sceneFit": "13 shows the writing desk; the postcard and translated output are narrated.",
+      "issue": "No substantive contradiction or claim of a flawless translation.",
+      "recommendation": "Keep the downloaded-model condition and Ife's own judgement.",
+      "findings": []
+    },
+    {
+      "id": "kitchen-fridge",
+      "verdict": "Revise",
+      "characterFit": "Recording leftovers is an ordinary contribution for fifteen-year-old Ife.",
+      "appFit": "HomeHub's household expiry tracker fits; it does not establish the stated later outcome.",
+      "sceneFit": "14 desktop/mobile show the fridge; no tray contents, sensor or expiry interface is demonstrated.",
+      "issue": "Entering a date is treated as ensuring lunch is eaten before spoilage.",
+      "recommendation": "Make the payoff checking the recorded date when the family plans lunch.",
+      "findings": ["adeniran-07"]
+    },
+    {
+      "id": "kitchen-market",
+      "verdict": "Keep",
+      "characterFit": "Tobi helping with his gran's recipe gives him a believable interest alongside gaming.",
+      "appFit": "Grocy recipes and a shopping-list item fit; this is distinct from HomeHub's leftover record.",
+      "sceneFit": "15 shows the kitchen island and stools, not a visible recipe or a bag of seeds.",
+      "issue": "No editorial contradiction; the family recipe is explicitly authored, not inferred from their names.",
+      "recommendation": "Keep Tobi checking the recipe and adding melon seeds. Do not invent catalogue purchases or cross-app syncing.",
+      "findings": []
+    },
+    {
+      "id": "kitchen-hours",
+      "verdict": "Revise",
+      "characterFit": "A firmware contractor's probe receipt and a bookkeeper's help are credible.",
+      "appFit": "Recording an expense fits Akaunting; whose business record is being edited needs clarity.",
+      "sceneFit": "16 shows the island; the probe and receipt are offscreen story details, not present test equipment.",
+      "issue": "Contract expense leaves account/business ownership unclear beside Folake's practice billing.",
+      "recommendation": "Identify Kunle's contract records and keep Folake's own practice accounts separate; avoid tax-treatment claims.",
+      "findings": ["adeniran-03"]
+    },
+    {
+      "id": "garage-repos",
+      "verdict": "Keep",
+      "characterFit": "Logging his own test-script bug is precise, credible firmware work.",
+      "appFit": "Gitea issues alongside a repository fit. No CI runner, automatic fix or GitHub synchronization is claimed.",
+      "sceneFit": "17 full desktop includes the bench at right; mobile shows floor/door and a bicycle edge, leaving the bench offscreen. Neither shows a computer or issue UI.",
+      "issue": "The garage is context rather than a literal software demonstration; this is not a reason to change the scene.",
+      "recommendation": "Keep the narrated issue task and existing anchor; do not call the current view a visible Gitea result.",
+      "findings": []
+    },
+    {
+      "id": "garage-tilly",
+      "verdict": "Revise",
+      "characterFit": "Kunle describing a repeat failure and reviewing a client question fits his professional responsibility.",
+      "appFit": "Drafting from his description fits Hermes without promising code diagnosis or repairs.",
+      "sceneFit": "18 supports garage/workbench context; no test run or sent message is demonstrated.",
+      "issue": "The agent has a personal source identity; the second parent's channel access remains unverified.",
+      "recommendation": "Use generic agent wording while retaining Kunle reading and sending the question himself.",
+      "findings": ["adeniran-01", "adeniran-06"]
+    },
+    {
+      "id": "garage-ride",
+      "verdict": "Keep",
+      "characterFit": "Cycling gives Kunle a concrete leisure interest beyond his contracting work.",
+      "appFit": "Wingfit distance logging and Endurain comparison of recorded/imported rides fit as separate tasks; no transfer is asserted.",
+      "sceneFit": "19 desktop/mobile clearly show the bicycle.",
+      "issue": "No necessary contradiction. Availability of today's Endurain record is an ordinary input precondition, not a demonstrated integration.",
+      "recommendation": "Keep the distinct tasks. If expanded, say the ride was separately recorded/imported; do not invent Wingfit synchronization or health outcomes.",
+      "findings": []
+    },
+    {
+      "id": "loft-play",
+      "verdict": "Keep",
+      "characterFit": "After-lesson gaming fits seventeen-year-old Tobi.",
+      "appFit": "Steam Headless browser access and the Valve-account boundary fit the catalogue. Installed GPU/game performance is unverified and no performance claim is made.",
+      "sceneFit": "20 full desktop and mobile show the loft bed, without a laptop or fixed screen. Portable-laptop use is narrated; the source already acknowledges this setting.",
+      "issue": "No editorial contradiction; Keep does not certify Core gaming performance or show a session operating.",
+      "recommendation": "Keep the browser/account wording, existing bed anchor and absence of game titles, speed claims or catalogue parity.",
+      "findings": []
+    },
+    {
+      "id": "loft-photos",
+      "verdict": "Keep",
+      "characterFit": "Tobi finding family lake photos for his aunt is a warm, plausible second interest.",
+      "appFit": "Finding previously stored photos fits Immich. The text does not claim his aunt automatically sees a private backup.",
+      "sceneFit": "21 shows loft/bedroom context, not the photos or an Immich search result.",
+      "issue": "No actual backup-to-sharing conflation is present.",
+      "recommendation": "Keep the retrieval task. Do not add automatic family/aunt access; any future sharing should be Tobi's explicit choice.",
+      "findings": []
+    },
+    {
+      "id": "garden-drive",
+      "verdict": "Verify",
+      "characterFit": "Checking a parts delivery connects naturally to Kunle's work.",
+      "appFit": "Recorded-footage review fits a configured Frigate installation; camera and retained recording are unverified.",
+      "sceneFit": "22 shows drive/street and planted exterior context; no courier, parcel, recording or camera operation is visible.",
+      "issue": "The scripted delivery result must not be treated as evidence of camera coverage or parcel detection.",
+      "recommendation": "Frame it as review of an already saved camera clip and leave installation/recording questions under Verify.",
+      "findings": ["adeniran-08"]
+    },
+    {
+      "id": "garden-planters",
+      "verdict": "Keep",
+      "characterFit": "Ife recording her own watering is credible responsibility and curiosity.",
+      "appFit": "Plant-care history fits HortusFox without promising automatic watering or a care decision.",
+      "sceneFit": "23 full desktop visibly shows purple lavender in the planter; mobile emphasizes its box/foliage with blooms partly at the top. House data also names lavender.",
+      "issue": "The plant/context match is supported. Before-school timing belongs to a weekly vignette, not the afternoon that preceded it in room order.",
+      "recommendation": "Keep the plant and manual log; let the general weekly framing handle chronology without moving this stop.",
+      "findings": ["adeniran-04"]
+    },
+    {
+      "id": "outro-street",
+      "verdict": "Revise",
+      "characterFit": "Kunle and Tobi sharing one Core is coherent; a fuller household recap could include Folake and Ife.",
+      "appFit": "No new app capability is added.",
+      "sceneFit": "24 desktop/mobile show the exterior, appropriate for a closing recap.",
+      "issue": "The final text/button sequence leads verbally to apps but actually links to the Core.",
+      "recommendation": "Connect the family benefit to seeing the Core, retaining the existing destination.",
+      "findings": ["adeniran-09"]
+    }
+  ],
+  "videos": [
+    {
+      "number": 1,
+      "id": "adeniran-scene-01-living-books",
+      "verdict": "Revise",
+      "issue": "The exact one-part script inherits the invoice-deadline hook but only opens Akaunting. The QuickBooks chip fits practice billing, not unspecified complete client accounts. The Buy Companion Core end card and scripted-scene disclosure fit.",
+      "recommendation": "Add a concrete draft-invoice check or soften the hook; identify her practice billing. Preserve the existing app, scene and Core destination.",
+      "findings": ["adeniran-02", "adeniran-03"]
+    },
+    {
+      "number": 2,
+      "id": "adeniran-scene-02-green-lookup",
+      "verdict": "Keep",
+      "issue": "Ife, the saved lake article, Readeck/Instapaper chips and Download Companion ending form a coherent standalone example. The desk context does not show an article operating.",
+      "recommendation": "Keep the saved-article wording and scripted-scene disclosure; no live lake information or app-operation claim.",
+      "findings": []
+    },
+    {
+      "number": 3,
+      "id": "adeniran-scene-03-garage-repos",
+      "verdict": "Keep",
+      "issue": "Kunle's test-script issue, Gitea/GitHub comparison and Core ending fit. The mobile garage crop does not show the bench or a computer; it remains setting rather than a live software result.",
+      "recommendation": "Keep the issue task and task-specific comparison, with existing scripted-scene disclosure and no CI/fix claims.",
+      "findings": []
+    },
+    {
+      "number": 4,
+      "id": "adeniran-scene-04-loft-play",
+      "verdict": "Keep",
+      "issue": "The one-part narration retains Tobi's age-appropriate after-lesson context and Valve library boundary. The GeForce Now chip is scoped by the described home session; the bed is context, not a visible gaming display. Download Companion is an intentional alternative end destination.",
+      "recommendation": "Keep browser/session/account wording and scripted disclosure. Leave hardware/game compatibility under Verify if any stronger claim is proposed.",
+      "findings": []
+    },
+    {
+      "number": 5,
+      "id": "adeniran-scene-05-living-music",
+      "verdict": "Keep",
+      "issue": "Kunle playing an existing recording of Folake's choir fits Navidrome, the couch and the Spotify task comparison. The Core ending adds no unsupported capability.",
+      "recommendation": "Keep the own-recording example; do not imply access to Spotify's catalogue or demonstrate playback that is not shown.",
+      "findings": []
+    },
+    {
+      "number": 6,
+      "id": "adeniran-scene-06-living-paper",
+      "verdict": "Revise",
+      "issue": "The exact narration repeats automatic each-page tagging. Paperless/Google Drive chips concern receipt archiving, while the image only supplies Core context. The Download Companion end disclosure correctly says this is scripted.",
+      "recommendation": "Make imported scans, searchable OCR and Folake's tag check the action; avoid a guarantee or scanner-in-the-Core implication.",
+      "findings": ["adeniran-05"]
+    },
+    {
+      "number": 7,
+      "id": "adeniran-scene-07-living-marlow",
+      "verdict": "Revise",
+      "issue": "The hook and one-part narration explicitly name the agent despite the generic UI label. Folake supplies the date and sends the reply, which is sound. Unlike the full stop, the extracted part does not carry its chat-service note; the attribution end card does not establish a local messaging channel.",
+      "recommendation": "Use generic agent wording, retain Folake's review/send action and keep the chosen-channel boundary in later short-copy treatment. Preserve Hermes attribution and Core CTA without implying the reply or accounting access was demonstrated.",
+      "findings": ["adeniran-01", "adeniran-06"]
+    },
+    {
+      "number": 8,
+      "id": "adeniran-scene-08-green-revision",
+      "verdict": "Verify",
+      "issue": "The adult-operated chemistry question and textbook check are good. The main chips identify Obsidian/Notion while the narration assigns the model answer to AnythingLLM; these are separate tools, not evidence Obsidian answers questions or automatically shares notes. The installed local provider is unverified.",
+      "recommendation": "Keep the two tasks explicitly separate and the local-model condition. Preserve the Download Companion ending and avoid stronger privacy or vault-integration claims until configuration is evidenced.",
+      "findings": ["adeniran-06"]
+    },
+    {
+      "number": 9,
+      "id": "adeniran-scene-09-green-translate",
+      "verdict": "Keep",
+      "issue": "Ife checking her German postcard in English fits LibreTranslate and the writing-desk setting. Downloaded models are explicitly stated; no fluent/perfect translation claim accompanies the Google Translate chip or Core ending.",
+      "recommendation": "Keep the limited checking task and prerequisite, leaving editorial judgement with Ife.",
+      "findings": []
+    },
+    {
+      "number": 10,
+      "id": "adeniran-scene-10-kitchen-fridge",
+      "verdict": "Revise",
+      "issue": "The HomeHub/Cozi example fits Ife and the fridge but the exact narration guarantees a later consumption/spoilage outcome from a date entry. Tuesday/Wednesday are coherent within this standalone cut; no chronology rewrite is needed here.",
+      "recommendation": "Make the benefit a recorded date the family checks when choosing lunch. Retain the Download Companion ending and scripted disclosure.",
+      "findings": ["adeniran-07"]
+    }
+  ],
+  "derivedAds": [
+    {
+      "id": "adeniran-folake",
+      "verdict": "Revise",
+      "issue": "The current one-beat plan needs an invoice action and business scope. Separately, the legacy silent 360x640 MP4 is stale by hash and visibly says Folake closes the month, with clients' invoices/other people's books captions, rather than the current deadline and invoice-clients wording. The old comparison says replaces QuickBooks; the current plan says alternative to QuickBooks.",
+      "recommendation": "Resolve practice billing versus clients' records in copy first; later regenerate from the approved current ad plan. Keep the old MP4 as a labelled reference, not proof of the revised script or Akaunting operation.",
+      "findings": ["adeniran-02", "adeniran-03", "adeniran-11"]
+    },
+    {
+      "id": "adeniran-kunle",
+      "verdict": "Verify",
+      "issue": "The current issue-filing plan is editorially sound. The legacy MP4 has a stale hash and sampled captions with older wording about the issue and code sitting together on the Core; its replaces GitHub chip differs from the current alternative label. The garage imagery does not show software operating.",
+      "recommendation": "Keep the current task; later regenerate/review the render against the approved plan. Verify media freshness separately from app fit and do not infer a live bug filing from the image.",
+      "findings": ["adeniran-11"]
+    },
+    {
+      "id": "adeniran-tobi",
+      "verdict": "Verify",
+      "issue": "The current plan is editorially sound, and the old sampled hook, laptop narration and Valve-library boundary agree. Its plan hash is nevertheless stale and its replaces GeForce Now chip differs from the current alternative label. No additional sampled body mismatch or gaming-performance proof is established.",
+      "recommendation": "Keep the current task/account boundary. Verify a future render against the approved plan rather than approving this stale silent reference from a matching hook or duration; make no stronger hardware claim.",
+      "findings": ["adeniran-11"]
+    },
+    {
+      "id": "adeniran-ife",
+      "verdict": "Verify",
+      "issue": "The current lake-article plan fits Ife and Readeck. The legacy MP4 has both a stale hash and the visibly older Ife reads a saved article hook, older saved-article sentence order, and replaces Instapaper wording. It is not a current render of Why does the lake rise?.",
+      "recommendation": "Keep the current saved-reading task and later regenerate/review the approved plan. Preserve the old clip only as a labelled reference; the desk image is not article retrieval evidence.",
+      "findings": ["adeniran-11"]
+    }
+  ],
+  "filmReview": {
+    "verdict": "Revise",
+    "issue": "The eight selected parts are ftue-delivery, ftue-plug-in, ftue-hello, living-books, green-lookup, garage-repos, loft-play and outro-street, with a baked selection duration of 98.958 seconds. They represent all four people coherently, but inherit the interior-arrival emphasis, named-agent greeting, invoice hook without an action and closing mismatch. Setup is abbreviated, so the first greeting needs a short after-setup context. Estimated timing and an empty runtime audio map are not a reviewed audiovisual master.",
+    "recommendation": "Preserve all existing selections, camera paths and interactions. Apply the arrival, generic-agent, concrete-invoice and Core-ending copy recommendations, with a brief setup bridge. After a later approved copy pass, regenerate derived text/timing and review actual media separately; do not describe these ten derived scene cuts as existing 18-second UnCloud masters."
+  },
+  "closingReview": {
+    "verdict": "Revise",
+    "issue": "The household benefit is appropriate, but Start in the Companion Hub store does not lead naturally to the existing See Companion Core button. The outro mentions only Kunle's code and Tobi's games, omitting the other two people's work/study from the last recap.",
+    "recommendation": "End with the family's work, study and leisure on the Core and invite the visitor to see that Core. Retain the existing button URL and task-specific app links; do not add savings, universal privacy or feature-parity promises."
+  },
+  "nextUpdate": [
+    "Remove inherited personal agent identities and traits from approved source copy and casting inputs, while keeping product names, functional limits and all existing IDs/routes.",
+    "Resolve Folake's invoice action and the ownership of practice/client/Kunle records. Keep the existing app mappings and verify paid professional-accounting boundaries before any broader claim.",
+    "Qualify receipt tagging and HomeHub's leftover payoff; preserve human checks and choices.",
+    "Add a light installation/weekly-moments bridge and align the closing with its existing Core destination; avoid rewriting every sound vignette.",
+    "Keep messaging trust/provider choices and driveway camera/recording setup under Verify. No installed-version or device question blocks completion of this editorial audit.",
+    "Correct internal provenance notes. After later copy approval, refresh derived scripts and separately regenerate/review stale character ads; preserve the legacy references and do not claim numbered scene-cut masters exist."
+  ],
+  "limits": [
+    "Only this audit JSON was written. No family source, app mapping, house, scene, camera, interaction, screenshot, build or media asset was changed or generated.",
+    "Visual review used both supplied 24-stop contact sheets, plus full frames 01 desktop/mobile, 09 desktop, 14 mobile, 17 desktop/mobile, 20 desktop, 22 desktop and 23 desktop/mobile under /home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/screenshots/adeniran/. These are sampled stills, not a continuous camera-path or all-frame video review.",
+    "The supplied frames.json has 24 matching source title/body records and 48 JPGs. Its measurements report every card shown and inside the viewport, no horizontal overflow and zero measured target overlap for both layouts. All records have demoPins:0 and hasMore:false; there are no Adeniran -more JPGs. These layout measurements do not determine the editorial verdicts or certify the visibility of every narrated prop.",
+    "The current homes provide caption navigation and any available detail expansion, which change UI rather than operating real apps or 3D props. Adeniran's sampled records expose no dedicated app/prop demo. A visible fridge, desk, bicycle, Core or planter is context, not proof of storage, networking, translation, search, playback, messaging or a camera result.",
+    "Inspected all four supplied four-frame legacy ad sheets under Desktop Batch02/video-frames/. existing-media.json records the exact video/ads/adeniran-{folake,kunle,tobi,ife}.9x16.r360.mp4 paths: each is 360x640 with no audio stream and a nonmatching current plan hash. Visible copy differences are separately recorded in adeniran-11; sampled frames do not establish every caption or transition. The parent inventory reports no numbered Adeniran scene-cut MP4s for this batch.",
+    "The ten video rows review the exact parts text, hook, chips and end fields in /tmp/ci-family-audit-batch-02-scenes.json houses.adeniran.variants, with current estimated durations from 15 to about 17.87 seconds, plus its eight-part film selection. They are derived script plans, not verified current 18-second UnCloud masters. The bake uses estimated durations and voiceSha:null; the inspected current runtime has no audio clips.",
+    "The family has role/work/age records but no authored profile.bio fields, family.day timeline or beat.detail expansions. Those absent optional sections were not invented. Existing app-directory stories were also read: eleven routes use this home, including separate general examples on shared anchors. Their title/action/outcome cards are scripted examples, not additional family events or proof that all those apps are installed. The cycling, skipping, manuals, film and project-note examples need not describe the same day or one continuous task.",
+    "Catalogue and app-media metadata were reviewed for all 17 used/with apps. Seven relevant primary-source entries cover the disputed accounting, OCR, AI, expiry, camera and ride-input boundaries; this is not an independent test of every app. Installed versions, licences, hardware and integrations were not run or verified. Keep means the authored use is editorially plausible, not geometry, real-app or media certification."
+  ]
+}

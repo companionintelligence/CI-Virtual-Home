@@ -17,24 +17,18 @@ Script source `content/families-retired/ramos-whitfield.json`
 
 - **Work** delivery logistics, shift work
 
-**Gil** · Hermes
+**Agent** · Hermes
 
 - **Job** Turns the week's shift messages into a family plan Caleb edits.
-- **[Trait 1](../shared.md#steady-57e1f047)** steady
-- **[Trait 2](../shared.md#practical-2e57a032)** practical
-- **[Trait 3](../shared.md#patient-2295ff7a)** patient
 - **Limits** Proposes a plan. Caleb confirms every shift.
 
 ### Daniela · 29 · parent
 
 - **Work** part-time bookkeeper
 
-**Pepper** · OpenClaw
+**Agent** · OpenClaw
 
 - **Job** Opens Wallos in its own browser and lists the subscriptions that renew this week.
-- **[Trait 1](../shared.md#quick-22c72aa8)** quick
-- **[Trait 2](../shared.md#wry-bd01051d)** wry
-- **[Trait 3](../shared.md#bright-a87b3e34)** bright
 - **Limits** Reads the list. Daniela decides what to keep.
 
 ### Luca · 5 · child
@@ -102,7 +96,7 @@ Script source `content/families-retired/ramos-whitfield.json`
 
 - **Headline** Pepper checks in
 - **Caption** Daniela sends the first message to Pepper, the agent she named. Pepper answers, and the Core is running.
-- **Dialogue · Pepper** Hi, Daniela. I am Pepper. Which list first?
+- **Dialogue · Agent** Hi, Daniela. I am Pepper. Which list first?
 
 ### Chapter 2
 
@@ -116,7 +110,7 @@ Script source `content/families-retired/ramos-whitfield.json`
 - **Caption** Daniela asks Pepper which subscriptions renew this week. Pepper opens Wallos in its own browser and lists them. Daniela decides what to keep.
 - **[Chip 1](../shared.md#wallos-f7e32d46)** Wallos
 - **[Chip 2](../shared.md#replaces-rocket-money-ff8987a7)** replaces Rocket Money
-- **Dialogue · Pepper** Here is the list. You decide what to keep.
+- **Dialogue · Agent** Here is the list. You decide what to keep.
 
 #### 08 · Daniela
 
@@ -165,7 +159,7 @@ Script source `content/families-retired/ramos-whitfield.json`
 - **Headline** Gil turns shifts into a plan
 - **Caption** Caleb texts Gil the week's shifts. Gil drafts a family plan, and Caleb confirms every shift in Yuvomi.
 - **[Note](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
-- **Dialogue · Gil** Here is the plan as a draft. Please check every shift.
+- **Dialogue · Agent** Here is the plan as a draft. Please check every shift.
 
 ### Chapter 4
 

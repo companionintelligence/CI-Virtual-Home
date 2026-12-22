@@ -1,0 +1,70 @@
+{
+  "date": "2026-12-17",
+  "families": [
+    {
+      "family": "chaudhry",
+      "house": "lakecabin",
+      "stops": 23,
+      "videoScripts": 10,
+      "appsAndInteractionsUnchanged": true,
+      "castAndOperationalFlagsUnchanged": true,
+      "agentIdentityFieldsRemoved": true,
+      "cameraPathsAndPosesUnchanged": true,
+      "ctaDestinationUnchanged": true,
+      "sourceSha256": "10456f33d0c8230275b33fbc1c89bb9c4b89b5fa9c242b0cd1db2cc2a9a8d165"
+    },
+    {
+      "family": "halvorsen",
+      "house": "aurora",
+      "stops": 22,
+      "videoScripts": 10,
+      "appsAndInteractionsUnchanged": true,
+      "castAndOperationalFlagsUnchanged": true,
+      "agentIdentityFieldsRemoved": true,
+      "cameraPathsAndPosesUnchanged": true,
+      "ctaDestinationUnchanged": true,
+      "sourceSha256": "ceafa7ade286637b04aa33e40a07935af61c89e4d2f67758f21f01125420f33d"
+    },
+    {
+      "family": "iyer",
+      "house": "mesamariposa",
+      "stops": 25,
+      "videoScripts": 10,
+      "appsAndInteractionsUnchanged": true,
+      "castAndOperationalFlagsUnchanged": true,
+      "agentIdentityFieldsRemoved": true,
+      "cameraPathsAndPosesUnchanged": true,
+      "ctaDestinationUnchanged": true,
+      "sourceSha256": "d7aeb045642308164365cde492cd09d46d978d1ac20121010885d5fadbce3190"
+    },
+    {
+      "family": "valdivia",
+      "house": "studio-loft",
+      "stops": 30,
+      "videoScripts": 10,
+      "appsAndInteractionsUnchanged": true,
+      "castAndOperationalFlagsUnchanged": true,
+      "agentIdentityFieldsRemoved": true,
+      "cameraPathsAndPosesUnchanged": true,
+      "ctaDestinationUnchanged": true,
+      "sourceSha256": "ae44e172c5c4cf164e3d1eba4b8247dacf8e5a296bf71d44e15cfad2d7dfb687"
+    },
+    {
+      "family": "brennan",
+      "house": "seraphine",
+      "stops": 27,
+      "videoScripts": 10,
+      "appsAndInteractionsUnchanged": true,
+      "castAndOperationalFlagsUnchanged": true,
+      "agentIdentityFieldsRemoved": true,
+      "cameraPathsAndPosesUnchanged": true,
+      "ctaDestinationUnchanged": true,
+      "sourceSha256": "1c933e142c49391c7d92b8e9a0e5a902191f02be311b2ae2468bf6e76cb12d3c"
+    }
+  ],
+  "totalStops": 127,
+  "totalVideoScripts": 50,
+  "houseSpecFilesVerifiedUnchanged": 73,
+  "visualAndSoundCueMetadataUnchanged": true,
+  "renderStatus": "Source scripts updated; existing video and audio media require re-rendering."
+}

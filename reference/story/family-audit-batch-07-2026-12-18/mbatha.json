@@ -1,0 +1,541 @@
+{
+  "family": "mbatha",
+  "home": "Vanilla House",
+  "sourceHome": "vanilla",
+  "overview": "A coherent, affectionate business partnership: Thandi grows and sells plants while backend engineer Sipho builds the shop and helps with records, deliveries and household tasks. The actual library desk, greenhouse plants/console, sectional, TV, breakfast bar and poolside garden support the story. Keep the sound nursery and software tasks. Six targeted findings cover authored agent identities, explicit browser-task inputs, connected-light setup, notification delivery, configured local-model scope and the closing CTA. All 23 stops, ten exact derived cuts, both character ads and the eight-beat film were reviewed. Household deployment questions remain Verify rather than app failures.",
+  "strengths": [
+    "Plant care, wholesale invoices, delivery promises and photographs fit Thandi’s nursery work. Git history, a custom customer-import script, notebook analysis and order automation fit Sipho’s engineering role.",
+    "The couple shares practical work: Thandi asks Sipho to record a promise while her hands are dirty, they split market jobs, and they watch their own greenhouse-building video. No cultural biography or additional family history is needed.",
+    "Both agent jobs are browser errands with explicit human limits. Sipho reads the late-parcel list and decides about email; Thandi checks and submits the courier booking. Preserve these boundaries and the existing website disclosures.",
+    "Gitea hosts the shop code without a claimed CI run or automatic deployment. Twenty’s real API supports a developer-written buyer import; this is not an invented native storefront integration.",
+    "Akaunting’s ordinary invoice task fits a small plant business. Planka, Jotty and Vikunja have distinct purposes: shop changes, a delivery promise and shared market work, rather than a claimed automatic connection among task tools.",
+    "The actual greenhouse contains a console table, jade/aloe plants and pendant lamps. The source’s room anchoring is not evidence of absent props. Poolside lavender, loungers, the breakfast bar and the TV also match the authored locations."
+  ],
+  "sources": [
+    {
+      "label": "OpenClaw: managed browser",
+      "url": "https://docs.openclaw.ai/tools/browser",
+      "verifies": "The agent can use a dedicated browser to read pages, click and type. This supports tracking-page checks and form preparation, not automatic permission to read another app’s records. Selected inputs, site authentication and human submission still need the stated handoff/setup."
+    },
+    {
+      "label": "Twenty: APIs",
+      "url": "https://docs.twenty.com/developers/extend/api",
+      "verifies": "REST/GraphQL record operations and custom fields support Sipho’s import script; API access is documented for self-hosted plans. Credentials, object permissions and workspace field mapping remain required. This is a supported custom integration, not proof a particular buyer/address was imported."
+    },
+    {
+      "label": "Home Assistant: automation triggers",
+      "url": "https://www.home-assistant.io/docs/automation/trigger/",
+      "verifies": "Configured time/event triggers can run actions on connected entities. Scheduled greenhouse lighting is supported, while compatible fixtures, entity setup and the intended local schedule remain unverified. Modelled pendants do not establish connectivity."
+    },
+    {
+      "label": "ntfy: server configuration and iOS delivery",
+      "url": "https://docs.ntfy.sh/config/#ios-instant-notifications",
+      "verifies": "Self-hosted notifications require a reachable server and subscribed client. Instant background iOS delivery uses an upstream poll-request relay; without it, delivery can be delayed. This qualifies phone delivery, not the claim that the ntfy server itself runs on the Core. No phone OS is established."
+    },
+    {
+      "label": "Akaunting: creating an invoice",
+      "url": "https://akaunting.com/hc/docs/invoices-and-estimates/creating-an-invoice/",
+      "verifies": "Customer/item details, quantities, prices and saving an invoice are standard documented tasks. This supports Thandi’s invoice example. It does not establish her company data, tax settings, a paid add-on, automated QuickBooks migration or full feature equivalence."
+    },
+    {
+      "label": "Open WebUI: provider connections",
+      "url": "https://docs.openwebui.com/getting-started/quick-start/connect-a-provider/starting-with-openai-compatible/",
+      "verifies": "Open WebUI connects to local servers as well as cloud providers. The selected endpoint determines where a question goes. Hub local-model wiring supports the scenario, but a self-hosted interface or package environment alone does not prove the household’s selected provider or every enabled tool is local."
+    }
+  ],
+  "findings": [
+    {
+      "id": "mbatha-01",
+      "priority": "P1",
+      "location": "members[].companion; ftue-hello; lib-late; green-courier; greeting dialogue; derived cuts 05/09; selected film greeting",
+      "issue": "Both agents retain personal names and personality arrays. Names reach titles/bodies and a self-naming greeting despite generic UI labels. Their operational browser jobs and human approval limits are already appropriate.",
+      "recommendation": "Remove companion name and personality fields entirely and use each person’s agent or the real software product name in visible/hidden prose. Remove the self-introduction by personal name. Keep all human/product names, runtime/voice/memory/jobs/limits, attribution, stable IDs and existing website disclosures. Literal ferns in the house planting data are plants, not agent identities.",
+      "evidence": [
+        "content/families/mbatha.json:28",
+        "content/families/mbatha.json:31",
+        "content/families/mbatha.json:50",
+        "content/families/mbatha.json:53",
+        "content/families/mbatha.json:254",
+        "content/families/mbatha.json:261",
+        "content/families/mbatha.json:356",
+        "content/families/mbatha.json:516",
+        "reference/story/family-audit-batch-07-2026-12-18/script-snapshot.json:340",
+        "reference/story/family-audit-batch-07-2026-12-18/script-snapshot.json:461"
+      ]
+    },
+    {
+      "id": "mbatha-02",
+      "priority": "P2",
+      "location": "lib-late and green-courier supplied-input handoffs",
+      "issue": "The tracking numbers are kept in Baserow and the courier form is filled during packing, but the transfer of selected numbers/booking notes to the agent is implicit. The jobs can be done through the browser; this is not proof of a broken app or an explicit claim of an API integration. Clarifying the input would keep the bounded jobs and approval limits visible in standalone copy.",
+      "recommendation": "Have Sipho supply the selected tracking numbers from Baserow before the browser checks, and Thandi supply the booking details from her notes before form preparation. Keep Sipho reading the result/deciding on email and Thandi checking the slot/submitting herself. Preserve the two website notes and existing app metadata; do not add automatic cross-app access, another service or agent submission.",
+      "evidence": [
+        "content/families/mbatha.json:30",
+        "content/families/mbatha.json:38",
+        "content/families/mbatha.json:52",
+        "content/families/mbatha.json:60",
+        "content/families/mbatha.json:356",
+        "content/families/mbatha.json:516",
+        "../CI-Marketplace/apps/ci-openclaw/docker-compose.json:13",
+        "reference/story/family-audit-batch-07-2026-12-18/script-snapshot.json:340",
+        "reference/story/family-audit-batch-07-2026-12-18/script-snapshot.json:461"
+      ]
+    },
+    {
+      "id": "mbatha-03",
+      "priority": "P2",
+      "location": "green-lamps; Home Assistant author note; derived cut 08",
+      "issue": "Time-based lighting is supported, but compatible connected lamps, configured entities and the actual schedule are unverified. The two real greenhouse pendants provide scene context; calling them network lights in an author note does not establish their device integration. The Hub package has no default direct USB/Bluetooth/D-Bus access.",
+      "recommendation": "Keep the customer-opening/closing schedule and existing lights. Scope it to compatible lamps already connected in Home Assistant, using one concise note and an accurate author note. Retain verification of pairing, integration and schedule timezone; do not invent a radio stick, grow-light specification, energy saving or new prop operation.",
+      "evidence": [
+        "content/families/mbatha.json:473",
+        "content/families/mbatha.json:485",
+        "content/families/mbatha.json:844",
+        "content/houses/vanilla.json:486",
+        "content/houses/vanilla.json:494",
+        "content/story/catalog-apps.json:1277",
+        "../CI-Marketplace/apps/home-assistant/docker-compose.json:6",
+        "../CI-Marketplace/apps/home-assistant/docker-compose.json:28",
+        "reference/story/family-audit-batch-07-2026-12-18/script-snapshot.json:431"
+      ]
+    },
+    {
+      "id": "mbatha-04",
+      "priority": "P2",
+      "location": "kitchen-ping; order-notification setup",
+      "issue": "An n8n-to-ntfy order alert is supported, but the shop event connection, topic/client subscription, permissions and phone delivery route are unverified. The examined ntfy package leaves its upstream URL empty unless configured. Immediate background delivery on an iPhone cannot be inferred from merely running the server on the Core. The current source does not claim all-local push delivery; its author note correctly distinguishes that.",
+      "recommendation": "Keep Thandi cooking and receiving an order alert from Sipho’s configured workflow. Briefly scope the configured order trigger and subscribed phone in existing copy/note, with delivery depending on the phone platform and route. Preserve the task’s existing app/service mapping. Do not assign her a phone OS, promise instantaneous/all-local alerts or treat an untested configuration as an app failure.",
+      "evidence": [
+        "content/families/mbatha.json:720",
+        "content/families/mbatha.json:735",
+        "content/families/mbatha.json:843",
+        "content/story/catalog-apps.json:1375",
+        "../CI-Marketplace/apps/ntfy/docker-compose.json:39",
+        "../CI-Marketplace/apps/n8n/docker-compose.json:9"
+      ]
+    },
+    {
+      "id": "mbatha-05",
+      "priority": "P2",
+      "location": "garden-deck local-model wording and notebook handoff",
+      "issue": "The Hub supports a local model, but By default, the question stays on the Core can be read as a general product guarantee without establishing the selected endpoint/settings. The examined package accepts both local and OpenAI-compatible provider URLs. No automatic JupyterLab-to-model access is explicitly claimed, and none should be invented to explain the question.",
+      "recommendation": "Keep Sipho checking stock figures and asking a model configured on the Core. Scope the privacy sentence to that selected local backend rather than an unqualified default. Make the figures/observation he supplies and his check against the notebook concrete within the existing task; do not claim automatic notebook access, a guaranteed stock correction or hosted-model equivalence.",
+      "evidence": [
+        "content/families/mbatha.json:789",
+        "content/families/mbatha.json:805",
+        "content/story/catalog-apps.json:7337",
+        "../CI-Marketplace/apps/open-webui/docker-compose.json:21",
+        "../CI-Marketplace/apps/open-webui/docker-compose.json:25",
+        "../CI-Marketplace/apps/open-webui/docker-compose.json:29",
+        "/home/liam/Desktop/Featured family script review/Archive/Batch 07 before copy update - 2026-12-18/screenshots/mbatha/frames.json:1698",
+        "/home/liam/Desktop/Featured family script review/Archive/Batch 07 before copy update - 2026-12-18/screenshots/mbatha/22-mobile.jpg"
+      ]
+    },
+    {
+      "id": "mbatha-06",
+      "priority": "P2",
+      "location": "closing.body versus closing.cta",
+      "issue": "The closing invites browsing the Companion Hub store and selecting apps, while its sole See Companion Core button opens https://ci.computer/core. This is an invitation/destination mismatch even without a price or privacy claim. The separate plant-journal/invoice/code outro is sound.",
+      "recommendation": "End the closing by inviting exploration of Companion Core for the household’s customer list, invoices and plant notes. Preserve the exact CTA label and URL, the warm outro and engine-managed signoff. Do not add a new button or repeat the signoff in source.",
+      "evidence": [
+        "content/families/mbatha.json:827",
+        "content/families/mbatha.json:833",
+        "content/families/mbatha.json:835",
+        "content/families/mbatha.json:836"
+      ]
+    }
+  ],
+  "stops": [
+    {
+      "id": "ftue-delivery",
+      "verdict": "Keep",
+      "characterFit": "Sipho carries the parcel and Thandi makes room: cooperative household setup.",
+      "appFit": "Core setup, without a new app capability claim.",
+      "sceneFit": "The actual hero desk is in the Library.",
+      "issue": "No need to treat the absence of a regular adult desk item as absence of the hero desk.",
+      "recommendation": "Keep the named couple and Library destination.",
+      "findings": []
+    },
+    {
+      "id": "ftue-unbox",
+      "verdict": "Keep",
+      "characterFit": "Thandi unboxes while Sipho finds the setup items.",
+      "appFit": "Fits the existing setup sequence.",
+      "sceneFit": "Core and hero desk/monitor are present.",
+      "issue": "Missing rendered people or loose packaging is not a contradiction.",
+      "recommendation": "Keep the joint action and film flag.",
+      "findings": []
+    },
+    {
+      "id": "ftue-plug-in",
+      "verdict": "Keep",
+      "characterFit": "Sipho connects power; Thandi presses the button.",
+      "appFit": "Fits Core wake/network setup.",
+      "sceneFit": "Close-up matches the actual Core beside the hero monitor.",
+      "issue": "First-run title and member metadata can describe different participants in one joint action.",
+      "recommendation": "Keep the warm setup and emphasis.",
+      "findings": []
+    },
+    {
+      "id": "ftue-join",
+      "verdict": "Keep",
+      "characterFit": "Thandi can perform the phone/network steps for the household.",
+      "appFit": "The steps match the existing phone-style setup rows.",
+      "sceneFit": "Core setting and illustrative phone caption fit.",
+      "issue": "Generic First run is a phase header, not an actor-attribution defect.",
+      "recommendation": "Keep her named action and phone structure.",
+      "findings": []
+    },
+    {
+      "id": "ftue-pick",
+      "verdict": "Keep",
+      "characterFit": "Thandi chooses the browser agent; Sipho selects code and plant tools for their shared business.",
+      "appFit": "OpenClaw, Gitea and HortusFox fit the stated purposes.",
+      "sceneFit": "Continues setup at the Library Core.",
+      "issue": "Nursery means the established plant business, not an invented child’s room.",
+      "recommendation": "Keep both people’s choices, control rows and exact installation disclosure.",
+      "findings": []
+    },
+    {
+      "id": "ftue-hello",
+      "verdict": "Revise",
+      "characterFit": "Thandi greets her new tool at the desk.",
+      "appFit": "OpenClaw chat is a plausible first step; no browser visit is claimed in this greeting.",
+      "sceneFit": "Actual Library desk/Core supports the action.",
+      "issue": "Title/body/dialogue retain a digital personal name.",
+      "recommendation": "Apply mbatha-01; keep Thandi’s warm greeting and actual product name.",
+      "findings": [
+        "mbatha-01"
+      ]
+    },
+    {
+      "id": "lib-repo",
+      "verdict": "Keep",
+      "characterFit": "Fixing a rejected postal-code input fits Sipho’s backend role and the shop thread.",
+      "appFit": "Gitea hosts code/history; pushing a fix does not claim live deployment, GitHub sync or a CI runner.",
+      "sceneFit": "Library/Core is a sensible coding location.",
+      "issue": "No automatic deployment or AI-written-code claim needs to be inferred.",
+      "recommendation": "Keep the concrete buyer problem and Git history task.",
+      "findings": []
+    },
+    {
+      "id": "lib-issue",
+      "verdict": "Keep",
+      "characterFit": "Thandi contributes plant/pot knowledge; Sipho prioritizes a shop change.",
+      "appFit": "Planka cards and ordering fit a shared software-change list.",
+      "sceneFit": "Actual Library club chairs support the conversation.",
+      "issue": "A card for pot-size choices is not an automatic plant recommendation or inventory integration.",
+      "recommendation": "Keep both partners’ actions and the Trello task comparison.",
+      "findings": []
+    },
+    {
+      "id": "lib-late",
+      "verdict": "Revise",
+      "characterFit": "Sipho reviews delivery status and decides on customer email, matching his operational job/limit.",
+      "appFit": "Baserow stores tracking numbers; OpenClaw can read supplied numbers on courier pages.",
+      "sceneFit": "Library room setting fits record review; websites need not be rendered.",
+      "issue": "Personal identity remains, and the selected-number handoff to the browser task is implicit.",
+      "recommendation": "Apply mbatha-01 and mbatha-02; retain Sipho’s list review/email decision and exact websites note.",
+      "findings": [
+        "mbatha-01",
+        "mbatha-02"
+      ]
+    },
+    {
+      "id": "lib-crm",
+      "verdict": "Verify",
+      "characterFit": "A custom buyer-import script fits Sipho’s backend skills; Thandi then uses the customer list for delivery.",
+      "appFit": "Twenty provides record APIs/custom fields and supports this explicit custom integration.",
+      "sceneFit": "Library/Core setting matches hosted customer records.",
+      "issue": "Script credentials, source-event route, workspace mapping and address accuracy are unverified; no default shop integration is claimed.",
+      "recommendation": "Keep the explicit script premise. Retain verification of authorized mapping and a checked delivery address, without inventing a paid API requirement.",
+      "findings": []
+    },
+    {
+      "id": "green-journal",
+      "verdict": "Keep",
+      "characterFit": "Repotting and keeping plant history fit Thandi’s growing/selling work.",
+      "appFit": "HortusFox photos, dates and care history fit the task.",
+      "sceneFit": "Full frame 11 and house data show actual jade plants, console and greenhouse.",
+      "issue": "No absent-jade or missing-console contradiction. Repotting can be narrated without an animation.",
+      "recommendation": "Keep this strong plant-care example and film flag.",
+      "findings": []
+    },
+    {
+      "id": "green-buyer",
+      "verdict": "Keep",
+      "characterFit": "Thandi asks for help while her hands are dirty; Sipho records the promise.",
+      "appFit": "Jotty’s checklist fits a two-tray delivery commitment.",
+      "sceneFit": "Full frame 12 is in the greenhouse, with actual plants/console despite the bookshelf at the edge.",
+      "issue": "Declared Sipho attribution is coherent because he performs the recording; Thandi can be offscreen.",
+      "recommendation": "Keep the warm handoff, aloes and Monday promise.",
+      "findings": []
+    },
+    {
+      "id": "green-lamps",
+      "verdict": "Verify",
+      "characterFit": "Thandi’s opening/closing schedule has a practical nursery purpose.",
+      "appFit": "Home Assistant supports scheduled actions on configured compatible entities.",
+      "sceneFit": "Two actual greenhouse pendants provide scene context, not connectivity proof.",
+      "issue": "Pairing, integration route and schedule remain unverified; these need not be specialist grow lights.",
+      "recommendation": "Apply mbatha-03 with a short compatible-connected-device scope.",
+      "findings": [
+        "mbatha-03"
+      ]
+    },
+    {
+      "id": "green-courier",
+      "verdict": "Revise",
+      "characterFit": "Thandi prepares the wholesale order and retains final booking approval.",
+      "appFit": "OpenClaw can type supplied booking details into a compatible website; access/input is setup-dependent.",
+      "sceneFit": "Full frame 14 confirms greenhouse/console context; wrapping can be narrated.",
+      "issue": "Personal identity remains and the booking-note handoff is implicit.",
+      "recommendation": "Apply mbatha-01 and mbatha-02; keep her slot check/submission and exact websites note.",
+      "findings": [
+        "mbatha-01",
+        "mbatha-02"
+      ]
+    },
+    {
+      "id": "living-week",
+      "verdict": "Keep",
+      "characterFit": "Splitting market jobs makes both partners active contributors.",
+      "appFit": "Vikunja shared tasks/assignments fit crates, labels and stall-table responsibilities.",
+      "sceneFit": "Actual modular sectional matches the source.",
+      "issue": "No cross-app automation with the other checklists is claimed.",
+      "recommendation": "Keep the practical shared planning and Asana mapping.",
+      "findings": []
+    },
+    {
+      "id": "living-film",
+      "verdict": "Keep",
+      "characterFit": "Watching their greenhouse take shape is a warm personal moment beyond business work.",
+      "appFit": "Jellyfin serves their own time-lapse video, a suitable owned-media use.",
+      "sceneFit": "Actual wall TV and sectional are present.",
+      "issue": "No commercial catalog or live-construction demonstration is implied.",
+      "recommendation": "Keep the own-video premise and Plex comparison.",
+      "findings": []
+    },
+    {
+      "id": "dining-books",
+      "verdict": "Keep",
+      "characterFit": "A wholesale invoice fits the nursery owner and Monday order thread.",
+      "appFit": "Akaunting documents customer/item invoice creation for small businesses; no accounting advice, bank feed or optional reporting feature is claimed.",
+      "sceneFit": "Full frame 17 confirms the dining table.",
+      "issue": "The QuickBooks comparison stays within business records/invoicing; no migration or full-parity claim is made.",
+      "recommendation": "Keep the manual invoice and established customer purpose.",
+      "findings": []
+    },
+    {
+      "id": "dining-photos",
+      "verdict": "Keep",
+      "characterFit": "Sipho choosing plant-page images fits his shop-building work and Thandi’s supplied photographs.",
+      "appFit": "Immich photo backup/library browsing fits; the human selects the lead image.",
+      "sceneFit": "Actual dining table supports the task.",
+      "issue": "Backup settings and uploads are assumed, not demonstrated. No automatic publishing or image identification is promised.",
+      "recommendation": "Keep the own-photo library and manual selection without a new webshop integration.",
+      "findings": []
+    },
+    {
+      "id": "kitchen-meals",
+      "verdict": "Keep",
+      "characterFit": "Cooking from greenhouse chives gives Sipho an ordinary household role.",
+      "appFit": "Grocy recipes and a shared shopping list fit selecting soup and adding potatoes.",
+      "sceneFit": "Actual herb pots and breakfast bar support the narrated ingredient/location.",
+      "issue": "No missing-island issue: the stable kitchen-island anchor resolves to the actual breakfast bar named in the copy.",
+      "recommendation": "Keep Thursday’s lunch and the recipe-to-list action.",
+      "findings": []
+    },
+    {
+      "id": "kitchen-ping",
+      "verdict": "Verify",
+      "characterFit": "Thandi receiving a shop alert while cooking is a plausible small-business moment.",
+      "appFit": "n8n and ntfy support a configured event-to-topic workflow with a subscribed client.",
+      "sceneFit": "Actual range/pot fits cooking; a phone buzz need not be a prop demo.",
+      "issue": "Shop trigger, topic/client access and actual phone delivery are unverified; the text does not promise all-local alerts.",
+      "recommendation": "Apply mbatha-04 with a concise configured-trigger/phone-delivery scope.",
+      "findings": [
+        "mbatha-04"
+      ]
+    },
+    {
+      "id": "garden-beds",
+      "verdict": "Keep",
+      "characterFit": "Recording pruning depth fits Thandi’s existing plant work and interest.",
+      "appFit": "Logseq is suitable for freeform dated notes, distinct from structured HortusFox care history.",
+      "sceneFit": "House data and full mobile frame 21 confirm lavender beside the pool.",
+      "issue": "No horticultural prescription, automated measurement or Core-stored Logseq graph is claimed.",
+      "recommendation": "Keep the human observation for later comparison; no new plant-care advice is needed.",
+      "findings": []
+    },
+    {
+      "id": "garden-deck",
+      "verdict": "Verify",
+      "characterFit": "Stock analysis and a model question fit Sipho’s engineering/business support role.",
+      "appFit": "JupyterLab handles the figures; Open WebUI can use a configured local model, but provider choice matters.",
+      "sceneFit": "Full mobile frame 22 confirms actual poolside loungers.",
+      "issue": "The default-local sentence needs setup scope; supplied figures/checking should be clear without inventing notebook access.",
+      "recommendation": "Apply mbatha-05 while preserving both apps and human analysis.",
+      "findings": [
+        "mbatha-05"
+      ]
+    },
+    {
+      "id": "outro-street",
+      "verdict": "Keep",
+      "characterFit": "Plant notes/invoices and shop code recap both partners’ work.",
+      "appFit": "Repeats established hosted records without adding an integration.",
+      "sceneFit": "Aerial home/street overview fits the closing.",
+      "issue": "No room-beat doer rule applies. The separate closing invitation has mbatha-06.",
+      "recommendation": "Keep the joint-business recap and film flag; align the separate CTA invitation.",
+      "findings": []
+    }
+  ],
+  "videos": [
+    {
+      "number": 1,
+      "id": "mbatha-scene-01-lib-repo",
+      "verdict": "Keep",
+      "issue": "The postal-code fix and Git history fit a backend engineer; no deployment or CI run is claimed.",
+      "recommendation": "Keep the Gitea/GitHub task comparison and concrete buyer problem.",
+      "findings": []
+    },
+    {
+      "number": 2,
+      "id": "mbatha-scene-02-green-journal",
+      "verdict": "Keep",
+      "issue": "Repotting/photo/date entry fits Thandi, HortusFox and actual greenhouse plants.",
+      "recommendation": "Keep this plant-care scene and existing hook/chip.",
+      "findings": []
+    },
+    {
+      "number": 3,
+      "id": "mbatha-scene-03-dining-books",
+      "verdict": "Keep",
+      "issue": "The wholesale invoice is a supported Akaunting small-business task at the actual dining table.",
+      "recommendation": "Keep the manual invoice and QuickBooks mapping without a migration or paid-feature claim.",
+      "findings": []
+    },
+    {
+      "number": 4,
+      "id": "mbatha-scene-04-lib-issue",
+      "verdict": "Keep",
+      "issue": "Thandi’s pot-size input and Sipho’s card priority fit Planka and the Library chair setting.",
+      "recommendation": "Keep their complementary actions and Trello comparison.",
+      "findings": []
+    },
+    {
+      "number": 5,
+      "id": "mbatha-scene-05-lib-late",
+      "verdict": "Revise",
+      "issue": "The hook/part retains the agent identity and leaves the number handoff implicit. The exact part DOES carry the websites note.",
+      "recommendation": "Apply mbatha-01 and mbatha-02 while retaining human review/email choice and the existing disclosure.",
+      "findings": [
+        "mbatha-01",
+        "mbatha-02"
+      ]
+    },
+    {
+      "number": 6,
+      "id": "mbatha-scene-06-lib-crm",
+      "verdict": "Verify",
+      "issue": "Twenty supports Sipho’s explicit custom script, but event/authentication/mapping and a correct imported address are unverified.",
+      "recommendation": "Keep the custom-script premise and Thandi’s lookup; retain setup verification without inventing default integration or a paid API barrier.",
+      "findings": []
+    },
+    {
+      "number": 7,
+      "id": "mbatha-scene-07-green-buyer",
+      "verdict": "Keep",
+      "issue": "Recording the aloe-delivery promise while Thandi’s hands are dirty is a credible couple/team moment using Jotty.",
+      "recommendation": "Keep the supplied promise, two trays and Monday checklist.",
+      "findings": []
+    },
+    {
+      "number": 8,
+      "id": "mbatha-scene-08-green-lamps",
+      "verdict": "Verify",
+      "issue": "The scheduled-light feature is supported; real compatibility/entity/schedule setup is not shown by pendant models.",
+      "recommendation": "Apply mbatha-03 with a brief connected-device scope while keeping opening/closing motivation.",
+      "findings": [
+        "mbatha-03"
+      ]
+    },
+    {
+      "number": 9,
+      "id": "mbatha-scene-09-green-courier",
+      "verdict": "Revise",
+      "issue": "The hook/body still name the agent and omit explicit supplied booking notes. Human slot checking/submission and the actual websites note are sound.",
+      "recommendation": "Apply mbatha-01 and mbatha-02; preserve the form-preparation boundary and disclosure.",
+      "findings": [
+        "mbatha-01",
+        "mbatha-02"
+      ]
+    },
+    {
+      "number": 10,
+      "id": "mbatha-scene-10-living-week",
+      "verdict": "Keep",
+      "issue": "The partners’ market responsibilities suit Vikunja and the actual sectional.",
+      "recommendation": "Keep both participants and the existing task/service comparison.",
+      "findings": []
+    }
+  ],
+  "derivedAds": [
+    {
+      "id": "mbatha-thandi",
+      "verdict": "Keep",
+      "issue": "The single green-journal excerpt fits the nursery owner, actual jade/greenhouse setting and HortusFox care-history feature. No agent identity or unsupported automation appears.",
+      "recommendation": "Keep the repotting/photo/date story, hook, chip, disclosures and See Companion Core CTA. Ready is planning metadata, not proof of a voiced/rendered master.",
+      "findings": []
+    },
+    {
+      "id": "mbatha-sipho",
+      "verdict": "Keep",
+      "issue": "The single lib-repo excerpt fits Sipho’s backend role and real shop-code motivation. Git history on the Core is supported without claiming automatic live deployment.",
+      "recommendation": "Keep the buyer problem, Gitea/GitHub mapping, disclosures and existing Core CTA; no CI, Mirror or new integration claim is needed.",
+      "findings": []
+    }
+  ],
+  "filmReview": {
+    "verdict": "Revise",
+    "issue": "The eight selected beats are ftue-delivery, ftue-unbox, ftue-plug-in, ftue-hello, lib-repo, green-journal, dining-books and outro-street. They give a coherent setup/code/plant/invoice arc, with the greeting still retaining an agent identity. The bake/snapshot estimate is 96.858 seconds with voiceSha null; it is not verified final narration or an independent short master.",
+    "recommendation": "Keep selection, order and film flags. Apply mbatha-01 to the greeting and mbatha-06 to the closing; retain warm joint setup, the actual greenhouse/invoice tasks and existing disclosures. Parent can refresh speech/captions after authorized copy edits without changing scene paths."
+  },
+  "closingReview": {
+    "verdict": "Revise",
+    "issue": "The customer-list/invoice/plant-note benefit fits, but the Hub-store invitation does not match the existing Core hardware button.",
+    "recommendation": "Apply mbatha-06 to the invitation while preserving the CTA label/URL and the separate journal/invoice/code recap. Leave the engine signoff out of authored closing text."
+  },
+  "nextUpdate": [
+    "Apply mbatha-01 to both companion objects, three affected stops and the greeting dialogue. Preserve operational jobs/limits and all stable IDs, people and actual product names.",
+    "Clarify the selected tracking-number and booking-note inputs under mbatha-02 while retaining Sipho’s review/email decision and Thandi’s final booking approval.",
+    "Scope scheduled lights to compatible connected entities under mbatha-03 and order alerts to a configured trigger/subscribed phone route under mbatha-04. Keep deployment questions as Verify.",
+    "Scope the model question to the selected local backend and supplied/checkable notebook figures under mbatha-05. Do not introduce a new notebook integration.",
+    "Align the closing invitation with the unchanged Core hardware CTA under mbatha-06. Preserve named first-run and outro warmth.",
+    "Keep the explicit Twenty custom-script premise. Its actual shop connection, permissions, field mapping and address accuracy remain Verify; no new API feature, paid requirement or default storefront integration needs to be invented.",
+    "Parent can propagate final source text/notes into all ten derived plans, both ads and film timing. Mbatha has no detail panels or More states to regenerate. Do not turn script plans or successful UI captures into app/media certification."
+  ],
+  "limits": [
+    "Read-only production audit: only this Batch07 audit JSON was written. Mbatha source, bake, house/plan, catalog, packages, manifests, shared code, Desktop files and captures were not edited. Adler phase-one source/resolutions were already saved, validated and frozen; parent owns any final refinements and exports.",
+    "Reviewed all 23 captions, every capability, two cast/companion records and their jobs/limits/runtime/voice/memory, eight chapters, three authored say lines, five author notes, closing, ten exact derived cuts, both current ads and the selected eight-beat film. The source has no separate profile-bio/day-outline or detail object: there are no before/after/steps/fact fields to audit for Mbatha.",
+    "Inspected both /home/liam/Desktop/Featured family script review/Archive/Batch 07 before copy update - 2026-12-18/contact-sheets/mbatha-desktop.jpg and mbatha-mobile.jpg. Full frames inspected under the same Batch07 screenshots/mbatha folder: 11-desktop.jpg, 12-desktop.jpg, 14-desktop.jpg, 17-desktop.jpg, 21-mobile.jpg and 22-mobile.jpg.",
+    "The capture index and coverage record contain 23 stops, 46 main desktop/mobile frames, zero expanded frames, no More panels, no demo pins, zero horizontal overflow and zero target overlap. There are no Mbatha More before/after images. Other Batch07 families’ rendered before/after and hidden steps/fact claims are outside this assignment; their expansion success is not inferred as Mbatha content.",
+    "Bounded cards may scroll and initial footer cropping is not automatically an inaccessible-text defect. Caption navigation/More expansion changes UI text, not props or real applications. Still poses and capture metrics do not certify every camera transition, accessibility, geometry, app operation or a release. Rendered fictional people and phones are not required.",
+    "The house/plan adds a hero desk/monitor in the Library even though the regular room items have no adult desk role; the source correctly uses the Core/office anchors rather than transplanting the upstairs kids desk. Actual greenhouse console, jade/aloe plants, herb pots and two pendants support the nursery tasks. The author’s no-role-furniture phrase concerns anchoring, not a literally empty greenhouse.",
+    "Full greenhouse frames confirm that green-buyer and green-courier remain in the greenhouse despite a bookshelf filling one crop edge. The console is visible and described in the house; it is not a missing packing-table finding. Plant handling, soil, wrapping and digital forms may be narrated without animated props.",
+    "The actual sectional, wall TV, pedestal dining table, breakfast bar, pot/range, poolside lavender and loungers agree with the other scene references. A greenhouse-building time-lapse can be their own saved video; no current construction or new physical greenhouse is implied. Logseq pruning notes and HortusFox plant/photo history are sensible distinct uses.",
+    "Six focused primary sources cover browser tasks, CRM records/API permissions, scheduled entities, phone delivery, invoicing and model routing. Other fit judgments rely on actual catalog/media/package evidence. Not every service was independently researched or tested; no installed app, courier website, phone, model, company, invoice, graph, camera or equipment was configured or operated.",
+    "Twenty’s API supports record imports and address/custom fields; its documentation does not make this a paid-only capability. Sipho’s explicitly named custom script remains a plausible backend-engineer task. The shop’s location is unspecified and is not asserted to be on the Core. Event routing, credentials, workspace mapping and a current correct address remain Verify, not proof of a failed integration.",
+    "The ntfy server runs on the Core in the examined package, but its upstream URL is optional/empty by default. Instant iOS delivery needs a relay poll request; that is not a claim all message contents are uploaded to the relay or that Thandi uses an iPhone. Subscription, notification permissions and actual background delivery remain Verify. The source already avoids promising all-local alerts.",
+    "Home Assistant includes a Matter service but no default direct USB/Bluetooth/D-Bus access in the examined package. Ordinary pendant models do not establish network control. Open WebUI accepts local or cloud-compatible endpoints; the selected local model and question route remain Verify. No prediction speed, accuracy or automatic inventory correction is certified.",
+    "The OpenClaw jobs are browser errands rather than autonomous shop administration. Its isolated browser/site access and model route are setup questions; persistent app files in separate containers do not by themselves provide customer-data access. Preserve both existing website notes and human limits. No unrestricted Baserow read access, automatic email or unapproved courier submission is asserted.",
+    "Akaunting invoice creation is supported for a small business; no accounting/tax advice, complete QuickBooks parity or paid add-on is claimed. Immich is a suitable supplied-photo archive for choosing website pictures, with actual backup/upload settings untested. The Logseq sentence does not claim its browser graph automatically lives on the Core; the hosted plant journal elsewhere in the story is HortusFox.",
+    "The exact snapshot includes hooks, complete part text, notes, chips and end panels. Cuts 05 and 09 actually carry the OpenClaw website note; no omission was inferred from an older export. Each is a one-part derived script, with estimated durations 15.07–17.87 seconds, not an independently voiced 18-second master.",
+    "Current ads are only mbatha-thandi (green-journal) and mbatha-sipho (lib-repo); ready is manifest planning metadata. existing-media.json is empty and parent reports no matching local MP4/WebM from repository/Desktop name searches. No media discovery or new render was run in this audit.",
+    "App media includes general Home Assistant welcome, HortusFox dashboard and Immich welcome QA images, not these nursery tasks. Most other relevant entries provide logos without accepted task screenshots. None establishes live plant records, buyer imports, invoices, notifications or a functioning shop.",
+    "The room-led examples can span Thursday lunch, Saturday market jobs, Monday delivery and seasonal garden observations. They need not describe one continuous day. Names, plant choices and the nursery business do not establish a nationality, ancestry, religion, wealth or unmentioned family history.",
+    "cost-reference.json is a historical modelled construction comparison using the recorded household-space method, not a current property price, household income or narrative fact. No new savings figure or unrelated service comparison is recommended. Hub app $0 UI does not certify hardware, optional delivery routes or every compared paid feature as free.",
+    "Keep means a sound editorial premise, Verify a specific untested household setup, and Revise a copy issue. Successful captures and Keep rows are independent of real-app, deployment, geometry, voice/video and release certification."
+  ]
+}

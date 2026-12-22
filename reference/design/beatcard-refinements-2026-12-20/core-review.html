@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Companion Core · rendering review</title>
+<link rel="stylesheet" href="canon/tokens.css"><link rel="stylesheet" href="canon/site-system.css">
+<style>
+@font-face{font-family:Manrope;src:url(assets/manrope.woff2);font-weight:200 800}*{box-sizing:border-box}
+body{margin:0;background:var(--background);color:var(--foreground);font:var(--type-body)/1.5 var(--font-sans)}
+main{max-width:1440px;margin:auto;padding:24px}h1,h2{font-size:var(--type-title);line-height:var(--type-title-leading);font-weight:500;letter-spacing:var(--type-title-tracking)}h1{margin:12px 0}h2{margin:24px 0 12px}
+p{max-width:78ch}a{color:var(--link)}.links{display:flex;gap:20px;flex-wrap:wrap}.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}figure{margin:0}figcaption{font-size:var(--type-label);color:var(--muted-foreground);margin-bottom:8px}img{display:block;width:100%;height:auto;background:var(--card);border:1px solid var(--hairline)}.phone{max-width:390px}.reference{max-width:780px}
+@media(max-width:700px){main{padding:16px 12px}.pair{grid-template-columns:1fr}}
+</style></head><body><main>
+<h1>Core device · revision 2</h1>
+<p>Mesh holes are 30% smaller, internal parts no longer cast shadows onto the shell, and the power button sits inside a real cutout with a flush ring.</p>
+<div class="links"><a href="core-device.html?revision=2">Orbit the updated device</a><a href="core-device.html?revision=2&amp;view=button">Inspect the recessed button</a><a href="core-device.html?revision=2&amp;finish=charcoal">View charcoal</a><a href="core-asset-audit-v2.json">Asset checks</a></div>
+<h2>Before and after</h2><div class="pair"><figure><figcaption>Previous refinement</figcaption><img src="renders/core-refined-desktop-detail.png" alt="Previous Core with more open mesh and interior shading on the panels"></figure><figure><figcaption>Revision 2, same room renderer</figcaption><img src="renders/core-v2-context-desktop.png" alt="Denser mesh with clean panel shading and a recessed button"></figure></div>
+<h2>Updated Core</h2><figure><img src="renders/core-v2-chalk-perspective-desktop.png" alt="Updated chalk Core device in a neutral studio"></figure>
+<h2>Top and side</h2><div class="pair"><figure><figcaption>Top</figcaption><img src="renders/core-v2-chalk-top-desktop.png" alt="Top panel with smaller holes and no interior-part shadows"></figure><figure><figcaption>Side</figcaption><img src="renders/core-v2-chalk-side-desktop.png" alt="Side panel with denser perforations and clean shading"></figure></div>
+<h2>Recessed button, flush ring</h2><div class="pair"><figure><figcaption>Chalk</figcaption><img src="renders/core-v2-chalk-button-desktop.png" alt="Recessed power cap behind the flush metal bezel and status ring"></figure><figure><figcaption>Charcoal</figcaption><img src="renders/core-v2-charcoal-button-desktop.png" alt="The same recessed button and flush ring in charcoal"></figure></div>
+<h2>Mobile</h2><div class="pair"><figure class="phone"><figcaption>Chalk</figcaption><img src="renders/core-v2-chalk-perspective-mobile.png" alt="Updated chalk Core at mobile resolution"></figure><figure class="phone"><figcaption>Charcoal</figcaption><img src="renders/core-v2-charcoal-perspective-mobile.png" alt="Updated charcoal Core at mobile resolution"></figure></div>
+</main></body></html>

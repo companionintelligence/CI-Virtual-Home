@@ -1,0 +1,125 @@
+{
+  "family": "rahimi",
+  "resolutions": [
+    {
+      "id": "rahimi-01",
+      "status": "copy-updated",
+      "change": "Removed both companion name/personality fields, digital self-naming and all persona prose from titles, narration and author notes. Operational jobs, runtime, voice, memory, human names and stable IDs remain.",
+      "evidence": [
+        "members[0].companion",
+        "members[1].companion",
+        "beats[5].popup.title",
+        "beats[5].popup.body",
+        "beats[5].say.text",
+        "beats[7].popup.title",
+        "beats[7].popup.body",
+        "beats[21].popup.title",
+        "beats[21].popup.body",
+        "notes[2]"
+      ]
+    },
+    {
+      "id": "rahimi-02",
+      "status": "claim-scoped",
+      "change": "OpenClaw opens the supplier page and prepares details from Kian's instructions. Kian checks them and enters/submits the order himself, avoiding a promised transfer of an already-filled browser session. Job, limits, capability and dialogue now agree; the internet disclosure remains exact.",
+      "evidence": [
+        "members[1].companion.job",
+        "members[1].companion.limits",
+        "beats[21].capability",
+        "beats[21].popup.title",
+        "beats[21].popup.body",
+        "beats[21].popup.note",
+        "beats[21].say.text",
+        "notes[2]"
+      ]
+    },
+    {
+      "id": "rahimi-03",
+      "status": "claim-scoped",
+      "change": "Parisa supplies trial-lesson times to her Activepieces workflow. The concise note requires a subscribed phone and configured relay for instant iPhone push, preserving the transport disclosure without assuming an operating system or preconfigured integration.",
+      "evidence": [
+        "beats[15].popup.body",
+        "beats[15].popup.note",
+        "notes[4]"
+      ]
+    },
+    {
+      "id": "rahimi-04",
+      "status": "copy-updated",
+      "change": "Kian opens AudioMass before recording and trimming the chord change in his browser. The guitar stand and Friday lesson remain; no Core-side recording storage or newer editor feature is claimed.",
+      "evidence": [
+        "beats[17].popup.body",
+        "notes[5]"
+      ]
+    },
+    {
+      "id": "rahimi-05",
+      "status": "copy-updated",
+      "change": "The closing invites exploration of Companion Core for schoolwork and shared everyday moments, matching the unchanged hardware CTA.",
+      "evidence": [
+        "closing.body",
+        "closing.cta"
+      ]
+    },
+    {
+      "id": "B5-SH-01",
+      "status": "copy-updated",
+      "change": "Removed digital identities and traits while retaining every human identity, stable source ID and operational runtime/voice/memory/approval value.",
+      "evidence": [
+        "members[0].companion",
+        "members[1].companion",
+        "beats[5].popup",
+        "beats[5].say.text",
+        "beats[7].popup",
+        "beats[21].popup",
+        "notes[2]"
+      ]
+    },
+    {
+      "id": "B5-SH-02",
+      "status": "claim-scoped",
+      "change": "Made lesson-time input, audio recording order and the manual order-entry handoff explicit. Preserved human review and relevant on-card transport/access/indexing/telemetry disclosures; installation is not presented as proof of configured workflows.",
+      "evidence": [
+        "beats[7].popup.body",
+        "beats[15].popup",
+        "beats[17].popup.body",
+        "beats[21].popup",
+        "beats[21].say.text",
+        "members[1].companion.limits",
+        "notes[4]"
+      ]
+    },
+    {
+      "id": "B5-SH-03",
+      "status": "copy-updated",
+      "change": "Aligned the closing prose with See Companion Core without changing its label or destination.",
+      "evidence": [
+        "closing.body",
+        "closing.cta"
+      ]
+    },
+    {
+      "id": "B5-SH-04",
+      "status": "claim-scoped",
+      "change": "Preserved warm named human participation in first-run/outro and all existing interactions. This remains a source-copy update; no app demo, More panel, new audiovisual master or operational verification is asserted.",
+      "evidence": [
+        "beats[0].popup",
+        "beats[1].popup",
+        "beats[2].popup",
+        "beats[22].popup",
+        "notes[5]"
+      ]
+    }
+  ],
+  "notes": [
+    "pnpm run story:validate -- rahimi passed: 0 errors, 0 review, 0 warnings; 23 beats, 205 spoken film words, estimated film about 97 seconds.",
+    "Protected metadata compared against /tmp/ci-batch05-copy-before.json: house/slug/fictional, cast identity/age/role/work/archetype, chapter/beat order and IDs, member/agent/approval/speaker, app/replaces/with/service, anchors/cameras/emphasis, film flags, popup kinds and phone controls, detail-panel presence and CTA are unchanged.",
+    "All existing source chips are unchanged. Existing disclosure notes remain exact except ntfy's iPhone sentence, precisely scoped to a subscribed phone and configured relay for instant push.",
+    "Manual takeover of an agent-filled browser session remains unverified and is no longer required by the copy. Actual supplier-site access, model configuration, permissions and installed versions were not tested.",
+    "Activepieces schedule/connector configuration, receiving ntfy subscription, chosen phone platform and any upstream relay remain real-setup Verify items. No service, device, licence, account or household workflow was configured or tested.",
+    "The browser editor's microphone permissions and deployment origin were not tested; the source describes a supported fictional record/trim task, not a capture proving it ran. No Core-side recording persistence is claimed.",
+    "The parent owns generated plans, ads, film timing, bakes, exports and Desktop material. No new audiovisual masters or app demonstrations were created.",
+    "Phase-one source and this resolution file are final and frozen before the Tuala audit.",
+    "Parent final polish clarifies the supplied-note draft and reminder chronology where applicable, and states reader/backup prerequisites in shorter public notes. All apps, interactions, people and spatial metadata remain unchanged."
+  ]
+}

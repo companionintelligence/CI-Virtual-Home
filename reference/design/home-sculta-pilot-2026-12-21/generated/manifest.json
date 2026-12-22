@@ -1,0 +1,1774 @@
+{
+  "schemaVersion": 1,
+  "status": "generated",
+  "version": "0.4.7",
+  "reviewOnly": true,
+  "homes": [
+    "lakecabin",
+    "mesamariposa",
+    "aurora",
+    "seraphine",
+    "studio-loft"
+  ],
+  "sourceInputsSha256": {
+    "assets/models/home-sculta/manifest.json": "6f76b1a4bc864d353a1735df6effa09ddc326234ca2f7a3c135bff5dcb7b5512",
+    "content/houses/lakecabin.json": "14823f3872e5b7ba3b7d641b51878e8113c6504f4b0527ec7302d7a3b3f597c0",
+    "content/houses/mesamariposa.json": "79c4249211e14b4f94bd241550656b618f12b32f6b75dc639d12c68b4a61db0a",
+    "content/houses/aurora.json": "584979c3759ed99e207879355b5c39ce07eaffd4d8a00dc912fce55b5645d31a",
+    "content/houses/seraphine.json": "4a78ff242898ea0e1824b39d4dc90f9a43af0d7b0e24c2e37c0e8e48fc21db95",
+    "content/houses/studio-loft.json": "aaf0921ccba9b795c2f2f215e87b6ff74e62383b229dc6c769f09fc74fe1d410",
+    "assets/props/tables.ts": "91e3c218e4f2fbb6d2763ab90c670e7632a68c26c44506c2e115ae06d9a4d87f",
+    "assets/models/home-sculta/trestle-table.sculta": "5358b983bb8d130bad98b47c39ea2d7b89cccfb7519cbf13dd1c26d369cfe52e",
+    "assets/models/home-sculta/ladderback-chair.sculta": "306270e4c79b0112ca51839785f2f81e6a9c0f2b54a23330426b6699e976fd4e",
+    "assets/models/home-sculta/rocking-chair.sculta": "b2cb00b125d8d1f3d16bfaec0543bc5a452a6d6fb3a35ae67ca0368c4846d664",
+    "assets/models/home-sculta/nesting-tables.sculta": "fd9b3f61c597f52565e93c04f8cb5eda7381c263daac6a150d18a1e8f504c600",
+    "assets/models/home-sculta/round-coffee-table.sculta": "e76261e15adae0a2606d3e3191ec2184b9d971471d3cc72759440edf1166d89c",
+    "assets/models/home-sculta/barrel-chair.sculta": "7004821963bfd9a3818d5b5dad9f600c6261920df3a399a867ea3f285e730293",
+    "assets/models/home-sculta/mission-armchair.sculta": "72ed0dfc0e2e83e99787361ca70990e70b9db7bfb4d82a2dea64bfd27b049d65",
+    "assets/models/home-sculta/rattan-armchair.sculta": "b6fddc9cb846c89bff1c1fe19feb6daf9676649f3263405112a560dde0d25a45",
+    "assets/models/home-sculta/bird-of-paradise.sculta": "a2ba2d51febbdbf02f670ec6c995d08b52bd9097390d86b72e5fb4f83ba289d8",
+    "assets/models/home-sculta/sleigh-bed.sculta": "fac82503db3726ee3d9c3032ca8066b6f0517d40704a6a404321e92bdc1a52d3",
+    "assets/models/home-sculta/canopy-bed.sculta": "b13149dea64df524be264f82d03970f1f6b03120fdd70b675cc3a97d356370ef"
+  },
+  "models": [
+    {
+      "id": "trestle-table",
+      "type": "trestle-table",
+      "status": "generated",
+      "sourceSha": "5358b983bb8d130bad98b47c39ea2d7b89cccfb7519cbf13dd1c26d369cfe52e",
+      "evaluatedSourceSha": "5358b983bb8d130bad98b47c39ea2d7b89cccfb7519cbf13dd1c26d369cfe52e",
+      "params": {},
+      "generation": {
+        "wallMs": 392.987838,
+        "includesProcessStartup": true,
+        "strict": true
+      },
+      "file": "reference/design/home-sculta-pilot-2026-12-21/generated/trestle-table.glb",
+      "glbToNativeRotation": [
+        1.5707963267948966,
+        0,
+        0
+      ],
+      "strict": {
+        "watertight": true,
+        "nonManifoldEdges": 0,
+        "exportedTopologyChecked": true,
+        "unitNormalsChecked": true
+      },
+      "measured": {
+        "triangles": 656,
+        "drawCalls": 1,
+        "geometryBytes": 32544,
+        "boundsNative": [
+          -1,
+          -2.4248006491727246e-17,
+          -0.4499999880790711,
+          1,
+          0.7599999904632568,
+          0.449999988079071
+        ]
+      },
+      "materialRoles": {
+        "wood": "wood"
+      },
+      "independentTopology": {
+        "method": "position-weld-1e-7m-edge-incidence-orientation-and-single-cycle-vertex-links",
+        "primitives": [
+          {
+            "node": "wood",
+            "weldedVertices": 328,
+            "edges": 984,
+            "triangles": 656,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "miswoundEdges": 0,
+            "nonManifoldVertices": 0
+          }
+        ]
+      },
+      "fileSha256": "1619d08b36512a4cb86ba2ccd7512422841f29321dba4657b1e277e30c804648",
+      "homes": [],
+      "acceptance": {
+        "materialBindingsVerified": false,
+        "boundsComparedToNative": false,
+        "interactionsVerified": false,
+        "performanceMeasured": false,
+        "productionEnabled": false
+      },
+      "variants": [
+        {
+          "id": "trestle-table--v1",
+          "type": "trestle-table",
+          "status": "generated",
+          "sourceSha": "5358b983bb8d130bad98b47c39ea2d7b89cccfb7519cbf13dd1c26d369cfe52e",
+          "evaluatedSourceSha": "761a35aac711e86d5ad1de224e354ec147b5a8bf06a803923fdcdec3d29605ea",
+          "params": {
+            "w": 2.6,
+            "d": 0.95
+          },
+          "generation": {
+            "wallMs": 412.759822,
+            "includesProcessStartup": true,
+            "strict": true
+          },
+          "file": "reference/design/home-sculta-pilot-2026-12-21/generated/trestle-table--v1.glb",
+          "glbToNativeRotation": [
+            1.5707963267948966,
+            0,
+            0
+          ],
+          "strict": {
+            "watertight": true,
+            "nonManifoldEdges": 0,
+            "exportedTopologyChecked": true,
+            "unitNormalsChecked": true
+          },
+          "measured": {
+            "triangles": 656,
+            "drawCalls": 1,
+            "geometryBytes": 32544,
+            "boundsNative": [
+              -1.2999999523162842,
+              -2.5778815355634625e-17,
+              -0.4749999940395356,
+              1.2999999523162842,
+              0.7599999904632568,
+              0.47499999403953547
+            ]
+          },
+          "materialRoles": {
+            "wood": "wood"
+          },
+          "independentTopology": {
+            "method": "position-weld-1e-7m-edge-incidence-orientation-and-single-cycle-vertex-links",
+            "primitives": [
+              {
+                "node": "wood",
+                "weldedVertices": 328,
+                "edges": 984,
+                "triangles": 656,
+                "boundaryEdges": 0,
+                "nonManifoldEdges": 0,
+                "miswoundEdges": 0,
+                "nonManifoldVertices": 0
+              }
+            ]
+          },
+          "fileSha256": "5ef8600aab3fbb87b696c616f0e58651dad84706c587b854b2ba809cc7ea7109",
+          "homes": [
+            "lakecabin"
+          ],
+          "acceptance": {
+            "materialBindingsVerified": false,
+            "boundsComparedToNative": false,
+            "interactionsVerified": false,
+            "performanceMeasured": false,
+            "productionEnabled": false
+          }
+        },
+        {
+          "id": "trestle-table--v2",
+          "type": "trestle-table",
+          "status": "generated",
+          "sourceSha": "5358b983bb8d130bad98b47c39ea2d7b89cccfb7519cbf13dd1c26d369cfe52e",
+          "evaluatedSourceSha": "1fbdb2304049e6b8f75a57f539d826fcfa062b88e9f040048fb62fb8c494b87b",
+          "params": {
+            "w": 2.3,
+            "d": 1
+          },
+          "generation": {
+            "wallMs": 397.4535739999999,
+            "includesProcessStartup": true,
+            "strict": true
+          },
+          "file": "reference/design/home-sculta-pilot-2026-12-21/generated/trestle-table--v2.glb",
+          "glbToNativeRotation": [
+            1.5707963267948966,
+            0,
+            0
+          ],
+          "strict": {
+            "watertight": true,
+            "nonManifoldEdges": 0,
+            "exportedTopologyChecked": true,
+            "unitNormalsChecked": true
+          },
+          "measured": {
+            "triangles": 656,
+            "drawCalls": 1,
+            "geometryBytes": 32544,
+            "boundsNative": [
+              -1.149999976158142,
+              -2.7309624219542004e-17,
+              -0.5,
+              1.149999976158142,
+              0.7599999904632568,
+              0.49999999999999994
+            ]
+          },
+          "materialRoles": {
+            "wood": "wood"
+          },
+          "independentTopology": {
+            "method": "position-weld-1e-7m-edge-incidence-orientation-and-single-cycle-vertex-links",
+            "primitives": [
+              {
+                "node": "wood",
+                "weldedVertices": 328,
+                "edges": 984,
+                "triangles": 656,
+                "boundaryEdges": 0,
+                "nonManifoldEdges": 0,
+                "miswoundEdges": 0,
+                "nonManifoldVertices": 0
+              }
+            ]
+          },
+          "fileSha256": "40630aff034be1b49fe59a87db63f456ec28e3db595c8a1cf2b51cb10245c47a",
+          "homes": [
+            "mesamariposa"
+          ],
+          "acceptance": {
+            "materialBindingsVerified": false,
+            "boundsComparedToNative": false,
+            "interactionsVerified": false,
+            "performanceMeasured": false,
+            "productionEnabled": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "ladderback-chair",
+      "type": "ladderback-chair",
+      "status": "generated",
+      "sourceSha": "306270e4c79b0112ca51839785f2f81e6a9c0f2b54a23330426b6699e976fd4e",
+      "evaluatedSourceSha": "306270e4c79b0112ca51839785f2f81e6a9c0f2b54a23330426b6699e976fd4e",
+      "params": {},
+      "generation": {
+        "wallMs": 400.0650499999999,
+        "includesProcessStartup": true,
+        "strict": true
+      },
+      "file": "reference/design/home-sculta-pilot-2026-12-21/generated/ladderback-chair.glb",
+      "glbToNativeRotation": [
+        1.5707963267948966,
+        0,
+        0
+      ],
+      "strict": {
+        "watertight": true,
+        "nonManifoldEdges": 0,
+        "exportedTopologyChecked": true,
+        "unitNormalsChecked": true
+      },
+      "measured": {
+        "triangles": 480,
+        "drawCalls": 2,
+        "geometryBytes": 20496,
+        "boundsNative": [
+          -0.23000000417232513,
+          -1.396097351757929e-17,
+          -0.2300000041723252,
+          0.23000000417232513,
+          1.0199999809265137,
+          0.23000000417232513
+        ]
+      },
+      "materialRoles": {
+        "wood": "wood",
+        "wood_rush": "wood_rush"
+      },
+      "independentTopology": {
+        "method": "position-weld-1e-7m-edge-incidence-orientation-and-single-cycle-vertex-links",
+        "primitives": [
+          {
+            "node": "wood",
+            "weldedVertices": 208,
+            "edges": 636,
+            "triangles": 424,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "miswoundEdges": 0,
+            "nonManifoldVertices": 0
+          },
+          {
+            "node": "wood_rush",
+            "weldedVertices": 30,
+            "edges": 84,
+            "triangles": 56,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "miswoundEdges": 0,
+            "nonManifoldVertices": 0
+          }
+        ]
+      },
+      "fileSha256": "c734e6015a246c696ef83f97b1fe276a069bdc566511c586464125d197c5b859",
+      "homes": [
+        "lakecabin",
+        "mesamariposa",
+        "seraphine"
+      ],
+      "acceptance": {
+        "materialBindingsVerified": false,
+        "boundsComparedToNative": false,
+        "interactionsVerified": false,
+        "performanceMeasured": false,
+        "productionEnabled": false,
+        "byHome": {
+          "seraphine": {
+            "materialBindingsVerified": false,
+            "boundsComparedToNative": false,
+            "interactionsVerified": false,
+            "performanceMeasured": false,
+            "retainedPartsVerified": false,
+            "sourceEnabled": false,
+            "productionEnabled": false
+          }
+        }
+      },
+      "variants": []
+    },
+    {
+      "id": "rocking-chair",
+      "type": "rocking-chair",
+      "status": "generated",
+      "sourceSha": "b2cb00b125d8d1f3d16bfaec0543bc5a452a6d6fb3a35ae67ca0368c4846d664",
+      "evaluatedSourceSha": "b2cb00b125d8d1f3d16bfaec0543bc5a452a6d6fb3a35ae67ca0368c4846d664",
+      "params": {},
+      "generation": {
+        "wallMs": 386.9061999999999,
+        "includesProcessStartup": true,
+        "strict": true
+      },
+      "file": "reference/design/home-sculta-pilot-2026-12-21/generated/rocking-chair.glb",
+      "glbToNativeRotation": [
+        1.5707963267948966,
+        0,
+        0
+      ],
+      "strict": {
+        "watertight": true,
+        "nonManifoldEdges": 0,
+        "exportedTopologyChecked": true,
+        "unitNormalsChecked": true
+      },
+      "measured": {
+        "triangles": 890,
+        "drawCalls": 2,
+        "geometryBytes": 36492,
+        "boundsNative": [
+          -0.33000001311302185,
+          0.0020000000949949026,
+          -0.46465587615966797,
+          0.33000001311302185,
+          1.0260000228881836,
+          0.46465587615966797
+        ]
+      },
+      "materialRoles": {
+        "fabric_seat": "fabric_seat",
+        "wood": "wood"
+      },
+      "independentTopology": {
+        "method": "position-weld-1e-7m-edge-incidence-orientation-and-single-cycle-vertex-links",
+        "primitives": [
+          {
+            "node": "fabric_seat",
+            "weldedVertices": 48,
+            "edges": 138,
+            "triangles": 92,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "miswoundEdges": 0,
+            "nonManifoldVertices": 0
+          },
+          {
+            "node": "wood",
+            "weldedVertices": 385,
+            "edges": 1197,
+            "triangles": 798,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "miswoundEdges": 0,
+            "nonManifoldVertices": 0
+          }
+        ]
+      },
+      "fileSha256": "63ac231543214124d958bda4a249775b374bfe095c19eb62ab6d4a067af64f53",
+      "homes": [
+        "lakecabin",
+        "mesamariposa"
+      ],
+      "acceptance": {
+        "materialBindingsVerified": false,
+        "boundsComparedToNative": false,
+        "interactionsVerified": false,
+        "performanceMeasured": false,
+        "productionEnabled": false
+      },
+      "variants": []
+    },
+    {
+      "id": "nesting-tables",
+      "type": "nesting-tables",
+      "status": "generated",
+      "sourceSha": "fd9b3f61c597f52565e93c04f8cb5eda7381c263daac6a150d18a1e8f504c600",
+      "evaluatedSourceSha": "fd9b3f61c597f52565e93c04f8cb5eda7381c263daac6a150d18a1e8f504c600",
+      "params": {},
+      "generation": {
+        "wallMs": 411.62497299999995,
+        "includesProcessStartup": true,
+        "strict": true
+      },
+      "file": "reference/design/home-sculta-pilot-2026-12-21/generated/nesting-tables.glb",
+      "glbToNativeRotation": [
+        1.5707963267948966,
+        0,
+        0
+      ],
+      "strict": {
+        "watertight": true,
+        "nonManifoldEdges": 0,
+        "exportedTopologyChecked": true,
+        "unitNormalsChecked": true
+      },
+      "measured": {
+        "triangles": 684,
+        "drawCalls": 4,
+        "geometryBytes": 36936,
+        "boundsNative": [
+          -0.30000001192092896,
+          -1.977804665296755e-17,
+          -0.3249999880790711,
+          0.30000001192092896,
+          0.5,
+          0.32499998807907104
+        ]
+      },
+      "materialRoles": {
+        "metal": "metal",
+        "wood_top_0": "wood_top_0",
+        "wood_top_1": "wood_top_1",
+        "wood_top_2": "wood_top_2"
+      },
+      "independentTopology": {
+        "method": "position-weld-1e-7m-edge-incidence-orientation-and-single-cycle-vertex-links",
+        "primitives": [
+          {
+            "node": "metal",
+            "weldedVertices": 288,
+            "edges": 828,
+            "triangles": 552,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "miswoundEdges": 0,
+            "nonManifoldVertices": 0
+          },
+          {
+            "node": "wood_top_0",
+            "weldedVertices": 24,
+            "edges": 66,
+            "triangles": 44,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "miswoundEdges": 0,
+            "nonManifoldVertices": 0
+          },
+          {
+            "node": "wood_top_1",
+            "weldedVertices": 24,
+            "edges": 66,
+            "triangles": 44,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "miswoundEdges": 0,
+            "nonManifoldVertices": 0
+          },
+          {
+            "node": "wood_top_2",
+            "weldedVertices": 24,
+            "edges": 66,
+            "triangles": 44,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "miswoundEdges": 0,
+            "nonManifoldVertices": 0
+          }
+        ]
+      },
+      "fileSha256": "de5dd5a412017445dfcbcd07343f48c49fc2ba8ad6a4f539d38b9ebbb74ae840",
+      "homes": [
+        "lakecabin",
+        "mesamariposa",
+        "aurora",
+        "seraphine"
+      ],
+      "acceptance": {
+        "materialBindingsVerified": false,
+        "boundsComparedToNative": false,
+        "interactionsVerified": false,
+        "performanceMeasured": false,
+        "productionEnabled": false,
+        "byHome": {
+          "aurora": {
+            "materialBindingsVerified": false,
+            "boundsComparedToNative": false,
+            "interactionsVerified": false,
+            "performanceMeasured": false,
+            "retainedPartsVerified": false,
+            "sourceEnabled": false,
+            "productionEnabled": false
+          },
+          "seraphine": {
+            "materialBindingsVerified": false,
+            "boundsComparedToNative": false,
+            "interactionsVerified": false,
+            "performanceMeasured": false,
+            "retainedPartsVerified": false,
+            "sourceEnabled": false,
+            "productionEnabled": false
+          }
+        }
+      },
+      "variants": [
+        {
+          "id": "nesting-tables--v1",
+          "type": "nesting-tables",
+          "status": "generated",
+          "sourceSha": "fd9b3f61c597f52565e93c04f8cb5eda7381c263daac6a150d18a1e8f504c600",
+          "evaluatedSourceSha": "00f0238a179d8bd62c6117901c054978527af39a1bc603f6c609febd067aa696",
+          "params": {
+            "compact": 1
+          },
+          "generation": {
+            "wallMs": 386.2524760000001,
+            "includesProcessStartup": true,
+            "strict": true
+          },
+          "file": "reference/design/home-sculta-pilot-2026-12-21/generated/nesting-tables--v1.glb",
+          "glbToNativeRotation": [
+            1.5707963267948966,
+            0,
+            0
+          ],
+          "strict": {
+            "watertight": true,
+            "nonManifoldEdges": 0,
+            "exportedTopologyChecked": true,
+            "unitNormalsChecked": true
+          },
+          "measured": {
+            "triangles": 684,
+            "drawCalls": 4,
+            "geometryBytes": 36936,
+            "boundsNative": [
+              -0.27000001072883606,
+              -1.977804665296755e-17,
+              -0.3249999880790711,
+              0.27000001072883606,
+              0.5,
+              0.32499998807907104
+            ]
+          },
+          "materialRoles": {
+            "metal": "metal",
+            "wood_top_0": "wood_top_0",
+            "wood_top_1": "wood_top_1",
+            "wood_top_2": "wood_top_2"
+          },
+          "independentTopology": {
+            "method": "position-weld-1e-7m-edge-incidence-orientation-and-single-cycle-vertex-links",
+            "primitives": [
+              {
+                "node": "metal",
+                "weldedVertices": 288,
+                "edges": 828,
+                "triangles": 552,
+                "boundaryEdges": 0,
+                "nonManifoldEdges": 0,
+                "miswoundEdges": 0,
+                "nonManifoldVertices": 0
+              },
+              {
+                "node": "wood_top_0",
+                "weldedVertices": 24,
+                "edges": 66,
+                "triangles": 44,
+                "boundaryEdges": 0,
+                "nonManifoldEdges": 0,
+                "miswoundEdges": 0,
+                "nonManifoldVertices": 0
+              },
+              {
+                "node": "wood_top_1",
+                "weldedVertices": 24,
+                "edges": 66,
+                "triangles": 44,
+                "boundaryEdges": 0,
+                "nonManifoldEdges": 0,
+                "miswoundEdges": 0,
+                "nonManifoldVertices": 0
+              },
+              {
+                "node": "wood_top_2",
+                "weldedVertices": 24,
+                "edges": 66,
+                "triangles": 44,
+                "boundaryEdges": 0,
+                "nonManifoldEdges": 0,
+                "miswoundEdges": 0,
+                "nonManifoldVertices": 0
+              }
+            ]
+          },
+          "fileSha256": "bec8bae07e4a8762413fe277d08106585b340335050a620a3d92c8bd975a587d",
+          "homes": [
+            "seraphine"
+          ],
+          "acceptance": {
+            "materialBindingsVerified": false,
+            "boundsComparedToNative": false,
+            "interactionsVerified": false,
+            "performanceMeasured": false,
+            "retainedPartsVerified": false,
+            "sourceEnabled": false,
+            "productionEnabled": false,
+            "byHome": {
+              "seraphine": {
+                "materialBindingsVerified": false,
+                "boundsComparedToNative": false,
+                "interactionsVerified": false,
+                "performanceMeasured": false,
+                "retainedPartsVerified": false,
+                "sourceEnabled": false,
+                "productionEnabled": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "round-coffee-table",
+      "type": "round-coffee-table",
+      "status": "generated",
+      "sourceSha": "e76261e15adae0a2606d3e3191ec2184b9d971471d3cc72759440edf1166d89c",
+      "evaluatedSourceSha": "e76261e15adae0a2606d3e3191ec2184b9d971471d3cc72759440edf1166d89c",
+      "params": {},
+      "generation": {
+        "wallMs": 423.59210299999995,
+        "includesProcessStartup": true,
+        "strict": true
+      },
+      "file": "reference/design/home-sculta-pilot-2026-12-21/generated/round-coffee-table.glb",
+      "glbToNativeRotation": [
+        1.5707963267948966,
+        0,
+        0
+      ],
+      "strict": {
+        "watertight": true,
+        "nonManifoldEdges": 0,
+        "exportedTopologyChecked": true,
+        "unitNormalsChecked": true
+      },
+      "measured": {
+        "triangles": 820,
+        "drawCalls": 1,
+        "geometryBytes": 26568,
+        "boundsNative": [
+          -0.44999998807907104,
+          -9.919639476152318e-18,
+          -0.44999998807907104,
+          0.44999998807907104,
+          0.41999998688697815,
+          0.44999998807907104
+        ]
+      },
+      "materialRoles": {
+        "wood": "wood"
+      },
+      "independentTopology": {
+        "method": "position-weld-1e-7m-edge-incidence-orientation-and-single-cycle-vertex-links",
+        "primitives": [
+          {
+            "node": "wood",
+            "weldedVertices": 408,
+            "edges": 1230,
+            "triangles": 820,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "miswoundEdges": 0,
+            "nonManifoldVertices": 0
+          }
+        ]
+      },
+      "fileSha256": "f0d203e2e5695d11724863e29afb3084e67d3e80d22dab50ee8c0734d70f8887",
+      "homes": [],
+      "acceptance": {
+        "materialBindingsVerified": false,
+        "boundsComparedToNative": false,
+        "interactionsVerified": false,
+        "performanceMeasured": false,
+        "productionEnabled": false
+      },
+      "variants": [
+        {
+          "id": "round-coffee-table--v1",
+          "type": "round-coffee-table",
+          "status": "generated",
+          "sourceSha": "e76261e15adae0a2606d3e3191ec2184b9d971471d3cc72759440edf1166d89c",
+          "evaluatedSourceSha": "8a1f39315bc0aafbef51ec7f4abe941b68d49f4b76433d6c75658dcd6ea1799d",
+          "params": {
+            "r": 0.3
+          },
+          "generation": {
+            "wallMs": 409.212395,
+            "includesProcessStartup": true,
+            "strict": true
+          },
+          "file": "reference/design/home-sculta-pilot-2026-12-21/generated/round-coffee-table--v1.glb",
+          "glbToNativeRotation": [
+            1.5707963267948966,
+            0,
+            0
+          ],
+          "strict": {
+            "watertight": true,
+            "nonManifoldEdges": 0,
+            "exportedTopologyChecked": true,
+            "unitNormalsChecked": true
+          },
+          "measured": {
+            "triangles": 828,
+            "drawCalls": 1,
+            "geometryBytes": 26904,
+            "boundsNative": [
+              -0.30000001192092896,
+              -6.613092886933105e-18,
+              -0.30000001192092896,
+              0.30000001192092896,
+              0.41999998688697815,
+              0.30000001192092896
+            ]
+          },
+          "materialRoles": {
+            "wood": "wood"
+          },
+          "independentTopology": {
+            "method": "position-weld-1e-7m-edge-incidence-orientation-and-single-cycle-vertex-links",
+            "primitives": [
+              {
+                "node": "wood",
+                "weldedVertices": 412,
+                "edges": 1242,
+                "triangles": 828,
+                "boundaryEdges": 0,
+                "nonManifoldEdges": 0,
+                "miswoundEdges": 0,
+                "nonManifoldVertices": 0
+              }
+            ]
+          },
+          "fileSha256": "b49ce2509f1d1b2c2b4cbec7771d04838e2403a49990f76bcf3e4b70a61efa26",
+          "homes": [
+            "lakecabin"
+          ],
+          "acceptance": {
+            "materialBindingsVerified": false,
+            "boundsComparedToNative": false,
+            "interactionsVerified": false,
+            "performanceMeasured": false,
+            "productionEnabled": false
+          }
+        },
+        {
+          "id": "round-coffee-table--v2",
+          "type": "round-coffee-table",
+          "status": "generated",
+          "sourceSha": "e76261e15adae0a2606d3e3191ec2184b9d971471d3cc72759440edf1166d89c",
+          "evaluatedSourceSha": "11cabe0dc63d53838df909ceabe521736e007526e76d6ef2e6a73275af8696c4",
+          "params": {
+            "r": 0.4
+          },
+          "generation": {
+            "wallMs": 390.86627700000054,
+            "includesProcessStartup": true,
+            "strict": true
+          },
+          "file": "reference/design/home-sculta-pilot-2026-12-21/generated/round-coffee-table--v2.glb",
+          "glbToNativeRotation": [
+            1.5707963267948966,
+            0,
+            0
+          ],
+          "strict": {
+            "watertight": true,
+            "nonManifoldEdges": 0,
+            "exportedTopologyChecked": true,
+            "unitNormalsChecked": true
+          },
+          "measured": {
+            "triangles": 820,
+            "drawCalls": 1,
+            "geometryBytes": 26568,
+            "boundsNative": [
+              -0.4000000059604645,
+              -8.817457355994323e-18,
+              -0.4000000059604645,
+              0.4000000059604645,
+              0.41999998688697815,
+              0.4000000059604645
+            ]
+          },
+          "materialRoles": {
+            "wood": "wood"
+          },
+          "independentTopology": {
+            "method": "position-weld-1e-7m-edge-incidence-orientation-and-single-cycle-vertex-links",
+            "primitives": [
+              {
+                "node": "wood",
+                "weldedVertices": 408,
+                "edges": 1230,
+                "triangles": 820,
+                "boundaryEdges": 0,
+                "nonManifoldEdges": 0,
+                "miswoundEdges": 0,
+                "nonManifoldVertices": 0
+              }
+            ]
+          },
+          "fileSha256": "d8dfa6f1e38046818b38bab71b5eea7e189a433e5c0b621bf47bdc48d3d15c23",
+          "homes": [
+            "mesamariposa"
+          ],
+          "acceptance": {
+            "materialBindingsVerified": false,
+            "boundsComparedToNative": false,
+            "interactionsVerified": false,
+            "performanceMeasured": false,
+            "productionEnabled": false
+          }
+        },
+        {
+          "id": "round-coffee-table--v3",
+          "type": "round-coffee-table",
+          "status": "generated",
+          "sourceSha": "e76261e15adae0a2606d3e3191ec2184b9d971471d3cc72759440edf1166d89c",
+          "evaluatedSourceSha": "85b835ebfd938362bfb38a48c0d9c551a48356ec9f53489efaa7ade86d5fb777",
+          "params": {
+            "r": 0.42
+          },
+          "generation": {
+            "wallMs": 419.7376979999999,
+            "includesProcessStartup": true,
+            "strict": true
+          },
+          "file": "reference/design/home-sculta-pilot-2026-12-21/generated/round-coffee-table--v3.glb",
+          "glbToNativeRotation": [
+            1.5707963267948966,
+            0,
+            0
+          ],
+          "strict": {
+            "watertight": true,
+            "nonManifoldEdges": 0,
+            "exportedTopologyChecked": true,
+            "unitNormalsChecked": true
+          },
+          "measured": {
+            "triangles": 820,
+            "drawCalls": 1,
+            "geometryBytes": 26568,
+            "boundsNative": [
+              -0.41999998688697815,
+              -9.258330124061928e-18,
+              -0.41999998688697815,
+              0.41999998688697815,
+              0.41999998688697815,
+              0.41999998688697815
+            ]
+          },
+          "materialRoles": {
+            "wood": "wood"
+          },
+          "independentTopology": {
+            "method": "position-weld-1e-7m-edge-incidence-orientation-and-single-cycle-vertex-links",
+            "primitives": [
+              {
+                "node": "wood",
+                "weldedVertices": 408,
+                "edges": 1230,
+                "triangles": 820,
+                "boundaryEdges": 0,
+                "nonManifoldEdges": 0,
+                "miswoundEdges": 0,
+                "nonManifoldVertices": 0
+              }
+            ]
+          },
+          "fileSha256": "e73df1b384a18280185d6bd9589b81a9ae4f6940743e16520dd43881ed46ed29",
+          "homes": [
+            "aurora"
+          ],
+          "acceptance": {
+            "materialBindingsVerified": false,
+            "boundsComparedToNative": false,
+            "interactionsVerified": false,
+            "performanceMeasured": false,
+            "retainedPartsVerified": false,
+            "sourceEnabled": false,
+            "productionEnabled": false,
+            "byHome": {
+              "aurora": {
+                "materialBindingsVerified": false,
+                "boundsComparedToNative": false,
+                "interactionsVerified": false,
+                "performanceMeasured": false,
+                "retainedPartsVerified": false,
+                "sourceEnabled": false,
+                "productionEnabled": false
+              }
+            }
+          }
+        },
+        {
+          "id": "round-coffee-table--v4",
+          "type": "round-coffee-table",
+          "status": "generated",
+          "sourceSha": "e76261e15adae0a2606d3e3191ec2184b9d971471d3cc72759440edf1166d89c",
+          "evaluatedSourceSha": "d4d1997458612995eedf3deb63dfc789ab3e8433567d44d7e2948f2e3c448f7d",
+          "params": {
+            "r": 0.5
+          },
+          "generation": {
+            "wallMs": 400.78521399999954,
+            "includesProcessStartup": true,
+            "strict": true
+          },
+          "file": "reference/design/home-sculta-pilot-2026-12-21/generated/round-coffee-table--v4.glb",
+          "glbToNativeRotation": [
+            1.5707963267948966,
+            0,
+            0
+          ],
+          "strict": {
+            "watertight": true,
+            "nonManifoldEdges": 0,
+            "exportedTopologyChecked": true,
+            "unitNormalsChecked": true
+          },
+          "measured": {
+            "triangles": 820,
+            "drawCalls": 1,
+            "geometryBytes": 26568,
+            "boundsNative": [
+              -0.5,
+              -1.1021821630294004e-17,
+              -0.5,
+              0.5,
+              0.4199999868869782,
+              0.5
+            ]
+          },
+          "materialRoles": {
+            "wood": "wood"
+          },
+          "independentTopology": {
+            "method": "position-weld-1e-7m-edge-incidence-orientation-and-single-cycle-vertex-links",
+            "primitives": [
+              {
+                "node": "wood",
+                "weldedVertices": 408,
+                "edges": 1230,
+                "triangles": 820,
+                "boundaryEdges": 0,
+                "nonManifoldEdges": 0,
+                "miswoundEdges": 0,
+                "nonManifoldVertices": 0
+              }
+            ]
+          },
+          "fileSha256": "ffc7d1d5da7368aadeead978b0b38dd24f4203f78a2969360eab903009ad617e",
+          "homes": [
+            "aurora"
+          ],
+          "acceptance": {
+            "materialBindingsVerified": false,
+            "boundsComparedToNative": false,
+            "interactionsVerified": false,
+            "performanceMeasured": false,
+            "retainedPartsVerified": false,
+            "sourceEnabled": false,
+            "productionEnabled": false,
+            "byHome": {
+              "aurora": {
+                "materialBindingsVerified": false,
+                "boundsComparedToNative": false,
+                "interactionsVerified": false,
+                "performanceMeasured": false,
+                "retainedPartsVerified": false,
+                "sourceEnabled": false,
+                "productionEnabled": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "barrel-chair",
+      "type": "barrel-chair",
+      "status": "generated",
+      "sourceSha": "7004821963bfd9a3818d5b5dad9f600c6261920df3a399a867ea3f285e730293",
+      "evaluatedSourceSha": "7004821963bfd9a3818d5b5dad9f600c6261920df3a399a867ea3f285e730293",
+      "params": {},
+      "generation": {
+        "wallMs": 409.2591510000002,
+        "includesProcessStartup": true,
+        "strict": true
+      },
+      "file": "reference/design/home-sculta-pilot-2026-12-21/generated/barrel-chair.glb",
+      "glbToNativeRotation": [
+        1.5707963267948966,
+        0,
+        0
+      ],
+      "strict": {
+        "watertight": true,
+        "nonManifoldEdges": 0,
+        "exportedTopologyChecked": true,
+        "unitNormalsChecked": true
+      },
+      "measured": {
+        "triangles": 858,
+        "drawCalls": 3,
+        "geometryBytes": 21372,
+        "boundsNative": [
+          -0.38999998569488525,
+          -1.5157650200726114e-24,
+          -0.3899999856948853,
+          0.38999998569488525,
+          0.7599999904632568,
+          0.3700000047683716
+        ]
+      },
+      "materialRoles": {
+        "fabric_cushion": "fabric_cushion",
+        "fabric_shell": "fabric_shell",
+        "wood": "wood"
+      },
+      "independentTopology": {
+        "method": "position-weld-1e-7m-edge-incidence-orientation-and-single-cycle-vertex-links",
+        "primitives": [
+          {
+            "node": "fabric_cushion",
+            "weldedVertices": 114,
+            "edges": 336,
+            "triangles": 224,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "miswoundEdges": 0,
+            "nonManifoldVertices": 0
+          },
+          {
+            "node": "fabric_shell",
+            "weldedVertices": 235,
+            "edges": 699,
+            "triangles": 466,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "miswoundEdges": 0,
+            "nonManifoldVertices": 0
+          },
+          {
+            "node": "wood",
+            "weldedVertices": 86,
+            "edges": 252,
+            "triangles": 168,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "miswoundEdges": 0,
+            "nonManifoldVertices": 0
+          }
+        ]
+      },
+      "fileSha256": "5f63677ab88caf7e21e0deddb75b95171645f325b3922b0cc18f33399d3f6939",
+      "homes": [
+        "lakecabin",
+        "aurora"
+      ],
+      "acceptance": {
+        "materialBindingsVerified": false,
+        "boundsComparedToNative": false,
+        "interactionsVerified": false,
+        "performanceMeasured": false,
+        "productionEnabled": false,
+        "byHome": {
+          "aurora": {
+            "materialBindingsVerified": false,
+            "boundsComparedToNative": false,
+            "interactionsVerified": false,
+            "performanceMeasured": false,
+            "retainedPartsVerified": false,
+            "sourceEnabled": false,
+            "productionEnabled": false
+          }
+        }
+      },
+      "variants": []
+    },
+    {
+      "id": "mission-armchair",
+      "type": "mission-armchair",
+      "status": "generated",
+      "sourceSha": "72ed0dfc0e2e83e99787361ca70990e70b9db7bfb4d82a2dea64bfd27b049d65",
+      "evaluatedSourceSha": "72ed0dfc0e2e83e99787361ca70990e70b9db7bfb4d82a2dea64bfd27b049d65",
+      "params": {},
+      "generation": {
+        "wallMs": 405.0285380000005,
+        "includesProcessStartup": true,
+        "strict": true
+      },
+      "file": "reference/design/home-sculta-pilot-2026-12-21/generated/mission-armchair.glb",
+      "glbToNativeRotation": [
+        1.5707963267948966,
+        0,
+        0
+      ],
+      "strict": {
+        "watertight": true,
+        "nonManifoldEdges": 0,
+        "exportedTopologyChecked": true,
+        "unitNormalsChecked": true
+      },
+      "measured": {
+        "triangles": 1068,
+        "drawCalls": 3,
+        "geometryBytes": 47784,
+        "boundsNative": [
+          -0.41499999165534973,
+          -2.559511887592284e-17,
+          -0.4199999868869782,
+          0.41499999165534973,
+          0.949999988079071,
+          0.4600000083446502
+        ]
+      },
+      "materialRoles": {
+        "fabric_back": "fabric_back",
+        "fabric_seat": "fabric_seat",
+        "wood": "wood"
+      },
+      "independentTopology": {
+        "method": "position-weld-1e-7m-edge-incidence-orientation-and-single-cycle-vertex-links",
+        "primitives": [
+          {
+            "node": "fabric_back",
+            "weldedVertices": 48,
+            "edges": 138,
+            "triangles": 92,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "miswoundEdges": 0,
+            "nonManifoldVertices": 0
+          },
+          {
+            "node": "fabric_seat",
+            "weldedVertices": 32,
+            "edges": 90,
+            "triangles": 60,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "miswoundEdges": 0,
+            "nonManifoldVertices": 0
+          },
+          {
+            "node": "wood",
+            "weldedVertices": 440,
+            "edges": 1374,
+            "triangles": 916,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "miswoundEdges": 0,
+            "nonManifoldVertices": 0
+          }
+        ]
+      },
+      "fileSha256": "a6adc656b3bfa91a65016b8a2c6ff0d9df3976b7345dfedc6cee83d172a6338f",
+      "homes": [
+        "mesamariposa"
+      ],
+      "acceptance": {
+        "materialBindingsVerified": false,
+        "boundsComparedToNative": false,
+        "interactionsVerified": false,
+        "performanceMeasured": false,
+        "productionEnabled": false
+      },
+      "variants": []
+    },
+    {
+      "id": "rattan-armchair",
+      "type": "rattan-armchair",
+      "status": "generated",
+      "sourceSha": "b6fddc9cb846c89bff1c1fe19feb6daf9676649f3263405112a560dde0d25a45",
+      "evaluatedSourceSha": "b6fddc9cb846c89bff1c1fe19feb6daf9676649f3263405112a560dde0d25a45",
+      "params": {},
+      "generation": {
+        "wallMs": 429.0479379999997,
+        "includesProcessStartup": true,
+        "strict": true
+      },
+      "file": "reference/design/home-sculta-pilot-2026-12-21/generated/rattan-armchair.glb",
+      "glbToNativeRotation": [
+        1.5707963267948966,
+        0,
+        0
+      ],
+      "strict": {
+        "watertight": true,
+        "nonManifoldEdges": 0,
+        "exportedTopologyChecked": true,
+        "unitNormalsChecked": true
+      },
+      "measured": {
+        "triangles": 1382,
+        "drawCalls": 2,
+        "geometryBytes": 42732,
+        "boundsNative": [
+          -0.3790791928768158,
+          -1.4205902461339328e-17,
+          -0.3801421523094178,
+          0.3790791928768158,
+          0.699999988079071,
+          0.3400000035762787
+        ]
+      },
+      "materialRoles": {
+        "linen_seat": "linen_seat",
+        "wood_cane": "wood_cane"
+      },
+      "independentTopology": {
+        "method": "position-weld-1e-7m-edge-incidence-orientation-and-single-cycle-vertex-links",
+        "primitives": [
+          {
+            "node": "linen_seat",
+            "weldedVertices": 48,
+            "edges": 138,
+            "triangles": 92,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "miswoundEdges": 0,
+            "nonManifoldVertices": 0
+          },
+          {
+            "node": "wood_cane",
+            "weldedVertices": 631,
+            "edges": 1935,
+            "triangles": 1290,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "miswoundEdges": 0,
+            "nonManifoldVertices": 0
+          }
+        ]
+      },
+      "fileSha256": "cef10f784407e3075cdfc9642e4dbcbab4a15a9b2457b5b4f5a0459e8fbf8576",
+      "homes": [
+        "mesamariposa",
+        "aurora"
+      ],
+      "acceptance": {
+        "materialBindingsVerified": false,
+        "boundsComparedToNative": false,
+        "interactionsVerified": false,
+        "performanceMeasured": false,
+        "productionEnabled": false,
+        "byHome": {
+          "aurora": {
+            "materialBindingsVerified": false,
+            "boundsComparedToNative": false,
+            "interactionsVerified": false,
+            "performanceMeasured": false,
+            "retainedPartsVerified": false,
+            "sourceEnabled": false,
+            "productionEnabled": false
+          }
+        }
+      },
+      "variants": []
+    },
+    {
+      "id": "bird-of-paradise",
+      "type": "bird-of-paradise",
+      "status": "generated",
+      "sourceSha": "a2ba2d51febbdbf02f670ec6c995d08b52bd9097390d86b72e5fb4f83ba289d8",
+      "evaluatedSourceSha": "a2ba2d51febbdbf02f670ec6c995d08b52bd9097390d86b72e5fb4f83ba289d8",
+      "params": {},
+      "generation": {
+        "wallMs": 311.58462899999995,
+        "includesProcessStartup": true,
+        "strict": true
+      },
+      "file": "reference/design/home-sculta-pilot-2026-12-21/generated/bird-of-paradise.glb",
+      "glbToNativeRotation": [
+        1.5707963267948966,
+        0,
+        0
+      ],
+      "strict": {
+        "watertight": true,
+        "nonManifoldEdges": 0,
+        "exportedTopologyChecked": true,
+        "unitNormalsChecked": true
+      },
+      "measured": {
+        "triangles": 316,
+        "drawCalls": 2,
+        "geometryBytes": 8856,
+        "boundsNative": [
+          -0.23100000619888306,
+          -2.794461047840467e-25,
+          -0.23100000619888308,
+          0.23100000619888306,
+          0.4000000059604645,
+          0.23100000619888303
+        ]
+      },
+      "materialRoles": {
+        "ceramic": "ceramic",
+        "soil": "soil"
+      },
+      "independentTopology": {
+        "method": "position-weld-1e-7m-edge-incidence-orientation-and-single-cycle-vertex-links",
+        "primitives": [
+          {
+            "node": "ceramic",
+            "weldedVertices": 130,
+            "edges": 384,
+            "triangles": 256,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "miswoundEdges": 0,
+            "nonManifoldVertices": 0
+          },
+          {
+            "node": "soil",
+            "weldedVertices": 32,
+            "edges": 90,
+            "triangles": 60,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "miswoundEdges": 0,
+            "nonManifoldVertices": 0
+          }
+        ]
+      },
+      "fileSha256": "6c582dd6062887839d21f77dd96ddef0fcec54619839d9400b1890107d0ddd00",
+      "homes": [
+        "lakecabin",
+        "mesamariposa",
+        "aurora",
+        "seraphine"
+      ],
+      "acceptance": {
+        "materialBindingsVerified": false,
+        "boundsComparedToNative": false,
+        "interactionsVerified": false,
+        "performanceMeasured": false,
+        "productionEnabled": false,
+        "byHome": {
+          "aurora": {
+            "materialBindingsVerified": false,
+            "boundsComparedToNative": false,
+            "interactionsVerified": false,
+            "performanceMeasured": false,
+            "retainedPartsVerified": false,
+            "sourceEnabled": false,
+            "productionEnabled": false
+          },
+          "seraphine": {
+            "materialBindingsVerified": false,
+            "boundsComparedToNative": false,
+            "interactionsVerified": false,
+            "performanceMeasured": false,
+            "retainedPartsVerified": false,
+            "sourceEnabled": false,
+            "productionEnabled": false
+          }
+        }
+      },
+      "variants": []
+    },
+    {
+      "id": "sleigh-bed",
+      "type": "sleigh-bed",
+      "status": "generated",
+      "sourceSha": "fac82503db3726ee3d9c3032ca8066b6f0517d40704a6a404321e92bdc1a52d3",
+      "evaluatedSourceSha": "fac82503db3726ee3d9c3032ca8066b6f0517d40704a6a404321e92bdc1a52d3",
+      "params": {},
+      "generation": {
+        "wallMs": 412.3347789999998,
+        "includesProcessStartup": true,
+        "strict": true
+      },
+      "file": "reference/design/home-sculta-pilot-2026-12-21/generated/sleigh-bed.glb",
+      "glbToNativeRotation": [
+        1.5707963267948966,
+        0,
+        0
+      ],
+      "strict": {
+        "watertight": true,
+        "nonManifoldEdges": 0,
+        "exportedTopologyChecked": true,
+        "unitNormalsChecked": true
+      },
+      "measured": {
+        "triangles": 420,
+        "drawCalls": 2,
+        "geometryBytes": 16344,
+        "boundsNative": [
+          -0.8799999952316284,
+          -7.03253403387912e-17,
+          -1.2200000286102295,
+          0.8799999952316284,
+          1.0499999523162842,
+          1.2200000286102295
+        ]
+      },
+      "materialRoles": {
+        "wood": "wood",
+        "wood_deck": "wood_deck"
+      },
+      "independentTopology": {
+        "method": "position-weld-1e-7m-edge-incidence-orientation-and-single-cycle-vertex-links",
+        "primitives": [
+          {
+            "node": "wood",
+            "weldedVertices": 188,
+            "edges": 564,
+            "triangles": 376,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "miswoundEdges": 0,
+            "nonManifoldVertices": 0
+          },
+          {
+            "node": "wood_deck",
+            "weldedVertices": 24,
+            "edges": 66,
+            "triangles": 44,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "miswoundEdges": 0,
+            "nonManifoldVertices": 0
+          }
+        ]
+      },
+      "fileSha256": "92587127aa7d92e4847a9c869caa51702512ad23066b1569e65801e4817a5d13",
+      "homes": [],
+      "acceptance": {
+        "materialBindingsVerified": false,
+        "boundsComparedToNative": false,
+        "interactionsVerified": false,
+        "performanceMeasured": false,
+        "productionEnabled": false
+      },
+      "variants": [
+        {
+          "id": "sleigh-bed--v1",
+          "type": "sleigh-bed",
+          "status": "generated",
+          "sourceSha": "fac82503db3726ee3d9c3032ca8066b6f0517d40704a6a404321e92bdc1a52d3",
+          "evaluatedSourceSha": "b5332eaebb645247c7a54862d60df9702fbfd5b0f9e4b50e058fe1b720951e92",
+          "params": {
+            "w": 1.8,
+            "d": 2.3
+          },
+          "generation": {
+            "wallMs": 394.7420490000004,
+            "includesProcessStartup": true,
+            "strict": true
+          },
+          "file": "reference/design/home-sculta-pilot-2026-12-21/generated/sleigh-bed--v1.glb",
+          "glbToNativeRotation": [
+            1.5707963267948966,
+            0,
+            0
+          ],
+          "strict": {
+            "watertight": true,
+            "nonManifoldEdges": 0,
+            "exportedTopologyChecked": true,
+            "unitNormalsChecked": true
+          },
+          "measured": {
+            "triangles": 420,
+            "drawCalls": 2,
+            "geometryBytes": 16344,
+            "boundsNative": [
+              -0.9800000190734863,
+              -7.03253403387912e-17,
+              -1.2200000286102295,
+              0.9800000190734863,
+              1.0499999523162842,
+              1.2200000286102295
+            ]
+          },
+          "materialRoles": {
+            "wood": "wood",
+            "wood_deck": "wood_deck"
+          },
+          "independentTopology": {
+            "method": "position-weld-1e-7m-edge-incidence-orientation-and-single-cycle-vertex-links",
+            "primitives": [
+              {
+                "node": "wood",
+                "weldedVertices": 188,
+                "edges": 564,
+                "triangles": 376,
+                "boundaryEdges": 0,
+                "nonManifoldEdges": 0,
+                "miswoundEdges": 0,
+                "nonManifoldVertices": 0
+              },
+              {
+                "node": "wood_deck",
+                "weldedVertices": 24,
+                "edges": 66,
+                "triangles": 44,
+                "boundaryEdges": 0,
+                "nonManifoldEdges": 0,
+                "miswoundEdges": 0,
+                "nonManifoldVertices": 0
+              }
+            ]
+          },
+          "fileSha256": "ad6603d16e7a79cfce00ec37a2fba1635fea2af738f0ccc3d2b377b32516b600",
+          "homes": [
+            "lakecabin"
+          ],
+          "acceptance": {
+            "materialBindingsVerified": false,
+            "boundsComparedToNative": false,
+            "interactionsVerified": false,
+            "performanceMeasured": false,
+            "productionEnabled": false
+          }
+        },
+        {
+          "id": "sleigh-bed--v2",
+          "type": "sleigh-bed",
+          "status": "generated",
+          "sourceSha": "fac82503db3726ee3d9c3032ca8066b6f0517d40704a6a404321e92bdc1a52d3",
+          "evaluatedSourceSha": "28d8cacbff04b8b3d50262217278695bbfb0cc71de00d9c683698b820586d021",
+          "params": {
+            "w": 1.2,
+            "d": 2.3
+          },
+          "generation": {
+            "wallMs": 435.689206,
+            "includesProcessStartup": true,
+            "strict": true
+          },
+          "file": "reference/design/home-sculta-pilot-2026-12-21/generated/sleigh-bed--v2.glb",
+          "glbToNativeRotation": [
+            1.5707963267948966,
+            0,
+            0
+          ],
+          "strict": {
+            "watertight": true,
+            "nonManifoldEdges": 0,
+            "exportedTopologyChecked": true,
+            "unitNormalsChecked": true
+          },
+          "measured": {
+            "triangles": 420,
+            "drawCalls": 2,
+            "geometryBytes": 16344,
+            "boundsNative": [
+              -0.6800000071525574,
+              -7.03253403387912e-17,
+              -1.2200000286102295,
+              0.6800000071525574,
+              1.0499999523162842,
+              1.2200000286102295
+            ]
+          },
+          "materialRoles": {
+            "wood": "wood",
+            "wood_deck": "wood_deck"
+          },
+          "independentTopology": {
+            "method": "position-weld-1e-7m-edge-incidence-orientation-and-single-cycle-vertex-links",
+            "primitives": [
+              {
+                "node": "wood",
+                "weldedVertices": 188,
+                "edges": 564,
+                "triangles": 376,
+                "boundaryEdges": 0,
+                "nonManifoldEdges": 0,
+                "miswoundEdges": 0,
+                "nonManifoldVertices": 0
+              },
+              {
+                "node": "wood_deck",
+                "weldedVertices": 24,
+                "edges": 66,
+                "triangles": 44,
+                "boundaryEdges": 0,
+                "nonManifoldEdges": 0,
+                "miswoundEdges": 0,
+                "nonManifoldVertices": 0
+              }
+            ]
+          },
+          "fileSha256": "ec88f8bd50cc4e055bbf64ae29c35a05b7ca4962bf02a7a1569a93687aaac459",
+          "homes": [
+            "studio-loft"
+          ],
+          "acceptance": {
+            "materialBindingsVerified": false,
+            "boundsComparedToNative": false,
+            "interactionsVerified": false,
+            "performanceMeasured": false,
+            "retainedPartsVerified": false,
+            "sourceEnabled": false,
+            "productionEnabled": false,
+            "byHome": {
+              "studio-loft": {
+                "materialBindingsVerified": false,
+                "boundsComparedToNative": false,
+                "interactionsVerified": false,
+                "performanceMeasured": false,
+                "retainedPartsVerified": false,
+                "sourceEnabled": false,
+                "productionEnabled": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "canopy-bed",
+      "type": "canopy-bed",
+      "status": "generated",
+      "sourceSha": "b13149dea64df524be264f82d03970f1f6b03120fdd70b675cc3a97d356370ef",
+      "evaluatedSourceSha": "b13149dea64df524be264f82d03970f1f6b03120fdd70b675cc3a97d356370ef",
+      "params": {},
+      "generation": {
+        "wallMs": 418.55809299999964,
+        "includesProcessStartup": true,
+        "strict": true
+      },
+      "file": "reference/design/home-sculta-pilot-2026-12-21/generated/canopy-bed.glb",
+      "glbToNativeRotation": [
+        1.5707963267948966,
+        0,
+        0
+      ],
+      "strict": {
+        "watertight": true,
+        "nonManifoldEdges": 0,
+        "exportedTopologyChecked": true,
+        "unitNormalsChecked": true
+      },
+      "measured": {
+        "triangles": 1508,
+        "drawCalls": 5,
+        "geometryBytes": 57240,
+        "boundsNative": [
+          -0.8500255346298218,
+          -6.429395403545055e-17,
+          -1.100019693374634,
+          0.8500255346298218,
+          2.200000047683716,
+          1.1000196933746336
+        ]
+      },
+      "materialRoles": {
+        "fabric_headboard": "fabric_headboard",
+        "linen_canopy": "linen_canopy",
+        "linen_drapes": "linen_drapes",
+        "metal": "metal",
+        "wood": "wood"
+      },
+      "independentTopology": {
+        "method": "position-weld-1e-7m-edge-incidence-orientation-and-single-cycle-vertex-links",
+        "primitives": [
+          {
+            "node": "fabric_headboard",
+            "weldedVertices": 48,
+            "edges": 138,
+            "triangles": 92,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "miswoundEdges": 0,
+            "nonManifoldVertices": 0
+          },
+          {
+            "node": "linen_canopy",
+            "weldedVertices": 140,
+            "edges": 414,
+            "triangles": 276,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "miswoundEdges": 0,
+            "nonManifoldVertices": 0
+          },
+          {
+            "node": "linen_drapes",
+            "weldedVertices": 96,
+            "edges": 276,
+            "triangles": 184,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "miswoundEdges": 0,
+            "nonManifoldVertices": 0
+          },
+          {
+            "node": "metal",
+            "weldedVertices": 376,
+            "edges": 1128,
+            "triangles": 752,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "miswoundEdges": 0,
+            "nonManifoldVertices": 0
+          },
+          {
+            "node": "wood",
+            "weldedVertices": 104,
+            "edges": 306,
+            "triangles": 204,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "miswoundEdges": 0,
+            "nonManifoldVertices": 0
+          }
+        ]
+      },
+      "fileSha256": "08416ca4ba72288282db4039e1fd650b30ce0fdf2c9bbf704f3261026ca87dd4",
+      "homes": [
+        "mesamariposa"
+      ],
+      "acceptance": {
+        "materialBindingsVerified": false,
+        "boundsComparedToNative": false,
+        "interactionsVerified": false,
+        "performanceMeasured": false,
+        "productionEnabled": false
+      },
+      "variants": []
+    }
+  ],
+  "note": "Strict geometry proof is not visual, material, interaction or performance approval."
+}

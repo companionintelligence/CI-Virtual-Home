@@ -43,8 +43,8 @@
 - **[Link](../shared.md#start-with-a78c1dbf)** Start with
 - **[Link](../shared.md#araxi-863544fd)** Araxi
 - **Text** Retired teacher, runs the parish newsletter.
-- **Text** Saffron
-- **Text** is Araxi’s Hermes agent. Drafts the parish newsletter from the notices Araxi messages to it.
+- **[Text](../shared.md#hermes-agent-7d817284)** Hermes agent
+- **Text** . Drafts the parish newsletter from the notices Araxi messages to it.
 - **Text** Drafts only. Araxi reads every line and sends the newsletter herself.
 - **[H3](../shared.md#rented-before-on-the-core-now-9ba6aabf)** Rented before, on the Core now
 - **[Text](../shared.md#rented-before-984cc25e)** Rented before
@@ -65,27 +65,29 @@
 - **[Text](../shared.md#alternative-to-evernote-ca75ad69)** alternative to Evernote
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** Five notices for the parish newsletter
-- **Text** Araxi sends Saffron five public notices for Friday’s issue. Saffron drafts the page using a local model. Araxi checks each sponsor’s name before sending.
+- **Text** Araxi sends five public notices for Friday’s issue. The agent drafts with her chosen local model. She checks every sponsor’s name before sending.
 - **[Link](../shared.md#hermes-66e0988d)** Hermes
 - **[Text](../shared.md#scripted-fd4f9ff2)** Scripted
-- **Text** Saffron: “Your five notices are in, in order. Please read them before you send the newsletter.”
+- **Text** Agent: “Your five notices are in, in order. Please read them before you send the newsletter.”
+- **[Text](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** When does the contract renew?
-- **Text** Araxi moved the contracts from Google Drive to Paperless-ngx on her Core. Hagop calls upstairs for a renewal date. She searches the scans and calls back.
+- **Text** Araxi keeps contract scans in Paperless-ngx on her Core. Hagop calls upstairs for a renewal date. She finds the scan, checks the date and calls back.
 - **[Link](../shared.md#paperless-ngx-e38793a5)** Paperless-ngx
 - **[Text](../shared.md#alternative-to-google-drive-c6055f0d)** alternative to Google Drive
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** The month’s hours become an invoice
-- **Text** At month’s end Araxi takes the hours from Kimai and writes the invoice in LibreOffice, in her browser. The finished invoice is saved on the Core.
+- **Text** At month’s end Araxi copies Kimai hours into a LibreOffice invoice in her browser. She checks the total and saves it on the Core.
 - **[Link](../shared.md#libreoffice-4aa3f3b3)** LibreOffice
 - **[Link](../shared.md#kimai-ceb4ca59)** Kimai
 - **[Text](../shared.md#alternative-to-microsoft-office-0bca5616)** alternative to Microsoft Office
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **Text** Beside the bread bin
 - **H3** Dinner between client calls
-- **Text** At the kitchen counter, Araxi checks the calendar Baikal keeps in sync on both phones. Hagop’s last call ends at six, just in time for dinner.
+- **Text** At the counter, Araxi checks her calendar app, synced through Baikal. Hagop’s last call ends at six, just in time for dinner.
 - **[Link](../shared.md#baikal-80f2c434)** Baikal
 - **[Text](../shared.md#alternative-to-google-calendar-6ba3f604)** alternative to Google Calendar
+- **Text** Both phones need calendar apps connected to the shared Baikal calendar.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **Text** Nare’s room
 - **H3** Why does ice float?
@@ -106,8 +108,8 @@
 - **[Link](../shared.md#start-with-a78c1dbf)** Start with
 - **[Link](../shared.md#hagop-a3a6a428)** Hagop
 - **Text** Retired developer, two consulting clients.
-- **Text** Walnut
-- **Text** is Hagop’s Hermes agent. Drafts progress notes for Hagop’s two clients from the points he sends.
+- **[Text](../shared.md#hermes-agent-7d817284)** Hermes agent
+- **Text** . Drafts progress notes for Hagop’s two clients from the points he sends.
 - **Text** Drafts only. Hagop reads each note and sends it himself.
 - **[H3](../shared.md#rented-before-on-the-core-now-9ba6aabf)** Rented before, on the Core now
 - **[Text](../shared.md#rented-before-984cc25e)** Rented before
@@ -135,10 +137,11 @@
 - **[Text](../shared.md#alternative-to-airtable-c1af3c42)** alternative to Airtable
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** A missing date in the draft
-- **Text** Hagop sends Walnut three points for a client note. Walnut drafts it using the Core’s local model. Hagop adds the missing date and sends it himself.
+- **Text** Hagop sends three points for a client note. His agent drafts with his chosen local model. Hagop adds the missing date and sends it himself.
 - **[Link](../shared.md#hermes-66e0988d)** Hermes
 - **[Text](../shared.md#scripted-fd4f9ff2)** Scripted
-- **Text** Walnut: “Three points, three paragraphs. One date is blank, so please fill it in before sending.”
+- **Text** Agent: “Three points, three paragraphs. One date is blank, so please fill it in before sending.”
+- **[Text](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** Two clients, two release dates
 - **Text** The same fix goes to both clients. Hagop moves the first card to testing on his Planka board. The second client wants to wait until Monday.
@@ -146,15 +149,17 @@
 - **[Text](../shared.md#alternative-to-trello-53846213)** alternative to Trello
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** A second copy of the tapes
-- **Text** One of the old tapes snapped during the transfer. Hagop uses Duplicati to back up the finished films to a separate disk beside the Core.
+- **Text** An old tape snapped during transfer. Hagop plans an encrypted Duplicati backup of the finished films to a separate local disk.
 - **[Link](../shared.md#duplicati-def890a2)** Duplicati
 - **[Text](../shared.md#alternative-to-backblaze-2d4ce8ce)** alternative to Backblaze
+- **Text** Backups need film and destination-disk access, configured encryption and a restore check.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **Text** Out by the drive
-- **H3** Did the recycling lorry come?
-- **Text** Hagop and Araxi remember Tuesday differently. Hagop checks the driveway footage in Frigate on the Core to see whether the recycling lorry came.
+- **H3** Did the recycling truck come?
+- **Text** Hagop and Araxi remember Tuesday differently. Hagop checks any retained driveway footage in Frigate to see whether the recycling truck came.
 - **[Link](../shared.md#frigate-744634a2)** Frigate
 - **[Text](../shared.md#alternative-to-ring-3d4a4c1e)** alternative to Ring
+- **Text** Needs a compatible IP camera with recording and retention enabled; camera not included.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[H3](../shared.md#real-screenshots-of-6bc05d3b)** Real screenshots of
 - **[H3](../shared.md#hagop-a3a6a428)** Hagop
@@ -193,18 +198,20 @@
 - **[Text](../shared.md#alternative-to-kindle-8c86e5ad)** alternative to Kindle
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** Nare picks the next clip
-- **Text** On Saturday morning Nare picks a clip from Hagop’s digitised holiday tapes. Jellyfin plays it from the Core to the family room TV.
+- **Text** On Saturday morning Nare picks a clip from Hagop’s digitized holiday tapes. Jellyfin plays it from the Core to the family room TV.
 - **[Link](../shared.md#jellyfin-8e03b3c2)** Jellyfin
 - **[Text](../shared.md#alternative-to-plex-cade3e94)** alternative to Plex
+- **Text** Playback needs a loaded Jellyfin library and a compatible TV app.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **Text** Nare’s room
 - **H3** A lighthouse quiz for her grandparents
 - **Text** From her room, Nare hosts a lighthouse quiz she wrote in Razzia. The Core runs the game. Araxi and Hagop answer on their own devices.
 - **[Link](../shared.md#razzia-fe1e44e9)** Razzia
+- **Text** Prepare the quiz and sign in as its manager; players join with the game code.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **Text** Nare’s room
 - **H3** A letter to a pen pal
-- **Text** Nare writes her pen pal a letter in Spanish. Then she uses LibreTranslate on the Core to check a few sentences.
+- **Text** Nare writes to her pen pal in Spanish. She compares a few sentences with an English translation in LibreTranslate before choosing her wording.
 - **[Link](../shared.md#libretranslate-3c04e287)** LibreTranslate
 - **[Text](../shared.md#alternative-to-google-translate-b2fab1a7)** alternative to Google Translate
 - **[Text](../shared.md#language-models-are-downloaded-once-e73f74ff)** Language models are downloaded once.
@@ -324,7 +331,7 @@
 - **[Link](../shared.md#next-family-540b4600)** Next family
 - **[Link](../shared.md#the-nwachukwu-family-0ed7a20d)** The Nwachukwu family
 - **[H2](../shared.md#signoff-text)** UnCloud your life.
-- **Text** Your newsletter, client files, old films and homework can sit on a Companion Core at home. Browse the Companion Hub store and pick your first apps.
+- **Text** Explore Companion Core for your own drafts, client work and family films. See how it could fit your home.
 - **[Link](../shared.md#compare-alternatives)** Compare alternatives
 - **[Link](../shared.md#core-cta)** See Companion Core
 - **[Link](../shared.md#open-the-picture-at-full-size-f0d3b002)** Open the picture at full size
@@ -440,7 +447,7 @@
 - **aria-label** Watch this moment, A second copy of the tapes
 - **[aria-label](../shared.md#frigate-on-companion-hub-opens-in-a-ne-935ac490)** Frigate on Companion Hub (opens in a new tab)
 - **[alt](../shared.md#frigate-logo-604f5db4)** Frigate logo
-- **aria-label** Watch this moment, Did the recycling lorry come?
+- **aria-label** Watch this moment, Did the recycling truck come?
 - **[aria-label](../shared.md#open-a-larger-screenshot-forgejo-9bb63c9e)** Open a larger screenshot, Forgejo
 - **[alt](../shared.md#forgejo-home-page-in-a-browser-630e9233)** Forgejo home page in a browser
 - **[aria-label](../shared.md#open-a-larger-screenshot-grist-75e3d28f)** Open a larger screenshot, Grist

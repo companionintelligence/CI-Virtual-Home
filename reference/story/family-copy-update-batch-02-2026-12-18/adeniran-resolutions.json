@@ -1,0 +1,195 @@
+{
+  "family": "adeniran",
+  "resolutions": [
+    {
+      "id": "adeniran-01",
+      "status": "copy-updated",
+      "change": "Removed both companion name/personality fields and personal agent identities from the greeting and client-draft narration. Retained operational jobs, runtime, voice, memory, limits and every beat/member/agent/approval ID. Casting inputs are outside this write scope and remain for the parent workflow.",
+      "evidence": [
+        "members[0].companion",
+        "members[1].companion",
+        "beats[5].popup.title",
+        "beats[5].popup.body",
+        "beats[5].say.text",
+        "beats[9].popup.title",
+        "beats[9].popup.body",
+        "beats[17].popup.body",
+        "notes[3]"
+      ]
+    },
+    {
+      "id": "adeniran-02",
+      "status": "copy-updated",
+      "change": "Folake now reviews her practice's draft invoice before Thursday and checks its amount before sending it. The existing hook, Akaunting mapping and film selection remain; the parent will derive the revised scene cut and ad from this source.",
+      "evidence": [
+        "beats[6].popup.body",
+        "beats[6].capability"
+      ]
+    },
+    {
+      "id": "adeniran-03",
+      "status": "claim-scoped",
+      "change": "Separated Folake's practice billing from Kunle's probe entry in his contract records. Narrowed capability text to invoice review and expense recording, and retained edition/company/add-on verification in author notes rather than promising complete professional-accounting parity.",
+      "evidence": [
+        "family.story",
+        "beats[6].popup.body",
+        "beats[6].capability",
+        "beats[15].popup.body",
+        "beats[15].capability",
+        "notes[6]"
+      ]
+    },
+    {
+      "id": "adeniran-04",
+      "status": "copy-updated",
+      "change": "Introduced the household's week in the overview, replaced walking away with an installation-to-message bridge, and placed the first reply after setup/pairing. Retained room order and the separate Tuesday, Wednesday and after-school moments. Household setup and outro bodies no longer give named individuals active verb subjects.",
+      "evidence": [
+        "family.story",
+        "beats[0].popup.body",
+        "beats[2].popup.body",
+        "beats[3].popup.body",
+        "beats[4].popup.body",
+        "beats[5].popup.body",
+        "beats[23].popup.body"
+      ]
+    },
+    {
+      "id": "adeniran-05",
+      "status": "claim-scoped",
+      "change": "Replaced guaranteed each-page reading/tagging with importing separate receipt scans, checking document tags and searching a shop name. The Core is the processing/storage context, not a physical scanner.",
+      "evidence": [
+        "beats[8].capability",
+        "beats[8].popup.body"
+      ]
+    },
+    {
+      "id": "adeniran-06",
+      "status": "claim-scoped",
+      "change": "Placed the greeting after chat pairing and kept all sacred channel disclosures. Folake explicitly types the chemistry question in AnythingLLM while Obsidian remains the notes activity; the textbook check stays. Trusted messaging identities, local provider and workspace configuration remain unverified in author notes.",
+      "evidence": [
+        "beats[5].popup.body",
+        "beats[5].popup.note",
+        "beats[9].popup.body",
+        "beats[9].popup.note",
+        "beats[10].popup.body",
+        "beats[17].popup.body",
+        "beats[17].popup.note",
+        "notes[3]",
+        "notes[4]"
+      ]
+    },
+    {
+      "id": "adeniran-07",
+      "status": "copy-updated",
+      "change": "Ife records Tuesday's leftovers and checks the date before choosing Wednesday's lunch. Removed the implication that an expiry entry guarantees consumption or determines food condition.",
+      "evidence": [
+        "beats[13].popup.body"
+      ]
+    },
+    {
+      "id": "adeniran-08",
+      "status": "claim-scoped",
+      "change": "Made recording setup a prerequisite to reviewing a saved driveway clip. Kunle, rather than the software, spots the courier. Camera compatibility, recording and retained footage remain verification questions in author notes.",
+      "evidence": [
+        "beats[21].popup.body",
+        "notes[5]"
+      ]
+    },
+    {
+      "id": "adeniran-09",
+      "status": "copy-updated",
+      "change": "The outro now includes invoices, code, saved reading and games without changing attribution. The closing invites visitors to see the Core for work, study and leisure, matching the unchanged See Companion Core label and destination.",
+      "evidence": [
+        "beats[23].popup.body",
+        "closing.body",
+        "closing.cta"
+      ]
+    },
+    {
+      "id": "adeniran-10",
+      "status": "copy-updated",
+      "change": "Retitled the delivery to The parcel is inside and described arrival after the climb upstairs, matching the captured interior emphasis while preserving the route, anchor and delivery action.",
+      "evidence": [
+        "beats[0].popup.title",
+        "beats[0].popup.body"
+      ]
+    },
+    {
+      "id": "adeniran-11",
+      "status": "metadata-corrected",
+      "change": "Marked legacy ads as stale references in author notes. Approved tour wording is the input for the parent's forthcoming derived-plan refresh. No legacy video, hash, generated ad manifest or release status was changed or certified.",
+      "evidence": [
+        "beats[6].popup.body",
+        "notes[6]"
+      ]
+    },
+    {
+      "id": "adeniran-12",
+      "status": "metadata-corrected",
+      "change": "Replaced the blanket QA-screenshot assertion with distinct provenance layers and corrected the stale cat note to the parts delivery. Retained the distinction between contextual imagery and actual action evidence.",
+      "evidence": [
+        "notes[0]",
+        "notes[5]"
+      ]
+    },
+    {
+      "id": "B2-SH-01",
+      "status": "copy-updated",
+      "change": "Removed Adeniran's two legacy agent identity/personality records and their public references. Human names, Hermes and the operational agent settings remain.",
+      "evidence": [
+        "members[0].companion",
+        "members[1].companion",
+        "beats[5].popup",
+        "beats[5].say.text",
+        "beats[9].popup",
+        "beats[17].popup",
+        "notes[3]"
+      ]
+    },
+    {
+      "id": "B2-SH-02",
+      "status": "claim-scoped",
+      "change": "Kept the family tasks as narrated use cases without adding public audit boilerplate, live app results or prop operations. Source notes distinguish screenshots and action evidence; all controls and spatial data remain unchanged.",
+      "evidence": [
+        "beats[0].popup",
+        "beats[8].popup.body",
+        "beats[21].popup.body",
+        "notes[0]",
+        "notes[1]",
+        "notes[2]"
+      ]
+    },
+    {
+      "id": "B2-SH-04",
+      "status": "metadata-corrected",
+      "change": "Updated only the authored text that feeds the ten scene plans, four character ads and selected film. Generation, timing refresh and audiovisual review remain with the parent; no independent voiced master or release approval is asserted.",
+      "evidence": [
+        "beats[5].popup",
+        "beats[6].popup.body",
+        "beats[8].popup.body",
+        "beats[9].popup",
+        "beats[10].popup.body",
+        "beats[13].popup.body",
+        "closing.body",
+        "notes[6]"
+      ]
+    },
+    {
+      "id": "B2-SH-05",
+      "status": "metadata-corrected",
+      "change": "Retained the four existing local character-ad videos as stale references, with the need for parent regeneration/release review recorded in source notes. Their visible copy drift and nonmatching hashes were not represented as repaired media.",
+      "evidence": [
+        "notes[6]"
+      ]
+    }
+  ],
+  "notes": [
+    "pnpm run story:validate -- adeniran passed: 24 beats, 0 errors, 0 review findings, 0 warnings, 0 allow-listed; selected film speech is 203 words, estimated about 97 seconds.",
+    "Compared the final source with the pre-edit in-memory snapshot. Only permitted prose and the two companion identity-field removals changed. House/slug, cast, app/replaces/with/service metadata, all IDs/orders, anchors, camera/emphasis, film flags, controls, phone rows and CTA label/destination are unchanged. Sacred disclosure notes are unchanged.",
+    "No optional profile, day or detail sections were added. Existing sensible vignettes, including the choir recording, family recipe, saved article, translation, gaming and private photo retrieval, remain intact.",
+    "B2-SH-03 concerns the Brennan alternate settings and does not apply to Adeniran. No Brennan facts or files were changed.",
+    "Trusted-user/channel settings, actual local AI provider/workspace choices, Akaunting company entitlements/add-ons, camera/retention setup and Steam hardware/game performance remain unverified. No server application was run or configured.",
+    "All 12 Adeniran findings and the four applicable shared findings are accounted for. Cast registries, bakes, generated cuts/ads/film plans, caveat propagation, screenshots, packets, existing videos and release review remain parent-owned. Only the family source and this resolution JSON were written for phase one.",
+    "Parent review retained named family participation in first-run beats. The room-beat household attribution rule does not apply to first-run or outro; generic chapter headers are not actor badges."
+  ]
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "family": "brennan-hollin",
+    "beforeSeconds": 374.017,
+    "afterSeconds": 376.267,
+    "spatialDataUnchanged": true
+  },
+  {
+    "family": "brennan-merrow",
+    "beforeSeconds": 434.904,
+    "afterSeconds": 441.437,
+    "spatialDataUnchanged": true
+  },
+  {
+    "family": "adeniran",
+    "beforeSeconds": 324.958,
+    "afterSeconds": 332.953,
+    "spatialDataUnchanged": true
+  },
+  {
+    "family": "kovacs",
+    "beforeSeconds": 409.923,
+    "afterSeconds": 411.356,
+    "spatialDataUnchanged": true
+  },
+  {
+    "family": "haddad",
+    "beforeSeconds": 338.53,
+    "afterSeconds": 341.33,
+    "spatialDataUnchanged": true
+  }
+]

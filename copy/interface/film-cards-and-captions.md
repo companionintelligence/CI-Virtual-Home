@@ -54,8 +54,8 @@
 - **[Line 108](../shared.md#companion-intelligence-1b68ac15)** Companion Intelligence
 - **[Line 108](../shared.md#uncloud-stories-628f5cd5)** UNCLOUD STORIES
 - **Line 111** An alternative to …
+- **[Line 121](../shared.md#illustrated-samples-b821a499)** Illustrated samples
 - **[Line 121](../shared.md#interactive-demo-1bcdd7aa)** Interactive demo
-- **[Line 121](../shared.md#prepared-samples-c210ae3f)** Prepared samples
 - **Line 122** Last tuned on …
 - **[Line 125](../shared.md#companion-core-3565b461)** Companion Core
 - **[Line 126](../shared.md#your-own-server-at-home-6e016451)** Your own server at home.

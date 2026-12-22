@@ -1,4 +1,4 @@
-# Seraphine · Virtual homes · Companion Intelligence
+# Winthrop Farmhouse · Virtual homes · Companion Intelligence
 
 [Index](../README.md) · [Shared copy](../shared.md)
 
@@ -17,13 +17,13 @@
 - **[Link](../shared.md#buy-companion-core-93138143)** Buy Companion Core
 - **[Link](../shared.md#buy-core-13d98e3f)** Buy Core
 - **[Link](../shared.md#virtual-homes-93705c23)** Virtual homes
-- **[Item](../shared.md#seraphine-adc01c21)** Seraphine
+- **[Item](../shared.md#winthrop-farmhouse-4398af9c)** Winthrop Farmhouse
 - **[Text](../shared.md#virtual-home-8553b7be)** Virtual home
-- **[H1](../shared.md#seraphine-adc01c21)** Seraphine
+- **[H1](../shared.md#winthrop-farmhouse-4398af9c)** Winthrop Farmhouse
 - **Text** Queen Anne brick farmhouse: a cascade of front gables over a dark shingle roof with twin chimneys and dormers, white-columned front porch, book-lined open ground floor, lakeside pool garden.
 - **[Item](../shared.md#2-storeys-9c1a3a41)** 2 storeys
 - **[Item](../shared.md#331-m-68d0cd00)** 331 m²
-- **[Link](../shared.md#open-seraphine-in-3d-2136ac2e)** Open Seraphine in 3D
+- **[Link](../shared.md#open-winthrop-farmhouse-in-3d-94283640)** Open Winthrop Farmhouse in 3D
 - **[Link](../shared.md#all-homes-eb92ecb4)** All homes
 - **[Text](../shared.md#the-tour-draws-this-home-in-3d-in-your-261fe666)** The tour draws this home in 3D in your browser.
 - **[Link](../shared.md#interactive-3d-c64c8607)** Interactive 3D
@@ -48,12 +48,12 @@
 
 ## Metadata
 
-- **[Title](../shared.md#seraphine-virtual-homes-companion-inte-5b778946)** Seraphine · Virtual homes · Companion Intelligence
+- **[Title](../shared.md#winthrop-farmhouse-virtual-homes-compa-a4184b70)** Winthrop Farmhouse · Virtual homes · Companion Intelligence
 - **[description](../shared.md#queen-anne-brick-farmhouse-walk-throug-3ca92f8d)** Queen Anne brick farmhouse. Walk through it in 3D in your browser.
-- **[og:title](../shared.md#seraphine-virtual-homes-companion-inte-5b778946)** Seraphine · Virtual homes · Companion Intelligence
+- **[og:title](../shared.md#winthrop-farmhouse-virtual-homes-compa-a4184b70)** Winthrop Farmhouse · Virtual homes · Companion Intelligence
 - **[og:description](../shared.md#queen-anne-brick-farmhouse-walk-throug-3ca92f8d)** Queen Anne brick farmhouse. Walk through it in 3D in your browser.
-- **[og:image:alt](../shared.md#an-aerial-view-of-seraphine-rendered-i-c7ee796b)** An aerial view of Seraphine, rendered in the browser.
-- **[twitter:title](../shared.md#seraphine-virtual-homes-companion-inte-5b778946)** Seraphine · Virtual homes · Companion Intelligence
+- **[og:image:alt](../shared.md#an-aerial-view-of-winthrop-farmhouse-r-950af021)** An aerial view of Winthrop Farmhouse, rendered in the browser.
+- **[twitter:title](../shared.md#winthrop-farmhouse-virtual-homes-compa-a4184b70)** Winthrop Farmhouse · Virtual homes · Companion Intelligence
 - **[twitter:description](../shared.md#queen-anne-brick-farmhouse-walk-throug-3ca92f8d)** Queen Anne brick farmhouse. Walk through it in 3D in your browser.
 
 ## Accessibility and tooltips
@@ -62,6 +62,6 @@
 - **[aria-label](../shared.md#site-fa795581)** Site
 - **[aria-label](../shared.md#breadcrumb-2bd873d6)** Breadcrumb
 - **[aria-label](../shared.md#facts-3683709d)** Facts
-- **[aria-label](../shared.md#open-seraphine-in-3d-2136ac2e)** Open Seraphine in 3D
-- **[alt](../shared.md#an-aerial-view-of-seraphine-rendered-i-c7ee796b)** An aerial view of Seraphine, rendered in the browser.
+- **[aria-label](../shared.md#open-winthrop-farmhouse-in-3d-94283640)** Open Winthrop Farmhouse in 3D
+- **[alt](../shared.md#an-aerial-view-of-winthrop-farmhouse-r-950af021)** An aerial view of Winthrop Farmhouse, rendered in the browser.
 - **[aria-label](../shared.md#companion-intelligence-1b68ac15)** Companion Intelligence

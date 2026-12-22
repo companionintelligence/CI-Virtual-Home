@@ -25,14 +25,8 @@
       "colour": "chart-1",
       "archetype": "organiser",
       "companion": {
-        "name": "Biscotti",
         "runtime": "Hermes",
         "job": "Drafts payment reminders to Hannah's clients from the details she gives it.",
-        "personality": [
-          "cheerful",
-          "curious",
-          "tidy"
-        ],
         "voice": "v-bright-f",
         "memory": false,
         "limits": "Drafts only. Hannah reads and sends every message herself."
@@ -47,14 +41,8 @@
       "colour": "chart-2",
       "archetype": "host",
       "companion": {
-        "name": "Mallow",
         "runtime": "Hermes",
         "job": "Drafts the invitations and notes Callum sends to family and friends.",
-        "personality": [
-          "gentle",
-          "bright",
-          "unhurried"
-        ],
         "voice": "v-light-m",
         "memory": false,
         "limits": "Drafts only. Callum reads every message and sends it himself."
@@ -256,13 +244,13 @@
         "framing": "medium"
       },
       "popup": {
-        "title": "Biscotti says hello",
-        "body": "Hannah messages the agent she named Biscotti, and Biscotti answers from the Core in the living room.",
+        "title": "Hannah tries her first message",
+        "body": "Hannah sends Hermes a greeting from her phone. The reply arrives while the family gathers around the Core.",
         "note": "Messages pass through the chat service you choose."
       },
       "say": {
         "speaker": "hannah",
-        "text": "Hello, Hannah. I am Biscotti. Where shall we begin?"
+        "text": "Hello, Hannah. What would you like to draft?"
       },
       "film": true
     },
@@ -297,11 +285,12 @@
       },
       "popup": {
         "title": "The school run comes first",
-        "body": "Over coffee, Hannah blocks out a morning for the bakery’s books. Baikal syncs the calendar to Callum’s phone. He spots the school run, so she starts at nine.",
+        "body": "Over coffee, Hannah checks their shared Baikal calendar with Callum. The school run comes first, so she starts the bakery's books at nine.",
         "chips": [
           "Baikal",
           "alternative to Google Calendar"
-        ]
+        ],
+        "note": "Calendar sharing needs connected CalDAV clients."
       }
     },
     {
@@ -340,7 +329,7 @@
       },
       "popup": {
         "title": "Alfie's first steps",
-        "body": "Alfie takes his first steps towards the loveseat. Callum films them. He chose Immich over Google Photos to back up family videos on his Core.",
+        "body": "Alfie takes his first steps towards the loveseat. Callum films them, then uploads the clip to Immich on the Core.",
         "chips": [
           "Immich",
           "alternative to Google Photos"
@@ -418,7 +407,7 @@
       },
       "popup": {
         "title": "Nell calls out bananas",
-        "body": "At the breakfast bar, Nell calls out for bananas, and Callum adds them. Everyone at home adds to the same KitchenOwl list, kept on the Core.",
+        "body": "At the breakfast bar, Nell calls out bananas, and Callum adds them to KitchenOwl. The family shares one list on the Core.",
         "chips": [
           "KitchenOwl"
         ]
@@ -450,7 +439,7 @@
       },
       "popup": {
         "title": "Hannah checks the card fees",
-        "body": "The bakery's deposit looks a few pounds short. Hannah fetches her password from VaultWarden on the Core and opens the card statement. The fees explain it.",
+        "body": "The bakery's deposit has a small shortfall. Hannah fetches her password from VaultWarden on the Core and opens the card statement. The fees explain it.",
         "chips": [
           "VaultWarden",
           "alternative to LastPass"
@@ -486,10 +475,11 @@
       },
       "popup": {
         "title": "Sunday lunch with Callum's parents",
-        "body": "While the pasta water heats, Callum tells Mallow about Sunday lunch. Mallow drafts an invitation to his parents. Callum checks it and sends it himself.",
+        "body": "While the pasta water heats, Callum asks Hermes to draft an invitation for Sunday lunch with his parents. He checks it and sends it himself.",
         "chips": [
           "Hermes"
-        ]
+        ],
+        "note": "Messages pass through the chat service you choose."
       },
       "say": {
         "speaker": "callum",
@@ -610,8 +600,8 @@
         "side": "left"
       },
       "popup": {
-        "title": "Biscotti drafts three reminders",
-        "body": "Hannah’s n8n workflow lists three overdue invoices. She gives Biscotti the amounts, checks each draft against the list and sends the reminders herself.",
+        "title": "Hannah checks three reminder drafts",
+        "body": "Hannah supplies an invoice list to her n8n workflow. She gives Hermes three overdue amounts, checks each draft against the list and sends the reminders herself.",
         "chips": [
           "n8n",
           "alternative to Zapier"
@@ -778,11 +768,12 @@
       },
       "popup": {
         "title": "A morning timer for the fan",
-        "body": "The greenhouse beside the beds gets warm in the morning. Callum sets Home Assistant on the Core to start the fan at ten. The app needs no cloud account.",
+        "body": "The greenhouse beside the beds gets warm. Callum schedules its connected fan in Home Assistant on the Core to start at ten.",
         "chips": [
           "Home Assistant",
           "alternative to Google Home"
-        ]
+        ],
+        "note": "Needs a compatible fan; device integrations may use cloud services."
       }
     },
     {
@@ -813,8 +804,8 @@
         "side": "left"
       },
       "popup": {
-        "title": "Nell practises for her spelling test",
-        "body": "At Nell's desk, Callum types Friday's spelling words into Kokoro. Nell listens as the Core reads each word aloud, then says it back.",
+        "title": "Nell practices for her spelling test",
+        "body": "At Nell's desk, Callum enters Friday's spelling words into Kokoro. Nell listens, then spells each word aloud while Callum checks the list.",
         "chips": [
           "Kokoro"
         ]
@@ -834,7 +825,7 @@
         ]
       },
       "service": "kindle",
-      "capability": "read ebooks in your browser; your library lives on your Core",
+      "capability": "read imported ebooks in your browser and save your place",
       "anchor": {
         "role": "bed",
         "room": "kids",
@@ -858,11 +849,12 @@
       },
       "popup": {
         "title": "A chapter for the teddy bear",
-        "body": "From her desk, Nell reads a chapter aloud to her teddy bear. Koodo Reader keeps the family library on the Core and saves her place.",
+        "body": "From her desk, Nell opens an imported family book in Koodo Reader. She returns to her saved place and reads aloud to her teddy.",
         "chips": [
           "Koodo Reader",
           "alternative to Kindle"
-        ]
+        ],
+        "note": "Core storage needs a configured local data source."
       }
     },
     {
@@ -925,7 +917,7 @@
     }
   ],
   "closing": {
-    "body": "Your invoices, photos, shopping lists and family books can sit on a Companion Core at home. Browse the Companion Hub store and pick your first apps.",
+    "body": "Bring your invoices, family photos, shopping lists and books together at home. Explore Companion Core for your family's work and everyday moments.",
     "cta": {
       "label": "See Companion Core",
       "url": "https://ci.computer/core"
@@ -936,7 +928,8 @@
     "This house has no office, no study and no TV. Hannah sits at the Dining Room trestle table; the media beat at the couch is Immich; no beat says TV or screen.",
     "Alfie is a baby with no archetype and no companion. The validator wants one beat for any member under 13, so kids-lullaby carries member alfie; Callum acts in it.",
     "The Living Room has a crib, a sofa and a loveseat (couch nth 0 and 1). The Nursery crib is crib in kids nth 0; Playroom is also a kids room, so rooms in kids nth 2 is the Nursery.",
-    "Both companions are Hermes. The chat-service note rides on ftue-hello. Hannah and Callum read and send every message themselves. Companion Memory is not named.",
-    "The greenhouse has no anchor role of its own; garden-fan uses the garden bed nearest it (nth 4). Memos and Home Assistant both have QA screenshots; no review items expected."
+    "Both agents use Hermes. Hannah and Callum read and send every message themselves. Chat-service notes accompany each drafting example; memory stays off.",
+    "The greenhouse has no anchor role; garden-fan uses its nearest bed (nth 4). Raw Memos QA shows account setup; approved Home Assistant media shows welcome, not fan operation.",
+    "The reminder workflow uses Hannah's supplied invoice list; its input and credentials need configuration. Hannah checks amounts and sends every message herself."
   ]
 }

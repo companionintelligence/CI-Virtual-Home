@@ -17,24 +17,18 @@ Script source `content/families-retired/ibarra-holm.json`
 
 - **Work** software developer, works from home
 
-**Orrin** · OpenClaw
+**Agent** · OpenClaw
 
 - **Job** Opens Super Productivity in its own browser and sorts the day's task list.
-- **[Trait 1](../shared.md#dry-b755cb24)** dry
-- **[Trait 2](../shared.md#calm-2b4b2ead)** calm
-- **[Trait 3](../shared.md#wry-bd01051d)** wry
 - **Limits** Sorts a list. Soren decides what gets done.
 
 ### Camila · 34 · partner
 
 - **Work** wildlife illustrator
 
-**Nell** · Hermes
+**Agent** · Hermes
 
 - **Job** Drafts print listings and notes to galleries from sketches Camila describes.
-- **[Trait 1](../shared.md#quick-22c72aa8)** quick
-- **[Trait 2](../shared.md#bright-a87b3e34)** bright
-- **[Trait 3](../shared.md#curious-a9e7a8af)** curious
 - **Limits** Drafts only. Camila sends every message.
 
 ### Alba · 2 · child
@@ -98,7 +92,7 @@ Script source `content/families-retired/ibarra-holm.json`
 
 - **Headline** Orrin has a dry reply
 - **Caption** Soren sends the first message to Orrin, the agent he named. Orrin answers, and the Core is running.
-- **Dialogue · Orrin** Hello, Soren. Orrin here. Which list first?
+- **Dialogue · Agent** Hello, Soren. Orrin here. Which list first?
 
 ### Chapter 2
 
@@ -152,7 +146,7 @@ Script source `content/families-retired/ibarra-holm.json`
 - **Caption** Soren tells Orrin the day's tasks. Orrin opens Super Productivity in its own browser and sorts the list. Soren decides what gets done.
 - **[Chip 1](../shared.md#super-productivity-183cca6a)** Super Productivity
 - **[Chip 2](../shared.md#replaces-todoist-9f91d5c0)** replaces Todoist
-- **Dialogue · Orrin** List sorted. Please check the order.
+- **Dialogue · Agent** List sorted. Please check the order.
 
 ### Chapter 4
 
@@ -174,7 +168,7 @@ Script source `content/families-retired/ibarra-holm.json`
 - **Headline** Nell drafts the gallery note
 - **Caption** Camila describes the heron print to Nell. Nell drafts the gallery note from the sketch notes Camila connected. Camila reads it and sends it herself.
 - **[Note](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
-- **Dialogue · Nell** Here is a draft. Please read it before you send it.
+- **Dialogue · Agent** Here is a draft. Please read it before you send it.
 
 #### 14 · Camila
 

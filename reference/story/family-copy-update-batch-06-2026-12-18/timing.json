@@ -1,0 +1,32 @@
+[
+  {
+    "family": "adler",
+    "beforeSeconds": 336.777,
+    "afterSeconds": 338.427,
+    "spatialDataUnchanged": true
+  },
+  {
+    "family": "banerjee",
+    "beforeSeconds": 308.228,
+    "afterSeconds": 312.793,
+    "spatialDataUnchanged": true
+  },
+  {
+    "family": "jankowski",
+    "beforeSeconds": 305.45,
+    "afterSeconds": 308.733,
+    "spatialDataUnchanged": true
+  },
+  {
+    "family": "tuala",
+    "beforeSeconds": 291.351,
+    "afterSeconds": 294.618,
+    "spatialDataUnchanged": true
+  },
+  {
+    "family": "gill",
+    "beforeSeconds": 325.559,
+    "afterSeconds": 330.192,
+    "spatialDataUnchanged": true
+  }
+]

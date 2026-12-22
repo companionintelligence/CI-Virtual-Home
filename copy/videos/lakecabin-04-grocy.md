@@ -9,11 +9,11 @@ Alternative to AnyList · Shots kitchen-week → kitchen-pebble
 ## On screen
 
 - **Hook** ✎ Do we need more pancake mix?
-- **Subject** ✎ Cabin pantry
+- **Subject** ✎ Pantry record
 - **Beat 1** ✎ Check the shelf
 - **Beat 2** ✎ One bag left
 - **Beat 3** ✎ Add maple syrup
-- **Payoff** ✎ One bag left. Your list lives at home.
+- **Payoff** ✎ Imran records one bag. Only syrup to buy.
 - **[Button](../shared.md#explore-server-on-a-stick-2856291b)** Explore Server on a Stick
 
 https://ci.computer/store/p/server-on-a-stick
@@ -21,8 +21,8 @@ https://ci.computer/store/p/server-on-a-stick
 ## Voiceover
 
 - **0.63s** ✎ More pancake mix?
-- **2.54s** ✎ Grocy counts the bags at home.
-- **5.87s** ✎ It’s their AnyList alternative. Just buy syrup.
+- **2.54s** ✎ Grocy shows one bag in Imran’s record.
+- **5.87s** ✎ An AnyList alternative. Imran adds syrup.
 - **[9.49s](../shared.md#signoff-text)** UnCloud your life.
 
 ## Sound captions
@@ -34,7 +34,7 @@ https://ci.computer/store/p/server-on-a-stick
 Draft for a cut with synthetic narration. Check the destination and voice credit against the final video.
 
 - **Post** Do we need more pancake mix?
-- **Post** ✎ One bag of pancake mix left. Only maple syrup goes on the list. Grocy keeps the list and the pantry count together at home, a handy alternative to AnyList.
+- **Post** ✎ Before the grocery order, Imran checks the shelf and records one bag of pancake mix in Grocy. Only maple syrup goes on this list. An AnyList alternative for keeping track of what is already at home.
 - **[Post](../shared.md#companion-hub-lists-the-app-at-0-other-520cfa0a)** Companion Hub lists the app at $0. Other costs can apply. Check the privacy label.
 - **[Post](../shared.md#uncloud-your-life-compare-alternatives-9f5b6814)** UnCloud your life. Compare alternatives https://hub.ci.computer/store?category=alternatives
 - **Post** Try the interactive scene https://homes.ci.computer/s/grocy

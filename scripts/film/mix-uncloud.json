@@ -1,252 +1,3059 @@
 {
   "frigate": {
-    "lines": [[0.63, "Who woke the camera?"], [2.54, "Noor chose Frigate over Ring."], [5.98, "Two swans. The clip stays on her Core."], [9.49, "UnCloud your life."]],
-    "sounds": [[0.03, "dock", -0.34], [1.5, "shutter", 0.18], [2.66, "wake", -0.46], [4.05, "wake", 0.38], [5.74, "reeds", 0.42], [7, "rewind", -0.12], [7.45, "save", 0]],
-    "cc": [[0, 0.83, "Water laps"], [3.29, 4.31, "Water ripples"]]
+    "lines": [
+      [
+        0.63,
+        "What moved in the reeds?"
+      ],
+      [
+        2.54,
+        "Noor uses Frigate instead of Ring."
+      ],
+      [
+        5.98,
+        "She spots two swans. The clip stays home."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "sounds": [
+      [
+        0.03,
+        "dock",
+        -0.34
+      ],
+      [
+        1.5,
+        "shutter",
+        0.18
+      ],
+      [
+        2.66,
+        "wake",
+        -0.46
+      ],
+      [
+        4.05,
+        "wake",
+        0.38
+      ],
+      [
+        5.74,
+        "reeds",
+        0.42
+      ],
+      [
+        7,
+        "rewind",
+        -0.12
+      ],
+      [
+        7.45,
+        "save",
+        0
+      ]
+    ],
+    "cc": [
+      [
+        0,
+        0.83,
+        "Water laps"
+      ],
+      [
+        3.29,
+        4.31,
+        "Water ripples"
+      ]
+    ]
   },
   "home-assistant": {
-    "lines": [[0.63, "Who gets the lights?"], [2.54, "Mats switched from Google Home to Home Assistant."], [5.98, "One tap. Movie night runs locally."], [9.49, "UnCloud your life."]],
-    "sounds": [[0.09, "popcorn", -0.28], [1.5, "tap", 0.08], [1.76, "curtains", 0], [4.09, "relay", 0.32], [4.53, "relay", -0.29], [6.45, "film", 0]],
-    "cc": [[0, 0.79, "Pop!"], [2.42, 3.17, "Curtains slide"], [4.45, 5.35, "Soft click"]]
+    "lines": [
+      [
+        0.63,
+        "Who gets the lights?"
+      ],
+      [
+        2.54,
+        "Mats tries Home Assistant instead of Google Home."
+      ],
+      [
+        5.98,
+        "One tap previews the movie-night routine."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "sounds": [
+      [
+        0.09,
+        "popcorn",
+        -0.28
+      ],
+      [
+        1.5,
+        "tap",
+        0.08
+      ],
+      [
+        1.76,
+        "curtains",
+        0
+      ],
+      [
+        4.09,
+        "relay",
+        0.32
+      ],
+      [
+        4.53,
+        "relay",
+        -0.29
+      ],
+      [
+        6.45,
+        "film",
+        0
+      ]
+    ],
+    "cc": [
+      [
+        0,
+        0.79,
+        "Pop!"
+      ],
+      [
+        2.42,
+        3.17,
+        "Curtains slide"
+      ],
+      [
+        4.45,
+        5.35,
+        "Soft click"
+      ]
+    ]
   },
   "immich": {
-    "lines": [[0.63, "Spot the wooden duck?"], [2.54, "Noor switched from Google Photos to Immich.", "Noor switched from Google Photos to [Immich](/ˈɪmɪʧ/)."], [5.98, "That first nap is backed up at home."], [9.49, "UnCloud your life."]],
-    "sounds": [[0.08, "wood", -0.18], [1.79, "album", 0.28], [3.27, "shutter", 0.23], [5.62, "album", -0.22], [7.28, "cradle", 0.14]],
-    "cc": [[2.88, 3.63, "Pages turn"]]
+    "lines": [
+      [
+        0.63,
+        "Spot the wooden duck?"
+      ],
+      [
+        2.54,
+        "Noor tries Immich instead of Google Photos.",
+        "Noor tries [Immich](/ˈɪmɪʧ/) instead of Google Photos."
+      ],
+      [
+        5.98,
+        "A separate backup for that first nap."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "sounds": [
+      [
+        0.08,
+        "wood",
+        -0.18
+      ],
+      [
+        1.79,
+        "album",
+        0.28
+      ],
+      [
+        3.27,
+        "shutter",
+        0.23
+      ],
+      [
+        5.62,
+        "album",
+        -0.22
+      ],
+      [
+        7.28,
+        "cradle",
+        0.14
+      ]
+    ],
+    "cc": [
+      [
+        2.88,
+        3.63,
+        "Pages turn"
+      ]
+    ]
   },
   "navidrome": {
-    "lines": [[0.63, "Dad recorded a lullaby."], [2.65, "Tonight they skip Spotify."], [5.98, "Navidrome streams their own songs from home.", "Navi Drome streams their own songs from home."], [9.49, "UnCloud your life."]],
-    "sounds": [[0.04, "mobile", -0.36], [2.14, "mobile", 0.31], [3.95, "tap", 0.08], [5.39, "lullaby", -0.06]],
-    "cc": [[0, 0.82, "Chimes"], [5.63, 6.49, "Lullaby"]]
+    "lines": [
+      [
+        0.63,
+        "Dad recorded a lullaby."
+      ],
+      [
+        2.65,
+        "Tonight they skip Spotify."
+      ],
+      [
+        5.98,
+        "Navidrome streams their own songs from home.",
+        "Navi Drome streams their own songs from home."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "sounds": [
+      [
+        0.04,
+        "mobile",
+        -0.36
+      ],
+      [
+        2.14,
+        "mobile",
+        0.31
+      ],
+      [
+        3.95,
+        "tap",
+        0.08
+      ],
+      [
+        5.39,
+        "lullaby",
+        -0.06
+      ]
+    ],
+    "cc": [
+      [
+        0,
+        0.82,
+        "Chimes"
+      ],
+      [
+        5.63,
+        6.49,
+        "Lullaby"
+      ]
+    ]
   },
   "grocy": {
-    "lines": [[0.63, "More pancake mix?"], [2.54, "Grocy counts the bags at home.", "Groe see counts the bags at home."], [5.87, "It’s their AnyList alternative. Just buy syrup.", "It’s their Any List alternative. Just buy syrup."], [9.49, "UnCloud your life."]],
-    "sounds": [[0.05, "bag", -0.28], [2.18, "shelf", -0.18], [4.17, "glass", 0.21], [5.45, "pencil", 0.11], [7.36, "circle", -0.11]],
-    "cc": [[4.68, 5.99, "Pencil scratches"]]
+    "lines": [
+      [
+        0.63,
+        "More pancake mix?"
+      ],
+      [
+        2.54,
+        "Grocy shows one bag in Imran’s record.",
+        "Groe see shows one bag in Imran’s record."
+      ],
+      [
+        5.87,
+        "An AnyList alternative. Imran adds syrup.",
+        "An Any List alternative. Imran adds syrup."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "sounds": [
+      [
+        0.05,
+        "bag",
+        -0.28
+      ],
+      [
+        2.18,
+        "shelf",
+        -0.18
+      ],
+      [
+        4.17,
+        "glass",
+        0.21
+      ],
+      [
+        5.45,
+        "pencil",
+        0.11
+      ],
+      [
+        7.36,
+        "circle",
+        -0.11
+      ]
+    ],
+    "cc": [
+      [
+        4.68,
+        5.99,
+        "Pencil scratches"
+      ]
+    ]
   },
   "tandoor": {
-    "lines": [[0.63, "Pancakes for six?"], [2.54, "Tandoor Recipes scales the family recipe at home."], [6.01, "Their Paprika alternative says six eggs."], [9.49, "UnCloud your life."]],
-    "sounds": [[0.08, "egg", -0.24], [0.69, "egg", 0.18], [2.61, "bowl", 0.1], [4.04, "dial", -0.09], [6.76, "whisk", 0.16]],
-    "cc": [[0, 0.92, "Eggs crack"], [4.9, 6, "Dial clicks"]]
+    "lines": [
+      [
+        0.63,
+        "Triple the pancake recipe?"
+      ],
+      [
+        2.54,
+        "Imran scales it in Tandoor Recipes."
+      ],
+      [
+        6.01,
+        "His Paprika alternative. Two eggs become six."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "sounds": [
+      [
+        0.08,
+        "egg",
+        -0.24
+      ],
+      [
+        0.69,
+        "egg",
+        0.18
+      ],
+      [
+        2.61,
+        "bowl",
+        0.1
+      ],
+      [
+        4.04,
+        "dial",
+        -0.09
+      ],
+      [
+        6.76,
+        "whisk",
+        0.16
+      ]
+    ],
+    "cc": [
+      [
+        0,
+        0.92,
+        "Eggs crack"
+      ],
+      [
+        4.9,
+        6,
+        "Dial clicks"
+      ]
+    ]
   },
   "gitea": {
-    "lines": [[0.63, "The trail washed out."], [2.54, "Noor moved her map from GitHub to Gitea.", "Noor moved her map from GitHub to Git tea."], [5.98, "Her server keeps both routes."], [9.49, "UnCloud your life."]],
-    "sounds": [[0.05, "pencil", -0.24], [1.8, "stream", 0.34], [3.22, "fold", -0.3], [4.04, "tap", -0.1], [4.62, "pencil", 0.22], [6.02, "tap", 0.11], [7.4, "fold", 0.33]],
-    "cc": [[2.58, 3.68, "Water rushes"]]
+    "lines": [
+      [
+        0.63,
+        "The trail washed out."
+      ],
+      [
+        2.54,
+        "Noor chooses Gitea over GitHub for map history.",
+        "Noor chooses Git tea over GitHub for map history."
+      ],
+      [
+        5.98,
+        "She saves both map versions."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "sounds": [
+      [
+        0.05,
+        "pencil",
+        -0.24
+      ],
+      [
+        1.8,
+        "stream",
+        0.34
+      ],
+      [
+        3.22,
+        "fold",
+        -0.3
+      ],
+      [
+        4.04,
+        "tap",
+        -0.1
+      ],
+      [
+        4.62,
+        "pencil",
+        0.22
+      ],
+      [
+        6.02,
+        "tap",
+        0.11
+      ],
+      [
+        7.4,
+        "fold",
+        0.33
+      ]
+    ],
+    "cc": [
+      [
+        2.58,
+        3.68,
+        "Water rushes"
+      ]
+    ]
   },
   "syncthing": {
-    "lines": [[0.63, "Wrong laptop?"], [2.54, "Syncthing sends the sketches straight to the studio.", "Sync Thing sends the sketches straight to the studio."], [5.98, "It’s their alternative to Dropbox."], [9.49, "UnCloud your life."]],
-    "sounds": [[0.04, "pencil", -0.32], [1.27, "pencil", -0.04], [2.96, "laptop", 0.18], [4.07, "ivory", -0.38], [5.23, "kraft", 0], [6.54, "linen", 0.38]],
-    "cc": [[0, 0.84, "Sketching"]]
+    "lines": [
+      [
+        0.63,
+        "Noor has the wrong laptop."
+      ],
+      [
+        2.54,
+        "Syncthing copies digital sketch files between laptops.",
+        "Sync Thing copies digital sketch files between laptops."
+      ],
+      [
+        5.98,
+        "A Dropbox alternative for just that folder."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "sounds": [
+      [
+        0.04,
+        "pencil",
+        -0.32
+      ],
+      [
+        1.27,
+        "pencil",
+        -0.04
+      ],
+      [
+        2.96,
+        "laptop",
+        0.18
+      ],
+      [
+        4.07,
+        "ivory",
+        -0.38
+      ],
+      [
+        5.23,
+        "kraft",
+        0
+      ],
+      [
+        6.54,
+        "linen",
+        0.38
+      ]
+    ],
+    "cc": [
+      [
+        0,
+        0.84,
+        "Sketching"
+      ]
+    ]
   },
   "open-webui": {
-    "lines": [[0.47, "What can we make indoors?"], [2.39, "Noor tries a ChatGPT alternative.", "Noor tries a Chat G P T alternative."], [5.55, "Open WebUI asks her local model. Paper boats.", "Open Web U I asks her local model. Paper boats."], [9.49, "UnCloud your life."]],
-    "sounds": [[0.01, "rain", -0.4], [1.8, "keys", 0.25], [3.63, "printer", -0.21], [5.22, "fold", -0.16], [6.15, "fold", 0.2], [7.61, "droplet", 0.29]],
-    "cc": [[0, 0.9, "Rain taps"], [3.54, 4.6, "Printer whirs"]]
+    "lines": [
+      [
+        0.47,
+        "What can we make indoors?"
+      ],
+      [
+        2.39,
+        "Noor tries a ChatGPT alternative.",
+        "Noor tries a Chat G P T alternative."
+      ],
+      [
+        5.55,
+        "Open WebUI asks her local model. Paper boats.",
+        "Open Web U I asks her local model. Paper boats."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "sounds": [
+      [
+        0.01,
+        "rain",
+        -0.4
+      ],
+      [
+        1.8,
+        "keys",
+        0.25
+      ],
+      [
+        3.63,
+        "printer",
+        -0.21
+      ],
+      [
+        5.22,
+        "fold",
+        -0.16
+      ],
+      [
+        6.15,
+        "fold",
+        0.2
+      ],
+      [
+        7.61,
+        "droplet",
+        0.29
+      ]
+    ],
+    "cc": [
+      [
+        0,
+        0.9,
+        "Rain taps"
+      ],
+      [
+        3.54,
+        4.6,
+        "Printer whirs"
+      ]
+    ]
   },
   "jellyfin": {
-    "lines": [[0.63, "Our first summer here."], [2.54, "They switched from Plex to Jellyfin for home movies."], [5.98, "Same lake. Smaller boat."], [9.49, "UnCloud your life."]],
-    "sounds": [[0.05, "stream", -0.27], [1.57, "tap", 0], [2.14, "projector", 0.32], [5.18, "fold", -0.16], [7.09, "wake", 0.24]],
-    "cc": [[2.99, 4.14, "Film flickers"], [7.98, 8.94, "Water laps"]]
+    "lines": [
+      [
+        0.63,
+        "Our first summer here."
+      ],
+      [
+        2.54,
+        "They choose Jellyfin over Plex for home movies."
+      ],
+      [
+        5.98,
+        "Same lake. Smaller boat."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "sounds": [
+      [
+        0.05,
+        "stream",
+        -0.27
+      ],
+      [
+        1.57,
+        "tap",
+        0
+      ],
+      [
+        2.14,
+        "projector",
+        0.32
+      ],
+      [
+        5.18,
+        "fold",
+        -0.16
+      ],
+      [
+        7.09,
+        "wake",
+        0.24
+      ]
+    ],
+    "cc": [
+      [
+        2.99,
+        4.14,
+        "Film flickers"
+      ],
+      [
+        7.98,
+        8.94,
+        "Water laps"
+      ]
+    ]
   },
   "adventurelog": {
-    "lines": [[0.63, "Where did we paddle?"], [2.54, "AdventureLog finds Pine Cove in their journal at home.", "Adventure Log finds Pine Cove in their journal at home."], [5.98, "It’s their TripIt alternative.", "It’s their Trip it alternative."], [9.49, "UnCloud your life."]],
-    "sounds": [[0.01, "paddle", -0.35], [1.43, "paddle", 0.35], [3.33, "album", 0.22], [4.8, "album", -0.21], [6.23, "wood", -0.1], [7.6, "wake", 0.16]],
-    "cc": [[0, 0.8, "Splash"], [3.39, 4.3, "Pages turn"]]
+    "lines": [
+      [
+        0.63,
+        "Where did we paddle?"
+      ],
+      [
+        2.54,
+        "They find Pine Cove in AdventureLog.",
+        "They find Pine Cove in Adventure Log."
+      ],
+      [
+        5.98,
+        "A TripIt alternative for their own journal.",
+        "A Trip it alternative for their own journal."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "sounds": [
+      [
+        0.01,
+        "paddle",
+        -0.35
+      ],
+      [
+        1.43,
+        "paddle",
+        0.35
+      ],
+      [
+        3.33,
+        "album",
+        0.22
+      ],
+      [
+        4.8,
+        "album",
+        -0.21
+      ],
+      [
+        6.23,
+        "wood",
+        -0.1
+      ],
+      [
+        7.6,
+        "wake",
+        0.16
+      ]
+    ],
+    "cc": [
+      [
+        0,
+        0.8,
+        "Splash"
+      ],
+      [
+        3.39,
+        4.3,
+        "Pages turn"
+      ]
+    ]
   },
   "twenty": {
-    "lines": [[0.63, "A table for twenty-four?"], [2.67, "Ingrid moved bookings from Salesforce to Twenty."], [5.98, "The guest list stays on her server."], [9.49, "UnCloud your life."]],
-    "sounds": [[0.09, "card", -0.18], [1.85, "glass", -0.14], [3.04, "keys", 0.25], [5.36, "stamp", 0.19], [6.66, "banquet", 0]],
-    "cc": [[2.6, 3.66, "Keys tap"]]
+    "lines": [
+      [
+        0.63,
+        "A table for twenty-four?"
+      ],
+      [
+        2.67,
+        "Ingrid keeps the booking in Twenty."
+      ],
+      [
+        5.98,
+        "Her Salesforce alternative holds the date and headcount."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "sounds": [
+      [
+        0.09,
+        "card",
+        -0.18
+      ],
+      [
+        1.85,
+        "glass",
+        -0.14
+      ],
+      [
+        3.04,
+        "keys",
+        0.25
+      ],
+      [
+        5.36,
+        "stamp",
+        0.19
+      ],
+      [
+        6.66,
+        "banquet",
+        0
+      ]
+    ],
+    "cc": [
+      [
+        2.6,
+        3.66,
+        "Keys tap"
+      ]
+    ]
   },
   "stirling-pdf": {
-    "lines": [[0.63, "Menu, map, seating plan."], [2.82, "Ingrid usually opens Adobe Acrobat."], [5.98, "Stirling-PDF merges all three at home.", "Stirling P D F merges all three at home."], [9.49, "UnCloud your life."]],
-    "sounds": [[0.04, "ivory", -0.28], [0.39, "kraft", 0], [0.79, "linen", 0.28], [2.63, "album", 0.12], [4.86, "stack", -0.15], [6.1, "clip", 0.15]],
-    "cc": [[5.47, 6.4, "Clip snaps"]]
+    "lines": [
+      [
+        0.63,
+        "Menu, map, seating plan."
+      ],
+      [
+        2.82,
+        "Ingrid merges them in Stirling-PDF.",
+        "Ingrid merges them in Stirling P D F."
+      ],
+      [
+        5.98,
+        "Her Adobe Acrobat alternative for this packet."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "sounds": [
+      [
+        0.04,
+        "ivory",
+        -0.28
+      ],
+      [
+        0.39,
+        "kraft",
+        0
+      ],
+      [
+        0.79,
+        "linen",
+        0.28
+      ],
+      [
+        2.63,
+        "album",
+        0.12
+      ],
+      [
+        4.86,
+        "stack",
+        -0.15
+      ],
+      [
+        6.1,
+        "clip",
+        0.15
+      ]
+    ],
+    "cc": [
+      [
+        5.47,
+        6.4,
+        "Clip snaps"
+      ]
+    ]
   },
   "mealie": {
-    "lines": [[0.63, "Four extra guests?"], [2.54, "Mealie doubles the risotto, right at home.", "Meal ee doubles the risotto, right at home."], [5.98, "It’s Ingrid’s alternative to Paprika."], [9.49, "UnCloud your life."]],
-    "sounds": [[0.05, "chair", -0.51], [0.49, "chair", -0.2], [1.15, "chair", 0.29], [1.71, "chair", 0.51], [3.63, "tap", 0.18], [4.55, "whisk", -0.2], [6.11, "bowl", -0.18], [7.28, "bowl", 0.23]],
-    "cc": [[0, 0.86, "Chairs slide"], [5.74, 6.66, "Bowls clink"]]
+    "lines": [
+      [
+        0.63,
+        "Four extra guests?"
+      ],
+      [
+        2.54,
+        "Ingrid doubles the risotto in Mealie.",
+        "Ingrid doubles the risotto in Meal ee."
+      ],
+      [
+        5.98,
+        "Her Paprika alternative. Four servings become eight."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "sounds": [
+      [
+        0.05,
+        "chair",
+        -0.51
+      ],
+      [
+        0.49,
+        "chair",
+        -0.2
+      ],
+      [
+        1.15,
+        "chair",
+        0.29
+      ],
+      [
+        1.71,
+        "chair",
+        0.51
+      ],
+      [
+        3.63,
+        "tap",
+        0.18
+      ],
+      [
+        4.55,
+        "whisk",
+        -0.2
+      ],
+      [
+        6.11,
+        "bowl",
+        -0.18
+      ],
+      [
+        7.28,
+        "bowl",
+        0.23
+      ]
+    ],
+    "cc": [
+      [
+        0,
+        0.86,
+        "Chairs slide"
+      ],
+      [
+        5.74,
+        6.66,
+        "Bowls clink"
+      ]
+    ]
   },
   "spliit": {
-    "lines": [[0.63, "Who owes what?"], [2.54, "Ingrid swapped Splitwise for Spliit on her server.", "Ingrid swapped Split Wise for Split on her server."], [5.98, "Twenty dollars each."], [9.49, "UnCloud your life."]],
-    "sounds": [[0.02, "splash", -0.41], [1.69, "receipt", -0.24], [2.64, "receipt", 0.26], [4.27, "linen", 0.21], [5.66, "split", 0]],
-    "cc": [[0, 0.69, "Splash!"], [2.97, 3.89, "Paper flaps"]]
+    "lines": [
+      [
+        0.63,
+        "Who owes what?"
+      ],
+      [
+        2.54,
+        "Ingrid enters the pool-night bill in Spliit.",
+        "Ingrid enters the pool-night bill in Split."
+      ],
+      [
+        5.98,
+        "Her Splitwise alternative. Twenty dollars each.",
+        "Her Split Wise alternative. Twenty dollars each."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "sounds": [
+      [
+        0.02,
+        "splash",
+        -0.41
+      ],
+      [
+        1.69,
+        "receipt",
+        -0.24
+      ],
+      [
+        2.64,
+        "receipt",
+        0.26
+      ],
+      [
+        4.27,
+        "linen",
+        0.21
+      ],
+      [
+        5.66,
+        "split",
+        0
+      ]
+    ],
+    "cc": [
+      [
+        0,
+        0.69,
+        "Splash!"
+      ],
+      [
+        2.97,
+        3.89,
+        "Paper flaps"
+      ]
+    ]
   },
   "forgejo": {
-    "lines": [[0.63, "The sign-up form broke."], [2.58, "Mats moved the code from GitHub to Forgejo.", "Mats moved the code from GitHub to for jay oh."], [5.98, "Fixed before dinner, on his server."], [9.49, "UnCloud your life."]],
-    "sounds": [[0.05, "clock", -0.31], [1.57, "tap", 0.18], [1.87, "tap", 0.18], [3.6, "typing", 0.16], [5.43, "return", -0.18], [6.9, "tap", 0], [7.69, "bell", 0.08]],
-    "cc": [[5.47, 6.33, "Key clicks"]]
+    "lines": [
+      [
+        0.63,
+        "The sign-up form broke."
+      ],
+      [
+        2.58,
+        "Mats reviews the patch in Forgejo.",
+        "Mats reviews the patch in for jay oh."
+      ],
+      [
+        5.98,
+        "His GitHub alternative keeps the code review at home."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "sounds": [
+      [
+        0.05,
+        "clock",
+        -0.31
+      ],
+      [
+        1.57,
+        "tap",
+        0.18
+      ],
+      [
+        1.87,
+        "tap",
+        0.18
+      ],
+      [
+        3.6,
+        "typing",
+        0.16
+      ],
+      [
+        5.43,
+        "return",
+        -0.18
+      ],
+      [
+        6.9,
+        "tap",
+        0
+      ],
+      [
+        7.69,
+        "bell",
+        0.08
+      ]
+    ],
+    "cc": [
+      [
+        5.47,
+        6.33,
+        "Key clicks"
+      ]
+    ]
   },
   "solidtime": {
-    "lines": [[0.63, "Six hours already?"], [2.54, "Ingrid moved her log from Toggl Track to Solidtime.", "Ingrid moved her log from Toggle Track to Solid Time."], [5.98, "Her client hours stay home."], [9.49, "UnCloud your life."]],
-    "sounds": [[0.04, "clock", 0.21], [2.07, "pencil", -0.25], [3.18, "dial", -0.18], [5.48, "phone", 0.25], [7.44, "stamp", 0]],
-    "cc": [[5.28, 6.23, "Phone rings"]]
+    "lines": [
+      [
+        0.63,
+        "Where did six hours go?"
+      ],
+      [
+        2.54,
+        "Ingrid tries Solidtime for her event-planning hours.",
+        "Ingrid tries Solid Time for her event-planning hours."
+      ],
+      [
+        5.98,
+        "Her Toggl Track alternative shows six.",
+        "Her Toggle Track alternative shows six."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "sounds": [
+      [
+        0.04,
+        "clock",
+        0.21
+      ],
+      [
+        2.07,
+        "pencil",
+        -0.25
+      ],
+      [
+        3.18,
+        "dial",
+        -0.18
+      ],
+      [
+        5.48,
+        "phone",
+        0.25
+      ],
+      [
+        7.44,
+        "stamp",
+        0
+      ]
+    ],
+    "cc": [
+      [
+        5.28,
+        6.23,
+        "Phone rings"
+      ]
+    ]
   },
   "radicale": {
-    "lines": [[0.63, "Rain on Saturday."], [2.54, "They switched from Google Calendar to Radicale.", "They switched from Google Calendar to Radical."], [5.98, "One change at home. Both phones say Sunday."], [9.49, "UnCloud your life."]],
-    "sounds": [[0.01, "rain", -0.24], [0.28, "droplet", 0.35], [2.74, "splash", 0.27], [4.02, "card", 0.1], [5.56, "tap", -0.15], [6.37, "bell", -0.42], [7.66, "bell", 0.42]],
-    "cc": [[0, 0.79, "Rain falls"], [2.61, 3.54, "Splash"]]
+    "lines": [
+      [
+        0.63,
+        "Rain on Saturday."
+      ],
+      [
+        2.54,
+        "Mats tries Radicale for the pool-party calendar.",
+        "Mats tries Radical for the pool-party calendar."
+      ],
+      [
+        5.98,
+        "His Google Calendar alternative syncs Sunday’s new time."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "sounds": [
+      [
+        0.01,
+        "rain",
+        -0.24
+      ],
+      [
+        0.28,
+        "droplet",
+        0.35
+      ],
+      [
+        2.74,
+        "splash",
+        0.27
+      ],
+      [
+        4.02,
+        "card",
+        0.1
+      ],
+      [
+        5.56,
+        "tap",
+        -0.15
+      ],
+      [
+        6.37,
+        "bell",
+        -0.42
+      ],
+      [
+        7.66,
+        "bell",
+        0.42
+      ]
+    ],
+    "cc": [
+      [
+        0,
+        0.79,
+        "Rain falls"
+      ],
+      [
+        2.61,
+        3.54,
+        "Splash"
+      ]
+    ]
   },
   "n8n": {
-    "lines": [[0.63, "Another yes for dinner."], [2.54, "Ingrid moved this job from Zapier to n8n.", "Ingrid moved this job from Zap year to n8n."], [5.98, "Her server tells the cook."], [9.49, "UnCloud your life."]],
-    "sounds": [[0.07, "chop", -0.31], [1.51, "phone", 0.21], [2.92, "chop", -0.24], [4.25, "keys", 0.24], [5.48, "card", -0.15], [6.81, "bell", -0.24]],
-    "cc": [[2.6, 3.52, "Chopping"]]
+    "lines": [
+      [
+        0.63,
+        "Another yes for dinner."
+      ],
+      [
+        2.54,
+        "Ingrid previews an n8n RSVP workflow."
+      ],
+      [
+        5.98,
+        "Her Zapier alternative would notify Mats, tonight’s cook.",
+        "Her Zap year alternative would notify Mats, tonight’s cook."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "sounds": [
+      [
+        0.07,
+        "chop",
+        -0.31
+      ],
+      [
+        1.51,
+        "phone",
+        0.21
+      ],
+      [
+        2.92,
+        "chop",
+        -0.24
+      ],
+      [
+        4.25,
+        "keys",
+        0.24
+      ],
+      [
+        5.48,
+        "card",
+        -0.15
+      ],
+      [
+        6.81,
+        "bell",
+        -0.24
+      ]
+    ],
+    "cc": [
+      [
+        2.6,
+        3.52,
+        "Chopping"
+      ]
+    ]
   },
   "rallly": {
-    "lines": [[0.63, "Six friends. Which night?"], [2.68, "Mats hosts a poll with Rallly, his Doodle alternative.", "Mats hosts a poll with Rally, his Doodle alternative."], [6.37, "Sunday wins."], [9.49, "UnCloud your life."]],
-    "sounds": [[0.03, "splash", -0.31], [1.72, "card", -0.45], [2.4, "card", 0], [3.12, "card", 0.45], [5.93, "tap", 0.18], [6.46, "bell", 0.24], [7.42, "splash", 0.38]],
-    "cc": [[0, 0.78, "Splash"], [8.04, 8.98, "Splash!"]]
+    "lines": [
+      [
+        0.63,
+        "Six friends. Which night?"
+      ],
+      [
+        2.68,
+        "Mats tries Rallly instead of Doodle.",
+        "Mats tries Rally instead of Doodle."
+      ],
+      [
+        6.37,
+        "Six votes for Sunday. Mats picks the night."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "sounds": [
+      [
+        0.03,
+        "splash",
+        -0.31
+      ],
+      [
+        1.72,
+        "card",
+        -0.45
+      ],
+      [
+        2.4,
+        "card",
+        0
+      ],
+      [
+        3.12,
+        "card",
+        0.45
+      ],
+      [
+        5.93,
+        "tap",
+        0.18
+      ],
+      [
+        6.46,
+        "bell",
+        0.24
+      ],
+      [
+        7.42,
+        "splash",
+        0.38
+      ]
+    ],
+    "cc": [
+      [
+        0,
+        0.78,
+        "Splash"
+      ],
+      [
+        8.04,
+        8.98,
+        "Splash!"
+      ]
+    ]
   },
   "audiomass": {
-    "lines": [[0.63, "Hear those taps?"], [2.54, "Ravi skips Adobe Audition.", "[Ravi](/ɹˈɑːvi/) skips Adobe Audition."], [5.98, "AudioMass trims them in his browser.", "Audio Mass trims them in his browser."], [9.49, "UnCloud your life."]],
-    "sounds": [[0, "original", 0], [4.14, "trim", 0.16], [5.84, "trimmed", 0]],
-    "cc": [[0, 0.94, "Two taps"], [5.86, 8.83, "The chord plays without the taps"]]
+    "lines": [
+      [
+        0.63,
+        "Hear those taps?"
+      ],
+      [
+        2.54,
+        "Ravi trims a sample in AudioMass.",
+        "[Ravi](/ɹˈɑːvi/) trims a sample in Audio Mass."
+      ],
+      [
+        5.98,
+        "Compare trims. Adobe Audition can stay closed."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "sounds": [
+      [
+        0,
+        "original",
+        0
+      ],
+      [
+        4.14,
+        "trim",
+        0.16
+      ],
+      [
+        5.84,
+        "trimmed",
+        0
+      ]
+    ],
+    "cc": [
+      [
+        0,
+        0.94,
+        "Two taps"
+      ],
+      [
+        5.86,
+        8.83,
+        "The chord plays without the taps"
+      ]
+    ]
   },
   "libretranslate": {
-    "lines": [[0.63, "Butterfly in Spanish?"], [2.54, "Meenakshi tries LibreTranslate on her Core.", "[Meenakshi](/miːnˈakʃi/) tries Lee breh Translate on her Core."], [5.81, "Her Google Translate alternative says mariposa."], [9.49, "UnCloud your life."]],
-    "sounds": [[0.08, "flutter", -0.19], [1.92, "card", 0.31], [3.08, "keys", 0.19], [5.62, "pencil", -0.2], [7.01, "flutter", 0.24]],
-    "cc": [[0, 0.8, "Fluttering"]]
+    "lines": [
+      [
+        0.63,
+        "Next after frog? Butterfly."
+      ],
+      [
+        2.54,
+        "Meenakshi helps Kavya with LibreTranslate.",
+        "[Meenakshi](/miːnˈakʃi/) helps [Kavya](/kˈɑːvjə/) with Lee breh Translate."
+      ],
+      [
+        5.81,
+        "Mariposa. A Google Translate alternative."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "sounds": [
+      [
+        0.08,
+        "flutter",
+        -0.19
+      ],
+      [
+        1.92,
+        "card",
+        0.31
+      ],
+      [
+        3.08,
+        "keys",
+        0.19
+      ],
+      [
+        5.62,
+        "pencil",
+        -0.2
+      ],
+      [
+        7.01,
+        "flutter",
+        0.24
+      ]
+    ],
+    "cc": [
+      [
+        0,
+        0.8,
+        "Fluttering"
+      ]
+    ]
   },
   "homehub": {
-    "lines": [[0.63, "Who sets the table?"], [2.54, "They moved chores from Cozi to HomeHub.", "They moved chores from Cozi to Home Hub."], [5.98, "One board at home. Kavya brings plates.", "One board at home. [Kavya](/kˈɑːvjə/) brings plates."], [9.49, "UnCloud your life."]],
-    "sounds": [[0.05, "plate", -0.21], [1.68, "tap", -0.25], [2.95, "plate", -0.26], [3.58, "plate", -0.08], [5.13, "pour", 0.21], [7.59, "lid", 0.14]],
-    "cc": [[4.96, 5.8, "Pouring"], [7.98, 8.94, "Lid lifts"]]
+    "lines": [
+      [
+        0.63,
+        "Who sets the table?"
+      ],
+      [
+        2.54,
+        "HomeHub’s supper board: Kavya brings plates.",
+        "Home Hub’s supper board: [Kavya](/kˈɑːvjə/) brings plates."
+      ],
+      [
+        5.98,
+        "Arjun fills glasses. A Cozi alternative tonight."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "sounds": [
+      [
+        0.05,
+        "plate",
+        -0.21
+      ],
+      [
+        1.68,
+        "tap",
+        -0.25
+      ],
+      [
+        2.95,
+        "plate",
+        -0.26
+      ],
+      [
+        3.58,
+        "plate",
+        -0.08
+      ],
+      [
+        5.13,
+        "pour",
+        0.21
+      ],
+      [
+        7.59,
+        "lid",
+        0.14
+      ]
+    ],
+    "cc": [
+      [
+        4.96,
+        5.8,
+        "Pouring"
+      ],
+      [
+        7.98,
+        8.94,
+        "Lid lifts"
+      ]
+    ]
   },
   "obsidian": {
-    "lines": [[0.63, "Which book was it?"], [2.54, "They moved notes from Notion to Obsidian."], [5.98, "One search at home finds Desert Bloom."], [9.49, "UnCloud your life."]],
-    "sounds": [[0.02, "album", -0.28], [1.31, "reeds", -0.05], [2.8, "typing", 0.22], [5.57, "return", 0.13], [6.22, "album", -0.33]],
-    "cc": [[2.98, 3.92, "Typing"]]
+    "lines": [
+      [
+        0.63,
+        "Which book was it?"
+      ],
+      [
+        2.54,
+        "Kavya searches her Obsidian reading notes.",
+        "[Kavya](/kˈɑːvjə/) searches her Obsidian reading notes."
+      ],
+      [
+        5.98,
+        "Desert Bloom. A Notion alternative for notes."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "sounds": [
+      [
+        0.02,
+        "album",
+        -0.28
+      ],
+      [
+        1.31,
+        "reeds",
+        -0.05
+      ],
+      [
+        2.8,
+        "typing",
+        0.22
+      ],
+      [
+        5.57,
+        "return",
+        0.13
+      ],
+      [
+        6.22,
+        "album",
+        -0.33
+      ]
+    ],
+    "cc": [
+      [
+        2.98,
+        3.92,
+        "Typing"
+      ]
+    ]
   },
   "nextcloud": {
-    "lines": [[0.63, "Which menu is final?"], [2.59, "Version two. They share it from home."], [5.98, "They switched from Google Drive to Nextcloud.", "They switched from Google Drive to Next Cloud."], [9.49, "UnCloud your life."]],
-    "sounds": [[0.04, "plate", 0.24], [1.54, "kraft", -0.31], [2.83, "receipt", 0.21], [4.02, "ivory", -0.13], [5.29, "tap", -0.06], [6.32, "send", 0.21]],
-    "cc": [[2.83, 3.82, "Paper slides"]]
+    "lines": [
+      [
+        0.63,
+        "Which supper menu is final?"
+      ],
+      [
+        2.59,
+        "Meenakshi checks version two before sharing.",
+        "[Meenakshi](/miːnˈakʃi/) checks version two before sharing."
+      ],
+      [
+        5.98,
+        "Nextcloud, her Google Drive alternative for sharing.",
+        "Next Cloud, her Google Drive alternative for sharing."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "sounds": [
+      [
+        0.04,
+        "plate",
+        0.24
+      ],
+      [
+        1.54,
+        "kraft",
+        -0.31
+      ],
+      [
+        2.83,
+        "receipt",
+        0.21
+      ],
+      [
+        4.02,
+        "ivory",
+        -0.13
+      ],
+      [
+        5.29,
+        "tap",
+        -0.06
+      ],
+      [
+        6.32,
+        "send",
+        0.21
+      ]
+    ],
+    "cc": [
+      [
+        2.83,
+        3.82,
+        "Paper slides"
+      ]
+    ]
   },
   "mstream": {
-    "lines": [[0.63, "That’s Ravi playing.", "That’s [Ravi](/ɹˈɑːvi/) playing."], [2.54, "He skips Apple Music tonight."], [5.98, "mStream brings his own recordings to dinner.", "em stream brings his own recordings to dinner."], [9.49, "UnCloud your life."]],
-    "sounds": [[0.04, "trimmed", 0], [1.86, "glass", 0.23], [3.36, "tap", -0.31], [5.61, "stereo", 0]],
-    "cc": [[0, 1.1, "Keys ring out"]]
+    "lines": [
+      [
+        0.63,
+        "Ravi picks the dinner music.",
+        "[Ravi](/ɹˈɑːvi/) picks the dinner music."
+      ],
+      [
+        2.54,
+        "mStream plays files from his collection.",
+        "em stream plays files from his collection."
+      ],
+      [
+        5.98,
+        "His Apple Music alternative for tonight."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "sounds": [
+      [
+        0.04,
+        "trimmed",
+        0
+      ],
+      [
+        1.86,
+        "glass",
+        0.23
+      ],
+      [
+        3.36,
+        "tap",
+        -0.31
+      ],
+      [
+        5.61,
+        "stereo",
+        0
+      ]
+    ],
+    "cc": [
+      [
+        0,
+        1.1,
+        "Keys ring out"
+      ]
+    ]
   },
   "photoprism": {
-    "lines": [[0.63, "Which photo goes here?"], [2.67, "They chose PhotoPrism over iCloud Photos.", "They chose Photo Prism over i Cloud Photos."], [5.99, "They pick a print from their home library."], [9.49, "UnCloud your life."]],
-    "sounds": [[0.05, "frames", 0], [2.18, "shutter", -0.3], [3.6, "ivory", -0.32], [4.64, "ivory", 0.05], [6.2, "ivory", 0.38], [7.67, "wood", 0.23]],
-    "cc": [[2.55, 3.42, "Click"]]
+    "lines": [
+      [
+        0.63,
+        "Which photo earns a frame?"
+      ],
+      [
+        2.67,
+        "Meenakshi browses the album in PhotoPrism.",
+        "[Meenakshi](/miːnˈakʃi/) browses the album in Photo Prism."
+      ],
+      [
+        5.99,
+        "An iCloud Photos alternative. Dining gets her vote.",
+        "An i Cloud Photos alternative. Dining gets her vote."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "sounds": [
+      [
+        0.05,
+        "frames",
+        0
+      ],
+      [
+        2.18,
+        "shutter",
+        -0.3
+      ],
+      [
+        3.6,
+        "ivory",
+        -0.32
+      ],
+      [
+        4.64,
+        "ivory",
+        0.05
+      ],
+      [
+        6.2,
+        "ivory",
+        0.38
+      ],
+      [
+        7.67,
+        "wood",
+        0.23
+      ]
+    ],
+    "cc": [
+      [
+        2.55,
+        3.42,
+        "Click"
+      ]
+    ]
   },
   "vaultwarden": {
-    "lines": [[0.63, "Guest Wi-Fi again?"], [2.54, "They chose VaultWarden over 1Password.", "They chose Vault Warden over One Password."], [5.98, "A quick search in their own vault finds it."], [9.49, "UnCloud your life."]],
-    "sounds": [[0.07, "phone", 0.12], [1.93, "tap", 0.2], [3.13, "keys", 0.19], [5.26, "lock", -0.12], [7.14, "tap", 0.21]],
-    "cc": [[5.37, 6.23, "Lock clicks"]]
+    "lines": [
+      [
+        0.63,
+        "Guest Wi-Fi again?"
+      ],
+      [
+        2.54,
+        "Arjun searches his VaultWarden vault.",
+        "Arjun searches his Vault Warden vault."
+      ],
+      [
+        5.98,
+        "A 1Password alternative. There’s the saved entry.",
+        "A One Password alternative. There’s the saved entry."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "sounds": [
+      [
+        0.07,
+        "phone",
+        0.12
+      ],
+      [
+        1.93,
+        "tap",
+        0.2
+      ],
+      [
+        3.13,
+        "keys",
+        0.19
+      ],
+      [
+        5.26,
+        "lock",
+        -0.12
+      ],
+      [
+        7.14,
+        "tap",
+        0.21
+      ]
+    ],
+    "cc": [
+      [
+        5.37,
+        6.23,
+        "Lock clicks"
+      ]
+    ]
   },
   "donetick": {
-    "lines": [[0.63, "Who watered the mint?"], [2.54, "Kavya did. They moved chores from Tody to Donetick.", "[Kavya](/kˈɑːvjə/) did. They moved chores from Tody to Done Tick."], [6.02, "Their home server keeps score."], [9.49, "UnCloud your life."]],
-    "sounds": [[0.06, "droplet", -0.21], [1.93, "reeds", -0.25], [2.8, "tap", 0.31], [4.54, "pour", -0.27], [6.45, "bell", 0.18], [7.76, "droplet", -0.11]],
-    "cc": [[5.35, 6.27, "Water pours"]]
+    "lines": [
+      [
+        0.63,
+        "Who watered the mint?"
+      ],
+      [
+        2.54,
+        "Kavya records it in Donetick.",
+        "[Kavya](/kˈɑːvjə/) records it in Done Tick."
+      ],
+      [
+        6.02,
+        "Ravi’s on basil next. A Tody alternative.",
+        "[Ravi](/ɹˈɑːvi/)’s on basil next. A Tody alternative."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "sounds": [
+      [
+        0.06,
+        "droplet",
+        -0.21
+      ],
+      [
+        1.93,
+        "reeds",
+        -0.25
+      ],
+      [
+        2.8,
+        "tap",
+        0.31
+      ],
+      [
+        4.54,
+        "pour",
+        -0.27
+      ],
+      [
+        6.45,
+        "bell",
+        0.18
+      ],
+      [
+        7.76,
+        "droplet",
+        -0.11
+      ]
+    ],
+    "cc": [
+      [
+        5.35,
+        6.27,
+        "Water pours"
+      ]
+    ]
   },
   "jitsi": {
-    "lines": [[0.63, "A call to Abuela."], [2.54, "They host Jitsi Meet at home for this call.", "They host Jit see Meet at home for this call."], [5.98, "Their Zoom alternative doubles as Spanish practice."], [9.49, "UnCloud your life."]],
-    "sounds": [[0.02, "card", -0.22], [1.47, "tap", 0], [2.81, "phone", 0.27], [4.86, "card", 0.36], [6.46, "card", -0.36], [7.94, "bowl", 0.2]],
-    "cc": [[2.89, 3.69, "Ringing"]]
+    "lines": [
+      [
+        0.63,
+        "Ravi calls Abuela.",
+        "[Ravi](/ɹˈɑːvi/) calls Abuela."
+      ],
+      [
+        2.54,
+        "Jitsi Meet hosts this family call.",
+        "Jit see Meet hosts this family call."
+      ],
+      [
+        5.98,
+        "A Zoom alternative for Spanish practice."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "sounds": [
+      [
+        0.02,
+        "card",
+        -0.22
+      ],
+      [
+        1.47,
+        "tap",
+        0
+      ],
+      [
+        2.81,
+        "phone",
+        0.27
+      ],
+      [
+        4.86,
+        "card",
+        0.36
+      ],
+      [
+        6.46,
+        "card",
+        -0.36
+      ],
+      [
+        7.94,
+        "bowl",
+        0.2
+      ]
+    ],
+    "cc": [
+      [
+        2.89,
+        3.69,
+        "Ringing"
+      ]
+    ]
   },
   "comfyui": {
-    "lines": [[0.63, "Which red would you print?"], [2.61, "Ximena chose ComfyUI over Midjourney.", "Ximena chose Comfy U I over Mid Journey."], [5.98, "Three proofs on her Core. Linen wins."], [9.49, "UnCloud your life."]],
-    "sounds": [[0.04, "ivory", -0.25], [1.84, "flutter", 0.24], [2.45, "ivory", -0.34], [3.6, "kraft", 0], [5.2, "linen", 0.34], [7.24, "pin", 0.31]],
-    "cc": [[2.84, 4, "Paper rustles"]]
+    "lines": [
+      [
+        0.63,
+        "Which paper suits this red?"
+      ],
+      [
+        2.61,
+        "Ximena tries ComfyUI instead of Midjourney.",
+        "Ximena tries Comfy U I instead of Mid Journey."
+      ],
+      [
+        5.98,
+        "Illustrated mock-ups. Same red. Linen wins."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "sounds": [
+      [
+        0.04,
+        "ivory",
+        -0.25
+      ],
+      [
+        1.84,
+        "flutter",
+        0.24
+      ],
+      [
+        2.45,
+        "ivory",
+        -0.34
+      ],
+      [
+        3.6,
+        "kraft",
+        0
+      ],
+      [
+        5.2,
+        "linen",
+        0.34
+      ],
+      [
+        7.24,
+        "pin",
+        0.31
+      ]
+    ],
+    "cc": [
+      [
+        2.84,
+        4,
+        "Paper rustles"
+      ]
+    ]
   },
   "penpot": {
-    "lines": [[0.63, "Does that button work?"], [2.54, "The studio moved prototypes from Figma to Penpot."], [5.98, "One tap adds a print."], [9.49, "UnCloud your life."]],
-    "sounds": [[0.05, "ivory", -0.24], [1.57, "phone", -0.14], [3.88, "tap", 0], [4.94, "tap", 0.16], [5.85, "basket", 0.17], [7.52, "tap", 0.21]],
-    "cc": [[5.15, 6.04, "Tap"]]
+    "lines": [
+      [
+        0.63,
+        "Does the prototype button work?"
+      ],
+      [
+        2.54,
+        "Ximena tries Penpot, her Figma alternative."
+      ],
+      [
+        5.98,
+        "A tap shows the prototype basket."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "sounds": [
+      [
+        0.05,
+        "ivory",
+        -0.24
+      ],
+      [
+        1.57,
+        "phone",
+        -0.14
+      ],
+      [
+        3.88,
+        "tap",
+        0
+      ],
+      [
+        4.94,
+        "tap",
+        0.16
+      ],
+      [
+        5.85,
+        "basket",
+        0.17
+      ],
+      [
+        7.52,
+        "tap",
+        0.21
+      ]
+    ],
+    "cc": [
+      [
+        5.15,
+        6.04,
+        "Tap"
+      ]
+    ]
   },
   "inkscape": {
-    "lines": [[0.63, "A sketch on a billboard?"], [2.59, "Ximena traces it in Inkscape.", "Ximena traces it in Ink Scape."], [5.22, "Her Adobe Illustrator alternative keeps every curve sharp."], [9.49, "UnCloud your life."]],
-    "sounds": [[0.01, "pencil", -0.28], [1.64, "pencil", 0.22], [2.84, "dial", 0.14], [4.2, "curve", 0], [6.16, "pin", 0.24]],
-    "cc": [[0, 0.79, "Sketching"]]
+    "lines": [
+      [
+        0.63,
+        "A sketch on a billboard?"
+      ],
+      [
+        2.59,
+        "Ximena traces it in Inkscape.",
+        "Ximena traces it in Ink Scape."
+      ],
+      [
+        5.22,
+        "Her Adobe Illustrator alternative keeps vector paths sharp."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "sounds": [
+      [
+        0.01,
+        "pencil",
+        -0.28
+      ],
+      [
+        1.64,
+        "pencil",
+        0.22
+      ],
+      [
+        2.84,
+        "dial",
+        0.14
+      ],
+      [
+        4.2,
+        "curve",
+        0
+      ],
+      [
+        6.16,
+        "pin",
+        0.24
+      ]
+    ],
+    "cc": [
+      [
+        0,
+        0.79,
+        "Sketching"
+      ]
+    ]
   },
   "tldraw": {
-    "lines": [[0.63, "How should we hang them?"], [2.54, "The studio hosts tldraw, a Miro alternative.", "The studio hosts T L Draw, a Miro alternative."], [6.3, "Three prints. One row."], [9.49, "UnCloud your life."]],
-    "sounds": [[0.04, "card", -0.21], [1.57, "stack", 0], [3.44, "kraft", -0.37], [4.32, "kraft", 0], [5.22, "kraft", 0.37], [7.02, "frames", 0]],
-    "cc": [[5.42, 6.45, "Paper slides"]]
+    "lines": [
+      [
+        0.63,
+        "Where should Ximena hang the prints?"
+      ],
+      [
+        2.54,
+        "For open studios: tldraw, a Miro alternative.",
+        "For open studios: T L Draw, a Miro alternative."
+      ],
+      [
+        6.3,
+        "They plan one row of three."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "sounds": [
+      [
+        0.04,
+        "card",
+        -0.21
+      ],
+      [
+        1.57,
+        "stack",
+        0
+      ],
+      [
+        3.44,
+        "kraft",
+        -0.37
+      ],
+      [
+        4.32,
+        "kraft",
+        0
+      ],
+      [
+        5.22,
+        "kraft",
+        0.37
+      ],
+      [
+        7.02,
+        "frames",
+        0
+      ]
+    ],
+    "cc": [
+      [
+        5.42,
+        6.45,
+        "Paper slides"
+      ]
+    ]
   },
   "baserow": {
-    "lines": [[0.63, "Twenty prints. Seventeen sold."], [3.07, "Zaid moved the log from Airtable to Baserow.", "Zayd moved the log from Airtable to Base Row."], [6.13, "His server shows three left."], [9.49, "UnCloud your life."]],
-    "sounds": [[0.01, "stack", -0.24], [1.4, "pencil", 0.21], [2.57, "stamp", 0.18], [4.31, "counter", 0.16], [6.03, "card", -0.23], [6.47, "card", 0], [6.91, "card", 0.23]],
-    "cc": [[5.5, 6.27, "Clicking"]]
+    "lines": [
+      [
+        0.63,
+        "How many blue prints?"
+      ],
+      [
+        3.07,
+        "Baserow, their Airtable alternative: twenty printed, seventeen sold.",
+        "Base Row, their Airtable alternative: twenty printed, seventeen sold."
+      ],
+      [
+        6.13,
+        "Zaid enters the counts. Three left.",
+        "Zayd enters the counts. Three left."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "sounds": [
+      [
+        0.01,
+        "stack",
+        -0.24
+      ],
+      [
+        1.4,
+        "pencil",
+        0.21
+      ],
+      [
+        2.57,
+        "stamp",
+        0.18
+      ],
+      [
+        4.31,
+        "counter",
+        0.16
+      ],
+      [
+        6.03,
+        "card",
+        -0.23
+      ],
+      [
+        6.47,
+        "card",
+        0
+      ],
+      [
+        6.91,
+        "card",
+        0.23
+      ]
+    ],
+    "cc": [
+      [
+        5.5,
+        6.27,
+        "Clicking"
+      ]
+    ]
   },
   "postiz": {
-    "lines": [[0.63, "Launch day. Sleep in?"], [2.54, "Zaid schedules with Postiz, his Buffer alternative.", "Zayd schedules with Post iz, his Buffer alternative."], [6.37, "His server posts at eight."], [9.49, "UnCloud your life."]],
-    "sounds": [[0.05, "clock", -0.21], [1.67, "switch", 0.29], [3.57, "tap", -0.28], [4.39, "tap", 0], [5.22, "tap", 0.28], [6.1, "return", 0.2]],
-    "cc": [[0, 0.7, "Ticking"]]
+    "lines": [
+      [
+        0.63,
+        "Ximena's edition launches today."
+      ],
+      [
+        2.54,
+        "Zaid approves and schedules with Postiz.",
+        "Zayd approves and schedules with Post iz."
+      ],
+      [
+        6.37,
+        "His Buffer alternative posts at eight."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "sounds": [
+      [
+        0.05,
+        "clock",
+        -0.21
+      ],
+      [
+        1.67,
+        "switch",
+        0.29
+      ],
+      [
+        3.57,
+        "tap",
+        -0.28
+      ],
+      [
+        4.39,
+        "tap",
+        0
+      ],
+      [
+        5.22,
+        "tap",
+        0.28
+      ],
+      [
+        6.1,
+        "return",
+        0.2
+      ]
+    ],
+    "cc": [
+      [
+        0,
+        0.7,
+        "Ticking"
+      ]
+    ]
   },
   "invoice-ninja": {
-    "lines": [[0.63, "Did we bill for frames?"], [2.54, "Invoice Ninja adds sixty dollars."], [5.64, "It’s the studio’s self-hosted FreshBooks alternative.", "It’s the studio’s self-hosted Fresh Books alternative."], [9.49, "UnCloud your life."]],
-    "sounds": [[0.03, "wood", -0.18], [1.51, "kraft", 0.22], [2.87, "receipt", -0.12], [4.39, "keys", 0.24], [5.68, "return", 0.04], [7.33, "stamp", 0.21]],
-    "cc": [[5.28, 6.12, "Key clicks"]]
+    "lines": [
+      [
+        0.63,
+        "Did we bill for frames?"
+      ],
+      [
+        2.54,
+        "Ximena adds sixty dollars in Invoice Ninja."
+      ],
+      [
+        5.64,
+        "Her FreshBooks alternative. She checks two hundred forty.",
+        "Her Fresh Books alternative. She checks two hundred forty."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "sounds": [
+      [
+        0.03,
+        "wood",
+        -0.18
+      ],
+      [
+        1.51,
+        "kraft",
+        0.22
+      ],
+      [
+        2.87,
+        "receipt",
+        -0.12
+      ],
+      [
+        4.39,
+        "keys",
+        0.24
+      ],
+      [
+        5.68,
+        "return",
+        0.04
+      ],
+      [
+        7.33,
+        "stamp",
+        0.21
+      ]
+    ],
+    "cc": [
+      [
+        5.28,
+        6.12,
+        "Key clicks"
+      ]
+    ]
   },
   "docuseal": {
-    "lines": [[0.63, "Can we print yet?"], [2.54, "The studio chose Docuseal over DocuSign.", "The studio chose Docu Seal over Docu Sign."], [5.98, "Kit signs on their server. Presses roll."], [9.49, "UnCloud your life."]],
-    "sounds": [[0.03, "roller", -0.25], [1.25, "stop", -0.24], [2.57, "send", 0.18], [4.88, "sign", -0.12], [6.16, "stamp", 0.28], [7.13, "roller", 0.25]],
-    "cc": [[5.25, 6.32, "Pen scratches"]]
+    "lines": [
+      [
+        0.63,
+        "Has the client checked the proof?"
+      ],
+      [
+        2.54,
+        "Ximena uses Docuseal, her DocuSign alternative.",
+        "Ximena uses Docu Seal, her Docu Sign alternative."
+      ],
+      [
+        5.98,
+        "Client Kit signs. Ximena saves the PDF."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "sounds": [
+      [
+        0.03,
+        "roller",
+        -0.25
+      ],
+      [
+        1.25,
+        "stop",
+        -0.24
+      ],
+      [
+        2.57,
+        "send",
+        0.18
+      ],
+      [
+        4.88,
+        "sign",
+        -0.12
+      ],
+      [
+        6.16,
+        "stamp",
+        0.28
+      ],
+      [
+        7.13,
+        "roller",
+        0.25
+      ]
+    ],
+    "cc": [
+      [
+        5.25,
+        6.32,
+        "Pen scratches"
+      ]
+    ]
   },
   "linkwarden": {
-    "lines": [[0.63, "That blog is gone."], [2.54, "Remember Pocket? Linkwarden kept a copy at home.", "Remember Pocket? Link Warden kept a copy at home."], [5.98, "Those jazz covers survived."], [9.49, "UnCloud your life."]],
-    "sounds": [[0.04, "crate", -0.24], [1.75, "kraft", 0.18], [2.87, "keys", 0.27], [4.79, "return", 0.19], [6.28, "album", -0.28], [7.15, "vinyl", 0.12]],
-    "cc": [[5.21, 6.08, "Key clicks"]]
+    "lines": [
+      [
+        0.63,
+        "That blog is gone."
+      ],
+      [
+        2.54,
+        "Remember Pocket? Linkwarden kept their saved page.",
+        "Remember Pocket? Link Warden kept their saved page."
+      ],
+      [
+        5.98,
+        "Those jazz covers survived."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "sounds": [
+      [
+        0.04,
+        "crate",
+        -0.24
+      ],
+      [
+        1.75,
+        "kraft",
+        0.18
+      ],
+      [
+        2.87,
+        "keys",
+        0.27
+      ],
+      [
+        4.79,
+        "return",
+        0.19
+      ],
+      [
+        6.28,
+        "album",
+        -0.28
+      ],
+      [
+        7.15,
+        "vinyl",
+        0.12
+      ]
+    ],
+    "cc": [
+      [
+        5.21,
+        6.08,
+        "Key clicks"
+      ]
+    ]
   },
   "ghost": {
-    "lines": [[0.63, "Who gets first look?"], [2.54, "Zaid moved the newsletter from Mailchimp to Ghost.", "Zayd moved the newsletter from Mail Chimp to Ghost."], [5.98, "His server sends collectors a preview."], [9.49, "UnCloud your life."]],
-    "sounds": [[0.04, "stack", -0.24], [1.73, "door", 0.29], [2.94, "ivory", -0.21], [4.26, "typing", 0.26], [6.14, "return", -0.06], [7.43, "send", 0.33]],
-    "cc": [[5.29, 6.15, "Typing"]]
+    "lines": [
+      [
+        0.63,
+        "Who gets Ximena's preview first?"
+      ],
+      [
+        2.54,
+        "Zaid helps draft in Ghost, a Mailchimp alternative.",
+        "Zayd helps draft in Ghost, a Mail Chimp alternative."
+      ],
+      [
+        5.98,
+        "They review. The connected mailer delivers."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "sounds": [
+      [
+        0.04,
+        "stack",
+        -0.24
+      ],
+      [
+        1.73,
+        "door",
+        0.29
+      ],
+      [
+        2.94,
+        "ivory",
+        -0.21
+      ],
+      [
+        4.26,
+        "typing",
+        0.26
+      ],
+      [
+        6.14,
+        "return",
+        -0.06
+      ],
+      [
+        7.43,
+        "send",
+        0.33
+      ]
+    ],
+    "cc": [
+      [
+        5.29,
+        6.15,
+        "Typing"
+      ]
+    ]
   },
   "paperless": {
-    "lines": [[0.63, "When was it tuned?"], [2.54, "Sally swapped Google Drive for Paperless-ngx.", "Sally swapped Google Drive for Paperless N G X."], [5.98, "Her Core finds the October receipt."], [9.49, "UnCloud your life."]],
-    "sounds": [[0.04, "piano", -0.17], [0.62, "piano", -0.17], [2.6, "keys", 0.24], [3.43, "receipt", -0.21], [3.73, "receipt", 0.27], [4.34, "circle", 0.18]],
-    "cc": [[0, 0.91, "Two notes"], [2.86, 3.81, "Keys tap"]]
+    "lines": [
+      [
+        0.63,
+        "Jean’s recital is Friday."
+      ],
+      [
+        2.54,
+        "She asks the agent about the tuning."
+      ],
+      [
+        5.98,
+        "John checks Brightwater’s invoice in Paperless-ngx.",
+        "John checks Brightwater’s invoice in Paperless N G X."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "sounds": [
+      [
+        0.04,
+        "piano",
+        -0.17
+      ],
+      [
+        0.62,
+        "piano",
+        -0.17
+      ],
+      [
+        2.6,
+        "keys",
+        0.24
+      ],
+      [
+        3.43,
+        "receipt",
+        -0.21
+      ],
+      [
+        3.73,
+        "receipt",
+        0.27
+      ],
+      [
+        4.34,
+        "circle",
+        0.18
+      ]
+    ],
+    "cc": [
+      [
+        0,
+        0.91,
+        "Two notes"
+      ],
+      [
+        2.86,
+        3.81,
+        "Keys tap"
+      ]
+    ]
   },
   "homebox": {
-    "lines": [[0.48, "Is the TV covered?"], [2.44, "Sally checks HomeBox, her Sortly alternative.", "Sally checks Home Box, her Sortly alternative."], [5.6, "Her home inventory says yes, until 2028."], [9.49, "UnCloud your life."]],
-    "sounds": [[0.03, "switch", -0.18], [1.65, "tap", 0.24], [3, "keys", 0.25], [5.04, "receipt", -0.13], [6.85, "pencil", 0.18]],
-    "cc": [[5.25, 6.22, "Paper slides"]]
+    "lines": [
+      [
+        0.48,
+        "Is the television still covered?"
+      ],
+      [
+        2.44,
+        "Sally checks HomeBox, her Sortly alternative.",
+        "Sally checks Home Box, her Sortly alternative."
+      ],
+      [
+        5.6,
+        "Her inventory records a warranty until 2028."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "sounds": [
+      [
+        0.03,
+        "switch",
+        -0.18
+      ],
+      [
+        1.65,
+        "tap",
+        0.24
+      ],
+      [
+        3,
+        "keys",
+        0.25
+      ],
+      [
+        5.04,
+        "receipt",
+        -0.13
+      ],
+      [
+        6.85,
+        "pencil",
+        0.18
+      ]
+    ],
+    "cc": [
+      [
+        5.25,
+        6.22,
+        "Paper slides"
+      ]
+    ]
   },
   "habitica": {
-    "lines": [[0.63, "Points for doing dishes?"], [2.54, "They swapped Todoist for Habitica.", "They swapped To do ist for Ha bit icka."], [5.98, "Their home server turns chores into a quest."], [9.49, "UnCloud your life."]],
-    "sounds": [[0.04, "plate", -0.34], [1.67, "plate", -0.16], [2.86, "rack", 0.23], [4.84, "plate", 0.16], [5.57, "tap", 0.13], [6.23, "points", 0]],
-    "cc": [[0, 0.75, "Clink!"], [7.8, 8.9, "Chime"]]
+    "lines": [
+      [
+        0.63,
+        "Steve clears up after breakfast."
+      ],
+      [
+        2.54,
+        "He checks off a task in Habitica.",
+        "He checks off a task in Ha bit icka."
+      ],
+      [
+        5.98,
+        "His Todoist alternative rewards the effort.",
+        "His To do ist alternative rewards the effort."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "sounds": [
+      [
+        0.04,
+        "plate",
+        -0.34
+      ],
+      [
+        1.67,
+        "plate",
+        -0.16
+      ],
+      [
+        2.86,
+        "rack",
+        0.23
+      ],
+      [
+        4.84,
+        "plate",
+        0.16
+      ],
+      [
+        5.57,
+        "tap",
+        0.13
+      ],
+      [
+        6.23,
+        "points",
+        0
+      ]
+    ],
+    "cc": [
+      [
+        0,
+        0.75,
+        "Clink!"
+      ],
+      [
+        7.8,
+        8.9,
+        "Chime"
+      ]
+    ]
   },
   "bookstack": {
-    "lines": [[0.63, "How does this timer work?"], [2.68, "Their manual lives in BookStack at home.", "Their manual lives in Book Stack at home."], [5.98, "This Confluence alternative finds page four."], [9.49, "UnCloud your life."]],
-    "sounds": [[0.03, "dial", -0.31], [1.67, "clock", 0.14], [2.98, "keys", 0.24], [4.36, "album", -0.18], [5.71, "album", 0.23], [7.55, "dial", -0.31]],
-    "cc": [[5.51, 6.37, "Pages turn"]]
+    "lines": [
+      [
+        0.63,
+        "Where are the pool instructions?"
+      ],
+      [
+        2.68,
+        "John opens his BookStack house manual.",
+        "John opens his Book Stack house manual."
+      ],
+      [
+        5.98,
+        "This Confluence alternative keeps the guide at home."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "sounds": [
+      [
+        0.03,
+        "dial",
+        -0.31
+      ],
+      [
+        1.67,
+        "clock",
+        0.14
+      ],
+      [
+        2.98,
+        "keys",
+        0.24
+      ],
+      [
+        4.36,
+        "album",
+        -0.18
+      ],
+      [
+        5.71,
+        "album",
+        0.23
+      ],
+      [
+        7.55,
+        "dial",
+        -0.31
+      ]
+    ],
+    "cc": [
+      [
+        5.51,
+        6.37,
+        "Pages turn"
+      ]
+    ]
   },
   "booklore": {
-    "lines": [[0.63, "Which mystery comes next?"], [2.75, "Jean opens BookLore, her Apple Books alternative.", "Jean opens Book Lore, her Apple Books alternative."], [6.16, "Glass Lake is on her home server."], [9.49, "UnCloud your life."]],
-    "sounds": [[0.04, "shelf", 0.3], [1.55, "album", -0.19], [2.8, "keys", 0.23], [4.33, "tap", 0.21], [5.61, "book", -0.15], [7.04, "shelf", 0.31]],
-    "cc": [[5.51, 6.24, "Thump"]]
+    "lines": [
+      [
+        0.63,
+        "Rehearsal done. What’s next to read?"
+      ],
+      [
+        2.75,
+        "Jean opens BookLore on the family Core.",
+        "Jean opens Book Lore on the family Core."
+      ],
+      [
+        6.16,
+        "Her Apple Books alternative has Glass Lake."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "sounds": [
+      [
+        0.04,
+        "shelf",
+        0.3
+      ],
+      [
+        1.55,
+        "album",
+        -0.19
+      ],
+      [
+        2.8,
+        "keys",
+        0.23
+      ],
+      [
+        4.33,
+        "tap",
+        0.21
+      ],
+      [
+        5.61,
+        "book",
+        -0.15
+      ],
+      [
+        7.04,
+        "shelf",
+        0.31
+      ]
+    ],
+    "cc": [
+      [
+        5.51,
+        6.24,
+        "Thump"
+      ]
+    ]
   },
   "audiobookshelf": {
-    "lines": [[0.63, "Where was I?"], [2.54, "For books she owns, Jean uses Audiobookshelf at home.", "For books she owns, Jean uses Audio Bookshelf at home."], [6.06, "Her Audible alternative remembers chapter six."], [9.49, "UnCloud your life."]],
-    "sounds": [[0.04, "card", -0.13], [1.52, "album", 0.24], [2.62, "tap", 0.14], [4.17, "dial", 0.13], [5.63, "tap", 0.19], [6.73, "splash", -0.36], [7.6, "wake", 0.23]],
-    "cc": [[7.89, 8.98, "Water laps"]]
+    "lines": [
+      [
+        0.63,
+        "Jean was halfway through chapter six."
+      ],
+      [
+        2.54,
+        "She opens her own Audiobookshelf account.",
+        "She opens her own Audio Bookshelf account."
+      ],
+      [
+        6.06,
+        "Her Audible alternative keeps her place separately."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "sounds": [
+      [
+        0.04,
+        "card",
+        -0.13
+      ],
+      [
+        1.52,
+        "album",
+        0.24
+      ],
+      [
+        2.62,
+        "tap",
+        0.14
+      ],
+      [
+        4.17,
+        "dial",
+        0.13
+      ],
+      [
+        5.63,
+        "tap",
+        0.19
+      ],
+      [
+        6.73,
+        "splash",
+        -0.36
+      ],
+      [
+        7.6,
+        "wake",
+        0.23
+      ]
+    ],
+    "cc": [
+      [
+        7.89,
+        8.98,
+        "Water laps"
+      ]
+    ]
   },
   "karakeep": {
-    "lines": [[0.63, "The science fair is tomorrow."], [2.75, "Karakeep finds the eclipse link at home.", "Kara Keep finds the eclipse link at home."], [5.98, "It’s their alternative to Raindrop.io.", "It’s their alternative to Raindrop dot I O."], [9.49, "UnCloud your life."]],
-    "sounds": [[0.03, "ivory", -0.22], [1.68, "switch", 0.26], [2.71, "typing", 0.25], [4.66, "return", 0.12], [5.91, "tap", 0.16], [7.07, "pencil", -0.28]],
-    "cc": [[5.03, 6.12, "Key clicks"]]
+    "lines": [
+      [
+        0.63,
+        "Jean needs her eclipse link."
+      ],
+      [
+        2.75,
+        "She searches her bookmarks in Karakeep.",
+        "She searches her bookmarks in Kara Keep."
+      ],
+      [
+        5.98,
+        "Her Raindrop.io alternative finds the saved page.",
+        "Her Raindrop dot I O alternative finds the saved page."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "sounds": [
+      [
+        0.03,
+        "ivory",
+        -0.22
+      ],
+      [
+        1.68,
+        "switch",
+        0.26
+      ],
+      [
+        2.71,
+        "typing",
+        0.25
+      ],
+      [
+        4.66,
+        "return",
+        0.12
+      ],
+      [
+        5.91,
+        "tap",
+        0.16
+      ],
+      [
+        7.07,
+        "pencil",
+        -0.28
+      ]
+    ],
+    "cc": [
+      [
+        5.03,
+        6.12,
+        "Key clicks"
+      ]
+    ]
   },
   "memos": {
-    "lines": [[0.63, "What made that soup so good?"], [2.77, "They moved recipes from Google Keep to Memos."], [5.98, "Their home notes say dill."], [9.49, "UnCloud your life."]],
-    "sounds": [[0.03, "lid", -0.23], [1.44, "peel", 0.21], [2.95, "album", -0.11], [3.52, "chop", 0.27], [5.41, "pencil", -0.21], [7.09, "reeds", 0.14]],
-    "cc": [[5.44, 6.55, "Pencil scratches"]]
+    "lines": [
+      [
+        0.63,
+        "What made John’s soup so good?"
+      ],
+      [
+        2.77,
+        "He keeps the recipe note in Memos."
+      ],
+      [
+        5.98,
+        "His Google Keep alternative remembers the dill."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "sounds": [
+      [
+        0.03,
+        "lid",
+        -0.23
+      ],
+      [
+        1.44,
+        "peel",
+        0.21
+      ],
+      [
+        2.95,
+        "album",
+        -0.11
+      ],
+      [
+        3.52,
+        "chop",
+        0.27
+      ],
+      [
+        5.41,
+        "pencil",
+        -0.21
+      ],
+      [
+        7.09,
+        "reeds",
+        0.14
+      ]
+    ],
+    "cc": [
+      [
+        5.44,
+        6.55,
+        "Pencil scratches"
+      ]
+    ]
   },
   "miniflux": {
-    "lines": [[0.63, "Chess before coffee?"], [2.54, "John runs Miniflux at home, his Feedly alternative.", "John runs Mini Flux at home, his Feedly alternative."], [6.4, "He saves Sunday’s puzzle for later."], [9.49, "UnCloud your life."]],
-    "sounds": [[0.04, "chess", -0.21], [1.56, "cup", 0.28], [2.68, "ivory", -0.14], [4.48, "tap", 0.19], [5.44, "clip", -0.14], [6.11, "pour", 0.26], [7.76, "cup", 0.22]],
-    "cc": [[7.83, 8.95, "Cup clinks"]]
+    "lines": [
+      [
+        0.63,
+        "John saves the Sunday chess puzzle."
+      ],
+      [
+        2.54,
+        "He uses Miniflux, his Feedly alternative.",
+        "He uses Mini Flux, his Feedly alternative."
+      ],
+      [
+        6.4,
+        "His feed list lives on the Core."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "sounds": [
+      [
+        0.04,
+        "chess",
+        -0.21
+      ],
+      [
+        1.56,
+        "cup",
+        0.28
+      ],
+      [
+        2.68,
+        "ivory",
+        -0.14
+      ],
+      [
+        4.48,
+        "tap",
+        0.19
+      ],
+      [
+        5.44,
+        "clip",
+        -0.14
+      ],
+      [
+        6.11,
+        "pour",
+        0.26
+      ],
+      [
+        7.76,
+        "cup",
+        0.22
+      ]
+    ],
+    "cc": [
+      [
+        7.83,
+        8.95,
+        "Cup clinks"
+      ]
+    ]
   },
   "baikal": {
-    "lines": [[0.63, "The recital moved."], [2.54, "They switched from iCloud Calendar to Baikal.", "They switched from i Cloud Calendar to Bye kal."], [5.98, "One edit at home. Both phones say seven."], [9.49, "UnCloud your life."]],
-    "sounds": [[0.04, "piano", -0.17], [0.62, "piano", -0.17], [1.81, "album", 0.22], [3.03, "tap", 0.15], [4.31, "card", -0.23], [5.41, "bell", -0.38], [6.13, "bell", 0.38], [7.56, "piano", -0.17]],
-    "cc": [[0, 0.89, "Two notes"], [5.45, 6.31, "Chimes"]]
+    "lines": [
+      [
+        0.63,
+        "Friday’s recital moves to seven."
+      ],
+      [
+        2.54,
+        "Jean checks the family’s calendar entry."
+      ],
+      [
+        5.98,
+        "Baikal syncs their connected calendar apps.",
+        "Bye kal syncs their connected calendar apps."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "sounds": [
+      [
+        0.04,
+        "piano",
+        -0.17
+      ],
+      [
+        0.62,
+        "piano",
+        -0.17
+      ],
+      [
+        1.81,
+        "album",
+        0.22
+      ],
+      [
+        3.03,
+        "tap",
+        0.15
+      ],
+      [
+        4.31,
+        "card",
+        -0.23
+      ],
+      [
+        5.41,
+        "bell",
+        -0.38
+      ],
+      [
+        6.13,
+        "bell",
+        0.38
+      ],
+      [
+        7.56,
+        "piano",
+        -0.17
+      ]
+    ],
+    "cc": [
+      [
+        0,
+        0.89,
+        "Two notes"
+      ],
+      [
+        5.45,
+        6.31,
+        "Chimes"
+      ]
+    ]
   }
 }

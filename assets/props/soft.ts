@@ -17,6 +17,7 @@
 import { registerProps } from './registry.js';
 import { patternTexture, motifTexture, RUG_PATTERNS, ART_MOTIFS } from './patterns.js';
 import { hangCurtains, softkit, softMat, put, splitRng, lin } from './softkit.js';
+import { createProceduralArt } from './procedural-art.js';
 
 const pick = (rng, arr) => arr[Math.floor(rng() * arr.length)];
 const jit = (rng, a) => (rng() - 0.5) * 2 * a;   // ±a
@@ -114,8 +115,10 @@ registerProps({
 
   // ---- on the walls ------------------------------------------------------------------------------------------
   'wall-art': {
-    footprint: [0.8, 0.05], height: 0.6, params: ['w', 'h', 'y', 'color', 'motif', 'frame'], tags: ['living', 'bedroom', 'office', 'dining', 'hall'],
-    create(it, { THREE, std, box, group, colors, hex, mix, rng }) {
+    footprint: [0.8, 0.05], height: 0.6, params: ['w', 'h', 'y', 'color', 'motif', 'frame', 'artStyle'], tags: ['living', 'bedroom', 'office', 'dining', 'hall'],
+    create(it, ctx) {
+      if (it.artStyle) return createProceduralArt(it, ctx);
+      const { THREE, std, box, group, colors, hex, mix, rng } = ctx;
       const w = it.w || 0.8, h = it.h || 0.6, cy = it.y !== undefined ? 0 : 1.5, g = group('Wall Art');
       const bar = 0.035, depth = 0.04, frame = std(it.frame ? hex(it.frame) : colors.wood, { roughness: 0.5 });
       g.add(box(w, bar, depth, frame, 0, cy + h / 2 - bar / 2, depth / 2));

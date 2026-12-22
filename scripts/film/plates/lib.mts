@@ -449,7 +449,7 @@ export function homeBeats(info: HomeInfo, shots: string[], plateOf: (shot: strin
 /** The member of a beat as the manifest names them (null for the approach and for the set-up beats, which belong to no one). */
 export function memberOf(rs: RuntimeStory, b: RuntimeBeat): BeatEntry['member'] {
   const m = b.member ? rs.members.find(x => x.id === b.member) : null;
-  return m ? { id: m.id, name: m.name, ...(m.companion ? { companion: m.companion.name } : {}) } : null;
+  return m ? { id: m.id, name: m.name, ...(m.companion ? { companion: 'the agent' } : {}) } : null;
 }
 
 export const digestOf = (v: unknown): string => sha256(canon(v));

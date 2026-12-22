@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-18",
+  "tourStops": 117,
+  "sceneVideoScripts": 50,
+  "characterAds": 14,
+  "filmPlans": 5,
+  "screenshots": 234,
+  "stopVerdicts": {
+    "Keep": 76,
+    "Revise": 24,
+    "Verify": 17
+  },
+  "sceneScriptVerdicts": {
+    "Keep": 30,
+    "Verify": 11,
+    "Revise": 9
+  },
+  "familyFindings": 35,
+  "sharedFindings": 4,
+  "sourceFilesUnchanged": true,
+  "sourceFilesChecked": 20,
+  "derivedScenePlansMatchCurrentBuild": true,
+  "productionCopyRewritten": false,
+  "newVideoOrVoiceoverRenders": false,
+  "desktopPacket": "/home/liam/Desktop/Featured family script review/Batch 05 - 2026-12-18",
+  "scopeNote": "The global ads manifest and local portal were refreshed for authorized Batch 04 updates. The 20 Batch 05 source/bake/house/plan files and all 50 reviewed scene plans remain unchanged."
+}

@@ -281,7 +281,7 @@ export function momentHtml(s: Story, b: Beat, catalog: Loaded['catalog'], o: { r
     `<h3>${esc(b.popup.title)}</h3>`,
     `<p class="moment-body">${esc(b.popup.body)}</p>`,
     chips ? `<p class="chips">${chips}</p>` : '',
-    b.say && say ? `<p class="say"><span class="tag-scripted">Scripted</span> ${esc(say.name)}: “${esc(b.say.text)}”</p>` : '',
+    b.say && say ? `<p class="say"><span class="tag-scripted">Scripted</span> Agent: “${esc(b.say.text)}”</p>` : '',
     b.popup.note ? `<p class="note">${esc(b.popup.note)}</p>` : '',
     detailHtml(b, catalog),
     tourLink(s.house, s.slug, `&amp;beat=${esc(b.id)}`, 'play-from', `Watch this moment${icon('play', 'i-fill')}`, `Watch this moment, ${b.popup.title}`),
@@ -361,7 +361,7 @@ export function memberSectionHtml(s: Story, m: Member, beats: Beat[], c: { catal
         ${beats.length ? tourLink(s.house, s.slug, `&amp;member=${esc(m.id)}`, 'btn btn-ghost btn-sm who-start', `<span>Start with <b class="nm">${esc(m.name)}</b></span>${icon('arrow')}`) : ''}
       </header>
       ${m.profile?.bio ? `<p class="who-bio">${esc(sentence(m.profile.bio))}</p>` : m.work ? `<p class="who-work">${esc(capitalise(sentence(m.work)))}.</p>` : ''}
-      ${companion ? `<p class="agent"><b>${esc(companion.name)}</b> is ${esc(m.name)}’s ${companion.runtime === 'Hermes' ? 'Hermes' : 'OpenClaw'} agent. ${esc(sentence(companion.job))} <span class="limits">${esc(sentence(companion.limits))}</span></p>` : ''}
+      ${companion ? `<p class="agent"><b>${companion.runtime === 'Hermes' ? 'Hermes' : 'OpenClaw'} agent</b>. ${esc(sentence(companion.job))} <span class="limits">${esc(sentence(companion.limits))}</span></p>` : ''}
       ${swap}
       ${beats.length ? `<ol class="moments">
           ${beats.map(b => momentHtml(s, b, c.catalog, { room: own && b.chapter === own.id ? '' : title.get(b.chapter) || '', media, rules: c.rules })).join('\n          ')}

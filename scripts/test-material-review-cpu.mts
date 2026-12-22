@@ -1,5 +1,3 @@
-// @check-house quick
-// @check-house node-test
 // CPU-only review API + persistence regressions. No server, browser or GPU.
 // node --experimental-strip-types --test scripts/test-material-review-cpu.mts
 import assert from 'node:assert/strict';

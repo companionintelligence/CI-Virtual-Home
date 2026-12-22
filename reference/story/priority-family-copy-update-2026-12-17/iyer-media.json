@@ -1,0 +1,369 @@
+[
+  {
+    "house": "mesamariposa",
+    "number": 1,
+    "app": "audiomass",
+    "series": {
+      "hook": "Can you lose the two taps?",
+      "alternate": "Start on the first chord.",
+      "subject": "Sample recording",
+      "steps": [
+        "Listen to the sample",
+        "Cut two taps",
+        "Compare the trim"
+      ],
+      "payoff": "Same sample. The music starts on its first chord."
+    },
+    "voiceLines": [
+      [
+        0.63,
+        "Hear those taps?"
+      ],
+      [
+        2.54,
+        "Ravi trims a sample in AudioMass.",
+        "[Ravi](/ɹˈɑːvi/) trims a sample in Audio Mass."
+      ],
+      [
+        5.98,
+        "Compare trims. Adobe Audition can stay closed."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "post": "Ravi trims two taps from a sample recording in AudioMass and compares both versions in his browser. For this edit, Adobe Audition can stay closed.",
+    "notes": "iyer-04, iyer-05: Names the sample and replaces Export with comparison. Removes any implication of vinyl capture or saving."
+  },
+  {
+    "house": "mesamariposa",
+    "number": 2,
+    "app": "libretranslate",
+    "series": {
+      "hook": "After rana, what’s Kavya’s next word?",
+      "subject": "Butterfly in Spanish",
+      "steps": [
+        "Butterfly",
+        "Translate",
+        "Mariposa"
+      ],
+      "payoff": "With Meenakshi’s help, Kavya checks mariposa."
+    },
+    "voiceLines": [
+      [
+        0.63,
+        "Next after frog? Butterfly."
+      ],
+      [
+        2.54,
+        "Meenakshi helps Kavya with LibreTranslate.",
+        "[Meenakshi](/miːnˈakʃi/) helps [Kavya](/kˈɑːvjə/) with Lee breh Translate."
+      ],
+      [
+        5.81,
+        "Mariposa. A Google Translate alternative."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "post": "Kavya has labeled her frog rana. With Meenakshi’s help, her next word is butterfly: mariposa. They check it in LibreTranslate on the Core, a Google Translate alternative using downloaded language models.",
+    "notes": "iyer-01: Keeps the tour’s frog/rana and the insert’s Butterfly/Mariposa. Gives Kavya the next word and Meenakshi the helping role."
+  },
+  {
+    "house": "mesamariposa",
+    "number": 3,
+    "app": "homehub",
+    "series": {
+      "hook": "Who’s setting the table tonight?",
+      "subject": "Tonight’s supper board",
+      "steps": [
+        "Kavya brings plates",
+        "Arjun fills glasses",
+        "Ravi cooks"
+      ],
+      "payoff": "Three jobs for one supper together."
+    },
+    "voiceLines": [
+      [
+        0.63,
+        "Who sets the table?"
+      ],
+      [
+        2.54,
+        "HomeHub’s supper board: Kavya brings plates.",
+        "Home Hub’s supper board: [Kavya](/kˈɑːvjə/) brings plates."
+      ],
+      [
+        5.98,
+        "Arjun fills glasses. A Cozi alternative tonight."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "post": "For this supper, Kavya brings plates, Arjun fills glasses and Ravi cooks. A HomeHub board offers a Cozi alternative for planning the meal together.",
+    "notes": "iyer-06; SH-03, SH-04: Bounds the example to one supper and names all three jobs. Retains the tour’s Donetick clearing task and HomeHub shopping list."
+  },
+  {
+    "house": "mesamariposa",
+    "number": 4,
+    "app": "obsidian",
+    "series": {
+      "hook": "Which book did Kavya’s guest recommend?",
+      "subject": "Kavya’s reading notes",
+      "steps": [
+        "desert",
+        "Guest picks",
+        "Desert Bloom"
+      ],
+      "payoff": "Kavya finds Desert Bloom in her reading notes."
+    },
+    "voiceLines": [
+      [
+        0.63,
+        "Which book was it?"
+      ],
+      [
+        2.54,
+        "Kavya searches her Obsidian reading notes.",
+        "[Kavya](/kˈɑːvjə/) searches her Obsidian reading notes."
+      ],
+      [
+        5.98,
+        "Desert Bloom. A Notion alternative for notes."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "post": "Kavya searches for “desert” in her Obsidian reading notes. Guest picks brings back Desert Bloom, the book her guest recommended. It’s a Notion alternative for these notes, kept as plain files on the Core.",
+    "notes": "iyer-07; SH-03, SH-04: Gives Kavya the guest-note search and retains Desert Bloom. Removes the household migration claim while keeping the reading-journal connection."
+  },
+  {
+    "house": "mesamariposa",
+    "number": 5,
+    "app": "nextcloud",
+    "series": {
+      "hook": "Which supper menu is ready to share?",
+      "subject": "Meenakshi’s supper menu",
+      "steps": [
+        "Menu 01",
+        "Vegan revision checked",
+        "Share Menu 02"
+      ],
+      "payoff": "Meenakshi shares the checked vegan revision."
+    },
+    "voiceLines": [
+      [
+        0.63,
+        "Which supper menu is final?"
+      ],
+      [
+        2.59,
+        "Meenakshi checks version two before sharing.",
+        "[Meenakshi](/miːnˈakʃi/) checks version two before sharing."
+      ],
+      [
+        5.98,
+        "Nextcloud, her Google Drive alternative for sharing.",
+        "Next Cloud, her Google Drive alternative for sharing."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "post": "Meenakshi checks Menu 02, the vegan revision of Menu 01, for supper. She shares the revised file through Nextcloud, a Google Drive alternative for this menu.",
+    "notes": "iyer-08; SH-03, SH-04: Names Meenakshi and the supper task; matches the Menu 01/Menu 02 insert. Describes checking and sharing a revised file, without promising automatic editing."
+  },
+  {
+    "house": "mesamariposa",
+    "number": 6,
+    "app": "mstream",
+    "series": {
+      "hook": "What’s on for dinner?",
+      "subject": "Ravi’s supper playlist",
+      "steps": [
+        "Cactus jazz",
+        "Mesa trio",
+        "Last light"
+      ],
+      "payoff": "Ravi picks a track from his own collection."
+    },
+    "voiceLines": [
+      [
+        0.63,
+        "Ravi picks the dinner music.",
+        "[Ravi](/ɹˈɑːvi/) picks the dinner music."
+      ],
+      [
+        2.54,
+        "mStream plays files from his collection.",
+        "em stream plays files from his collection."
+      ],
+      [
+        5.98,
+        "His Apple Music alternative for tonight."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "post": "Ravi keeps his own music collection. Tonight he tries mStream for the supper playlist, an Apple Music alternative for files he already owns. Navidrome supplied the breakfast tune; dinner gets a different listen.",
+    "notes": "iyer-04; SH-03, SH-04: Keeps the track names and Ravi’s listening role. Makes mStream an optional example beside Navidrome, without performance credit or AudioMass transfer."
+  },
+  {
+    "house": "mesamariposa",
+    "number": 7,
+    "app": "photoprism",
+    "series": {
+      "hook": "Which family photo earns a frame?",
+      "subject": "Villa album",
+      "steps": [
+        "Patio",
+        "Villa",
+        "Dining"
+      ],
+      "payoff": "Meenakshi chooses Dining for a possible print."
+    },
+    "voiceLines": [
+      [
+        0.63,
+        "Which photo earns a frame?"
+      ],
+      [
+        2.67,
+        "Meenakshi browses the album in PhotoPrism.",
+        "[Meenakshi](/miːnˈakʃi/) browses the album in Photo Prism."
+      ],
+      [
+        5.99,
+        "An iCloud Photos alternative. Dining gets her vote.",
+        "An i Cloud Photos alternative. Dining gets her vote."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "post": "Arjun backs up a phone photo in Immich. For a different photo task, Meenakshi browses Patio, Villa and Dining in PhotoPrism, an iCloud Photos alternative. Dining gets her vote for a possible print.",
+    "notes": "SH-03, SH-04: Retains Patio/Villa/Dining and the prospective print choice. Makes PhotoPrism a separate option without an Immich migration or printing action."
+  },
+  {
+    "house": "mesamariposa",
+    "number": 8,
+    "app": "vaultwarden",
+    "series": {
+      "hook": "Where’s the guest Wi-Fi password?",
+      "subject": "Arjun’s saved Wi-Fi entry",
+      "steps": [
+        "guest",
+        "Guest Wi-Fi",
+        "••••••••"
+      ],
+      "payoff": "Arjun checks the saved Guest Wi-Fi entry."
+    },
+    "voiceLines": [
+      [
+        0.63,
+        "Guest Wi-Fi again?"
+      ],
+      [
+        2.54,
+        "Arjun searches his VaultWarden vault.",
+        "Arjun searches his Vault Warden vault."
+      ],
+      [
+        5.98,
+        "A 1Password alternative. There’s the saved entry.",
+        "A One Password alternative. There’s the saved entry."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "post": "For a guest’s visit, Arjun searches for “guest” in VaultWarden and checks the saved Guest Wi-Fi entry. It’s a 1Password alternative for this lookup, with his vault on the family’s Core. The password stays masked.",
+    "notes": "SH-03, SH-04: Keeps the deliberate masked lookup as another saved entry in Arjun’s own vault. Scopes the 1Password comparison to the lookup."
+  },
+  {
+    "house": "mesamariposa",
+    "number": 9,
+    "app": "donetick",
+    "series": {
+      "hook": "Mint watered. Who’s on basil?",
+      "subject": "Kavya and Ravi’s herbs",
+      "steps": [
+        "Kavya watered mint",
+        "Ravi takes basil next",
+        "Record the next turn"
+      ],
+      "payoff": "Kavya’s watering is logged. Ravi takes basil next."
+    },
+    "voiceLines": [
+      [
+        0.63,
+        "Who watered the mint?"
+      ],
+      [
+        2.54,
+        "Kavya records it in Donetick.",
+        "[Kavya](/kˈɑːvjə/) records it in Done Tick."
+      ],
+      [
+        6.02,
+        "Ravi’s on basil next. A Tody alternative.",
+        "[Ravi](/ɹˈɑːvi/)’s on basil next. A Tody alternative."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "post": "Memos holds Kavya’s watering note. For sharing the turns, she and Ravi try Donetick, a Tody alternative. Kavya records watering the mint; Ravi takes basil next.",
+    "notes": "iyer-11; SH-03, SH-04: Makes watering and the next participant explicit. Keeps manual recording separate from Memos; removes reminder and automatic detection implications."
+  },
+  {
+    "house": "mesamariposa",
+    "number": 10,
+    "app": "jitsi",
+    "series": {
+      "hook": "Time for Spanish with Grandma?",
+      "subject": "Ravi’s call to Abuela",
+      "steps": [
+        "Invite Abuela",
+        "¡Hola!",
+        "¡Buenas tardes!"
+      ],
+      "payoff": "Ravi and Abuela practice a greeting together."
+    },
+    "voiceLines": [
+      [
+        0.63,
+        "Ravi calls Abuela.",
+        "[Ravi](/ɹˈɑːvi/) calls Abuela."
+      ],
+      [
+        2.54,
+        "Jitsi Meet hosts this family call.",
+        "Jit see Meet hosts this family call."
+      ],
+      [
+        5.98,
+        "A Zoom alternative for Spanish practice."
+      ],
+      [
+        9.49,
+        "UnCloud your life."
+      ]
+    ],
+    "post": "Ravi calls the children’s grandmother for Spanish practice with Jitsi Meet. It is their Zoom alternative for this family call, hosted at home. “¡Hola!” gets “¡Buenas tardes!” back.",
+    "notes": "iyer-10; SH-03, SH-04: Keeps Ravi and Abuela’s optional greeting vignette. Pending deployment check: confirm remote guests can reach the hosted Jitsi service."
+  }
+]

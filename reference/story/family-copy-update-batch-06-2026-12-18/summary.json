@@ -1,0 +1,47 @@
+[
+  {
+    "family": "adler",
+    "home": "Sunny Home",
+    "stops": 24,
+    "sceneScripts": 10,
+    "characterAds": 2,
+    "findingsAddressed": 5,
+    "source": "content/families/adler.json"
+  },
+  {
+    "family": "banerjee",
+    "home": "The Palms",
+    "stops": 23,
+    "sceneScripts": 10,
+    "characterAds": 2,
+    "findingsAddressed": 7,
+    "source": "content/families/banerjee.json"
+  },
+  {
+    "family": "jankowski",
+    "home": "New Eco House",
+    "stops": 23,
+    "sceneScripts": 10,
+    "characterAds": 2,
+    "findingsAddressed": 8,
+    "source": "content/families/jankowski.json"
+  },
+  {
+    "family": "tuala",
+    "home": "Flowery Cottage",
+    "stops": 22,
+    "sceneScripts": 10,
+    "characterAds": 2,
+    "findingsAddressed": 7,
+    "source": "content/families/tuala.json"
+  },
+  {
+    "family": "gill",
+    "home": "Valley-View Villa",
+    "stops": 24,
+    "sceneScripts": 10,
+    "characterAds": 2,
+    "findingsAddressed": 9,
+    "source": "content/families/gill.json"
+  }
+]

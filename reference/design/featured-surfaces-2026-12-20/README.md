@@ -2,7 +2,7 @@
 
 **[Open the live material review](http://127.0.0.1:8938/reference/design/featured-surfaces-2026-12-20/materials.html)** · [Before/after gallery](index.html) · [Furniture table](furniture-impact.md) · [Measured impact](impact.md)
 
-Scope: **Lake Cabin, Aurora, Winthrop (`seraphine`), Warehouse Loft (`studio-loft`) and Villa Mesa Mariposa**. The review uses the requested Winthrop label for `seraphine`; the separate pending naming/copy changes are not part of this PR. IDs stay unchanged. These five showcase homes are the allowlist. `?surfaces=0` gives the baseline; `?surfaces=1` enables the upgrade only on an allowlisted home. Other homes, offices and the background neighbourhood keep their existing rendering. Families, copy, apps, interactions, scene layout and authored camera routes are unchanged.
+Scope: **Lake Cabin, Aurora Villa, Winthrop Farmhouse (`seraphine`), Warehouse Loft (`studio-loft`) and Villa Mesa Mariposa**. Display labels follow `assets/home-names.ts`; IDs stay unchanged. These five showcase homes are the allowlist. `?surfaces=0` gives the baseline; `?surfaces=1` enables the upgrade only on an allowlisted home. Other homes, offices and the background neighbourhood keep their existing rendering. Families, copy, apps, interactions, scene layout and authored camera routes are unchanged.
 
 ## Surface strategy
 
@@ -68,7 +68,7 @@ Desktop review folder: [`/home/liam/Desktop/Featured home surfaces - 2026-12-20`
 
 Earlier candidates, including the packed run and its confirmation, remain available for comparison. Baseline timings vary between runs. Earlier rechecks do not replace any case in the new complete run; the former failure remains historical evidence. [material-review-audit.json](material-review-audit.json) records the independent desktop/mobile slider, alignment, persistence and import/export checks.
 
-Git contains the current 60 scene captures, 40 furniture comparisons, 20 material macros and current source/final audit reports. Reports are stored as lossless `.json.gz` files (the raw benchmark exceeds GitHub’s 100 MB file limit); `build-report.py` reads either form without changing any samples. Earlier experimental/failing runs remain in the local Desktop packet and are not included in this PR. Private reviewer comments, saved settings and local inventories are ignored.
+Historical full runs and their captures remain intact: `*-pass1.json`, `*-pass2.json`, `*-aligned.json`, `*-texture-budget.json`, `*-packed.json` and the named rechecks/confirmation. The gallery links all available named benchmark/render reports, including the final source pair when present. It does not substitute them into current tables.
 
 All **60 matched before/after captures** remain available across the five homes, two profiles and three views. Core-orbit pairs are primary because they show the Core and desks clearly; the whole-home orbit is the overview. Walkthrough captures are technical references using the existing fixed route/camera. Lake Cabin's walkthrough at `t=.45` shows a blank wall in both versions: it is a stable timing frame, not a useful material preview. Cameras were not changed to improve the comparisons. Existing brick colour/normal alignment is preserved; the visual review observed no pattern mismatch.
 
@@ -87,20 +87,20 @@ pnpm run build
 node --experimental-strip-types --test scripts/test-surface-noise.mts scripts/test-surface-coupled.mts scripts/test-surface-bevel.mts scripts/test-featured-surfaces.mts scripts/test-surface-tangents.mts scripts/test-material-review-cpu.mts scripts/test-surface-primitives.mts scripts/test-surface-bevel-cylinder.mts scripts/test-surface-bevel-tube.mts scripts/test-surface-bevel-compound.mts scripts/test-surface-bevel-lathe.mts scripts/test-surface-bevel-tray.mts scripts/test-surface-bevel-partial.mts
 node --experimental-strip-types scripts/audit-featured-surfaces.mts --self-test
 pnpm run typecheck
-node --experimental-strip-types scripts/build-portal.mts --out "$HOME/Desktop/Featured home surfaces - 2026-12-20/site" --featured-only
+node --experimental-strip-types scripts/build-portal.mts --out '/home/liam/Desktop/Featured home surfaces - 2026-12-20/site' --featured-only
 ```
 
 The running persistent preview is managed by the transient user service `ci-home-material-review`; check it with `systemctl --user status ci-home-material-review`. For a fresh manual launch when the service is not already serving port 8938, leave this running in another terminal:
 
 ```bash
-python3 scripts/material-review-server.py --site "$HOME/Desktop/Featured home surfaces - 2026-12-20/site" --mirror "$HOME/Desktop/Featured home surfaces - 2026-12-20"
+python3 scripts/material-review-server.py --site '/home/liam/Desktop/Featured home surfaces - 2026-12-20/site' --mirror '/home/liam/Desktop/Featured home surfaces - 2026-12-20'
 ```
 
 Browser and GPU checks, after the built site and server are ready:
 
 ```bash
 PORTAL_GL=default node --experimental-strip-types scripts/audit-featured-surfaces.mts --parent-ready --benchmark-core --repeats 2 --out-suffix furniture-final
-PORTAL_GL=default node --experimental-strip-types scripts/test-home-demos.mts --dir "$HOME/Desktop/Featured home surfaces - 2026-12-20/site"
+PORTAL_GL=default node --experimental-strip-types scripts/test-home-demos.mts --dir '/home/liam/Desktop/Featured home surfaces - 2026-12-20/site'
 PORTAL_GL=default node --experimental-strip-types scripts/test-material-review.mts --url http://127.0.0.1:8939/reference/design/featured-surfaces-2026-12-20/materials.html
 ```
 
@@ -117,6 +117,6 @@ The swatch script makes enlarged inspection images; those preview image dimensio
 
 The refreshed review adds **20 scene macro renders** (wood and Core for each home/profile) in `renders/material-details/`, with raking-light, material, coverage and camera metadata in `material-detail-renders.json`. These show real default/restored materials under optional diagnostic lighting. The Core normal-strength check compares actual rendered pixels with the normal enabled and disabled, restoring settings afterward.
 
-Final verification: **224 CPU checks, TypeScript, canonical-style lint, ten desktop/mobile tour cases and ten material-review cases pass**. UI tests use an isolated review copy on port 8939 and block writes to the live review on 8938. Live user feedback is excluded from this git packet; the existing local review files are preserved. The 40 matched furniture studio renders in `renders/furniture-details/` compare the previous textured build with these completed fillets; all camera, lighting, asset and shader-clone proofs are recorded in its manifest.
+Final verification: **224 CPU checks, TypeScript, canonical-style lint, ten desktop/mobile tour cases and ten material-review cases pass**. UI tests use an isolated review copy on port 8939 and block writes to the live review on 8938. Live user feedback is excluded from the Desktop packet copy. The 40 matched furniture studio renders in `renders/furniture-details/` compare the previous textured build with these completed fillets; all camera, lighting, asset and shader-clone proofs are recorded in its manifest.
 
 `surface-bevel-partial.ts` finishes both rims and exposed cut outlines on half-round tables, sleigh beds and partial chair shells. The annular chair wall stays thin and preserves its open front; the half-solid uses only its missing planar cut face as a closure before convex filleting. UV0, material batches and mirrored/nonuniform hierarchies have CPU coverage. `surface-bevel-tray.ts` keeps hollow tray floors and curved plans while rounding exposed convex rims.

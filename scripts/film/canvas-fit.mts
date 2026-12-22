@@ -37,7 +37,7 @@ for (const [slug, { fam, cuts: plans }] of built.plans) {
     if (plan.status === 'no-bake' || plan.status === 'blocked') continue;
     cuts.push({
       id: plan.id, plan, end: endModelOf(plan, claims), badge: badgeOf(claims),
-      models: plan.parts.map(p => { const b = rs.beats.find(x => x.id === p.beat)!, a = b.agent ? rs.members.find(m => m.id === b.agent) : null; return { name: plan.name, companion: a && a.companion ? a.companion.name : null, title: p.card.title, chips: p.card.chips, note: p.card.note }; }),
+      models: plan.parts.map(p => { const b = rs.beats.find(x => x.id === p.beat)!, a = b.agent ? rs.members.find(m => m.id === b.agent) : null; return { name: plan.name, companion: a && a.companion ? 'the agent' : null, title: p.card.title, chips: p.card.chips, note: p.card.note }; }),
     });
   }
   if (rs.film && rs.film.parts.length) {
@@ -46,7 +46,7 @@ for (const [slug, { fam, cuts: plans }] of built.plans) {
       slug, title: text.title, end: text.end, badge: text.badge,
       beats: rs.film.parts.map(p => {
         const b = rs.beats.find(x => x.id === p.id)!, m = b.member ? rs.members.find(x => x.id === b.member) : null, a = b.agent ? rs.members.find(x => x.id === b.agent) : null, ch = rs.chapters.find(c => c.id === b.chapter);
-        return { id: b.id, model: { member: m ? { name: m.name, colour: m.colour } : null, companion: a && a.companion ? a.companion.name : null, chapter: ch ? ch.title : '', title: b.popup.title, chips: b.popup.chips || [], note: b.popup.note || null, phone: b.popup.kind === 'phone' && b.popup.phone ? { header: b.popup.phone.header, rows: b.popup.phone.rows } : null } };
+        return { id: b.id, model: { member: m ? { name: m.name, colour: m.colour } : null, companion: a && a.companion ? 'the agent' : null, chapter: ch ? ch.title : '', title: b.popup.title, chips: b.popup.chips || [], note: b.popup.note || null, phone: b.popup.kind === 'phone' && b.popup.phone ? { header: b.popup.phone.header, rows: b.popup.phone.rows } : null } };
       }),
     });
   }

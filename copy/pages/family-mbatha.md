@@ -40,8 +40,8 @@
 - **[Link](../shared.md#start-with-a78c1dbf)** Start with
 - **[Link](../shared.md#thandi-4238dd8c)** Thandi
 - **Text** Grows and sells plants.
-- **Text** Fern
-- **Text** is Thandi’s OpenClaw agent. Fills in courier and supplier web forms from Thandi’s notes.
+- **[Text](../shared.md#openclaw-agent-dd024b66)** OpenClaw agent
+- **Text** . Fills in courier and supplier web forms from Thandi’s notes.
 - **Text** Prepares only. Thandi checks each form and sends it herself.
 - **[H3](../shared.md#rented-before-on-the-core-now-9ba6aabf)** Rented before, on the Core now
 - **[Text](../shared.md#rented-before-984cc25e)** Rented before
@@ -71,15 +71,16 @@
 - **[Link](../shared.md#hortusfox-eccaa0ab)** HortusFox
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** The greenhouse lights come on early
-- **Text** Thandi schedules the greenhouse lights in Home Assistant on the Core. They come on before customers arrive and switch off at closing.
+- **Text** Thandi sets an opening-hours schedule in Home Assistant for her connected greenhouse lights. They come on before customers arrive and switch off at closing.
 - **[Link](../shared.md#home-assistant-2a366abb)** Home Assistant
 - **[Text](../shared.md#alternative-to-google-home-ce8c64e4)** alternative to Google Home
+- **Text** Requires compatible connected lights and a configured schedule and timezone.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
-- **H3** Fern readies the courier booking
-- **Text** At the console table, Thandi wraps aloes for Monday’s wholesale order. Fern fills in the courier’s booking form, and Thandi checks the slot and sends it herself.
+- **H3** Thandi checks the courier booking
+- **Text** Thandi supplies Monday’s booking details from her notes. Her agent fills in the courier’s form while she packs aloes. She checks the slot and submits it herself.
 - **[Link](../shared.md#openclaw-webcli-4ada925d)** OpenClaw WebCLI
 - **[Text](../shared.md#scripted-fd4f9ff2)** Scripted
-- **Text** Fern: “Here is the booking, filled in. Please check the slot first.”
+- **Text** Agent: “Here is the booking, filled in. Please check the slot first.”
 - **[Text](../shared.md#openclaw-reaches-websites-over-your-ho-782b6097)** OpenClaw reaches websites over your home internet.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[Text](../shared.md#the-living-room-82bbccbc)** The living room
@@ -96,10 +97,11 @@
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[Text](../shared.md#the-kitchen-c1fe1d9c)** The kitchen
 - **H3** An order arrives while Thandi cooks
-- **Text** A pot simmers on the range. Thandi’s phone buzzes. Sipho’s n8n workflow sends new order alerts through ntfy on the Core.
+- **Text** Thandi cooks while an order alert reaches her subscribed phone. Sipho’s configured n8n workflow connects shop orders to ntfy on the Core.
 - **[Link](../shared.md#n8n-636396f0)** n8n
 - **[Link](../shared.md#ntfy-1d8ada3e)** ntfy
 - **[Text](../shared.md#alternative-to-zapier-e076ea1f)** alternative to Zapier
+- **Text** Requires a shop trigger and ntfy subscription. Delivery depends on phone and route.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[Text](../shared.md#out-in-the-garden-6b5c7622)** Out in the garden
 - **H3** Thandi cuts back the lavender
@@ -120,8 +122,8 @@
 - **[Link](../shared.md#start-with-a78c1dbf)** Start with
 - **[Link](../shared.md#sipho-0ecec8b9)** Sipho
 - **Text** Backend engineer.
-- **Text** Acorn
-- **Text** is Sipho’s OpenClaw agent. Opens courier tracking pages and lists the late parcels for Sipho.
+- **[Text](../shared.md#openclaw-agent-dd024b66)** OpenClaw agent
+- **Text** . Opens courier tracking pages and lists the late parcels for Sipho.
 - **Text** Lists only. Sipho reads each list and writes any email himself.
 - **[H3](../shared.md#rented-before-on-the-core-now-9ba6aabf)** Rented before, on the Core now
 - **[Text](../shared.md#rented-before-984cc25e)** Rented before
@@ -146,13 +148,13 @@
 - **[Link](../shared.md#gitea-94cb5764)** Gitea
 - **[Text](../shared.md#alternative-to-github-723cea80)** alternative to GitHub
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
-- **H3** Acorn finds the late parcels
-- **Text** Sipho keeps tracking numbers in Baserow. Acorn checks the numbers against the courier’s tracking pages in its browser. Sipho reads the list and decides who gets an email.
+- **H3** Sipho checks the late parcels
+- **Text** Sipho gives his agent tracking numbers from Baserow. It checks the courier’s website for delays. He reads the results and decides which customers need an email.
 - **[Link](../shared.md#baserow-5fe5c882)** Baserow
 - **[Link](../shared.md#openclaw-webcli-4ada925d)** OpenClaw WebCLI
 - **[Text](../shared.md#alternative-to-airtable-c1af3c42)** alternative to Airtable
 - **[Text](../shared.md#scripted-fd4f9ff2)** Scripted
-- **Text** Acorn: “Here are the late parcels. Please read the list before you write.”
+- **Text** Agent: “Here are the tracking results. Please check them before writing.”
 - **[Text](../shared.md#openclaw-reaches-websites-over-your-ho-782b6097)** OpenClaw reaches websites over your home internet.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** A delivery address for Thandi
@@ -186,10 +188,11 @@
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[Text](../shared.md#out-in-the-garden-6b5c7622)** Out in the garden
 - **H3** Why is the stock count off?
-- **Text** On a lounger, Sipho checks stock figures in JupyterLab. He asks a local model through Open WebUI. By default, the question stays on the Core.
+- **Text** Sipho pastes stock figures from JupyterLab into Open WebUI, using a model running on the Core. He checks its explanation against his notebook.
 - **[Link](../shared.md#open-webui-771dded9)** Open WebUI
 - **[Link](../shared.md#jupyterlab-52187420)** JupyterLab
 - **[Text](../shared.md#alternative-to-chatgpt-b513be6c)** alternative to ChatGPT
+- **Text** Uses their configured local model. Hosted providers have different data routes.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[H3](../shared.md#real-screenshots-of-6bc05d3b)** Real screenshots of
 - **[H3](../shared.md#sipho-0ecec8b9)** Sipho
@@ -308,7 +311,7 @@
 - **[Link](../shared.md#next-family-540b4600)** Next family
 - **[Link](../shared.md#the-tehrani-family-dfd43707)** The Tehrani family
 - **[H2](../shared.md#signoff-text)** UnCloud your life.
-- **Text** Your customer list, invoices and plant notes can live on a Companion Core at home. Browse the Companion Hub store and pick your first apps.
+- **Text** See how Companion Core could keep your customer list, invoices and plant notes together at home.
 - **[Link](../shared.md#compare-alternatives)** Compare alternatives
 - **[Link](../shared.md#core-cta)** See Companion Core
 - **[Link](../shared.md#open-the-picture-at-full-size-f0d3b002)** Open the picture at full size
@@ -383,7 +386,7 @@
 - **aria-label** Watch this moment, The greenhouse lights come on early
 - **[aria-label](../shared.md#openclaw-webcli-on-companion-hub-opens-aa6e2595)** OpenClaw WebCLI on Companion Hub (opens in a new tab)
 - **[alt](../shared.md#openclaw-webcli-logo-5f77201f)** OpenClaw WebCLI logo
-- **aria-label** Watch this moment, Fern readies the courier booking
+- **aria-label** Watch this moment, Thandi checks the courier booking
 - **[aria-label](../shared.md#jellyfin-on-companion-hub-opens-in-a-n-697211cb)** Jellyfin on Companion Hub (opens in a new tab)
 - **[alt](../shared.md#jellyfin-logo-44ed2196)** Jellyfin logo
 - **aria-label** Watch this moment, The greenhouse goes up again
@@ -425,7 +428,7 @@
 - **[alt](../shared.md#baserow-logo-c576c421)** Baserow logo
 - **[aria-label](../shared.md#openclaw-webcli-on-companion-hub-opens-aa6e2595)** OpenClaw WebCLI on Companion Hub (opens in a new tab)
 - **[alt](../shared.md#openclaw-webcli-logo-5f77201f)** OpenClaw WebCLI logo
-- **aria-label** Watch this moment, Acorn finds the late parcels
+- **aria-label** Watch this moment, Sipho checks the late parcels
 - **[aria-label](../shared.md#twenty-on-companion-hub-opens-in-a-new-6dec3b1d)** Twenty on Companion Hub (opens in a new tab)
 - **[alt](../shared.md#twenty-logo-63fed716)** Twenty logo
 - **aria-label** Watch this moment, A delivery address for Thandi
