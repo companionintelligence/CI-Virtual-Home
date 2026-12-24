@@ -1,0 +1,23 @@
+# REVIEW PROTOTYPE; strict results are recorded separately. Metres, Y up. Head -Z, foot +Z.
+# Retain native layBedding (w=W-.160,d=D-.160,y=.360), RNG and all interactions.
+units("m")
+W = 1.6
+D = 2.1
+H = 2.2
+def eased(w,h,d,r) = box(w,h,d) | bevel(all,r,segs=1)
+_posts = [cyl(0.020,H-0.020,segs=12,axis=y,at=((2*(i%2)-1)*(W/2-0.020),(H-0.020)/2,(2*floor(i/2)-1)*(D/2-0.020))) for i in range(4)]
+_cross = [eased(W,0.030,0.030,0.003) | move(0,H-0.060,(2*i-1)*(D/2-0.020)) for i in range(2)]
+_sides = [eased(0.030,0.030,D-0.070,0.003) | move((2*i-1)*(W/2-0.020),H-0.060,0) for i in range(2)]
+metal = union(_posts+_cross+_sides) | smooth(angle=35)
+_legs = [eased(0.050,0.220,0.050,0.003) | move((2*(i%2)-1)*(W/2-0.095),0.110,(2*floor(i/2)-1)*(D/2-0.095)) for i in range(4)]
+_base = eased(W-0.060,0.160,D-0.060,0.006) | move(0,0.280,0)
+wood = union([_base]+_legs) | smooth(angle=32)
+fabric_headboard = box(W-0.060,0.550,0.060) | bevel(all,0.012,segs=2) | move(0,0.635,-D/2+0.030) | smooth(angle=38)
+# Closed 3 mm sheet with shallow sag; silhouette keeps W+.1,D+.1,H.
+_cloth = sheet([[(-(W+0.100)/2+(W+0.100)*i/4,H-0.0015-0.012*sin(pi*i/4)*sin(pi*j/4),-(D+0.100)/2+(D+0.100)*j/4) for i in range(5)] for j in range(5)],t=0.003)
+_valances = [box(W+0.100,0.099,0.003,at=(0,H-0.0505,(2*i-1)*(D/2+0.0485))) for i in range(2)]
+linen_canopy = union([_cloth]+_valances) | smooth(angle=38)
+# Twelve-point pleats, two closed solids; bind the existing mixed linen mat.
+def pleat(r) = [(r*(1+0.08*cos(4*2*pi*i/12))*cos(2*pi*i/12),r*(1+0.08*cos(4*2*pi*i/12))*sin(2*pi*i/12)) for i in range(12)]
+def drape() = loft([(0.360,pleat(0.050)),(0.380,pleat(0.050)),(H-0.100,pleat(0.035)),(H-0.020,pleat(0.035))],segs=12) | rot(-90,0,0)
+linen_drapes = union([drape() | move((2*i-1)*(W/2-0.010),0,-D/2+0.120) for i in range(2)]) | smooth(angle=38)

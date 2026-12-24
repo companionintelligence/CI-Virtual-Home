@@ -4,12 +4,12 @@
 
 [Play tour](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=cocoon&family=quintero) · [Family page](../pages/family-quintero.md) · [Home page](../pages/homes-cocoon.md) · [App stories](#app-stories)
 
-24 stops · 5:41 estimated. Times include the camera move. The subject is the camera target. Dialogue is marked separately.
+24 stops · 5:38 estimated. Times include the camera move. The subject is the camera target. Dialogue is marked separately.
 
 Script source `content/families/quintero.json`
 
 - **Tagline** ✎ Two parents, two children and one Companion Core on the living room mantel.
-- **Introduction** ✎ Marisol manages a clinic office and Andres works in devops. Camila, ten, and Mateo, seven, each have a room upstairs. One Companion Core on the living room mantel serves all four.
+- **Introduction** ✎ Marisol manages a clinic office and Andres works in devops. Camila, ten, and Mateo, seven, each have a room upstairs. Across their week, one Core on the living room mantel holds schoolwork, family photos and home projects.
 - **Street** ✎ 27 Marram Lane
 - **Place** ✎ Corran Hill
 
@@ -19,24 +19,18 @@ Script source `content/families/quintero.json`
 
 - **Work** ✎ clinic office manager
 
-**Willow** · Hermes
+**Agent** · Hermes
 
 - **Job** ✎ Drafts Marisol’s replies to the school and the swim club from her notes.
-- **[Trait 1](../shared.md#calm-2b4b2ead)** calm
-- **[Trait 2](../shared.md#precise-704a1142)** precise
-- **[Trait 3](../shared.md#kind-0b27c158)** kind
 - **Limits** ✎ Drafts only. Marisol reads every message and sends it herself.
 
 ### Andres · 40 · parent
 
 - **Work** ✎ devops engineer
 
-**Thimble** · Hermes
+**Agent** · Hermes
 
 - **Job** ✎ Drafts Andres’s weekly change notes for the family from his short messages.
-- **[Trait 1](../shared.md#steady-57e1f047)** steady
-- **[Trait 2](../shared.md#dry-b755cb24)** dry
-- **[Trait 3](../shared.md#practical-2e57a032)** practical
 - **Limits** ✎ Drafts only. Andres reads each note and sends it himself.
 
 ### Camila · 10 · child
@@ -90,7 +84,7 @@ Script source `content/families/quintero.json`
 `ftue-pick` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=cocoon&family=quintero&beat=ftue-pick) · Camera on core · Caption at 0:40
 
 - **[Headline](../shared.md#pick-the-first-agent-and-apps-23366d53)** Pick the first agent and apps
-- **Caption** ✎ In the Companion Hub store, Marisol picks Hermes, and the family adds Yuvomi and Linkwarden. Then they walk away.
+- **Caption** ✎ Marisol picks Hermes in the Companion Hub store. The family adds Yuvomi and Linkwarden, then returns once installation finishes.
 - **[Note](../shared.md#installing-apps-uses-the-internet-e21496fe)** Installing apps uses the internet.
 - **[Chip 1](../shared.md#yuvomi-842e3509)** Yuvomi
 - **[Chip 2](../shared.md#linkwarden-ef27e43b)** Linkwarden
@@ -102,27 +96,27 @@ Script source `content/families/quintero.json`
 
 `ftue-hello` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=cocoon&family=quintero&beat=ftue-hello) · Camera on core · Caption at 0:50 · Film cut
 
-- **Headline** ✎ Willow says hello
-- **Caption** ✎ Marisol messages Willow, the agent she named. Willow answers from the Core on the mantel beside her.
+- **[Headline](../shared.md#a-first-reply-d66c3e74)** A first reply
+- **Caption** ✎ With her chat channel paired, Marisol messages the agent. Its reply comes from the Core on the mantel.
 - **[Note](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
 - **[Chip 1](../shared.md#hermes-66e0988d)** Hermes
-- **Dialogue · Willow** ✎ Good morning. I am Willow. What shall we start with?
+- **Dialogue · Agent** ✎ Good morning, Marisol. Where shall we start?
 
 ### Chapter 2
 
 - **Chapter title** ✎ Living and family rooms
 
-#### 07 · Marisol · 1:01–1:16
+#### 07 · Marisol · 1:01–1:14
 
-`living-plan` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=cocoon&family=quintero&beat=living-plan) · Camera on chesterfield sofa · Caption at 1:06 · Arrives at 1:07 · Living
+`living-plan` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=cocoon&family=quintero&beat=living-plan) · Camera on chesterfield sofa · Caption at 1:05 · Arrives at 1:06 · Living
 
 - **Headline** ✎ Marisol blocks out her shifts
-- **Caption** ✎ On Saturday morning, from the chesterfield, Marisol blocks out her clinic shifts. Companion Planning keeps the time blocks in one local file on the Core.
+- **Caption** ✎ From the chesterfield on Saturday morning, Marisol blocks out her clinic shifts in Companion Planning. Her time blocks stay on the Core.
 - **[Chip 1](../shared.md#companion-planning-7916aff5)** Companion Planning
 
-#### 08 · Mateo · 1:16–1:38
+#### 08 · Mateo · 1:14–1:36
 
-`living-film` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=cocoon&family=quintero&beat=living-film) · Camera on tv stand · Caption at 1:29 · Arrives at 1:29
+`living-film` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=cocoon&family=quintero&beat=living-film) · Camera on tv stand · Caption at 1:27 · Arrives at 1:27
 
 - **Headline** ✎ Who picks the next film?
 - **Caption** ✎ Camila gets to choose a film before lunch. Afterwards it’s Mateo’s turn. Jellyfin streams their picks from the Core to the family room TV.
@@ -133,18 +127,18 @@ Script source `content/families/quintero.json`
 
 - **[Chapter title](../shared.md#the-kitchen-c1fe1d9c)** The kitchen
 
-#### 09 · Andres · 1:38–1:58
+#### 09 · Andres · 1:36–1:56
 
-`kitchen-bar` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=cocoon&family=quintero&beat=kitchen-bar) · Camera on breakfast bar · Caption at 1:50 · Arrives at 1:50
+`kitchen-bar` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=cocoon&family=quintero&beat=kitchen-bar) · Camera on breakfast bar · Caption at 1:48 · Arrives at 1:48
 
 - **Headline** ✎ Basil for the next shop
 - **Caption** ✎ At the breakfast bar, Andres adds basil to the family’s shopping list in HomeHub. Whoever does the shopping can see it there.
 - **[Chip 1](../shared.md#homehub-666510a5)** HomeHub
 - **[Chip 2](../shared.md#alternative-to-cozi-829991a6)** alternative to Cozi
 
-#### 10 · Marisol · 1:58–2:10
+#### 10 · Marisol · 1:56–2:08
 
-`kitchen-fridge` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=cocoon&family=quintero&beat=kitchen-fridge) · Camera on fridge · Caption at 2:01 · Arrives at 2:01
+`kitchen-fridge` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=cocoon&family=quintero&beat=kitchen-fridge) · Camera on fridge · Caption at 1:59 · Arrives at 1:59
 
 - **Headline** ✎ The fee for recorder lessons
 - **Caption** ✎ By the fridge, Marisol remembers the recorder lesson fee is due on Friday. She checks how much she’s set aside for it in monetr.
@@ -155,72 +149,72 @@ Script source `content/families/quintero.json`
 
 - **[Chapter title](../shared.md#at-the-dining-table-22a9013b)** At the dining table
 
-#### 11 · Marisol · 2:10–2:24
+#### 11 · Marisol · 2:08–2:21
 
-`dining-forms` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=cocoon&family=quintero&beat=dining-forms) · Camera on farmhouse table · Caption at 2:15 · Arrives at 2:15 · Film cut
+`dining-forms` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=cocoon&family=quintero&beat=dining-forms) · Camera on farmhouse table · Caption at 2:13 · Arrives at 2:13 · Film cut
 
 - **Headline** ✎ Searchable school forms
-- **Caption** ✎ Marisol kept school forms in Evernote. Now Paperless-ngx reads and tags the scans on her Core. She can search them from the table.
+- **Caption** ✎ Marisol imports school form scans into Paperless-ngx on the Core. She checks their labels, then searches for the form she needs.
 - **[Chip 1](../shared.md#paperless-ngx-e38793a5)** Paperless-ngx
 - **[Chip 2](../shared.md#alternative-to-evernote-ca75ad69)** alternative to Evernote
 
-#### 12 · Andres · 2:24–2:41
+#### 12 · Andres · 2:21–2:39
 
-`dining-thimble` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=cocoon&family=quintero&beat=dining-thimble) · Camera on farmhouse table · Caption at 2:27 · Arrives at 2:27
+`dining-thimble` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=cocoon&family=quintero&beat=dining-thimble) · Camera on farmhouse table · Caption at 2:24 · Arrives at 2:24
 
 - **Headline** ✎ Andres explains what changed
-- **Caption** ✎ Andres sends Thimble three lines about this week’s changes to the Core. Thimble drafts a note for the family. Andres edits and sends it himself.
+- **Caption** ✎ Andres gives the agent three lines about this week’s changes to the Core. He reads its draft family note, edits it and sends it himself.
 - **[Note](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
 - **[Chip 1](../shared.md#hermes-66e0988d)** Hermes
-- **Dialogue · Thimble** ✎ Plain version is here. Cut whatever reads like a pipeline.
+- **Dialogue · Agent** ✎ Here’s the draft family note. Please read it before you send it.
 
-#### 13 · Marisol · 2:41–2:53
+#### 13 · Marisol · 2:39–2:51
 
-`dining-vault` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=cocoon&family=quintero&beat=dining-vault) · Camera on room · Caption at 2:44 · Arrives at 2:44 · Dining
+`dining-vault` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=cocoon&family=quintero&beat=dining-vault) · Camera on room · Caption at 2:42 · Arrives at 2:42 · Dining
 
 - **Headline** ✎ One vault for three passwords
 - **Caption** ✎ Marisol keeps the school, library and swim club passwords in VaultWarden on the Core. She can use the Bitwarden apps to look them up.
 - **[Chip 1](../shared.md#vaultwarden-579e4d52)** VaultWarden
 - **[Chip 2](../shared.md#alternative-to-lastpass-02d3bdf0)** alternative to LastPass
 
-#### 14 · Marisol · 2:53–3:11
+#### 14 · Marisol · 2:51–3:09
 
-`dining-willow` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=cocoon&family=quintero&beat=dining-willow) · Camera on farmhouse table · Caption at 2:56 · Arrives at 2:56
+`dining-willow` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=cocoon&family=quintero&beat=dining-willow) · Camera on farmhouse table · Caption at 2:54 · Arrives at 2:54
 
 - **Headline** ✎ A missed swim lesson, explained
-- **Caption** ✎ Marisol messages Willow about a missed swim lesson. Willow drafts the note to the coach on the Core’s local model. Marisol reads it and sends it herself.
+- **Caption** ✎ Marisol asks the agent to explain a missed swim lesson to the coach. Using the selected local model, it drafts her note. She checks and sends it.
 - **[Note](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
 - **[Chip 1](../shared.md#hermes-66e0988d)** Hermes
-- **Dialogue · Willow** ✎ Draft is ready, Marisol. Read it and change what you like.
+- **Dialogue · Agent** ✎ Draft is ready, Marisol. Read it and change what you like.
 
 ### Chapter 5
 
 - **Chapter title** ✎ Camila’s room
 
-#### 15 · Camila · 3:11–3:35
+#### 15 · Camila · 3:09–3:33
 
-`camila-pages` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=cocoon&family=quintero&beat=camila-pages) · Camera on kids desk · Caption at 3:26 · Arrives at 3:26 · Kids · Film cut
+`camila-pages` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=cocoon&family=quintero&beat=camila-pages) · Camera on kids desk · Caption at 3:24 · Arrives at 3:24 · Kids · Film cut
 
 - **Headline** ✎ Camila sorts her bee research
 - **Caption** ✎ At her desk, Camila tags each page in Linkwarden by topic. When she needs the one about the queen, she can open the saved PDF.
 - **[Chip 1](../shared.md#linkwarden-ef27e43b)** Linkwarden
 - **[Chip 2](../shared.md#alternative-to-raindrop-io-a7da7b6b)** alternative to Raindrop.io
 
-#### 16 · Camila · 3:35–3:49
+#### 16 · Camila · 3:33–3:47
 
-`camila-card` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=cocoon&family=quintero&beat=camila-card) · Camera on kids desk · Caption at 3:39 · Arrives at 3:40 · Kids
+`camila-card` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=cocoon&family=quintero&beat=camila-card) · Camera on kids desk · Caption at 3:37 · Arrives at 3:38 · Kids
 
 - **Headline** ✎ Camila reads to her grandmother
 - **Caption** ✎ Camila’s grandmother reads Spanish. With the language models already downloaded, Camila translates the school news on the Core using LibreTranslate. She reads a paragraph aloud.
 - **[Chip 1](../shared.md#libretranslate-3c04e287)** LibreTranslate
 - **[Chip 2](../shared.md#alternative-to-google-translate-b2fab1a7)** alternative to Google Translate
 
-#### 17 · Camila · 3:49–3:59
+#### 17 · Camila · 3:47–3:57
 
-`camila-moon` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=cocoon&family=quintero&beat=camila-moon) · Camera on single bed · Caption at 3:50 · Arrives at 3:51 · Kids
+`camila-moon` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=cocoon&family=quintero&beat=camila-moon) · Camera on single bed · Caption at 3:48 · Arrives at 3:49 · Kids
 
 - **Headline** ✎ Camila maps the moon’s phases
-- **Caption** ✎ After school, Camila draws the moon’s phases in her Obsidian notes and labels each one. The notes are plain Markdown files on the Core.
+- **Caption** ✎ After school, Camila records the moon’s phases in Obsidian and labels each one. Her written notes are Markdown files on the Core.
 - **[Chip 1](../shared.md#obsidian-9db22d41)** Obsidian
 - **[Chip 2](../shared.md#alternative-to-notion-a122890a)** alternative to Notion
 
@@ -228,18 +222,18 @@ Script source `content/families/quintero.json`
 
 - **Chapter title** ✎ Mateo’s room
 
-#### 18 · Mateo · 3:59–4:18
+#### 18 · Mateo · 3:57–4:15
 
-`mateo-paint` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=cocoon&family=quintero&beat=mateo-paint) · Camera on easel · Caption at 4:09 · Arrives at 4:10 · Film cut
+`mateo-paint` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=cocoon&family=quintero&beat=mateo-paint) · Camera on easel · Caption at 4:06 · Arrives at 4:07 · Film cut
 
 - **Headline** ✎ A portrait of Mateo’s dragon
-- **Caption** ✎ Mateo finishes a dragon at his easel. Marisol takes a photo, and LibrePhotos adds it to an album by date on the Core.
+- **Caption** ✎ Mateo finishes his dragon. Marisol photographs the drawing, uploads the photo to LibrePhotos on the Core and adds it to the family album.
 - **[Chip 1](../shared.md#librephotos-76dd3f37)** LibrePhotos
 - **[Chip 2](../shared.md#alternative-to-google-photos-492bd6b0)** alternative to Google Photos
 
-#### 19 · Mateo · 4:18–4:30
+#### 19 · Mateo · 4:15–4:28
 
-`mateo-blocks` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=cocoon&family=quintero&beat=mateo-blocks) · Camera on toy box · Caption at 4:20 · Arrives at 4:20 · Kids
+`mateo-blocks` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=cocoon&family=quintero&beat=mateo-blocks) · Camera on toy box · Caption at 4:17 · Arrives at 4:17 · Kids
 
 - **Headline** ✎ One dragon, built twice
 - **Caption** ✎ On the floor cushion by the toy box, Mateo rebuilds the dragon in Blockbench, block by block. The Core serves the editor, and he saves the model himself.
@@ -250,27 +244,27 @@ Script source `content/families/quintero.json`
 
 - **Chapter title** ✎ Andres in the den
 
-#### 20 · Andres · 4:30–4:54
+#### 20 · Andres · 4:28–4:51
 
-`den-repo` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=cocoon&family=quintero&beat=den-repo) · Camera on sofa · Caption at 4:44 · Arrives at 4:45 · Office · Film cut
+`den-repo` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=cocoon&family=quintero&beat=den-repo) · Camera on sofa · Caption at 4:41 · Arrives at 4:42 · Office · Film cut
 
 - **Headline** ✎ Andres tracks his script changes
 - **Caption** ✎ From the den sofa, Andres saves the scripts he writes for the house in Forgejo. He keeps the code and its issues together on the Core.
 - **[Chip 1](../shared.md#forgejo-f4e62146)** Forgejo
 - **[Chip 2](../shared.md#alternative-to-github-723cea80)** alternative to GitHub
 
-#### 21 · Andres · 4:54–5:05
+#### 21 · Andres · 4:51–5:02
 
-`den-watch` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=cocoon&family=quintero&beat=den-watch) · Camera on room · Caption at 4:55 · Arrives at 4:56 · Office
+`den-watch` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=cocoon&family=quintero&beat=den-watch) · Camera on room · Caption at 4:52 · Arrives at 4:53 · Office
 
 - **Headline** ✎ Andres watches the house’s apps
-- **Caption** ✎ On Sunday afternoon, Andres points Uptime Kuma at the family’s apps, and the checks run on the Core. When one stops answering, he gets an alert.
+- **Caption** ✎ On Sunday, Andres checks app monitors in Uptime Kuma on the Core. With notifications set up and tested, a failed check can trigger an alert.
 - **[Chip 1](../shared.md#uptime-kuma-69dadfc0)** Uptime Kuma
 - **[Chip 2](../shared.md#alternative-to-datadog-12c66daf)** alternative to Datadog
 
-#### 22 · Andres · 5:05–5:21
+#### 22 · Andres · 5:02–5:17
 
-`den-dns` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=cocoon&family=quintero&beat=den-dns) · Camera on wall tv · Caption at 5:11 · Arrives at 5:12 · Office
+`den-dns` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=cocoon&family=quintero&beat=den-dns) · Camera on wall tv · Caption at 5:08 · Arrives at 5:09 · Office
 
 - **Headline** ✎ Filtering ads on the den TV
 - **Caption** ✎ Andres sets the den TV to use Pi-hole on the Core for DNS. Pi-hole blocks ad and tracker domains for devices that use it.
@@ -281,9 +275,9 @@ Script source `content/families/quintero.json`
 
 - **[Chapter title](../shared.md#out-in-the-garden-6b5c7622)** Out in the garden
 
-#### 23 · Camila · 5:21–5:31
+#### 23 · Camila · 5:17–5:28
 
-`garden-beans` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=cocoon&family=quintero&beat=garden-beans) · Camera on garden beds · Caption at 5:21
+`garden-beans` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=cocoon&family=quintero&beat=garden-beans) · Camera on garden beds · Caption at 5:18
 
 - **Headline** ✎ Whose row of beans is winning?
 - **Caption** ✎ Each child planted a row of beans in the garden beds. Camila enters both sprout counts in Grist while Mateo insists his row is winning.
@@ -294,16 +288,16 @@ Script source `content/families/quintero.json`
 
 - **[Chapter title](../shared.md#your-turn-f2d14573)** Your turn
 
-#### 24 · Family · 5:31–5:41
+#### 24 · Family · 5:28–5:38
 
-`outro-street` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=cocoon&family=quintero&beat=outro-street) · Camera on street · Caption at 5:32 · Film cut
+`outro-street` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=cocoon&family=quintero&beat=outro-street) · Camera on street · Caption at 5:28 · Film cut
 
 - **Headline** ✎ A family archive on the mantel
-- **Caption** ✎ Mateo’s dragon has a place in the family album. The Companion Core on the mantel holds their photos, forms and code.
+- **Caption** ✎ Marisol adds the uploaded picture of Mateo’s dragon to their album. The Core on the mantel holds their photos, forms and code.
 
 ## Closing
 
-- **Closing line** ✎ Your family’s forms, photos, repositories and homework can live on a Companion Core at home. Browse the Companion Hub store and choose your first apps.
+- **Closing line** ✎ See the Companion Core for your family’s forms, photos, schoolwork and home projects. Choose the apps that fit your household.
 - **[Button](../shared.md#core-cta)** See Companion Core
 
 https://ci.computer/core
@@ -312,12 +306,12 @@ https://ci.computer/core
 
 - 0:00 · Stop 01 · A parcel on the front step
 - 0:12 · Stop 03 · Plug it in
-- 0:21 · Stop 06 · Willow says hello
-- 0:33 · Stop 11 · Searchable school forms
-- 0:43 · Stop 15 · Camila sorts her bee research
-- 0:55 · Stop 18 · A portrait of Mateo’s dragon
-- 1:05 · Stop 20 · Andres tracks his script changes
-- 1:17 · Stop 24 · A family archive on the mantel
+- 0:21 · Stop 06 · A first reply
+- 0:32 · Stop 11 · Searchable school forms
+- 0:42 · Stop 15 · Camila sorts her bee research
+- 0:53 · Stop 18 · A portrait of Mateo’s dragon
+- 1:04 · Stop 20 · Andres tracks his script changes
+- 1:16 · Stop 24 · A family archive on the mantel
 
 ## Social videos
 
@@ -325,10 +319,12 @@ Current short scripts from the tour. Previously rendered videos may have differe
 
 ### quintero-scene-01-dining-forms
 
-15.9s · dining-forms
+15.1s · dining-forms
 
 - **Hook** Searchable school forms
-- **Caption 1** Marisol kept school forms in Evernote. Now Paperless-ngx reads and tags the scans on her Core. She can search them from the table.
+- **Caption 1** Marisol imports school form scans into Paperless-ngx on the Core. She checks their labels, then searches for the form she needs.
+- **[Caption 1 chip](../shared.md#paperless-ngx-e38793a5)** Paperless-ngx
+- **[Caption 1 chip](../shared.md#alternative-to-evernote-ca75ad69)** alternative to Evernote
 - **[Chip](../shared.md#paperless-ngx-e38793a5)** Paperless-ngx
 - **[Chip](../shared.md#alternative-to-evernote-ca75ad69)** alternative to Evernote
 - **[End card](../shared.md#buy-companion-core-93138143)** Buy Companion Core
@@ -346,6 +342,8 @@ ci.computer/core
 
 - **Hook** Camila sorts her bee research
 - **Caption 1** At her desk, Camila tags each page in Linkwarden by topic. When she needs the one about the queen, she can open the saved PDF.
+- **[Caption 1 chip](../shared.md#linkwarden-ef27e43b)** Linkwarden
+- **[Caption 1 chip](../shared.md#alternative-to-raindrop-io-a7da7b6b)** alternative to Raindrop.io
 - **[Chip](../shared.md#linkwarden-ef27e43b)** Linkwarden
 - **[Chip](../shared.md#alternative-to-raindrop-io-a7da7b6b)** alternative to Raindrop.io
 - **[End card](../shared.md#download-companion-9135e363)** Download Companion
@@ -362,7 +360,9 @@ ci.computer/download
 15.9s · mateo-paint
 
 - **Hook** A portrait of Mateo’s dragon
-- **Caption 1** Mateo finishes a dragon at his easel. Marisol takes a photo, and LibrePhotos adds it to an album by date on the Core.
+- **Caption 1** Mateo finishes his dragon. Marisol photographs the drawing, uploads the photo to LibrePhotos on the Core and adds it to the family album.
+- **[Caption 1 chip](../shared.md#librephotos-76dd3f37)** LibrePhotos
+- **[Caption 1 chip](../shared.md#alternative-to-google-photos-492bd6b0)** alternative to Google Photos
 - **[Chip](../shared.md#librephotos-76dd3f37)** LibrePhotos
 - **[Chip](../shared.md#alternative-to-google-photos-492bd6b0)** alternative to Google Photos
 - **[End card](../shared.md#buy-companion-core-93138143)** Buy Companion Core
@@ -380,6 +380,8 @@ ci.computer/core
 
 - **Hook** Andres tracks his script changes
 - **Caption 1** From the den sofa, Andres saves the scripts he writes for the house in Forgejo. He keeps the code and its issues together on the Core.
+- **[Caption 1 chip](../shared.md#forgejo-f4e62146)** Forgejo
+- **[Caption 1 chip](../shared.md#alternative-to-github-723cea80)** alternative to GitHub
 - **[Chip](../shared.md#forgejo-f4e62146)** Forgejo
 - **[Chip](../shared.md#alternative-to-github-723cea80)** alternative to GitHub
 - **[End card](../shared.md#download-companion-9135e363)** Download Companion
@@ -393,10 +395,11 @@ ci.computer/download
 
 ### quintero-scene-05-living-plan
 
-16.7s · living-plan
+15.5s · living-plan
 
 - **Hook** Marisol blocks out her shifts
-- **Caption 1** On Saturday morning, from the chesterfield, Marisol blocks out her clinic shifts. Companion Planning keeps the time blocks in one local file on the Core.
+- **Caption 1** From the chesterfield on Saturday morning, Marisol blocks out her clinic shifts in Companion Planning. Her time blocks stay on the Core.
+- **[Caption 1 chip](../shared.md#companion-planning-7916aff5)** Companion Planning
 - **[Chip](../shared.md#companion-planning-7916aff5)** Companion Planning
 - **[End card](../shared.md#buy-companion-core-93138143)** Buy Companion Core
 
@@ -412,6 +415,8 @@ ci.computer/core
 
 - **Hook** Who picks the next film?
 - **Caption 1** Camila gets to choose a film before lunch. Afterwards it’s Mateo’s turn. Jellyfin streams their picks from the Core to the family room TV.
+- **[Caption 1 chip](../shared.md#jellyfin-8e03b3c2)** Jellyfin
+- **[Caption 1 chip](../shared.md#alternative-to-plex-cade3e94)** alternative to Plex
 - **[Chip](../shared.md#jellyfin-8e03b3c2)** Jellyfin
 - **[Chip](../shared.md#alternative-to-plex-cade3e94)** alternative to Plex
 - **[End card](../shared.md#download-companion-9135e363)** Download Companion
@@ -429,6 +434,8 @@ ci.computer/download
 
 - **Hook** Basil for the next shop
 - **Caption 1** At the breakfast bar, Andres adds basil to the family’s shopping list in HomeHub. Whoever does the shopping can see it there.
+- **[Caption 1 chip](../shared.md#homehub-666510a5)** HomeHub
+- **[Caption 1 chip](../shared.md#alternative-to-cozi-829991a6)** alternative to Cozi
 - **[Chip](../shared.md#homehub-666510a5)** HomeHub
 - **[Chip](../shared.md#alternative-to-cozi-829991a6)** alternative to Cozi
 - **[End card](../shared.md#buy-companion-core-93138143)** Buy Companion Core
@@ -446,6 +453,8 @@ ci.computer/core
 
 - **Hook** The fee for recorder lessons
 - **Caption 1** By the fridge, Marisol remembers the recorder lesson fee is due on Friday. She checks how much she’s set aside for it in monetr.
+- **[Caption 1 chip](../shared.md#monetr-bc2f908f)** monetr
+- **[Caption 1 chip](../shared.md#alternative-to-ynab-5025dff4)** alternative to YNAB
 - **[Chip](../shared.md#monetr-bc2f908f)** monetr
 - **[Chip](../shared.md#alternative-to-ynab-5025dff4)** alternative to YNAB
 - **[End card](../shared.md#download-companion-9135e363)** Download Companion
@@ -462,7 +471,9 @@ ci.computer/download
 16.7s · dining-thimble
 
 - **Hook** Andres explains what changed
-- **Caption 1** Andres sends Thimble three lines about this week’s changes to the Core. Thimble drafts a note for the family. Andres edits and sends it himself.
+- **Caption 1** Andres gives the agent three lines about this week’s changes to the Core. He reads its draft family note, edits it and sends it himself.
+- **[Note 1](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
+- **[Caption 1 chip](../shared.md#hermes-66e0988d)** Hermes
 - **[Chip](../shared.md#hermes-66e0988d)** Hermes
 - **[End card](../shared.md#buy-companion-core-93138143)** Buy Companion Core
 
@@ -479,6 +490,8 @@ ci.computer/core
 
 - **Hook** One vault for three passwords
 - **Caption 1** Marisol keeps the school, library and swim club passwords in VaultWarden on the Core. She can use the Bitwarden apps to look them up.
+- **[Caption 1 chip](../shared.md#vaultwarden-579e4d52)** VaultWarden
+- **[Caption 1 chip](../shared.md#alternative-to-lastpass-02d3bdf0)** alternative to LastPass
 - **[Chip](../shared.md#vaultwarden-579e4d52)** VaultWarden
 - **[Chip](../shared.md#alternative-to-lastpass-02d3bdf0)** alternative to LastPass
 - **[End card](../shared.md#download-companion-9135e363)** Download Companion
@@ -494,10 +507,10 @@ ci.computer/download
 
 ### Ad · Marisol
 
-dining-forms · 15.866666666666667s
+dining-forms · 15.066666666666666s
 
 - **Hook** Searchable school forms
-- **Caption 1** Marisol kept school forms in Evernote. Now Paperless-ngx reads and tags the scans on her Core. She can search them from the table.
+- **Caption 1** Marisol imports school form scans into Paperless-ngx on the Core. She checks their labels, then searches for the form she needs.
 - **[Chip](../shared.md#paperless-ngx-e38793a5)** Paperless-ngx
 - **[Chip](../shared.md#alternative-to-evernote-ca75ad69)** alternative to Evernote
 - **[Button](../shared.md#core-cta)** See Companion Core
@@ -548,7 +561,7 @@ https://ci.computer/core
 mateo-paint · 15.866666666666667s
 
 - **Hook** A portrait of Mateo’s dragon
-- **Caption 1** Mateo finishes a dragon at his easel. Marisol takes a photo, and LibrePhotos adds it to an album by date on the Core.
+- **Caption 1** Mateo finishes his dragon. Marisol photographs the drawing, uploads the photo to LibrePhotos on the Core and adds it to the family album.
 - **[Chip](../shared.md#librephotos-76dd3f37)** LibrePhotos
 - **[Chip](../shared.md#alternative-to-google-photos-492bd6b0)** alternative to Google Photos
 - **[Button](../shared.md#core-cta)** See Companion Core

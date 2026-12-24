@@ -406,7 +406,7 @@ class Foley:
             interval = {"mobile":.23, "lullaby":.51, "points":.16}.get(kind,.18)
             duration = {"mobile":.73, "lullaby":1.31, "piano":1.68, "phone":.42}.get(kind,.86)
             for i, degree in enumerate(notes):
-                # The last Seraphine episode recalls the very same key as the first.
+                # The last Winthrop episode recalls the very same key as the first.
                 midi = 67 if kind == "piano" else self.root+degree
                 x = instrument(midi, duration, "seraphine" if kind == "piano" else "lakecabin")
                 place(self.track, level(x, -17 if kind == "piano" else -23),

@@ -18,14 +18,14 @@
 - **[Link](../shared.md#buy-core-13d98e3f)** Buy Core
 - **[Text](../shared.md#fictional-family-text)** Fictional family. Real software.
 - **[H1](../shared.md#the-chaudhry-family-42747f6c)** The Chaudhry family
-- **Text** Two parents, one baby and one Companion Core in a house on the lake.
+- **Text** Making room for family time by the lake.
 - **Text** 12 Moorhen Bank, Halden Water
 - **[Link](../shared.md#interactive-3d-tour-9373b78b)** Interactive 3D tour
 - **[Link](../shared.md#take-tour)** Take the tour
 - **[Link](../shared.md#core-cta)** See Companion Core
 - **[Text](../shared.md#the-tour-draws-the-home-in-3d-in-your-55667faf)** The tour draws the home in 3D in your browser.
 - **[H2](../shared.md#gallery-family)** Meet the family
-- **Text** Noor writes code from the study, where the Companion Core sits on her desk. Imran is home with Zara, who is one, and keeps the kitchen. The house stands over a lake.
+- **Text** Noor writes backend code in the study while Imran is home with one-year-old Zara. They trade a wave at the doorway, share lunch and watch family videos by the lake.
 - **[Link](../shared.md#n-8ce86a6a)** N
 - **[Link](../shared.md#noor-e87bb80f)** Noor
 - **[Link](../shared.md#builder-090940e7)** Builder
@@ -43,9 +43,9 @@
 - **[Link](../shared.md#start-with-a78c1dbf)** Start with
 - **[Link](../shared.md#noor-e87bb80f)** Noor
 - **[Text](../shared.md#backend-developer-works-from-home-8e0b7d45)** Backend developer, works from home.
-- **Text** Sparrowhawk
-- **Text** is Noor’s OpenClaw agent. Opens Gitea in its own browser and labels the issues Noor lists.
-- **Text** Labels issues only. Noor reads every label before it stays.
+- **[Text](../shared.md#openclaw-agent-dd024b66)** OpenClaw agent
+- **Text** . Opens Gitea in its own browser and labels the issues Noor lists.
+- **Text** Labels issues only. Noor reviews every label before deciding to keep it.
 - **[H3](../shared.md#rented-before-on-the-core-now-9ba6aabf)** Rented before, on the Core now
 - **[Text](../shared.md#rented-before-984cc25e)** Rented before
 - **[Item](../shared.md#github-f911e414)** GitHub
@@ -63,36 +63,36 @@
 - **[Link](../shared.md#memos-3e33415f)** Memos
 - **[Link](../shared.md#navidrome-247ec43d)** Navidrome
 - **H3** Noor merges a pull request
-- **Text** Zara waves from the doorway. Noor waves back and merges her fix in Gitea. She’s moved this project from GitHub to the Core on her desk.
+- **Text** Zara waves from the doorway. Noor waves back and merges her fix in Gitea. This project now lives on the Core instead of GitHub.
 - **[Link](../shared.md#gitea-94cb5764)** Gitea
 - **[Text](../shared.md#alternative-to-github-723cea80)** alternative to GitHub
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** Noor investigates a slow query
-- **Text** Why is this query so slow? Noor asks a local model through Open WebUI. The chat stays on her Core by default. She commits the fix to Gitea.
+- **Text** Noor asks a model running on her Core about a slow query through Open WebUI. She reviews the suggestion and commits her fix to Gitea.
 - **[Link](../shared.md#open-webui-771dded9)** Open WebUI
 - **[Link](../shared.md#gitea-94cb5764)** Gitea
 - **[Text](../shared.md#alternative-to-chatgpt-b513be6c)** alternative to ChatGPT
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
-- **H3** From the easel to an issue
-- **Text** Noor draws boxes and arrows on the easel. She redraws the flow in Excalidraw and attaches the sketch to a Gitea issue.
+- **H3** A service sketch for an issue
+- **Text** Beside the easel’s house painting, Noor sketches a service flow in Excalidraw. She attaches the digital drawing to a Gitea issue.
 - **[Link](../shared.md#excalidraw-70eabea3)** Excalidraw
 - **[Link](../shared.md#gitea-94cb5764)** Gitea
 - **[Text](../shared.md#alternative-to-miro-b4b46550)** alternative to Miro
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
-- **H3** Noor reviews Sparrowhawk's labels
-- **Text** Noor picks out the issues with no recent replies. Sparrowhawk labels them in Gitea using its own browser. Noor checks each label before keeping it.
+- **H3** Noor reviews the agent's labels
+- **Text** Noor selects issues with no recent replies. The agent labels them in Gitea using its browser. Noor checks every label before keeping it.
 - **[Link](../shared.md#gitea-94cb5764)** Gitea
 - **[Text](../shared.md#alternative-to-gitlab-f72aa3e8)** alternative to GitLab
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **Text** Out on the deck
-- **H3** Two swans on the deck camera
-- **Text** Two swans slip past the reeds. Noor chose Frigate over Ring so her deck camera could record straight to the Core in her study.
+- **H3** Noor spots two swans
+- **Text** Noor spots two swans passing the reeds in the deck camera clip. She keeps this Frigate recording on her Core to show Zara.
 - **[Link](../shared.md#frigate-744634a2)** Frigate
 - **[Text](../shared.md#alternative-to-ring-3d4a4c1e)** alternative to Ring
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[Text](../shared.md#the-living-room-82bbccbc)** The living room
 - **H3** The name of that coffee
-- **Text** From the sofa, Noor finds the name of last month’s coffee blend in Memos. She copies it to the KitchenOwl list for Imran’s next shop.
+- **Text** On the sofa, Noor finds last month’s coffee blend in Memos. She copies its name to KitchenOwl for Imran’s next grocery order.
 - **[Link](../shared.md#memos-3e33415f)** Memos
 - **[Link](../shared.md#kitchenowl-91722405)** KitchenOwl
 - **[Text](../shared.md#alternative-to-google-keep-23ddac47)** alternative to Google Keep
@@ -115,9 +115,9 @@
 - **[Link](../shared.md#start-with-a78c1dbf)** Start with
 - **[Link](../shared.md#imran-8778919a)** Imran
 - **[Text](../shared.md#at-home-with-the-baby-5232b318)** At home with the baby.
-- **Text** Pebble
-- **Text** is Imran’s OpenClaw agent. Opens the grocer's website and fills a basket from the KitchenOwl list.
-- **Text** Fills the basket only. Imran checks it and places the order.
+- **[Text](../shared.md#openclaw-agent-dd024b66)** OpenClaw agent
+- **Text** . Opens the grocer's website and fills a basket from the KitchenOwl list.
+- **Text** Fills the basket only. Imran checks every item and places the order himself.
 - **[H3](../shared.md#rented-before-on-the-core-now-9ba6aabf)** Rented before, on the Core now
 - **[Text](../shared.md#rented-before-984cc25e)** Rented before
 - **[Item](../shared.md#zapier-e39202c3)** Zapier
@@ -136,50 +136,50 @@
 - **[Link](../shared.md#firefly-iii-6e0da1a4)** Firefly III
 - **[Link](../shared.md#navidrome-247ec43d)** Navidrome
 - **Text** Noor in the study
-- **H3** A folder for each month
-- **Text** Imran wants to browse Zara’s pictures by month in Foldergram. With Noor’s help, he builds an n8n workflow that saves each photo in the right folder.
+- **H3** Planning monthly photo folders
+- **Text** With Noor’s help, Imran plans how n8n could sort their photo files by month. He already browses their folders in Foldergram.
 - **[Link](../shared.md#n8n-636396f0)** n8n
 - **[Link](../shared.md#foldergram-3d0dc242)** Foldergram
 - **[Text](../shared.md#alternative-to-zapier-e076ea1f)** alternative to Zapier
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **Text** Out on the deck
 - **H3** Imran shows Zara the swans
-- **Text** Imran sends the Frigate clip from his laptop to his phone over Wi-Fi with PairDrop. He shows Zara the swans, then checks the lake through the telescope.
+- **Text** Imran uses PairDrop to send the Frigate clip from laptop to phone over home Wi-Fi. He shows Zara the swans, then looks through the telescope.
 - **[Link](../shared.md#pairdrop-220ae078)** PairDrop
 - **[Link](../shared.md#frigate-744634a2)** Frigate
 - **[Text](../shared.md#alternative-to-airdrop-a70343ba)** alternative to AirDrop
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[Text](../shared.md#the-living-room-82bbccbc)** The living room
 - **H3** Zara's first year on TV
-- **Text** From the sofa, Imran opens Jellyfin on the TV. He and Noor watch home videos from Zara’s first year, starting with her first morning at the lake.
+- **Text** Imran opens Jellyfin on the TV. From the sofa, he and Noor watch their home videos, starting with Zara’s first morning at the lake.
 - **[Link](../shared.md#jellyfin-8e03b3c2)** Jellyfin
 - **[Text](../shared.md#alternative-to-plex-cade3e94)** alternative to Plex
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** Dinners for the week
-- **Text** Imran checks the fridge and plans the week on a Jotty board. He moves soup to Monday and adds the missing ingredients to KitchenOwl.
+- **Text** Imran checks the fridge and plans dinners on a Jotty board. He moves soup to Monday, then adds missing ingredients to KitchenOwl.
 - **[Link](../shared.md#jotty-715d6249)** Jotty
 - **[Link](../shared.md#kitchenowl-91722405)** KitchenOwl
 - **[Text](../shared.md#alternative-to-trello-53846213)** alternative to Trello
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** Pancakes without buttermilk
-- **Text** Imran runs out of buttermilk halfway through making pancakes. A local model in Open WebUI suggests yoghurt. He adds buttermilk to KitchenOwl for next time.
+- **Text** Imran runs out of buttermilk while making pancakes. His local model in Open WebUI suggests yogurt. He adds buttermilk to KitchenOwl for next time.
 - **[Link](../shared.md#open-webui-771dded9)** Open WebUI
 - **[Link](../shared.md#kitchenowl-91722405)** KitchenOwl
 - **[Text](../shared.md#alternative-to-claude-c5e0b7ca)** alternative to Claude
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** Imran checks the basket
-- **Text** Pebble uses the KitchenOwl list to fill a basket on the grocer's website. At the breakfast bar, Imran checks each item before he places the order himself.
+- **Text** The agent opens the grocer's website and fills a basket from Imran's KitchenOwl list. Imran checks each item and places the order himself.
 - **[Link](../shared.md#kitchenowl-91722405)** KitchenOwl
 - **[Text](../shared.md#openclaw-reaches-websites-over-your-ho-782b6097)** OpenClaw reaches websites over your home internet.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** The grocery total
-- **Text** When the delivery arrives, one tin is missing. Imran checks the refund against the receipt and records the final cost in Firefly III.
+- **Text** When the delivery arrives, one can is missing. Imran checks the refund against the receipt and records the final cost in Firefly III.
 - **[Link](../shared.md#firefly-iii-6e0da1a4)** Firefly III
 - **[Text](../shared.md#alternative-to-ynab-5025dff4)** alternative to YNAB
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **Text** Zara's nursery
 - **H3** A lullaby by the crib
-- **Text** Imran’s favourite lullaby is a family recording. He puts Spotify aside and opens Navidrome. Upstairs by the crib, he plays it from Noor’s Core.
+- **Text** Imran recorded a lullaby for Zara. By her crib, he puts Spotify aside and plays that family recording from the Core through Navidrome.
 - **[Link](../shared.md#navidrome-247ec43d)** Navidrome
 - **[Text](../shared.md#alternative-to-spotify-e10fc78e)** alternative to Spotify
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
@@ -194,8 +194,8 @@
 - **Text** Nursery
 - **[Link](../shared.md#start-with-a78c1dbf)** Start with
 - **[Link](../shared.md#zara-cc56058b)** Zara
-- **H3** Zara's blocks, month by month
-- **Text** Imran adds this month's pictures to Zara's folder on the Core. In Foldergram he can see how much taller her block towers have grown.
+- **H3** Imran revisits Zara's block towers
+- **Text** Imran browses Zara’s existing monthly photo folders in Foldergram on the Core. He compares her block towers, a little taller each month.
 - **[Link](../shared.md#foldergram-3d0dc242)** Foldergram
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[H2](../shared.md#the-home-36476585)** The home
@@ -298,7 +298,7 @@
 - **[Link](../shared.md#next-family-540b4600)** Next family
 - **[Link](../shared.md#the-iyer-family-520fa245)** The Iyer family
 - **[H2](../shared.md#signoff-text)** UnCloud your life.
-- **Text** What would you keep at home? Find a camera app in Companion Hub and check its price and privacy label.
+- **Text** See the Companion Core that holds this family’s recordings and pictures. What would you keep at home?
 - **[Link](../shared.md#compare-alternatives)** Compare alternatives
 - **[Link](../shared.md#core-cta)** See Companion Core
 - **[Link](../shared.md#open-the-picture-at-full-size-f0d3b002)** Open the picture at full size
@@ -330,12 +330,12 @@
 ## Metadata
 
 - **[Title](../shared.md#the-chaudhry-family-virtual-homes-comp-1c88d4ef)** The Chaudhry family · Virtual homes · Companion Intelligence
-- **[description](../shared.md#two-parents-one-baby-and-one-companion-cc3c47ae)** Two parents, one baby and one Companion Core in a house on the lake. Fictional family. Real software.
+- **[description](../shared.md#making-room-for-family-time-by-the-lak-dab76854)** Making room for family time by the lake. Fictional family. Real software.
 - **[og:title](../shared.md#the-chaudhry-family-virtual-homes-comp-1c88d4ef)** The Chaudhry family · Virtual homes · Companion Intelligence
-- **[og:description](../shared.md#two-parents-one-baby-and-one-companion-cc3c47ae)** Two parents, one baby and one Companion Core in a house on the lake. Fictional family. Real software.
+- **[og:description](../shared.md#making-room-for-family-time-by-the-lak-dab76854)** Making room for family time by the lake. Fictional family. Real software.
 - **[og:image:alt](../shared.md#an-aerial-view-of-the-chaudhry-family-16c45db8)** An aerial view of the Chaudhry family home, rendered in the browser. Fictional family. Real software.
 - **[twitter:title](../shared.md#the-chaudhry-family-virtual-homes-comp-1c88d4ef)** The Chaudhry family · Virtual homes · Companion Intelligence
-- **[twitter:description](../shared.md#two-parents-one-baby-and-one-companion-cc3c47ae)** Two parents, one baby and one Companion Core in a house on the lake. Fictional family. Real software.
+- **[twitter:description](../shared.md#making-room-for-family-time-by-the-lak-dab76854)** Making room for family time by the lake. Fictional family. Real software.
 
 ## Accessibility and tooltips
 
@@ -373,13 +373,13 @@
 - **[alt](../shared.md#excalidraw-logo-86c298f6)** Excalidraw logo
 - **[aria-label](../shared.md#gitea-on-companion-hub-opens-in-a-new-282e97f1)** Gitea on Companion Hub (opens in a new tab)
 - **[alt](../shared.md#gitea-logo-dee6f135)** Gitea logo
-- **aria-label** Watch this moment, From the easel to an issue
+- **aria-label** Watch this moment, A service sketch for an issue
 - **[aria-label](../shared.md#gitea-on-companion-hub-opens-in-a-new-282e97f1)** Gitea on Companion Hub (opens in a new tab)
 - **[alt](../shared.md#gitea-logo-dee6f135)** Gitea logo
-- **aria-label** Watch this moment, Noor reviews Sparrowhawk's labels
+- **aria-label** Watch this moment, Noor reviews the agent's labels
 - **[aria-label](../shared.md#frigate-on-companion-hub-opens-in-a-ne-935ac490)** Frigate on Companion Hub (opens in a new tab)
 - **[alt](../shared.md#frigate-logo-604f5db4)** Frigate logo
-- **aria-label** Watch this moment, Two swans on the deck camera
+- **aria-label** Watch this moment, Noor spots two swans
 - **[aria-label](../shared.md#memos-on-companion-hub-opens-in-a-new-d41ef7d5)** Memos on Companion Hub (opens in a new tab)
 - **[alt](../shared.md#memos-logo-d0884318)** Memos logo
 - **[aria-label](../shared.md#kitchenowl-on-companion-hub-opens-in-a-e326f5d0)** KitchenOwl on Companion Hub (opens in a new tab)
@@ -410,7 +410,7 @@
 - **[alt](../shared.md#n8n-logo-a121c610)** n8n logo
 - **[aria-label](../shared.md#foldergram-on-companion-hub-opens-in-a-1fd83516)** Foldergram on Companion Hub (opens in a new tab)
 - **[alt](../shared.md#foldergram-logo-507113c4)** Foldergram logo
-- **aria-label** Watch this moment, A folder for each month
+- **aria-label** Watch this moment, Planning monthly photo folders
 - **[aria-label](../shared.md#pairdrop-on-companion-hub-opens-in-a-n-04a2f5b2)** PairDrop on Companion Hub (opens in a new tab)
 - **[alt](../shared.md#pairdrop-logo-b24a27b7)** PairDrop logo
 - **[aria-label](../shared.md#frigate-on-companion-hub-opens-in-a-ne-935ac490)** Frigate on Companion Hub (opens in a new tab)
@@ -442,7 +442,7 @@
 - **[alt](../shared.md#pairdrop-device-discovery-page-in-a-br-32e59160)** PairDrop device discovery page in a browser
 - **[aria-label](../shared.md#foldergram-on-companion-hub-opens-in-a-1fd83516)** Foldergram on Companion Hub (opens in a new tab)
 - **[alt](../shared.md#foldergram-logo-507113c4)** Foldergram logo
-- **aria-label** Watch this moment, Zara's blocks, month by month
+- **aria-label** Watch this moment, Imran revisits Zara's block towers
 - **[aria-label](../shared.md#the-home-in-numbers-ec5771c9)** The home in numbers
 - **[aria-label](../shared.md#floors-f20080f9)** Floors
 - **[aria-label](../shared.md#ground-floor-plan-it-scrolls-sideways-ab2a4768)** Ground floor plan. It scrolls sideways on a small screen.

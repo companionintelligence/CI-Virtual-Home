@@ -1,0 +1,97 @@
+{
+  "brennan-hollin": {
+    "stops": 26,
+    "viewports": {
+      "desktop": [
+        1280,
+        720
+      ],
+      "mobile": [
+        390,
+        844
+      ]
+    },
+    "mainFrames": 52,
+    "expandedFrames": 40,
+    "dedicatedDemoPins": 0,
+    "horizontalOverflows": 0,
+    "frameIndex": "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/screenshots/brennan-hollin/frames.json",
+    "shotsDirectory": "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/screenshots/brennan-hollin"
+  },
+  "brennan-merrow": {
+    "stops": 28,
+    "viewports": {
+      "desktop": [
+        1280,
+        720
+      ],
+      "mobile": [
+        390,
+        844
+      ]
+    },
+    "mainFrames": 56,
+    "expandedFrames": 44,
+    "dedicatedDemoPins": 0,
+    "horizontalOverflows": 0,
+    "frameIndex": "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/screenshots/brennan-merrow/frames.json",
+    "shotsDirectory": "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/screenshots/brennan-merrow"
+  },
+  "adeniran": {
+    "stops": 24,
+    "viewports": {
+      "desktop": [
+        1280,
+        720
+      ],
+      "mobile": [
+        390,
+        844
+      ]
+    },
+    "mainFrames": 48,
+    "expandedFrames": 0,
+    "dedicatedDemoPins": 0,
+    "horizontalOverflows": 0,
+    "frameIndex": "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/screenshots/adeniran/frames.json",
+    "shotsDirectory": "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/screenshots/adeniran"
+  },
+  "kovacs": {
+    "stops": 24,
+    "viewports": {
+      "desktop": [
+        1280,
+        720
+      ],
+      "mobile": [
+        390,
+        844
+      ]
+    },
+    "mainFrames": 48,
+    "expandedFrames": 0,
+    "dedicatedDemoPins": 0,
+    "horizontalOverflows": 0,
+    "frameIndex": "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/screenshots/kovacs/frames.json",
+    "shotsDirectory": "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/screenshots/kovacs"
+  },
+  "haddad": {
+    "stops": 25,
+    "viewports": {
+      "desktop": [
+        1280,
+        720
+      ],
+      "mobile": [
+        390,
+        844
+      ]
+    },
+    "mainFrames": 50,
+    "expandedFrames": 0,
+    "dedicatedDemoPins": 0,
+    "horizontalOverflows": 0,
+    "frameIndex": "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/screenshots/haddad/frames.json",
+    "shotsDirectory": "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/screenshots/haddad"
+  }
+}

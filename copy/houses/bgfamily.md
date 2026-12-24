@@ -4,12 +4,12 @@
 
 [Play tour](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=bgfamily&family=brennan-hollin) · [Family page](../pages/family-brennan-hollin.md) · [Home page](../pages/homes-bgfamily.md) · [App stories](#app-stories)
 
-26 stops · 6:14 estimated. Times include the camera move. The subject is the camera target. Dialogue is marked separately.
+26 stops · 6:19 estimated. Times include the camera move. The subject is the camera target. Dialogue is marked separately.
 
 Script source `content/families/brennan-hollin.json`
 
 - **Tagline** ✎ Two studies, a wisteria porch and one Companion Core.
-- **Introduction** ✎ Sally runs her consultancy from the Front Study, and John writes code in the Study, where the Core sits. Steve plays in the living room, and Jean works at her desk upstairs. One Companion Core serves all four.
+- **Introduction** ✎ Sally runs her consultancy in the Front Study, while John writes code downstairs beside the Core. Steve plays in the living room. Jean uses the shared upstairs work area and the glass lounge. One Companion Core serves all four.
 - **Street** ✎ 7 Tarnside Lane
 - **Place** ✎ Hollin Cross
 - **About the home** ✎ A cottage of white walls and fieldstone, with a tall porch gable, wisteria on the porch and a picket fence. A glass-gabled lounge opens off the side. Behind a white privacy fence, a lap pool runs along the back.
@@ -34,28 +34,22 @@ Script source `content/families/brennan-hollin.json`
 ### Sally · 43 · parent
 
 - **[Work](../shared.md#consultant-runs-her-own-small-practice-399feebf)** consultant, runs her own small practice
-- **Profile** ✎ Sally runs a small consultancy from the Front Study and starts most days with a run from the front door. Her client records and papers sit on the Core, and Juniper drafts the chores she approves.
+- **Profile** ✎ Sally runs her consultancy from the Front Study and starts most days with a run. Her agent prepares follow-up text from her notes. She checks each entry before saving it with her client records on the Core.
 
-**Juniper** · OpenClaw
+**Agent** · OpenClaw
 
-- **Job** ✎ Opens Twenty in its own browser and adds the follow-ups Sally lists.
-- **[Trait 1](../shared.md#precise-704a1142)** precise
-- **[Trait 2](../shared.md#brisk-201cd0cd)** brisk
-- **[Trait 3](../shared.md#organised-44a9f14d)** organised
-- **Limits** ✎ Drafts only. Sally reads every entry before it stands.
+- **Job** ✎ Prepares Twenty follow-up text from Sally’s notes in its browser for her review.
+- **Limits** ✎ Prepares text only. Sally checks every entry before saving it.
 
 ### John · 45 · parent
 
 - **[Work](../shared.md#software-engineer-cbaf88df)** software engineer
-- **Profile** ✎ John writes software from the Study, where the Core sits. His editor and repositories run on the Core, and Quill files the issues he lists.
+- **Profile** ✎ John writes software in the downstairs Study, where his editor and repositories run on the Core. His agent prepares issue text from his test notes. John checks each issue before saving it.
 
-**Quill** · OpenClaw
+**Agent** · OpenClaw
 
-- **Job** ✎ Opens Forgejo in its own browser and files the issues John lists.
-- **[Trait 1](../shared.md#dry-b755cb24)** dry
-- **[Trait 2](../shared.md#calm-2b4b2ead)** calm
-- **[Trait 3](../shared.md#wry-bd01051d)** wry
-- **Limits** ✎ Files issues only. John reads each one before it stands.
+- **Job** ✎ Prepares Forgejo issue text from John’s test notes in its browser for his review.
+- **Limits** ✎ Prepares issue text only. John checks each issue before saving it.
 
 ### Steve · 16 · teen
 
@@ -65,7 +59,7 @@ Script source `content/families/brennan-hollin.json`
 ### Jean · 14 · teen
 
 - **[Work](../shared.md#secondary-school-7653c601)** secondary school
-- **Profile** ✎ Jean studies at her desk and designs in the glass lounge. Her notes are plain files on the Core, and she writes her own quiz questions.
+- **Profile** ✎ Jean teaches piano and performs at local events, with Friday’s recital coming up. She studies in the shared upstairs work area and designs in the glass lounge. Her notes stay on the Core, and she writes her own quiz questions.
 
 ## Tour script
 
@@ -105,12 +99,12 @@ Script source `content/families/brennan-hollin.json`
 - **[Phone row 2](../shared.md#choose-your-home-network-f57c7a21)** Choose your home network
 - **[Phone row 3](../shared.md#enter-its-password-93dcf286)** Enter its password
 
-#### 05 · Family · 0:41–0:53
+#### 05 · Family · 0:41–0:51
 
 `ftue-pick` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=bgfamily&family=brennan-hollin&beat=ftue-pick) · Camera on core · Caption at 0:41
 
 - **Headline** ✎ Two agents, two apps to start
-- **Caption** ✎ In the Companion Hub store, Sally and John each pick an OpenClaw agent, naming them Juniper and Quill. The family adds Yuvomi and LibreOffice, then walks away.
+- **Caption** ✎ In the Companion Hub store, two agents join the family’s tools. Yuvomi and LibreOffice are the first apps to install.
 - **[Note](../shared.md#installing-apps-uses-the-internet-e21496fe)** Installing apps uses the internet.
 - **[Chip 1](../shared.md#yuvomi-842e3509)** Yuvomi
 - **[Chip 2](../shared.md#libreoffice-4aa3f3b3)** LibreOffice
@@ -118,44 +112,44 @@ Script source `content/families/brennan-hollin.json`
 - **[Phone row 1](../shared.md#agent-openclaw-1e16ef37)** Agent: OpenClaw
 - **[Phone row 2](../shared.md#apps-yuvomi-libreoffice-00e2112c)** Apps: Yuvomi, LibreOffice
 
-#### 06 · Sally · 0:53–1:04
+#### 06 · Sally · 0:51–1:01
 
-`ftue-hello` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=bgfamily&family=brennan-hollin&beat=ftue-hello) · Camera on core · Caption at 0:53 · Film cut
+`ftue-hello` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=bgfamily&family=brennan-hollin&beat=ftue-hello) · Camera on core · Caption at 0:51 · Film cut
 
-- **Headline** ✎ Juniper answers from downstairs
-- **Caption** ✎ Sally greets Juniper, the agent the family named. The answer comes from the Core in the Study downstairs.
+- **Headline** ✎ A first greeting from downstairs
+- **Caption** ✎ Sally greets her agent. Its reply comes from the Core in the Study downstairs.
 - **[Chip 1](../shared.md#openclaw-webcli-4ada925d)** OpenClaw WebCLI
-- **Dialogue · Juniper** ✎ Good morning, Sally. Juniper here. What first?
+- **Dialogue · Agent** ✎ Good morning, Sally. What would you like to prepare?
 - **Before** ✎ Sally typed every reminder and every reply herself, between client calls.
-- **After** ✎ Juniper runs in its own sandbox on the Core. Sally names the chores, and Juniper prepares them for her to approve.
+- **After** ✎ The agent runs in its own sandbox on the Core. Sally lists a task and checks the proposed text before saving.
 - **[Step 1](../shared.md#pick-openclaw-in-the-companion-hub-sto-5776bacf)** Pick OpenClaw in the Companion Hub store
-- **[Step 2](../shared.md#give-the-agent-a-name-69a2f5a7)** Give the agent a name
-- **[Step 3](../shared.md#say-hello-and-name-the-first-chore-5f90e527)** Say hello and name the first chore
+- **Step 2** ✎ List the first task
+- **Step 3** ✎ Review the proposed text before saving
 - **[Fact](../shared.md#openclaw-is-an-agent-with-its-own-brow-c6d43da2)** OpenClaw is an agent with its own browser, running in its own sandbox on your Core.
 
 ### Chapter 2
 
 - **Chapter title** ✎ Living room, glass lounge
 
-#### 07 · Steve · 1:04–1:20
+#### 07 · Steve · 1:01–1:15
 
-`living-session` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=bgfamily&family=brennan-hollin&beat=living-session) · Camera on tv stand · Caption at 1:10 · Arrives at 1:11 · Film cut
+`living-session` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=bgfamily&family=brennan-hollin&beat=living-session) · Camera on tv stand · Caption at 1:08 · Arrives at 1:08 · Film cut
 
 - **Headline** ✎ Steve’s game on the TV
-- **Caption** ✎ Steve signs into Steam to play a game he owns. Steam Headless runs it on the Core downstairs. Steve plays in the TV’s browser.
+- **Caption** ✎ With a compatible TV browser, Steve can stream an owned game through Steam Headless. The Core runs the session downstairs.
 - **[Note](../shared.md#steam-needs-a-valve-account-588d62f9)** Steam needs a Valve account.
 - **[Chip 1](../shared.md#steam-headless-c8535ac6)** Steam Headless
 - **[Chip 2](../shared.md#alternative-to-geforce-now-1f225b21)** alternative to GeForce Now
 - **Before** ✎ GeForce Now ran each of Steve's sessions on its own servers and streamed it to the screen he played on.
-- **After** ✎ Steam Headless runs the session on the Core in the Study. Valve keeps the account and the library, and the TV shows the stream in a browser.
+- **After** ✎ Steam Headless can stream a session from the Core to a compatible TV browser. Steve’s account and library remain with Valve.
 - **[Step 1](../shared.md#sign-in-with-his-own-valve-account-2765fab2)** Sign in with his own Valve account
-- **Step 2** ✎ Start the session on the Core
-- **Step 3** ✎ Play in a browser on the TV
-- **[Fact](../shared.md#steam-headless-runs-steam-on-your-core-8d508d49)** Steam Headless runs Steam on your Core and plays it in a browser on a screen in the house.
+- **Step 2** ✎ Start a compatible game on the Core
+- **Step 3** ✎ Play through a compatible TV browser at home
+- **Fact** ✎ Steam Headless runs Steam on the Core and streams a session to a compatible browser.
 
-#### 08 · Steve · 1:20–1:33
+#### 08 · Steve · 1:15–1:29
 
-`living-blocks` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=bgfamily&family=brennan-hollin&beat=living-blocks) · Camera on l sectional · Caption at 1:23 · Arrives at 1:23
+`living-blocks` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=bgfamily&family=brennan-hollin&beat=living-blocks) · Camera on l sectional · Caption at 1:19 · Arrives at 1:19
 
 - **Headline** ✎ Steve builds the porch in blocks
 - **Caption** ✎ Steve's model of the wisteria porch sat in a MagicaVoxel file on one PC. Now he builds it block by block in Blockbench, in a browser tab.
@@ -163,14 +157,14 @@ Script source `content/families/brennan-hollin.json`
 - **[Chip 2](../shared.md#alternative-to-magicavoxel-c14b5138)** alternative to MagicaVoxel
 - **Before** ✎ Steve's models were files in MagicaVoxel, a program installed on one PC.
 - **After** ✎ Blockbench opens in a browser tab served from the Core, so there is nothing to install on the PC.
-- **[Step 1](../shared.md#open-blockbench-in-a-browser-tab-cbd66ab9)** Open Blockbench in a browser tab
+- **Step 1** ✎ Open Blockbench in a browser tab
 - **Step 2** ✎ Block out the porch posts and rails
 - **Step 3** ✎ Add the wisteria last
 - **Fact** ✎ Blockbench is a browser editor for low-poly models and blocky art.
 
-#### 09 · Jean · 1:33–1:46
+#### 09 · Jean · 1:29–1:45
 
-`lounge-poster` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=bgfamily&family=brennan-hollin&beat=lounge-poster) · Camera on room · Caption at 1:38 · Arrives at 1:38 · Living
+`lounge-poster` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=bgfamily&family=brennan-hollin&beat=lounge-poster) · Camera on room · Caption at 1:37 · Arrives at 1:38 · Living
 
 - **Headline** ✎ A third draft for the fair
 - **Caption** ✎ In the glass lounge, Jean opens her school fair poster in Penpot. She saves the third draft on the family Core.
@@ -183,20 +177,20 @@ Script source `content/families/brennan-hollin.json`
 - **Step 3** ✎ Keep the design file on the Core
 - **Fact** ✎ Penpot is a web-based design tool you host, for designing and prototyping.
 
-#### 10 · Jean · 1:46–1:58
+#### 10 · Jean · 1:45–1:58
 
-`kids-notes` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=bgfamily&family=brennan-hollin&beat=kids-notes) · Camera on room · Caption at 1:50 · Arrives at 1:51 · Living · Film cut
+`kids-notes` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=bgfamily&family=brennan-hollin&beat=kids-notes) · Camera on room · Caption at 1:50 · Arrives at 1:50 · Living · Film cut
 
 - **Headline** ✎ Three years of school notes
 - **Caption** ✎ Jean’s school notes used to live in Notion. She opens them in Obsidian. Three years in one folder on the Core.
 - **[Chip 1](../shared.md#obsidian-9db22d41)** Obsidian
 - **[Chip 2](../shared.md#alternative-to-notion-a122890a)** alternative to Notion
 - **Before** ✎ Three years of Jean's school notes lived as pages inside Notion.
-- **After** ✎ Obsidian runs in a browser session on the Core. Her notes are plain Markdown files in a folder, and any text editor opens them.
-- **[Step 1](../shared.md#move-the-notes-into-the-vault-folder-3d2060bb)** Move the notes into the vault folder
-- **Step 2** ✎ Open the vault in Obsidian
-- **Step 3** ✎ Find a note from the first year
-- **[Fact](../shared.md#obsidian-is-a-note-app-in-your-browser-55f86608)** Obsidian is a note app in your browser. Your notes stay as local Markdown files.
+- **After** ✎ Jean opens her exported notes in a browser session on the Core. The Markdown files remain readable in other text editors.
+- **Step 1** ✎ Export selected notes as Markdown
+- **Step 2** ✎ Check the files and attachments
+- **Step 3** ✎ Open the vault in Obsidian
+- **Fact** ✎ The packaged Obsidian app opens in a browser session. Notes stay as Markdown files on the Core.
 
 ### Chapter 3
 
@@ -216,12 +210,12 @@ Script source `content/families/brennan-hollin.json`
 - **Step 3** ✎ Read the day at the kitchen counter
 - **Fact** ✎ Yuvomi is a family planner with a shared calendar, tasks, shopping and meals in one app.
 
-#### 12 · Steve · 2:27–2:40
+#### 12 · Steve · 2:27–2:39
 
-`kitchen-demo` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=bgfamily&family=brennan-hollin&beat=kitchen-demo) · Camera on range · Caption at 2:31 · Arrives at 2:31
+`kitchen-demo` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=bgfamily&family=brennan-hollin&beat=kitchen-demo) · Camera on range · Caption at 2:30 · Arrives at 2:31
 
 - **Headline** ✎ John's college band plays at lunch
-- **Caption** ✎ Steve finds his dad's old demo disc. He streams a copy from the Core through mStream in the kitchen. John hears it from the study.
+- **Caption** ✎ Steve finds his dad’s old demo disc. He streams a ripped copy through mStream in the kitchen. John hears it from the study.
 - **[Chip 1](../shared.md#mstream-cffb7011)** mStream
 - **[Chip 2](../shared.md#alternative-to-apple-music-726946dc)** alternative to Apple Music
 - **Before** ✎ John's college demo was never on Apple Music, so it sat on a disc in a drawer.
@@ -235,89 +229,90 @@ Script source `content/families/brennan-hollin.json`
 
 - **Chapter title** ✎ Sally's front study
 
-#### 13 · Sally · 2:40–3:07
+#### 13 · Sally · 2:39–3:05
 
-`office-desks` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=bgfamily&family=brennan-hollin&beat=office-desks) · Camera on writing desk · Caption at 2:58 · Arrives at 2:59 · Office
+`office-desks` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=bgfamily&family=brennan-hollin&beat=office-desks) · Camera on writing desk · Caption at 2:57 · Arrives at 2:58 · Office
 
 - **Headline** ✎ One proposal at either desk
 - **Caption** ✎ Sally used to email herself the latest proposal. Now she opens the same file on the Core in LibreOffice from either desk.
 - **[Chip 1](../shared.md#libreoffice-4aa3f3b3)** LibreOffice
 - **[Chip 2](../shared.md#alternative-to-microsoft-office-0bca5616)** alternative to Microsoft Office
 - **Before** ✎ In Microsoft Office, Sally's proposal was a file on one machine, mailed to herself to finish on the other.
-- **After** ✎ LibreOffice opens the proposal in her browser at either desk. One file sits on the Core, so there is one version to edit.
+- **After** ✎ Sally opens the proposal in a browser session at either desk. One file stays on the Core, ready for her next edit.
 - **Step 1** ✎ Draft the proposal in Writer
 - **Step 2** ✎ Set the fees in Calc
 - **Step 3** ✎ Open the same file at the other desk
 - **Fact** ✎ LibreOffice is an office suite with Writer, Calc and more, running in your browser.
 
-#### 14 · Sally · 3:07–3:19
+#### 14 · Sally · 3:05–3:19
 
-`office-follow` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=bgfamily&family=brennan-hollin&beat=office-follow) · Camera on vanity desk · Caption at 3:08 · Arrives at 3:08 · Office · Film cut
+`office-follow` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=bgfamily&family=brennan-hollin&beat=office-follow) · Camera on vanity desk · Caption at 3:07 · Arrives at 3:07 · Office · Film cut
 
 - **Headline** ✎ Three follow-ups after a client call
-- **Caption** ✎ Juniper drafts three follow-ups from Sally’s list in Twenty. Sally reads each one before keeping it in the client’s record on the Core.
+- **Caption** ✎ The agent prepares three follow-ups from Sally’s notes. Sally checks each before saving it in Twenty with the client record.
 - **[Chip 1](../shared.md#twenty-2d4cf62b)** Twenty
 - **[Chip 2](../shared.md#alternative-to-salesforce-140ff872)** alternative to Salesforce
-- **Dialogue · Juniper** ✎ Drafted. Please read each first.
+- **Dialogue · Agent** ✎ Three follow-ups are ready to review before you save them.
 - **Before** ✎ After each call, Sally typed the follow-ups into a Salesforce record by hand.
-- **After** ✎ Juniper opens Twenty in its own browser and drafts the follow-ups from Sally's list. Sally reads each before it stands, and the record stays on the Core.
+- **After** ✎ Her agent prepares follow-up text from Sally’s notes. She checks each entry before saving it in Twenty on the Core.
 - **Step 1** ✎ List the follow-ups after the call
-- **Step 2** ✎ Juniper adds each to the client's record
-- **Step 3** ✎ Read every entry before it stands
+- **Step 2** ✎ Ask the agent to prepare the wording
+- **Step 3** ✎ Check each entry before saving in Twenty
 - **[Fact](../shared.md#twenty-keeps-customers-deals-and-custo-9f3b780b)** Twenty keeps customers, deals and custom fields in a CRM you host yourself.
 
 #### 15 · Sally · 3:19–3:28
 
-`office-intake` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=bgfamily&family=brennan-hollin&beat=office-intake) · Camera on writing desk · Caption at 3:20 · Arrives at 3:21 · Office
+`office-intake` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=bgfamily&family=brennan-hollin&beat=office-intake) · Camera on writing desk · Caption at 3:20 · Arrives at 3:20 · Office
 
 - **Headline** ✎ Sally’s checklist for new clients
-- **Caption** ✎ Sally turns her new-client checklist into an n8n workflow on the Core. She starts it herself each time a client joins.
+- **Caption** ✎ Sally starts her new-client checklist in n8n on the Core. She checks each result before moving on.
+- **Note** ✎ Connected services may send data outside the Core.
 - **[Chip 1](../shared.md#n8n-636396f0)** n8n
 - **[Chip 2](../shared.md#alternative-to-zapier-e076ea1f)** alternative to Zapier
 - **Before** ✎ Sally ran the new-client checklist by hand, and the steps she had automated ran through Zapier.
-- **After** ✎ n8n runs the same steps as one workflow on the Core.
-- **Step 1** ✎ Sally builds the workflow once
-- **Step 2** ✎ Sally starts it for a new client
-- **Step 3** ✎ Check that every step ran
-- **[Fact](../shared.md#n8n-connects-your-apps-with-workflows-f8e297d9)** n8n connects your apps with workflows, with the data staying on your Core.
+- **After** ✎ Sally builds and tests her checklist in n8n, then starts it for each new client. She checks every result.
+- **Step 1** ✎ Build and test the checklist workflow
+- **Step 2** ✎ Start it when a new client joins
+- **Step 3** ✎ Check each result before continuing
+- **Fact** ✎ n8n lets you build workflows that run on your Core.
 
-#### 16 · Sally · 3:28–3:44
+#### 16 · Sally · 3:28–3:41
 
-`office-renewals` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=bgfamily&family=brennan-hollin&beat=office-renewals) · Camera on bookshelf · Caption at 3:34 · Arrives at 3:34 · Office
+`office-renewals` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=bgfamily&family=brennan-hollin&beat=office-renewals) · Camera on bookshelf · Caption at 3:33 · Arrives at 3:34 · Office
 
 - **Headline** ✎ Sally nearly misses a domain renewal
-- **Caption** ✎ A domain renewal nearly slips past Sally, so she lists every tool her practice still pays for. Wallos holds the list and reminds her before each renewal.
+- **Caption** ✎ A domain renewal nearly slips past Sally. She lists the practice’s paid tools in Wallos and checks the upcoming dates.
 - **[Note](../shared.md#wallos-fetches-service-logos-from-outs-613d1ed0)** Wallos fetches service logos from outside.
 - **[Chip 1](../shared.md#wallos-f7e32d46)** Wallos
 - **[Chip 2](../shared.md#alternative-to-rocket-money-1d61c4e9)** alternative to Rocket Money
 - **Before** ✎ Sally's renewals were tracked in Rocket Money, one more service on the list.
-- **After** ✎ The list of renewals sits in Wallos on the Core, with a reminder before each one. The tools Sally has not moved yet stay on it.
-- **Step 1** ✎ List every tool the practice still pays for
-- **Step 2** ✎ Add each renewal date
-- **Step 3** ✎ Read the reminders before they fall due
-- **[Fact](../shared.md#wallos-tracks-every-subscription-you-p-36564052)** Wallos tracks every subscription you pay for and reminds you before it renews.
+- **After** ✎ Wallos keeps Sally’s renewal dates on the Core. She checks upcoming payments and can set reminders once notifications are configured.
+- **Step 1** ✎ List the tools the practice still pays for
+- **Step 2** ✎ Add renewal dates and check upcoming payments
+- **Step 3** ✎ Set reminders after configuring notifications
+- **Fact** ✎ Wallos tracks subscriptions and upcoming payments, with reminders available once notifications are configured.
 
-#### 17 · Jean · 3:44–3:56
+#### 17 · Jean · 3:41–3:53
 
-`kids-photos` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=bgfamily&family=brennan-hollin&beat=kids-photos) · Camera on vanity desk · Caption at 3:48 · Arrives at 3:48 · Office
+`kids-photos` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=bgfamily&family=brennan-hollin&beat=kids-photos) · Camera on vanity desk · Caption at 3:45 · Arrives at 3:45 · Office
 
 - **Headline** ✎ Photos that fit the school portal
 - **Caption** ✎ The school portal rejects Jean's art photos because they're too large. She shrinks them in her browser with Mazanoke before submitting them.
 - **[Chip 1](../shared.md#mazanoke-e88a36e5)** Mazanoke
 - **Before** ✎ A photo the portal refused went to an online compressor, which meant uploading it to another website.
-- **After** ✎ In the browser, from the Core, Mazanoke resizes and compresses the photos. Nothing is uploaded.
+- **After** ✎ Mazanoke processes photos in Jean’s browser without uploading them for compression. She sends the smaller copies to the school portal herself.
 - **[Step 1](../shared.md#drop-the-photos-into-mazanoke-5f4ba618)** Drop the photos into Mazanoke
 - **Step 2** ✎ Pick the smaller size
 - **Step 3** ✎ Send the small copies to the school portal
-- **Fact** ✎ Mazanoke resizes and compresses images in the browser. Nothing is uploaded.
+- **Fact** ✎ Mazanoke resizes and compresses images in the browser without uploading them for processing.
 
 ### Chapter 5
 
 - **Chapter title** ✎ John's study
 
-#### 18 · John · 3:56–4:07
+#### 18 · John · 3:53–4:04
 
-`study-code` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=bgfamily&family=brennan-hollin&beat=study-code) · Camera on core · Caption at 3:56 · Film cut
+`study-code` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=bgfamily&family=brennan-hollin&beat=study-code) · Camera on core · Caption at 3:53 · Film cut
 
 - **Headline** ✎ Where John keeps his code
 - **Caption** ✎ John lost a project when his laptop died. Now he uses Code Server to open VS Code in a browser, with his files on the Core.
@@ -331,25 +326,25 @@ Script source `content/families/brennan-hollin.json`
 - **Step 3** ✎ Write code as usual
 - **Fact** ✎ Code Server lets you write code in VS Code in your browser, with the editor and your files on your Core.
 
-#### 19 · John · 4:07–4:23
+#### 19 · John · 4:04–4:20
 
-`study-quill` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=bgfamily&family=brennan-hollin&beat=study-quill) · Camera on core · Caption at 4:08 · Arrives at 4:09
+`study-quill` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=bgfamily&family=brennan-hollin&beat=study-quill) · Camera on core · Caption at 4:05 · Arrives at 4:06
 
 - **Headline** ✎ Why two welcome notes?
-- **Caption** ✎ Sally tests her enquiry form and gets two welcome notes. Quill drafts three issues in Forgejo from John’s notes. John checks each and corrects the second title.
+- **Caption** ✎ John’s agent prepares three issues from his test notes. John corrects the second title before saving them in Forgejo. The duplicate welcome note needs fixing.
 - **[Chip 1](../shared.md#forgejo-f4e62146)** Forgejo
 - **[Chip 2](../shared.md#alternative-to-github-723cea80)** alternative to GitHub
-- **Dialogue · Quill** ✎ Three issues are drafted. Please read each before it stands.
+- **Dialogue · Agent** ✎ Three issues are ready. Please check the wording before you save them.
 - **Before** ✎ After each test of Sally’s form, John typed the faults into GitHub one by one.
-- **After** ✎ Quill drafts issues from John’s test notes in Forgejo on the Core. John checks that the second one says which message arrived twice.
+- **After** ✎ The agent prepares issue text from John’s test notes. John corrects the second title to identify the duplicate message, then saves the issues in Forgejo.
 - **Step 1** ✎ Send a test enquiry to the practice
-- **Step 2** ✎ Ask Quill to file the faults in Forgejo
-- **Step 3** ✎ Check the issues against the messages Sally received
+- **Step 2** ✎ Ask the agent to prepare issue text
+- **Step 3** ✎ Check each issue before saving in Forgejo
 - **[Fact](../shared.md#forgejo-hosts-your-own-git-repositorie-3ebc5701)** Forgejo hosts your own Git repositories, issues and pull requests on your Core.
 
-#### 20 · John · 4:23–4:36
+#### 20 · John · 4:20–4:33
 
-`study-board` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=bgfamily&family=brennan-hollin&beat=study-board) · Camera on bookshelf · Caption at 4:26 · Arrives at 4:26 · Office
+`study-board` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=bgfamily&family=brennan-hollin&beat=study-board) · Camera on bookshelf · Caption at 4:23 · Arrives at 4:23 · Office
 
 - **Headline** ✎ Sally tests the fix
 - **Caption** ✎ John fixes the duplicate welcome note and moves its card to Sally’s column in Planka. She tries the enquiry form again. Just one note this time.
@@ -366,9 +361,9 @@ Script source `content/families/brennan-hollin.json`
 
 - **[Chapter title](../shared.md#the-dining-table-a0bfb51c)** The dining table
 
-#### 21 · Jean · 4:36–4:50
+#### 21 · Jean · 4:33–4:48
 
-`dining-quiz` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=bgfamily&family=brennan-hollin&beat=dining-quiz) · Camera on glass dining table · Caption at 4:40 · Arrives at 4:40
+`dining-quiz` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=bgfamily&family=brennan-hollin&beat=dining-quiz) · Camera on glass dining table · Caption at 4:38 · Arrives at 4:39
 
 - **Headline** ✎ Jean writes the family quiz
 - **Caption** ✎ Jean writes the family quiz herself, one question per fact she keeps missing. Razzia hosts it on the Core, and everyone plays at the dining table.
@@ -384,9 +379,9 @@ Script source `content/families/brennan-hollin.json`
 
 - **[Chapter title](../shared.md#out-front-e53b5157)** Out front
 
-#### 22 · Sally · 4:50–5:15
+#### 22 · Sally · 4:48–5:20
 
-`front-run` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=bgfamily&family=brennan-hollin&beat=front-run) · Camera on front door · Caption at 5:07 · Arrives at 5:07
+`front-run` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=bgfamily&family=brennan-hollin&beat=front-run) · Camera on front door · Caption at 5:12 · Arrives at 5:13
 
 - **Headline** ✎ A run from the front door
 - **Caption** ✎ Sally's routes start at home. She saves her runs in Endurain on the Core and chooses whether to sync them elsewhere.
@@ -399,25 +394,25 @@ Script source `content/families/brennan-hollin.json`
 - **[Step 3](../shared.md#leave-syncing-off-74201ef1)** Leave syncing off
 - **[Fact](../shared.md#endurain-tracks-runs-rides-and-gear-an-702eefad)** Endurain tracks runs, rides and gear and shows your fitness stats on your own server.
 
-#### 23 · John · 5:15–5:27
+#### 23 · John · 5:20–5:32
 
-`front-camera` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=bgfamily&family=brennan-hollin&beat=front-camera) · Camera on shrub · Caption at 5:19 · Arrives at 5:19
+`front-camera` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=bgfamily&family=brennan-hollin&beat=front-camera) · Camera on shrub · Caption at 5:24 · Arrives at 5:25
 
 - **Headline** ✎ A parcel behind the hydrangea
-- **Caption** ✎ John checks the porch footage in Frigate on the Core. The courier left a neighbour’s parcel behind the hydrangea. John walks it over.
+- **Caption** ✎ John checks Frigate footage from the family’s separately configured porch camera. A neighbour’s parcel is behind the hydrangea. He walks it over.
 - **Note** ✎ Cameras are not part of the Core.
 - **[Chip 1](../shared.md#frigate-744634a2)** Frigate
 - **[Chip 2](../shared.md#alternative-to-ring-3d4a4c1e)** alternative to Ring
 - **Before** ✎ A missing parcel meant opening the Ring app and hunting for the clip.
-- **After** ✎ Frigate records John's own camera to the Core and marks what it detects, so the clip is there to open.
+- **After** ✎ Frigate stores footage from the separately configured porch camera on the Core. John opens the clip and checks where the parcel was left.
 - **Step 1** ✎ Open the clip from the porch camera
 - **Step 2** ✎ Spot the parcel by the picket fence
 - **Step 3** ✎ Walk it across the lane
-- **Fact** ✎ Frigate is a local video recorder with object detection for your IP cameras. The video stays on your Core.
+- **Fact** ✎ Frigate records compatible IP camera footage locally and can detect objects. Cameras need separate setup.
 
-#### 24 · Steve · 5:27–5:51
+#### 24 · Steve · 5:32–5:56
 
-`front-car` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=bgfamily&family=brennan-hollin&beat=front-car) · Camera on driveway · Caption at 5:39 · Arrives at 5:39
+`front-car` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=bgfamily&family=brennan-hollin&beat=front-car) · Camera on driveway · Caption at 5:44 · Arrives at 5:44
 
 - **Headline** ✎ Steve logs the oil check
 - **Caption** ✎ Steve checks the car's oil on the gravel drive, with John beside him, and logs it. LubeLogger keeps every service, fuel stop and reminder where John can read them too.
@@ -434,78 +429,49 @@ Script source `content/families/brennan-hollin.json`
 
 - **Chapter title** ✎ Behind the white fence
 
-#### 25 · Sally · 5:51–6:06
+#### 25 · Sally · 5:56–6:11
 
-`back-tracker` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=bgfamily&family=brennan-hollin&beat=back-tracker) · Camera on patio · Caption at 5:58 · Arrives at 5:58
+`back-tracker` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=bgfamily&family=brennan-hollin&beat=back-tracker) · Camera on patio · Caption at 6:03 · Arrives at 6:03
 
 - **Headline** ✎ Sally checks her day rate
-- **Caption** ✎ On the patio, Sally checks the quarter’s figures in Grist. She can copy the whole file, including her Python formula for day rates.
+- **Caption** ✎ On the patio, Sally checks the quarter’s figures in Grist. She can download the whole tracker, including her Python day-rate formula.
 - **[Chip 1](../shared.md#grist-05e7a904)** Grist
 - **[Chip 2](../shared.md#alternative-to-airtable-c1af3c42)** alternative to Airtable
 - **Before** ✎ Sally kept the tracker as a base in Airtable.
-- **After** ✎ The tracker is a SQLite file on the Core, kept in Grist. It takes real Python formulas, and the file can be copied like any other.
+- **After** ✎ Her Grist tracker uses Python formulas and stays on the Core. She downloads the document when the quarter closes.
 - **Step 1** ✎ Rebuild the tracker's tables in Grist
 - **Step 2** ✎ Write the day-rate formula in Python
-- **Step 3** ✎ Copy the file when the quarter closes
+- **Step 3** ✎ Download the Grist document when the quarter closes
 - **[Fact](../shared.md#grist-is-a-spreadsheet-database-with-r-85ba4494)** Grist is a spreadsheet-database with real Python formulas, stored as a SQLite file you can copy.
 
 ### Chapter 9
 
 - **[Chapter title](../shared.md#your-turn-f2d14573)** Your turn
 
-#### 26 · Family · 6:06–6:14
+#### 26 · Family · 6:11–6:19
 
-`outro-street` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=bgfamily&family=brennan-hollin&beat=outro-street) · Camera on street · Caption at 6:06 · Film cut
+`outro-street` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=bgfamily&family=brennan-hollin&beat=outro-street) · Camera on street · Caption at 6:11 · Film cut
 
 - **Headline** ✎ Two studies behind the picket fence
-- **Caption** ✎ John keeps his code and Sally keeps her client records on the same Companion Core downstairs.
+- **Caption** ✎ Client records, code and family music share the same Companion Core downstairs. Both studies keep work close to home.
 
 ## Closing
 
-- **Closing line** ✎ Your client records, code and family music can run on a Companion Core at home. Browse the Companion Hub store and pick your first apps.
+- **Closing line** ✎ Keep your client records, code and family music on a Companion Core at home. Explore it for your own household.
 - **[Button](../shared.md#core-cta)** See Companion Core
 
 https://ci.computer/core
-
-## Previous film captions
-
-Original subtitle track · `captions.6588d764d2.vtt` · Kept for comparison.
-
-- **00:00:04.520 – 00:00:08.402** John plugs it in, and Steve presses the button.
-- **00:00:08.402 – 00:00:13.200** The Core wakes and opens a Wi-Fi network of its own.
-- **00:00:13.620 – 00:00:18.567** Sally joins the network the Core opened from her phone's Wi-Fi settings.
-- **00:00:18.567 – 00:00:21.500** Next she chooses the home network.
-- **00:00:21.920 – 00:00:25.396** Sally greets Juniper, the agent the family named.
-- **00:00:25.396 – 00:00:29.470** The answer comes from the Core in the Study downstairs.
-- **00:00:29.470 – 00:00:31.635** Juniper · Good morning, Sally. Juniper here.
-- **00:00:31.635 – 00:00:32.950** Juniper · What first?
-- **00:00:33.420 – 00:00:36.647** When Steve cancelled his cloud gaming plan,
-- **00:00:36.647 – 00:00:39.866** his library stayed put on his Valve account.
-- **00:00:39.866 – 00:00:44.900** Steam Headless now runs the session on the Core in the Study.
-- **00:00:45.370 – 00:00:50.832** Three years of Jean's school notes leave a hosted notes app for Obsidian.
-- **00:00:50.832 – 00:00:54.850** They are plain Markdown files on the Core now.
-- **00:00:55.270 – 00:00:58.865** Juniper drafts three follow-ups in the client's
-- **00:00:58.865 – 00:01:02.088** record in Twenty, and Sally reads each one.
-- **00:01:02.088 – 00:01:06.020** The record sits on the Core, not in a hosted CRM.
-- **00:01:06.020 – 00:01:08.700** Juniper · Drafted. Please read each first.
-- **00:01:09.120 – 00:01:14.278** John's last laptop died with a side project's only copy on it.
-- **00:01:14.278 – 00:01:20.600** Code Server puts VS Code in a browser tab, with the files on the Core.
-- **00:01:21.020 – 00:01:24.397** Client records, code, music and homework run on
-- **00:01:24.397 – 00:01:28.500** one Companion Core, in a cottage with two studies.
-- **00:01:29.270 – 00:01:35.094** Your client records, code and family music can run on a Companion Core at home.
-- **[00:01:35.094 – 00:01:39.186](../shared.md#browse-the-companion-hub-store-and-pic-b26d2eb7)** Browse the Companion Hub store and pick your first apps.
-- **[00:01:39.186 – 00:01:41.150](../shared.md#signoff-text)** UnCloud your life.
 
 ## Short film
 
 - 0:00 · Stop 03 · Plug it in
 - 0:09 · Stop 04 · Sally's phone finds the Core
-- 0:17 · Stop 06 · Juniper answers from downstairs
-- 0:29 · Stop 07 · Steve’s game on the TV
-- 0:44 · Stop 10 · Three years of school notes
-- 0:54 · Stop 14 · Three follow-ups after a client call
-- 1:07 · Stop 18 · Where John keeps his code
-- 1:19 · Stop 26 · Two studies behind the picket fence
+- 0:17 · Stop 06 · A first greeting from downstairs
+- 0:28 · Stop 07 · Steve’s game on the TV
+- 0:42 · Stop 10 · Three years of school notes
+- 0:52 · Stop 14 · Three follow-ups after a client call
+- 1:05 · Stop 18 · Where John keeps his code
+- 1:17 · Stop 26 · Two studies behind the picket fence
 
 ## Social videos
 
@@ -513,10 +479,13 @@ Current short scripts from the tour. Previously rendered videos may have differe
 
 ### brennan-hollin-scene-01-living-session
 
-16.3s · living-session
+15.0s · living-session
 
 - **Hook** Steve’s game on the TV
-- **Caption 1** Steve signs into Steam to play a game he owns. Steam Headless runs it on the Core downstairs. Steve plays in the TV’s browser.
+- **Caption 1** With a compatible TV browser, Steve can stream an owned game through Steam Headless. The Core runs the session downstairs.
+- **[Note 1](../shared.md#steam-needs-a-valve-account-588d62f9)** Steam needs a Valve account.
+- **[Caption 1 chip](../shared.md#steam-headless-c8535ac6)** Steam Headless
+- **[Caption 1 chip](../shared.md#alternative-to-geforce-now-1f225b21)** alternative to GeForce Now
 - **[Chip](../shared.md#steam-headless-c8535ac6)** Steam Headless
 - **[Chip](../shared.md#alternative-to-geforce-now-1f225b21)** alternative to GeForce Now
 - **[End card](../shared.md#buy-companion-core-93138143)** Buy Companion Core
@@ -534,6 +503,8 @@ ci.computer/core
 
 - **Hook** Three years of school notes
 - **Caption 1** Jean’s school notes used to live in Notion. She opens them in Obsidian. Three years in one folder on the Core.
+- **[Caption 1 chip](../shared.md#obsidian-9db22d41)** Obsidian
+- **[Caption 1 chip](../shared.md#alternative-to-notion-a122890a)** alternative to Notion
 - **[Chip](../shared.md#obsidian-9db22d41)** Obsidian
 - **[Chip](../shared.md#alternative-to-notion-a122890a)** alternative to Notion
 - **[End card](../shared.md#download-companion-9135e363)** Download Companion
@@ -547,10 +518,12 @@ ci.computer/download
 
 ### brennan-hollin-scene-03-office-follow
 
-15.9s · office-follow
+15.0s · office-follow
 
 - **Hook** Three follow-ups after a client call
-- **Caption 1** Juniper drafts three follow-ups from Sally’s list in Twenty. Sally reads each one before keeping it in the client’s record on the Core.
+- **Caption 1** The agent prepares three follow-ups from Sally’s notes. Sally checks each before saving it in Twenty with the client record.
+- **[Caption 1 chip](../shared.md#twenty-2d4cf62b)** Twenty
+- **[Caption 1 chip](../shared.md#alternative-to-salesforce-140ff872)** alternative to Salesforce
 - **[Chip](../shared.md#twenty-2d4cf62b)** Twenty
 - **[Chip](../shared.md#alternative-to-salesforce-140ff872)** alternative to Salesforce
 - **[End card](../shared.md#buy-companion-core-93138143)** Buy Companion Core
@@ -569,6 +542,9 @@ ci.computer/core
 
 - **Hook** Where John keeps his code
 - **Caption 1** John lost a project when his laptop died. Now he uses Code Server to open VS Code in a browser, with his files on the Core.
+- **Note 1** Installing extensions uses the internet.
+- **[Caption 1 chip](../shared.md#code-server-b2338833)** Code Server
+- **[Caption 1 chip](../shared.md#alternative-to-vs-code-8396fa0e)** alternative to VS Code
 - **[Chip](../shared.md#code-server-b2338833)** Code Server
 - **[Chip](../shared.md#alternative-to-vs-code-8396fa0e)** alternative to VS Code
 - **[End card](../shared.md#download-companion-9135e363)** Download Companion
@@ -586,6 +562,8 @@ ci.computer/download
 
 - **Hook** Steve builds the porch in blocks
 - **Caption 1** Steve's model of the wisteria porch sat in a MagicaVoxel file on one PC. Now he builds it block by block in Blockbench, in a browser tab.
+- **[Caption 1 chip](../shared.md#blockbench-ae590c27)** Blockbench
+- **[Caption 1 chip](../shared.md#alternative-to-magicavoxel-c14b5138)** alternative to MagicaVoxel
 - **[Chip](../shared.md#blockbench-ae590c27)** Blockbench
 - **[Chip](../shared.md#alternative-to-magicavoxel-c14b5138)** alternative to MagicaVoxel
 - **[End card](../shared.md#buy-companion-core-93138143)** Buy Companion Core
@@ -603,6 +581,8 @@ ci.computer/core
 
 - **Hook** A third draft for the fair
 - **Caption 1** In the glass lounge, Jean opens her school fair poster in Penpot. She saves the third draft on the family Core.
+- **[Caption 1 chip](../shared.md#penpot-3540428c)** Penpot
+- **[Caption 1 chip](../shared.md#alternative-to-figma-bf746094)** alternative to Figma
 - **[Chip](../shared.md#penpot-3540428c)** Penpot
 - **[Chip](../shared.md#alternative-to-figma-bf746094)** alternative to Figma
 - **[End card](../shared.md#download-companion-9135e363)** Download Companion
@@ -616,10 +596,12 @@ ci.computer/download
 
 ### brennan-hollin-scene-07-kitchen-demo
 
-16.7s · kitchen-demo
+15.9s · kitchen-demo
 
 - **Hook** John's college band plays at lunch
-- **Caption 1** Steve finds his dad's old demo disc. He streams a copy from the Core through mStream in the kitchen. John hears it from the study.
+- **Caption 1** Steve finds his dad’s old demo disc. He streams a ripped copy through mStream in the kitchen. John hears it from the study.
+- **[Caption 1 chip](../shared.md#mstream-cffb7011)** mStream
+- **[Caption 1 chip](../shared.md#alternative-to-apple-music-726946dc)** alternative to Apple Music
 - **[Chip](../shared.md#mstream-cffb7011)** mStream
 - **[Chip](../shared.md#alternative-to-apple-music-726946dc)** alternative to Apple Music
 - **[End card](../shared.md#buy-companion-core-93138143)** Buy Companion Core
@@ -637,6 +619,8 @@ ci.computer/core
 
 - **Hook** One proposal at either desk
 - **Caption 1** Sally used to email herself the latest proposal. Now she opens the same file on the Core in LibreOffice from either desk.
+- **[Caption 1 chip](../shared.md#libreoffice-4aa3f3b3)** LibreOffice
+- **[Caption 1 chip](../shared.md#alternative-to-microsoft-office-0bca5616)** alternative to Microsoft Office
 - **[Chip](../shared.md#libreoffice-4aa3f3b3)** LibreOffice
 - **[Chip](../shared.md#alternative-to-microsoft-office-0bca5616)** alternative to Microsoft Office
 - **[End card](../shared.md#download-companion-9135e363)** Download Companion
@@ -650,10 +634,17 @@ ci.computer/download
 
 ### brennan-hollin-scene-09-office-intake
 
-15.1s · office-intake
+23.2s · office-intake → office-renewals
 
 - **Hook** Sally’s checklist for new clients
-- **Caption 1** Sally turns her new-client checklist into an n8n workflow on the Core. She starts it herself each time a client joins.
+- **Caption 1** Sally starts her new-client checklist in n8n on the Core. She checks each result before moving on.
+- **Note 1** Connected services may send data outside the Core.
+- **[Caption 1 chip](../shared.md#n8n-636396f0)** n8n
+- **[Caption 1 chip](../shared.md#alternative-to-zapier-e076ea1f)** alternative to Zapier
+- **Caption 2** A domain renewal nearly slips past Sally. She lists the practice’s paid tools in Wallos and checks the upcoming dates.
+- **[Note 2](../shared.md#wallos-fetches-service-logos-from-outs-613d1ed0)** Wallos fetches service logos from outside.
+- **[Caption 2 chip](../shared.md#wallos-f7e32d46)** Wallos
+- **[Caption 2 chip](../shared.md#alternative-to-rocket-money-1d61c4e9)** alternative to Rocket Money
 - **[Chip](../shared.md#n8n-636396f0)** n8n
 - **[Chip](../shared.md#alternative-to-zapier-e076ea1f)** alternative to Zapier
 - **[End card](../shared.md#buy-companion-core-93138143)** Buy Companion Core
@@ -667,10 +658,13 @@ ci.computer/core
 
 ### brennan-hollin-scene-10-office-renewals
 
-17.5s · office-renewals
+15.0s · office-renewals
 
 - **Hook** Sally nearly misses a domain renewal
-- **Caption 1** A domain renewal nearly slips past Sally, so she lists every tool her practice still pays for. Wallos holds the list and reminds her before each renewal.
+- **Caption 1** A domain renewal nearly slips past Sally. She lists the practice’s paid tools in Wallos and checks the upcoming dates.
+- **[Note 1](../shared.md#wallos-fetches-service-logos-from-outs-613d1ed0)** Wallos fetches service logos from outside.
+- **[Caption 1 chip](../shared.md#wallos-f7e32d46)** Wallos
+- **[Caption 1 chip](../shared.md#alternative-to-rocket-money-1d61c4e9)** alternative to Rocket Money
 - **[Chip](../shared.md#wallos-f7e32d46)** Wallos
 - **[Chip](../shared.md#alternative-to-rocket-money-1d61c4e9)** alternative to Rocket Money
 - **[End card](../shared.md#download-companion-9135e363)** Download Companion
@@ -686,10 +680,10 @@ ci.computer/download
 
 ### Ad · Sally
 
-office-follow · 15.866666666666667s
+office-follow · 15s
 
 - **Hook** Three follow-ups after a client call
-- **Caption 1** Juniper drafts three follow-ups from Sally’s list in Twenty. Sally reads each one before keeping it in the client’s record on the Core.
+- **Caption 1** The agent prepares three follow-ups from Sally’s notes. Sally checks each before saving it in Twenty with the client record.
 - **[Chip](../shared.md#twenty-2d4cf62b)** Twenty
 - **[Chip](../shared.md#alternative-to-salesforce-140ff872)** alternative to Salesforce
 - **[Button](../shared.md#core-cta)** See Companion Core
@@ -708,6 +702,7 @@ study-code · 17.066666666666666s
 
 - **Hook** Where John keeps his code
 - **Caption 1** John lost a project when his laptop died. Now he uses Code Server to open VS Code in a browser, with his files on the Core.
+- **On-card note** Installing extensions uses the internet.
 - **[Chip](../shared.md#code-server-b2338833)** Code Server
 - **[Chip](../shared.md#alternative-to-vs-code-8396fa0e)** alternative to VS Code
 - **[Button](../shared.md#core-cta)** See Companion Core
@@ -721,10 +716,11 @@ https://ci.computer/core
 
 ### Ad · Steve
 
-living-session · 16.266666666666666s
+living-session · 15s
 
 - **Hook** Steve’s game on the TV
-- **Caption 1** Steve signs into Steam to play a game he owns. Steam Headless runs it on the Core downstairs. Steve plays in the TV’s browser.
+- **Caption 1** With a compatible TV browser, Steve can stream an owned game through Steam Headless. The Core runs the session downstairs.
+- **[On-card note](../shared.md#steam-needs-a-valve-account-588d62f9)** Steam needs a Valve account.
 - **[Chip](../shared.md#steam-headless-c8535ac6)** Steam Headless
 - **[Chip](../shared.md#alternative-to-geforce-now-1f225b21)** alternative to GeForce Now
 - **[Button](../shared.md#core-cta)** See Companion Core

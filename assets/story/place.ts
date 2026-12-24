@@ -112,6 +112,8 @@ export type PlaceInput = {
    * `variants` are offered (the live tour), off for the lone `card` of a legacy call (the film's canvases), which is then placed in the twelve slots it always had.
    */
   edge?: boolean;
+  /** Live desktop focus cards stay on the safe left/right screen edge; legacy film calls can retain subject-adjacent slots. */
+  edgeOnly?: boolean;
 };
 export type PlaceOut = {
   slot: Slot; mode: 'card' | 'sheet'; rect: Rect;
@@ -219,8 +221,9 @@ export function placePopup(inp: PlaceInput): Placed {
     // the side of the frame the anchor is on decides the side of it the card prefers (the schema's `side` is the anchor's third)
     const anchorLeft = inp.side === 'left' ? true : inp.side === 'right' ? false : focus ? cx(focus) < vw / 2 : null;
     SLOTS.forEach((slot, order) => {
+      if (inp.edgeOnly && !['tl', 'tr', 'bl', 'br', 'l', 'r'].includes(slot)) return;
       if (!F && !(slot === 'tl' || slot === 'tr' || slot === 'bl' || slot === 'br')) return;   // nothing to sit beside: a corner
-      if ((slot === 'l' || slot === 'r') && !panelish) return;                                  // (the edge slots are for a panel; a small card hugs the subject)
+      if ((slot === 'l' || slot === 'r') && !panelish && !inp.edgeOnly) return;                 // edge-only cards may use the sides at every offered width
       const r0 = cand(slot), r = clamp(r0), m = measure(r);
       let score = 0;
       // clamping into the safe area moved the card: a slot that had to be shoved is worth less

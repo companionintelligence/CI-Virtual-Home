@@ -32,8 +32,8 @@ function completed(id: HouseId, body: HTMLElement) {
       return Array.from(body.querySelectorAll<HTMLInputElement>('input[type="range"]')).some(i => i.value !== i.defaultValue);
     case 'studio-loft': return !!body.querySelector('.ci-demo-loft[data-choice]');
     case 'seraphine': {
-      const titles = body.querySelectorAll('details summary strong');
-      return titles.length === 2 && Array.from(titles).every(title => title.textContent === 'Piano tuning');
+      const results = body.querySelectorAll<HTMLDetailsElement>('.demo-receipts details');
+      return results.length === 3 && Array.from(results).every(result => result.querySelector('strong')?.textContent === 'Piano tuning');
     }
   }
 }

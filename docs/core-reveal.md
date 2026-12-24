@@ -1,6 +1,6 @@
-# Seraphine Core reveal
+# Winthrop Core reveal
 
-This optional six-second portrait shot lifts Seraphine’s roofs, descends through the exposed library and settles on the Companion Core. The desk sits outside the upper floor’s footprint. The camera path is specific to this house.
+This optional six-second portrait shot lifts Winthrop’s roofs, descends through the exposed library and settles on the Companion Core. The desk sits outside the upper floor’s footprint. The camera path is specific to this house.
 
 Run from a built checkout with Node 22.15+, the project dependencies, generated `assets/*.js` modules and Playwright Chromium available. The script serves the checkout on loopback and creates a fresh `core-reveal-*` folder under `--out` or the system temporary directory. It prints the folder path.
 

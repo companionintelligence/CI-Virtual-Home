@@ -390,12 +390,12 @@
             {
               "type": "wall-hanging",
               "at": [
-                3.073,
-                0.28
+                3.078,
+                -0.35
               ],
               "rot": 90,
               "w": 0.77,
-              "y": 1.831,
+              "y": 1.829,
               "src": "compose@1"
             },
             {
@@ -459,7 +459,8 @@
             "z": -5,
             "w": 9,
             "d": 9.3
-          }
+          },
+          "items": []
         }
       ]
     },
@@ -876,7 +877,21 @@
             "kind": "paint",
             "color": "#ede4cf"
           },
-          "items": [],
+          "items": [
+            {
+              "type": "wall-art",
+              "artStyle": "city-blocks",
+              "w": 0.34,
+              "h": 0.42,
+              "src": "art@1",
+              "at": [
+                0.575,
+                0.222
+              ],
+              "rot": 180,
+              "y": 1.619
+            }
+          ],
           "lock": true
         },
         {
@@ -897,11 +912,11 @@
               "type": "gallery-wall",
               "at": [
                 -2.25,
-                -1.13
+                -1.122
               ],
               "rot": 0,
               "w": 1.4,
-              "y": 1.45
+              "y": 1.379
             }
           ]
         },
@@ -961,6 +976,19 @@
               "w": 1.5,
               "d": 1,
               "color": "#c9bb9c"
+            },
+            {
+              "type": "wall-art",
+              "artStyle": "tidal-lines",
+              "w": 0.74,
+              "h": 0.56,
+              "src": "art@1",
+              "at": [
+                -5.912,
+                -0.415
+              ],
+              "rot": 90,
+              "y": 1.549
             },
             {
               "type": "desk-lamp",
@@ -1053,13 +1081,26 @@
             {
               "type": "framed-print",
               "at": [
-                -5.9,
+                -5.912,
                 0.95
               ],
               "rot": 90,
-              "y": 1.45,
+              "y": 1.429,
               "w": 0.7,
               "motif": "botanical"
+            },
+            {
+              "type": "wall-art",
+              "artStyle": "stone-balance",
+              "w": 0.74,
+              "h": 0.56,
+              "src": "art@1",
+              "at": [
+                -1.678,
+                1.31
+              ],
+              "rot": 270,
+              "y": 1.549
             },
             {
               "type": "tray-vignette",
@@ -1147,6 +1188,19 @@
               "color": "#728f6a",
               "y": 0.75,
               "src": "compose@1"
+            },
+            {
+              "type": "wall-art",
+              "artStyle": "sun-study",
+              "w": 0.74,
+              "h": 0.56,
+              "src": "art@1",
+              "at": [
+                -1.522,
+                1.31
+              ],
+              "rot": 90,
+              "y": 1.549
             },
             {
               "type": "centerpiece",
@@ -1475,6 +1529,19 @@
               ],
               "color": "#6484af",
               "src": "compose@1"
+            },
+            {
+              "type": "wall-art",
+              "artStyle": "paper-cut",
+              "w": 0.74,
+              "h": 0.56,
+              "src": "art@1",
+              "at": [
+                -5.145,
+                -1.278
+              ],
+              "rot": 180,
+              "y": 1.549
             }
           ],
           "lock": true
@@ -1538,14 +1605,14 @@
             {
               "type": "canvas-art",
               "at": [
-                -2.927,
-                -3.12
+                -2.922,
+                -2.32
               ],
               "rot": 90,
               "w": 0.55,
               "h": 0.341,
               "motif": "animal",
-              "y": 2.121,
+              "y": 1.658,
               "src": "compose@1"
             },
             {
@@ -2112,7 +2179,8 @@
             "z": -5,
             "w": 9,
             "d": 9.3
-          }
+          },
+          "items": []
         },
         {
           "no": "16",

@@ -1,0 +1,15 @@
+{
+  "edition": "Batch 08 copy updated 2026-12-19",
+  "sourceHashes": {
+    "content/families/rademaker.json": "b60b533b87452bcebcea81b51ed4ff6969e04a876a9dccc4b25d8b238a18bde0"
+  },
+  "beforeSourceHashes": {
+    "content/families/rademaker.json": "701379cb5f476fc333dcc672387ebd619e483ac0f2b863f4e6552853da0011c0",
+    "content/families/rademaker.bake.json": "82990662609fb8e455f8888e232a860dc9dbe9a3b0504b871a2c4e3cb0cc9c32"
+  },
+  "houseFilesChecked": 73,
+  "verification": "verification.json",
+  "scriptPlans": "script-snapshot.json",
+  "historicalAudit": "/home/liam/devel/ci/CI-Virtual-Home/reference/story/family-audit-batch-08-2026-12-18",
+  "previousPacket": "../Archive/before-batch-08-copy-update-2026-12-19.tar.gz"
+}

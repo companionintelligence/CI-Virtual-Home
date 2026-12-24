@@ -17,24 +17,18 @@ Script source `content/families-retired/dufresne.json`
 
 - **Work** shop owner, customers and books
 
-**Margaux** · Hermes
+**Agent** · Hermes
 
 - **Job** Drafts pickup notes and parts orders from what Solange texts it.
-- **[Trait 1](../shared.md#brisk-201cd0cd)** brisk
-- **[Trait 2](../shared.md#precise-704a1142)** precise
-- **Trait 3** direct
 - **Limits** Drafts only. Solange sends every message.
 
 ### Mathis · 26 · adult-child
 
 - **Work** bicycle and e-bike mechanic
 
-**Remy** · OpenClaw
+**Agent** · OpenClaw
 
 - **Job** Opens Baserow in its own browser and logs parts as they arrive.
-- **[Trait 1](../shared.md#curious-a9e7a8af)** curious
-- **[Trait 2](../shared.md#bright-a87b3e34)** bright
-- **[Trait 3](../shared.md#quick-22c72aa8)** quick
 - **Limits** Logs what Mathis reads out. He checks the list.
 
 ## Tour script
@@ -94,7 +88,7 @@ Script source `content/families-retired/dufresne.json`
 - **Headline** Margaux says hello
 - **Caption** Solange texts the agent she named Margaux. Margaux answers, and the Core is running.
 - **[Note](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
-- **Dialogue · Margaux** Hello, Solange. I am Margaux. Which note first?
+- **Dialogue · Agent** Hello, Solange. I am Margaux. Which note first?
 
 ### Chapter 2
 
@@ -169,7 +163,7 @@ Script source `content/families-retired/dufresne.json`
 
 - **Headline** Pickup notes, drafted
 - **Caption** Solange texts Margaux which bikes are ready. Margaux drafts a pickup note for each customer, and Solange reads and sends every one.
-- **Dialogue · Margaux** These are drafts. Please read each one before you send it.
+- **Dialogue · Agent** These are drafts. Please read each one before you send it.
 
 #### 14 · Solange
 
@@ -220,7 +214,7 @@ Script source `content/families-retired/dufresne.json`
 - **Caption** A pallet of brake pads arrives. Mathis reads out the part numbers, and Remy logs each one in Baserow in its own browser. Mathis checks the list.
 - **[Chip 1](../shared.md#baserow-5fe5c882)** Baserow
 - **[Chip 2](../shared.md#replaces-airtable-de89374b)** replaces Airtable
-- **Dialogue · Remy** Brake pads logged. Please check the list.
+- **Dialogue · Agent** Brake pads logged. Please check the list.
 
 #### 19 · Mathis
 

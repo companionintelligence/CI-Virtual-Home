@@ -1,0 +1,607 @@
+[
+  {
+    "family": "nwachukwu",
+    "id": "nwachukwu-01",
+    "priority": "P1",
+    "location": "members[].companion; ftue-hello; living-draft; kitchen-reply; dialogue; derived scene 08 and film",
+    "issue": "Two authored agents retain personal names and personality arrays. Names remain in the greeting title/body/self-introduction and two drafting bodies even though the UI may label agents generically. The existing operational jobs and human-send limits are sound.",
+    "recommendation": "Remove companion name and personality fields entirely. Use the person’s agent or the real product name in prose and remove the self-naming introduction. Preserve runtime, voice, memory, jobs/limits, human names, all stable IDs and attribution, and the installation/chat disclosures. Keep the literal biscuit wager; it is not an agent identity.",
+    "evidence": [
+      "content/families/nwachukwu.json:28",
+      "content/families/nwachukwu.json:31",
+      "content/families/nwachukwu.json:50",
+      "content/families/nwachukwu.json:53",
+      "content/families/nwachukwu.json:257",
+      "content/families/nwachukwu.json:262",
+      "content/families/nwachukwu.json:440",
+      "content/families/nwachukwu.json:568",
+      "reference/story/family-audit-batch-05-2026-12-18/script-snapshot.json:1010"
+    ]
+  },
+  {
+    "family": "nwachukwu",
+    "id": "nwachukwu-02",
+    "priority": "P2",
+    "location": "kids-reader capability/body; derived scene 05",
+    "issue": "The library is stated to live on the Core without specifying the selected storage source. The current Hub compose does enable the HTTP data source and OPDS and mounts uploads, so Core storage is supported. Selection, persisted books and the applicable installed-version sync licence remain unverified. Read-aloud itself is a supported premise, not an app mismatch.",
+    "recommendation": "Keep Chidi’s read-aloud chapter and the Kindle mapping. Scope the library to the family’s configured Core data source, with a concise note about selecting Docker storage and checking applicable sync licensing. Do not imply opening the web reader alone moves books to the Core, or invent a paid-reading requirement, DRM conversion or new storage service.",
+    "evidence": [
+      "content/families/nwachukwu.json:317",
+      "content/families/nwachukwu.json:338",
+      "content/story/catalog-apps.json:6481",
+      "../CI-Marketplace/apps/koodo-reader/docker-compose.json:12",
+      "../CI-Marketplace/apps/koodo-reader/docker-compose.json:16",
+      "../CI-Marketplace/apps/koodo-reader/docker-compose.json:36",
+      "../CI-Marketplace/apps/koodo-reader/docker-compose.json:43",
+      "reference/story/family-audit-batch-05-2026-12-18/script-snapshot.json:920",
+      "/home/liam/Desktop/Featured family script review/Batch 05 - 2026-12-18/screenshots/nwachukwu/frames.json:574"
+    ]
+  },
+  {
+    "family": "nwachukwu",
+    "id": "nwachukwu-03",
+    "priority": "P2",
+    "location": "living-backup; derived scene 07; backup author note",
+    "issue": "Local encrypted backups fit the task, but this household’s selected source folders, disk access and encryption job are unverified. The sibling compose declares only Duplicati state under /data, not the family-file source or backup-disk mount. Unlike the prior family, this body does not claim a disk is physically beside the visible Core.",
+    "recommendation": "Keep Ngozi’s first-Saturday routine and existing Backblaze comparison. Scope it to selected folders in her configured encrypted local backup, using a short note for accessible source/destination paths and the retained key. Do not imply installation protects every app automatically or offers the same offsite protection as a separate remote copy.",
+    "evidence": [
+      "content/families/nwachukwu.json:399",
+      "content/families/nwachukwu.json:409",
+      "content/families/nwachukwu.json:906",
+      "../CI-Marketplace/apps/duplicati/docker-compose.json:10",
+      "reference/story/family-audit-batch-05-2026-12-18/script-snapshot.json:980",
+      "/home/liam/Desktop/Featured family script review/Batch 05 - 2026-12-18/screenshots/nwachukwu/frames.json:736"
+    ]
+  },
+  {
+    "family": "nwachukwu",
+    "id": "nwachukwu-04",
+    "priority": "P2",
+    "location": "garden-camera; Frigate author note; derived scene 04; selected film camera beat",
+    "issue": "Frigate can record a configured compatible IP-camera stream, but this camera/feed, recording settings and retained clip are unverified. The hidden author note says the body names an IP camera and border-only view; the actual body and exact derived part do neither. The part note is null. No automatic squirrel-recognition claim is made, and an absent rendered camera is not proof no camera could be installed.",
+    "recommendation": "Keep the tomato mystery and local-recording purpose. Make Emeka’s review of recorded footage explicit and add a concise existing-card note requiring a compatible configured camera and recording storage. Correct the author note to match the actual wording. Keep Ring as the existing task comparison; do not promise model detection, accuracy, prevention, remote access or savings.",
+    "evidence": [
+      "content/families/nwachukwu.json:812",
+      "content/families/nwachukwu.json:829",
+      "content/families/nwachukwu.json:905",
+      "content/story/catalog-apps.json:1664",
+      "../CI-Marketplace/apps/frigate/docker-compose.json:6",
+      "../CI-Marketplace/apps/frigate/docker-compose.json:9",
+      "reference/story/family-audit-batch-05-2026-12-18/script-snapshot.json:890",
+      "/home/liam/Desktop/Featured family script review/Batch 05 - 2026-12-18/screenshots/nwachukwu/frames.json:1708",
+      "/home/liam/Desktop/Featured family script review/Batch 05 - 2026-12-18/screenshots/nwachukwu/22-desktop.jpg"
+    ]
+  },
+  {
+    "family": "nwachukwu",
+    "id": "nwachukwu-05",
+    "priority": "P3",
+    "location": "table-agenda followed by table-booking",
+    "issue": "The linked document task is sound, but the agenda is saved merely as a document before the next beat combines it in a PDF tool. Its PDF export and manual handoff are left implicit. The two packages do not declare a shared household-document mount. This is a clarity gap, not an explicit claim of automatic integration or a product failure.",
+    "recommendation": "Have Ngozi export the agenda as a PDF in table-agenda, then supply the agenda PDF and booking confirmation to Stirling-PDF, merge them in the desired order, download and send the result. Keep the existing apps, committee purpose, table and human-send action; mention only each beat’s declared app in that beat. A short handoff is sufficient.",
+    "evidence": [
+      "content/families/nwachukwu.json:719",
+      "content/families/nwachukwu.json:739",
+      "content/families/nwachukwu.json:756",
+      "../CI-Marketplace/apps/libreoffice/docker-compose.json:9",
+      "../CI-Marketplace/apps/stirling-pdf/docker-compose.json:10",
+      "/home/liam/Desktop/Featured family script review/Batch 05 - 2026-12-18/screenshots/nwachukwu/19-desktop.jpg",
+      "/home/liam/Desktop/Featured family script review/Batch 05 - 2026-12-18/screenshots/nwachukwu/20-mobile.jpg"
+    ]
+  },
+  {
+    "family": "nwachukwu",
+    "id": "nwachukwu-06",
+    "priority": "P3",
+    "location": "garden-trusses body",
+    "issue": "The source calls the outdoor surface a deck. The actual house/plan and inspected full frames show a ground-level brick patio, and the bake resolves the stable deck anchor role to type patio. The garden checklist and three-plant task themselves are sensible.",
+    "recommendation": "Use patio in the prose while preserving the deck anchor ID, camera and scene. Keep Emeka’s checklist and Chidi helping with string. No tomato model, canes or new prop interaction needs to be added.",
+    "evidence": [
+      "content/families/nwachukwu.json:867",
+      "content/houses/cutestarter.json:1757",
+      "content/houses/cutestarter.plan.json:1",
+      "content/families/nwachukwu.bake.json:33",
+      "/home/liam/Desktop/Featured family script review/Batch 05 - 2026-12-18/screenshots/nwachukwu/frames.json:1789",
+      "/home/liam/Desktop/Featured family script review/Batch 05 - 2026-12-18/screenshots/nwachukwu/23-mobile.jpg"
+    ]
+  },
+  {
+    "family": "nwachukwu",
+    "id": "nwachukwu-07",
+    "priority": "P2",
+    "location": "final author note about Chidi’s apps and privacy",
+    "issue": "The child-room examples are one Audiobookshelf beat, one Koodo Reader beat and one mStream beat; the note describes two Audiobookshelf beats. It also asserts no profile and no listening log without account/retention evidence. Audiobookshelf supports user progress and listening-session records. This is hidden source copy, not a privacy claim spoken by the whale-story excerpt, and it does not prove Chidi has his own account.",
+    "recommendation": "Correct the app description and retain the sound intent that Chidi has no agent and uses family-selected material. Remove the blanket no-log assurance or precisely scope it to a verified setup. Do not invent a child-access ban, require a new account, disable a useful progress feature, or change the warm listening story.",
+    "evidence": [
+      "content/families/nwachukwu.json:273",
+      "content/families/nwachukwu.json:311",
+      "content/families/nwachukwu.json:352",
+      "content/families/nwachukwu.json:908",
+      "content/story/catalog-apps.json:6397",
+      "../CI-Marketplace/apps/audiobookshelf/docker-compose.json:16"
+    ]
+  },
+  {
+    "family": "nwachukwu",
+    "id": "nwachukwu-08",
+    "priority": "P2",
+    "location": "closing.body versus closing.cta",
+    "issue": "The closing invites browsing the Companion Hub store and picking apps, but its sole See Companion Core button opens https://ci.computer/core. This is an invitation/destination mismatch even without a price or privacy claim. The separate biscuit/tomato outro is coherent.",
+    "recommendation": "End the closing body with an invitation to explore Companion Core for the household’s receipts, photos and stories. Preserve the exact CTA label and URL and the warm outro. Do not add another button or type the engine-added signoff into source.",
+    "evidence": [
+      "content/families/nwachukwu.json:889",
+      "content/families/nwachukwu.json:895",
+      "content/families/nwachukwu.json:897",
+      "content/families/nwachukwu.json:898"
+    ]
+  },
+  {
+    "family": "dekker",
+    "id": "dekker-01",
+    "priority": "P1",
+    "location": "Companion records; ftue-hello; dining-service; garden-seeds/pool; hidden notes; cut 04 and film",
+    "issue": "Two personal agent names and personality arrays remain, including self-naming greeting dialogue, four caption bodies and author notes. Generic rendered Agent labels do not remove those source identities.",
+    "recommendation": "Remove companion name/personality keys and all identity references in prose. Use 'the agent', retaining actual Hermes, OpenClaw and Companion Memory product names where permitted. Preserve runtime/voice/memory, bounded jobs/limits, human approvals, speaker/member IDs and stable beat IDs. Keep the named family setup.",
+    "evidence": [
+      "content/families/dekker.json:28",
+      "content/families/dekker.json:31",
+      "content/families/dekker.json:50",
+      "content/families/dekker.json:53",
+      "content/families/dekker.json:236",
+      "content/families/dekker.json:681",
+      "content/families/dekker.json:761",
+      "content/families/dekker.json:804",
+      "content/families/dekker.json:867",
+      "content/families/dekker.json:868",
+      "reference/story/family-audit-batch-05-2026-12-18/script-snapshot.json:314"
+    ]
+  },
+  {
+    "family": "dekker",
+    "id": "dekker-02",
+    "priority": "P2",
+    "location": "living-contacts; kitchen-diary; derived cut 05",
+    "issue": "The shared address book and school calendar are valid uses, but installation alone does not establish Contacts enablement/sharing, the Baikal calendar or compatible clients on both phones. The current captions leave those prerequisites implicit. These are setup questions, not contradictions between two different apps.",
+    "recommendation": "Briefly establish an already shared Nextcloud address book and configured contact clients. Describe the assembly entry through a calendar client connected to their Baikal calendar. Put unavoidable configuration in a concise note; keep the two distinct tasks and existing iCloud/Google Calendar mappings.",
+    "evidence": [
+      "content/families/dekker.json:324",
+      "content/families/dekker.json:578",
+      "../CI-Marketplace/apps/nextcloud/metadata/description.md:11",
+      "../CI-Marketplace/apps/nextcloud/docker-compose.json:6",
+      "../CI-Marketplace/apps/baikal/metadata/description.md:8",
+      "../CI-Marketplace/apps/baikal/metadata/description.md:12",
+      "reference/story/family-audit-batch-05-2026-12-18/script-snapshot.json:342"
+    ]
+  },
+  {
+    "family": "dekker",
+    "id": "dekker-03",
+    "priority": "P2",
+    "location": "kitchen-loaf; author timer note; derived cut 10",
+    "issue": "Willem's authored workflow is a sensible timer example; nothing claims an oven sensor. Timely delivery to Greet's unspecified phone still requires a configured trigger, ntfy topic/subscription and client notification path. The package's iOS relay is blank by default, so a universal instant/local phone-delivery claim would be unsupported.",
+    "recommendation": "Keep Greet gardening while bread bakes and Willem's configured reminder. Make the timer trigger clear and, if needed, add a short note about the connected phone's notification settings. Verify the actual delivery path separately; do not invent a phone OS, oven integration or no-cloud push guarantee.",
+    "evidence": [
+      "content/families/dekker.json:543",
+      "content/families/dekker.json:870",
+      "../CI-Marketplace/apps/n8n/docker-compose.json:5",
+      "../CI-Marketplace/apps/ntfy/config.json:42",
+      "../CI-Marketplace/apps/ntfy/config.json:45",
+      "../CI-Marketplace/apps/ntfy/docker-compose.json:39",
+      "../CI-Marketplace/apps/ntfy/metadata/description.md:6",
+      "reference/story/family-audit-batch-05-2026-12-18/script-snapshot.json:492"
+    ]
+  },
+  {
+    "family": "dekker",
+    "id": "dekker-04",
+    "priority": "P3",
+    "location": "Joris chapter title; joris-bees pose; author location/legacy-copy notes",
+    "issue": "The chapter labels all three school/listening stops 'Joris in the guest room'. The audiobook/honey views use the guest room, but the bee-project bake and full frame 12 face the primary bedroom's sleigh bed. The bee caption itself does not claim a guest-room location. Notes also wrongly put Audiobookshelf on a couch and claim obsolete rented-storage/photo-cloud lines are used.",
+    "recommendation": "Use a location-neutral chapter title such as 'Joris's stories and schoolwork', preserving the existing shots and factual caption. Correct the audiobook annotation to the guest bed, acknowledge the bee shot's actual setting where needed, and remove stale claims about absent pricing lines. Do not add a desk, tablet, new household fact or relocated scene.",
+    "evidence": [
+      "content/families/dekker.json:89",
+      "content/families/dekker.json:436",
+      "content/families/dekker.json:865",
+      "content/families/dekker.json:870",
+      "content/families/dekker.bake.json:20",
+      "content/families/dekker.bake.json:22",
+      "content/houses/onestory.json:1617",
+      "content/houses/onestory.json:1811",
+      "content/houses/onestory.plan.json:1",
+      "/home/liam/Desktop/Featured family script review/Batch 05 - 2026-12-18/screenshots/dekker/frames.json:888"
+    ]
+  },
+  {
+    "family": "dekker",
+    "id": "dekker-05",
+    "priority": "P2",
+    "location": "living-album source note; author notes; cut 01, Greet ad and selected film",
+    "issue": "An author note says the Immich beat carries the slow-first-start disclosure, but living-album has no popup.note. The current cut also explicitly has note:null, and the full desktop card shows no such note. This is a source omission, not a renderer losing an existing qualification. Greet's already moved album is otherwise a sound premise.",
+    "recommendation": "Add the concise catalog startup note to the authored Immich card and reconcile the author annotation. Preserve the already imported album and Google Photos photo-task comparison; do not imply automatic migration of every album/history item. Parent can regenerate the inherited cut/ad/film metadata from source.",
+    "evidence": [
+      "content/families/dekker.json:290",
+      "content/families/dekker.json:869",
+      "content/story/catalog-apps.json:1001",
+      "reference/story/family-audit-batch-05-2026-12-18/script-snapshot.json:224",
+      "content/story/ads.json:2162",
+      "/home/liam/Desktop/Featured family script review/Batch 05 - 2026-12-18/screenshots/dekker/frames.json:483"
+    ]
+  },
+  {
+    "family": "dekker",
+    "id": "dekker-06",
+    "priority": "P2",
+    "location": "garden-seeds browser/list handoff and Greet's operational job/limits",
+    "issue": "The browser can prepare a basket, and Greet already checks and pays. Reading her private Jotty list in the agent's isolated browser presumes she supplied access or the choices; this household access/session and shop behavior were not verified. The package's browser capability is not evidence of an automatic Jotty integration.",
+    "recommendation": "After removing the personal agent name, make Greet opening/providing the Jotty list or supplying its seed choices explicit. Keep basket preparation in the browser and Greet's review/payment. Scope the operational job/limits to that errand and retain the website-internet note; no new API integration, account access or automatic checkout.",
+    "evidence": [
+      "content/families/dekker.json:52",
+      "content/families/dekker.json:61",
+      "content/families/dekker.json:761",
+      "content/families/dekker.json:868",
+      "../CI-Marketplace/apps/ci-openclaw/metadata/description.md:16",
+      "../CI-Marketplace/apps/ci-openclaw/docker-compose.json:6",
+      "/home/liam/Desktop/Featured family script review/Batch 05 - 2026-12-18/screenshots/dekker/frames.json:1536"
+    ]
+  },
+  {
+    "family": "dekker",
+    "id": "dekker-07",
+    "priority": "P2",
+    "location": "closing.body and actual CTA",
+    "issue": "The closing invites browsing the Companion Hub store, while its button says See Companion Core and opens the Core hardware page. This is a confirmed copy/destination mismatch, independent of any price/privacy claim.",
+    "recommendation": "End with an invitation to see how Companion Core fits the family's paperwork, pictures and lists. Preserve the CTA label/URL and leave the signoff to the engine; app exploration remains available through existing app links.",
+    "evidence": [
+      "content/families/dekker.json:858",
+      "content/families/dekker.json:860",
+      "content/families/dekker.json:861"
+    ]
+  },
+  {
+    "family": "watanabe",
+    "id": "watanabe-01",
+    "priority": "P1",
+    "location": "Three companion records; ftue-hello; living-caption; emi-issue; kitchen-pickles; inherited scene-07 and film greeting",
+    "issue": "Three personal agent identities/personality arrays remain, and four stops repeat their names, including a self-naming spoken greeting. Generic rendered agent badges do not remove those visible and hidden authored personas.",
+    "recommendation": "Remove companion name/personality fields and every digital personal-name reference in titles, bodies, dialogue and hidden prose. Use an operational agent reference or Hermes as the real software name. Preserve human names, product names, IDs, runtime/voice/memory, supplied inputs, bounded jobs and human check/save/file limits. Keep family participation and the existing interactions.",
+    "evidence": [
+      "content/families/watanabe.json:28",
+      "content/families/watanabe.json:31",
+      "content/families/watanabe.json:50",
+      "content/families/watanabe.json:53",
+      "content/families/watanabe.json:72",
+      "content/families/watanabe.json:75",
+      "content/families/watanabe.json:288",
+      "content/families/watanabe.json:293",
+      "content/families/watanabe.json:447",
+      "content/families/watanabe.json:716",
+      "content/families/watanabe.json:795",
+      "reference/story/family-audit-batch-05-2026-12-18/script-snapshot.json:2697"
+    ]
+  },
+  {
+    "family": "watanabe",
+    "id": "watanabe-02",
+    "priority": "P2",
+    "location": "nursery-light capability/body/author note; scene-09",
+    "issue": "The globe lamp exists, but coming up warm at seven requires a compatible controllable bulb, an integration with that capability and a configured automation. The app itself can work without a cloud account; that statement does not establish the lamp's integration or local path. The author note partly scopes the hardware, but the standalone body is more definite.",
+    "recommendation": "Keep Yoshiko's morning-light purpose and the actual lamp. Scope the action to a connected compatible lamp and a configured local automation, with a short on-card note if needed. Keep pairing, color-temperature support, schedule and account dependencies under Verify; do not add a hub, radio stick, new prop or universal cloud-free guarantee.",
+    "evidence": [
+      "content/families/watanabe.json:549",
+      "content/families/watanabe.json:565",
+      "content/families/watanabe.json:984",
+      "/home/liam/devel/ci/CI-Marketplace/apps/home-assistant/config.json:18",
+      "/home/liam/devel/ci/CI-Marketplace/apps/home-assistant/docker-compose.json:15",
+      "/home/liam/devel/ci/CI-Marketplace/apps/home-assistant/docker-compose.json:29",
+      "reference/story/family-audit-batch-05-2026-12-18/script-snapshot.json:2755",
+      "/home/liam/Desktop/Featured family script review/Batch 05 - 2026-12-18/screenshots/watanabe/frames.json:969"
+    ]
+  },
+  {
+    "family": "watanabe",
+    "id": "watanabe-03",
+    "priority": "P2",
+    "location": "emi-copies capability/body",
+    "issue": "Recovering the earlier quiz recordings is a sensible backup use, but the default Duplicati package exposes only configuration storage, not the original recordings or the claimed separate disk. The story assumes a successful earlier backup and accessible destination without identifying that additional setup. This is a packaging/configuration gap, not proof Duplicati cannot restore local files.",
+    "recommendation": "Retain Emi's restore and the separate-disk premise, qualified by a concise note that the recordings and destination disk must be accessible to the configured backup job. Scope the capability to the configured backup rather than implying files necessarily leave the Core. Keep source access, destination mapping, retained backup and restoration under Verify; no server/package change is authorized by this audit.",
+    "evidence": [
+      "content/families/watanabe.json:741",
+      "content/families/watanabe.json:753",
+      "/home/liam/devel/ci/CI-Marketplace/apps/duplicati/config.json:14",
+      "/home/liam/devel/ci/CI-Marketplace/apps/duplicati/docker-compose.json:10",
+      "/home/liam/Desktop/Featured family script review/Batch 05 - 2026-12-18/screenshots/watanabe/frames.json:1374"
+    ]
+  },
+  {
+    "family": "watanabe",
+    "id": "watanabe-04",
+    "priority": "P2",
+    "location": "nursery-list; kitchen-boiler; scene-10",
+    "issue": "Jotty supports sharing, and Memos distinguishes private from shared/visible notes. Yoshiko seeing Emi's checklist and Haruo reading Yoshiko's instructions require deliberate access. Neither is a product mismatch, but the current bodies leave the shared scope implicit; they should not imply every personal note is automatically household-wide.",
+    "recommendation": "Call the nursery checklist shared with Yoshiko and the boiler note shared with Haruo, using ordinary family language or a concise access note. Verify the actual accounts/access separately. Preserve Sora as the baby context and Emi as the adult operator; do not change attribution, demand a baby account or publish all notes to make the example work.",
+    "evidence": [
+      "content/families/watanabe.json:597",
+      "content/families/watanabe.json:881",
+      "content/families/watanabe.json:982",
+      "/home/liam/devel/ci/CI-Marketplace/apps/jotty/config.json:14",
+      "/home/liam/devel/ci/CI-Marketplace/apps/jotty/docker-compose.json:17",
+      "/home/liam/devel/ci/CI-Marketplace/apps/memos/config.json:13",
+      "reference/story/family-audit-batch-05-2026-12-18/script-snapshot.json:2785",
+      "/home/liam/Desktop/Featured family script review/Batch 05 - 2026-12-18/screenshots/watanabe/frames.json:1050"
+    ]
+  },
+  {
+    "family": "watanabe",
+    "id": "watanabe-05",
+    "priority": "P2",
+    "location": "kenji-bridge; scene-08; Excalidraw metadata/package boundary",
+    "issue": "The school drawing and Haruo's measurements fit. 'The board is served from the Core' can nevertheless conflate the served application with a saved server-side board. Metadata points to Excalidraw Persist, while the inspected compose runs the frontend and room service rather than the documented persistence server. Household session, save path and deployed variant are unverified.",
+    "recommendation": "Keep Kenji and Haruo drawing together beside the toy box. Say the Excalidraw app runs from the Core, or simply retain the drawing action, without claiming durable server storage. Verify the deployed variant and save/export behavior before asserting persistence or automatic cross-device restoration. Preserve the app, architecture caveat, scenes and controls; no new storage service is proposed.",
+    "evidence": [
+      "content/families/watanabe.json:506",
+      "content/families/watanabe.json:529",
+      "content/families/watanabe.json:986",
+      "/home/liam/devel/ci/CI-Marketplace/apps/excalidraw/config.json:18",
+      "/home/liam/devel/ci/CI-Marketplace/apps/excalidraw/docker-compose.json:25",
+      "/home/liam/devel/ci/CI-Marketplace/apps/excalidraw/docker-compose.json:31",
+      "/home/liam/devel/ci/CI-Marketplace/apps/excalidraw/data/nginx/nginx.conf:15",
+      "reference/story/family-audit-batch-05-2026-12-18/script-snapshot.json:2725"
+    ]
+  },
+  {
+    "family": "watanabe",
+    "id": "watanabe-06",
+    "priority": "P2",
+    "location": "garden-geese and its author note",
+    "issue": "The source already identifies an independently owned IP camera, so the story does not claim that a Core contains a camera. Saved clips still require a configured compatible stream, recording enablement and retention. The lawn frame proves neither those settings nor a review session; it also does not imply automatic goose classification.",
+    "recommendation": "Retain Yoshiko manually reviewing the family's camera clips. Extend the concise configuration note to cover the stream and recording/retention setup, leaving actual footage and compatibility under Verify. Do not add camera props, paid detection, an automatic goose alert or a whole-property privacy claim.",
+    "evidence": [
+      "content/families/watanabe.json:933",
+      "content/families/watanabe.json:946",
+      "content/families/watanabe.json:983",
+      "/home/liam/devel/ci/CI-Marketplace/apps/frigate/config.json:17",
+      "/home/liam/devel/ci/CI-Marketplace/apps/frigate/docker-compose.json:9",
+      "/home/liam/Desktop/Featured family script review/Batch 05 - 2026-12-18/screenshots/watanabe/frames.json:1779"
+    ]
+  },
+  {
+    "family": "watanabe",
+    "id": "watanabe-07",
+    "priority": "P3",
+    "location": "Author notes[0] scene inventory; living-chapter visual evidence",
+    "issue": "The hidden author note says the house has no fireplace. The actual house and plan contain a mantel fireplace in the Family Room and a second fireplace upstairs; 08-desktop.jpg visibly shows the Family Room mantel and firebox. The audiobook body itself makes no false fireplace claim.",
+    "recommendation": "Correct the source-only inventory note to acknowledge the actual fireplaces or remove the false absence statement. Keep the sofa audiobook example, all geometry and cameras. Do not add a hearth action or treat this note error as failed app operation.",
+    "evidence": [
+      "content/families/watanabe.json:981",
+      "content/houses/riverbend.json:4013",
+      "content/houses/riverbend.json:4026",
+      "content/houses/riverbend.plan.json:1",
+      "/home/liam/Desktop/Featured family script review/Batch 05 - 2026-12-18/screenshots/watanabe/frames.json:564"
+    ]
+  },
+  {
+    "family": "watanabe",
+    "id": "watanabe-08",
+    "priority": "P2",
+    "location": "closing.body versus closing.cta",
+    "issue": "The closing tells viewers to browse the Companion Hub store and pick apps, while the actual button says See Companion Core and opens the Core hardware page. This is a confirmed copy/destination mismatch.",
+    "recommendation": "Make the closing invite viewers to see how a Companion Core could fit their household, using the records/recipes/photos/code benefits already established. Preserve the exact label and URL; add no saving figure, blanket privacy claim or engine-supplied signoff.",
+    "evidence": [
+      "content/families/watanabe.json:974",
+      "content/families/watanabe.json:976",
+      "content/families/watanabe.json:977"
+    ]
+  },
+  {
+    "family": "rahimi",
+    "id": "rahimi-01",
+    "priority": "P1",
+    "location": "members[].companion; ftue-hello; office-quince; bed-strings; notes[2]; inherited cut 05 and selected film",
+    "issue": "Confirmed editorial conflict: both companions retain personal names and personality arrays. Names remain in visible titles, narration, the greeting's self-introduction and a hidden author note. A generic UI speaker label does not remove these source identities.",
+    "recommendation": "Remove companion name/personality keys and all digital self-naming or persona references. Use the unnamed agent or the actual software names Hermes and OpenClaw. Retain human names, runtime, voice, memory, bounded jobs/limits and every attribution/approval ID. Keep the legacy office-quince beat ID stable.",
+    "evidence": [
+      "content/families/rahimi.json:28",
+      "content/families/rahimi.json:31",
+      "content/families/rahimi.json:50",
+      "content/families/rahimi.json:53",
+      "content/families/rahimi.json:246",
+      "content/families/rahimi.json:252",
+      "content/families/rahimi.json:315",
+      "content/families/rahimi.json:820",
+      "content/families/rahimi.json:862",
+      "reference/story/family-audit-batch-05-2026-12-18/script-snapshot.json:1491"
+    ]
+  },
+  {
+    "family": "rahimi",
+    "id": "rahimi-02",
+    "priority": "P2",
+    "location": "Kian companion job/limits; bed-strings.popup.body and say.text",
+    "issue": "Setup unverified: the source promises an order form filled in the agent's browser that Kian can check and submit himself. Current upstream supports manual browser handoff in specific configurations, but that path is not established for the inspected CI wrapper or supplier session. The catalogue and sibling image also identify different versions.",
+    "recommendation": "Verify an accessible manual handoff before promising submission of the already-filled form. For copy that needs no such proof, let OpenClaw open the supplier page and prepare order details from Kian's instructions; Kian checks them and enters/submits the order himself. Keep job, limits and dialogue consistent, preserve the internet note and approval IDs, and do not imply automatic checkout.",
+    "evidence": [
+      "content/families/rahimi.json:49",
+      "content/families/rahimi.json:821",
+      "content/families/rahimi.json:825",
+      "content/families/rahimi.json:829",
+      "content/story/catalog-apps.json:482",
+      "../CI-Marketplace/apps/ci-openclaw/docker-compose.json:6",
+      "../CI-Marketplace/apps/ci-openclaw/docker-compose.json:7"
+    ]
+  },
+  {
+    "family": "rahimi",
+    "id": "rahimi-03",
+    "priority": "P2",
+    "location": "garden-ntfy.popup and notes[4]",
+    "issue": "Setup unverified: the reminder needs supplied lesson times, a configured Activepieces flow/ntfy connection and a subscribed phone. The existing iPhone relay note is useful, but the inspected ntfy package leaves its upstream relay unset by default. No particular phone operating system is established for Parisa.",
+    "recommendation": "Make Parisa's supplied trial-lesson times the basis of the configured reminder. Retain a concise conditional iPhone relay disclosure, scoped to timely push, and verify the receiving subscription and connector separately. Do not add automatic timetable/form integration or suggest that installation alone sends reminders.",
+    "evidence": [
+      "content/families/rahimi.json:574",
+      "content/families/rahimi.json:606",
+      "content/families/rahimi.json:611",
+      "content/families/rahimi.json:864",
+      "content/story/catalog-apps.json:1375",
+      "content/story/catalog-apps.json:4805",
+      "../CI-Marketplace/apps/activepieces/docker-compose.json:6",
+      "../CI-Marketplace/apps/ntfy/docker-compose.json:39",
+      "../CI-Marketplace/apps/ntfy/docker-compose.json:40"
+    ]
+  },
+  {
+    "family": "rahimi",
+    "id": "rahimi-04",
+    "priority": "P3",
+    "location": "bed-demo.popup.body; derived scene 04; selected film",
+    "issue": "Optional sequencing clarity: Kian records the clip before opening AudioMass, then immediately trims it. An ordinary recording/import handoff is plausible, and the editor's capability is sound; the sequence could explain that handoff more directly.",
+    "recommendation": "Open the browser editor before Kian records and trims, or briefly say he imports the existing recording before trimming. Keep the guitar stand, Friday lesson and browser processing. Do not add an unsupported claim that AudioMass stores recordings on the Core or requires newer multitrack features.",
+    "evidence": [
+      "content/families/rahimi.json:680",
+      "content/families/rahimi.json:865",
+      "content/story/catalog-apps.json:8723",
+      "../CI-Marketplace/apps/audiomass/README.md:38",
+      "../CI-Marketplace/apps/audiomass/README.md:39",
+      "../CI-Marketplace/apps/audiomass/README.md:71",
+      "reference/story/family-audit-batch-05-2026-12-18/script-snapshot.json:1461"
+    ]
+  },
+  {
+    "family": "rahimi",
+    "id": "rahimi-05",
+    "priority": "P2",
+    "location": "closing.body versus closing.cta",
+    "issue": "Confirmed destination mismatch: the prose invites browsing the Companion Hub store and picking apps, but the button is See Companion Core and points to https://ci.computer/core.",
+    "recommendation": "Invite exploration of Companion Core for the household's lesson calendar, forms and music. Preserve the CTA label and URL, keep claims task-specific and leave the engine-added signoff out of authored closing text.",
+    "evidence": [
+      "content/families/rahimi.json:853",
+      "content/families/rahimi.json:854"
+    ]
+  },
+  {
+    "family": "salazar",
+    "id": "salazar-01",
+    "priority": "P1",
+    "location": "members[].companion; ftue-hello; nook-aspen; loft-hazel; author notes; derived cuts 04/05 and film",
+    "issue": "Hazel and Aspen remain personal agent identities with personality arrays. Captions, the greeting’s self-identification and the final author note still use those identities, even though the visible badge labels the speaker generically as the agent.",
+    "recommendation": "Remove companion name/personality keys and all personal-agent references in prose, titles, dialogue and notes. Use the agent or the product name OpenClaw. Preserve human names, bounded operational jobs/limits, runtime/voice/memory, attribution and stable legacy beat IDs.",
+    "evidence": [
+      "content/families/salazar.json:28",
+      "content/families/salazar.json:31",
+      "content/families/salazar.json:50",
+      "content/families/salazar.json:53",
+      "content/families/salazar.json:246",
+      "content/families/salazar.json:251",
+      "content/families/salazar.json:309",
+      "content/families/salazar.json:703",
+      "content/families/salazar.json:704",
+      "content/families/salazar.json:855",
+      "reference/story/family-audit-batch-05-2026-12-18/script-snapshot.json:2033",
+      "reference/story/family-audit-batch-05-2026-12-18/script-snapshot.json:2061"
+    ]
+  },
+  {
+    "family": "salazar",
+    "id": "salazar-02",
+    "priority": "P2",
+    "location": "nook-flow.capability and popup; derived scene 07",
+    "issue": "The hidden capability promises data staying on the Core without limiting the workflow’s endpoints. The public claim about no connector service can reasonably distinguish a self-hosted flow from Zapier, but does not establish input, output, or data routing. The package supplies n8n and its database, not this packing-slip workflow.",
+    "recommendation": "Keep the Rafael-built workflow and Valeria’s print-order purpose. Name supplied order details and a checked packing-slip output; qualify the configured workflow in a short note. Scope the capability to local workflow execution and chosen connections rather than all data staying home. Add no savings, automatic shop integration or new service.",
+    "evidence": [
+      "content/families/salazar.json:367",
+      "content/families/salazar.json:378",
+      "../CI-Marketplace/apps/n8n/docker-compose.json:5",
+      "../CI-Marketplace/apps/n8n/docker-compose.json:67",
+      "../CI-Marketplace/apps/n8n/config.json:9",
+      "reference/story/family-audit-batch-05-2026-12-18/script-snapshot.json:2119"
+    ]
+  },
+  {
+    "family": "salazar",
+    "id": "salazar-03",
+    "priority": "P2",
+    "location": "garden-ride: Endurain history to Wanderer planning",
+    "issue": "The two apps have sensible complementary jobs, but opening the shorter route in Wanderer omits how that ride’s route becomes available there. No native connection is declared. The inspected Wanderer package uses public routing/geocoding services; self-hosted storage would not establish offline or wholly local route planning.",
+    "recommendation": "Clarify that Valeria compares recorded rides in Endurain, then manually imports the chosen ride file into Wanderer or redraws that route before adding the existing boathouse stop. Keep the transfer method and pinned-version editing flow under Verify. Record external map/routing boundaries concisely in notes without inventing a connector or changing service comparisons.",
+    "evidence": [
+      "content/families/salazar.json:798",
+      "content/families/salazar.json:813",
+      "../CI-Marketplace/apps/endurain/config.json:14",
+      "../CI-Marketplace/apps/wanderer/config.json:12",
+      "../CI-Marketplace/apps/wanderer/docker-compose.json:37",
+      "/home/liam/Desktop/Featured family script review/Batch 05 - 2026-12-18/screenshots/salazar/frames.json:1698"
+    ]
+  },
+  {
+    "family": "salazar",
+    "id": "salazar-04",
+    "priority": "P2",
+    "location": "loft-lines: digital input and vector-file destination; derived scene 03 and film",
+    "issue": "The vector-art task fits Valeria. An imported image can supply the pencil sketch, so the easel’s different painting is not a contradiction. The saved-on-Core line leaves the export destination implicit; the inspected Kasm Inkscape manifest declares no persistent project volume. This is a persistence question, not proof that saving fails.",
+    "recommendation": "Describe a digitised sketch as input and an explicit vector export. Retain an on-Core durable destination only if the installed file path/persistence is established; otherwise scope the line to exporting the vector file and retain verification in notes. Preserve the easel scene and do not claim it captures or digitises the physical painting.",
+    "evidence": [
+      "content/families/salazar.json:567",
+      "content/families/salazar.json:587",
+      "../CI-Marketplace/apps/inkscape/docker-compose.json:7",
+      "../CI-Marketplace/apps/inkscape/docker-compose.json:15",
+      "reference/story/family-audit-batch-05-2026-12-18/script-snapshot.json:2003",
+      "content/houses/payorote.json:1096",
+      "/home/liam/Desktop/Featured family script review/Batch 05 - 2026-12-18/screenshots/salazar/frames.json:1212"
+    ]
+  },
+  {
+    "family": "salazar",
+    "id": "salazar-05",
+    "priority": "P2",
+    "location": "loft-hazel: supplied order list and manual submission from the agent browser",
+    "issue": "The profile job correctly limits form preparation to Valeria’s list, and the caption correctly reserves submission for her. The isolated cut does not name the supplied list. A usable review/submission handoff from the agent’s own browser is possible in current upstream documentation, but not verified in this pinned Hub package or against the framer’s site.",
+    "recommendation": "Retain form preparation from Valeria’s supplied list, her field-by-field review and her own send action. Make the supplied input explicit in the task caption; keep any compatible-site/reviewable-session qualification concise in a note. Preserve the existing website-internet disclosure. Do not assert automatic account access, checkout or a demonstrated handoff.",
+    "evidence": [
+      "content/families/salazar.json:30",
+      "content/families/salazar.json:38",
+      "content/families/salazar.json:704",
+      "content/families/salazar.json:708",
+      "../CI-Marketplace/apps/ci-openclaw/config.json:16",
+      "../CI-Marketplace/apps/ci-openclaw/docker-compose.json:6",
+      "reference/story/family-audit-batch-05-2026-12-18/script-snapshot.json:2033",
+      "/home/liam/Desktop/Featured family script review/Batch 05 - 2026-12-18/screenshots/salazar/frames.json:1455"
+    ]
+  },
+  {
+    "family": "salazar",
+    "id": "salazar-06",
+    "priority": "P2",
+    "location": "living-scene and living-timelapse: the shared TV, lamp and media prerequisites",
+    "issue": "The no-cloud-account sentence is already limited to Home Assistant itself; it is not a confirmed claim that every device is cloud-free. Local bulb/TV control still needs compatible configured integrations. Jellyfin correctly plays Valeria’s own time-lapse, but its inherited hidden every-screen capability is unbounded; the library and TV client are unverified.",
+    "recommendation": "Keep both warm Saturday/art-viewing premises. Scope the Home Assistant scene to a compatible local bulb/TV with a short setup note, preserving the existing network-device/no-USB boundary. Scope Jellyfin capability to compatible devices and note the loaded time-lapse library/client. Do not require visible switches or a new demo, and do not add energy or subscription savings.",
+    "evidence": [
+      "content/families/salazar.json:429",
+      "content/families/salazar.json:441",
+      "content/families/salazar.json:461",
+      "content/families/salazar.json:478",
+      "content/families/salazar.json:853",
+      "../CI-Marketplace/apps/home-assistant/config.json:9",
+      "../CI-Marketplace/apps/home-assistant/docker-compose.json:15",
+      "../CI-Marketplace/apps/jellyfin/docker-compose.json:1",
+      "reference/story/family-audit-batch-05-2026-12-18/script-snapshot.json:2179",
+      "reference/story/family-audit-batch-05-2026-12-18/script-snapshot.json:2209",
+      "/home/liam/Desktop/Featured family script review/Batch 05 - 2026-12-18/screenshots/salazar/frames.json:888",
+      "/home/liam/Desktop/Featured family script review/Batch 05 - 2026-12-18/screenshots/salazar/frames.json:969"
+    ]
+  },
+  {
+    "family": "salazar",
+    "id": "salazar-07",
+    "priority": "P2",
+    "location": "closing.body versus configured closing.cta and both character-ad CTAs",
+    "issue": "The closing explicitly invites visitors to browse the Hub store and pick apps, but the configured button is See Companion Core → https://ci.computer/core. Both character ads use that Core CTA. Shared alternatives/download links do not change the configured source destination.",
+    "recommendation": "Replace the store-shopping instruction with a concise invitation to explore Companion Core for the demonstrated print, client-work and household routines. Preserve the CTA label/URL and shared controls; leave the signoff to the engine.",
+    "evidence": [
+      "content/families/salazar.json:841",
+      "content/families/salazar.json:843",
+      "content/story/ads.json:6752",
+      "content/story/ads.json:6832",
+      "assets/story/popup.ts:727",
+      "assets/story/film/cut/plan.ts:318"
+    ]
+  }
+]

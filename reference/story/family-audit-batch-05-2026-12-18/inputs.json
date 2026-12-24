@@ -1,0 +1,93 @@
+{
+  "reviewDate": "2026-12-18",
+  "families": [
+    {
+      "slug": "nwachukwu",
+      "family": "Nwachukwu",
+      "house": "cutestarter",
+      "home": "Cute Starter Cottage",
+      "stops": 24,
+      "batch": 5,
+      "status": "Queued",
+      "report": null
+    },
+    {
+      "slug": "dekker",
+      "family": "Dekker",
+      "house": "onestory",
+      "home": "Blue Dormer Cottage",
+      "stops": 23,
+      "batch": 5,
+      "status": "Queued",
+      "report": null
+    },
+    {
+      "slug": "watanabe",
+      "family": "Watanabe",
+      "house": "riverbend",
+      "home": "Riverbend Drive",
+      "stops": 24,
+      "batch": 5,
+      "status": "Queued",
+      "report": null
+    },
+    {
+      "slug": "rahimi",
+      "family": "Rahimi",
+      "house": "modernhouse-nora",
+      "home": "Modern Pavilion",
+      "stops": 23,
+      "batch": 5,
+      "status": "Queued",
+      "report": null
+    },
+    {
+      "slug": "salazar",
+      "family": "Salazar",
+      "house": "payorote",
+      "home": "Payorote",
+      "stops": 23,
+      "batch": 5,
+      "status": "Queued",
+      "report": null
+    }
+  ],
+  "sourceHashes": {
+    "content/families/nwachukwu.json": "de213a7ba9163c65928e696cbfb3c05904c4015c769119fe986ff0ddbf213810",
+    "content/families/nwachukwu.bake.json": "530638a094f59115dbfbf1c9abd58825aec24b788e57e04954db5162351ed8ee",
+    "content/houses/cutestarter.json": "a8c9c0717b549eb5d13d7c9a0db090d93df54dae9309be2f14033a8e58924651",
+    "content/houses/cutestarter.plan.json": "0577d984efff32729b837f3fceaa1797f6180825d0cc984e7594e26c5c17ee87",
+    "content/families/dekker.json": "23d1d0bd12546ad7a9f24f1a8afe5cd1755cc5a6964ee9f19343c361a0bcec38",
+    "content/families/dekker.bake.json": "25c45f5ba421460bc5c260ad8a49758eba0e3d6c662afb9be940811af90c2776",
+    "content/houses/onestory.json": "9b92696a6b085302023681e749401c4d3b34c499508e6fe452925b03eb5e3596",
+    "content/houses/onestory.plan.json": "339bc60cb719f9dc274334954f81d51c330f87617543e04b285f72881ffba24e",
+    "content/families/watanabe.json": "dc53e2600dcc9e61d95a515ff1bffcd5ab7f570154cf33a99e1a011059da2a75",
+    "content/families/watanabe.bake.json": "1dda382908fb55d1a897f1462bc748b43fd42d94d3ec0d2f5d006a6b8c93a6d3",
+    "content/houses/riverbend.json": "b0f94bf2f0bf9947ff27e026acd5a4d9296c852044bba0695beefc4d7771c862",
+    "content/houses/riverbend.plan.json": "db3fb6455e6a6086e73b7a570982760855abe5281cfb6418becb32eaff891e28",
+    "content/families/rahimi.json": "7471ef05297a3cdf183be0e0e4871d349e95032a0b19ed6ef5ba2155c3710a63",
+    "content/families/rahimi.bake.json": "8c6de37deef99a55222a6ecd77ec8857cfbcca24b3a42ad74297af2b423dc28f",
+    "content/houses/modernhouse-nora.json": "7a19d40f2abe90623d7df03d71267455c60233e4d5479df2b274fda8cbcdb2ce",
+    "content/houses/modernhouse-nora.plan.json": "09fe684344d5871489ec5cc1b62cc4ff3f95e7ff8c07d8b9ad73dc21968d01ea",
+    "content/families/salazar.json": "7124a6974488d7639af1bc23e1bfdeb70291fbd9eae3b17e4af4c92a26d21d87",
+    "content/families/salazar.bake.json": "31e31a1d400c91f77b980e14446870e221d76730bffc38a26b8c33ca44b02fad",
+    "content/houses/payorote.json": "d05ec115593bdc965cd6a958a0b25a2b4133abae0c509086b680b96d39683e24",
+    "content/houses/payorote.plan.json": "0cd3b2f3f2bef6c90c554d406f2e4d1a4f3dde865d738f399dd91704feb09d45"
+  },
+  "scope": {
+    "tourStops": 117,
+    "derivedSceneScripts": 50,
+    "characterAds": 14,
+    "filmPlans": 5,
+    "freshScreenshotFrames": 234,
+    "newVideoRenders": false
+  },
+  "snapshotHashes": {
+    "content/story/catalog-apps.json": "1ffafbe7b50d55695f7d9d4999952b567410185da39e5d55ee89d8ff36efdbee",
+    "content/story/ads.json": "e4ea9307c67d1fc824d1e2ed7ce7fbda728f6d57a8c4651e73a843117af50186",
+    "scripts/film/uncloud-series.json": "17a3301a159713c5f7740c1a102ab8a210c35460cbfddd60bb3f90cce5d28391",
+    "assets/story/demos.ts": "375809fdcde48fa5af372ccb037dd0d08b09227425d6a608c49f17ecf18a3e42",
+    "scripts/copy-scenes.mts": "359e28b6ab4e33cb8ddeef76f23c70f4b42a0a7f1d0f92a68e260b863588bb61",
+    "dist/story/manifest.json": "e3d4fc1afa4d9179fce25c37c9da405f31104a903c62080a36051952aef281c4"
+  }
+}

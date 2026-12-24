@@ -1,4 +1,4 @@
-# Aurora · Virtual homes · Companion Intelligence
+# Aurora Villa · Virtual homes · Companion Intelligence
 
 [Index](../README.md) · [Shared copy](../shared.md)
 
@@ -17,18 +17,18 @@
 - **[Link](../shared.md#buy-companion-core-93138143)** Buy Companion Core
 - **[Link](../shared.md#buy-core-13d98e3f)** Buy Core
 - **[Link](../shared.md#virtual-homes-93705c23)** Virtual homes
-- **[Item](../shared.md#aurora-e9de098c)** Aurora
+- **[Item](../shared.md#aurora-villa-a54731ae)** Aurora Villa
 - **[Text](../shared.md#virtual-home-8553b7be)** Virtual home
-- **[H1](../shared.md#aurora-e9de098c)** Aurora
+- **[H1](../shared.md#aurora-villa-a54731ae)** Aurora Villa
 - **Text** Layered white modern villa on a canal: picture-frame boxes with charcoal and taupe-board infill, a floating roof slab over two dark pavilions, a carport terrace, a front balcony and a pool forecourt.
 - **[Item](../shared.md#3-storeys-21791fae)** 3 storeys
 - **[Item](../shared.md#336-m-e1fe6774)** 336 m²
-- **[Link](../shared.md#open-aurora-in-3d-92fb6e85)** Open Aurora in 3D
+- **[Link](../shared.md#open-aurora-villa-in-3d-092522fa)** Open Aurora Villa in 3D
 - **[Link](../shared.md#all-homes-eb92ecb4)** All homes
 - **[Text](../shared.md#the-tour-draws-this-home-in-3d-in-your-261fe666)** The tour draws this home in 3D in your browser.
 - **[Link](../shared.md#interactive-3d-c64c8607)** Interactive 3D
 - **[H2](../shared.md#gallery-family)** Meet the family
-- **Text** The Halvorsen family lives here: Ingrid and Mats. Two studies, two small businesses and one Companion Core.
+- **Text** The Halvorsen family lives here: Ingrid and Mats. Two studies, one Core, an evening together.
 - **[Text](../shared.md#fictional-family-text)** Fictional family. Real software.
 - **Link** Meet the Halvorsen family
 - **[H2](../shared.md#meet-the-companion-core-dee2959b)** Meet the Companion Core.
@@ -48,12 +48,12 @@
 
 ## Metadata
 
-- **[Title](../shared.md#aurora-virtual-homes-companion-intelli-bf559d28)** Aurora · Virtual homes · Companion Intelligence
+- **[Title](../shared.md#aurora-villa-virtual-homes-companion-i-e8a99881)** Aurora Villa · Virtual homes · Companion Intelligence
 - **[description](../shared.md#layered-white-modern-villa-on-a-canal-5fec0b60)** Layered white modern villa on a canal. Walk through it in 3D in your browser.
-- **[og:title](../shared.md#aurora-virtual-homes-companion-intelli-bf559d28)** Aurora · Virtual homes · Companion Intelligence
+- **[og:title](../shared.md#aurora-villa-virtual-homes-companion-i-e8a99881)** Aurora Villa · Virtual homes · Companion Intelligence
 - **[og:description](../shared.md#layered-white-modern-villa-on-a-canal-5fec0b60)** Layered white modern villa on a canal. Walk through it in 3D in your browser.
-- **[og:image:alt](../shared.md#an-aerial-view-of-aurora-rendered-in-t-35d19665)** An aerial view of Aurora, rendered in the browser.
-- **[twitter:title](../shared.md#aurora-virtual-homes-companion-intelli-bf559d28)** Aurora · Virtual homes · Companion Intelligence
+- **[og:image:alt](../shared.md#an-aerial-view-of-aurora-villa-rendere-d0ac73bc)** An aerial view of Aurora Villa, rendered in the browser.
+- **[twitter:title](../shared.md#aurora-villa-virtual-homes-companion-i-e8a99881)** Aurora Villa · Virtual homes · Companion Intelligence
 - **[twitter:description](../shared.md#layered-white-modern-villa-on-a-canal-5fec0b60)** Layered white modern villa on a canal. Walk through it in 3D in your browser.
 
 ## Accessibility and tooltips
@@ -62,6 +62,6 @@
 - **[aria-label](../shared.md#site-fa795581)** Site
 - **[aria-label](../shared.md#breadcrumb-2bd873d6)** Breadcrumb
 - **[aria-label](../shared.md#facts-3683709d)** Facts
-- **[aria-label](../shared.md#open-aurora-in-3d-92fb6e85)** Open Aurora in 3D
-- **[alt](../shared.md#an-aerial-view-of-aurora-rendered-in-t-35d19665)** An aerial view of Aurora, rendered in the browser.
+- **[aria-label](../shared.md#open-aurora-villa-in-3d-092522fa)** Open Aurora Villa in 3D
+- **[alt](../shared.md#an-aerial-view-of-aurora-villa-rendere-d0ac73bc)** An aerial view of Aurora Villa, rendered in the browser.
 - **[aria-label](../shared.md#companion-intelligence-1b68ac15)** Companion Intelligence

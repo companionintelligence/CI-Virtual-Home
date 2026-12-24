@@ -35,7 +35,7 @@ https://ci.computer/core
 Draft for a cut with synthetic narration. Check the destination and voice credit against the final video.
 
 - **Post** Rain all day. What can we make?
-- **Post** ✎ Paper boats or watercolour maps? For a rainy afternoon, Noor tries a ChatGPT alternative. Open WebUI sends her question to a model running on her Core.
+- **Post** ✎ Paper boats or watercolor maps? Noor uses Open WebUI, a ChatGPT alternative, to ask a model on her Core for craft ideas. She chooses what to make.
 - **[Post](../shared.md#companion-hub-lists-the-app-at-0-other-520cfa0a)** Companion Hub lists the app at $0. Other costs can apply. Check the privacy label.
 - **[Post](../shared.md#uncloud-your-life-compare-alternatives-9f5b6814)** UnCloud your life. Compare alternatives https://hub.ci.computer/store?category=alternatives
 - **Post** Try the interactive scene https://homes.ci.computer/s/open-webui

@@ -4,15 +4,15 @@
 
 [Play tour](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=city-one-bed&family=tehrani) · [Family page](../pages/family-tehrani.md) · [Home page](../pages/homes-city-one-bed.md) · [App stories](#app-stories)
 
-29 stops · 7:11 estimated. Times include the camera move. The subject is the camera target. Dialogue is marked separately.
+29 stops · 7:06 estimated. Times include the camera move. The subject is the camera target. Dialogue is marked separately.
 
 Script source `content/families/tehrani.json`
 
 - **Tagline** ✎ A stationery shop below, a reporter's desk above, one Companion Core.
-- **Introduction** ✎ Nasrin runs the stationery shop on the ground floor of their building. Saeed reports for a living from the Desk Nook upstairs, where the Companion Core sits on his desk. One Core serves them both.
+- **Introduction** ✎ Nasrin runs the stationery shop on the ground floor of their building. Saeed reports from the Desk Nook upstairs, with the Companion Core on his desk. One Core serves them both.
 - **Street** ✎ 12 Chandler Row
 - **Place** ✎ Linton Square
-- **About the home** ✎ A pale-rendered mid-rise stands on a city street, with shops behind tall glass below and a teal lobby door. The flat on the first floor up opens its living room and kitchen onto a steel-railed balcony over the street.
+- **About the home** ✎ A pale midrise stands on a city street, with tall shopfronts and a teal lobby door. One floor up, the apartment's living room and kitchen open onto a steel-railed balcony above the street.
 - **Desk Nook** ✎ A writing desk, a laptop and a ladder shelf, with the Core on the desk.
 - **Living Room** ✎ A sofa, a club chair and a trunk coffee table on a wide rug.
 - **Kitchen** ✎ An L of counters with a range, a fridge and a window over the sink.
@@ -20,10 +20,10 @@ Script source `content/families/tehrani.json`
 - **Laundry Closet** ✎ A washing machine and a dryer side by side in a narrow closet.
 - **morning** ✎ Saeed reads the morning's feeds at the counter with his coffee.
 - **morning** ✎ Nasrin draws in the morning light at the balcony table.
-- **midday** ✎ Nasrin writes up the school's order on the sofa after lunch.
-- **midday** ✎ Saeed rides to an interview from the street door.
+- **midday** ✎ Nasrin checks the school's invoice on the sofa after lunch.
+- **midday** ✎ Saeed logs his interview ride at the street door.
 - **afternoon** ✎ Saeed's hours for each piece add up.
-- **afternoon** ✎ Nasrin checks how many people looked at the new range.
+- **afternoon** ✎ Nasrin compares weekly visits to the notebook ranges.
 - **weekend** ✎ Saeed goes through the week's renewals at the counter.
 - **weekend** ✎ The shop's regulars gather for the lettering evening.
 
@@ -32,28 +32,22 @@ Script source `content/families/tehrani.json`
 ### Nasrin · 41 · partner
 
 - **Work** ✎ runs a stationery shop in the building
-- **Profile** ✎ Nasrin runs the stationery shop below the flat and does the shop's books on the sofa. Her invoices, stock and customer list sit on the Core, and Sumac drafts the invoices she approves.
+- **Profile** ✎ Nasrin runs the stationery shop below the apartment, keeping its books on the sofa. She supplies invoice details, checks the agent's draft and saves it herself.
 
-**Sumac** · OpenClaw
+**Agent** · OpenClaw
 
-- **Job** ✎ Opens Invoice Ninja in its own browser and drafts the invoices Nasrin lists.
-- **[Trait 1](../shared.md#brisk-201cd0cd)** brisk
-- **[Trait 2](../shared.md#precise-704a1142)** precise
-- **[Trait 3](../shared.md#organised-44a9f14d)** organised
-- **Limits** ✎ Drafts only. Nasrin reads every line before it stands.
+- **Job** ✎ Prepares Invoice Ninja drafts in its browser from Nasrin's supplied items and amounts.
+- **Limits** ✎ Drafts only. Nasrin checks every line and saves the invoice herself.
 
 ### Saeed · 37 · partner
 
 - **Work** ✎ freelance reporter
-- **Profile** ✎ Saeed reports from the Desk Nook, where the Core sits on his desk. His notes, saved pages and records are plain files there, and Barberry lists the claims he still has to check.
+- **Profile** ✎ Saeed reports from the Desk Nook, where the Core sits on his desk. He supplies selected story text to the agent and checks its list of uncited claims against his sources.
 
-**Barberry** · Hermes
+**Agent** · Hermes
 
-- **Job** ✎ Lists the claims in Saeed's notes that have no source beside them.
-- **[Trait 1](../shared.md#curious-a9e7a8af)** curious
-- **[Trait 2](../shared.md#gentle-dca13388)** gentle
-- **[Trait 3](../shared.md#bright-a87b3e34)** bright
-- **Limits** ✎ Lists only. Saeed checks every claim against the file.
+- **Job** ✎ Lists claims without source references in the story text Saeed supplies.
+- **Limits** ✎ Lists only. Saeed checks each claim against his source file.
 
 ## Tour script
 
@@ -66,7 +60,7 @@ Script source `content/families/tehrani.json`
 `ftue-delivery` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=city-one-bed&family=tehrani&beat=ftue-delivery) · Camera on front door · Caption at 0:00
 
 - **Headline** ✎ A delivery for the upstairs flat
-- **Caption** ✎ Nasrin meets the courier at the building entrance. Saeed carries their Companion Core up the stairs to the flat above her stationery shop.
+- **Caption** ✎ Nasrin meets the courier at the building entrance. Saeed carries their Companion Core upstairs to the apartment above her stationery shop.
 
 #### 02 · Family · 0:23–0:33
 
@@ -106,29 +100,29 @@ Script source `content/families/tehrani.json`
 - **[Phone row 1](../shared.md#agents-hermes-openclaw-e99e57ea)** Agents: Hermes, OpenClaw
 - **Phone row 2** ✎ Apps: Obsidian, Invoice Ninja
 
-#### 06 · Saeed · 1:01–1:13
+#### 06 · Saeed · 1:01–1:12
 
 `ftue-hello` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=city-one-bed&family=tehrani&beat=ftue-hello) · Camera on core · Caption at 1:01 · Film cut
 
-- **Headline** ✎ Saeed names his agent Barberry
-- **Caption** ✎ Saeed names his agent Barberry and sends a first message. The reply comes from the Core on his desk.
+- **Headline** ✎ Saeed sends a first message
+- **Caption** ✎ Saeed sends the agent a first message. He reads the reply beside the Core on his desk.
 - **[Note](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
 - **[Chip 1](../shared.md#hermes-66e0988d)** Hermes
-- **Dialogue · Barberry** ✎ Hello, Saeed. I am Barberry. Where shall we begin?
-- **Before** ✎ Saeed kept his reminders in a notebook and wrote each follow-up from a blank page.
-- **After** ✎ Barberry runs in its own sandbox on the Core. Saeed texts it a few lines and reads whatever draft comes back.
+- **Dialogue · Agent** ✎ Hello, Saeed. What would you like to work on?
+- **Before** ✎ Saeed's reporting notes needed a separate pass to find claims without a source.
+- **After** ✎ The agent runs on the Core. Saeed supplies a passage, reads its list of uncited claims and checks the source file.
 - **[Step 1](../shared.md#pick-hermes-in-the-companion-hub-store-011553a6)** Pick Hermes in the Companion Hub store
-- **[Step 2](../shared.md#give-the-agent-a-name-69a2f5a7)** Give the agent a name
-- **[Step 3](../shared.md#send-it-a-first-message-1c376bbf)** Send it a first message
-- **[Fact](../shared.md#hermes-runs-in-its-own-sandbox-on-your-09c550c2)** Hermes runs in its own sandbox on your Core and talks to you through the messaging platform you pick.
+- **Step 2** ✎ Connect the messaging service you choose
+- **Step 3** ✎ Send a passage to check for uncited claims
+- **Fact** ✎ Hermes runs on the Core and exchanges messages through the chat service you choose.
 
 ### Chapter 2
 
 - **Chapter title** ✎ Saeed's desk nook
 
-#### 07 · Family · 1:13–1:27
+#### 07 · Family · 1:12–1:27
 
-`nook-start` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=city-one-bed&family=tehrani&beat=nook-start) · Camera on laptop · Caption at 1:19 · Arrives at 1:19 · Office
+`nook-start` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=city-one-bed&family=tehrani&beat=nook-start) · Camera on laptop · Caption at 1:18 · Arrives at 1:18 · Office
 
 - **Headline** ✎ One shared start page
 - **Caption** ✎ Both laptops open Homarr first. The couple can find their apps on the Core without looking up a separate address for each one.
@@ -140,40 +134,41 @@ Script source `content/families/tehrani.json`
 - **Step 3** ✎ Set it as the first page on both laptops
 - **Fact** ✎ Homarr is one start page for the apps on your Core.
 
-#### 08 · Family · 1:27–1:47
+#### 08 · Family · 1:27–1:45
 
-`nook-backup` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=city-one-bed&family=tehrani&beat=nook-backup) · Camera on ladder shelf · Caption at 1:37 · Arrives at 1:37 · Office
+`nook-backup` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=city-one-bed&family=tehrani&beat=nook-backup) · Camera on ladder shelf · Caption at 1:36 · Arrives at 1:36 · Office
 
 - **Headline** ✎ A weekly copy to a disk
-- **Caption** ✎ Duplicati copies the shop's invoices and Saeed's notes to a disk on the ladder shelf each Friday. The disk stays in the flat, not with a backup service.
+- **Caption** ✎ Duplicati backs up exported invoices and Saeed's notes each Friday to the connected disk on the ladder shelf. The copy stays in the apartment.
+- **Note** ✎ Source folders and the connected disk must be accessible to Duplicati.
 - **[Chip 1](../shared.md#duplicati-def890a2)** Duplicati
 - **[Chip 2](../shared.md#alternative-to-carbonite-183ad62a)** alternative to Carbonite
-- **Before** ✎ Their backups went to Carbonite, away from the flat and out of their sight.
-- **After** ✎ Duplicati copies the chosen folders to a local disk on the shelf, with encryption, as they leave the Core.
-- **Step 1** ✎ Pick the invoices and the notes folders
-- **Step 2** ✎ Choose the disk on the shelf
+- **Before** ✎ The couple used Carbonite for a copy away from the apartment.
+- **After** ✎ With the selected invoice exports, notes and disk accessible, Duplicati encrypts the Friday copy kept at home.
+- **Step 1** ✎ Export invoices and select the accessible notes folder
+- **Step 2** ✎ Choose the connected disk and enable backup encryption
 - **Step 3** ✎ Set the Friday schedule
-- **[Fact](../shared.md#duplicati-backs-up-your-files-with-enc-b34ba5be)** Duplicati backs up your files with encryption before they leave your Core.
+- **Fact** ✎ Duplicati can make encrypted backups of files it can access, to a destination you configure.
 
-#### 09 · Saeed · 1:47–2:06
+#### 09 · Saeed · 1:45–2:04
 
-`nook-vault` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=city-one-bed&family=tehrani&beat=nook-vault) · Camera on writing desk · Caption at 1:57 · Arrives at 1:58 · Office · Film cut
+`nook-vault` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=city-one-bed&family=tehrani&beat=nook-vault) · Camera on writing desk · Caption at 1:55 · Arrives at 1:55 · Office · Film cut
 
 - **Headline** ✎ Checking the sources
-- **Caption** ✎ Saeed moved his reporting notes from Evernote to plain files in Obsidian on his Core. Barberry flags missing sources. Saeed checks each one.
+- **Caption** ✎ Saeed keeps his reporting notes in Obsidian on the Core. He sends the agent selected text, then checks its list of uncited claims.
 - **[Note](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
 - **[Chip 1](../shared.md#obsidian-9db22d41)** Obsidian
 - **[Chip 2](../shared.md#alternative-to-evernote-ca75ad69)** alternative to Evernote
 - **Before** ✎ Years of Saeed's reporting notes lived as pages inside Evernote.
-- **After** ✎ Obsidian opens the vault in a browser tab from the Core. The notes are Markdown files, and Barberry reads them to list the gaps.
-- **[Step 1](../shared.md#move-the-notes-into-the-vault-folder-3d2060bb)** Move the notes into the vault folder
-- **Step 2** ✎ Text Barberry the story's name
-- **Step 3** ✎ Check each listed claim against the file
-- **[Fact](../shared.md#obsidian-is-a-note-app-in-your-browser-55f86608)** Obsidian is a note app in your browser. Your notes stay as local Markdown files.
+- **After** ✎ Saeed opens his Markdown notes in Obsidian and sends selected text to the agent. He checks its list of uncited claims against his sources.
+- **Step 1** ✎ Move the reporting notes into the persisted vault folder
+- **Step 2** ✎ Send selected story text to the agent
+- **Step 3** ✎ Check each listed claim against the source file
+- **Fact** ✎ Obsidian serves the note editor in a browser and stores a chosen vault as Markdown files.
 
-#### 10 · Saeed · 2:06–2:20
+#### 10 · Saeed · 2:04–2:18
 
-`nook-archive` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=city-one-bed&family=tehrani&beat=nook-archive) · Camera on core · Caption at 2:09 · Arrives at 2:10
+`nook-archive` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=city-one-bed&family=tehrani&beat=nook-archive) · Camera on core · Caption at 2:07 · Arrives at 2:07
 
 - **Headline** ✎ The editor wants the original wording
 - **Caption** ✎ The council takes down the grant notice just as Saeed’s editor queries a quote. Saeed opens the dated copy in ArchiveBox on the Core and checks the wording.
@@ -186,9 +181,9 @@ Script source `content/families/tehrani.json`
 - **Step 3** ✎ Read the original wording back to the editor
 - **Fact** ✎ ArchiveBox keeps your own searchable archive of web pages.
 
-#### 11 · Saeed · 2:20–2:35
+#### 11 · Saeed · 2:18–2:32
 
-`nook-merge` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=city-one-bed&family=tehrani&beat=nook-merge) · Camera on writing desk · Caption at 2:25 · Arrives at 2:25 · Office
+`nook-merge` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=city-one-bed&family=tehrani&beat=nook-merge) · Camera on writing desk · Caption at 2:22 · Arrives at 2:23 · Office
 
 - **Headline** ✎ Two papers, two invoices
 - **Caption** ✎ Saeed spends the morning on the grant story and the afternoon covering a match. On Friday he uses Kimai’s hours per client to bill each paper.
@@ -200,24 +195,24 @@ Script source `content/families/tehrani.json`
 - **Step 3** ✎ Check each paper’s hours before invoicing
 - **Fact** ✎ Kimai tracks time per project and client, with reports.
 
-#### 12 · Saeed · 2:35–2:47
+#### 12 · Saeed · 2:32–2:44
 
-`nook-board` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=city-one-bed&family=tehrani&beat=nook-board) · Camera on room · Caption at 2:37 · Arrives at 2:37 · Office
+`nook-board` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=city-one-bed&family=tehrani&beat=nook-board) · Camera on room · Caption at 2:35 · Arrives at 2:35 · Office
 
 - **Headline** ✎ Who approved the grant?
 - **Caption** ✎ The paper wants a diagram beside Saeed’s story. In draw.io on the Core he draws three committees and marks the one that approved the grant.
 - **[Chip 1](../shared.md#draw-io-ee7c2980)** draw.io
 - **[Chip 2](../shared.md#alternative-to-lucidchart-06d8b2a9)** alternative to Lucidchart
 - **Before** ✎ His flowcharts lived in Lucidchart, away from the notes they explained.
-- **After** ✎ Saeed keeps the draw.io file beside his reporting notes on the Core. He checks the diagram against the minutes before it goes to the paper.
+- **After** ✎ Saeed saves the draw.io file in his chosen persistent folder. He checks the diagram against the minutes before it goes to the paper.
 - **Step 1** ✎ Draw a shape for each committee
 - **Step 2** ✎ Mark the vote that released the funds
-- **Step 3** ✎ Check the dates against the minutes
-- **[Fact](../shared.md#draw-io-draws-flowcharts-floor-plans-a-4b5cd9b9)** draw.io draws flowcharts, floor plans and network maps in the browser.
+- **Step 3** ✎ Check dates against the minutes; save to a persistent folder
+- **Fact** ✎ draw.io edits diagrams in your browser; you choose where to save the file.
 
-#### 13 · Saeed · 2:47–2:59
+#### 13 · Saeed · 2:44–2:57
 
-`nook-photos` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=city-one-bed&family=tehrani&beat=nook-photos) · Camera on laptop · Caption at 2:49 · Arrives at 2:50 · Office
+`nook-photos` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=city-one-bed&family=tehrani&beat=nook-photos) · Camera on laptop · Caption at 2:47 · Arrives at 2:47 · Office
 
 - **Headline** ✎ A shorter piece for print
 - **Caption** ✎ The editor has room for half the story. Saeed opens a fresh pad in CryptPad on the Core and cuts the grant piece down to one column.
@@ -234,40 +229,41 @@ Script source `content/families/tehrani.json`
 
 - **[Chapter title](../shared.md#the-living-room-82bbccbc)** The living room
 
-#### 14 · Nasrin · 2:59–3:16
+#### 14 · Nasrin · 2:57–3:15
 
-`living-invoice` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=city-one-bed&family=tehrani&beat=living-invoice) · Camera on sofa · Caption at 3:05 · Arrives at 3:06 · Film cut
+`living-invoice` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=city-one-bed&family=tehrani&beat=living-invoice) · Camera on sofa · Caption at 3:03 · Arrives at 3:03 · Film cut
 
-- **Headline** ✎ Sumac drafts the school's invoice
-- **Caption** ✎ A school orders notebooks. Sumac drafts the invoice in Invoice Ninja from Nasrin's list, and she reads every line first.
+- **Headline** ✎ Nasrin checks the school's invoice
+- **Caption** ✎ A school orders notebooks. Nasrin gives the agent her item list for an Invoice Ninja draft, then checks and saves it herself.
 - **[Chip 1](../shared.md#invoice-ninja-423cd012)** Invoice Ninja
 - **[Chip 2](../shared.md#alternative-to-quickbooks-0b31ffdc)** alternative to QuickBooks
-- **Dialogue · Sumac** ✎ Here is the draft. Please read each line.
+- **Dialogue · Agent** ✎ Here is the draft. Please read each line.
 - **Before** ✎ Nasrin typed every school invoice into QuickBooks by hand, from the order list.
-- **After** ✎ Sumac opens Invoice Ninja in its own browser and drafts the invoice from Nasrin's list. She reads every line before it stands.
+- **After** ✎ The agent fills an Invoice Ninja draft from Nasrin's item list. She checks every line and saves the invoice herself.
 - **Step 1** ✎ List the school's items and amounts
-- **Step 2** ✎ Sumac drafts the invoice in Invoice Ninja
-- **Step 3** ✎ Read every line before it stands
-- **[Fact](../shared.md#invoice-ninja-sends-invoices-and-quote-4d6433dd)** Invoice Ninja sends invoices and quotes and tracks expenses and time.
+- **Step 2** ✎ Ask the agent to prepare an Invoice Ninja draft
+- **Step 3** ✎ Check every line, then save the invoice yourself
+- **Fact** ✎ Invoice Ninja creates invoices and quotes and tracks expenses and time.
 
-#### 15 · Nasrin · 3:16–3:37
+#### 15 · Nasrin · 3:15–3:35
 
-`living-sign` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=city-one-bed&family=tehrani&beat=living-sign) · Camera on sofa · Caption at 3:27 · Arrives at 3:27
+`living-sign` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=city-one-bed&family=tehrani&beat=living-sign) · Camera on sofa · Caption at 3:25 · Arrives at 3:26
 
-- **Headline** ✎ Every order email becomes a row
-- **Caption** ✎ When an order email arrives, Activepieces on the Core adds a line to the shop's stock table. Nasrin checks the lines on the sofa each evening.
+- **Headline** ✎ Order rows for Nasrin to check
+- **Caption** ✎ Nasrin's configured Activepieces flow adds order details to the shop's connected stock table. She checks and corrects the rows on the sofa each evening.
+- **Note** ✎ Requires connected email and table accounts, mapped fields and a published flow.
 - **[Chip 1](../shared.md#activepieces-5421e62f)** Activepieces
 - **[Chip 2](../shared.md#alternative-to-zapier-e076ea1f)** alternative to Zapier
 - **Before** ✎ Order emails were copied into the stock table by hand, and some were forgotten until a customer asked.
-- **After** ✎ Activepieces watches for the order email and adds the line to the stock table on the Core. Nasrin reads it and corrects anything wrong.
-- **Step 1** ✎ Pick the order email as the starting point
-- **Step 2** ✎ Add the step that writes a stock line
-- **Step 3** ✎ Check the new lines each evening
-- **Fact** ✎ Activepieces connects your apps with visual automations.
+- **After** ✎ The configured Activepieces flow maps order email fields into the connected stock table. Nasrin reviews the rows and corrects errors.
+- **Step 1** ✎ Connect the order mailbox and choose the email trigger
+- **Step 2** ✎ Map order fields to the connected table's columns
+- **Step 3** ✎ Publish the flow; check and correct the rows each evening
+- **Fact** ✎ Activepieces runs configured triggers and actions between connected apps.
 
-#### 16 · Nasrin · 3:37–3:49
+#### 16 · Nasrin · 3:35–3:47
 
-`living-customers` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=city-one-bed&family=tehrani&beat=living-customers) · Camera on sofa · Caption at 3:40 · Arrives at 3:40
+`living-customers` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=city-one-bed&family=tehrani&beat=living-customers) · Camera on sofa · Caption at 3:37 · Arrives at 3:38
 
 - **Headline** ✎ When to call the school
 - **Caption** ✎ Schools and offices reorder every term. Nasrin keeps a record for each customer in Twenty, with the last order and a date to call back.
@@ -280,9 +276,9 @@ Script source `content/families/tehrani.json`
 - **Step 3** ✎ Set a date to call back
 - **[Fact](../shared.md#twenty-keeps-customers-deals-and-custo-9f3b780b)** Twenty keeps customers, deals and custom fields in a CRM you host yourself.
 
-#### 17 · Nasrin · 3:49–4:02
+#### 17 · Nasrin · 3:47–3:59
 
-`living-visits` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=city-one-bed&family=tehrani&beat=living-visits) · Camera on room · Caption at 3:53 · Arrives at 3:53 · Living
+`living-visits` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=city-one-bed&family=tehrani&beat=living-visits) · Camera on room · Caption at 3:50 · Arrives at 3:50 · Living
 
 - **Headline** ✎ Notebook page visits
 - **Caption** ✎ From the sofa, Nasrin checks the weekly visits to the order page in Umami. She compares the new notebook range with the old one.
@@ -296,9 +292,9 @@ Script source `content/families/tehrani.json`
 - **Step 3** ✎ Compare the new range with the old
 - **Fact** ✎ Umami is website analytics that keeps visitor data in your hands.
 
-#### 18 · Nasrin · 4:02–4:20
+#### 18 · Nasrin · 3:59–4:18
 
-`living-news` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=city-one-bed&family=tehrani&beat=living-news) · Camera on sofa · Caption at 4:10 · Arrives at 4:11
+`living-news` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=city-one-bed&family=tehrani&beat=living-news) · Camera on sofa · Caption at 4:08 · Arrives at 4:08
 
 - **Headline** ✎ The new-term newsletter
 - **Caption** ✎ Nasrin writes the new-term newsletter on the sofa after closing. Listmonk keeps the subscriber list on the Core and sends the letter through a mail provider.
@@ -312,130 +308,132 @@ Script source `content/families/tehrani.json`
 - **[Step 3](../shared.md#send-it-through-the-mail-provider-7771e387)** Send it through the mail provider
 - **[Fact](../shared.md#listmonk-writes-and-sends-newsletters-2602012c)** Listmonk writes and sends newsletters to your own mailing list.
 
-#### 19 · Saeed · 4:20–4:43
+#### 19 · Saeed · 4:18–4:39
 
-`living-podcast` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=city-one-bed&family=tehrani&beat=living-podcast) · Camera on sofa · Caption at 4:33 · Arrives at 4:33
+`living-podcast` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=city-one-bed&family=tehrani&beat=living-podcast) · Camera on sofa · Caption at 4:30 · Arrives at 4:30
 
 - **Headline** ✎ Episodes that keep his place
-- **Caption** ✎ Saeed follows a local history podcast for his story. Audiobookshelf keeps the episodes on the Core and picks up where he left off on any device.
+- **Caption** ✎ Saeed follows a local history podcast for his story. Audiobookshelf keeps the episodes and his place on the Core, ready for his connected players.
 - **[Chip 1](../shared.md#audiobookshelf-d7f06482)** Audiobookshelf
 - **[Chip 2](../shared.md#alternative-to-apple-podcasts-d5abdcaa)** alternative to Apple Podcasts
 - **Before** ✎ Saeed's podcast subscriptions and listening history lived in Apple Podcasts.
-- **After** ✎ Audiobookshelf holds the episodes and his place in each on the Core, and any device picks up where he stopped.
+- **After** ✎ Audiobookshelf stores the episodes and Saeed's listening position on the Core. His connected player can resume where he stopped.
 - **Step 1** ✎ Add the podcast's feed to Audiobookshelf
 - **Step 2** ✎ Play an episode on the sofa
-- **Step 3** ✎ Pick it up again on the phone
-- **Fact** ✎ Audiobookshelf lets you listen to audiobooks and podcasts, and pick up where you left off on any device.
+- **Step 3** ✎ Resume on a compatible phone player using his account
+- **Fact** ✎ Audiobookshelf serves audiobooks and podcasts and saves listening progress for compatible connected players.
 
 ### Chapter 4
 
 - **Chapter title** ✎ The laundry closet
 
-#### 20 · Nasrin · 4:43–4:55
+#### 20 · Nasrin · 4:39–4:52
 
-`laundry-receipt` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=city-one-bed&family=tehrani&beat=laundry-receipt) · Camera on washing machine · Caption at 4:46 · Arrives at 4:47 · Laundry
+`laundry-receipt` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=city-one-bed&family=tehrani&beat=laundry-receipt) · Camera on washing machine · Caption at 4:43 · Arrives at 4:43 · Laundry
 
 - **Headline** ✎ A reminder to wash the bedding
-- **Caption** ✎ Every other Sunday, Vikunja reminds Nasrin to wash the bedding. She ticks it off at the machine, and the task repeats in a fortnight.
+- **Caption** ✎ Every other Sunday, Vikunja shows Nasrin her bedding reminder. She checks it off at the machine, and the next due date moves forward two weeks.
 - **[Chip 1](../shared.md#vikunja-7359a444)** Vikunja
 - **[Chip 2](../shared.md#alternative-to-todoist-1aaf6431)** alternative to Todoist
-- **Before** ✎ The wash days lived in Todoist as one-off reminders that Nasrin retyped each fortnight.
-- **After** ✎ Vikunja repeats the job on its own schedule and keeps the list on the Core, shared with Saeed.
-- **Step 1** ✎ Add the bedding wash as a task
-- **Step 2** ✎ Set it to repeat every second Sunday
-- **Step 3** ✎ Tick it off at the machine
-- **[Fact](../shared.md#vikunja-gives-you-lists-boards-and-cal-755daa44)** Vikunja gives you lists, boards and calendars for tasks, with reminders and recurring jobs.
+- **Before** ✎ Nasrin used one-off Todoist reminders and reentered the wash every two weeks.
+- **After** ✎ Vikunja keeps the shared bedding task on the Core. With a Sunday due date, two-week repeat and reminder set, Nasrin can check each wash off.
+- **Step 1** ✎ Add bedding with the first Sunday due date
+- **Step 2** ✎ Set a two-week repeat and choose a reminder time
+- **Step 3** ✎ Check it off at the machine
+- **Fact** ✎ Vikunja supports shared tasks, recurrence and reminders. Due dates, repeat intervals and reminder times are set separately.
 
 ### Chapter 5
 
 - **Chapter title** ✎ The street balcony
 
-#### 21 · Nasrin · 4:55–5:09
+#### 21 · Nasrin · 4:52–5:05
 
-`balcony-stamp` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=city-one-bed&family=tehrani&beat=balcony-stamp) · Camera on bistro table · Caption at 5:00 · Arrives at 5:01
+`balcony-stamp` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=city-one-bed&family=tehrani&beat=balcony-stamp) · Camera on bistro table · Caption at 4:57 · Arrives at 4:58
 
 - **Headline** ✎ Redrawing the stamp in daylight
-- **Caption** ✎ Nasrin redraws the shop's gift-wrap stamp at the balcony table in the morning light. Inkscape saves it as a vector file on the Core.
+- **Caption** ✎ In the balcony's morning light, Nasrin redraws the shop's gift-wrap stamp in Inkscape. She saves the vector file to her chosen folder.
+- **Note** ✎ Choose a persistent location when saving the vector file.
 - **[Chip 1](../shared.md#inkscape-8c27d11d)** Inkscape
 - **[Chip 2](../shared.md#alternative-to-adobe-illustrator-eca44534)** alternative to Adobe Illustrator
 - **Before** ✎ The stamp artwork was an Adobe Illustrator file that only one laptop could open.
-- **After** ✎ Inkscape opens in a browser tab served by the Core, so the artwork opens on any laptop in the flat.
+- **After** ✎ Nasrin opens Inkscape through the Core in a browser and redraws the stamp. She saves the vector file to a chosen persistent folder.
 - **Step 1** ✎ Open Inkscape in a browser tab
 - **Step 2** ✎ Redraw the stamp's border and lettering
-- **Step 3** ✎ Save the file on the Core
-- **[Fact](../shared.md#inkscape-draws-logos-diagrams-and-line-beb2cf45)** Inkscape draws logos, diagrams and line art as vector graphics, in your browser.
+- **Step 3** ✎ Save the vector file to a persistent folder
+- **Fact** ✎ Inkscape is a vector editor available here through a browser session. Files need an explicitly chosen save location.
 
 ### Chapter 6
 
 - **[Chapter title](../shared.md#the-kitchen-c1fe1d9c)** The kitchen
 
-#### 22 · Saeed · 5:09–5:26
+#### 22 · Saeed · 5:05–5:21
 
-`kitchen-feeds` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=city-one-bed&family=tehrani&beat=kitchen-feeds) · Camera on counter run · Caption at 5:16 · Arrives at 5:16
+`kitchen-feeds` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=city-one-bed&family=tehrani&beat=kitchen-feeds) · Camera on counter run · Caption at 5:12 · Arrives at 5:12
 
 - **Headline** ✎ The morning feeds in one place
-- **Caption** ✎ Saeed follows council minutes, court lists and two local papers. FreshRSS gathers the sites in one feed on the Core, and he reads it over coffee.
+- **Caption** ✎ Saeed follows feeds for council minutes, court lists and two local papers. FreshRSS gathers new items on the Core for him to read over coffee.
 - **[Chip 1](../shared.md#freshrss-54dfcf43)** FreshRSS
 - **Before** ✎ Saeed opened a dozen sites one after another each morning to see what had changed.
-- **After** ✎ FreshRSS pulls the sites he follows into one feed on the Core, so one list shows what is new.
-- **Step 1** ✎ Add each site he follows to FreshRSS
-- **Step 2** ✎ Group the sites by story
+- **After** ✎ FreshRSS collects new items from the feeds Saeed adds. He groups them by story and reads one list over coffee.
+- **Step 1** ✎ Add available RSS or Atom feeds to FreshRSS
+- **Step 2** ✎ Group the feeds by story
 - **Step 3** ✎ Read the new items over coffee
-- **Fact** ✎ FreshRSS lets you read the sites you follow in one feed, on your own Core.
+- **Fact** ✎ FreshRSS lets you read the sites you follow through available RSS or Atom feeds on your Core.
 
-#### 23 · Saeed · 5:26–5:38
+#### 23 · Saeed · 5:21–5:34
 
-`kitchen-subs` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=city-one-bed&family=tehrani&beat=kitchen-subs) · Camera on sink run · Caption at 5:29 · Arrives at 5:29
+`kitchen-subs` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=city-one-bed&family=tehrani&beat=kitchen-subs) · Camera on sink run · Caption at 5:24 · Arrives at 5:25
 
 - **Headline** ✎ The papers he pays to read
-- **Caption** ✎ Saeed lists every paper and archive he pays to read. Wallos holds the renewal dates on the Core and reminds him before each one.
+- **Caption** ✎ Saeed records renewal dates for the papers and archives he pays to read. Wallos sends the reminders he enabled, and he decides what to keep.
 - **[Note](../shared.md#wallos-fetches-service-logos-from-outs-613d1ed0)** Wallos fetches service logos from outside.
 - **[Chip 1](../shared.md#wallos-f7e32d46)** Wallos
 - **[Chip 2](../shared.md#alternative-to-rocket-money-1d61c4e9)** alternative to Rocket Money
 - **Before** ✎ Saeed tracked his reading subscriptions in Rocket Money.
-- **After** ✎ Wallos holds the renewal dates on the Core and sends a reminder before each one. He decides whether to keep it.
-- **Step 1** ✎ List each paper and archive he pays for
-- **Step 2** ✎ Add every renewal date
-- **[Step 3](../shared.md#read-the-reminder-before-the-date-f642af2e)** Read the reminder before the date
-- **[Fact](../shared.md#wallos-tracks-every-subscription-you-p-36564052)** Wallos tracks every subscription you pay for and reminds you before it renews.
+- **After** ✎ Wallos keeps Saeed's entered dates on the Core and uses his configured reminder delivery. He decides which subscriptions to keep.
+- **Step 1** ✎ List the papers and archives and enter renewal dates
+- **Step 2** ✎ Choose and enable the reminder delivery method
+- **Step 3** ✎ Read each reminder before deciding whether to renew
+- **Fact** ✎ Wallos tracks subscriptions you enter and sends reminders through configured delivery settings.
 
-#### 24 · Nasrin · 5:38–5:51
+#### 24 · Nasrin · 5:34–5:46
 
-`kitchen-calendar` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=city-one-bed&family=tehrani&beat=kitchen-calendar) · Camera on counter run · Caption at 5:42 · Arrives at 5:42
+`kitchen-calendar` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=city-one-bed&family=tehrani&beat=kitchen-calendar) · Camera on counter run · Caption at 5:38 · Arrives at 5:38
 
 - **Headline** ✎ Deliveries and interviews, one calendar
-- **Caption** ✎ Supplier deliveries, school visits and Saeed's interviews share one calendar. Baikal serves it from the Core, and both phones read it over the home Wi-Fi.
+- **Caption** ✎ Nasrin adds deliveries and school visits alongside Saeed's interviews in their shared Baikal calendar. Their connected phone calendars read it over home Wi-Fi.
+- **[Note](../shared.md#both-phones-use-calendar-clients-conne-634792e4)** Both phones use calendar clients connected to the shared Baikal calendar.
 - **[Chip 1](../shared.md#baikal-80f2c434)** Baikal
 - **[Chip 2](../shared.md#alternative-to-google-calendar-6ba3f604)** alternative to Google Calendar
 - **Before** ✎ Deliveries lived on a Google Calendar that Saeed never saw, so his interviews clashed with them.
-- **After** ✎ Baikal serves one calendar from the Core. Deliveries, school visits and interviews sit on it, and both phones read it.
-- **Step 1** ✎ Add the supplier's delivery days
-- **Step 2** ✎ Add Saeed's interviews as they are booked
-- **Step 3** ✎ Check the week from either phone
-- **[Fact](../shared.md#baikal-is-a-small-caldav-and-carddav-s-df88e52f)** Baikal is a small CalDAV and CardDAV server for your calendars and contacts.
+- **After** ✎ Baikal serves their shared calendar from the Core. Both phone calendar clients connect to it, keeping deliveries, school visits and interviews together.
+- **Step 1** ✎ Connect both phone calendar clients to the shared Baikal calendar
+- **Step 2** ✎ Add delivery days, school visits and booked interviews
+- **Step 3** ✎ Check the week from either phone over home Wi-Fi
+- **Fact** ✎ Baikal serves calendars and contacts through CalDAV and CardDAV to compatible clients.
 
-#### 25 · Family · 5:51–6:01
+#### 25 · Family · 5:46–5:57
 
-`kitchen-list` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=city-one-bed&family=tehrani&beat=kitchen-list) · Camera on fridge · Caption at 5:53 · Arrives at 5:53 · Film cut
+`kitchen-list` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=city-one-bed&family=tehrani&beat=kitchen-list) · Camera on fridge · Caption at 5:48 · Arrives at 5:49 · Film cut
 
 - **Headline** ✎ Dinner on delivery days
 - **Caption** ✎ At the fridge, the couple plan quick dinners for late delivery days. HomeHub keeps the shopping list beside the week's meal plan.
 - **[Chip 1](../shared.md#homehub-666510a5)** HomeHub
 - **[Chip 2](../shared.md#alternative-to-cozi-829991a6)** alternative to Cozi
-- **Before** ✎ Their lists lived in Cozi, and the shop's late delivery days never made it onto them.
-- **After** ✎ HomeHub keeps one set of lists on the Core, and the shop's delivery days sit beside the dinners.
-- **Step 1** ✎ Add the week's dinners
-- **Step 2** ✎ Mark the shop's delivery days
-- **Step 3** ✎ Read the list at the fridge
+- **Before** ✎ Delivery days were not noted beside their Cozi shopping lists.
+- **After** ✎ HomeHub keeps their dinner and delivery-day notes beside the shared shopping list on the Core. The couple updates both by hand.
+- **Step 1** ✎ Note the week's dinners
+- **Step 2** ✎ Add the shop's late delivery days to the notes
+- **Step 3** ✎ Check the shopping list at the fridge
 - **[Fact](../shared.md#homehub-is-a-shared-household-hub-for-50f0a9b3)** HomeHub is a shared household hub for notes, shopping, chores and expenses, with a recipe book and an expiry tracker.
 
 ### Chapter 7
 
 - **Chapter title** ✎ The entry hall
 
-#### 26 · Nasrin · 6:01–6:12
+#### 26 · Nasrin · 5:57–6:07
 
-`entry-stock` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=city-one-bed&family=tehrani&beat=entry-stock) · Camera on room · Caption at 6:03 · Arrives at 6:04 · Entry
+`entry-stock` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=city-one-bed&family=tehrani&beat=entry-stock) · Camera on room · Caption at 5:59 · Arrives at 5:59 · Entry
 
 - **Headline** ✎ What came in today's delivery?
 - **Caption** ✎ Before heading downstairs, Nasrin updates the shop's stock in Baserow. Each item has its own row in the table on the Core.
@@ -452,9 +450,9 @@ Script source `content/families/tehrani.json`
 
 - **[Chapter title](../shared.md#out-front-e53b5157)** Out front
 
-#### 27 · Nasrin · 6:12–6:40
+#### 27 · Nasrin · 6:07–6:35
 
-`front-event` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=city-one-bed&family=tehrani&beat=front-event) · Camera on front door · Caption at 6:31 · Arrives at 6:32 · Film cut
+`front-event` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=city-one-bed&family=tehrani&beat=front-event) · Camera on front door · Caption at 6:27 · Arrives at 6:27 · Film cut
 
 - **Headline** ✎ A lettering evening for regulars
 - **Caption** ✎ Nasrin invites regulars to a lettering evening at the shop. She uses Hi.Events to check arrivals against the guest list on the Core.
@@ -468,9 +466,9 @@ Script source `content/families/tehrani.json`
 - **Step 3** ✎ Check guests in at the door
 - **Fact** ✎ Hi.Events creates events, shares tickets and checks guests in with a scanner.
 
-#### 28 · Saeed · 6:40–6:52
+#### 28 · Saeed · 6:35–6:47
 
-`front-ride` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=city-one-bed&family=tehrani&beat=front-ride) · Camera on planter · Caption at 6:43 · Arrives at 6:43
+`front-ride` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=city-one-bed&family=tehrani&beat=front-ride) · Camera on planter · Caption at 6:38 · Arrives at 6:38
 
 - **Headline** ✎ Saeed cycles to interviews
 - **Caption** ✎ Back at the front door, Saeed adds his ride to Endurain. He keeps his routes and gear list on the Core with syncing switched off.
@@ -487,16 +485,16 @@ Script source `content/families/tehrani.json`
 
 - **[Chapter title](../shared.md#your-turn-f2d14573)** Your turn
 
-#### 29 · Family · 6:52–7:11
+#### 29 · Family · 6:47–7:06
 
-`outro-street` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=city-one-bed&family=tehrani&beat=outro-street) · Camera on front door · Caption at 7:04 · Arrives at 7:05 · Film cut
+`outro-street` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=city-one-bed&family=tehrani&beat=outro-street) · Camera on front door · Caption at 6:59 · Arrives at 7:00 · Film cut
 
 - **Headline** ✎ Above the shop
 - **Caption** ✎ The Companion Core in the flat holds Nasrin's notebook orders and the sources behind Saeed's grant story.
 
 ## Closing
 
-- **Closing line** ✎ Your invoices, orders and reporting notes can run on a Companion Core at home. Browse the Companion Hub store and pick your first apps.
+- **Closing line** ✎ Keep the shop's orders and your reporting notes close to home. See how Companion Core can fit into your day.
 - **[Button](../shared.md#core-cta)** See Companion Core
 
 https://ci.computer/core
@@ -505,9 +503,9 @@ https://ci.computer/core
 
 - 0:00 · Stop 03 · Plugged in on the desk
 - 0:10 · Stop 04 · Nasrin joins from her phone
-- 0:18 · Stop 06 · Saeed names his agent Barberry
-- 0:30 · Stop 09 · Checking the sources
-- 0:41 · Stop 14 · Sumac drafts the school's invoice
+- 0:18 · Stop 06 · Saeed sends a first message
+- 0:29 · Stop 09 · Checking the sources
+- 0:40 · Stop 14 · Nasrin checks the school's invoice
 - 0:54 · Stop 25 · Dinner on delivery days
 - 1:04 · Stop 27 · A lettering evening for regulars
 - 1:14 · Stop 29 · Above the shop
@@ -521,7 +519,10 @@ Current short scripts from the tour. Previously rendered videos may have differe
 15.9s · nook-vault
 
 - **Hook** Checking the sources
-- **Caption 1** Saeed moved his reporting notes from Evernote to plain files in Obsidian on his Core. Barberry flags missing sources. Saeed checks each one.
+- **Caption 1** Saeed keeps his reporting notes in Obsidian on the Core. He sends the agent selected text, then checks its list of uncited claims.
+- **[Note 1](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
+- **[Caption 1 chip](../shared.md#obsidian-9db22d41)** Obsidian
+- **[Caption 1 chip](../shared.md#alternative-to-evernote-ca75ad69)** alternative to Evernote
 - **[Chip](../shared.md#obsidian-9db22d41)** Obsidian
 - **[Chip](../shared.md#alternative-to-evernote-ca75ad69)** alternative to Evernote
 - **[End card](../shared.md#buy-companion-core-93138143)** Buy Companion Core
@@ -536,10 +537,12 @@ ci.computer/core
 
 ### tehrani-scene-02-living-invoice
 
-15.0s · living-invoice
+15.5s · living-invoice
 
-- **Hook** Sumac drafts the school's invoice
-- **Caption 1** A school orders notebooks. Sumac drafts the invoice in Invoice Ninja from Nasrin's list, and she reads every line first.
+- **Hook** Nasrin checks the school's invoice
+- **Caption 1** A school orders notebooks. Nasrin gives the agent her item list for an Invoice Ninja draft, then checks and saves it herself.
+- **[Caption 1 chip](../shared.md#invoice-ninja-423cd012)** Invoice Ninja
+- **[Caption 1 chip](../shared.md#alternative-to-quickbooks-0b31ffdc)** alternative to QuickBooks
 - **[Chip](../shared.md#invoice-ninja-423cd012)** Invoice Ninja
 - **[Chip](../shared.md#alternative-to-quickbooks-0b31ffdc)** alternative to QuickBooks
 - **[End card](../shared.md#download-companion-9135e363)** Download Companion
@@ -558,6 +561,8 @@ ci.computer/download
 
 - **Hook** Dinner on delivery days
 - **Caption 1** At the fridge, the couple plan quick dinners for late delivery days. HomeHub keeps the shopping list beside the week's meal plan.
+- **[Caption 1 chip](../shared.md#homehub-666510a5)** HomeHub
+- **[Caption 1 chip](../shared.md#alternative-to-cozi-829991a6)** alternative to Cozi
 - **[Chip](../shared.md#homehub-666510a5)** HomeHub
 - **[Chip](../shared.md#alternative-to-cozi-829991a6)** alternative to Cozi
 - **[End card](../shared.md#buy-companion-core-93138143)** Buy Companion Core
@@ -575,6 +580,9 @@ ci.computer/core
 
 - **Hook** A lettering evening for regulars
 - **Caption 1** Nasrin invites regulars to a lettering evening at the shop. She uses Hi.Events to check arrivals against the guest list on the Core.
+- **Note 1** Public ticket pages need outside access.
+- **[Caption 1 chip](../shared.md#hi-events-27fe148d)** Hi.Events
+- **[Caption 1 chip](../shared.md#alternative-to-eventbrite-040bd0ff)** alternative to Eventbrite
 - **[Chip](../shared.md#hi-events-27fe148d)** Hi.Events
 - **[Chip](../shared.md#alternative-to-eventbrite-040bd0ff)** alternative to Eventbrite
 - **[End card](../shared.md#download-companion-9135e363)** Download Companion
@@ -592,6 +600,8 @@ ci.computer/download
 
 - **Hook** The editor wants the original wording
 - **Caption 1** The council takes down the grant notice just as Saeed’s editor queries a quote. Saeed opens the dated copy in ArchiveBox on the Core and checks the wording.
+- **[Caption 1 chip](../shared.md#archivebox-43d0bd51)** ArchiveBox
+- **[Caption 1 chip](../shared.md#alternative-to-instapaper-f402501b)** alternative to Instapaper
 - **[Chip](../shared.md#archivebox-43d0bd51)** ArchiveBox
 - **[Chip](../shared.md#alternative-to-instapaper-f402501b)** alternative to Instapaper
 - **[End card](../shared.md#buy-companion-core-93138143)** Buy Companion Core
@@ -609,6 +619,7 @@ ci.computer/core
 
 - **Hook** Two papers, two invoices
 - **Caption 1** Saeed spends the morning on the grant story and the afternoon covering a match. On Friday he uses Kimai’s hours per client to bill each paper.
+- **[Caption 1 chip](../shared.md#kimai-ceb4ca59)** Kimai
 - **[Chip](../shared.md#kimai-ceb4ca59)** Kimai
 - **[End card](../shared.md#download-companion-9135e363)** Download Companion
 
@@ -624,6 +635,8 @@ ci.computer/download
 
 - **Hook** Who approved the grant?
 - **Caption 1** The paper wants a diagram beside Saeed’s story. In draw.io on the Core he draws three committees and marks the one that approved the grant.
+- **[Caption 1 chip](../shared.md#draw-io-ee7c2980)** draw.io
+- **[Caption 1 chip](../shared.md#alternative-to-lucidchart-06d8b2a9)** alternative to Lucidchart
 - **[Chip](../shared.md#draw-io-ee7c2980)** draw.io
 - **[Chip](../shared.md#alternative-to-lucidchart-06d8b2a9)** alternative to Lucidchart
 - **[End card](../shared.md#buy-companion-core-93138143)** Buy Companion Core
@@ -641,6 +654,8 @@ ci.computer/core
 
 - **Hook** A shorter piece for print
 - **Caption 1** The editor has room for half the story. Saeed opens a fresh pad in CryptPad on the Core and cuts the grant piece down to one column.
+- **[Caption 1 chip](../shared.md#cryptpad-ecf0baa8)** CryptPad
+- **[Caption 1 chip](../shared.md#alternative-to-google-workspace-5b198117)** alternative to Google Workspace
 - **[Chip](../shared.md#cryptpad-ecf0baa8)** CryptPad
 - **[Chip](../shared.md#alternative-to-google-workspace-5b198117)** alternative to Google Workspace
 - **[End card](../shared.md#download-companion-9135e363)** Download Companion
@@ -654,10 +669,13 @@ ci.computer/download
 
 ### tehrani-scene-09-living-sign
 
-17.1s · living-sign
+16.3s · living-sign
 
-- **Hook** Every order email becomes a row
-- **Caption 1** When an order email arrives, Activepieces on the Core adds a line to the shop's stock table. Nasrin checks the lines on the sofa each evening.
+- **Hook** Order rows for Nasrin to check
+- **Caption 1** Nasrin's configured Activepieces flow adds order details to the shop's connected stock table. She checks and corrects the rows on the sofa each evening.
+- **Note 1** Requires connected email and table accounts, mapped fields and a published flow.
+- **[Caption 1 chip](../shared.md#activepieces-5421e62f)** Activepieces
+- **[Caption 1 chip](../shared.md#alternative-to-zapier-e076ea1f)** alternative to Zapier
 - **[Chip](../shared.md#activepieces-5421e62f)** Activepieces
 - **[Chip](../shared.md#alternative-to-zapier-e076ea1f)** alternative to Zapier
 - **[End card](../shared.md#buy-companion-core-93138143)** Buy Companion Core
@@ -675,6 +693,8 @@ ci.computer/core
 
 - **Hook** When to call the school
 - **Caption 1** Schools and offices reorder every term. Nasrin keeps a record for each customer in Twenty, with the last order and a date to call back.
+- **[Caption 1 chip](../shared.md#twenty-2d4cf62b)** Twenty
+- **[Caption 1 chip](../shared.md#alternative-to-salesforce-140ff872)** alternative to Salesforce
 - **[Chip](../shared.md#twenty-2d4cf62b)** Twenty
 - **[Chip](../shared.md#alternative-to-salesforce-140ff872)** alternative to Salesforce
 - **[End card](../shared.md#download-companion-9135e363)** Download Companion
@@ -690,10 +710,10 @@ ci.computer/download
 
 ### Ad · Nasrin
 
-living-invoice · 15s
+living-invoice · 15.466666666666667s
 
-- **Hook** Sumac drafts the school's invoice
-- **Caption 1** A school orders notebooks. Sumac drafts the invoice in Invoice Ninja from Nasrin's list, and she reads every line first.
+- **Hook** Nasrin checks the school's invoice
+- **Caption 1** A school orders notebooks. Nasrin gives the agent her item list for an Invoice Ninja draft, then checks and saves it herself.
 - **[Chip](../shared.md#invoice-ninja-423cd012)** Invoice Ninja
 - **[Chip](../shared.md#alternative-to-quickbooks-0b31ffdc)** alternative to QuickBooks
 - **[Button](../shared.md#core-cta)** See Companion Core
@@ -711,7 +731,8 @@ https://ci.computer/core
 nook-vault · 15.866666666666667s
 
 - **Hook** Checking the sources
-- **Caption 1** Saeed moved his reporting notes from Evernote to plain files in Obsidian on his Core. Barberry flags missing sources. Saeed checks each one.
+- **Caption 1** Saeed keeps his reporting notes in Obsidian on the Core. He sends the agent selected text, then checks its list of uncited claims.
+- **[On-card note](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
 - **[Chip](../shared.md#obsidian-9db22d41)** Obsidian
 - **[Chip](../shared.md#alternative-to-evernote-ca75ad69)** alternative to Evernote
 - **[Button](../shared.md#core-cta)** See Companion Core

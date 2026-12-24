@@ -1,0 +1,154 @@
+[
+  {
+    "family": "tesfaye",
+    "surname": "Tesfaye",
+    "home": "The Mirage",
+    "stops": 23,
+    "stopVerdicts": {
+      "Keep": 15,
+      "Revise": 6,
+      "Verify": 2
+    },
+    "sceneScripts": 10,
+    "sceneScriptVerdicts": {
+      "Keep": 5,
+      "Revise": 4,
+      "Verify": 1
+    },
+    "characterAds": 4,
+    "findings": 6,
+    "headline": "A lake house, four people, and one Companion Core in the kitchen.",
+    "overview": "Read-only review of all 23 authored stops, the complete cast/story/author notes and closing, all ten current derived scene cuts with their real per-part notes/chips, all four character ads and the eight-part family film selection. Both complete desktop/mobile contact sheets and ten relevant full frames were inspected. The family story is coherent: Dawit’s personal lake-club code, Bruk’s photography studies and piano practice, Hana’s household planning and Selam’s poetry/bird-counting interests fit their roles and existing rooms. The main changes are neutral agent identities, more precise OCR/tagging and photo-storage claims, conditional lamp integration wording, and correction of stale room notes. Installed device/model/file configurations remain Verify, not product failures.",
+    "nextUpdate": [
+      "Remove both agent names/personality fields and all source identity references, including dialogue and notes. Carry the same words into affected derived cut 06 and the selected greeting without changing IDs or operational metadata (tesfaye-01).",
+      "Make Hana’s scan-search task include her checking recognized text/tags; scope automatic matching to configured behavior rather than guaranteed AI results. Preserve Paperless-ngx and its existing comparison (tesfaye-02).",
+      "Narrow the PhotoPrism capability to local-library storage/browsing/labels and retain Bruk’s human portfolio choice. Distinguish the hidden broad capability from actual short narration; propagate only the appropriate caption change (tesfaye-03).",
+      "Make the practice-hour light scene conditional on configured compatible lamp entities/local integrations; retain both lamps and avoid claims about a hardware path this package does not establish (tesfaye-04).",
+      "Correct breakfast-bar and loft-daybed annotations against the actual house/plan and captures (tesfaye-05).",
+      "For the rota example, keep local-model use as the intended configuration, supply the relevant date-calculation context and let Dawit check a result before committing his own fix. Provider/endpoints remain Verify; do not invent automatic Gitea access or repair.",
+      "Keep Navidrome as playback of already-recorded takes placed in its scanned music folder. Treat the folder path, refresh, playback client and capture of the original take as unverified setup, not recording/upload features of Navidrome.",
+      "Keep the room walk as moments from family life, with the existing Thursday/Friday/Saturday/holiday examples distinct. Retain the supplied notes, club/personal-code boundary, school interests, ingredients and loving collaboration; add no cultural biography or new family facts.",
+      "When a later copy pass is authorized, update authored text first and let the owning workflow regenerate cuts, ads, film plans and timing. Preserve all apps, comparisons, cast, rooms, props, controls, camera paths and CTA. No source edit or media render is part of this audit.",
+      "Align the closing invitation with the existing See Companion Core hardware button, preserving its label and URL."
+    ]
+  },
+  {
+    "family": "moreau",
+    "surname": "Moreau",
+    "home": "Modern Studio House",
+    "stops": 24,
+    "stopVerdicts": {
+      "Keep": 15,
+      "Revise": 7,
+      "Verify": 2
+    },
+    "sceneScripts": 10,
+    "sceneScriptVerdicts": {
+      "Revise": 3,
+      "Verify": 2,
+      "Keep": 5
+    },
+    "characterAds": 4,
+    "findings": 8,
+    "headline": "One Companion Core in the library lounge, and four people who use it.",
+    "overview": "The 24-stop Moreau tour has a credible, affectionate family project: Etienne's game work connects with Hugo's modelling, while Claire's household administration and Lea's school interests remain distinct. Reviewed all authored text, operational character records, author notes, house/plan, bake, ten current derived cuts, four character ads, eight film selections and supplied desktop/mobile images. Main recommendations concern legacy agent personas, configured model/library claims, the invoice-search payoff, Hugo's chapter geography, the game's unfinished/fixed status and the closing destination. The corrected snapshot includes real per-part notes/chips; Steam's caveat is present.",
+    "nextUpdate": [
+      "Remove both companion name/personality fields and public naming references, retaining Hermes, operational settings, approval behavior and all legacy beat IDs.",
+      "Scope the specific local-model assertions and Koodo's persistent Core-library claim to verified configuration; keep messaging-service boundaries and own-file reading.",
+      "Give Claire's invoice search a modest household-document payoff and narrow inherited blanket OCR/tagging wording.",
+      "Broaden Hugo's chapter title to cover his game contribution while keeping the primary-bedroom handoff location neutral and leaving anchors/cameras untouched.",
+      "Clarify proposed versus completed door work and the lantern's repository handoff. Drop the unnecessary lunch deadline or mark a separate moment without inventing a new family event.",
+      "Retain Steam's existing note; do not duplicate the prior export-omission mistake. Installed device/game compatibility remains Verify.",
+      "Align the warm closing invitation with its Core button. Parent-owned regeneration can then update the ten cuts, ads, film plan and timing; a source review does not approve rendered media."
+    ]
+  },
+  {
+    "family": "quintero",
+    "surname": "Quintero",
+    "home": "Cocoon",
+    "stops": 24,
+    "stopVerdicts": {
+      "Keep": 14,
+      "Revise": 8,
+      "Verify": 2
+    },
+    "sceneScripts": 10,
+    "sceneScriptVerdicts": {
+      "Revise": 3,
+      "Keep": 6,
+      "Verify": 1
+    },
+    "characterAds": 4,
+    "findings": 9,
+    "headline": "Two parents, two children and one Companion Core on the living room mantel.",
+    "overview": "Reviewed all 24 authored stops, cast/work/age records, dialogue, notes, chronology and closing, all ten derived scene cuts with their actual per-part notes/chips, four character-ad plans and the eight-part family-film selection. The family use cases largely fit: Marisol plans around clinic shifts and manages household paperwork; Andres applies his devops interests to home scripts and availability; Camila researches and records observations; Mateo paints and models the same imagined dragon. The main changes concern legacy agent identities, an unexplained photo-to-library/album handoff, ambiguous drawing versus Markdown storage, receipt/document checks and the closing destination. Exact Planning storage, alert delivery and messaging configuration remain Verify questions, not demonstrated product failures. Both complete tour contact sheets and eight full frames were inspected. No production source was changed for this audit.",
+    "nextUpdate": [
+      "Remove legacy agent names and traits from source prose, companion identity fields and author notes while preserving product names, operational settings and all IDs.",
+      "Make the physical-art-to-digital-photo handoff human and explicit; retain the same narrated dragon for Mateo's later modelling, without promising a visible canvas change or an instant generated album.",
+      "Clarify Obsidian labels/attachments and Paperless document review. Preserve the children's learning tasks and the adults' supplied-notes/review/send boundaries.",
+      "Scope Companion Planning to the time-block benefit and leave exact storage version, messaging backend/trust and Uptime Kuma notification setup under Verify.",
+      "Add a light installation/week-of-moments bridge and align the closing with the existing Core destination. Keep current apps, mappings, scenes, selections, props and controls.",
+      "After a separate approved copy pass, let the owner refresh derived scripts, ads and film timing and audit any resulting media. Do not treat the empty media inventory, successful still captures or plan status ready as release certification."
+    ]
+  },
+  {
+    "family": "nguyen",
+    "surname": "Nguyen",
+    "home": "Black Tower Modern",
+    "stops": 24,
+    "stopVerdicts": {
+      "Keep": 16,
+      "Revise": 5,
+      "Verify": 3
+    },
+    "sceneScripts": 10,
+    "sceneScriptVerdicts": {
+      "Revise": 3,
+      "Keep": 6,
+      "Verify": 1
+    },
+    "characterAds": 4,
+    "findings": 9,
+    "headline": "Two parents, two children, and one Companion Core on the credenza.",
+    "overview": "The 24-stop tour gives this affectionate family credible shared routines: Linh organises school commitments, Duc maintains a cycling project, and Mai and Bao read, draw, help at home and prepare a marble run. The modeled desk, bunk beds, dining table, breakfast bar and planter support those stories. Required revisions concern named agent personas, a bicycle described beside an exterior stop, an unstated chore-recording step and stale author notes. Browser handoff, reader storage, notifications and client synchronisation need configuration evidence, not declarations of product failure. All ten supplied derived scripts and four character ads were reviewed.",
+    "nextUpdate": [
+      "Remove both agent name/personality records and personal naming from the greeting, landlord/form stops and internal notes. Preserve functional jobs, product names, human approvals and every existing ID.",
+      "Correct garage-repo's literal bicycle placement across its source caption, scene cut 01, Duc ad and selected film; keep the exterior pose and cycling hobby.",
+      "Make the Donetick recording step explicit. Keep the children's cooperation and school-fair sketch/photo sequence without adding a modeled marble run or sign.",
+      "Keep school-browser handoff, Koodo server storage, n8n/ntfy delivery and Joplin client setup under Verify. Concise conditional or supplied-input wording can scope these without operating server apps.",
+      "Refresh stale author notes to use Immich and the actual driveway/front-door anchors. Preserve valid chat/web access, model-download and notification caveats.",
+      "If refining otherwise sound copy, lead the Immich scene with Bao's photo choice and the translation scene with the welcome text being entered. Preserve separate examples, ages, roles and interests.",
+      "Apply later approved source changes to the same ten derived plans, four ad IDs and eight film stops. Retain actual per-part notes/chips and existing CTA destinations; parent owns regeneration and audiovisual review.",
+      "Align the closing invitation with the existing See Companion Core hardware button, preserving its label and URL."
+    ]
+  },
+  {
+    "family": "hwang",
+    "surname": "Hwang",
+    "home": "Palm Knoll",
+    "stops": 24,
+    "stopVerdicts": {
+      "Keep": 17,
+      "Revise": 3,
+      "Verify": 4
+    },
+    "sceneScripts": 10,
+    "sceneScriptVerdicts": {
+      "Keep": 8,
+      "Verify": 1,
+      "Revise": 1
+    },
+    "characterAds": 3,
+    "findings": 7,
+    "headline": "Three people, one Companion Core, and a house on a knoll above the water.",
+    "overview": "Reviewed all 24 authored stops, cast and agent jobs/limits, three agent dialogue lines, full notes/closing, ten derived scene scripts with their real per-part notes/chips, three character ads and the eight-part film selection. Minjung's household administration, Jiho's personal tide-table project and Yuna's otter story fit the established family. Actual desktop/mobile captures support the credenza, sofas, breakfast bar, dining table, pools, study desk and child's bookshelf. The main revisions concern personal agent identities and CTA wording. NFC completion, Duplicati access, local pump control and Koodo storage/voice settings need scope or configuration evidence. None requires a different app, scene or interaction.",
+    "nextUpdate": [
+      "Remove the two companion name/personality records and neutralize affected hello/reply/changelog strings and author notes; preserve all operational metadata, human names, software names and legacy beat IDs.",
+      "Make the fruit chore achievable through the existing family-phone task wording. Keep NFC as an explicitly configured option only if later evidence supports the tag/phone path.",
+      "Scope the backup to accessible exported/scanned files with configured source/destination/encryption, and keep the actual package mount limitation in verification notes rather than claiming a completed whole-app backup.",
+      "Qualify local pump control by equipment compatibility and scope Koodo's library source and speech provider. Do not replace these configuration questions with claims that the software cannot work.",
+      "Correct the Study author note's laptop claim; keep the existing desk and offscreen digital tasks. Align closing invitation and hardware button.",
+      "Propagate applicable source edits into all ten derived plans, the three ads and selected film text through the normal parent workflow. Preserve cut 09's real chat-service note and leave render/audio release checks separate."
+    ]
+  }
+]

@@ -1,0 +1,154 @@
+{
+  "family": "kamau",
+  "resolutions": [
+    {
+      "id": "kamau-01",
+      "status": "metadata-corrected",
+      "change": "Removed both companion name/personality fields and every prose self-name. Preserved Hermes, human names, operational jobs/limits, attribution and legacy beat IDs.",
+      "evidence": [
+        "members[0].companion",
+        "members[1].companion",
+        "beats[id=ftue-pick].popup.body",
+        "beats[id=ftue-hello].popup",
+        "beats[id=ftue-hello].say.text",
+        "beats[id=nook-rowan].popup",
+        "beats[id=garden-seeds].popup.body",
+        "notes[4]"
+      ]
+    },
+    {
+      "id": "kamau-02",
+      "status": "claim-scoped",
+      "change": "Removed the disk-beside-Core claim. The local encrypted restore now names configured storage, accessible paths, a completed backup and its key without asserting successful operation.",
+      "evidence": [
+        "beats[id=living-backup].capability",
+        "beats[id=living-backup].popup.body",
+        "beats[id=living-backup].popup.note",
+        "notes[3]"
+      ]
+    },
+    {
+      "id": "kamau-03",
+      "status": "claim-scoped",
+      "change": "Kept the departure scene and weekday lamp routine. Scoped both to connected compatible devices, an authorized workflow and the intended timezone; removed the unspecific no-cloud-account inference.",
+      "evidence": [
+        "beats[id=living-out].capability",
+        "beats[id=living-out].popup.body",
+        "beats[id=living-out].popup.note",
+        "beats[id=nook-flow].popup.body",
+        "beats[id=nook-flow].popup.note",
+        "notes[7]"
+      ]
+    },
+    {
+      "id": "kamau-04",
+      "status": "claim-scoped",
+      "change": "Replaced the inherited universal data-residence capability with the specific configured lamp workflow through Home Assistant.",
+      "evidence": [
+        "beats[id=nook-flow].capability"
+      ]
+    },
+    {
+      "id": "kamau-05",
+      "status": "copy-updated",
+      "change": "Juma checks the saved watering date and feels the soil, then waters only if dry and records the date. Removed dependence on a visibly brown leaf.",
+      "evidence": [
+        "beats[id=dining-plant].popup.body"
+      ]
+    },
+    {
+      "id": "kamau-06",
+      "status": "copy-updated",
+      "change": "Kept the same shopping items, shared KitchenOwl list and fridge anchor; removed the unsupported physical fridge-list source.",
+      "evidence": [
+        "beats[id=kitchen-list].popup.body"
+      ]
+    },
+    {
+      "id": "kamau-07",
+      "status": "claim-scoped",
+      "change": "Scoped Wanjiru’s programming-book break to her configured Core library. Added a concise Docker-data-source/licence note and removed the blanket storage capability.",
+      "evidence": [
+        "beats[id=garden-read].capability",
+        "beats[id=garden-read].popup.body",
+        "beats[id=garden-read].popup.note",
+        "notes[6]"
+      ]
+    },
+    {
+      "id": "kamau-08",
+      "status": "copy-updated",
+      "change": "Made the apparent competing tomato requests Juma’s recollection, then his manual Baserow check reveals one pepper request and a tomato for the other neighbour.",
+      "evidence": [
+        "beats[id=garden-swap].popup.body"
+      ]
+    },
+    {
+      "id": "kamau-09",
+      "status": "copy-updated",
+      "change": "Closing now invites exploring Companion Core for the household, matching the unchanged See Companion Core button and hardware destination. Kept the warm outro and engine-managed signoff.",
+      "evidence": [
+        "closing.body",
+        "closing.cta",
+        "beats[id=outro-street].popup"
+      ]
+    },
+    {
+      "id": "B4-SH-01",
+      "status": "metadata-corrected",
+      "change": "Applied the shared identity removal to visible and hidden source prose while retaining actual software names and bounded operational fields.",
+      "evidence": [
+        "members[0].companion",
+        "members[1].companion",
+        "beats[id=ftue-hello].say.text",
+        "notes[4]"
+      ]
+    },
+    {
+      "id": "B4-SH-02",
+      "status": "claim-scoped",
+      "change": "Preserved supplied sketch/seedling inputs and human rewriting/posting. Scoped backups, local device routes and ebook storage/licence in short notes without adding detail panels or unrelated service comparisons.",
+      "evidence": [
+        "beats[id=nook-rowan].popup.body",
+        "beats[id=garden-seeds].popup.body",
+        "beats[id=living-backup].popup.note",
+        "beats[id=living-out].popup.note",
+        "beats[id=nook-flow].popup.note",
+        "beats[id=garden-read].popup.note"
+      ]
+    },
+    {
+      "id": "B4-SH-03",
+      "status": "copy-updated",
+      "change": "Aligned the closing invitation with the existing Core CTA, preserving its exact label and URL.",
+      "evidence": [
+        "closing.body",
+        "closing.cta"
+      ]
+    },
+    {
+      "id": "B4-SH-04",
+      "status": "copy-updated",
+      "change": "Preserved named family participation in first-run/outro, corrected the two literal prop references and kept every interaction unchanged. Copy does not claim the captures or derived scripts prove operating apps or new audiovisual masters.",
+      "evidence": [
+        "beats[id=ftue-delivery].popup.body",
+        "beats[id=ftue-plug-in].popup.body",
+        "beats[id=living-backup].popup.body",
+        "beats[id=kitchen-list].popup.body",
+        "beats[id=outro-street].popup.body",
+        "notes"
+      ]
+    }
+  ],
+  "notes": [
+    "pnpm run story:validate -- kamau passed with 24 beats, zero errors, zero review findings and zero warnings. Film speech is 203 words, within the requested 215-word limit and 205-word target.",
+    "Protected structure compared against /tmp/ci-batch04-copy-before.json: house/slug/cast identities/ages/roles/work/archetypes, chapter/beat order/IDs, all attribution, app/replaces/with/service, anchors/cameras/emphasis, film flags, phone structure, chips and CTA label/URL are unchanged. No detail panels or controls were added. Original installation and chat-service disclosure notes remain exact.",
+    "Real Duplicati source/destination mounts, completed encrypted backup and key availability remain Verify. No restore was run, and the modelled console is not proof of disk access.",
+    "Home Assistant entities, compatible lamp/plug integrations and their local route, n8n authorization and schedule timezone remain Verify. No hardware pairing or actual automation was configured or tested.",
+    "Koodo Reader’s selected Docker data source, persisted upload, installed version and applicable synchronization licence remain Verify. The Hub package supports Core storage; no basic-reading paywall or package failure is asserted.",
+    "Hermes local inference and messaging credentials were not configured or tested. Existing supplied-input and human-review/send boundaries remain; the chat channel is not made local by inference on the Core.",
+    "Parent owns generation of all ten derived cuts, both character ads, film timing, shared exports and Desktop material. Their scripts should inherit this source copy and on-card notes; no media, manifest, bake or shared code was changed here.",
+    "The source and this resolution JSON are final and frozen after validation. Script validation is not app-operation, geometry, household configuration, rendered-video or release certification.",
+    "Parent final polish uses American English for the requested family brief while preserving all people, actions and metadata. Storage/backup notes state prerequisites without implying a completed live configuration or restore."
+  ]
+}

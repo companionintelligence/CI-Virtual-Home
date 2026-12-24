@@ -1,0 +1,141 @@
+{
+  "family": "banerjee",
+  "resolutions": [
+    {
+      "id": "banerjee-01",
+      "status": "copy-updated",
+      "change": "Removed both companion name/personality records and personal identity/trait prose from greeting, release-note and supplier captions, dialogue and author notes. Generic agent wording retains human/software names, settings, approvals and stable IDs.",
+      "evidence": [
+        "members[0].companion",
+        "members[1].companion",
+        "beats[5].popup.title",
+        "beats[5].popup.body",
+        "beats[5].say.text",
+        "beats[7].popup.title",
+        "beats[7].popup.body",
+        "beats[15].popup.body",
+        "beats[15].say.text",
+        "notes[1]"
+      ]
+    },
+    {
+      "id": "banerjee-02",
+      "status": "claim-scoped",
+      "change": "Removed unverified inference-location assertions. Rohan supplies fixes, reviews and pastes the draft; Ananya explicitly saves/pastes her brief and checks draft requirements against it. A short note identifies the selected model as the processing route; the Hermes channel disclosure remains.",
+      "evidence": [
+        "beats[7].popup.body",
+        "beats[7].popup.note",
+        "beats[11].popup.body",
+        "beats[11].popup.note",
+        "notes[1]",
+        "notes[2]"
+      ]
+    },
+    {
+      "id": "banerjee-03",
+      "status": "claim-scoped",
+      "change": "Retained the Thursday/Friday consideration and separate Planning/calendar changes. A concise note establishes that both phone calendar clients connect to the shared Baikal calendar; no cross-app integration was added.",
+      "evidence": [
+        "beats[9].popup.body",
+        "beats[9].popup.note"
+      ]
+    },
+    {
+      "id": "banerjee-04",
+      "status": "claim-scoped",
+      "change": "Removed the unverified Core location from Rohan's Logseq journal caption. The bloom date and earlier notes remain; an author note records that persistent graph storage still needs verification without adding another service.",
+      "evidence": [
+        "beats[21].popup.body",
+        "notes[5]"
+      ]
+    },
+    {
+      "id": "banerjee-05",
+      "status": "claim-scoped",
+      "change": "Kept the supported whiteboard sketch and human discussion. Added a brief deployment-license qualification and author note; no paid requirement, license validity or unrestricted free studio entitlement is asserted.",
+      "evidence": [
+        "beats[13].popup.note",
+        "notes[6]"
+      ]
+    },
+    {
+      "id": "banerjee-06",
+      "status": "copy-updated",
+      "change": "Added the concise Immich first-start note to the photo-backup source card and reconciled its author note. The phone-app/daylight-photo premise and existing Google Photos mapping remain; renderer/export note propagation needs no code change.",
+      "evidence": [
+        "beats[20].popup.note",
+        "beats[20].capability",
+        "notes[3]"
+      ]
+    },
+    {
+      "id": "banerjee-07",
+      "status": "copy-updated",
+      "change": "Closing now leads to seeing how Companion Core fits studio work and home routines. Exact CTA label/URL remain and the engine adds its signoff.",
+      "evidence": [
+        "closing.body",
+        "closing.cta"
+      ]
+    },
+    {
+      "id": "B6-SH-01",
+      "status": "copy-updated",
+      "change": "Removed all personal digital identity/personality fields and prose while retaining functional jobs/limits, runtime/voice/memory, cast and attribution IDs, product names and warm first-run/outro participation.",
+      "evidence": [
+        "members[0].companion",
+        "members[1].companion",
+        "beats[5].say.text",
+        "beats[7].popup.body",
+        "beats[15].popup.body",
+        "notes[1]"
+      ]
+    },
+    {
+      "id": "B6-SH-02",
+      "status": "claim-scoped",
+      "change": "Made supplier details, review/send and requirements checking explicit; scoped model choice, calendar clients, Logseq graph location and deployment licensing. Preserved manual handoffs and all original disclosures, without adding integrations or blanket privacy/free claims.",
+      "evidence": [
+        "members[0].companion.job",
+        "beats[7].popup.body",
+        "beats[9].popup.note",
+        "beats[11].popup.body",
+        "beats[11].popup.note",
+        "beats[13].popup.note",
+        "beats[15].popup.body",
+        "beats[21].popup.body",
+        "notes[5]",
+        "notes[6]"
+      ]
+    },
+    {
+      "id": "B6-SH-03",
+      "status": "copy-updated",
+      "change": "Aligned the final invitation with the existing See Companion Core hardware button and destination.",
+      "evidence": [
+        "closing.body",
+        "closing.cta"
+      ]
+    },
+    {
+      "id": "B6-SH-04",
+      "status": "claim-scoped",
+      "change": "Kept all existing scenes, controls and warm named setup/outro participation. Copy and internal notes scope intended tasks without asserting that still captures prove app operation, installed equipment or audiovisual approval.",
+      "evidence": [
+        "beats[0].popup.body",
+        "beats[1].popup.body",
+        "beats[2].popup.body",
+        "beats[3].popup",
+        "beats[4].popup",
+        "beats[22].popup.body",
+        "notes[0]"
+      ]
+    }
+  ],
+  "notes": [
+    "pnpm run story:validate -- banerjee passed: 23 beats, 198 spoken film words, 0 errors, 0 review, 0 warnings.",
+    "Protected fields match /tmp/ci-batch06-copy-before.json. First five setup beats and all original disclosures remain unchanged; phone headers/rows, app metadata, detail presence, scene paths, attribution IDs and CTA are preserved.",
+    "Selected model/provider routes, calendar sharing/client sync, browser/supplier session, phone backup permissions, Logseq graph persistence and tldraw hosting/license were not operated or configured. No paid requirement or licensing infringement was established.",
+    "Existing note/chip propagation already works. Parent owns bakes, timing, regenerated ten scene cuts, two ads/film, manifests, shared code, captures and Desktop exports; none were changed here.",
+    "All seven family findings and B6-SH-01 through B6-SH-04 are accounted for. This source and resolution file are frozen after the saved validation checkpoint."
+  ]
+}

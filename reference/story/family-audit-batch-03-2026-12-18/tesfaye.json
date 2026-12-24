@@ -1,0 +1,563 @@
+{
+  "family": "tesfaye",
+  "home": "The Mirage",
+  "sourceHome": "mirage",
+  "overview": "Read-only review of all 23 authored stops, the complete cast/story/author notes and closing, all ten current derived scene cuts with their real per-part notes/chips, all four character ads and the eight-part family film selection. Both complete desktop/mobile contact sheets and ten relevant full frames were inspected. The family story is coherent: Dawit’s personal lake-club code, Bruk’s photography studies and piano practice, Hana’s household planning and Selam’s poetry/bird-counting interests fit their roles and existing rooms. The main changes are neutral agent identities, more precise OCR/tagging and photo-storage claims, conditional lamp integration wording, and correction of stale room notes. Installed device/model/file configurations remain Verify, not product failures.",
+  "strengths": [
+    "Dawit’s rota is explicitly a lake-club side project, not employer code. His systems-engineering background fits version control and debugging, while he remains responsible for the fix and form submission.",
+    "Bruk is a nineteen-year-old photography student. Portfolio selection, tutor critique and an exhibition statement make a clear creative thread; piano is an already authored additional interest, supported by the visible upright.",
+    "Selam’s reading, translation draft and bird-count notebook fit a fifteen-year-old student. She writes her own translation; the model assistance for code belongs to Dawit, not to the minor.",
+    "Hana’s household paperwork, airport pickup planning and saved-note lookup are sensible personal tasks for a hospital operations manager. There is no need to invent patient data, hospital workflows or additional employment details to justify them.",
+    "The family helps one another: Hana responds to Bruk’s statement and listens to a take, Dawit shares meal planning and takes the pickup task, and both younger family members help unpack. No conflict, stereotype or inferred cultural biography is needed. Existing teff flour/lentils are shopping items, not evidence for additional biography.",
+    "The round kitchen table, loggia table, bedroom-floor balcony planter, salon sofa/upright, den seating and loft telescope/bookshelves are supported by the house, bake and captures. The planter is visibly present; it is not a missing-prop finding.",
+    "Thursday practice, Friday homework, Saturday planning/booking and a holiday observation can be separate moments in the room walk. The reading-to-translation pair and portfolio-to-critique/statement pair are already useful story connections.",
+    "Existing chips compare the task shown, with no invented prices, savings or feature parity. The snapshot preserves the BookLore external-metadata note in cut 04 and OpenClaw internet note in cut 06; they are not missing merely because an older exporter omitted note fields."
+  ],
+  "sources": [
+    {
+      "label": "Paperless-ngx basic usage and matching",
+      "url": "https://docs.paperless-ngx.com/usage/",
+      "verifies": "OCR creates searchable text; document tags/types can be matched using configured rules or learned classification. This supports the household archive, not guaranteed correct tagging on an unconfigured new scan. No scanner, OCR result or matching setup was tested."
+    },
+    {
+      "label": "PhotoPrism FAQ: external services and labels",
+      "url": "https://docs.photoprism.app/user-guide/faq/",
+      "verifies": "PhotoPrism distinguishes classification labels from search keywords, and documents external reverse-geocoding/map services. A locally hosted library does not establish zero transfers or disabled external features. This does not prove that any family photo was transmitted or classified here."
+    },
+    {
+      "label": "Home Assistant scenes",
+      "url": "https://www.home-assistant.io/docs/scene/",
+      "verifies": "Scenes save and apply desired states of configured devices/entities. Visible lamps must first have compatible integrations; a drawn lamp is not an integrated entity. The page does not certify these lamps, their local-control path or their vendor-account requirements."
+    },
+    {
+      "label": "Navidrome upstream README",
+      "url": "https://github.com/navidrome/navidrome",
+      "verifies": "A personal-library server streams music through browser/mobile clients and monitors its library for new files. It supports playing existing recorded takes, not recording the piano. The configured folder and family playback were not tested."
+    },
+    {
+      "label": "Open WebUI network and outbound configuration",
+      "url": "https://docs.openwebui.com/getting-started/advanced-topics/hardening/",
+      "verifies": "Self-hosting/offline mode is distinct from the configured model, tool, search and storage connections. Local model use is possible; actual endpoints/settings determine outbound access. The package’s local-inference wiring is not evidence of this household’s selected endpoint or a successful code fix."
+    },
+    {
+      "label": "LibreTranslate installation and language models",
+      "url": "https://docs.libretranslate.com/guides/installation/",
+      "verifies": "Self-hosted translation uses installed language support, with model selection/download and later updates. This supports a machine draft after the needed models are available; it does not establish this installation’s readiness or certify a literary translation."
+    },
+    {
+      "label": "HomeHub upstream household features",
+      "url": "https://github.com/surajverma/homehub",
+      "verifies": "A collaborative shopping list and household planning tools fit the loggia task. This supports adding ingredients to a shared list, not a complete Cozi migration, a paid-service saving or a demonstrated synchronization event."
+    }
+  ],
+  "findings": [
+    {
+      "id": "tesfaye-01",
+      "priority": "P1",
+      "location": "members[].companion; ftue-hello; kitchen-errand; den-memory; author notes; derived cut 06; selected film",
+      "issue": "Confirmed source and visible-copy issue: both agents retain personal names and personality arrays. Those identities remain in titles, narration, greeting dialogue and author notes even though the UI also says “with the agent”. Cut 06 repeats the helper identity. The current character ads do not select these named-agent stops.",
+      "recommendation": "In a later copy-only pass, remove companion name/personality fields and personal references throughout the source. Use “Hana’s agent”, “Dawit’s agent” or “the agent”; retain actual software names, runtime/voice/memory flags, approval ownership, human names and every beat ID. Keep Hana checking the original note and Dawit reviewing/submitting the form himself.",
+      "evidence": [
+        "content/families/tesfaye.json:28",
+        "content/families/tesfaye.json:31",
+        "content/families/tesfaye.json:50",
+        "content/families/tesfaye.json:53",
+        "content/families/tesfaye.json:268",
+        "content/families/tesfaye.json:274",
+        "content/families/tesfaye.json:370",
+        "content/families/tesfaye.json:741",
+        "content/families/tesfaye.json:905",
+        "reference/story/family-audit-batch-03-2026-12-18/script-snapshot.json:2175",
+        "assets/story/popup.ts:263",
+        "assets/story/popup.ts:319",
+        "/home/liam/Desktop/Featured family script review/Batch 03 - 2026-12-18/screenshots/tesfaye/frames.json:1455",
+        "/home/liam/Desktop/Featured family script review/Batch 03 - 2026-12-18/screenshots/tesfaye/19-desktop.jpg"
+      ]
+    },
+    {
+      "id": "tesfaye-02",
+      "priority": "P2",
+      "location": "kitchen-paper capability/body; derived cut 05",
+      "issue": "“It reads and tags the pages” and the capability’s “every page” present OCR/classification as an assured result. OCR/search is a good fit, but tag assignment depends on configured matching/training and may need correction. Optional LLM features are off by default in the package; this is not evidence of a configured AI tagger. The screenshot contains a kitchen counter/microwave, not recognized text or tag results.",
+      "recommendation": "Keep the boiler letter and school form, but make Hana check the recognized text and tags before finding the letter. Scope the capability to searchable scans and configured tagging. Do not introduce a new AI tool or imply that the microwave is a scanner; importing scans can remain an offscreen narrated action.",
+      "evidence": [
+        "content/families/tesfaye.json:330",
+        "content/families/tesfaye.json:341",
+        "content/story/catalog-apps.json:3106",
+        "../CI-Marketplace/apps/paperless/config.json:15",
+        "reference/story/family-audit-batch-03-2026-12-18/script-snapshot.json:2145",
+        "/home/liam/Desktop/Featured family script review/Batch 03 - 2026-12-18/screenshots/tesfaye/frames.json:564",
+        "/home/liam/Desktop/Featured family script review/Batch 03 - 2026-12-18/screenshots/tesfaye/08-desktop.jpg"
+      ]
+    },
+    {
+      "id": "tesfaye-03",
+      "priority": "P2",
+      "location": "living-photos capability/body; cut 02; Bruk ad and selected film",
+      "issue": "The inherited capability says “without uploading it anywhere”. That is broader than a library hosted on the Core: image transfer/import and optional external services still depend on use and settings. The actual short narration does not repeat that blanket phrase; its “tags the originals” is less precise than describing labels in the library. No photo library is displayed; the wall pictures are scene artwork, not demonstrated portfolio images.",
+      "recommendation": "Scope the capability to browsing and labeling photos stored on the family Core. Say PhotoPrism labels his library and Bruk compares candidates for his portfolio. Keep his final choice and the existing Google Photos task mapping. Do not promise zero external traffic, automatic phone backup, published sharing or edits to original-file metadata.",
+      "evidence": [
+        "content/families/tesfaye.json:504",
+        "content/families/tesfaye.json:523",
+        "content/story/catalog-apps.json:1023",
+        "content/story/app-media.json:1192",
+        "../CI-Marketplace/apps/photoprism/docker-compose.json:65",
+        "reference/story/family-audit-batch-03-2026-12-18/script-snapshot.json:2055",
+        "content/story/ads.json:7514",
+        "/home/liam/Desktop/Featured family script review/Batch 03 - 2026-12-18/screenshots/tesfaye/frames.json:969",
+        "/home/liam/Desktop/Featured family script review/Batch 03 - 2026-12-18/screenshots/tesfaye/13-desktop.jpg"
+      ]
+    },
+    {
+      "id": "tesfaye-04",
+      "priority": "P2",
+      "location": "living-scene; source lamp note; derived cut 10",
+      "issue": "The pendant/floor lamps and piano are real scene props, but connected lamp entities and their integrations are unverified. “Home Assistant ... needs no cloud account” is true of a possible local installation, not proof that these particular lamps have a cloud-free control path. The author note declares them network devices without configuration evidence. The package has a Matter service and no default direct USB/Bluetooth/D-Bus device access; a Zigbee solution must not be assumed.",
+      "recommendation": "Keep the practice-hour motivation and two-lamp scene. Use compatible, configured lamps and their saved states as the condition; put the concise setup boundary in a note or conditional task wording. Scope any no-cloud-account statement to the actual chosen integration. Do not claim the tour switches lamps, saves a real scene or proves failed device support.",
+      "evidence": [
+        "content/families/tesfaye.json:556",
+        "content/families/tesfaye.json:906",
+        "content/houses/mirage.json:1229",
+        "content/houses/mirage.json:1246",
+        "content/story/catalog-apps.json:1277",
+        "../CI-Marketplace/apps/home-assistant/config.json:18",
+        "../CI-Marketplace/apps/home-assistant/docker-compose.json:27",
+        "reference/story/family-audit-batch-03-2026-12-18/script-snapshot.json:2293",
+        "/home/liam/Desktop/Featured family script review/Batch 03 - 2026-12-18/screenshots/tesfaye/frames.json:1050",
+        "/home/liam/Desktop/Featured family script review/Batch 03 - 2026-12-18/screenshots/tesfaye/14-desktop.jpg"
+      ]
+    },
+    {
+      "id": "tesfaye-05",
+      "priority": "P3",
+      "location": "author notes[0]; kitchen surface and salon/loft geography",
+      "issue": "Confirmed annotation drift, not a missing scene: the note says there is no breakfast bar, yet the hero specification and plan explicitly use a breakfast-bar and the captures show its white top and stools. The same note places the loft daybed beside the salon media seat; the Reading Loft/daybed is on l4, while the salon/piano is on l2. Public “kitchen counter” wording can remain a general surface description.",
+      "recommendation": "Correct the author note to the rendered kitchen breakfast bar, the separate round kitchen table, the salon sofa/piano and the upstairs loft daybed. Keep the current Core placement, house, chapters, anchors and camera values. Do not relocate furniture or add a television/desk to make the annotation true.",
+      "evidence": [
+        "content/families/tesfaye.json:902",
+        "content/houses/mirage.json:1096",
+        "content/houses/mirage.json:1237",
+        "content/houses/mirage.json:2775",
+        "content/houses/mirage.json:2903",
+        "content/houses/mirage.json:2922",
+        "content/houses/mirage.json:4048",
+        "content/houses/mirage.plan.json:1",
+        "content/families/tesfaye.bake.json:12",
+        "/home/liam/Desktop/Featured family script review/Batch 03 - 2026-12-18/screenshots/tesfaye/frames.json:78",
+        "/home/liam/Desktop/Featured family script review/Batch 03 - 2026-12-18/screenshots/tesfaye/02-desktop.jpg"
+      ]
+    },
+    {
+      "id": "tesfaye-06",
+      "priority": "P2",
+      "location": "closing.body and existing hardware CTA",
+      "issue": "The closing asks visitors to browse the Companion Hub store and pick apps, while its only authored button says See Companion Core and opens the hardware page. This is the same destination-expectation mismatch identified elsewhere, not a broken link or a privacy/savings failure.",
+      "recommendation": "Keep the button label and URL. End by inviting visitors to explore Companion Core for their household; retain task-specific app links for app-store browsing.",
+      "evidence": [
+        "content/families/tesfaye.json:894"
+      ]
+    }
+  ],
+  "stops": [
+    {
+      "id": "ftue-delivery",
+      "verdict": "Keep",
+      "characterFit": "Bruk, nineteen, can carry the shared device upstairs.",
+      "appFit": "Delivery/setup rather than an app operation.",
+      "sceneFit": "The contact sheets show the stairs; entry is l1 and the Core is on l2.",
+      "issue": "No contradiction in carrying the parcel upstairs. People/parcel animation are not expected.",
+      "recommendation": "Keep the short delivery route and family role; do not claim a captured courier handoff.",
+      "findings": []
+    },
+    {
+      "id": "ftue-unbox",
+      "verdict": "Keep",
+      "characterFit": "Selam and Bruk sharing the unpacking is plausible.",
+      "appFit": "The package inventory is authored product setup, not an app claim.",
+      "sceneFit": "Full 02-desktop shows the Core and white-topped bar with stools.",
+      "issue": "No stop-level contradiction. The claim that no bar exists belongs to the stale author note.",
+      "recommendation": "Keep the unpacking and existing Core anchor; correct the author annotation separately.",
+      "findings": []
+    },
+    {
+      "id": "ftue-plug-in",
+      "verdict": "Keep",
+      "characterFit": "A parent pressing the button during setup is ordinary household participation.",
+      "appFit": "The wake/network sequence follows the authored setup story.",
+      "sceneFit": "Both sheets show the powered Core and cord at the bar.",
+      "issue": "A still does not verify a real Wi-Fi network; no editorial contradiction.",
+      "recommendation": "Keep the concise power/network sequence without treating the capture as hardware testing.",
+      "findings": []
+    },
+    {
+      "id": "ftue-join",
+      "verdict": "Keep",
+      "characterFit": "Hana selecting a home network on her phone is reasonable.",
+      "appFit": "The source phone rows retain join, choose home network and password steps in order.",
+      "sceneFit": "The Core is visible, with a stylized settings list rather than a real phone screen.",
+      "issue": "No editorial contradiction or exposed secret.",
+      "recommendation": "Keep the network-selection sequence and existing phone rows.",
+      "findings": []
+    },
+    {
+      "id": "ftue-pick",
+      "verdict": "Keep",
+      "characterFit": "Hana and Dawit choose tools appropriate to household tasks and personal code.",
+      "appFit": "Hermes/OpenClaw product names are legitimate; Memory can be supplied alongside tools without connecting every source automatically.",
+      "sceneFit": "The bar/Core context and Hub choice list fit setup.",
+      "issue": "No personal helper names occur in this beat. “Comes with them” is not proof that imports or accounts are connected.",
+      "recommendation": "Keep product selection and internet-install note; keep opt-in saved-note connection distinct from bundled availability.",
+      "findings": []
+    },
+    {
+      "id": "ftue-hello",
+      "verdict": "Revise",
+      "characterFit": "A greeting from Hana introduces her agent before later household lookup.",
+      "appFit": "Local Hermes runtime and an external chosen chat channel can coexist; the source correctly carries the channel note.",
+      "sceneFit": "Both sheets show the Core/bar and a named-helper caption, not a live chat session.",
+      "issue": "Personal helper identity remains in title/body/dialogue.",
+      "recommendation": "Use a generic helper greeting, retain Hermes and the exact channel boundary, and preserve owner/speaker IDs.",
+      "findings": [
+        "tesfaye-01"
+      ]
+    },
+    {
+      "id": "kitchen-gitea",
+      "verdict": "Keep",
+      "characterFit": "The lake-club rota fits Dawit’s systems background and is explicitly personal code.",
+      "appFit": "Gitea provides repository/history features; no Actions runner, GitHub sync or cloud migration is promised.",
+      "sceneFit": "Both sheets show the round kitchen table; no code screen is required to establish that setting.",
+      "issue": "No editorial contradiction. A Git host stores the script; the tour does not run or schedule it.",
+      "recommendation": "Keep the side-project purpose and history task, with the existing GitHub comparison.",
+      "findings": []
+    },
+    {
+      "id": "kitchen-paper",
+      "verdict": "Revise",
+      "characterFit": "Boiler correspondence and a school form are sensible household records for Hana, without invoking hospital data.",
+      "appFit": "Paperless-ngx OCR/search fits; tag matching needs configuration and checking.",
+      "sceneFit": "Full 08-desktop shows a counter and microwave, not a scanner or OCR result.",
+      "issue": "The text assures reading/tagging every scan without a human check or configured matching boundary.",
+      "recommendation": "Have Hana check recognized text/tags before finding the boiler letter. Keep scanning/import offscreen and retain the existing app/comparison.",
+      "findings": [
+        "tesfaye-02"
+      ]
+    },
+    {
+      "id": "kitchen-errand",
+      "verdict": "Revise",
+      "characterFit": "Dawit reviewing each field and submitting his own club booking is a good approval boundary.",
+      "appFit": "Browser form filling is a configured possibility; site compatibility/login remain unverified.",
+      "sceneFit": "Counter context is visible; no booking form or successful submission is shown.",
+      "issue": "The helper has a personal name. The website/internet caveat is present in both source and supplied cut 06.",
+      "recommendation": "Use Dawit’s unnamed agent, preserve his review/submission and the existing internet note. Do not claim that caption controls book a boat.",
+      "findings": [
+        "tesfaye-01"
+      ]
+    },
+    {
+      "id": "kitchen-model",
+      "verdict": "Verify",
+      "characterFit": "Dawit asks for help with his own date calculation and saves his own fix; the agent does not deploy anything.",
+      "appFit": "Open WebUI local inference and Gitea storage are declared separately. Actual endpoint/model selection and a tested fix remain unverified.",
+      "sceneFit": "The round kitchen table appears again; there is no visible code/model response.",
+      "issue": "No automatic integration is claimed. The prompt input and correctness check are unstated, and “no cloud key” is an author premise.",
+      "recommendation": "Keep the task. In later copy, identify the supplied rota calculation and Dawit checking a date before saving. Treat endpoint settings as Verify; add no automatic repo-reading or repair claim.",
+      "findings": []
+    },
+    {
+      "id": "loggia-meals",
+      "verdict": "Keep",
+      "characterFit": "Hana planning and Dawit adding ingredients share domestic work. Existing food items need no cultural explanation.",
+      "appFit": "HomeHub’s shared shopping list fits; the text does not need the app to generate a complete meal plan.",
+      "sceneFit": "The long trestle/loggia table and outdoor dining setting appear in both sheets.",
+      "issue": "No editorial contradiction. Planning dinners while adding ingredients is a sensible related activity.",
+      "recommendation": "Keep the ingredients and collaborative list action; scope Cozi comparison to this list task, with no saving or biography invented.",
+      "findings": []
+    },
+    {
+      "id": "garden-herbs",
+      "verdict": "Keep",
+      "characterFit": "Sowing herbs and checking soil are plausible hobbies for Dawit.",
+      "appFit": "Donetick can track recurring checks; no soil sensor, automatic watering or NFC event is being used.",
+      "sceneFit": "Full 12-desktop/mobile clearly show the balcony planter; house/bake place it at bedroom-floor height.",
+      "issue": "No missing planter. A static planted container neither proves species/sowing nor contradicts a narrated gardening task.",
+      "recommendation": "Keep the bedroom-floor balcony and recurring soil check. Do not turn checking soil into mandatory daily watering or invent a sensor.",
+      "findings": []
+    },
+    {
+      "id": "living-photos",
+      "verdict": "Revise",
+      "characterFit": "Portfolio comparison fits Bruk’s photography studies.",
+      "appFit": "Local photo browsing/classification fits; the inherited zero-upload capability is too broad.",
+      "sceneFit": "Full 13-desktop shows the sofa, lamps and abstract wall art, not his digital portfolio.",
+      "issue": "Distinguish library labels from original-file tagging and the source capability from the exact short narration.",
+      "recommendation": "Use local-library/label wording and retain Bruk comparing candidates and choosing. Keep the Google Photos task mapping.",
+      "findings": [
+        "tesfaye-03"
+      ]
+    },
+    {
+      "id": "living-scene",
+      "verdict": "Revise",
+      "characterFit": "Dawit helping Bruk prepare for piano practice fits the loving family story.",
+      "appFit": "Saving states for compatible integrated lamps is supported; actual device entities and cloud requirements remain Verify.",
+      "sceneFit": "Full 14-desktop shows the salon/piano and pendant context; the sofa view also establishes a floor lamp.",
+      "issue": "Drawn lamps are not verified network entities; the no-cloud wording reaches beyond the evidenced device configuration.",
+      "recommendation": "Keep both lamps and the practice motivation, conditional on compatible configured integrations. Do not promise a visible lamp change or add a Zigbee path.",
+      "findings": [
+        "tesfaye-04"
+      ]
+    },
+    {
+      "id": "living-takes",
+      "verdict": "Verify",
+      "characterFit": "Piano practice and Hana listening are established interests and a warm family payoff.",
+      "appFit": "Navidrome streams existing audio from a scanned folder. Its inspected /music mount is read-only and the file path/refresh must be configured.",
+      "sceneFit": "Full 15-desktop clearly shows the upright piano; it is not a microphone, recorder or playback interface.",
+      "issue": "The caption assigns saving to Bruk, not Navidrome, which is sound. Actual recorded files, scanned folder and kitchen player are unverified.",
+      "recommendation": "Retain the story with already-recorded takes placed in the folder Navidrome scans; let playback follow refresh. Do not describe the app or piano prop as recording/uploading a take.",
+      "findings": []
+    },
+    {
+      "id": "living-crit",
+      "verdict": "Keep",
+      "characterFit": "Tutor feedback on his portfolio is specific to Bruk’s photography studies.",
+      "appFit": "The packaged Obsidian browser session/Markdown storage matches the catalog; no paid Sync claim is needed.",
+      "sceneFit": "The sofa appears in both formats. No physical photograph or note-editing screen is presented.",
+      "issue": "No editorial contradiction. This naturally precedes asking Hana about his statement without requiring a new event.",
+      "recommendation": "Keep Bruk typing his tutor’s comments himself and the existing Notion task comparison.",
+      "findings": []
+    },
+    {
+      "id": "den-tasks",
+      "verdict": "Keep",
+      "characterFit": "Organizing an airport pickup for Hana’s mother is a concrete shared family task.",
+      "appFit": "A shared Vikunja project with task assignment fits; user/project permissions remain ordinary setup, not a demonstrated transaction.",
+      "sceneFit": "Both sheets show the green den sofa and low table named by the caption.",
+      "issue": "No editorial contradiction or need to invent the flight’s origin/date.",
+      "recommendation": "Keep the pickup task, shared board and Dawit assignment. Do not infer travel/cultural biography or add a booking integration.",
+      "findings": []
+    },
+    {
+      "id": "den-pad",
+      "verdict": "Keep",
+      "characterFit": "Bruk seeks Hana’s opinion on his own exhibition statement; their collaboration has a clear purpose.",
+      "appFit": "CryptPad collaborative text editing fits the one-paragraph task and existing Microsoft Office mapping.",
+      "sceneFit": "The den seating/room is visible, with no claim that a physical prop is the document.",
+      "issue": "No editorial contradiction; an exhibition statement is plausible student work without inventing a professional exhibition career.",
+      "recommendation": "Keep the second opinion and shared paragraph. Do not extend the comparison to every Office feature or invent a publishing integration.",
+      "findings": []
+    },
+    {
+      "id": "den-memory",
+      "verdict": "Revise",
+      "characterFit": "Hana asks about an existing club date, then checks her saved source note herself.",
+      "appFit": "Companion Memory can supply selected stored context; imports/agent connection/channel/model settings remain unverified.",
+      "sceneFit": "Full 19-desktop shows the den sofa and generic helper label above the named caption.",
+      "issue": "Remaining personal helper identity. The broad capability should stay tied to chosen notes, not assumed access to everything.",
+      "recommendation": "Use the agent, preserve notes Hana chose to save and her original-note check. Keep the chat-service disclosure and opt-in boundary; scope any capability wording to saved context.",
+      "findings": [
+        "tesfaye-01"
+      ]
+    },
+    {
+      "id": "loft-coots",
+      "verdict": "Keep",
+      "characterFit": "Observation, tallying and plotting suit Selam’s learning interests at fifteen.",
+      "appFit": "Grist records and JupyterLab plotting are sensible separate actions; the notebook is explicitly declared in with.",
+      "sceneFit": "Full 20-desktop shows the actual telescope, daybed and loft windows. No bird count, chart or optical view is displayed.",
+      "issue": "No implied automatic Grist-to-JupyterLab integration is necessary. Species/counts and the precise pond sightline are not certified by the prop.",
+      "recommendation": "Keep Selam doing both steps. If expanded later, describe her chosen transfer/input method only when known; add no automatic live data feed or bird-recognition claim.",
+      "findings": []
+    },
+    {
+      "id": "loft-lookup",
+      "verdict": "Keep",
+      "characterFit": "A Spanish poem needed for Friday is a specific school reading task.",
+      "appFit": "BookLore’s ebook/PDF/comic library fits a supplied poetry collection; no Kindle purchase/DRM import is promised.",
+      "sceneFit": "Full 21-mobile and both sheets show the low bookshelf on the loft level. The colored books are context rather than an operating reader.",
+      "issue": "No editorial contradiction. The external cover/details note is in the source and cut 04 part.",
+      "recommendation": "Keep the digital collection and Friday task; retain the metadata disclosure in later derived output.",
+      "findings": []
+    },
+    {
+      "id": "loft-poem",
+      "verdict": "Keep",
+      "characterFit": "Selam compares a machine draft with her own writing, preserving student judgment.",
+      "appFit": "Self-hosted LibreTranslate with downloaded language support fits; the inspected package supports Spanish among its configured defaults.",
+      "sceneFit": "The other low shelf/loft reading area is visible; no translation result is shown.",
+      "issue": "No editorial contradiction. Downloading models once for use is not a promise that they never need updates or that this install was tested.",
+      "recommendation": "Keep the tricky-line task and her own version. Prefer “after the needed models are downloaded” if tightening setup wording; do not invent language biography or certified poetic accuracy.",
+      "findings": []
+    },
+    {
+      "id": "outro-street",
+      "verdict": "Keep",
+      "characterFit": "The rota, Bruk’s work and Selam’s reading represent the family’s separate uses.",
+      "appFit": "A shared storage/hosting summary is consistent with the named local apps, without claiming automatic integration.",
+      "sceneFit": "Both contact sheets show the exterior and house/loft context.",
+      "issue": "No editorial contradiction. The Core is genuinely specified on the kitchen/main floor.",
+      "recommendation": "Keep the closing connection and existing Core CTA.",
+      "findings": []
+    }
+  ],
+  "videos": [
+    {
+      "number": 1,
+      "id": "tesfaye-scene-01-kitchen-gitea",
+      "verdict": "Keep",
+      "issue": "Dawit’s personal boat-rota script and repository history fit his role and the round table. The single part matches the source, with Gitea/GitHub chips and no added operation note.",
+      "recommendation": "Keep the existing hook, task comparison and scripted-scene end card. Do not infer that Gitea executes the rota or automatically imports GitHub.",
+      "findings": []
+    },
+    {
+      "number": 2,
+      "id": "tesfaye-scene-02-living-photos",
+      "verdict": "Revise",
+      "issue": "The exact part uses “tags the originals”; it does not repeat the hidden “without uploading anywhere” capability. Bruk’s choice and sofa setting fit; no library image is demonstrated.",
+      "recommendation": "Clarify labels in the local library and preserve his human comparison/choice. Keep the mapped chips/end disclosure and scope the source capability separately.",
+      "findings": [
+        "tesfaye-03"
+      ]
+    },
+    {
+      "number": 3,
+      "id": "tesfaye-scene-03-den-tasks",
+      "verdict": "Keep",
+      "issue": "The pickup task is specific, warm and supported by Vikunja’s household task use. No destination, flight integration or real assignment is demonstrated.",
+      "recommendation": "Keep the hook, shared board, Dawit assignment and Todoist task comparison, with the supplied end disclosure.",
+      "findings": []
+    },
+    {
+      "number": 4,
+      "id": "tesfaye-scene-04-loft-lookup",
+      "verdict": "Keep",
+      "issue": "The single part fits Selam and the low shelf. Its part.note explicitly contains the external covers/details disclosure; the older omission is not present in this snapshot.",
+      "recommendation": "Keep the poem/Friday thread, BookLore/Kindle task chips, per-part note and download end card. Add no automatic Kindle-library import claim.",
+      "findings": []
+    },
+    {
+      "number": 5,
+      "id": "tesfaye-scene-05-kitchen-paper",
+      "verdict": "Revise",
+      "issue": "The part repeats assured reading/tagging of the boiler letter and school form; the captured counter supplies no OCR/tag proof.",
+      "recommendation": "Keep the records and search motivation, add Hana checking text/tags, and avoid guaranteed automatic matching before setup. Retain the existing app/service chips and end card.",
+      "findings": [
+        "tesfaye-02"
+      ]
+    },
+    {
+      "number": 6,
+      "id": "tesfaye-scene-06-kitchen-errand",
+      "verdict": "Revise",
+      "issue": "The hook and part still name the helper. The part.note correctly says OpenClaw reaches websites over the home internet, and Dawit reviews/sends the form himself.",
+      "recommendation": "Use a generic agent identity, retain the website note and human submission. Preserve real OpenClaw/Hermes attribution and the supplied end card; do not claim the tour books a slot.",
+      "findings": [
+        "tesfaye-01"
+      ]
+    },
+    {
+      "number": 7,
+      "id": "tesfaye-scene-07-kitchen-model",
+      "verdict": "Verify",
+      "issue": "The part has Dawit saving his own fix and declares Open WebUI plus Gitea. Actual model endpoint, supplied code/date context and correctness are unverified, not a product failure.",
+      "recommendation": "Retain the mapped ChatGPT task comparison and human ownership. If revising later, name the supplied calculation and date check before saving; do not imply automatic repo access.",
+      "findings": []
+    },
+    {
+      "number": 8,
+      "id": "tesfaye-scene-08-loggia-meals",
+      "verdict": "Keep",
+      "issue": "The loggia, shared shopping list and existing ingredients fit. This does not require a meal-generation feature or cultural explanation.",
+      "recommendation": "Keep the collaboration, HomeHub/Cozi task chips and end card. Do not invent a saving or a biography from the food items.",
+      "findings": []
+    },
+    {
+      "number": 9,
+      "id": "tesfaye-scene-09-garden-herbs",
+      "verdict": "Keep",
+      "issue": "The balcony planter is visible in both inspected full frames. Donetick tracks a recurring soil check, not a sensor or an animated sowing action.",
+      "recommendation": "Keep the existing planter location, human check, task comparison and end card; add no automatic watering or species-identification claim.",
+      "findings": []
+    },
+    {
+      "number": 10,
+      "id": "tesfaye-scene-10-living-scene",
+      "verdict": "Revise",
+      "issue": "The exact part repeats the scene/no-cloud-account wording while no compatible lamp integration has been evidenced. The visible props support the practice setting but not a working smart-home scene.",
+      "recommendation": "Make the two-lamp scene conditional on compatible configured entities/local integration. Keep the Home Assistant/Google Home mapping and end disclosure; do not claim a demonstrated switch.",
+      "findings": [
+        "tesfaye-04"
+      ]
+    }
+  ],
+  "derivedAds": [
+    {
+      "id": "tesfaye-hana",
+      "verdict": "Keep",
+      "issue": "The single den-tasks caption fits Hana’s family planning and does not inherit named-helper text. No actual task assignment or flight data is shown.",
+      "recommendation": "Keep the pickup hook/caption, Vikunja task mapping and disclosures. No new travel facts or hospital work are needed.",
+      "findings": []
+    },
+    {
+      "id": "tesfaye-dawit",
+      "verdict": "Keep",
+      "issue": "The single kitchen-gitea caption fits the systems engineer’s explicitly personal club script. It does not claim a CI run or automatic synchronization.",
+      "recommendation": "Keep the round-table/history vignette and existing GitHub comparison; do not portray the caption as executing the rota.",
+      "findings": []
+    },
+    {
+      "id": "tesfaye-selam",
+      "verdict": "Keep",
+      "issue": "The single poetry caption fits her age and school interests. This ad manifest is not evidence of a rendered reader or of disclosure placement in a master.",
+      "recommendation": "Keep the poem/Friday/BookLore task and ensure the existing external-metadata note is retained wherever this beat is rendered. Do not infer a Kindle purchase migration.",
+      "findings": []
+    },
+    {
+      "id": "tesfaye-bruk",
+      "verdict": "Revise",
+      "issue": "The portfolio caption repeats the less precise original-tagging wording. His photographic choice is appropriate; the abstract wall pictures are not demonstrated portfolio outputs.",
+      "recommendation": "Use the same local-library/labels and human-choice wording as the tour and cut 02. Preserve PhotoPrism/Google Photos mapping, actual product names and disclosures.",
+      "findings": [
+        "tesfaye-03"
+      ]
+    }
+  ],
+  "filmReview": {
+    "verdict": "Revise",
+    "issue": "The eight-part selection is ftue-delivery, ftue-plug-in, ftue-hello, kitchen-gitea, living-photos, den-tasks, loft-lookup and outro-street. It introduces every family member and has a coherent shared-Core payoff. The greeting inherits the named-agent issue; the portfolio line needs the library-label wording. Home Assistant, Paperless and the form errand are not selected film beats. The baked 102.835-second selection uses estimated timing and null voiceSha, not a verified recorded master.",
+    "recommendation": "Keep the existing selected beats and order. Apply the neutral greeting and portfolio wording consistently to source/captions when authorized. Retain the Hermes chat-service and BookLore metadata boundaries where their beats are used. Do not add a piano performance, actual application screen or independently voiced episode claim; audiovisual/timing review follows any later regeneration."
+  },
+  "closingReview": {
+    "verdict": "Revise",
+    "issue": "The household recap is coherent, but the request to browse the Hub store does not match the Core product-page button.",
+    "recommendation": "Keep the existing Core CTA and change the closing invitation to exploring the hardware for the household. Keep app browsing in the existing app links; add no savings or blanket privacy claims."
+  },
+  "nextUpdate": [
+    "Remove both agent names/personality fields and all source identity references, including dialogue and notes. Carry the same words into affected derived cut 06 and the selected greeting without changing IDs or operational metadata (tesfaye-01).",
+    "Make Hana’s scan-search task include her checking recognized text/tags; scope automatic matching to configured behavior rather than guaranteed AI results. Preserve Paperless-ngx and its existing comparison (tesfaye-02).",
+    "Narrow the PhotoPrism capability to local-library storage/browsing/labels and retain Bruk’s human portfolio choice. Distinguish the hidden broad capability from actual short narration; propagate only the appropriate caption change (tesfaye-03).",
+    "Make the practice-hour light scene conditional on configured compatible lamp entities/local integrations; retain both lamps and avoid claims about a hardware path this package does not establish (tesfaye-04).",
+    "Correct breakfast-bar and loft-daybed annotations against the actual house/plan and captures (tesfaye-05).",
+    "For the rota example, keep local-model use as the intended configuration, supply the relevant date-calculation context and let Dawit check a result before committing his own fix. Provider/endpoints remain Verify; do not invent automatic Gitea access or repair.",
+    "Keep Navidrome as playback of already-recorded takes placed in its scanned music folder. Treat the folder path, refresh, playback client and capture of the original take as unverified setup, not recording/upload features of Navidrome.",
+    "Keep the room walk as moments from family life, with the existing Thursday/Friday/Saturday/holiday examples distinct. Retain the supplied notes, club/personal-code boundary, school interests, ingredients and loving collaboration; add no cultural biography or new family facts.",
+    "When a later copy pass is authorized, update authored text first and let the owning workflow regenerate cuts, ads, film plans and timing. Preserve all apps, comparisons, cast, rooms, props, controls, camera paths and CTA. No source edit or media render is part of this audit.",
+    "Align the closing invitation with the existing See Companion Core hardware button, preserving its label and URL."
+  ],
+  "limits": [
+    "Phase two writes only reference/story/family-audit-batch-03-2026-12-18/tesfaye.json. Tesfaye source/bake/house/plan, ads, snapshot, screenshots, shared findings and manifests were read without edits. The completed Brennan phase-one files remain frozen for parent integration; no phase-two action edits them.",
+    "The authored Tesfaye file has a cast roster and family.story but no separate member.profile, family.home, family.day or beat.detail fields. Their absence was checked, not treated as missing required copy or filled with invented facts. All six author notes, dialogue and closing were read.",
+    "Both complete desktop/mobile contact sheets were visually inspected, covering every stop. Ten full frames were inspected: 02-desktop, 08-desktop, 12-desktop, 12-mobile, 13-desktop, 14-desktop, 15-desktop, 19-desktop, 20-desktop and 21-mobile. Files are under /home/liam/Desktop/Featured family script review/Batch 03 - 2026-12-18/screenshots/tesfaye/; contact sheets are under /home/liam/Desktop/Featured family script review/Batch 03 - 2026-12-18/contact-sheets/.",
+    "The supplied frame index records 23 stops on each of two viewports: 1280×720 and 390×844. Its 46 base-frame records report zero horizontal overflow, zero measured target overlap, no More controls and zero demo pins. These are supplied measurements, not an independent geometry/transition/all-viewport certification or an editorial Keep vote.",
+    "No rendered humans are expected. Narrated people, offscreen scanning/file use and family cooperation are not missing-prop faults. The visible bar, tables, planter, piano, telescope and shelves are room context; no photo-processing, code execution, translation, light control, document search, submitted booking or recorded piano performance was operated or observed.",
+    "The report uses script-snapshot.json houses[\"tesfaye\"] with its real per-part note/chips. All ten variants have one part matching the source popup body; estimated durations range from 15.467 to 18.267 seconds. Cut 04 contains the BookLore external-metadata note; cut 06 contains the OpenClaw website/internet note. These are derived plans, not ten independent voiced 18-second UnCloud masters.",
+    "All four current character ads were reviewed from content/story/ads.json. Their ready status is a planning status, not a verified render. Batch 03 existing-media.json is empty, so this audit contains no inspection of existing local masters or audio. The eight-part film selection is 102.835 seconds within a 351.769-second estimated tour.",
+    "Primary documentation checks are targeted to actual disputed/niche points. The catalog, app-media provenance and selected sibling configs/compose files were also read. Catalog snapshots and the current CI-Marketplace working tree differ in version/pinning context; some inspected compose files are modified locally. They establish package possibilities, not the version/settings deployed for this household.",
+    "Home Assistant’s package describes no direct USB/Bluetooth/D-Bus access and includes a Matter service; no lamp was paired. Navidrome’s inspected compose uses a read-only /music mount and a configurable scan schedule; it does not identify where Bruk actually saved files. Open WebUI supports local and OpenAI-compatible endpoint settings; a compatible endpoint is not necessarily a cloud service. No live provider, camera, device, folder, authentication or integration setting was changed or tested.",
+    "The author note’s “No cloud key anywhere” is a stated scenario assumption, not configuration proof or a zero-network promise. Hermes messages use the chosen chat service, OpenClaw’s club form uses the home internet, BookLore fetches metadata externally, and imports into Companion Memory are opt-in. Saved-note selection and human review in den-memory are explicit; no unrestricted access to Hana’s whole digital life is inferred.",
+    "Selected app-media entries include a Companion Memory sample-data gallery and QA welcome screenshots for Grist and Home Assistant. PhotoPrism, Navidrome, Gitea, Paperless-ngx and the other relevant entries mostly provide logos without shots. Sample/listing/QA images are not recordings of these family tasks.",
+    "Eight ancillary directory examples assigned to this family were read: Am I Exposed, Cross-Seed, File Browser, Joplin, Mindustry, Passky Server, SafeOS and Sure. They are optional examples, not extra tour operations or evidence that this family owns a pet, runs additional clubs or has a particular financial history. No new third-party service comparison is recommended."
+  ]
+}

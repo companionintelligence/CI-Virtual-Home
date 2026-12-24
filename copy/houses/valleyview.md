@@ -19,24 +19,18 @@ Script source `content/families/gill.json`
 
 - **Work** ✎ retired electrician who hosts and cooks
 
-**Cardamom** · Hermes
+**Agent** · Hermes
 
 - **Job** ✎ Drafts Harpreet’s group messages to friends from the notes he types.
-- **[Trait 1](../shared.md#warm-0f0aa408)** warm
-- **[Trait 2](../shared.md#patient-2295ff7a)** patient
-- **[Trait 3](../shared.md#unhurried-e28efeb6)** unhurried
 - **Limits** ✎ Drafts only. Harpreet reads and sends every message himself.
 
 ### Jaswinder · 63 · partner
 
 - **Work** ✎ retired pharmacist
 
-**Cumin** · Hermes
+**Agent** · Hermes
 
 - **Job** ✎ Drafts replies to Jaswinder’s letters and emails from the points she gives.
-- **[Trait 1](../shared.md#precise-704a1142)** precise
-- **[Trait 2](../shared.md#dry-b755cb24)** dry
-- **[Trait 3](../shared.md#careful-191c4152)** careful
 - **Limits** ✎ Drafts only. Jaswinder reads every word and sends it herself.
 
 ## Tour script
@@ -90,44 +84,45 @@ Script source `content/families/gill.json`
 - **[Phone row 1](../shared.md#agent-hermes-6be59dbb)** Agent: Hermes
 - **Phone row 2** ✎ Apps: Immich, KitchenOwl
 
-#### 06 · Jaswinder · 0:47–1:00
+#### 06 · Jaswinder · 0:47–0:58
 
 `ftue-hello` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=valleyview&family=gill&beat=ftue-hello) · Camera on core · Caption at 0:47 · Film cut
 
-- **Headline** ✎ Cumin says hello
-- **Caption** ✎ Jaswinder sends a greeting to Cumin, the agent she named. Cumin replies from the Core through her chat service.
+- **Headline** ✎ Jaswinder starts a conversation
+- **Caption** ✎ Jaswinder sends a greeting to her agent. It replies from the Core through her chat service.
 - **[Note](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
 - **[Chip 1](../shared.md#hermes-66e0988d)** Hermes
-- **Dialogue · Cumin** ✎ Hello, Jaswinder. I am Cumin. What shall we start with?
+- **Dialogue · Agent** ✎ Hello, Jaswinder. What shall we start with?
 
 ### Chapter 2
 
 - **Chapter title** ✎ The salon and reading lounge
 
-#### 07 · Harpreet · 1:00–1:16
+#### 07 · Harpreet · 0:58–1:13
 
-`living-parade` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=valleyview&family=gill&beat=living-parade) · Camera on mid century sofa · Caption at 1:06 · Arrives at 1:06 · Living
+`living-parade` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=valleyview&family=gill&beat=living-parade) · Camera on mid century sofa · Caption at 1:04 · Arrives at 1:04 · Living
 
 - **Headline** ✎ The spring parade plays again
 - **Caption** ✎ A visiting friend missed the spring parade, so Harpreet plays his own video. Jellyfin serves it from the Core to the tablet in his hand.
+- **Note** ✎ Needs a prepared video library and compatible tablet playback.
 - **[Chip 1](../shared.md#jellyfin-8e03b3c2)** Jellyfin
 - **[Chip 2](../shared.md#alternative-to-plex-cade3e94)** alternative to Plex
 
-#### 08 · Harpreet · 1:16–1:28
+#### 08 · Harpreet · 1:13–1:26
 
-`reading-contacts` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=valleyview&family=gill&beat=reading-contacts) · Camera on room · Caption at 1:19 · Arrives at 1:20 · Living
+`reading-contacts` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=valleyview&family=gill&beat=reading-contacts) · Camera on room · Caption at 1:17 · Arrives at 1:17 · Living
 
 - **Headline** ✎ Three anniversary cards to address
-- **Caption** ✎ Harpreet has three anniversary cards to post. At the coffee table, he looks up each address in the Nextcloud contacts he shares with Jaswinder.
+- **Caption** ✎ Harpreet has three anniversary cards to mail. At the coffee table, he looks up each address in the Nextcloud contacts he shares with Jaswinder.
 - **[Chip 1](../shared.md#nextcloud-337128aa)** Nextcloud
 - **[Chip 2](../shared.md#alternative-to-icloud-9655401e)** alternative to iCloud
 
-#### 09 · Jaswinder · 1:28–1:45
+#### 09 · Jaswinder · 1:26–1:45
 
-`reading-papers` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=valleyview&family=gill&beat=reading-papers) · Camera on bookshelf · Caption at 1:37 · Arrives at 1:37 · Living
+`reading-papers` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=valleyview&family=gill&beat=reading-papers) · Camera on bookshelf · Caption at 1:34 · Arrives at 1:35 · Living
 
 - **Headline** ✎ Harpreet’s apprenticeship certificate
-- **Caption** ✎ Jaswinder scans Harpreet’s old certificate into Paperless-ngx. It reads and tags the scan on the Core so she can search the text.
+- **Caption** ✎ Jaswinder uploads a scan of Harpreet’s old certificate to Paperless-ngx on the Core. She checks the recognized text and adds a tag so she can find it again.
 - **[Chip 1](../shared.md#paperless-ngx-e38793a5)** Paperless-ngx
 - **[Chip 2](../shared.md#alternative-to-evernote-ca75ad69)** alternative to Evernote
 
@@ -137,6 +132,7 @@ Script source `content/families/gill.json`
 
 - **Headline** ✎ Reading light by nine
 - **Caption** ✎ Jaswinder reads at nine every morning. Harpreet sets Home Assistant to switch on the floor lamp’s Wi-Fi bulb just before she sits down.
+- **Note** ✎ Needs a compatible Wi-Fi bulb with local control configured.
 - **[Chip 1](../shared.md#home-assistant-2a366abb)** Home Assistant
 - **[Chip 2](../shared.md#alternative-to-google-home-ce8c64e4)** alternative to Google Home
 
@@ -145,32 +141,33 @@ Script source `content/families/gill.json`
 `reading-cumin` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=valleyview&family=gill&beat=reading-cumin) · Camera on chaise lounge · Caption at 1:59 · Arrives at 1:59 · Living
 
 - **Headline** ✎ Jaswinder answers the council
-- **Caption** ✎ The council’s river path letter needs an answer. Jaswinder gives Cumin three points, and Cumin drafts it on the Core’s local model. Jaswinder reads it, then sends it herself.
+- **Caption** ✎ Jaswinder gives her agent three points about the council’s river path letter. It drafts a reply with her chosen local model. She reads every word and sends it herself.
 - **[Note](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
 - **[Chip 1](../shared.md#hermes-66e0988d)** Hermes
-- **Dialogue · Cumin** ✎ The draft is ready. Please read every line before you send it.
+- **Dialogue · Agent** ✎ The draft is ready. Please read every line before you send it.
 
 #### 12 · Jaswinder · 2:15–2:28
 
 `reading-map` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=valleyview&family=gill&beat=reading-map) · Camera on bookshelf · Caption at 2:19 · Arrives at 2:19 · Living
 
 - **Headline** ✎ Where will the footpath go?
-- **Caption** ✎ Jaswinder saves the council’s route map in Linkwarden. When the revised plan arrives, she can check where the old path crossed the river.
+- **Caption** ✎ Jaswinder saves the council’s route map in Linkwarden and checks the copy. When the revised plan arrives, she compares the old river crossing.
 - **[Chip 1](../shared.md#linkwarden-ef27e43b)** Linkwarden
 - **[Chip 2](../shared.md#alternative-to-raindrop-io-a7da7b6b)** alternative to Raindrop.io
 
-#### 13 · Jaswinder · 2:28–2:50
+#### 13 · Jaswinder · 2:28–2:49
 
 `reading-vault` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=valleyview&family=gill&beat=reading-vault) · Camera on room · Caption at 2:41 · Arrives at 2:41 · Living · Film cut
 
 - **Headline** ✎ A sign-in for the plumber’s site
-- **Caption** ✎ Jaswinder saves their sign-in for the plumber’s website in VaultWarden on the Core. Harpreet finds it through the Bitwarden apps on his phone.
+- **Caption** ✎ Jaswinder saves the plumber’s sign-in in their shared VaultWarden collection on the Core. Harpreet retrieves it through the Bitwarden apps on his phone.
+- **Note** ✎ Both need collection access and clients connected to their VaultWarden server.
 - **[Chip 1](../shared.md#vaultwarden-579e4d52)** VaultWarden
 - **[Chip 2](../shared.md#alternative-to-lastpass-02d3bdf0)** alternative to LastPass
 
-#### 14 · Jaswinder · 2:50–3:11
+#### 14 · Jaswinder · 2:49–3:11
 
-`living-week` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=valleyview&family=gill&beat=living-week) · Camera on modular sectional · Caption at 3:01 · Arrives at 3:02 · Living
+`living-week` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=valleyview&family=gill&beat=living-week) · Camera on modular sectional · Caption at 3:01 · Arrives at 3:01 · Living
 
 - **Headline** ✎ A quiet morning to plan
 - **Caption** ✎ On the Garden Room sofa, Jaswinder plans her morning in Super Productivity. She leaves half an hour between the council letter and the club accounts.
@@ -183,10 +180,10 @@ Script source `content/families/gill.json`
 
 #### 15 · Jaswinder · 3:11–3:30
 
-`dining-ledger` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=valleyview&family=gill&beat=dining-ledger) · Camera on oval dining table · Caption at 3:23 · Arrives at 3:23 · Dining · Film cut
+`dining-ledger` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=valleyview&family=gill&beat=dining-ledger) · Camera on oval dining table · Caption at 3:22 · Arrives at 3:23 · Dining · Film cut
 
 - **Headline** ✎ Sorting the monthly water bill
-- **Caption** ✎ At the oval table, Jaswinder enters the water bill in Firefly III. A rule she set sorts the payment for her.
+- **Caption** ✎ At the oval table, Jaswinder enters the water bill in Firefly III. Her rule categorizes the entry; she checks the result.
 - **[Chip 1](../shared.md#firefly-iii-6e0da1a4)** Firefly III
 - **[Chip 2](../shared.md#alternative-to-ynab-5025dff4)** alternative to YNAB
 
@@ -194,7 +191,7 @@ Script source `content/families/gill.json`
 
 - **Chapter title** ✎ Harpreet’s kitchen
 
-#### 16 · Harpreet · 3:30–3:42
+#### 16 · Harpreet · 3:30–3:41
 
 `kitchen-list` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=valleyview&family=gill&beat=kitchen-list) · Camera on breakfast bar · Caption at 3:34 · Arrives at 3:34 · Kitchen · Film cut
 
@@ -202,33 +199,34 @@ Script source `content/families/gill.json`
 - **Caption** ✎ Eight friends are coming for Sunday lunch. Harpreet starts a KitchenOwl shopping list at the breakfast bar. Jaswinder adds mint.
 - **[Chip 1](../shared.md#kitchenowl-91722405)** KitchenOwl
 
-#### 17 · Harpreet · 3:42–3:54
+#### 17 · Harpreet · 3:41–3:54
 
-`kitchen-recipe` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=valleyview&family=gill&beat=kitchen-recipe) · Camera on sink run · Caption at 3:44 · Arrives at 3:44
+`kitchen-recipe` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=valleyview&family=gill&beat=kitchen-recipe) · Camera on sink run · Caption at 3:43 · Arrives at 3:44
 
 - **Headline** ✎ The dal he never wrote down
 - **Caption** ✎ Harpreet has cooked his dal by feel for decades. At the counter he measures each spice and writes the steps in BookStack. Now Jaswinder can cook it.
 - **[Chip 1](../shared.md#bookstack-4b62ec52)** BookStack
 - **[Chip 2](../shared.md#alternative-to-confluence-99e5f649)** alternative to Confluence
 
-#### 18 · Jaswinder · 3:54–4:05
+#### 18 · Jaswinder · 3:54–4:06
 
-`kitchen-fridge` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=valleyview&family=gill&beat=kitchen-fridge) · Camera on fridge · Caption at 3:56 · Arrives at 3:57
+`kitchen-fridge` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=valleyview&family=gill&beat=kitchen-fridge) · Camera on fridge · Caption at 3:56 · Arrives at 3:56
 
 - **Headline** ✎ One calendar replaces three
-- **Caption** ✎ Jaswinder takes three calendars off the fridge. Baikal syncs the window cleaner’s next visit and the weekend lunch date to both phones.
+- **Caption** ✎ Jaswinder copies dates from three fridge calendars into her calendar app. Baikal syncs the window cleaner’s visit and weekend lunch to both phones.
+- **Note** ✎ Both phone calendar apps must connect to the shared Baikal calendar.
 - **[Chip 1](../shared.md#baikal-80f2c434)** Baikal
 - **[Chip 2](../shared.md#alternative-to-google-calendar-6ba3f604)** alternative to Google Calendar
 
-#### 19 · Harpreet · 4:05–4:22
+#### 19 · Harpreet · 4:06–4:22
 
-`kitchen-range` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=valleyview&family=gill&beat=kitchen-range) · Camera on range · Caption at 4:06 · Arrives at 4:06 · Kitchen
+`kitchen-range` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=valleyview&family=gill&beat=kitchen-range) · Camera on range · Caption at 4:07 · Arrives at 4:07 · Kitchen
 
-- **Headline** ✎ Cardamom drafts while the pot simmers
-- **Caption** ✎ Between stirs, Harpreet types Cardamom a note on who is bringing what. Cardamom drafts the group message on the Core’s local model, and Harpreet reads it and sends it himself.
+- **Headline** ✎ A draft while the pot simmers
+- **Caption** ✎ Between stirs, Harpreet types who is bringing what. His agent drafts the group message with his chosen local model. Harpreet reads it and sends it himself.
 - **[Note](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
 - **[Chip 1](../shared.md#hermes-66e0988d)** Hermes
-- **Dialogue · Cardamom** ✎ The message is ready. Read it first, then send it yourself.
+- **Dialogue · Agent** ✎ The message is ready. Read it first, then send it yourself.
 
 ### Chapter 5
 
@@ -244,12 +242,13 @@ Script source `content/families/gill.json`
 - **[Chip 2](../shared.md#hortusfox-eccaa0ab)** HortusFox
 - **[Chip 3](../shared.md#alternative-to-notion-a122890a)** alternative to Notion
 
-#### 21 · Jaswinder · 4:32–4:52
+#### 21 · Jaswinder · 4:32–4:51
 
-`garden-cabana` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=valleyview&family=gill&beat=garden-cabana) · Camera on bench · Caption at 4:44 · Arrives at 4:44
+`garden-cabana` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=valleyview&family=gill&beat=garden-cabana) · Camera on bench · Caption at 4:43 · Arrives at 4:44
 
 - **Headline** ✎ Garlic and a book club novel
 - **Caption** ✎ On the garden bench, Harpreet peels garlic beside Jaswinder. She listens to her book club novel in Audiobookshelf, which saves her place.
+- **Note** ✎ Requires a prepared audiobook library and a compatible player.
 - **[Chip 1](../shared.md#audiobookshelf-d7f06482)** Audiobookshelf
 - **[Chip 2](../shared.md#alternative-to-audible-9e4e760b)** alternative to Audible
 
@@ -257,7 +256,7 @@ Script source `content/families/gill.json`
 
 - **Chapter title** ✎ Upstairs, the primary suite
 
-#### 22 · Jaswinder · 4:52–5:02
+#### 22 · Jaswinder · 4:51–5:02
 
 `bedroom-trip` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=valleyview&family=gill&beat=bedroom-trip) · Camera on vanity desk · Caption at 4:52 · Bedroom
 
@@ -266,12 +265,12 @@ Script source `content/families/gill.json`
 - **[Chip 1](../shared.md#airtrail-3ea83802)** AirTrail
 - **[Chip 2](../shared.md#alternative-to-flighty-8e067bdd)** alternative to Flighty
 
-#### 23 · Harpreet · 5:02–5:17
+#### 23 · Harpreet · 5:02–5:18
 
-`bedroom-prints` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=valleyview&family=gill&beat=bedroom-prints) · Camera on upholstered bed · Caption at 5:09 · Arrives at 5:09 · Bedroom · Film cut
+`bedroom-prints` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=valleyview&family=gill&beat=bedroom-prints) · Camera on upholstered bed · Caption at 5:08 · Arrives at 5:09 · Bedroom · Film cut
 
 - **Headline** ✎ The wedding album is coming apart
-- **Caption** ✎ The wedding album is falling apart. Harpreet chooses Immich over Google Photos for the scans. He can search every page on the Core.
+- **Caption** ✎ The wedding album is falling apart. Harpreet uploads its scans to Immich on the Core, checks the pages and adds descriptions to help find them.
 - **Note** ✎ The first start takes a while.
 - **[Chip 1](../shared.md#immich-9412e72e)** Immich
 - **[Chip 2](../shared.md#alternative-to-google-photos-492bd6b0)** alternative to Google Photos
@@ -280,7 +279,7 @@ Script source `content/families/gill.json`
 
 - **[Chapter title](../shared.md#your-turn-f2d14573)** Your turn
 
-#### 24 · Family · 5:17–5:26
+#### 24 · Family · 5:18–5:26
 
 `outro-street` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=valleyview&family=gill&beat=outro-street) · Camera on street · Caption at 5:18 · Film cut
 
@@ -289,7 +288,7 @@ Script source `content/families/gill.json`
 
 ## Closing
 
-- **Closing line** ✎ Your albums, bills and recipes can live on a Companion Core at home. Browse the Companion Hub store and pick your first apps.
+- **Closing line** ✎ Explore Companion Core for your albums, recipes and household paperwork. See how it could fit the routines you share.
 - **[Button](../shared.md#core-cta)** See Companion Core
 
 https://ci.computer/core
@@ -298,12 +297,12 @@ https://ci.computer/core
 
 - 0:00 · Stop 01 · Harpreet carries the Core inside
 - 0:10 · Stop 03 · Plug it in
-- 0:19 · Stop 06 · Cumin says hello
-- 0:32 · Stop 13 · A sign-in for the plumber’s site
-- 0:42 · Stop 15 · Sorting the monthly water bill
-- 0:52 · Stop 16 · Mint for lunch with friends
-- 1:04 · Stop 23 · The wedding album is coming apart
-- 1:14 · Stop 24 · A recipe worth keeping
+- 0:19 · Stop 06 · Jaswinder starts a conversation
+- 0:29 · Stop 13 · A sign-in for the plumber’s site
+- 0:40 · Stop 15 · Sorting the monthly water bill
+- 0:50 · Stop 16 · Mint for lunch with friends
+- 1:01 · Stop 23 · The wedding album is coming apart
+- 1:13 · Stop 24 · A recipe worth keeping
 
 ## Social videos
 
@@ -314,7 +313,10 @@ Current short scripts from the tour. Previously rendered videos may have differe
 15.9s · reading-vault
 
 - **Hook** A sign-in for the plumber’s site
-- **Caption 1** Jaswinder saves their sign-in for the plumber’s website in VaultWarden on the Core. Harpreet finds it through the Bitwarden apps on his phone.
+- **Caption 1** Jaswinder saves the plumber’s sign-in in their shared VaultWarden collection on the Core. Harpreet retrieves it through the Bitwarden apps on his phone.
+- **Note 1** Both need collection access and clients connected to their VaultWarden server.
+- **[Caption 1 chip](../shared.md#vaultwarden-579e4d52)** VaultWarden
+- **[Caption 1 chip](../shared.md#alternative-to-lastpass-02d3bdf0)** alternative to LastPass
 - **[Chip](../shared.md#vaultwarden-579e4d52)** VaultWarden
 - **[Chip](../shared.md#alternative-to-lastpass-02d3bdf0)** alternative to LastPass
 - **[End card](../shared.md#buy-companion-core-93138143)** Buy Companion Core
@@ -331,7 +333,9 @@ ci.computer/core
 15.1s · dining-ledger
 
 - **Hook** Sorting the monthly water bill
-- **Caption 1** At the oval table, Jaswinder enters the water bill in Firefly III. A rule she set sorts the payment for her.
+- **Caption 1** At the oval table, Jaswinder enters the water bill in Firefly III. Her rule categorizes the entry; she checks the result.
+- **[Caption 1 chip](../shared.md#firefly-iii-6e0da1a4)** Firefly III
+- **[Caption 1 chip](../shared.md#alternative-to-ynab-5025dff4)** alternative to YNAB
 - **[Chip](../shared.md#firefly-iii-6e0da1a4)** Firefly III
 - **[Chip](../shared.md#alternative-to-ynab-5025dff4)** alternative to YNAB
 - **[End card](../shared.md#download-companion-9135e363)** Download Companion
@@ -349,6 +353,7 @@ ci.computer/download
 
 - **Hook** Mint for lunch with friends
 - **Caption 1** Eight friends are coming for Sunday lunch. Harpreet starts a KitchenOwl shopping list at the breakfast bar. Jaswinder adds mint.
+- **[Caption 1 chip](../shared.md#kitchenowl-91722405)** KitchenOwl
 - **[Chip](../shared.md#kitchenowl-91722405)** KitchenOwl
 - **[End card](../shared.md#buy-companion-core-93138143)** Buy Companion Core
 
@@ -360,10 +365,13 @@ ci.computer/core
 
 ### gill-scene-04-bedroom-prints
 
-15.9s · bedroom-prints
+16.7s · bedroom-prints
 
 - **Hook** The wedding album is coming apart
-- **Caption 1** The wedding album is falling apart. Harpreet chooses Immich over Google Photos for the scans. He can search every page on the Core.
+- **Caption 1** The wedding album is falling apart. Harpreet uploads its scans to Immich on the Core, checks the pages and adds descriptions to help find them.
+- **Note 1** The first start takes a while.
+- **[Caption 1 chip](../shared.md#immich-9412e72e)** Immich
+- **[Caption 1 chip](../shared.md#alternative-to-google-photos-492bd6b0)** alternative to Google Photos
 - **[Chip](../shared.md#immich-9412e72e)** Immich
 - **[Chip](../shared.md#alternative-to-google-photos-492bd6b0)** alternative to Google Photos
 - **[End card](../shared.md#download-companion-9135e363)** Download Companion
@@ -381,6 +389,9 @@ ci.computer/download
 
 - **Hook** The spring parade plays again
 - **Caption 1** A visiting friend missed the spring parade, so Harpreet plays his own video. Jellyfin serves it from the Core to the tablet in his hand.
+- **Note 1** Needs a prepared video library and compatible tablet playback.
+- **[Caption 1 chip](../shared.md#jellyfin-8e03b3c2)** Jellyfin
+- **[Caption 1 chip](../shared.md#alternative-to-plex-cade3e94)** alternative to Plex
 - **[Chip](../shared.md#jellyfin-8e03b3c2)** Jellyfin
 - **[Chip](../shared.md#alternative-to-plex-cade3e94)** alternative to Plex
 - **[End card](../shared.md#buy-companion-core-93138143)** Buy Companion Core
@@ -397,7 +408,9 @@ ci.computer/core
 16.3s · reading-contacts
 
 - **Hook** Three anniversary cards to address
-- **Caption 1** Harpreet has three anniversary cards to post. At the coffee table, he looks up each address in the Nextcloud contacts he shares with Jaswinder.
+- **Caption 1** Harpreet has three anniversary cards to mail. At the coffee table, he looks up each address in the Nextcloud contacts he shares with Jaswinder.
+- **[Caption 1 chip](../shared.md#nextcloud-337128aa)** Nextcloud
+- **[Caption 1 chip](../shared.md#alternative-to-icloud-9655401e)** alternative to iCloud
 - **[Chip](../shared.md#nextcloud-337128aa)** Nextcloud
 - **[Chip](../shared.md#alternative-to-icloud-9655401e)** alternative to iCloud
 - **[End card](../shared.md#download-companion-9135e363)** Download Companion
@@ -411,10 +424,12 @@ ci.computer/download
 
 ### gill-scene-07-reading-papers
 
-15.5s · reading-papers
+17.9s · reading-papers
 
 - **Hook** Harpreet’s apprenticeship certificate
-- **Caption 1** Jaswinder scans Harpreet’s old certificate into Paperless-ngx. It reads and tags the scan on the Core so she can search the text.
+- **Caption 1** Jaswinder uploads a scan of Harpreet’s old certificate to Paperless-ngx on the Core. She checks the recognized text and adds a tag so she can find it again.
+- **[Caption 1 chip](../shared.md#paperless-ngx-e38793a5)** Paperless-ngx
+- **[Caption 1 chip](../shared.md#alternative-to-evernote-ca75ad69)** alternative to Evernote
 - **[Chip](../shared.md#paperless-ngx-e38793a5)** Paperless-ngx
 - **[Chip](../shared.md#alternative-to-evernote-ca75ad69)** alternative to Evernote
 - **[End card](../shared.md#buy-companion-core-93138143)** Buy Companion Core
@@ -432,6 +447,9 @@ ci.computer/core
 
 - **Hook** Reading light by nine
 - **Caption 1** Jaswinder reads at nine every morning. Harpreet sets Home Assistant to switch on the floor lamp’s Wi-Fi bulb just before she sits down.
+- **Note 1** Needs a compatible Wi-Fi bulb with local control configured.
+- **[Caption 1 chip](../shared.md#home-assistant-2a366abb)** Home Assistant
+- **[Caption 1 chip](../shared.md#alternative-to-google-home-ce8c64e4)** alternative to Google Home
 - **[Chip](../shared.md#home-assistant-2a366abb)** Home Assistant
 - **[Chip](../shared.md#alternative-to-google-home-ce8c64e4)** alternative to Google Home
 - **[End card](../shared.md#download-companion-9135e363)** Download Companion
@@ -448,7 +466,9 @@ ci.computer/download
 18.3s · reading-cumin
 
 - **Hook** Jaswinder answers the council
-- **Caption 1** The council’s river path letter needs an answer. Jaswinder gives Cumin three points, and Cumin drafts it on the Core’s local model. Jaswinder reads it, then sends it herself.
+- **Caption 1** Jaswinder gives her agent three points about the council’s river path letter. It drafts a reply with her chosen local model. She reads every word and sends it herself.
+- **[Note 1](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
+- **[Caption 1 chip](../shared.md#hermes-66e0988d)** Hermes
 - **[Chip](../shared.md#hermes-66e0988d)** Hermes
 - **[End card](../shared.md#buy-companion-core-93138143)** Buy Companion Core
 
@@ -464,7 +484,9 @@ ci.computer/core
 15.9s · reading-map
 
 - **Hook** Where will the footpath go?
-- **Caption 1** Jaswinder saves the council’s route map in Linkwarden. When the revised plan arrives, she can check where the old path crossed the river.
+- **Caption 1** Jaswinder saves the council’s route map in Linkwarden and checks the copy. When the revised plan arrives, she compares the old river crossing.
+- **[Caption 1 chip](../shared.md#linkwarden-ef27e43b)** Linkwarden
+- **[Caption 1 chip](../shared.md#alternative-to-raindrop-io-a7da7b6b)** alternative to Raindrop.io
 - **[Chip](../shared.md#linkwarden-ef27e43b)** Linkwarden
 - **[Chip](../shared.md#alternative-to-raindrop-io-a7da7b6b)** alternative to Raindrop.io
 - **[End card](../shared.md#download-companion-9135e363)** Download Companion
@@ -498,7 +520,8 @@ https://ci.computer/core
 reading-vault · 15.866666666666667s
 
 - **Hook** A sign-in for the plumber’s site
-- **Caption 1** Jaswinder saves their sign-in for the plumber’s website in VaultWarden on the Core. Harpreet finds it through the Bitwarden apps on his phone.
+- **Caption 1** Jaswinder saves the plumber’s sign-in in their shared VaultWarden collection on the Core. Harpreet retrieves it through the Bitwarden apps on his phone.
+- **On-card note** Both need collection access and clients connected to their VaultWarden server.
 - **[Chip](../shared.md#vaultwarden-579e4d52)** VaultWarden
 - **[Chip](../shared.md#alternative-to-lastpass-02d3bdf0)** alternative to LastPass
 - **[Button](../shared.md#core-cta)** See Companion Core

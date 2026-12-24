@@ -8,21 +8,21 @@ Alternative to Google Drive · Shots kids-journal → table-columns
 
 ## On screen
 
-- **[Hook](../shared.md#which-menu-is-final-f65cb1c0)** Which menu is final?
-- **Subject** ✎ Shared folder
-- **Beat 1** ✎ Menu v1
-- **Beat 2** ✎ Vegan edit
-- **Beat 3** ✎ Menu v2
-- **Payoff** ✎ Share v2 from your home server.
+- **Hook** ✎ Which supper menu is ready to share?
+- **Subject** ✎ Meenakshi’s supper menu
+- **Beat 1** ✎ Menu 01
+- **Beat 2** ✎ Vegan revision checked
+- **Beat 3** ✎ Share Menu 02
+- **Payoff** ✎ Meenakshi shares the checked vegan revision.
 - **[Button](../shared.md#shop-core-dd894008)** Shop Core
 
 https://ci.computer/core
 
 ## Voiceover
 
-- **[0.63s](../shared.md#which-menu-is-final-f65cb1c0)** Which menu is final?
-- **2.59s** ✎ Version two. They share it from home.
-- **5.98s** ✎ They switched from Google Drive to Nextcloud.
+- **0.63s** ✎ Which supper menu is final?
+- **2.59s** ✎ Meenakshi checks version two before sharing.
+- **5.98s** ✎ Nextcloud, her Google Drive alternative for sharing.
 - **[9.49s](../shared.md#signoff-text)** UnCloud your life.
 
 ## Sound captions
@@ -33,8 +33,8 @@ https://ci.computer/core
 
 Draft for a cut with synthetic narration. Check the destination and voice credit against the final video.
 
-- **[Post](../shared.md#which-menu-is-final-f65cb1c0)** Which menu is final?
-- **Post** ✎ The menu with the vegan options is version two. The family moved their shared folder from Google Drive to Nextcloud. They send the update from their own server.
+- **Post** Which supper menu is ready to share?
+- **Post** ✎ Meenakshi checks Menu 02, the vegan revision of Menu 01, for supper. She shares the revised file through Nextcloud, a Google Drive alternative for this menu.
 - **[Post](../shared.md#companion-hub-lists-the-app-at-0-other-520cfa0a)** Companion Hub lists the app at $0. Other costs can apply. Check the privacy label.
 - **[Post](../shared.md#uncloud-your-life-compare-alternatives-9f5b6814)** UnCloud your life. Compare alternatives https://hub.ci.computer/store?category=alternatives
 - **Post** Try the interactive scene https://homes.ci.computer/s/nextcloud

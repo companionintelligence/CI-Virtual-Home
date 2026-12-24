@@ -10,10 +10,10 @@ The summary uses the unchanged primary walkthrough frame. Core/furniture view ti
 |---|---:|---:|---:|---|---|
 | Lake Cabin / Desktop | 15.54 → 15.88 | 19.05 → 17.75 | 672.30 ms | Passed | Passed |
 | Lake Cabin / Mobile emulation | 11.87 → 12.17 | 15.18 → 15.80 | 2,416.90 ms | Passed | Passed |
-| Aurora / Desktop | 24.49 → 26.02 | 27.96 → 29.37 | 969.70 ms | Passed | Passed |
-| Aurora / Mobile emulation | 20.23 → 20.97 | 25.19 → 25.55 | 3,989.90 ms | Passed | Passed |
-| Winthrop / Desktop | 25.94 → 26.52 | 29.05 → 29.13 | 956.80 ms | Passed | Passed |
-| Winthrop / Mobile emulation | 22.19 → 22.18 | 26.17 → 26.35 | 3,952.20 ms | Passed | Passed |
+| Aurora Villa / Desktop | 24.49 → 26.02 | 27.96 → 29.37 | 969.70 ms | Passed | Passed |
+| Aurora Villa / Mobile emulation | 20.23 → 20.97 | 25.19 → 25.55 | 3,989.90 ms | Passed | Passed |
+| Winthrop Farmhouse / Desktop | 25.94 → 26.52 | 29.05 → 29.13 | 956.80 ms | Passed | Passed |
+| Winthrop Farmhouse / Mobile emulation | 22.19 → 22.18 | 26.17 → 26.35 | 3,952.20 ms | Passed | Passed |
 | Warehouse Loft / Desktop | 18.15 → 19.75 | 22.62 → 23.31 | 444.90 ms | Passed | Passed |
 | Warehouse Loft / Mobile emulation | 13.44 → 13.78 | 17.59 → 19.46 | 1,791.80 ms | Passed | Passed |
 | Villa Mesa Mariposa / Desktop | 20.06 → 20.78 | 24.09 → 24.50 | 817.00 ms | Passed | Passed |
@@ -25,10 +25,10 @@ The summary uses the unchanged primary walkthrough frame. Core/furniture view ti
 |---|---:|---|---:|
 | Lake Cabin / Desktop | 2,334 / 2,621 | 339 new bevels; 27 authored curves; 2 retained sharp; 1 unsupported | 1.18–6.00 mm |
 | Lake Cabin / Mobile emulation | 2,334 / 2,621 | 339 new bevels; 27 authored curves; 2 retained sharp; 1 unsupported | 1.18–6.00 mm |
-| Aurora / Desktop | 2,803 / 3,072 | 717 new bevels; 27 authored curves; 4 retained sharp; 3 unsupported | 0.50–6.00 mm |
-| Aurora / Mobile emulation | 2,803 / 3,072 | 717 new bevels; 27 authored curves; 4 retained sharp; 3 unsupported | 0.50–6.00 mm |
-| Winthrop / Desktop | 6,192 / 6,543 | 1,204 new bevels; 82 authored curves; 9 retained sharp; 1 unsupported | 0.69–6.00 mm |
-| Winthrop / Mobile emulation | 6,192 / 6,543 | 1,204 new bevels; 82 authored curves; 9 retained sharp; 1 unsupported | 0.69–6.00 mm |
+| Aurora Villa / Desktop | 2,803 / 3,072 | 717 new bevels; 27 authored curves; 4 retained sharp; 3 unsupported | 0.50–6.00 mm |
+| Aurora Villa / Mobile emulation | 2,803 / 3,072 | 717 new bevels; 27 authored curves; 4 retained sharp; 3 unsupported | 0.50–6.00 mm |
+| Winthrop Farmhouse / Desktop | 6,192 / 6,543 | 1,204 new bevels; 82 authored curves; 9 retained sharp; 1 unsupported | 0.69–6.00 mm |
+| Winthrop Farmhouse / Mobile emulation | 6,192 / 6,543 | 1,204 new bevels; 82 authored curves; 9 retained sharp; 1 unsupported | 0.69–6.00 mm |
 | Warehouse Loft / Desktop | 2,434 / 2,607 | 198 new bevels; 14 authored curves; 1 retained sharp | 1.20–6.00 mm |
 | Warehouse Loft / Mobile emulation | 2,434 / 2,607 | 198 new bevels; 14 authored curves; 1 retained sharp | 1.20–6.00 mm |
 | Villa Mesa Mariposa / Desktop | 3,427 / 3,760 | 645 new bevels; 47 authored curves; 5 retained sharp; 4 unsupported | 0.69–6.00 mm |
@@ -38,10 +38,10 @@ The summary uses the unchanged primary walkthrough frame. Core/furniture view ti
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Lake Cabin · Desktop | 365 | 339 | 26 | 0 | 4 | 4.235 | 0.000012 |
 | Lake Cabin · Mobile emulation | 365 | 339 | 26 | 0 | 4 | 4.235 | 0.000012 |
-| Aurora · Desktop | 743 | 717 | 26 | 0 | 8 | 2.323 | 0.000018 |
-| Aurora · Mobile emulation | 743 | 717 | 26 | 0 | 8 | 2.323 | 0.000018 |
-| Winthrop · Desktop | 1,284 | 1,204 | 80 | 0 | 12 | 1.619 | 0.000015 |
-| Winthrop · Mobile emulation | 1,284 | 1,204 | 80 | 0 | 12 | 1.619 | 0.000015 |
+| Aurora Villa · Desktop | 743 | 717 | 26 | 0 | 8 | 2.323 | 0.000018 |
+| Aurora Villa · Mobile emulation | 743 | 717 | 26 | 0 | 8 | 2.323 | 0.000018 |
+| Winthrop Farmhouse · Desktop | 1,284 | 1,204 | 80 | 0 | 12 | 1.619 | 0.000015 |
+| Winthrop Farmhouse · Mobile emulation | 1,284 | 1,204 | 80 | 0 | 12 | 1.619 | 0.000015 |
 | Warehouse Loft · Desktop | 211 | 198 | 13 | 0 | 2 | 1.292 | 0.000014 |
 | Warehouse Loft · Mobile emulation | 211 | 198 | 13 | 0 | 2 | 1.292 | 0.000014 |
 | Villa Mesa Mariposa · Desktop | 692 | 645 | 47 | 0 | 9 | 5.048 | 0.000033 |
@@ -52,7 +52,7 @@ Relief includes authored normals, aligned generated PBR and fine-grain shader no
 ## Measurement details
 
 
-[benchmark.json](benchmark.json.gz): **Passed**. Run 2026-12-21T07:27:39.517Z-2723895; finished 2026-12-21T07:37:47.949Z; recorded status passed.
+[benchmark.json](benchmark.json): **Passed**. Run 2026-12-21T07:27:39.517Z-2723895; finished 2026-12-21T07:37:47.949Z; recorded status passed.
 
 benchmark.json validation history:
 
@@ -69,7 +69,7 @@ benchmark.json validation history:
   "note": "Earlier passes were interrupted to correct a zero-trim validation bug, preserve affine UV/material groups, and include legacy hero/outdoor furniture in coverage. The final whole run uses frozen sources, fixed rendering settings and the unchanged GPU guard."
 }
 ```
-[render-audit.json](render-audit.json.gz): **Passed**. Run 2026-12-21T07:27:39.517Z-2723895; finished 2026-12-21T07:37:47.949Z; recorded status passed.
+[render-audit.json](render-audit.json): **Passed**. Run 2026-12-21T07:27:39.517Z-2723895; finished 2026-12-21T07:37:47.949Z; recorded status passed.
 
 render-audit.json validation history:
 
@@ -132,7 +132,7 @@ Full-frame draws: 903 → 895; scene triangles: 128,039 → 173,521; full-frame 
 [Mobile emulation: Wood and furniture edge · 220 mm macro · inspection light](renders/material-details/mobile-lakecabin-wood.png)
 [Mobile emulation: Core powder coat · 90 mm macro · inspection light](renders/material-details/mobile-lakecabin-core.png)
 
-## Aurora
+## Aurora Villa
 
 Desktop: 2,803 surface meshes; 717 beveled parts; maximum bevel bounds delta 0.002924621 m.
 
@@ -169,7 +169,7 @@ Full-frame draws: 1,442 → 1,434; scene triangles: 178,992 → 269,586; full-fr
 [Mobile emulation: Wood and furniture edge · 220 mm macro · inspection light](renders/material-details/mobile-aurora-wood.png)
 [Mobile emulation: Core powder coat · 90 mm macro · inspection light](renders/material-details/mobile-aurora-core.png)
 
-## Winthrop
+## Winthrop Farmhouse
 
 Desktop: 6,192 surface meshes; 1,204 beveled parts; maximum bevel bounds delta 0.001618713 m.
 
@@ -280,10 +280,10 @@ Full-frame draws: 1,308 → 1,300; scene triangles: 180,497 → 258,795; full-fr
 [Mobile emulation: Wood and furniture edge · 220 mm macro · inspection light](renders/material-details/mobile-mesamariposa-wood.png)
 [Mobile emulation: Core powder coat · 90 mm macro · inspection light](renders/material-details/mobile-mesamariposa-core.png)
 
-[Material review](materials.html) · [Render audit](render-audit.json.gz) · [Material-review audit](material-review-audit.json.gz) · [Technical notes](README.md)
+[Material review](materials.html) · [Render audit](render-audit.json) · [Material-review audit](material-review-audit.json) · [Technical notes](README.md)
 
 Desktop review folder: /home/liam/Desktop/Featured home surfaces - 2026-12-20
 
 Historical runs (not substituted into current tables):
 
-[benchmark-furniture-final.json.gz](benchmark-furniture-final.json.gz) · [render-audit-furniture-final.json.gz](render-audit-furniture-final.json.gz)
+[benchmark-aligned.json](benchmark-aligned.json) · [benchmark-aurora-recheck.json](benchmark-aurora-recheck.json) · [benchmark-before-furniture.json](benchmark-before-furniture.json) · [benchmark-final.json](benchmark-final.json) · [benchmark-furniture-complete.json](benchmark-furniture-complete.json) · [benchmark-furniture-final.json](benchmark-furniture-final.json) · [benchmark-furniture-lake-probe.json](benchmark-furniture-lake-probe.json) · [benchmark-furniture-reviewed.json](benchmark-furniture-reviewed.json) · [benchmark-lake-mobile-recheck.json](benchmark-lake-mobile-recheck.json) · [benchmark-mobile-fix-packed-transform.json](benchmark-mobile-fix-packed-transform.json) · [benchmark-mobile-fix-probe.json](benchmark-mobile-fix-probe.json) · [benchmark-mobile-fix-vegetation.json](benchmark-mobile-fix-vegetation.json) · [benchmark-mobile-fix-vertex-rotation.json](benchmark-mobile-fix-vertex-rotation.json) · [benchmark-mobile-repaired.json](benchmark-mobile-repaired.json) · [benchmark-packed-confirmed.json](benchmark-packed-confirmed.json) · [benchmark-packed-lake-confirm.json](benchmark-packed-lake-confirm.json) · [benchmark-packed.json](benchmark-packed.json) · [benchmark-pass1.json](benchmark-pass1.json) · [benchmark-pass2.json](benchmark-pass2.json) · [benchmark-texture-budget.json](benchmark-texture-budget.json) · [render-audit-aligned.json](render-audit-aligned.json) · [render-audit-aurora-recheck.json](render-audit-aurora-recheck.json) · [render-audit-before-furniture.json](render-audit-before-furniture.json) · [render-audit-final.json](render-audit-final.json) · [render-audit-furniture-complete.json](render-audit-furniture-complete.json) · [render-audit-furniture-final.json](render-audit-furniture-final.json) · [render-audit-furniture-lake-probe.json](render-audit-furniture-lake-probe.json) · [render-audit-furniture-reviewed.json](render-audit-furniture-reviewed.json) · [render-audit-lake-mobile-recheck.json](render-audit-lake-mobile-recheck.json) · [render-audit-mobile-fix-packed-transform.json](render-audit-mobile-fix-packed-transform.json) · [render-audit-mobile-fix-probe.json](render-audit-mobile-fix-probe.json) · [render-audit-mobile-fix-vegetation.json](render-audit-mobile-fix-vegetation.json) · [render-audit-mobile-fix-vertex-rotation.json](render-audit-mobile-fix-vertex-rotation.json) · [render-audit-mobile-repaired.json](render-audit-mobile-repaired.json) · [render-audit-packed-confirmed.json](render-audit-packed-confirmed.json) · [render-audit-packed-lake-confirm.json](render-audit-packed-lake-confirm.json) · [render-audit-packed.json](render-audit-packed.json) · [render-audit-pass1.json](render-audit-pass1.json) · [render-audit-pass2.json](render-audit-pass2.json) · [render-audit-texture-budget.json](render-audit-texture-budget.json)

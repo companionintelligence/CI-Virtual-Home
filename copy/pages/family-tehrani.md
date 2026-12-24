@@ -25,7 +25,7 @@
 - **[Link](../shared.md#core-cta)** See Companion Core
 - **[Text](../shared.md#the-tour-draws-the-home-in-3d-in-your-55667faf)** The tour draws the home in 3D in your browser.
 - **[H2](../shared.md#gallery-family)** Meet the family
-- **Text** Nasrin runs the stationery shop on the ground floor of their building. Saeed reports for a living from the Desk Nook upstairs, where the Companion Core sits on his desk. One Core serves them both.
+- **Text** Nasrin runs the stationery shop on the ground floor of their building. Saeed reports from the Desk Nook upstairs, with the Companion Core on his desk. One Core serves them both.
 - **[Link](../shared.md#n-8ce86a6a)** N
 - **[Link](../shared.md#nasrin-bac077b3)** Nasrin
 - **[Link](../shared.md#business-owner-f2875fb9)** Business-owner
@@ -39,10 +39,10 @@
 - **Text** Living room
 - **[Link](../shared.md#start-with-a78c1dbf)** Start with
 - **[Link](../shared.md#nasrin-bac077b3)** Nasrin
-- **Text** Nasrin runs the stationery shop below the flat and does the shop's books on the sofa. Her invoices, stock and customer list sit on the Core, and Sumac drafts the invoices she approves.
-- **Text** Sumac
-- **Text** is Nasrin’s OpenClaw agent. Opens Invoice Ninja in its own browser and drafts the invoices Nasrin lists.
-- **Text** Drafts only. Nasrin reads every line before it stands.
+- **Text** Nasrin runs the stationery shop below the apartment, keeping its books on the sofa. She supplies invoice details, checks the agent's draft and saves it herself.
+- **[Text](../shared.md#openclaw-agent-dd024b66)** OpenClaw agent
+- **Text** . Prepares Invoice Ninja drafts in its browser from Nasrin's supplied items and amounts.
+- **Text** Drafts only. Nasrin checks every line and saves the invoice herself.
 - **[H3](../shared.md#rented-before-on-the-core-now-9ba6aabf)** Rented before, on the Core now
 - **[Text](../shared.md#rented-before-984cc25e)** Rented before
 - **[Item](../shared.md#quickbooks-b478028e)** QuickBooks
@@ -66,39 +66,40 @@
 - **[Link](../shared.md#baikal-80f2c434)** Baikal
 - **[Link](../shared.md#baserow-5fe5c882)** Baserow
 - **[Link](../shared.md#hi-events-27fe148d)** Hi.Events
-- **H3** Sumac drafts the school's invoice
-- **Text** A school orders notebooks. Sumac drafts the invoice in Invoice Ninja from Nasrin's list, and she reads every line first.
+- **H3** Nasrin checks the school's invoice
+- **Text** A school orders notebooks. Nasrin gives the agent her item list for an Invoice Ninja draft, then checks and saves it herself.
 - **[Link](../shared.md#invoice-ninja-423cd012)** Invoice Ninja
 - **[Text](../shared.md#alternative-to-quickbooks-0b31ffdc)** alternative to QuickBooks
 - **[Text](../shared.md#scripted-fd4f9ff2)** Scripted
-- **Text** Sumac: “Here is the draft. Please read each line.”
+- **Text** Agent: “Here is the draft. Please read each line.”
 - **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
 - **[Item](../shared.md#before-9bb72500)** Before
 - **Item** Nasrin typed every school invoice into QuickBooks by hand, from the order list.
 - **[Item](../shared.md#now-fe18013d)** Now
-- **Item** Sumac opens Invoice Ninja in its own browser and drafts the invoice from Nasrin's list. She reads every line before it stands.
+- **Item** The agent fills an Invoice Ninja draft from Nasrin's item list. She checks every line and saves the invoice herself.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
 - **Item** List the school's items and amounts
-- **Item** Sumac drafts the invoice in Invoice Ninja
-- **Item** Read every line before it stands
+- **Item** Ask the agent to prepare an Invoice Ninja draft
+- **Item** Check every line, then save the invoice yourself
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
-- **[Text](../shared.md#invoice-ninja-sends-invoices-and-quote-4d6433dd)** Invoice Ninja sends invoices and quotes and tracks expenses and time.
+- **Text** Invoice Ninja creates invoices and quotes and tracks expenses and time.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
-- **H3** Every order email becomes a row
-- **Text** When an order email arrives, Activepieces on the Core adds a line to the shop's stock table. Nasrin checks the lines on the sofa each evening.
+- **H3** Order rows for Nasrin to check
+- **Text** Nasrin's configured Activepieces flow adds order details to the shop's connected stock table. She checks and corrects the rows on the sofa each evening.
 - **[Link](../shared.md#activepieces-5421e62f)** Activepieces
 - **[Text](../shared.md#alternative-to-zapier-e076ea1f)** alternative to Zapier
+- **Text** Requires connected email and table accounts, mapped fields and a published flow.
 - **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
 - **[Item](../shared.md#before-9bb72500)** Before
 - **Item** Order emails were copied into the stock table by hand, and some were forgotten until a customer asked.
 - **[Item](../shared.md#now-fe18013d)** Now
-- **Item** Activepieces watches for the order email and adds the line to the stock table on the Core. Nasrin reads it and corrects anything wrong.
+- **Item** The configured Activepieces flow maps order email fields into the connected stock table. Nasrin reviews the rows and corrects errors.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
-- **Item** Pick the order email as the starting point
-- **Item** Add the step that writes a stock line
-- **Item** Check the new lines each evening
+- **Item** Connect the order mailbox and choose the email trigger
+- **Item** Map order fields to the connected table's columns
+- **Item** Publish the flow; check and correct the rows each evening
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
-- **Text** Activepieces connects your apps with visual automations.
+- **Text** Activepieces runs configured triggers and actions between connected apps.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** When to call the school
 - **Text** Schools and offices reorder every term. Nasrin keeps a record for each customer in Twenty, with the last order and a date to call back.
@@ -152,54 +153,56 @@
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **Text** The laundry closet
 - **H3** A reminder to wash the bedding
-- **Text** Every other Sunday, Vikunja reminds Nasrin to wash the bedding. She ticks it off at the machine, and the task repeats in a fortnight.
+- **Text** Every other Sunday, Vikunja shows Nasrin her bedding reminder. She checks it off at the machine, and the next due date moves forward two weeks.
 - **[Link](../shared.md#vikunja-7359a444)** Vikunja
 - **[Text](../shared.md#alternative-to-todoist-1aaf6431)** alternative to Todoist
 - **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
 - **[Item](../shared.md#before-9bb72500)** Before
-- **Item** The wash days lived in Todoist as one-off reminders that Nasrin retyped each fortnight.
+- **Item** Nasrin used one-off Todoist reminders and reentered the wash every two weeks.
 - **[Item](../shared.md#now-fe18013d)** Now
-- **Item** Vikunja repeats the job on its own schedule and keeps the list on the Core, shared with Saeed.
+- **Item** Vikunja keeps the shared bedding task on the Core. With a Sunday due date, two-week repeat and reminder set, Nasrin can check each wash off.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
-- **Item** Add the bedding wash as a task
-- **Item** Set it to repeat every second Sunday
-- **Item** Tick it off at the machine
+- **Item** Add bedding with the first Sunday due date
+- **Item** Set a two-week repeat and choose a reminder time
+- **Item** Check it off at the machine
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
-- **[Text](../shared.md#vikunja-gives-you-lists-boards-and-cal-755daa44)** Vikunja gives you lists, boards and calendars for tasks, with reminders and recurring jobs.
+- **Text** Vikunja supports shared tasks, recurrence and reminders. Due dates, repeat intervals and reminder times are set separately.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **Text** The street balcony
 - **H3** Redrawing the stamp in daylight
-- **Text** Nasrin redraws the shop's gift-wrap stamp at the balcony table in the morning light. Inkscape saves it as a vector file on the Core.
+- **Text** In the balcony's morning light, Nasrin redraws the shop's gift-wrap stamp in Inkscape. She saves the vector file to her chosen folder.
 - **[Link](../shared.md#inkscape-8c27d11d)** Inkscape
 - **[Text](../shared.md#alternative-to-adobe-illustrator-eca44534)** alternative to Adobe Illustrator
+- **Text** Choose a persistent location when saving the vector file.
 - **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
 - **[Item](../shared.md#before-9bb72500)** Before
 - **Item** The stamp artwork was an Adobe Illustrator file that only one laptop could open.
 - **[Item](../shared.md#now-fe18013d)** Now
-- **Item** Inkscape opens in a browser tab served by the Core, so the artwork opens on any laptop in the flat.
+- **Item** Nasrin opens Inkscape through the Core in a browser and redraws the stamp. She saves the vector file to a chosen persistent folder.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
 - **Item** Open Inkscape in a browser tab
 - **Item** Redraw the stamp's border and lettering
-- **Item** Save the file on the Core
+- **Item** Save the vector file to a persistent folder
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
-- **[Text](../shared.md#inkscape-draws-logos-diagrams-and-line-beb2cf45)** Inkscape draws logos, diagrams and line art as vector graphics, in your browser.
+- **Text** Inkscape is a vector editor available here through a browser session. Files need an explicitly chosen save location.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[Text](../shared.md#the-kitchen-c1fe1d9c)** The kitchen
 - **H3** Deliveries and interviews, one calendar
-- **Text** Supplier deliveries, school visits and Saeed's interviews share one calendar. Baikal serves it from the Core, and both phones read it over the home Wi-Fi.
+- **Text** Nasrin adds deliveries and school visits alongside Saeed's interviews in their shared Baikal calendar. Their connected phone calendars read it over home Wi-Fi.
 - **[Link](../shared.md#baikal-80f2c434)** Baikal
 - **[Text](../shared.md#alternative-to-google-calendar-6ba3f604)** alternative to Google Calendar
+- **[Text](../shared.md#both-phones-use-calendar-clients-conne-634792e4)** Both phones use calendar clients connected to the shared Baikal calendar.
 - **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
 - **[Item](../shared.md#before-9bb72500)** Before
 - **Item** Deliveries lived on a Google Calendar that Saeed never saw, so his interviews clashed with them.
 - **[Item](../shared.md#now-fe18013d)** Now
-- **Item** Baikal serves one calendar from the Core. Deliveries, school visits and interviews sit on it, and both phones read it.
+- **Item** Baikal serves their shared calendar from the Core. Both phone calendar clients connect to it, keeping deliveries, school visits and interviews together.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
-- **Item** Add the supplier's delivery days
-- **Item** Add Saeed's interviews as they are booked
-- **Item** Check the week from either phone
+- **Item** Connect both phone calendar clients to the shared Baikal calendar
+- **Item** Add delivery days, school visits and booked interviews
+- **Item** Check the week from either phone over home Wi-Fi
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
-- **[Text](../shared.md#baikal-is-a-small-caldav-and-carddav-s-df88e52f)** Baikal is a small CalDAV and CardDAV server for your calendars and contacts.
+- **Text** Baikal serves calendars and contacts through CalDAV and CardDAV to compatible clients.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **Text** The entry hall
 - **H3** What came in today's delivery?
@@ -247,10 +250,10 @@
 - **[Text](../shared.md#desk-nook-1e49033d)** Desk nook
 - **[Link](../shared.md#start-with-a78c1dbf)** Start with
 - **[Link](../shared.md#saeed-081149a3)** Saeed
-- **Text** Saeed reports from the Desk Nook, where the Core sits on his desk. His notes, saved pages and records are plain files there, and Barberry lists the claims he still has to check.
-- **Text** Barberry
-- **Text** is Saeed’s Hermes agent. Lists the claims in Saeed's notes that have no source beside them.
-- **Text** Lists only. Saeed checks every claim against the file.
+- **Text** Saeed reports from the Desk Nook, where the Core sits on his desk. He supplies selected story text to the agent and checks its list of uncited claims against his sources.
+- **[Text](../shared.md#hermes-agent-7d817284)** Hermes agent
+- **Text** . Lists claims without source references in the story text Saeed supplies.
+- **Text** Lists only. Saeed checks each claim against his source file.
 - **[H3](../shared.md#rented-before-on-the-core-now-9ba6aabf)** Rented before, on the Core now
 - **[Text](../shared.md#rented-before-984cc25e)** Rented before
 - **[Item](../shared.md#evernote-5213036e)** Evernote
@@ -272,7 +275,7 @@
 - **[Link](../shared.md#wallos-f7e32d46)** Wallos
 - **[Link](../shared.md#endurain-5a987420)** Endurain
 - **H3** Checking the sources
-- **Text** Saeed moved his reporting notes from Evernote to plain files in Obsidian on his Core. Barberry flags missing sources. Saeed checks each one.
+- **Text** Saeed keeps his reporting notes in Obsidian on the Core. He sends the agent selected text, then checks its list of uncited claims.
 - **[Link](../shared.md#obsidian-9db22d41)** Obsidian
 - **[Text](../shared.md#alternative-to-evernote-ca75ad69)** alternative to Evernote
 - **[Text](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
@@ -280,13 +283,13 @@
 - **[Item](../shared.md#before-9bb72500)** Before
 - **Item** Years of Saeed's reporting notes lived as pages inside Evernote.
 - **[Item](../shared.md#now-fe18013d)** Now
-- **Item** Obsidian opens the vault in a browser tab from the Core. The notes are Markdown files, and Barberry reads them to list the gaps.
+- **Item** Saeed opens his Markdown notes in Obsidian and sends selected text to the agent. He checks its list of uncited claims against his sources.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
-- **[Item](../shared.md#move-the-notes-into-the-vault-folder-3d2060bb)** Move the notes into the vault folder
-- **Item** Text Barberry the story's name
-- **Item** Check each listed claim against the file
+- **Item** Move the reporting notes into the persisted vault folder
+- **Item** Send selected story text to the agent
+- **Item** Check each listed claim against the source file
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
-- **[Text](../shared.md#obsidian-is-a-note-app-in-your-browser-55f86608)** Obsidian is a note app in your browser. Your notes stay as local Markdown files.
+- **Text** Obsidian serves the note editor in a browser and stores a chosen vault as Markdown files.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** The editor wants the original wording
 - **Text** The council takes down the grant notice just as Saeed’s editor queries a quote. Saeed opens the dated copy in ArchiveBox on the Core and checks the wording.
@@ -327,13 +330,13 @@
 - **[Item](../shared.md#before-9bb72500)** Before
 - **Item** His flowcharts lived in Lucidchart, away from the notes they explained.
 - **[Item](../shared.md#now-fe18013d)** Now
-- **Item** Saeed keeps the draw.io file beside his reporting notes on the Core. He checks the diagram against the minutes before it goes to the paper.
+- **Item** Saeed saves the draw.io file in his chosen persistent folder. He checks the diagram against the minutes before it goes to the paper.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
 - **Item** Draw a shape for each committee
 - **Item** Mark the vote that released the funds
-- **Item** Check the dates against the minutes
+- **Item** Check dates against the minutes; save to a persistent folder
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
-- **[Text](../shared.md#draw-io-draws-flowcharts-floor-plans-a-4b5cd9b9)** draw.io draws flowcharts, floor plans and network maps in the browser.
+- **Text** draw.io edits diagrams in your browser; you choose where to save the file.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** A shorter piece for print
 - **Text** The editor has room for half the story. Saeed opens a fresh pad in CryptPad on the Core and cuts the grant piece down to one column.
@@ -353,40 +356,40 @@
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[Text](../shared.md#the-living-room-82bbccbc)** The living room
 - **H3** Episodes that keep his place
-- **Text** Saeed follows a local history podcast for his story. Audiobookshelf keeps the episodes on the Core and picks up where he left off on any device.
+- **Text** Saeed follows a local history podcast for his story. Audiobookshelf keeps the episodes and his place on the Core, ready for his connected players.
 - **[Link](../shared.md#audiobookshelf-d7f06482)** Audiobookshelf
 - **[Text](../shared.md#alternative-to-apple-podcasts-d5abdcaa)** alternative to Apple Podcasts
 - **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
 - **[Item](../shared.md#before-9bb72500)** Before
 - **Item** Saeed's podcast subscriptions and listening history lived in Apple Podcasts.
 - **[Item](../shared.md#now-fe18013d)** Now
-- **Item** Audiobookshelf holds the episodes and his place in each on the Core, and any device picks up where he stopped.
+- **Item** Audiobookshelf stores the episodes and Saeed's listening position on the Core. His connected player can resume where he stopped.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
 - **Item** Add the podcast's feed to Audiobookshelf
 - **Item** Play an episode on the sofa
-- **Item** Pick it up again on the phone
+- **Item** Resume on a compatible phone player using his account
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
-- **Text** Audiobookshelf lets you listen to audiobooks and podcasts, and pick up where you left off on any device.
+- **Text** Audiobookshelf serves audiobooks and podcasts and saves listening progress for compatible connected players.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[Text](../shared.md#the-kitchen-c1fe1d9c)** The kitchen
 - **H3** The morning feeds in one place
-- **Text** Saeed follows council minutes, court lists and two local papers. FreshRSS gathers the sites in one feed on the Core, and he reads it over coffee.
+- **Text** Saeed follows feeds for council minutes, court lists and two local papers. FreshRSS gathers new items on the Core for him to read over coffee.
 - **[Link](../shared.md#freshrss-54dfcf43)** FreshRSS
 - **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
 - **[Item](../shared.md#before-9bb72500)** Before
 - **Item** Saeed opened a dozen sites one after another each morning to see what had changed.
 - **[Item](../shared.md#now-fe18013d)** Now
-- **Item** FreshRSS pulls the sites he follows into one feed on the Core, so one list shows what is new.
+- **Item** FreshRSS collects new items from the feeds Saeed adds. He groups them by story and reads one list over coffee.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
-- **Item** Add each site he follows to FreshRSS
-- **Item** Group the sites by story
+- **Item** Add available RSS or Atom feeds to FreshRSS
+- **Item** Group the feeds by story
 - **Item** Read the new items over coffee
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
-- **Text** FreshRSS lets you read the sites you follow in one feed, on your own Core.
+- **Text** FreshRSS lets you read the sites you follow through available RSS or Atom feeds on your Core.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[Text](../shared.md#the-kitchen-c1fe1d9c)** The kitchen
 - **H3** The papers he pays to read
-- **Text** Saeed lists every paper and archive he pays to read. Wallos holds the renewal dates on the Core and reminds him before each one.
+- **Text** Saeed records renewal dates for the papers and archives he pays to read. Wallos sends the reminders he enabled, and he decides what to keep.
 - **[Link](../shared.md#wallos-f7e32d46)** Wallos
 - **[Text](../shared.md#alternative-to-rocket-money-1d61c4e9)** alternative to Rocket Money
 - **[Text](../shared.md#wallos-fetches-service-logos-from-outs-613d1ed0)** Wallos fetches service logos from outside.
@@ -394,13 +397,13 @@
 - **[Item](../shared.md#before-9bb72500)** Before
 - **Item** Saeed tracked his reading subscriptions in Rocket Money.
 - **[Item](../shared.md#now-fe18013d)** Now
-- **Item** Wallos holds the renewal dates on the Core and sends a reminder before each one. He decides whether to keep it.
+- **Item** Wallos keeps Saeed's entered dates on the Core and uses his configured reminder delivery. He decides which subscriptions to keep.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
-- **Item** List each paper and archive he pays for
-- **Item** Add every renewal date
-- **[Item](../shared.md#read-the-reminder-before-the-date-f642af2e)** Read the reminder before the date
+- **Item** List the papers and archives and enter renewal dates
+- **Item** Choose and enable the reminder delivery method
+- **Item** Read each reminder before deciding whether to renew
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
-- **[Text](../shared.md#wallos-tracks-every-subscription-you-p-36564052)** Wallos tracks every subscription you pay for and reminds you before it renews.
+- **Text** Wallos tracks subscriptions you enter and sends reminders through configured delivery settings.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[Text](../shared.md#out-front-e53b5157)** Out front
 - **H3** Saeed cycles to interviews
@@ -442,20 +445,21 @@
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **Text** Saeed's desk nook
 - **H3** A weekly copy to a disk
-- **Text** Duplicati copies the shop's invoices and Saeed's notes to a disk on the ladder shelf each Friday. The disk stays in the flat, not with a backup service.
+- **Text** Duplicati backs up exported invoices and Saeed's notes each Friday to the connected disk on the ladder shelf. The copy stays in the apartment.
 - **[Link](../shared.md#duplicati-def890a2)** Duplicati
 - **[Text](../shared.md#alternative-to-carbonite-183ad62a)** alternative to Carbonite
+- **Text** Source folders and the connected disk must be accessible to Duplicati.
 - **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
 - **[Item](../shared.md#before-9bb72500)** Before
-- **Item** Their backups went to Carbonite, away from the flat and out of their sight.
+- **Item** The couple used Carbonite for a copy away from the apartment.
 - **[Item](../shared.md#now-fe18013d)** Now
-- **Item** Duplicati copies the chosen folders to a local disk on the shelf, with encryption, as they leave the Core.
+- **Item** With the selected invoice exports, notes and disk accessible, Duplicati encrypts the Friday copy kept at home.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
-- **Item** Pick the invoices and the notes folders
-- **Item** Choose the disk on the shelf
+- **Item** Export invoices and select the accessible notes folder
+- **Item** Choose the connected disk and enable backup encryption
 - **Item** Set the Friday schedule
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
-- **[Text](../shared.md#duplicati-backs-up-your-files-with-enc-b34ba5be)** Duplicati backs up your files with encryption before they leave your Core.
+- **Text** Duplicati can make encrypted backups of files it can access, to a destination you configure.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[Text](../shared.md#the-kitchen-c1fe1d9c)** The kitchen
 - **H3** Dinner on delivery days
@@ -464,13 +468,13 @@
 - **[Text](../shared.md#alternative-to-cozi-829991a6)** alternative to Cozi
 - **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
 - **[Item](../shared.md#before-9bb72500)** Before
-- **Item** Their lists lived in Cozi, and the shop's late delivery days never made it onto them.
+- **Item** Delivery days were not noted beside their Cozi shopping lists.
 - **[Item](../shared.md#now-fe18013d)** Now
-- **Item** HomeHub keeps one set of lists on the Core, and the shop's delivery days sit beside the dinners.
+- **Item** HomeHub keeps their dinner and delivery-day notes beside the shared shopping list on the Core. The couple updates both by hand.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
-- **Item** Add the week's dinners
-- **Item** Mark the shop's delivery days
-- **Item** Read the list at the fridge
+- **Item** Note the week's dinners
+- **Item** Add the shop's late delivery days to the notes
+- **Item** Check the shopping list at the fridge
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
 - **[Text](../shared.md#homehub-is-a-shared-household-hub-for-50f0a9b3)** HomeHub is a shared household hub for notes, shopping, chores and expenses, with a recipe book and an expiry tracker.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
@@ -488,11 +492,11 @@
 - **[H3](../shared.md#midday-66c33cf7)** Midday
 - **[Item](../shared.md#n-8ce86a6a)** N
 - **[Text](../shared.md#nasrin-bac077b3)** Nasrin
-- **Text** Nasrin writes up the school's order on the sofa after lunch.
-- **Link** Sumac drafts the school's invoice
+- **Text** Nasrin checks the school's invoice on the sofa after lunch.
+- **Link** Nasrin checks the school's invoice
 - **[Item](../shared.md#s-8de0b3c4)** S
 - **[Text](../shared.md#saeed-081149a3)** Saeed
-- **Text** Saeed rides to an interview from the street door.
+- **Text** Saeed logs his interview ride at the street door.
 - **Link** Saeed cycles to interviews
 - **[H3](../shared.md#afternoon-fb847b43)** Afternoon
 - **[Item](../shared.md#s-8de0b3c4)** S
@@ -501,7 +505,7 @@
 - **Link** Two papers, two invoices
 - **[Item](../shared.md#n-8ce86a6a)** N
 - **[Text](../shared.md#nasrin-bac077b3)** Nasrin
-- **Text** Nasrin checks how many people looked at the new range.
+- **Text** Nasrin compares weekly visits to the notebook ranges.
 - **Link** Notebook page visits
 - **[H3](../shared.md#weekend-25014bff)** Weekend
 - **[Item](../shared.md#s-8de0b3c4)** S
@@ -513,7 +517,7 @@
 - **Text** The shop's regulars gather for the lettering evening.
 - **Link** A lettering evening for regulars
 - **[H2](../shared.md#the-home-36476585)** The home
-- **Text** A pale-rendered mid-rise stands on a city street, with shops behind tall glass below and a teal lobby door. The flat on the first floor up opens its living room and kitchen onto a steel-railed balcony over the street.
+- **Text** A pale midrise stands on a city street, with tall shopfronts and a teal lobby door. One floor up, the apartment's living room and kitchen open onto a steel-railed balcony above the street.
 - **[Item](../shared.md#1-storey-a3ab28de)** 1 storey
 - **[Item](../shared.md#58-m-ed1ab3aa)** 58 m²
 - **[Item](../shared.md#8-rooms-8aa9af77)** 8 rooms
@@ -652,7 +656,7 @@
 - **[Link](../shared.md#next-family-540b4600)** Next family
 - **[Link](../shared.md#the-steyn-family-6f583042)** The Steyn family
 - **[H2](../shared.md#signoff-text)** UnCloud your life.
-- **Text** Your invoices, orders and reporting notes can run on a Companion Core at home. Browse the Companion Hub store and pick your first apps.
+- **Text** Keep the shop's orders and your reporting notes close to home. See how Companion Core can fit into your day.
 - **[Link](../shared.md#compare-alternatives)** Compare alternatives
 - **[Link](../shared.md#core-cta)** See Companion Core
 - **[Link](../shared.md#open-the-picture-at-full-size-f0d3b002)** Open the picture at full size
@@ -722,10 +726,10 @@
 - **[alt](../shared.md#hi-events-logo-07e700b4)** Hi.Events logo
 - **[aria-label](../shared.md#invoice-ninja-on-companion-hub-opens-i-88b372a3)** Invoice Ninja on Companion Hub (opens in a new tab)
 - **[alt](../shared.md#invoice-ninja-logo-52419a88)** Invoice Ninja logo
-- **aria-label** Watch this moment, Sumac drafts the school's invoice
+- **aria-label** Watch this moment, Nasrin checks the school's invoice
 - **[aria-label](../shared.md#activepieces-on-companion-hub-opens-in-48933ac2)** Activepieces on Companion Hub (opens in a new tab)
 - **[alt](../shared.md#activepieces-logo-df7871d3)** Activepieces logo
-- **aria-label** Watch this moment, Every order email becomes a row
+- **aria-label** Watch this moment, Order rows for Nasrin to check
 - **[aria-label](../shared.md#twenty-on-companion-hub-opens-in-a-new-6dec3b1d)** Twenty on Companion Hub (opens in a new tab)
 - **[alt](../shared.md#twenty-logo-63fed716)** Twenty logo
 - **aria-label** Watch this moment, When to call the school
@@ -812,7 +816,7 @@
 - **aria-label** Watch this moment, Dinner on delivery days
 - **aria-label** Read the moment, The morning feeds in one place
 - **aria-label** Read the moment, Redrawing the stamp in daylight
-- **aria-label** Read the moment, Sumac drafts the school's invoice
+- **aria-label** Read the moment, Nasrin checks the school's invoice
 - **aria-label** Read the moment, Saeed cycles to interviews
 - **aria-label** Read the moment, Two papers, two invoices
 - **aria-label** Read the moment, Notebook page visits

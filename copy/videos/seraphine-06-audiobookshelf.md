@@ -1,4 +1,4 @@
-# Seraphine · 06 · Audiobookshelf
+# Winthrop Farmhouse · 06 · Audiobookshelf
 
 [Index](../README.md) · [Shared copy](../shared.md)
 
@@ -8,21 +8,21 @@ Alternative to Audible · Shots jean-reader → garden-pump
 
 ## On screen
 
-- **Hook** ✎ Can I keep listening by the pool?
-- **Subject** ✎ The Long Garden
+- **Hook** ✎ Where did Jean leave the audiobook?
+- **Subject** ✎ Jean’s audiobook account
 - **Beat 1** ✎ Chapter 6
 - **Beat 2** ✎ 12 min in
 - **Beat 3** ✎ Resume
-- **Payoff** ✎ Resume chapter six from your library.
+- **Payoff** ✎ Jean resumes chapter six, twelve minutes in.
 - **[Button](../shared.md#explore-server-on-a-stick-2856291b)** Explore Server on a Stick
 
 https://ci.computer/store/p/server-on-a-stick
 
 ## Voiceover
 
-- **0.63s** ✎ Where was I?
-- **2.54s** ✎ For books she owns, Jean uses Audiobookshelf at home.
-- **6.06s** ✎ Her Audible alternative remembers chapter six.
+- **0.63s** ✎ Jean was halfway through chapter six.
+- **2.54s** ✎ She opens her own Audiobookshelf account.
+- **6.06s** ✎ Her Audible alternative keeps her place separately.
 - **[9.49s](../shared.md#signoff-text)** UnCloud your life.
 
 ## Sound captions
@@ -33,8 +33,8 @@ https://ci.computer/store/p/server-on-a-stick
 
 Draft for a cut with synthetic narration. Check the destination and voice credit against the final video.
 
-- **Post** Can I keep listening by the pool?
-- **Post** ✎ Twelve minutes into chapter six, right where Jean left off. For her own recordings she uses Audiobookshelf on the family’s Core as an alternative to Audible.
+- **Post** Where did Jean leave the audiobook?
+- **Post** ✎ Jean is twelve minutes into chapter six; Sally is chapters ahead. They use separate Audiobookshelf accounts on the family Core, so each keeps her own listening position by the pool. It is an Audible alternative for the audiobook files they already have.
 - **[Post](../shared.md#companion-hub-lists-the-app-at-0-other-520cfa0a)** Companion Hub lists the app at $0. Other costs can apply. Check the privacy label.
 - **[Post](../shared.md#uncloud-your-life-compare-alternatives-9f5b6814)** UnCloud your life. Compare alternatives https://hub.ci.computer/store?category=alternatives
 - **Post** Try the interactive scene https://homes.ci.computer/s/audiobookshelf

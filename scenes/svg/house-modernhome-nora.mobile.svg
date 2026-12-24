@@ -188,6 +188,11 @@
 <polygon points="311.5,1090.4 558.9,1233.3 558.9,1231.8 311.5,1089.0" fill="#2b2724" stroke="#1c1917" stroke-width="0.29"  />
 <polygon points="437.8,1016.1 685.1,1158.9 558.9,1231.8 311.5,1089.0" fill="#403d3a" stroke="#1c1917" stroke-width="0.29"  />
 </g>
+<g data-item="canvas-art">
+<polygon points="701.9,925.5 700.7,926.1 700.7,908.6 701.9,908.0" fill="#686359" stroke="#5a554c" stroke-width="0.24"  />
+<polygon points="678.0,913.0 700.7,926.1 700.7,908.6 678.0,895.5" fill="#867e72" stroke="#5a554c" stroke-width="0.24"  />
+<polygon points="679.1,894.9 701.9,908.0 700.7,908.6 678.0,895.5" fill="#a39a8b" stroke="#5a554c" stroke-width="0.24"  />
+</g>
 <g data-item="foundation">
 <polygon points="723.0,1182.3 596.8,1255.1 596.8,1253.7 723.0,1180.8" fill="#221f1d" stroke="#1c1917" stroke-width="0.29"  />
 <polygon points="553.9,1230.4 596.8,1255.1 596.8,1253.7 553.9,1228.9" fill="#2b2724" stroke="#1c1917" stroke-width="0.29"  />
@@ -619,9 +624,9 @@
 <circle cx="287.6" cy="992.1" r="3.5" fill="#2a6f48" />
 </g>
 <g data-item="triptych">
-<polygon points="440.5,932.9 439.5,933.5 439.5,913.1 440.5,912.5" fill="#503e2d" stroke="#453527" stroke-width="0.24"  />
-<polygon points="401.7,911.6 439.5,933.5 439.5,913.1 401.7,891.2" fill="#66503a" stroke="#453527" stroke-width="0.24"  />
-<polygon points="402.7,890.6 440.5,912.5 439.5,913.1 401.7,891.2" fill="#7d6147" stroke="#453527" stroke-width="0.24"  />
+<polygon points="439.5,930.5 438.5,931.1 438.5,910.7 439.5,910.1" fill="#503e2d" stroke="#453527" stroke-width="0.24"  />
+<polygon points="400.6,909.2 438.5,931.1 438.5,910.7 400.6,888.8" fill="#66503a" stroke="#453527" stroke-width="0.24"  />
+<polygon points="401.6,888.2 439.5,910.1 438.5,910.7 400.6,888.8" fill="#7d6147" stroke="#453527" stroke-width="0.24"  />
 </g>
 <g data-item="ginger-lamp">
 <polygon points="722.8,995.3 722.7,996.0 722.3,996.6 721.7,997.2 721.0,997.7 720.1,998.2 719.0,998.5 717.9,998.7 716.7,998.8 716.7,992.9 717.9,992.9 719.0,992.7 720.1,992.4 721.0,991.9 721.7,991.4 722.3,990.8 722.7,990.1 722.8,989.4" fill="#b6b3af"   />
@@ -642,11 +647,6 @@
 <polygon points="287.6,1028.5 305.2,1038.7 287.6,1048.9 269.9,1038.7" fill="#d97a4a" stroke="#782d1e" stroke-width="0.24"  />
 <circle cx="287.6" cy="1031.4" r="15.3" fill="#2d6a4f" stroke="#1b4332" stroke-width="0.29" />
 <circle cx="284.5394036187798" cy="1027.3192048250398" r="8.57" fill="#52b788" opacity="0.75" />
-</g>
-<g data-item="canvas-art">
-<polygon points="701.6,925.0 700.4,925.7 700.4,908.2 701.6,907.5" fill="#686359" stroke="#5a554c" stroke-width="0.24"  />
-<polygon points="677.7,912.6 700.4,925.7 700.4,908.2 677.7,895.1" fill="#867e72" stroke="#5a554c" stroke-width="0.24"  />
-<polygon points="678.8,894.4 701.6,907.5 700.4,908.2 677.7,895.1" fill="#a39a8b" stroke="#5a554c" stroke-width="0.24"  />
 </g>
 <g data-item="cube-storage">
 <polygon points="380.8,1039.8 361.7,1050.9 361.7,1028.7 380.8,1017.6" fill="#999894" stroke="#838280" stroke-width="0.24"  />
@@ -878,10 +878,38 @@
 <polygon points="490.8,1072.9 490.6,1072.9 490.4,1072.8 490.3,1072.8 490.2,1072.7 490.1,1072.6 490.0,1072.6 489.9,1072.5 489.9,1072.4 489.9,1052.8 489.9,1052.9 490.0,1053.0 490.1,1053.1 490.2,1053.2 490.3,1053.2 490.4,1053.3 490.6,1053.3 490.8,1053.3" fill="#2b2f33"   />
 <polygon points="491.4,1053.2 490.9,1053.3 490.4,1053.3 490.0,1053.1 489.9,1052.8 490.2,1052.5 490.6,1052.3 491.2,1052.4 491.5,1052.6 491.6,1052.9" fill="#404447"   />
 </g>
+<g data-item="canvas-art">
+<polygon points="728.0,948.9 705.3,962.0 705.3,944.6 728.0,931.4" fill="#686359" stroke="#5a554c" stroke-width="0.24"  />
+<polygon points="704.2,961.4 705.3,962.0 705.3,944.6 704.2,943.9" fill="#867e72" stroke="#5a554c" stroke-width="0.24"  />
+<polygon points="726.9,930.8 728.0,931.4 705.3,944.6 704.2,943.9" fill="#a39a8b" stroke="#5a554c" stroke-width="0.24"  />
+</g>
 <g data-item="armoire">
 <polygon points="671.3,1076.6 643.5,1092.6 643.5,1031.4 671.3,1015.4" fill="#503e2d" stroke="#453527" stroke-width="0.24"  />
 <polygon points="628.4,1083.9 643.5,1092.6 643.5,1031.4 628.4,1022.7" fill="#66503a" stroke="#453527" stroke-width="0.24"  />
 <polygon points="656.1,1006.6 671.3,1015.4 643.5,1031.4 628.4,1022.7" fill="#7d6147" stroke="#453527" stroke-width="0.24"  />
+</g>
+<g data-item="wall-art">
+<polygon points="498.8,960.5 497.8,961.1 497.8,943.6 498.8,943.0" fill="#503e2d" stroke="#453527" stroke-width="0.24"  />
+<polygon points="477.6,949.4 497.8,961.1 497.8,943.6 477.6,931.9" fill="#66503a" stroke="#453527" stroke-width="0.24"  />
+<polygon points="478.6,931.3 498.8,943.0 497.8,943.6 477.6,931.9" fill="#7d6147" stroke="#453527" stroke-width="0.24"  />
+<polygon points="497.9,958.7 497.5,958.9 497.5,943.7 497.9,943.5" fill="#91949a" stroke="#7c8084" stroke-width="0.24"  />
+<polygon points="479.4,948.4 497.5,958.9 497.5,943.7 479.4,933.2" fill="#b9bec5" stroke="#7c8084" stroke-width="0.24"  />
+<polygon points="479.7,933.0 497.9,943.5 497.5,943.7 479.4,933.2" fill="#e2e8f0" stroke="#7c8084" stroke-width="0.24"  />
+<circle cx="486.8" cy="944.1" r="2.91" fill="#8b5e34" stroke="#5a3d22" stroke-width="0.24" />
+</g>
+<g data-item="canvas-art">
+<polygon points="773.9,968.7 772.8,969.3 772.8,951.8 773.9,951.2" fill="#686359" stroke="#5a554c" stroke-width="0.24"  />
+<polygon points="750.1,956.2 772.8,969.3 772.8,951.8 750.1,938.7" fill="#867e72" stroke="#5a554c" stroke-width="0.24"  />
+<polygon points="751.2,938.1 773.9,951.2 772.8,951.8 750.1,938.7" fill="#a39a8b" stroke="#5a554c" stroke-width="0.24"  />
+</g>
+<g data-item="wall-art">
+<polygon points="494.7,963.9 493.7,964.4 493.7,947.0 494.7,946.4" fill="#503e2d" stroke="#453527" stroke-width="0.24"  />
+<polygon points="473.5,952.8 493.7,964.4 493.7,947.0 473.5,935.3" fill="#66503a" stroke="#453527" stroke-width="0.24"  />
+<polygon points="474.5,934.7 494.7,946.4 493.7,947.0 473.5,935.3" fill="#7d6147" stroke="#453527" stroke-width="0.24"  />
+<polygon points="493.0,962.6 492.6,962.8 492.6,947.6 493.0,947.4" fill="#91949a" stroke="#7c8084" stroke-width="0.24"  />
+<polygon points="474.4,952.3 492.6,962.8 492.6,947.6 474.4,937.1" fill="#b9bec5" stroke="#7c8084" stroke-width="0.24"  />
+<polygon points="474.8,936.9 493.0,947.4 492.6,947.6 474.4,937.1" fill="#e2e8f0" stroke="#7c8084" stroke-width="0.24"  />
+<circle cx="485.5" cy="950.5" r="2.91" fill="#8b5e34" stroke="#5a3d22" stroke-width="0.24" />
 </g>
 <g data-item="partition">
 <polygon points="644.6,1074.8 598.3,1101.5 598.3,1076.7 644.6,1050.0" fill="#c7c8ca" stroke="#959698" stroke-width="0.24"  />
@@ -933,21 +961,6 @@
 <polygon points="833.6,1103.3 839.1,1106.5 839.1,1081.7 833.6,1078.5" fill="#eef0f2" stroke="#929494" stroke-width="0.29"  />
 <polygon points="856.3,1065.4 861.9,1068.6 839.1,1081.7 833.6,1078.5" fill="#e9ebeb" stroke="#929494" stroke-width="0.29"  />
 </g>
-<g data-item="canvas-art">
-<polygon points="813.3,978.4 790.5,991.6 790.5,974.1 813.3,960.9" fill="#686359" stroke="#5a554c" stroke-width="0.24"  />
-<polygon points="789.4,990.9 790.5,991.6 790.5,974.1 789.4,973.4" fill="#867e72" stroke="#5a554c" stroke-width="0.24"  />
-<polygon points="812.1,960.3 813.3,960.9 790.5,974.1 789.4,973.4" fill="#a39a8b" stroke="#5a554c" stroke-width="0.24"  />
-</g>
-<g data-item="canvas-art">
-<polygon points="671.8,976.3 649.1,989.4 649.1,972.0 671.8,958.8" fill="#686359" stroke="#5a554c" stroke-width="0.24"  />
-<polygon points="647.9,988.8 649.1,989.4 649.1,972.0 647.9,971.3" fill="#867e72" stroke="#5a554c" stroke-width="0.24"  />
-<polygon points="670.6,958.2 671.8,958.8 649.1,972.0 647.9,971.3" fill="#a39a8b" stroke="#5a554c" stroke-width="0.24"  />
-</g>
-<g data-item="canvas-art">
-<polygon points="812.1,988.0 811.0,988.6 811.0,971.1 812.1,970.5" fill="#686359" stroke="#5a554c" stroke-width="0.24"  />
-<polygon points="788.3,975.5 811.0,988.6 811.0,971.1 788.3,958.0" fill="#867e72" stroke="#5a554c" stroke-width="0.24"  />
-<polygon points="789.4,957.4 812.1,970.5 811.0,971.1 788.3,958.0" fill="#a39a8b" stroke="#5a554c" stroke-width="0.24"  />
-</g>
 <g data-item="curtains">
 <polygon points="844.9,1026.2 791.9,1056.8 791.9,1056.2 844.9,1025.6" fill="#1c1e21" stroke="#181a1c" stroke-width="0.24"  />
 <polygon points="791.4,1056.5 791.9,1056.8 791.9,1056.2 791.4,1055.9" fill="#23272a" stroke="#181a1c" stroke-width="0.24"  />
@@ -963,6 +976,11 @@
 <polygon points="627.7,970.7 602.5,985.3 602.5,958.7 627.7,944.2" fill="#86827e" stroke="#65615f" stroke-width="0.24"  />
 <polygon points="602.5,985.3 581.0,972.9 581.0,946.3 602.5,958.7" fill="#a8a29e" stroke="#65615f" stroke-width="0.24"  />
 <polygon points="606.3,931.8 627.7,944.2 602.5,958.7 581.0,946.3" fill="#b2adaa" stroke="#65615f" stroke-width="0.24"  />
+</g>
+<g data-item="canvas-art">
+<polygon points="666.1,980.2 643.4,993.4 643.4,975.9 666.1,962.8" fill="#686359" stroke="#5a554c" stroke-width="0.24"  />
+<polygon points="642.3,992.7 643.4,993.4 643.4,975.9 642.3,975.2" fill="#867e72" stroke="#5a554c" stroke-width="0.24"  />
+<polygon points="665.0,962.1 666.1,962.8 643.4,975.9 642.3,975.2" fill="#a39a8b" stroke="#5a554c" stroke-width="0.24"  />
 </g>
 <g data-item="shell-chair">
 <polygon points="421.1,1086.9 410.0,1093.4 410.0,1092.2 421.1,1085.8" fill="#686359" stroke="#5a554c" stroke-width="0.24"  />
@@ -1089,10 +1107,28 @@
 <polygon points="687.0,1150.7 699.6,1158.0 699.6,1157.1 687.0,1149.8" fill="#65584b" stroke="#443b32" stroke-width="0.24"  />
 <polygon points="707.2,1138.1 719.8,1145.4 699.6,1157.1 687.0,1149.8" fill="#7b6b5b" stroke="#443b32" stroke-width="0.24"  />
 </g>
+<g data-item="wall-art">
+<polygon points="730.2,1030.4 710.0,1042.1 710.0,1024.6 730.2,1012.9" fill="#503e2d" stroke="#453527" stroke-width="0.24"  />
+<polygon points="709.0,1041.5 710.0,1042.1 710.0,1024.6 709.0,1024.0" fill="#66503a" stroke="#453527" stroke-width="0.24"  />
+<polygon points="729.2,1012.4 730.2,1012.9 710.0,1024.6 709.0,1024.0" fill="#7d6147" stroke="#453527" stroke-width="0.24"  />
+<polygon points="728.4,1029.4 710.2,1039.9 710.2,1024.7 728.4,1014.2" fill="#91949a" stroke="#7c8084" stroke-width="0.24"  />
+<polygon points="709.9,1039.7 710.2,1039.9 710.2,1024.7 709.9,1024.5" fill="#b9bec5" stroke="#7c8084" stroke-width="0.24"  />
+<polygon points="728.0,1014.0 728.4,1014.2 710.2,1024.7 709.9,1024.5" fill="#e2e8f0" stroke="#7c8084" stroke-width="0.24"  />
+<circle cx="716.9" cy="1027.4" r="2.91" fill="#8b5e34" stroke="#5a3d22" stroke-width="0.24" />
+</g>
 <g data-item="cut-E">
 <polygon points="760.9,1151.7 745.7,1160.4 745.7,1135.6 760.9,1126.9" fill="#c3c5c6" stroke="#929494" stroke-width="0.29"  />
 <polygon points="740.2,1157.2 745.7,1160.4 745.7,1135.6 740.2,1132.4" fill="#eef0f2" stroke="#929494" stroke-width="0.29"  />
 <polygon points="755.3,1123.7 760.9,1126.9 745.7,1135.6 740.2,1132.4" fill="#e9ebeb" stroke="#929494" stroke-width="0.29"  />
+</g>
+<g data-item="wall-art">
+<polygon points="767.9,1048.8 766.9,1049.4 766.9,1031.9 767.9,1031.3" fill="#503e2d" stroke="#453527" stroke-width="0.24"  />
+<polygon points="746.7,1037.7 766.9,1049.4 766.9,1031.9 746.7,1020.3" fill="#66503a" stroke="#453527" stroke-width="0.24"  />
+<polygon points="747.7,1019.7 767.9,1031.3 766.9,1031.9 746.7,1020.3" fill="#7d6147" stroke="#453527" stroke-width="0.24"  />
+<polygon points="767.0,1047.0 766.6,1047.2 766.6,1032.1 767.0,1031.8" fill="#91949a" stroke="#7c8084" stroke-width="0.24"  />
+<polygon points="748.5,1036.7 766.6,1047.2 766.6,1032.1 748.5,1021.6" fill="#b9bec5" stroke="#7c8084" stroke-width="0.24"  />
+<polygon points="748.8,1021.3 767.0,1031.8 766.6,1032.1 748.5,1021.6" fill="#e2e8f0" stroke="#7c8084" stroke-width="0.24"  />
+<circle cx="755.9" cy="1032.4" r="2.91" fill="#8b5e34" stroke="#5a3d22" stroke-width="0.24" />
 </g>
 <g data-item="heated-towel-rail">
 <polygon points="701.0,1137.3 700.3,1137.7 700.3,1108.5 701.0,1108.1" fill="#1c1e21" stroke="#181a1c" stroke-width="0.24"  />
@@ -1177,6 +1213,15 @@
 <circle cx="741.7" cy="1169.8" r="14.44" fill="#4a663b" stroke="#304226" stroke-width="0.24" />
 <circle cx="737.3669983239674" cy="1165.4669983239673" r="6.5" fill="#778c6c" opacity="0.5" />
 </g>
+<g data-item="wall-art">
+<polygon points="772.2,1057.0 771.2,1057.6 771.2,1040.1 772.2,1039.5" fill="#503e2d" stroke="#453527" stroke-width="0.24"  />
+<polygon points="751.0,1045.9 771.2,1057.6 771.2,1040.1 751.0,1028.4" fill="#66503a" stroke="#453527" stroke-width="0.24"  />
+<polygon points="752.0,1027.8 772.2,1039.5 771.2,1040.1 751.0,1028.4" fill="#7d6147" stroke="#453527" stroke-width="0.24"  />
+<polygon points="770.4,1055.7 770.0,1055.9 770.0,1040.7 770.4,1040.5" fill="#91949a" stroke="#7c8084" stroke-width="0.24"  />
+<polygon points="751.8,1045.4 770.0,1055.9 770.0,1040.7 751.8,1030.2" fill="#b9bec5" stroke="#7c8084" stroke-width="0.24"  />
+<polygon points="752.2,1030.0 770.4,1040.5 770.0,1040.7 751.8,1030.2" fill="#e2e8f0" stroke="#7c8084" stroke-width="0.24"  />
+<circle cx="762.9" cy="1043.7" r="2.91" fill="#8b5e34" stroke="#5a3d22" stroke-width="0.24" />
+</g>
 <g data-item="runner-rug">
 <polygon points="668.7,1203.4 648.5,1215.0 648.5,1214.7 668.7,1203.0" fill="#4f443a" stroke="#443b32" stroke-width="0.24"  />
 <polygon points="585.4,1178.6 648.5,1215.0 648.5,1214.7 585.4,1178.2" fill="#65584b" stroke="#443b32" stroke-width="0.24"  />
@@ -1194,6 +1239,26 @@
 <polygon points="707.2,1182.6 668.7,1204.8 668.7,1180.1 707.2,1157.8" fill="#c3c5c6" stroke="#929494" stroke-width="0.29"  />
 <polygon points="663.2,1201.6 668.7,1204.8 668.7,1180.1 663.2,1176.9" fill="#eef0f2" stroke="#929494" stroke-width="0.29"  />
 <polygon points="701.7,1154.6 707.2,1157.8 668.7,1180.1 663.2,1176.9" fill="#e9ebeb" stroke="#929494" stroke-width="0.29"  />
+</g>
+<g data-item="wall-art">
+<polygon points="688.4,1110.8 668.2,1122.5 668.2,1105.0 688.4,1093.3" fill="#503e2d" stroke="#453527" stroke-width="0.24"  />
+<polygon points="667.2,1121.9 668.2,1122.5 668.2,1105.0 667.2,1104.4" fill="#66503a" stroke="#453527" stroke-width="0.24"  />
+<polygon points="687.3,1092.8 688.4,1093.3 668.2,1105.0 667.2,1104.4" fill="#7d6147" stroke="#453527" stroke-width="0.24"  />
+<polygon points="686.6,1109.8 668.4,1120.3 668.4,1105.1 686.6,1094.7" fill="#91949a" stroke="#7c8084" stroke-width="0.24"  />
+<polygon points="668.0,1120.1 668.4,1120.3 668.4,1105.1 668.0,1104.9" fill="#b9bec5" stroke="#7c8084" stroke-width="0.24"  />
+<polygon points="686.2,1094.4 686.6,1094.7 668.4,1105.1 668.0,1104.9" fill="#e2e8f0" stroke="#7c8084" stroke-width="0.24"  />
+<circle cx="675.1" cy="1107.8" r="2.91" fill="#8b5e34" stroke="#5a3d22" stroke-width="0.24" />
+</g>
+<g data-item="cypress">
+<line x1="723.0" y1="1211.4" x2="723.0" y2="1193.9" stroke="#5c3d28" stroke-width="1.07"  />
+<circle cx="723.0" cy="1182.5" r="23.9" fill="#2a6f48" stroke="#143c27" stroke-width="0.24" />
+<circle cx="723.0" cy="1145.1" r="20.99" fill="#1f5a3a" stroke="#143c27" stroke-width="0.24" />
+<circle cx="723.0" cy="1107.7" r="18.07" fill="#2a6f48" stroke="#143c27" stroke-width="0.24" />
+<circle cx="723.0" cy="1070.3" r="15.16" fill="#1f5a3a" stroke="#143c27" stroke-width="0.24" />
+<circle cx="723.0" cy="1032.9" r="12.24" fill="#2a6f48" stroke="#143c27" stroke-width="0.24" />
+<circle cx="723.0" cy="995.5" r="9.33" fill="#1f5a3a" stroke="#143c27" stroke-width="0.24" />
+<circle cx="723.0" cy="958.1" r="6.41" fill="#2a6f48" stroke="#143c27" stroke-width="0.24" />
+<circle cx="723.0" cy="919.9" r="3.5" fill="#2a6f48" />
 </g>
 <g data-item="fridge">
 <polygon points="356.5,1079.1 333.8,1092.2 333.8,1039.7 356.5,1026.6" fill="#828890" stroke="#70757c" stroke-width="0.24"  />
@@ -1302,6 +1367,26 @@
 <polygon points="439.0,1155.3 474.4,1175.7 474.4,1174.5 439.0,1154.1" fill="#231f1c"   />
 <polygon points="444.6,1150.9 479.9,1171.3 474.4,1174.5 439.0,1154.1" fill="#5a5755"   />
 </g>
+<g data-item="wall-sconce">
+<polygon points="366.3,1016.8 365.8,1017.1 365.8,1009.6 366.3,1009.3" fill="#1c1e21" stroke="#181a1c" stroke-width="0.24"  />
+<polygon points="362.8,1015.4 365.8,1017.1 365.8,1009.6 362.8,1007.8" fill="#23272a" stroke="#181a1c" stroke-width="0.24"  />
+<polygon points="363.3,1007.5 366.3,1009.3 365.8,1009.6 362.8,1007.8" fill="#2b2f33" stroke="#181a1c" stroke-width="0.24"  />
+<polygon points="364.2,1015.2 364.2,1015.6 364.0,1015.9 363.7,1016.3 363.3,1016.5 362.8,1016.8 362.3,1017.0 361.7,1017.1 361.0,1017.1 361.0,1011.3 361.7,1011.2 362.3,1011.1 362.8,1010.9 363.3,1010.7 363.7,1010.4 364.0,1010.1 364.2,1009.8 364.2,1009.4" fill="#b6b3af"   />
+<polygon points="361.0,1017.1 360.4,1017.1 359.8,1017.0 359.2,1016.8 358.8,1016.5 358.4,1016.3 358.1,1015.9 357.9,1015.6 357.8,1015.2 357.8,1009.4 357.9,1009.8 358.1,1010.1 358.4,1010.4 358.8,1010.7 359.2,1010.9 359.8,1011.1 360.4,1011.2 361.0,1011.3" fill="#f2efe9"   />
+<polygon points="363.3,1010.7 361.5,1011.2 359.6,1011.1 358.2,1010.2 357.9,1009.1 358.8,1008.1 360.5,1007.6 362.5,1007.8 363.9,1008.6 364.2,1009.7" fill="#f3f1eb"   />
+</g>
+<g data-item="planter">
+<polygon points="576.6,1220.2 516.0,1255.1 516.0,1240.6 576.6,1205.6" fill="#9a4a24" stroke="#782d1e" stroke-width="0.24"  />
+<polygon points="455.4,1220.2 516.0,1255.1 516.0,1240.6 455.4,1205.6" fill="#c86432" stroke="#782d1e" stroke-width="0.24"  />
+<polygon points="516.0,1170.6 576.6,1205.6 516.0,1240.6 455.4,1205.6" fill="#d97a4a" stroke="#782d1e" stroke-width="0.24"  />
+<circle cx="516.0" cy="1198.3" r="52.47" fill="#2d6a4f" stroke="#1b4332" stroke-width="0.29" />
+<circle cx="505.5065266929591" cy="1184.3087022572788" r="29.38" fill="#52b788" opacity="0.75" />
+</g>
+<g data-item="triptych">
+<polygon points="471.9,1050.9 434.1,1072.7 434.1,1052.3 471.9,1030.5" fill="#503e2d" stroke="#453527" stroke-width="0.24"  />
+<polygon points="433.0,1072.1 434.1,1072.7 434.1,1052.3 433.0,1051.7" fill="#66503a" stroke="#453527" stroke-width="0.24"  />
+<polygon points="470.9,1029.9 471.9,1030.5 434.1,1052.3 433.0,1051.7" fill="#7d6147" stroke="#453527" stroke-width="0.24"  />
+</g>
 <g data-item="stairs">
 <polygon points="513.5,1160.4 485.8,1176.4 485.8,1170.6 513.5,1154.6" fill="#88623b"   />
 <polygon points="485.7,1176.4 485.8,1176.4 485.8,1170.6 485.7,1170.6" fill="#a88b68"   />
@@ -1400,21 +1485,6 @@
 <polygon points="561.5,1127.2 566.5,1130.1 566.5,1129.6 561.5,1126.7" fill="#a88b68" stroke="#705538" stroke-width="0.14574268482001249"  />
 <polygon points="589.2,1110.7 594.3,1113.6 566.5,1129.6 561.5,1126.7" fill="#d8be9b" stroke="#705538" stroke-width="0.14574268482001249"  />
 </g>
-<g data-item="wall-sconce">
-<polygon points="366.3,1016.8 365.8,1017.1 365.8,1009.6 366.3,1009.3" fill="#1c1e21" stroke="#181a1c" stroke-width="0.24"  />
-<polygon points="362.8,1015.4 365.8,1017.1 365.8,1009.6 362.8,1007.8" fill="#23272a" stroke="#181a1c" stroke-width="0.24"  />
-<polygon points="363.3,1007.5 366.3,1009.3 365.8,1009.6 362.8,1007.8" fill="#2b2f33" stroke="#181a1c" stroke-width="0.24"  />
-<polygon points="364.2,1015.2 364.2,1015.6 364.0,1015.9 363.7,1016.3 363.3,1016.5 362.8,1016.8 362.3,1017.0 361.7,1017.1 361.0,1017.1 361.0,1011.3 361.7,1011.2 362.3,1011.1 362.8,1010.9 363.3,1010.7 363.7,1010.4 364.0,1010.1 364.2,1009.8 364.2,1009.4" fill="#b6b3af"   />
-<polygon points="361.0,1017.1 360.4,1017.1 359.8,1017.0 359.2,1016.8 358.8,1016.5 358.4,1016.3 358.1,1015.9 357.9,1015.6 357.8,1015.2 357.8,1009.4 357.9,1009.8 358.1,1010.1 358.4,1010.4 358.8,1010.7 359.2,1010.9 359.8,1011.1 360.4,1011.2 361.0,1011.3" fill="#f2efe9"   />
-<polygon points="363.3,1010.7 361.5,1011.2 359.6,1011.1 358.2,1010.2 357.9,1009.1 358.8,1008.1 360.5,1007.6 362.5,1007.8 363.9,1008.6 364.2,1009.7" fill="#f3f1eb"   />
-</g>
-<g data-item="planter">
-<polygon points="576.6,1220.2 516.0,1255.1 516.0,1240.6 576.6,1205.6" fill="#9a4a24" stroke="#782d1e" stroke-width="0.24"  />
-<polygon points="455.4,1220.2 516.0,1255.1 516.0,1240.6 455.4,1205.6" fill="#c86432" stroke="#782d1e" stroke-width="0.24"  />
-<polygon points="516.0,1170.6 576.6,1205.6 516.0,1240.6 455.4,1205.6" fill="#d97a4a" stroke="#782d1e" stroke-width="0.24"  />
-<circle cx="516.0" cy="1198.3" r="52.47" fill="#2d6a4f" stroke="#1b4332" stroke-width="0.29" />
-<circle cx="505.5065266929591" cy="1184.3087022572788" r="29.38" fill="#52b788" opacity="0.75" />
-</g>
 <g data-item="cut-S">
 <polygon points="509.0,1189.3 503.4,1192.5 503.4,1167.7 509.0,1164.5" fill="#c3c5c6" stroke="#929494" stroke-width="0.29"  />
 <polygon points="474.4,1175.7 503.4,1192.5 503.4,1167.7 474.4,1150.9" fill="#eef0f2" stroke="#929494" stroke-width="0.29"  />
@@ -1475,6 +1545,15 @@
 <polygon points="591.2,1243.2 596.8,1246.4 596.8,1221.6 591.2,1218.4" fill="#eef0f2" stroke="#929494" stroke-width="0.29"  />
 <polygon points="640.5,1190.0 646.0,1193.2 596.8,1221.6 591.2,1218.4" fill="#e9ebeb" stroke="#929494" stroke-width="0.29"  />
 </g>
+<g data-item="tree">
+<circle cx="862.2" cy="1151.6" r="135.13" fill="#8c9f4a" stroke="#5b6730" stroke-width="0.24" />
+<circle cx="821.6602147904654" cy="1111.0602147904651" r="60.81" fill="#a9b777" opacity="0.5" />
+<polygon points="884.7,1248.2 861.7,1261.5 861.7,1201.6 884.7,1188.3" fill="#332a23"   />
+<polygon points="838.8,1248.4 861.7,1261.5 861.7,1201.6 838.8,1188.5" fill="#41362c"   />
+<polygon points="861.9,1175.1 884.7,1188.3 861.7,1201.6 838.8,1188.5" fill="#4f4236"   />
+<circle cx="858.8" cy="1096.2" r="133.5" fill="#8c9f4a" stroke="#5b6730" stroke-width="0.24" />
+<circle cx="818.7499102114605" cy="1056.1499102114606" r="60.08" fill="#a9b777" opacity="0.5" />
+</g>
 <g data-item="planting">
 <circle cx="734.5" cy="1191.0" r="13.91" fill="#3a5533" stroke="#263721" stroke-width="0.24" />
 <circle cx="730.3273109059871" cy="1186.8273109059871" r="6.26" fill="#6b8066" opacity="0.5" />
@@ -1506,31 +1585,6 @@
 <circle cx="653.5072773512304" cy="1237.4072773512303" r="4.64" fill="#6b8066" opacity="0.5" />
 <circle cx="660.9" cy="1251.8" r="6.33" fill="#46633a" stroke="#2e4026" stroke-width="0.24" />
 <circle cx="659.000104551932" cy="1249.9001045519321" r="2.85" fill="#748a6b" opacity="0.5" />
-</g>
-<g data-item="triptych">
-<polygon points="692.0,1111.9 654.1,1133.7 654.1,1113.3 692.0,1091.5" fill="#503e2d" stroke="#453527" stroke-width="0.24"  />
-<polygon points="653.1,1133.1 654.1,1133.7 654.1,1113.3 653.1,1112.7" fill="#66503a" stroke="#453527" stroke-width="0.24"  />
-<polygon points="691.0,1090.9 692.0,1091.5 654.1,1113.3 653.1,1112.7" fill="#7d6147" stroke="#453527" stroke-width="0.24"  />
-</g>
-<g data-item="tree">
-<circle cx="862.2" cy="1151.6" r="135.13" fill="#8c9f4a" stroke="#5b6730" stroke-width="0.24" />
-<circle cx="821.6602147904654" cy="1111.0602147904651" r="60.81" fill="#a9b777" opacity="0.5" />
-<polygon points="884.7,1248.2 861.7,1261.5 861.7,1201.6 884.7,1188.3" fill="#332a23"   />
-<polygon points="838.8,1248.4 861.7,1261.5 861.7,1201.6 838.8,1188.5" fill="#41362c"   />
-<polygon points="861.9,1175.1 884.7,1188.3 861.7,1201.6 838.8,1188.5" fill="#4f4236"   />
-<circle cx="858.8" cy="1096.2" r="133.5" fill="#8c9f4a" stroke="#5b6730" stroke-width="0.24" />
-<circle cx="818.7499102114605" cy="1056.1499102114606" r="60.08" fill="#a9b777" opacity="0.5" />
-</g>
-<g data-item="cypress">
-<line x1="723.0" y1="1211.4" x2="723.0" y2="1193.9" stroke="#5c3d28" stroke-width="1.07"  />
-<circle cx="723.0" cy="1182.5" r="23.9" fill="#2a6f48" stroke="#143c27" stroke-width="0.24" />
-<circle cx="723.0" cy="1145.1" r="20.99" fill="#1f5a3a" stroke="#143c27" stroke-width="0.24" />
-<circle cx="723.0" cy="1107.7" r="18.07" fill="#2a6f48" stroke="#143c27" stroke-width="0.24" />
-<circle cx="723.0" cy="1070.3" r="15.16" fill="#1f5a3a" stroke="#143c27" stroke-width="0.24" />
-<circle cx="723.0" cy="1032.9" r="12.24" fill="#2a6f48" stroke="#143c27" stroke-width="0.24" />
-<circle cx="723.0" cy="995.5" r="9.33" fill="#1f5a3a" stroke="#143c27" stroke-width="0.24" />
-<circle cx="723.0" cy="958.1" r="6.41" fill="#2a6f48" stroke="#143c27" stroke-width="0.24" />
-<circle cx="723.0" cy="919.9" r="3.5" fill="#2a6f48" />
 </g>
 <g data-item="planting">
 <circle cx="633.0" cy="1237.3" r="15.3" fill="#4a663b" stroke="#304226" stroke-width="0.24" />

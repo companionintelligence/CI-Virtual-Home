@@ -19,6 +19,7 @@ export type NamedHome = { id: string; name?: string };
 // clean, so a later edit of a spec's title never moves the name a visitor, a link and a search result already know.
 const NAMES: Record<string, string> = {
   'asymmetry': 'Modern Asymmetry House',
+  'aurora': 'Aurora Villa',                 // layered modern villa beside the canal
   'bgfamily': 'Stone Gable House',          // white siding and grey stone under steep black gables
   'bghouse-olcia': 'Twin Gable House',      // nothing is left of the filed title once the shorthand goes
   'city-one-bed': 'City One-Bedroom',
@@ -34,6 +35,7 @@ const NAMES: Record<string, string> = {
   'neweco': 'New Eco House',
   'onestory': 'Blue Dormer Cottage',        // "One-Story House" is a storey and a half
   'palnknoll': 'Palm Knoll',                // "Paln Knoll of Ermosa" reads as a typo to a visitor; palms on a knoll
+  'seraphine': 'Winthrop Farmhouse',         // Queen Anne brick farmhouse
   'starter18k': 'Grey Starter Cottage',     // a build budget and a bed/bath count
   'studio-loft': 'Warehouse Loft',          // (reference/APARTMENTS.md: a name no family's words contain)
   'two-bed-flat': 'Two-Bedroom Flat',

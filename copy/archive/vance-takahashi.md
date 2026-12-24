@@ -17,24 +17,18 @@ Script source `content/families-retired/vance-takahashi.json`
 
 - **Work** portrait and small-business photographer
 
-**Marlo** · OpenClaw
+**Agent** · OpenClaw
 
 - **Job** Opens Twenty and other web pages in its own browser and fills in the forms Elias asks for.
-- **[Trait 1](../shared.md#patient-2295ff7a)** patient
-- **[Trait 2](../shared.md#precise-704a1142)** precise
-- **[Trait 3](../shared.md#curious-a9e7a8af)** curious
 - **Limits** One task at a time. Elias checks every result.
 
 ### Mika · 40 · partner
 
 - **Work** operations consultant
 
-**Odette** · Hermes
+**Agent** · Hermes
 
 - **Job** Drafts replies and answers questions for Mika's clients, using the context she connected.
-- **[Trait 1](../shared.md#calm-2b4b2ead)** calm
-- **[Trait 2](../shared.md#dry-b755cb24)** dry
-- **[Trait 3](../shared.md#quick-22c72aa8)** quick
 - **Limits** Drafts only. Mika reads and sends every message.
 
 ## Tour script
@@ -95,7 +89,7 @@ Script source `content/families-retired/vance-takahashi.json`
 - **Headline** Odette says hello
 - **Caption** Mika sends her first message. Odette, the agent she named, answers.
 - **[Note](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
-- **Dialogue · Odette** Hello, Mika. I am Odette. Where should we begin?
+- **Dialogue · Agent** Hello, Mika. I am Odette. Where should we begin?
 
 ### Chapter 2
 
@@ -160,7 +154,7 @@ Script source `content/families-retired/vance-takahashi.json`
 
 - **Headline** Odette drafts, Mika decides
 - **Caption** A client asks which week suits a workshop. Odette drafts the reply from context Mika connected to Companion Memory. Mika sends it herself.
-- **Dialogue · Odette** Draft ready. Please read it before it goes anywhere.
+- **Dialogue · Agent** Draft ready. Please read it before it goes anywhere.
 
 #### 13 · Mika
 
@@ -200,7 +194,7 @@ Script source `content/families-retired/vance-takahashi.json`
 - **Caption** A wedding enquiry arrives. Marlo opens Twenty in its own browser and adds the lead. Elias checks every field.
 - **[Chip 1](../shared.md#twenty-2d4cf62b)** Twenty
 - **[Chip 2](../shared.md#replaces-salesforce-cd0e3db6)** replaces Salesforce
-- **Dialogue · Marlo** Lead drafted. Please check each field.
+- **Dialogue · Agent** Lead drafted. Please check each field.
 
 #### 17 · Elias
 
@@ -291,7 +285,7 @@ https://ci.computer/core
 Original subtitle track · `captions.4da6fbf61f.vtt` · Kept for comparison.
 
 - **00:00:04.590 – 00:00:07.665** Mika plugs in the power cable and presses the button.
-- **[00:00:07.665 – 00:00:11.369](../shared.md#the-core-wakes-and-opens-its-own-wi-fi-34d7ddd9)** The Core wakes and opens its own Wi-Fi network.
+- **00:00:07.665 – 00:00:11.369** The Core wakes and opens its own Wi-Fi network.
 - **00:00:11.843 – 00:00:16.681** Elias opens the Wi-Fi settings on his phone and joins the Core's own network.
 - **00:00:16.681 – 00:00:19.810** Then he chooses the home network from the list.
 - **00:00:20.303 – 00:00:23.028** Mika messages the agent she named Odette.
@@ -310,5 +304,5 @@ Original subtitle track · `captions.4da6fbf61f.vtt` · Kept for comparison.
 - **00:01:06.786 – 00:01:10.286** Photos, paperwork, lights, cameras and two agents.
 - **00:01:10.286 – 00:01:15.014** The Vance-Takahashi household runs it all from one Companion Core in the study.
 - **00:01:15.816 – 00:01:20.229** Your photos, your paperwork and your agents can run on a Companion Core at home.
-- **[00:01:20.229 – 00:01:23.466](../shared.md#browse-the-companion-hub-store-and-pic-b26d2eb7)** Browse the Companion Hub store and pick your first apps.
+- **00:01:20.229 – 00:01:23.466** Browse the Companion Hub store and pick your first apps.
 - **[00:01:23.466 – 00:01:25.395](../shared.md#signoff-text)** UnCloud your life.

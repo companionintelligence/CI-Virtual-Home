@@ -25,14 +25,8 @@
       "colour": "chart-1",
       "archetype": "organiser",
       "companion": {
-        "name": "Sorbet",
         "runtime": "OpenClaw",
-        "job": "Opens a supplier’s website in its own browser and fills in the forms Ananya lists.",
-        "personality": [
-          "bright",
-          "quick",
-          "tidy"
-        ],
+        "job": "Prepares supplier request forms in its browser using the details Ananya supplies.",
         "voice": "v-young-f",
         "memory": false,
         "limits": "Fills in forms only. Ananya reads every field and sends it herself."
@@ -47,14 +41,8 @@
       "colour": "chart-2",
       "archetype": "builder",
       "companion": {
-        "name": "Nibs",
         "runtime": "Hermes",
         "job": "Drafts release notes from the list of fixes Rohan messages it.",
-        "personality": [
-          "dry",
-          "calm",
-          "exact"
-        ],
         "voice": "v-deep-m",
         "memory": false,
         "limits": "Drafts only. Rohan reads each note and pastes it himself."
@@ -243,12 +231,12 @@
         "framing": "medium"
       },
       "popup": {
-        "title": "Sorbet greets Ananya",
-        "body": "Ananya greets Sorbet, the agent she chose to help with studio forms. Sorbet replies from the Core."
+        "title": "Ananya tries the agent",
+        "body": "Ananya greets the agent she chose to help with studio forms. She reads its reply on the Core."
       },
       "say": {
         "speaker": "ananya",
-        "text": "Good morning, Ananya. Sorbet here. Which form comes first?"
+        "text": "Good morning, Ananya. Which form would you like to prepare?"
       },
       "film": true
     },
@@ -323,8 +311,8 @@
         "side": "left"
       },
       "popup": {
-        "title": "Nibs drafts the release notes",
-        "body": "With the fixes done, Rohan messages Nibs the list. Nibs drafts the release notes on the Core’s local model. Rohan reads them and pastes them into Forgejo himself.",
+        "title": "Rohan checks the release notes",
+        "body": "Rohan messages the agent his list of fixes. He reads its draft release notes, then pastes them into Forgejo himself.",
         "chips": [
           "Hermes"
         ],
@@ -410,7 +398,8 @@
         "chips": [
           "Baikal",
           "alternative to Google Calendar"
-        ]
+        ],
+        "note": "Both phones use calendar clients connected to the shared Baikal calendar."
       }
     },
     {
@@ -477,11 +466,12 @@
       },
       "popup": {
         "title": "What does the client need?",
-        "body": "Ananya files the brief beside the drawings in Nextcloud. She pastes it into Open WebUI and asks a local model to list the requirements.",
+        "body": "Ananya saves the brief in Nextcloud, then pastes it into Open WebUI for draft requirements. She checks the list against the brief.",
         "chips": [
           "Nextcloud",
           "alternative to Google Drive"
-        ]
+        ],
+        "note": "Pasted text is processed by the model you select."
       }
     },
     {
@@ -549,7 +539,8 @@
         "chips": [
           "tldraw",
           "alternative to Miro"
-        ]
+        ],
+        "note": "Deployment may require a tldraw license."
       }
     },
     {
@@ -605,7 +596,7 @@
       },
       "popup": {
         "title": "Ananya sends the sample request herself",
-        "body": "The studio needs leather samples. Sorbet opens the supplier’s website in its own browser and fills in the request form. Ananya checks the quantities, then presses send herself.",
+        "body": "Ananya supplies the details for a leather sample request. The agent prepares the supplier’s form in its browser. She checks the quantities, then sends it herself.",
         "chips": [
           "OpenClaw"
         ],
@@ -613,7 +604,7 @@
       },
       "say": {
         "speaker": "ananya",
-        "text": "Filled in and tidy. Check the quantities, then send it yourself."
+        "text": "The form is ready. Check the quantities before sending it."
       }
     },
     {
@@ -772,7 +763,7 @@
         ]
       },
       "service": "google-photos",
-      "capability": "back up, search and organise your family photos and videos on your own Core",
+      "capability": "back up, search and organize your photos and videos on your own Core",
       "anchor": {
         "role": "pool",
         "fallback": [
@@ -791,7 +782,8 @@
         "chips": [
           "Immich",
           "alternative to Google Photos"
-        ]
+        ],
+        "note": "Immich’s first start takes a while."
       },
       "film": true
     },
@@ -818,7 +810,7 @@
       },
       "popup": {
         "title": "Rohan notes the court’s new flowers",
-        "body": "New flowers have opened in the planted court. Rohan records the date in his Logseq journal on the Core, alongside last spring’s first blooms.",
+        "body": "New flowers have opened in the planted court. Rohan records the date in his Logseq journal, alongside last spring’s first blooms.",
         "chips": [
           "Logseq",
           "alternative to Notion"
@@ -846,7 +838,7 @@
     }
   ],
   "closing": {
-    "body": "Your boards, code, lists and photos can sit on a Companion Core at home. Browse the Companion Hub store and pick your first apps.",
+    "body": "Bring your studio work and home routines together on a Companion Core. See how it can fit into your day.",
     "cta": {
       "label": "See Companion Core",
       "url": "https://ci.computer/core"
@@ -854,9 +846,11 @@
   },
   "notes": [
     "The Core stands on its own desk in the Living Room, which has no desk item in the spec: Ananya’s beats anchor on the core and the room. Rohan’s desk beats use the Stair Study writing desk and laptop.",
-    "Sorbet is OpenClaw and opens a supplier website: living-sample carries the website note. Nibs is Hermes: ftue-pick is the first Hermes mention and study-notes carries the chat-service note. Each person sends.",
-    "The brief stays in Nextcloud. Rohan keeps his readings in Grist and checks the dates in JupyterLab.",
-    "garden-swatches assumes a phone camera and the Immich phone app; no store badge is shown. Forgejo ships no CI runner, so study-tag shows a release tag only. Rohan’s app is invented, with no employer code.",
-    "The pool, loungers and planted court are real site items; the spec has no hot tub or spa, so none is told. Sleeping is never told: both partners sleep upstairs and no beat goes there."
+    "OpenClaw prepares Ananya’s supplier form from details she supplies; she checks and sends. Hermes drafts from Rohan’s fixes; he reads and pastes. Preserve the website and chat-service notes.",
+    "Ananya saves her brief in Nextcloud, pastes it into Open WebUI and checks the draft requirements. Model location depends on the selected provider. Rohan’s Grist/JupyterLab checks are separate tasks.",
+    "garden-swatches uses the phone camera and configured Immich app; keep the first-start note. Forgejo has no packaged CI runner, so study-tag shows a release tag only. Rohan’s code is his own, not an employer’s.",
+    "The pool, loungers and planted court are real site items; the spec has no hot tub or spa, so none is told. Sleeping is never told: both partners sleep upstairs and no beat goes there.",
+    "The Logseq journal uses a selected graph; its persistent storage path remains unverified. No caption locates it on the Core.",
+    "The packaged tldraw image supports server-backed drawings. Deployment licensing depends on hosting; no paid requirement or unrestricted-free studio entitlement is asserted."
   ]
 }

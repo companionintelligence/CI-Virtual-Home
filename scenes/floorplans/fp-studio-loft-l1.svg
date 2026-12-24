@@ -118,6 +118,12 @@
 <g class="item item-ladder-shelf">
 <rect class="item" x="615.16" y="704.74" width="28.44" height="28.44" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
+<g class="item item-wall-art">
+<rect class="item" x="710.99" y="597.3" width="28.44" height="35.07" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+</g>
+<g class="item item-wall-art">
+<rect class="item" x="710.99" y="636.87" width="28.44" height="35.07" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+</g>
 <g class="item item-range">
 <rect class="item" x="695.97" y="367.44" width="28.44" height="28.44" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
@@ -151,6 +157,9 @@
 <g class="item item-flower-jug">
 <rect class="item" x="607.96" y="438.67" width="28.44" height="28.44" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
+<g class="item item-wall-art">
+<rect class="item" x="524.07" y="411.51" width="28.44" height="35.07" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+</g>
 <g class="item item-vanity-sink">
 <rect class="item" x="504.5" y="395.4" width="28.44" height="28.44" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
@@ -158,7 +167,7 @@
 <rect class="item" x="427.96" y="364.35" width="28.44" height="28.44" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-shower-cubicle">
-<rect class="item" x="425.35" y="445.16" width="37.92" height="37.92" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+<rect class="item" x="428.43" y="445.16" width="37.92" height="37.92" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-heated-towel-rail">
 <rect class="item" x="431.75" y="480.56" width="28.44" height="28.44" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
@@ -185,7 +194,7 @@
 <rect class="item" x="963.98" y="554.17" width="28.44" height="28.44" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-sculpture">
-<rect class="item" x="963.98" y="568.39" width="28.44" height="28.44" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+<rect class="item" x="963.98" y="537.58" width="28.44" height="28.44" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-plate-set">
 <rect class="item" x="955.12" y="552.51" width="28.44" height="31.28" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>

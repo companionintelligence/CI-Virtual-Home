@@ -1,0 +1,94 @@
+[
+  {
+    "mode": "desktop",
+    "revision": 2,
+    "clip": {
+      "x": 296,
+      "y": 544,
+      "width": 376,
+      "height": 241
+    },
+    "asset": {
+      "finish": "chalk",
+      "pose": "prone",
+      "revision": 2,
+      "perforatedPanels": 3,
+      "holeDiameterScale": 0.7,
+      "openAreaRatio": 0.49,
+      "interiorMeshes": 47,
+      "interiorShadowCasters": 0,
+      "meshCount": 146,
+      "trianglesBeforeBevel": 4427,
+      "beforeSize": [
+        0.2104999999999997,
+        0.09400000188313395,
+        0.23380000000000006
+      ],
+      "afterSize": [
+        0.20759999999999978,
+        0.09400000188313395,
+        0.23380000000000006
+      ],
+      "sizeDelta": [
+        -0.0028999999999999027,
+        0,
+        0
+      ],
+      "chassisDimensions": [
+        0.232,
+        0.09,
+        0.205
+      ],
+      "buttonRecessMetres": 0.0006000000000000033,
+      "bezelOffsetMetres": 0,
+      "statusOffsetMetres": 0,
+      "power": 1
+    }
+  },
+  {
+    "mode": "mobile",
+    "revision": 2,
+    "clip": {
+      "x": 106,
+      "y": 158,
+      "width": 178,
+      "height": 124
+    },
+    "asset": {
+      "finish": "chalk",
+      "pose": "prone",
+      "revision": 2,
+      "perforatedPanels": 3,
+      "holeDiameterScale": 0.7,
+      "openAreaRatio": 0.49,
+      "interiorMeshes": 47,
+      "interiorShadowCasters": 0,
+      "meshCount": 146,
+      "trianglesBeforeBevel": 4427,
+      "beforeSize": [
+        0.2104999999999997,
+        0.09400000188313395,
+        0.23380000000000006
+      ],
+      "afterSize": [
+        0.20759999999999978,
+        0.09400000188313395,
+        0.23380000000000006
+      ],
+      "sizeDelta": [
+        -0.0028999999999999027,
+        0,
+        0
+      ],
+      "chassisDimensions": [
+        0.232,
+        0.09,
+        0.205
+      ],
+      "buttonRecessMetres": 0.0006000000000000033,
+      "bezelOffsetMetres": 0,
+      "statusOffsetMetres": 0,
+      "power": 1
+    }
+  }
+]

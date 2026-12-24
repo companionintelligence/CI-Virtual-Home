@@ -1,0 +1,53 @@
+[
+  {
+    "family": "brennan-hollin",
+    "legacyAgentIdentityRecords": 2,
+    "stopsContainingLegacyAgentNames": [
+      "ftue-pick",
+      "ftue-hello",
+      "office-follow",
+      "study-quill"
+    ],
+    "dedicatedInteractivePropDemos": 0
+  },
+  {
+    "family": "brennan-merrow",
+    "legacyAgentIdentityRecords": 2,
+    "stopsContainingLegacyAgentNames": [
+      "ftue-hello",
+      "office-draft",
+      "garage-errand"
+    ],
+    "dedicatedInteractivePropDemos": 0
+  },
+  {
+    "family": "adeniran",
+    "legacyAgentIdentityRecords": 2,
+    "stopsContainingLegacyAgentNames": [
+      "ftue-hello",
+      "living-marlow",
+      "garage-tilly"
+    ],
+    "dedicatedInteractivePropDemos": 0
+  },
+  {
+    "family": "kovacs",
+    "legacyAgentIdentityRecords": 2,
+    "stopsContainingLegacyAgentNames": [
+      "ftue-hello",
+      "salon-draft",
+      "den-sorrel"
+    ],
+    "dedicatedInteractivePropDemos": 0
+  },
+  {
+    "family": "haddad",
+    "legacyAgentIdentityRecords": 2,
+    "stopsContainingLegacyAgentNames": [
+      "ftue-hello",
+      "den-enquiry",
+      "lounge-errand"
+    ],
+    "dedicatedInteractivePropDemos": 0
+  }
+]

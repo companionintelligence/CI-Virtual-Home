@@ -8,7 +8,7 @@
     "tagline": "A translator, a sound designer and two children share one Companion Core.",
     "household": "older-kids",
     "business": true,
-    "story": "Meenakshi runs a translation and tutoring agency from the conservatory table, and Ravi designs sound upstairs beside a record player. Arjun, fifteen, plays in the guest bedroom, and Kavya, ten, studies at her desk. One Companion Core sits on a credenza in the living room.",
+    "story": "Meenakshi runs a translation and tutoring agency from the conservatory table. Ravi designs sound upstairs beside a record player. Arjun, fifteen, races in the guest bedroom and photographs Kavya\u2019s art. Kavya, ten, paints, reads and helps with watering. One Companion Core sits on a credenza in the living room.",
     "address": {
       "line": "9 Copperwing Rise",
       "place": "Tarrow Heights"
@@ -25,17 +25,11 @@
       "colour": "chart-1",
       "archetype": "organiser",
       "companion": {
-        "name": "Clover",
         "runtime": "Hermes",
-        "job": "Drafts reply messages to Meenakshi’s clients and pupils from her notes.",
-        "personality": [
-          "calm",
-          "patient",
-          "exact"
-        ],
+        "job": "The agent drafts replies to Meenakshi\u2019s clients and students from her notes.",
         "voice": "v-warm-f",
         "memory": false,
-        "limits": "Writes drafts and nothing more. Meenakshi sends each reply herself."
+        "limits": "Meenakshi checks each draft and sends every reply herself."
       }
     },
     {
@@ -47,17 +41,11 @@
       "colour": "chart-2",
       "archetype": "maker",
       "companion": {
-        "name": "Maple",
         "runtime": "Hermes",
-        "job": "Drafts delivery notes for Ravi’s sound packs from his file lists.",
-        "personality": [
-          "gentle",
-          "curious",
-          "tidy"
-        ],
+        "job": "The agent drafts delivery notes for Ravi\u2019s sound packs from his file lists.",
         "voice": "v-light-m",
         "memory": false,
-        "limits": "Drafts only. Ravi reads each note and sends it himself."
+        "limits": "Ravi checks each draft and sends every note himself."
       }
     },
     {
@@ -107,13 +95,13 @@
       "id": "guest",
       "kind": "room",
       "room": "bedroom",
-      "title": "Arjun’s room"
+      "title": "Arjun\u2019s room"
     },
     {
       "id": "kids",
       "kind": "room",
       "room": "kids",
-      "title": "Kavya’s room"
+      "title": "Kavya\u2019s room"
     },
     {
       "id": "records",
@@ -153,7 +141,7 @@
       },
       "popup": {
         "title": "A parcel at the villa",
-        "body": "Kavya clears a spot in the living room. From the front door, Ravi carries in a parcel with room for the family’s work, music and photos."
+        "body": "The family makes room in the living room. Their parcel comes through the front door, ready for their work, music and photos."
       }
     },
     {
@@ -169,7 +157,7 @@
       },
       "popup": {
         "title": "What fits on one shelf?",
-        "body": "Arjun lifts out a Companion Core, a power cable, a guide and a recovery USB drive. The Core fits on the credenza."
+        "body": "The family unpacks a Companion Core, power cable, guide and recovery USB drive. The Core fits on the credenza."
       },
       "film": true
     },
@@ -190,7 +178,7 @@
       },
       "popup": {
         "title": "Kavya gets the first press",
-        "body": "Ravi plugs in the power cable. Kavya presses the button and the Core starts broadcasting its own Wi-Fi network."
+        "body": "One parent plugs in the power cable. The youngest presses the button and the Core broadcasts its own Wi-Fi network."
       },
       "film": true
     },
@@ -209,11 +197,11 @@
       "popup": {
         "kind": "phone",
         "title": "A phone is enough",
-        "body": "Meenakshi opens the Wi-Fi settings on her phone and joins the Core’s network. She picks the family’s home network, then enters its password.",
+        "body": "A phone joins the Core\u2019s Wi-Fi network. The family then chooses their home network and enters its password.",
         "phone": {
           "header": "Wi-Fi",
           "rows": [
-            "Join the Core’s own network",
+            "Join the Core\u2019s own network",
             "Choose your home network",
             "Enter its password"
           ]
@@ -239,7 +227,7 @@
       "popup": {
         "kind": "phone",
         "title": "A toolkit for two languages",
-        "body": "Meenakshi chooses Hermes in Companion Hub. She adds LibreTranslate for translations and ONLYOFFICE Desktop Editors for the contracts she writes in two languages.",
+        "body": "The family chooses an agent in Companion Hub. LibreTranslate handles first drafts; ONLYOFFICE Desktop Editors supports contracts in two languages.",
         "note": "Installing apps uses the internet.",
         "phone": {
           "header": "Companion Hub",
@@ -271,13 +259,13 @@
         "framing": "medium"
       },
       "popup": {
-        "title": "Meet Clover",
-        "body": "Meenakshi names her agent Clover. From the sofa, she sends her first message to Hermes running on the Core beside her.",
+        "title": "A first message",
+        "body": "From the sofa, Meenakshi messages the agent through Hermes on the Core. She reads its reply.",
         "note": "Messages pass through the chat service you choose."
       },
       "say": {
         "speaker": "meenakshi",
-        "text": "Hello, Meenakshi. I am Clover. Where shall we begin?"
+        "text": "Hello, Meenakshi. Your message came through."
       },
       "film": true
     },
@@ -311,7 +299,7 @@
       },
       "popup": {
         "title": "That tune from breakfast",
-        "body": "Kavya hums the chorus again. This time Ravi recognises it. He opens Navidrome on his phone and plays the track from his collection at home.",
+        "body": "Kavya hums the chorus again. This time Ravi recognizes it. He opens Navidrome on his phone and plays the track from his collection at home.",
         "chips": [
           "Navidrome",
           "alternative to Spotify"
@@ -392,7 +380,7 @@
       },
       "popup": {
         "title": "Can we move the lesson?",
-        "body": "A pupil’s parent needs a new time. Meenakshi gives Clover two openings. It drafts a reply locally on the Core, and she checks it before sending.",
+        "body": "A student\u2019s parent needs a new time. Meenakshi gives the agent two openings. She checks its local draft and sends the reply herself.",
         "chips": [
           "Hermes"
         ],
@@ -435,7 +423,7 @@
       },
       "popup": {
         "title": "Whose turn is it?",
-        "body": "Arjun checks Donetick over breakfast. His name is next to “clear the table”. When he ticks it off, everyone sees the change on the family list.",
+        "body": "Arjun checks Donetick over breakfast. His name is next to \u201cclear the table\u201d. When he ticks it off, everyone sees the change on the family list.",
         "chips": [
           "Donetick",
           "alternative to Tody"
@@ -506,7 +494,7 @@
       },
       "popup": {
         "title": "What did we call it?",
-        "body": "A year later, the same client calls. Meenakshi moved their glossary from Google Drive to Nextcloud on her Core. There’s the exact term they agreed on.",
+        "body": "A returning client calls. Meenakshi opens their glossary in Nextcloud on the Core. There\u2019s the exact term they agreed on.",
         "chips": [
           "Nextcloud",
           "alternative to Google Drive"
@@ -543,7 +531,7 @@
       },
       "popup": {
         "title": "Almost out of tamarind",
-        "body": "Kavya finds one spoonful left in the jar. She adds tamarind to the shared HomeHub list on the Core before Meenakshi heads to the shops.",
+        "body": "Kavya finds one spoonful left in the jar. She adds tamarind to the shared HomeHub list on the Core before Meenakshi goes grocery shopping.",
         "chips": [
           "HomeHub",
           "alternative to Cozi"
@@ -583,7 +571,7 @@
       },
       "popup": {
         "title": "Lunch is ready",
-        "body": "Ravi used to shout up the stairs when lunch was ready. Now he starts an n8n workflow on the Core that sends “Lunch is ready” through ntfy.",
+        "body": "Ravi used to shout up the stairs when lunch was ready. Now he starts an n8n workflow on the Core that sends \u201cLunch is ready\u201d through ntfy.",
         "chips": [
           "n8n",
           "alternative to Zapier"
@@ -656,7 +644,7 @@
       },
       "popup": {
         "title": "Another password reset?",
-        "body": "Arjun saves his Steam password in VaultWarden on the family’s Core. Next time he plays, he can look it up in his vault instead of resetting it.",
+        "body": "Arjun saves his Steam password in VaultWarden on the family\u2019s Core. Next time he plays, he can look it up in his vault instead of resetting it.",
         "chips": [
           "VaultWarden",
           "alternative to LastPass"
@@ -678,9 +666,14 @@
       "service": "google-photos",
       "capability": "back up, search and organise your family photos and videos",
       "anchor": {
-        "role": "bed",
+        "role": "art",
         "room": "bedroom",
+        "nth": 0,
         "fallback": [
+          {
+            "role": "bed",
+            "room": "bedroom"
+          },
           {
             "role": "room",
             "room": "bedroom",
@@ -689,12 +682,14 @@
         ]
       },
       "camera": {
-        "framing": "close",
+        "fit": "subject",
+        "framing": "medium",
+        "from": "front",
         "side": "right"
       },
       "popup": {
-        "title": "A second home for Kavya’s frog",
-        "body": "Kavya’s painted frog is up on the wall. Arjun snaps a picture. He’s switched from Google Photos to Immich for backups on the family’s Core.",
+        "title": "A second home for Kavya\u2019s frog",
+        "body": "Arjun stops in his parents\u2019 room and photographs Kavya\u2019s framed frog. Immich backs up the phone photo to the family\u2019s Core.",
         "chips": [
           "Immich",
           "alternative to Google Photos"
@@ -752,10 +747,14 @@
       "service": "google-translate",
       "capability": "translate text and documents on your own Core",
       "anchor": {
-        "role": "easel",
+        "role": "art",
         "room": "kids",
         "nth": 0,
         "fallback": [
+          {
+            "role": "easel",
+            "room": "kids"
+          },
           {
             "role": "desk",
             "room": "kids",
@@ -769,12 +768,15 @@
         ]
       },
       "camera": {
+        "fit": "subject",
         "framing": "wide",
-        "side": "left"
+        "from": "front",
+        "eye": "standing",
+        "side": "auto"
       },
       "popup": {
         "title": "How do you say frog?",
-        "body": "Kavya wants a Spanish label for her painting. With the language models downloaded, LibreTranslate translates “frog” on the Core. She writes “rana” beneath the picture.",
+        "body": "Kavya wants a Spanish label for her painting. With the language models downloaded, LibreTranslate translates \u201cfrog\u201d on the Core. She writes \u201crana\u201d beneath the picture.",
         "chips": [
           "LibreTranslate",
           "alternative to Google Translate"
@@ -813,7 +815,7 @@
       },
       "popup": {
         "title": "One line after school",
-        "body": "Kavya writes down her favourite sentence from a library book. Obsidian saves her journal on the Core as plain text she can open in another editor.",
+        "body": "Kavya writes down her favorite sentence from a library book. Obsidian saves her journal on the Core as plain text she can open in another editor.",
         "chips": [
           "Obsidian",
           "alternative to Notion"
@@ -852,7 +854,7 @@
       },
       "popup": {
         "title": "Keep the music, lose the count-in",
-        "body": "Two taps before the music starts. Ravi trims them with AudioMass in his browser. For this edit, Adobe Audition can stay closed.",
+        "body": "Ravi trims two taps from a sample recording in AudioMass, then compares both versions in his browser. Adobe Audition can stay closed for this edit.",
         "chips": [
           "AudioMass",
           "alternative to Adobe Audition"
@@ -888,7 +890,7 @@
       },
       "popup": {
         "title": "A gap for retakes",
-        "body": "Ravi leaves Thursday free for retakes in Companion Planning. He tracks each session in Super Productivity to see which recordings need another day.",
+        "body": "Ravi reserves Thursday for retakes in Companion Planning. He logs sessions in Super Productivity and decides which recordings need more time.",
         "chips": [
           "Super Productivity",
           "alternative to Todoist"
@@ -927,7 +929,7 @@
       },
       "popup": {
         "title": "A door for every scene",
-        "body": "A studio needs door sounds. Ravi gives Maple his file list. The local model drafts a delivery note, which Ravi checks and sends.",
+        "body": "A studio needs door sounds. Ravi gives the agent his file list. The agent drafts locally; Ravi checks and sends the delivery note himself.",
         "chips": [
           "Hermes"
         ],
@@ -985,13 +987,13 @@
       },
       "popup": {
         "title": "What would you keep at home?",
-        "body": "A client’s glossary, a favourite record, Kavya’s painted frog. The Iyers keep all three in their own collection on Companion Core."
+        "body": "The Iyers keep a client glossary, their music collection and Arjun\u2019s phone photo showing Kavya\u2019s frog on Companion Core."
       },
       "film": true
     }
   ],
   "closing": {
-    "body": "What would you do with one old record? Find a music app in Companion Hub and check its price and privacy label.",
+    "body": "What would you keep close? Explore Companion Core for your work files, music collection and family photos.",
     "cta": {
       "label": "See Companion Core",
       "url": "https://ci.computer/core"
@@ -999,11 +1001,12 @@
   },
   "notes": [
     "The only gaming screen is in the guest bedroom. Arjun plays there through a browser. The living room has music at the couch. Meenakshi works at the conservatory table.",
-    "Both companions are Hermes. Clover and Maple draft; Meenakshi and Ravi read and send. The Hermes note rides on ftue-hello, table-reschedule and records-delivery.",
-    "LibreTranslate beats carry the models-downloaded line and the Core does the work. Spanish appears in two LibreTranslate beats; the listing says dozens of languages and persona-apps uses French as the example.",
-    "Steam Headless: Valve account note, no title, no frame rate, home network only. guest-vault names the Valve sign-in but not the app, so no with entry.",
-    "ntfy iOS push uses an upstream relay; kitchen-bell says only that the ntfy server runs on the Core. AudioMass exports by browser download, so no file-storage claim. No Companion Memory beat; memory flags are false.",
-    "Starts at the Core (living room), then the conservatory beside it, kitchen, upstairs east to west (Arjun, Kavya, Ravi), the pool garden, the street.",
-    "kids-tortoise is a Razzia quiz (one manager password set at install, no account per player; no replaces chip). The id is kept so the ads file still points at it."
+    "Both adults use Hermes. The agent drafts; Meenakshi and Ravi check and send their own messages. Keep the chat-service note on ftue-hello, table-reschedule and records-delivery.",
+    "LibreTranslate uses the downloaded language models on the Core. The tour keeps Kavya\u2019s frog/rana label. The supplementary video checks butterfly/mariposa as her next word, with Meenakshi helping.",
+    "Steam Headless needs a Valve account. Keep the browser and home Wi-Fi scope; no game title or performance claim. guest-vault uses Arjun\u2019s own saved Steam sign-in.",
+    "Ravi starts n8n himself. The ntfy server runs on the Core; iOS push uses an upstream relay. The AudioMass sample compares browser trims without export or vinyl capture. Companion Memory is unused; memory flags stay false.",
+    "The tour moves from the front door to the Core, conservatory, kitchen, upstairs rooms, pool garden and street. guest-match briefly enters the parents\u2019 room before Kavya\u2019s room.",
+    "kids-tortoise remains a Razzia quiz with one manager password set during installation. Players need no individual accounts. Keep the beat ID so the existing ad links still resolve.",
+    "Extra episodes are optional household vignettes. Their text reveals illustrate a task; they do not operate apps or change props. Keep the tour\u2019s apps and tasks when the visitor continues."
   ]
 }

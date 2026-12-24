@@ -10,11 +10,11 @@ Alternative to Adobe Audition · Shots feature
 
 - **Hook** ✎ Can you lose the two taps?
 - **Alternate hook** ✎ Start on the first chord.
-- **Subject** ✎ Desert sessions
-- **Beat 1** ✎ Count-in
-- **Beat 2** ✎ First note
-- **Beat 3** ✎ Export
-- **Payoff** ✎ Keep the take. Cut the count-in.
+- **Subject** ✎ Sample recording
+- **Beat 1** ✎ Listen to the sample
+- **[Beat 2](../shared.md#cut-two-taps-d43742b2)** Cut two taps
+- **Beat 3** ✎ Compare the trim
+- **Payoff** ✎ Same sample. The music starts on its first chord.
 - **[Button](../shared.md#download-hub-f9728470)** Download Hub
 
 https://ci.computer/download
@@ -22,8 +22,8 @@ https://ci.computer/download
 ## Voiceover
 
 - **0.63s** ✎ Hear those taps?
-- **2.54s** ✎ Ravi skips Adobe Audition.
-- **5.98s** ✎ AudioMass trims them in his browser.
+- **2.54s** ✎ Ravi trims a sample in AudioMass.
+- **5.98s** ✎ Compare trims. Adobe Audition can stay closed.
 - **[9.49s](../shared.md#signoff-text)** UnCloud your life.
 
 ## Sound captions
@@ -36,7 +36,7 @@ https://ci.computer/download
 Draft for a cut with synthetic narration. Check the destination and voice credit against the final video.
 
 - **Post** Can you lose the two taps?
-- **Post** ✎ Ravi used to open Adobe Audition to cut the count-in. This time AudioMass trims the recording right in his browser. The first chord comes through intact.
+- **Post** ✎ Ravi trims two taps from a sample recording in AudioMass and compares both versions in his browser. For this edit, Adobe Audition can stay closed.
 - **[Post](../shared.md#companion-hub-lists-the-app-at-0-other-520cfa0a)** Companion Hub lists the app at $0. Other costs can apply. Check the privacy label.
 - **[Post](../shared.md#uncloud-your-life-compare-alternatives-9f5b6814)** UnCloud your life. Compare alternatives https://hub.ci.computer/store?category=alternatives
 - **Post** Try the interactive scene https://homes.ci.computer/s/audiomass

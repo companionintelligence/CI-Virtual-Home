@@ -1,0 +1,32 @@
+[
+  {
+    "family": "tesfaye",
+    "beforeSeconds": 351.769,
+    "afterSeconds": 353.769,
+    "spatialDataUnchanged": true
+  },
+  {
+    "family": "moreau",
+    "beforeSeconds": 325.047,
+    "afterSeconds": 326.647,
+    "spatialDataUnchanged": true
+  },
+  {
+    "family": "quintero",
+    "beforeSeconds": 341.107,
+    "afterSeconds": 342.307,
+    "spatialDataUnchanged": true
+  },
+  {
+    "family": "nguyen",
+    "beforeSeconds": 372.717,
+    "afterSeconds": 378.567,
+    "spatialDataUnchanged": true
+  },
+  {
+    "family": "hwang",
+    "beforeSeconds": 350.31,
+    "afterSeconds": 351.91,
+    "spatialDataUnchanged": true
+  }
+]

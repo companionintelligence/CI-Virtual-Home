@@ -98,7 +98,7 @@ export async function prepare(o: CutPrepare) {
   const freeSide = (focus: Rect | null) => { const gap = 18 * f.k; return focus ? Math.max(focus.x - f.safe.left - gap, f.w - f.safe.right - (focus.x + focus.w) - gap) : f.w - f.safe.left - f.safe.right; };
   for (const part of plan.parts) {
     const { b, focus, core } = subject(part), agent = b.agent ? rs.members.find(m => m.id === b.agent) : null;
-    const model: CardModel = { name: plan.name, companion: agent && agent.companion ? agent.companion.name : null, title: part.card.title, chips: part.card.chips, note: part.card.note };
+    const model: CardModel = { name: plan.name, companion: agent && agent.companion ? 'the agent' : null, title: part.card.title, chips: part.card.chips, note: part.card.note };
     // the card is offered as variants, never in smaller type: a sheet frame's card is the safe width (its padding as designed, then tighter); beside the subject it is the card's wanted
     // width (about a third of the canvas, never narrower than 18 em of the 36 px floor), then 90 and 80 % of it, each with both paddings. The solver takes the first that clears the subject.
     const widths = f.sheet ? [f.w - f.safe.left - f.safe.right] : canvasCardWidths(f);

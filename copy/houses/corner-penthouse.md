@@ -4,15 +4,15 @@
 
 [Play tour](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=corner-penthouse&family=voss) · [Family page](../pages/family-voss.md) · [Home page](../pages/homes-corner-penthouse.md) · [App stories](#app-stories)
 
-28 stops · 6:29 estimated. Times include the camera move. The subject is the camera target. Dialogue is marked separately.
+28 stops · 6:27 estimated. Times include the camera move. The subject is the camera target. Dialogue is marked separately.
 
 Script source `content/families/voss.json`
 
-- **Tagline** ✎ One Companion Core for a solicitor, a bike shop owner and two teens.
+- **Tagline** ✎ One Companion Core for a law practice, a bike shop and two teens.
 - **Introduction** ✎ Esperanza runs her family-law practice from a standing desk. Takumi keeps the bike shop's books in the library nook, two floors above the shop. Anouk games in the long living room, and Yara has a bedroom of her own. One Companion Core stands on the living room console.
 - **Street** ✎ 5 Pedlar's Corner
 - **Place** ✎ Sable Court
-- **About the home** ✎ A white glass pavilion sits on the stone roof of a corner building, above two shops. A long stair climbs from the pavement to the terrace and the front door. Inside, a long living room with a hearth opens onto a library nook and the kitchen.
+- **About the home** ✎ A white glass pavilion sits on the stone roof of a corner building, above two shops. A long stair climbs from the sidewalk to the terrace and the front door. Inside, a long living room with a hearth opens onto a library nook and the kitchen.
 - **Living Room** ✎ The Core on its console, a hearth, a long sofa and a lounge chair.
 - **Library Nook** ✎ A writing desk, two ladder shelves and a lounge chair by the entry.
 - **Office** ✎ A standing desk, a ladder shelf and a shell chair.
@@ -23,7 +23,7 @@ Script source `content/families/voss.json`
 - **afternoon** ✎ The exhibits go into one bundle before tomorrow's filing.
 - **after-school** ✎ Yara checks her Spanish paragraph at the counter.
 - **after-school** ✎ Anouk starts a session from the sofa.
-- **after-school** ✎ Anouk ticks off tonight's revision quest.
+- **after-school** ✎ Anouk checks off a study topic and looks at her level.
 - **weekend** ✎ Yara takes her book club novel out to the terrace.
 - **weekend** ✎ Takumi writes the shop's spring note.
 
@@ -32,33 +32,27 @@ Script source `content/families/voss.json`
 ### Esperanza · 47 · parent
 
 - **Work** ✎ family-law solicitor with her own practice
-- **Profile** ✎ Esperanza runs her family-law practice from a standing desk. Her client folders sit in Nextcloud on the Core, and Paprika drafts first summaries that she checks line by line.
+- **Profile** ✎ Esperanza runs her family-law practice from a standing desk. She keeps client files in Nextcloud and checks her agent's summaries against the original letters.
 
-**Paprika** · Hermes
+**Agent** · Hermes
 
 - **Job** ✎ Drafts first summaries of a client's letters from the folder Esperanza connected.
-- **[Trait 1](../shared.md#precise-704a1142)** precise
-- **[Trait 2](../shared.md#calm-2b4b2ead)** calm
-- **[Trait 3](../shared.md#brisk-201cd0cd)** brisk
 - **Limits** ✎ Drafts only. Esperanza checks every line and signs herself.
 
 ### Takumi · 45 · parent
 
 - **Work** ✎ runs the bike shop in the building
-- **Profile** ✎ Takumi runs the bike shop in the building and keeps its books at the writing desk in the library nook. Matcha sorts the shop's product photos by part number, and he checks the folders himself.
+- **Profile** ✎ Takumi runs the bike shop in the building and keeps its books at the library nook's writing desk. His agent proposes consistent photo names from his list; he checks the plan, applies it and checks every file.
 
-**Matcha** · OpenClaw
+**Agent** · OpenClaw
 
-- **Job** ✎ Renames and sorts the shop's product photos from the part numbers Takumi types.
-- **[Trait 1](../shared.md#steady-57e1f047)** steady
-- **[Trait 2](../shared.md#patient-2295ff7a)** patient
-- **[Trait 3](../shared.md#practical-2e57a032)** practical
-- **Limits** ✎ One folder at a time. Takumi checks each folder before anything goes up.
+- **Job** ✎ Plans photo names from the original filenames and part numbers Takumi supplies.
+- **Limits** ✎ One folder at a time. Takumi approves the plan, renames and checks every file.
 
 ### Anouk · 16 · teen
 
 - **[Work](../shared.md#sixth-form-552d715b)** sixth form
-- **Profile** ✎ Anouk plays from the sofa in the long living room, on a laptop in her lap. She turns her revision into quests and builds her playlists from the family's music files.
+- **Profile** ✎ Anouk plays from the sofa in the long living room, with a laptop in her lap. She checks off study topics in Habitica and builds playlists from the family's music files.
 
 ### Yara · 14 · teen
 
@@ -122,378 +116,386 @@ Script source `content/families/voss.json`
 
 `ftue-hello` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=corner-penthouse&family=voss&beat=ftue-hello) · Camera on core · Caption at 0:54 · Film cut
 
-- **Headline** ✎ Paprika says hello
-- **Caption** ✎ Esperanza messages the agent she named Paprika. The reply comes from the Core, along the hall from her standing desk.
+- **Headline** ✎ Esperanza sends a first message
+- **Caption** ✎ Esperanza sends Hermes a greeting. The reply arrives from the Core on the living room console, along the hall from her standing desk.
 - **[Note](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
 - **[Chip 1](../shared.md#hermes-66e0988d)** Hermes
-- **Dialogue · Paprika** ✎ Hello, Esperanza. This is Paprika. Where shall we begin?
-- **Before** ✎ Without an agent, Esperanza typed each reminder and reply into a different app herself.
-- **After** ✎ Paprika runs in a sandbox on the Core and replies through the messaging app Esperanza picked. Those messages travel through that chat service.
-- **[Step 1](../shared.md#pick-hermes-in-the-companion-hub-store-011553a6)** Pick Hermes in the Companion Hub store
-- **[Step 2](../shared.md#give-the-agent-a-name-69a2f5a7)** Give the agent a name
-- **[Step 3](../shared.md#send-it-a-first-message-1c376bbf)** Send it a first message
-- **[Fact](../shared.md#hermes-is-an-agent-built-for-messaging-72c66b46)** Hermes is an agent built for messaging: it connects to chat apps, email and more from one self-hosted app.
+- **Dialogue · Agent** ✎ Hello, Esperanza. What would you like to draft?
+- **Before** ✎ Esperanza wrote reminders and replies herself in the apps she used.
+- **After** ✎ Hermes replies through Esperanza's chosen messaging service while running on the Core. The chat service still carries those messages.
+- **Step 1** ✎ Choose Hermes in the Companion Hub store
+- **Step 2** ✎ Connect the messaging account Esperanza chooses
+- **[Step 3](../shared.md#send-a-first-message-and-read-the-repl-9fbe0cf5)** Send a first message and read the reply
+- **Fact** ✎ Hermes runs as a self-hosted messaging agent. The chosen chat service carries messages between Esperanza and the agent.
 
 ### Chapter 2
 
 - **Chapter title** ✎ The long living room
 
-#### 07 · Family · 1:07–1:18
+#### 07 · Family · 1:07–1:19
 
-`living-start` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=corner-penthouse&family=voss&beat=living-start) · Camera on core · Caption at 1:08 · Arrives at 1:09
+`living-start` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=corner-penthouse&family=voss&beat=living-start) · Camera on core · Caption at 1:09 · Arrives at 1:10
 
 - **Headline** ✎ Checks on the bike shop website
-- **Caption** ✎ Uptime Kuma checks the bike shop's website from the Core every few minutes. If the site stops responding to a check, the family gets an alert.
+- **Caption** ✎ Uptime Kuma checks the bike shop's website from the Core on a schedule. A configured notification route alerts the family when a check fails.
+- **Note** ✎ Alerts need a configured notification route.
 - **[Chip 1](../shared.md#uptime-kuma-69dadfc0)** Uptime Kuma
 - **[Chip 2](../shared.md#alternative-to-datadog-12c66daf)** alternative to Datadog
-- **Before** ✎ When the shop's website went down, the family found out from a customer's message.
-- **After** ✎ Uptime Kuma checks the shop's website on a schedule. It alerts the family if the site stops responding to a check.
-- **Step 1** ✎ Add the shop's website as a check
-- **Step 2** ✎ Set how often the Core looks
-- **Step 3** ✎ Choose who gets the alert
-- **[Fact](../shared.md#uptime-kuma-watches-your-sites-and-ser-1c9a8db9)** Uptime Kuma watches your sites and services and sends an alert when one goes down.
+- **Before** ✎ The family previously learned the shop site was unavailable when a customer contacted them.
+- **After** ✎ Uptime Kuma checks the shop URL at the chosen interval. Its configured notification route alerts the family when a check fails.
+- **Step 1** ✎ Add the bike shop's website as a monitor
+- **Step 2** ✎ Choose how often the Core checks it
+- **Step 3** ✎ Set the notification route and recipients
+- **Fact** ✎ Uptime Kuma performs scheduled checks and can notify selected recipients through configured notification services.
 
-#### 08 · Family · 1:18–1:38
+#### 08 · Family · 1:19–1:38
 
-`living-house-book` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=corner-penthouse&family=voss&beat=living-house-book) · Camera on ladder shelf · Caption at 1:27 · Arrives at 1:27 · Living
+`living-house-book` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=corner-penthouse&family=voss&beat=living-house-book) · Camera on ladder shelf · Caption at 1:27 · Arrives at 1:28 · Living
 
 - **Headline** ✎ A wheel delivery before opening
 - **Caption** ✎ The courier has six wheels for the bike shop and the wrong door. Upstairs, the family opens the building manual in BookStack and reads out directions to the yard.
 - **[Chip 1](../shared.md#bookstack-4b62ec52)** BookStack
 - **[Chip 2](../shared.md#alternative-to-confluence-99e5f649)** alternative to Confluence
-- **Before** ✎ A note on the fridge gave one delivery entrance and the old Confluence page gave another. The courier often rang from the wrong door.
-- **After** ✎ The building manual in BookStack on the Core has separate chapters for the flat and the shop. The shop page gives drivers the right entrance.
-- **Step 1** ✎ Add the shop’s delivery entrance to the manual
-- **Step 2** ✎ List the courier’s number beside it
-- **Step 3** ✎ Check the directions before ringing the driver
-- **[Fact](../shared.md#bookstack-writes-a-wiki-or-a-set-of-ma-bd265bc7)** BookStack writes a wiki or a set of manuals in books, chapters and pages, with search and history.
+- **Before** ✎ The fridge note and an old Confluence page gave different delivery entrances, so drivers sometimes rang the wrong door.
+- **After** ✎ The BookStack manual keeps flat and shop directions in separate chapters. The family reads the checked shop entrance to the courier.
+- **Step 1** ✎ Record the shop's delivery entrance in its chapter
+- **Step 2** ✎ Keep the courier's number with the delivery directions
+- **Step 3** ✎ Check the entrance before calling the driver
+- **Fact** ✎ BookStack organizes reference material into books, chapters and pages with search and version history.
 
-#### 09 · Anouk · 1:38–2:00
+#### 09 · Anouk · 1:38–1:59
 
-`living-playlist` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=corner-penthouse&family=voss&beat=living-playlist) · Camera on fireplace · Caption at 1:49 · Arrives at 1:49
+`living-playlist` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=corner-penthouse&family=voss&beat=living-playlist) · Camera on fireplace · Caption at 1:49 · Arrives at 1:50
 
 - **Headline** ✎ Concept art by the hearth
-- **Caption** ✎ By the hearth, Anouk feeds a character description into a ComfyUI pipeline on the Core. Three sketches come back, and she redraws the best one in her game notes.
+- **Caption** ✎ By the hearth, Anouk enters a character description into her configured ComfyUI workflow on the Core. She redraws her favorite of three sketches in her game notes.
+- **Note** ✎ Needs compatible GPU access, model files and a configured local workflow.
 - **[Chip 1](../shared.md#comfyui-a96e259b)** ComfyUI
 - **[Chip 2](../shared.md#alternative-to-midjourney-293ead20)** alternative to Midjourney
-- **Before** ✎ Anouk's character sketches came from Midjourney prompts, and each result stayed in that service.
-- **After** ✎ ComfyUI turns the description into sketches on the Core, and she keeps them in a folder beside her game notes.
-- **Step 1** ✎ Write the character description
-- **Step 2** ✎ Run the pipeline and look at the sketches
-- **Step 3** ✎ Keep the best one in her folder
-- **[Fact](../shared.md#comfyui-generates-images-with-node-bas-4b5df227)** ComfyUI generates images with node-based pipelines on your own AMD GPU.
+- **Before** ✎ Anouk used Midjourney prompts for character sketches, with the results saved in that service.
+- **After** ✎ Her configured ComfyUI workflow generates sketches on the Core. Anouk saves a favorite with her game notes and redraws it herself.
+- **Step 1** ✎ Choose a configured local workflow and write the character description
+- **Step 2** ✎ Run the workflow and compare its sketches
+- **Step 3** ✎ Save a favorite with her game notes and redraw it
+- **Fact** ✎ ComfyUI generates images with configured workflows. This package needs compatible AMD GPU access and downloaded model files.
 
-#### 10 · Anouk · 2:00–2:14
+#### 10 · Anouk · 1:59–2:13
 
-`living-game` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=corner-penthouse&family=voss&beat=living-game) · Camera on mid century sofa · Caption at 2:02 · Arrives at 2:03 · Film cut
+`living-game` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=corner-penthouse&family=voss&beat=living-game) · Camera on mid century sofa · Caption at 2:02 · Arrives at 2:02 · Film cut
 
 - **Headline** ✎ The match starts on the sofa
 - **Caption** ✎ Anouk's game runs on the Core, and her laptop shows it in a browser tab. She signs in with her own Valve account.
 - **[Note](../shared.md#steam-needs-a-valve-account-a-core-may-78b11a41)** Steam needs a Valve account. A Core may lack the graphics power a game wants.
 - **[Chip 1](../shared.md#steam-headless-c8535ac6)** Steam Headless
 - **[Chip 2](../shared.md#alternative-to-geforce-now-1f225b21)** alternative to GeForce Now
-- **Before** ✎ Steam lived on the laptop on Anouk's knees, and so did every download.
-- **After** ✎ Steam Headless runs her Steam session on the Core. The laptop only opens it in a browser tab, and Valve still keeps the account and the library.
-- **Step 1** ✎ Sign in with her own Valve account
-- **[Step 2](../shared.md#open-the-session-in-a-browser-tab-fff50ebd)** Open the session in a browser tab
-- **Step 3** ✎ Pick a game from her library
-- **[Fact](../shared.md#steam-headless-runs-steam-on-your-core-8d508d49)** Steam Headless runs Steam on your Core and plays it in a browser on a screen in the house.
+- **Before** ✎ Anouk ran Steam and downloaded her games directly onto the laptop she used on the sofa.
+- **After** ✎ Steam Headless hosts her session on the Core for her laptop's browser. Her account and game library remain with Valve.
+- **Step 1** ✎ Sign in using Anouk's own Valve account
+- **Step 2** ✎ Launch Steam Headless in her laptop's browser
+- **Step 3** ✎ Choose a compatible game from her library
+- **Fact** ✎ Steam Headless streams a Core-hosted Steam session to a browser. Valve accounts and each game's hardware requirements still apply.
 
-#### 11 · Takumi · 2:14–2:25
+#### 11 · Takumi · 2:13–2:25
 
-`living-sunday` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=corner-penthouse&family=voss&beat=living-sunday) · Camera on mid century sofa · Caption at 2:16 · Arrives at 2:16
+`living-sunday` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=corner-penthouse&family=voss&beat=living-sunday) · Camera on mid century sofa · Caption at 2:15 · Arrives at 2:16
 
 - **Headline** ✎ Spring service reminders
 - **Caption** ✎ Takumi uses Keila to write a spring reminder for customers whose bikes are due for a service. He sends it through an outside mail provider.
 - **[Note](../shared.md#delivery-depends-on-the-mail-provider-3b8a8082)** Delivery depends on the mail provider.
 - **[Chip 1](../shared.md#keila-9db9bf1b)** Keila
 - **[Chip 2](../shared.md#alternative-to-mailchimp-3e30848b)** alternative to Mailchimp
-- **Before** ✎ Every customer got the same shop note, whether their bike was due a service or not.
-- **After** ✎ Keila holds the list on the Core, and Takumi sends the reminder only to the customers whose bikes are due. An outside mail provider delivers it.
-- **Step 1** ✎ Pick the customers with bikes due
-- **Step 2** ✎ Write the spring reminder
-- **[Step 3](../shared.md#send-it-through-the-mail-provider-7771e387)** Send it through the mail provider
-- **Fact** ✎ Keila sends newsletters and email campaigns from your own Core.
+- **Before** ✎ Takumi's shop notes went to every customer, regardless of when a bike was due for service.
+- **After** ✎ Keila stores the list on the Core. Takumi selects customers whose bikes are due and sends their reminder through the outside mail provider.
+- **Step 1** ✎ Select the customers whose bikes are due
+- **Step 2** ✎ Write and check the spring service reminder
+- **Step 3** ✎ Send it through the configured mail provider
+- **Fact** ✎ Keila manages mailing lists and campaigns on the Core; an outside mail provider handles delivery.
 
 ### Chapter 3
 
 - **[Chapter title](../shared.md#the-kitchen-c1fe1d9c)** The kitchen
 
-#### 12 · Family · 2:25–2:50
+#### 12 · Family · 2:25–2:49
 
 `kitchen-pantry` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=corner-penthouse&family=voss&beat=kitchen-pantry) · Camera on fridge · Caption at 2:41 · Arrives at 2:41
 
 - **Headline** ✎ Dinner chosen in turn
-- **Caption** ✎ In KitchenOwl on the Core, each night has a name beside it, and that person picks the dish. The shopping list follows the plan.
+- **Caption** ✎ The family takes turns choosing dinner, then adds the meals to KitchenOwl on the Core. They build the shopping list from the plan.
 - **[Chip 1](../shared.md#kitchenowl-91722405)** KitchenOwl
-- **Before** ✎ Dinner was decided at six each evening, and the shopping list was written for a plan that did not exist.
-- **After** ✎ KitchenOwl plans the week's dinners on the Core, and the shopping list is built from the plan.
-- **Step 1** ✎ Put a name beside each night
-- **Step 2** ✎ Let that person pick the dish
-- **Step 3** ✎ Read the shopping list before the run
-- **[Fact](../shared.md#kitchenowl-is-a-shared-grocery-list-re-130a644d)** KitchenOwl is a shared grocery list, recipe book, meal planner and expense tracker for the household.
+- **Before** ✎ Dinner choices were left until six, while the shopping list had been written without a meal plan.
+- **After** ✎ The family agrees who chooses each night's dinner. KitchenOwl holds their meal plan and the shopping list they build from it.
+- **Step 1** ✎ Agree who chooses each night's meal
+- **Step 2** ✎ Add those meals to the weekly plan
+- **Step 3** ✎ Build and check the shopping list from the recipes
+- **Fact** ✎ KitchenOwl combines shared shopping lists, recipes, meal planning and expense tracking for a household.
 
-#### 13 · Takumi · 2:50–3:05
+#### 13 · Takumi · 2:49–3:04
 
-`kitchen-stock` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=corner-penthouse&family=voss&beat=kitchen-stock) · Camera on range · Caption at 2:55 · Arrives at 2:55
+`kitchen-stock` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=corner-penthouse&family=voss&beat=kitchen-stock) · Camera on range · Caption at 2:54 · Arrives at 2:55
 
 - **Headline** ✎ Takumi plans the parts order
 - **Caption** ✎ Takumi counts inner tubes and brake pads at the shop on Friday. Back in the kitchen, he enters the counts in Grist for Saturday's order.
 - **[Chip 1](../shared.md#grist-05e7a904)** Grist
 - **[Chip 2](../shared.md#alternative-to-airtable-c1af3c42)** alternative to Airtable
-- **Before** ✎ The shop's stock count sat in an Airtable base, apart from the order list.
-- **After** ✎ Grist keeps the stock in a table stored as a SQLite file on the Core. Takumi's counts and the order sit side by side.
-- **Step 1** ✎ Count the tubes, chains and pads
-- **Step 2** ✎ Type the counts into the stock table
-- **Step 3** ✎ Write the order from what is low
-- **[Fact](../shared.md#grist-is-a-spreadsheet-database-with-r-85ba4494)** Grist is a spreadsheet-database with real Python formulas, stored as a SQLite file you can copy.
+- **Before** ✎ Takumi kept the shop's stock counts in Airtable, separate from the list used to place orders.
+- **After** ✎ Grist stores Takumi's entered counts and order list together on the Core. He uses the recorded stock levels to plan what to buy.
+- **Step 1** ✎ Count the tubes, chains and brake pads
+- **Step 2** ✎ Enter the counts into the stock table
+- **Step 3** ✎ Use the low counts to write Saturday's order
+- **Fact** ✎ Grist combines spreadsheet tables and Python formulas, with documents stored as portable SQLite files.
 
-#### 14 · Yara · 3:05–3:19
+#### 14 · Yara · 3:04–3:18
 
-`kitchen-translate` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=corner-penthouse&family=voss&beat=kitchen-translate) · Camera on breakfast bar · Caption at 3:11 · Arrives at 3:11
+`kitchen-translate` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=corner-penthouse&family=voss&beat=kitchen-translate) · Camera on breakfast bar · Caption at 3:10 · Arrives at 3:10
 
 - **Headline** ✎ Two lines to rewrite
 - **Caption** ✎ At the breakfast bar, Yara types her Spanish paragraph into LibreTranslate. Reading the English translation back, she spots two lines to rewrite.
+- **Note** ✎ Needs the required language models downloaded to the Core.
 - **[Chip 1](../shared.md#libretranslate-3c04e287)** LibreTranslate
 - **[Chip 2](../shared.md#alternative-to-deepl-e2f0f9f3)** alternative to DeepL
-- **Before** ✎ Yara pasted her homework into DeepL to see whether it said what she meant.
-- **After** ✎ LibreTranslate translates text on the Core. Yara writes the Spanish herself and reads the English back to check it.
-- **Step 1** ✎ Write the paragraph by hand
-- **[Step 2](../shared.md#paste-it-into-libretranslate-3c93653d)** Paste it into LibreTranslate
-- **Step 3** ✎ Fix the lines that read differently
-- **[Fact](../shared.md#libretranslate-translates-text-and-doc-a545de0a)** LibreTranslate translates text and documents on your own Core.
+- **Before** ✎ Yara checked the meaning of her own Spanish homework by translating it with DeepL.
+- **After** ✎ LibreTranslate gives Yara an English reading of her Spanish on the Core. She compares it with her intended meaning and rewrites the unclear lines.
+- **Step 1** ✎ Write the Spanish paragraph herself
+- **Step 2** ✎ Translate it into English with LibreTranslate
+- **Step 3** ✎ Review the meaning and rewrite the unclear Spanish
+- **Fact** ✎ LibreTranslate translates text and documents locally after the required language models are downloaded.
 
-#### 15 · Esperanza · 3:19–3:31
+#### 15 · Esperanza · 3:18–3:31
 
-`kitchen-draft` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=corner-penthouse&family=voss&beat=kitchen-draft) · Camera on sink run · Caption at 3:22 · Arrives at 3:22 · Film cut
+`kitchen-draft` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=corner-penthouse&family=voss&beat=kitchen-draft) · Camera on sink run · Caption at 3:21 · Arrives at 3:21 · Film cut
 
 - **Headline** ✎ Esperanza checks the summary
-- **Caption** ✎ Paprika drafts a summary of letters from a client folder Esperanza connected to Companion Memory. In the kitchen, Esperanza checks each line against the originals.
+- **Caption** ✎ Esperanza asks her agent to summarize letters from the client folder she connected to Companion Memory. In the kitchen, she checks every line against the originals.
 - **[Note](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
 - **[Chip 1](../shared.md#companion-memory-007f97ae)** Companion Memory
-- **Before** ✎ A first summary of a long letter file meant reading every page twice before drafting a line.
-- **After** ✎ Paprika drafts the summary on the Core from the folder Esperanza connected. She checks every line against the letters before it goes anywhere.
-- **Step 1** ✎ Connect the client folder to Companion Memory
-- **Step 2** ✎ Ask Paprika for a first summary
-- **Step 3** ✎ Check each line against the letters
-- **[Fact](../shared.md#companion-memory-keeps-your-digital-li-ab08a6b4)** Companion Memory keeps your digital life on your disk, so your agents know your context.
+- **Before** ✎ Esperanza read each client letter and wrote the first summary herself.
+- **After** ✎ The agent drafts from the connected folder. Esperanza checks every line against the letters before using the summary in her work.
+- **Step 1** ✎ Connect only the client folder chosen for this summary
+- **Step 2** ✎ Ask the agent to draft a first summary
+- **Step 3** ✎ Check every line against the original letters before use
+- **Fact** ✎ Companion Memory supplies context from sources the owner connects. Esperanza's agent drafts; she checks the summary against the originals.
 
 ### Chapter 4
 
 - **Chapter title** ✎ Takumi's writing desk
 
-#### 16 · Takumi · 3:31–3:44
+#### 16 · Takumi · 3:31–3:43
 
-`nook-invoice` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=corner-penthouse&family=voss&beat=nook-invoice) · Camera on writing desk · Caption at 3:36 · Arrives at 3:36 · Office · Film cut
+`nook-invoice` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=corner-penthouse&family=voss&beat=nook-invoice) · Camera on writing desk · Caption at 3:35 · Arrives at 3:36 · Office · Film cut
 
 - **Headline** ✎ Invoicing the repairs
 - **Caption** ✎ Takumi used FreshBooks for bike repairs. At his desk, he turns today’s repair tags into invoices with Invio on his Core.
 - **Note** ✎ Client links only work for people who can reach the Core.
 - **[Chip 1](../shared.md#invio-da5a7d8c)** Invio
 - **[Chip 2](../shared.md#alternative-to-freshbooks-56bf74d1)** alternative to FreshBooks
-- **Before** ✎ Repair invoices were built in FreshBooks, and each bike's history lived in a separate notebook.
-- **After** ✎ Invio keeps the invoices on the Core. Takumi prints each one for the customer at the counter.
-- **Step 1** ✎ Open the day's repair tags
-- **Step 2** ✎ Raise one invoice for each bike
-- **Step 3** ✎ Print it for the customer
-- **Fact** ✎ Invio creates and shares invoices, with client links for people who can reach your Core.
+- **Before** ✎ Repair invoices were made in FreshBooks, while each bike's history stayed in a separate notebook.
+- **After** ✎ Invio stores each invoice on the Core. Takumi prints it for the customer at the counter.
+- **Step 1** ✎ Read the day's repair tags
+- **Step 2** ✎ Create an invoice for each repaired bike
+- **Step 3** ✎ Print the invoice for the customer
+- **Fact** ✎ Invio creates invoices and client links. A customer can open a link only if they can reach the Core.
 
-#### 17 · Takumi · 3:44–3:55
+#### 17 · Takumi · 3:43–3:55
 
-`nook-tags` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=corner-penthouse&family=voss&beat=nook-tags) · Camera on ladder shelf · Caption at 3:45 · Arrives at 3:45 · Office
+`nook-tags` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=corner-penthouse&family=voss&beat=nook-tags) · Camera on ladder shelf · Caption at 3:44 · Arrives at 3:45 · Office
 
 - **Headline** ✎ A due date on every repair
 - **Caption** ✎ Each repair gets a task in Vikunja on the Core with the pick-up date. When a customer calls, Takumi reads the date from the list.
+- **Note** ✎ Reminder delivery needs a configured channel.
 - **[Chip 1](../shared.md#vikunja-7359a444)** Vikunja
 - **[Chip 2](../shared.md#alternative-to-todoist-1aaf6431)** alternative to Todoist
-- **Before** ✎ Repair dates lived on paper tags and in Takumi's head, and a late bike was noticed when the customer called.
-- **After** ✎ Vikunja keeps each repair as a task with a due date and a reminder on the Core.
-- **Step 1** ✎ Add a task for each bike
-- **Step 2** ✎ Set the pick-up date as the due date
-- **Step 3** ✎ Tick it off when the bike goes home
-- **[Fact](../shared.md#vikunja-gives-you-lists-boards-and-cal-755daa44)** Vikunja gives you lists, boards and calendars for tasks, with reminders and recurring jobs.
+- **Before** ✎ Pickup dates lived on paper tags and in Takumi's memory. An overdue repair became clear when its customer called.
+- **After** ✎ Each repair has a Vikunja task on the Core with its pickup date. Takumi can read that date back when a customer calls.
+- **Step 1** ✎ Create a task for each bike repair
+- **Step 2** ✎ Set its pickup date and any reminder
+- **Step 3** ✎ Mark it complete when the bike goes home
+- **Fact** ✎ Vikunja organizes tasks in lists, boards and calendars, with configurable due dates, reminders and recurring tasks.
 
-#### 18 · Takumi · 3:55–4:06
+#### 18 · Takumi · 3:55–4:07
 
-`nook-warranty` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=corner-penthouse&family=voss&beat=nook-warranty) · Camera on ladder shelf · Caption at 3:57 · Arrives at 3:57 · Office
+`nook-warranty` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=corner-penthouse&family=voss&beat=nook-warranty) · Camera on ladder shelf · Caption at 3:57 · Arrives at 3:58 · Office
 
 - **Headline** ✎ Is the frame under warranty?
 - **Caption** ✎ A customer calls about a bike frame. Takumi opens the warranty card he scanned into Papra and checks the date on the receipt beside it.
 - **[Chip 1](../shared.md#papra-fbb07850)** Papra
 - **[Chip 2](../shared.md#alternative-to-evernote-ca75ad69)** alternative to Evernote
-- **Before** ✎ Warranty cards went into a shoebox, and the scans of them sat in Evernote under no heading anyone remembered.
-- **After** ✎ Papra archives each card with its receipt on the Core, so the right one turns up while the customer is still on the line.
-- **Step 1** ✎ Scan the card when the bike is sold
-- **Step 2** ✎ File it beside the receipt in Papra
-- **Step 3** ✎ Find it when the customer calls
-- **[Fact](../shared.md#papra-archives-the-receipts-warranties-91d47946)** Papra archives the receipts, warranties and contracts you rarely look at, until you need them.
+- **Before** ✎ The shop kept paper warranties in a shoebox and scans in Evernote, where the right heading was hard to remember.
+- **After** ✎ Papra holds each scanned warranty card with its receipt on the Core. Takumi retrieves both and checks the dates during the customer's call.
+- **Step 1** ✎ Scan the warranty card after a bike sale
+- **Step 2** ✎ Keep its receipt with the card in Papra
+- **Step 3** ✎ Find both documents and check the dates
+- **Fact** ✎ Papra archives receipts, warranties and contracts for later retrieval. Takumi reads the documents to answer the customer's question.
 
-#### 19 · Takumi · 4:06–4:24
+#### 19 · Takumi · 4:07–4:24
 
-`nook-order` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=corner-penthouse&family=voss&beat=nook-order) · Camera on writing desk · Caption at 4:09 · Arrives at 4:09 · Office
+`nook-order` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=corner-penthouse&family=voss&beat=nook-order) · Camera on writing desk · Caption at 4:09 · Arrives at 4:10 · Office
 
-- **Headline** ✎ Matcha names the product photos
-- **Caption** ✎ Matcha renames the week's product photos by part number, using the list Takumi typed. Takumi checks the folders before the shop's listing goes up.
+- **Headline** ✎ Takumi checks the photo names
+- **Caption** ✎ Takumi gives OpenClaw original filenames and matching part numbers for one folder. He checks the naming plan, renames the files and checks each before listing.
 - **[Chip 1](../shared.md#openclaw-a7b90ee8)** OpenClaw
-- **Dialogue · Matcha** ✎ The photos are renamed and sorted. Please check a few before you list them.
-- **Before** ✎ Photos from the shop's phone arrived with camera numbers for names, and each one was renamed by hand.
-- **After** ✎ Matcha renames each photo from Takumi's list and moves it to the right folder. He checks the folders before anything goes online.
-- **Step 1** ✎ Type the list of part numbers
-- **Step 2** ✎ Ask Matcha for a naming plan for the photos
-- **Step 3** ✎ Check the folders, then list the parts
-- **[Fact](../shared.md#openclaw-is-an-agent-with-browser-auto-533348a8)** OpenClaw is an agent with browser automation and tool use, running in a sandboxed app on your Core.
+- **Dialogue · Agent** ✎ The naming plan is ready. Please check every pair before renaming the files.
+- **Before** ✎ The shop's photos kept camera filenames, and Takumi worked through the product numbers before renaming them.
+- **After** ✎ OpenClaw proposes names from Takumi's filenames and matching part numbers. He approves the plan, renames the files and checks each result before listing.
+- **Step 1** ✎ Pair each original filename with its part number
+- **Step 2** ✎ Ask for a naming plan and check every proposed name
+- **Step 3** ✎ Rename the files and check every result before listing
+- **Fact** ✎ OpenClaw prepares a naming plan from the filenames and part numbers Takumi supplies. He applies and checks the changes.
 
 ### Chapter 5
 
 - **Chapter title** ✎ Anouk's room
 
-#### 20 · Anouk · 4:24–4:45
+#### 20 · Anouk · 4:24–4:44
 
 `room-quests` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=corner-penthouse&family=voss&beat=room-quests) · Camera on room · Caption at 4:35 · Arrives at 4:36 · Bedroom
 
-- **Headline** ✎ Anouk turns revision into quests
-- **Caption** ✎ Anouk makes a quest in Habitica for each mock exam topic. From her bed, she ticks off the topics she's covered and checks her level.
+- **Headline** ✎ Study topics, game progress
+- **Caption** ✎ Anouk adds a To-Do in Habitica for each practice exam topic. From her bed, she marks topics complete and checks her level.
 - **[Chip 1](../shared.md#habitica-8ec2f603)** Habitica
 - **[Chip 2](../shared.md#alternative-to-habitify-e6862504)** alternative to Habitify
-- **Before** ✎ Anouk logged her revision habits in Habitify.
-- **After** ✎ Anouk keeps her revision quests in Habitica on the Core. She checks her level at the end of the week.
-- **Step 1** ✎ Add a quest for each mock-exam topic
-- **Step 2** ✎ Tick the topic off when it is done
-- **Step 3** ✎ Check the level on Sunday
-- **[Fact](../shared.md#habitica-turns-habits-and-chores-into-3accd34d)** Habitica turns habits and chores into a game with levels and quests.
+- **Before** ✎ Anouk used Habitify to record her study habits.
+- **After** ✎ Anouk keeps exam topics as Habitica To-Dos on the Core. She checks off completed work and reviews her level on Sunday.
+- **Step 1** ✎ Add a To-Do for each practice exam topic
+- **Step 2** ✎ Mark the topic complete after studying it
+- **Step 3** ✎ Review the level at the end of the week
+- **Fact** ✎ Habitica uses Habits, Dailies and To-Dos for tasks; completed work earns game rewards.
 
-#### 21 · Anouk · 4:45–4:55
+#### 21 · Anouk · 4:44–4:55
 
-`room-subscriptions` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=corner-penthouse&family=voss&beat=room-subscriptions) · Camera on room · Caption at 4:47 · Arrives at 4:47 · Bedroom
+`room-subscriptions` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=corner-penthouse&family=voss&beat=room-subscriptions) · Camera on room · Caption at 4:46 · Arrives at 4:46 · Bedroom
 
 - **Headline** ✎ Reminders before each renewal
-- **Caption** ✎ Anouk lists her game and music subscriptions in Wallos. A reminder arrives before each renewal, and she decides whether to keep it.
+- **Caption** ✎ Anouk records her game and music subscriptions and renewal dates in Wallos. A reminder helps her decide what to keep before each renewal.
+- **Note** ✎ Reminders need a configured notification channel.
 - **[Chip 1](../shared.md#wallos-f7e32d46)** Wallos
 - **[Chip 2](../shared.md#alternative-to-rocket-money-1d61c4e9)** alternative to Rocket Money
-- **Before** ✎ Rocket Money listed Anouk's subscriptions, and each renewal still came as a surprise.
-- **After** ✎ Wallos lists every subscription Anouk pays for on the Core and reminds her before each one renews.
-- **Step 1** ✎ Add each subscription and its date
-- **[Step 2](../shared.md#read-the-reminder-before-the-date-f642af2e)** Read the reminder before the date
-- **Step 3** ✎ Decide whether to keep it
-- **Fact** ✎ Wallos tracks every subscription you pay for and sends a reminder before it renews.
+- **Before** ✎ Anouk's subscriptions were listed in Rocket Money, but she still lost track of some renewal dates.
+- **After** ✎ Anouk enters subscription dates in Wallos on the Core and configures reminders. She reviews them before deciding which subscriptions to keep.
+- **Step 1** ✎ Enter each subscription and renewal date
+- **Step 2** ✎ Choose and configure a reminder delivery channel
+- **Step 3** ✎ Read reminders and decide what to keep
+- **Fact** ✎ Wallos tracks entered subscriptions and renewal dates and can send reminders through a configured channel.
 
 ### Chapter 6
 
 - **Chapter title** ✎ Esperanza's standing desk
 
-#### 22 · Esperanza · 4:55–5:14
+#### 22 · Esperanza · 4:55–5:13
 
-`office-letter` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=corner-penthouse&family=voss&beat=office-letter) · Camera on standing desk · Caption at 5:04 · Arrives at 5:04 · Office
+`office-letter` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=corner-penthouse&family=voss&beat=office-letter) · Camera on standing desk · Caption at 5:03 · Arrives at 5:04 · Office
 
 - **Headline** ✎ The supplier letter, redrafted
 - **Caption** ✎ Esperanza redrafts the shop's supplier letter in ONLYOFFICE Desktop Editors on the Core, at the standing desk. Takumi reads the final copy there before it goes.
 - **[Chip 1](../shared.md#onlyoffice-desktop-editors-20e6fb4f)** ONLYOFFICE Desktop Editors
 - **[Chip 2](../shared.md#alternative-to-microsoft-office-0bca5616)** alternative to Microsoft Office
-- **Before** ✎ Letters were redrafted in Microsoft Office on two laptops, and the latest version was whichever one was saved last.
-- **After** ✎ ONLYOFFICE Desktop Editors opens the letter in a browser session from the Core, so there is one copy to redraft.
-- **Step 1** ✎ Open the letter in the browser session
-- **Step 2** ✎ Redraft the paragraphs she wants changed
-- **Step 3** ✎ Save it for Takumi to read
-- **Fact** ✎ ONLYOFFICE Desktop Editors writes documents, spreadsheets and slides with a full office suite in your browser.
+- **Before** ✎ The supplier letter had separate Microsoft Office copies on two laptops, making the current draft harder to identify.
+- **After** ✎ ONLYOFFICE Desktop Editors opens the saved letter in a browser session from the Core. Esperanza redrafts it, then saves it for Takumi.
+- **Step 1** ✎ Open the saved letter in the browser session
+- **Step 2** ✎ Redraft the paragraphs she wants to change
+- **Step 3** ✎ Save the draft for Takumi's review
+- **Fact** ✎ ONLYOFFICE Desktop Editors provides document, spreadsheet and presentation tools through a browser-accessed desktop session.
 
-#### 23 · Esperanza · 5:14–5:26
+#### 23 · Esperanza · 5:13–5:24
 
-`office-bundle` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=corner-penthouse&family=voss&beat=office-bundle) · Camera on room · Caption at 5:16 · Arrives at 5:16 · Office
+`office-bundle` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=corner-penthouse&family=voss&beat=office-bundle) · Camera on room · Caption at 5:15 · Arrives at 5:15 · Office
 
 - **Headline** ✎ The exhibits go in her order
-- **Caption** ✎ The evening before a filing, Esperanza lays the paper index on the standing desk. She merges the exhibit PDFs in Stirling-PDF in the order she set.
+- **Caption** ✎ Before tomorrow's filing, Esperanza merges exhibit PDFs in Stirling-PDF following her paper index. At the standing desk, she checks the finished bundle against it.
 - **[Chip 1](../shared.md#stirling-pdf-ebd60128)** Stirling-PDF
 - **[Chip 2](../shared.md#alternative-to-smallpdf-6c67f93c)** alternative to Smallpdf
-- **Before** ✎ Loose exhibit PDFs went through Smallpdf to become one bundle, in whatever order they were uploaded.
-- **After** ✎ Stirling-PDF merges the exhibits on the Core, in the order of the paper index laid beside the keyboard.
-- **Step 1** ✎ Lay the paper index on the desk
-- **Step 2** ✎ Add each PDF in the index order
-- **Step 3** ✎ Merge them into one bundle
-- **[Fact](../shared.md#stirling-pdf-merges-splits-compresses-d38ab224)** Stirling-PDF merges, splits, compresses and converts PDFs on your own Core.
+- **Before** ✎ Exhibit PDFs went through Smallpdf as separate uploads before Esperanza assembled the bundle.
+- **After** ✎ Stirling-PDF merges the exhibits on the Core in her index order. Esperanza checks the completed bundle against the index.
+- **Step 1** ✎ Lay the paper index beside the keyboard
+- **Step 2** ✎ Merge the PDFs in the index's order
+- **Step 3** ✎ Check the finished bundle against the index
+- **Fact** ✎ Stirling-PDF merges, splits, compresses and converts PDFs. Esperanza sets the order and checks the resulting bundle.
 
-#### 24 · Esperanza · 5:26–5:40
+#### 24 · Esperanza · 5:24–5:35
 
-`office-folders` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=corner-penthouse&family=voss&beat=office-folders) · Camera on ladder shelf · Caption at 5:29 · Arrives at 5:30 · Office
+`office-folders` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=corner-penthouse&family=voss&beat=office-folders) · Camera on ladder shelf · Caption at 5:27 · Arrives at 5:28 · Office
 
 - **Headline** ✎ One Nextcloud, two folders
-- **Caption** ✎ The practice keeps its client folders in Nextcloud on the Core, and the shop keeps its papers in another folder. Esperanza opens hers beside the ladder shelf.
+- **Caption** ✎ Esperanza opens the practice's client folder in Nextcloud beside the ladder shelf. The shop's papers have a separate folder.
+- **Note** ✎ Nextcloud users and folder permissions control access.
 - **[Chip 1](../shared.md#nextcloud-337128aa)** Nextcloud
 - **[Chip 2](../shared.md#alternative-to-dropbox-8cfeb00e)** alternative to Dropbox
-- **Before** ✎ The practice's client folders sat in Dropbox, and the shop's papers shared the same sign-in.
-- **After** ✎ Nextcloud keeps the client folders on the Core, and the shop's papers sit in a folder of their own.
-- **[Step 1](../shared.md#create-a-folder-for-each-client-e38f4c37)** Create a folder for each client
-- **Step 2** ✎ Keep the shop's papers in their own folder
-- **Step 3** ✎ Open a client's folder beside the shelf
-- **[Fact](../shared.md#nextcloud-keeps-your-files-calendar-an-3b754d31)** Nextcloud keeps your files, calendar and contacts on your own Core, synced to your devices.
+- **Before** ✎ The practice stored client files in Dropbox, while shop papers used the same sign-in.
+- **After** ✎ Nextcloud holds separate practice and shop folders. Different accounts and sharing permissions determine who can open them.
+- **Step 1** ✎ Create separate practice and shop folders
+- **Step 2** ✎ Check which Nextcloud users can open each folder
+- **Step 3** ✎ Open the client's folder and confirm who has access
+- **Fact** ✎ Nextcloud can store and sync files. Access depends on accounts and configured sharing permissions.
 
 ### Chapter 7
 
 - **Chapter title** ✎ Yara's room
 
-#### 25 · Yara · 5:40–5:59
+#### 25 · Yara · 5:35–5:54
 
-`yara-essay` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=corner-penthouse&family=voss&beat=yara-essay) · Camera on headboard bed · Caption at 5:50 · Arrives at 5:50 · Bedroom
+`yara-essay` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=corner-penthouse&family=voss&beat=yara-essay) · Camera on headboard bed · Caption at 5:45 · Arrives at 5:45 · Bedroom
 
 - **Headline** ✎ Yara plans her history essay
 - **Caption** ✎ Yara gives each cause its own note on a tldraw board. She moves the notes around until she knows which point to make first.
+- **Note** ✎ License requirements depend on the hostname and deployed build.
 - **[Chip 1](../shared.md#tldraw-c5c4f383)** tldraw
 - **[Chip 2](../shared.md#alternative-to-miro-b4b46550)** alternative to Miro
-- **Before** ✎ Yara planned her essays on sticky notes that curled and fell off the wall.
-- **After** ✎ tldraw keeps the notes on an infinite board on the Core, so she can drag them into a new order.
-- **Step 1** ✎ Add a note for each cause
-- **Step 2** ✎ Drag the notes into order
-- **Step 3** ✎ Write the essay from the board
-- **[Fact](../shared.md#tldraw-is-a-shared-whiteboard-on-an-in-01138ed5)** tldraw is a shared whiteboard on an infinite canvas.
+- **Before** ✎ Yara's paper essay notes curled at the edges and came loose from the wall.
+- **After** ✎ Yara keeps essay notes on a tldraw board on the Core. She moves the causes around to plan her argument.
+- **Step 1** ✎ Make a note for each cause
+- **Step 2** ✎ Arrange the notes into the argument's order
+- **Step 3** ✎ Use the board to guide the essay
+- **Fact** ✎ This tldraw package can keep board files on the Core. Its hostname and deployed build affect applicable licensing requirements.
 
-#### 26 · Yara · 5:59–6:09
+#### 26 · Yara · 5:54–6:07
 
-`yara-slides` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=corner-penthouse&family=voss&beat=yara-slides) · Camera on room · Caption at 6:00 · Arrives at 6:00 · Bedroom
+`yara-slides` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=corner-penthouse&family=voss&beat=yara-slides) · Camera on room · Caption at 5:55 · Arrives at 5:55 · Bedroom
 
 - **Headline** ✎ Two laptops, one set of slides
-- **Caption** ✎ Yara and Anouk open the same slides in Collabora Online from two laptops. Each edit shows in the other's tab as it happens.
+- **Caption** ✎ Yara and Anouk open their shared slides in Collabora Online through the connected document host. They edit from two laptops and read the talk through together.
+- **Note** ✎ Coediting needs a configured document host and shared access to the file.
 - **[Chip 1](../shared.md#collabora-online-7540b096)** Collabora Online
 - **[Chip 2](../shared.md#alternative-to-google-workspace-5b198117)** alternative to Google Workspace
-- **Before** ✎ The class talk's slides were built in Google Workspace and passed back and forth by message.
-- **After** ✎ Collabora Online opens one file from the Core in both browsers. Yara and Anouk edit the same slides together.
-- **Step 1** ✎ Open the slides from the Core
-- **Step 2** ✎ Split the talk between the two laptops
-- **Step 3** ✎ Read it through before Monday
-- **Fact** ✎ Collabora Online edits documents, spreadsheets and presentations together in the browser.
+- **Before** ✎ Yara and Anouk worked on their class slides in Google Workspace and passed versions back and forth by message.
+- **After** ✎ With the document host connected, Collabora Online opens the same slides for both laptops. Yara and Anouk edit together and review the talk.
+- **Step 1** ✎ Open the shared slides through the configured document host
+- **Step 2** ✎ Edit each person's part from their own laptop
+- **Step 3** ✎ Read the complete talk together before Monday
+- **Fact** ✎ Collabora Online coedits documents through a connected document host. Sharing permissions determine who can open and edit the file.
 
 ### Chapter 8
 
 - **[Chapter title](../shared.md#out-on-the-terrace-c3441297)** Out on the terrace
 
-#### 27 · Yara · 6:09–6:20
+#### 27 · Yara · 6:07–6:18
 
-`terrace-read` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=corner-penthouse&family=voss&beat=terrace-read) · Camera on loungers · Caption at 6:09 · Film cut
+`terrace-read` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=corner-penthouse&family=voss&beat=terrace-read) · Camera on loungers · Caption at 6:08 · Film cut
 
 - **Headline** ✎ Book club out on the terrace
-- **Caption** ✎ Yara's book club picks a novel as an ebook. She keeps it in BookLore on the Core and reads it on the terrace.
+- **Caption** ✎ Yara imports a compatible ebook file for her book club's novel into BookLore on the Core. She reads it on the terrace.
 - **[Note](../shared.md#booklore-fetches-covers-and-details-fr-4bb0e7d0)** BookLore fetches covers and details from outside.
 - **[Chip 1](../shared.md#booklore-c484f328)** BookLore
 - **[Chip 2](../shared.md#alternative-to-apple-books-7c863a32)** alternative to Apple Books
-- **Before** ✎ Yara's book club reads were bought in Apple Books, and the library stayed inside that one app.
-- **After** ✎ BookLore keeps the ebook in a library on the Core and opens it in a browser, so Yara reads wherever the home Wi-Fi reaches.
-- **Step 1** ✎ Add the ebook to the family library
-- **Step 2** ✎ Open it in a browser on her laptop
-- **Step 3** ✎ Read it out on the terrace
-- **[Fact](../shared.md#booklore-manages-and-reads-books-comic-3174761a)** BookLore manages and reads books, comics and PDFs, with automatic covers and metadata.
+- **Before** ✎ Yara kept earlier book club purchases in her Apple Books library.
+- **After** ✎ Yara imports a compatible ebook file into BookLore's Core library and reads it in her browser wherever the home Wi-Fi reaches.
+- **Step 1** ✎ Import a compatible ebook file she can use
+- **Step 2** ✎ Open the book in her laptop's browser
+- **Step 3** ✎ Continue reading on the terrace over home Wi-Fi
+- **Fact** ✎ BookLore manages and reads compatible ebooks, comics and PDFs. Cover and metadata lookups can contact outside services.
 
 ### Chapter 9
 
 - **[Chapter title](../shared.md#your-turn-f2d14573)** Your turn
 
-#### 28 · Family · 6:20–6:29
+#### 28 · Family · 6:18–6:27
 
-`outro-street` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=corner-penthouse&family=voss&beat=outro-street) · Camera on street · Caption at 6:20 · Film cut
+`outro-street` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=corner-penthouse&family=voss&beat=outro-street) · Camera on street · Caption at 6:19 · Film cut
 
 - **Headline** ✎ Two businesses and two teenagers
 - **Caption** ✎ The Companion Core upstairs holds Takumi's invoices, Esperanza's client folders and the slides Yara and Anouk made together.
 
 ## Closing
 
-- **Closing line** ✎ A practice, a shop and two sets of homework can live on one Companion Core. Browse the Companion Hub store and pick your first apps.
+- **Closing line** ✎ Explore Companion Core for your practice, bike shop and family schoolwork at home.
 - **[Button](../shared.md#core-cta)** See Companion Core
 
 https://ci.computer/core
@@ -502,12 +504,12 @@ https://ci.computer/core
 
 - 0:00 · Stop 03 · The Core wakes on the console
 - 0:08 · Stop 04 · Takumi joins from his phone
-- 0:16 · Stop 06 · Paprika says hello
+- 0:16 · Stop 06 · Esperanza sends a first message
 - 0:29 · Stop 10 · The match starts on the sofa
-- 0:42 · Stop 15 · Esperanza checks the summary
-- 0:53 · Stop 16 · Invoicing the repairs
-- 1:06 · Stop 27 · Book club out on the terrace
-- 1:17 · Stop 28 · Two businesses and two teenagers
+- 0:43 · Stop 15 · Esperanza checks the summary
+- 0:54 · Stop 16 · Invoicing the repairs
+- 1:07 · Stop 27 · Book club out on the terrace
+- 1:18 · Stop 28 · Two businesses and two teenagers
 
 ## Social videos
 
@@ -519,6 +521,9 @@ Current short scripts from the tour. Previously rendered videos may have differe
 
 - **Hook** The match starts on the sofa
 - **Caption 1** Anouk's game runs on the Core, and her laptop shows it in a browser tab. She signs in with her own Valve account.
+- **[Note 1](../shared.md#steam-needs-a-valve-account-a-core-may-78b11a41)** Steam needs a Valve account. A Core may lack the graphics power a game wants.
+- **[Caption 1 chip](../shared.md#steam-headless-c8535ac6)** Steam Headless
+- **[Caption 1 chip](../shared.md#alternative-to-geforce-now-1f225b21)** alternative to GeForce Now
 - **[Chip](../shared.md#steam-headless-c8535ac6)** Steam Headless
 - **[Chip](../shared.md#alternative-to-geforce-now-1f225b21)** alternative to GeForce Now
 - **[End card](../shared.md#buy-companion-core-93138143)** Buy Companion Core
@@ -532,10 +537,12 @@ ci.computer/core
 
 ### voss-scene-02-kitchen-draft
 
-16.7s · kitchen-draft
+17.1s · kitchen-draft
 
 - **Hook** Esperanza checks the summary
-- **Caption 1** Paprika drafts a summary of letters from a client folder Esperanza connected to Companion Memory. In the kitchen, Esperanza checks each line against the originals.
+- **Caption 1** Esperanza asks her agent to summarize letters from the client folder she connected to Companion Memory. In the kitchen, she checks every line against the originals.
+- **[Note 1](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
+- **[Caption 1 chip](../shared.md#companion-memory-007f97ae)** Companion Memory
 - **[Chip](../shared.md#companion-memory-007f97ae)** Companion Memory
 - **[End card](../shared.md#download-companion-9135e363)** Download Companion
 
@@ -552,6 +559,9 @@ ci.computer/download
 
 - **Hook** Invoicing the repairs
 - **Caption 1** Takumi used FreshBooks for bike repairs. At his desk, he turns today’s repair tags into invoices with Invio on his Core.
+- **Note 1** Client links only work for people who can reach the Core.
+- **[Caption 1 chip](../shared.md#invio-da5a7d8c)** Invio
+- **[Caption 1 chip](../shared.md#alternative-to-freshbooks-56bf74d1)** alternative to FreshBooks
 - **[Chip](../shared.md#invio-da5a7d8c)** Invio
 - **[Chip](../shared.md#alternative-to-freshbooks-56bf74d1)** alternative to FreshBooks
 - **[End card](../shared.md#buy-companion-core-93138143)** Buy Companion Core
@@ -565,10 +575,13 @@ ci.computer/core
 
 ### voss-scene-04-terrace-read
 
-15.9s · terrace-read
+15.5s · terrace-read
 
 - **Hook** Book club out on the terrace
-- **Caption 1** Yara's book club picks a novel as an ebook. She keeps it in BookLore on the Core and reads it on the terrace.
+- **Caption 1** Yara imports a compatible ebook file for her book club's novel into BookLore on the Core. She reads it on the terrace.
+- **[Note 1](../shared.md#booklore-fetches-covers-and-details-fr-4bb0e7d0)** BookLore fetches covers and details from outside.
+- **[Caption 1 chip](../shared.md#booklore-c484f328)** BookLore
+- **[Caption 1 chip](../shared.md#alternative-to-apple-books-7c863a32)** alternative to Apple Books
 - **[Chip](../shared.md#booklore-c484f328)** BookLore
 - **[Chip](../shared.md#alternative-to-apple-books-7c863a32)** alternative to Apple Books
 - **[End card](../shared.md#download-companion-9135e363)** Download Companion
@@ -582,10 +595,13 @@ ci.computer/download
 
 ### voss-scene-05-living-playlist
 
-18.3s · living-playlist
+17.5s · living-playlist
 
 - **Hook** Concept art by the hearth
-- **Caption 1** By the hearth, Anouk feeds a character description into a ComfyUI pipeline on the Core. Three sketches come back, and she redraws the best one in her game notes.
+- **Caption 1** By the hearth, Anouk enters a character description into her configured ComfyUI workflow on the Core. She redraws her favorite of three sketches in her game notes.
+- **Note 1** Needs compatible GPU access, model files and a configured local workflow.
+- **[Caption 1 chip](../shared.md#comfyui-a96e259b)** ComfyUI
+- **[Caption 1 chip](../shared.md#alternative-to-midjourney-293ead20)** alternative to Midjourney
 - **[Chip](../shared.md#comfyui-a96e259b)** ComfyUI
 - **[Chip](../shared.md#alternative-to-midjourney-293ead20)** alternative to Midjourney
 - **[End card](../shared.md#buy-companion-core-93138143)** Buy Companion Core
@@ -603,6 +619,9 @@ ci.computer/core
 
 - **Hook** Spring service reminders
 - **Caption 1** Takumi uses Keila to write a spring reminder for customers whose bikes are due for a service. He sends it through an outside mail provider.
+- **[Note 1](../shared.md#delivery-depends-on-the-mail-provider-3b8a8082)** Delivery depends on the mail provider.
+- **[Caption 1 chip](../shared.md#keila-9db9bf1b)** Keila
+- **[Caption 1 chip](../shared.md#alternative-to-mailchimp-3e30848b)** alternative to Mailchimp
 - **[Chip](../shared.md#keila-9db9bf1b)** Keila
 - **[Chip](../shared.md#alternative-to-mailchimp-3e30848b)** alternative to Mailchimp
 - **[End card](../shared.md#download-companion-9135e363)** Download Companion
@@ -620,6 +639,8 @@ ci.computer/download
 
 - **Hook** Takumi plans the parts order
 - **Caption 1** Takumi counts inner tubes and brake pads at the shop on Friday. Back in the kitchen, he enters the counts in Grist for Saturday's order.
+- **[Caption 1 chip](../shared.md#grist-05e7a904)** Grist
+- **[Caption 1 chip](../shared.md#alternative-to-airtable-c1af3c42)** alternative to Airtable
 - **[Chip](../shared.md#grist-05e7a904)** Grist
 - **[Chip](../shared.md#alternative-to-airtable-c1af3c42)** alternative to Airtable
 - **[End card](../shared.md#buy-companion-core-93138143)** Buy Companion Core
@@ -637,6 +658,9 @@ ci.computer/core
 
 - **Hook** Two lines to rewrite
 - **Caption 1** At the breakfast bar, Yara types her Spanish paragraph into LibreTranslate. Reading the English translation back, she spots two lines to rewrite.
+- **Note 1** Needs the required language models downloaded to the Core.
+- **[Caption 1 chip](../shared.md#libretranslate-3c04e287)** LibreTranslate
+- **[Caption 1 chip](../shared.md#alternative-to-deepl-e2f0f9f3)** alternative to DeepL
 - **[Chip](../shared.md#libretranslate-3c04e287)** LibreTranslate
 - **[Chip](../shared.md#alternative-to-deepl-e2f0f9f3)** alternative to DeepL
 - **[End card](../shared.md#download-companion-9135e363)** Download Companion
@@ -654,6 +678,9 @@ ci.computer/download
 
 - **Hook** A due date on every repair
 - **Caption 1** Each repair gets a task in Vikunja on the Core with the pick-up date. When a customer calls, Takumi reads the date from the list.
+- **Note 1** Reminder delivery needs a configured channel.
+- **[Caption 1 chip](../shared.md#vikunja-7359a444)** Vikunja
+- **[Caption 1 chip](../shared.md#alternative-to-todoist-1aaf6431)** alternative to Todoist
 - **[Chip](../shared.md#vikunja-7359a444)** Vikunja
 - **[Chip](../shared.md#alternative-to-todoist-1aaf6431)** alternative to Todoist
 - **[End card](../shared.md#buy-companion-core-93138143)** Buy Companion Core
@@ -671,6 +698,8 @@ ci.computer/core
 
 - **Hook** Is the frame under warranty?
 - **Caption 1** A customer calls about a bike frame. Takumi opens the warranty card he scanned into Papra and checks the date on the receipt beside it.
+- **[Caption 1 chip](../shared.md#papra-fbb07850)** Papra
+- **[Caption 1 chip](../shared.md#alternative-to-evernote-ca75ad69)** alternative to Evernote
 - **[Chip](../shared.md#papra-fbb07850)** Papra
 - **[Chip](../shared.md#alternative-to-evernote-ca75ad69)** alternative to Evernote
 - **[End card](../shared.md#download-companion-9135e363)** Download Companion
@@ -686,10 +715,11 @@ ci.computer/download
 
 ### Ad · Esperanza
 
-kitchen-draft · 16.666666666666668s
+kitchen-draft · 17.066666666666666s
 
 - **Hook** Esperanza checks the summary
-- **Caption 1** Paprika drafts a summary of letters from a client folder Esperanza connected to Companion Memory. In the kitchen, Esperanza checks each line against the originals.
+- **Caption 1** Esperanza asks her agent to summarize letters from the client folder she connected to Companion Memory. In the kitchen, she checks every line against the originals.
+- **[On-card note](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
 - **[Chip](../shared.md#companion-memory-007f97ae)** Companion Memory
 - **[Button](../shared.md#core-cta)** See Companion Core
 
@@ -706,6 +736,7 @@ nook-invoice · 15.066666666666666s
 
 - **Hook** Invoicing the repairs
 - **Caption 1** Takumi used FreshBooks for bike repairs. At his desk, he turns today’s repair tags into invoices with Invio on his Core.
+- **On-card note** Client links only work for people who can reach the Core.
 - **[Chip](../shared.md#invio-da5a7d8c)** Invio
 - **[Chip](../shared.md#alternative-to-freshbooks-56bf74d1)** alternative to FreshBooks
 - **[Button](../shared.md#core-cta)** See Companion Core
@@ -723,6 +754,7 @@ living-game · 15.866666666666667s
 
 - **Hook** The match starts on the sofa
 - **Caption 1** Anouk's game runs on the Core, and her laptop shows it in a browser tab. She signs in with her own Valve account.
+- **[On-card note](../shared.md#steam-needs-a-valve-account-a-core-may-78b11a41)** Steam needs a Valve account. A Core may lack the graphics power a game wants.
 - **[Chip](../shared.md#steam-headless-c8535ac6)** Steam Headless
 - **[Chip](../shared.md#alternative-to-geforce-now-1f225b21)** alternative to GeForce Now
 - **[Button](../shared.md#core-cta)** See Companion Core
@@ -736,10 +768,11 @@ https://ci.computer/core
 
 ### Ad · Yara
 
-terrace-read · 15.866666666666667s
+terrace-read · 15.466666666666667s
 
 - **Hook** Book club out on the terrace
-- **Caption 1** Yara's book club picks a novel as an ebook. She keeps it in BookLore on the Core and reads it on the terrace.
+- **Caption 1** Yara imports a compatible ebook file for her book club's novel into BookLore on the Core. She reads it on the terrace.
+- **[On-card note](../shared.md#booklore-fetches-covers-and-details-fr-4bb0e7d0)** BookLore fetches covers and details from outside.
 - **[Chip](../shared.md#booklore-c484f328)** BookLore
 - **[Chip](../shared.md#alternative-to-apple-books-7c863a32)** alternative to Apple Books
 - **[Button](../shared.md#core-cta)** See Companion Core

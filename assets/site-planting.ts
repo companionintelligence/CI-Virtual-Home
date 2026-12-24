@@ -136,7 +136,7 @@ export const WATER_SHAPES = ['rect', 'lap', 'kidney', 'free', 'round', 'poly', '
 export type Water = { poly: P2[]; rim: number; depth: number; dark: boolean; shape: string };
 export const isShapedWater = (s: any) => (s.type === 'pool' && (s.shape !== undefined || s.coping !== undefined || Array.isArray(s.poly))) || s.type === 'rill' || s.type === 'channel';
 export function waterOutline(s: any, index: number, seed: string, groundAt: (x: number, z: number) => number = () => 0): Water | null {
-  if (!isShapedWater(s)) return null;
+  if (s.enabled === false || !isShapedWater(s)) return null;
   const at: P2 = Array.isArray(s.at) ? [s.at[0], s.at[1]] : Array.isArray(s.poly) && s.poly.length ? centroid(s.poly) : [0, 0], rot = s.rot || 0;
   const rng = mulberry32(fnv1a(`${seed}:site:${index}:${s.type}:outline`));
   let poly: P2[], depth = 1.4, dark = false, shape = s.type === 'pool' ? (WATER_SHAPES.includes(s.shape) ? s.shape : Array.isArray(s.poly) ? 'poly' : 'rect') : s.type;
@@ -187,6 +187,7 @@ export function createSiteContext(spec: any): SiteContext {
   const lotRoom = (x: number, z: number) => Math.min(lot.hw - Math.abs(x), lot.hd - Math.abs(z));
   const lineCache = new WeakMap<any, P2[]>(), polyCache = new WeakMap<any, P2[]>();
   const pathLine = (s: any): P2[] => {
+    if (s.enabled === false) return [];
     if (lineCache.has(s)) return lineCache.get(s)!;
     const raw = (s.path || []) as P2[], t = tensionOf(s.smooth);
     let out = t === null ? raw.map(p => [p[0], p[1]] as P2) : smoothLine(raw, t, 0.25);
@@ -201,15 +202,17 @@ export function createSiteContext(spec: any): SiteContext {
     lineCache.set(s, out); return out;
   };
   const terracePoly = (s: any): P2[] => {
+    if (s.enabled === false) return [];
     if (polyCache.has(s)) return polyCache.get(s)!;
     const raw = (s.poly || (Array.isArray(s.at) ? rectPoly(s.at, s.w || 6, s.d || 4, s.rot || 0) : [])) as P2[], t = tensionOf(s.smooth);
     const out = t === null ? raw.map(p => [p[0], p[1]] as P2) : smoothLoop(raw, t, 0.3);
     polyCache.set(s, out); return out;
   };
-  const terraces = site.map((s, i) => ({ s, i })).filter(({ s }) => s.type === 'terrace' && typeof s.y === 'number').map(({ s, i }) => ({ i, y: s.y, poly: terracePoly(s) })).filter(t => t.poly.length >= 3);
+  const terraces = site.map((s, i) => ({ s, i })).filter(({ s }) => s.enabled !== false && s.type === 'terrace' && typeof s.y === 'number').map(({ s, i }) => ({ i, y: s.y, poly: terracePoly(s) })).filter(t => t.poly.length >= 3);
   const groundAt = (x: number, z: number) => terraces.reduce((y, t) => (t.y > y && inPoly(x, z, t.poly) ? t.y : y), 0);
   const hard: SiteContext['hard'] = [];
   site.forEach((s, i) => {
+    if (s.enabled === false) return;
     if (s.type === 'path' && Array.isArray(s.path) && s.path.length >= 2) { hard.push({ i, type: 'path', poly: ribbon(pathLine(s), s.w || 1.0) }); return; }
     if (s.type === 'stair' && Array.isArray(s.from) && Array.isArray(s.to)) { hard.push({ i, type: 'stair', poly: ribbon([[s.from[0], s.from[1]], [s.to[0], s.to[1]]], (s.w || 1.2) + 0.2) }); return; }
     if (isShapedWater(s)) { const w = waterOutline(s, i, spec.id || 'house'); if (w) hard.push({ i, type: s.type, poly: w.poly }); return; }
@@ -228,8 +231,8 @@ export function createSiteContext(spec: any): SiteContext {
   const lookup = (ref: string, type: string) => {
     if (ref === undefined || ref === null) return null;
     const n = Number(ref);
-    if (Number.isInteger(n) && site[n] && site[n].type === type) return { s: site[n], i: n };
-    const i = site.findIndex(s => s.type === type && s.id === ref);
+    if (Number.isInteger(n) && site[n] && site[n].enabled !== false && site[n].type === type) return { s: site[n], i: n };
+    const i = site.findIndex(s => s.enabled !== false && s.type === type && s.id === ref);
     return i >= 0 ? { s: site[i], i } : null;
   };
   return { seed: spec.id || 'house', spec, keepOut, lot, lotRoom, groundAt, pathLine, terracePoly, hard, houseGap, lookup };
@@ -485,6 +488,7 @@ function doorsOn(spec: any): Array<{ side: string; lo: number; hi: number }> {
 export function planPlanting(s: any, index: number, ctx: SiteContext): PlantingPlan {
   const kind = PLANTING_KINDS.includes(s.kind) ? s.kind : 'border';
   const mixName = mixNameOf(s, ctx.spec.lot);
+  if (s.enabled === false) return { mix: mixName, beds: [], plants: [], trees: [], floor: null, bareTarget: 0, own: [] };
   let mix: Mix = MIXES[mixName] || MIXES.cottage;
   if (mixName === 'custom') {
     // { kinds: [...species], weights?: [...] } — the same species on every layer, sorted into layers by height

@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="940" viewBox="0 0 1280 940" role="img" aria-labelledby="title desc"><title id="title">Lake Cabin · Ground Floor · Foyer</title><desc id="desc">Top-down source plan, X east/right and Z south/down, in metres. Red indicates suspected placement review, not proven mesh intersection. Current oriented furniture footprints, actual perimeter/partitions/opening frames, source stairs, and recorded family camera paths with numbered rest stops. Camera labels may be displaced by leader lines; small blue dots mark exact eyes.</desc>
+<defs><clipPath id="viewport"><rect x="42" y="132" width="1196" height="650"/></clipPath><clipPath id="camera-clip"><rect x="388" y="278.5" width="504" height="357" /></clipPath><pattern id="void" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M-2,2 L2,-2 M0,8 L8,0 M6,10 L10,6" stroke="#bcc4c4" stroke-width="1"/></pattern><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8" fill="#766247"/></marker></defs>
+<style>text{font-family:system-ui,Segoe UI,sans-serif;fill:#203e3e} .small{font-size:12px} .meta{font-size:13px;fill:#526967} .boundary{fill:none;stroke:#a8b8b2;stroke-dasharray:4 4;stroke-width:1} .wall{stroke:#2e4544;stroke-linecap:butt} .glass{stroke:#559eab;stroke-linecap:butt} .path{fill:none;stroke:#2a69b8;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;opacity:.85} a:hover text{text-decoration:underline}</style>
+<rect width="1280" height="940" fill="#f7f6ef"/><text x="42" y="35" font-size="12" letter-spacing="2">FEATURED HOME / SOURCE LAYOUT REVIEW</text><text x="42" y="75" font-size="27" font-weight="650">Lake Cabin · Foyer</text><text x="42" y="105" class="meta">Ground Floor (l1), floor Y 0.4 m · 1 footprint labels · 0 suspected findings · 0 recorded camera stops here</text>
+<g clip-path="url(#viewport)">
+<rect x="1438" y="-1107.5" width="1155" height="1638" fill="#e9eee7" stroke="none"/>
+<rect x="346" y="-792.5" width="1134" height="1428" fill="#e9eee7" stroke="none"/>
+<rect x="-1040" y="-1023.5" width="1428" height="1554" fill="#e9eee7" stroke="none"/>
+<rect x="-32" y="-435.5" width="1029" height="714" fill="#f4f4ec" fill-opacity=".25" class="boundary"/>
+<text x="-26" y="-419.5" font-size="12" fill="#789088" opacity=".65">1 · Living Room</text>
+<rect x="892" y="278.5" width="546" height="357" fill="#f4f4ec" fill-opacity=".25" class="boundary"/>
+<text x="898" y="294.5" font-size="12" fill="#789088" opacity=".65">2 · Bath</text>
+<rect x="-1040" y="-204.5" width="1008" height="735" fill="#f4f4ec" fill-opacity=".25" class="boundary"/>
+<text x="-1034" y="-188.5" font-size="12" fill="#789088" opacity=".65">3 · Dining</text>
+<rect x="-1040" y="-1023.5" width="1008" height="819" fill="#f4f4ec" fill-opacity=".25" class="boundary"/>
+<text x="-1034" y="-1007.5" font-size="12" fill="#789088" opacity=".65">4 · Kitchen</text>
+<rect x="-32" y="-792.5" width="1050" height="357" fill="#f4f4ec" fill-opacity=".25" class="boundary"/>
+<text x="-26" y="-776.5" font-size="12" fill="#789088" opacity=".65">5 · Lake Passage</text>
+<rect x="1522" y="-1832" width="1281" height="735" fill="#f4f4ec" fill-opacity=".25" class="boundary"/>
+<text x="1528" y="-1816" font-size="12" fill="#789088" opacity=".65">6 · Lake Deck</text>
+<rect x="1438" y="-1107.5" width="1155" height="903" fill="#f4f4ec" fill-opacity=".25" class="boundary"/>
+<text x="1444" y="-1091.5" font-size="12" fill="#789088" opacity=".65">7 · Lake Hall</text>
+<rect x="1438" y="-204.5" width="1155" height="735" fill="#f4f4ec" fill-opacity=".25" class="boundary"/>
+<text x="1444" y="-188.5" font-size="12" fill="#789088" opacity=".65">8 · Study</text>
+<rect x="997" y="-792.5" width="441" height="1071" fill="#f4f4ec" fill-opacity=".25" class="boundary"/>
+<text x="1003" y="-776.5" font-size="12" fill="#789088" opacity=".65">9 · Stair Hall</text>
+<rect x="388" y="278.5" width="504" height="357" fill="#fffef8" fill-opacity=".75" class="boundary"/>
+<text x="394" y="294.5" font-size="12" fill="#789088" opacity=".65">10 · Foyer</text>
+<polygon points="997,-624.5 1207,-624.5 1207,-288.5 997,-288.5" fill="#e8bb75" fill-opacity=".12" stroke="#b88a4b" stroke-width="1" stroke-dasharray="5 4"><title>Stair foot/arrival clearance envelope, usually 1.6 m</title></polygon>
+<line x1="-1040" y1="530.5" x2="346" y2="530.5" class="wall" stroke-width="33.6" opacity=".8"/>
+<line x1="1480" y1="530.5" x2="2593" y2="530.5" class="wall" stroke-width="33.6" opacity=".8"/>
+<line x1="346" y1="635.5" x2="493" y2="635.5" class="wall" stroke-width="33.6" opacity=".8"/>
+<line x1="829" y1="635.5" x2="1480" y2="635.5" class="wall" stroke-width="33.6" opacity=".8"/>
+<line x1="1438" y1="-1107.5" x2="1532.5" y2="-1107.5" class="wall" stroke-width="33.6" opacity=".8"/>
+<line x1="1742.5" y1="-1107.5" x2="2593" y2="-1107.5" class="wall" stroke-width="33.6" opacity=".8"/>
+<line x1="-1040" y1="-1023.5" x2="388" y2="-1023.5" class="wall" stroke-width="33.6" opacity=".8"/>
+<line x1="388" y1="-792.5" x2="745" y2="-792.5" class="wall" stroke-width="33.6" opacity=".8"/>
+<line x1="1123" y1="-792.5" x2="1438" y2="-792.5" class="wall" stroke-width="33.6" opacity=".8"/>
+<line x1="388" y1="-1023.5" x2="388" y2="-792.5" class="wall" stroke-width="33.6" opacity=".8"/>
+<line x1="1480" y1="530.5" x2="1480" y2="635.5" class="wall" stroke-width="33.6" opacity=".8"/>
+<line x1="2593" y1="-1107.5" x2="2593" y2="530.5" class="wall" stroke-width="33.6" opacity=".8"/>
+<line x1="-1040" y1="-1023.5" x2="-1040" y2="530.5" class="wall" stroke-width="33.6" opacity=".8"/>
+<line x1="346" y1="530.5" x2="346" y2="635.5" class="wall" stroke-width="33.6" opacity=".8"/>
+<line x1="1438" y1="-1107.5" x2="1438" y2="-792.5" class="wall" stroke-width="33.6" opacity=".8"/>
+<line x1="1438" y1="-204.5" x2="1973.5" y2="-204.5" class="wall" stroke-width="29.4" opacity=".8"/>
+<line x1="2162.5" y1="-204.5" x2="2593" y2="-204.5" class="wall" stroke-width="29.4" opacity=".8"/>
+<line x1="1438" y1="-204.5" x2="1438" y2="530.5" class="wall" stroke-width="29.4" opacity=".8"/>
+<line x1="892" y1="278.5" x2="1438" y2="278.5" class="wall" stroke-width="29.4" opacity=".8"/>
+<line x1="892" y1="278.5" x2="892" y2="352" class="wall" stroke-width="29.4" opacity=".8"/>
+<line x1="892" y1="520" x2="892" y2="635.5" class="wall" stroke-width="29.4" opacity=".8"/>
+<line x1="1532.5" y1="-1107.5" x2="1742.5" y2="-1107.5" stroke="#f7f6ef" stroke-width="39.9"/>
+<line x1="1532.5" y1="-1107.5" x2="1742.5" y2="-1107.5" stroke="#80998c" stroke-width="11.55" />
+<line x1="1826.5" y1="-1107.5" x2="2540.5" y2="-1107.5" stroke="#f7f6ef" stroke-width="39.9"/>
+<line x1="1826.5" y1="-1107.5" x2="2540.5" y2="-1107.5" stroke="#418fa4" stroke-width="11.55" />
+<line x1="430" y1="-792.5" x2="682" y2="-792.5" stroke="#f7f6ef" stroke-width="39.9"/>
+<line x1="430" y1="-792.5" x2="682" y2="-792.5" stroke="#418fa4" stroke-width="11.55" />
+<line x1="745" y1="-792.5" x2="1123" y2="-792.5" stroke="#f7f6ef" stroke-width="39.9"/>
+<line x1="745" y1="-792.5" x2="1123" y2="-792.5" stroke="#80998c" stroke-width="11.55" stroke-dasharray="5 3"/>
+<line x1="1154.5" y1="-792.5" x2="1406.5" y2="-792.5" stroke="#f7f6ef" stroke-width="39.9"/>
+<line x1="1154.5" y1="-792.5" x2="1406.5" y2="-792.5" stroke="#418fa4" stroke-width="11.55" />
+<line x1="-583.25" y1="-1023.5" x2="-383.75" y2="-1023.5" stroke="#f7f6ef" stroke-width="39.9"/>
+<line x1="-583.25" y1="-1023.5" x2="-383.75" y2="-1023.5" stroke="#418fa4" stroke-width="11.55" />
+<line x1="-352.25" y1="-1023.5" x2="-152.75" y2="-1023.5" stroke="#f7f6ef" stroke-width="39.9"/>
+<line x1="-352.25" y1="-1023.5" x2="-152.75" y2="-1023.5" stroke="#418fa4" stroke-width="11.55" />
+<line x1="-121.25" y1="-1023.5" x2="78.25" y2="-1023.5" stroke="#f7f6ef" stroke-width="39.9"/>
+<line x1="-121.25" y1="-1023.5" x2="78.25" y2="-1023.5" stroke="#418fa4" stroke-width="11.55" />
+<line x1="-987.5" y1="-1023.5" x2="-714.5" y2="-1023.5" stroke="#f7f6ef" stroke-width="39.9"/>
+<line x1="-987.5" y1="-1023.5" x2="-714.5" y2="-1023.5" stroke="#418fa4" stroke-width="11.55" />
+<line x1="2593" y1="-1044.5" x2="2593" y2="-372.5" stroke="#f7f6ef" stroke-width="39.9"/>
+<line x1="2593" y1="-1044.5" x2="2593" y2="-372.5" stroke="#418fa4" stroke-width="11.55" />
+<line x1="2593" y1="68.5" x2="2593" y2="362.5" stroke="#f7f6ef" stroke-width="39.9"/>
+<line x1="2593" y1="68.5" x2="2593" y2="362.5" stroke="#418fa4" stroke-width="11.55" />
+<line x1="1438" y1="-981.5" x2="1438" y2="-834.5" stroke="#f7f6ef" stroke-width="39.9"/>
+<line x1="1438" y1="-981.5" x2="1438" y2="-834.5" stroke="#418fa4" stroke-width="11.55" />
+<line x1="-1040" y1="-981.5" x2="-1040" y2="-435.5" stroke="#f7f6ef" stroke-width="39.9"/>
+<line x1="-1040" y1="-981.5" x2="-1040" y2="-435.5" stroke="#418fa4" stroke-width="11.55" />
+<line x1="-1040" y1="110.5" x2="-1040" y2="404.5" stroke="#f7f6ef" stroke-width="39.9"/>
+<line x1="-1040" y1="110.5" x2="-1040" y2="404.5" stroke="#418fa4" stroke-width="11.55" />
+<line x1="493" y1="635.5" x2="829" y2="635.5" stroke="#f7f6ef" stroke-width="39.9"/>
+<line x1="493" y1="635.5" x2="829" y2="635.5" stroke="#80998c" stroke-width="11.55" />
+<line x1="1186" y1="635.5" x2="1312" y2="635.5" stroke="#f7f6ef" stroke-width="39.9"/>
+<line x1="1186" y1="635.5" x2="1312" y2="635.5" stroke="#418fa4" stroke-width="11.55" />
+<line x1="1826.5" y1="530.5" x2="2204.5" y2="530.5" stroke="#f7f6ef" stroke-width="39.9"/>
+<line x1="1826.5" y1="530.5" x2="2204.5" y2="530.5" stroke="#418fa4" stroke-width="11.55" />
+<line x1="-473" y1="530.5" x2="31" y2="530.5" stroke="#f7f6ef" stroke-width="39.9"/>
+<line x1="-473" y1="530.5" x2="31" y2="530.5" stroke="#418fa4" stroke-width="11.55" />
+<line x1="-914" y1="530.5" x2="-662" y2="530.5" stroke="#f7f6ef" stroke-width="39.9"/>
+<line x1="-914" y1="530.5" x2="-662" y2="530.5" stroke="#418fa4" stroke-width="11.55" />
+<polygon points="1973.5,-78.5 1973.5,-330.5 2162.5,-330.5 2162.5,-78.5" fill="none" stroke="#bd9356" stroke-width="1" stroke-dasharray="3 5" opacity=".6"><title>partition-0-door-0: 0.6 m approach on either side</title></polygon>
+<path d="M2162.5,-204.5 A189,189 0 0 1 1973.5,-15.5" fill="none" stroke="#a38960" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="1973.5" y1="-204.5" x2="1973.5" y2="-15.5" stroke="#a38960" stroke-width="1.5"/>
+<polygon points="766,352 1018,352 1018,520 766,520" fill="none" stroke="#bd9356" stroke-width="1" stroke-dasharray="3 5" opacity=".6"><title>partition-3-door-0: 0.6 m approach on either side</title></polygon>
+<path d="M892,520 A168,168 0 0 1 724,352" fill="none" stroke="#a38960" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="892" y1="352" x2="724" y2="352" stroke="#a38960" stroke-width="1.5"/>
+<polygon points="1532.5,-981.5 1532.5,-1233.5 1742.5,-1233.5 1742.5,-981.5" fill="none" stroke="#bd9356" stroke-width="1" stroke-dasharray="3 5" opacity=".6"><title>opening-0: 0.6 m approach on either side</title></polygon>
+<path d="M1742.5,-1107.5 A210,210 0 0 1 1532.5,-897.5" fill="none" stroke="#a38960" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="1532.5" y1="-1107.5" x2="1532.5" y2="-897.5" stroke="#a38960" stroke-width="1.5"/>
+<polygon points="745,-666.5 745,-918.5 1123,-918.5 1123,-666.5" fill="none" stroke="#bd9356" stroke-width="1" stroke-dasharray="3 5" opacity=".6"><title>opening-3: 0.6 m approach on either side</title></polygon>
+<polygon points="493,761.5 493,509.5 829,509.5 829,761.5" fill="none" stroke="#bd9356" stroke-width="1" stroke-dasharray="3 5" opacity=".6"><title>opening-14: 0.6 m approach on either side</title></polygon>
+<path d="M661,635.5 A168,168 0 0 0 493,467.5" fill="none" stroke="#a38960" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="493" y1="635.5" x2="493" y2="467.5" stroke="#a38960" stroke-width="1.5"/>
+<line x1="829" y1="635.5" x2="829" y2="467.5" stroke="#a38960" stroke-width="1.5"/>
+<polygon points="1007.5,-288.5 1196.5,-288.5 1196.5,64.3 1007.5,64.3" fill="#e3dccb" fill-opacity=".82" stroke="#887456" stroke-width="1.2"/>
+<polygon points="1007.5,64.3 1406.5,64.3 1406.5,253.3 1007.5,253.3" fill="#e3dccb" fill-opacity=".82" stroke="#887456" stroke-width="1.2"/>
+<polygon points="1406.5,64.3 1217.5,64.3 1217.5,-288.5 1406.5,-288.5" fill="#e3dccb" fill-opacity=".82" stroke="#887456" stroke-width="1.2"/>
+<line x1="1007.5" y1="-288.5" x2="1196.5" y2="-288.5" stroke="#a69578" stroke-width=".8"/>
+<line x1="1007.5" y1="-238.1" x2="1196.5" y2="-238.1" stroke="#a69578" stroke-width=".8"/>
+<line x1="1007.5" y1="-187.7" x2="1196.5" y2="-187.7" stroke="#a69578" stroke-width=".8"/>
+<line x1="1007.5" y1="-137.3" x2="1196.5" y2="-137.3" stroke="#a69578" stroke-width=".8"/>
+<line x1="1007.5" y1="-86.9" x2="1196.5" y2="-86.9" stroke="#a69578" stroke-width=".8"/>
+<line x1="1007.5" y1="-36.5" x2="1196.5" y2="-36.5" stroke="#a69578" stroke-width=".8"/>
+<line x1="1007.5" y1="13.9" x2="1196.5" y2="13.9" stroke="#a69578" stroke-width=".8"/>
+<line x1="1007.5" y1="64.3" x2="1196.5" y2="64.3" stroke="#a69578" stroke-width=".8"/>
+<line x1="1406.5" y1="64.3" x2="1217.5" y2="64.3" stroke="#a69578" stroke-width=".8"/>
+<line x1="1406.5" y1="13.9" x2="1217.5" y2="13.9" stroke="#a69578" stroke-width=".8"/>
+<line x1="1406.5" y1="-36.5" x2="1217.5" y2="-36.5" stroke="#a69578" stroke-width=".8"/>
+<line x1="1406.5" y1="-86.9" x2="1217.5" y2="-86.9" stroke="#a69578" stroke-width=".8"/>
+<line x1="1406.5" y1="-137.3" x2="1217.5" y2="-137.3" stroke="#a69578" stroke-width=".8"/>
+<line x1="1406.5" y1="-187.7" x2="1217.5" y2="-187.7" stroke="#a69578" stroke-width=".8"/>
+<line x1="1406.5" y1="-238.1" x2="1217.5" y2="-238.1" stroke="#a69578" stroke-width=".8"/>
+<line x1="1406.5" y1="-288.5" x2="1217.5" y2="-288.5" stroke="#a69578" stroke-width=".8"/>
+<polyline points="1102,-288.5 1102,64.3 1102,158.8 1312,158.8 1312,64.3 1312,-288.5" fill="none" stroke="#766247" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="1318" y="150.8" class="small" font-weight="700" paint-order="stroke" stroke="#f7f6ef" stroke-width="3">↑ UP l2</text>
+<g id="lakecabin.l1.living-room.patterned-rug-1" opacity=".26"><title>1.1 · patterned-rug · Living Room | /levels/0/rooms/0/items/0</title><polygon points="10,-372.5 640,-372.5 640,257.5 10,257.5" fill="#d4d5c3" fill-opacity=".3" stroke="#6f8c7f" stroke-width="1" stroke-dasharray="4 2"/></g>
+<g id="lakecabin.l1.foyer.coat-rack-1" opacity="1"><title>10.1 · coat-rack · Foyer | /levels/0/rooms/9/items/0</title><polygon points="371.2,511.39 458.98,511.39 458.98,609.67 371.2,609.67" fill="#b7cbc1" fill-opacity=".72" stroke="#6f8c7f" stroke-width="1" /></g>
+<g id="lakecabin.l1.living-room.wall-art-8" opacity=".26"><title>1.8 · wall-art · Living Room | /levels/0/rooms/0/items/7</title><polygon points="980.2,262.12 908.8,262.12 908.8,253.72 980.2,253.72" fill="#bdadcb" fill-opacity=".72" stroke="#796782" stroke-width="1" stroke-dasharray="4 2"/></g>
+<g clip-path="url(#camera-clip)">
+<polyline points="1028.5,-794.56 1028.5,-772.19 1028.52,-749.91 1028.79,-727.93 1029.99,-706.84 1033.5,-687.61 1040.7,-671.12 1052.08,-657.51 1066.8,-646.07 1083.31,-635.78 1100.49,-625.93 1117.81,-616.18 1135.12,-606.42 1152.44,-596.63 1169.79,-586.85 1187.39,-576.89 1205.8,-566.48 1226.05,-555.03 1249.21,-541.99 1275.9,-526.93 1306.1,-509.9 1339.01,-491.53 1373.49,-473.01 1408.83,-456.08 1445.24,-442.2 1483.93,-431.7 1526.1,-423.61 1572.3,-416.45 1622.02,-409.25 1673.89,-401.82 1725.97,-394.36 1776.33,-387.18 1823.39,-380.46 1866.25,-374.33 1904.51,-368.72 1938.01,-363.28 1966.63,-357.11 1990.4,-349 2009.68,-337.72 2025.22,-322.44 2037.91,-302.84 2048.43,-279.41 2056.97,-253.26 2063.06,-225.56 2066.45,-197 2067.73,-168.02 2067.98,-138.9 2068.06,-110 2068.44,-81.92 2070.06,-55.61 2074.24,-31.8 2081.97,-10.46 2092.42,9.22 2103.15,27.76 2111.64,44.37 2117.01,57.29 2119.89,65.75 2121.42,70.91 2123.42,78.14 2125.18,84.94 2126.93,91.58 2128.63,98.09 2130.35,104.45 2131.97,110.73 2133.54,116.82 2135.12,122.83 2136.65,128.66 2138.12,134.44 2139.59,140.15 2141.06,145.7 2142.51,151.16 2143.91,156.53 2145.28,161.87 2146.64,167.01 2147.99,172.14 2149.94,179.65 2151.83,187.05 2153.72,194.31 2155.55,201.33 2157.38,208.25 2159.14,215.04 2160.86,221.72 2162.56,228.27 2164.31,234.78 2165.92,241.18 2167.5,247.48 2169.07,253.76 2170.54,259.92 2171.74,266.15 2172.89,272.28 2173.38,278.42 2173.29,284.06 2172.12,290.74 2169.16,297.15 2165.13,301.68 2159.62,305.44 2153.2,308.15 2146.22,309.83 2139.23,310.82 2132.43,311.22 2125.96,311.2 2120.14,310.9 2114.83,310.46 2108.47,309.83 2102.76,309.06 2096.48,307.73 2090.81,306.3 2085.72,304.41 2080.41,302.15 2074.72,298.89 2069.72,294.67 2065.96,290.6 2061.85,286.1 2057.58,281.57 2053.05,277.09 2048.3,272.64 2043.26,268.17 2037.93,263.78 2032.36,259.45 2026.53,255.21 2020.5,251.16 2014.28,247.23 2007.9,243.51 2001.33,239.99 1994.73,236.65 1987.97,233.6 1981.08,230.75 1974.17,228.12 1967.1,225.75 1960,223.65 1952.82,221.72 1945.63,220.1 1938.53,218.71 1931.46,217.58 1924.36,216.7 1917.28,216 1910.21,215.56 1903.09,215.31 1895.84,215.33 1888.74,215.58 1881.67,216.07 1874.74,216.74 1867.79,217.7 1860.98,218.82 1854.3,220.08 1847.77,221.61 1841.33,223.23 1835.19,225.06 1829.17,227.01 1823.37,229.05 1817.68,231.23 1812.32,233.52 1807.1,235.81 1802.04,238.31 1797.14,240.72 1792.46,243.28 1786.98,246.47 1782.3,249.35 1777.82,252.25 1772.49,255.97 1767.41,259.62 1762.58,263.34 1758.02,267.1 1753.69,270.86 1749.51,274.64 1745.59,278.35 1741.85,282.11 1737.59,286.69 1733.51,291.31 1729.59,295.82 1725.89,300.55 1722.47,305.04 1719.09,309.77 1718.14,311.05" class="path" ><title>content/families/chaudhry.bake.json segment 0, ftue, 6.988–62.017 seconds</title></polyline>
+<polyline points="1718.14,311.05 1726.08,300.78 1735.7,288.35 1747.75,272.77 1760.83,255.86 1774.17,238.58 1787.61,221.19 1801.05,203.82 1814.51,186.46 1827.95,169.05 1841.39,151.64 1854.83,134.25 1868.27,116.88 1881.73,99.5 1895.15,82.11 1908.57,64.72 1921.99,47.35 1935.43,29.97 1948.87,12.56 1962.33,-4.85 1975.77,-22.24 1989.21,-39.61 2002.52,-56.85 2015.23,-73.44 2026.55,-88.62 2036.08,-102.15 2044.04,-114.64 2050.91,-126.95 2057,-139.5 2062.37,-152.36 2067.06,-165.52 2071,-179.13 2074.38,-193.75 2077.47,-210.53 2080.56,-229.99 2083.73,-251.52 2086.92,-273.9 2090.13,-296.46 2093.35,-319.01 2096.56,-341.55 2099.75,-363.95 2102.88,-385.9 2105.78,-406.1 2108.09,-422.23 2109.54,-432.25 2110,-435.5" class="path" ><title>content/families/chaudhry.bake.json segment 1, move, 62.017–67.659 seconds</title></polyline>
+<polyline points="2110,-435.5 2108.72,-430.14 2107.38,-424.54 2105.99,-418.78 2104.75,-413.62 2103.34,-407.74 2102.08,-402.49 2100.78,-397.01 2100.34,-395.18" class="path" ><title>content/families/chaudhry.bake.json segment 2, hold, 67.659–76.359 seconds</title></polyline>
+<polyline points="2100.34,-395.18 2098.39,-377.48 2096.03,-355.97 2093.07,-328.97 2089.84,-299.55 2086.59,-269.54 2083.39,-239.93 2080.6,-212.4 2078.61,-188.56 2077.74,-168.51 2078.14,-150.82 2079.76,-134.09 2082.57,-117.73 2086.52,-101.7 2091.65,-86 2097.95,-70.6 2105.55,-55.42 2114.83,-39.82 2126.44,-22.6 2140.53,-3.07 2156.28,18.16 2171.55,38.55 2183.86,54.98 2191.52,65.18 2194,68.5" class="path" ><title>content/families/chaudhry.bake.json segment 3, move, 76.359–79.392 seconds</title></polyline>
+<polyline points="2194,68.5 2188.64,67.79 2183.16,67.07 2177.54,66.34 2171.82,65.58 2166.57,64.89 2161.07,64.15 2158.93,63.88" class="path" ><title>content/families/chaudhry.bake.json segment 4, hold, 79.392–88.492 seconds</title></polyline>
+<polyline points="2158.93,63.88 2168.97,72.64 2181.13,83.28 2196.44,96.66 2213.05,111.21 2230.06,126.1 2247.19,141.1 2264.35,156.13 2281.49,171.13 2298.62,186.16 2315.76,201.18 2332.89,216.17 2349.88,231.08 2366.49,245.68 2381.8,259.07 2393.96,269.72 2401.54,276.36 2404,278.5" class="path" ><title>content/families/chaudhry.bake.json segment 5, move, 88.492–90.679 seconds</title></polyline>
+<polyline points="2404,278.5 2404,278.5" class="path" ><title>content/families/chaudhry.bake.json segment 6, hold, 90.679–98.179 seconds</title></polyline>
+<polyline points="2404,278.5 2393.14,273.52 2380.04,267.48 2363.68,259.94 2345.98,251.77 2327.92,243.43 2309.75,235.03 2291.57,226.63 2273.4,218.23 2255.22,209.83 2237.03,201.43 2218.86,193.03 2200.68,184.63 2182.51,176.23 2164.33,167.83 2146.16,159.43 2128,151.05 2109.83,142.69 2091.67,134.36 2073.48,126 2055.32,117.64 2037.13,109.24 2018.94,100.84 2000.78,92.44 1982.59,84.04 1964.41,75.64 1946.24,67.24 1928.06,58.84 1910.14,50.57 1893.45,42.92 1879.55,36.73 1869.11,32.48 1861.13,29.86 1854.01,28.22 1846.68,27.24 1838.64,26.71 1830.11,26.54 1822.57,26.5 1816,26.5" class="path" ><title>content/families/chaudhry.bake.json segment 7, move, 98.179–103.14 seconds</title></polyline>
+<polyline points="1816,26.5 1820.58,29.1 1825.35,31.83 1830.11,34.54 1835.07,37.36 1839.84,40.07 1844.6,42.8 1849.18,45.4" class="path" ><title>content/families/chaudhry.bake.json segment 8, hold, 103.14–110.64 seconds</title></polyline>
+<polyline points="1849.18,45.4 1865.33,35.97 1884.9,24.59 1909.39,10.35 1935.57,-5.02 1961.09,-20.56 1984.15,-36.31 2003.72,-52.94 2019.83,-71.34 2032.91,-91.88 2043.47,-114.49 2052.14,-139.25 2059.14,-166.3 2064.09,-195.26 2066.78,-225.04 2067.77,-254.71 2067.98,-284.11 2068,-313.34 2068,-342.37 2068,-370.8 2068,-397.07 2068,-418.11 2068,-431.24 2068,-435.5" class="path" ><title>content/families/chaudhry.bake.json segment 9, move, 110.64–113.607 seconds</title></polyline>
+<polyline points="2068,-435.5 2067.01,-430.29 2065.88,-424.39 2064.89,-419.2 2063.86,-413.76 2062.83,-408.41 2061.74,-402.74 2060.69,-397.22 2060.23,-394.76" class="path" ><title>content/families/chaudhry.bake.json segment 10, hold, 113.607–121.907 seconds</title></polyline>
+<polyline points="2026,-855.5 2028.46,-860.43 2030.83,-865.18 2033.27,-870.03 2035.68,-874.84 2038.18,-879.88 2040.28,-884.06" class="path" ><title>content/families/chaudhry.bake.json segment 12, hold, 131.957–142.807 seconds</title></polyline>
+<polyline points="2040.28,-884.06 2028.9,-869.53 2015.16,-851.93 1998.05,-830.03 1979.59,-806.36 1960.77,-782.23 1941.83,-758 1922.89,-733.78 1903.95,-709.55 1885.01,-685.27 1866.06,-661 1847.12,-636.7 1828.18,-612.42 1809.28,-588.25 1790.8,-564.75 1773.37,-543.06 1757.33,-524.22 1742.21,-508.31 1727.11,-494.59 1711.48,-482.54 1695.17,-472.02 1678.11,-462.97 1660.35,-455.39 1641.85,-449.3 1622.67,-444.7 1602.64,-441.61 1580.9,-439.95 1556.1,-439.45 1527.8,-439.74 1497.05,-440.44 1465.38,-441.27 1433.63,-442.14 1401.88,-442.93 1370.13,-443.73 1338.38,-444.53 1306.62,-445.33 1274.85,-446.11 1243.08,-446.9 1211.33,-447.72 1179.55,-448.58 1147.78,-449.44 1116.01,-450.26 1084.26,-451.08 1052.48,-451.86 1020.71,-452.66 988.94,-453.45 957.18,-454.25 925.41,-455.05 893.64,-455.89 861.87,-456.75 830.09,-457.59 798.34,-458.41 766.57,-459.21 734.79,-460.01 703.02,-460.78 671.27,-461.58 639.5,-462.38 607.72,-463.2 575.97,-464.04 544.32,-464.9 513.24,-465.72 483.49,-466.45 455.77,-467.15 430.25,-467.78 406.69,-468.41 384.62,-469 363.68,-469.54 343.5,-470.05 323.82,-470.51 304.42,-470.99 285.04,-471.52 265.42,-472.04 245.22,-472.56 224.22,-473.11 202.53,-473.57 181.04,-473.85 160.61,-473.57 141.29,-472.36 122.5,-469.92 104.06,-466.1 86.15,-460.87 68.93,-454.23 52.36,-446.19 36.42,-436.72 21.13,-425.82 6.49,-413.53 -7.51,-399.88 -21.16,-384.81 -34.75,-367.9 -48.09,-348.85 -60.03,-327.92 -69.02,-305.97 -74.15,-283.71 -75.13,-261.45 -71.9,-239.19 -64.49,-216.93 -53.11,-194.67 -38.51,-172.47 -21.94,-150.34 -4.62,-128.38 12.6,-106.81 28.54,-86.82 41.35,-70.79 49.38,-60.76 52,-57.5" class="path" ><title>content/families/chaudhry.bake.json segment 13, move, 142.807–155.929 seconds</title></polyline>
+<polyline points="52,-57.5 57.42,-58.15 63.09,-58.82 68.88,-59.49 74.11,-60.13 80.06,-60.82 85.37,-61.45 90.89,-62.12 92.74,-62.33" class="path" ><title>content/families/chaudhry.bake.json segment 14, hold, 155.929–164.629 seconds</title></polyline>
+<polyline points="92.74,-62.33 80.81,-64.45 66.34,-67.01 48.3,-70.23 28.96,-73.67 9.75,-77.14 -8.25,-80.47 -24.02,-83.67 -37.27,-86.96 -48.59,-90.68 -58.61,-95.09 -67.64,-100.26 -75.64,-106.16 -82.57,-112.81 -88.45,-120.25 -93.22,-128.46 -96.91,-137.45 -99.58,-147.15 -101.2,-157.61 -101.76,-168.86 -101.28,-181.04 -99.81,-194.38 -97.71,-208.74 -95.27,-223.42 -92.73,-237.41 -90.11,-250.09 -87.15,-261.98 -83.2,-274.49 -77.38,-289.07 -69.09,-305.76 -58.33,-323.19 -45.48,-339.85 -31.2,-354.86 -16.75,-367.52 -3.67,-377.23 7.73,-384.37 18.82,-390.29 31.34,-396.23 46.33,-402.95 63.47,-410.4 81.63,-418.24 100.05,-426.11 118.47,-433.97 136.78,-441.8 154.46,-449.3 170.73,-456 185.25,-461.54 198.58,-465.97 211.5,-469.52 224.43,-472.36 237.56,-474.5 251.06,-475.97 265.65,-476.85 282.14,-477.29 300.6,-477.46 320.21,-477.5 340.14,-477.5 360.07,-477.5 380,-477.5 399.95,-477.5 419.84,-477.48 439.18,-477.42 457.07,-477.21 472.94,-476.64 487.12,-475.59 500.48,-473.89 513.52,-471.52 526.39,-468.47 539.35,-464.65 553.14,-459.84 568.81,-453.71 586.66,-446.29 605.94,-438.1 625.72,-429.64 645.57,-421.12 665.41,-412.61 685.28,-404.1 705.12,-395.6 724.97,-387.07 744.66,-378.63 764,-370.34 781.88,-362.65 796.18,-356.52 805.1,-352.72 808,-351.5" class="path" ><title>content/families/chaudhry.bake.json segment 15, move, 164.629–175.163 seconds</title></polyline>
+<polyline points="808,-351.5 802.94,-349.46 798.07,-347.49 792.38,-345.18 787.29,-343.12 782.38,-341.13 777.34,-339.09 772.3,-337.05 771.67,-336.8" class="path" ><title>content/families/chaudhry.bake.json segment 16, hold, 175.163–183.063 seconds</title></polyline>
+<polyline points="771.67,-336.8 756.72,-343.84 738.62,-352.36 715.98,-362.99 691.49,-374.5 666.5,-386.21 641.37,-397.99 616.21,-409.8 591.07,-421.6 566.29,-433.25 542.92,-444.11 522.34,-453.31 504.84,-460.43 489.26,-465.78 474.21,-469.9 459,-473.03 443.19,-475.21 425.61,-476.56 404.65,-477.21 379.87,-477.44 352.55,-477.5 324.26,-477.5 295.83,-477.5 267.4,-477.5 238.96,-477.5 210.51,-477.5 182.12,-477.5 154.29,-477.46 128.31,-477.23 105.49,-476.51 85.83,-475.06 68.04,-472.59 51.08,-469 34.57,-464.21 18.55,-458.28 3.03,-451.23 -12.03,-443.02 -26.6,-433.65 -40.95,-422.94 -55.9,-410.15 -72.72,-394.36 -91.81,-375.61 -112.37,-355.13 -133.32,-334.17 -154.32,-313.18 -175.3,-292.2 -196.28,-271.22 -217.26,-250.24 -238.24,-229.26 -259.24,-208.26 -280.24,-187.26 -301.24,-166.26 -322.22,-145.28 -343.2,-124.3 -364.18,-103.32 -385.16,-82.34 -406.14,-61.36 -426.99,-40.51 -447.44,-20.06 -466.34,-1.16 -481.48,13.98 -490.93,23.43 -494,26.5" class="path" ><title>content/families/chaudhry.bake.json segment 17, move, 183.063–190.874 seconds</title></polyline>
+<polyline points="-494,26.5 -496.46,21.25 -498.83,16.17 -501.18,11.13 -503.64,5.84 -506.05,0.67 -508.57,-4.71 -510.88,-9.68 -511.64,-11.3" class="path" ><title>content/families/chaudhry.bake.json segment 18, hold, 190.874–198.774 seconds</title></polyline>
+<polyline points="-511.64,-11.3 -501.98,-27.97 -490.26,-48.22 -475.54,-73.61 -459.56,-101.24 -443.24,-129.45 -426.82,-157.88 -410.4,-186.29 -394.12,-214.45 -378.29,-241.86 -363.3,-267.77 -349.39,-291.78 -336.52,-314.06 -324.34,-335.14 -312.54,-355.51 -301.22,-375.08 -291.04,-393.02 -282.82,-408.41 -276.94,-421.45 -273.08,-433.4 -271.04,-445.2 -271,-456.96 -273.19,-468.28 -277.7,-478.97 -284.55,-488.97 -293.95,-498.37 -306.93,-507.8 -324.8,-518.24 -347.65,-530.21 -372.12,-542.56 -392.78,-552.89 -405.78,-559.4 -410,-561.5" class="path" ><title>content/families/chaudhry.bake.json segment 19, move, 198.774–202.785 seconds</title></polyline>
+<polyline points="-410,-561.5 -411.99,-566.58 -413.99,-571.64 -416.03,-576.81 -417.35,-580.19" class="path" ><title>content/families/chaudhry.bake.json segment 20, hold, 202.785–211.485 seconds</title></polyline>
+<polyline points="-417.35,-580.19 -406.14,-578.97 -392.53,-577.5 -375.37,-575.65 -356.66,-573.66 -337.57,-571.66 -318.31,-569.65 -299.06,-567.63 -280.28,-565.62 -263.19,-563.73 -248.74,-562.03 -235.53,-560.22 -220.64,-557.91 -202.56,-554.95 -182.3,-551.55 -161.34,-548.06 -140.28,-544.55 -119.25,-541.07 -98.21,-537.56 -77.17,-534.05 -56.3,-530.55 -35.86,-527.16 -17.13,-524.04 -2.24,-521.56 7,-520 10,-519.5" class="path" ><title>content/families/chaudhry.bake.json segment 21, move, 211.485–214.635 seconds</title></polyline>
+<polyline points="10,-519.5 5.04,-522.25 0.24,-524.9 -4.51,-527.52 -9.53,-530.29 -14.4,-533 -19.48,-535.8 -24.17,-538.4 -25.7,-539.24" class="path" ><title>content/families/chaudhry.bake.json segment 22, hold, 214.635–222.535 seconds</title></polyline>
+<polyline points="-25.7,-539.24 -30.07,-519.98 -35.34,-496.74 -41.93,-467.74 -49.03,-436.47 -56.19,-404.99 -63.16,-374.35 -69.78,-345.2 -76.08,-317.48 -82,-291.06 -87.27,-266.43 -91.26,-244.36 -93.32,-224.81 -93.03,-206.98 -90.19,-190.47 -84.73,-175.44 -76.58,-162.16 -65.7,-150.72 -52.14,-141.08 -35.61,-133.16 -15.49,-126.74 8.95,-121.23 37.05,-116.07 66.74,-111.05 94.82,-106.39 117.37,-102.63 131.44,-100.28 136,-99.5" class="path" ><title>content/families/chaudhry.bake.json segment 23, move, 222.535–226.002 seconds</title></polyline>
+<polyline points="136,-99.5 131.44,-102.82 126.72,-106.26 121.91,-109.77 116.97,-113.36 112.31,-116.76 107.86,-120 104.29,-122.6" class="path" ><title>content/families/chaudhry.bake.json segment 24, hold, 226.002–234.302 seconds</title></polyline>
+<polyline points="104.29,-122.6 86.54,-127.56 65.04,-133.5 38.22,-140.91 9.85,-148.89 -17.03,-157.06 -40.63,-165.67 -60.29,-175.39 -76.5,-186.88 -89.73,-200.49 -100.08,-216.28 -107.58,-234.15 -112.35,-253.58 -114.78,-273.42 -115.43,-292.72 -114.78,-311.33 -113.02,-329.53 -110.01,-347.43 -105.67,-364.88 -99.91,-381.76 -92.8,-398.06 -84.29,-413.74 -74.32,-428.97 -62.28,-444.4 -47.14,-461.35 -28.37,-480.88 -6.74,-502.74 16.17,-525.67 39.34,-548.84 62.33,-571.83 84.87,-594.37 105.65,-615.15 122.29,-631.79 132.64,-642.14 136,-645.5" class="path" ><title>content/families/chaudhry.bake.json segment 25, move, 234.302–238.602 seconds</title></polyline>
+<polyline points="136,-645.5 130.37,-644.74 124.7,-644.01 119.07,-643.25 113.57,-642.54 108.34,-641.85 104.29,-641.3" class="path" ><title>content/families/chaudhry.bake.json segment 26, hold, 238.602–246.902 seconds</title></polyline>
+<polyline points="104.29,-641.3 108.83,-638.21 122.81,-628.74 145.22,-613.58 173.19,-594.64 203.41,-574.14 234.15,-553.31 264.33,-532.96 292.11,-514.5 315.99,-499.38 336.36,-487.89 355.51,-479.08 376.66,-471.47 402.83,-463.79 434.72,-455.41 470.36,-446.38 507.28,-437.14 544.3,-427.9 581.35,-418.64 618.35,-409.4 655.2,-400.2 691.51,-391.13 726.75,-382.35 760.52,-373.89 792.9,-365.78 824.32,-357.93 855.4,-350.16 887.07,-342.26 920.16,-334.01 955.04,-325.27 991.33,-316.18 1027.68,-306.69 1060.65,-295.68 1084.8,-281.47 1097.46,-263.82 1101.45,-244.42 1102,-224.93 1102,-206.1 1102,-188.25 1102,-171.78 1102,-156.66 1102,-142.72 1102,-129.72 1102,-117.5 1102,-105.88 1102,-94.78 1102,-84.11 1102,-73.73 1102,-63.59 1102,-53.59 1102,-43.7 1102,-33.85 1102,-23.98 1102,-14.03 1102,-3.91 1102,6.44 1102,17.07 1102,28.1 1102,39.65 1102,51.99 1102,65.56 1102,80.78 1101.98,97.63" class="path" ><title>content/families/chaudhry.bake.json segment 27, move, 246.902–254.602 seconds</title></polyline>
+<polyline points="1104.37,133.28" class="path" ><title>content/families/chaudhry.bake.json segment 27, move, 254.85–254.85 seconds</title></polyline>
+<polyline points="1127.01,155.36" class="path" ><title>content/families/chaudhry.bake.json segment 27, move, 255.099–255.099 seconds</title></polyline>
+<polyline points="1173.4,158.78" class="path" ><title>content/families/chaudhry.bake.json segment 27, move, 255.347–255.347 seconds</title></polyline>
+<polyline points="1224.3,158.8" class="path" ><title>content/families/chaudhry.bake.json segment 27, move, 255.596–255.596 seconds</title></polyline>
+<polyline points="1273.61,157.39" class="path" ><title>content/families/chaudhry.bake.json segment 27, move, 255.844–255.844 seconds</title></polyline>
+<polyline points="1305.6,140.34" class="path" ><title>content/families/chaudhry.bake.json segment 27, move, 256.092–256.092 seconds</title></polyline>
+</g>
+<rect x="399.48999999999995" y="553.03" width="31.2" height="15" rx="3" fill="#fffef8" opacity=".88"/><text x="415.09" y="564.03" text-anchor="middle" font-size="10.5" font-weight="550" style="fill:#34534c">10.1</text>
+</g>
+<path d="M48,800 h210 m-210,-4 v8 m210,-8 v8" stroke="#36544a" fill="none" stroke-width="1.5"/><text x="48" y="823" class="small">1 m · X east → · Z south ↓</text><text x="950" y="806" class="small">↑ N (−Z) · body Y up</text>
+<text x="42" y="852" class="small"><tspan fill="#b8202c" font-weight="700">RED = suspected review item</tspan> · sage body · blue surface · purple wall · dashed rug/ceiling · ochre door/stair clearance</text><text x="42" y="874" class="small">Blue path + numbered circles = recorded camera eyes; small dots are exact eye positions. Labels may use leader lines. × = recorded cut.</text><text x="42" y="896" class="small">content/families/chaudhry.bake.json · STALE source hash: current layout/anchors may differ.</text><text x="42" y="920" class="small">No level below / ↑ l2 · content/houses/lakecabin.json · SHA a4259f8c2d71 · furniture label = room number.item number</text>
+<a href="../l2/overview.svg"><text x="1090" y="920" class="small" font-weight="700">↑ Open l2</text></a>
+</svg>

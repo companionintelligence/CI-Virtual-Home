@@ -19,25 +19,19 @@ Script source `content/families/dekker.json`
 
 - **Work** ✎ retired accountant
 
-**Marmalade** · Hermes
+**Agent** · Hermes
 
 - **Job** ✎ Looks up the papers Willem connects and drafts short messages for him.
-- **[Trait 1](../shared.md#calm-2b4b2ead)** calm
-- **[Trait 2](../shared.md#patient-2295ff7a)** patient
-- **[Trait 3](../shared.md#thorough-a06d7b2b)** thorough
 - **Limits** ✎ Looks up and drafts only. Willem reads and sends every message.
 
 ### Greet · 69 · grandparent
 
 - **Work** ✎ cooks, keeps the garden
 
-**Parsley** · OpenClaw
+**Agent** · OpenClaw
 
-- **Job** ✎ Opens web pages in its own browser and fills in the forms Greet lists.
-- **[Trait 1](../shared.md#cheerful-a9e20626)** cheerful
-- **[Trait 2](../shared.md#curious-a9e7a8af)** curious
-- **[Trait 3](../shared.md#quick-22c72aa8)** quick
-- **Limits** ✎ Fills in forms only. Greet checks each one and pays for it herself.
+- **Job** ✎ Prepares shopping baskets in its browser from the lists Greet supplies.
+- **Limits** ✎ Prepares baskets only. Greet checks the items and pays herself.
 
 ### Joris · 10 · child
 
@@ -49,30 +43,30 @@ Script source `content/families/dekker.json`
 
 - **[Chapter title](../shared.md#first-run-4f35f7ed)** First run
 
-#### 01 · Willem · 0:00–0:14
+#### 01 · Willem · 0:00–0:15
 
 `ftue-delivery` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=onestory&family=dekker&beat=ftue-delivery) · Camera on front door · Caption at 0:00 · Film cut
 
 - **Headline** ✎ A parcel for the shelf
 - **Caption** ✎ On the step of the blue cottage sits a parcel. Willem carries the Companion Core in, and Greet clears the shelf.
 
-#### 02 · Greet · 0:14–0:25
+#### 02 · Greet · 0:15–0:26
 
 `ftue-unbox` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=onestory&family=dekker&beat=ftue-unbox) · Camera on core · Caption at 0:15
 
 - **[Headline](../shared.md#unbox-the-companion-core-c245f241)** Unbox the Companion Core
 - **Caption** ✎ Inside: the Companion Core, a power cable, a quick-start guide and a recovery USB drive. Joris lifts out the Core, and Greet holds the guide.
 
-#### 03 · Family · 0:25–0:33
+#### 03 · Family · 0:26–0:34
 
-`ftue-plug-in` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=onestory&family=dekker&beat=ftue-plug-in) · Camera on core · Caption at 0:25 · Film cut
+`ftue-plug-in` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=onestory&family=dekker&beat=ftue-plug-in) · Camera on core · Caption at 0:26 · Film cut
 
 - **[Headline](../shared.md#plug-it-in-30504a5e)** Plug it in
 - **Caption** ✎ Joris plugs in the cable, and Willem presses the button. The Core wakes and opens a Wi-Fi network.
 
-#### 04 · Willem · 0:33–0:42
+#### 04 · Willem · 0:34–0:43
 
-`ftue-join` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=onestory&family=dekker&beat=ftue-join) · Camera on core · Caption at 0:33
+`ftue-join` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=onestory&family=dekker&beat=ftue-join) · Camera on core · Caption at 0:34
 
 - **[Headline](../shared.md#join-it-from-a-phone-5cbeb267)** Join it from a phone
 - **Caption** ✎ Willem opens the Wi-Fi settings on his phone and joins the Core's own network. Then he chooses the home network.
@@ -81,9 +75,9 @@ Script source `content/families/dekker.json`
 - **[Phone row 2](../shared.md#choose-your-home-network-f57c7a21)** Choose your home network
 - **[Phone row 3](../shared.md#enter-its-password-93dcf286)** Enter its password
 
-#### 05 · Family · 0:42–0:53
+#### 05 · Family · 0:43–0:53
 
-`ftue-pick` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=onestory&family=dekker&beat=ftue-pick) · Camera on core · Caption at 0:42
+`ftue-pick` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=onestory&family=dekker&beat=ftue-pick) · Camera on core · Caption at 0:43
 
 - **[Headline](../shared.md#pick-the-first-agents-and-apps-649590ac)** Pick the first agents and apps
 - **Caption** ✎ In the Companion Hub store, Willem picks Hermes, Greet picks OpenClaw, and the family adds Paperless-ngx and KitchenOwl. Then they walk away.
@@ -94,41 +88,43 @@ Script source `content/families/dekker.json`
 - **[Phone row 1](../shared.md#agents-hermes-openclaw-e99e57ea)** Agents: Hermes, OpenClaw
 - **[Phone row 2](../shared.md#apps-paperless-ngx-kitchenowl-45e93176)** Apps: Paperless-ngx, KitchenOwl
 
-#### 06 · Willem · 0:53–1:03
+#### 06 · Willem · 0:53–1:04
 
 `ftue-hello` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=onestory&family=dekker&beat=ftue-hello) · Camera on core · Caption at 0:53 · Film cut
 
-- **Headline** ✎ Marmalade says good morning
-- **Caption** ✎ Willem stands by the shelf and messages the agent he named Marmalade. Marmalade answers from the Core.
+- **Headline** ✎ Willem says good morning
+- **Caption** ✎ Willem stands by the shelf and messages the agent on the Core. He reads its reply.
 - **[Note](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
 - **[Chip 1](../shared.md#hermes-66e0988d)** Hermes
-- **Dialogue · Marmalade** ✎ Good morning, Willem. I am Marmalade.
+- **Dialogue · Agent** ✎ Good morning, Willem. What would you like to find?
 
 ### Chapter 2
 
 - **[Chapter title](../shared.md#the-living-room-82bbccbc)** The living room
 
-#### 07 · Greet · 1:03–1:14
+#### 07 · Greet · 1:04–1:15
 
-`living-album` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=onestory&family=dekker&beat=living-album) · Camera on sofa · Caption at 1:05 · Arrives at 1:06 · Living · Film cut
+`living-album` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=onestory&family=dekker&beat=living-album) · Camera on sofa · Caption at 1:07 · Arrives at 1:07 · Living · Film cut
 
 - **Headline** ✎ Pictures of Joris’s first summer
 - **Caption** ✎ Greet moved the family album from Google Photos to Immich on her Core. Beside Joris on the sofa, she finds his first summer.
+- **[Note](../shared.md#immich-s-first-start-takes-a-while-305ded33)** Immich’s first start takes a while.
 - **[Chip 1](../shared.md#immich-9412e72e)** Immich
 - **[Chip 2](../shared.md#alternative-to-google-photos-492bd6b0)** alternative to Google Photos
 
-#### 08 · Greet · 1:14–1:26
+#### 08 · Greet · 1:15–1:27
 
-`living-contacts` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=onestory&family=dekker&beat=living-contacts) · Camera on sofa · Caption at 1:18 · Arrives at 1:18 · Living
+`living-contacts` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=onestory&family=dekker&beat=living-contacts) · Camera on sofa · Caption at 1:19 · Arrives at 1:20 · Living
 
-- **Headline** ✎ A neighbour’s number on both phones
-- **Caption** ✎ Greet adds a neighbour’s number to their shared address book. Nextcloud syncs it from the Core to Willem’s phone too.
+- **Headline** ✎ A neighbor’s number on both phones
+- **Caption** ✎ Greet adds a neighbor’s number to their shared Nextcloud address book. It reaches Willem’s phone through his connected contacts app.
+- **Note** ✎ Requires Contacts sharing and connected phone clients.
 - **[Chip 1](../shared.md#nextcloud-337128aa)** Nextcloud
 - **[Chip 2](../shared.md#alternative-to-icloud-9655401e)** alternative to iCloud
 
-#### 09 · Willem · 1:26–1:40
+#### 09 · Willem · 1:27–1:41
 
-`living-audio` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=onestory&family=dekker&beat=living-audio) · Camera on loveseat · Caption at 1:31 · Arrives at 1:31 · Living
+`living-audio` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=onestory&family=dekker&beat=living-audio) · Camera on loveseat · Caption at 1:32 · Arrives at 1:33 · Living
 
 - **Headline** ✎ Willem hears his brother sing
 - **Caption** ✎ In the nook, Willem plays a recording of his old choir through mStream. From the loveseat he can still pick out his brother’s voice.
@@ -137,29 +133,29 @@ Script source `content/families/dekker.json`
 
 ### Chapter 3
 
-- **Chapter title** ✎ Joris in the guest room
+- **Chapter title** ✎ Joris’s stories and notes
 
-#### 10 · Joris · 1:40–1:56
+#### 10 · Joris · 1:41–1:57
 
-`joris-windmill` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=onestory&family=dekker&beat=joris-windmill) · Camera on headboard bed · Caption at 1:45 · Arrives at 1:46 · Bedroom · Film cut
+`joris-windmill` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=onestory&family=dekker&beat=joris-windmill) · Camera on headboard bed · Caption at 1:47 · Arrives at 1:47 · Bedroom · Film cut
 
 - **Headline** ✎ Joris starts a windmill story
 - **Caption** ✎ On the guest bed, Joris starts the windmill adventure Greet chose for him. Audiobookshelf keeps the book on the Core and saves his place for next time.
 - **[Chip 1](../shared.md#audiobookshelf-d7f06482)** Audiobookshelf
 - **[Chip 2](../shared.md#alternative-to-audible-9e4e760b)** alternative to Audible
 
-#### 11 · Joris · 1:56–2:06
+#### 11 · Joris · 1:57–2:07
 
-`joris-honey` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=onestory&family=dekker&beat=joris-honey) · Camera on room · Caption at 1:57 · Arrives at 1:57 · Bedroom
+`joris-honey` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=onestory&family=dekker&beat=joris-honey) · Camera on room · Caption at 1:58 · Arrives at 1:59 · Bedroom
 
 - **Headline** ✎ What does the honey label say?
-- **Caption** ✎ A neighbour brings back a jar of honey from a trip. Joris types the label into LibreTranslate. It translates locally using models downloaded once.
+- **Caption** ✎ A neighbor brings back a jar of honey from a trip. Joris types the label into LibreTranslate. It translates locally using models downloaded once.
 - **[Chip 1](../shared.md#libretranslate-3c04e287)** LibreTranslate
 - **[Chip 2](../shared.md#alternative-to-google-translate-b2fab1a7)** alternative to Google Translate
 
-#### 12 · Joris · 2:06–2:22
+#### 12 · Joris · 2:07–2:23
 
-`joris-bees` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=onestory&family=dekker&beat=joris-bees) · Camera on sleigh bed · Caption at 2:12 · Arrives at 2:12 · Bedroom
+`joris-bees` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=onestory&family=dekker&beat=joris-bees) · Camera on sleigh bed · Caption at 2:13 · Arrives at 2:13 · Bedroom
 
 - **Headline** ✎ From honey to a bee project
 - **Caption** ✎ The honey label gives Joris an idea for his bee project. He writes one fact per line in Obsidian. His notes are Markdown files on the Core.
@@ -170,9 +166,9 @@ Script source `content/families/dekker.json`
 
 - **Chapter title** ✎ Greet in the kitchen
 
-#### 13 · Greet · 2:22–2:35
+#### 13 · Greet · 2:23–2:36
 
-`kitchen-apples` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=onestory&family=dekker&beat=kitchen-apples) · Camera on breakfast bar · Caption at 2:25 · Arrives at 2:25
+`kitchen-apples` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=onestory&family=dekker&beat=kitchen-apples) · Camera on breakfast bar · Caption at 2:26 · Arrives at 2:26
 
 - **Headline** ✎ Apple cake from windfalls
 - **Caption** ✎ Greet adds apple cake to the KitchenOwl meal plan. At the breakfast bar, she checks her baking supplies in Grocy. She has enough flour for two cakes.
@@ -180,22 +176,24 @@ Script source `content/families/dekker.json`
 - **[Chip 2](../shared.md#kitchenowl-91722405)** KitchenOwl
 - **[Chip 3](../shared.md#alternative-to-anylist-ac1d2f41)** alternative to AnyList
 
-#### 14 · Greet · 2:35–2:49
+#### 14 · Greet · 2:36–2:49
 
-`kitchen-loaf` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=onestory&family=dekker&beat=kitchen-loaf) · Camera on range · Caption at 2:39 · Arrives at 2:39
+`kitchen-loaf` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=onestory&family=dekker&beat=kitchen-loaf) · Camera on range · Caption at 2:40 · Arrives at 2:41
 
 - **Headline** ✎ Time to check the loaf
-- **Caption** ✎ Greet tends the garden while the bread bakes. When it’s time to check the loaf, Willem’s n8n workflow sends a reminder through ntfy to her phone.
+- **Caption** ✎ Greet tends the garden while bread bakes. When the timer ends, Willem’s n8n workflow sends her an ntfy reminder to check the loaf.
+- **Note** ✎ Requires a configured timer and ntfy phone subscription; push settings vary.
 - **[Chip 1](../shared.md#n8n-636396f0)** n8n
 - **[Chip 2](../shared.md#ntfy-1d8ada3e)** ntfy
 - **[Chip 3](../shared.md#alternative-to-zapier-e076ea1f)** alternative to Zapier
 
-#### 15 · Greet · 2:49–3:02
+#### 15 · Greet · 2:49–3:01
 
 `kitchen-diary` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=onestory&family=dekker&beat=kitchen-diary) · Camera on fridge · Caption at 2:52 · Arrives at 2:52
 
 - **Headline** ✎ Friday’s harvest assembly
-- **Caption** ✎ By the fridge, Greet adds the harvest assembly to the family calendar. Baikal syncs it to Willem’s phone so he knows when to be at school.
+- **Caption** ✎ By the fridge, Greet adds Friday’s harvest assembly in her calendar app, connected to Baikal. Willem’s synced phone shows when to be at school.
+- **Note** ✎ Both phones connect to the shared Baikal calendar.
 - **[Chip 1](../shared.md#baikal-80f2c434)** Baikal
 - **[Chip 2](../shared.md#alternative-to-google-calendar-6ba3f604)** alternative to Google Calendar
 
@@ -203,16 +201,16 @@ Script source `content/families/dekker.json`
 
 - **Chapter title** ✎ Willem at the dining table
 
-#### 16 · Willem · 3:02–3:16
+#### 16 · Willem · 3:01–3:15
 
-`dining-receipts` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=onestory&family=dekker&beat=dining-receipts) · Camera on pedestal dining table · Caption at 3:07 · Arrives at 3:07 · Film cut
+`dining-receipts` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=onestory&family=dekker&beat=dining-receipts) · Camera on pedestal dining table · Caption at 3:06 · Arrives at 3:06 · Film cut
 
 - **Headline** ✎ Willem tips out the biscuit tin
 - **Caption** ✎ Willem empties a biscuit tin of receipts onto the dining table. He scans them into Paperless-ngx on the Core and searches for the boiler bill.
 - **[Chip 1](../shared.md#paperless-ngx-e38793a5)** Paperless-ngx
 - **[Chip 2](../shared.md#alternative-to-google-drive-c6055f0d)** alternative to Google Drive
 
-#### 17 · Greet · 3:16–3:27
+#### 17 · Greet · 3:15–3:27
 
 `dining-vault` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=onestory&family=dekker&beat=dining-vault) · Camera on room · Caption at 3:17 · Arrives at 3:18 · Dining
 
@@ -223,10 +221,10 @@ Script source `content/families/dekker.json`
 
 #### 18 · Willem · 3:27–3:46
 
-`dining-service` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=onestory&family=dekker&beat=dining-service) · Camera on pedestal dining table · Caption at 3:38 · Arrives at 3:39 · Film cut
+`dining-service` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=onestory&family=dekker&beat=dining-service) · Camera on pedestal dining table · Caption at 3:38 · Arrives at 3:38 · Film cut
 
 - **Headline** ✎ When was the oven serviced?
-- **Caption** ✎ Willem asks Marmalade about the oven’s last service. He checks the answer against the letters he connected to Companion Memory.
+- **Caption** ✎ Willem asks the agent about the oven’s last service. He checks the answer against the letters he connected to Companion Memory.
 - **[Note](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
 - **[Chip 1](../shared.md#companion-memory-007f97ae)** Companion Memory
 
@@ -243,20 +241,20 @@ Script source `content/families/dekker.json`
 
 - **[Chapter title](../shared.md#out-in-the-garden-6b5c7622)** Out in the garden
 
-#### 20 · Greet · 4:08–4:21
+#### 20 · Greet · 4:08–4:20
 
 `garden-seeds` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=onestory&family=dekker&beat=garden-seeds) · Camera on deck · Caption at 4:08
 
 - **Headline** ✎ Sweet peas go in the basket
-- **Caption** ✎ Greet keeps her seed list in Jotty. Parsley reads it in its browser and fills the basket. Greet checks the sweet peas and beans before paying herself.
+- **Caption** ✎ Greet gives the agent her Jotty seed list. It prepares a basket in its browser. She checks the sweet peas and beans, then pays herself.
 - **[Note](../shared.md#openclaw-reaches-websites-over-your-ho-782b6097)** OpenClaw reaches websites over your home internet.
 - **[Chip 1](../shared.md#jotty-715d6249)** Jotty
 - **[Chip 2](../shared.md#openclaw-webcli-4ada925d)** OpenClaw WebCLI
 - **[Chip 3](../shared.md#alternative-to-todoist-1aaf6431)** alternative to Todoist
 
-#### 21 · Joris · 4:21–4:42
+#### 21 · Joris · 4:20–4:41
 
-`garden-beds` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=onestory&family=dekker&beat=garden-beds) · Camera on planter · Caption at 4:32 · Arrives at 4:32
+`garden-beds` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=onestory&family=dekker&beat=garden-beds) · Camera on planter · Caption at 4:31 · Arrives at 4:32
 
 - **Headline** ✎ Joris pots a rosemary cutting
 - **Caption** ✎ Joris pots a rosemary cutting in the deck planter and writes a care note in Memos. Greet copies it into the plant’s HortusFox journal beside his photo.
@@ -264,12 +262,12 @@ Script source `content/families/dekker.json`
 - **[Chip 2](../shared.md#hortusfox-eccaa0ab)** HortusFox
 - **[Chip 3](../shared.md#alternative-to-google-keep-23ddac47)** alternative to Google Keep
 
-#### 22 · Willem · 4:42–5:07
+#### 22 · Willem · 4:41–5:07
 
-`garden-pool` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=onestory&family=dekker&beat=garden-pool) · Camera on pool · Caption at 4:58 · Arrives at 4:58
+`garden-pool` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=onestory&family=dekker&beat=garden-pool) · Camera on pool · Caption at 4:57 · Arrives at 4:58
 
 - **Headline** ✎ Willem sends the pool note himself
-- **Caption** ✎ By the pool, Willem asks Marmalade to draft a note to the pool service about the autumn cover. Willem reads it and sends it himself.
+- **Caption** ✎ By the pool, Willem asks the agent to draft a note to the pool service about the autumn cover. Willem reads it and sends it himself.
 - **[Note](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
 - **[Chip 1](../shared.md#hermes-66e0988d)** Hermes
 
@@ -286,7 +284,7 @@ Script source `content/families/dekker.json`
 
 ## Closing
 
-- **Closing line** ✎ Your paperwork, pictures and recipes can live on a Companion Core at home. Browse the Companion Hub store and pick your first apps.
+- **Closing line** ✎ Keep your family’s paperwork, pictures and lists close to home. See how Companion Core can fit into your day.
 - **[Button](../shared.md#core-cta)** See Companion Core
 
 https://ci.computer/core
@@ -295,12 +293,12 @@ https://ci.computer/core
 
 - 0:00 · Stop 01 · A parcel for the shelf
 - 0:15 · Stop 03 · Plug it in
-- 0:23 · Stop 06 · Marmalade says good morning
-- 0:34 · Stop 07 · Pictures of Joris’s first summer
-- 0:45 · Stop 10 · Joris starts a windmill story
-- 0:58 · Stop 16 · Willem tips out the biscuit tin
-- 1:09 · Stop 18 · When was the oven serviced?
-- 1:18 · Stop 23 · The bee project and the bills
+- 0:24 · Stop 06 · Willem says good morning
+- 0:35 · Stop 07 · Pictures of Joris’s first summer
+- 0:47 · Stop 10 · Joris starts a windmill story
+- 0:59 · Stop 16 · Willem tips out the biscuit tin
+- 1:10 · Stop 18 · When was the oven serviced?
+- 1:20 · Stop 23 · The bee project and the bills
 
 ## Social videos
 
@@ -312,6 +310,9 @@ Current short scripts from the tour. Previously rendered videos may have differe
 
 - **Hook** Pictures of Joris’s first summer
 - **Caption 1** Greet moved the family album from Google Photos to Immich on her Core. Beside Joris on the sofa, she finds his first summer.
+- **[Note 1](../shared.md#immich-s-first-start-takes-a-while-305ded33)** Immich’s first start takes a while.
+- **[Caption 1 chip](../shared.md#immich-9412e72e)** Immich
+- **[Caption 1 chip](../shared.md#alternative-to-google-photos-492bd6b0)** alternative to Google Photos
 - **[Chip](../shared.md#immich-9412e72e)** Immich
 - **[Chip](../shared.md#alternative-to-google-photos-492bd6b0)** alternative to Google Photos
 - **[End card](../shared.md#buy-companion-core-93138143)** Buy Companion Core
@@ -329,6 +330,8 @@ ci.computer/core
 
 - **Hook** Joris starts a windmill story
 - **Caption 1** On the guest bed, Joris starts the windmill adventure Greet chose for him. Audiobookshelf keeps the book on the Core and saves his place for next time.
+- **[Caption 1 chip](../shared.md#audiobookshelf-d7f06482)** Audiobookshelf
+- **[Caption 1 chip](../shared.md#alternative-to-audible-9e4e760b)** alternative to Audible
 - **[Chip](../shared.md#audiobookshelf-d7f06482)** Audiobookshelf
 - **[Chip](../shared.md#alternative-to-audible-9e4e760b)** alternative to Audible
 - **[End card](../shared.md#download-companion-9135e363)** Download Companion
@@ -346,6 +349,8 @@ ci.computer/download
 
 - **Hook** Willem tips out the biscuit tin
 - **Caption 1** Willem empties a biscuit tin of receipts onto the dining table. He scans them into Paperless-ngx on the Core and searches for the boiler bill.
+- **[Caption 1 chip](../shared.md#paperless-ngx-e38793a5)** Paperless-ngx
+- **[Caption 1 chip](../shared.md#alternative-to-google-drive-c6055f0d)** alternative to Google Drive
 - **[Chip](../shared.md#paperless-ngx-e38793a5)** Paperless-ngx
 - **[Chip](../shared.md#alternative-to-google-drive-c6055f0d)** alternative to Google Drive
 - **[End card](../shared.md#buy-companion-core-93138143)** Buy Companion Core
@@ -359,10 +364,12 @@ ci.computer/core
 
 ### dekker-scene-04-dining-service
 
-15.0s · dining-service
+15.1s · dining-service
 
 - **Hook** When was the oven serviced?
-- **Caption 1** Willem asks Marmalade about the oven’s last service. He checks the answer against the letters he connected to Companion Memory.
+- **Caption 1** Willem asks the agent about the oven’s last service. He checks the answer against the letters he connected to Companion Memory.
+- **[Note 1](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
+- **[Caption 1 chip](../shared.md#companion-memory-007f97ae)** Companion Memory
 - **[Chip](../shared.md#companion-memory-007f97ae)** Companion Memory
 - **[End card](../shared.md#download-companion-9135e363)** Download Companion
 
@@ -377,8 +384,11 @@ ci.computer/download
 
 15.0s · living-contacts
 
-- **Hook** A neighbour’s number on both phones
-- **Caption 1** Greet adds a neighbour’s number to their shared address book. Nextcloud syncs it from the Core to Willem’s phone too.
+- **Hook** A neighbor’s number on both phones
+- **Caption 1** Greet adds a neighbor’s number to their shared Nextcloud address book. It reaches Willem’s phone through his connected contacts app.
+- **Note 1** Requires Contacts sharing and connected phone clients.
+- **[Caption 1 chip](../shared.md#nextcloud-337128aa)** Nextcloud
+- **[Caption 1 chip](../shared.md#alternative-to-icloud-9655401e)** alternative to iCloud
 - **[Chip](../shared.md#nextcloud-337128aa)** Nextcloud
 - **[Chip](../shared.md#alternative-to-icloud-9655401e)** alternative to iCloud
 - **[End card](../shared.md#buy-companion-core-93138143)** Buy Companion Core
@@ -396,6 +406,8 @@ ci.computer/core
 
 - **Hook** Willem hears his brother sing
 - **Caption 1** In the nook, Willem plays a recording of his old choir through mStream. From the loveseat he can still pick out his brother’s voice.
+- **[Caption 1 chip](../shared.md#mstream-cffb7011)** mStream
+- **[Caption 1 chip](../shared.md#alternative-to-spotify-e10fc78e)** alternative to Spotify
 - **[Chip](../shared.md#mstream-cffb7011)** mStream
 - **[Chip](../shared.md#alternative-to-spotify-e10fc78e)** alternative to Spotify
 - **[End card](../shared.md#download-companion-9135e363)** Download Companion
@@ -412,7 +424,9 @@ ci.computer/download
 16.3s · joris-honey
 
 - **Hook** What does the honey label say?
-- **Caption 1** A neighbour brings back a jar of honey from a trip. Joris types the label into LibreTranslate. It translates locally using models downloaded once.
+- **Caption 1** A neighbor brings back a jar of honey from a trip. Joris types the label into LibreTranslate. It translates locally using models downloaded once.
+- **[Caption 1 chip](../shared.md#libretranslate-3c04e287)** LibreTranslate
+- **[Caption 1 chip](../shared.md#alternative-to-google-translate-b2fab1a7)** alternative to Google Translate
 - **[Chip](../shared.md#libretranslate-3c04e287)** LibreTranslate
 - **[Chip](../shared.md#alternative-to-google-translate-b2fab1a7)** alternative to Google Translate
 - **[End card](../shared.md#buy-companion-core-93138143)** Buy Companion Core
@@ -430,6 +444,8 @@ ci.computer/core
 
 - **Hook** From honey to a bee project
 - **Caption 1** The honey label gives Joris an idea for his bee project. He writes one fact per line in Obsidian. His notes are Markdown files on the Core.
+- **[Caption 1 chip](../shared.md#obsidian-9db22d41)** Obsidian
+- **[Caption 1 chip](../shared.md#alternative-to-notion-a122890a)** alternative to Notion
 - **[Chip](../shared.md#obsidian-9db22d41)** Obsidian
 - **[Chip](../shared.md#alternative-to-notion-a122890a)** alternative to Notion
 - **[End card](../shared.md#download-companion-9135e363)** Download Companion
@@ -447,6 +463,8 @@ ci.computer/download
 
 - **Hook** Apple cake from windfalls
 - **Caption 1** Greet adds apple cake to the KitchenOwl meal plan. At the breakfast bar, she checks her baking supplies in Grocy. She has enough flour for two cakes.
+- **[Caption 1 chip](../shared.md#grocy-7a4e73fc)** Grocy
+- **[Caption 1 chip](../shared.md#alternative-to-anylist-ac1d2f41)** alternative to AnyList
 - **[Chip](../shared.md#grocy-7a4e73fc)** Grocy
 - **[Chip](../shared.md#alternative-to-anylist-ac1d2f41)** alternative to AnyList
 - **[End card](../shared.md#buy-companion-core-93138143)** Buy Companion Core
@@ -460,10 +478,13 @@ ci.computer/core
 
 ### dekker-scene-10-kitchen-loaf
 
-17.1s · kitchen-loaf
+15.9s · kitchen-loaf
 
 - **Hook** Time to check the loaf
-- **Caption 1** Greet tends the garden while the bread bakes. When it’s time to check the loaf, Willem’s n8n workflow sends a reminder through ntfy to her phone.
+- **Caption 1** Greet tends the garden while bread bakes. When the timer ends, Willem’s n8n workflow sends her an ntfy reminder to check the loaf.
+- **Note 1** Requires a configured timer and ntfy phone subscription; push settings vary.
+- **[Caption 1 chip](../shared.md#n8n-636396f0)** n8n
+- **[Caption 1 chip](../shared.md#alternative-to-zapier-e076ea1f)** alternative to Zapier
 - **[Chip](../shared.md#n8n-636396f0)** n8n
 - **[Chip](../shared.md#alternative-to-zapier-e076ea1f)** alternative to Zapier
 - **[End card](../shared.md#download-companion-9135e363)** Download Companion
@@ -500,6 +521,7 @@ living-album · 15.866666666666667s
 
 - **Hook** Pictures of Joris’s first summer
 - **Caption 1** Greet moved the family album from Google Photos to Immich on her Core. Beside Joris on the sofa, she finds his first summer.
+- **[On-card note](../shared.md#immich-s-first-start-takes-a-while-305ded33)** Immich’s first start takes a while.
 - **[Chip](../shared.md#immich-9412e72e)** Immich
 - **[Chip](../shared.md#alternative-to-google-photos-492bd6b0)** alternative to Google Photos
 - **[Button](../shared.md#core-cta)** See Companion Core

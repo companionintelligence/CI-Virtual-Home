@@ -59,7 +59,7 @@ export function createRoomsBuild(bctx, { ITEMS, DESK_TOP, ON_SURFACE, kitb }) {
     let propIndex = 0;
     // A dress item (plan 5.6) draws from a stream keyed by the item alone (`dk`: its room, slot and ordinal) and never advances `propIndex`:
     // every other registry prop's stream is counted on propIndex, so one more dress item anywhere must not shift the Nth prop after it.
-    const propCtx = (it, H) => ({ THREE, std, box, group, mix, hex, colors: kit.colors, rng: kit.itemRng(it.src === DRESS_SRC ? `dress:${it.dk ?? `${it.type}@${it.at}`}` : `${it.type}:${propIndex++}`), H });   // registry props (assets/props/)
+    const propCtx = (it, H) => ({ THREE, std, box, group, mix, hex, colors: kit.colors, rng: kit.itemRng(it.artStyle ? `art:${it.artStyle}@${it.at}` : it.src === DRESS_SRC || it.src === 'art-mounted@1' ? `dress:${it.dk ?? `${it.type}@${it.at}`}` : `${it.type}:${propIndex++}`), H });   // added/remounted prints never reseed existing furniture
     return propCtx;
   }
 

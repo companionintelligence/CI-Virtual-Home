@@ -25,14 +25,8 @@
       "colour": "chart-1",
       "archetype": "organiser",
       "companion": {
-        "name": "Fennel",
         "runtime": "Hermes",
         "job": "Finds saved notes and drafts replies from what Hana chose to save.",
-        "personality": [
-          "calm",
-          "careful",
-          "warm"
-        ],
         "voice": "v-warm-f",
         "memory": true,
         "limits": "Finds and drafts. Hana reads and sends every message."
@@ -47,14 +41,8 @@
       "colour": "chart-2",
       "archetype": "builder",
       "companion": {
-        "name": "Bramble",
         "runtime": "OpenClaw",
         "job": "Opens a web page in its own browser and fills in the form Dawit names.",
-        "personality": [
-          "dry",
-          "steady",
-          "thorough"
-        ],
         "voice": "v-steady-m",
         "memory": false,
         "limits": "Fills in forms only. Dawit reads and sends every one."
@@ -265,13 +253,13 @@
         "framing": "medium"
       },
       "popup": {
-        "title": "Fennel answers the first message",
-        "body": "At the counter, Hana sends her first message to the agent she named Fennel. It runs on the Core beside her.",
+        "title": "Hana sends her first message",
+        "body": "At the counter, Hana greets her agent. Its reply comes from the Core beside her.",
         "note": "Messages pass through the chat service you choose."
       },
       "say": {
         "speaker": "hana",
-        "text": "Hello, Hana. I am Fennel. Where shall we begin?"
+        "text": "Hello, Hana. Where shall we begin?"
       },
       "film": true
     },
@@ -327,7 +315,7 @@
         ]
       },
       "service": "google-drive",
-      "capability": "scan and file your paperwork; it reads every page, tags it and makes it searchable",
+      "capability": "archive scanned paperwork with searchable text and configured tags",
       "anchor": {
         "role": "counter",
         "nth": 1
@@ -338,7 +326,7 @@
       },
       "popup": {
         "title": "Hana finds the boiler letter",
-        "body": "Hana scans the boiler letter and a school trip form into Paperless-ngx. It reads and tags the pages. Now she can search for ‘boiler’.",
+        "body": "Hana imports scans of the boiler letter and school trip form into Paperless-ngx. She checks the text and tags, then searches for ‘boiler’.",
         "chips": [
           "Paperless-ngx",
           "alternative to Google Drive"
@@ -367,8 +355,8 @@
         "side": "left"
       },
       "popup": {
-        "title": "Bramble fills in the slot form",
-        "body": "In its own browser, Bramble opens the lake club's booking page and fills in Saturday's boat slot. Dawit reads every field and sends the form himself.",
+        "title": "Dawit checks the boat booking",
+        "body": "The agent fills Saturday’s boat-slot form on the lake club’s website. Dawit checks each field before submitting it himself.",
         "chips": [
           "OpenClaw WebCLI"
         ],
@@ -413,7 +401,7 @@
       },
       "popup": {
         "title": "January’s rota slips a week",
-        "body": "The boat rota is out by a week. Dawit asks the Core's model for help through Open WebUI. He saves his fix in Gitea.",
+        "body": "Dawit gives Open WebUI’s local model the rota’s date calculation. He checks a date before saving his fix in Gitea.",
         "chips": [
           "Open WebUI",
           "alternative to ChatGPT"
@@ -501,7 +489,7 @@
         ]
       },
       "service": "google-photos",
-      "capability": "browse and share your photo library, with automatic tagging, without uploading it anywhere",
+      "capability": "browse and label photos stored on your Core",
       "anchor": {
         "role": "couch",
         "room": "living",
@@ -520,7 +508,7 @@
       },
       "popup": {
         "title": "Bruk chooses a portfolio photo",
-        "body": "Bruk chose PhotoPrism over Google Photos for his portfolio. It tags the originals on his Core. From the sofa, he compares his favourites.",
+        "body": "From the sofa, Bruk compares portfolio candidates in PhotoPrism. Its library labels help him find favourites on the family Core. He chooses the final photo himself.",
         "chips": [
           "PhotoPrism",
           "alternative to Google Photos"
@@ -541,7 +529,7 @@
         ]
       },
       "service": "google-home",
-      "capability": "control and automate your smart home from one place, locally",
+      "capability": "save and apply states for compatible devices connected to Home Assistant",
       "anchor": {
         "role": "room",
         "room": "living",
@@ -553,7 +541,7 @@
       },
       "popup": {
         "title": "A scene for Bruk's practice hour",
-        "body": "Before Bruk's practice, Dawit saves the pendant lamp and the floor lamp as one scene in Home Assistant. Home Assistant runs on the Core and needs no cloud account.",
+        "body": "Dawit plans a Home Assistant scene for Bruk’s practice. Once compatible lamps are connected, he can save the pendant and floor lamps’ settings.",
         "chips": [
           "Home Assistant",
           "alternative to Google Home"
@@ -573,7 +561,7 @@
         ]
       },
       "service": "spotify",
-      "capability": "stream your own music collection to any device",
+      "capability": "stream your existing music collection to a compatible browser or app",
       "anchor": {
         "role": "music",
         "room": "living",
@@ -592,7 +580,7 @@
       },
       "popup": {
         "title": "Bruk saves a rough take",
-        "body": "After Thursday's practice at the upright piano, Bruk saves the takes to the music folder, and Navidrome lists them. Hana plays one back from the kitchen.",
+        "body": "After Thursday’s piano practice, Bruk adds recorded takes to Navidrome’s music folder. Once the library refreshes, Hana listens from the kitchen.",
         "chips": [
           "Navidrome",
           "alternative to Spotify"
@@ -720,7 +708,7 @@
         "id": "ci-memory",
         "replaces": []
       },
-      "capability": "keeps your digital life on your own disk, so your agents know your context",
+      "capability": "find selected saved notes on your Core and supply context to your agent",
       "anchor": {
         "role": "couch",
         "room": "office",
@@ -737,8 +725,8 @@
         "side": "right"
       },
       "popup": {
-        "title": "Fennel finds the regatta date",
-        "body": "Hana cannot recall the regatta date, so she asks Fennel. Fennel finds it in notes Hana saved to Companion Memory on the Core. Hana reads the note herself.",
+        "title": "Hana checks the regatta date",
+        "body": "Hana asks her agent for the regatta date in notes she saved to Companion Memory. She checks the original note herself.",
         "note": "Messages pass through the chat service you choose."
       },
       "say": {
@@ -864,7 +852,7 @@
       },
       "popup": {
         "title": "Translating a tricky line",
-        "body": "Selam tries a tricky line in LibreTranslate before writing her own version. The Core translates it using language models she downloaded once.",
+        "body": "Selam tries a tricky line in LibreTranslate before writing her own version. It runs on the Core after the needed language models are downloaded.",
         "chips": [
           "LibreTranslate",
           "alternative to Google Translate"
@@ -892,18 +880,20 @@
     }
   ],
   "closing": {
-    "body": "Your tasks, photos, code and questions can live on a Companion Core at home. Browse the Companion Hub store and pick your first apps.",
+    "body": "Your tasks, photos, code and questions can live on a Companion Core at home. Explore Companion Core for your household.",
     "cta": {
       "label": "See Companion Core",
       "url": "https://ci.computer/core"
     }
   },
   "notes": [
-    "The house has no TV, no desk and no kitchen island or breakfast bar. The Core stands on the kitchen counter; the media beat is at the sofa, with the piano and the loft daybed beside it.",
-    "Chapter order is the walk: kitchen, loggia, the balcony planter off the primary bedroom, then salon, den and the loft. The garden anchor is the bedroom-floor balcony, not the pool terrace.",
-    "Dawit asks the local model about the rota in Open WebUI and saves the fix in Gitea.",
-    "Fennel is Hermes with Companion Memory connected; Bramble is OpenClaw. No cloud key anywhere. Dawit's boat rota is a lake club side project, never employer code.",
-    "Home Assistant: the lamps are network devices only; no Zigbee, no energy claim. The LibreTranslate beat carries downloaded once. Navidrome scans a music folder; it has no upload.",
-    "Film (eight beats): delivery, plug-in, hello, kitchen-gitea, living-photos, den-tasks, loft-lookup, outro. Companion Memory is not named in the film. Obsidian is Bruk's only; Selam's reading-list beat was cut."
+    "The Core rests on the main-floor kitchen breakfast bar. The round kitchen table is separate. The salon holds the sofa and upright piano; the daybed is in the loft.",
+    "The walk goes from kitchen to loggia, the primary-bedroom balcony planter, salon, den and loft. The balcony is on the bedroom floor, not the pool terrace.",
+    "Dawit supplies the rota’s date calculation to Open WebUI and checks a date before saving his fix in Gitea. The rota is his lake-club side project, not employer code. Local model settings remain unverified.",
+    "Hana’s agent uses Hermes and notes she chooses to save in Companion Memory. Dawit’s agent uses OpenClaw. Imports are opt-in; Hana checks the source and Dawit submits forms. Chat channels and model settings need verification.",
+    "Home Assistant needs compatible configured lamp entities; the package does not establish these lamps’ connections. No Zigbee or energy saving is promised. PhotoPrism location/map features can contact outside services.",
+    "Navidrome scans existing recordings in its configured music folder; it does not record the piano. Folder access, library refresh and playback remain unverified. Paperless text and tags need a human check.",
+    "Thursday practice, Friday homework, Saturday planning and the holiday observation are separate moments. Selam’s translation needs downloaded language models; she writes her own version.",
+    "The eight film beats remain delivery, plug-in, hello, kitchen-gitea, living-photos, den-tasks, loft-lookup and outro. Tour controls change captions, not apps or props. Generated media and device behavior still need review."
   ]
 }

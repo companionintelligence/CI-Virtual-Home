@@ -1,0 +1,168 @@
+{
+  "family": "moreau",
+  "resolutions": [
+    {
+      "id": "moreau-01",
+      "status": "metadata-corrected",
+      "change": "Removed both companion name/personality keys and agent identities from greeting, title and drafting captions. Kept human names, Hermes, bounded operational jobs/limits and all runtime/voice/memory/approval/speaker settings. Stable legacy beat IDs remain.",
+      "evidence": [
+        "members[0].companion",
+        "members[1].companion",
+        "beats[5].popup.title",
+        "beats[5].popup.body",
+        "beats[5].say.text",
+        "beats[8].popup.body",
+        "beats[14].popup.body",
+        "notes"
+      ]
+    },
+    {
+      "id": "moreau-02",
+      "status": "claim-scoped",
+      "change": "Both adults now supply concrete notes or an appointment time, receive a draft and check/send it themselves. Removed the unverified local-model assertions without adding document access, personal memory or zero-egress claims. Existing chat-service disclosures are unchanged.",
+      "evidence": [
+        "beats[8].popup.body",
+        "beats[8].popup.note",
+        "beats[14].popup.body",
+        "beats[14].popup.note",
+        "notes[4]",
+        "notes[5]"
+      ]
+    },
+    {
+      "id": "moreau-03",
+      "status": "claim-scoped",
+      "change": "Kept Lea and Claire sharing the family's own ebook file, removed unconditional Core-library persistence from body/capability, and added a concise note that Core storage needs a configured local data source. No detail panel or sync/Pro entitlement claim was added.",
+      "evidence": [
+        "beats[7].capability",
+        "beats[7].popup.body",
+        "beats[7].popup.note",
+        "notes[5]"
+      ]
+    },
+    {
+      "id": "moreau-04",
+      "status": "copy-updated",
+      "change": "Claire searches household scans she supplied, finds the invoice and checks its original scan. Reusable capability now scopes OCR/search and configured tag matching. The existing Google Drive archive comparison is unchanged; no physical-post scanner or agent integration is implied.",
+      "evidence": [
+        "beats[6].capability",
+        "beats[6].popup.title",
+        "beats[6].popup.body",
+        "beats[6].popup.chips"
+      ]
+    },
+    {
+      "id": "moreau-05",
+      "status": "copy-updated",
+      "change": "Retitled Hugo's chapter around his game project and corrected the room annotation: play/modelling use the platform-bed room, while the unchanged handoff view shows the Primary Bedroom. The handoff caption remains location-neutral; no household room assignment or spatial path changed.",
+      "evidence": [
+        "chapters[5].title",
+        "beats[19].popup.body",
+        "notes[2]"
+      ]
+    },
+    {
+      "id": "moreau-06",
+      "status": "copy-updated",
+      "change": "Etienne saves a proposed door patch, which the close still leaves for him to test. Hugo adds his exported lantern to a branch before opening a pull request; Etienne reviews/merges it. Removed the lunch deadline and distinguished separate family moments without inventing an automatic integration or game build.",
+      "evidence": [
+        "beats[13].popup.body",
+        "beats[15].popup.body",
+        "beats[19].popup.body",
+        "beats[23].popup.body",
+        "notes[3]",
+        "notes[6]"
+      ]
+    },
+    {
+      "id": "moreau-07",
+      "status": "copy-updated",
+      "change": "The exterior close now includes Claire's invoice, Hugo's shared lantern, Lea's science article and Etienne's proposed patch. The closing invitation leads to the existing See Companion Core button; its label/destination and engine-added signoff behavior are preserved.",
+      "evidence": [
+        "beats[23].popup.title",
+        "beats[23].popup.body",
+        "closing.body",
+        "closing.cta"
+      ]
+    },
+    {
+      "id": "moreau-08",
+      "status": "claim-scoped",
+      "change": "Framed Hugo trying an installed game through a browser on the home network. Preserved the existing Valve-account/graphics note verbatim. The renderer already carries source card notes; this change does not add disclaimer propagation logic or certify game/device compatibility.",
+      "evidence": [
+        "beats[17].popup.title",
+        "beats[17].popup.body",
+        "beats[17].popup.note",
+        "notes[5]",
+        "notes[7]"
+      ]
+    },
+    {
+      "id": "B3-SH-01",
+      "status": "metadata-corrected",
+      "change": "Applied generic-agent copy and removed identity/personality fields while preserving human cast and operational settings. Warm named first-run participation is unchanged; a phase header was not treated as an actor badge.",
+      "evidence": [
+        "members[0].companion",
+        "members[1].companion",
+        "beats[0].popup.body",
+        "beats[1].popup.body",
+        "beats[2].popup.body",
+        "beats[3].popup.body",
+        "beats[4].popup.body",
+        "beats[5].popup",
+        "beats[8].popup.body",
+        "beats[14].popup.body"
+      ]
+    },
+    {
+      "id": "B3-SH-02",
+      "status": "copy-updated",
+      "change": "Corrected Hugo chapter/room annotations and kept digital tasks as narrated actions around the existing furniture. No device or rendered human was added or required, and all anchors/cameras stayed fixed.",
+      "evidence": [
+        "chapters[5].title",
+        "beats[19].popup.body",
+        "notes[0]",
+        "notes[1]",
+        "notes[2]"
+      ]
+    },
+    {
+      "id": "B3-SH-03",
+      "status": "claim-scoped",
+      "change": "Clarified supplied scans and original checking, reader storage configuration, supplied-note drafts, a checked lunch-rule match, the shared shopping checklist and manual watering. Lantern handoff now includes a branch, and the menu uses installed-model wording. Existing apps/comparisons and human purposes remain.",
+      "evidence": [
+        "beats[6].popup.body",
+        "beats[7].popup.note",
+        "beats[8].popup.body",
+        "beats[10].popup.body",
+        "beats[12].popup.body",
+        "beats[14].popup.body",
+        "beats[16].popup.body",
+        "beats[19].popup.body",
+        "beats[22].popup.body"
+      ]
+    },
+    {
+      "id": "B3-SH-04",
+      "status": "claim-scoped",
+      "change": "Retained every existing disclosure note, note propagation premise and selected film flag. Prepared source hooks/captions for parent-owned regeneration without adding detail interactions, scripted-example boilerplate, independent masters or real-app-operation claims.",
+      "evidence": [
+        "beats[4].popup.note",
+        "beats[5].popup.note",
+        "beats[8].popup.note",
+        "beats[14].popup.note",
+        "beats[17].popup.note",
+        "notes[7]"
+      ]
+    }
+  ],
+  "notes": [
+    "pnpm run story:validate -- moreau passed: 24 beats, 184 spoken film words, 0 errors, 0 review findings and 0 warnings. All eight family findings and four applicable shared findings are accounted for.",
+    "Protected metadata was compared with /tmp/ci-batch03-copy-before.json: house/slug, cast identity/age/role/work/archetype, chapter/beat order and IDs, app/replaces/with/service, attribution/speaker/approval, spatial settings, film flags, phone controls and CTA label/destination are unchanged.",
+    "No detail panels were added. The five sound first-run setup beats and all pre-existing popup disclosure notes remain unchanged, including the Steam graphics/account note. Only permitted text and agent identity-field removals changed.",
+    "Koodo Reader's installed data source/storage route, actual Hermes inference provider and Steam game/browser/hardware compatibility remain unverified. Paperless scans/matching, family checklist access and imported financial records were not configured or tested by this copy pass.",
+    "Generator seed reproducibility, exported model compatibility, the proposed door patch and the game build were not tested. Human checks and conditional premises are authored copy, not proof of real app operation.",
+    "Parent owns bakes, manifests, generated scene/ad/film views, timing, screenshot coverage and audiovisual review. No captures, app sessions, server configuration, builds, media rendering or publication were performed.",
+    "Phase-one files are frozen after this saved resolution checkpoint; parent may integrate and refine them while preserving the resolved recommendations."
+  ]
+}

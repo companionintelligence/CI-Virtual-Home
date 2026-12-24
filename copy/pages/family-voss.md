@@ -18,7 +18,7 @@
 - **[Link](../shared.md#buy-core-13d98e3f)** Buy Core
 - **[Text](../shared.md#fictional-family-text)** Fictional family. Real software.
 - **[H1](../shared.md#the-voss-family-a1e7a843)** The Voss family
-- **Text** One Companion Core for a solicitor, a bike shop owner and two teens.
+- **Text** One Companion Core for a law practice, a bike shop and two teens.
 - **Text** 5 Pedlar's Corner, Sable Court
 - **[Link](../shared.md#interactive-3d-tour-9373b78b)** Interactive 3D tour
 - **[Link](../shared.md#take-tour)** Take the tour
@@ -45,9 +45,9 @@
 - **[Text](../shared.md#office-9e380d99)** Office
 - **[Link](../shared.md#start-with-a78c1dbf)** Start with
 - **[Link](../shared.md#esperanza-bf65efcf)** Esperanza
-- **Text** Esperanza runs her family-law practice from a standing desk. Her client folders sit in Nextcloud on the Core, and Paprika drafts first summaries that she checks line by line.
-- **Text** Paprika
-- **Text** is Esperanza’s Hermes agent. Drafts first summaries of a client's letters from the folder Esperanza connected.
+- **Text** Esperanza runs her family-law practice from a standing desk. She keeps client files in Nextcloud and checks her agent's summaries against the original letters.
+- **[Text](../shared.md#hermes-agent-7d817284)** Hermes agent
+- **Text** . Drafts first summaries of a client's letters from the folder Esperanza connected.
 - **Text** Drafts only. Esperanza checks every line and signs herself.
 - **[H3](../shared.md#rented-before-on-the-core-now-9ba6aabf)** Rented before, on the Core now
 - **[Text](../shared.md#rented-before-984cc25e)** Rented before
@@ -62,20 +62,20 @@
 - **[Link](../shared.md#nextcloud-337128aa)** Nextcloud
 - **[Text](../shared.md#the-kitchen-c1fe1d9c)** The kitchen
 - **H3** Esperanza checks the summary
-- **Text** Paprika drafts a summary of letters from a client folder Esperanza connected to Companion Memory. In the kitchen, Esperanza checks each line against the originals.
+- **Text** Esperanza asks her agent to summarize letters from the client folder she connected to Companion Memory. In the kitchen, she checks every line against the originals.
 - **[Link](../shared.md#companion-memory-007f97ae)** Companion Memory
 - **[Text](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
 - **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
 - **[Item](../shared.md#before-9bb72500)** Before
-- **Item** A first summary of a long letter file meant reading every page twice before drafting a line.
+- **Item** Esperanza read each client letter and wrote the first summary herself.
 - **[Item](../shared.md#now-fe18013d)** Now
-- **Item** Paprika drafts the summary on the Core from the folder Esperanza connected. She checks every line against the letters before it goes anywhere.
+- **Item** The agent drafts from the connected folder. Esperanza checks every line against the letters before using the summary in her work.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
-- **Item** Connect the client folder to Companion Memory
-- **Item** Ask Paprika for a first summary
-- **Item** Check each line against the letters
+- **Item** Connect only the client folder chosen for this summary
+- **Item** Ask the agent to draft a first summary
+- **Item** Check every line against the original letters before use
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
-- **[Text](../shared.md#companion-memory-keeps-your-digital-li-ab08a6b4)** Companion Memory keeps your digital life on your disk, so your agents know your context.
+- **Text** Companion Memory supplies context from sources the owner connects. Esperanza's agent drafts; she checks the summary against the originals.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** The supplier letter, redrafted
 - **Text** Esperanza redrafts the shop's supplier letter in ONLYOFFICE Desktop Editors on the Core, at the standing desk. Takumi reads the final copy there before it goes.
@@ -83,47 +83,48 @@
 - **[Text](../shared.md#alternative-to-microsoft-office-0bca5616)** alternative to Microsoft Office
 - **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
 - **[Item](../shared.md#before-9bb72500)** Before
-- **Item** Letters were redrafted in Microsoft Office on two laptops, and the latest version was whichever one was saved last.
+- **Item** The supplier letter had separate Microsoft Office copies on two laptops, making the current draft harder to identify.
 - **[Item](../shared.md#now-fe18013d)** Now
-- **Item** ONLYOFFICE Desktop Editors opens the letter in a browser session from the Core, so there is one copy to redraft.
+- **Item** ONLYOFFICE Desktop Editors opens the saved letter in a browser session from the Core. Esperanza redrafts it, then saves it for Takumi.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
-- **Item** Open the letter in the browser session
-- **Item** Redraft the paragraphs she wants changed
-- **Item** Save it for Takumi to read
+- **Item** Open the saved letter in the browser session
+- **Item** Redraft the paragraphs she wants to change
+- **Item** Save the draft for Takumi's review
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
-- **Text** ONLYOFFICE Desktop Editors writes documents, spreadsheets and slides with a full office suite in your browser.
+- **Text** ONLYOFFICE Desktop Editors provides document, spreadsheet and presentation tools through a browser-accessed desktop session.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** The exhibits go in her order
-- **Text** The evening before a filing, Esperanza lays the paper index on the standing desk. She merges the exhibit PDFs in Stirling-PDF in the order she set.
+- **Text** Before tomorrow's filing, Esperanza merges exhibit PDFs in Stirling-PDF following her paper index. At the standing desk, she checks the finished bundle against it.
 - **[Link](../shared.md#stirling-pdf-ebd60128)** Stirling-PDF
 - **[Text](../shared.md#alternative-to-smallpdf-6c67f93c)** alternative to Smallpdf
 - **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
 - **[Item](../shared.md#before-9bb72500)** Before
-- **Item** Loose exhibit PDFs went through Smallpdf to become one bundle, in whatever order they were uploaded.
+- **Item** Exhibit PDFs went through Smallpdf as separate uploads before Esperanza assembled the bundle.
 - **[Item](../shared.md#now-fe18013d)** Now
-- **Item** Stirling-PDF merges the exhibits on the Core, in the order of the paper index laid beside the keyboard.
+- **Item** Stirling-PDF merges the exhibits on the Core in her index order. Esperanza checks the completed bundle against the index.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
-- **Item** Lay the paper index on the desk
-- **Item** Add each PDF in the index order
-- **Item** Merge them into one bundle
+- **Item** Lay the paper index beside the keyboard
+- **Item** Merge the PDFs in the index's order
+- **Item** Check the finished bundle against the index
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
-- **[Text](../shared.md#stirling-pdf-merges-splits-compresses-d38ab224)** Stirling-PDF merges, splits, compresses and converts PDFs on your own Core.
+- **Text** Stirling-PDF merges, splits, compresses and converts PDFs. Esperanza sets the order and checks the resulting bundle.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** One Nextcloud, two folders
-- **Text** The practice keeps its client folders in Nextcloud on the Core, and the shop keeps its papers in another folder. Esperanza opens hers beside the ladder shelf.
+- **Text** Esperanza opens the practice's client folder in Nextcloud beside the ladder shelf. The shop's papers have a separate folder.
 - **[Link](../shared.md#nextcloud-337128aa)** Nextcloud
 - **[Text](../shared.md#alternative-to-dropbox-8cfeb00e)** alternative to Dropbox
+- **Text** Nextcloud users and folder permissions control access.
 - **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
 - **[Item](../shared.md#before-9bb72500)** Before
-- **Item** The practice's client folders sat in Dropbox, and the shop's papers shared the same sign-in.
+- **Item** The practice stored client files in Dropbox, while shop papers used the same sign-in.
 - **[Item](../shared.md#now-fe18013d)** Now
-- **Item** Nextcloud keeps the client folders on the Core, and the shop's papers sit in a folder of their own.
+- **Item** Nextcloud holds separate practice and shop folders. Different accounts and sharing permissions determine who can open them.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
-- **[Item](../shared.md#create-a-folder-for-each-client-e38f4c37)** Create a folder for each client
-- **Item** Keep the shop's papers in their own folder
-- **Item** Open a client's folder beside the shelf
+- **Item** Create separate practice and shop folders
+- **Item** Check which Nextcloud users can open each folder
+- **Item** Open the client's folder and confirm who has access
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
-- **[Text](../shared.md#nextcloud-keeps-your-files-calendar-an-3b754d31)** Nextcloud keeps your files, calendar and contacts on your own Core, synced to your devices.
+- **Text** Nextcloud can store and sync files. Access depends on accounts and configured sharing permissions.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[H3](../shared.md#real-screenshots-of-6bc05d3b)** Real screenshots of
 - **[H3](../shared.md#esperanza-bf65efcf)** Esperanza
@@ -136,10 +137,10 @@
 - **[Text](../shared.md#library-nook-0259ebb1)** Library nook
 - **[Link](../shared.md#start-with-a78c1dbf)** Start with
 - **[Link](../shared.md#takumi-4891ae60)** Takumi
-- **Text** Takumi runs the bike shop in the building and keeps its books at the writing desk in the library nook. Matcha sorts the shop's product photos by part number, and he checks the folders himself.
-- **Text** Matcha
-- **Text** is Takumi’s OpenClaw agent. Renames and sorts the shop's product photos from the part numbers Takumi types.
-- **Text** One folder at a time. Takumi checks each folder before anything goes up.
+- **Text** Takumi runs the bike shop in the building and keeps its books at the library nook's writing desk. His agent proposes consistent photo names from his list; he checks the plan, applies it and checks every file.
+- **[Text](../shared.md#openclaw-agent-dd024b66)** OpenClaw agent
+- **Text** . Plans photo names from the original filenames and part numbers Takumi supplies.
+- **Text** One folder at a time. Takumi approves the plan, renames and checks every file.
 - **[H3](../shared.md#rented-before-on-the-core-now-9ba6aabf)** Rented before, on the Core now
 - **[Text](../shared.md#rented-before-984cc25e)** Rented before
 - **[Item](../shared.md#mailchimp-9ddaab18)** Mailchimp
@@ -162,15 +163,15 @@
 - **[Text](../shared.md#delivery-depends-on-the-mail-provider-3b8a8082)** Delivery depends on the mail provider.
 - **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
 - **[Item](../shared.md#before-9bb72500)** Before
-- **Item** Every customer got the same shop note, whether their bike was due a service or not.
+- **Item** Takumi's shop notes went to every customer, regardless of when a bike was due for service.
 - **[Item](../shared.md#now-fe18013d)** Now
-- **Item** Keila holds the list on the Core, and Takumi sends the reminder only to the customers whose bikes are due. An outside mail provider delivers it.
+- **Item** Keila stores the list on the Core. Takumi selects customers whose bikes are due and sends their reminder through the outside mail provider.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
-- **Item** Pick the customers with bikes due
-- **Item** Write the spring reminder
-- **[Item](../shared.md#send-it-through-the-mail-provider-7771e387)** Send it through the mail provider
+- **Item** Select the customers whose bikes are due
+- **Item** Write and check the spring service reminder
+- **Item** Send it through the configured mail provider
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
-- **Text** Keila sends newsletters and email campaigns from your own Core.
+- **Text** Keila manages mailing lists and campaigns on the Core; an outside mail provider handles delivery.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[Text](../shared.md#the-kitchen-c1fe1d9c)** The kitchen
 - **H3** Takumi plans the parts order
@@ -179,15 +180,15 @@
 - **[Text](../shared.md#alternative-to-airtable-c1af3c42)** alternative to Airtable
 - **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
 - **[Item](../shared.md#before-9bb72500)** Before
-- **Item** The shop's stock count sat in an Airtable base, apart from the order list.
+- **Item** Takumi kept the shop's stock counts in Airtable, separate from the list used to place orders.
 - **[Item](../shared.md#now-fe18013d)** Now
-- **Item** Grist keeps the stock in a table stored as a SQLite file on the Core. Takumi's counts and the order sit side by side.
+- **Item** Grist stores Takumi's entered counts and order list together on the Core. He uses the recorded stock levels to plan what to buy.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
-- **Item** Count the tubes, chains and pads
-- **Item** Type the counts into the stock table
-- **Item** Write the order from what is low
+- **Item** Count the tubes, chains and brake pads
+- **Item** Enter the counts into the stock table
+- **Item** Use the low counts to write Saturday's order
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
-- **[Text](../shared.md#grist-is-a-spreadsheet-database-with-r-85ba4494)** Grist is a spreadsheet-database with real Python formulas, stored as a SQLite file you can copy.
+- **Text** Grist combines spreadsheet tables and Python formulas, with documents stored as portable SQLite files.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** Invoicing the repairs
 - **Text** Takumi used FreshBooks for bike repairs. At his desk, he turns today’s repair tags into invoices with Invio on his Core.
@@ -196,31 +197,32 @@
 - **Text** Client links only work for people who can reach the Core.
 - **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
 - **[Item](../shared.md#before-9bb72500)** Before
-- **Item** Repair invoices were built in FreshBooks, and each bike's history lived in a separate notebook.
+- **Item** Repair invoices were made in FreshBooks, while each bike's history stayed in a separate notebook.
 - **[Item](../shared.md#now-fe18013d)** Now
-- **Item** Invio keeps the invoices on the Core. Takumi prints each one for the customer at the counter.
+- **Item** Invio stores each invoice on the Core. Takumi prints it for the customer at the counter.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
-- **Item** Open the day's repair tags
-- **Item** Raise one invoice for each bike
-- **Item** Print it for the customer
+- **Item** Read the day's repair tags
+- **Item** Create an invoice for each repaired bike
+- **Item** Print the invoice for the customer
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
-- **Text** Invio creates and shares invoices, with client links for people who can reach your Core.
+- **Text** Invio creates invoices and client links. A customer can open a link only if they can reach the Core.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** A due date on every repair
 - **Text** Each repair gets a task in Vikunja on the Core with the pick-up date. When a customer calls, Takumi reads the date from the list.
 - **[Link](../shared.md#vikunja-7359a444)** Vikunja
 - **[Text](../shared.md#alternative-to-todoist-1aaf6431)** alternative to Todoist
+- **Text** Reminder delivery needs a configured channel.
 - **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
 - **[Item](../shared.md#before-9bb72500)** Before
-- **Item** Repair dates lived on paper tags and in Takumi's head, and a late bike was noticed when the customer called.
+- **Item** Pickup dates lived on paper tags and in Takumi's memory. An overdue repair became clear when its customer called.
 - **[Item](../shared.md#now-fe18013d)** Now
-- **Item** Vikunja keeps each repair as a task with a due date and a reminder on the Core.
+- **Item** Each repair has a Vikunja task on the Core with its pickup date. Takumi can read that date back when a customer calls.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
-- **Item** Add a task for each bike
-- **Item** Set the pick-up date as the due date
-- **Item** Tick it off when the bike goes home
+- **Item** Create a task for each bike repair
+- **Item** Set its pickup date and any reminder
+- **Item** Mark it complete when the bike goes home
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
-- **[Text](../shared.md#vikunja-gives-you-lists-boards-and-cal-755daa44)** Vikunja gives you lists, boards and calendars for tasks, with reminders and recurring jobs.
+- **Text** Vikunja organizes tasks in lists, boards and calendars, with configurable due dates, reminders and recurring tasks.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** Is the frame under warranty?
 - **Text** A customer calls about a bike frame. Takumi opens the warranty card he scanned into Papra and checks the date on the receipt beside it.
@@ -228,32 +230,32 @@
 - **[Text](../shared.md#alternative-to-evernote-ca75ad69)** alternative to Evernote
 - **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
 - **[Item](../shared.md#before-9bb72500)** Before
-- **Item** Warranty cards went into a shoebox, and the scans of them sat in Evernote under no heading anyone remembered.
+- **Item** The shop kept paper warranties in a shoebox and scans in Evernote, where the right heading was hard to remember.
 - **[Item](../shared.md#now-fe18013d)** Now
-- **Item** Papra archives each card with its receipt on the Core, so the right one turns up while the customer is still on the line.
+- **Item** Papra holds each scanned warranty card with its receipt on the Core. Takumi retrieves both and checks the dates during the customer's call.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
-- **Item** Scan the card when the bike is sold
-- **Item** File it beside the receipt in Papra
-- **Item** Find it when the customer calls
+- **Item** Scan the warranty card after a bike sale
+- **Item** Keep its receipt with the card in Papra
+- **Item** Find both documents and check the dates
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
-- **[Text](../shared.md#papra-archives-the-receipts-warranties-91d47946)** Papra archives the receipts, warranties and contracts you rarely look at, until you need them.
+- **Text** Papra archives receipts, warranties and contracts for later retrieval. Takumi reads the documents to answer the customer's question.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
-- **H3** Matcha names the product photos
-- **Text** Matcha renames the week's product photos by part number, using the list Takumi typed. Takumi checks the folders before the shop's listing goes up.
+- **H3** Takumi checks the photo names
+- **Text** Takumi gives OpenClaw original filenames and matching part numbers for one folder. He checks the naming plan, renames the files and checks each before listing.
 - **[Link](../shared.md#openclaw-a7b90ee8)** OpenClaw
 - **[Text](../shared.md#scripted-fd4f9ff2)** Scripted
-- **Text** Matcha: “The photos are renamed and sorted. Please check a few before you list them.”
+- **Text** Agent: “The naming plan is ready. Please check every pair before renaming the files.”
 - **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
 - **[Item](../shared.md#before-9bb72500)** Before
-- **Item** Photos from the shop's phone arrived with camera numbers for names, and each one was renamed by hand.
+- **Item** The shop's photos kept camera filenames, and Takumi worked through the product numbers before renaming them.
 - **[Item](../shared.md#now-fe18013d)** Now
-- **Item** Matcha renames each photo from Takumi's list and moves it to the right folder. He checks the folders before anything goes online.
+- **Item** OpenClaw proposes names from Takumi's filenames and matching part numbers. He approves the plan, renames the files and checks each result before listing.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
-- **Item** Type the list of part numbers
-- **Item** Ask Matcha for a naming plan for the photos
-- **Item** Check the folders, then list the parts
+- **Item** Pair each original filename with its part number
+- **Item** Ask for a naming plan and check every proposed name
+- **Item** Rename the files and check every result before listing
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
-- **[Text](../shared.md#openclaw-is-an-agent-with-browser-auto-533348a8)** OpenClaw is an agent with browser automation and tool use, running in a sandboxed app on your Core.
+- **Text** OpenClaw prepares a naming plan from the filenames and part numbers Takumi supplies. He applies and checks the changes.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[H3](../shared.md#real-screenshots-of-6bc05d3b)** Real screenshots of
 - **[H3](../shared.md#takumi-4891ae60)** Takumi
@@ -266,7 +268,7 @@
 - **Text** Living room
 - **[Link](../shared.md#start-with-a78c1dbf)** Start with
 - **[Link](../shared.md#anouk-d3a8c575)** Anouk
-- **Text** Anouk plays from the sofa in the long living room, on a laptop in her lap. She turns her revision into quests and builds her playlists from the family's music files.
+- **Text** Anouk plays from the sofa in the long living room, with a laptop in her lap. She checks off study topics in Habitica and builds playlists from the family's music files.
 - **[H3](../shared.md#rented-before-on-the-core-now-9ba6aabf)** Rented before, on the Core now
 - **[Text](../shared.md#rented-before-984cc25e)** Rented before
 - **[Item](../shared.md#midjourney-d019cd1d)** Midjourney
@@ -279,20 +281,21 @@
 - **[Link](../shared.md#habitica-8ec2f603)** Habitica
 - **[Link](../shared.md#wallos-f7e32d46)** Wallos
 - **H3** Concept art by the hearth
-- **Text** By the hearth, Anouk feeds a character description into a ComfyUI pipeline on the Core. Three sketches come back, and she redraws the best one in her game notes.
+- **Text** By the hearth, Anouk enters a character description into her configured ComfyUI workflow on the Core. She redraws her favorite of three sketches in her game notes.
 - **[Link](../shared.md#comfyui-a96e259b)** ComfyUI
 - **[Text](../shared.md#alternative-to-midjourney-293ead20)** alternative to Midjourney
+- **Text** Needs compatible GPU access, model files and a configured local workflow.
 - **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
 - **[Item](../shared.md#before-9bb72500)** Before
-- **Item** Anouk's character sketches came from Midjourney prompts, and each result stayed in that service.
+- **Item** Anouk used Midjourney prompts for character sketches, with the results saved in that service.
 - **[Item](../shared.md#now-fe18013d)** Now
-- **Item** ComfyUI turns the description into sketches on the Core, and she keeps them in a folder beside her game notes.
+- **Item** Her configured ComfyUI workflow generates sketches on the Core. Anouk saves a favorite with her game notes and redraws it herself.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
-- **Item** Write the character description
-- **Item** Run the pipeline and look at the sketches
-- **Item** Keep the best one in her folder
+- **Item** Choose a configured local workflow and write the character description
+- **Item** Run the workflow and compare its sketches
+- **Item** Save a favorite with her game notes and redraw it
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
-- **[Text](../shared.md#comfyui-generates-images-with-node-bas-4b5df227)** ComfyUI generates images with node-based pipelines on your own AMD GPU.
+- **Text** ComfyUI generates images with configured workflows. This package needs compatible AMD GPU access and downloaded model files.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** The match starts on the sofa
 - **Text** Anouk's game runs on the Core, and her laptop shows it in a browser tab. She signs in with her own Valve account.
@@ -301,49 +304,50 @@
 - **[Text](../shared.md#steam-needs-a-valve-account-a-core-may-78b11a41)** Steam needs a Valve account. A Core may lack the graphics power a game wants.
 - **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
 - **[Item](../shared.md#before-9bb72500)** Before
-- **Item** Steam lived on the laptop on Anouk's knees, and so did every download.
+- **Item** Anouk ran Steam and downloaded her games directly onto the laptop she used on the sofa.
 - **[Item](../shared.md#now-fe18013d)** Now
-- **Item** Steam Headless runs her Steam session on the Core. The laptop only opens it in a browser tab, and Valve still keeps the account and the library.
+- **Item** Steam Headless hosts her session on the Core for her laptop's browser. Her account and game library remain with Valve.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
-- **Item** Sign in with her own Valve account
-- **[Item](../shared.md#open-the-session-in-a-browser-tab-fff50ebd)** Open the session in a browser tab
-- **Item** Pick a game from her library
+- **Item** Sign in using Anouk's own Valve account
+- **Item** Launch Steam Headless in her laptop's browser
+- **Item** Choose a compatible game from her library
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
-- **[Text](../shared.md#steam-headless-runs-steam-on-your-core-8d508d49)** Steam Headless runs Steam on your Core and plays it in a browser on a screen in the house.
+- **Text** Steam Headless streams a Core-hosted Steam session to a browser. Valve accounts and each game's hardware requirements still apply.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **Text** Anouk's room
-- **H3** Anouk turns revision into quests
-- **Text** Anouk makes a quest in Habitica for each mock exam topic. From her bed, she ticks off the topics she's covered and checks her level.
+- **H3** Study topics, game progress
+- **Text** Anouk adds a To-Do in Habitica for each practice exam topic. From her bed, she marks topics complete and checks her level.
 - **[Link](../shared.md#habitica-8ec2f603)** Habitica
 - **[Text](../shared.md#alternative-to-habitify-e6862504)** alternative to Habitify
 - **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
 - **[Item](../shared.md#before-9bb72500)** Before
-- **Item** Anouk logged her revision habits in Habitify.
+- **Item** Anouk used Habitify to record her study habits.
 - **[Item](../shared.md#now-fe18013d)** Now
-- **Item** Anouk keeps her revision quests in Habitica on the Core. She checks her level at the end of the week.
+- **Item** Anouk keeps exam topics as Habitica To-Dos on the Core. She checks off completed work and reviews her level on Sunday.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
-- **Item** Add a quest for each mock-exam topic
-- **Item** Tick the topic off when it is done
-- **Item** Check the level on Sunday
+- **Item** Add a To-Do for each practice exam topic
+- **Item** Mark the topic complete after studying it
+- **Item** Review the level at the end of the week
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
-- **[Text](../shared.md#habitica-turns-habits-and-chores-into-3accd34d)** Habitica turns habits and chores into a game with levels and quests.
+- **Text** Habitica uses Habits, Dailies and To-Dos for tasks; completed work earns game rewards.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **Text** Anouk's room
 - **H3** Reminders before each renewal
-- **Text** Anouk lists her game and music subscriptions in Wallos. A reminder arrives before each renewal, and she decides whether to keep it.
+- **Text** Anouk records her game and music subscriptions and renewal dates in Wallos. A reminder helps her decide what to keep before each renewal.
 - **[Link](../shared.md#wallos-f7e32d46)** Wallos
 - **[Text](../shared.md#alternative-to-rocket-money-1d61c4e9)** alternative to Rocket Money
+- **Text** Reminders need a configured notification channel.
 - **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
 - **[Item](../shared.md#before-9bb72500)** Before
-- **Item** Rocket Money listed Anouk's subscriptions, and each renewal still came as a surprise.
+- **Item** Anouk's subscriptions were listed in Rocket Money, but she still lost track of some renewal dates.
 - **[Item](../shared.md#now-fe18013d)** Now
-- **Item** Wallos lists every subscription Anouk pays for on the Core and reminds her before each one renews.
+- **Item** Anouk enters subscription dates in Wallos on the Core and configures reminders. She reviews them before deciding which subscriptions to keep.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
-- **Item** Add each subscription and its date
-- **[Item](../shared.md#read-the-reminder-before-the-date-f642af2e)** Read the reminder before the date
-- **Item** Decide whether to keep it
+- **Item** Enter each subscription and renewal date
+- **Item** Choose and configure a reminder delivery channel
+- **Item** Read reminders and decide what to keep
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
-- **Text** Wallos tracks every subscription you pay for and sends a reminder before it renews.
+- **Text** Wallos tracks entered subscriptions and renewal dates and can send reminders through a configured channel.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[H3](../shared.md#real-screenshots-of-6bc05d3b)** Real screenshots of
 - **[H3](../shared.md#anouk-d3a8c575)** Anouk
@@ -373,85 +377,89 @@
 - **Text** At the breakfast bar, Yara types her Spanish paragraph into LibreTranslate. Reading the English translation back, she spots two lines to rewrite.
 - **[Link](../shared.md#libretranslate-3c04e287)** LibreTranslate
 - **[Text](../shared.md#alternative-to-deepl-e2f0f9f3)** alternative to DeepL
+- **Text** Needs the required language models downloaded to the Core.
 - **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
 - **[Item](../shared.md#before-9bb72500)** Before
-- **Item** Yara pasted her homework into DeepL to see whether it said what she meant.
+- **Item** Yara checked the meaning of her own Spanish homework by translating it with DeepL.
 - **[Item](../shared.md#now-fe18013d)** Now
-- **Item** LibreTranslate translates text on the Core. Yara writes the Spanish herself and reads the English back to check it.
+- **Item** LibreTranslate gives Yara an English reading of her Spanish on the Core. She compares it with her intended meaning and rewrites the unclear lines.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
-- **Item** Write the paragraph by hand
-- **[Item](../shared.md#paste-it-into-libretranslate-3c93653d)** Paste it into LibreTranslate
-- **Item** Fix the lines that read differently
+- **Item** Write the Spanish paragraph herself
+- **Item** Translate it into English with LibreTranslate
+- **Item** Review the meaning and rewrite the unclear Spanish
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
-- **[Text](../shared.md#libretranslate-translates-text-and-doc-a545de0a)** LibreTranslate translates text and documents on your own Core.
+- **Text** LibreTranslate translates text and documents locally after the required language models are downloaded.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** Yara plans her history essay
 - **Text** Yara gives each cause its own note on a tldraw board. She moves the notes around until she knows which point to make first.
 - **[Link](../shared.md#tldraw-c5c4f383)** tldraw
 - **[Text](../shared.md#alternative-to-miro-b4b46550)** alternative to Miro
+- **Text** License requirements depend on the hostname and deployed build.
 - **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
 - **[Item](../shared.md#before-9bb72500)** Before
-- **Item** Yara planned her essays on sticky notes that curled and fell off the wall.
+- **Item** Yara's paper essay notes curled at the edges and came loose from the wall.
 - **[Item](../shared.md#now-fe18013d)** Now
-- **Item** tldraw keeps the notes on an infinite board on the Core, so she can drag them into a new order.
+- **Item** Yara keeps essay notes on a tldraw board on the Core. She moves the causes around to plan her argument.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
-- **Item** Add a note for each cause
-- **Item** Drag the notes into order
-- **Item** Write the essay from the board
+- **Item** Make a note for each cause
+- **Item** Arrange the notes into the argument's order
+- **Item** Use the board to guide the essay
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
-- **[Text](../shared.md#tldraw-is-a-shared-whiteboard-on-an-in-01138ed5)** tldraw is a shared whiteboard on an infinite canvas.
+- **Text** This tldraw package can keep board files on the Core. Its hostname and deployed build affect applicable licensing requirements.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** Two laptops, one set of slides
-- **Text** Yara and Anouk open the same slides in Collabora Online from two laptops. Each edit shows in the other's tab as it happens.
+- **Text** Yara and Anouk open their shared slides in Collabora Online through the connected document host. They edit from two laptops and read the talk through together.
 - **[Link](../shared.md#collabora-online-7540b096)** Collabora Online
 - **[Text](../shared.md#alternative-to-google-workspace-5b198117)** alternative to Google Workspace
+- **Text** Coediting needs a configured document host and shared access to the file.
 - **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
 - **[Item](../shared.md#before-9bb72500)** Before
-- **Item** The class talk's slides were built in Google Workspace and passed back and forth by message.
+- **Item** Yara and Anouk worked on their class slides in Google Workspace and passed versions back and forth by message.
 - **[Item](../shared.md#now-fe18013d)** Now
-- **Item** Collabora Online opens one file from the Core in both browsers. Yara and Anouk edit the same slides together.
+- **Item** With the document host connected, Collabora Online opens the same slides for both laptops. Yara and Anouk edit together and review the talk.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
-- **Item** Open the slides from the Core
-- **Item** Split the talk between the two laptops
-- **Item** Read it through before Monday
+- **Item** Open the shared slides through the configured document host
+- **Item** Edit each person's part from their own laptop
+- **Item** Read the complete talk together before Monday
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
-- **Text** Collabora Online edits documents, spreadsheets and presentations together in the browser.
+- **Text** Collabora Online coedits documents through a connected document host. Sharing permissions determine who can open and edit the file.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[Text](../shared.md#out-on-the-terrace-c3441297)** Out on the terrace
 - **H3** Book club out on the terrace
-- **Text** Yara's book club picks a novel as an ebook. She keeps it in BookLore on the Core and reads it on the terrace.
+- **Text** Yara imports a compatible ebook file for her book club's novel into BookLore on the Core. She reads it on the terrace.
 - **[Link](../shared.md#booklore-c484f328)** BookLore
 - **[Text](../shared.md#alternative-to-apple-books-7c863a32)** alternative to Apple Books
 - **[Text](../shared.md#booklore-fetches-covers-and-details-fr-4bb0e7d0)** BookLore fetches covers and details from outside.
 - **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
 - **[Item](../shared.md#before-9bb72500)** Before
-- **Item** Yara's book club reads were bought in Apple Books, and the library stayed inside that one app.
+- **Item** Yara kept earlier book club purchases in her Apple Books library.
 - **[Item](../shared.md#now-fe18013d)** Now
-- **Item** BookLore keeps the ebook in a library on the Core and opens it in a browser, so Yara reads wherever the home Wi-Fi reaches.
+- **Item** Yara imports a compatible ebook file into BookLore's Core library and reads it in her browser wherever the home Wi-Fi reaches.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
-- **Item** Add the ebook to the family library
-- **Item** Open it in a browser on her laptop
-- **Item** Read it out on the terrace
+- **Item** Import a compatible ebook file she can use
+- **Item** Open the book in her laptop's browser
+- **Item** Continue reading on the terrace over home Wi-Fi
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
-- **[Text](../shared.md#booklore-manages-and-reads-books-comic-3174761a)** BookLore manages and reads books, comics and PDFs, with automatic covers and metadata.
+- **Text** BookLore manages and reads compatible ebooks, comics and PDFs. Cover and metadata lookups can contact outside services.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[H2](../shared.md#around-the-house-24e04af6)** Around the house
 - **Text** The long living room
 - **H3** Checks on the bike shop website
-- **Text** Uptime Kuma checks the bike shop's website from the Core every few minutes. If the site stops responding to a check, the family gets an alert.
+- **Text** Uptime Kuma checks the bike shop's website from the Core on a schedule. A configured notification route alerts the family when a check fails.
 - **[Link](../shared.md#uptime-kuma-69dadfc0)** Uptime Kuma
 - **[Text](../shared.md#alternative-to-datadog-12c66daf)** alternative to Datadog
+- **Text** Alerts need a configured notification route.
 - **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
 - **[Item](../shared.md#before-9bb72500)** Before
-- **Item** When the shop's website went down, the family found out from a customer's message.
+- **Item** The family previously learned the shop site was unavailable when a customer contacted them.
 - **[Item](../shared.md#now-fe18013d)** Now
-- **Item** Uptime Kuma checks the shop's website on a schedule. It alerts the family if the site stops responding to a check.
+- **Item** Uptime Kuma checks the shop URL at the chosen interval. Its configured notification route alerts the family when a check fails.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
-- **Item** Add the shop's website as a check
-- **Item** Set how often the Core looks
-- **Item** Choose who gets the alert
+- **Item** Add the bike shop's website as a monitor
+- **Item** Choose how often the Core checks it
+- **Item** Set the notification route and recipients
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
-- **[Text](../shared.md#uptime-kuma-watches-your-sites-and-ser-1c9a8db9)** Uptime Kuma watches your sites and services and sends an alert when one goes down.
+- **Text** Uptime Kuma performs scheduled checks and can notify selected recipients through configured notification services.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **Text** The long living room
 - **H3** A wheel delivery before opening
@@ -460,31 +468,31 @@
 - **[Text](../shared.md#alternative-to-confluence-99e5f649)** alternative to Confluence
 - **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
 - **[Item](../shared.md#before-9bb72500)** Before
-- **Item** A note on the fridge gave one delivery entrance and the old Confluence page gave another. The courier often rang from the wrong door.
+- **Item** The fridge note and an old Confluence page gave different delivery entrances, so drivers sometimes rang the wrong door.
 - **[Item](../shared.md#now-fe18013d)** Now
-- **Item** The building manual in BookStack on the Core has separate chapters for the flat and the shop. The shop page gives drivers the right entrance.
+- **Item** The BookStack manual keeps flat and shop directions in separate chapters. The family reads the checked shop entrance to the courier.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
-- **Item** Add the shop’s delivery entrance to the manual
-- **Item** List the courier’s number beside it
-- **Item** Check the directions before ringing the driver
+- **Item** Record the shop's delivery entrance in its chapter
+- **Item** Keep the courier's number with the delivery directions
+- **Item** Check the entrance before calling the driver
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
-- **[Text](../shared.md#bookstack-writes-a-wiki-or-a-set-of-ma-bd265bc7)** BookStack writes a wiki or a set of manuals in books, chapters and pages, with search and history.
+- **Text** BookStack organizes reference material into books, chapters and pages with search and version history.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[Text](../shared.md#the-kitchen-c1fe1d9c)** The kitchen
 - **H3** Dinner chosen in turn
-- **Text** In KitchenOwl on the Core, each night has a name beside it, and that person picks the dish. The shopping list follows the plan.
+- **Text** The family takes turns choosing dinner, then adds the meals to KitchenOwl on the Core. They build the shopping list from the plan.
 - **[Link](../shared.md#kitchenowl-91722405)** KitchenOwl
 - **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
 - **[Item](../shared.md#before-9bb72500)** Before
-- **Item** Dinner was decided at six each evening, and the shopping list was written for a plan that did not exist.
+- **Item** Dinner choices were left until six, while the shopping list had been written without a meal plan.
 - **[Item](../shared.md#now-fe18013d)** Now
-- **Item** KitchenOwl plans the week's dinners on the Core, and the shopping list is built from the plan.
+- **Item** The family agrees who chooses each night's dinner. KitchenOwl holds their meal plan and the shopping list they build from it.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
-- **Item** Put a name beside each night
-- **Item** Let that person pick the dish
-- **Item** Read the shopping list before the run
+- **Item** Agree who chooses each night's meal
+- **Item** Add those meals to the weekly plan
+- **Item** Build and check the shopping list from the recipes
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
-- **[Text](../shared.md#kitchenowl-is-a-shared-grocery-list-re-130a644d)** KitchenOwl is a shared grocery list, recipe book, meal planner and expense tracker for the household.
+- **Text** KitchenOwl combines shared shopping lists, recipes, meal planning and expense tracking for a household.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[H2](../shared.md#a-day-in-the-house-1c4cced5)** A day in the house
 - **[Text](../shared.md#one-ordinary-day-in-the-order-it-happe-119b37f8)** One ordinary day, in the order it happens. Each line opens the moment above.
@@ -513,8 +521,8 @@
 - **Link** The match starts on the sofa
 - **[Item](../shared.md#a-559aead0)** A
 - **[Text](../shared.md#anouk-d3a8c575)** Anouk
-- **Text** Anouk ticks off tonight's revision quest.
-- **Link** Anouk turns revision into quests
+- **Text** Anouk checks off a study topic and looks at her level.
+- **Link** Study topics, game progress
 - **[H3](../shared.md#weekend-25014bff)** Weekend
 - **[Item](../shared.md#y-18f5384d)** Y
 - **[Text](../shared.md#yara-366332a9)** Yara
@@ -525,7 +533,7 @@
 - **Text** Takumi writes the shop's spring note.
 - **Link** Spring service reminders
 - **[H2](../shared.md#the-home-36476585)** The home
-- **Text** A white glass pavilion sits on the stone roof of a corner building, above two shops. A long stair climbs from the pavement to the terrace and the front door. Inside, a long living room with a hearth opens onto a library nook and the kitchen.
+- **Text** A white glass pavilion sits on the stone roof of a corner building, above two shops. A long stair climbs from the sidewalk to the terrace and the front door. Inside, a long living room with a hearth opens onto a library nook and the kitchen.
 - **[Item](../shared.md#1-storey-a3ab28de)** 1 storey
 - **[Item](../shared.md#134-m-272098d2)** 134 m²
 - **Item** 13 rooms
@@ -664,7 +672,7 @@
 - **[Link](../shared.md#next-family-540b4600)** Next family
 - **[Link](../shared.md#the-penhallow-family-a7fa14ff)** The Penhallow family
 - **[H2](../shared.md#signoff-text)** UnCloud your life.
-- **Text** A practice, a shop and two sets of homework can live on one Companion Core. Browse the Companion Hub store and pick your first apps.
+- **Text** Explore Companion Core for your practice, bike shop and family schoolwork at home.
 - **[Link](../shared.md#compare-alternatives)** Compare alternatives
 - **[Link](../shared.md#core-cta)** See Companion Core
 - **[Link](../shared.md#open-the-picture-at-full-size-f0d3b002)** Open the picture at full size
@@ -696,12 +704,12 @@
 ## Metadata
 
 - **[Title](../shared.md#the-voss-family-virtual-homes-companio-e65b1f5f)** The Voss family · Virtual homes · Companion Intelligence
-- **[description](../shared.md#one-companion-core-for-a-solicitor-a-b-4431005c)** One Companion Core for a solicitor, a bike shop owner and two teens. Fictional family. Real software.
+- **[description](../shared.md#one-companion-core-for-a-law-practice-c003ec14)** One Companion Core for a law practice, a bike shop and two teens. Fictional family. Real software.
 - **[og:title](../shared.md#the-voss-family-virtual-homes-companio-e65b1f5f)** The Voss family · Virtual homes · Companion Intelligence
-- **[og:description](../shared.md#one-companion-core-for-a-solicitor-a-b-4431005c)** One Companion Core for a solicitor, a bike shop owner and two teens. Fictional family. Real software.
+- **[og:description](../shared.md#one-companion-core-for-a-law-practice-c003ec14)** One Companion Core for a law practice, a bike shop and two teens. Fictional family. Real software.
 - **[og:image:alt](../shared.md#an-aerial-view-of-the-voss-family-home-25f63094)** An aerial view of the Voss family home, rendered in the browser. Fictional family. Real software.
 - **[twitter:title](../shared.md#the-voss-family-virtual-homes-companio-e65b1f5f)** The Voss family · Virtual homes · Companion Intelligence
-- **[twitter:description](../shared.md#one-companion-core-for-a-solicitor-a-b-4431005c)** One Companion Core for a solicitor, a bike shop owner and two teens. Fictional family. Real software.
+- **[twitter:description](../shared.md#one-companion-core-for-a-law-practice-c003ec14)** One Companion Core for a law practice, a bike shop and two teens. Fictional family. Real software.
 
 ## Accessibility and tooltips
 
@@ -767,7 +775,7 @@
 - **aria-label** Watch this moment, Is the frame under warranty?
 - **[aria-label](../shared.md#openclaw-on-companion-hub-opens-in-a-n-93da5b8f)** OpenClaw on Companion Hub (opens in a new tab)
 - **[alt](../shared.md#openclaw-webcli-logo-5f77201f)** OpenClaw WebCLI logo
-- **aria-label** Watch this moment, Matcha names the product photos
+- **aria-label** Watch this moment, Takumi checks the photo names
 - **[aria-label](../shared.md#open-a-larger-screenshot-grist-75e3d28f)** Open a larger screenshot, Grist
 - **[alt](../shared.md#grist-welcome-page-in-a-browser-814b29f3)** Grist welcome page in a browser
 - **[aria-label](../shared.md#comfyui-on-companion-hub-opens-in-a-ne-03a5f1ad)** ComfyUI on Companion Hub (opens in a new tab)
@@ -786,7 +794,7 @@
 - **aria-label** Watch this moment, The match starts on the sofa
 - **[aria-label](../shared.md#habitica-on-companion-hub-opens-in-a-n-b30654bb)** Habitica on Companion Hub (opens in a new tab)
 - **[alt](../shared.md#habitica-logo-9e960985)** Habitica logo
-- **aria-label** Watch this moment, Anouk turns revision into quests
+- **aria-label** Watch this moment, Study topics, game progress
 - **[aria-label](../shared.md#wallos-on-companion-hub-opens-in-a-new-f17a48b2)** Wallos on Companion Hub (opens in a new tab)
 - **[alt](../shared.md#wallos-logo-ee34f471)** Wallos logo
 - **aria-label** Watch this moment, Reminders before each renewal
@@ -826,7 +834,7 @@
 - **aria-label** Read the moment, The exhibits go in her order
 - **aria-label** Read the moment, Two lines to rewrite
 - **aria-label** Read the moment, The match starts on the sofa
-- **aria-label** Read the moment, Anouk turns revision into quests
+- **aria-label** Read the moment, Study topics, game progress
 - **aria-label** Read the moment, Book club out on the terrace
 - **aria-label** Read the moment, Spring service reminders
 - **[aria-label](../shared.md#the-home-in-numbers-ec5771c9)** The home in numbers

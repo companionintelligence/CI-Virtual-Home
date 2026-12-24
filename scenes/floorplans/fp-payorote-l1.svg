@@ -126,7 +126,6 @@
 
 
 
-
 <g class="floor">
 <rect x="639" y="477.33" width="368" height="184" fill="url(#woodParquet)"/>
 <rect x="746.33" y="653.67" width="69" height="32.58" fill="url(#woodParquet)"/>
@@ -148,10 +147,10 @@
 <rect class="item" x="642.45" y="481.17" width="12.27" height="38.33" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-wall-art">
-<rect class="item" x="631.33" y="532.92" width="23" height="15.33" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+<rect class="item" x="630.87" y="532.92" width="23" height="15.33" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-wall-art">
-<rect class="item" x="631.33" y="566.46" width="23" height="17.25" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+<rect class="item" x="630.87" y="566.46" width="23" height="17.25" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-pendant-lamp">
 <rect class="item" x="647.05" y="546.33" width="14.57" height="23" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
@@ -161,6 +160,9 @@
 </g>
 <g class="item item-flower-jug">
 <rect class="item" x="679.94" y="479.4" width="23" height="23" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+</g>
+<g class="item item-wall-art">
+<rect class="item" x="716.51" y="615.91" width="23" height="28.37" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-fireplace">
 <rect class="item" x="830.67" y="477.72" width="46" height="19.17" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
@@ -199,6 +201,9 @@
 <g class="item item-indoor-palm">
 <rect class="item" x="877.82" y="481.17" width="23" height="23" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
+<g class="item item-wall-art">
+<rect class="item" x="841.4" y="646.46" width="28.37" height="23" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+</g>
 <g class="item item-bistro-table">
 <rect class="item" x="922.67" y="611.5" width="23" height="23" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
@@ -234,6 +239,9 @@
 </g>
 <g class="item item-upper-cabinets">
 <rect class="item" x="936.47" y="477.33" width="44.47" height="14.18" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+</g>
+<g class="item item-wall-art">
+<rect class="item" x="937.62" y="469.21" width="28.37" height="23" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-pendant-lamp">
 <rect class="item" x="644.75" y="688.17" width="19.17" height="23" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>

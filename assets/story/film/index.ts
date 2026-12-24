@@ -47,7 +47,7 @@ function modelOf(rs: RuntimeStory, b: RuntimeBeat): CardModel {
   const ch = rs.chapters.find(c => c.id === b.chapter);
   return {
     member: m ? { name: m.name, colour: m.colour } : null,
-    companion: a && a.companion ? a.companion.name : null,
+    companion: a && a.companion ? 'the agent' : null,
     chapter: ch ? ch.title : '',
     title: b.popup.title, chips: b.popup.chips || [], note: b.popup.note || null,
     phone: b.popup.kind === 'phone' && b.popup.phone ? { header: b.popup.phone.header, rows: b.popup.phone.rows } : null,
@@ -91,7 +91,7 @@ export async function prepare(o: PrepareOpts) {
   await loadFonts([o.badge, o.title.heading, o.title.address, o.title.tagline, o.end.signoff, ...o.end.lines, ...rs.members.map(m => m.name)].join(' '));
   const { placements, problems } = audioPlacements(rs, clock);
   if (problems.length) throw new Error(`audio does not fit the film: ${problems.join('; ')}`);
-  const names: Record<string, string> = {}; for (const m of rs.members) names[m.id] = m.companion ? m.companion.name : m.name;
+  const names: Record<string, string> = {}; for (const m of rs.members) names[m.id] = m.companion ? 'Agent' : m.name;
   const cues = captionCues(rs, placements, names);
   const cv = document.createElement('canvas'); cv.width = f.w; cv.height = f.h;
   const g = cv.getContext('2d', { alpha: false })!, audit = auditType(g, f.k);

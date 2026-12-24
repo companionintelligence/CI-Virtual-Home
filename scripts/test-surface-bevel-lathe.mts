@@ -1,5 +1,4 @@
 #!/usr/bin/env -S node --experimental-strip-types
-// @check-house quick
 // @check-house node-test
 // CPU only. Uses raw dress-kit TS and in-memory source fixtures; no build or GPU.
 import assert from 'node:assert/strict';

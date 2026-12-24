@@ -1,0 +1,56 @@
+/* Wide and shallow: canonical type, colors, content and native controls. */
+html[data-review='wide'] .st-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  align-content: start;
+}
+html[data-review='wide'] .st-card > * {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+html[data-review='wide'] .st-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 4px 10px;
+}
+html[data-review='wide'] .st-kicker {
+  display: flex;
+  flex: 1 1 128px;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  min-width: 0;
+}
+html[data-review='wide'] .review-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 6px;
+}
+html[data-review='wide'] .st-card :is(.st-head, .st-kicker, .st-title, .st-body, .st-row, .st-hub-details, .st-say, .st-note, .st-foot) {
+  margin: 0!important;
+}
+html[data-review='wide'] .st-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 6px;
+}
+html[data-review='wide'] .st-card :is(a, button, summary) {
+  box-sizing: border-box;
+  min-height: 44px;
+}
+html[data-review='wide'] .st-card :is(.st-body, .st-say, .st-note, .st-foot) {
+  overflow-wrap: anywhere;
+}
+@media (min-width: 900px) {
+  html[data-review='wide'] .st-card { right: 12px!important; width: 520px!important; padding: 16px!important; }
+}
+@media (max-width: 899px) {
+  html[data-review='wide'] .st-card { left: 8px!important; right: 8px!important; width: auto!important; padding: 12px!important; }
+}
+
+@media(max-width:899px) { html[data-review='wide'] .st-card { gap:8px; } }

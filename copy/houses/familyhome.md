@@ -4,7 +4,7 @@
 
 [Play tour](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=familyhome&family=whitaker) · [Family page](../pages/family-whitaker.md) · [Home page](../pages/homes-familyhome.md) · [App stories](#app-stories)
 
-24 stops · 5:16 estimated. Times include the camera move. The subject is the camera target. Dialogue is marked separately.
+24 stops · 5:22 estimated. Times include the camera move. The subject is the camera target. Dialogue is marked separately.
 
 Script source `content/families/whitaker.json`
 
@@ -19,24 +19,18 @@ Script source `content/families/whitaker.json`
 
 - **Work** ✎ self-employed bookkeeper
 
-**Biscotti** · Hermes
+**Agent** · Hermes
 
 - **Job** ✎ Drafts payment reminders to Hannah's clients from the details she gives it.
-- **[Trait 1](../shared.md#cheerful-a9e20626)** cheerful
-- **[Trait 2](../shared.md#curious-a9e7a8af)** curious
-- **[Trait 3](../shared.md#tidy-118a1de5)** tidy
 - **Limits** ✎ Drafts only. Hannah reads and sends every message herself.
 
 ### Callum · 37 · parent
 
 - **Work** ✎ at home with Alfie
 
-**Mallow** · Hermes
+**Agent** · Hermes
 
 - **Job** ✎ Drafts the invitations and notes Callum sends to family and friends.
-- **[Trait 1](../shared.md#gentle-dca13388)** gentle
-- **[Trait 2](../shared.md#bright-a87b3e34)** bright
-- **[Trait 3](../shared.md#unhurried-e28efeb6)** unhurried
 - **Limits** ✎ Drafts only. Callum reads every message and sends it himself.
 
 ### Nell · 7 · child
@@ -51,30 +45,30 @@ Script source `content/families/whitaker.json`
 
 - **[Chapter title](../shared.md#first-run-4f35f7ed)** First run
 
-#### 01 · Family · 0:00–0:13
+#### 01 · Family · 0:00–0:17
 
 `ftue-delivery` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=familyhome&family=whitaker&beat=ftue-delivery) · Camera on front door · Caption at 0:00 · Film cut
 
 - **Headline** ✎ Callum has both arms full
 - **Caption** ✎ Callum carries Alfie on one hip as he comes through the front door. Under his other arm is the new Companion Core.
 
-#### 02 · Family · 0:13–0:25
+#### 02 · Family · 0:17–0:29
 
-`ftue-unbox` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=familyhome&family=whitaker&beat=ftue-unbox) · Camera on core · Caption at 0:14
+`ftue-unbox` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=familyhome&family=whitaker&beat=ftue-unbox) · Camera on core · Caption at 0:17
 
 - **Headline** ✎ Nell reads the guide aloud
 - **Caption** ✎ Inside are the Companion Core, a power cable, a quick-start guide and a recovery USB drive. Nell reads the guide aloud while Hannah lifts out the Core.
 
-#### 03 · Family · 0:25–0:33
+#### 03 · Family · 0:29–0:37
 
-`ftue-plug-in` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=familyhome&family=whitaker&beat=ftue-plug-in) · Camera on core · Caption at 0:25 · Film cut
+`ftue-plug-in` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=familyhome&family=whitaker&beat=ftue-plug-in) · Camera on core · Caption at 0:29 · Film cut
 
 - **Headline** ✎ Nell presses the button
 - **Caption** ✎ Hannah plugs it in and Nell presses the button. The Core wakes and opens its own Wi-Fi network.
 
-#### 04 · Family · 0:33–0:42
+#### 04 · Family · 0:37–0:45
 
-`ftue-join` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=familyhome&family=whitaker&beat=ftue-join) · Camera on core · Caption at 0:33
+`ftue-join` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=familyhome&family=whitaker&beat=ftue-join) · Camera on core · Caption at 0:37
 
 - **Headline** ✎ Hannah joins it from her phone
 - **Caption** ✎ Hannah opens the Wi-Fi settings on her phone and joins the Core's own network. Then she chooses the home network.
@@ -83,9 +77,9 @@ Script source `content/families/whitaker.json`
 - **[Phone row 2](../shared.md#choose-your-home-network-f57c7a21)** Choose your home network
 - **[Phone row 3](../shared.md#enter-its-password-93dcf286)** Enter its password
 
-#### 05 · Family · 0:42–0:51
+#### 05 · Family · 0:45–0:55
 
-`ftue-pick` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=familyhome&family=whitaker&beat=ftue-pick) · Camera on core · Caption at 0:42
+`ftue-pick` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=familyhome&family=whitaker&beat=ftue-pick) · Camera on core · Caption at 0:46
 
 - **Headline** ✎ The family picks its first apps
 - **Caption** ✎ In the Companion Hub store, Hannah picks Hermes, and the family adds Paperless-ngx and KitchenOwl. Then they walk away.
@@ -96,41 +90,42 @@ Script source `content/families/whitaker.json`
 - **[Phone row 1](../shared.md#agent-hermes-6be59dbb)** Agent: Hermes
 - **[Phone row 2](../shared.md#apps-paperless-ngx-kitchenowl-45e93176)** Apps: Paperless-ngx, KitchenOwl
 
-#### 06 · Hannah · 0:51–1:03
+#### 06 · Hannah · 0:55–1:07
 
-`ftue-hello` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=familyhome&family=whitaker&beat=ftue-hello) · Camera on core · Caption at 0:52 · Film cut
+`ftue-hello` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=familyhome&family=whitaker&beat=ftue-hello) · Camera on core · Caption at 0:55 · Film cut
 
-- **Headline** ✎ Biscotti says hello
-- **Caption** ✎ Hannah messages the agent she named Biscotti, and Biscotti answers from the Core in the living room.
+- **Headline** ✎ Hannah tries her first message
+- **Caption** ✎ Hannah sends Hermes a greeting from her phone. The reply arrives while the family gathers around the Core.
 - **[Note](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
 - **[Chip 1](../shared.md#hermes-66e0988d)** Hermes
-- **Dialogue · Biscotti** ✎ Hello, Hannah. I am Biscotti. Where shall we begin?
+- **Dialogue · Agent** ✎ Hello, Hannah. What would you like to draft?
 
 ### Chapter 2
 
 - **[Chapter title](../shared.md#the-living-room-82bbccbc)** The living room
 
-#### 07 · Hannah · 1:03–1:16
+#### 07 · Hannah · 1:07–1:22
 
-`living-week` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=familyhome&family=whitaker&beat=living-week) · Camera on sofa · Caption at 1:05 · Arrives at 1:06 · Living
+`living-week` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=familyhome&family=whitaker&beat=living-week) · Camera on sofa · Caption at 1:13 · Arrives at 1:13 · Living
 
 - **Headline** ✎ The school run comes first
-- **Caption** ✎ Over coffee, Hannah blocks out a morning for the bakery’s books. Baikal syncs the calendar to Callum’s phone. He spots the school run, so she starts at nine.
+- **Caption** ✎ Over coffee, Hannah checks their shared Baikal calendar with Callum. The school run comes first, so she starts the bakery's books at nine.
+- **Note** ✎ Calendar sharing needs connected CalDAV clients.
 - **[Chip 1](../shared.md#baikal-80f2c434)** Baikal
 - **[Chip 2](../shared.md#alternative-to-google-calendar-6ba3f604)** alternative to Google Calendar
 
-#### 08 · Callum · 1:16–1:30
+#### 08 · Callum · 1:22–1:33
 
-`living-photos` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=familyhome&family=whitaker&beat=living-photos) · Camera on loveseat · Caption at 1:21 · Arrives at 1:21 · Living · Film cut
+`living-photos` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=familyhome&family=whitaker&beat=living-photos) · Camera on loveseat · Caption at 1:26 · Arrives at 1:26 · Living · Film cut
 
 - **Headline** ✎ Alfie's first steps
-- **Caption** ✎ Alfie takes his first steps towards the loveseat. Callum films them. He chose Immich over Google Photos to back up family videos on his Core.
+- **Caption** ✎ Alfie takes his first steps towards the loveseat. Callum films them, then uploads the clip to Immich on the Core.
 - **[Chip 1](../shared.md#immich-9412e72e)** Immich
 - **[Chip 2](../shared.md#alternative-to-google-photos-492bd6b0)** alternative to Google Photos
 
-#### 09 · Hannah · 1:30–1:43
+#### 09 · Hannah · 1:33–1:46
 
-`living-pdf` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=familyhome&family=whitaker&beat=living-pdf) · Camera on crib · Caption at 1:34 · Arrives at 1:34 · Living
+`living-pdf` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=familyhome&family=whitaker&beat=living-pdf) · Camera on crib · Caption at 1:37 · Arrives at 1:37 · Living
 
 - **Headline** ✎ One month of bank statements
 - **Caption** ✎ Beside Alfie's crib, Hannah opens a year's bank statements in Stirling-PDF. She splits them into monthly files so she can send just the month requested.
@@ -141,35 +136,36 @@ Script source `content/families/whitaker.json`
 
 - **Chapter title** ✎ Callum in the kitchen
 
-#### 10 · Callum · 1:43–2:09
+#### 10 · Callum · 1:46–2:08
 
 `kitchen-list` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=familyhome&family=whitaker&beat=kitchen-list) · Camera on breakfast bar · Caption at 2:00 · Arrives at 2:00 · Kitchen · Film cut
 
 - **Headline** ✎ Nell calls out bananas
-- **Caption** ✎ At the breakfast bar, Nell calls out for bananas, and Callum adds them. Everyone at home adds to the same KitchenOwl list, kept on the Core.
+- **Caption** ✎ At the breakfast bar, Nell calls out bananas, and Callum adds them to KitchenOwl. The family shares one list on the Core.
 - **[Chip 1](../shared.md#kitchenowl-91722405)** KitchenOwl
 
-#### 11 · Hannah · 2:09–2:24
+#### 11 · Hannah · 2:08–2:23
 
-`kitchen-vault` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=familyhome&family=whitaker&beat=kitchen-vault) · Camera on counter run · Caption at 2:14 · Arrives at 2:15 · Kitchen
+`kitchen-vault` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=familyhome&family=whitaker&beat=kitchen-vault) · Camera on counter run · Caption at 2:13 · Arrives at 2:14 · Kitchen
 
 - **Headline** ✎ Hannah checks the card fees
-- **Caption** ✎ The bakery's deposit looks a few pounds short. Hannah fetches her password from VaultWarden on the Core and opens the card statement. The fees explain it.
+- **Caption** ✎ The bakery's deposit has a small shortfall. Hannah fetches her password from VaultWarden on the Core and opens the card statement. The fees explain it.
 - **[Chip 1](../shared.md#vaultwarden-579e4d52)** VaultWarden
 - **[Chip 2](../shared.md#alternative-to-lastpass-02d3bdf0)** alternative to LastPass
 
-#### 12 · Callum · 2:24–2:41
+#### 12 · Callum · 2:23–2:40
 
-`kitchen-lunch` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=familyhome&family=whitaker&beat=kitchen-lunch) · Camera on range · Caption at 2:27 · Arrives at 2:28 · Kitchen
+`kitchen-lunch` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=familyhome&family=whitaker&beat=kitchen-lunch) · Camera on range · Caption at 2:26 · Arrives at 2:26 · Kitchen
 
 - **Headline** ✎ Sunday lunch with Callum's parents
-- **Caption** ✎ While the pasta water heats, Callum tells Mallow about Sunday lunch. Mallow drafts an invitation to his parents. Callum checks it and sends it himself.
+- **Caption** ✎ While the pasta water heats, Callum asks Hermes to draft an invitation for Sunday lunch with his parents. He checks it and sends it himself.
+- **[Note](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
 - **[Chip 1](../shared.md#hermes-66e0988d)** Hermes
-- **Dialogue · Mallow** ✎ Here is the invitation. Please read it before you send it.
+- **Dialogue · Agent** ✎ Here is the invitation. Please read it before you send it.
 
-#### 13 · Callum · 2:41–2:53
+#### 13 · Callum · 2:40–2:54
 
-`kitchen-meals` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=familyhome&family=whitaker&beat=kitchen-meals) · Camera on fridge · Caption at 2:44 · Arrives at 2:44 · Kitchen
+`kitchen-meals` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=familyhome&family=whitaker&beat=kitchen-meals) · Camera on fridge · Caption at 2:45 · Arrives at 2:46 · Kitchen
 
 - **Headline** ✎ Carrots for Alfie
 - **Caption** ✎ By the fridge, Callum adds mashed carrots to Alfie’s page in the family cookbook in BookStack. He puts carrots on the KitchenOwl list.
@@ -181,48 +177,48 @@ Script source `content/families/whitaker.json`
 
 - **Chapter title** ✎ Hannah at the dining table
 
-#### 14 · Hannah · 2:53–3:04
+#### 14 · Hannah · 2:54–3:05
 
-`dining-invoice` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=familyhome&family=whitaker&beat=dining-invoice) · Camera on trestle table · Caption at 2:56 · Arrives at 2:57 · Dining · Film cut
+`dining-invoice` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=familyhome&family=whitaker&beat=dining-invoice) · Camera on trestle table · Caption at 2:57 · Arrives at 2:58 · Dining · Film cut
 
 - **Headline** ✎ Hannah bills the bakery
 - **Caption** ✎ Hannah has finished balancing the bakery's books. At the trestle table, she prepares her invoice in Akaunting on the Core.
 - **[Chip 1](../shared.md#akaunting-37444b68)** Akaunting
 - **[Chip 2](../shared.md#alternative-to-quickbooks-0b31ffdc)** alternative to QuickBooks
 
-#### 15 · Hannah · 3:04–3:19
+#### 15 · Hannah · 3:05–3:21
 
-`dining-reminder` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=familyhome&family=whitaker&beat=dining-reminder) · Camera on trestle table · Caption at 3:05 · Arrives at 3:06 · Dining
+`dining-reminder` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=familyhome&family=whitaker&beat=dining-reminder) · Camera on trestle table · Caption at 3:06 · Arrives at 3:07 · Dining
 
-- **Headline** ✎ Biscotti drafts three reminders
-- **Caption** ✎ Hannah’s n8n workflow lists three overdue invoices. She gives Biscotti the amounts, checks each draft against the list and sends the reminders herself.
+- **Headline** ✎ Hannah checks three reminder drafts
+- **Caption** ✎ Hannah supplies an invoice list to her n8n workflow. She gives Hermes three overdue amounts, checks each draft against the list and sends the reminders herself.
 - **[Note](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
 - **[Chip 1](../shared.md#n8n-636396f0)** n8n
 - **[Chip 2](../shared.md#hermes-66e0988d)** Hermes
 - **[Chip 3](../shared.md#alternative-to-zapier-e076ea1f)** alternative to Zapier
-- **Dialogue · Biscotti** ✎ The reminders are drafted. Please check each amount, then send them.
+- **Dialogue · Agent** ✎ The reminders are drafted. Please check each amount, then send them.
 
-#### 16 · Callum · 3:19–3:30
+#### 16 · Callum · 3:21–3:31
 
-`dining-receipt` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=familyhome&family=whitaker&beat=dining-receipt) · Camera on room · Caption at 3:21 · Arrives at 3:22 · Dining
+`dining-receipt` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=familyhome&family=whitaker&beat=dining-receipt) · Camera on room · Caption at 3:22 · Arrives at 3:22 · Dining
 
 - **Headline** ✎ Callum finds the florist's receipt
 - **Caption** ✎ Hannah needs the receipt Callum scanned on Tuesday. He searches Paperless-ngx for the florist's name and finds the scan on the Core.
 - **[Chip 1](../shared.md#paperless-ngx-e38793a5)** Paperless-ngx
 - **[Chip 2](../shared.md#alternative-to-evernote-ca75ad69)** alternative to Evernote
 
-#### 17 · Hannah · 3:30–3:39
+#### 17 · Hannah · 3:31–3:40
 
-`dining-folder` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=familyhome&family=whitaker&beat=dining-folder) · Camera on room · Caption at 3:31 · Arrives at 3:31 · Dining
+`dining-folder` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=familyhome&family=whitaker&beat=dining-folder) · Camera on room · Caption at 3:32 · Arrives at 3:32 · Dining
 
 - **Headline** ✎ March is already on file
 - **Caption** ✎ A client asks for the March statement again. Hannah finds it in the Nextcloud folder where she saved each month separately.
 - **[Chip 1](../shared.md#nextcloud-337128aa)** Nextcloud
 - **[Chip 2](../shared.md#alternative-to-google-drive-c6055f0d)** alternative to Google Drive
 
-#### 18 · Hannah · 3:39–3:53
+#### 18 · Hannah · 3:40–4:03
 
-`dining-quarter` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=familyhome&family=whitaker&beat=dining-quarter) · Camera on trestle table · Caption at 3:43 · Arrives at 3:43 · Dining
+`dining-quarter` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=familyhome&family=whitaker&beat=dining-quarter) · Camera on trestle table · Caption at 3:52 · Arrives at 3:53 · Dining
 
 - **Headline** ✎ Hannah writes while Nell colours
 - **Caption** ✎ Nell colours at the trestle table while Hannah writes a client's quarterly summary in LibreOffice. The draft is a file on the Core until Hannah sends it.
@@ -233,21 +229,22 @@ Script source `content/families/whitaker.json`
 
 - **[Chapter title](../shared.md#out-in-the-garden-6b5c7622)** Out in the garden
 
-#### 19 · Nell · 3:53–4:05
+#### 19 · Nell · 4:03–4:14
 
-`garden-bed` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=familyhome&family=whitaker&beat=garden-bed) · Camera on garden beds · Caption at 3:53
+`garden-bed` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=familyhome&family=whitaker&beat=garden-bed) · Camera on garden beds · Caption at 4:03
 
 - **Headline** ✎ Nell finds the first strawberry
 - **Caption** ✎ On Saturday, Nell finds the first strawberry in the raised bed. Callum takes a picture. Nell writes the date in Memos so they can compare next year.
 - **[Chip 1](../shared.md#memos-3e33415f)** Memos
 - **[Chip 2](../shared.md#alternative-to-google-keep-23ddac47)** alternative to Google Keep
 
-#### 20 · Callum · 4:05–4:29
+#### 20 · Callum · 4:14–4:36
 
-`garden-fan` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=familyhome&family=whitaker&beat=garden-fan) · Camera on garden beds · Caption at 4:17 · Arrives at 4:18
+`garden-fan` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=familyhome&family=whitaker&beat=garden-fan) · Camera on garden beds · Caption at 4:27 · Arrives at 4:28
 
 - **Headline** ✎ A morning timer for the fan
-- **Caption** ✎ The greenhouse beside the beds gets warm in the morning. Callum sets Home Assistant on the Core to start the fan at ten. The app needs no cloud account.
+- **Caption** ✎ The greenhouse beside the beds gets warm. Callum schedules its connected fan in Home Assistant on the Core to start at ten.
+- **Note** ✎ Needs a compatible fan; device integrations may use cloud services.
 - **[Chip 1](../shared.md#home-assistant-2a366abb)** Home Assistant
 - **[Chip 2](../shared.md#alternative-to-google-home-ce8c64e4)** alternative to Google Home
 
@@ -255,26 +252,27 @@ Script source `content/families/whitaker.json`
 
 - **Chapter title** ✎ Nell and Alfie upstairs
 
-#### 21 · Nell · 4:29–4:39
+#### 21 · Nell · 4:36–4:45
 
-`kids-lookup` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=familyhome&family=whitaker&beat=kids-lookup) · Camera on kids desk · Caption at 4:29 · Kids · Film cut
+`kids-lookup` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=familyhome&family=whitaker&beat=kids-lookup) · Camera on kids desk · Caption at 4:36 · Kids · Film cut
 
-- **Headline** ✎ Nell practises for her spelling test
-- **Caption** ✎ At Nell's desk, Callum types Friday's spelling words into Kokoro. Nell listens as the Core reads each word aloud, then says it back.
+- **Headline** ✎ Nell practices for her spelling test
+- **Caption** ✎ At Nell's desk, Callum enters Friday's spelling words into Kokoro. Nell listens, then spells each word aloud while Callum checks the list.
 - **[Chip 1](../shared.md#kokoro-31ec7a4f)** Kokoro
 
-#### 22 · Nell · 4:39–4:53
+#### 22 · Nell · 4:45–4:59
 
-`kids-story` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=familyhome&family=whitaker&beat=kids-story) · Camera on house bed · Caption at 4:43 · Arrives at 4:44 · Kids
+`kids-story` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=familyhome&family=whitaker&beat=kids-story) · Camera on house bed · Caption at 4:50 · Arrives at 4:50 · Kids
 
 - **Headline** ✎ A chapter for the teddy bear
-- **Caption** ✎ From her desk, Nell reads a chapter aloud to her teddy bear. Koodo Reader keeps the family library on the Core and saves her place.
+- **Caption** ✎ From her desk, Nell opens an imported family book in Koodo Reader. She returns to her saved place and reads aloud to her teddy.
+- **Note** ✎ Core storage needs a configured local data source.
 - **[Chip 1](../shared.md#koodo-reader-d473d3e0)** Koodo Reader
 - **[Chip 2](../shared.md#alternative-to-kindle-8c86e5ad)** alternative to Kindle
 
-#### 23 · Alfie · 4:53–5:08
+#### 23 · Alfie · 4:59–5:14
 
-`kids-lullaby` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=familyhome&family=whitaker&beat=kids-lullaby) · Camera on crib · Caption at 4:58 · Arrives at 4:58 · Kids
+`kids-lullaby` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=familyhome&family=whitaker&beat=kids-lullaby) · Camera on crib · Caption at 5:04 · Arrives at 5:04 · Kids
 
 - **Headline** ✎ Nell picks Alfie's nap song
 - **Caption** ✎ Before Alfie's nap, Nell picks a song and Callum plays it beside the crib. Navidrome sends the family's own music from the Core to Callum's phone.
@@ -285,16 +283,16 @@ Script source `content/families/whitaker.json`
 
 - **[Chapter title](../shared.md#your-turn-f2d14573)** Your turn
 
-#### 24 · Family · 5:08–5:16
+#### 24 · Family · 5:14–5:22
 
-`outro-street` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=familyhome&family=whitaker&beat=outro-street) · Camera on street · Caption at 5:08 · Film cut
+`outro-street` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=familyhome&family=whitaker&beat=outro-street) · Camera on street · Caption at 5:14 · Film cut
 
 - **Headline** ✎ First steps in the yellow house
 - **Caption** ✎ Hannah's invoices and Nell's books share a Companion Core with the family film of Alfie's first steps.
 
 ## Closing
 
-- **Closing line** ✎ Your invoices, photos, shopping lists and family books can sit on a Companion Core at home. Browse the Companion Hub store and pick your first apps.
+- **Closing line** ✎ Bring your invoices, family photos, shopping lists and books together at home. Explore Companion Core for your family's work and everyday moments.
 - **[Button](../shared.md#core-cta)** See Companion Core
 
 https://ci.computer/core
@@ -302,13 +300,13 @@ https://ci.computer/core
 ## Short film
 
 - 0:00 · Stop 01 · Callum has both arms full
-- 0:14 · Stop 03 · Nell presses the button
-- 0:22 · Stop 06 · Biscotti says hello
-- 0:34 · Stop 08 · Alfie's first steps
-- 0:45 · Stop 10 · Nell calls out bananas
+- 0:17 · Stop 03 · Nell presses the button
+- 0:26 · Stop 06 · Hannah tries her first message
+- 0:38 · Stop 08 · Alfie's first steps
+- 0:47 · Stop 10 · Nell calls out bananas
 - 0:57 · Stop 14 · Hannah bills the bakery
-- 1:07 · Stop 21 · Nell practises for her spelling test
-- 1:17 · Stop 24 · First steps in the yellow house
+- 1:06 · Stop 21 · Nell practices for her spelling test
+- 1:16 · Stop 24 · First steps in the yellow house
 
 ## Social videos
 
@@ -316,10 +314,12 @@ Current short scripts from the tour. Previously rendered videos may have differe
 
 ### whitaker-scene-01-living-photos
 
-16.7s · living-photos
+15.0s · living-photos
 
 - **Hook** Alfie's first steps
-- **Caption 1** Alfie takes his first steps towards the loveseat. Callum films them. He chose Immich over Google Photos to back up family videos on his Core.
+- **Caption 1** Alfie takes his first steps towards the loveseat. Callum films them, then uploads the clip to Immich on the Core.
+- **[Caption 1 chip](../shared.md#immich-9412e72e)** Immich
+- **[Caption 1 chip](../shared.md#alternative-to-google-photos-492bd6b0)** alternative to Google Photos
 - **[Chip](../shared.md#immich-9412e72e)** Immich
 - **[Chip](../shared.md#alternative-to-google-photos-492bd6b0)** alternative to Google Photos
 - **[End card](../shared.md#buy-companion-core-93138143)** Buy Companion Core
@@ -333,10 +333,11 @@ ci.computer/core
 
 ### whitaker-scene-02-kitchen-list
 
-17.1s · kitchen-list
+15.5s · kitchen-list
 
 - **Hook** Nell calls out bananas
-- **Caption 1** At the breakfast bar, Nell calls out for bananas, and Callum adds them. Everyone at home adds to the same KitchenOwl list, kept on the Core.
+- **Caption 1** At the breakfast bar, Nell calls out bananas, and Callum adds them to KitchenOwl. The family shares one list on the Core.
+- **[Caption 1 chip](../shared.md#kitchenowl-91722405)** KitchenOwl
 - **[Chip](../shared.md#kitchenowl-91722405)** KitchenOwl
 - **[End card](../shared.md#download-companion-9135e363)** Download Companion
 
@@ -352,6 +353,8 @@ ci.computer/download
 
 - **Hook** Hannah bills the bakery
 - **Caption 1** Hannah has finished balancing the bakery's books. At the trestle table, she prepares her invoice in Akaunting on the Core.
+- **[Caption 1 chip](../shared.md#akaunting-37444b68)** Akaunting
+- **[Caption 1 chip](../shared.md#alternative-to-quickbooks-0b31ffdc)** alternative to QuickBooks
 - **[Chip](../shared.md#akaunting-37444b68)** Akaunting
 - **[Chip](../shared.md#alternative-to-quickbooks-0b31ffdc)** alternative to QuickBooks
 - **[End card](../shared.md#buy-companion-core-93138143)** Buy Companion Core
@@ -365,10 +368,11 @@ ci.computer/core
 
 ### whitaker-scene-04-kids-lookup
 
-15.9s · kids-lookup
+15.5s · kids-lookup
 
-- **Hook** Nell practises for her spelling test
-- **Caption 1** At Nell's desk, Callum types Friday's spelling words into Kokoro. Nell listens as the Core reads each word aloud, then says it back.
+- **Hook** Nell practices for her spelling test
+- **Caption 1** At Nell's desk, Callum enters Friday's spelling words into Kokoro. Nell listens, then spells each word aloud while Callum checks the list.
+- **[Caption 1 chip](../shared.md#kokoro-31ec7a4f)** Kokoro
 - **[Chip](../shared.md#kokoro-31ec7a4f)** Kokoro
 - **[End card](../shared.md#download-companion-9135e363)** Download Companion
 
@@ -380,10 +384,13 @@ ci.computer/download
 
 ### whitaker-scene-05-living-week
 
-17.9s · living-week
+15.9s · living-week
 
 - **Hook** The school run comes first
-- **Caption 1** Over coffee, Hannah blocks out a morning for the bakery’s books. Baikal syncs the calendar to Callum’s phone. He spots the school run, so she starts at nine.
+- **Caption 1** Over coffee, Hannah checks their shared Baikal calendar with Callum. The school run comes first, so she starts the bakery's books at nine.
+- **Note 1** Calendar sharing needs connected CalDAV clients.
+- **[Caption 1 chip](../shared.md#baikal-80f2c434)** Baikal
+- **[Caption 1 chip](../shared.md#alternative-to-google-calendar-6ba3f604)** alternative to Google Calendar
 - **[Chip](../shared.md#baikal-80f2c434)** Baikal
 - **[Chip](../shared.md#alternative-to-google-calendar-6ba3f604)** alternative to Google Calendar
 - **[End card](../shared.md#buy-companion-core-93138143)** Buy Companion Core
@@ -401,6 +408,8 @@ ci.computer/core
 
 - **Hook** One month of bank statements
 - **Caption 1** Beside Alfie's crib, Hannah opens a year's bank statements in Stirling-PDF. She splits them into monthly files so she can send just the month requested.
+- **[Caption 1 chip](../shared.md#stirling-pdf-ebd60128)** Stirling-PDF
+- **[Caption 1 chip](../shared.md#alternative-to-adobe-acrobat-334ba715)** alternative to Adobe Acrobat
 - **[Chip](../shared.md#stirling-pdf-ebd60128)** Stirling-PDF
 - **[Chip](../shared.md#alternative-to-adobe-acrobat-334ba715)** alternative to Adobe Acrobat
 - **[End card](../shared.md#download-companion-9135e363)** Download Companion
@@ -414,10 +423,12 @@ ci.computer/download
 
 ### whitaker-scene-07-kitchen-vault
 
-17.1s · kitchen-vault
+16.7s · kitchen-vault
 
 - **Hook** Hannah checks the card fees
-- **Caption 1** The bakery's deposit looks a few pounds short. Hannah fetches her password from VaultWarden on the Core and opens the card statement. The fees explain it.
+- **Caption 1** The bakery's deposit has a small shortfall. Hannah fetches her password from VaultWarden on the Core and opens the card statement. The fees explain it.
+- **[Caption 1 chip](../shared.md#vaultwarden-579e4d52)** VaultWarden
+- **[Caption 1 chip](../shared.md#alternative-to-lastpass-02d3bdf0)** alternative to LastPass
 - **[Chip](../shared.md#vaultwarden-579e4d52)** VaultWarden
 - **[Chip](../shared.md#alternative-to-lastpass-02d3bdf0)** alternative to LastPass
 - **[End card](../shared.md#buy-companion-core-93138143)** Buy Companion Core
@@ -434,7 +445,9 @@ ci.computer/core
 16.7s · kitchen-lunch
 
 - **Hook** Sunday lunch with Callum's parents
-- **Caption 1** While the pasta water heats, Callum tells Mallow about Sunday lunch. Mallow drafts an invitation to his parents. Callum checks it and sends it himself.
+- **Caption 1** While the pasta water heats, Callum asks Hermes to draft an invitation for Sunday lunch with his parents. He checks it and sends it himself.
+- **[Note 1](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
+- **[Caption 1 chip](../shared.md#hermes-66e0988d)** Hermes
 - **[Chip](../shared.md#hermes-66e0988d)** Hermes
 - **[End card](../shared.md#download-companion-9135e363)** Download Companion
 
@@ -451,6 +464,8 @@ ci.computer/download
 
 - **Hook** Carrots for Alfie
 - **Caption 1** By the fridge, Callum adds mashed carrots to Alfie’s page in the family cookbook in BookStack. He puts carrots on the KitchenOwl list.
+- **[Caption 1 chip](../shared.md#bookstack-4b62ec52)** BookStack
+- **[Caption 1 chip](../shared.md#alternative-to-confluence-99e5f649)** alternative to Confluence
 - **[Chip](../shared.md#bookstack-4b62ec52)** BookStack
 - **[Chip](../shared.md#alternative-to-confluence-99e5f649)** alternative to Confluence
 - **[End card](../shared.md#buy-companion-core-93138143)** Buy Companion Core
@@ -464,10 +479,13 @@ ci.computer/core
 
 ### whitaker-scene-10-dining-reminder
 
-15.9s · dining-reminder
+17.1s · dining-reminder
 
-- **Hook** Biscotti drafts three reminders
-- **Caption 1** Hannah’s n8n workflow lists three overdue invoices. She gives Biscotti the amounts, checks each draft against the list and sends the reminders herself.
+- **Hook** Hannah checks three reminder drafts
+- **Caption 1** Hannah supplies an invoice list to her n8n workflow. She gives Hermes three overdue amounts, checks each draft against the list and sends the reminders herself.
+- **[Note 1](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
+- **[Caption 1 chip](../shared.md#n8n-636396f0)** n8n
+- **[Caption 1 chip](../shared.md#alternative-to-zapier-e076ea1f)** alternative to Zapier
 - **[Chip](../shared.md#n8n-636396f0)** n8n
 - **[Chip](../shared.md#alternative-to-zapier-e076ea1f)** alternative to Zapier
 - **[End card](../shared.md#download-companion-9135e363)** Download Companion
@@ -501,10 +519,10 @@ https://ci.computer/core
 
 ### Ad · Callum
 
-living-photos · 16.666666666666668s
+living-photos · 15s
 
 - **Hook** Alfie's first steps
-- **Caption 1** Alfie takes his first steps towards the loveseat. Callum films them. He chose Immich over Google Photos to back up family videos on his Core.
+- **Caption 1** Alfie takes his first steps towards the loveseat. Callum films them, then uploads the clip to Immich on the Core.
 - **[Chip](../shared.md#immich-9412e72e)** Immich
 - **[Chip](../shared.md#alternative-to-google-photos-492bd6b0)** alternative to Google Photos
 - **[Button](../shared.md#core-cta)** See Companion Core
@@ -518,10 +536,10 @@ https://ci.computer/core
 
 ### Ad · Nell
 
-kids-lookup · 15.866666666666667s
+kids-lookup · 15.466666666666667s
 
-- **Hook** Nell practises for her spelling test
-- **Caption 1** At Nell's desk, Callum types Friday's spelling words into Kokoro. Nell listens as the Core reads each word aloud, then says it back.
+- **Hook** Nell practices for her spelling test
+- **Caption 1** At Nell's desk, Callum enters Friday's spelling words into Kokoro. Nell listens, then spells each word aloud while Callum checks the list.
 - **[Chip](../shared.md#kokoro-31ec7a4f)** Kokoro
 - **[Button](../shared.md#core-cta)** See Companion Core
 

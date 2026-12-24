@@ -17,24 +17,18 @@ Script source `content/families-retired/mbeki-fontaine.json`
 
 - **Work** contractor, small building company
 
-**Barnaby** · OpenClaw
+**Agent** · OpenClaw
 
 - **Job** Opens Paperless-ngx in its own browser and files job receipts and permits.
-- **[Trait 1](../shared.md#steady-57e1f047)** steady
-- **[Trait 2](../shared.md#practical-2e57a032)** practical
-- **[Trait 3](../shared.md#patient-2295ff7a)** patient
 - **Limits** Files what Lwazi scans. He checks each document.
 
 ### Camille · 42 · parent
 
 - **Work** pharmacy technician, part-time
 
-**Odessa** · Hermes
+**Agent** · Hermes
 
 - **Job** Turns the week's family messages into one calendar Camille edits.
-- **[Trait 1](../shared.md#organised-44a9f14d)** organised
-- **[Trait 2](../shared.md#brisk-201cd0cd)** brisk
-- **Trait 3** clear
 - **Limits** Proposes a calendar. Camille confirms it.
 
 ### Naomi · 16 · teen
@@ -111,7 +105,7 @@ Script source `content/families-retired/mbeki-fontaine.json`
 - **Headline** Odessa answers first
 - **Caption** Camille texts the agent she named Odessa. Odessa answers, and the Core is running.
 - **[Note](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
-- **Dialogue · Odessa** Good morning, Camille. Odessa here. Shall we start with the week?
+- **Dialogue · Agent** Good morning, Camille. Odessa here. Shall we start with the week?
 
 ### Chapter 2
 
@@ -134,7 +128,7 @@ Script source `content/families-retired/mbeki-fontaine.json`
 - **Caption** Lwazi scans the day's receipts and permits. Barnaby opens Paperless-ngx in its own browser and files them. Lwazi checks each document.
 - **[Chip 1](../shared.md#paperless-ngx-e38793a5)** Paperless-ngx
 - **[Chip 2](../shared.md#replaces-evernote-06bc045d)** replaces Evernote
-- **Dialogue · Barnaby** Filed and tagged. Please check each one.
+- **Dialogue · Agent** Filed and tagged. Please check each one.
 
 #### 09 · Lwazi
 
@@ -155,7 +149,7 @@ Script source `content/families-retired/mbeki-fontaine.json`
 
 - **Headline** Odessa drafts one calendar
 - **Caption** Camille texts Odessa the week's swim meets, driving lessons and job sites. Odessa drafts one calendar. Camille edits it and enters it in Yuvomi.
-- **Dialogue · Odessa** Here is the week. Please change what is wrong.
+- **Dialogue · Agent** Here is the week. Please change what is wrong.
 
 #### 11 · Camille
 

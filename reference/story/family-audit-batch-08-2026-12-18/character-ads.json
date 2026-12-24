@@ -1,0 +1,338 @@
+[
+  {
+    "family": "rademaker",
+    "id": "rademaker-fernanda",
+    "member": "fernanda",
+    "name": "Fernanda",
+    "archetype": "educator",
+    "status": "ready",
+    "hook": {
+      "beat": "kitchen-handout",
+      "kind": "title",
+      "text": "Thursday's handout, written at the table",
+      "rule": "flagged"
+    },
+    "beats": [
+      "kitchen-handout"
+    ],
+    "captions": [
+      "Fernanda used Google Workspace for class handouts. At the long table, she writes Thursday’s lesson in LibreOffice and saves it on the Core."
+    ],
+    "chips": [
+      "LibreOffice",
+      "alternative to Google Workspace"
+    ],
+    "apps": [
+      {
+        "id": "libreoffice",
+        "replaces": [
+          "Google Workspace"
+        ]
+      }
+    ],
+    "disclosures": [
+      "fictional-family",
+      "scripted-scenes",
+      "stylised-art",
+      "names-owners"
+    ],
+    "cta": {
+      "label": "See Companion Core",
+      "url": "https://ci.computer/core"
+    },
+    "aspects": [
+      "9x16",
+      "1x1",
+      "4x5",
+      "16x9"
+    ],
+    "durationS": 15.866666666666667,
+    "frames": 476,
+    "timeline": {
+      "parts": [
+        {
+          "beat": "kitchen-handout",
+          "kind": "hook",
+          "at": 0,
+          "end": 12,
+          "narrAt": 2,
+          "narrEnd": 11.2,
+          "sentences": "2/2",
+          "tour": {
+            "from": 144.842,
+            "to": 155.14
+          }
+        }
+      ],
+      "pads": [
+        {
+          "t0": 12,
+          "t1": 12.35,
+          "to": "end"
+        }
+      ],
+      "end": {
+        "t0": 12.35,
+        "t1": 15.867,
+        "panelAt": 12.55
+      }
+    },
+    "notes": [],
+    "hash": "655c4794c6da58dd326568e2bcb86f2806ef90d7f782728cb7b5cb1bf04ee57c",
+    "verdict": "Keep",
+    "issue": "Current manifest selects the full kitchen-handout caption, appropriate educator hook and mapped LibreOffice/Workspace chips. Core CTA and scripted/stylised disclosures fit.",
+    "recommendation": "Keep this bounded handout task. Current scripts/plan are not proof of a rendered or voiced advertisement."
+  },
+  {
+    "family": "rademaker",
+    "id": "rademaker-chike",
+    "member": "chike",
+    "name": "Chike",
+    "archetype": "builder",
+    "status": "ready",
+    "hook": {
+      "beat": "study-repos",
+      "kind": "title",
+      "text": "Chike updates the bus timetable",
+      "rule": "flagged"
+    },
+    "beats": [
+      "study-repos"
+    ],
+    "captions": [
+      "At his desk on the landing, Chike pushes his bus timetable code to Forgejo. The Core holds the repository, issues and pull requests together."
+    ],
+    "chips": [
+      "Forgejo",
+      "alternative to GitLab"
+    ],
+    "apps": [
+      {
+        "id": "forgejo",
+        "replaces": [
+          "GitLab (SaaS)"
+        ]
+      }
+    ],
+    "disclosures": [
+      "fictional-family",
+      "scripted-scenes",
+      "stylised-art",
+      "names-owners"
+    ],
+    "cta": {
+      "label": "See Companion Core",
+      "url": "https://ci.computer/core"
+    },
+    "aspects": [
+      "9x16",
+      "1x1",
+      "4x5",
+      "16x9"
+    ],
+    "durationS": 16.266666666666666,
+    "frames": 488,
+    "timeline": {
+      "parts": [
+        {
+          "beat": "study-repos",
+          "kind": "hook",
+          "at": 0,
+          "end": 12.4,
+          "narrAt": 2,
+          "narrEnd": 11.6,
+          "sentences": "2/2",
+          "tour": {
+            "from": 262.771,
+            "to": 273.469
+          }
+        }
+      ],
+      "pads": [
+        {
+          "t0": 12.4,
+          "t1": 12.75,
+          "to": "end"
+        }
+      ],
+      "end": {
+        "t0": 12.75,
+        "t1": 16.267,
+        "panelAt": 12.95
+      }
+    },
+    "notes": [],
+    "hash": "a9eb31f95bc57bb26ed28d8026e82885245ff65a47b0bdc04c55a6383c9187fd",
+    "verdict": "Keep",
+    "issue": "Current single-part Forgejo cut suits his builder role and manual repository workflow; it does not claim CI parity or automated deployment.",
+    "recommendation": "Keep the landing-workspace story, chips, Core CTA and disclosures."
+  },
+  {
+    "family": "rademaker",
+    "id": "rademaker-ayaan",
+    "member": "ayaan",
+    "name": "Ayaan",
+    "archetype": "learner",
+    "status": "ready",
+    "hook": {
+      "beat": "bedroom-sources",
+      "kind": "title",
+      "text": "The sources behind Ayaan's essay",
+      "rule": "flagged"
+    },
+    "beats": [
+      "bedroom-sources"
+    ],
+    "captions": [
+      "In his room, Ayaan checks a quote for his history essay. Readeck kept a copy on the Core when he saved the article."
+    ],
+    "chips": [
+      "Readeck",
+      "alternative to Instapaper"
+    ],
+    "apps": [
+      {
+        "id": "readeck",
+        "replaces": [
+          "Instapaper"
+        ]
+      }
+    ],
+    "disclosures": [
+      "fictional-family",
+      "scripted-scenes",
+      "stylised-art",
+      "names-owners"
+    ],
+    "cta": {
+      "label": "See Companion Core",
+      "url": "https://ci.computer/core"
+    },
+    "aspects": [
+      "9x16",
+      "1x1",
+      "4x5",
+      "16x9"
+    ],
+    "durationS": 15.866666666666667,
+    "frames": 476,
+    "timeline": {
+      "parts": [
+        {
+          "beat": "bedroom-sources",
+          "kind": "hook",
+          "at": 0,
+          "end": 12,
+          "narrAt": 2,
+          "narrEnd": 11.2,
+          "sentences": "2/2",
+          "tour": {
+            "from": 312.398,
+            "to": 322.696
+          }
+        }
+      ],
+      "pads": [
+        {
+          "t0": 12,
+          "t1": 12.35,
+          "to": "end"
+        }
+      ],
+      "end": {
+        "t0": 12.35,
+        "t1": 15.867,
+        "panelAt": 12.55
+      }
+    },
+    "notes": [],
+    "hash": "be0f6991716150291c2fab14545d80e485931c25e33ba7d36b0c0f7af158e995",
+    "verdict": "Keep",
+    "issue": "Current saved-article quotation check suits the learner role and retains Ayaan’s independent authorship. No agent, provider or payment promise is added.",
+    "recommendation": "Keep the complete excerpt, mapped chips, Core CTA and disclosures."
+  },
+  {
+    "family": "rademaker",
+    "id": "rademaker-dmitri",
+    "member": "dmitri",
+    "name": "Dmitri",
+    "archetype": "gamer",
+    "status": "ready",
+    "hook": {
+      "beat": "living-session",
+      "kind": "title",
+      "text": "One install, two laptops",
+      "rule": "flagged"
+    },
+    "beats": [
+      "living-session"
+    ],
+    "captions": [
+      "Dmitri installs his games once on the Core. He signs in with his Valve account and plays through a browser on either laptop at home."
+    ],
+    "chips": [
+      "Steam Headless",
+      "alternative to GeForce Now"
+    ],
+    "apps": [
+      {
+        "id": "steam-headless",
+        "replaces": [
+          "GeForce Now"
+        ]
+      }
+    ],
+    "disclosures": [
+      "fictional-family",
+      "scripted-scenes",
+      "stylised-art",
+      "names-owners"
+    ],
+    "cta": {
+      "label": "See Companion Core",
+      "url": "https://ci.computer/core"
+    },
+    "aspects": [
+      "9x16",
+      "1x1",
+      "4x5",
+      "16x9"
+    ],
+    "durationS": 16.666666666666668,
+    "frames": 500,
+    "timeline": {
+      "parts": [
+        {
+          "beat": "living-session",
+          "kind": "hook",
+          "at": 0,
+          "end": 12.8,
+          "narrAt": 2,
+          "narrEnd": 12,
+          "sentences": "2/2",
+          "tour": {
+            "from": 71.458,
+            "to": 83.923
+          }
+        }
+      ],
+      "pads": [
+        {
+          "t0": 12.8,
+          "t1": 13.15,
+          "to": "end"
+        }
+      ],
+      "end": {
+        "t0": 13.15,
+        "t1": 16.667,
+        "panelAt": 13.35
+      }
+    },
+    "notes": [],
+    "hash": "57813ec0692bfbeb50a0e4edcc9177b5fc51fbacff399b2ea8f10bc02b1d57c9",
+    "verdict": "Verify",
+    "issue": "The current Steam caption includes Valve sign-in; source card planning carries popup.note. Manifest notes is planning diagnostics, so its empty array does not establish loss of the graphics caveat. Actual game/hardware fit is unknown.",
+    "recommendation": "Keep the gamer premise and inherited account/graphics note, mapped chips, Core CTA and disclosures. Verify device/game suitability before any operational performance claim."
+  }
+]

@@ -1,0 +1,616 @@
+{
+  "houses": {
+    "rademaker": {
+      "beats": {
+        "ftue-delivery": {
+          "chips": [],
+          "popupAt": 0.15,
+          "body": "The courier leaves the parcel on the gallery, at the top of a long flight of steps. Chike carries it in through the door.",
+          "title": "A parcel at the gallery door",
+          "t1": 19.774
+        },
+        "ftue-unbox": {
+          "chips": [],
+          "popupAt": 19.924,
+          "body": "Ayaan holds the parcel steady while Dmitri cuts the tape. Inside are the Companion Core, a power cable, a quick-start guide and a recovery USB drive.",
+          "title": "Four things in the parcel",
+          "t1": 31.376
+        },
+        "ftue-plug-in": {
+          "chips": [],
+          "popupAt": 31.526,
+          "body": "Fernanda plugs the cable in at the desk by the front door. The Core wakes and opens its own Wi-Fi network.",
+          "title": "Plugged in by the door",
+          "t1": 40.915
+        },
+        "ftue-join": {
+          "chips": [],
+          "popupAt": 41.065,
+          "body": "Chike joins the Core's own network from his phone, then picks the home network.",
+          "title": "Join it from Chike's phone",
+          "t1": 47.567
+        },
+        "ftue-pick": {
+          "chips": [
+            "Companion Memory",
+            "Donetick",
+            "Grocy",
+            "Forgejo"
+          ],
+          "popupAt": 47.717,
+          "body": "In the Companion Hub store, Fernanda picks Hermes and Chike picks OpenClaw. Companion Memory comes along, with Donetick, Grocy and Forgejo. Then they walk away.",
+          "title": "Fernanda and Chike choose their agents",
+          "t1": 59.22
+        },
+        "ftue-hello": {
+          "chips": [
+            "Hermes"
+          ],
+          "popupAt": 59.37,
+          "body": "At the desk by the door, Fernanda sends her agent a first message. She reads the reply before choosing a task.",
+          "title": "Fernanda sends her first message",
+          "t1": 72.42
+        },
+        "living-session": {
+          "chips": [
+            "Steam Headless",
+            "alternative to GeForce Now"
+          ],
+          "popupAt": 75.253,
+          "body": "Dmitri installs his games once on the Core. He signs in with his Valve account and plays through a browser on either laptop at home.",
+          "title": "One install, two laptops",
+          "t1": 86.12
+        },
+        "living-notes": {
+          "chips": [
+            "Joplin Server",
+            "alternative to Evernote"
+          ],
+          "popupAt": 87.353,
+          "body": "Twelve years of lesson notes now sit in Joplin Server on the Core. On Sunday Fernanda finds her first year's scheme of work and reuses it.",
+          "title": "Twelve years of lesson notes",
+          "t1": 98.92
+        },
+        "living-audiobook": {
+          "chips": [
+            "Navidrome",
+            "alternative to Apple Music"
+          ],
+          "popupAt": 100.753,
+          "body": "Dmitri settles on the sofa with a playlist for his design project. Navidrome streams the songs from the family's own collection on the Core.",
+          "title": "Music for building a boat",
+          "t1": 109.853
+        },
+        "living-model": {
+          "chips": [
+            "Blockbench",
+            "alternative to MagicaVoxel"
+          ],
+          "popupAt": 112.686,
+          "body": "Dmitri builds a low-poly boat in Blockbench for his design course. The Core serves the browser editor; he exports the project and saves it himself.",
+          "title": "Dmitri builds a boat in blocks",
+          "t1": 122.986
+        },
+        "living-dns": {
+          "chips": [
+            "Pi-hole",
+            "alternative to NextDNS"
+          ],
+          "popupAt": 124.086,
+          "body": "After a router replacement, Chike restores the family’s configured Pi-hole connection. Devices using that DNS route get the filter again.",
+          "title": "The new router needs one change",
+          "t1": 136.986
+        },
+        "kitchen-handout": {
+          "chips": [
+            "LibreOffice",
+            "alternative to Google Workspace"
+          ],
+          "popupAt": 148.637,
+          "body": "Fernanda used Google Workspace for class handouts. At the long table, she writes Thursday’s lesson in LibreOffice and saves it on the Core.",
+          "title": "Thursday's handout, written at the table",
+          "t1": 157.337
+        },
+        "kitchen-diagram": {
+          "chips": [
+            "Excalidraw",
+            "alternative to Miro"
+          ],
+          "popupAt": 171.917,
+          "body": "For Friday’s lesson, Fernanda sketches the water cycle in Excalidraw. She exports the drawing from her browser, then saves it with her lesson materials.",
+          "title": "A sketch of the water cycle",
+          "t1": 181.017
+        },
+        "kitchen-merge": {
+          "chips": [
+            "Super Productivity",
+            "alternative to Todoist"
+          ],
+          "popupAt": 183.85,
+          "body": "At the breakfast bar, Fernanda starts a timer in Super Productivity. She marks five essays, takes a break and starts the next batch.",
+          "title": "Five essays before each break",
+          "t1": 192.55
+        },
+        "kitchen-draft": {
+          "chips": [
+            "Companion Memory"
+          ],
+          "popupAt": 195.983,
+          "body": "Her agent drafts a trip reminder from last year’s letter, which Fernanda connected to Companion Memory. She checks the dates, rewrites it and sends it herself.",
+          "title": "Fernanda checks the trip reminder",
+          "t1": 205.883
+        },
+        "kitchen-shop": {
+          "chips": [
+            "Grocy",
+            "alternative to OurGroceries"
+          ],
+          "popupAt": 211.668,
+          "body": "The pantry stock and the shopping list sit in Grocy on the Core. Before the Sunday shop, the family checks the fridge against the list.",
+          "title": "Sunday's shop starts at the fridge",
+          "t1": 221.168
+        },
+        "kitchen-chores": {
+          "chips": [
+            "Donetick",
+            "alternative to Tody"
+          ],
+          "popupAt": 223.735,
+          "body": "Donetick sets the week for four people, from the bins to the balcony. Each chore is ticked off on the Core when it is done.",
+          "title": "The bins rota has four names",
+          "t1": 233.235
+        },
+        "balcony-papers": {
+          "chips": [
+            "Uptime Kuma",
+            "alternative to New Relic"
+          ],
+          "popupAt": 237.068,
+          "body": "Out on the balcony, Chike sets Uptime Kuma to check his bus timetable page from the Core. He gets an alert if it stops responding.",
+          "title": "Is the timetable page still up?",
+          "t1": 246.568
+        },
+        "balcony-settext": {
+          "chips": [
+            "BookLore",
+            "alternative to Apple Books"
+          ],
+          "popupAt": 248.597,
+          "body": "Ayaan adds his school reading to BookLore on the Core. Out on the balcony, he opens the book where he left off.",
+          "title": "Ayaan takes his reading outside",
+          "t1": 257.268
+        },
+        "study-repos": {
+          "chips": [
+            "Forgejo",
+            "alternative to GitLab"
+          ],
+          "popupAt": 266.566,
+          "body": "At his desk on the landing, Chike pushes his bus timetable code to Forgejo. The Core holds the repository, issues and pull requests together.",
+          "title": "Chike updates the bus timetable",
+          "t1": 275.666
+        },
+        "study-flow": {
+          "chips": [
+            "n8n",
+            "alternative to Zapier"
+          ],
+          "popupAt": 277.975,
+          "body": "Chike rebuilds three small automations in n8n on the Core. He connects the apps he installed, then checks each result.",
+          "title": "Three automations move to the Core",
+          "t1": 287.875
+        },
+        "study-permit": {
+          "chips": [
+            "OpenClaw"
+          ],
+          "popupAt": 289.708,
+          "body": "Chike supplies the bay and vehicle details. His agent fills in the council’s parking renewal form. He checks every field, then submits it himself.",
+          "title": "Chike checks the parking renewal",
+          "t1": 305.158
+        },
+        "bedroom-sources": {
+          "chips": [
+            "Readeck",
+            "alternative to Instapaper"
+          ],
+          "popupAt": 316.193,
+          "body": "In his room, Ayaan checks a quote for his history essay. Readeck kept a copy on the Core when he saved the article.",
+          "title": "The sources behind Ayaan's essay",
+          "t1": 324.893
+        },
+        "bedroom-german": {
+          "chips": [
+            "LibreTranslate",
+            "alternative to DeepL"
+          ],
+          "popupAt": 327.253,
+          "body": "Ayaan translates a German sentence both ways in LibreTranslate, then checks it against his textbook. The Core runs the translator, and the textbook has the last word.",
+          "title": "One sentence, checked twice",
+          "t1": 337.553
+        },
+        "bedroom-aloud": {
+          "chips": [
+            "Kokoro"
+          ],
+          "popupAt": 340.807,
+          "body": "Ayaan pastes his essay into Kokoro and listens to it read aloud. The sentences that drag stand out when he hears them, and he rewrites them himself.",
+          "title": "The essay, read back to him",
+          "t1": 351.107
+        },
+        "three-split": {
+          "chips": [
+            "Spliit",
+            "alternative to Splitwise"
+          ],
+          "popupAt": 368.562,
+          "body": "Dmitri enters the cost of their mother's birthday present in Spliit. It shows what Ayaan owes. The brothers handle the payment themselves.",
+          "title": "Two brothers split a present",
+          "t1": 376.862
+        },
+        "outro-street": {
+          "chips": [],
+          "popupAt": 377.012,
+          "body": "A teacher's table, a developer's landing, two brothers' rooms and one Companion Core by the door.",
+          "title": "One flat, four different days",
+          "t1": 384.112
+        }
+      },
+      "variants": [
+        {
+          "id": "rademaker-scene-01-living-session",
+          "hook": "One install, two laptops",
+          "parts": [
+            {
+              "beat": "living-session",
+              "text": "Dmitri installs his games once on the Core. He signs in with his Valve account and plays through a browser on either laptop at home.",
+              "chips": [
+                "Steam Headless",
+                "alternative to GeForce Now"
+              ],
+              "note": "Steam needs a Valve account. A Core may lack the graphics power a game wants."
+            }
+          ],
+          "duration": 16.666666666666668,
+          "chips": [
+            "Steam Headless",
+            "alternative to GeForce Now"
+          ],
+          "end": {
+            "cta": "Buy Companion Core",
+            "url": "ci.computer/core",
+            "fictional": "Fictional family. Real software.",
+            "lines": [
+              "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+              "The Companion Core is drawn as a stylised illustration, not a photograph.",
+              "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+            ]
+          }
+        },
+        {
+          "id": "rademaker-scene-02-kitchen-handout",
+          "hook": "Thursday's handout, written at the table",
+          "parts": [
+            {
+              "beat": "kitchen-handout",
+              "text": "Fernanda used Google Workspace for class handouts. At the long table, she writes Thursday’s lesson in LibreOffice and saves it on the Core.",
+              "chips": [
+                "LibreOffice",
+                "alternative to Google Workspace"
+              ],
+              "note": null
+            }
+          ],
+          "duration": 15.866666666666667,
+          "chips": [
+            "LibreOffice",
+            "alternative to Google Workspace"
+          ],
+          "end": {
+            "cta": "Download Companion",
+            "url": "ci.computer/download",
+            "fictional": "Fictional family. Real software.",
+            "lines": [
+              "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+              "The Companion Core is drawn as a stylised illustration, not a photograph.",
+              "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+            ]
+          }
+        },
+        {
+          "id": "rademaker-scene-03-study-repos",
+          "hook": "Chike updates the bus timetable",
+          "parts": [
+            {
+              "beat": "study-repos",
+              "text": "At his desk on the landing, Chike pushes his bus timetable code to Forgejo. The Core holds the repository, issues and pull requests together.",
+              "chips": [
+                "Forgejo",
+                "alternative to GitLab"
+              ],
+              "note": null
+            }
+          ],
+          "duration": 16.266666666666666,
+          "chips": [
+            "Forgejo",
+            "alternative to GitLab"
+          ],
+          "end": {
+            "cta": "Buy Companion Core",
+            "url": "ci.computer/core",
+            "fictional": "Fictional family. Real software.",
+            "lines": [
+              "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+              "The Companion Core is drawn as a stylised illustration, not a photograph.",
+              "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+            ]
+          }
+        },
+        {
+          "id": "rademaker-scene-04-bedroom-sources",
+          "hook": "The sources behind Ayaan's essay",
+          "parts": [
+            {
+              "beat": "bedroom-sources",
+              "text": "In his room, Ayaan checks a quote for his history essay. Readeck kept a copy on the Core when he saved the article.",
+              "chips": [
+                "Readeck",
+                "alternative to Instapaper"
+              ],
+              "note": null
+            }
+          ],
+          "duration": 15.866666666666667,
+          "chips": [
+            "Readeck",
+            "alternative to Instapaper"
+          ],
+          "end": {
+            "cta": "Download Companion",
+            "url": "ci.computer/download",
+            "fictional": "Fictional family. Real software.",
+            "lines": [
+              "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+              "The Companion Core is drawn as a stylised illustration, not a photograph.",
+              "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+            ]
+          }
+        },
+        {
+          "id": "rademaker-scene-05-living-notes",
+          "hook": "Twelve years of lesson notes",
+          "parts": [
+            {
+              "beat": "living-notes",
+              "text": "Twelve years of lesson notes now sit in Joplin Server on the Core. On Sunday Fernanda finds her first year's scheme of work and reuses it.",
+              "chips": [
+                "Joplin Server",
+                "alternative to Evernote"
+              ],
+              "note": "Joplin Server is the server. The Joplin apps are separate."
+            }
+          ],
+          "duration": 17.066666666666666,
+          "chips": [
+            "Joplin Server",
+            "alternative to Evernote"
+          ],
+          "end": {
+            "cta": "Buy Companion Core",
+            "url": "ci.computer/core",
+            "fictional": "Fictional family. Real software.",
+            "lines": [
+              "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+              "The Companion Core is drawn as a stylised illustration, not a photograph.",
+              "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+            ]
+          }
+        },
+        {
+          "id": "rademaker-scene-06-living-audiobook",
+          "hook": "Music for building a boat",
+          "parts": [
+            {
+              "beat": "living-audiobook",
+              "text": "Dmitri settles on the sofa with a playlist for his design project. Navidrome streams the songs from the family's own collection on the Core.",
+              "chips": [
+                "Navidrome",
+                "alternative to Apple Music"
+              ],
+              "note": null
+            }
+          ],
+          "duration": 16.266666666666666,
+          "chips": [
+            "Navidrome",
+            "alternative to Apple Music"
+          ],
+          "end": {
+            "cta": "Download Companion",
+            "url": "ci.computer/download",
+            "fictional": "Fictional family. Real software.",
+            "lines": [
+              "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+              "The Companion Core is drawn as a stylised illustration, not a photograph.",
+              "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+            ]
+          }
+        },
+        {
+          "id": "rademaker-scene-07-living-model",
+          "hook": "Dmitri builds a boat in blocks",
+          "parts": [
+            {
+              "beat": "living-model",
+              "text": "Dmitri builds a low-poly boat in Blockbench for his design course. The Core serves the browser editor; he exports the project and saves it himself.",
+              "chips": [
+                "Blockbench",
+                "alternative to MagicaVoxel"
+              ],
+              "note": null
+            }
+          ],
+          "duration": 16.666666666666668,
+          "chips": [
+            "Blockbench",
+            "alternative to MagicaVoxel"
+          ],
+          "end": {
+            "cta": "Buy Companion Core",
+            "url": "ci.computer/core",
+            "fictional": "Fictional family. Real software.",
+            "lines": [
+              "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+              "The Companion Core is drawn as a stylised illustration, not a photograph.",
+              "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+            ]
+          }
+        },
+        {
+          "id": "rademaker-scene-08-living-dns",
+          "hook": "The new router needs one change",
+          "parts": [
+            {
+              "beat": "living-dns",
+              "text": "After a router replacement, Chike restores the family’s configured Pi-hole connection. Devices using that DNS route get the filter again.",
+              "chips": [
+                "Pi-hole",
+                "alternative to NextDNS"
+              ],
+              "note": "Requires a compatible DNS route. Unblocked lookups still reach their DNS provider."
+            }
+          ],
+          "duration": 15,
+          "chips": [
+            "Pi-hole",
+            "alternative to NextDNS"
+          ],
+          "end": {
+            "cta": "Download Companion",
+            "url": "ci.computer/download",
+            "fictional": "Fictional family. Real software.",
+            "lines": [
+              "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+              "The Companion Core is drawn as a stylised illustration, not a photograph.",
+              "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+            ]
+          }
+        },
+        {
+          "id": "rademaker-scene-09-kitchen-diagram",
+          "hook": "A sketch of the water cycle",
+          "parts": [
+            {
+              "beat": "kitchen-diagram",
+              "text": "For Friday’s lesson, Fernanda sketches the water cycle in Excalidraw. She exports the drawing from her browser, then saves it with her lesson materials.",
+              "chips": [
+                "Excalidraw",
+                "alternative to Miro"
+              ],
+              "note": null
+            }
+          ],
+          "duration": 16.266666666666666,
+          "chips": [
+            "Excalidraw",
+            "alternative to Miro"
+          ],
+          "end": {
+            "cta": "Buy Companion Core",
+            "url": "ci.computer/core",
+            "fictional": "Fictional family. Real software.",
+            "lines": [
+              "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+              "The Companion Core is drawn as a stylised illustration, not a photograph.",
+              "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+            ]
+          }
+        },
+        {
+          "id": "rademaker-scene-10-kitchen-merge",
+          "hook": "Five essays before each break",
+          "parts": [
+            {
+              "beat": "kitchen-merge",
+              "text": "At the breakfast bar, Fernanda starts a timer in Super Productivity. She marks five essays, takes a break and starts the next batch.",
+              "chips": [
+                "Super Productivity",
+                "alternative to Todoist"
+              ],
+              "note": null
+            }
+          ],
+          "duration": 15.866666666666667,
+          "chips": [
+            "Super Productivity",
+            "alternative to Todoist"
+          ],
+          "end": {
+            "cta": "Download Companion",
+            "url": "ci.computer/download",
+            "fictional": "Fictional family. Real software.",
+            "lines": [
+              "Scenes are written for this site. They show what the listed apps do. They are not recordings of a real session.",
+              "The Companion Core is drawn as a stylised illustration, not a photograph.",
+              "Product names belong to their owners. They are used to say what each app replaces. No endorsement is implied."
+            ]
+          }
+        }
+      ],
+      "film": {
+        "parts": [
+          {
+            "id": "ftue-plug-in",
+            "from": 31.376,
+            "to": 40.915,
+            "at": 0
+          },
+          {
+            "id": "ftue-join",
+            "from": 40.915,
+            "to": 47.567,
+            "at": 9.889
+          },
+          {
+            "id": "ftue-hello",
+            "from": 59.22,
+            "to": 72.42,
+            "at": 16.891
+          },
+          {
+            "id": "living-session",
+            "from": 72.42,
+            "to": 86.12,
+            "at": 30.441
+          },
+          {
+            "id": "kitchen-handout",
+            "from": 147.137,
+            "to": 157.337,
+            "at": 44.491
+          },
+          {
+            "id": "study-repos",
+            "from": 265.066,
+            "to": 275.666,
+            "at": 55.041
+          },
+          {
+            "id": "bedroom-sources",
+            "from": 314.693,
+            "to": 324.893,
+            "at": 65.991
+          },
+          {
+            "id": "outro-street",
+            "from": 376.862,
+            "to": 384.112,
+            "at": 76.541
+          }
+        ],
+        "duration": 83.791
+      }
+    }
+  }
+}

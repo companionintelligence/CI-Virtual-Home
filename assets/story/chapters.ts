@@ -65,8 +65,7 @@ export class Chapters {
           body.append(ul);
         }
         if (bt.say) {
-          const who = rs.members.find(m => m.id === bt.say!.speaker)?.companion?.name || 'Companion';
-          const q = el('p', 'st-tr-say'); q.append(el('strong', '', `${who}: `), document.createTextNode(bt.say.text));
+          const q = el('p', 'st-tr-say'); q.append(el('strong', '', 'Agent: '), document.createTextNode(bt.say.text));
           body.append(q);
         }
       }

@@ -463,11 +463,11 @@
             {
               "type": "wall-art",
               "at": [
-                -4.71,
+                -4.717,
                 6.35
               ],
               "rot": 90,
-              "y": 1.5,
+              "y": 1.479,
               "w": 1,
               "h": 0.7,
               "motif": "colourfield"
@@ -522,11 +522,11 @@
             {
               "type": "wall-art",
               "at": [
-                -4.71,
+                -4.717,
                 5.15
               ],
               "rot": 90,
-              "y": 1.35,
+              "y": 1.354,
               "w": 0.7,
               "h": 0.95,
               "motif": "line"
@@ -534,14 +534,27 @@
             {
               "type": "wall-art",
               "at": [
-                -4.71,
+                -4.717,
                 7.55
               ],
               "rot": 90,
-              "y": 1.35,
+              "y": 1.354,
               "w": 0.7,
               "h": 0.95,
               "motif": "geometric"
+            },
+            {
+              "type": "wall-art",
+              "artStyle": "stone-balance",
+              "w": 0.74,
+              "h": 0.56,
+              "src": "art@1",
+              "at": [
+                -4.712,
+                9.36
+              ],
+              "rot": 90,
+              "y": 1.549
             },
             {
               "type": "side-set",
@@ -706,14 +719,27 @@
             {
               "type": "wall-art",
               "at": [
-                -0.5,
+                -0.483,
                 2.55
               ],
               "rot": 270,
-              "y": 1.35,
+              "y": 1.429,
               "w": 1,
               "h": 0.8,
               "motif": "colourfield"
+            },
+            {
+              "type": "wall-art",
+              "artStyle": "sun-study",
+              "w": 0.74,
+              "h": 0.56,
+              "src": "art@1",
+              "at": [
+                -4.717,
+                4
+              ],
+              "rot": 90,
+              "y": 1.549
             }
           ],
           "lock": true
@@ -918,6 +944,19 @@
               ],
               "rot": 270,
               "color": "#f0eee9"
+            },
+            {
+              "type": "wall-art",
+              "artStyle": "orbital",
+              "w": 0.74,
+              "h": 0.56,
+              "src": "art@1",
+              "at": [
+                -0.322,
+                2.315
+              ],
+              "rot": 90,
+              "y": 1.549
             },
             {
               "type": "pot-on-hob",
@@ -1180,6 +1219,19 @@
                 6.2,
                 9.6
               ]
+            },
+            {
+              "type": "wall-art",
+              "artStyle": "woven-grid",
+              "w": 0.74,
+              "h": 0.56,
+              "src": "art@1",
+              "at": [
+                5.4,
+                9.912
+              ],
+              "rot": 180,
+              "y": 1.549
             }
           ]
         },
@@ -1640,22 +1692,22 @@
             {
               "type": "triptych",
               "at": [
-                -1,
-                9.86
+                -0.488,
+                8.395
               ],
-              "rot": 180,
-              "y": 1.2,
+              "rot": 270,
+              "y": 1.479,
               "w": 1.1,
               "motif": "abstract"
             },
             {
               "type": "wall-art",
               "at": [
-                -3.3,
-                4.9
+                -0.488,
+                6.745
               ],
-              "rot": 0,
-              "y": 1.2,
+              "rot": 270,
+              "y": 1.329,
               "w": 1.4,
               "h": 1,
               "motif": "colourfield"
@@ -1796,15 +1848,15 @@
             {
               "type": "gallery-wall",
               "at": [
-                -0.473,
-                2.63
+                -1.152,
+                1.088
               ],
-              "rot": 270,
+              "rot": 0,
               "w": 1.275,
               "h": 0.701,
               "motifs": "abstract,geometric,line,landscape",
               "color": "#d9d3c7",
-              "y": 1.851,
+              "y": 1.478,
               "src": "compose@1"
             },
             {
@@ -1860,6 +1912,19 @@
               "rot": 90,
               "color": "#b9835f",
               "src": "compose@1"
+            },
+            {
+              "type": "wall-art",
+              "artStyle": "paper-cut",
+              "w": 0.74,
+              "h": 0.56,
+              "src": "art@1",
+              "at": [
+                -4.712,
+                3.055
+              ],
+              "rot": 90,
+              "y": 1.549
             },
             {
               "type": "nightstand-set",
@@ -1987,11 +2052,11 @@
             {
               "type": "triptych",
               "at": [
-                1.1,
-                2.88
+                -0.322,
+                3.615
               ],
-              "rot": 0,
-              "y": 1.4,
+              "rot": 90,
+              "y": 1.479,
               "w": 1.4,
               "motif": "colourfield"
             },
@@ -2001,6 +2066,19 @@
                 3.8,
                 5.55
               ]
+            },
+            {
+              "type": "wall-art",
+              "artStyle": "city-blocks",
+              "w": 0.56,
+              "h": 0.68,
+              "src": "art@1",
+              "at": [
+                4.112,
+                3.485
+              ],
+              "rot": 270,
+              "y": 1.489
             }
           ],
           "lock": true

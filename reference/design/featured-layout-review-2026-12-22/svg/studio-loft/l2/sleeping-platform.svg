@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="940" viewBox="0 0 1280 940" role="img" aria-labelledby="title desc"><title id="title">Warehouse Loft · Platform Floor · Sleeping Platform</title><desc id="desc">Top-down source plan, X east/right and Z south/down, in metres. Red indicates suspected placement review, not proven mesh intersection. Current oriented furniture footprints, actual perimeter/partitions/opening frames, source stairs, and recorded family camera paths with numbered rest stops. Camera labels may be displaced by leader lines; small blue dots mark exact eyes.</desc>
+<defs><clipPath id="viewport"><rect x="42" y="132" width="1196" height="650"/></clipPath><clipPath id="camera-clip"><rect x="163.84" y="237.23" width="952.33" height="439.53" /></clipPath><pattern id="void" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M-2,2 L2,-2 M0,8 L8,0 M6,10 L10,6" stroke="#bcc4c4" stroke-width="1"/></pattern><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8" fill="#766247"/></marker></defs>
+<style>text{font-family:system-ui,Segoe UI,sans-serif;fill:#203e3e} .small{font-size:12px} .meta{font-size:13px;fill:#526967} .boundary{fill:none;stroke:#a8b8b2;stroke-dasharray:4 4;stroke-width:1} .wall{stroke:#2e4544;stroke-linecap:butt} .glass{stroke:#559eab;stroke-linecap:butt} .path{fill:none;stroke:#2a69b8;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;opacity:.85} a:hover text{text-decoration:underline}</style>
+<rect width="1280" height="940" fill="#f7f6ef"/><text x="42" y="35" font-size="12" letter-spacing="2">FEATURED HOME / SOURCE LAYOUT REVIEW</text><text x="42" y="75" font-size="27" font-weight="650">Warehouse Loft · Sleeping Platform</text><text x="42" y="105" class="meta">Platform Floor (l2), floor Y 2.9 m · 15 footprint labels · 0 suspected findings · 2 recorded camera stops here</text>
+<g clip-path="url(#viewport)">
+<rect x="163.84" y="237.23" width="952.33" height="1172.09" fill="#e9eee7" stroke="none"/>
+<rect x="1116.16" y="237.23" width="732.56" height="1172.09" fill="#e9eee7" stroke="none"/>
+<rect x="1848.72" y="237.23" width="659.3" height="1172.09" fill="#e9eee7" stroke="none"/>
+<rect x="163.84" y="237.23" width="952.33" height="439.53" fill="#fffef8" fill-opacity=".75" class="boundary"/>
+<text x="169.84" y="253.23" font-size="12" fill="#789088" opacity=".65">1 · Sleeping Platform</text>
+<rect x="515.47" y="49.7" width="263.72" height="175.81" fill="#f4f4ec" fill-opacity=".25" class="boundary"/>
+<text x="521.47" y="65.7" font-size="12" fill="#789088" opacity=".65">2 · Back Balcony</text>
+<rect x="1116.16" y="237.23" width="732.56" height="1172.09" fill="#f4f4ec" fill-opacity=".25" class="boundary"/>
+<text x="1122.16" y="253.23" font-size="12" fill="#789088" opacity=".65">3 · Neighbour Platform</text>
+<rect x="1848.72" y="237.23" width="659.3" height="1172.09" fill="#f4f4ec" fill-opacity=".25" class="boundary"/>
+<text x="1854.72" y="253.23" font-size="12" fill="#789088" opacity=".65">4 · Upper Stair Hall</text>
+<rect x="259.07" y="706.07" width="102.56" height="253.32" fill="url(#void)" stroke="#8d9a98" stroke-dasharray="4 3"/>
+<rect x="2273.6" y="667.98" width="175.81" height="386.79" fill="url(#void)" stroke="#8d9a98" stroke-dasharray="4 3"/>
+<rect x="175.56" y="676.77" width="940.6" height="720.84" fill="url(#void)" stroke="#8d9a98" stroke-dasharray="4 3"/>
+<polygon points="2273.6,222.58 2449.42,222.58 2449.42,457 2273.6,457" fill="#e8bb75" fill-opacity=".12" stroke="#b88a4b" stroke-width="1" stroke-dasharray="5 4"><title>Stair foot/arrival clearance envelope, usually 1.6 m</title></polygon>
+<polygon points="361.63,706.07 259.07,706.07 259.07,471.65 361.63,471.65" fill="#e8bb75" fill-opacity=".12" stroke="#b88a4b" stroke-width="1" stroke-dasharray="5 4"><title>Stair foot/arrival clearance envelope, usually 1.6 m</title></polygon>
+<polygon points="2449.42,667.98 2273.6,667.98 2273.6,433.56 2449.42,433.56" fill="#e8bb75" fill-opacity=".12" stroke="#b88a4b" stroke-width="1" stroke-dasharray="5 4"><title>Stair foot/arrival clearance envelope, usually 1.6 m</title></polygon>
+<line x1="163.84" y1="1409.33" x2="2508.02" y2="1409.33" class="wall" stroke-width="23.44" opacity=".8"/>
+<line x1="163.84" y1="237.23" x2="515.47" y2="237.23" class="wall" stroke-width="23.44" opacity=".8"/>
+<line x1="779.19" y1="237.23" x2="2508.02" y2="237.23" class="wall" stroke-width="23.44" opacity=".8"/>
+<line x1="2508.02" y1="237.23" x2="2508.02" y2="1409.33" class="wall" stroke-width="23.44" opacity=".8"/>
+<line x1="163.84" y1="237.23" x2="163.84" y2="1409.33" class="wall" stroke-width="23.44" opacity=".8"/>
+<line x1="1116.16" y1="237.23" x2="1116.16" y2="1409.33" class="wall" stroke-width="20.51" opacity=".8"/>
+<line x1="1848.72" y1="237.23" x2="1848.72" y2="1409.33" class="wall" stroke-width="20.51" opacity=".8"/>
+<line x1="310.35" y1="1409.33" x2="544.77" y2="1409.33" stroke="#f7f6ef" stroke-width="27.837209302325583"/>
+<line x1="310.35" y1="1409.33" x2="544.77" y2="1409.33" stroke="#418fa4" stroke-width="8.05813953488372" />
+<line x1="574.07" y1="1409.33" x2="867.09" y2="1409.33" stroke="#f7f6ef" stroke-width="27.837209302325583"/>
+<line x1="574.07" y1="1409.33" x2="867.09" y2="1409.33" stroke="#418fa4" stroke-width="8.05813953488372" />
+<line x1="881.74" y1="1409.33" x2="1086.86" y2="1409.33" stroke="#f7f6ef" stroke-width="27.837209302325583"/>
+<line x1="881.74" y1="1409.33" x2="1086.86" y2="1409.33" stroke="#418fa4" stroke-width="8.05813953488372" />
+<line x1="1277.33" y1="1409.33" x2="1511.74" y2="1409.33" stroke="#f7f6ef" stroke-width="27.837209302325583"/>
+<line x1="1277.33" y1="1409.33" x2="1511.74" y2="1409.33" stroke="#418fa4" stroke-width="8.05813953488372" />
+<line x1="1585" y1="1409.33" x2="1819.42" y2="1409.33" stroke="#f7f6ef" stroke-width="27.837209302325583"/>
+<line x1="1585" y1="1409.33" x2="1819.42" y2="1409.33" stroke="#418fa4" stroke-width="8.05813953488372" />
+<line x1="2024.53" y1="1409.33" x2="2258.95" y2="1409.33" stroke="#f7f6ef" stroke-width="27.837209302325583"/>
+<line x1="2024.53" y1="1409.33" x2="2258.95" y2="1409.33" stroke="#418fa4" stroke-width="8.05813953488372" />
+<line x1="2324.88" y1="1409.33" x2="2456.74" y2="1409.33" stroke="#f7f6ef" stroke-width="27.837209302325583"/>
+<line x1="2324.88" y1="1409.33" x2="2456.74" y2="1409.33" stroke="#418fa4" stroke-width="8.05813953488372" />
+<line x1="163.84" y1="1013.74" x2="163.84" y2="1365.37" stroke="#f7f6ef" stroke-width="27.837209302325583"/>
+<line x1="163.84" y1="1013.74" x2="163.84" y2="1365.37" stroke="#418fa4" stroke-width="8.05813953488372" />
+<line x1="163.84" y1="398.4" x2="163.84" y2="603.51" stroke="#f7f6ef" stroke-width="27.837209302325583"/>
+<line x1="163.84" y1="398.4" x2="163.84" y2="603.51" stroke="#418fa4" stroke-width="8.05813953488372" />
+<line x1="515.47" y1="237.23" x2="779.19" y2="237.23" stroke="#f7f6ef" stroke-width="27.837209302325583"/>
+<line x1="515.47" y1="237.23" x2="779.19" y2="237.23" stroke="#80998c" stroke-width="8.05813953488372" stroke-dasharray="5 3"/>
+<line x1="237.09" y1="237.23" x2="383.6" y2="237.23" stroke="#f7f6ef" stroke-width="27.837209302325583"/>
+<line x1="237.09" y1="237.23" x2="383.6" y2="237.23" stroke="#418fa4" stroke-width="8.05813953488372" />
+<line x1="1291.98" y1="237.23" x2="1526.4" y2="237.23" stroke="#f7f6ef" stroke-width="27.837209302325583"/>
+<line x1="1291.98" y1="237.23" x2="1526.4" y2="237.23" stroke="#418fa4" stroke-width="8.05813953488372" />
+<line x1="1585" y1="237.23" x2="1819.42" y2="237.23" stroke="#f7f6ef" stroke-width="27.837209302325583"/>
+<line x1="1585" y1="237.23" x2="1819.42" y2="237.23" stroke="#418fa4" stroke-width="8.05813953488372" />
+<line x1="1951.28" y1="237.23" x2="2185.7" y2="237.23" stroke="#f7f6ef" stroke-width="27.837209302325583"/>
+<line x1="1951.28" y1="237.23" x2="2185.7" y2="237.23" stroke="#418fa4" stroke-width="8.05813953488372" />
+<line x1="2288.26" y1="237.23" x2="2405.47" y2="237.23" stroke="#f7f6ef" stroke-width="27.837209302325583"/>
+<line x1="2288.26" y1="237.23" x2="2405.47" y2="237.23" stroke="#418fa4" stroke-width="8.05813953488372" />
+<line x1="2508.02" y1="559.56" x2="2508.02" y2="793.98" stroke="#f7f6ef" stroke-width="27.837209302325583"/>
+<line x1="2508.02" y1="559.56" x2="2508.02" y2="793.98" stroke="#418fa4" stroke-width="8.05813953488372" />
+<polygon points="515.47,325.14 515.47,149.33 779.19,149.33 779.19,325.14" fill="none" stroke="#bd9356" stroke-width="1" stroke-dasharray="3 5" opacity=".6"><title>opening-9: 0.6 m approach on either side</title></polygon>
+<polygon points="354.3,1028.4 266.4,1028.4 266.4,706.07 354.3,706.07" fill="#e3dccb" fill-opacity=".82" stroke="#887456" stroke-width="1.2"/>
+<line x1="354.3" y1="1028.4" x2="266.4" y2="1028.4" stroke="#a69578" stroke-width=".8"/>
+<line x1="354.3" y1="1005.37" x2="266.4" y2="1005.37" stroke="#a69578" stroke-width=".8"/>
+<line x1="354.3" y1="982.35" x2="266.4" y2="982.35" stroke="#a69578" stroke-width=".8"/>
+<line x1="354.3" y1="959.33" x2="266.4" y2="959.33" stroke="#a69578" stroke-width=".8"/>
+<line x1="354.3" y1="936.3" x2="266.4" y2="936.3" stroke="#a69578" stroke-width=".8"/>
+<line x1="354.3" y1="913.28" x2="266.4" y2="913.28" stroke="#a69578" stroke-width=".8"/>
+<line x1="354.3" y1="890.26" x2="266.4" y2="890.26" stroke="#a69578" stroke-width=".8"/>
+<line x1="354.3" y1="867.23" x2="266.4" y2="867.23" stroke="#a69578" stroke-width=".8"/>
+<line x1="354.3" y1="844.21" x2="266.4" y2="844.21" stroke="#a69578" stroke-width=".8"/>
+<line x1="354.3" y1="821.19" x2="266.4" y2="821.19" stroke="#a69578" stroke-width=".8"/>
+<line x1="354.3" y1="798.16" x2="266.4" y2="798.16" stroke="#a69578" stroke-width=".8"/>
+<line x1="354.3" y1="775.14" x2="266.4" y2="775.14" stroke="#a69578" stroke-width=".8"/>
+<line x1="354.3" y1="752.12" x2="266.4" y2="752.12" stroke="#a69578" stroke-width=".8"/>
+<line x1="354.3" y1="729.09" x2="266.4" y2="729.09" stroke="#a69578" stroke-width=".8"/>
+<line x1="354.3" y1="706.07" x2="266.4" y2="706.07" stroke="#a69578" stroke-width=".8"/>
+<polyline points="310.35,706.07 310.35,1028.4" fill="none" stroke="#766247" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="316.35" y="1020.4000000000001" class="small" font-weight="700" paint-order="stroke" stroke="#f7f6ef" stroke-width="3">↓ DOWN l1</text>
+<polygon points="2442.09,1160.26 2280.93,1160.26 2280.93,667.98 2442.09,667.98" fill="#e3dccb" fill-opacity=".82" stroke="#887456" stroke-width="1.2"/>
+<line x1="2442.09" y1="1160.26" x2="2280.93" y2="1160.26" stroke="#a69578" stroke-width=".8"/>
+<line x1="2442.09" y1="1125.09" x2="2280.93" y2="1125.09" stroke="#a69578" stroke-width=".8"/>
+<line x1="2442.09" y1="1089.93" x2="2280.93" y2="1089.93" stroke="#a69578" stroke-width=".8"/>
+<line x1="2442.09" y1="1054.77" x2="2280.93" y2="1054.77" stroke="#a69578" stroke-width=".8"/>
+<line x1="2442.09" y1="1019.6" x2="2280.93" y2="1019.6" stroke="#a69578" stroke-width=".8"/>
+<line x1="2442.09" y1="984.44" x2="2280.93" y2="984.44" stroke="#a69578" stroke-width=".8"/>
+<line x1="2442.09" y1="949.28" x2="2280.93" y2="949.28" stroke="#a69578" stroke-width=".8"/>
+<line x1="2442.09" y1="914.12" x2="2280.93" y2="914.12" stroke="#a69578" stroke-width=".8"/>
+<line x1="2442.09" y1="878.95" x2="2280.93" y2="878.95" stroke="#a69578" stroke-width=".8"/>
+<line x1="2442.09" y1="843.79" x2="2280.93" y2="843.79" stroke="#a69578" stroke-width=".8"/>
+<line x1="2442.09" y1="808.63" x2="2280.93" y2="808.63" stroke="#a69578" stroke-width=".8"/>
+<line x1="2442.09" y1="773.47" x2="2280.93" y2="773.47" stroke="#a69578" stroke-width=".8"/>
+<line x1="2442.09" y1="738.3" x2="2280.93" y2="738.3" stroke="#a69578" stroke-width=".8"/>
+<line x1="2442.09" y1="703.14" x2="2280.93" y2="703.14" stroke="#a69578" stroke-width=".8"/>
+<line x1="2442.09" y1="667.98" x2="2280.93" y2="667.98" stroke="#a69578" stroke-width=".8"/>
+<polyline points="2361.51,667.98 2361.51,1160.26" fill="none" stroke="#766247" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="2367.51" y="1152.26" class="small" font-weight="700" paint-order="stroke" stroke="#f7f6ef" stroke-width="3">↓ DOWN l1</text>
+<polygon points="2280.93,457 2442.09,457 2442.09,949.28 2280.93,949.28" fill="#e3dccb" fill-opacity=".82" stroke="#887456" stroke-width="1.2"/>
+<line x1="2280.93" y1="457" x2="2442.09" y2="457" stroke="#a69578" stroke-width=".8"/>
+<line x1="2280.93" y1="492.16" x2="2442.09" y2="492.16" stroke="#a69578" stroke-width=".8"/>
+<line x1="2280.93" y1="527.33" x2="2442.09" y2="527.33" stroke="#a69578" stroke-width=".8"/>
+<line x1="2280.93" y1="562.49" x2="2442.09" y2="562.49" stroke="#a69578" stroke-width=".8"/>
+<line x1="2280.93" y1="597.65" x2="2442.09" y2="597.65" stroke="#a69578" stroke-width=".8"/>
+<line x1="2280.93" y1="632.81" x2="2442.09" y2="632.81" stroke="#a69578" stroke-width=".8"/>
+<line x1="2280.93" y1="667.98" x2="2442.09" y2="667.98" stroke="#a69578" stroke-width=".8"/>
+<line x1="2280.93" y1="703.14" x2="2442.09" y2="703.14" stroke="#a69578" stroke-width=".8"/>
+<line x1="2280.93" y1="738.3" x2="2442.09" y2="738.3" stroke="#a69578" stroke-width=".8"/>
+<line x1="2280.93" y1="773.47" x2="2442.09" y2="773.47" stroke="#a69578" stroke-width=".8"/>
+<line x1="2280.93" y1="808.63" x2="2442.09" y2="808.63" stroke="#a69578" stroke-width=".8"/>
+<line x1="2280.93" y1="843.79" x2="2442.09" y2="843.79" stroke="#a69578" stroke-width=".8"/>
+<line x1="2280.93" y1="878.95" x2="2442.09" y2="878.95" stroke="#a69578" stroke-width=".8"/>
+<line x1="2280.93" y1="914.12" x2="2442.09" y2="914.12" stroke="#a69578" stroke-width=".8"/>
+<line x1="2280.93" y1="949.28" x2="2442.09" y2="949.28" stroke="#a69578" stroke-width=".8"/>
+<polyline points="2361.51,457 2361.51,949.28" fill="none" stroke="#766247" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="2367.51" y="941.28" class="small" font-weight="700" paint-order="stroke" stroke="#f7f6ef" stroke-width="3">↑ UP l3</text>
+<g id="studio-loft.l2.sleeping-platform.area-rug-8" opacity="1"><title>1.8 · area-rug · Sleeping Platform | /levels/1/rooms/0/items/7</title><polygon points="967.82,292.91 967.82,667.98 672.89,667.98 672.89,292.91" fill="#d4d5c3" fill-opacity=".3" stroke="#6f8c7f" stroke-width="1" stroke-dasharray="4 2"/></g>
+<g id="studio-loft.l2.sleeping-platform.tall-cabinet-1" opacity="1"><title>1.1 · tall-cabinet · Sleeping Platform | /levels/1/rooms/0/items/0</title><polygon points="390.93,262.87 508.14,262.87 508.14,334.22 390.93,334.22" fill="#b7cbc1" fill-opacity=".72" stroke="#6f8c7f" stroke-width="1" /></g>
+<g id="studio-loft.l2.sleeping-platform.sleigh-bed-2" opacity="1"><title>1.2 · sleigh-bed · Sleeping Platform | /levels/1/rooms/0/items/1</title><polygon points="1103.71,380.81 1103.71,580.07 746.22,580.07 746.22,380.81" fill="#b7cbc1" fill-opacity=".72" stroke="#6f8c7f" stroke-width="1" /></g>
+<g id="studio-loft.l2.sleeping-platform.bedside-cabinet-3" opacity="1"><title>1.3 · bedside-cabinet · Sleeping Platform | /levels/1/rooms/0/items/2</title><polygon points="1099.31,303.16 1099.31,370.56 1037.05,370.56 1037.05,303.16" fill="#b7cbc1" fill-opacity=".72" stroke="#6f8c7f" stroke-width="1" /></g>
+<g id="studio-loft.l2.sleeping-platform.bedside-cabinet-5" opacity="1"><title>1.5 · bedside-cabinet · Sleeping Platform | /levels/1/rooms/0/items/4</title><polygon points="1099.31,590.33 1099.31,657.72 1037.05,657.72 1037.05,590.33" fill="#b7cbc1" fill-opacity=".72" stroke="#6f8c7f" stroke-width="1" /></g>
+<g id="studio-loft.l2.sleeping-platform.chest-9" opacity="1"><title>1.9 · chest · Sleeping Platform | /levels/1/rooms/0/items/8</title><polygon points="738.9,393.27 738.9,567.62 668.57,567.62 668.57,393.27" fill="#b7cbc1" fill-opacity=".72" stroke="#6f8c7f" stroke-width="1" /></g>
+<g id="studio-loft.l2.sleeping-platform.lowboy-dresser-10" opacity="1"><title>1.10 · lowboy-dresser · Sleeping Platform | /levels/1/rooms/0/items/9</title><polygon points="177.76,498.02 177.76,263.6 249.69,263.6 249.69,498.02" fill="#b7cbc1" fill-opacity=".72" stroke="#6f8c7f" stroke-width="1" /></g>
+<g id="studio-loft.l2.sleeping-platform.plant-stand-13" opacity="1"><title>1.13 · plant-stand · Sleeping Platform | /levels/1/rooms/0/items/12</title><polygon points="177.76,632.81 177.76,571.28 238.41,571.28 238.41,632.81" fill="#b7cbc1" fill-opacity=".72" stroke="#6f8c7f" stroke-width="1" /></g>
+<g id="studio-loft.l2.sleeping-platform.canvas-art-7" opacity="1"><title>1.7 · canvas-art · Sleeping Platform | /levels/1/rooms/0/items/6</title><polygon points="1104.73,425.65 1104.73,535.24 1098.29,535.24 1098.29,425.65" fill="#bdadcb" fill-opacity=".72" stroke="#796782" stroke-width="1" stroke-dasharray="4 2"/></g>
+<g id="studio-loft.l2.sleeping-platform.wall-art-14" opacity="1"><title>1.14 · wall-art · Sleeping Platform | /levels/1/rooms/0/items/13</title><polygon points="892,250.13 1000.42,250.13 1000.42,255.99 892,255.99" fill="#bdadcb" fill-opacity=".72" stroke="#796782" stroke-width="1" stroke-dasharray="4 2"/></g>
+<g id="studio-loft.l2.sleeping-platform.ginger-lamp-4" opacity="1"><title>1.4 · ginger-lamp · Sleeping Platform | /levels/1/rooms/0/items/3 | surface host: studio-loft.l2.sleeping-platform.bedside-cabinet-3</title><polygon points="1094.92,311.95 1094.92,361.77 1045.1,361.77 1045.1,311.95" fill="#b5d7e1" fill-opacity=".72" stroke="#4e8ba1" stroke-width="1" /></g>
+<g id="studio-loft.l2.sleeping-platform.ginger-lamp-6" opacity="1"><title>1.6 · ginger-lamp · Sleeping Platform | /levels/1/rooms/0/items/5 | surface host: studio-loft.l2.sleeping-platform.bedside-cabinet-5</title><polygon points="1094.92,599.12 1094.92,648.93 1045.1,648.93 1045.1,599.12" fill="#b5d7e1" fill-opacity=".72" stroke="#4e8ba1" stroke-width="1" /></g>
+<g id="studio-loft.l2.sleeping-platform.globe-lamp-11" opacity="1"><title>1.11 · globe-lamp · Sleeping Platform | /levels/1/rooms/0/items/10 | surface host: studio-loft.l2.sleeping-platform.lowboy-dresser-10</title><polygon points="194.9,399.86 194.9,361.77 232.7,361.77 232.7,399.86" fill="#b5d7e1" fill-opacity=".72" stroke="#4e8ba1" stroke-width="1" /></g>
+<g id="studio-loft.l2.sleeping-platform.record-player-12" opacity="1"><title>1.12 · record-player · Sleeping Platform | /levels/1/rooms/0/items/11 | surface host: studio-loft.l2.sleeping-platform.lowboy-dresser-10</title><polygon points="187.43,470.92 187.43,404.99 240.17,404.99 240.17,470.92" fill="#b5d7e1" fill-opacity=".72" stroke="#4e8ba1" stroke-width="1" /></g>
+<g id="studio-loft.l2.sleeping-platform.dk-l2-05-dresser-0" opacity="1"><title>1.15 · dresser-set · Sleeping Platform | /levels/1/rooms/0/items/14 | surface host: studio-loft.l2.sleeping-platform.lowboy-dresser-10</title><polygon points="182.15,357.23 182.15,284.41 208.52,284.41 208.52,357.23" fill="#b5d7e1" fill-opacity=".72" stroke="#4e8ba1" stroke-width="1" /></g>
+<g clip-path="url(#camera-clip)">
+<polyline points="310.35,858.88 310.35,852.14 310.35,845.39 310.35,838.65 310.35,831.91 310.35,825.15 310.35,818.41 310.35,811.66 310.35,804.92 310.35,798.18 310.35,791.43 310.35,784.69 310.35,777.95 310.35,771.19 310.35,764.45 310.35,757.7 310.35,750.96 310.35,744.21 310.35,737.47 310.35,730.73 310.35,723.97 310.35,717.13 310.35,709.82 310.35,701.53 310.35,692.15 310.35,682.13 310.35,671.93 310.35,661.74 310.35,651.52 310.35,641.33 310.35,631.1 310.35,620.89 310.35,610.66 310.35,600.45 310.5,590.22 311.21,579.85 313.13,568.82 316.5,556.41 321.01,542.31 326.07,527.06 331.29,511.4 336.52,495.69 341.75,479.99 346.98,464.27 352.19,448.65 357.31,433.34 362.04,419.17 365.83,407.8 368.19,400.71 368.95,398.4" class="path" ><title>content/families/valdivia.bake.json segment 39, move, 317.939–324.045 seconds</title></polyline>
+<polyline points="368.95,398.4 365.31,399.36 361.75,400.3 361.19,400.45" class="path" ><title>content/families/valdivia.bake.json segment 40, hold, 324.045–333.145 seconds</title></polyline>
+<polyline points="361.19,400.45 357.32,400.01 353.51,399.68 349.72,399.32 345.92,398.98 342.08,398.63 339.65,398.4" class="path" ><title>content/families/valdivia.bake.json segment 41, move, 333.145–339.152 seconds</title></polyline>
+<polyline points="339.65,398.4 339.65,398.4" class="path" ><title>content/families/valdivia.bake.json segment 42, hold, 339.152–348.652 seconds</title></polyline>
+<polyline points="339.65,398.4 339.28,402.16 338.19,413.75 336.43,432.27 334.23,455.34 331.86,480.24 329.44,505.6 327.01,531.11 324.58,556.63 322.16,582.15 319.73,607.66 317.29,633.18 314.93,658.48 312.84,682.42 311.35,702.99 310.6,718.99 310.38,731.43 310.35,742.33 310.35,752.92 310.35,763.49 310.35,774.08 310.35,784.67 310.35,795.3 310.35,805.92 310.35,816.51 310.35,827.1 310.35,837.68 310.35,848.27 310.35,858.88" class="path" ><title>content/families/valdivia.bake.json segment 43, move, 348.652–352.151 seconds</title></polyline>
+</g>
+<rect x="930.61" y="245.56" width="31.2" height="15" rx="3" fill="#fffef8" opacity=".88"/><text x="946.21" y="256.56" text-anchor="middle" font-size="10.5" font-weight="550" style="fill:#34534c">1.14</text>
+<rect x="1089.06" y="472.94" width="24.9" height="15" rx="3" fill="#fffef8" opacity=".88"/><text x="1101.51" y="483.94" text-anchor="middle" font-size="10.5" font-weight="550" style="fill:#34534c">1.7</text>
+<rect x="192.48000000000002" y="594.55" width="31.2" height="15" rx="3" fill="#fffef8" opacity=".88"/><text x="208.08" y="605.55" text-anchor="middle" font-size="10.5" font-weight="550" style="fill:#34534c">1.13</text>
+<rect x="198.12" y="373.31" width="31.2" height="15" rx="3" fill="#fffef8" opacity=".88"/><text x="213.72" y="384.31" text-anchor="middle" font-size="10.5" font-weight="550" style="fill:#34534c">1.10</text>
+<rect x="691.28" y="472.94" width="24.9" height="15" rx="3" fill="#fffef8" opacity=".88"/><text x="703.73" y="483.94" text-anchor="middle" font-size="10.5" font-weight="550" style="fill:#34534c">1.9</text>
+<rect x="1055.73" y="616.52" width="24.9" height="15" rx="3" fill="#fffef8" opacity=".88"/><text x="1068.18" y="627.52" text-anchor="middle" font-size="10.5" font-weight="550" style="fill:#34534c">1.5</text>
+<rect x="1055.73" y="329.36" width="24.9" height="15" rx="3" fill="#fffef8" opacity=".88"/><text x="1068.18" y="340.36" text-anchor="middle" font-size="10.5" font-weight="550" style="fill:#34534c">1.3</text>
+<rect x="912.52" y="472.94" width="24.9" height="15" rx="3" fill="#fffef8" opacity=".88"/><text x="924.97" y="483.94" text-anchor="middle" font-size="10.5" font-weight="550" style="fill:#34534c">1.2</text>
+<rect x="437.08" y="291.05" width="24.9" height="15" rx="3" fill="#fffef8" opacity=".88"/><text x="449.53" y="302.05" text-anchor="middle" font-size="10.5" font-weight="550" style="fill:#34534c">1.1</text>
+<rect x="807.91" y="472.94" width="24.9" height="15" rx="3" fill="#fffef8" opacity=".88"/><text x="820.36" y="483.94" text-anchor="middle" font-size="10.5" font-weight="550" style="fill:#34534c">1.8</text>
+<line x1="1070.01" y1="336.86" x2="1070.01" y2="308.86" stroke="#34534c" stroke-width=".75" opacity=".65"/>
+<rect x="1057.56" y="301.36" width="24.9" height="15" rx="3" fill="#fffef8" opacity=".88"/><text x="1070.01" y="312.36" text-anchor="middle" font-size="10.5" font-weight="550" style="fill:#34534c">1.4</text>
+<line x1="1070.01" y1="624.02" x2="1070.01" y2="596.02" stroke="#34534c" stroke-width=".75" opacity=".65"/>
+<rect x="1057.56" y="588.52" width="24.9" height="15" rx="3" fill="#fffef8" opacity=".88"/><text x="1070.01" y="599.52" text-anchor="middle" font-size="10.5" font-weight="550" style="fill:#34534c">1.6</text>
+<line x1="213.8" y1="380.81" x2="213.8" y2="352.81" stroke="#34534c" stroke-width=".75" opacity=".65"/>
+<rect x="198.20000000000002" y="345.31" width="31.2" height="15" rx="3" fill="#fffef8" opacity=".88"/><text x="213.8" y="356.31" text-anchor="middle" font-size="10.5" font-weight="550" style="fill:#34534c">1.11</text>
+<rect x="198.20000000000002" y="430.45" width="31.2" height="15" rx="3" fill="#fffef8" opacity=".88"/><text x="213.8" y="441.45" text-anchor="middle" font-size="10.5" font-weight="550" style="fill:#34534c">1.12</text>
+<rect x="179.74" y="313.32" width="31.2" height="15" rx="3" fill="#fffef8" opacity=".88"/><text x="195.34" y="324.32" text-anchor="middle" font-size="10.5" font-weight="550" style="fill:#34534c">1.15</text>
+<g><title>Camera stop 26: platform-records, 324.045s, eye [-6.6, 4.4, -0.4]. Source spec hash matches bake.</title><circle cx="368.95" cy="398.4" r="2.8" fill="#175aab"/><line x1="368.95" y1="398.4" x2="368.95" y2="398.4" stroke="#2a69b8" stroke-width="1"/><circle cx="368.95" cy="398.4" r="10" fill="#2568b8" stroke="#fff" stroke-width="1.6"/><text x="368.95" y="401.9" text-anchor="middle" font-size="10" font-weight="750" style="fill:white">26</text></g>
+<g><title>Camera stop 27: platform-weekend, 339.152s, eye [-6.8, 4.4, -0.4]. Source spec hash matches bake.</title><circle cx="339.65" cy="398.4" r="2.8" fill="#175aab"/><line x1="339.65" y1="398.4" x2="339.65" y2="398.4" stroke="#2a69b8" stroke-width="1"/><circle cx="339.65" cy="398.4" r="10" fill="#2568b8" stroke="#fff" stroke-width="1.6"/><text x="339.65" y="401.9" text-anchor="middle" font-size="10" font-weight="750" style="fill:white">27</text></g>
+</g>
+<path d="M48,800 h146.512 m-146.512,-4 v8 m146.512,-8 v8" stroke="#36544a" fill="none" stroke-width="1.5"/><text x="48" y="823" class="small">1 m · X east → · Z south ↓</text><text x="950" y="806" class="small">↑ N (−Z) · body Y up</text>
+<text x="42" y="852" class="small"><tspan fill="#b8202c" font-weight="700">RED = suspected review item</tspan> · sage body · blue surface · purple wall · dashed rug/ceiling · ochre door/stair clearance</text><text x="42" y="874" class="small">Blue path + numbered circles = recorded camera eyes; small dots are exact eye positions. Labels may use leader lines. × = recorded cut.</text><text x="42" y="896" class="small">content/families/valdivia.bake.json · Source hash matches; no camera-clearance or world-hash revalidation.</text><text x="42" y="920" class="small">↓ l1 / ↑ l3 · content/houses/studio-loft.json · SHA aaf0921ccba9 · furniture label = room number.item number</text>
+<a href="../l1/overview.svg"><text x="940" y="920" class="small" font-weight="700">↓ Open l1</text></a>
+<a href="../l3/overview.svg"><text x="1090" y="920" class="small" font-weight="700">↑ Open l3</text></a>
+</svg>

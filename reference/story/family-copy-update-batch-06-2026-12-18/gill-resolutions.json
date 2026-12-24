@@ -1,0 +1,171 @@
+{
+  "family": "gill",
+  "resolutions": [
+    {
+      "id": "gill-01",
+      "status": "copy-updated",
+      "change": "Removed both companion name/personality fields, the naming backstory and spoken self-identification. The greeting and two draft tasks use unnamed agents while retaining human inputs, chosen local models, review/send and all operational settings.",
+      "evidence": [
+        "content/families/gill.json#/members/0/companion",
+        "content/families/gill.json#/members/1/companion",
+        "content/families/gill.json#/beats/5/popup",
+        "content/families/gill.json#/beats/5/say/text",
+        "content/families/gill.json#/beats/10/popup/body",
+        "content/families/gill.json#/beats/18/popup",
+        "content/families/gill.json#/notes/2"
+      ]
+    },
+    {
+      "id": "gill-02",
+      "status": "claim-scoped",
+      "change": "Harpreet now uploads the album scans, checks the pages and adds descriptions to help find them. Removed the every-page recognition promise without claiming Immich lacks OCR. Preserved the first-start disclosure and Google Photos mapping.",
+      "evidence": [
+        "content/families/gill.json#/beats/22/capability",
+        "content/families/gill.json#/beats/22/popup/body",
+        "content/families/gill.json#/beats/22/popup/note",
+        "content/families/gill.json#/notes/4"
+      ]
+    },
+    {
+      "id": "gill-03",
+      "status": "claim-scoped",
+      "change": "Jaswinder uploads the certificate scan, checks recognized text and tags it herself. Capability now scopes OCR/search to uploaded scans and recognized text rather than guaranteed useful automatic tagging of every page.",
+      "evidence": [
+        "content/families/gill.json#/beats/8/capability",
+        "content/families/gill.json#/beats/8/popup/body",
+        "content/families/gill.json#/notes/6"
+      ]
+    },
+    {
+      "id": "gill-04",
+      "status": "claim-scoped",
+      "change": "Made the plumber sign-in an intentionally shared VaultWarden collection item. Harpreet retrieves it through the compatible Bitwarden apps; a short note requires collection access and clients connected to their server.",
+      "evidence": [
+        "content/families/gill.json#/beats/12/capability",
+        "content/families/gill.json#/beats/12/popup/body",
+        "content/families/gill.json#/beats/12/popup/note",
+        "content/families/gill.json#/notes/3"
+      ]
+    },
+    {
+      "id": "gill-05",
+      "status": "claim-scoped",
+      "change": "Jaswinder manually copies dates from the three fridge calendars into her calendar app before Baikal syncs the existing window-cleaner/lunch dates. A note scopes both phones to connected clients; no invitation or email workflow was added.",
+      "evidence": [
+        "content/families/gill.json#/beats/17/popup/body",
+        "content/families/gill.json#/beats/17/popup/note",
+        "content/families/gill.json#/notes/5"
+      ]
+    },
+    {
+      "id": "gill-06",
+      "status": "claim-scoped",
+      "change": "Preserved Harpreet's reading-light routine. Capability and note require a compatible network bulb with configured local control; no bridge, USB/Bluetooth access, energy saving or additional hardware is assumed.",
+      "evidence": [
+        "content/families/gill.json#/beats/9/capability",
+        "content/families/gill.json#/beats/9/popup/note",
+        "content/families/gill.json#/notes/6"
+      ]
+    },
+    {
+      "id": "gill-07",
+      "status": "copy-updated",
+      "change": "Aligned the closing with exploring Companion Core for albums, recipes and paperwork. Existing Core CTA label/URL and engine-added signoff remain unchanged.",
+      "evidence": [
+        "content/families/gill.json#/closing/body",
+        "content/families/gill.json#/closing/cta"
+      ]
+    },
+    {
+      "id": "gill-08",
+      "status": "metadata-corrected",
+      "change": "Corrected the author notes to the resolved garden bench and Garden Room, accurately located first-start versus installation notes, and replaced blanket QA claims with current media/provenance limits. Kept the sound bench caption and anchors.",
+      "evidence": [
+        "content/families/gill.json#/notes/0",
+        "content/families/gill.json#/notes/1",
+        "content/families/gill.json#/notes/4",
+        "content/families/gill.json#/notes/7",
+        "content/families/gill.json#/beats/20/popup/body"
+      ]
+    },
+    {
+      "id": "gill-09",
+      "status": "claim-scoped",
+      "change": "Narrowed Jellyfin and Audiobookshelf capabilities to compatible devices/clients and added short prepared-library/player requirements. Retained the owned parade video, tablet, audiobook listening and affectionate garlic preparation.",
+      "evidence": [
+        "content/families/gill.json#/beats/6/capability",
+        "content/families/gill.json#/beats/6/popup/note",
+        "content/families/gill.json#/beats/20/capability",
+        "content/families/gill.json#/beats/20/popup/note",
+        "content/families/gill.json#/notes/0"
+      ]
+    },
+    {
+      "id": "B6-SH-01",
+      "status": "copy-updated",
+      "change": "Removed all authored digital personal identities and traits, preserving Hermes as a real product name, human identities, runtime/voice/memory, jobs/limits, attribution and legacy beat IDs.",
+      "evidence": [
+        "content/families/gill.json#/members/0/companion",
+        "content/families/gill.json#/members/1/companion",
+        "content/families/gill.json#/beats/5",
+        "content/families/gill.json#/beats/10/popup/body",
+        "content/families/gill.json#/beats/18/popup",
+        "content/families/gill.json#/notes/2"
+      ]
+    },
+    {
+      "id": "B6-SH-02",
+      "status": "claim-scoped",
+      "change": "Added concrete scan uploads/checking, intentional vault sharing, manual date entry, compatible media/light boundaries and preserved all Hermes transit notes. Jaswinder checks the archived map and the categorized ledger entry; no automatic cross-app route was invented.",
+      "evidence": [
+        "content/families/gill.json#/beats/8/popup/body",
+        "content/families/gill.json#/beats/9/popup/note",
+        "content/families/gill.json#/beats/10/popup/note",
+        "content/families/gill.json#/beats/11/popup/body",
+        "content/families/gill.json#/beats/12/popup",
+        "content/families/gill.json#/beats/14/popup/body",
+        "content/families/gill.json#/beats/17/popup",
+        "content/families/gill.json#/beats/18/popup/note",
+        "content/families/gill.json#/beats/22/popup/body"
+      ]
+    },
+    {
+      "id": "B6-SH-03",
+      "status": "copy-updated",
+      "change": "Replaced the Hub-store shopping invitation with a concise Core invitation while preserving See Companion Core and its /core destination.",
+      "evidence": [
+        "content/families/gill.json#/closing/body",
+        "content/families/gill.json#/closing/cta"
+      ]
+    },
+    {
+      "id": "B6-SH-04",
+      "status": "claim-scoped",
+      "change": "Preserved named human setup/outro, the recipe and independent family moments, and all scene/control structures. Author notes distinguish actual media metadata and resolved anchors from live app or audiovisual proof.",
+      "evidence": [
+        "content/families/gill.json#/beats/0",
+        "content/families/gill.json#/beats/1",
+        "content/families/gill.json#/beats/2",
+        "content/families/gill.json#/beats/3",
+        "content/families/gill.json#/beats/4",
+        "content/families/gill.json#/beats/16",
+        "content/families/gill.json#/beats/19",
+        "content/families/gill.json#/beats/21",
+        "content/families/gill.json#/beats/23",
+        "content/families/gill.json#/notes/0",
+        "content/families/gill.json#/notes/7"
+      ]
+    }
+  ],
+  "notes": [
+    "pnpm run story:validate -- gill passed: 0 errors, 0 review, 0 warnings; 24 beats; estimated film about 92 seconds and 192 spoken words. Node's experimental type-stripping notice is not a story warning.",
+    "Protected-field comparison against /tmp/ci-batch06-copy-before.json passed. House/slug/fictional, cast IDs/names/ages/roles/work/archetypes, chapter/beat ordering and IDs, member/agent/approval/speaker IDs, apps/replaces/with/service, chips, anchors/cameras/emphasis, film flags, phone structure and CTA label/URL remain unchanged.",
+    "Runtime/voice/memory and functional jobs/limits are unchanged. Warm delivery/unpacking/power/network/app-choice setup, lunch list, dal recipe, garden records, past-flight task and outro remain unchanged. No detail panels, controls, hardware or services were added.",
+    "All nine family findings and B6-SH-01..04 are covered. Eight author notes fit 240 characters each; card notes fit 90 characters. Existing install, chat-transit and Immich first-start disclosures remain. Compatible Bitwarden apps are named without calling VaultWarden the official server.",
+    "No installed app, model, client, library, vault route, permission, file pipeline or bulb was configured or tested. Exact Immich version/index/OCR state, any retained automatic document matching, vault sharing/access, calendar clients and local device compatibility remain verification scopes.",
+    "Prepared Jellyfin/Audiobookshelf libraries, compatible players and user progress remain unverified. Shared Nextcloud contacts, the completed saved-map archive and the Logseq graph remain ordinary configured-use assumptions, not newly tested integrations.",
+    "Firefly III remains manual bookkeeping with a categorization rule and human check. No bank import, payment execution, financial advice, medical task or savings claim was added. Literal food, spices and flowers were not treated as digital personas.",
+    "Parent owns timing refresh, bakes/manifests, all ten derived cuts, both character ads, film plans, shared code, Desktop material and audiovisual approval. Existing bake and Valley-View house/plan hashes matched baseline at this checkpoint.",
+    "Source and resolutions are saved and frozen before the independent Penhallow audit. Later source concerns will be sent without further edits; parent may refine final wording."
+  ]
+}

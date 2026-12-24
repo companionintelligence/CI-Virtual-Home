@@ -28,7 +28,7 @@
 - **[Text](../shared.md#the-tour-draws-this-home-in-3d-in-your-261fe666)** The tour draws this home in 3D in your browser.
 - **[Link](../shared.md#interactive-3d-c64c8607)** Interactive 3D
 - **[H2](../shared.md#gallery-family)** Meet the family
-- **Text** The Chaudhry family lives here: Noor, Imran and Zara. Two parents, one baby and one Companion Core in a house on the lake.
+- **Text** The Chaudhry family lives here: Noor, Imran and Zara. Making room for family time by the lake.
 - **[Text](../shared.md#fictional-family-text)** Fictional family. Real software.
 - **Link** Meet the Chaudhry family
 - **[H2](../shared.md#meet-the-companion-core-dee2959b)** Meet the Companion Core.

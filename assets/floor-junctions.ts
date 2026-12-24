@@ -109,7 +109,8 @@ function joinBays(placed, floors) {
   }
 }
 
-/** Run once after site construction. The level can be filtered out in the
+/** Run once after site construction and geometry/material enrichment: both cached variants must carry
+ * every attribute their shared material requires. The level can be filtered out in the
  * editor, in which case its landing and the wall caps below must be whole. */
 export function joinFloorSurfaces(THREE, placed) {
   const floors = new Map<any, Rect[]>();

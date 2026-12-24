@@ -1,0 +1,129 @@
+{
+  "scenarios": [
+    {
+      "variant": "compact",
+      "mode": "desktop",
+      "beat": "living-model",
+      "comparison": "alternative to MagicaVoxel",
+      "comparisonUrl": "https://hub.ci.computer/store?category=alternatives",
+      "appHref": "https://hub.ci.computer/store/blockbench",
+      "price": "Hub app $0 · Privacy & costs",
+      "overflow": false,
+      "card": {
+        "x": 988,
+        "y": 80,
+        "w": 440,
+        "h": 366.640625
+      }
+    },
+    {
+      "variant": "compact",
+      "mode": "mobile",
+      "beat": "living-model",
+      "comparison": "alternative to MagicaVoxel",
+      "comparisonUrl": "https://hub.ci.computer/store?category=alternatives",
+      "appHref": "https://hub.ci.computer/store/blockbench",
+      "price": "Hub app $0 · Privacy & costs",
+      "overflow": false,
+      "card": {
+        "x": 8,
+        "y": 385.953125,
+        "w": 374,
+        "h": 362.046875
+      }
+    },
+    {
+      "variant": "wide",
+      "mode": "desktop",
+      "beat": "living-model",
+      "comparison": "alternative to MagicaVoxel",
+      "comparisonUrl": "https://hub.ci.computer/store?category=alternatives",
+      "appHref": "https://hub.ci.computer/store/blockbench",
+      "price": "Hub app $0 · Privacy & costs",
+      "overflow": false,
+      "card": {
+        "x": 908,
+        "y": 80,
+        "w": 520,
+        "h": 330.28125
+      }
+    },
+    {
+      "variant": "wide",
+      "mode": "mobile",
+      "beat": "living-model",
+      "comparison": "alternative to MagicaVoxel",
+      "comparisonUrl": "https://hub.ci.computer/store?category=alternatives",
+      "appHref": "https://hub.ci.computer/store/blockbench",
+      "price": "Hub app $0 · Privacy & costs",
+      "overflow": false,
+      "card": {
+        "x": 8,
+        "y": 385.953125,
+        "w": 374,
+        "h": 362.046875
+      }
+    },
+    {
+      "variant": "inline",
+      "mode": "desktop",
+      "beat": "living-model",
+      "comparison": "alternative to MagicaVoxel",
+      "comparisonUrl": "https://hub.ci.computer/store?category=alternatives",
+      "appHref": "https://hub.ci.computer/store/blockbench",
+      "price": "Hub app $0 · Privacy & costs",
+      "overflow": false,
+      "card": {
+        "x": 932,
+        "y": 80,
+        "w": 496,
+        "h": 306.28125
+      }
+    },
+    {
+      "variant": "inline",
+      "mode": "mobile",
+      "beat": "living-model",
+      "comparison": "alternative to MagicaVoxel",
+      "comparisonUrl": "https://hub.ci.computer/store?category=alternatives",
+      "appHref": "https://hub.ci.computer/store/blockbench",
+      "price": "Hub app $0 · Privacy & costs",
+      "overflow": false,
+      "card": {
+        "x": 8,
+        "y": 395.953125,
+        "w": 374,
+        "h": 352.046875
+      }
+    },
+    {
+      "smallViewport": true,
+      "vw": 360,
+      "vh": 740,
+      "x": 8,
+      "y": 180.328125,
+      "w": 344,
+      "h": 463.671875,
+      "overflow": false
+    },
+    {
+      "smallViewport": true,
+      "vw": 844,
+      "vh": 390,
+      "x": 8,
+      "y": 80,
+      "w": 828,
+      "h": 214,
+      "overflow": false
+    }
+  ],
+  "advanced": {
+    "chaptersClosed": true,
+    "playing": "0",
+    "freeCameraExited": true,
+    "sharePresent": true,
+    "fullscreenPresent": true,
+    "helpPresent": true,
+    "seekPresent": true
+  }
+}

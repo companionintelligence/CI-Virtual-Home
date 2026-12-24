@@ -17,12 +17,9 @@ Script source `content/families-retired/castellanos.json`
 
 - **Work** freelance illustrator and children's-book translator
 
-**Nico** · OpenClaw
+**Agent** · OpenClaw
 
 - **Job** Opens LibreTranslate in its own browser and runs a first pass on a paragraph.
-- **[Trait 1](../shared.md#curious-a9e7a8af)** curious
-- **[Trait 2](../shared.md#gentle-dca13388)** gentle
-- **[Trait 3](../shared.md#bright-a87b3e34)** bright
 - **Limits** First pass only. Marisol edits every line.
 
 ### Mateo · 5 · child
@@ -86,7 +83,7 @@ Script source `content/families-retired/castellanos.json`
 
 - **Headline** Nico says hello
 - **Caption** Marisol sends the first message to the agent she named Nico. Nico answers, and the Core is running.
-- **Dialogue · Nico** Hello, Marisol. Nico here. Which page first?
+- **Dialogue · Agent** Hello, Marisol. Nico here. Which page first?
 
 ### Chapter 2
 
@@ -170,7 +167,7 @@ Script source `content/families-retired/castellanos.json`
 - **Caption** Marisol sends Nico a paragraph of the dragon book. Nico opens LibreTranslate in its own browser and runs a first pass. Marisol edits every line.
 - **[Chip 1](../shared.md#libretranslate-3c04e287)** LibreTranslate
 - **[Chip 2](../shared.md#replaces-google-translate-9d260edf)** replaces Google Translate
-- **Dialogue · Nico** First pass done. Please edit every line.
+- **Dialogue · Agent** First pass done. Please edit every line.
 
 #### 15 · Marisol
 

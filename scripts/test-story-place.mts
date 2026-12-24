@@ -16,6 +16,27 @@ const R = (x: number, y: number, w: number, h: number): Rect => ({ x, y, w, h })
 const overlap = (a: Rect, focus: Rect): number => inter(a, focus) / (focus.w * focus.h);
 const near = (a: number, b: number, eps = 0.01): boolean => Math.abs(a - b) < eps;
 
+test('live desktop focus cards stay on a safe screen edge with a full leader to the subject', () => {
+  for (const vw of [1280, 1440, 1920, 2560]) {
+    const vh = 900, card = { w: cardWidth(vw), h: 300, type: TYPE_MIN };
+    for (const part of [.35, .5, .65]) {
+      const focus = R(vw * part - 70, 340, 140, 140);
+      const out = placePopup({ vw, vh, focus, card, variants: [card], edgeOnly: true,
+        bars: [R(12, 12, vw - 24, 56), R(12, vh - 64, vw - 24, 52)] });
+      assert.ok(out.ok, `${vw}/${part}: keep the subject and controls clear`);
+      assert.ok(near(out.rect.x, 12) || near(out.rect.x + out.rect.w, vw - 12), `${vw}/${part}: dock at an edge`);
+      assert.ok(out.leader, 'a visible subject retains its connector');
+      assert.ok(Math.hypot(out.leader.from[0] - out.leader.to[0], out.leader.from[1] - out.leader.to[1]) >= 80,
+        `${vw}/${part}: the line spans the space from the screen edge to the subject`);
+    }
+  }
+});
+
+test('edge docking leaves mobile sheets and their subject pin unchanged', () => {
+  const input = { vw: 390, vh: 844, phone: true, focus: R(100, 240, 140, 100), card: { w: 374, h: 240, type: typeFloor(390) } };
+  assert.deepEqual(placePopup({ ...input, edgeOnly: true }), placePopup(input));
+});
+
 test('the type floor is the canon\'s: 1.5rem of the 17 px root (25.5 px) from 768 px up, clamp(20px, 5.4vw, 25.5px) below', () => {
   assert.equal(ROOT_PX, 17); assert.equal(TYPE_MIN, 25.5); assert.equal(PHONE_TYPE_MIN, 20); assert.equal(PHONE_TYPE_VW, 0.054);
   assert.equal(TABLET_MIN_WIDTH, 768); assert.equal(PHONE_MAX_WIDTH, 767);

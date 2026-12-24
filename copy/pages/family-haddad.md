@@ -25,7 +25,7 @@
 - **[Link](../shared.md#core-cta)** See Companion Core
 - **[Text](../shared.md#the-tour-draws-the-home-in-3d-in-your-55667faf)** The tour draws the home in 3D in your browser.
 - **[H2](../shared.md#gallery-family)** Meet the family
-- **Text** Dalia runs an architectural visualisation studio from the Den, and Samir is its technical lead. Their daughter Yasmin studies geography upstairs. One Companion Core serves all three.
+- **Text** Dalia runs an architectural visualisation studio from the Den, and Samir is its technical lead. Their daughter Yasmin studies geography upstairs. These are moments from their first week with one Companion Core.
 - **[Link](../shared.md#d-3f39d5c3)** D
 - **[Link](../shared.md#dalia-9ee1c0a7)** Dalia
 - **[Link](../shared.md#organiser-ed385c36)** Organiser
@@ -43,9 +43,9 @@
 - **[Link](../shared.md#start-with-a78c1dbf)** Start with
 - **[Link](../shared.md#dalia-9ee1c0a7)** Dalia
 - **Text** Runs a visualisation studio.
-- **Text** Pippin
-- **Text** is Dalia’s OpenClaw agent. Fills in Twenty and supplier forms in its own browser from what Dalia tells it.
-- **Text** Prepares entries only. Dalia checks every field and presses send.
+- **[Text](../shared.md#openclaw-agent-dd024b66)** OpenClaw agent
+- **Text** . Prepares Twenty enquiry fields and supplier forms in its browser for Dalia to check.
+- **Text** Prepares entries only. Dalia checks fields, then saves enquiries or sends forms.
 - **[H3](../shared.md#rented-before-on-the-core-now-9ba6aabf)** Rented before, on the Core now
 - **[Text](../shared.md#rented-before-984cc25e)** Rented before
 - **[Item](../shared.md#salesforce-33a7935d)** Salesforce
@@ -61,12 +61,12 @@
 - **[Link](../shared.md#wallos-f7e32d46)** Wallos
 - **[Link](../shared.md#homehub-666510a5)** HomeHub
 - **H3** A new courtyard house enquiry
-- **Text** Dalia switched from Salesforce to Twenty on her Core. An architect asks about a courtyard house. Pippin records the enquiry and Dalia checks it.
+- **Text** An architect asks about a courtyard house. The agent prepares fields in its browser; Dalia checks before saving the enquiry in Twenty.
 - **[Link](../shared.md#twenty-2d4cf62b)** Twenty
 - **[Text](../shared.md#alternative-to-salesforce-140ff872)** alternative to Salesforce
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** The courtyard brief and site photos
-- **Text** Dalia files the architect’s brief in Nextcloud with the site photos. She can open both from the same project folder on the Core.
+- **Text** On her device, Dalia files the architect’s brief and site photos in Nextcloud. She keeps them together in the courtyard project folder on the Core.
 - **[Link](../shared.md#nextcloud-337128aa)** Nextcloud
 - **[Text](../shared.md#alternative-to-dropbox-8cfeb00e)** alternative to Dropbox
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
@@ -84,7 +84,7 @@
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[Text](../shared.md#the-kitchen-c1fe1d9c)** The kitchen
 - **H3** The cream goes into lunch
-- **Text** Dalia checks the date she entered in HomeHub for the cream. There’s a day left, so she uses it in the sauce for lunch.
+- **Text** Earlier that week, Dalia checks the date she entered for the cream in HomeHub. With a day left, she uses it in the lunch sauce.
 - **[Link](../shared.md#homehub-666510a5)** HomeHub
 - **[Text](../shared.md#alternative-to-cozi-829991a6)** alternative to Cozi
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
@@ -96,8 +96,8 @@
 - **[Link](../shared.md#start-with-a78c1dbf)** Start with
 - **[Link](../shared.md#samir-7c0ee1be)** Samir
 - **Text** Technical lead at the studio.
-- **Text** Nutmeg
-- **Text** is Samir’s OpenClaw agent. Reads release notes in its own browser and lists the changes Samir asks about.
+- **[Text](../shared.md#openclaw-agent-dd024b66)** OpenClaw agent
+- **Text** . Reads release notes in its own browser and lists the changes Samir asks about.
 - **Text** Reads and lists only. Samir decides what to update.
 - **[H3](../shared.md#rented-before-on-the-core-now-9ba6aabf)** Rented before, on the Core now
 - **[Text](../shared.md#rented-before-984cc25e)** Rented before
@@ -119,19 +119,19 @@
 - **[Text](../shared.md#alternative-to-lucidchart-06d8b2a9)** alternative to Lucidchart
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** Samir tags the export script
-- **Text** Friday afternoon, the export script runs clean. Samir tags it and pushes it to Forgejo from the sofa. The history stays on the Core.
+- **Text** By Friday afternoon, the export script runs clean. Samir tags it and pushes it to Forgejo from the sofa. The history stays on the Core.
 - **[Link](../shared.md#forgejo-f4e62146)** Forgejo
 - **[Text](../shared.md#alternative-to-github-723cea80)** alternative to GitHub
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
-- **H3** Nutmeg reads the release notes
-- **Text** The studio’s render plug-in has a new release. Samir’s agent Nutmeg reads the notes in its own browser and lists the changes. Samir decides whether to update.
+- **H3** The agent reads the release notes
+- **Text** The studio’s render plug-in has a new release. Samir’s agent reads the notes in its own browser and lists the changes. Samir decides whether to update.
 - **[Link](../shared.md#openclaw-a7b90ee8)** OpenClaw
 - **[Text](../shared.md#scripted-fd4f9ff2)** Scripted
-- **Text** Nutmeg: “That is the list of changes. Whether to update is your decision.”
+- **Text** Agent: “That is the list of changes. Whether to update is your decision.”
 - **[Text](../shared.md#openclaw-reaches-websites-over-your-ho-782b6097)** OpenClaw reaches websites over your home internet.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** A proof for the courtyard
-- **Text** The courtyard looks different in afternoon light. Samir merges the morning and afternoon views into one PDF with Stirling-PDF so Dalia can compare them.
+- **Text** The courtyard looks different in afternoon light. Samir merges PDFs of the morning and afternoon views with Stirling-PDF so Dalia can compare them.
 - **[Link](../shared.md#stirling-pdf-ebd60128)** Stirling-PDF
 - **[Text](../shared.md#alternative-to-adobe-acrobat-334ba715)** alternative to Adobe Acrobat
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
@@ -143,7 +143,7 @@
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **Text** The front garden
 - **H3** Saturday’s trim goes in the journal
-- **Text** On Saturday morning, Samir clips the round topiary in the front bed. He writes the date in the HortusFox journal on the Core.
+- **Text** Earlier that weekend, Samir clips the round topiary in the front bed. He writes the date in the HortusFox journal on the Core.
 - **[Link](../shared.md#hortusfox-eccaa0ab)** HortusFox
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[H3](../shared.md#real-screenshots-of-6bc05d3b)** Real screenshots of
@@ -177,25 +177,25 @@
 - **[Link](../shared.md#jupyterlab-52187420)** JupyterLab
 - **[Link](../shared.md#grist-05e7a904)** Grist
 - **[Text](../shared.md#at-the-dining-table-22a9013b)** At the dining table
-- **H3** Exam dates join the studio calendar
+- **H3** Exam dates join the family calendar
 - **Text** After Sunday lunch, Yasmin adds her exams to the shared Nextcloud calendar. Around the glass table, they check for clashes with studio reviews.
 - **[Link](../shared.md#nextcloud-337128aa)** Nextcloud
 - **[Text](../shared.md#alternative-to-icloud-9655401e)** alternative to iCloud
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[Text](../shared.md#at-the-dining-table-22a9013b)** At the dining table
 - **H3** A map from memory
-- **Text** Over lunch, Yasmin draws the river bends from memory in Excalidraw. She leaves room to add the old course once she finds her source.
+- **Text** At the glass table, Yasmin draws the river bends from memory in Excalidraw. She leaves room for the old course until she finds her source.
 - **[Link](../shared.md#excalidraw-70eabea3)** Excalidraw
 - **[Text](../shared.md#alternative-to-miro-b4b46550)** alternative to Miro
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[Text](../shared.md#the-kitchen-c1fe1d9c)** The kitchen
 - **H3** Limes for the squash curry
-- **Text** It’s Yasmin’s turn to cook. At the kitchen island, she checks the squash curry recipe in HomeHub and adds limes to the shopping list.
+- **Text** It’s Yasmin’s turn to cook supper. At the kitchen island, she checks the squash curry recipe in HomeHub and adds limes to the shopping list.
 - **[Link](../shared.md#homehub-666510a5)** HomeHub
 - **[Text](../shared.md#alternative-to-cozi-829991a6)** alternative to Cozi
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** Yasmin’s source disappears
-- **Text** Reading in bed, Yasmin finds a broken link in her essay. She opens the screenshot and PDF she saved earlier in Linkwarden on the Core.
+- **Text** Yasmin’s river essay has a broken link. Reading in bed, she opens the screenshot and PDF saved earlier in Linkwarden on the Core.
 - **[Link](../shared.md#linkwarden-ef27e43b)** Linkwarden
 - **[Text](../shared.md#alternative-to-raindrop-io-a7da7b6b)** alternative to Raindrop.io
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
@@ -209,8 +209,8 @@
 - **[Link](../shared.md#jupyterlab-52187420)** JupyterLab
 - **[Link](../shared.md#open-webui-771dded9)** Open WebUI
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
-- **H3** The river moves east
-- **Text** Yasmin sorts the survey dates in Grist. Two measurements she thought were a year apart came from the same flood.
+- **H3** Two measurements, one flood
+- **Text** Yasmin sorts her river survey dates in Grist. Two measurements she thought were a year apart came from the same flood.
 - **[Link](../shared.md#grist-05e7a904)** Grist
 - **[Text](../shared.md#alternative-to-airtable-c1af3c42)** alternative to Airtable
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
@@ -330,7 +330,7 @@
 - **[Link](../shared.md#next-family-540b4600)** Next family
 - **[Link](../shared.md#the-tesfaye-family-a62c4f85)** The Tesfaye family
 - **[H2](../shared.md#signoff-text)** UnCloud your life.
-- **Text** Your client files, scripts and ebooks can sit on a Companion Core at home. Browse the Companion Hub store and pick your first apps.
+- **Text** Your client files, scripts and ebooks can sit on a Companion Core at home. Explore Companion Core for your home or studio.
 - **[Link](../shared.md#compare-alternatives)** Compare alternatives
 - **[Link](../shared.md#core-cta)** See Companion Core
 - **[Link](../shared.md#open-the-picture-at-full-size-f0d3b002)** Open the picture at full size
@@ -426,7 +426,7 @@
 - **aria-label** Watch this moment, Samir tags the export script
 - **[aria-label](../shared.md#openclaw-on-companion-hub-opens-in-a-n-93da5b8f)** OpenClaw on Companion Hub (opens in a new tab)
 - **[alt](../shared.md#openclaw-webcli-logo-5f77201f)** OpenClaw WebCLI logo
-- **aria-label** Watch this moment, Nutmeg reads the release notes
+- **aria-label** Watch this moment, The agent reads the release notes
 - **[aria-label](../shared.md#stirling-pdf-on-companion-hub-opens-in-6dc0f964)** Stirling-PDF on Companion Hub (opens in a new tab)
 - **[alt](../shared.md#stirling-pdf-logo-e39ecab5)** Stirling-PDF logo
 - **aria-label** Watch this moment, A proof for the courtyard
@@ -458,7 +458,7 @@
 - **[alt](../shared.md#grist-logo-a69ce8ab)** Grist logo
 - **[aria-label](../shared.md#nextcloud-on-companion-hub-opens-in-a-27343bfc)** Nextcloud on Companion Hub (opens in a new tab)
 - **[alt](../shared.md#nextcloud-logo-0bd00339)** Nextcloud logo
-- **aria-label** Watch this moment, Exam dates join the studio calendar
+- **aria-label** Watch this moment, Exam dates join the family calendar
 - **[aria-label](../shared.md#excalidraw-on-companion-hub-opens-in-a-a3e6d372)** Excalidraw on Companion Hub (opens in a new tab)
 - **[alt](../shared.md#excalidraw-logo-86c298f6)** Excalidraw logo
 - **aria-label** Watch this moment, A map from memory
@@ -478,7 +478,7 @@
 - **aria-label** Watch this moment, Yasmin untangles a date column
 - **[aria-label](../shared.md#grist-on-companion-hub-opens-in-a-new-5ca34e37)** Grist on Companion Hub (opens in a new tab)
 - **[alt](../shared.md#grist-logo-a69ce8ab)** Grist logo
-- **aria-label** Watch this moment, The river moves east
+- **aria-label** Watch this moment, Two measurements, one flood
 - **[aria-label](../shared.md#open-a-larger-screenshot-excalidraw-51e7d016)** Open a larger screenshot, Excalidraw
 - **[alt](../shared.md#excalidraw-empty-whiteboard-in-a-brows-9310a82e)** Excalidraw empty whiteboard in a browser
 - **[aria-label](../shared.md#open-a-larger-screenshot-grist-75e3d28f)** Open a larger screenshot, Grist

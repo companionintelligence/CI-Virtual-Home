@@ -1,0 +1,151 @@
+{
+  "family": "salazar",
+  "resolutions": [
+    {
+      "id": "salazar-01",
+      "status": "copy-updated",
+      "change": "Removed both companion name/personality keys and all naming/self-identification prose. The greeting, release-note request and form caption use unnamed agents; legacy beat IDs, human names, operational jobs/limits and agent settings remain.",
+      "evidence": [
+        "content/families/salazar.json#/members/0/companion",
+        "content/families/salazar.json#/members/1/companion",
+        "content/families/salazar.json#/beats/5/popup",
+        "content/families/salazar.json#/beats/5/say/text",
+        "content/families/salazar.json#/beats/7/popup/body",
+        "content/families/salazar.json#/beats/18/popup",
+        "content/families/salazar.json#/notes/2"
+      ]
+    },
+    {
+      "id": "salazar-02",
+      "status": "claim-scoped",
+      "change": "Scoped n8n capability to configured inputs/connections and local execution. Valeria enters the print order and checks the packing slip; a short note states that the input, template and output require a configured workflow.",
+      "evidence": [
+        "content/families/salazar.json#/beats/9/capability",
+        "content/families/salazar.json#/beats/9/popup/body",
+        "content/families/salazar.json#/beats/9/popup/note",
+        "content/families/salazar.json#/notes/5"
+      ]
+    },
+    {
+      "id": "salazar-03",
+      "status": "claim-scoped",
+      "change": "Made Valeria's manual import of the selected recorded ride file into Wanderer explicit, preserving the meadow bench and Friday boathouse stop. Notes scope compatible files, external map/routing services and installed-version verification.",
+      "evidence": [
+        "content/families/salazar.json#/beats/21/popup/body",
+        "content/families/salazar.json#/beats/21/popup/note",
+        "content/families/salazar.json#/notes/7"
+      ]
+    },
+    {
+      "id": "salazar-04",
+      "status": "claim-scoped",
+      "change": "Named the imported pencil-sketch image and explicit vector export. Removed the unverified durable-on-Core save claim; export destination and persistent Core folder requirements are scoped in concise notes.",
+      "evidence": [
+        "content/families/salazar.json#/beats/15/popup/body",
+        "content/families/salazar.json#/beats/15/popup/note",
+        "content/families/salazar.json#/notes/6"
+      ]
+    },
+    {
+      "id": "salazar-05",
+      "status": "claim-scoped",
+      "change": "Valeria supplies the six-print list; the unnamed agent prepares the framer's form. Her field review and own send remain. The existing website-internet note is retained and extended with a shared-browser-session requirement.",
+      "evidence": [
+        "content/families/salazar.json#/members/0/companion/job",
+        "content/families/salazar.json#/members/0/companion/limits",
+        "content/families/salazar.json#/beats/18/popup/body",
+        "content/families/salazar.json#/beats/18/popup/note",
+        "content/families/salazar.json#/notes/2"
+      ]
+    },
+    {
+      "id": "salazar-06",
+      "status": "claim-scoped",
+      "change": "Scoped Home Assistant capability and note to compatible locally controlled devices, preserving the itself/no-cloud-account sentence. Jellyfin now names compatible devices and a loaded library/client prerequisite while retaining the owned-art replay.",
+      "evidence": [
+        "content/families/salazar.json#/beats/11/capability",
+        "content/families/salazar.json#/beats/11/popup/body",
+        "content/families/salazar.json#/beats/11/popup/note",
+        "content/families/salazar.json#/beats/12/capability",
+        "content/families/salazar.json#/beats/12/popup/note",
+        "content/families/salazar.json#/notes/4"
+      ]
+    },
+    {
+      "id": "salazar-07",
+      "status": "copy-updated",
+      "change": "Replaced the Hub-store shopping instruction with exploring Companion Core for shared creative, client and everyday routines. Protected Core CTA label/URL and engine signoff behavior remain.",
+      "evidence": [
+        "content/families/salazar.json#/closing/body",
+        "content/families/salazar.json#/closing/cta"
+      ]
+    },
+    {
+      "id": "B5-SH-01",
+      "status": "copy-updated",
+      "change": "Removed personal agent identities and trait fields throughout source prose while retaining the OpenClaw product name, human identities, stable legacy IDs and bounded review/send decisions.",
+      "evidence": [
+        "content/families/salazar.json#/members/0/companion",
+        "content/families/salazar.json#/members/1/companion",
+        "content/families/salazar.json#/beats/5",
+        "content/families/salazar.json#/beats/7/popup/body",
+        "content/families/salazar.json#/beats/18/popup",
+        "content/families/salazar.json#/notes/2"
+      ]
+    },
+    {
+      "id": "B5-SH-02",
+      "status": "claim-scoped",
+      "change": "Added concrete order input/checking, vector import/export, manual route import and browser handoff boundaries. The model's suggested test is reviewed/copied by Rafael; the catalogue photos are manually uploaded to a WordPress draft. Device/media requirements use short card notes.",
+      "evidence": [
+        "content/families/salazar.json#/beats/8/popup/note",
+        "content/families/salazar.json#/beats/9/popup",
+        "content/families/salazar.json#/beats/11/popup/note",
+        "content/families/salazar.json#/beats/12/popup/note",
+        "content/families/salazar.json#/beats/15/popup",
+        "content/families/salazar.json#/beats/17/popup",
+        "content/families/salazar.json#/beats/18/popup",
+        "content/families/salazar.json#/beats/21/popup",
+        "content/families/salazar.json#/notes/5",
+        "content/families/salazar.json#/notes/6",
+        "content/families/salazar.json#/notes/7"
+      ]
+    },
+    {
+      "id": "B5-SH-03",
+      "status": "copy-updated",
+      "change": "Aligned closing prose with See Companion Core and its existing /core destination.",
+      "evidence": [
+        "content/families/salazar.json#/closing/body",
+        "content/families/salazar.json#/closing/cta"
+      ]
+    },
+    {
+      "id": "B5-SH-04",
+      "status": "claim-scoped",
+      "change": "Preserved warm named setup and outro participation, sound separate family moments and all scenes/controls. Authored notes distinguish narrated creative tasks and configured app routes from any live demo or media approval.",
+      "evidence": [
+        "content/families/salazar.json#/beats/0",
+        "content/families/salazar.json#/beats/1",
+        "content/families/salazar.json#/beats/2",
+        "content/families/salazar.json#/beats/3",
+        "content/families/salazar.json#/beats/4",
+        "content/families/salazar.json#/beats/22",
+        "content/families/salazar.json#/notes/0",
+        "content/families/salazar.json#/notes/1",
+        "content/families/salazar.json#/notes/3"
+      ]
+    }
+  ],
+  "notes": [
+    "pnpm run story:validate -- salazar passed: 0 errors, 0 review, 0 warnings; 23 beats; estimated film about 94 seconds and 196 spoken words. Node's experimental type-stripping notice is not a story warning.",
+    "Protected comparison against /tmp/ci-batch05-copy-before.json passed: house/slug/fictional, cast identities/ages/roles/work/archetypes, chapter/beat order/IDs, member/agent/approval/speaker IDs, app/replaces/with/service, chips, anchors/camera/emphasis, film flags, phone kind/header/rows, detail-panel presence and CTA label/URL are unchanged.",
+    "Only authored text and companion name/personality keys changed. Runtime/voice/memory and existing bounded jobs/limits remain. Sound named setup, Forgejo checkpoint, pantry, chores, photo transfer, color note, proposal reading and outro are unchanged.",
+    "All seven family findings and B5-SH-01..04 are covered. Existing internet-install and OpenClaw website disclosures remain; form-review scope was appended to the latter. Eight author notes remain within 240 characters each, and service chip contracts were preserved.",
+    "No apps, workflows, servers, filesystems, licences, devices or browser sessions were configured or tested. n8n template/input/output and endpoints, pinned Endurain/Wanderer transfer/editing, Inkscape durable path and the framer's accessible human-review session remain Verify.",
+    "The Home Assistant scene still requires compatible local bulb/TV integrations; the actual devices and Jellyfin library/client were not certified. The itself/no-cloud-account qualifier and the no USB/Zigbee/energy-saving boundary are preserved.",
+    "Open WebUI/JupyterLab steps remain a human-reviewed/copied/run suggestion, not a direct integration or general accuracy promise. WordPress remains an on-Core draft, without a public storefront/payment/remote-access claim.",
+    "Parent owns all ten derived scene cuts, both character ads, film timing, bakes/manifests, shared code, Desktop material and audiovisual verification. No new panels, demos, integrations, renders or geometry changes were made.",
+    "Phase-one source and resolutions are saved and frozen before the independent Gill audit. Parent may refine final language/disclosures; later source concerns will be sent rather than edited."
+  ]
+}

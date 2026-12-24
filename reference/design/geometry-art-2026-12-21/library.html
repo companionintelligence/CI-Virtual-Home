@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Procedural art · Ten print styles</title>
+<style>@font-face{font-family:Manrope;src:url(../../../assets/fonts/manrope-latin-var.woff2)}*{box-sizing:border-box}body{margin:0;padding:24px;background:#e8e7df;color:#16313a;font:16px/1.4 Manrope,system-ui}h1{font-size:28px;margin:0 0 6px}p{margin:0 0 20px}.preview{position:relative;width:100%;overflow:hidden}canvas{display:block;width:100%;height:100%}.names{position:absolute;inset:0;display:grid;pointer-events:none}.name{display:flex;align-items:end;justify-content:center;padding-bottom:12px;font-size:13px;font-weight:600;text-transform:capitalize}@media(max-width:600px){body{padding:12px}h1{font-size:24px}.name{padding-bottom:8px;font-size:12px}}</style>
+<h1>Ten print styles. No texture maps.</h1><p>Coloured geometry and a shallow bevelled frame. One draw call per piece. The home supplies its palette.</p><div class="preview"><canvas></canvas><div class="names"></div></div>
+<script type="module">
+import * as T from '../../../assets/vendor/three/three.module.min.js';
+import {createProceduralArt,PROCEDURAL_ART_STYLES} from '../../../assets/props/procedural-art.js';
+const scene=new T.Scene();scene.background=new T.Color('#e8e7df');
+const light=new T.DirectionalLight(0xffffff,2.5);light.position.set(-3,5,8);scene.add(light,new T.HemisphereLight(0xffffff,0x607070,2));
+const colours={linen:0xeee8dd,wood:0x735442,fabric:0x526f77,fabric2:0xcab499,accent:0xbb653e};
+const mix=(a,b,t)=>new T.Color(a).lerp(new T.Color(b),t).getHex();
+const cols=innerWidth<600?2:5,rows=Math.ceil(PROCEDURAL_ART_STYLES.length/cols),cw=1.2,ch=1.2;
+const parent=document.querySelector('.preview');parent.style.aspectRatio=(cols*cw)+'/'+(rows*ch);
+const names=document.querySelector('.names');names.style.gridTemplateColumns='repeat('+cols+',1fr)';names.style.gridTemplateRows='repeat('+rows+',1fr)';
+const camera=new T.OrthographicCamera(-cols*cw/2,cols*cw/2,rows*ch/2,-rows*ch/2,.1,30);camera.position.z=8;
+const metrics=[];
+for(const [i,artStyle] of PROCEDURAL_ART_STYLES.entries()){
+ const g=createProceduralArt({artStyle,w:.82,h:.68,y:1.8288},{THREE:T,group:n=>Object.assign(new T.Group(),{name:n}),colors:colours,hex:s=>parseInt(s.replace('#',''),16),mix});
+ g.position.set((i%cols+.5)*cw-cols*cw/2,rows*ch/2-(Math.floor(i/cols)+.5)*ch+.08,0);scene.add(g);
+ const label=document.createElement('div');label.className='name';label.textContent=artStyle.replaceAll('-',' ');names.append(label);
+ const geo=g.children[0].geometry;metrics.push({style:artStyle,triangles:geo.attributes.position.count/3,bytes:Object.values(geo.attributes).reduce((n,a)=>n+a.array.byteLength,0),maps:0,drawCalls:1});
+}
+const renderer=new T.WebGLRenderer({canvas:document.querySelector('canvas'),antialias:true,preserveDrawingBuffer:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(parent.clientWidth,parent.clientWidth*rows*ch/(cols*cw),false);renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1;renderer.render(scene,camera);
+window.__artReview={ready:true,metrics};
+</script></html>

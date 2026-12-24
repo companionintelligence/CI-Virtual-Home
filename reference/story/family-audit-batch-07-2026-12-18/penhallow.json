@@ -1,0 +1,663 @@
+{
+  "family": "penhallow",
+  "home": "Garden Flat",
+  "sourceHome": "garden-flat",
+  "overview": "The 29-stop tour gives Wilfred's two-client work, Anwen's cooking and terrace care, and nine-year-old Petra's reading and creativity distinct purposes. The geographic route and the day outline are coherent; later seasons and weekend examples need not occur on installation day. Both contact sheets support the chosen rooms and major props. The main copy correction is pervasive agent identity language. File destinations, backup access, reading voices and connected clients need scoped setup verification. All 23 detail objects were reviewed, including hidden steps/fact; current More UI displays before/after only. This is an editorial audit of authored scripts and captured UI, not operating-app or audiovisual approval.",
+  "strengths": [
+    "Wilfred checks the original lease and filed letters; Anwen reads, edits and sends her own invitation. Preserve those human decisions.",
+    "The round-table outline, in-room signature, one-time password handoff and client folders are separate, plausible tasks for the established retired solicitor.",
+    "Petra reads, edits her own recorded story, writes a playful quiz and sketches with Anwen. These fit her age without imposing an invented child-access restriction.",
+    "The study/Core, child's desk, round table, sofa/TV/fireplace, kitchen range/fridge and planted terrace agree with the house, baked poses and inspected images. No new scene or prop is needed.",
+    "Owned music, supplied documents and family photographs keep the comparisons task-specific. Existing internet-installation, chat-transit and extra-camera disclosures are useful and should remain.",
+    "The eight selected film parts form a warm setup-to-family-use arc. Existing speech is approximately 204 words including closing and engine signoff; revisions can stay within the 215-word budget."
+  ],
+  "sources": [
+    {
+      "label": "Duplicati: Using Duplicati from Docker",
+      "url": "https://docs.duplicati.com/platform-specific-guides/using-duplicati-from-docker",
+      "verifies": "Host backup sources must be made accessible to the container; persistent application settings are distinct from the files being backed up. It does not establish this household's client-folder access, USB destination, encrypted backup job or successful restore."
+    },
+    {
+      "label": "Koodo Reader: Deploy with Docker",
+      "url": "https://koodoreader.com/en/document/deploy-docker",
+      "verifies": "Browser-cache storage is the default for a web-only deployment; an enabled, authenticated data source can store reading data at a server path. The Hub package enables that server and mounts uploads, but its documentation still requires the appropriate route and reader connection."
+    },
+    {
+      "label": "Koodo Reader: Read aloud",
+      "url": "https://koodoreader.com/en/document/reading/tts",
+      "verifies": "Read-aloud is supported. System voices are offline; official and custom voices can use online services. The selected device/voice and its availability are unverified; the story need not acquire a paid voice or claim all voices are local."
+    },
+    {
+      "label": "AudioMass: About and export instructions",
+      "url": "https://audiomass.co/about.html",
+      "verifies": "Recording, cutting, trimming, fades and export are browser features without a required editing backend. This supports Petra's task, not an automatic write into a Core-hosted folder."
+    },
+    {
+      "label": "Logseq: official repository README",
+      "url": "https://github.com/logseq/logseq#readme",
+      "verifies": "Logseq supports linked knowledge management and Markdown/Org workflows; current documentation also distinguishes database graphs. This does not prove the pinned Hub webapp writes Anwen's graph into its server-side /data mount."
+    },
+    {
+      "label": "Donetick: official repository features",
+      "url": "https://github.com/donetick/donetick#features",
+      "verifies": "Household task assignment, recurrence and programmed NFC triggers are supported; mobile clients can use a self-hosted server. It does not verify this phone, written tag, reachable completion URL or authentication. Hosted-plan descriptions are not proof of a paid requirement for this packaged task."
+    }
+  ],
+  "findings": [
+    {
+      "id": "penhallow-01",
+      "priority": "P1",
+      "location": "Members, profiles, day outline, ftue-hello, study-summary, study-folders, kitchen-text, dialogue, details and author notes",
+      "issue": "Tamarind and Fenugreek remain personal agent identities in visible and hidden copy. Companion personality arrays and the hidden instruction to give the agent a name reinforce personas even though the current UI can label the speaker generically.",
+      "recommendation": "Remove companion name and personality fields. Replace identity references and self-introductions throughout profiles, day lines, titles, captions, dialogue, every affected detail field and notes with the human's task or the actual software name. Keep runtime, voice, memory, bounded jobs/limits, human names and stable IDs.",
+      "evidence": [
+        "content/families/penhallow.json:90",
+        "content/families/penhallow.json:115",
+        "content/families/penhallow.json:46",
+        "content/families/penhallow.json:344",
+        "content/families/penhallow.json:337",
+        "content/families/penhallow.json:1049",
+        "content/families/penhallow.json:1436"
+      ]
+    },
+    {
+      "id": "penhallow-02",
+      "priority": "P2",
+      "location": "Agent jobs/limits, study-summary, study-folders, kitchen-text and author note",
+      "issue": "The lease is explicitly connected to Companion Memory and Wilfred checks the original: these are sound qualifications. However, the author note says OpenClaw acts only on Nextcloud, while the summary uses Companion Memory. A sandbox and a Core-hosted UI do not alone establish the selected model's processing location or the authorized folder/browser session. Those household details remain unverified, rather than a demonstrated app failure.",
+      "recommendation": "Correct the restrictive author note to cover the actual approved document tasks. Preserve supplied lease/letter inputs, original-document checking and Anwen's edit/send decision. If claiming local inference, tie it to the chosen local model; otherwise describe drafting without an absolute processing-location promise. Use concise access/provider notes where necessary, without inventing a native integration or a new approval control.",
+      "evidence": [
+        "content/families/penhallow.json:92",
+        "content/families/penhallow.json:378",
+        "content/families/penhallow.json:1050",
+        "content/families/penhallow.json:1436",
+        "../CI-Marketplace/apps/ci-openclaw/config.json:15",
+        "../CI-Marketplace/apps/ci-hermes/config.json:15"
+      ]
+    },
+    {
+      "id": "penhallow-03",
+      "priority": "P2",
+      "location": "study-backup caption, visible More after, hidden steps/fact and derived cut 7",
+      "issue": "The USB backup is narrated as completed, but the packaged Duplicati container mounts only its own settings state. Client-folder access and the USB destination are not prewired. Its settings-encryption key does not establish an encrypted backup job. The hidden Friday instruction merely looks at the drive; that does not check backup contents or restorability.",
+      "recommendation": "Frame this as Wilfred's configured encrypted backup job, with a short source/destination setup qualification until verified. Replace the hidden visual-drive check with checking the completed backup and a restore. Retain the shelf/USB premise and Carbonite mapping; do not claim that seeing a drive proves protection.",
+      "evidence": [
+        "content/families/penhallow.json:449",
+        "content/families/penhallow.json:480",
+        "content/families/penhallow.json:492",
+        "../CI-Marketplace/apps/duplicati/README.md:51",
+        "../CI-Marketplace/apps/duplicati/README.md:73",
+        "../CI-Marketplace/apps/duplicati/docker-compose.json:12"
+      ]
+    },
+    {
+      "id": "penhallow-04",
+      "priority": "P2",
+      "location": "kids-reader caption, visible More after, hidden fact, Petra ad, cut 1 and film",
+      "issue": "Core library storage is possible in the actual package: it enables the data server and mounts uploads. It still requires the reader's data-source credentials and working route; the package notes a limitation for the plain local port. Read-aloud is real, but a selected device/voice is not verified. This is a setup boundary, not evidence that Koodo cannot host books or that read-aloud necessarily costs money.",
+      "recommendation": "Keep Petra opening a family-owned ebook and using read-aloud. Scope the Core-library premise with a concise connection/setup note or wording about the connected library. If offline speech is intended, specify an installed system voice; otherwise avoid implying every voice stays local. Carry the corrected standalone wording/note into the cut, ad and film.",
+      "evidence": [
+        "content/families/penhallow.json:498",
+        "content/families/penhallow.json:538",
+        "content/families/penhallow.json:544",
+        "../CI-Marketplace/apps/koodo-reader/README.md:39",
+        "../CI-Marketplace/apps/koodo-reader/README.md:81",
+        "content/story/ads.json:5687"
+      ]
+    },
+    {
+      "id": "penhallow-05",
+      "priority": "P2",
+      "location": "kids-record caption, hidden export step and cut 8",
+      "issue": "Petra is already the person saving the file, and visible More correctly says an export goes where she chooses. The specific tablet-to-Core-folder destination is nevertheless unverified; serving AudioMass from the Core does not supply that file handoff. No automatic AudioMass/Nextcloud integration is established or required by the sensible editing task.",
+      "recommendation": "Keep the cough edit. Make the sequence export, then save/upload to her existing Core folder when that route is available; otherwise retain export to her chosen location and verify the Core handoff separately. Clarify the hidden export step consistently without adding an app or interaction.",
+      "evidence": [
+        "content/families/penhallow.json:548",
+        "content/families/penhallow.json:579",
+        "content/families/penhallow.json:587",
+        "content/families/penhallow.json:591",
+        "../CI-Marketplace/apps/audiomass/docker-compose.json:6"
+      ]
+    },
+    {
+      "id": "penhallow-06",
+      "priority": "P2",
+      "location": "kitchen-recipes visible More after and profile storage summary",
+      "issue": "The caption's linked recipes and rhubarb search suit Logseq. The stronger visible More claim that every recipe becomes a Markdown page on the Core is not established by a container /data mount. The graph type and browser/client file location are unverified. That stronger claim is absent from the exact recipe cut and Anwen ad.",
+      "recommendation": "Retain the linked-recipe search. Describe the notebook/graph without guaranteeing a server file path unless that destination is configured and verified. Scope any profile-level recipe-storage claim accordingly. The separate stew step is a sensible recipe example and need not be treated as a contradiction with the pudding search.",
+      "evidence": [
+        "content/families/penhallow.json:974",
+        "content/families/penhallow.json:1012",
+        "content/families/penhallow.json:128",
+        "../CI-Marketplace/apps/logseq/docker-compose.json:12",
+        "content/story/ads.json:5607"
+      ]
+    },
+    {
+      "id": "penhallow-07",
+      "priority": "P2",
+      "location": "kitchen-schedule and kitchen-receipt captions and detail fields",
+      "issue": "Baikal's visible More already correctly identifies a CalDAV/CardDAV server and its hidden steps connect each phone. Only the short caption blurs entering events in a calendar client with entering them in Baikal. The vault story also needs a deliberately shared household collection and compatible clients connected to this server; two phones do not automatically share a personal vault. Actual clients, access and sharing are untested.",
+      "recommendation": "Say Anwen adds dates in her calendar app synced through Baikal, retaining the existing client explanation. For VaultWarden, specify intentionally shared household entries and compatible clients connected to their Core. Preserve the existing mappings, family participation and controls; do not introduce an invitation workflow, new service or shared master password.",
+      "evidence": [
+        "content/families/penhallow.json:1072",
+        "content/families/penhallow.json:1100",
+        "content/families/penhallow.json:1108",
+        "content/families/penhallow.json:1110",
+        "content/families/penhallow.json:1118",
+        "content/families/penhallow.json:1154",
+        "../CI-Marketplace/apps/baikal/config.json:14",
+        "../CI-Marketplace/apps/vaultwarden/config.json:17"
+      ]
+    },
+    {
+      "id": "penhallow-08",
+      "priority": "P2",
+      "location": "terrace-rota caption, visible More after and hidden steps/fact",
+      "issue": "Donetick supports NFC completion, but attaching an arbitrary tag does not create a task action. The phone, programmed tag, reachable server action and access are unverified. Neither the planter image nor More expansion demonstrates a scan. The watering can can sensibly remain offscreen.",
+      "recommendation": "Retain the shared watering rota and human completion. Refer concisely to a configured task tag and compatible phone, or use manual completion until that route is verified. Update the hidden tag step to include its task link/action; no new scene prop, demo or paid-plan assertion is needed.",
+      "evidence": [
+        "content/families/penhallow.json:1263",
+        "content/families/penhallow.json:1301",
+        "content/families/penhallow.json:1304",
+        "../CI-Marketplace/apps/donetick/config.json:14",
+        "../CI-Marketplace/apps/donetick/docker-compose.json:6"
+      ]
+    },
+    {
+      "id": "penhallow-09",
+      "priority": "P2",
+      "location": "closing.body versus closing.cta",
+      "issue": "The final authored invitation says to browse the Companion Hub store and pick apps, but the configured family CTA is See Companion Core at /core. Shared end-card alternatives/download links do not make those two authored instructions match.",
+      "recommendation": "Keep the letters, recipes and photographs payoff, then invite the visitor to see the Companion Core. Preserve the CTA label and destination. Leave the signoff to the engine.",
+      "evidence": [
+        "content/families/penhallow.json:1426",
+        "content/families/penhallow.json:1427",
+        "content/families/penhallow.json:1429",
+        "assets/story/popup.ts:727"
+      ]
+    },
+    {
+      "id": "penhallow-10",
+      "priority": "P2",
+      "location": "Author QA/media note and review provenance",
+      "issue": "The hidden note says every app has a QA screenshot and therefore needs no reviewed entry. The current app-media metadata has null screenshots for multiple featured apps; Companion Memory's available shot is expressly sample data, not this family. Captured cards and More states cannot substantiate the note's blanket QA conclusion.",
+      "recommendation": "Replace that historical assertion with an accurate statement of script/still-UI review and any specific sample-media provenance. Do not imply app operation, complete screenshot coverage, signed-document validity or audiovisual approval from catalog metadata. Preserve the existing fiction and extra-camera disclosures.",
+      "evidence": [
+        "content/families/penhallow.json:1439",
+        "content/story/app-media.json:186",
+        "content/story/app-media.json:841",
+        "content/story/app-media.json:378",
+        "reference/story/family-audit-batch-07-2026-12-18/existing-media.json:1"
+      ]
+    }
+  ],
+  "stops": [
+    {
+      "id": "ftue-delivery",
+      "verdict": "Keep",
+      "characterFit": "Wilfred carrying the parcel while Petra holds doors is warm shared setup, consistent with the cast.",
+      "appFit": "Delivery introduces the Core rather than an app capability.",
+      "sceneFit": "The level passage and study doorway are visible; no rendered courier or parcel animation is required.",
+      "issue": "No editorial contradiction found.",
+      "recommendation": "Retain the named family participation and level-flat premise.",
+      "findings": []
+    },
+    {
+      "id": "ftue-unbox",
+      "verdict": "Keep",
+      "characterFit": "Anwen joins the unpacking naturally.",
+      "appFit": "The Core, cable, guide and recovery USB form the stated four-item parcel.",
+      "sceneFit": "The study/Core view supports unpacking narration without four rendered objects.",
+      "issue": "No misleading app or prop demonstration is claimed.",
+      "recommendation": "Keep the concise unpacking beat.",
+      "findings": []
+    },
+    {
+      "id": "ftue-plug-in",
+      "verdict": "Keep",
+      "characterFit": "Wilfred connects power and Petra presses the button; their shared setup remains plausible.",
+      "appFit": "Power and initial Wi-Fi setup fit the product premise.",
+      "sceneFit": "The Core and desk are visible in both formats.",
+      "issue": "No new copy concern; the still is not a hardware-operation test.",
+      "recommendation": "Keep the setup and film selection.",
+      "findings": []
+    },
+    {
+      "id": "ftue-join",
+      "verdict": "Keep",
+      "characterFit": "Anwen completing the phone network choice is a sound shared setup action.",
+      "appFit": "The three Wi-Fi instructions explain the initial connection phase.",
+      "sceneFit": "The phone instructions overlay the visible Core; a rendered phone is unnecessary.",
+      "issue": "No attribution defect arises from the First run phase header.",
+      "recommendation": "Preserve the named action and existing phone controls.",
+      "findings": []
+    },
+    {
+      "id": "ftue-pick",
+      "verdict": "Keep",
+      "characterFit": "The two adults choose their respective operational tools and family apps.",
+      "appFit": "OpenClaw, Hermes, Companion Memory, Nextcloud and KitchenOwl are the existing declared choices; the installation internet note is present.",
+      "sceneFit": "The Core view and phone rows introduce app choice without demonstrating those apps.",
+      "issue": "Product names are valid software identities, not companion nicknames.",
+      "recommendation": "Keep the choices, three control rows and installation disclosure.",
+      "findings": []
+    },
+    {
+      "id": "ftue-hello",
+      "verdict": "Revise",
+      "characterFit": "Wilfred choosing the first chore fits; naming a digital personality is unnecessary.",
+      "appFit": "OpenClaw browser/sandbox functionality fits, with actual access and model setup untested.",
+      "sceneFit": "The visible Core desk supports the greeting. More visibly repeats the identity; its name-setting step is hidden source copy.",
+      "issue": "The title, body, speech and detail fields establish a named persona.",
+      "recommendation": "Use a neutral task greeting, replace the name-setting step with choosing a bounded chore, and preserve Wilfred's approval.",
+      "findings": [
+        "penhallow-01",
+        "penhallow-02"
+      ]
+    },
+    {
+      "id": "study-summary",
+      "verdict": "Revise",
+      "characterFit": "A first-pass summary checked against the original fits Wilfred's established legal work.",
+      "appFit": "Companion Memory provides connected context; folder permissions and chosen inference backend remain Verify.",
+      "sceneFit": "The Core and study are clearly visible. The expanded desktop image shows the original-document check.",
+      "issue": "The agent name persists; the author's Nextcloud-only note does not describe this Memory-fed task.",
+      "recommendation": "Remove identity language, retain the connected lease and point-by-point check, and scope any local-processing claim.",
+      "findings": [
+        "penhallow-01",
+        "penhallow-02"
+      ]
+    },
+    {
+      "id": "study-folders",
+      "verdict": "Revise",
+      "characterFit": "Two client folders and checking filed letters fit the limited continuing practice.",
+      "appFit": "Nextcloud storage plus authorized OpenClaw browser filing is plausible; session/access remain unverified.",
+      "sceneFit": "The study/ladder-shelf view is suitable; filing need not be animated.",
+      "issue": "Named-agent prose remains in caption and details. This is not proof of an automatic native integration.",
+      "recommendation": "Use neutral operational wording and keep the supplied-letter instruction and Wilfred's check.",
+      "findings": [
+        "penhallow-01",
+        "penhallow-02"
+      ]
+    },
+    {
+      "id": "study-backup",
+      "verdict": "Verify",
+      "characterFit": "Keeping a client backup and checking a restore are relevant to Wilfred's work.",
+      "appFit": "Duplicati supports the task, but source access, destination and encrypted job are not preconfigured by this package.",
+      "sceneFit": "The study shelf is visible in main and expanded views; the narrated USB drive need not be modeled.",
+      "issue": "Completed-backup wording exceeds the available setup evidence; looking at the drive is an inadequate hidden check.",
+      "recommendation": "Scope the configured job and replace the hidden check with completion/restore review.",
+      "findings": [
+        "penhallow-03"
+      ]
+    },
+    {
+      "id": "kids-reader",
+      "verdict": "Verify",
+      "characterFit": "Family-owned ebooks and read-aloud fit Petra, nine.",
+      "appFit": "Koodo supports both; the actual library data-source route and selected voice need verification.",
+      "sceneFit": "Both sheets show the child's desk. Mobile More visibly states Core storage but demonstrates no reader operation.",
+      "issue": "The server-library and speech route are not established by the tour.",
+      "recommendation": "Keep the reading payoff with a concise connected-library/voice qualification.",
+      "findings": [
+        "penhallow-04"
+      ]
+    },
+    {
+      "id": "kids-record",
+      "verdict": "Verify",
+      "characterFit": "Editing a cough from her own story is a modest creative task for Petra.",
+      "appFit": "Browser cutting/export fits AudioMass. Saving that export into a Core folder needs an available manual destination.",
+      "sceneFit": "The desk and books suit recording/editing; no microphone or tablet prop is required.",
+      "issue": "Visible More already scopes export to a chosen location; the caption and hidden step specify an unverified Core handoff.",
+      "recommendation": "Clarify export then saving to the chosen folder, without inventing an integration.",
+      "findings": [
+        "penhallow-05"
+      ]
+    },
+    {
+      "id": "dining-merge",
+      "verdict": "Keep",
+      "characterFit": "Wilfred's talk and Anwen's contribution are a warm, credible shared writing task.",
+      "appFit": "CryptPad supports a shared document. The single working outline does not promise an absence of all backup copies.",
+      "sceneFit": "The round table and terrace-facing dining space match both sheets and the plan.",
+      "issue": "Caption, before/after, steps and fact are coherent; ordinary authenticated document sharing is assumed, not tested.",
+      "recommendation": "Keep the collaborative outline and existing Microsoft Office mapping.",
+      "findings": []
+    },
+    {
+      "id": "dining-sign",
+      "verdict": "Keep",
+      "characterFit": "An in-room client signing a prepared engagement letter fits the established work.",
+      "appFit": "DocuSeal PDF signing fits; Wilfred manually filing the copy is already explicit.",
+      "sceneFit": "The round dining table supports passing a tablet to an offscreen client.",
+      "issue": "No binding/legal-validity guarantee or paid kiosk feature is asserted; no automatic folder integration need be inferred.",
+      "recommendation": "Retain the prepared document, client signature and human filing. Keep legal claims bounded.",
+      "findings": []
+    },
+    {
+      "id": "living-note",
+      "verdict": "Keep",
+      "characterFit": "A separate one-time password handoff is plausible client work.",
+      "appFit": "Cryptgeon supports a one-read note; it is not presented as preventing the recipient copying a password.",
+      "sceneFit": "The sofa/table room is suitable for an in-person handoff, without a rendered client.",
+      "issue": "The functional one-read premise is coherent across caption, details and cut.",
+      "recommendation": "Keep the limited one-time-link wording; do not enlarge it into universal secrecy.",
+      "findings": []
+    },
+    {
+      "id": "living-quiz",
+      "verdict": "Keep",
+      "characterFit": "Petra writing questions and Wilfred deliberately getting one wrong feels affectionate and age-appropriate.",
+      "appFit": "Razzia's small-group manager/player model suits this family quiz.",
+      "sceneFit": "The sofa is visible; grandparents answering on their own screens can be narrated.",
+      "issue": "The authored details are coherent. Manager credentials and prepared questions are ordinary setup assumptions, not demonstrated operation.",
+      "recommendation": "Keep the playfulness and simple quiz sequence; no invented age restriction is needed.",
+      "findings": []
+    },
+    {
+      "id": "living-dns",
+      "verdict": "Verify",
+      "characterFit": "Watching the terrace clip together fits a shared morning moment.",
+      "appFit": "Frigate can record compatible IP-camera footage; actual camera, stream and recording settings are untested.",
+      "sceneFit": "The TV is visible. The fox is narrated recorded content, not a missing live animal prop.",
+      "issue": "The source already discloses that cameras are not included. Nothing promises a fox-specific AI detector.",
+      "recommendation": "Retain the disclosure and human viewing; verify the configured camera/recording route before claiming operation.",
+      "findings": []
+    },
+    {
+      "id": "living-listen",
+      "verdict": "Keep",
+      "characterFit": "Anwen logging the established autumn flight and earlier trips is a personal planning task.",
+      "appFit": "AirTrail is a flight-history/map log; the copy does not promise Flighty-style live alerts.",
+      "sceneFit": "The fireplace is visible in both formats.",
+      "issue": "Caption and all detail fields stay within the history task. Wales is an existing destination, not evidence of cultural biography.",
+      "recommendation": "Keep the manual log and map payoff.",
+      "findings": []
+    },
+    {
+      "id": "living-pair",
+      "verdict": "Keep",
+      "characterFit": "A family sharing Petra's trip photo is a sensible collective action.",
+      "appFit": "PairDrop fits a browser-to-browser transfer between devices on home Wi-Fi.",
+      "sceneFit": "The shared living-room view suits the exchange; phones and transfer animation are not required.",
+      "issue": "The family is the stated doer. Legacy shared narration is not an attribution error.",
+      "recommendation": "Keep the direct device transfer; do not imply it automatically archives the photo on the Core.",
+      "findings": []
+    },
+    {
+      "id": "kitchen-list",
+      "verdict": "Keep",
+      "characterFit": "Anwen planning meals while Wilfred and Petra add items gives everyone a natural role.",
+      "appFit": "KitchenOwl matches shared groceries, recipes and meals.",
+      "sceneFit": "The counter and adjoining living area support the described task.",
+      "issue": "Caption, before/after, steps and fact agree; shared household access is assumed rather than tested.",
+      "recommendation": "Keep the concrete dinner-planning motivation and family contributions.",
+      "findings": []
+    },
+    {
+      "id": "kitchen-recipes",
+      "verdict": "Verify",
+      "characterFit": "Anwen's linked ingredient notes and pudding search fit her cooking interest.",
+      "appFit": "Logseq fits linked recipe notes; its precise graph type and Core file path are unverified.",
+      "sceneFit": "The range is visible, including the full mobile More frame. No rhubarb or tablet prop needs adding.",
+      "issue": "The visible after text guarantees a Markdown page on the Core; the short caption makes no such storage guarantee.",
+      "recommendation": "Keep the rhubarb search and scope the stronger storage statement in details/profile.",
+      "findings": [
+        "penhallow-06"
+      ]
+    },
+    {
+      "id": "kitchen-text",
+      "verdict": "Revise",
+      "characterFit": "Anwen reviewing, changing a word and sending her plant-swap invitation is the right human purpose.",
+      "appFit": "Hermes drafting fits; the existing chosen-chat-service transit qualification is meaningful.",
+      "sceneFit": "The kitchen counter supports message drafting without a rendered chat app.",
+      "issue": "The title, body and detail fields retain the agent nickname.",
+      "recommendation": "Use Anwen's supplied invitation details and neutral draft wording; retain her edit/send decision and chat-transit disclosure.",
+      "findings": [
+        "penhallow-01",
+        "penhallow-02"
+      ]
+    },
+    {
+      "id": "kitchen-schedule",
+      "verdict": "Verify",
+      "characterFit": "School run, dentist and plant-swap dates are plausible family coordination.",
+      "appFit": "Baikal is a server; visible More correctly says this and hidden steps already connect the phones.",
+      "sceneFit": "The fridge is visible. A calendar or phone need not appear physically.",
+      "issue": "The caption blurs server and calendar client; actual phone connections are untested.",
+      "recommendation": "Describe entering dates in the calendar app synced through Baikal, preserving the existing client explanation.",
+      "findings": [
+        "penhallow-07"
+      ]
+    },
+    {
+      "id": "kitchen-receipt",
+      "verdict": "Verify",
+      "characterFit": "Sharing household Wi-Fi/account entries and removing the handwritten note is relevant to both grandparents.",
+      "appFit": "VaultWarden serves compatible clients; deliberate sharing and server connection must be configured.",
+      "sceneFit": "The counter/fridge context fits; absence of the historical paper note is not a defect.",
+      "issue": "Visible More has both phones opening a vault but does not explain which entries are intentionally shared.",
+      "recommendation": "Specify the shared household collection/entries and compatible connected clients without sharing a master password.",
+      "findings": [
+        "penhallow-07"
+      ]
+    },
+    {
+      "id": "terrace-seasons",
+      "verdict": "Keep",
+      "characterFit": "Anwen's repeated thyme photographs fit her terrace care and a three-spring family record.",
+      "appFit": "LibrePhotos supports imported photos and date-based browsing/albums; no automatic plant identification is claimed.",
+      "sceneFit": "Planted beds and terrace are visible, including mobile More. The image need not identify a botanically exact thyme model.",
+      "issue": "The caption is sound. The April album can be a selected cross-year collection, rather than an automatically inferred annual comparison.",
+      "recommendation": "Keep the three-year comparison; describe choosing the April photos if clarifying the album, without inventing automation.",
+      "findings": []
+    },
+    {
+      "id": "terrace-music",
+      "verdict": "Keep",
+      "characterFit": "Anwen choosing songs for Sunday lunch fits hosting and family time.",
+      "appFit": "mStream fits streaming her own files. The details explicitly retain owned files rather than migrating Apple Music's licensed catalog.",
+      "sceneFit": "The patio/terrace setting fits listening; a speaker demo is unnecessary.",
+      "issue": "Caption and all detail fields are coherent, assuming a prepared accessible library.",
+      "recommendation": "Keep the owned-collection boundary and lunch payoff.",
+      "findings": []
+    },
+    {
+      "id": "terrace-rota",
+      "verdict": "Verify",
+      "characterFit": "Anwen checking the rota and Wilfred marking his watering complete make sensible shared work.",
+      "appFit": "Donetick supports assignment and configured NFC completion; actual tag/phone/access remain unverified.",
+      "sceneFit": "The planter is visible in the full mobile More image. A narrated watering can may be offscreen.",
+      "issue": "The hidden stick-a-tag step omits configuring the task action; the image demonstrates no scan.",
+      "recommendation": "Qualify the configured task tag/compatible phone or retain manual completion until verified.",
+      "findings": [
+        "penhallow-08"
+      ]
+    },
+    {
+      "id": "terrace-sources",
+      "verdict": "Keep",
+      "characterFit": "Wilfred planning boiler and water-bill costs is ordinary household budgeting.",
+      "appFit": "monetr fits recurring-bill budgeting and allocating money; no bank transfer, bill payment or guaranteed saving is asserted.",
+      "sceneFit": "The terrace bench is visible and matches the baked anchor.",
+      "issue": "Setting money aside is ordinary budgeting language. It should not be read as an automatic movement of bank funds.",
+      "recommendation": "Keep the due-date check and budget allocation with the existing YNAB mapping.",
+      "findings": []
+    },
+    {
+      "id": "terrace-sketch",
+      "verdict": "Keep",
+      "characterFit": "Petra drawing beds and Anwen adding herb ideas form a plausible joint creative task.",
+      "appFit": "Excalidraw fits simple freehand planning. Sequential use of one board does not require an invented integration.",
+      "sceneFit": "The inspected desktop frame shows beds, path, terrace and boundary hedge. The camera outside the hedge does not mean the fictional task happens in the street.",
+      "issue": "All detail fields fit a browser whiteboard; anywhere in the flat is local reach, not a remote-access guarantee.",
+      "recommendation": "Keep the sketch and shared herb choices without adding a physical drawing board.",
+      "findings": []
+    },
+    {
+      "id": "outro-street",
+      "verdict": "Keep",
+      "characterFit": "The named family recap joins Wilfred's talk, Petra's reading and Anwen's garden record warmly.",
+      "appFit": "The shared Core summary is consistent once the reading-library route is scoped.",
+      "sceneFit": "The full desktop image shows the flat and terrace; no people need rendering.",
+      "issue": "No household-doer or generic phase-header defect exists. This beat is distinct from the separate closing CTA text.",
+      "recommendation": "Keep the family recap; align only any inherited storage wording with the verified library premise.",
+      "findings": []
+    }
+  ],
+  "videos": [
+    {
+      "number": 1,
+      "id": "penhallow-scene-01-kids-reader",
+      "verdict": "Verify",
+      "issue": "The exact Koodo caption inherits the Core-library and read-aloud route; its part has no added note.",
+      "recommendation": "Scope the connected library and chosen reading voice without changing the desk scene or Apple Books mapping.",
+      "findings": [
+        "penhallow-04"
+      ]
+    },
+    {
+      "number": 2,
+      "id": "penhallow-scene-02-dining-merge",
+      "verdict": "Keep",
+      "issue": "The complete shared-outline caption fits the round table and both adults; no hidden detail claim is imported.",
+      "recommendation": "Keep the CryptPad collaboration, exact comparison and Download end card.",
+      "findings": []
+    },
+    {
+      "number": 3,
+      "id": "penhallow-scene-03-kitchen-recipes",
+      "verdict": "Keep",
+      "issue": "The actual recipe-search caption makes no Markdown-on-Core guarantee; that concern belongs to the full-tour detail.",
+      "recommendation": "Keep Anwen's linked recipes and rhubarb search with the current comparison and Core end card.",
+      "findings": []
+    },
+    {
+      "number": 4,
+      "id": "penhallow-scene-04-terrace-seasons",
+      "verdict": "Keep",
+      "issue": "The caption compares three years of thyme photos in date-organized albums. It does not promise automatic cross-year plant recognition.",
+      "recommendation": "Keep the prepared photo comparison and Download end card.",
+      "findings": []
+    },
+    {
+      "number": 5,
+      "id": "penhallow-scene-05-study-summary",
+      "verdict": "Revise",
+      "issue": "The caption names the agent. The connected lease and original-document check are already present; model/context access remains unverified.",
+      "recommendation": "Remove the nickname, retain Wilfred's original-lease check and scope any local-processing wording.",
+      "findings": [
+        "penhallow-01",
+        "penhallow-02"
+      ]
+    },
+    {
+      "number": 6,
+      "id": "penhallow-scene-06-study-folders",
+      "verdict": "Revise",
+      "issue": "The caption names the filing agent; the actual browser session/access is not demonstrated.",
+      "recommendation": "Use neutral approved filing language and preserve the two folders and Wilfred's check.",
+      "findings": [
+        "penhallow-01",
+        "penhallow-02"
+      ]
+    },
+    {
+      "number": 7,
+      "id": "penhallow-scene-07-study-backup",
+      "verdict": "Verify",
+      "issue": "The exact caption states a completed encrypted USB backup without the missing source/destination job qualification.",
+      "recommendation": "Scope the configured job; do not imply the shelf image proves an encrypted recoverable backup.",
+      "findings": [
+        "penhallow-03"
+      ]
+    },
+    {
+      "number": 8,
+      "id": "penhallow-scene-08-kids-record",
+      "verdict": "Verify",
+      "issue": "The exact caption names a Core folder as the export destination; the tablet handoff is not established.",
+      "recommendation": "Keep the cough edit and clarify export followed by saving through the available Core-folder route.",
+      "findings": [
+        "penhallow-05"
+      ]
+    },
+    {
+      "number": 9,
+      "id": "penhallow-scene-09-dining-sign",
+      "verdict": "Keep",
+      "issue": "The complete caption describes a prepared in-room PDF signature and Wilfred manually filing the copy.",
+      "recommendation": "Keep the signature task; add no binding guarantee, paid-kiosk premise or automatic folder integration.",
+      "findings": []
+    },
+    {
+      "number": 10,
+      "id": "penhallow-scene-10-living-note",
+      "verdict": "Keep",
+      "issue": "The caption limits the task to one-read password sharing with an in-room client.",
+      "recommendation": "Keep the one-time-link claim without adding uncopyability or broad privacy promises.",
+      "findings": []
+    }
+  ],
+  "derivedAds": [
+    {
+      "id": "penhallow-wilfred",
+      "verdict": "Keep",
+      "issue": "The exact ad uses the complete CryptPad outline caption, existing comparison chips and Core CTA. It includes no named-agent, local-inference, signing or backup assertion.",
+      "recommendation": "Keep the shared outline and Anwen's contribution. Treat the estimated script/poses as a plan, not a verified voiced master.",
+      "findings": []
+    },
+    {
+      "id": "penhallow-anwen",
+      "verdict": "Keep",
+      "issue": "The exact ad uses the linked-recipe/rhubarb caption. The full tour's stronger Markdown-on-Core detail is not spoken or shown in this ad plan.",
+      "recommendation": "Keep the recipe search and Notion mapping. Do not propagate the unverified detail storage guarantee into regeneration.",
+      "findings": []
+    },
+    {
+      "id": "penhallow-petra",
+      "verdict": "Verify",
+      "issue": "The exact ad inherits the Core-library/read-aloud premise; library data-source connection and device/voice remain unverified. It contains no detail panel qualification.",
+      "recommendation": "Reuse the scoped reader caption/note after the library route is clarified. Keep the reading task, existing apps and CTA.",
+      "findings": [
+        "penhallow-04"
+      ]
+    }
+  ],
+  "filmReview": {
+    "verdict": "Revise",
+    "issue": "The actual selection is eight parts: power, Wi-Fi join, greeting, reading, shared outline, recipe search, garden photos and the exterior recap. The estimated part plan is 81.15 seconds before end-card handling. Its greeting names the agent and the reading part inherits the unverified Core-library route. The stronger Logseq More storage claim is absent from film narration. Existing selected bodies/speech plus closing and engine signoff total approximately 204 whitespace-counted words.",
+    "recommendation": "Keep the selection and spatial route. Remove the self-naming greeting, scope the connected reading library, and align the closing with the Core CTA. Preserve human warmth and keep final spoken copy within 215 words, preferably about 205. Timing and audiovisual approval belong to the parent's later regeneration."
+  },
+  "closingReview": {
+    "verdict": "Revise",
+    "issue": "The authored Hub-store invitation points elsewhere than the fixed See Companion Core /core CTA. The exterior outro itself is a sound family recap.",
+    "recommendation": "Retain the letters/recipes/photographs payoff and invite visitors to see the Companion Core. Preserve the CTA label/URL and let the engine append its signoff."
+  },
+  "nextUpdate": [
+    "Remove both agent identity/personality fields and all persona prose, including hidden detail steps/fact, profiles, day lines, dialogue and notes; preserve human/product names and stable IDs.",
+    "Keep the supplied lease/letter inputs and human checks. Correct the Nextcloud-only note and scope any local-model claim to the actual chosen backend.",
+    "Clarify configured Duplicati source/USB job, connected Koodo library/voice, AudioMass export/save handoff and Logseq graph destination with concise task-specific wording or notes.",
+    "Keep Baikal's existing server/client explanation, clarify intentional vault sharing and programmed NFC completion, and preserve internet/chat/camera disclosures.",
+    "Align closing copy with the fixed Core CTA and replace the blanket catalog-QA claim with accurate sample-media/review provenance.",
+    "Parent should reconcile the reviewed cost-reference inclusion of the shared Core Hall with the unit-only method; do not turn the historical construction illustration into a property-price or household-income claim.",
+    "After authorized copy changes, parent should regenerate the exact ten cuts, three ads and film timing from current text, carrying actual per-part notes/chips. Preserve scenes, poses, interactions and detail-panel presence."
+  ],
+  "limits": [
+    "Only this audit JSON was written in phase two. Gill source/resolutions remain frozen. Penhallow family, bake, house and plan hashes matched the supplied Batch07 inputs during review; no production files, packages, captures, bakes or manifests were changed.",
+    "All 29 authored stops, cast profiles/jobs/limits, capabilities, day outline, three agent dialogue lines, author notes and closing were read. All 23 detail objects were audited through before/after/steps/fact. assets/story/popup.ts:305 renders only before/after in More; steps/fact findings concern hidden authored/review copy, not text proven visible in screenshots.",
+    "Both full desktop/mobile contact sheets were inspected. Selected full images inspected: 07-desktop-more, 09-desktop-more, 10-mobile-more, 11-desktop-more, 20-mobile-more, 22-mobile-more, 23-desktop-more, 24-mobile-more, 26-mobile-more, 28-desktop and 29-desktop. Other expanded views are indexed capture evidence, not individually claimed visual inspections.",
+    "Penhallow capture coverage records 58 main frames and 46 expanded frames at 1280x720 and 390x844, zero horizontal overflow and no dedicated demo pins. Parent reports successful opening/closing of all More panels. Bounded-card scrolling is expected; initial footer cropping alone is not an accessibility defect. More changes UI text, not props or apps.",
+    "The ten exact derived scene plans and all three current character ads were reviewed with their actual captions, hooks, chips, notes, end cards and film selection. Several cuts are about 15–18 seconds; none is thereby an independently voiced 18-second master. existing-media.json is empty, and the parent found no matching local MP4/WebM. No new videos were rendered or approved.",
+    "Six focused primary sources support the disputed feature/storage boundaries. Package configuration and catalog/media metadata were compared where relevant. No claim is made that every app, installed version, licence, model, phone, browser, server, account or household integration was operated or tested.",
+    "Verify remains for authorized document context/model access, Duplicati source/destination/job/restore, Koodo routing and voice, tablet export destination, Logseq graph location, calendar clients, vault sharing, IP-camera recording and programmed NFC completion. These are not findings that the products cannot perform their supported tasks.",
+    "The reviewed cost-reference.json lists 126.4 m² and includes the roughly 30 m² l1/Core Hall. The house and unit helper identify that as the separate building circulation bay; the private indoor flat rectangles total about 96.4 m². This packet concern was sent to the parent without editing shared data. Upper flat and landing are already excluded. Any parent reconciliation supersedes that reviewed figure; no replacement monetary valuation was invented.",
+    "Existing alternative-to service mappings were assessed only for the depicted tasks. The Hub-app $0 UI badge is not a claim that hardware, storage, online voices, model providers or every optional feature are free. No saving figure, legal enforceability claim, inferred cultural biography or automatic bank payment was introduced.",
+    "Keep is an editorial judgment on the stated premise. Captured cards, resolved anchors and sample app screenshots do not certify geometry, live applications, configured storage, physical props, release readiness or audiovisual performance."
+  ]
+}

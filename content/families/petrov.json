@@ -25,14 +25,8 @@
       "colour": "chart-1",
       "archetype": "organiser",
       "companion": {
-        "name": "Nettle",
         "runtime": "Hermes",
         "job": "Drafts Elena’s weekly status note from the points she types.",
-        "personality": [
-          "calm",
-          "exact",
-          "patient"
-        ],
         "voice": "v-clear-f",
         "memory": true,
         "limits": "Drafts only. Elena reads and sends every note herself."
@@ -47,14 +41,8 @@
       "colour": "chart-2",
       "archetype": "host",
       "companion": {
-        "name": "Barley",
         "runtime": "Hermes",
         "job": "Drafts Nikolai’s shopping list from the week’s meal plan.",
-        "personality": [
-          "warm",
-          "playful",
-          "steady"
-        ],
         "voice": "v-steady-m",
         "memory": false,
         "limits": "Drafts the list only. Nikolai reads it and does the shopping."
@@ -217,7 +205,7 @@
       "popup": {
         "kind": "phone",
         "title": "The family picks the first apps",
-        "body": "In the Companion Hub store, Elena picks Hermes, and the family names its agents Nettle and Barley. Nikolai adds KitchenOwl and Nextcloud.",
+        "body": "In the Companion Hub store, Elena picks Hermes. Nikolai adds KitchenOwl and Nextcloud for the family’s lists and files.",
         "note": "Installing apps uses the internet.",
         "phone": {
           "header": "Companion Hub",
@@ -248,13 +236,13 @@
         "framing": "medium"
       },
       "popup": {
-        "title": "Nettle says hello",
-        "body": "At the kitchen counter, Elena messages the agent she named Nettle. The reply comes from the Core.",
+        "title": "Elena tries the agent",
+        "body": "At the kitchen counter, Elena messages the agent on the Core. She reads its reply.",
         "note": "Messages pass through the chat service you choose."
       },
       "say": {
         "speaker": "elena",
-        "text": "Hello, Elena. I am Nettle. Where shall we begin?"
+        "text": "Hello, Elena. What would you like to draft?"
       },
       "film": true
     },
@@ -358,7 +346,7 @@
       },
       "popup": {
         "title": "A shopping list before breakfast",
-        "body": "While Mila’s porridge cools, Nikolai sends Barley the week’s meals. Barley drafts a shopping list using the Core’s local model. Nikolai checks it before adding it to KitchenOwl.",
+        "body": "While Mila’s porridge cools, Nikolai sends the agent this week’s meals. He checks its draft, then adds the shopping list to KitchenOwl.",
         "chips": [
           "Hermes"
         ],
@@ -464,7 +452,7 @@
         ]
       },
       "service": "google-drive",
-      "capability": "scan and file your paperwork; it reads every page, tags it and makes it searchable",
+      "capability": "file scanned paperwork with OCR, tags and search",
       "anchor": {
         "role": "couch",
         "room": "office",
@@ -525,7 +513,7 @@
       },
       "popup": {
         "title": "Elena checks the weekly update",
-        "body": "Elena types five points at her loft desk. With Companion Memory connected, Nettle drafts the weekly update. Elena reads it and sends it herself.",
+        "body": "Elena types five points at her loft desk. With Companion Memory connected, the agent drafts the weekly update. Elena reads it and sends it herself.",
         "chips": [
           "Hermes"
         ],
@@ -546,7 +534,7 @@
         ]
       },
       "service": "dropbox",
-      "capability": "your files, calendar and contacts on your own Core, synced to your devices",
+      "capability": "store files on your Core, with calendar sharing and device sync configured separately",
       "anchor": {
         "role": "desk",
         "room": "office",
@@ -585,7 +573,7 @@
         ]
       },
       "service": "icloud",
-      "capability": "your files, calendar and contacts on your own Core, synced to your devices",
+      "capability": "store files on your Core, with calendar sharing and device sync configured separately",
       "anchor": {
         "role": "couch",
         "room": "living",
@@ -604,11 +592,12 @@
       },
       "popup": {
         "title": "Story hour reaches Elena’s phone",
-        "body": "Beside Mila on the sofa, Nikolai puts Saturday’s story hour into the family calendar. Nextcloud serves it from the Core, so Elena’s phone shows it too.",
+        "body": "Beside Mila on the sofa, Nikolai adds Saturday’s story hour to their shared Nextcloud calendar. Elena’s connected phone shows it too.",
         "chips": [
           "Nextcloud",
           "alternative to iCloud"
-        ]
+        ],
+        "note": "Requires the Calendar app, sharing and a connected phone calendar."
       }
     },
     {
@@ -663,7 +652,7 @@
         ]
       },
       "service": "rocket-money",
-      "capability": "track every subscription you pay for and get a reminder before it renews",
+      "capability": "track subscriptions you enter and send reminders through configured notification channels",
       "anchor": {
         "role": "fireplace",
         "room": "living",
@@ -687,11 +676,12 @@
       },
       "popup": {
         "title": "Elena catches a trial before renewal",
-        "body": "A streaming trial is about to renew, and Wallos on the Core has already reminded Elena. By the fireplace, Elena cancels the trial on the provider’s site.",
+        "body": "Wallos reminds Elena about a streaming trial she recorded. By the fireplace, she checks the renewal date and cancels on the provider’s site.",
         "chips": [
           "Wallos",
           "alternative to Rocket Money"
-        ]
+        ],
+        "note": "Reminders use the notification channel she has configured."
       }
     },
     {
@@ -707,7 +697,7 @@
         ]
       },
       "service": "plex",
-      "capability": "stream your own movies, shows and music to every screen in the house",
+      "capability": "stream your own movies, shows and music to compatible players",
       "anchor": {
         "role": "tv",
         "fallback": [
@@ -763,11 +753,12 @@
       },
       "popup": {
         "title": "Mila drums along to old songs",
-        "body": "Nikolai plays songs from old family tapes through mStream on the Core. Elena’s grandmother sings. Mila drums along on the toy box.",
+        "body": "Nikolai plays digitized songs from old family tapes in mStream. Elena’s grandmother sings, and Mila drums along on the toy box.",
         "chips": [
           "mStream",
           "alternative to Spotify"
-        ]
+        ],
+        "note": "The digitized recordings are already in mStream’s music folder."
       }
     },
     {
@@ -783,7 +774,7 @@
         ]
       },
       "service": "google-home",
-      "capability": "control and automate your smart home from one place, locally, without a cloud account",
+      "capability": "control compatible smart devices through configured local integrations",
       "anchor": {
         "role": "crib",
         "fallback": [
@@ -804,7 +795,8 @@
         "chips": [
           "Home Assistant",
           "alternative to Google Home"
-        ]
+        ],
+        "note": "Requires a compatible dimmable light and a configured local integration."
       },
       "film": true
     },
@@ -854,7 +846,7 @@
         ]
       },
       "service": "evernote",
-      "capability": "take notes and keep to-dos that sync across your devices through your own server",
+      "capability": "sync notes and to-dos between compatible clients through your own server",
       "anchor": {
         "role": "deck",
         "fallback": [
@@ -897,19 +889,19 @@
     }
   ],
   "closing": {
-    "body": "Your lists, photos and paperwork can sit on a Companion Core at home. Pick your first apps in the Companion Hub store.",
+    "body": "Keep your family’s lists, photos and paperwork close to home. See how Companion Core can fit into your day.",
     "cta": {
       "label": "See Companion Core",
       "url": "https://ci.computer/core"
     }
   },
   "notes": [
-    "Elena’s loft beats anchor on the one writing desk, the sofa, the daybed and the room (couch nth 0 and 1 narrowed to office). living-vault uses the real writing desk in the main-floor living room. No bookshelf or laptop item is named.",
-    "Mila is a baby with no archetype or companion. nursery-songs carries her: she drums on the toy box while Nikolai plays the old tape songs.",
+    "Elena’s loft beats use the writing desk, sofa and daybed (couch nth 0 and 1 narrowed to office). living-vault also resolves to the captured loft desk; its caption cues the return. No bookshelf or laptop item is named.",
+    "Mila has no archetype or companion. In nursery-songs, Nikolai plays digitized family tape recordings already in mStream’s music folder; Mila drums on the toy box.",
     "First Companion Memory mention is loft-nettle (a film beat). ftue-pick names no Memory.",
     "No small-business beats: the household has no business. Wallos, Nextcloud, Paperless-ngx, VaultWarden and Joplin Server chips use the catalog replaces names only.",
-    "Hermes beats name who sends: Elena reads the weekly note and sends it herself; Barley drafts a shopping list and Nikolai does the shopping. No agent contacts a third party. Filed papers are the family’s own; no employer files.",
-    "Home Assistant runs the nap scene from the Core and needs no cloud account of its own; the beat says nothing about the lamp’s own app. No Zigbee claim.",
+    "Hermes drafts from the meals or points supplied. Nikolai checks and adds the list; Elena reads and sends her note. No agent contacts a third party. Filed papers are the family’s own; no employer files.",
+    "The nap scene requires a compatible dimmable lamp and configured local integration. Home Assistant needs no cloud account of its own; the lamp’s service is separate. No Zigbee claim.",
     "The tv-stand is on the garden-level family room, so living-film says the family room downstairs. The fireplace and writing desk are in the main-floor living room; the crib and toy box are in the nursery."
   ]
 }

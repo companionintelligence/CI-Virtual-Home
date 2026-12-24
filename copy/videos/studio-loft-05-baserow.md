@@ -9,20 +9,20 @@ Alternative to Airtable · Shots shelf-playbook → bar-plan
 ## On screen
 
 - **Hook** ✎ How many blue prints are left?
-- **Subject** ✎ Edition stock
+- **Subject** ✎ Ximena's edition log
 - **Beat 1** ✎ 20 printed
 - **Beat 2** ✎ 17 sold
 - **Beat 3** ✎ 3 left
-- **Payoff** ✎ Track the edition on your own server.
+- **Payoff** ✎ Zaid enters Ximena's counts: three prints left.
 - **[Button](../shared.md#download-hub-f9728470)** Download Hub
 
 https://ci.computer/download
 
 ## Voiceover
 
-- **0.63s** ✎ Twenty prints. Seventeen sold.
-- **3.07s** ✎ Zaid moved the log from Airtable to Baserow.
-- **6.13s** ✎ His server shows three left.
+- **0.63s** ✎ How many blue prints?
+- **3.07s** ✎ Baserow, their Airtable alternative: twenty printed, seventeen sold.
+- **6.13s** ✎ Zaid enters the counts. Three left.
 - **[9.49s](../shared.md#signoff-text)** UnCloud your life.
 
 ## Sound captions
@@ -34,7 +34,7 @@ https://ci.computer/download
 Draft for a cut with synthetic narration. Check the destination and voice credit against the final video.
 
 - **Post** How many blue prints are left?
-- **Post** ✎ Twenty blue prints, seventeen sold. The studio has three left. Zaid moved the edition log from Airtable to Baserow on the studio’s server.
+- **Post** ✎ Between client campaigns, Zaid helps Ximena maintain her edition log in Baserow, an Airtable alternative for this table. He enters her counts: 20 blue prints, 17 sold, 3 left.
 - **[Post](../shared.md#companion-hub-lists-the-app-at-0-other-520cfa0a)** Companion Hub lists the app at $0. Other costs can apply. Check the privacy label.
 - **[Post](../shared.md#uncloud-your-life-compare-alternatives-9f5b6814)** UnCloud your life. Compare alternatives https://hub.ci.computer/store?category=alternatives
 - **Post** Try the interactive scene https://homes.ci.computer/s/baserow

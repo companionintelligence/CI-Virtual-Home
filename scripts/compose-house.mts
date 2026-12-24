@@ -79,12 +79,12 @@ const keepsPiece = (it: any) => KEEP.has(it.type) || (opt('keep') !== 'none' && 
 
 // ---- the dress phase alone: strip, then (--dress) dress, and write
 if (DRESS || UNDRESS) {
-  // A locked layout can have hand-placed props in the default bake. Only replay
+  // A reviewed art layout can retain hand-placed props in the default bake. Only replay
   // an edit against the exact hosts and recipe output it was reviewed on.
   const edits = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'dress-adjustments.json'), 'utf8'))[spec.id];
   function adjusted(room: any, key: string, generated: any[]) {
     const edit = edits?.[key];
-    if (!edit || !room.lock || (level ?? room.dress?.level ?? 0.5) !== 0.5) return generated;
+    if (!edit || (!room.lock && edit.artLayout !== 1) || (level ?? room.dress?.level ?? 0.5) !== 0.5) return generated;
     const input = createHash('sha256').update(JSON.stringify([room.bounds, room.items, generated])).digest('hex').slice(0, 24);
     if (input !== edit.input) {
       console.warn(`${spec.id}/${key}: layout or recipe changed, skipping dress adjustments. Review before publishing.`);

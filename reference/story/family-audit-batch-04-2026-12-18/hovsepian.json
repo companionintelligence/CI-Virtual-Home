@@ -1,0 +1,601 @@
+{
+  "family": "hovsepian",
+  "home": "Twin Gable House",
+  "sourceHome": "bghouse-olcia",
+  "overview": "The 24-stop tour gives Araxi a credible newsletter routine, Hagop distinct work for his two clients, and eleven-year-old Nare reading, shopping-list and quiz participation with her grandparents. Most premises fit their people and rooms. Copy changes should remove agent personas, carry the chat-service qualification into the standalone newsletter cut, scope backup and device claims, clarify translation checking, align the closing with its configured Core CTA, and refresh two stale author notes. Configuration questions remain Verify. The bedroom science question and its narrated offscreen experiment are sound; absent people or experiment props are not defects.",
+  "strengths": [
+    "Araxi’s retired-teacher and newsletter roles support notices, sponsor notes and paperwork. Helping with an invoice is a plausible shared task; it does not require inventing a bookkeeping profession.",
+    "Hagop’s repositories, hours, progress notes and release cards fit the established retired developer with two consulting clients. Kimai-to-Grist-to-LibreOffice actions are human comparisons and transcription, not asserted integrations.",
+    "The draft-only jobs and limits are already bounded: Araxi reads and sends the newsletter; Hagop adds a missing date and sends his note. Preserve these human checks.",
+    "Nare’s family quiz, reading beside Hagop, ingredient request and Spanish pen-pal letter are age-appropriate. No cultural or language biography needs to be inferred.",
+    "Both contact sheets support the Study Core desk, sofa, kitchen island/fridge, Family Room loveseat/shelf/TV, guest bed and driveway. Digital work can be narrated from these rooms without rendering people or their handheld devices.",
+    "The Friday, after-school, month-end, Saturday and remembered-Tuesday examples form a collection of household routines, not one continuous chronological day. No current family.day array or profile.bio fields are authored.",
+    "All ten derived plans retain fictional/scripted/stylised disclosures. Per-part notes and chips were inspected directly; qualifications were not presumed absent from the renderer."
+  ],
+  "sources": [
+    {
+      "label": "Duplicati: Docker configuration and host-file access",
+      "url": "https://docs.duplicati.com/platform-specific-guides/using-duplicati-from-docker",
+      "verifies": "The official image persists server state in /data; host source files need access through mounts. This supports a configurable backup task, not proof that this Hub installation can see Jellyfin films or a separate disk."
+    },
+    {
+      "label": "Razzia: upstream README and manager/player workflow",
+      "url": "https://github.com/Ralex91/Razzia/blob/main/README.md",
+      "verifies": "Self-hosted quizzes suit small events; a manager hosts and players join using a room code. Current documentation uses MANAGER_PASSWORD. The Hub wrapper instead seeds managerPassword in game.json, so pinned-version compatibility remains untested rather than established as broken."
+    },
+    {
+      "label": "Baikal: CalDAV/CardDAV server and compatible clients",
+      "url": "https://sabre.io/baikal/",
+      "verifies": "Baikal is a calendar/contact server with administrative UI and compatible client applications. It supports the shared-calendar premise, but does not establish that both fictional phones are configured or that invitations are delivered."
+    },
+    {
+      "label": "LibreTranslate: supported language pairs",
+      "url": "https://docs.libretranslate.com/guides/supported_languages/",
+      "verifies": "English-to-Spanish and Spanish-to-English translation models are listed. Translation comparison is supported; grammatical correctness or a successful installed-model session is not established."
+    },
+    {
+      "label": "Frigate: camera input and recording setup",
+      "url": "https://docs.frigate.video/guides/getting_started/",
+      "verifies": "Camera streams and recording must be configured. A retained recording can be reviewed by a person; this does not prove Tuesday’s footage exists, that a recycling lorry is automatically identified, or that a camera is included."
+    },
+    {
+      "label": "BookLore: library reader, imports and external metadata",
+      "url": "https://github.com/booklore-app/booklore",
+      "verifies": "BookLore supports imported book files and browser reading, with covers and metadata obtained from external providers. This fits reading a prepared class novel without establishing Kindle-library migration or wholly offline metadata."
+    },
+    {
+      "label": "Open WebUI: local and cloud provider connections",
+      "url": "https://docs.openwebui.com/getting-started/quick-start/connect-a-provider/",
+      "verifies": "The interface can connect to local model servers or cloud providers. Local use is plausible and supported by the Hub inference wiring inspected here; a particular model, answer, provider selection or experiment was not tested."
+    }
+  ],
+  "findings": [
+    {
+      "id": "hovsepian-01",
+      "priority": "P1",
+      "location": "members[].companion; ftue-hello; office-newsletter; living-walnut; derived scene 06 and film greeting",
+      "issue": "Source still assigns Saffron and Walnut personal identities and personality traits. The greeting includes a naming backstory and spoken self-identification. Generic Agent labels in current UI do not remove these authored identities.",
+      "recommendation": "Remove both companion name and personality keys, naming backstory and personal-agent references in captions/dialogue. Use the agent or the actual product name Hermes. Keep human names, operational jobs/limits, runtime/voice/memory, IDs and approval handoffs; leave living-walnut as a stable beat ID.",
+      "evidence": [
+        "content/families/hovsepian.json:28",
+        "content/families/hovsepian.json:31",
+        "content/families/hovsepian.json:50",
+        "content/families/hovsepian.json:53",
+        "content/families/hovsepian.json:255",
+        "content/families/hovsepian.json:261",
+        "content/families/hovsepian.json:327",
+        "content/families/hovsepian.json:624",
+        "reference/story/family-audit-batch-04-2026-12-18/script-snapshot.json:749"
+      ]
+    },
+    {
+      "id": "hovsepian-02",
+      "priority": "P2",
+      "location": "office-newsletter; living-walnut; standalone newsletter scene; author note on first-Hermes disclosure",
+      "issue": "The full tour discloses chat-service transit at ftue-hello. Scene 06 contains only office-newsletter, with note:null and agent attribution at the end; it cannot inherit the earlier transit note. Hub local inference support does not make the messaging channel local.",
+      "recommendation": "Retain the local-model premise and manual notice/client-point inputs. Put the concise chat-service qualification on the repeated Hermes task beats so the standalone newsletter cut carries it. Preserve the first-run disclosure and human review/send lines; avoid broader privacy or external-service price promises.",
+      "evidence": [
+        "content/families/hovsepian.json:257",
+        "content/families/hovsepian.json:327",
+        "content/families/hovsepian.json:624",
+        "content/families/hovsepian.json:929",
+        "reference/story/family-audit-batch-04-2026-12-18/script-snapshot.json:754",
+        "../CI-Marketplace/apps/ci-hermes/config.json:29",
+        "../CI-Marketplace/apps/ci-hermes/config.json:63"
+      ]
+    },
+    {
+      "id": "hovsepian-03",
+      "priority": "P2",
+      "location": "living-archive.popup.body and capability; backup assumptions",
+      "issue": "The caption states that Duplicati backs up finished films to a separate disk beside the Core. The inspected package mounts only its /data state, and its README explicitly leaves other source paths and destinations unwired. No backup job, disk mount, encryption choice or restore was verified. This is an unverified setup, not a Duplicati failure.",
+      "recommendation": "Keep Hagop’s wish for a second copy of the digitised films. Use a planning or conditional backup action until selected films and a separate local destination are accessible. Scope encryption to the configured backup job. Record source/destination access and a restore check in concise author notes; do not promise a visible disk or default cross-app access.",
+      "evidence": [
+        "content/families/hovsepian.json:726",
+        "content/families/hovsepian.json:745",
+        "../CI-Marketplace/apps/duplicati/docker-compose.json:12",
+        "../CI-Marketplace/apps/duplicati/README.md:51",
+        "../CI-Marketplace/apps/duplicati/README.md:62",
+        "/home/liam/Desktop/Featured family script review/Batch 04 - 2026-12-18/screenshots/hovsepian/frames.json:1455"
+      ]
+    },
+    {
+      "id": "hovsepian-04",
+      "priority": "P2",
+      "location": "nare-letter.popup.body",
+      "issue": "Checking a few sentences after writing in Spanish is ambiguous: it can suggest proofreading or grammatical validation. The app supplies machine translation, and the declared package includes English and Spanish. No unsupported-language contradiction was found.",
+      "recommendation": "Make the action a comparison with an English translation before Nare chooses her wording. Keep the existing Spanish pen pal, room, app and model-download disclosure. Do not invent fluency, family heritage or a grammar guarantee.",
+      "evidence": [
+        "content/families/hovsepian.json:855",
+        "content/families/hovsepian.json:860",
+        "../CI-Marketplace/apps/libretranslate/docker-compose.json:26"
+      ]
+    },
+    {
+      "id": "hovsepian-05",
+      "priority": "P2",
+      "location": "kitchen-dinners: Baikal server versus phone calendar clients",
+      "issue": "The dinner-planning purpose fits. Both-phone syncing is possible through configured CalDAV clients, but the package supplies the server, not the phones’ calendar front ends. The current beat only checks a calendar; it does not claim invitation creation, email delivery or automatic acceptance.",
+      "recommendation": "Name the calendar app as the place Araxi checks the shared schedule, with Baikal providing sync. Keep any configuration qualification in a short note about connected clients on both phones. Retain the dinner/call motivation and do not add an invitation workflow or change app metadata.",
+      "evidence": [
+        "content/families/hovsepian.json:423",
+        "content/families/hovsepian.json:438",
+        "../CI-Marketplace/apps/baikal/config.json:9",
+        "../CI-Marketplace/apps/baikal/docker-compose.json:42",
+        "reference/story/family-audit-batch-04-2026-12-18/script-snapshot.json:807"
+      ]
+    },
+    {
+      "id": "hovsepian-06",
+      "priority": "P2",
+      "location": "garden-drive; IP-camera author note",
+      "issue": "The task sensibly asks Hagop to inspect footage himself. The author note assumes an owned IP camera, but not enabled recording or retention of Tuesday’s footage. The driveway capture shows a place, not a camera feed or proof of a past event.",
+      "recommendation": "Keep the shared recollection and Hagop’s human check. Frame the check around available retained driveway footage; add a concise author note covering compatible camera input, recording and retention. Preserve that the camera is not included. Do not promise automatic lorry recognition or remote access.",
+      "evidence": [
+        "content/families/hovsepian.json:891",
+        "content/families/hovsepian.json:930",
+        "../CI-Marketplace/apps/frigate/docker-compose.json:11",
+        "../CI-Marketplace/apps/frigate/config.json:9",
+        "/home/liam/Desktop/Featured family script review/Batch 04 - 2026-12-18/screenshots/hovsepian/frames.json:1779"
+      ]
+    },
+    {
+      "id": "hovsepian-07",
+      "priority": "P2",
+      "location": "closing.body versus closing.cta and character-ad CTA",
+      "issue": "The body invites visitors to browse the Hub store and pick apps, while the configured story CTA and all three character ads say See Companion Core and link to /core. Shared UI also supplies alternatives/download links, but those do not change the source CTA or the ads’ configured destination.",
+      "recommendation": "End with a concise invitation to explore Companion Core for the household tasks just shown. Preserve the existing Core CTA label/URL and shared controls. Keep the engine-added signoff out of authored closing text.",
+      "evidence": [
+        "content/families/hovsepian.json:919",
+        "content/families/hovsepian.json:921",
+        "assets/story/popup.ts:727",
+        "assets/story/film/cut/plan.ts:318",
+        "content/story/ads.json:2900",
+        "content/story/ads.json:2980",
+        "content/story/ads.json:3060"
+      ]
+    },
+    {
+      "id": "hovsepian-08",
+      "priority": "P3",
+      "location": "author notes: Guest Bedroom inventory and BookLore caption description",
+      "issue": "One note says the Guest Bedroom contains a bed and chest only, although the house and captures include lamps/decor/plant. Another says nare-reads states that books sit on the Core; the actual caption says Nare opens her class novel. These are stale author notes, not additional rendered narration.",
+      "recommendation": "Update the notes to match the furnished room and actual reading line. Retain the useful no-extra-desk/screen guidance and BookLore’s external-metadata caveat. Keep a prepared supported book file as an assumption rather than implying transfer of a purchased Kindle library.",
+      "evidence": [
+        "content/families/hovsepian.json:593",
+        "content/families/hovsepian.json:928",
+        "content/families/hovsepian.json:931",
+        "content/houses/bghouse-olcia.json:970",
+        "content/houses/bghouse-olcia.json:1008",
+        "/home/liam/Desktop/Featured family script review/Batch 04 - 2026-12-18/screenshots/hovsepian/frames.json:1617"
+      ]
+    },
+    {
+      "id": "hovsepian-09",
+      "priority": "P2",
+      "location": "living-tapes.capability and TV playback assumptions",
+      "issue": "The hidden capability text promises streaming to every screen in the house. The rendered caption is narrower and correctly names digitised family files and the visible Family Room TV. A modelled TV and blank-screen capture do not establish a compatible Jellyfin client or configured playback.",
+      "recommendation": "Scope capability prose to owned media on compatible devices. Preserve the warm Saturday selection and digitisation prerequisite. Note a loaded media library and compatible TV client as setup to verify; do not imply Jellyfin digitises tapes or that playback has been demonstrated.",
+      "evidence": [
+        "content/families/hovsepian.json:686",
+        "content/families/hovsepian.json:705",
+        "content/families/hovsepian.json:930",
+        "../CI-Marketplace/apps/jellyfin/docker-compose.json:1",
+        "content/houses/bghouse-olcia.json:811",
+        "/home/liam/Desktop/Featured family script review/Batch 04 - 2026-12-18/screenshots/hovsepian/frames.json:1374"
+      ]
+    }
+  ],
+  "stops": [
+    {
+      "id": "ftue-delivery",
+      "verdict": "Keep",
+      "characterFit": "Hagop carries the parcel while Nare helps with doors; the shared setup is warm and age-appropriate.",
+      "appFit": "Core delivery is setup, not a third-party app operation.",
+      "sceneFit": "The raised entry and long stair fit the house/plan; the first frame faces the doorway.",
+      "issue": "No confirmed editorial contradiction. Offscreen fictional people need not be rendered.",
+      "recommendation": "Keep the named family participation and stair-based arrival.",
+      "findings": []
+    },
+    {
+      "id": "ftue-unbox",
+      "verdict": "Keep",
+      "characterFit": "Araxi and Nare share a simple unpacking task.",
+      "appFit": "Product contents are authored setup copy, not independently certified hardware contents in this review.",
+      "sceneFit": "Sheets show the Core on its own Study desk with a monitor; there is no need for a second desk.",
+      "issue": "The listed loose accessories are narrated, not demonstrated by the capture.",
+      "recommendation": "Keep the unpacking action; retain product-content verification with the parent’s source checks.",
+      "findings": []
+    },
+    {
+      "id": "ftue-plug-in",
+      "verdict": "Keep",
+      "characterFit": "Hagop plugs in and Nare presses the button under his supervision.",
+      "appFit": "Core onboarding premise; no third-party integration is asserted.",
+      "sceneFit": "Both sheets show the Core on its Study desk. The capture does not establish electrical/network behavior.",
+      "issue": "No attribution issue: First run is the phase label, and setup can name people without member attribution.",
+      "recommendation": "Keep the named setup actions and existing wake emphasis.",
+      "findings": []
+    },
+    {
+      "id": "ftue-join",
+      "verdict": "Keep",
+      "characterFit": "Hagop’s phone setup fits the established retired developer.",
+      "appFit": "The phone rows describe network selection rather than app operation.",
+      "sceneFit": "Core/desk framing fits the Study; no rendered phone or person is required.",
+      "issue": "A scripted phone panel is not a real Wi-Fi connection test.",
+      "recommendation": "Keep the phone sequence and controls.",
+      "findings": []
+    },
+    {
+      "id": "ftue-pick",
+      "verdict": "Keep",
+      "characterFit": "Araxi chooses tools for newsletter notes; Hagop chooses repository hosting.",
+      "appFit": "Hermes, Joplin Server and Forgejo fit the later routines. Separate client/account setup is not completed by picking a server app.",
+      "sceneFit": "The Core desk is visible. The phone card is interface copy, not store installation evidence.",
+      "issue": "The internet-install note is present. First-run named actions are valid despite the phase header.",
+      "recommendation": "Keep the choices and sacred install disclosure; do not imply all clients and accounts are ready merely from selection.",
+      "findings": []
+    },
+    {
+      "id": "ftue-hello",
+      "verdict": "Revise",
+      "characterFit": "Araxi initiating the conversation fits; the invented agent identity/backstory is unnecessary.",
+      "appFit": "Hermes messaging and local inference are supported by package wiring; chosen chat transit is already disclosed.",
+      "sceneFit": "Core framing fits. A generic agent badge does not neutralise the personal name in caption or scripted dialogue.",
+      "issue": "Named persona in title/body/say; included in the selected film.",
+      "recommendation": "Use an unnamed greeting and functional agent wording. Preserve Araxi, the chat-service note, speaker/approval IDs and dialogue control.",
+      "findings": [
+        "hovsepian-01"
+      ]
+    },
+    {
+      "id": "office-notes",
+      "verdict": "Keep",
+      "characterFit": "A newsletter sponsor’s changed booking is directly relevant to Araxi’s role.",
+      "appFit": "The caption correctly separates updating a note on a client device from Joplin Server syncing it. The server is not the note editor.",
+      "sceneFit": "Full desktop 07 shows the Study sofa/chair group; no laptop is visible. Narrated laptop use is plausible and does not require a new prop.",
+      "issue": "No app-role contradiction or blanket privacy claim. The configured Joplin client/server connection was not tested.",
+      "recommendation": "Keep the booking note. If clarifying copy, say the note is edited in the Joplin app and synced through Joplin Server; do not portray its admin page as the editor.",
+      "findings": []
+    },
+    {
+      "id": "office-newsletter",
+      "verdict": "Revise",
+      "characterFit": "Five public notices and checking sponsor names fit Araxi’s newsletter work.",
+      "appFit": "Hermes drafts from points Araxi supplies; there is no asserted direct retrieval from Joplin or automatic newsletter sending.",
+      "sceneFit": "Study room framing supports the task without a second desk or visible person.",
+      "issue": "Named agent remains; the isolated newsletter cut lacks the earlier chat-service transit note.",
+      "recommendation": "Use the unnamed agent, retain public input and Araxi’s final checks/send, and carry a concise transit note on this task beat.",
+      "findings": [
+        "hovsepian-01",
+        "hovsepian-02"
+      ]
+    },
+    {
+      "id": "office-contract",
+      "verdict": "Keep",
+      "characterFit": "Araxi finding a renewal date for Hagop is plausible household support, without inventing a new occupation.",
+      "appFit": "Paperless-ngx fits searching uploaded scans. Moving documents does not inherently claim an automatic Google Drive connector.",
+      "sceneFit": "Core/Study framing and calling between the two levels are coherent.",
+      "issue": "No confirmed contradiction. Searchable scans are an authored premise, not a demonstrated search or OCR guarantee.",
+      "recommendation": "Keep the manual search and call-back; make reading the date in the source scan clear if tightening the line.",
+      "findings": []
+    },
+    {
+      "id": "office-invoice",
+      "verdict": "Keep",
+      "characterFit": "Araxi helping with the month-end invoice connects naturally to Hagop’s recorded consulting hours.",
+      "appFit": "Kimai hours are manually taken into LibreOffice. The package serves LibreOffice through a browser and persists documents under its mounted /config; no automatic connector is claimed.",
+      "sceneFit": "Study sofa framing is plausible for narrated browser work; no extra desk is required.",
+      "issue": "No invented savings figure or integration. Saving to the persistent location is a setup/use assumption, not capture evidence.",
+      "recommendation": "Keep the human transcription and invoice. Preserve Kimai as a declared with app and keep the save action deliberate.",
+      "findings": []
+    },
+    {
+      "id": "kitchen-dinners",
+      "verdict": "Verify",
+      "characterFit": "Planning dinner around Hagop’s last call is concrete shared care.",
+      "appFit": "Baikal serves CalDAV; calendar clients on both phones must be connected. No invitation process is present.",
+      "sceneFit": "The visible kitchen island/counter fits checking a schedule.",
+      "issue": "Two-phone sync is plausible but unverified; avoid presenting the server’s admin UI as the family calendar.",
+      "recommendation": "Use calendar-client wording with Baikal sync and a concise setup qualification. Keep the six-o’clock dinner purpose.",
+      "findings": [
+        "hovsepian-05"
+      ]
+    },
+    {
+      "id": "kitchen-pudding",
+      "verdict": "Keep",
+      "characterFit": "Nare requests an ingredient and Hagop shops; this is an appropriate contribution at eleven.",
+      "appFit": "HomeHub’s shared shopping list fits the narrow Cozi comparison.",
+      "sceneFit": "Fridge/counter framing fits an ingredient-list check.",
+      "issue": "No claimed supermarket ordering, recipe import or new household biography.",
+      "recommendation": "Keep the apricot request and human shopping handoff.",
+      "findings": []
+    },
+    {
+      "id": "living-repo",
+      "verdict": "Keep",
+      "characterFit": "Hagop’s client reporting scripts fit his developer work.",
+      "appFit": "Forgejo is suitable for saving/pushing Git source. The line does not need to mean the client receives code automatically.",
+      "sceneFit": "The Family Room loveseat is visible, with the Study Core upstairs.",
+      "issue": "A repository push is a development checkpoint; client access or delivery has not been established.",
+      "recommendation": "Keep the client motivation and push. Avoid expanding it into automatic delivery or public repository access.",
+      "findings": []
+    },
+    {
+      "id": "living-hours",
+      "verdict": "Keep",
+      "characterFit": "Recording one client hour and comparing an estimate fit Hagop; Araxi’s invoice action connects the two people.",
+      "appFit": "Kimai tracks time and Grist holds the estimate. He compares them himself; no sync connector is claimed.",
+      "sceneFit": "The shelf/room close view is contextual, not a spreadsheet demonstration.",
+      "issue": "The month-end invoice earlier and an hour logged here are separate routine examples, not a confirmed time-order contradiction.",
+      "recommendation": "Keep the manual comparison and subsequent invoice handoff; preserve declared apps and task-local Airtable comparison.",
+      "findings": []
+    },
+    {
+      "id": "nare-reads",
+      "verdict": "Keep",
+      "characterFit": "Reading a class novel beside Hagop fits Nare’s age and the loving household.",
+      "appFit": "BookLore supports a prepared imported book and browser reading. External metadata fetching remains a separate caveat.",
+      "sceneFit": "The loveseat is visible in both sheets; offscreen readers and device use are valid narration.",
+      "issue": "The reading line itself is sound. Only the author note misdescribes its text.",
+      "recommendation": "Keep the shared reading. Correct the note, preserve the external-metadata qualification, and avoid implying Kindle purchases automatically transfer.",
+      "findings": [
+        "hovsepian-08"
+      ]
+    },
+    {
+      "id": "living-walnut",
+      "verdict": "Revise",
+      "characterFit": "Hagop supplies client points, adds a missing date and sends the note himself; these are strong human checks.",
+      "appFit": "Hermes drafting from a message fits. Local inference is supported, while message transit uses the configured service.",
+      "sceneFit": "The Family Room wide view supports narrated work; no live app operation is shown.",
+      "issue": "Personal agent name remains in body; the repeated messaging task has no transit note of its own.",
+      "recommendation": "Use an unnamed agent and preserve the missing-date correction and Hagop’s send. Keep local/channel boundaries concise in the note.",
+      "findings": [
+        "hovsepian-01",
+        "hovsepian-02"
+      ]
+    },
+    {
+      "id": "living-release",
+      "verdict": "Keep",
+      "characterFit": "Tracking two clients’ distinct testing/release preferences fits the stated workload.",
+      "appFit": "Moving Kanban cards in Planka is plausible; no deployment automation is asserted.",
+      "sceneFit": "Shelf/Family Room framing is contextual and does not pretend to show a board.",
+      "issue": "The delayed Monday release can be a separate project example, not a contradiction with the noon scripts.",
+      "recommendation": "Keep the two client decisions and manual card movement.",
+      "findings": []
+    },
+    {
+      "id": "living-tapes",
+      "verdict": "Verify",
+      "characterFit": "Nare choosing Hagop’s digitised family holiday clip makes a warm shared Saturday routine.",
+      "appFit": "Jellyfin plays owned prepared media; the package has a media mount. TV-client compatibility and loaded library remain unverified.",
+      "sceneFit": "Full desktop 18 shows the actual Family Room wall TV and shelf; its blank screen is not a playback demonstration.",
+      "issue": "Rendered caption has the right owned-file boundary. The inherited hidden every-screen capability is too broad.",
+      "recommendation": "Retain the family clip selection. Scope capability to compatible devices and keep media/client prerequisites in concise notes.",
+      "findings": [
+        "hovsepian-09"
+      ]
+    },
+    {
+      "id": "living-archive",
+      "verdict": "Verify",
+      "characterFit": "Hagop wanting another copy after a damaged original is a concrete motivation.",
+      "appFit": "Duplicati can perform configured backups, but this package exposes only its own state by default.",
+      "sceneFit": "The view remains the Family Room loveseat; it does not establish a separate disk beside the upstairs Core.",
+      "issue": "Film access, local destination and backup-job/restore setup are unverified.",
+      "recommendation": "Use a planning or conditional action and qualify accessible sources/destination. Preserve the existing films and local-backup comparison.",
+      "findings": [
+        "hovsepian-03"
+      ]
+    },
+    {
+      "id": "nare-lookup",
+      "verdict": "Verify",
+      "characterFit": "A lighthouse quiz written by Nare for her grandparents is age-appropriate; hosting does not require a new biography.",
+      "appFit": "Razzia’s small-group manager/player workflow fits. The Hub entrypoint seeds legacy game.json credentials; current upstream documents an environment password. The pinned flow was not run.",
+      "sceneFit": "The guest bed/room is a plausible place to host digitally. Separate players can be offscreen in other rooms; no giant display is essential.",
+      "issue": "Prepared quiz, manager login and player joining remain installed-version questions, not a confirmed unsupported capability or broken package.",
+      "recommendation": "Keep the authored quiz and grandparents answering. Retain the one-manager-login note; verify the wrapper’s pinned flow and join process before stronger readiness claims.",
+      "findings": []
+    },
+    {
+      "id": "nare-fractions",
+      "verdict": "Keep",
+      "characterFit": "Araxi’s retired-teacher role and Nare’s science curiosity make the shared question and checking activity credible.",
+      "appFit": "Open WebUI can use the Core’s configured local model; manually recording in declared Obsidian does not claim integration or guaranteed correctness.",
+      "sceneFit": "Full desktop 21 and both sheets show the guest bed, chest/decor and plant. Digital discussion can occur here; the ice test can be a narrated offscreen action.",
+      "issue": "No confirmed scene contradiction. The caption does not call this a rendered demo or say the experiment occurs on the bed.",
+      "recommendation": "Keep the shared question, human checking and manual note. If a later edit needs clearer staging, frame the physical test as offscreen or later without adding props, controls or scenes.",
+      "findings": []
+    },
+    {
+      "id": "nare-letter",
+      "verdict": "Revise",
+      "characterFit": "The established Spanish pen-pal letter suits a learner; no heritage or fluency should be inferred.",
+      "appFit": "English/Spanish translation is supported; sentence checking needs an explicit translation purpose.",
+      "sceneFit": "The bed/room view supports writing or checking on a narrated device.",
+      "issue": "The present check wording can be mistaken for grammar validation; the download disclosure is already present.",
+      "recommendation": "Describe comparison with an English translation, retain Nare choosing wording and preserve the model-download note.",
+      "findings": [
+        "hovsepian-04"
+      ]
+    },
+    {
+      "id": "garden-drive",
+      "verdict": "Verify",
+      "characterFit": "A friendly disagreement about recycling and Hagop checking footage is a sound shared purpose.",
+      "appFit": "Frigate can review configured retained camera footage. He identifies the event; no specialist lorry detector is needed.",
+      "sceneFit": "Full desktop 23 and mobile show the driveway/car/entry, not a live or recorded feed. The camera may be offscreen.",
+      "issue": "Owned-camera assumption exists, but recording/retention for Tuesday is unverified.",
+      "recommendation": "Keep the human footage check conditional on available recording; retain camera-not-included and concise recording prerequisites.",
+      "findings": [
+        "hovsepian-06"
+      ]
+    },
+    {
+      "id": "outro-street",
+      "verdict": "Keep",
+      "characterFit": "Hagop’s holiday films and Nare’s quiz bring the two generations together.",
+      "appFit": "The recap repeats existing media and quiz premises without introducing another app.",
+      "sceneFit": "The exterior/street view closes the house tour coherently.",
+      "issue": "No attribution issue: outro can name family members. The separate closing CTA needs alignment, not this sound recap.",
+      "recommendation": "Keep the named family recap and film flag. Resolve closing.body separately.",
+      "findings": [
+        "hovsepian-07"
+      ]
+    }
+  ],
+  "videos": [
+    {
+      "number": 1,
+      "id": "hovsepian-scene-01-office-contract",
+      "verdict": "Keep",
+      "issue": "Manual contract search fits Araxi and the Core scene. Per-part note is null, with the correct task-specific Paperless/Google Drive chips; no additional integration is claimed.",
+      "recommendation": "Keep the source task and script disclosures. It is a 17.07-second estimated derived plan, not a verified search or independent voiced master.",
+      "findings": []
+    },
+    {
+      "number": 2,
+      "id": "hovsepian-scene-02-living-repo",
+      "verdict": "Keep",
+      "issue": "Developer/source-control fit is strong. The clip shows a local repository checkpoint; it does not establish client delivery.",
+      "recommendation": "Keep the push and client motivation with the existing download CTA. Avoid adding automatic sharing or offsite access claims.",
+      "findings": []
+    },
+    {
+      "number": 3,
+      "id": "hovsepian-scene-03-living-tapes",
+      "verdict": "Verify",
+      "issue": "The family media premise and visible TV fit; the clip does not prove compatible TV playback. It correctly names digitised files rather than tape conversion.",
+      "recommendation": "Retain the Saturday family selection, scope inherited capability, and carry media/client qualification from the revised source as appropriate. Preserve the Core CTA.",
+      "findings": [
+        "hovsepian-09"
+      ]
+    },
+    {
+      "number": 4,
+      "id": "hovsepian-scene-04-nare-lookup",
+      "verdict": "Verify",
+      "issue": "The single Razzia part correctly tells a family quiz with one app chip and no SaaS replacement claim. Prepared manager/player access is untested.",
+      "recommendation": "Keep Nare’s authored quiz and grandparents’ answers. Verify the pinned manager/join setup; do not turn this script into a claim of a recorded game.",
+      "findings": []
+    },
+    {
+      "number": 5,
+      "id": "hovsepian-scene-05-office-notes",
+      "verdict": "Keep",
+      "issue": "The caption makes Joplin Server the sync service, not the editor. A narrated laptop need not be modelled beside the visible sofa.",
+      "recommendation": "Keep the sponsor-note change; optionally clarify Joplin client wording without adding apps or controls. Preserve the task-local Evernote chips.",
+      "findings": []
+    },
+    {
+      "number": 6,
+      "id": "hovsepian-scene-06-office-newsletter",
+      "verdict": "Revise",
+      "issue": "The exact part names a personal agent and has note:null. End attribution names the software owners but does not supply the full tour’s earlier chat-transit qualification.",
+      "recommendation": "Use the unnamed agent, keep Araxi’s sponsor-name check/send, and attach the concise messaging note to the source beat for regeneration.",
+      "findings": [
+        "hovsepian-01",
+        "hovsepian-02"
+      ]
+    },
+    {
+      "number": 7,
+      "id": "hovsepian-scene-07-office-invoice",
+      "verdict": "Keep",
+      "issue": "Kimai-to-LibreOffice transcription and persistent saving are plausible. The exact two chips name LibreOffice and Microsoft Office; Kimai is already declared with metadata and named in text.",
+      "recommendation": "Keep the manual invoice action and two-chip comparison. Do not add a third chip or claim an automatic import.",
+      "findings": []
+    },
+    {
+      "number": 8,
+      "id": "hovsepian-scene-08-kitchen-dinners",
+      "verdict": "Verify",
+      "issue": "The part checks a shared calendar on phones. Baikal is the server; phone-client configuration has not been demonstrated. No invitation workflow is authored.",
+      "recommendation": "Clarify the calendar-client action and Baikal sync with concise configuration wording. Preserve dinner timing, declared app and download CTA.",
+      "findings": [
+        "hovsepian-05"
+      ]
+    },
+    {
+      "number": 9,
+      "id": "hovsepian-scene-09-kitchen-pudding",
+      "verdict": "Keep",
+      "issue": "The ingredient list and Hagop’s shop trip fit Nare, HomeHub and the kitchen/fridge view. The caption claims no online ordering.",
+      "recommendation": "Keep the simple family handoff, Cozi comparison and existing end disclosures.",
+      "findings": []
+    },
+    {
+      "number": 10,
+      "id": "hovsepian-scene-10-living-hours",
+      "verdict": "Keep",
+      "issue": "A human compares Kimai hours with a Grist estimate. Exact chips remain Grist/Airtable while Kimai is declared and named in the caption.",
+      "recommendation": "Keep this separate consulting example. Do not add a third chip or describe cross-app automatic syncing.",
+      "findings": []
+    }
+  ],
+  "derivedAds": [
+    {
+      "id": "hovsepian-araxi",
+      "verdict": "Keep",
+      "issue": "The ready manifest cut uses office-contract only: Araxi searches uploaded scans and calls a renewal date back. Its 17.07-second estimated timeline and accepted status are not app-operation evidence. The shared closing-body issue does not change this cut’s current sole Core CTA.",
+      "recommendation": "Keep the contract-search premise, existing source beat, task-local Google Drive chips and Core CTA. Regenerate only when parent integrates approved copy; do not describe it as an independently voiced master.",
+      "findings": []
+    },
+    {
+      "id": "hovsepian-hagop",
+      "verdict": "Keep",
+      "issue": "The ready cut uses living-repo only. Saving client scripts fits Hagop and the loveseat scene; nothing establishes automatic delivery to the client. Duration is estimated at 15 seconds.",
+      "recommendation": "Keep the human source-control checkpoint and existing Forgejo/GitHub comparison. Preserve the Core CTA and scripted-scene disclosures.",
+      "findings": []
+    },
+    {
+      "id": "hovsepian-nare",
+      "verdict": "Verify",
+      "issue": "The ready cut uses living-tapes only and shows the correct TV context. It is a 15.87-second estimated plan, with no evidence of media loading or client playback.",
+      "recommendation": "Retain Nare’s choice of a digitised family clip. Scope capability and retain compatible-client/loaded-library prerequisites, without implying tape conversion or demonstrated playback.",
+      "findings": [
+        "hovsepian-09"
+      ]
+    }
+  ],
+  "filmReview": {
+    "verdict": "Revise",
+    "issue": "The selected eight parts are ftue-delivery, ftue-plug-in, ftue-hello, office-contract, living-repo, living-tapes, nare-lookup and outro-street. They give all three people meaningful participation and connect setup, work, shared memories and the child’s quiz. The named greeting and closing invitation require copy changes; playback/quiz setup remains Verify. The estimated plan is 92.925 seconds with 208 spoken words including dialogue, closing and engine signoff, not measured recorded speech.",
+    "recommendation": "Keep the eight selected IDs, scene path and warm named setup/outro. Neutralise the agent identity, align the closing with the Core CTA, and retain prepared media/quiz qualifications. Aim below 205 words while preserving the 215-word ceiling; parent can refresh timing after approved copy. Do not infer a new film or ten voiced masters from these plans."
+  },
+  "closingReview": {
+    "verdict": "Revise",
+    "issue": "Configured CTA is See Companion Core → https://ci.computer/core, also used by the three character ads. The closing instead explicitly tells the visitor to browse the Hub store and pick apps. Shared page/tour UI offers additional alternatives/download links; the configured CTA still remains Core hardware.",
+    "recommendation": "Replace the final store-shopping instruction with a warm invitation to explore Companion Core for the demonstrated household tasks. Keep CTA label/destination and shared controls. Leave the signoff to the engine."
+  },
+  "nextUpdate": [
+    "Apply hovsepian-01 across source fields, captions and greeting dialogue; remove name/personality keys while retaining operational agent settings and stable IDs.",
+    "Resolve hovsepian-02 and hovsepian-04 through concise messaging and translation wording; keep the existing human review/send checks and sacred disclosures.",
+    "Use conditional or planning language and short author notes for the backup, calendar, retained footage and compatible-media boundaries in hovsepian-03, -05, -06 and -09.",
+    "Align closing.body with its Core CTA (hovsepian-07) and refresh the two stale author notes (hovsepian-08). Do not change apps, scenes, spatial values, interaction controls or CTA metadata.",
+    "Retain sound client/server distinctions: Joplin clients edit notes and Joplin Server syncs them; a calendar client uses Baikal. Do not invent calendar invitations, mail delivery or cross-app integrations.",
+    "Preserve the bedroom digital question and narrated offscreen experiment. Keep the existing cast, affectionate participation and distinct routine examples; do not create a new day outline or inferred cultural biography.",
+    "After any approved copy changes, parent should regenerate the ten derived plans, three character ads and selected film timing from source, retaining their disclosures. No source, bake or manifest was changed by this audit."
+  ],
+  "limits": [
+    "Read-only source review covered all 24 authored stops, chapters, tagline/story, member ages/roles/work, companion jobs/limits/identity fields, three say lines, closing and all seven author notes. Current source has no profile bios, family.day or detail panels; no missing sections were invented.",
+    "The older program-2026-10 family brief contains a legacy day outline with removed beat IDs. It is historical input, not the current rendered day/narration, and is not a current-source contradiction. Current narrative examples need not describe one continuous day.",
+    "Inspected both prepared contact sheets: /home/liam/Desktop/Featured family script review/Batch 04 - 2026-12-18/contact-sheets/hovsepian-desktop.jpg and hovsepian-mobile.jpg. Also inspected full desktop frames 07, 18, 21 and 23 for note-device context, TV, bedroom experiment context and driveway.",
+    "The supplied frames.json covers 24 stops at desktop/mobile sizes (48 frames). It records shown cards, no horizontal overflow, maximum target overlap about 9.1%, no dedicated demo pins and no More panels. Those measurements and successful captures establish UI evidence, not app, geometry, network, product-content or release certification. Editorial verdicts were assigned independently.",
+    "The bed-focused science frame has no experiment vessel or cube. The fictional caption can narrate an offscreen experiment; there is no claim of a rendered demonstration. Likewise absent human meshes and unmodelled personal phones/laptops are not by themselves missing-scene defects.",
+    "Reviewed the actual bghouse-olcia house, its plan’s rooms/hero surface/entry, bake poses/track and exact snapshot text. Snapshot beat bodies match the authored bodies. The bake uses estimated durations and voiceSha:null; neither this review nor the stills verifies audio delivery or audiovisual timing.",
+    "Reviewed all ten exact variants including hooks, per-part notes/chips and end disclosures; all three current character-ad cuts; and the eight selected film parts. These are derived scripts/plans. Batch 04 existing-media.json is an empty list, so it supplies no independent local family masters.",
+    "Relevant app-media metadata has accepted generic QA images for Forgejo, Grist and LibreOffice; other selected apps mostly have logos or rejected/setup media. Those catalogue images do not demonstrate these family tasks, and the accepted label is not an independent operation test in this audit.",
+    "Inspected relevant sibling Hub package configuration, including local-inference wiring, Joplin Server, Baikal, LibreOffice persistence, BookLore/Jellyfin mounts, Duplicati’s state-only mount, Frigate storage and Razzia’s password-seeding entrypoint. Razzia’s wrapper writes legacy game.json; the current upstream environment-variable difference alone is not evidence of a broken pinned version. Actual manager login and player joining remain Verify.",
+    "No apps were launched, configured or independently tested. Actual local-provider selection, chat access, calendar clients, media library/TV compatibility, backup source/destination/encryption/restore, retained camera footage and model downloads remain setup questions. No universal privacy, licence, speed, availability or savings claim was certified.",
+    "Targeted primary documentation supports the disputed task boundaries; it is not a separate test of every app. Catalog and sibling package versions can differ. Existing app/service comparisons remain task-local, with no new third-party service introduced.",
+    "No dedicated prop/app demo was inferred from caption navigation, disclosure links or possible detail UI. Parent owns captures, shared findings, packet exports and verification. No Batch 04 shared-findings.json was present when this report was written.",
+    "Only this audit JSON was written in phase two. Hwang source and its saved resolutions remain frozen; source concerns were reported without further production copy edits."
+  ]
+}

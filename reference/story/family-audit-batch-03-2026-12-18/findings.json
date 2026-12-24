@@ -1,0 +1,691 @@
+[
+  {
+    "family": "tesfaye",
+    "id": "tesfaye-01",
+    "priority": "P1",
+    "location": "members[].companion; ftue-hello; kitchen-errand; den-memory; author notes; derived cut 06; selected film",
+    "issue": "Confirmed source and visible-copy issue: both agents retain personal names and personality arrays. Those identities remain in titles, narration, greeting dialogue and author notes even though the UI also says “with the agent”. Cut 06 repeats the helper identity. The current character ads do not select these named-agent stops.",
+    "recommendation": "In a later copy-only pass, remove companion name/personality fields and personal references throughout the source. Use “Hana’s agent”, “Dawit’s agent” or “the agent”; retain actual software names, runtime/voice/memory flags, approval ownership, human names and every beat ID. Keep Hana checking the original note and Dawit reviewing/submitting the form himself.",
+    "evidence": [
+      "content/families/tesfaye.json:28",
+      "content/families/tesfaye.json:31",
+      "content/families/tesfaye.json:50",
+      "content/families/tesfaye.json:53",
+      "content/families/tesfaye.json:268",
+      "content/families/tesfaye.json:274",
+      "content/families/tesfaye.json:370",
+      "content/families/tesfaye.json:741",
+      "content/families/tesfaye.json:905",
+      "reference/story/family-audit-batch-03-2026-12-18/script-snapshot.json:2175",
+      "assets/story/popup.ts:263",
+      "assets/story/popup.ts:319",
+      "/home/liam/Desktop/Featured family script review/Batch 03 - 2026-12-18/screenshots/tesfaye/frames.json:1455",
+      "/home/liam/Desktop/Featured family script review/Batch 03 - 2026-12-18/screenshots/tesfaye/19-desktop.jpg"
+    ]
+  },
+  {
+    "family": "tesfaye",
+    "id": "tesfaye-02",
+    "priority": "P2",
+    "location": "kitchen-paper capability/body; derived cut 05",
+    "issue": "“It reads and tags the pages” and the capability’s “every page” present OCR/classification as an assured result. OCR/search is a good fit, but tag assignment depends on configured matching/training and may need correction. Optional LLM features are off by default in the package; this is not evidence of a configured AI tagger. The screenshot contains a kitchen counter/microwave, not recognized text or tag results.",
+    "recommendation": "Keep the boiler letter and school form, but make Hana check the recognized text and tags before finding the letter. Scope the capability to searchable scans and configured tagging. Do not introduce a new AI tool or imply that the microwave is a scanner; importing scans can remain an offscreen narrated action.",
+    "evidence": [
+      "content/families/tesfaye.json:330",
+      "content/families/tesfaye.json:341",
+      "content/story/catalog-apps.json:3106",
+      "../CI-Marketplace/apps/paperless/config.json:15",
+      "reference/story/family-audit-batch-03-2026-12-18/script-snapshot.json:2145",
+      "/home/liam/Desktop/Featured family script review/Batch 03 - 2026-12-18/screenshots/tesfaye/frames.json:564",
+      "/home/liam/Desktop/Featured family script review/Batch 03 - 2026-12-18/screenshots/tesfaye/08-desktop.jpg"
+    ]
+  },
+  {
+    "family": "tesfaye",
+    "id": "tesfaye-03",
+    "priority": "P2",
+    "location": "living-photos capability/body; cut 02; Bruk ad and selected film",
+    "issue": "The inherited capability says “without uploading it anywhere”. That is broader than a library hosted on the Core: image transfer/import and optional external services still depend on use and settings. The actual short narration does not repeat that blanket phrase; its “tags the originals” is less precise than describing labels in the library. No photo library is displayed; the wall pictures are scene artwork, not demonstrated portfolio images.",
+    "recommendation": "Scope the capability to browsing and labeling photos stored on the family Core. Say PhotoPrism labels his library and Bruk compares candidates for his portfolio. Keep his final choice and the existing Google Photos task mapping. Do not promise zero external traffic, automatic phone backup, published sharing or edits to original-file metadata.",
+    "evidence": [
+      "content/families/tesfaye.json:504",
+      "content/families/tesfaye.json:523",
+      "content/story/catalog-apps.json:1023",
+      "content/story/app-media.json:1192",
+      "../CI-Marketplace/apps/photoprism/docker-compose.json:65",
+      "reference/story/family-audit-batch-03-2026-12-18/script-snapshot.json:2055",
+      "content/story/ads.json:7514",
+      "/home/liam/Desktop/Featured family script review/Batch 03 - 2026-12-18/screenshots/tesfaye/frames.json:969",
+      "/home/liam/Desktop/Featured family script review/Batch 03 - 2026-12-18/screenshots/tesfaye/13-desktop.jpg"
+    ]
+  },
+  {
+    "family": "tesfaye",
+    "id": "tesfaye-04",
+    "priority": "P2",
+    "location": "living-scene; source lamp note; derived cut 10",
+    "issue": "The pendant/floor lamps and piano are real scene props, but connected lamp entities and their integrations are unverified. “Home Assistant ... needs no cloud account” is true of a possible local installation, not proof that these particular lamps have a cloud-free control path. The author note declares them network devices without configuration evidence. The package has a Matter service and no default direct USB/Bluetooth/D-Bus device access; a Zigbee solution must not be assumed.",
+    "recommendation": "Keep the practice-hour motivation and two-lamp scene. Use compatible, configured lamps and their saved states as the condition; put the concise setup boundary in a note or conditional task wording. Scope any no-cloud-account statement to the actual chosen integration. Do not claim the tour switches lamps, saves a real scene or proves failed device support.",
+    "evidence": [
+      "content/families/tesfaye.json:556",
+      "content/families/tesfaye.json:906",
+      "content/houses/mirage.json:1229",
+      "content/houses/mirage.json:1246",
+      "content/story/catalog-apps.json:1277",
+      "../CI-Marketplace/apps/home-assistant/config.json:18",
+      "../CI-Marketplace/apps/home-assistant/docker-compose.json:27",
+      "reference/story/family-audit-batch-03-2026-12-18/script-snapshot.json:2293",
+      "/home/liam/Desktop/Featured family script review/Batch 03 - 2026-12-18/screenshots/tesfaye/frames.json:1050",
+      "/home/liam/Desktop/Featured family script review/Batch 03 - 2026-12-18/screenshots/tesfaye/14-desktop.jpg"
+    ]
+  },
+  {
+    "family": "tesfaye",
+    "id": "tesfaye-05",
+    "priority": "P3",
+    "location": "author notes[0]; kitchen surface and salon/loft geography",
+    "issue": "Confirmed annotation drift, not a missing scene: the note says there is no breakfast bar, yet the hero specification and plan explicitly use a breakfast-bar and the captures show its white top and stools. The same note places the loft daybed beside the salon media seat; the Reading Loft/daybed is on l4, while the salon/piano is on l2. Public “kitchen counter” wording can remain a general surface description.",
+    "recommendation": "Correct the author note to the rendered kitchen breakfast bar, the separate round kitchen table, the salon sofa/piano and the upstairs loft daybed. Keep the current Core placement, house, chapters, anchors and camera values. Do not relocate furniture or add a television/desk to make the annotation true.",
+    "evidence": [
+      "content/families/tesfaye.json:902",
+      "content/houses/mirage.json:1096",
+      "content/houses/mirage.json:1237",
+      "content/houses/mirage.json:2775",
+      "content/houses/mirage.json:2903",
+      "content/houses/mirage.json:2922",
+      "content/houses/mirage.json:4048",
+      "content/houses/mirage.plan.json:1",
+      "content/families/tesfaye.bake.json:12",
+      "/home/liam/Desktop/Featured family script review/Batch 03 - 2026-12-18/screenshots/tesfaye/frames.json:78",
+      "/home/liam/Desktop/Featured family script review/Batch 03 - 2026-12-18/screenshots/tesfaye/02-desktop.jpg"
+    ]
+  },
+  {
+    "family": "tesfaye",
+    "id": "tesfaye-06",
+    "priority": "P2",
+    "location": "closing.body and existing hardware CTA",
+    "issue": "The closing asks visitors to browse the Companion Hub store and pick apps, while its only authored button says See Companion Core and opens the hardware page. This is the same destination-expectation mismatch identified elsewhere, not a broken link or a privacy/savings failure.",
+    "recommendation": "Keep the button label and URL. End by inviting visitors to explore Companion Core for their household; retain task-specific app links for app-store browsing.",
+    "evidence": [
+      "content/families/tesfaye.json:894"
+    ]
+  },
+  {
+    "family": "moreau",
+    "id": "moreau-01",
+    "priority": "P1",
+    "location": "Claire/Etienne companion records; ftue-hello; lounge-tansy; gardenroom-sparrow; cut 06; film greeting",
+    "issue": "Two personal agent names and personality arrays remain in source. The names are also spoken in the greeting and appear in titles/captions. Current generic Agent/with the agent labels do not remove those identities: the supplied captures visibly retain them. The legacy beat IDs are identifiers, not public personas.",
+    "recommendation": "Remove companion name/personality fields and use 'the agent' in public copy and dialogue. Retain Hermes as the software product, both adults' operational jobs, voice/runtime/memory/limits and human read/edit/send checks. Keep all beat IDs unchanged.",
+    "evidence": [
+      "content/families/moreau.json:28",
+      "content/families/moreau.json:31",
+      "content/families/moreau.json:50",
+      "content/families/moreau.json:53",
+      "content/families/moreau.json:267",
+      "content/families/moreau.json:273",
+      "content/families/moreau.json:378",
+      "content/families/moreau.json:593",
+      "reference/story/family-audit-batch-03-2026-12-18/script-snapshot.json:752",
+      "assets/story/popup.ts:319"
+    ]
+  },
+  {
+    "family": "moreau",
+    "id": "moreau-02",
+    "priority": "P2",
+    "location": "lounge-tansy and gardenroom-sparrow inference wording",
+    "issue": "Both drafting captions specifically say the Core's local model writes the reply. Hub packaging supports a local backend, but also saved external-provider routes; neither the source memory=false flags nor screenshots establish the selected model. This is unverified configuration, not evidence that local inference is impossible. The existing chat-service disclosure already acknowledges a separate external channel.",
+    "recommendation": "Prefer the concrete supplied-notes/draft/human-check sequence. Retain an explicit local-model claim only for a verified local route; otherwise omit that inference-location detail. Keep the chat-service note and do not add automatic document access, Companion Memory or a zero-egress promise.",
+    "evidence": [
+      "content/families/moreau.json:30",
+      "content/families/moreau.json:37",
+      "content/families/moreau.json:52",
+      "content/families/moreau.json:59",
+      "content/families/moreau.json:378",
+      "content/families/moreau.json:593",
+      "content/story/catalog-apps.json:419",
+      "../CI-Marketplace/apps/ci-hermes/config.json:15",
+      "../CI-Marketplace/apps/ci-hermes/config.json:30"
+    ]
+  },
+  {
+    "family": "moreau",
+    "id": "moreau-03",
+    "priority": "P2",
+    "location": "lounge-reading capability/body; derived cut 05",
+    "issue": "Sharing a novel fits Lea and Claire, but the caption unconditionally places the ebook library on the Core. Koodo's web deployment normally uses browser storage unless a server data source is selected. The inspected package enables server storage and mounts uploads, yet its notes document a local-port routing limitation. The family's installed route/data-source selection is unknown, not a demonstrated product failure.",
+    "recommendation": "Keep the shared reading and family's own ebook-file task. Qualify or omit the persistent Core-library claim pending storage-route/data-source proof. Do not imply Kindle subscription/catalog access, automatic sync, Pro features or protection against clearing browser storage.",
+    "evidence": [
+      "content/families/moreau.json:321",
+      "content/families/moreau.json:340",
+      "content/story/catalog-apps.json:6481",
+      "../CI-Marketplace/apps/koodo-reader/docker-compose.json:12",
+      "../CI-Marketplace/apps/koodo-reader/docker-compose.json:40",
+      "../CI-Marketplace/apps/koodo-reader/README.md:81",
+      "reference/story/family-audit-batch-03-2026-12-18/script-snapshot.json:722",
+      "/home/liam/Desktop/Featured family script review/Batch 03 - 2026-12-18/screenshots/moreau/frames.json:574"
+    ]
+  },
+  {
+    "family": "moreau",
+    "id": "moreau-04",
+    "priority": "P2",
+    "location": "lounge-forms; cut 01; Claire ad; film",
+    "issue": "The title promises that Claire finds an invoice, while the caption stops at searching. 'Reads and tags the morning post' also skips supplying scans and configuring matching. The broader reusable capability says it reads every page. The visible Core is not a scanner or document-search demo; Claire's hospital job does not identify the invoice as a hospital record.",
+    "recommendation": "Make the invoice a household document among previously supplied scans and give the search a modest payoff, such as opening the original invoice to check it. Scope OCR/search and configured tag matching without implying flawless reading, automatic physical-post ingestion or an agent integration. Preserve the Google Drive archive-task comparison.",
+    "evidence": [
+      "content/families/moreau.json:24",
+      "content/families/moreau.json:290",
+      "content/families/moreau.json:299",
+      "content/families/moreau.json:300",
+      "content/story/catalog-apps.json:3106",
+      "content/story/ads.json:4581",
+      "reference/story/family-audit-batch-03-2026-12-18/script-snapshot.json:602",
+      "/home/liam/Desktop/Featured family script review/Batch 03 - 2026-12-18/screenshots/moreau/frames.json:493"
+    ]
+  },
+  {
+    "family": "moreau",
+    "id": "moreau-05",
+    "priority": "P2",
+    "location": "Hugo chapter title; hugo-handoff geography; author note about Hugo's room",
+    "issue": "The chapter is titled Hugo's room and the preceding stops show the platform bed, but hugo-handoff resolves to the upholstered bed in the Primary Bedroom. Full desktop/mobile frame 20 confirms the different room. The handoff caption itself is location-neutral, so the contradiction is the chapter's implied location, not the absence of a rendered person or laptop.",
+    "recommendation": "Use a chapter title about Hugo's game contribution rather than claiming every stop is his room. Keep the handoff location-neutral and correct the author note's scope. Preserve the existing anchor/camera; do not rename the primary bedroom as Hugo's or invent a new room-sharing arrangement.",
+    "evidence": [
+      "content/families/moreau.json:116",
+      "content/families/moreau.json:729",
+      "content/families/moreau.json:768",
+      "content/families/moreau.json:924",
+      "content/families/moreau.bake.json:28",
+      "content/families/moreau.bake.json:30",
+      "content/houses/modernhouse1.json:2114",
+      "content/houses/modernhouse1.json:2275",
+      "content/houses/modernhouse1.json:2298",
+      "/home/liam/Desktop/Featured family script review/Batch 03 - 2026-12-18/screenshots/moreau/frames.json:1546"
+    ]
+  },
+  {
+    "family": "moreau",
+    "id": "moreau-06",
+    "priority": "P2",
+    "location": "gardenroom-repos; hugo-handoff; outro-street; cut 02 and Etienne ad",
+    "issue": "The door vignette says Etienne keeps 'the fix' with the issue, but the outro still gives him a door to fix. It is unclear whether that is a proposed patch or completed repair. Hugo's export jumps straight to a pull request, omitting the repository contribution step. 'Before lunch' follows earlier after-school moments without marking a different day; this is an unmarked time shift, not proof that these separate vignettes cannot coexist.",
+    "recommendation": "Choose a consistent open-issue/proposed-patch state or completed-fix payoff, and carry it into the existing close. For the lantern, briefly establish adding the exported model to a branch before Etienne reviews/merges it. Drop the unnecessary lunch deadline or make the separate moment clear. Do not promise an automatic Blockbench/JupyterLab/Forgejo integration, CI build or tested game result.",
+    "evidence": [
+      "content/families/moreau.json:340",
+      "content/families/moreau.json:561",
+      "content/families/moreau.json:660",
+      "content/families/moreau.json:768",
+      "content/families/moreau.json:908",
+      "content/story/catalog-apps.json:7000",
+      "content/story/ads.json:4661",
+      "reference/story/family-audit-batch-03-2026-12-18/script-snapshot.json:632"
+    ]
+  },
+  {
+    "family": "moreau",
+    "id": "moreau-07",
+    "priority": "P2",
+    "location": "closing.body and existing CTA",
+    "issue": "The closing asks readers to browse the Hub store and pick apps, but its authored button opens the Core product page. The street close focuses on Etienne/Lea; Claire's paperwork and Hugo's contribution could also inform a warmer family payoff.",
+    "recommendation": "Lead naturally to the existing See Companion Core button and retain its destination/label. Echo the family's shared work, play and school benefits without promising configured storage for every app. Keep app exploration in existing links, with no extra signoff typed into the closing.",
+    "evidence": [
+      "content/families/moreau.json:908",
+      "content/families/moreau.json:914",
+      "content/families/moreau.json:916"
+    ]
+  },
+  {
+    "family": "moreau",
+    "id": "moreau-08",
+    "priority": "P2",
+    "location": "hugo-play; cut 03; Hugo ad; selected film",
+    "issue": "The particular Core/game/browser combination remains unverified. This is not a missing-caveat finding: popup.note is present verbatim in cut 03's per-part note, and parent reconciliation confirms the renderer carries source card notes. The bed-only picture proves neither an installed game nor successful streaming; an ad manifest's shorter fields also do not establish that the renderer drops the caveat.",
+    "recommendation": "Retain the Valve-account/graphics note and home-network scope. If narrowing the success assertion, describe Hugo trying a compatible installed game in a supported browser. Verify actual hardware/browser/game compatibility only before a stronger deployment claim, without adding performance, library-size or savings promises.",
+    "evidence": [
+      "content/families/moreau.json:695",
+      "content/families/moreau.json:700",
+      "content/story/catalog-apps.json:6878",
+      "../CI-Marketplace/apps/steam-headless/docker-compose.json:9",
+      "../CI-Marketplace/apps/steam-headless/docker-compose.json:15",
+      "reference/story/family-audit-batch-03-2026-12-18/script-snapshot.json:668",
+      "content/story/ads.json:4741",
+      "/home/liam/Desktop/Featured family script review/Batch 03 - 2026-12-18/screenshots/moreau/frames.json:1384"
+    ]
+  },
+  {
+    "family": "quintero",
+    "id": "quintero-01",
+    "priority": "P1",
+    "location": "member companion records; ftue-hello; dining-thimble; dining-willow; author notes; derived scene 09 and family film",
+    "issue": "Confirmed source identities remain: Willow and Thimble have personal names and personality triples. The greeting names the agent, both drafting bodies use personal identities, and an internal note still says his Thimble beat. Current UI labels saying Agent do not remove those words from source captions, narration or the derived cut.",
+    "recommendation": "Remove companion name/personality fields and personal identities from all prose and notes in the later copy pass. Use the agent or the actual product name Hermes, keeping operational job/runtime/voice/memory/limits and all existing IDs. Retain human review/send behaviour; the family-update dialogue can use a plain review prompt rather than the pipeline joke if it distracts from the household audience.",
+    "evidence": [
+      "content/families/quintero.json:27",
+      "content/families/quintero.json:49",
+      "content/families/quintero.json:273",
+      "content/families/quintero.json:279",
+      "content/families/quintero.json:484",
+      "content/families/quintero.json:554",
+      "content/families/quintero.json:926",
+      "assets/story/popup.ts:319",
+      "reference/story/family-audit-batch-03-2026-12-18/script-snapshot.json:1 (houses.quintero.variants[8])"
+    ]
+  },
+  {
+    "family": "quintero",
+    "id": "quintero-02",
+    "priority": "P2",
+    "location": "living-plan capability/body; derived scene 05",
+    "issue": "Planning clinic shifts is a good personal-planner task. The precise one-local-file claim is version-dependent: the catalogue and sibling manifest describe that arrangement, while current upstream describes Markdown plus SQLite indexing. This is a confirmed documentation difference, not evidence that the installed family app is broken or that the claim is false for every release.",
+    "recommendation": "Say Marisol records or checks her time blocks on the Core. Leave the exact file architecture to a verified version note. Preserve Companion Planning for her own availability, distinguish it from Yuvomi's family plans, and do not add clinic-system integration, patient records or automatic calendar sync.",
+    "evidence": [
+      "content/families/quintero.json:293",
+      "content/families/quintero.json:306",
+      "content/families/quintero.json:930",
+      "content/story/catalog-apps.json:560",
+      "../CI-Marketplace/apps/ci-planning/config.json:13",
+      "reference/story/family-audit-batch-03-2026-12-18/script-snapshot.json:1 (houses.quintero.variants[4])"
+    ]
+  },
+  {
+    "family": "quintero",
+    "id": "quintero-03",
+    "priority": "P2",
+    "location": "mateo-paint; outro-street; derived scene 03; quintero-mateo ad; selected film",
+    "issue": "The script jumps from Marisol taking a photo to LibrePhotos adding it to an album by date, omitting the file import and album action. The package does enable uploads and supports library storage, so this is not an unavailable-upload finding. Current upstream distinguishes manual albums from generated date/event groups, while the exact pinned-version behaviour remains unverified. Full frames show the easel side/back and a narrow strip of simple coloured shapes; they do not establish an identifiable dragon or an album result.",
+    "recommendation": "Keep Mateo's narrated dragon and the later Blockbench connection. Make Marisol save/upload the photo into the library and add it to the existing family album, or find the imported photo by date, rather than implying the camera action alone creates an album. Do not claim the present canvas visibly changes or displays a recognisable dragon. Let the closing archive refer to the imported photograph, not physical paint automatically digitised by the Core.",
+    "evidence": [
+      "content/families/quintero.json:696",
+      "content/families/quintero.json:713",
+      "content/families/quintero.json:753",
+      "content/families/quintero.json:913",
+      "content/story/ads.json:6093",
+      "../CI-Marketplace/apps/librephotos/config.json:14",
+      "../CI-Marketplace/apps/librephotos/docker-compose.json:38",
+      "../CI-Marketplace/apps/librephotos/docker-compose.json:94",
+      "/home/liam/Desktop/Featured family script review/Batch 03 - 2026-12-18/screenshots/quintero/18-desktop.jpg",
+      "/home/liam/Desktop/Featured family script review/Batch 03 - 2026-12-18/screenshots/quintero/18-mobile.jpg"
+    ]
+  },
+  {
+    "family": "quintero",
+    "id": "quintero-04",
+    "priority": "P2",
+    "location": "camila-moon",
+    "issue": "Camila drawing and labelling moon phases is age-appropriate. Draws in Obsidian followed by plain Markdown files leaves the drawing mechanism and storage unclear. The installed-package declaration supplies the desktop app through a browser, not proof of a drawing plugin; image attachments and JSON Canvas are different from plain-text notes. The bed/room capture shows no drawing interface, but offscreen device use is not itself a contradiction.",
+    "recommendation": "Keep Obsidian and the existing room anchor. Describe Camila recording/labeling the phases in her notes; if drawings are mentioned, distinguish attached images from their Markdown labels. Do not invent a freehand plugin, a new app, an automatic moon measurement or a changed wall picture.",
+    "evidence": [
+      "content/families/quintero.json:657",
+      "content/families/quintero.json:676",
+      "content/story/catalog-apps.json:7958",
+      "../CI-Marketplace/apps/obsidian/config.json:14",
+      "../CI-Marketplace/apps/obsidian/docker-compose.json:6",
+      "/home/liam/Desktop/Featured family script review/Batch 03 - 2026-12-18/screenshots/quintero/17-desktop.jpg"
+    ]
+  },
+  {
+    "family": "quintero",
+    "id": "quintero-05",
+    "priority": "P2",
+    "location": "den-watch; Uptime Kuma/Datadog task comparison",
+    "issue": "Availability checks fit Andres's devops background, but getting an alert requires a monitor and a configured notification route. The inspected package supplies the application and persistent data, not evidence that the family's URLs, destination or delivery test exist. The body is plausible with setup; the captured den does not prove an alert. The existing Datadog mapping must remain about availability checks, not full observability parity.",
+    "recommendation": "Frame the action as Andres checking monitors he has configured and receiving notifications through his chosen, tested channel. Keep the channel choice/setup question under Verify; do not invent a new service, automatic repair or a universally local alert path. Scope the existing comparison to the endpoint checks shown in the story.",
+    "evidence": [
+      "content/families/quintero.json:812",
+      "content/families/quintero.json:823",
+      "content/families/quintero.json:826",
+      "../CI-Marketplace/apps/uptime-kuma/config.json:20",
+      "../CI-Marketplace/apps/uptime-kuma/docker-compose.json:6",
+      "../CI-Marketplace/apps/uptime-kuma/docker-compose.json:10"
+    ]
+  },
+  {
+    "family": "quintero",
+    "id": "quintero-06",
+    "priority": "P2",
+    "location": "dining-forms capability/body; derived scene 01; quintero-marisol ad; selected film",
+    "issue": "School-form OCR and retrieval fit Paperless-ngx. The inherited capability promises reading/tagging every page, and the body gives the archive all the classification agency without mentioning configured matching or Marisol's check. Paperless does support automatic matching; the concern is unqualified accuracy/granularity, not absence of that feature. The table frame supplies context, not scan/tag/search evidence.",
+    "recommendation": "Describe Marisol importing the school-form scans, checking the document labels and finding the form she needs. Keep the Evernote comparison limited to archiving/retrieval, and avoid suggesting a scanner is built into the Core or each PDF page becomes a separately tagged document automatically.",
+    "evidence": [
+      "content/families/quintero.json:432",
+      "content/families/quintero.json:448",
+      "content/story/ads.json:5853",
+      "content/story/catalog-apps.json:3106",
+      "content/story/app-media.json:1168",
+      "/home/liam/Desktop/Featured family script review/Batch 03 - 2026-12-18/screenshots/quintero/frames.json:817"
+    ]
+  },
+  {
+    "family": "quintero",
+    "id": "quintero-07",
+    "priority": "P3",
+    "location": "ftue-pick to ftue-hello; family overview and room-ordered chronology",
+    "issue": "The family walks away directly before the first greeting, without an installation/return bridge. Saturday shift planning, a Friday fee, after-school moon notes and Sunday monitoring are reasonable separate moments, but the overview does not establish a week of examples. There is no authored family.day timeline. The Friday fee can be the coming Friday; it is not a proven date contradiction.",
+    "recommendation": "Add a brief installation/return transition and frame the room tour as moments across the family's week. Preserve beat order, the siblings' film turns and the separate learning tasks. A future day outline, if added by its owner, should put morning and after-school entries in time order rather than treating the tour route as a clock.",
+    "evidence": [
+      "content/families/quintero.json:11",
+      "content/families/quintero.json:242",
+      "content/families/quintero.json:274",
+      "content/families/quintero.json:306",
+      "content/families/quintero.json:412",
+      "content/families/quintero.json:676",
+      "content/families/quintero.json:823"
+    ]
+  },
+  {
+    "family": "quintero",
+    "id": "quintero-08",
+    "priority": "P2",
+    "location": "closing; outro-street and film ending",
+    "issue": "Confirmed destination mismatch: the closing asks visitors to browse the Companion Hub store, while the only closing button says See Companion Core and opens the Core page. The family-archive recap is coherent once the photo handoff is explicit; no new family event is needed.",
+    "recommendation": "Keep the button label/destination and invite visitors to see the Core for family forms, photos, learning and home projects. Keep app selection/comparisons in their existing links. Do not add savings, an all-local guarantee or a claim that the visible tour operates the apps.",
+    "evidence": [
+      "content/families/quintero.json:913",
+      "content/families/quintero.json:919",
+      "content/families/quintero.json:921"
+    ]
+  },
+  {
+    "family": "quintero",
+    "id": "quintero-09",
+    "priority": "P2",
+    "location": "ftue-hello; dining-thimble; dining-willow; messaging/model setup",
+    "issue": "The two source companion records do not prove both parents' messaging identities are paired. The catalogue describes one initially trusted Hermes user ID and allows optional cloud model keys. The local-model swim-note example is a configured possibility, not a verified deployment. Importantly, derived scene 09 already includes its real per-part chat-service note; this audit does not report that note as missing.",
+    "recommendation": "Place the greeting after the chosen channel is paired, retain all chat-service notes and keep the parents supplying notes, reviewing drafts and sending messages. State the local-model condition concisely without asserting that the channel is local or that the agent reads clinic records, a vault or Forgejo automatically. Leave trusted-user/backend settings under Verify.",
+    "evidence": [
+      "content/families/quintero.json:274",
+      "content/families/quintero.json:275",
+      "content/families/quintero.json:484",
+      "content/families/quintero.json:488",
+      "content/families/quintero.json:554",
+      "content/families/quintero.json:558",
+      "content/story/catalog-apps.json:456",
+      "reference/story/family-audit-batch-03-2026-12-18/script-snapshot.json:1 (houses.quintero.variants[8].parts[0].note)"
+    ]
+  },
+  {
+    "family": "nguyen",
+    "id": "nguyen-01",
+    "priority": "P1",
+    "location": "Companion profiles; ftue-hello; garage-roller; dining-form; author notes; scene cut 07 and selected film",
+    "issue": "Confirmed editorial mismatch: Cricket and Ember remain personal agent names, accompanied by personality arrays. The greeting identifies the agent by name; full frames 06 and 15 visibly print names despite the generic 'with the agent' badge. Source notes and cut 07 repeat them.",
+    "recommendation": "In a later copy pass remove companion name/personality fields and personal naming from titles, narration, dialogue and notes. Use 'the agent' for its role and OpenClaw WebCLI or Hermes for the product. Preserve jobs, limits, runtime/voice/memory settings, owner/approval IDs and all beat IDs.",
+    "evidence": [
+      "content/families/nguyen.json:27",
+      "content/families/nguyen.json:49",
+      "content/families/nguyen.json:262",
+      "content/families/nguyen.json:267",
+      "content/families/nguyen.json:408",
+      "content/families/nguyen.json:589",
+      "content/families/nguyen.json:938",
+      "reference/story/family-audit-batch-03-2026-12-18/script-snapshot.json:1259",
+      "/home/liam/Desktop/Featured family script review/Batch 03 - 2026-12-18/screenshots/nguyen/06-desktop.jpg",
+      "/home/liam/Desktop/Featured family script review/Batch 03 - 2026-12-18/screenshots/nguyen/15-desktop.jpg"
+    ]
+  },
+  {
+    "family": "nguyen",
+    "id": "nguyen-02",
+    "priority": "P2",
+    "location": "garage-repo; scene cut 01; nguyen-duc ad; selected film",
+    "issue": "Confirmed framing mismatch, not an absent household bicycle: the body says Duc works 'beside his bike', but desktop/mobile frame 09 shows the driveway, car and facade. The house places the bicycle inside Garage & Utility; the bake resolves this stop to driveway. There is no visible bicycle or computing device in that view.",
+    "recommendation": "Keep Duc's cycling project and Gitea purpose, but describe the garage/driveway setting without asserting a bicycle beside him. A concise repository-check or code-storage action can use his already established phone. Do not invent a garage laptop, move the camera or imply a demonstrated Git push.",
+    "evidence": [
+      "content/families/nguyen.json:343",
+      "content/families/nguyen.json:372",
+      "content/families/nguyen.bake.json:1",
+      "content/houses/modernhome-nora.json:799",
+      "content/houses/modernhome-nora.json:835",
+      "content/houses/modernhome-nora.plan.json:1",
+      "content/story/ads.json:4986",
+      "reference/story/family-audit-batch-03-2026-12-18/script-snapshot.json:1079",
+      "/home/liam/Desktop/Featured family script review/Batch 03 - 2026-12-18/screenshots/nguyen/09-desktop.jpg",
+      "/home/liam/Desktop/Featured family script review/Batch 03 - 2026-12-18/screenshots/nguyen/09-mobile.jpg"
+    ]
+  },
+  {
+    "family": "nguyen",
+    "id": "nguyen-03",
+    "priority": "P2",
+    "location": "dining-form and Linh's form-preparation job/limits",
+    "issue": "Verify handoff, not a confirmed unsupported capability: the wrapper supplies browser automation, but the school portal, authentication and review/submission path are unspecified. The story moves from preparation in the agent's own browser to Linh pressing send. The dining-table capture demonstrates neither shared browser state nor form submission.",
+    "recommendation": "Keep Linh providing the school details and deciding what is submitted. Describe reviewing the prepared answers and submitting the form herself, conditional on access to the actual form. Avoid promising automatic transfer of a completed session into her browser; preserve the website-access disclosure.",
+    "evidence": [
+      "content/families/nguyen.json:30",
+      "content/families/nguyen.json:38",
+      "content/families/nguyen.json:561",
+      "content/families/nguyen.json:589",
+      "content/story/catalog-apps.json:122",
+      "../CI-Marketplace/apps/ci-openclaw/docker-compose.json:1",
+      "/home/liam/Desktop/Featured family script review/Batch 03 - 2026-12-18/screenshots/nguyen/15-desktop.jpg"
+    ]
+  },
+  {
+    "family": "nguyen",
+    "id": "nguyen-04",
+    "priority": "P2",
+    "location": "kids-tides: family library on the Core",
+    "issue": "Verify storage configuration: reading/bookmarking is supported. Upstream distinguishes browser-cache storage from a server data source. The sibling package enables HTTP storage and OPDS, but its packaging notes describe additional routing/data-source requirements and a local-port limitation. These support a possible Core library, not proof that this household uses it.",
+    "recommendation": "Keep Mai reading the family's sea book and bookmarking it. Retain the Core-library claim only for the configured data source; otherwise describe the imported book without assigning its storage location. Do not assume paid sync, cloud storage or cross-device bookmark persistence.",
+    "evidence": [
+      "content/families/nguyen.json:651",
+      "content/families/nguyen.json:670",
+      "content/story/catalog-apps.json:6481",
+      "content/story/app-media.json:4303",
+      "../CI-Marketplace/apps/koodo-reader/docker-compose.json:12",
+      "../CI-Marketplace/apps/koodo-reader/docker-compose.json:40",
+      "../CI-Marketplace/apps/koodo-reader/README.md:39",
+      "../CI-Marketplace/apps/koodo-reader/README.md:81",
+      "/home/liam/Desktop/Featured family script review/Batch 03 - 2026-12-18/screenshots/nguyen/17-desktop.jpg"
+    ]
+  },
+  {
+    "family": "nguyen",
+    "id": "nguyen-05",
+    "priority": "P2",
+    "location": "garage-ping; scene cut 08; notification scope",
+    "issue": "Verify configured delivery: n8n can schedule the reminder and ntfy can deliver it, but a published/active workflow, correct timezone, topic and subscribed device are not evidenced. The sibling ntfy package leaves its upstream relay configurable and empty by default. No phone platform is authored, so instant iOS delivery or a wholly local push path cannot be assumed.",
+    "recommendation": "Keep Duc deliberately setting a Wednesday-afternoon reminder for Thursday bins, with ntfy as the delivery tool. Scope delivery to his configured subscription and preserve the existing transport caveat. If the cut needs a second product label, use concise note text: its authored chips omit ntfy while the tour adds the existing with name. Do not add a third service chip under the current validator rule.",
+    "evidence": [
+      "content/families/nguyen.json:420",
+      "content/families/nguyen.json:451",
+      "content/families/nguyen.json:945",
+      "content/story/catalog-apps.json:1375",
+      "../CI-Marketplace/apps/n8n/docker-compose.json:1",
+      "../CI-Marketplace/apps/ntfy/docker-compose.json:1",
+      "reference/story/family-audit-batch-03-2026-12-18/script-snapshot.json:1287",
+      "assets/story/film/cut/plan.ts:207",
+      "scripts/story/lib/apps.mts:69",
+      "/home/liam/Desktop/Featured family script review/Batch 03 - 2026-12-18/screenshots/nguyen/11-desktop.jpg"
+    ]
+  },
+  {
+    "family": "nguyen",
+    "id": "nguyen-06",
+    "priority": "P3",
+    "location": "kitchen-chores; scene cut 09",
+    "issue": "The siblings agree to swap chores, then the parents can check the swap in Donetick. The copy never states who records the changed assignments. This is a small human-to-app handoff gap, not evidence that Donetick lacks task assignment.",
+    "recommendation": "Say Mai records the agreed table/dishes assignments in Donetick so the parents can review them. Keep the siblings' agreement and existing chores; do not invent automatic swapping, an NFC interaction or new permissions.",
+    "evidence": [
+      "content/families/nguyen.json:459",
+      "content/families/nguyen.json:485",
+      "content/story/catalog-apps.json:2316",
+      "reference/story/family-audit-batch-03-2026-12-18/script-snapshot.json:1317"
+    ]
+  },
+  {
+    "family": "nguyen",
+    "id": "nguyen-07",
+    "priority": "P2",
+    "location": "garden-hydrangea: Joplin Server and receiving laptop",
+    "issue": "Verify client setup: the package is Joplin Server plus its database, not the phone/laptop note editors. The source jumps from a phone edit to server-delivered laptop content without identifying configured clients or a completed sync. The planter image supports garden context, not that transfer.",
+    "recommendation": "Identify the note apps on the phone and existing family laptop as clients configured to use Joplin Server on the Core. Keep Linh's garden note and new-growth photograph. Make the later availability depend on synchronisation; avoid an instantaneous push or additional laptop claim.",
+    "evidence": [
+      "content/families/nguyen.json:882",
+      "content/families/nguyen.json:904",
+      "content/families/nguyen.json:940",
+      "content/story/catalog-apps.json:7832",
+      "../CI-Marketplace/apps/joplin/docker-compose.json:1",
+      "content/houses/modernhome-nora.json:1657",
+      "/home/liam/Desktop/Featured family script review/Batch 03 - 2026-12-18/screenshots/nguyen/23-desktop.jpg"
+    ]
+  },
+  {
+    "family": "nguyen",
+    "id": "nguyen-08",
+    "priority": "P2",
+    "location": "Internal author notes",
+    "issue": "Confirmed stale source metadata, not rendered narration: the first note names LibrePhotos although the authored photo beat uses Immich. It also describes garage beats anchored on the bicycle and room, while the current garage chapter resolves to driveway/front-door exterior views. Other notes retain personal agent names.",
+    "recommendation": "Update the internal notes to identify Immich and the actual exterior anchors; remove personal agent references. Preserve the valid owned-media, downloaded-language-model, client/server and external-transport boundaries. Do not treat QA/setup images or successful caption navigation as proof of the narrated app workflows.",
+    "evidence": [
+      "content/families/nguyen.json:305",
+      "content/families/nguyen.json:938",
+      "content/families/nguyen.bake.json:1",
+      "content/story/app-media.json:4057",
+      "content/story/app-media.json:4303",
+      "/home/liam/Desktop/Featured family script review/Batch 03 - 2026-12-18/screenshots/nguyen/09-desktop.jpg",
+      "/home/liam/Desktop/Featured family script review/Batch 03 - 2026-12-18/screenshots/nguyen/11-desktop.jpg"
+    ]
+  },
+  {
+    "family": "nguyen",
+    "id": "nguyen-09",
+    "priority": "P2",
+    "location": "closing.body and existing hardware CTA",
+    "issue": "The closing asks visitors to browse the Companion Hub store and pick apps, while its only authored button says See Companion Core and opens the hardware page. This is the same destination-expectation mismatch identified elsewhere, not a broken link or a privacy/savings failure.",
+    "recommendation": "Keep the button label and URL. End by inviting visitors to explore Companion Core for their household; retain task-specific app links for app-store browsing.",
+    "evidence": [
+      "content/families/nguyen.json:931"
+    ]
+  },
+  {
+    "family": "hwang",
+    "id": "hwang-01",
+    "priority": "P1",
+    "location": "Both companion profiles; ftue-hello; dining-poppy; study-linnet; author notes; derived cut 09",
+    "issue": "Confirmed source/editorial mismatch: both agents retain personal names and personality arrays. Their identities remain in greeting title/body/dialogue, lesson-reply and changelog text, and author note 918. Current captures visibly show these names despite the generic 'with the agent' kicker. Hermes is the software product and should remain named.",
+    "recommendation": "In a later copy update, remove companion name/personality fields entirely and use 'the agent', 'Minjung's agent' or 'Jiho's agent' where needed. Preserve jobs, runtime, voice, memory=false, limits and member/agent/approval/speaker IDs, including legacy beat IDs. Keep Minjung sending and Jiho pasting. Propagate the neutral reply hook/text to cut 09; retain its chat-service note and runtime attribution.",
+    "evidence": [
+      "content/families/hwang.json:27",
+      "content/families/hwang.json:49",
+      "content/families/hwang.json:261",
+      "content/families/hwang.json:267",
+      "content/families/hwang.json:472",
+      "content/families/hwang.json:730",
+      "content/families/hwang.json:918",
+      "reference/story/family-audit-batch-03-2026-12-18/script-snapshot.json:365",
+      "assets/story/popup.ts:263",
+      "assets/story/popup.ts:319",
+      "/home/liam/Desktop/Featured family script review/Batch 03 - 2026-12-18/screenshots/hwang/06-mobile.jpg",
+      "/home/liam/Desktop/Featured family script review/Batch 03 - 2026-12-18/screenshots/hwang/19-desktop.jpg"
+    ]
+  },
+  {
+    "family": "hwang",
+    "id": "hwang-03",
+    "priority": "P2",
+    "location": "kitchen-chores; derived cut 08",
+    "issue": "Donetick genuinely supports NFC completion, and Yuna using a family phone for one chore is age-appropriate. The captured fridge has no distinct visible tag, however, and there is no tag/phone completion interaction. The setup of a written tag and compatible authenticated phone is unverified; neither that gap nor a missing visible tag establishes a Donetick product failure.",
+    "recommendation": "Prefer copy about Yuna marking the fruit-bowl task done in Donetick on the family phone, which fits the existing fruit/fridge scene without a new prop. If NFC is retained, frame it as a configured option in concise author notes and retain Verify for the physical tag, phone and completion path. Do not claim that the 3D pin or navigation tap performs NFC completion, and do not add notifications or new phone ownership.",
+    "evidence": [
+      "content/families/hwang.json:390",
+      "content/families/hwang.json:404",
+      "content/families/hwang.json:920",
+      "content/story/catalog-apps.json:2316",
+      "../CI-Marketplace/apps/donetick/config.json:14",
+      "../CI-Marketplace/apps/donetick/config.json:15",
+      "reference/story/family-audit-batch-03-2026-12-18/script-snapshot.json:335",
+      "/home/liam/Desktop/Featured family script review/Batch 03 - 2026-12-18/screenshots/hwang/10-desktop.jpg",
+      "content/houses/palnknoll.json:885"
+    ]
+  },
+  {
+    "family": "hwang",
+    "id": "hwang-04",
+    "priority": "P2",
+    "location": "dining-backup; manual/Papra backup scope",
+    "issue": "The body says a weekly backup of the manual/scans is encrypted and copied to a disk plugged into the Core. The inspected sibling Duplicati package mounts only its /data configuration directory; its README explicitly says host/shared backup sources and storage backends are not wired by default. BookStack uses a separate database and Papra has its own app-data mount. This is a confirmed default-package access gap and an unverified configured workflow, not evidence that Duplicati cannot do the job. Settings-database encryption is also not proof that a file-backup job has encryption enabled.",
+    "recommendation": "Scope the copy to Jiho arranging a weekly backup of accessible exported manual/scanned files, conditional on a configured source folder, destination disk and encrypted job. Put those prerequisites in short author notes rather than a server tutorial. Verify source visibility, a consistent manual export/backup, disk access and a restore before claiming a working whole-app backup. Retain the local-disk destination and Backblaze comparison for the backup task only.",
+    "evidence": [
+      "content/families/hwang.json:535",
+      "content/families/hwang.json:546",
+      "content/families/hwang.json:921",
+      "../CI-Marketplace/apps/duplicati/docker-compose.json:10",
+      "../CI-Marketplace/apps/duplicati/docker-compose.json:22",
+      "../CI-Marketplace/apps/duplicati/README.md:51",
+      "../CI-Marketplace/apps/duplicati/README.md:62",
+      "../CI-Marketplace/apps/bookstack/docker-compose.json:33",
+      "../CI-Marketplace/apps/bookstack/docker-compose.json:87",
+      "../CI-Marketplace/apps/papra/docker-compose.json:20",
+      "/home/liam/Desktop/Featured family script review/Batch 03 - 2026-12-18/screenshots/hwang/14-desktop.jpg"
+    ]
+  },
+  {
+    "family": "hwang",
+    "id": "hwang-05",
+    "priority": "P2",
+    "location": "garden-pump and local-device wording",
+    "issue": "Home Assistant itself can run without its own cloud account, as the body carefully says. That alone does not establish a particular pump plug's local control, compatibility or suitability. The author note specifies a network smart plug, but the app package supplies no household pump/plug configuration, and the pool frame shows neither device. This remains Verify, not a confirmed control failure or a claim that the visible pools cannot be automated.",
+    "recommendation": "Describe Minjung setting a pump schedule with compatible locally controlled equipment, or make that compatibility conditional. Preserve the existing network-device scope in author notes and avoid implying any ordinary plug or a Zigbee stick works out of the box. Keep the Google Home comparison about the schedule shown, with no energy savings or guarantee that all connected devices avoid cloud accounts. Do not imply the pool changes when the caption is opened.",
+    "evidence": [
+      "content/families/hwang.json:641",
+      "content/families/hwang.json:653",
+      "content/families/hwang.json:920",
+      "../CI-Marketplace/apps/home-assistant/docker-compose.json:15",
+      "../CI-Marketplace/apps/home-assistant/docker-compose.json:26",
+      "/home/liam/Desktop/Featured family script review/Batch 03 - 2026-12-18/screenshots/hwang/17-desktop.jpg"
+    ]
+  },
+  {
+    "family": "hwang",
+    "id": "hwang-06",
+    "priority": "P2",
+    "location": "kids-shelf rendered body and Koodo configuration",
+    "issue": "Unlike an inherited capability-only claim, 'The library lives on the Core' is actually in this popup and current mobile capture. Server storage is possible: the sibling package enables its data server and mounts uploads. It also documents that the storage API is unavailable through the plain local port without the required routing. The selected/reachable source remains unverified. Read-aloud is supported, but its voice/provider is not established; it is not automatically the separate Kokoro app.",
+    "recommendation": "Keep Yuna's own-ebook and read-aloud task. Drop the unconditional library-location sentence unless the selected source is verified; scope any local speech wording to the selected voice. Record voice, network and optional cost boundaries concisely in author notes. Preserve the Kindle comparison for reading supported owned files; do not imply access to Kindle's catalogue, free online speech or a prewired Kokoro integration.",
+    "evidence": [
+      "content/families/hwang.json:862",
+      "content/families/hwang.json:880",
+      "content/story/catalog-apps.json:6492",
+      "../CI-Marketplace/apps/koodo-reader/docker-compose.json:12",
+      "../CI-Marketplace/apps/koodo-reader/docker-compose.json:36",
+      "../CI-Marketplace/apps/koodo-reader/docker-compose.json:40",
+      "../CI-Marketplace/apps/koodo-reader/README.md:81",
+      "/home/liam/Desktop/Featured family script review/Batch 03 - 2026-12-18/screenshots/hwang/23-mobile.jpg"
+    ]
+  },
+  {
+    "family": "hwang",
+    "id": "hwang-07",
+    "priority": "P3",
+    "location": "Author note about Study; study-forge/linnet/notebook context",
+    "issue": "The author note says the Study has 'a desk and a laptop only'. The actual locked room item list has a writing desk, chair, lamp, vase, storage, rug and side set, and the writing-desk builder does not add a laptop. Full frames 18 and 20 show that desk setting without a laptop. The public study captions do not explicitly claim a visible laptop or functioning screen, so their narrated device use can remain offscreen.",
+    "recommendation": "Correct the author note to the existing desk/room setting and remove the claimed modelled laptop. Keep Jiho's personal code, changelog and notebook tasks as digital actions in that setting. Do not add a laptop prop, screen insert, new device or a claim that the desk is an operating application. Retain the existing anchors/cameras.",
+    "evidence": [
+      "content/families/hwang.json:691",
+      "content/families/hwang.json:731",
+      "content/families/hwang.json:776",
+      "content/families/hwang.json:917",
+      "content/houses/palnknoll.json:2608",
+      "assets/props/tables.ts:185",
+      "/home/liam/Desktop/Featured family script review/Batch 03 - 2026-12-18/screenshots/hwang/18-desktop.jpg",
+      "/home/liam/Desktop/Featured family script review/Batch 03 - 2026-12-18/screenshots/hwang/20-desktop.jpg"
+    ]
+  },
+  {
+    "family": "hwang",
+    "id": "hwang-08",
+    "priority": "P2",
+    "location": "closing body and CTA",
+    "issue": "The closing asks the visitor to browse the Companion Hub store and pick apps, but its button says 'See Companion Core' and opens the hardware page. That mismatches the immediate invitation. Its conditional 'can sit' wording is not a claim of a verified backup, camera or speech setup.",
+    "recommendation": "Keep the button label and URL. Change the final sentence to invite exploring Companion Core for the visitor's own household. Keep the house-manual, clips, code and stories summary conditional; avoid free-service, migration or blanket privacy promises. Leave the engine's signoff out of source copy.",
+    "evidence": [
+      "content/families/hwang.json:907",
+      "content/families/hwang.json:908",
+      "content/families/hwang.json:910"
+    ]
+  }
+]

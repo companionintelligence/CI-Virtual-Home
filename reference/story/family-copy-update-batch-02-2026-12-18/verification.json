@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-18",
+  "families": [
+    {
+      "family": "brennan-hollin",
+      "stops": 26,
+      "castAndAppMetadataUnchanged": true,
+      "cameraPathsAndPosesUnchanged": true,
+      "agentIdentitiesRemoved": true,
+      "sourceSha256": "17c92981e7192005a727bafb618aa3557c652db0b4511937b177a55654371a9f"
+    },
+    {
+      "family": "brennan-merrow",
+      "stops": 28,
+      "castAndAppMetadataUnchanged": true,
+      "cameraPathsAndPosesUnchanged": true,
+      "agentIdentitiesRemoved": true,
+      "sourceSha256": "f537d65cb8cb6411ce31b57d8d636d9322e064769a25a0fb764be7443f9e43dd"
+    },
+    {
+      "family": "adeniran",
+      "stops": 24,
+      "castAndAppMetadataUnchanged": true,
+      "cameraPathsAndPosesUnchanged": true,
+      "agentIdentitiesRemoved": true,
+      "sourceSha256": "208014ed6f8daae5fa79928eea65bbb440675ad6330ac01406b2c83f1383ceac"
+    },
+    {
+      "family": "kovacs",
+      "stops": 24,
+      "castAndAppMetadataUnchanged": true,
+      "cameraPathsAndPosesUnchanged": true,
+      "agentIdentitiesRemoved": true,
+      "sourceSha256": "ba46c45538f93fb65988510c40b2592ade9383e798818424a956f82456213c83"
+    },
+    {
+      "family": "haddad",
+      "stops": 25,
+      "castAndAppMetadataUnchanged": true,
+      "cameraPathsAndPosesUnchanged": true,
+      "agentIdentitiesRemoved": true,
+      "sourceSha256": "ad0abf88a688284921755ad2bb0b8173a31f3b8f933445a2be1897d6fc32d3d0"
+    }
+  ],
+  "totalStops": 127,
+  "sceneVideoScripts": 50,
+  "characterAdScripts": 19,
+  "filmScripts": 5,
+  "houseFilesVerifiedUnchanged": 73,
+  "storyValidation": "36 families, zero errors/reviews/warnings",
+  "typecheckPassed": true,
+  "testsPassed": 141,
+  "testsFailed": 0,
+  "copyBookRoundTripTestsPassed": 5,
+  "freshScreenshots": 338,
+  "newVideoOrVoiceoverRenders": false,
+  "cloudflareDeployed": false,
+  "remainingSetupVerification": "Copy claims scoped; no actual server apps, equipment, data routes or business entitlements were configured or certified."
+}

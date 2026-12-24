@@ -208,7 +208,10 @@
 <rect class="item" x="956.81" y="458.55" width="36.66" height="24.44" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-triptych">
-<rect class="item" x="948.66" y="455.29" width="52.95" height="24.44" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+<rect class="item" x="948.66" y="454.4" width="52.95" height="24.44" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+</g>
+<g class="item item-wall-art">
+<rect class="item" x="697.28" y="531.66" width="24.44" height="30.14" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-fridge">
 <rect class="item" x="655.41" y="295.63" width="24.44" height="24.44" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
@@ -264,6 +267,9 @@
 <g class="item item-pendant-lamp">
 <rect class="item" x="751.12" y="373.83" width="24.44" height="24.44" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
+<g class="item item-wall-art">
+<rect class="item" x="664.17" y="448.04" width="30.14" height="24.44" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+</g>
 <g class="item item-farmhouse-table">
 <rect class="item" x="869.24" y="357.54" width="105.9" height="40.73" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
@@ -301,6 +307,9 @@
 <g class="item item-bird-of-paradise">
 <rect class="item" x="992.77" y="425.32" width="24.44" height="24.44" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
+<g class="item item-wall-art">
+<rect class="item" x="944.18" y="448.04" width="30.14" height="24.44" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+</g>
 <g class="item item-media-credenza">
 <rect class="item" x="1039.08" y="438.8" width="73.31" height="18.33" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 <text x="1075.74" y="450.96" fill="#a4c2db" font-family="'Space Grotesk', monospace" font-size="7.5" font-weight="700" text-anchor="middle">CREDENZA</text>
@@ -329,6 +338,9 @@
 <g class="item item-bird-of-paradise">
 <rect class="item" x="1087.51" y="675.31" width="24.44" height="24.44" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
+<g class="item item-wall-art">
+<rect class="item" x="1023.11" y="573.61" width="24.44" height="30.14" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+</g>
 <g class="item item-runner-rug">
 <rect class="item" x="914.04" y="614.14" width="32.58" height="93.68" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
@@ -346,6 +358,9 @@
 </g>
 <g class="item item-bird-of-paradise">
 <rect class="item" x="716.51" y="650.79" width="24.44" height="24.44" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+</g>
+<g class="item item-wall-art">
+<rect class="item" x="808.76" y="667.57" width="30.14" height="24.44" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-pedestal-sink">
 <rect class="item" x="1007.11" y="677.27" width="24.44" height="24.44" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
@@ -402,7 +417,7 @@
 <rect class="item" x="528.34" y="233.52" width="24.44" height="36.66" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-gallery-wall">
-<rect class="item" x="469.4" y="226.5" width="24.44" height="49.49" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+<rect class="item" x="469.61" y="226.5" width="24.44" height="49.49" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-flatweave-rug">
 <rect class="item" x="493.72" y="205.58" width="91.64" height="92.54" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>

@@ -1,0 +1,20 @@
+{
+  "rademaker": {
+    "stops": 27,
+    "mainFrames": 54,
+    "expandedFrames": 42,
+    "horizontalOverflows": 0,
+    "demoPins": 0,
+    "frameIndex": "/home/liam/Desktop/Featured family script review/Batch 08 - 2026-12-18/screenshots/rademaker/frames.json",
+    "viewports": {
+      "desktop": [
+        1280,
+        720
+      ],
+      "mobile": [
+        390,
+        844
+      ]
+    }
+  }
+}

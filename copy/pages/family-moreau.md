@@ -25,7 +25,7 @@
 - **[Link](../shared.md#core-cta)** See Companion Core
 - **[Text](../shared.md#the-tour-draws-the-home-in-3d-in-your-55667faf)** The tour draws the home in 3D in your browser.
 - **[H2](../shared.md#gallery-family)** Meet the family
-- **Text** Claire is a hospital administrator, and Etienne writes game-engine code from the garden room. Hugo, seventeen, plays upstairs, and Lea, twelve, reads and studies in her room. All four share one Companion Core.
+- **Text** Claire is a hospital administrator, and Etienne writes game-engine code in the Garden Room. Hugo, seventeen, plays and models game props upstairs. Lea, twelve, reads, writes and studies in her room. Their Companion Core sits in the Library Lounge.
 - **[Link](../shared.md#c-6b23c0d5)** C
 - **[Link](../shared.md#claire-4660c3e4)** Claire
 - **[Link](../shared.md#organiser-ed385c36)** Organiser
@@ -46,8 +46,8 @@
 - **[Link](../shared.md#start-with-a78c1dbf)** Start with
 - **[Link](../shared.md#claire-4660c3e4)** Claire
 - **Text** Hospital administrator.
-- **Text** Tansy
-- **Text** is Claire’s Hermes agent. Drafts Claire’s replies to the school office and the dentist from her notes.
+- **[Text](../shared.md#hermes-agent-7d817284)** Hermes agent
+- **Text** . Drafts Claire’s replies to the school office and the dentist from her notes.
 - **Text** Drafts only. Claire reads each one and sends it herself.
 - **[H3](../shared.md#rented-before-on-the-core-now-9ba6aabf)** Rented before, on the Core now
 - **[Text](../shared.md#rented-before-984cc25e)** Rented before
@@ -60,15 +60,15 @@
 - **[Link](../shared.md#super-productivity-183cca6a)** Super Productivity
 - **[Link](../shared.md#firefly-iii-6e0da1a4)** Firefly III
 - **H3** Claire finds an invoice
-- **Text** Claire used Google Drive for scans. Now Paperless-ngx reads and tags the morning post on her Core. She searches for the invoice.
+- **Text** Claire searches the household scans she added to Paperless-ngx. She finds the invoice and checks its original scan.
 - **[Link](../shared.md#paperless-ngx-e38793a5)** Paperless-ngx
 - **[Text](../shared.md#alternative-to-google-drive-c6055f0d)** alternative to Google Drive
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** The dentist gets an answer
-- **Text** The dentist asks Claire to confirm a time. She tells Tansy yes, and Tansy writes the reply on the Core’s local model. Claire reads it, then sends it herself.
+- **Text** Claire gives the agent the dentist's proposed time. It drafts her confirmation; she checks the time, reads the reply and sends it herself.
 - **[Link](../shared.md#hermes-66e0988d)** Hermes
 - **[Text](../shared.md#scripted-fd4f9ff2)** Scripted
-- **Text** Tansy: “Here is the draft for the dentist. Please read it first.”
+- **Text** Agent: “Here is the draft for the dentist. Please read it first.”
 - **[Text](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** Claire reschedules her rota review
@@ -78,7 +78,7 @@
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[Text](../shared.md#the-kitchen-c1fe1d9c)** The kitchen
 - **H3** A rule for lunch spending
-- **Text** At the island, Claire sets a rule in Firefly III. It sorts lunch transactions into the right budget in her ledger on the Core.
+- **Text** At the island, Claire tests a Firefly III rule on her recorded lunch transactions. She checks that matching entries reach her chosen budget.
 - **[Link](../shared.md#firefly-iii-6e0da1a4)** Firefly III
 - **[Text](../shared.md#alternative-to-ynab-5025dff4)** alternative to YNAB
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
@@ -90,8 +90,8 @@
 - **[Link](../shared.md#start-with-a78c1dbf)** Start with
 - **[Link](../shared.md#etienne-97c4425f)** Etienne
 - **Text** Game-engine programmer.
-- **Text** Sparrow
-- **Text** is Etienne’s Hermes agent. Drafts Etienne’s messages to his playtesters from his rough notes.
+- **[Text](../shared.md#hermes-agent-7d817284)** Hermes agent
+- **Text** . Drafts Etienne’s messages to his playtesters from his rough notes.
 - **Text** Drafts only. Etienne reads each message and sends it himself.
 - **[H3](../shared.md#rented-before-on-the-core-now-9ba6aabf)** Rented before, on the Core now
 - **[Text](../shared.md#rented-before-984cc25e)** Rented before
@@ -111,24 +111,24 @@
 - **[Text](../shared.md#alternative-to-nextdns-bd4cfb50)** alternative to NextDNS
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** A door sticks in Etienne’s game
-- **Text** A playtester finds a door that won’t open. From the chaise, Etienne logs the bug in Forgejo and keeps the fix alongside it on the Core.
+- **Text** A playtester reports a stuck door. From the chaise, Etienne logs the bug in Forgejo and saves a proposed patch on the Core.
 - **[Link](../shared.md#forgejo-f4e62146)** Forgejo
 - **[Text](../shared.md#alternative-to-github-723cea80)** alternative to GitHub
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** A note for the playtesters
-- **Text** By the potting bench, Etienne sends Sparrow two lines of notes. Sparrow drafts a message using the Core’s local model. Etienne reads, edits and sends it himself.
+- **Text** By the potting bench, Etienne gives the agent two lines of notes. It drafts the playtest message; Etienne reads, edits and sends it himself.
 - **[Link](../shared.md#hermes-66e0988d)** Hermes
 - **[Text](../shared.md#scripted-fd4f9ff2)** Scripted
-- **Text** Sparrow: “The playtest note is ready. Please read it, then send it.”
+- **Text** Agent: “The playtest note is ready. Please read it, then send it.”
 - **[Text](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** Three caves to show Hugo
-- **Text** Etienne tests his cave generator in a JupyterLab notebook on the Core. He picks three seeds so Hugo can try the same caves.
+- **Text** Etienne tests his cave generator in JupyterLab on the Core. He picks three seeds for Hugo to try with the same generator.
 - **[Link](../shared.md#jupyterlab-52187420)** JupyterLab
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **Text** In the front garden
 - **H3** Watering joins the household board
-- **Text** In the front garden, Etienne sets a recurring watering job in Donetick. Hugo ticks it off after school, and Claire sees it done.
+- **Text** In the front garden, Etienne adds recurring watering to Donetick. After school, Hugo waters the plants and marks the task done for Claire to see.
 - **[Link](../shared.md#donetick-51d1f15f)** Donetick
 - **[Text](../shared.md#alternative-to-tody-077bc7e9)** alternative to Tody
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
@@ -158,12 +158,12 @@
 - **[Link](../shared.md#forgejo-f4e62146)** Forgejo
 - **[Text](../shared.md#the-kitchen-c1fe1d9c)** The kitchen
 - **H3** The pesto jar joins the list
-- **Text** The pesto jar is empty again. Hugo adds it to the family’s Jotty list, and Claire sees the new line before she leaves for the shops.
+- **Text** The pesto jar is empty. Hugo adds it to the shared Jotty checklist. Claire opens the list before heading to the shops.
 - **[Link](../shared.md#jotty-715d6249)** Jotty
 - **[Text](../shared.md#alternative-to-trello-53846213)** alternative to Trello
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
-- **H3** Hugo opens his Steam library
-- **Text** From his bed, Hugo opens Steam in a browser. Steam Headless runs the session on the Core, where his games are installed.
+- **H3** Hugo tries a game upstairs
+- **Text** From his bed, Hugo tries an installed game through Steam Headless in a browser on the home network.
 - **[Link](../shared.md#steam-headless-c8535ac6)** Steam Headless
 - **[Text](../shared.md#alternative-to-geforce-now-1f225b21)** alternative to GeForce Now
 - **[Text](../shared.md#steam-needs-a-valve-account-a-core-may-78b11a41)** Steam needs a Valve account. A Core may lack the graphics power a game wants.
@@ -174,7 +174,7 @@
 - **[Text](../shared.md#alternative-to-magicavoxel-c14b5138)** alternative to MagicaVoxel
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** Hugo sends his father the lantern
-- **Text** Hugo exports his lantern and opens a pull request in Forgejo. Etienne reviews the model and merges the change before lunch.
+- **Text** Hugo adds his exported lantern to a branch and opens a pull request in Forgejo. Etienne reviews the model and merges the change.
 - **[Link](../shared.md#forgejo-f4e62146)** Forgejo
 - **[Text](../shared.md#alternative-to-gitlab-f72aa3e8)** alternative to GitLab
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
@@ -203,12 +203,13 @@
 - **[Link](../shared.md#libretranslate-3c04e287)** LibreTranslate
 - **Text** The Library Lounge
 - **H3** Lea and Claire share a novel
-- **Text** After school, Lea and Claire share the chesterfield and one novel. Koodo Reader opens the family’s ebooks in a browser, from a library that sits on the Core.
+- **Text** After school, Lea and Claire share a novel on the chesterfield. Koodo Reader opens the family's own ebook file in a browser.
 - **[Link](../shared.md#koodo-reader-d473d3e0)** Koodo Reader
 - **[Text](../shared.md#alternative-to-kindle-8c86e5ad)** alternative to Kindle
+- **Text** Saving the library on the Core needs a configured local data source.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** Lea writes the last line herself
-- **Text** Stuck on a poem’s last line, Lea tries three endings in Obsidian and keeps the one that rhymes. Her notes are plain Markdown files on the Core.
+- **Text** Lea tries three endings for her poem in Obsidian and chooses the one that rhymes. Her notes are Markdown files on the Core.
 - **[Link](../shared.md#obsidian-9db22d41)** Obsidian
 - **[Text](../shared.md#alternative-to-notion-a122890a)** alternative to Notion
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
@@ -218,7 +219,7 @@
 - **[Text](../shared.md#alternative-to-instapaper-f402501b)** alternative to Instapaper
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** Lea checks her dinner menu
-- **Text** On her bed, Lea writes Saturday’s dinner menu in Italian for the family, then checks it in LibreTranslate. Its language models were downloaded once, and the Core does the work.
+- **Text** On her bed, Lea writes Saturday's dinner menu in Italian, then checks it with LibreTranslate. With the required models installed, translation runs on the Core.
 - **[Link](../shared.md#libretranslate-3c04e287)** LibreTranslate
 - **[Text](../shared.md#alternative-to-google-translate-b2fab1a7)** alternative to Google Translate
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
@@ -328,7 +329,7 @@
 - **[Link](../shared.md#next-family-540b4600)** Next family
 - **[Link](../shared.md#the-quintero-family-90d5796f)** The Quintero family
 - **[H2](../shared.md#signoff-text)** UnCloud your life.
-- **Text** Keep paperwork, game projects and articles for school on a Companion Core at home. Browse the Companion Hub store and pick your first apps.
+- **Text** Bring your family's work, play and school projects together. See Companion Core and choose where to begin.
 - **[Link](../shared.md#compare-alternatives)** Compare alternatives
 - **[Link](../shared.md#core-cta)** See Companion Core
 - **[Link](../shared.md#open-the-picture-at-full-size-f0d3b002)** Open the picture at full size
@@ -440,7 +441,7 @@
 - **aria-label** Watch this moment, The pesto jar joins the list
 - **[aria-label](../shared.md#steam-headless-on-companion-hub-opens-79718ff7)** Steam Headless on Companion Hub (opens in a new tab)
 - **[alt](../shared.md#steam-headless-logo-3b4d354f)** Steam Headless logo
-- **aria-label** Watch this moment, Hugo opens his Steam library
+- **aria-label** Watch this moment, Hugo tries a game upstairs
 - **[aria-label](../shared.md#blockbench-on-companion-hub-opens-in-a-e6494df3)** Blockbench on Companion Hub (opens in a new tab)
 - **[alt](../shared.md#blockbench-logo-1e229bc6)** Blockbench logo
 - **aria-label** Watch this moment, Hugo models the game’s lantern

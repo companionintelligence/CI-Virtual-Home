@@ -1,0 +1,684 @@
+[
+  {
+    "family": "mbatha",
+    "id": "mbatha-01",
+    "priority": "P1",
+    "location": "members[].companion; ftue-hello; lib-late; green-courier; greeting dialogue; derived cuts 05/09; selected film greeting",
+    "issue": "Both agents retain personal names and personality arrays. Names reach titles/bodies and a self-naming greeting despite generic UI labels. Their operational browser jobs and human approval limits are already appropriate.",
+    "recommendation": "Remove companion name and personality fields entirely and use each person’s agent or the real software product name in visible/hidden prose. Remove the self-introduction by personal name. Keep all human/product names, runtime/voice/memory/jobs/limits, attribution, stable IDs and existing website disclosures. Literal ferns in the house planting data are plants, not agent identities.",
+    "evidence": [
+      "content/families/mbatha.json:28",
+      "content/families/mbatha.json:31",
+      "content/families/mbatha.json:50",
+      "content/families/mbatha.json:53",
+      "content/families/mbatha.json:254",
+      "content/families/mbatha.json:261",
+      "content/families/mbatha.json:356",
+      "content/families/mbatha.json:516",
+      "reference/story/family-audit-batch-07-2026-12-18/script-snapshot.json:340",
+      "reference/story/family-audit-batch-07-2026-12-18/script-snapshot.json:461"
+    ]
+  },
+  {
+    "family": "mbatha",
+    "id": "mbatha-02",
+    "priority": "P2",
+    "location": "lib-late and green-courier supplied-input handoffs",
+    "issue": "The tracking numbers are kept in Baserow and the courier form is filled during packing, but the transfer of selected numbers/booking notes to the agent is implicit. The jobs can be done through the browser; this is not proof of a broken app or an explicit claim of an API integration. Clarifying the input would keep the bounded jobs and approval limits visible in standalone copy.",
+    "recommendation": "Have Sipho supply the selected tracking numbers from Baserow before the browser checks, and Thandi supply the booking details from her notes before form preparation. Keep Sipho reading the result/deciding on email and Thandi checking the slot/submitting herself. Preserve the two website notes and existing app metadata; do not add automatic cross-app access, another service or agent submission.",
+    "evidence": [
+      "content/families/mbatha.json:30",
+      "content/families/mbatha.json:38",
+      "content/families/mbatha.json:52",
+      "content/families/mbatha.json:60",
+      "content/families/mbatha.json:356",
+      "content/families/mbatha.json:516",
+      "../CI-Marketplace/apps/ci-openclaw/docker-compose.json:13",
+      "reference/story/family-audit-batch-07-2026-12-18/script-snapshot.json:340",
+      "reference/story/family-audit-batch-07-2026-12-18/script-snapshot.json:461"
+    ]
+  },
+  {
+    "family": "mbatha",
+    "id": "mbatha-03",
+    "priority": "P2",
+    "location": "green-lamps; Home Assistant author note; derived cut 08",
+    "issue": "Time-based lighting is supported, but compatible connected lamps, configured entities and the actual schedule are unverified. The two real greenhouse pendants provide scene context; calling them network lights in an author note does not establish their device integration. The Hub package has no default direct USB/Bluetooth/D-Bus access.",
+    "recommendation": "Keep the customer-opening/closing schedule and existing lights. Scope it to compatible lamps already connected in Home Assistant, using one concise note and an accurate author note. Retain verification of pairing, integration and schedule timezone; do not invent a radio stick, grow-light specification, energy saving or new prop operation.",
+    "evidence": [
+      "content/families/mbatha.json:473",
+      "content/families/mbatha.json:485",
+      "content/families/mbatha.json:844",
+      "content/houses/vanilla.json:486",
+      "content/houses/vanilla.json:494",
+      "content/story/catalog-apps.json:1277",
+      "../CI-Marketplace/apps/home-assistant/docker-compose.json:6",
+      "../CI-Marketplace/apps/home-assistant/docker-compose.json:28",
+      "reference/story/family-audit-batch-07-2026-12-18/script-snapshot.json:431"
+    ]
+  },
+  {
+    "family": "mbatha",
+    "id": "mbatha-04",
+    "priority": "P2",
+    "location": "kitchen-ping; order-notification setup",
+    "issue": "An n8n-to-ntfy order alert is supported, but the shop event connection, topic/client subscription, permissions and phone delivery route are unverified. The examined ntfy package leaves its upstream URL empty unless configured. Immediate background delivery on an iPhone cannot be inferred from merely running the server on the Core. The current source does not claim all-local push delivery; its author note correctly distinguishes that.",
+    "recommendation": "Keep Thandi cooking and receiving an order alert from Sipho’s configured workflow. Briefly scope the configured order trigger and subscribed phone in existing copy/note, with delivery depending on the phone platform and route. Preserve the task’s existing app/service mapping. Do not assign her a phone OS, promise instantaneous/all-local alerts or treat an untested configuration as an app failure.",
+    "evidence": [
+      "content/families/mbatha.json:720",
+      "content/families/mbatha.json:735",
+      "content/families/mbatha.json:843",
+      "content/story/catalog-apps.json:1375",
+      "../CI-Marketplace/apps/ntfy/docker-compose.json:39",
+      "../CI-Marketplace/apps/n8n/docker-compose.json:9"
+    ]
+  },
+  {
+    "family": "mbatha",
+    "id": "mbatha-05",
+    "priority": "P2",
+    "location": "garden-deck local-model wording and notebook handoff",
+    "issue": "The Hub supports a local model, but By default, the question stays on the Core can be read as a general product guarantee without establishing the selected endpoint/settings. The examined package accepts both local and OpenAI-compatible provider URLs. No automatic JupyterLab-to-model access is explicitly claimed, and none should be invented to explain the question.",
+    "recommendation": "Keep Sipho checking stock figures and asking a model configured on the Core. Scope the privacy sentence to that selected local backend rather than an unqualified default. Make the figures/observation he supplies and his check against the notebook concrete within the existing task; do not claim automatic notebook access, a guaranteed stock correction or hosted-model equivalence.",
+    "evidence": [
+      "content/families/mbatha.json:789",
+      "content/families/mbatha.json:805",
+      "content/story/catalog-apps.json:7337",
+      "../CI-Marketplace/apps/open-webui/docker-compose.json:21",
+      "../CI-Marketplace/apps/open-webui/docker-compose.json:25",
+      "../CI-Marketplace/apps/open-webui/docker-compose.json:29",
+      "/home/liam/Desktop/Featured family script review/Archive/Batch 07 before copy update - 2026-12-18/screenshots/mbatha/frames.json:1698",
+      "/home/liam/Desktop/Featured family script review/Archive/Batch 07 before copy update - 2026-12-18/screenshots/mbatha/22-mobile.jpg"
+    ]
+  },
+  {
+    "family": "mbatha",
+    "id": "mbatha-06",
+    "priority": "P2",
+    "location": "closing.body versus closing.cta",
+    "issue": "The closing invites browsing the Companion Hub store and selecting apps, while its sole See Companion Core button opens https://ci.computer/core. This is an invitation/destination mismatch even without a price or privacy claim. The separate plant-journal/invoice/code outro is sound.",
+    "recommendation": "End the closing by inviting exploration of Companion Core for the household’s customer list, invoices and plant notes. Preserve the exact CTA label and URL, the warm outro and engine-managed signoff. Do not add a new button or repeat the signoff in source.",
+    "evidence": [
+      "content/families/mbatha.json:827",
+      "content/families/mbatha.json:833",
+      "content/families/mbatha.json:835",
+      "content/families/mbatha.json:836"
+    ]
+  },
+  {
+    "family": "tehrani",
+    "id": "tehrani-01",
+    "priority": "P1",
+    "location": "Companion records/profiles; ftue-hello; nook-vault; living-invoice; detail naming steps; author notes; cuts 01/02, ads and film",
+    "issue": "Two personal agent names/personality arrays remain throughout visible and hidden copy, including self-naming dialogue, profile bios, captions, More text and steps. The first greeting detail even instructs giving the agent a name. Generic Agent badges do not remove these identities.",
+    "recommendation": "Remove companion name/personality fields and all personal identity/trait references. Use the agent or an already permitted software name, retaining human names, runtime/voice/memory, functional IDs and bounded jobs. Replace the naming step with choosing the messaging connection. Keep supplied notes/order lists and human checks; make Nasrin's approval/save action clearer than 'before it stands' without inventing automatic invoice sending.",
+    "evidence": [
+      "content/families/tehrani.json:95",
+      "content/families/tehrani.json:98",
+      "content/families/tehrani.json:108",
+      "content/families/tehrani.json:120",
+      "content/families/tehrani.json:123",
+      "content/families/tehrani.json:133",
+      "content/families/tehrani.json:312",
+      "content/families/tehrani.json:441",
+      "content/families/tehrani.json:671",
+      "content/families/tehrani.json:1385",
+      "reference/story/family-audit-batch-07-2026-12-18/script-snapshot.json:2101",
+      "reference/story/family-audit-batch-07-2026-12-18/script-snapshot.json:2132"
+    ]
+  },
+  {
+    "family": "tehrani",
+    "id": "tehrani-02",
+    "priority": "P2",
+    "location": "nook-vault caption/More/steps; Saeed's profile/job; cut 01, Saeed ad and film",
+    "issue": "Obsidian's browser editor and Markdown vault are supported. Agent access to that vault is separate: the catalog entry needs the Local REST API plugin and configured MCP host/key. The author note says it acts through MCP, but neither that note nor the capture proves the connection. Texting only a story name does not establish what material is available.",
+    "recommendation": "Briefly establish an already connected chosen vault, or have Saeed supply the selected story text. Retain the bounded list of claims lacking citations and Saeed checking them against his file; do not turn it into autonomous factual verification. Scope connection setup in a short note/detail, preserve the chat-service disclosure and do not add an app ID or imply automatic Evernote conversion.",
+    "evidence": [
+      "content/families/tehrani.json:133",
+      "content/families/tehrani.json:441",
+      "content/families/tehrani.json:483",
+      "../CI-Marketplace/apps/obsidian-mcp/config.json:28",
+      "../CI-Marketplace/apps/obsidian-mcp/config.json:78",
+      "../CI-Marketplace/apps/obsidian/metadata/description.md:18",
+      "/home/liam/Desktop/Featured family script review/Archive/Batch 07 before copy update - 2026-12-18/screenshots/tehrani/frames.json:675"
+    ]
+  },
+  {
+    "family": "tehrani",
+    "id": "tehrani-03",
+    "priority": "P2",
+    "location": "nook-backup caption, More after, steps and capability/fact",
+    "issue": "The intended Friday local-disk backup is supported, but the package mounts only Duplicati's own settings and ships no backup job/destination. It does not automatically expose Invoice Ninja data, the notes vault or a shelf disk. Invoices stored in another app also need suitable exported files or an established backup path; a settings-encryption key is not proof of this backup job.",
+    "recommendation": "Keep the local-disk purpose and schedule. Describe chosen invoice exports/notes in folders already accessible to Duplicati, and the connected destination, with a concise setup qualification. Preserve configured backup encryption without implying all app databases are automatically protected or that a local copy has all the properties of the former service. No new hardware/storage service or configuration work is requested.",
+    "evidence": [
+      "content/families/tehrani.json:395",
+      "../CI-Marketplace/apps/duplicati/docker-compose.json:13",
+      "../CI-Marketplace/apps/duplicati/metadata/description.md:28",
+      "../CI-Marketplace/apps/duplicati/metadata/description.md:32",
+      "../CI-Marketplace/apps/duplicati/metadata/description.md:51",
+      "content/houses/city-one-bed.json:1512",
+      "/home/liam/Desktop/Featured family script review/Archive/Batch 07 before copy update - 2026-12-18/screenshots/tehrani/frames.json:584"
+    ]
+  },
+  {
+    "family": "tehrani",
+    "id": "tehrani-04",
+    "priority": "P2",
+    "location": "nook-board detail.after; balcony-stamp caption/after/save step",
+    "issue": "draw.io's More text specifically places the saved diagram beside reporting notes on the Core, but this package serves a stateless editor with no server storage. Inkscape is browser-delivered through KasmVNC, but its inspected compose file declares no persistent volume. Neither proves the chosen durable save location. The editors and depicted tasks remain valid.",
+    "recommendation": "Make the human save/export to a chosen persistent location explicit, or omit the unverified Core file-location promise. Keep the diagram's comparison with the minutes and Nasrin's vector redraw; do not add a storage app or infer an editor failure. The draw.io caption/derived excerpt can continue to describe using the Core-hosted editor without importing the More-only storage claim.",
+    "evidence": [
+      "content/families/tehrani.json:577",
+      "content/families/tehrani.json:608",
+      "content/families/tehrani.json:1005",
+      "content/families/tehrani.json:1041",
+      "../CI-Marketplace/apps/drawio/docker-compose.json:6",
+      "../CI-Marketplace/apps/drawio/metadata/description.md:25",
+      "../CI-Marketplace/apps/drawio/metadata/description.md:30",
+      "../CI-Marketplace/apps/inkscape/docker-compose.json:7",
+      "../CI-Marketplace/apps/inkscape/metadata/description.md:14",
+      "/home/liam/Desktop/Featured family script review/Archive/Batch 07 before copy update - 2026-12-18/screenshots/tehrani/frames.json:948"
+    ]
+  },
+  {
+    "family": "tehrani",
+    "id": "tehrani-05",
+    "priority": "P2",
+    "location": "living-sign caption, More and steps; cut 09",
+    "issue": "An email-to-table flow is a real Activepieces use, and Nasrin already checks/corrects the result. The script still presumes a configured mailbox trigger, accessible table, field mapping and published workflow. The installed platform does not establish them, and 'every order email' is broader than a verified configured trigger.",
+    "recommendation": "Describe Nasrin's configured order-email flow and the rows it prepares for review. Scope the connected mailbox/table and mapped order fields in a concise note/detail; retain her evening check. Keep the table generic within this beat's declared app metadata, and avoid implying automatically reconciled inventory or guaranteed processing of every possible message.",
+    "evidence": [
+      "content/families/tehrani.json:725",
+      "content/families/tehrani.json:762",
+      "../CI-Marketplace/apps/activepieces/metadata/description.md:32",
+      "../CI-Marketplace/apps/activepieces/docker-compose.json:6",
+      "reference/story/family-audit-batch-07-2026-12-18/script-snapshot.json:2340",
+      "/home/liam/Desktop/Featured family script review/Archive/Batch 07 before copy update - 2026-12-18/screenshots/tehrani/frames.json:1221"
+    ]
+  },
+  {
+    "family": "tehrani",
+    "id": "tehrani-06",
+    "priority": "P2",
+    "location": "laundry-receipt; kitchen-subs; kitchen-calendar captions/More/steps",
+    "issue": "The recurring wash, entered renewal dates and shared calendar are sound. Their setup is distinct: Vikunja needs a due/recurrence/reminder choice; Wallos needs enabled reminder delivery; Baikal needs the shared calendar and connected CalDAV phone clients. Current steps largely describe tasks/dates without those connections. These are unverified settings, not broken apps.",
+    "recommendation": "Keep all three purposes. Add the first Sunday/reminder choice to Vikunja's short steps, anchor Wallos reminders in Saeed's entered dates and configured delivery setting, and briefly establish both Baikal calendar clients. Preserve the Wallos logo-fetch note and home-Wi-Fi boundary. Do not invent an email/push provider or say outside delivery is required for in-app reminders.",
+    "evidence": [
+      "content/families/tehrani.json:956",
+      "content/families/tehrani.json:1089",
+      "content/families/tehrani.json:1131",
+      "../CI-Marketplace/apps/vikunja/docker-compose.json:14",
+      "../CI-Marketplace/apps/wallos/metadata/description.md:33",
+      "../CI-Marketplace/apps/baikal/metadata/description.md:8",
+      "../CI-Marketplace/apps/baikal/metadata/description.md:12",
+      "/home/liam/Desktop/Featured family script review/Archive/Batch 07 before copy update - 2026-12-18/screenshots/tehrani/frames.json:1676",
+      "/home/liam/Desktop/Featured family script review/Archive/Batch 07 before copy update - 2026-12-18/screenshots/tehrani/frames.json:2040"
+    ]
+  },
+  {
+    "family": "tehrani",
+    "id": "tehrani-07",
+    "priority": "P3",
+    "location": "Author notes and front-ride day summary",
+    "issue": "An author note describes a Docuseal supplier-signing scene, but there is no such app/stop in the current tour: living-sign is Activepieces. This is inherited annotation, not rendered narration. The ride day line previews departing for an interview while the selected stop logs the return; that is minor summary polish, not an impossible chronology.",
+    "recommendation": "Remove the obsolete signing annotation and reconcile the notes with the actual flow/guest-list tasks. Optionally align the day line to logging the interview ride at the street door. Keep all existing IDs and scenes; do not reintroduce signing or relocate the ride.",
+    "evidence": [
+      "content/families/tehrani.json:60",
+      "content/families/tehrani.json:725",
+      "content/families/tehrani.json:1306",
+      "content/families/tehrani.json:1389"
+    ]
+  },
+  {
+    "family": "tehrani",
+    "id": "tehrani-08",
+    "priority": "P2",
+    "location": "closing.body and actual CTA",
+    "issue": "Closing.body invites Hub-store browsing while See Companion Core opens the hardware page. The final invitation and destination disagree.",
+    "recommendation": "Lead to seeing how Companion Core fits the shop/reporting household. Preserve the exact CTA label/URL, existing app links and engine-added signoff.",
+    "evidence": [
+      "content/families/tehrani.json:1378",
+      "content/families/tehrani.json:1379"
+    ]
+  },
+  {
+    "family": "steyn",
+    "id": "steyn-01",
+    "priority": "P1",
+    "location": "Both companion records, both adult bios, day outline, ftue-hello, dining-draft, alcove-tracker and their details",
+    "issue": "Personal agent names and personality arrays remain in profiles and recur in the day line, captions, self-naming dialogue, visible More after text and hidden detail steps. The setup detail even instructs the user to give the agent a name. Neutral rendered badges do not remove these identities.",
+    "recommendation": "Remove companion name/personality fields and all digital personal-name or naming-instruction prose. Use an operational agent reference or the actual software name. Retain human names, product names, IDs, runtime/voice/memory, supplied inputs and human checks/sends. Revise the bios, day line and every detail field as well as the caption; keep the same More controls and step count/structure where required.",
+    "evidence": [
+      "content/families/steyn.json:66",
+      "content/families/steyn.json:95",
+      "content/families/steyn.json:108",
+      "content/families/steyn.json:120",
+      "content/families/steyn.json:133",
+      "content/families/steyn.json:334",
+      "content/families/steyn.json:339",
+      "content/families/steyn.json:343",
+      "content/families/steyn.json:717",
+      "content/families/steyn.json:729",
+      "content/families/steyn.json:731",
+      "content/families/steyn.json:1312",
+      "content/families/steyn.json:1324",
+      "content/families/steyn.json:1327",
+      "/home/liam/Desktop/Featured family script review/Archive/Batch 07 before copy update - 2026-12-18/screenshots/steyn/frames.json:402"
+    ]
+  },
+  {
+    "family": "steyn",
+    "id": "steyn-02",
+    "priority": "P2",
+    "location": "Agent jobs/limits; ftue-hello details; dining-draft detail.after; alcove-tracker caption/details",
+    "issue": "The Grist example assumes an authenticated browser with access to the selected document and an input route for the supplied counts. Reading a list aloud is not proof that the agent hears the room. The follow-up's More after text also positively attributes drafting to the Core's local model, although provider selection is unverified. The human checks are present and should be preserved, not treated as a failed workflow.",
+    "recommendation": "Describe Lindiwe supplying the leaflet list through the configured input and checking/correcting entered rows before using the tracker. Keep browser/document access and any voice-input route under Verify. Make local inference conditional on selecting a local backend, or omit the location claim; retain the chat-service disclosure and Matthias's manual correction/send. Do not invent direct Grist wiring, a new API or a nonexistent staged-save mechanism.",
+    "evidence": [
+      "content/families/steyn.json:343",
+      "content/families/steyn.json:729",
+      "content/families/steyn.json:1312",
+      "content/families/steyn.json:1324",
+      "/home/liam/devel/ci/CI-Marketplace/apps/ci-openclaw/config.json:15",
+      "/home/liam/devel/ci/CI-Marketplace/apps/ci-hermes/config.json:15",
+      "/home/liam/devel/ci/CI-Marketplace/apps/grist/config.json:15",
+      "/home/liam/Desktop/Featured family script review/Archive/Batch 07 before copy update - 2026-12-18/screenshots/steyn/frames.json:2222"
+    ]
+  },
+  {
+    "family": "steyn",
+    "id": "steyn-03",
+    "priority": "P2",
+    "location": "alcove-plan popup.body and detail.after; any corresponding profile storage summary",
+    "issue": "The personal planning/timer task fits Super Productivity, but the visible More says it keeps the day's plan and timer on the Core. The packaged app stores task data in the client browser by default and has no configured server persistence in the inspected manifest. Serving the app from the Core is different from storing its plan there.",
+    "recommendation": "Keep Lindiwe typing the three campaign jobs and starting the first timer. State that she uses the Core-served app in her browser, with the plan held on that device unless an existing sync route is configured. Remove the unqualified Core-storage promise from More and any broad bio summary. Do not add a sync app/service or imply the planner failed; optional deployment settings remain Verify.",
+    "evidence": [
+      "content/families/steyn.json:108",
+      "content/families/steyn.json:1127",
+      "content/families/steyn.json:1166",
+      "/home/liam/devel/ci/CI-Marketplace/apps/super-productivity/config.json:13",
+      "/home/liam/devel/ci/CI-Marketplace/apps/super-productivity/docker-compose.json:1",
+      "/home/liam/Desktop/Featured family script review/Archive/Batch 07 before copy update - 2026-12-18/screenshots/steyn/frames.json:1949"
+    ]
+  },
+  {
+    "family": "steyn",
+    "id": "steyn-04",
+    "priority": "P2",
+    "location": "alcove-icon detail.after/steps; dining-tape detail.after",
+    "issue": "Mazanoke's caption correctly says resizing happens in the browser without an upload, but visible More says it saves copies beside the originals on the Core. That server-save handoff is not provided by the static browser package. AudioMass's caption also correctly says browser editing, while its More after places the browser tab on the Core. Neither should conflate serving the app with where the human's browser processes and downloads files.",
+    "recommendation": "Keep the resizing and interview-editing actions. In Mazanoke's after/steps, make Lindiwe download the small copies and deliberately save/copy them back to the existing Core folder if that destination is retained. For AudioMass, say the app is served by the Core and Matthias edits/exports in his browser. Do not invent automatic server writes or a new storage integration; leave actual file destinations unverified.",
+    "evidence": [
+      "content/families/steyn.json:676",
+      "content/families/steyn.json:1264",
+      "content/families/steyn.json:1270",
+      "/home/liam/devel/ci/CI-Marketplace/apps/mazanoke/config.json:12",
+      "/home/liam/devel/ci/CI-Marketplace/apps/audiomass/config.json:17",
+      "/home/liam/Desktop/Featured family script review/Archive/Batch 07 before copy update - 2026-12-18/screenshots/steyn/frames.json:2131"
+    ]
+  },
+  {
+    "family": "steyn",
+    "id": "steyn-05",
+    "priority": "P3",
+    "location": "court-call detail.after",
+    "issue": "The phone-to-Core note and Markdown content are plausible. Saying the next steps are 'in a file she can search' may nevertheless suggest that Memos natively creates an individual Markdown file for each note. The inspected default is database-backed storage. This is an avoidable storage-description ambiguity, not proof that search or local persistence is broken.",
+    "recommendation": "Describe a searchable Markdown note stored in Memos on the Core. If an individual exported file is intended, name the human export step; otherwise avoid introducing one. Keep the court-bench phone capture and existing app/search actions, with actual access and saved content under Verify.",
+    "evidence": [
+      "content/families/steyn.json:1375",
+      "/home/liam/devel/ci/CI-Marketplace/apps/memos/config.json:13",
+      "/home/liam/devel/ci/CI-Marketplace/apps/memos/docker-compose.json:9",
+      "/home/liam/Desktop/Featured family script review/Archive/Batch 07 before copy update - 2026-12-18/screenshots/steyn/frames.json:2313"
+    ]
+  },
+  {
+    "family": "steyn",
+    "id": "steyn-06",
+    "priority": "P2",
+    "location": "living-dns capability and source detail.fact; comparison framing",
+    "issue": "The actual caption and visible More after already limit filtering to devices using the router's DNS settings. The capability and hidden fact still say every device on the network, dropping that condition. The previous NextDNS setup is a family-history example, not evidence that NextDNS cannot be configured at a router.",
+    "recommendation": "Carry the existing configured-DNS condition into the capability and fact. Keep the tablet/router action and allow-list step, describe the family's earlier setup locally, and avoid parental-control, safety or universal ad-blocking claims. Do not claim the current screenshot shows the hidden fact or proves effective DNS routing.",
+    "evidence": [
+      "content/families/steyn.json:364",
+      "content/families/steyn.json:382",
+      "content/families/steyn.json:383",
+      "content/families/steyn.json:389",
+      "assets/story/popup.ts:305",
+      "/home/liam/Desktop/Featured family script review/Archive/Batch 07 before copy update - 2026-12-18/screenshots/steyn/frames.json:493"
+    ]
+  },
+  {
+    "family": "steyn",
+    "id": "steyn-07",
+    "priority": "P2",
+    "location": "closing.body versus closing.cta",
+    "issue": "The closing invites viewers to browse the Companion Hub store and choose apps, but the existing button says See Companion Core and opens the hardware page. The family's lists, notes and gallery are a suitable benefit recap; the invitation is the mismatch.",
+    "recommendation": "Invite viewers to see how a Companion Core could fit their family and the activities just shown. Preserve the exact button label/URL, avoid broad storage/privacy or savings promises, and leave the engine to add its signoff.",
+    "evidence": [
+      "content/families/steyn.json:1456",
+      "content/families/steyn.json:1457",
+      "content/families/steyn.json:1460",
+      "content/families/steyn.json:1461"
+    ]
+  },
+  {
+    "family": "steyn",
+    "id": "steyn-08",
+    "priority": "P3",
+    "location": "Author note describing pairs and pair-less room beats",
+    "issue": "The note says nineteen of twenty-two room/outside beats are pairs and lists three pair-less beats. The actual 22 beats contain eighteen with comparisons and four without: dining-draft, kids-paint, kids-plan and alcove-icon. The later note itself calls Mazanoke pair-less, so this is a confirmed stale source annotation.",
+    "recommendation": "Correct the count/list or remove the obsolete selection-count prose. Preserve all actual apps and comparison metadata; do not add a comparison or replace an app to satisfy an old author note. Keep internal fleet selection commentary separate from claims about real product capabilities.",
+    "evidence": [
+      "content/families/steyn.json:697",
+      "content/families/steyn.json:994",
+      "content/families/steyn.json:1090",
+      "content/families/steyn.json:1237",
+      "content/families/steyn.json:1464",
+      "content/families/steyn.json:1469"
+    ]
+  },
+  {
+    "family": "voss",
+    "id": "voss-01",
+    "priority": "P1",
+    "location": "members[].companion and profile.bio; ftue-hello; kitchen-draft; nook-order; detail.after/steps; notes",
+    "issue": "Confirmed editorial conflict: two personal agent identities and personality records remain in profiles, visible captions/dialogue, rendered More text and hidden authored steps. The greeting also instructs naming the agent. A generic Agent UI badge does not remove these source identities.",
+    "recommendation": "Remove companion name/personality keys and all digital self-naming or persona prose. Use an unnamed agent or the actual runtime name where appropriate. Update both profiles, every affected caption/dialogue/detail field and author note, including the hidden naming step. Preserve human names, functional limits, runtime/voice/memory and all stable IDs. Keep the real product name Papra.",
+    "evidence": [
+      "content/families/voss.json:95",
+      "content/families/voss.json:108",
+      "content/families/voss.json:120",
+      "content/families/voss.json:133",
+      "content/families/voss.json:354",
+      "content/families/voss.json:368",
+      "content/families/voss.json:371",
+      "content/families/voss.json:796",
+      "content/families/voss.json:805",
+      "content/families/voss.json:808",
+      "content/families/voss.json:998",
+      "content/families/voss.json:1416",
+      "content/families/voss.json:1419"
+    ]
+  },
+  {
+    "family": "voss",
+    "id": "voss-02",
+    "priority": "P2",
+    "location": "Takumi companion job/limits/profile; nook-order caption, say and all detail fields",
+    "issue": "The caption/More after/dialogue announce completed renaming, while the hidden steps ask for a naming plan. The supplied part-number list does not explain which original file maps to which part, and access to the shop photo folder is unverified. 'Check a few' weakens the fuller folder-check boundary.",
+    "recommendation": "Make Takumi supply original-name/part-number pairs and an explicitly accessible folder. Have the agent propose a plan, Takumi approve it before changes, and check all resulting mappings before listing. Keep folder/tool access Verify. Copy requiring no filesystem proof can have the agent prepare names for Takumi to apply himself. Align job, limits, profile, caption, spoken line and steps; do not claim arbitrary access to other apps' files.",
+    "evidence": [
+      "content/families/voss.json:120",
+      "content/families/voss.json:133",
+      "content/families/voss.json:999",
+      "content/families/voss.json:1006",
+      "content/families/voss.json:1010",
+      "content/families/voss.json:1013",
+      "../CI-Marketplace/apps/ci-openclaw/docker-compose.json:6",
+      "../CI-Marketplace/apps/ci-openclaw/docker-compose.json:16"
+    ]
+  },
+  {
+    "family": "voss",
+    "id": "voss-03",
+    "priority": "P2",
+    "location": "room-quests caption/detail; Anouk profile and day line",
+    "issue": "The study-game premise fits Anouk, but 'makes a quest for each topic' and the hidden 'Add a quest' step describe the wrong native task type. Habitica Quests are distinct from checkable To-Dos.",
+    "recommendation": "Use study-topic To-Dos or a suitable Daily, with Anouk checking them off and watching her game progress. A playful quest metaphor may remain if clearly separated from the actual task instructions. Align caption, More after, steps, profile/day wording without changing the app, age or stable room-quests ID. Do not invent a paid quest requirement.",
+    "evidence": [
+      "content/families/voss.json:70",
+      "content/families/voss.json:1020",
+      "content/families/voss.json:1051",
+      "content/families/voss.json:1053"
+    ]
+  },
+  {
+    "family": "voss",
+    "id": "voss-04",
+    "priority": "P2",
+    "location": "office-folders caption and detail.before/after/steps; related client-folder context",
+    "issue": "The rendered before/after comparison moves from a shared sign-in to separate folders, leaving the impression that organisation resolves access separation. Folder names alone do not establish who can open practice files. No actual permission configuration was verified.",
+    "recommendation": "Keep the two-folder organisation, but scope restricted access to separate accounts and appropriate sharing permissions. Make the detail steps reflect that boundary if privacy separation is intended; otherwise describe organisation alone. Limit memory access to the client folder Esperanza deliberately connects, retain the chat-service disclosure and describe review before professional use rather than implying no data travels before review.",
+    "evidence": [
+      "content/families/voss.json:1197",
+      "content/families/voss.json:1238",
+      "content/families/voss.json:1239",
+      "content/families/voss.json:805",
+      "../CI-Marketplace/apps/nextcloud/docker-compose.json:40",
+      "assets/story/popup.ts:305"
+    ]
+  },
+  {
+    "family": "voss",
+    "id": "voss-05",
+    "priority": "P2",
+    "location": "yara-slides caption and detail.after/steps",
+    "issue": "Real-time coediting is supported, but the inspected Collabora CODE package is an editor service with a configurable host allowance, not evidence of a ready document-storage connection. Opening the same saved file in two browsers depends on a configured document host and access path.",
+    "recommendation": "Keep the shared-slides task and human read-through. Scope it to a file opened through an already configured document host, using a concise note/detail qualification. Leave the host, file permissions and browser route Verify. Do not add an app ID, storage service or integration implementation, or treat an untested connection as Collabora failure.",
+    "evidence": [
+      "content/families/voss.json:1297",
+      "content/families/voss.json:1328",
+      "content/story/catalog-apps.json:5812",
+      "../CI-Marketplace/apps/collabora-online/docker-compose.json:6",
+      "../CI-Marketplace/apps/collabora-online/docker-compose.json:24"
+    ]
+  },
+  {
+    "family": "voss",
+    "id": "voss-06",
+    "priority": "P2",
+    "location": "yara-essay; tldraw deployment boundary",
+    "issue": "The correct packaged wrapper supports server-side board files and has a data mount, so the More storage claim has support. Its public-domain licensing/build boundary is nevertheless unresolved for the installed hostname. This is not evidence of browser-only storage or a mandatory paid subscription.",
+    "recommendation": "Keep Yara's note-arranging task and supported Core-storage wording. Verify the deployed route/build against the wrapper's localhost/domain licence conditions. If a non-localhost deployment is intended, scope that requirement in a concise note or author note. Do not claim a paid licence is always needed or change the app.",
+    "evidence": [
+      "content/families/voss.json:1249",
+      "content/families/voss.json:1287",
+      "content/story/catalog-apps.json:8553",
+      "../CI-Marketplace/apps/tldraw/docker-compose.json:6",
+      "../CI-Marketplace/apps/tldraw/docker-compose.json:13"
+    ]
+  },
+  {
+    "family": "voss",
+    "id": "voss-07",
+    "priority": "P2",
+    "location": "living-playlist caption/detail/capability; derived scene 05",
+    "issue": "Anouk's image-reference task is sound, and the package declares AMD GPU devices and persistent model/output paths. A working host GPU runtime, downloaded model files and configured image workflow are not established. The current caption/More omit that setup boundary.",
+    "recommendation": "Keep the character description, a configured local image workflow and Anouk redrawing her preferred result. Add a short compatible-GPU/model/workflow qualification in note/detail as needed. Leave runtime, model fit and permissions Verify; promise no speed, quality equivalence or automatic model availability. This is image generation, not a claim that the teen uses a conversational agent.",
+    "evidence": [
+      "content/families/voss.json:472",
+      "content/families/voss.json:505",
+      "content/story/catalog-apps.json:8382",
+      "../CI-Marketplace/apps/comfyui/docker-compose.json:16",
+      "../CI-Marketplace/apps/comfyui/docker-compose.json:18",
+      "../CI-Marketplace/apps/comfyui/docker-compose.json:27",
+      "../CI-Marketplace/apps/comfyui/docker-compose.json:31",
+      "reference/story/family-audit-batch-07-2026-12-18/script-snapshot.json:2839"
+    ]
+  },
+  {
+    "family": "voss",
+    "id": "voss-08",
+    "priority": "P3",
+    "location": "terrace-read caption and detail.before/after/steps; cut 04; Yara ad; selected film",
+    "issue": "The reading task is supported, but the current ebook input is unspecified beside a before comparison involving purchased Apple Books titles. This does not prove an attempted migration or an incompatible book; a small qualifier would make the independent example clearer.",
+    "recommendation": "Have Yara add an imported compatible ebook file she can use, keeping the book-club purpose and external metadata note. Do not imply every earlier purchase automatically transfers, invent a purchase or introduce a conversion/bypass workflow. Keep actual file compatibility and import setup under Verify.",
+    "evidence": [
+      "content/families/voss.json:1338",
+      "content/families/voss.json:1378",
+      "../CI-Marketplace/apps/booklore/docker-compose.json:45",
+      "../CI-Marketplace/apps/booklore/docker-compose.json:49",
+      "../CI-Marketplace/apps/booklore/docker-compose.json:53",
+      "reference/story/family-audit-batch-07-2026-12-18/script-snapshot.json:2809",
+      "content/story/ads.json:8221"
+    ]
+  },
+  {
+    "family": "voss",
+    "id": "voss-09",
+    "priority": "P2",
+    "location": "closing.body versus closing.cta",
+    "issue": "Confirmed destination mismatch: the invitation says to browse the Companion Hub store and pick apps, but the actual button is See Companion Core at https://ci.computer/core.",
+    "recommendation": "Invite exploration of Companion Core for the practice, shop and family schoolwork. Preserve the button label and destination, avoid blanket privacy/free/storage promises and leave the engine-added signoff out of authored copy.",
+    "evidence": [
+      "content/families/voss.json:1408"
+    ]
+  },
+  {
+    "family": "penhallow",
+    "id": "penhallow-01",
+    "priority": "P1",
+    "location": "Members, profiles, day outline, ftue-hello, study-summary, study-folders, kitchen-text, dialogue, details and author notes",
+    "issue": "Tamarind and Fenugreek remain personal agent identities in visible and hidden copy. Companion personality arrays and the hidden instruction to give the agent a name reinforce personas even though the current UI can label the speaker generically.",
+    "recommendation": "Remove companion name and personality fields. Replace identity references and self-introductions throughout profiles, day lines, titles, captions, dialogue, every affected detail field and notes with the human's task or the actual software name. Keep runtime, voice, memory, bounded jobs/limits, human names and stable IDs.",
+    "evidence": [
+      "content/families/penhallow.json:90",
+      "content/families/penhallow.json:115",
+      "content/families/penhallow.json:46",
+      "content/families/penhallow.json:344",
+      "content/families/penhallow.json:337",
+      "content/families/penhallow.json:1049",
+      "content/families/penhallow.json:1436"
+    ]
+  },
+  {
+    "family": "penhallow",
+    "id": "penhallow-02",
+    "priority": "P2",
+    "location": "Agent jobs/limits, study-summary, study-folders, kitchen-text and author note",
+    "issue": "The lease is explicitly connected to Companion Memory and Wilfred checks the original: these are sound qualifications. However, the author note says OpenClaw acts only on Nextcloud, while the summary uses Companion Memory. A sandbox and a Core-hosted UI do not alone establish the selected model's processing location or the authorized folder/browser session. Those household details remain unverified, rather than a demonstrated app failure.",
+    "recommendation": "Correct the restrictive author note to cover the actual approved document tasks. Preserve supplied lease/letter inputs, original-document checking and Anwen's edit/send decision. If claiming local inference, tie it to the chosen local model; otherwise describe drafting without an absolute processing-location promise. Use concise access/provider notes where necessary, without inventing a native integration or a new approval control.",
+    "evidence": [
+      "content/families/penhallow.json:92",
+      "content/families/penhallow.json:378",
+      "content/families/penhallow.json:1050",
+      "content/families/penhallow.json:1436",
+      "../CI-Marketplace/apps/ci-openclaw/config.json:15",
+      "../CI-Marketplace/apps/ci-hermes/config.json:15"
+    ]
+  },
+  {
+    "family": "penhallow",
+    "id": "penhallow-03",
+    "priority": "P2",
+    "location": "study-backup caption, visible More after, hidden steps/fact and derived cut 7",
+    "issue": "The USB backup is narrated as completed, but the packaged Duplicati container mounts only its own settings state. Client-folder access and the USB destination are not prewired. Its settings-encryption key does not establish an encrypted backup job. The hidden Friday instruction merely looks at the drive; that does not check backup contents or restorability.",
+    "recommendation": "Frame this as Wilfred's configured encrypted backup job, with a short source/destination setup qualification until verified. Replace the hidden visual-drive check with checking the completed backup and a restore. Retain the shelf/USB premise and Carbonite mapping; do not claim that seeing a drive proves protection.",
+    "evidence": [
+      "content/families/penhallow.json:449",
+      "content/families/penhallow.json:480",
+      "content/families/penhallow.json:492",
+      "../CI-Marketplace/apps/duplicati/README.md:51",
+      "../CI-Marketplace/apps/duplicati/README.md:73",
+      "../CI-Marketplace/apps/duplicati/docker-compose.json:12"
+    ]
+  },
+  {
+    "family": "penhallow",
+    "id": "penhallow-04",
+    "priority": "P2",
+    "location": "kids-reader caption, visible More after, hidden fact, Petra ad, cut 1 and film",
+    "issue": "Core library storage is possible in the actual package: it enables the data server and mounts uploads. It still requires the reader's data-source credentials and working route; the package notes a limitation for the plain local port. Read-aloud is real, but a selected device/voice is not verified. This is a setup boundary, not evidence that Koodo cannot host books or that read-aloud necessarily costs money.",
+    "recommendation": "Keep Petra opening a family-owned ebook and using read-aloud. Scope the Core-library premise with a concise connection/setup note or wording about the connected library. If offline speech is intended, specify an installed system voice; otherwise avoid implying every voice stays local. Carry the corrected standalone wording/note into the cut, ad and film.",
+    "evidence": [
+      "content/families/penhallow.json:498",
+      "content/families/penhallow.json:538",
+      "content/families/penhallow.json:544",
+      "../CI-Marketplace/apps/koodo-reader/README.md:39",
+      "../CI-Marketplace/apps/koodo-reader/README.md:81",
+      "content/story/ads.json:5687"
+    ]
+  },
+  {
+    "family": "penhallow",
+    "id": "penhallow-05",
+    "priority": "P2",
+    "location": "kids-record caption, hidden export step and cut 8",
+    "issue": "Petra is already the person saving the file, and visible More correctly says an export goes where she chooses. The specific tablet-to-Core-folder destination is nevertheless unverified; serving AudioMass from the Core does not supply that file handoff. No automatic AudioMass/Nextcloud integration is established or required by the sensible editing task.",
+    "recommendation": "Keep the cough edit. Make the sequence export, then save/upload to her existing Core folder when that route is available; otherwise retain export to her chosen location and verify the Core handoff separately. Clarify the hidden export step consistently without adding an app or interaction.",
+    "evidence": [
+      "content/families/penhallow.json:548",
+      "content/families/penhallow.json:579",
+      "content/families/penhallow.json:587",
+      "content/families/penhallow.json:591",
+      "../CI-Marketplace/apps/audiomass/docker-compose.json:6"
+    ]
+  },
+  {
+    "family": "penhallow",
+    "id": "penhallow-06",
+    "priority": "P2",
+    "location": "kitchen-recipes visible More after and profile storage summary",
+    "issue": "The caption's linked recipes and rhubarb search suit Logseq. The stronger visible More claim that every recipe becomes a Markdown page on the Core is not established by a container /data mount. The graph type and browser/client file location are unverified. That stronger claim is absent from the exact recipe cut and Anwen ad.",
+    "recommendation": "Retain the linked-recipe search. Describe the notebook/graph without guaranteeing a server file path unless that destination is configured and verified. Scope any profile-level recipe-storage claim accordingly. The separate stew step is a sensible recipe example and need not be treated as a contradiction with the pudding search.",
+    "evidence": [
+      "content/families/penhallow.json:974",
+      "content/families/penhallow.json:1012",
+      "content/families/penhallow.json:128",
+      "../CI-Marketplace/apps/logseq/docker-compose.json:12",
+      "content/story/ads.json:5607"
+    ]
+  },
+  {
+    "family": "penhallow",
+    "id": "penhallow-07",
+    "priority": "P2",
+    "location": "kitchen-schedule and kitchen-receipt captions and detail fields",
+    "issue": "Baikal's visible More already correctly identifies a CalDAV/CardDAV server and its hidden steps connect each phone. Only the short caption blurs entering events in a calendar client with entering them in Baikal. The vault story also needs a deliberately shared household collection and compatible clients connected to this server; two phones do not automatically share a personal vault. Actual clients, access and sharing are untested.",
+    "recommendation": "Say Anwen adds dates in her calendar app synced through Baikal, retaining the existing client explanation. For VaultWarden, specify intentionally shared household entries and compatible clients connected to their Core. Preserve the existing mappings, family participation and controls; do not introduce an invitation workflow, new service or shared master password.",
+    "evidence": [
+      "content/families/penhallow.json:1072",
+      "content/families/penhallow.json:1100",
+      "content/families/penhallow.json:1108",
+      "content/families/penhallow.json:1110",
+      "content/families/penhallow.json:1118",
+      "content/families/penhallow.json:1154",
+      "../CI-Marketplace/apps/baikal/config.json:14",
+      "../CI-Marketplace/apps/vaultwarden/config.json:17"
+    ]
+  },
+  {
+    "family": "penhallow",
+    "id": "penhallow-08",
+    "priority": "P2",
+    "location": "terrace-rota caption, visible More after and hidden steps/fact",
+    "issue": "Donetick supports NFC completion, but attaching an arbitrary tag does not create a task action. The phone, programmed tag, reachable server action and access are unverified. Neither the planter image nor More expansion demonstrates a scan. The watering can can sensibly remain offscreen.",
+    "recommendation": "Retain the shared watering rota and human completion. Refer concisely to a configured task tag and compatible phone, or use manual completion until that route is verified. Update the hidden tag step to include its task link/action; no new scene prop, demo or paid-plan assertion is needed.",
+    "evidence": [
+      "content/families/penhallow.json:1263",
+      "content/families/penhallow.json:1301",
+      "content/families/penhallow.json:1304",
+      "../CI-Marketplace/apps/donetick/config.json:14",
+      "../CI-Marketplace/apps/donetick/docker-compose.json:6"
+    ]
+  },
+  {
+    "family": "penhallow",
+    "id": "penhallow-09",
+    "priority": "P2",
+    "location": "closing.body versus closing.cta",
+    "issue": "The final authored invitation says to browse the Companion Hub store and pick apps, but the configured family CTA is See Companion Core at /core. Shared end-card alternatives/download links do not make those two authored instructions match.",
+    "recommendation": "Keep the letters, recipes and photographs payoff, then invite the visitor to see the Companion Core. Preserve the CTA label and destination. Leave the signoff to the engine.",
+    "evidence": [
+      "content/families/penhallow.json:1426",
+      "content/families/penhallow.json:1427",
+      "content/families/penhallow.json:1429",
+      "assets/story/popup.ts:727"
+    ]
+  },
+  {
+    "family": "penhallow",
+    "id": "penhallow-10",
+    "priority": "P2",
+    "location": "Author QA/media note and review provenance",
+    "issue": "The hidden note says every app has a QA screenshot and therefore needs no reviewed entry. The current app-media metadata has null screenshots for multiple featured apps; Companion Memory's available shot is expressly sample data, not this family. Captured cards and More states cannot substantiate the note's blanket QA conclusion.",
+    "recommendation": "Replace that historical assertion with an accurate statement of script/still-UI review and any specific sample-media provenance. Do not imply app operation, complete screenshot coverage, signed-document validity or audiovisual approval from catalog metadata. Preserve the existing fiction and extra-camera disclosures.",
+    "evidence": [
+      "content/families/penhallow.json:1439",
+      "content/story/app-media.json:186",
+      "content/story/app-media.json:841",
+      "content/story/app-media.json:378",
+      "reference/story/family-audit-batch-07-2026-12-18/existing-media.json:1"
+    ]
+  }
+]

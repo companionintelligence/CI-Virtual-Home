@@ -18,7 +18,7 @@ import { checkSchema, schemaKeywordsUsed, SUPPORTED_KEYWORDS } from './story/lib
 import { FLEET, FLEET_V3, appCap, fleetMetrics } from './story/lib/fleet.mts';
 import { BANDS, HOUSEHOLD_KINDS } from './story/lib/services.mts';
 import { build as buildServices, readInputs, render as renderServices } from './story/build-services.mts';
-import { plain } from './story/lib/text.mts';
+import { plain, userStrings } from './story/lib/text.mts';
 import { CASES, STANDALONE } from './story/lib/bad-cases.mts';
 import { V2_LIMITS, foreignServices } from './story/lib/v2.mts';
 import { ROOM_BEATS } from './story/lib/structure.mts';
@@ -116,6 +116,80 @@ test('the exemplar passes with 0 errors, 0 review and 0 warnings apart from the 
   assert.deepEqual(r.review.map((f) => r.line(f)), []);
   assert.deepEqual(unphased(r).map((f) => r.line(f)), []);
   assert.deepEqual([...new Set(r.warn.map((f) => f.rule))].sort(), ['chips-legacy', 'pair-budget', 'pair-share', 'persona-band', 'service-missing'], 'a family that is not v3 warns once for each phase-in rule');
+});
+
+const unnamedCompanions = (s: Story): Story => {
+  for (const m of s.members) if (m.companion) { delete m.companion.name; delete m.companion.personality; }
+  return s;
+};
+
+test('unnamed companions: legacy, v2 and v3 stories validate with either or both identity fields omitted', () => {
+  for (const file of ['exemplar.json', 'ok-6-story-v2.json', 'ok-9-story-v3.json']) {
+    for (const omit of [[], ['name'], ['personality'], ['name', 'personality']] as const) {
+      const s = J(FIX, file) as Story;
+      for (const m of s.members) if (m.companion) for (const key of omit) delete m.companion[key];
+      const r = validateStory(s, fx);
+      assert.deepEqual([...r.errors, ...r.review].map((f) => r.line(f)), [], `${file}, omitted ${omit.join(', ') || 'none'}`);
+      const strings = userStrings(s);
+      assert.ok(strings.every(([, text]) => typeof text === 'string'));
+      for (const key of omit) assert.ok(!strings.some(([at]) => at.endsWith(`.companion.${key}`)));
+      for (const m of s.members.filter((m) => m.companion)) {
+        for (const key of ['job', 'limits']) assert.ok(strings.some(([at]) => at === `member ${m.id}.companion.${key}`));
+      }
+      assert.equal(r.stats.sayLines, s.beats.filter((b) => b.say).length, 'unnamed agents still speak');
+    }
+  }
+});
+
+test('unnamed companions: operational fields stay required and supplied legacy identities are still validated', () => {
+  for (const key of ['runtime', 'job', 'voice', 'memory', 'limits'] as const) {
+    const s = unnamedCompanions(exemplar());
+    delete (s.members[0].companion as Partial<T.Companion>)[key];
+    assert.ok(checkSchema(s, fx.schema).some((m) => m.includes(`.companion: missing ${key}`)), key);
+  }
+  for (const [key, value] of [
+    ['name', ''], ['name', 'not a name'], ['name', null],
+    ['personality', null], ['personality', ['calm', 'quick']],
+    ['personality', ['calm', 'dry', 'quick', 'kind']], ['personality', ['Calm', 'dry', 'quick']],
+  ] as const) {
+    const s = unnamedCompanions(exemplar());
+    Object.assign(s.members[0].companion!, { [key]: value });
+    assert.ok(checkSchema(s, fx.schema).some((m) => m.startsWith(`$.members[0].companion.${key}`)), `${key}: ${JSON.stringify(value)}`);
+  }
+  const s = unnamedCompanions(exemplar());
+  s.members[0].companion!.personality = ['assistant', 'dry', 'quick'];
+  assert.ok(validateStory(s, fx).errors.some((f) => f.rule === 'vocab-assistant' && f.at.endsWith('.companion.personality')), 'supplied legacy traits still pass through the claims rules');
+});
+
+test('unnamed companions: casting presence, supplied names, runtime, approvals, voices and disclosures still gate', () => {
+  const missing = unnamedCompanions(exemplar()); delete missing.members[0].companion;
+  assert.ok(validateStory(missing, fx).errors.some((f) => f.rule === 'casting' && f.at === 'member.elias'), 'a planned companion is still required');
+  const s = unnamedCompanions(exemplar());
+  const cast = structuredClone(fx.castBySlug.get(s.slug)!); delete cast.members[0].companion;
+  const noCompanion = { ...fx, castBySlug: new Map(fx.castBySlug).set(s.slug, cast) };
+  assert.ok(validateStory(s, noCompanion).errors.some((f) => f.rule === 'casting' && f.at === 'member.elias'), 'an unnamed companion is still forbidden when not cast');
+  s.members[0].companion!.name = 'Juniper';
+  assert.ok(validateStory(s, fx).errors.some((f) => f.rule === 'casting' && f.at === 'member.elias'), 'a supplied name must still match the casting');
+  for (const [file, rule] of [
+    ['bad-8-agent-without-approval.json', 'agent'], ['bad-14-voices.json', 'voices'],
+    ['bad-17-agent-app.json', 'agent-app'], ['bad-22-first-hermes-note.json', 'disclosure'],
+  ]) {
+    assert.ok(validateStory(unnamedCompanions(J(FIX, file)), fx).errors.some((f) => f.rule === rule), `${file} still fails without identity fields`);
+  }
+});
+
+test('unnamed companions: absent names do not clash within a family or fleet, supplied duplicate names still do', () => {
+  const a = unnamedCompanions(exemplar()), b = unnamedCompanions(exemplar()); b.slug = 'nowak-pillai';
+  assert.ok(!validateStory(a, fx).errors.some((f) => f.rule === 'members'));
+  for (const complete of [false, true]) {
+    const metric = fleetMetrics([a, b], fx, { complete }).metrics.find((m) => m.label === 'Companion name')!;
+    assert.equal(metric.status, 'pass'); assert.deepEqual(metric.detail, []);
+  }
+  a.members[0].companion!.name = b.members[1].companion!.name = 'Juniper';
+  const named = fleetMetrics([a, b], fx, { complete: false }).metrics.find((m) => m.label === 'Companion name')!;
+  assert.equal(named.status, 'fail'); assert.equal(named.detail!.length, 1, 'supplied names still clash across families');
+  a.members[1].companion!.name = 'Juniper';
+  assert.ok(validateStory(a, fx).errors.some((f) => f.rule === 'members' && f.at === 'companions'), 'supplied names still clash within a family');
 });
 
 const index: { name: string; file: string; expect: string[]; warn?: string[]; absent?: string[]; tolerate?: string[] }[] = J(FIX, 'cases.json');

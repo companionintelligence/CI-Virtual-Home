@@ -1,0 +1,577 @@
+{
+  "family": "haddad",
+  "home": "Epiphany",
+  "sourceHome": "epiphany",
+  "overview": "Reviewed all 25 authored stops, profiles, both agent dialogue lines, day markers, closing, 10 current derived scene cuts, three character ads and the eight selected family-film beats. The architectural visualisation studio and Yasmin's geography work fit the adults' roles and the existing home. Both desktop/mobile contact sheets and selected full frames support the main prop choices. The copy needs neutral agent identities, explicit review before saving an enquiry, clearer room-led chronology, a narrower inherited Koodo storage claim, a river headline that matches its date-check payoff, and a closing sentence aligned with its hardware CTA. None of these recommendations requires a different app, scene, interaction or film selection.",
+  "strengths": [
+    "Dalia, 46, runs the studio; Samir, 48, handles technical work; Yasmin, 20, studies geography. Client enquiries, delivery diagrams, export scripts and survey notebooks suit these roles without inventing occupations or treating Yasmin as a child.",
+    "The courtyard enquiry, brief, roof reference and morning/afternoon proof form a useful studio thread. Yasmin's river sketch, saved source, translation and date checking form a separate study thread; the apps need no automatic connection between them.",
+    "Family cooperation is warm and ordinary: they unpack together, Dalia contributes to Samir's diagram, parents discuss a renewal together, Yasmin takes a cooking turn, and all three compare calendars. No cultural biography, language background or food preference needs to be inferred from their names.",
+    "Actual captures show the Core desk and monitor, two lounge sofas, garage workbench, glass dining table, kitchen island/fridge, upstairs bed/rug and front planting. The source does not invent a TV, plotter or bedroom desk for these authored stops.",
+    "HomeHub names the date Dalia entered herself; Linkwarden names copies saved earlier; Samir decides whether to update; Yasmin fixes her own code. These are good boundaries to preserve.",
+    "The existing comparisons use catalog mappings and identifiable tasks. The copy claims no quantified savings, model parity or automatic replacement of a whole business platform."
+  ],
+  "sources": [
+    {
+      "label": "OpenClaw managed browser",
+      "url": "https://docs.openclaw.ai/tools/browser",
+      "verifies": "Documents a separate agent-controlled browser that reads pages, clicks and types. Supports the general release-note/form-entry use case; does not establish a signed-in Twenty session, a working approval handoff, or this first-party Hub package's exact sandbox/model configuration."
+    },
+    {
+      "label": "HomeHub household features",
+      "url": "https://github.com/surajverma/homehub",
+      "verifies": "The catalog's specific HomeHub project targets shared household use and lists a shopping list, Recipe Book and Expiry Tracker. Both kitchen tasks fit. This establishes product capability, not the presence of the curry recipe, cream record or a working app session in this tour."
+    },
+    {
+      "label": "Koodo Reader Docker storage",
+      "url": "https://koodoreader.com/en/document/deploy-docker",
+      "verifies": "The Docker web app uses browser storage by default. Keeping reading data at a server path requires enabling/configuring the data source and selecting it; self-hosted web access also needs allowed-origin configuration. Hosting the reader on the Core alone does not establish that the library is stored there. Packaged-version/configuration proof remains absent."
+    },
+    {
+      "label": "Koodo Reader sync and Pro boundaries",
+      "url": "https://koodoreader.com/en/faq",
+      "verifies": "Koodo Sync can send reading metadata to Koodo's cloud when enabled. The FAQ says desktop/web synchronization and AI features stop after the trial without an upgrade. Basic reading is not evidence that these optional services are included in the Hub's $0 install label; the installed build and entitlements still need checking before adding such claims."
+    },
+    {
+      "label": "LibreTranslate language models",
+      "url": "https://docs.libretranslate.com/guides/supported_languages/",
+      "verifies": "Lists downloadable Dutch-to-English and English-to-Dutch models and explains pivoting between language pairs. The Dutch planning-report example is plausible. It does not prove which models are installed on this Core, successful translation of this report, or the accuracy of technical planning terms."
+    },
+    {
+      "label": "Open WebUI provider selection",
+      "url": "https://docs.openwebui.com/getting-started/quick-start/connect-a-provider/",
+      "verifies": "Supports local servers and cloud endpoints; the selected endpoint determines where inference runs, and optional services can use separate endpoints. The source explicitly chooses a model on the Core and the catalog describes local Hub wiring. Those facts support the intended setup, not a blanket privacy guarantee or an automatic JupyterLab integration."
+    },
+    {
+      "label": "Linkwarden preservation",
+      "url": "https://docs.linkwarden.app/usage/preservation",
+      "verifies": "Documents screenshot/PDF preservation, enabled formats, queueing and checking the files actually produced. Opening a successfully preserved earlier copy after link failure is supported. Merely saving a URL does not prove preservation completed; no recovery from a page first encountered after it disappeared is established."
+    }
+  ],
+  "findings": [
+    {
+      "id": "haddad-01",
+      "priority": "P1",
+      "location": "Member companion profiles; ftue-hello; den-enquiry; lounge-errand; source notes/casting; derived scenes 01 and 08; Dalia ad; family film",
+      "issue": "Confirmed editorial mismatch with the requested neutral identity standard: the two companion profiles still contain personal names and personality lists. The hello title/body/dialogue, enquiry body and release-note title/body use those names; current desktop/mobile captures visibly retain them. The UI kicker says 'with the agent' and dialogue is labeled 'Agent', but that does not neutralize the authored sentences. These are source identities, not additional human family members.",
+      "recommendation": "In the later copy update, remove companion name/personality fields and use 'Dalia's agent', 'Samir's agent' or 'the agent' in the affected title, body, dialogue and notes. Preserve the functional jobs, runtime, voice, memory setting, limits, member IDs and approval owner. Use a neutral hello such as 'The agent answers Dalia'; retain OpenClaw and other actual software product names. Carry the same wording into scenes 01/08, Dalia's ad and the selected film text; do not merely relabel the UI.",
+      "evidence": [
+        "content/families/haddad.json:27",
+        "content/families/haddad.json:49",
+        "content/families/haddad.json:269",
+        "content/families/haddad.json:306",
+        "content/families/haddad.json:481",
+        "content/families/haddad.json:933",
+        "content/story/casting.json:709",
+        "content/story/ads.json:2474",
+        "assets/story/popup.ts:263",
+        "assets/story/popup.ts:319",
+        "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/screenshots/haddad/07-desktop.jpg",
+        "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/contact-sheets/haddad-mobile.jpg"
+      ]
+    },
+    {
+      "id": "haddad-02",
+      "priority": "P2",
+      "location": "den-enquiry; Dalia companion job/limits; scene 01; haddad-dalia ad; film enquiry",
+      "issue": "The profile promises preparation only, with Dalia checking every field before pressing send. The body instead says the agent 'records the enquiry and Dalia checks it', which can read as a committed CRM change before review. That approval-order ambiguity is confirmed in the copy. Whether the agent can actually reach/authenticate to Twenty and leave the fields for Dalia is an unverified setup question, not a proven product failure. Twenty's catalog API entry has no Hub wiring. The full frame shows the Core's product-information monitor, not a Twenty form or browser handoff.",
+      "recommendation": "Describe the agent preparing the enquiry fields in its browser, followed by Dalia checking and saving the enquiry herself. Keep the architect/courtyard context and the Salesforce comparison specifically about keeping client enquiries. Do not imply automatic email intake, CRM integration, a completed migration or a demonstrated form submission. Require separate setup evidence before presenting this workflow as a tested operation; the existing caption controls supply none.",
+      "evidence": [
+        "content/families/haddad.json:30",
+        "content/families/haddad.json:38",
+        "content/families/haddad.json:282",
+        "content/families/haddad.json:306",
+        "content/story/catalog-apps.json:3636",
+        "content/story/ads.json:2474",
+        "assets/story/app-stories.ts:69",
+        "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/screenshots/haddad/07-desktop.jpg",
+        "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/screenshots/haddad/frames.json:1"
+      ]
+    },
+    {
+      "id": "haddad-03",
+      "priority": "P2",
+      "location": "ftue-pick to ftue-hello; lounge-repo; dining-week/map; kitchen-supper/expiry; garden-topiary; film",
+      "issue": "The walk is explicitly arranged by room, but its time markers move from Tuesday delivery to Friday afternoon, after Sunday lunch, over lunch, supper preparation and then Saturday morning. These can be separate vignettes; they are not evidence of an impossible household schedule. What is missing is a montage/flashback signpost. There is also a small adjacency gap when everyone walks away at ftue-pick and Dalia is immediately beside the Core for the hello.",
+      "recommendation": "Keep the physical route, all stop IDs and film flags. Frame the room stories as moments from the family's first week, then mark the garden as an earlier Saturday moment or use a less specific weekend cue. Make lunch/supper references separate meals where needed. Add a short return cue to the hello after app installation. Do not reorder scenes or force the two studio/study threads into one continuous day.",
+      "evidence": [
+        "content/families/haddad.json:148",
+        "content/families/haddad.json:238",
+        "content/families/haddad.json:270",
+        "content/families/haddad.json:413",
+        "content/families/haddad.json:591",
+        "content/families/haddad.json:658",
+        "content/families/haddad.json:693",
+        "content/families/haddad.json:727",
+        "content/families/haddad.json:897",
+        "content/families/haddad.json:936",
+        "content/families/haddad.bake.json:66"
+      ]
+    },
+    {
+      "id": "haddad-04",
+      "priority": "P2",
+      "location": "lounge-read capability; inherited Koodo catalog description; future explanatory/review copy",
+      "issue": "The authored capability says the reference library is on the Core, inherited from the catalog. Current Koodo Docker documentation says the reader stores data in the browser by default unless a server data source is configured. This is an unverified storage setup, not proof that Dalia cannot read/bookmark a book. Crucially, the actual popup, derived scene 07 and caption narration only describe reading and bookmarking; runtime generation strips the capability field. The closing's conditional 'can sit' wording is also not the same as claiming the present library was verified. Cross-review of the sibling Hub package finds server storage enabled and an uploads mount, alongside a documented local-port storage-API limitation. The outstanding question is its installed/reachable and selected data source, not whether Koodo can ever store files on the Core.",
+      "recommendation": "Keep Dalia's reference-book task. Narrow the inherited capability/explanatory wording to opening and bookmarking an imported ebook in Koodo Reader, or retain the Core-library detail only after confirming the packaged data-source configuration. Keep the Kindle comparison about reading supported files; do not imply access to a Kindle purchase/subscription library. Do not add free sync, cloud-free sync or AI features on the strength of the Hub install price; check the build, configuration and applicable tier first.",
+      "evidence": [
+        "content/families/haddad.json:434",
+        "content/families/haddad.json:452",
+        "content/families/haddad.json:924",
+        "content/story/catalog-apps.json:6492",
+        "content/story/catalog-apps.json:6514",
+        "content/story/app-media.json:850",
+        "assets/story/runtime.ts:93",
+        "scripts/copy-scenes.mts:19",
+        "../CI-Marketplace/apps/koodo-reader/docker-compose.json:13",
+        "../CI-Marketplace/apps/koodo-reader/docker-compose.json:40",
+        "../CI-Marketplace/apps/koodo-reader/README.md:81"
+      ]
+    },
+    {
+      "id": "haddad-05",
+      "priority": "P2",
+      "location": "bed-river title and Yasmin's geography payoff",
+      "issue": "The visible title asserts 'The river moves east', while the body only establishes that two measurements belong to the same flood after Yasmin sorts survey dates. Neither that action nor the captured bedroom scene establishes an eastward change. This is a title/payoff mismatch, not a Grist capability problem.",
+      "recommendation": "Change the title to the finding actually described, such as 'Two measurements, one flood' or 'Yasmin checks the survey dates'. Keep her sorting and interpretation. A brief reference to her river survey can connect the earlier sketch/source work without adding a map, directional result, automatic notebook transfer or new interaction.",
+      "evidence": [
+        "content/families/haddad.json:657",
+        "content/families/haddad.json:766",
+        "content/families/haddad.json:838",
+        "content/families/haddad.json:869",
+        "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/contact-sheets/haddad-desktop.jpg",
+        "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/contact-sheets/haddad-mobile.jpg"
+      ]
+    },
+    {
+      "id": "haddad-06",
+      "priority": "P2",
+      "location": "closing body and CTA",
+      "issue": "The closing asks the visitor to browse the Hub store and pick apps, while its only authored button says 'See Companion Core' and leads to the Core hardware page. This is a destination-expectation mismatch. The preceding conditional file/storage sentence is reasonable and makes no savings promise.",
+      "recommendation": "Keep the existing CTA and URL. Change only the final sentence to invite the visitor to explore Companion Core for their own home or studio. Leave the separate app-store links on app cards to handle browsing apps; do not promise that the hardware button opens the store.",
+      "evidence": [
+        "content/families/haddad.json:923",
+        "content/families/haddad.json:926",
+        "reference/story/priority-family-copy-update-2026-12-17/README.md:19"
+      ]
+    }
+  ],
+  "stops": [
+    {
+      "id": "ftue-delivery",
+      "verdict": "Keep",
+      "characterFit": "Samir brings the parcel in while Dalia clears space; a cooperative family arrival.",
+      "appFit": "Setup illustration, without an app claim.",
+      "sceneFit": "Sheet frame 01 shows the entry/hall portion of arrival. The house specifies a timber stoop; the later desk is real in the model.",
+      "issue": "No copy contradiction found. A still does not show the parcel being carried.",
+      "recommendation": "Keep the arrival and Tuesday cue; use the later montage signpost for the week.",
+      "findings": []
+    },
+    {
+      "id": "ftue-unbox",
+      "verdict": "Keep",
+      "characterFit": "Dalia unpacks and Yasmin reads the guide; both act as adults.",
+      "appFit": "Unboxing is a setup vignette.",
+      "sceneFit": "Frame 02 shows the Core on its walnut desk, consistent with the hero desk in the plan.",
+      "issue": "Guide, packaging and recovery drive are narrated contents, not demonstrated props.",
+      "recommendation": "Keep approved setup wording; do not describe the still as proof of physical unpacking.",
+      "findings": []
+    },
+    {
+      "id": "ftue-plug-in",
+      "verdict": "Keep",
+      "characterFit": "Samir and Dalia share the practical setup.",
+      "appFit": "Power/network setup follows unpacking.",
+      "sceneFit": "Frame 03 shows the same desk/Core and glow; no extra hardware is invented.",
+      "issue": "No editorial contradiction; this does not verify Wi-Fi provisioning on a real device.",
+      "recommendation": "Keep.",
+      "findings": []
+    },
+    {
+      "id": "ftue-join",
+      "verdict": "Keep",
+      "characterFit": "Yasmin, 20, can handle phone Wi-Fi setup.",
+      "appFit": "Joining the temporary network before choosing the home network is coherent.",
+      "sceneFit": "Frame 04 keeps the Core visible; desktop has a schematic Wi-Fi card, not an operating phone session.",
+      "issue": "No editorial contradiction; the phone rows illustrate instructions.",
+      "recommendation": "Keep the three setup steps and their order.",
+      "findings": []
+    },
+    {
+      "id": "ftue-pick",
+      "verdict": "Revise",
+      "characterFit": "Dalia chooses a studio agent and the family adds useful first apps.",
+      "appFit": "OpenClaw, Nextcloud and Twenty have clear later roles; internet-install note is present.",
+      "sceneFit": "Frame 05 shows the Core and app-selection illustration.",
+      "issue": "Walking away lacks a return cue before the next Core-side greeting.",
+      "recommendation": "Keep the app selection; bridge installation and Dalia's return in the following hello.",
+      "findings": [
+        "haddad-03"
+      ]
+    },
+    {
+      "id": "ftue-hello",
+      "verdict": "Revise",
+      "characterFit": "A first message from Dalia fits her choice of an agent.",
+      "appFit": "A greeting is credible, without claiming a completed business task.",
+      "sceneFit": "Frame 06 shows the Core; the generic kicker does not remove the named title/body.",
+      "issue": "Personal agent identity remains in title, body and dialogue; the return after walking away is unstated.",
+      "recommendation": "Use the agent generically in all three strings and add a short return cue. Keep the approval owner and software runtime.",
+      "findings": [
+        "haddad-01",
+        "haddad-03"
+      ]
+    },
+    {
+      "id": "den-enquiry",
+      "verdict": "Revise",
+      "characterFit": "Dalia handling an architect's visualisation enquiry fits her business.",
+      "appFit": "Twenty fits client/enquiry records; browser entry is plausible but a signed-in handoff is unverified.",
+      "sceneFit": "Full frame 07 shows the actual desk/Core; its monitor is a product-information display, not a Twenty screen.",
+      "issue": "Named agent and save-before-review reading; no app operation is demonstrated.",
+      "recommendation": "Use a neutral agent, prepare fields first, then let Dalia check/save. Keep the comparison scoped to CRM enquiries.",
+      "findings": [
+        "haddad-01",
+        "haddad-02"
+      ]
+    },
+    {
+      "id": "den-pipeline",
+      "verdict": "Keep",
+      "characterFit": "Samir maps delivery steps and Dalia edits one box; roles and collaboration fit.",
+      "appFit": "draw.io fits a delivery flowchart. Saving on his laptop is supported and need not mean a Core backup.",
+      "sceneFit": "Frame 08 shows the Den, Core desk and chair. The digital diagram is contextual narration.",
+      "issue": "No editorial contradiction. The diagram and Yasmin's later river sketch are sensible separate uses of two drawing apps.",
+      "recommendation": "Keep the workflow diagram and explicit laptop destination.",
+      "findings": []
+    },
+    {
+      "id": "den-brief",
+      "verdict": "Keep",
+      "characterFit": "Dalia filing the architect's brief/site photos extends her enquiry.",
+      "appFit": "A Nextcloud project folder is an appropriate file task.",
+      "sceneFit": "Full frame 09 shows the bookshelf with coloured storage boxes; those boxes are room context, not the digital files.",
+      "issue": "No editorial contradiction or automatic agent-to-Nextcloud handoff is claimed.",
+      "recommendation": "Keep. If tidying, say she opens the digital folder on her device; do not describe a box or pin as an operating archive.",
+      "findings": []
+    },
+    {
+      "id": "lounge-repo",
+      "verdict": "Revise",
+      "characterFit": "A technical lead testing/tagging an export script is a good studio task.",
+      "appFit": "Git tags/pushes to Forgejo fit. The wording does not assert a Forgejo Actions runner or deployment.",
+      "sceneFit": "Frame 10 shows the lounge sofa, without a Git UI or demonstrated test run.",
+      "issue": "Task is sound; Friday is one of the full tour's unframed day jumps.",
+      "recommendation": "Keep the Git action and Core repository location; signpost the room stories as moments across the week.",
+      "findings": [
+        "haddad-03"
+      ]
+    },
+    {
+      "id": "lounge-read",
+      "verdict": "Verify",
+      "characterFit": "An architectural reference drawing is relevant to Dalia's visualisation call; she need not be cast as an architect.",
+      "appFit": "Reading/bookmarking fits Koodo. The inherited Core-library storage assertion needs configuration evidence.",
+      "sceneFit": "Frame 11 shows the intended sofa and coffee table; no TV or architectural drawing is presented as the app screen.",
+      "issue": "The uncertainty is the non-rendered capability/catalog storage claim, not the displayed reading sentence.",
+      "recommendation": "Keep the popup. Narrow or verify the inherited library location, and keep the Kindle comparison to supported ebook reading.",
+      "findings": [
+        "haddad-04"
+      ]
+    },
+    {
+      "id": "lounge-errand",
+      "verdict": "Revise",
+      "characterFit": "Samir reviewing render plug-in release notes suits the technical lead.",
+      "appFit": "OpenClaw browser lookup/listing is plausible; Samir's update decision is appropriately retained and internet use is disclosed.",
+      "sceneFit": "Frame 12 shows the lounge; there is no release-note browser, update animation or live agent demo.",
+      "issue": "Named persona remains; no issue with the existing human decision boundary.",
+      "recommendation": "Use 'Samir's agent' or 'the agent' in title/body. Keep the read/list-only dialogue and website note.",
+      "findings": [
+        "haddad-01"
+      ]
+    },
+    {
+      "id": "lounge-proof",
+      "verdict": "Keep",
+      "characterFit": "Samir preparing two lighting views for Dalia supports the studio story.",
+      "appFit": "Stirling-PDF fits assembling a comparison PDF; it is not claimed to generate the architectural renders.",
+      "sceneFit": "Frame 13 shows the sofa/coffee-table setting, without pretending the art or table is a digital proof.",
+      "issue": "No contradiction. Exact input files are not demonstrated.",
+      "recommendation": "Keep; optional precision is 'PDFs of the morning and afternoon views' before merging.",
+      "findings": []
+    },
+    {
+      "id": "garage-plotter",
+      "verdict": "Keep",
+      "characterFit": "Monitoring studio services fits Samir's technical role.",
+      "appFit": "Uptime Kuma fits network service availability. Catching outages is an aim, not a promise of render readiness or repairs.",
+      "sceneFit": "Full frame 14 shows the workbench and bicycle. No plotter is shown or mentioned in public copy; the legacy ID is not narration.",
+      "issue": "No editorial contradiction. Endpoint/notification setup and any real outage detection remain untested.",
+      "recommendation": "Keep the existing workbench/network task and Datadog comparison limited to uptime checks.",
+      "findings": []
+    },
+    {
+      "id": "dining-week",
+      "verdict": "Revise",
+      "characterFit": "Yasmin shares exam dates with parents rather than being managed as a young child.",
+      "appFit": "A shared Nextcloud calendar fits; no external client invitation or automatic school import is asserted.",
+      "sceneFit": "Frame 15 shows the glass table and family seating.",
+      "issue": "The after-Sunday-lunch marker needs to sit clearly within the room-led week montage.",
+      "recommendation": "Keep her adding/checking dates. Describe the household view of exams and studio reviews, with the chronology signpost.",
+      "findings": [
+        "haddad-03"
+      ]
+    },
+    {
+      "id": "dining-renewal",
+      "verdict": "Keep",
+      "characterFit": "Dalia asks Samir about actual use and they decide together; this fits shared studio spending.",
+      "appFit": "Wallos fits a recorded texture-library subscription and a configured renewal reminder.",
+      "sceneFit": "Frame 16 shows the dining setting, not a bank feed or texture-library usage meter.",
+      "issue": "No savings, cancellation, negotiation or usage integration is claimed. Reminder timing/delivery is a setup prerequisite.",
+      "recommendation": "Keep the joint decision; do not invent savings or automatic cancellation.",
+      "findings": []
+    },
+    {
+      "id": "dining-map",
+      "verdict": "Keep",
+      "characterFit": "Sketching river bends suits an adult geography student.",
+      "appFit": "Excalidraw is a suitable rough memory sketch, not GIS or a measured survey.",
+      "sceneFit": "Frame 17 shows the glass table. The caption describes a digital sketch, not marks on the table.",
+      "issue": "The unfinished source lookup gives the later bedroom work a useful purpose.",
+      "recommendation": "Keep the memory/source distinction; the general montage fix can carry the meal timing.",
+      "findings": []
+    },
+    {
+      "id": "kitchen-supper",
+      "verdict": "Keep",
+      "characterFit": "Yasmin takes her cooking turn; this is ordinary shared family life.",
+      "appFit": "HomeHub's recipe book and shopping list support the task.",
+      "sceneFit": "Frame 18 shows the island and kitchen context; no recipe UI is being operated.",
+      "issue": "No cultural biography or automatic ingredient import needs to be inferred.",
+      "recommendation": "Keep the recipe and manually added limes as a separate supper example.",
+      "findings": []
+    },
+    {
+      "id": "kitchen-expiry",
+      "verdict": "Keep",
+      "characterFit": "Dalia checks a date she entered and chooses lunch; she retains judgement.",
+      "appFit": "HomeHub actually has an expiry tracker. It does not scan the fridge or detect the cream.",
+      "sceneFit": "Frame 19 shows the fridge and island area; the stored record is only narrated.",
+      "issue": "No capability contradiction. This lunch can be a separate vignette from Yasmin's supper preparation.",
+      "recommendation": "Keep the entered-date wording. Avoid adding spoilage detection, guaranteed food safety or automatic savings.",
+      "findings": []
+    },
+    {
+      "id": "bed-lookup",
+      "verdict": "Keep",
+      "characterFit": "Recovering an essay source suits Yasmin's geography studies.",
+      "appFit": "Linkwarden supports opening preserved screenshots/PDFs; 'saved earlier' correctly sets the prerequisite.",
+      "sceneFit": "Full frame 20 shows the upstairs bed and green rug. It does not show an app-controlled bed, working archive or a new desk.",
+      "issue": "The script does not claim it first saved the page after the link broke.",
+      "recommendation": "Keep the earlier-copy boundary. Optionally identify it as her river source for a light study connection.",
+      "findings": []
+    },
+    {
+      "id": "bed-translate",
+      "verdict": "Keep",
+      "characterFit": "A Dutch planning source is a credible geography reference, without implying Yasmin's heritage or language background.",
+      "appFit": "LibreTranslate has Dutch/English model pairs; the catalog's self-hosted downloaded-model setup fits.",
+      "sceneFit": "Full mobile frame 21 clearly shows the bedroom rug; no missing desk is required.",
+      "issue": "No confirmed copy contradiction. Installed language models and translation quality are not proved by the capture.",
+      "recommendation": "Keep passages rather than inventing a fluent or certified translation. Confirm the needed local language pair before claiming a live demonstration.",
+      "findings": []
+    },
+    {
+      "id": "bed-stats",
+      "verdict": "Keep",
+      "characterFit": "A 20-year-old geography student can debug notebook dates with assistance and fix the code herself.",
+      "appFit": "JupyterLab plus a separate Open WebUI conversation fits. The catalog supports local model wiring; the selected endpoint still matters.",
+      "sceneFit": "Frame 22 shows the bed/rug; rendered chips include both JupyterLab and Open WebUI although only JupyterLab is an authored chip.",
+      "issue": "No automatic notebook integration or hosted-model parity is claimed.",
+      "recommendation": "Keep the human correction and explicit model-on-Core scope. Do not claim the chat edits/runs the notebook itself.",
+      "findings": []
+    },
+    {
+      "id": "bed-river",
+      "verdict": "Revise",
+      "characterFit": "Interpreting survey dates fits Yasmin's project.",
+      "appFit": "Grist supports sorting/comparing table rows; eastward movement is not established by the described date check.",
+      "sceneFit": "Frame 23 shows the same bedroom and the 'moves east' title; no map supplies the missing directional evidence.",
+      "issue": "Heading promises a different result from the body.",
+      "recommendation": "Retitle around the two measurements/same flood, preserving her interpretation and all app/scene choices.",
+      "findings": [
+        "haddad-05"
+      ]
+    },
+    {
+      "id": "garden-topiary",
+      "verdict": "Revise",
+      "characterFit": "Samir can have a gardening routine alongside studio work without adding a specialist occupation.",
+      "appFit": "HortusFox fits a manually recorded plant-care date.",
+      "sceneFit": "Full frame 24 shows the front planted bed, rounded topiary and clipped tree; no garden-prop mismatch found.",
+      "issue": "The Saturday cue arrives after Sunday's dining vignette without a temporal signpost.",
+      "recommendation": "Keep the plant and journal task; identify this as an earlier weekend moment or soften the day cue.",
+      "findings": [
+        "haddad-03"
+      ]
+    },
+    {
+      "id": "outro-street",
+      "verdict": "Keep",
+      "characterFit": "The summary fairly includes both the parents' studio and Yasmin's studies.",
+      "appFit": "One Core hosting different apps is the intended scenario; it does not mean everyone shares access to client files.",
+      "sceneFit": "Frame 25 shows the aerial house/street view matching the outward ending.",
+      "issue": "No editorial contradiction in this beat; the separate closing CTA sentence has its own finding.",
+      "recommendation": "Keep this concise household summary. Resolve the following closing invitation separately.",
+      "findings": []
+    }
+  ],
+  "videos": [
+    {
+      "number": 1,
+      "id": "haddad-scene-01-den-enquiry",
+      "verdict": "Revise",
+      "issue": "The exact derived part retains the personal agent name and 'records ... then checks' approval ambiguity. Twenty/Salesforce chips and the Core destination fit.",
+      "recommendation": "Apply neutral identity and prepare/check/save wording. Keep the scripted-session, illustration, product-name and runtime disclosures; do not present the product-information monitor as a CRM demonstration.",
+      "findings": [
+        "haddad-01",
+        "haddad-02"
+      ]
+    },
+    {
+      "number": 2,
+      "id": "haddad-scene-02-lounge-repo",
+      "verdict": "Keep",
+      "issue": "The self-contained Friday export-script vignette fits Samir, Forgejo and the sofa. Its day cue is understandable in isolation; the chronology finding concerns the full tour.",
+      "recommendation": "Keep tagging/pushing and the repository history on the Core. Keep GitHub comparison scoped to repository hosting, with the Download Companion end card.",
+      "findings": []
+    },
+    {
+      "number": 3,
+      "id": "haddad-scene-03-kitchen-expiry",
+      "verdict": "Keep",
+      "issue": "Dalia checks her entered cream date; HomeHub's expiry feature and fridge context align. It does not conflict with a separately presented supper example.",
+      "recommendation": "Keep manual entry and human choice, the Cozi task comparison and Core CTA. Do not add scanner, spoilage or savings claims.",
+      "findings": []
+    },
+    {
+      "number": 4,
+      "id": "haddad-scene-04-bed-lookup",
+      "verdict": "Keep",
+      "issue": "Yasmin opens a screenshot/PDF saved before the source disappeared. Linkwarden, essay research and bed context align.",
+      "recommendation": "Keep the saved-earlier prerequisite and Raindrop.io comparison for preservation. Download Companion remains a separate destination, not a promise that clicking recovers a real page.",
+      "findings": []
+    },
+    {
+      "number": 5,
+      "id": "haddad-scene-05-den-pipeline",
+      "verdict": "Keep",
+      "issue": "The part maps delivery steps in draw.io and explicitly saves the file on Samir's laptop. This is coherent without an automatic Nextcloud connection.",
+      "recommendation": "Keep collaboration and the laptop save. Keep Lucidchart comparison about diagramming and the Core CTA.",
+      "findings": []
+    },
+    {
+      "number": 6,
+      "id": "haddad-scene-06-den-brief",
+      "verdict": "Keep",
+      "issue": "The Nextcloud project-folder task fits Dalia and the courtyard thread. The captured bookshelf/boxes are contextual props, not the brief or photos.",
+      "recommendation": "Keep the digital folder wording, Dropbox task comparison and Download Companion CTA. Do not imply the pin opens or files actual documents.",
+      "findings": []
+    },
+    {
+      "number": 7,
+      "id": "haddad-scene-07-lounge-read",
+      "verdict": "Keep",
+      "issue": "The exact part only reads/bookmarks a reference drawing; it does not narrate the inherited Core-library claim. Koodo/Kindle chips are task-specific.",
+      "recommendation": "Keep this part and the Core CTA. Address the inherited storage wording separately; do not add sync, paid features or access to Kindle's catalog.",
+      "findings": [
+        "haddad-04"
+      ]
+    },
+    {
+      "number": 8,
+      "id": "haddad-scene-08-lounge-errand",
+      "verdict": "Revise",
+      "issue": "Both hook and part retain the agent's personal identity. Reading release notes and Samir deciding whether to update are otherwise sound.",
+      "recommendation": "Use a neutral agent in hook/body, retain OpenClaw as the product and preserve the human update decision. Keep runtime attribution; this is a web lookup rather than an offline or demonstrated update claim.",
+      "findings": [
+        "haddad-01"
+      ]
+    },
+    {
+      "number": 9,
+      "id": "haddad-scene-09-lounge-proof",
+      "verdict": "Keep",
+      "issue": "The courtyard lighting comparison fits Samir and Dalia. Stirling-PDF assembles the proof; no render generation is claimed.",
+      "recommendation": "Keep the Adobe Acrobat comparison specific to assembling PDFs and the Core CTA. If refining input wording, call the views exported PDFs.",
+      "findings": []
+    },
+    {
+      "number": 10,
+      "id": "haddad-scene-10-garage-plotter",
+      "verdict": "Keep",
+      "issue": "The exact part names the existing workbench and network app checks. It never names a plotter, guarantees availability or claims Datadog feature parity.",
+      "recommendation": "Keep monitoring as the task and readiness as Samir's aim. Preserve the Download Companion end card and do not infer working endpoints/notifications from the scene.",
+      "findings": []
+    }
+  ],
+  "derivedAds": [
+    {
+      "id": "haddad-dalia",
+      "verdict": "Revise",
+      "issue": "The ad's single enquiry caption repeats the named agent and ambiguous approval sequence. Its flagged hook and Twenty/Salesforce chips fit Dalia's role.",
+      "recommendation": "Propagate the neutral agent and preparation-before-review wording, retaining the same beat, chips, disclosures and Core CTA. 'ready' is a generated script status, not integration evidence.",
+      "findings": [
+        "haddad-01",
+        "haddad-02"
+      ]
+    },
+    {
+      "id": "haddad-samir",
+      "verdict": "Keep",
+      "issue": "The single Friday script/tag/push caption fits Samir's technical role and Forgejo. The date is coherent as an isolated character vignette.",
+      "recommendation": "Keep the script, repository-hosting comparison and Core CTA; do not infer CI execution, deployment or a real Git session from the sofa.",
+      "findings": []
+    },
+    {
+      "id": "haddad-yasmin",
+      "verdict": "Keep",
+      "issue": "The single saved-source caption fits Yasmin's adult study role and Linkwarden's preservation task. The age, bedroom context and earlier-save prerequisite align.",
+      "recommendation": "Keep the current caption, hook, preservation comparison and Core CTA. Do not turn an earlier preserved copy into recovery of a never-saved page.",
+      "findings": []
+    }
+  ],
+  "filmReview": {
+    "verdict": "Revise",
+    "issue": "The estimated 96.015-second selection is ftue-delivery, ftue-plug-in, ftue-hello, den-enquiry, lounge-repo, kitchen-expiry, bed-lookup and outro-street. It samples all three adults and both work/study threads, but carries the named hello/enquiry and enquiry approval ambiguity. Tuesday then Friday is intelligible as a montage once the transition is named. The film deliberately omits joining Wi-Fi, choosing apps and other room stops; it should not be described as a complete setup tutorial or a real app session.",
+    "recommendation": "Keep all eight selected beats and camera ranges. Apply the same neutral hello, enquiry preparation/review and week-montage cues as in the full tour. Keep the lunch and saved-source payoffs. Refresh text/timing for a later copy update; the inspected source selection and still captures do not certify rendered video/audio or any existing 18-second UnCloud master."
+  },
+  "closingReview": {
+    "verdict": "Revise",
+    "issue": "The outro beat accurately joins the downstairs brief and upstairs geography work. The separate closing body is conditional about storage, then asks for Hub-store browsing while its button leads to the Core hardware page. It is not a blanket privacy or savings claim.",
+    "recommendation": "Keep the existing button and destination; make the final sentence invite exploration of Companion Core for the visitor's home or studio. Retain 'can' for storage and do not add free sync, automatic migration or shared access to confidential studio files."
+  },
+  "nextUpdate": [
+    "Apply haddad-01 to the companion profiles and the few affected public strings, including the hello dialogue and source notes. Preserve human names and software product names; do not create new device or agent identities.",
+    "Make the enquiry explicitly prepare, check, then save, and propagate it to derived scene 01, Dalia's ad and the selected film text. Keep the same Twenty mapping and existing caption-only interaction.",
+    "Add a concise first-week/room-montage cue and a return-to-Core cue; clarify the Saturday reference without changing stop order, anchors, camera paths or film flags.",
+    "Narrow the inherited Koodo capability unless its actual library data source is verified; leave the sound reading/bookmarking popup and scene 07 part intact.",
+    "Retitle the Grist scene around its existing same-flood finding, and align the closing's final sentence with its unchanged Core CTA.",
+    "Later, refresh derived scripts/ads and estimated text timing after approved copy edits. Keep current apps, scenes, props, controls and film selections. Preserve the existing price/privacy cost caveats and fictional/scripted disclosures."
+  ],
+  "limits": [
+    "Review only. The sole authored output of this audit is reference/story/family-audit-batch-02-2026-12-18/haddad.json. No family source, bake, app mapping, scene, interaction, screenshot, shared packet, capture or build was changed.",
+    "Visual evidence inspected: both contact sheets at /home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/contact-sheets/haddad-desktop.jpg and haddad-mobile.jpg, covering all 25 stops on both layouts. Full frames inspected at /home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/screenshots/haddad/07-desktop.jpg, 09-desktop.jpg, 14-desktop.jpg, 20-desktop.jpg, 21-mobile.jpg and 24-desktop.jpg.",
+    "The supplied /home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/screenshots/haddad/frames.json records 25 stops at 1280x720 desktop and 390x844 mobile: all cards shown, no horizontal overflow, recorded target overlap 0, and zero demo pins. These are the supplied static-state measurements, not a new capture or independent exhaustive geometry/animation certification. Editorial Keep verdicts were made from copy, roles, app evidence and images, not inherited automation verdicts.",
+    "Every Haddad frame reports hasMore=false and the folder contains no -more images. No dedicated prop/app demo exists for this home. Caption seeking and any metadata/detail expansion change UI only; they do not operate Twenty, a browser agent, a fridge, a Git repository, garden plants or other real apps/3D props. The Privacy & costs link visible on cards is not evidence of a business workflow.",
+    "Runtime checked read-only in dist/story/haddad.841b4b6334.json: all 25 popup bodies match the authored source, durations are estimated and audio is empty. Narration text comes from popup.body; separate say.text lines belong to the agent, despite member-ID speaker keys. Personal names remain in the body/title/dialogue even though the UI says 'with the agent'/'Agent'. No recorded narration was heard.",
+    "The inherited capability field is stripped by assets/story/runtime.ts:93; a capability/catalog concern is not automatically a rendered-caption error. Catalog QA labels and the five generic app screenshots in media metadata are not recordings of this household's workflows; many relevant entries have no usable shot in app-media.json.",
+    "The 10 videos are the exact current derived variants in /tmp/ci-family-audit-batch-02-scenes.json at houses.haddad. Each has one part, with estimated total durations about 15.47–17.47 seconds including its end card. Hooks, part text, chips, alternating product/download destinations and end disclosures were reviewed. They are not asserted to be existing 18-second UnCloud video masters. No video was rendered or audiovisual timing certified.",
+    "Three character ads in content/story/ads.json and the bake/runtime's eight-part, 96.015-second film selection were reviewed as scripts/selections. No existing media file, voice recording, cut timing or actual app operation was independently tested.",
+    "Seven primary-source references address the relevant boundaries. Current upstream documentation may differ from the catalog's pinned/package snapshot. Actual Twenty authentication/handoff, local-model selection, Dutch language-model installation, completed Linkwarden captures, renewal notifications, monitoring targets and Koodo storage/tier configuration remain unproved by these scenes. This is not a claim that every app was independently tested.",
+    "Relevant directory stories were also read from dist/story/directory.json and content/story/scenes/part*.tsv. Nine additional rows are routed to Epiphany: agent-zero, ci-web-xr-scan, fetch-mcp, jellystat, migpttts, opentodo, rotki, sqlitebrowser and zima. They are separately labeled examples opened through the app directory, not the 10 derived Haddad cuts or authored tour narration. Their demo figures, hobbies, archive voice clip and hypothetical scanned room are not evidence of family biography, installed integrations or literal Epiphany props. Sensible separate examples were not treated as continuity contradictions.",
+    "Privacy/price language was assessed for the existing mapped task only. The captured 'Hub app $0' and directory cost caveat do not establish no hardware, hosting, licence or optional-service costs. No new competing SaaS mappings, savings estimates, cultural assumptions or hostile family dynamics are recommended."
+  ]
+}

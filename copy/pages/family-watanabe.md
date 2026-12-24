@@ -49,8 +49,8 @@
 - **[Link](../shared.md#start-with-a78c1dbf)** Start with
 - **[Link](../shared.md#yoshiko-f63dcc1c)** Yoshiko
 - **Text** Cooks for the whole house.
-- **Text** Cinnamon
-- **Text** is Yoshiko’s Hermes agent. Drafts recipe cards from the steps Yoshiko messages to it.
+- **[Text](../shared.md#hermes-agent-7d817284)** Hermes agent
+- **Text** . Drafts recipe cards from the steps Yoshiko messages to it.
 - **Text** Drafts only. Yoshiko reads every card and saves it herself.
 - **[H3](../shared.md#rented-before-on-the-core-now-9ba6aabf)** Rented before, on the Core now
 - **[Text](../shared.md#rented-before-984cc25e)** Rented before
@@ -66,15 +66,16 @@
 - **[Link](../shared.md#frigate-744634a2)** Frigate
 - **Text** The nursery
 - **H3** Yoshiko sets the morning lamp
-- **Text** Yoshiko sets the nursery globe lamp to come up warm at seven each morning. Home Assistant runs the rule from the Core, and the app needs no cloud account.
+- **Text** Yoshiko schedules the connected nursery globe lamp to glow warm at seven each morning. Home Assistant runs her configured local rule.
 - **[Link](../shared.md#home-assistant-2a366abb)** Home Assistant
 - **[Text](../shared.md#alternative-to-google-home-ce8c64e4)** alternative to Google Home
+- **Text** Warm light and local control require a compatible bulb and integration.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** Yoshiko writes down her mother’s pickles
-- **Text** Stirring brine at the range, Yoshiko messages Cinnamon the steps as she remembers them. Cinnamon drafts a recipe card, and Yoshiko corrects the salt and saves it herself.
+- **Text** Stirring brine at the range, Yoshiko messages the agent her mother’s recipe steps. She corrects the salt and saves the draft herself.
 - **[Link](../shared.md#hermes-66e0988d)** Hermes
 - **[Text](../shared.md#scripted-fd4f9ff2)** Scripted
-- **Text** Cinnamon: “Here is the card. Please check the salt and the steps.”
+- **Text** Agent: “Here is the card. Please check the salt and the steps.”
 - **[Text](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** This week’s market bill
@@ -83,7 +84,7 @@
 - **[Text](../shared.md#alternative-to-cozi-829991a6)** alternative to Cozi
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** The boiler stops one cold morning
-- **Text** Yoshiko copied the boiler instructions into Memos. When the heating stops, Haruo finds the steps in her notes instead of hunting for the paper.
+- **Text** Yoshiko copied the boiler instructions into a Memos note shared with Haruo. When the heat stops, he finds the steps without hunting for paper.
 - **[Link](../shared.md#memos-3e33415f)** Memos
 - **[Text](../shared.md#alternative-to-google-keep-23ddac47)** alternative to Google Keep
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
@@ -92,6 +93,7 @@
 - **Text** Yoshiko checks the lawn by the flower beds for geese. She looks back through clips from the family’s own camera, saved by Frigate on the Core.
 - **[Link](../shared.md#frigate-744634a2)** Frigate
 - **[Text](../shared.md#alternative-to-ring-3d4a4c1e)** alternative to Ring
+- **Text** Clips require a configured camera stream, recording and retention.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[H3](../shared.md#real-screenshots-of-6bc05d3b)** Real screenshots of
 - **[H3](../shared.md#yoshiko-f63dcc1c)** Yoshiko
@@ -105,8 +107,8 @@
 - **[Link](../shared.md#start-with-a78c1dbf)** Start with
 - **[Link](../shared.md#haruo-6f50b6b0)** Haruo
 - **Text** Retired surveyor, keeps a record collection.
-- **Text** Sesame
-- **Text** is Haruo’s Hermes agent. Drafts captions for Haruo’s photographs from the notes he sends.
+- **[Text](../shared.md#hermes-agent-7d817284)** Hermes agent
+- **Text** . Drafts captions for Haruo’s photographs from the notes he sends.
 - **Text** Drafts only. Haruo reads every caption and adds it himself.
 - **[H3](../shared.md#rented-before-on-the-core-now-9ba6aabf)** Rented before, on the Core now
 - **[Text](../shared.md#rented-before-984cc25e)** Rented before
@@ -129,10 +131,10 @@
 - **[Text](../shared.md#alternative-to-notion-a122890a)** alternative to Notion
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** A date for the willow picture
-- **Text** Kenji asks when Haruo took the willow picture. Haruo sends Sesame the date and lighting notes. He corrects the lens in Sesame’s draft and saves the caption himself.
+- **Text** Kenji asks when Haruo took the willow photo. Haruo gives his agent the date and lighting notes, then corrects its draft’s lens detail before saving the caption.
 - **[Link](../shared.md#hermes-66e0988d)** Hermes
 - **[Text](../shared.md#scripted-fd4f9ff2)** Scripted
-- **Text** Sesame: “Here is the caption. Please read it and correct what is wrong.”
+- **Text** Agent: “Here is the caption. Please read it and correct what is wrong.”
 - **[Text](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **Text** Out by the pond
@@ -154,8 +156,8 @@
 - **[Link](../shared.md#start-with-a78c1dbf)** Start with
 - **[Link](../shared.md#emi-18f3e03c)** Emi
 - **[Text](../shared.md#backend-developer-works-from-home-8e0b7d45)** Backend developer, works from home.
-- **Text** Chestnut
-- **Text** is Emi’s Hermes agent. Drafts issue write-ups from the errors and notes Emi sends.
+- **[Text](../shared.md#hermes-agent-7d817284)** Hermes agent
+- **Text** . Drafts issue write-ups from the errors and notes Emi sends.
 - **Text** Drafts only. Emi reads each write-up and files it herself.
 - **[H3](../shared.md#rented-before-on-the-core-now-9ba6aabf)** Rented before, on the Core now
 - **[Text](../shared.md#rented-before-984cc25e)** Rented before
@@ -179,18 +181,19 @@
 - **[Text](../shared.md#alternative-to-github-723cea80)** alternative to GitHub
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** Emi files the issue herself
-- **Text** When a quiz test fails, Emi’s n8n workflow collects the error. She sends it to Chestnut for a draft, then reads and files the issue herself.
+- **Text** When a quiz test fails, Emi’s configured n8n workflow collects the error. She sends it to the agent, then checks and files the draft herself.
 - **[Link](../shared.md#n8n-636396f0)** n8n
 - **[Link](../shared.md#hermes-66e0988d)** Hermes
 - **[Text](../shared.md#alternative-to-zapier-e076ea1f)** alternative to Zapier
 - **[Text](../shared.md#scripted-fd4f9ff2)** Scripted
-- **Text** Chestnut: “Here is the issue. Please read it before you file it.”
+- **Text** Agent: “Here is the issue. Please read it before you file it.”
 - **[Text](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** Kenji wants the first version
 - **Text** Kenji misses the river sounds from their first quiz. Emi restores the original recordings from a Duplicati backup on a separate disk.
 - **[Link](../shared.md#duplicati-def890a2)** Duplicati
 - **[Text](../shared.md#alternative-to-backblaze-2d4ce8ce)** alternative to Backblaze
+- **Text** Restore needs a completed backup; the job needs access to recordings and disk.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[Text](../shared.md#k-86be9a55)** K
 - **[H2](../shared.md#kenji-e7729568)** Kenji
@@ -219,7 +222,7 @@
 - **[Link](../shared.md#kokoro-31ec7a4f)** Kokoro
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** Kenji sketches a water wheel
-- **Text** Beside the toy box, Kenji sketches a school water wheel in Excalidraw. Haruo, a retired surveyor, adds the measurements, and the board is served from the Core.
+- **Text** Beside the toy box, Kenji sketches a school water wheel in Excalidraw. Haruo adds the measurements. The app runs from the Core.
 - **[Link](../shared.md#excalidraw-70eabea3)** Excalidraw
 - **[Text](../shared.md#alternative-to-miro-b4b46550)** alternative to Miro
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
@@ -239,8 +242,8 @@
 - **[Item](../shared.md#trello-bd81ba4e)** Trello
 - **[Text](../shared.md#on-the-core-now-2ab07625)** On the Core now
 - **[Link](../shared.md#jotty-715d6249)** Jotty
-- **H3** Emi adds nappies to the list
-- **Text** Nappies run low on Sora’s changing table. Emi adds them to the nursery checklist in Jotty, and Yoshiko sees the change before her market run.
+- **H3** Emi adds diapers to the list
+- **Text** Diapers run low on Sora’s changing table. Emi adds them to their shared Jotty checklist. Yoshiko checks it before her market run.
 - **[Link](../shared.md#jotty-715d6249)** Jotty
 - **[Text](../shared.md#alternative-to-trello-53846213)** alternative to Trello
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
@@ -355,7 +358,7 @@
 - **[Link](../shared.md#next-family-540b4600)** Next family
 - **[Link](../shared.md#the-rahimi-family-3bb5c7ae)** The Rahimi family
 - **[H2](../shared.md#signoff-text)** UnCloud your life.
-- **Text** Your records, recipes, photographs and code can sit on a Companion Core at home. Browse the Companion Hub store and pick your first apps.
+- **Text** Your records, recipes, photographs and code can have a home on a Companion Core. See how it could fit your family.
 - **[Link](../shared.md#compare-alternatives)** Compare alternatives
 - **[Link](../shared.md#core-cta)** See Companion Core
 - **[Link](../shared.md#open-the-picture-at-full-size-f0d3b002)** Open the picture at full size
@@ -498,7 +501,7 @@
 - **[alt](../shared.md#jotty-logo-8eb1b6de)** Jotty logo
 - **[aria-label](../shared.md#jotty-on-companion-hub-opens-in-a-new-dac795df)** Jotty on Companion Hub (opens in a new tab)
 - **[alt](../shared.md#jotty-logo-8eb1b6de)** Jotty logo
-- **aria-label** Watch this moment, Emi adds nappies to the list
+- **aria-label** Watch this moment, Emi adds diapers to the list
 - **[aria-label](../shared.md#the-home-in-numbers-ec5771c9)** The home in numbers
 - **[aria-label](../shared.md#floors-f20080f9)** Floors
 - **[aria-label](../shared.md#ground-floor-plan-it-scrolls-sideways-ab2a4768)** Ground floor plan. It scrolls sideways on a small screen.

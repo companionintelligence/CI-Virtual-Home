@@ -1,0 +1,620 @@
+{
+  "family": "nguyen",
+  "home": "Black Tower Modern",
+  "sourceHome": "modernhome-nora",
+  "overview": "The 24-stop tour gives this affectionate family credible shared routines: Linh organises school commitments, Duc maintains a cycling project, and Mai and Bao read, draw, help at home and prepare a marble run. The modeled desk, bunk beds, dining table, breakfast bar and planter support those stories. Required revisions concern named agent personas, a bicycle described beside an exterior stop, an unstated chore-recording step and stale author notes. Browser handoff, reader storage, notifications and client synchronisation need configuration evidence, not declarations of product failure. All ten supplied derived scripts and four character ads were reviewed.",
+  "strengths": [
+    "Linh's school forms, family calendar and password retrieval fit a parent with hospital-scheduling skills. No clinical work or hospital records need to be invented.",
+    "Duc's own cycling repository and deliberately configured reminder fit a cloud engineer while keeping his employer's systems outside the household story.",
+    "Mai, eleven, and Bao, eight, share age-appropriate reading, drawing, shopping and chore tasks. Linh operates the chat model, checks a science book and supports the children's explanation.",
+    "The marble-run sketch, Mai's labels and the later photograph form a coherent creative thread. The cardboard construction can be narrated offscreen; it need not be a new modeled object.",
+    "Duc's owned music, Bao's ferry photograph and the garden note offer distinct personal uses alongside school tasks.",
+    "Both contact sheets and inspected full frames support the Core credenza, sofas, shared desk/laptop, bunk beds, oval dining table, breakfast bar and front planter. No rendered people are expected.",
+    "Afternoon listening, Saturday coding and future Thursday bin day are separate moments in a spatial tour. The school concert, trip form and fair can be separate events.",
+    "The current Companion Planning catalogue, package database path and upstream SQLite documentation support personal local scheduling. I found no basis to transplant an older Markdown-storage objection into this review."
+  ],
+  "sources": [
+    {
+      "label": "CI-OpenClaw wrapper and browser architecture",
+      "url": "https://github.com/companionintelligence/CI-OpenClaw",
+      "verifies": "Documents a packaged headless browser and configurable providers. Supports general form preparation; does not prove access to this school form or a review/submission handoff into Linh's browser."
+    },
+    {
+      "label": "Koodo Reader Docker deployment",
+      "url": "https://koodoreader.com/en/document/deploy-docker",
+      "verifies": "Distinguishes browser-cache defaults from configured server data sources, storage paths and allowed origins. Core-hosted files require the relevant configuration."
+    },
+    {
+      "label": "Koodo Reader upstream features",
+      "url": "https://github.com/koodo-reader/koodo-reader",
+      "verifies": "Supports imported ebook reading and bookmarks. Does not establish this household's data source, account settings or entitlement to unrelated paid/sync features."
+    },
+    {
+      "label": "n8n Schedule Trigger",
+      "url": "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.scheduletrigger",
+      "verifies": "Supports timed workflows with a selected timezone and publication/activation. Does not establish a configured household reminder or delivery to a phone."
+    },
+    {
+      "label": "ntfy notification configuration",
+      "url": "https://docs.ntfy.sh/config/#ios-instant-notifications",
+      "verifies": "Explains platform-dependent push delivery and the upstream relay used for instant iOS notifications. Does not identify Duc's phone platform or establish his subscription."
+    },
+    {
+      "label": "Joplin client synchronisation",
+      "url": "https://joplinapp.org/help/apps/sync/",
+      "verifies": "Clients synchronise after configuration, while running or through manual sync. Hosting a server alone does not configure the phone and laptop clients."
+    },
+    {
+      "label": "Companion Planning current upstream README",
+      "url": "https://raw.githubusercontent.com/companionintelligence/CI-Planning/master/README.md",
+      "verifies": "Describes SQLite-backed tasks/time blocks and optional integrations. Supports the personal-planning task; not proof of hospital-roster integration or this household's deployment settings."
+    }
+  ],
+  "findings": [
+    {
+      "id": "nguyen-01",
+      "priority": "P1",
+      "location": "Companion profiles; ftue-hello; garage-roller; dining-form; author notes; scene cut 07 and selected film",
+      "issue": "Confirmed editorial mismatch: Cricket and Ember remain personal agent names, accompanied by personality arrays. The greeting identifies the agent by name; full frames 06 and 15 visibly print names despite the generic 'with the agent' badge. Source notes and cut 07 repeat them.",
+      "recommendation": "In a later copy pass remove companion name/personality fields and personal naming from titles, narration, dialogue and notes. Use 'the agent' for its role and OpenClaw WebCLI or Hermes for the product. Preserve jobs, limits, runtime/voice/memory settings, owner/approval IDs and all beat IDs.",
+      "evidence": [
+        "content/families/nguyen.json:27",
+        "content/families/nguyen.json:49",
+        "content/families/nguyen.json:262",
+        "content/families/nguyen.json:267",
+        "content/families/nguyen.json:408",
+        "content/families/nguyen.json:589",
+        "content/families/nguyen.json:938",
+        "reference/story/family-audit-batch-03-2026-12-18/script-snapshot.json:1259",
+        "/home/liam/Desktop/Featured family script review/Batch 03 - 2026-12-18/screenshots/nguyen/06-desktop.jpg",
+        "/home/liam/Desktop/Featured family script review/Batch 03 - 2026-12-18/screenshots/nguyen/15-desktop.jpg"
+      ]
+    },
+    {
+      "id": "nguyen-02",
+      "priority": "P2",
+      "location": "garage-repo; scene cut 01; nguyen-duc ad; selected film",
+      "issue": "Confirmed framing mismatch, not an absent household bicycle: the body says Duc works 'beside his bike', but desktop/mobile frame 09 shows the driveway, car and facade. The house places the bicycle inside Garage & Utility; the bake resolves this stop to driveway. There is no visible bicycle or computing device in that view.",
+      "recommendation": "Keep Duc's cycling project and Gitea purpose, but describe the garage/driveway setting without asserting a bicycle beside him. A concise repository-check or code-storage action can use his already established phone. Do not invent a garage laptop, move the camera or imply a demonstrated Git push.",
+      "evidence": [
+        "content/families/nguyen.json:343",
+        "content/families/nguyen.json:372",
+        "content/families/nguyen.bake.json:1",
+        "content/houses/modernhome-nora.json:799",
+        "content/houses/modernhome-nora.json:835",
+        "content/houses/modernhome-nora.plan.json:1",
+        "content/story/ads.json:4986",
+        "reference/story/family-audit-batch-03-2026-12-18/script-snapshot.json:1079",
+        "/home/liam/Desktop/Featured family script review/Batch 03 - 2026-12-18/screenshots/nguyen/09-desktop.jpg",
+        "/home/liam/Desktop/Featured family script review/Batch 03 - 2026-12-18/screenshots/nguyen/09-mobile.jpg"
+      ]
+    },
+    {
+      "id": "nguyen-03",
+      "priority": "P2",
+      "location": "dining-form and Linh's form-preparation job/limits",
+      "issue": "Verify handoff, not a confirmed unsupported capability: the wrapper supplies browser automation, but the school portal, authentication and review/submission path are unspecified. The story moves from preparation in the agent's own browser to Linh pressing send. The dining-table capture demonstrates neither shared browser state nor form submission.",
+      "recommendation": "Keep Linh providing the school details and deciding what is submitted. Describe reviewing the prepared answers and submitting the form herself, conditional on access to the actual form. Avoid promising automatic transfer of a completed session into her browser; preserve the website-access disclosure.",
+      "evidence": [
+        "content/families/nguyen.json:30",
+        "content/families/nguyen.json:38",
+        "content/families/nguyen.json:561",
+        "content/families/nguyen.json:589",
+        "content/story/catalog-apps.json:122",
+        "../CI-Marketplace/apps/ci-openclaw/docker-compose.json:1",
+        "/home/liam/Desktop/Featured family script review/Batch 03 - 2026-12-18/screenshots/nguyen/15-desktop.jpg"
+      ]
+    },
+    {
+      "id": "nguyen-04",
+      "priority": "P2",
+      "location": "kids-tides: family library on the Core",
+      "issue": "Verify storage configuration: reading/bookmarking is supported. Upstream distinguishes browser-cache storage from a server data source. The sibling package enables HTTP storage and OPDS, but its packaging notes describe additional routing/data-source requirements and a local-port limitation. These support a possible Core library, not proof that this household uses it.",
+      "recommendation": "Keep Mai reading the family's sea book and bookmarking it. Retain the Core-library claim only for the configured data source; otherwise describe the imported book without assigning its storage location. Do not assume paid sync, cloud storage or cross-device bookmark persistence.",
+      "evidence": [
+        "content/families/nguyen.json:651",
+        "content/families/nguyen.json:670",
+        "content/story/catalog-apps.json:6481",
+        "content/story/app-media.json:4303",
+        "../CI-Marketplace/apps/koodo-reader/docker-compose.json:12",
+        "../CI-Marketplace/apps/koodo-reader/docker-compose.json:40",
+        "../CI-Marketplace/apps/koodo-reader/README.md:39",
+        "../CI-Marketplace/apps/koodo-reader/README.md:81",
+        "/home/liam/Desktop/Featured family script review/Batch 03 - 2026-12-18/screenshots/nguyen/17-desktop.jpg"
+      ]
+    },
+    {
+      "id": "nguyen-05",
+      "priority": "P2",
+      "location": "garage-ping; scene cut 08; notification scope",
+      "issue": "Verify configured delivery: n8n can schedule the reminder and ntfy can deliver it, but a published/active workflow, correct timezone, topic and subscribed device are not evidenced. The sibling ntfy package leaves its upstream relay configurable and empty by default. No phone platform is authored, so instant iOS delivery or a wholly local push path cannot be assumed.",
+      "recommendation": "Keep Duc deliberately setting a Wednesday-afternoon reminder for Thursday bins, with ntfy as the delivery tool. Scope delivery to his configured subscription and preserve the existing transport caveat. If the cut needs a second product label, use concise note text: its authored chips omit ntfy while the tour adds the existing with name. Do not add a third service chip under the current validator rule.",
+      "evidence": [
+        "content/families/nguyen.json:420",
+        "content/families/nguyen.json:451",
+        "content/families/nguyen.json:945",
+        "content/story/catalog-apps.json:1375",
+        "../CI-Marketplace/apps/n8n/docker-compose.json:1",
+        "../CI-Marketplace/apps/ntfy/docker-compose.json:1",
+        "reference/story/family-audit-batch-03-2026-12-18/script-snapshot.json:1287",
+        "assets/story/film/cut/plan.ts:207",
+        "scripts/story/lib/apps.mts:69",
+        "/home/liam/Desktop/Featured family script review/Batch 03 - 2026-12-18/screenshots/nguyen/11-desktop.jpg"
+      ]
+    },
+    {
+      "id": "nguyen-06",
+      "priority": "P3",
+      "location": "kitchen-chores; scene cut 09",
+      "issue": "The siblings agree to swap chores, then the parents can check the swap in Donetick. The copy never states who records the changed assignments. This is a small human-to-app handoff gap, not evidence that Donetick lacks task assignment.",
+      "recommendation": "Say Mai records the agreed table/dishes assignments in Donetick so the parents can review them. Keep the siblings' agreement and existing chores; do not invent automatic swapping, an NFC interaction or new permissions.",
+      "evidence": [
+        "content/families/nguyen.json:459",
+        "content/families/nguyen.json:485",
+        "content/story/catalog-apps.json:2316",
+        "reference/story/family-audit-batch-03-2026-12-18/script-snapshot.json:1317"
+      ]
+    },
+    {
+      "id": "nguyen-07",
+      "priority": "P2",
+      "location": "garden-hydrangea: Joplin Server and receiving laptop",
+      "issue": "Verify client setup: the package is Joplin Server plus its database, not the phone/laptop note editors. The source jumps from a phone edit to server-delivered laptop content without identifying configured clients or a completed sync. The planter image supports garden context, not that transfer.",
+      "recommendation": "Identify the note apps on the phone and existing family laptop as clients configured to use Joplin Server on the Core. Keep Linh's garden note and new-growth photograph. Make the later availability depend on synchronisation; avoid an instantaneous push or additional laptop claim.",
+      "evidence": [
+        "content/families/nguyen.json:882",
+        "content/families/nguyen.json:904",
+        "content/families/nguyen.json:940",
+        "content/story/catalog-apps.json:7832",
+        "../CI-Marketplace/apps/joplin/docker-compose.json:1",
+        "content/houses/modernhome-nora.json:1657",
+        "/home/liam/Desktop/Featured family script review/Batch 03 - 2026-12-18/screenshots/nguyen/23-desktop.jpg"
+      ]
+    },
+    {
+      "id": "nguyen-08",
+      "priority": "P2",
+      "location": "Internal author notes",
+      "issue": "Confirmed stale source metadata, not rendered narration: the first note names LibrePhotos although the authored photo beat uses Immich. It also describes garage beats anchored on the bicycle and room, while the current garage chapter resolves to driveway/front-door exterior views. Other notes retain personal agent names.",
+      "recommendation": "Update the internal notes to identify Immich and the actual exterior anchors; remove personal agent references. Preserve the valid owned-media, downloaded-language-model, client/server and external-transport boundaries. Do not treat QA/setup images or successful caption navigation as proof of the narrated app workflows.",
+      "evidence": [
+        "content/families/nguyen.json:305",
+        "content/families/nguyen.json:938",
+        "content/families/nguyen.bake.json:1",
+        "content/story/app-media.json:4057",
+        "content/story/app-media.json:4303",
+        "/home/liam/Desktop/Featured family script review/Batch 03 - 2026-12-18/screenshots/nguyen/09-desktop.jpg",
+        "/home/liam/Desktop/Featured family script review/Batch 03 - 2026-12-18/screenshots/nguyen/11-desktop.jpg"
+      ]
+    },
+    {
+      "id": "nguyen-09",
+      "priority": "P2",
+      "location": "closing.body and existing hardware CTA",
+      "issue": "The closing asks visitors to browse the Companion Hub store and pick apps, while its only authored button says See Companion Core and opens the hardware page. This is the same destination-expectation mismatch identified elsewhere, not a broken link or a privacy/savings failure.",
+      "recommendation": "Keep the button label and URL. End by inviting visitors to explore Companion Core for their household; retain task-specific app links for app-store browsing.",
+      "evidence": [
+        "content/families/nguyen.json:931"
+      ]
+    }
+  ],
+  "stops": [
+    {
+      "id": "ftue-delivery",
+      "verdict": "Keep",
+      "characterFit": "Duc bringing a small parcel into the family home is credible.",
+      "appFit": "Arrival/setup story, with no third-party app claim.",
+      "sceneFit": "Both sheets show the route into the living area; later setup views confirm the credenza.",
+      "issue": "No material story contradiction. Family actions are narrated offscreen.",
+      "recommendation": "Keep Duc's named participation, the arrival and the credenza destination. The First run header is a phase label.",
+      "findings": []
+    },
+    {
+      "id": "ftue-unbox",
+      "verdict": "Keep",
+      "characterFit": "Mai reading and Bao holding the cable are age-appropriate shared tasks.",
+      "appFit": "Authored unboxing sequence, not an app demonstration.",
+      "sceneFit": "The Core is on the modeled credenza in both sheets; loose packaging items need not be new props.",
+      "issue": "No material contradiction in the shared task.",
+      "recommendation": "Keep the children's participation and concise contents; preserve existing setup controls.",
+      "findings": []
+    },
+    {
+      "id": "ftue-plug-in",
+      "verdict": "Keep",
+      "characterFit": "Duc handles power while Bao presses the button.",
+      "appFit": "Power-on precedes the authored network instructions.",
+      "sceneFit": "Both sheets show the Core and its power emphasis.",
+      "issue": "No editorial mismatch; a capture does not certify real device/network setup.",
+      "recommendation": "Keep the family sequence without adding hardware promises or new interactions.",
+      "findings": []
+    },
+    {
+      "id": "ftue-join",
+      "verdict": "Keep",
+      "characterFit": "Linh choosing home Wi-Fi on her own phone fits.",
+      "appFit": "Core-network connection precedes home-network selection; the phone rows preserve the password step.",
+      "sceneFit": "The credenza and instructional phone card fit the context.",
+      "issue": "No real phone-settings operation is demonstrated.",
+      "recommendation": "Keep Linh's named phone setup, the step order and the existing metadata.",
+      "findings": []
+    },
+    {
+      "id": "ftue-pick",
+      "verdict": "Keep",
+      "characterFit": "The adults choose tools for family administration and Duc's code.",
+      "appFit": "The two agent products and HomeHub, VaultWarden and Gitea have distinct purposes.",
+      "sceneFit": "Core and Hub phone card support the setup explanation.",
+      "issue": "'Then walk away' is an unnecessary staging jump before the next greeting, not a capability contradiction.",
+      "recommendation": "Keep the products and installation internet note; a later tightening can end on the first apps being chosen.",
+      "findings": []
+    },
+    {
+      "id": "ftue-hello",
+      "verdict": "Revise",
+      "characterFit": "Linh trying the agent before asking for school-form help is coherent.",
+      "appFit": "A modest OpenClaw greeting does not need a school-portal integration.",
+      "sceneFit": "Full frame 06 visibly prints the personal agent name next to a generic agent badge.",
+      "issue": "Personal name and self-identification remain.",
+      "recommendation": "Use a first greeting from 'the agent', retaining Linh and OpenClaw WebCLI as human/product names.",
+      "findings": [
+        "nguyen-01"
+      ]
+    },
+    {
+      "id": "living-music",
+      "verdict": "Keep",
+      "characterFit": "Duc listening to his own album gives him leisure beyond engineering.",
+      "appFit": "Owned music streaming is a strong Navidrome use; the Spotify comparison is task specific.",
+      "sceneFit": "Both sheets show the sofa; listening on his phone is narrated.",
+      "issue": "No subscription-catalogue or universal-device compatibility promise is made.",
+      "recommendation": "Keep ownership and phone playback explicit, without imported streaming-service content or savings claims.",
+      "findings": []
+    },
+    {
+      "id": "living-album",
+      "verdict": "Keep",
+      "characterFit": "Eight-year-old Bao choosing a ferry-trip photograph is plausible.",
+      "appFit": "Browsing an existing family photo collection fits Immich without a chat model.",
+      "sceneFit": "The sofa supports family browsing; no actual ferry image is displayed.",
+      "issue": "The cold-start opening is an implementation digression, not a capability contradiction.",
+      "recommendation": "Keep Bao's photo choice; lead with it when tightening copy and leave startup caveats in internal guidance.",
+      "findings": []
+    },
+    {
+      "id": "garage-repo",
+      "verdict": "Revise",
+      "characterFit": "A cloud engineer's own cycling script is a strong personal-project fit.",
+      "appFit": "Gitea repository hosting fits; no CI runner or deployment is promised.",
+      "sceneFit": "Full desktop/mobile frame 09 shows the exterior driveway and car; the modeled bicycle is inside the garage.",
+      "issue": "The exact 'beside his bike' placement is unsupported in this shot.",
+      "recommendation": "Keep the hobby and Core repository, removing the literal bicycle placement and any implied garage laptop.",
+      "findings": [
+        "nguyen-02"
+      ]
+    },
+    {
+      "id": "garage-roller",
+      "verdict": "Revise",
+      "characterFit": "Duc drafting a landlord maintenance request suits the authored situation.",
+      "appFit": "Hermes drafting with a selected local model and human sending is plausible; the external-chat note is present.",
+      "sceneFit": "The exterior garage/driveway is useful context; no door animation or message interface is expected.",
+      "issue": "Personal agent naming persists in the hook/body and author note.",
+      "recommendation": "Use the agent's functional role, retain Duc's read/send decision and the exact chat-service note.",
+      "findings": [
+        "nguyen-01"
+      ]
+    },
+    {
+      "id": "garage-ping",
+      "verdict": "Verify",
+      "characterFit": "A scheduled bin reminder suits Duc's technical skills and household responsibility.",
+      "appFit": "n8n scheduling plus ntfy delivery is plausible after configuration.",
+      "sceneFit": "Full frame 11 shows the entrance; no real reminder or device alert is demonstrated.",
+      "issue": "Schedule activation, timezone, subscription and platform delivery are unverified.",
+      "recommendation": "Keep the deliberate reminder setup and configured-delivery boundary; identify ntfy clearly in derived card text.",
+      "findings": [
+        "nguyen-05"
+      ]
+    },
+    {
+      "id": "kitchen-chores",
+      "verdict": "Revise",
+      "characterFit": "Mai and Bao negotiating table-setting and dishes is warm and age appropriate.",
+      "appFit": "Assigned chores fit Donetick, without requiring an automatic swap feature.",
+      "sceneFit": "The fridge and kitchen match both contact sheets.",
+      "issue": "The agreed swap jumps to an app record without a recording action.",
+      "recommendation": "Make Mai recording the changed assignments explicit, retaining parental review.",
+      "findings": [
+        "nguyen-06"
+      ]
+    },
+    {
+      "id": "kitchen-list",
+      "verdict": "Keep",
+      "characterFit": "Bao adding eggs while Mai adds oranges is a useful shared task.",
+      "appFit": "HomeHub's shared shopping list suits the household market and existing Cozi mapping.",
+      "sceneFit": "The breakfast bar and stools match the pictured setting.",
+      "issue": "No automatic grocery purchase, pantry inference or new app integration is promised.",
+      "recommendation": "Keep the two deliberate additions and shared list; do not imply a live list update from the tour controls.",
+      "findings": []
+    },
+    {
+      "id": "dining-week",
+      "verdict": "Keep",
+      "characterFit": "Linh planning a school concert around work fits a hospital scheduler and parent.",
+      "appFit": "Personal tasks/time blocks fit Companion Planning; the SQLite packaging supports local planning storage.",
+      "sceneFit": "Full frame 14 shows the oval table and nearby Core credenza.",
+      "issue": "No hospital-system or automatic work-roster import is claimed. Her job need not be reinterpreted as clinical work.",
+      "recommendation": "Keep the personal scheduling task; 'work hours' can clarify her role without adding a new job or integration.",
+      "findings": []
+    },
+    {
+      "id": "dining-form",
+      "verdict": "Revise",
+      "characterFit": "Linh supplying school details and making the submission decision fits.",
+      "appFit": "General browser-assisted preparation is supported; the real school-form handoff remains Verify.",
+      "sceneFit": "Full frame 15 shows the dining table and named agent caption, with no form UI.",
+      "issue": "The name must change, and the review/submission path from the agent's browser is unspecified.",
+      "recommendation": "Use 'the agent'; describe prepared answers that Linh reviews before submitting the form herself, preserving the internet note.",
+      "findings": [
+        "nguyen-01",
+        "nguyen-03"
+      ]
+    },
+    {
+      "id": "dining-vault",
+      "verdict": "Keep",
+      "characterFit": "Linh helping Mai recover a saved reading-site password is appropriate parental support.",
+      "appFit": "Retrieving a stored credential through the unofficial Bitwarden-compatible VaultWarden server fits its purpose.",
+      "sceneFit": "The oval table is contextual; no actual password is shown.",
+      "issue": "No universal password recovery or sharing configuration is asserted.",
+      "recommendation": "Keep a previously saved credential and Linh's operation; retain 'works with the Bitwarden apps' without calling the server Bitwarden.",
+      "findings": []
+    },
+    {
+      "id": "kids-tides",
+      "verdict": "Verify",
+      "characterFit": "Mai reading and bookmarking for class fits an eleven-year-old learner.",
+      "appFit": "Koodo reading/bookmarking fits; Core-library storage depends on the configured data source.",
+      "sceneFit": "Full frame 17 shows the actual shared desk/laptop, with a blank illustrated display.",
+      "issue": "Server storage, client data source and routed access are not established by this view.",
+      "recommendation": "Keep the sea book and bookmark; qualify its Core-library location or describe the imported book alone.",
+      "findings": [
+        "nguyen-04"
+      ]
+    },
+    {
+      "id": "kids-bridge",
+      "verdict": "Keep",
+      "characterFit": "Bao drawing ramps and Mai adding labels is a credible shared school-fair project.",
+      "appFit": "A simple Excalidraw sketch suits an eight-year-old maker; sequential edits can share one laptop.",
+      "sceneFit": "Full frame 18 shows the modeled shared desk and laptop.",
+      "issue": "No requirement for remote collaboration, simultaneous accounts or a rendered cardboard build.",
+      "recommendation": "Keep the sketch and labels as the first step in the later photograph's creative thread.",
+      "findings": []
+    },
+    {
+      "id": "kids-welcome",
+      "verdict": "Keep",
+      "characterFit": "Mai preparing a welcome sign is kind and age appropriate.",
+      "appFit": "LibreTranslate is a translation tool, not a child-operated conversational agent; downloaded-model wording is scoped.",
+      "sceneFit": "The desk/laptop is visible; the sign can remain narrated project material.",
+      "issue": "No cultural biography or demonstrated translation result should be inferred from the language choice.",
+      "recommendation": "Keep Portuguese as the authored task. If tightening, describe typing/checking the welcome rather than spending a sentence on brand substitution.",
+      "findings": []
+    },
+    {
+      "id": "kids-photo",
+      "verdict": "Keep",
+      "characterFit": "Bao transferring the finished project's picture from Linh's phone is a plausible supervised family task.",
+      "appFit": "PairDrop fits a phone-to-laptop file transfer on home Wi-Fi.",
+      "sceneFit": "Full frame 20 shows the bunk room; the family's laptop is established at its desk. The cardboard run can be offscreen.",
+      "issue": "No requirement for a physical marble-run prop, cloud upload or guaranteed transfer without a receiving device.",
+      "recommendation": "Keep the existing photograph and receiving family laptop; retain consent/receiver checking if detail is later tightened.",
+      "findings": []
+    },
+    {
+      "id": "kids-fractions",
+      "verdict": "Keep",
+      "characterFit": "Bao asks a science question, Linh operates the model and verifies it, and Mai explains it to Bao.",
+      "appFit": "Open WebUI with a local model fits parent-led assistance; the children do not operate the chat app.",
+      "sceneFit": "The desk/laptop is visible; a narrated reference book does not require a bookshelf prop.",
+      "issue": "The internal fractions ID differs from the volcano topic but is a stable route, not public narrative.",
+      "recommendation": "Keep the science-book check and adult operator; preserve the ID and avoid claiming authoritative model answers.",
+      "findings": []
+    },
+    {
+      "id": "kids-reading",
+      "verdict": "Keep",
+      "characterFit": "Mai keeping a reading log fits her established interest.",
+      "appFit": "Human-written Markdown notes fit the browser-packaged Obsidian app.",
+      "sceneFit": "Both sheets show the laptop on the shared desk.",
+      "issue": "This log and Koodo's page bookmark have separate purposes; no integration is implied.",
+      "recommendation": "Keep the reading log without adding sync to Koodo or calling Obsidian open source.",
+      "findings": []
+    },
+    {
+      "id": "garden-hydrangea",
+      "verdict": "Verify",
+      "characterFit": "Linh comparing garden notes and adding a growth picture is plausible.",
+      "appFit": "Joplin Server is a sync target; separate clients and their configuration are needed.",
+      "sceneFit": "Full frame 23 shows the front planter and existing greenery.",
+      "issue": "Phone-to-laptop synchronisation and the receiving client are unverified.",
+      "recommendation": "Identify configured note clients and use the established family laptop; preserve the garden observation without a timed push promise.",
+      "findings": [
+        "nguyen-07"
+      ]
+    },
+    {
+      "id": "outro-street",
+      "verdict": "Keep",
+      "characterFit": "Duc's cycling code and the children's sketch recall distinct family interests.",
+      "appFit": "Summarises repository and drawing storage without claiming cross-app integration.",
+      "sceneFit": "Both sheets return to the exterior and keep the Core's living-room location consistent.",
+      "issue": "The bicycle is a household interest here, not an assertion that it is visible beside the exterior camera.",
+      "recommendation": "Keep the concise family payoff and existing Core destination/CTA.",
+      "findings": []
+    }
+  ],
+  "videos": [
+    {
+      "number": 1,
+      "id": "nguyen-scene-01-garage-repo",
+      "verdict": "Revise",
+      "issue": "The exact hook/body keep a good cycling-code task but assert the unseen bicycle beside Duc. This same selection drives his character ad.",
+      "recommendation": "Keep Gitea/GitHub chips and the Core CTA; remove the literal bicycle placement from the source narration without changing the driveway shot.",
+      "findings": [
+        "nguyen-02"
+      ]
+    },
+    {
+      "number": 2,
+      "id": "nguyen-scene-02-dining-vault",
+      "verdict": "Keep",
+      "issue": "The full three-sentence caption retains Linh retrieving Mai's stored password and the Bitwarden-app compatibility wording. No actual credential is displayed.",
+      "recommendation": "Keep the narrow saved-password task, VaultWarden/LastPass mapping and scripted-scene end disclosure.",
+      "findings": []
+    },
+    {
+      "number": 3,
+      "id": "nguyen-scene-03-kids-bridge",
+      "verdict": "Keep",
+      "issue": "The sketch-and-label sequence fits both children and the real desk/laptop. Its complete caption needs no manufactured app result or cardboard prop.",
+      "recommendation": "Keep Excalidraw/Miro chips, sibling cooperation and the existing Core CTA.",
+      "findings": []
+    },
+    {
+      "number": 4,
+      "id": "nguyen-scene-04-kids-welcome",
+      "verdict": "Keep",
+      "issue": "The complete caption identifies a Portuguese welcome sign, LibreTranslate and a downloaded model. No personal language history or paid translation feature is required.",
+      "recommendation": "Keep the task and downloaded-model boundary; a later tightening can replace the brand-switch sentence with the actual typing/checking action.",
+      "findings": []
+    },
+    {
+      "number": 5,
+      "id": "nguyen-scene-05-living-music",
+      "verdict": "Keep",
+      "issue": "The hook/body specify Duc's own music collection and phone playback, avoiding Spotify-catalogue parity.",
+      "recommendation": "Keep the personal-library task and existing comparison/CTA/disclosures.",
+      "findings": []
+    },
+    {
+      "number": 6,
+      "id": "nguyen-scene-06-living-album",
+      "verdict": "Keep",
+      "issue": "Bao selecting a ferry-trip photo is coherent. The startup-time opening is extraneous technical framing; it is not proof of a recorded installation.",
+      "recommendation": "Lead with Bao's existing photo choice in any later tightening, retaining Immich and the family collection without inventing a backup/sharing workflow.",
+      "findings": []
+    },
+    {
+      "number": 7,
+      "id": "nguyen-scene-07-garage-roller",
+      "verdict": "Revise",
+      "issue": "The hook/body inherit the personal agent name. The real per-part chat-service note is present, and Duc's read/send decision survives.",
+      "recommendation": "Use the agent's role, retain Hermes and the existing note, and keep the landlord draft as Duc's decision. The attribution footer is not configuration proof.",
+      "findings": [
+        "nguyen-01"
+      ]
+    },
+    {
+      "number": 8,
+      "id": "nguyen-scene-08-garage-ping",
+      "verdict": "Verify",
+      "issue": "The full caption includes both n8n and ntfy, but its per-part note is null and authored chips name only n8n/Zapier. Delivery remains a configured workflow.",
+      "recommendation": "Retain the planned reminder and existing mappings; use concise note text for ntfy's role or delivery qualification, preserving the source transport boundary without inventing an alert demonstration.",
+      "findings": [
+        "nguyen-05"
+      ]
+    },
+    {
+      "number": 9,
+      "id": "nguyen-scene-09-kitchen-chores",
+      "verdict": "Revise",
+      "issue": "The full caption carries the same verbal-to-app gap as the tour: agreement is followed by parental checking without recording the assignments.",
+      "recommendation": "Add the deliberate Donetick update while retaining table-setting, dishes, parents' review and the existing Tody comparison.",
+      "findings": [
+        "nguyen-06"
+      ]
+    },
+    {
+      "number": 10,
+      "id": "nguyen-scene-10-kitchen-list",
+      "verdict": "Keep",
+      "issue": "Both children's deliberate additions and the shared HomeHub list survive intact; this is distinct from their chore assignments.",
+      "recommendation": "Keep the HomeHub/Cozi mapping, existing Download Companion CTA and fictional/scripted disclosures.",
+      "findings": []
+    }
+  ],
+  "derivedAds": [
+    {
+      "id": "nguyen-linh",
+      "verdict": "Keep",
+      "issue": "The selected dining-vault hook and complete caption fit Linh's parental task. Generated ready status does not certify a real vault session.",
+      "recommendation": "Keep the stored-password retrieval, VaultWarden/LastPass mapping, compatibility wording and existing CTA/disclosures.",
+      "findings": []
+    },
+    {
+      "id": "nguyen-duc",
+      "verdict": "Revise",
+      "issue": "The garage-repo caption inherits the literal bicycle placement while its matched source pose shows the driveway and car.",
+      "recommendation": "Apply the same copy correction as cut 01, preserving Gitea, the hobby and selected exterior scene.",
+      "findings": [
+        "nguyen-02"
+      ]
+    },
+    {
+      "id": "nguyen-mai",
+      "verdict": "Keep",
+      "issue": "The kids-welcome hook/caption fit a school-age learner helping welcome a classmate. Portuguese does not establish anyone's nationality or language biography.",
+      "recommendation": "Keep LibreTranslate's concrete purpose and downloaded-model scope, with optional typing/checking wording in the later copy pass.",
+      "findings": []
+    },
+    {
+      "id": "nguyen-bao",
+      "verdict": "Keep",
+      "issue": "The kids-bridge sketch and Mai's labels suit the maker role and actual shared desk. The existing empty-whiteboard media is not their drawing.",
+      "recommendation": "Keep the cooperative drawing task and Excalidraw/Miro comparison with the current disclosures/CTA.",
+      "findings": []
+    }
+  ],
+  "filmReview": {
+    "verdict": "Revise",
+    "issue": "The eight selected stops are ftue-delivery, ftue-plug-in, ftue-hello, garage-repo, dining-vault, kids-bridge, kids-welcome and outro-street. The bake/snapshot give an estimated 84.605-second selection. It represents all four family members but inherits the named greeting and bicycle placement. The independent 18-second UnCloud series is not this selection.",
+    "recommendation": "Keep the selected stops, film flags and camera mapping. Correct the greeting and cycling narration in a later copy pass, retain the existing disclaimers and label timing as estimated until audiovisual review. Do not add a new shot, visible build or app operation."
+  },
+  "closingReview": {
+    "verdict": "Revise",
+    "issue": "The household recap is coherent, but the request to browse the Hub store does not match the Core product-page button.",
+    "recommendation": "Keep the existing Core CTA and change the closing invitation to exploring the hardware for the household. Keep app browsing in the existing app links; add no savings or blanket privacy claims."
+  },
+  "nextUpdate": [
+    "Remove both agent name/personality records and personal naming from the greeting, landlord/form stops and internal notes. Preserve functional jobs, product names, human approvals and every existing ID.",
+    "Correct garage-repo's literal bicycle placement across its source caption, scene cut 01, Duc ad and selected film; keep the exterior pose and cycling hobby.",
+    "Make the Donetick recording step explicit. Keep the children's cooperation and school-fair sketch/photo sequence without adding a modeled marble run or sign.",
+    "Keep school-browser handoff, Koodo server storage, n8n/ntfy delivery and Joplin client setup under Verify. Concise conditional or supplied-input wording can scope these without operating server apps.",
+    "Refresh stale author notes to use Immich and the actual driveway/front-door anchors. Preserve valid chat/web access, model-download and notification caveats.",
+    "If refining otherwise sound copy, lead the Immich scene with Bao's photo choice and the translation scene with the welcome text being entered. Preserve separate examples, ages, roles and interests.",
+    "Apply later approved source changes to the same ten derived plans, four ad IDs and eight film stops. Retain actual per-part notes/chips and existing CTA destinations; parent owns regeneration and audiovisual review.",
+    "Align the closing invitation with the existing See Companion Core hardware button, preserving its label and URL."
+  ],
+  "limits": [
+    "Phase two writes only reference/story/family-audit-batch-03-2026-12-18/nguyen.json. No Nguyen source, bake, house, plan, app package, shared code, generated manifest, screenshot or media was changed. The phase-one Kovacs files remained frozen.",
+    "Reviewed all 24 authored stops, all three say lines, cast ages/jobs/archetypes and companion fields, seven chapters, closing and all seven author notes. No profile bios, home/day outline or detail panels are authored; no missing biography or day schedule was invented.",
+    "Reviewed all ten exact variants in script-snapshot.json houses['nguyen'], including their real per-part notes/chips, hooks, complete text and end cards. Only cut 07 carries a per-part note; cut 08 has no note and its authored chip list omits its existing secondary app. No missing note was inferred from the older export.",
+    "Reviewed all four current content/story/ads.json families['nguyen'].cuts and the source/bake/snapshot film selection. The supplied existing-media.json is an empty inventory; no inventoried local Nguyen master was available for audiovisual review. These are derived plans, not independent voiced 18-second episodes.",
+    "Independently inspected both supplied contact sheets for every stop and full frames 06-desktop, 09-desktop, 09-mobile, 11-desktop, 14-desktop, 15-desktop, 17-desktop, 18-desktop, 20-desktop and 23-desktop. Contact sheets are under /home/liam/Desktop/Featured family script review/Batch 03 - 2026-12-18/contact-sheets/nguyen-desktop.jpg and nguyen-mobile.jpg.",
+    "Read /home/liam/Desktop/Featured family script review/Batch 03 - 2026-12-18/screenshots/nguyen/frames.json: 24 stops on two viewports, all base cards shown, no horizontal overflow and reported target overlap zero. All entries have zero demo pins and hasMore:false; no -more images exist for this family. These are supplied capture-time measurements, not app, geometry or release certification.",
+    "No rendered humans are expected. Offscreen family members, reference books, phones and the photographed cardboard construction are legitimate narrative material. The bicycle finding concerns an exact physical placement at a matched driveway shot, not the absence of a bicycle from the house.",
+    "There are no dedicated prop/app demos here. Navigation and any available disclosure/detail expansion change UI text; they do not push code, submit forms, retrieve credentials, transfer photographs, synchronise notes or send phone notifications.",
+    "Read the actual modernhome-nora house JSON/plan, bake poses/timing, relevant app catalogue/media entries and app-story TSVs. Accepted Immich, Excalidraw and PairDrop media show welcome/empty/discovery states; Companion Planning uses labelled sample data. None establishes this family's narrated results.",
+    "Seven relevant primary sources were consulted, alongside selected sibling package files. No app was run, account connected or household configuration tested. Local sibling checkout contents can differ from catalogue pins and current upstream; those differences are not proof of the installed version or a product failure.",
+    "Koodo's package enables server-side HTTP storage and OPDS, so I did not label it browser-only or broken. Its data-source/routing setup remains unverified. A rejected image containing a Pro link is not evidence that ordinary reading/bookmarking needs a paid tier.",
+    "The Planning package uses DB_PATH and a persistent data mount; both the sibling README and current upstream describe SQLite. Personal scheduling is supported without claiming hospital integration, automatic roster import or an absolute no-network guarantee.",
+    "The bake has durations:'estimated' and voiceSha:null; its tour duration is 372.717 seconds and film selection 84.605 seconds. The ad manifest is estimated. I reviewed authored narration/dialogue and source plans, not a new audio recording or rendered cut.",
+    "Keep means no material editorial contradiction for the stated task and setting. It does not certify accounts, credentials, device compatibility, every scroll position, hidden geometry, package configuration or app execution. Verify identifies specific setup boundaries without demanding full service tests.",
+    "Existing mappings and labelled Hub price/privacy disclosures were treated as task-specific catalogue statements, not independently refreshed prices, savings or full feature parity. No additional SaaS comparison or new household fact is recommended.",
+    "No nationality, migration history, cultural motivation, clinical duties or language fluency was inferred from the surname, Portuguese sign, ferry trip, job title or house style. Later copy should preserve the documented people and their independent interests."
+  ]
+}

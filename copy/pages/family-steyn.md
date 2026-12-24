@@ -42,10 +42,10 @@
 - **[Text](../shared.md#study-alcove-d64e7fc9)** Study alcove
 - **[Link](../shared.md#start-with-a78c1dbf)** Start with
 - **[Link](../shared.md#lindiwe-d57e0625)** Lindiwe
-- **Text** Lindiwe plans a housing charity’s campaigns from the study alcove. Her lists, drawings and trackers sit on the Core, and Rooibos fills in the rows she reads out.
-- **Text** Rooibos
-- **Text** is Lindiwe’s OpenClaw agent. Opens Grist in its own browser and fills the rows Lindiwe reads out.
-- **Text** Fills rows only. Lindiwe reads every row before it stands.
+- **Text** Lindiwe plans a housing charity’s campaigns from the study alcove. Her agent enters supplied leaflet counts; she checks every row against her list.
+- **[Text](../shared.md#openclaw-agent-dd024b66)** OpenClaw agent
+- **Text** . Enters Lindiwe’s supplied leaflet counts in Grist through a signed-in browser.
+- **Text** Enters supplied rows only. Lindiwe checks and corrects each before use.
 - **[H3](../shared.md#rented-before-on-the-core-now-9ba6aabf)** Rented before, on the Core now
 - **[Text](../shared.md#rented-before-984cc25e)** Rented before
 - **Item** Linktree
@@ -99,20 +99,20 @@
 - **Text** Penpot designs and prototypes in a web-based design tool you host.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** Monday’s three jobs, in order
-- **Text** Monday starts with three campaign jobs on a scrap of paper. Lindiwe types them into Super Productivity on the Core and starts the timer on the first.
+- **Text** Monday starts with three campaign jobs on paper. In Super Productivity, Lindiwe types them into her browser and starts the first timer.
 - **[Link](../shared.md#super-productivity-183cca6a)** Super Productivity
 - **[Text](../shared.md#alternative-to-asana-13a9ccb2)** alternative to Asana
 - **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
 - **[Item](../shared.md#before-9bb72500)** Before
 - **Item** The day’s tasks lived in Asana, with the campaign jobs mixed in among everyone else’s.
 - **[Item](../shared.md#now-fe18013d)** Now
-- **Item** Super Productivity keeps the day’s plan and its timer on the Core, one task for each campaign job.
+- **Item** Lindiwe uses Super Productivity served by the Core. Her browser holds the plan and timer data unless she configures sync.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
 - **Item** Write the three jobs as tasks
 - **Item** Put them in the order of the day
 - **Item** Start the timer on the first
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
-- **Text** Super Productivity plans your day, tracks time and runs a Pomodoro timer.
+- **Text** Super Productivity plans tasks and runs timers. Data stays in the browser by default; sync is optional.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** The supporter list comes home
 - **Text** Lindiwe brings the charity’s supporter list in from the old mailing tool. Listmonk on the Core now holds the list and the draft of Thursday’s newsletter.
@@ -132,35 +132,36 @@
 - **[Text](../shared.md#listmonk-writes-and-sends-newsletters-2602012c)** Listmonk writes and sends newsletters to your own mailing list.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** Photos sized for the leaflet
-- **Text** Lindiwe drops the drive’s photos into Mazanoke on the Core and picks a smaller size for the leaflet. The photos are resized in her browser tab, with no upload.
+- **Text** Lindiwe opens the drive’s photos in Mazanoke and chooses a leaflet size. Her browser resizes them without uploading; she downloads the smaller copies.
 - **[Link](../shared.md#mazanoke-e88a36e5)** Mazanoke
 - **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
 - **[Item](../shared.md#before-9bb72500)** Before
 - **Item** Photos for the leaflet went through an online resizer, one picture at a time.
 - **[Item](../shared.md#now-fe18013d)** Now
-- **Item** Mazanoke resizes a batch of photos in the browser tab and saves the small copies beside the originals on the Core.
+- **Item** Mazanoke resizes the photos in Lindiwe’s browser. She downloads the small copies, then saves them beside the originals on the Core.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
 - **[Item](../shared.md#drop-the-photos-into-mazanoke-5f4ba618)** Drop the photos into Mazanoke
 - **Item** Pick the size for the leaflet
-- **Item** Save the small copies beside the originals
+- **Item** Download the copies, then save them beside the Core originals
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
 - **Text** Mazanoke resizes and compresses images in the browser, with no upload.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** Where did the leaflets go?
-- **Text** By the bookshelf, Lindiwe reads out the week’s leaflet drops. Rooibos enters each one in Grist. She checks each row against her list.
+- **Text** By the bookshelf, Lindiwe supplies the week’s leaflet list. Her agent enters the drops in Grist. She checks and corrects each row.
 - **[Link](../shared.md#grist-05e7a904)** Grist
 - **[Text](../shared.md#alternative-to-airtable-c1af3c42)** alternative to Airtable
 - **[Text](../shared.md#scripted-fd4f9ff2)** Scripted
-- **Text** Rooibos: “Tracker filled. Please read each row first.”
+- **Text** Agent: “Rows entered. Please check each one against your list before using the tracker.”
+- **Text** Browser entry needs an authenticated session with access to the chosen document.
 - **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
 - **[Item](../shared.md#before-9bb72500)** Before
 - **Item** Each drop was typed into an Airtable base by hand, a row at a time, after the leaflets were counted.
 - **[Item](../shared.md#now-fe18013d)** Now
-- **Item** Rooibos opens Grist in its browser and fills a row for each leaflet drop. Lindiwe checks the rows against her list.
+- **Item** With access to the Grist document, the agent enters Lindiwe’s supplied counts. She checks and corrects each row against her list before using the tracker.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
-- **Item** Read out the week’s leaflet drops
-- **Item** Rooibos fills a row for each one
-- **Item** Read every row before it stands
+- **Item** Supply the week’s leaflet list to the agent
+- **Item** Have the agent enter each drop in the document
+- **Item** Check and correct each row before using the tracker
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
 - **[Text](../shared.md#grist-is-a-spreadsheet-database-with-r-85ba4494)** Grist is a spreadsheet-database with real Python formulas, stored as a SQLite file you can copy.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
@@ -173,7 +174,7 @@
 - **[Item](../shared.md#before-9bb72500)** Before
 - **Item** The next steps after a partner’s call were typed into a Google Keep note, lost among all the others.
 - **[Item](../shared.md#now-fe18013d)** Now
-- **Item** Memos keeps the note as Markdown on the Core, so the next steps are in a file she can search.
+- **Item** Memos stores her searchable Markdown note in its database on the Core. Lindiwe can find the next steps before the next call.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
 - **Item** Jot the next steps right after the call
 - **Item** Add the partner’s name as a tag
@@ -193,10 +194,10 @@
 - **[Text](../shared.md#dining-room-8c149769)** Dining room
 - **[Link](../shared.md#start-with-a78c1dbf)** Start with
 - **[Link](../shared.md#matthias-2d973910)** Matthias
-- **Text** Matthias writes features at the dining table. His saved pages, tapes and drafts sit on the Core, and Caraway drafts the chase notes that he reads before they go.
-- **Text** Caraway
-- **Text** is Matthias’s Hermes agent. Drafts chase notes from the lines Matthias texts it.
-- **Text** Drafts only. Matthias reads and sends every note.
+- **Text** Matthias writes features at the dining table. He saves source pages and drafts on the Core, checks follow-ups from his notes and sends them himself.
+- **[Text](../shared.md#hermes-agent-7d817284)** Hermes agent
+- **Text** . Drafts follow-ups from the notes Matthias supplies through his chosen chat service.
+- **Text** Drafts only. Matthias checks dates, corrects each message and sends it himself.
 - **[H3](../shared.md#rented-before-on-the-core-now-9ba6aabf)** Rented before, on the Core now
 - **[Text](../shared.md#rented-before-984cc25e)** Rented before
 - **[Item](../shared.md#privnote-10805b06)** Privnote
@@ -272,7 +273,7 @@
 - **[Item](../shared.md#before-9bb72500)** Before
 - **Item** Matthias cut clips in TwistedWave, with the original recording and the clip kept in one project.
 - **[Item](../shared.md#now-fe18013d)** Now
-- **Item** AudioMass opens in a browser tab on the Core. He cuts the clip from a copy and leaves the original recording alone.
+- **Item** The Core serves AudioMass to Matthias’s browser. He edits a copy, exports the clip and checks it, leaving the original recording alone.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
 - **Item** Open a copy of the tape
 - **Item** Mark the quote and cut it
@@ -281,22 +282,22 @@
 - **[Text](../shared.md#audiomass-edits-audio-in-a-browser-tab-575432cd)** AudioMass edits audio in a browser tab: cut, fade, normalise and export.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** Following up with the records office
-- **Text** Matthias is waiting for a reply from the records office. Caraway drafts a follow-up from his notes. Matthias checks the date, corrects it and sends the message himself.
+- **Text** Matthias is waiting for the records office. Hermes drafts a follow-up from his notes; Matthias checks the date, corrects it and sends it himself.
 - **[Link](../shared.md#hermes-66e0988d)** Hermes
 - **[Text](../shared.md#scripted-fd4f9ff2)** Scripted
-- **Text** Caraway: “Chase note drafted. Please check the dates first.”
+- **Text** Agent: “Chase note drafted. Please check the dates first.”
 - **[Text](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
 - **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
 - **[Item](../shared.md#before-9bb72500)** Before
 - **Item** A late reply meant finding the thread, rereading it and writing the chase from a blank page.
 - **[Item](../shared.md#now-fe18013d)** Now
-- **Item** Matthias texts Caraway a few lines. Caraway drafts the chase on the Core’s local model, and Matthias reads it, fixes it and sends it himself.
+- **Item** Matthias texts his notes to Hermes. He checks the draft, fixes the date and sends the follow-up himself.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
-- **Item** Text Caraway three lines
+- **Item** Text Hermes the relevant notes
 - **Item** Read the draft and fix the date
 - **Item** Send the note himself
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
-- **Text** Hermes is an agent that talks to you through the messaging platform you pick, running in its own sandbox on your Core.
+- **Text** Hermes runs in a sandbox on the Core and exchanges messages through the chosen chat service; inference uses the configured model provider.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** The draft stays in one file
 - **Text** Matthias writes the feature in LibreOffice in his browser, with the file on the Core. The editor gets a PDF copy by email when it is ready.
@@ -445,7 +446,7 @@
 - **[Text](../shared.md#alternative-to-nextdns-bd4cfb50)** alternative to NextDNS
 - **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
 - **[Item](../shared.md#before-9bb72500)** Before
-- **Item** Name lookups went to NextDNS, set up one device at a time, so the tablet was often missed.
+- **Item** The family used NextDNS one device at a time; the tablet was often missed.
 - **[Item](../shared.md#now-fe18013d)** Now
 - **Item** The router sends DNS requests to Pi-hole on the Core. The filter covers Tamsin’s tablet when it uses the router’s DNS settings.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
@@ -453,7 +454,7 @@
 - **Item** Open a page on the tablet
 - **Item** Add a wrongly blocked site to the allow list
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
-- **[Text](../shared.md#pi-hole-blocks-ads-trackers-and-bad-do-1a18687e)** Pi-hole blocks ads, trackers and bad domains for every device on your network at the DNS level.
+- **Text** Pi-hole filters DNS requests to blocked domains from devices using it as their DNS server.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[Text](../shared.md#the-kitchen-c1fe1d9c)** The kitchen
 - **H3** What’s for dinner this week?
@@ -510,7 +511,7 @@
 - **Link** The council reworded its minutes
 - **[Item](../shared.md#l-72dfcfb0)** L
 - **[Text](../shared.md#lindiwe-d57e0625)** Lindiwe
-- **Text** Rooibos fills the tracker while Lindiwe reads along.
+- **Text** Lindiwe supplies leaflet counts, then checks the rows her agent enters.
 - **Link** Where did the leaflets go?
 - **[H3](../shared.md#after-school-3894d495)** After school
 - **[Item](../shared.md#t-e632b709)** T
@@ -668,7 +669,7 @@
 - **[Link](../shared.md#next-family-540b4600)** Next family
 - **[Link](../shared.md#the-voss-family-a1e7a843)** The Voss family
 - **[H2](../shared.md#signoff-text)** UnCloud your life.
-- **Text** Lindiwe’s lists, Matthias’s notes and Tamsin’s paintings sit on a Companion Core at home. Browse the Companion Hub store and choose your first apps.
+- **Text** Lindiwe’s campaign tracker, Matthias’s drafts and Tamsin’s gallery share a home on the Core. See how a Companion Core could fit your family.
 - **[Link](../shared.md#compare-alternatives)** Compare alternatives
 - **[Link](../shared.md#core-cta)** See Companion Core
 - **[Link](../shared.md#open-the-picture-at-full-size-f0d3b002)** Open the picture at full size

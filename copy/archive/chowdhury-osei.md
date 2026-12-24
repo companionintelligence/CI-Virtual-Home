@@ -17,36 +17,27 @@ Script source `content/families-retired/chowdhury-osei.json`
 
 - **Work** architect, runs the studio
 
-**Hugo** · OpenClaw
+**Agent** · OpenClaw
 
 - **Job** Opens BookStack in its own browser and files the project notes.
-- **[Trait 1](../shared.md#dry-b755cb24)** dry
-- **[Trait 2](../shared.md#calm-2b4b2ead)** calm
-- **[Trait 3](../shared.md#wry-bd01051d)** wry
 - **Limits** Files notes Rafiq names. Rafiq reads them.
 
 ### Abena · 50 · partner
 
 - **Work** interior designer, runs the studio
 
-**Selma** · Hermes
+**Agent** · Hermes
 
 - **Job** Drafts client moodboard notes from what Abena texts it.
-- **[Trait 1](../shared.md#gentle-dca13388)** gentle
-- **[Trait 2](../shared.md#warm-0f0aa408)** warm
-- **Trait 3** thoughtful
 - **Limits** Drafts only. Abena sends every note.
 
 ### Nia · 24 · adult-child
 
 - **Work** junior designer
 
-**Pim** · Hermes
+**Agent** · Hermes
 
 - **Job** Drafts site-visit summaries from the notes Nia texts it.
-- **[Trait 1](../shared.md#quick-22c72aa8)** quick
-- **[Trait 2](../shared.md#wry-bd01051d)** wry
-- **[Trait 3](../shared.md#bright-a87b3e34)** bright
 - **Limits** Drafts only. Nia sends her summaries.
 
 ## Tour script
@@ -106,7 +97,7 @@ Script source `content/families-retired/chowdhury-osei.json`
 
 - **Headline** Hugo answers, dryly
 - **Caption** Rafiq sends the first message to Hugo, the agent he named. Hugo answers, and the Core is running.
-- **Dialogue · Hugo** Hello, Rafiq. I am Hugo. Which project first?
+- **Dialogue · Agent** Hello, Rafiq. I am Hugo. Which project first?
 
 ### Chapter 2
 
@@ -191,7 +182,7 @@ Script source `content/families-retired/chowdhury-osei.json`
 - **Caption** After the site meeting, Rafiq tells Hugo what mattered. Hugo opens BookStack in its own browser and files the notes under the project. Rafiq reads them.
 - **[Chip 1](../shared.md#bookstack-4b62ec52)** BookStack
 - **[Chip 2](../shared.md#replaces-confluence-cfe86312)** replaces Confluence
-- **Dialogue · Hugo** Notes filed under the project. Please read them.
+- **Dialogue · Agent** Notes filed under the project. Please read them.
 
 #### 15 · Nia
 
@@ -218,7 +209,7 @@ Script source `content/families-retired/chowdhury-osei.json`
 - **Headline** Selma drafts, Abena designs
 - **Caption** Abena texts Selma her notes on a client's colors. Selma drafts the moodboard note, and Abena lays out the board in Penpot herself.
 - **[Note](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
-- **Dialogue · Selma** Here is the draft note. Please read it first.
+- **Dialogue · Agent** Here is the draft note. Please read it first.
 
 #### 18 · Nia
 
@@ -226,7 +217,7 @@ Script source `content/families-retired/chowdhury-osei.json`
 
 - **Headline** Pim drafts the visit summary
 - **Caption** Back from a site visit, Nia texts Pim her notes. Pim drafts the summary, and Nia sends it to the client herself.
-- **Dialogue · Pim** Summary drafted. Please check it before it goes.
+- **Dialogue · Agent** Summary drafted. Please check it before it goes.
 
 ### Chapter 6
 

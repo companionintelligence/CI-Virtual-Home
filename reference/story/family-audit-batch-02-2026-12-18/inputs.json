@@ -1,0 +1,82 @@
+{
+  "reviewDate": "2026-12-18",
+  "families": [
+    {
+      "slug": "brennan-hollin",
+      "house": "bgfamily",
+      "surname": "Brennan",
+      "stops": 26
+    },
+    {
+      "slug": "brennan-merrow",
+      "house": "familyhouse-nora",
+      "surname": "Brennan",
+      "stops": 28
+    },
+    {
+      "slug": "adeniran",
+      "house": "asymmetry",
+      "surname": "Adeniran",
+      "stops": 24
+    },
+    {
+      "slug": "kovacs",
+      "house": "mediterranean",
+      "surname": "Kovacs",
+      "stops": 24
+    },
+    {
+      "slug": "haddad",
+      "house": "epiphany",
+      "surname": "Haddad",
+      "stops": 25
+    }
+  ],
+  "sourceHashes": {
+    "content/families/brennan-hollin.json": "cdf71b7f385e31ffc983f997bd8b01793419bba2a4d7cdaaa56f0ef689e3d879",
+    "content/families/brennan-hollin.bake.json": "ecedff44f1b82b9215c53bf6383a7cc3f19792ae66b541f6414d895c71b6c1fb",
+    "content/houses/bgfamily.json": "b0a3026ba3af3605534c48afd2ccc46c0a617090ef7b7d4c48568501b5805d29",
+    "content/houses/bgfamily.plan.json": "dba207d77d349adecabefb179c1b345ed929f381bfa6d6043556b47d1914bbf3",
+    "content/families/brennan-merrow.json": "b602f248737510c6f18c80aaf996b66d91d839272d2703e4832995c8196c5814",
+    "content/families/brennan-merrow.bake.json": "62d804b8e9118e07c690b8c2fe06b5acdc2f2cc0117b0c84f59304f5686e4743",
+    "content/houses/familyhouse-nora.json": "3fc4ccd9bb5e96ee4a3ee37b5021f2ea447105bc705e94ba79feef3b1adb72b7",
+    "content/houses/familyhouse-nora.plan.json": "c6d79ec6acc9f865211d7f09752899c5b32a36ac12d7963311e7492828bd1507",
+    "content/families/adeniran.json": "836542f6dccfe262ceb1e654fa195364c4259ef486351496458e3f49fc44c4c9",
+    "content/families/adeniran.bake.json": "20718fd081c5b3e7de0c6ee7eda2a85aa377e2417ded6b1d30a6eef7a1da1f31",
+    "content/houses/asymmetry.json": "6f060cdfceb5df9f71284588ace0496cc58bbf567a1bee152ef5062bd6240b2d",
+    "content/houses/asymmetry.plan.json": "d797708ec18717ec847614c224e707bf772258734eb655f9fb65c7db8175c6c7",
+    "content/families/kovacs.json": "5cacf1ca6e168a2b7a9baefdade2089bc3489a06b0c36fcd63ba8bb84e8b8328",
+    "content/families/kovacs.bake.json": "6299697156328bd1ea676a5aa57051fcd2303d7906b862d27ec92c21b782d05b",
+    "content/houses/mediterranean.json": "17853ed3c157191914420263e0b81203f4cbe1eccdc1c3abfd3015dd95ebf75a",
+    "content/houses/mediterranean.plan.json": "334fa3a5c9ae0955a36e820379ac61c280aba7016404009e384441b033a53832",
+    "content/families/haddad.json": "43cd756e58d00730d2f49cd177b4a9ed283887b0f60882209a25a109109b06bf",
+    "content/families/haddad.bake.json": "1aa11811ddefa21f59b2599a777bbbe233aebece3476bf0a6370ecdd873bbe8f",
+    "content/houses/epiphany.json": "bbce0fcbd0b708826034589e246a3e35d5add9e7f586345accda9146d3e0daf0",
+    "content/houses/epiphany.plan.json": "32fa3ae1d023f3195293400430f15ee1e6083bf1368bae895b4f2c714de6ddc3"
+  },
+  "scope": {
+    "tourStops": 127,
+    "derivedSceneScripts": 50,
+    "characterAds": 19,
+    "filmPlans": 5,
+    "independentUncloudSeriesMastersForTheseHomes": 0,
+    "legacyLocalRenderedCharacterAds": 4,
+    "freshTourScreenshotFrames": 338,
+    "notes": "Tour snapshots and available detail-panel interactions captured on desktop/mobile. Existing videos are stale references; derived plans are not independent 18-second episodes or newly rendered masters."
+  },
+  "gitHead": "5f382ec60439c695f53c80c1e14dc995725f49dd",
+  "sourceState": "Existing local working tree, including prior priority-family copy updates. This audit adds reports and captures without editing production source.",
+  "snapshotHashes": {
+    "content/story/catalog-apps.json": "1ffafbe7b50d55695f7d9d4999952b567410185da39e5d55ee89d8ff36efdbee",
+    "content/story/ads.json": "cb7d7ed1a400bf1bac2c64ca6a15ac06cc6c912ad092646351f020ee0faaf21b",
+    "scripts/film/uncloud-series.json": "17a3301a159713c5f7740c1a102ab8a210c35460cbfddd60bb3f90cce5d28391",
+    "assets/story/demos.ts": "375809fdcde48fa5af372ccb037dd0d08b09227425d6a608c49f17ecf18a3e42",
+    "assets/story/popup.ts": "f1f378aa9fcc1ea9a44e65d9b18d49a511683e0d1e993e9445eff693455987eb",
+    "scripts/copy-scenes.mts": "63c8f713eff832adacc2c8a3adf5dc475f99e2010a3c3df4b80102baa69312f6",
+    "dist/story/manifest.json": "73217597eab8032db7f7eab88a6d7789786e88325caf0d6ba10fd0e98bc85a9e",
+    "../CI-Marketplace/apps/koodo-reader/docker-compose.json": "f4452ba8733105cefa652d2b9ff9c97c3919b6113855ac12e00c5e901c574597",
+    "../CI-Marketplace/apps/koodo-reader/README.md": "2ef74d1b58d6effe70919b494fc25588aa79c30de33223f52055f526a76de727",
+    "../CI-Marketplace/apps/duplicati/docker-compose.json": "1ce50b0989efbc8f5fe30b3d70b4bb7af33f2c1c8c0cd5bcf0b9f3630cb09e46",
+    "../CI-Marketplace/apps/duplicati/README.md": "f447b3de8ea385cc3fd0cd3373471b3fd736a543b39a7e351de7ac3e32b89590"
+  }
+}

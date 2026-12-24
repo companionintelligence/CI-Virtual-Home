@@ -1,0 +1,150 @@
+{
+  "family": "kovacs",
+  "resolutions": [
+    {
+      "id": "kovacs-01",
+      "status": "copy-updated",
+      "change": "Removed both companion name/personality fields and all personal naming from the three agent stops and greeting. Retained operational runtime, jobs, voices, memory flags, limits, owner/approval IDs and the den-sorrel beat ID.",
+      "evidence": [
+        "members[0].companion.name",
+        "members[0].companion.personality",
+        "members[1].companion.name",
+        "members[1].companion.personality",
+        "beats[5].popup.title",
+        "beats[5].popup.body",
+        "beats[5].say.text",
+        "beats[9].popup.body",
+        "beats[12].popup.title",
+        "beats[12].popup.body",
+        "notes[4]"
+      ]
+    },
+    {
+      "id": "kovacs-02",
+      "status": "claim-scoped",
+      "change": "Eszter supplies the stonemason dates and checks the draft before sending. Memory use is conditional on connection, and the reply uses a chosen local model. Gabor supplies the failed board's part name, uses his chosen local model and sends his own reviewed note. External-chat disclosures remain exact.",
+      "evidence": [
+        "members[0].companion.job",
+        "beats[9].popup.body",
+        "beats[9].popup.note",
+        "beats[9].say.text",
+        "beats[12].popup.body",
+        "beats[12].popup.note",
+        "notes[4]"
+      ]
+    },
+    {
+      "id": "kovacs-03",
+      "status": "copy-updated",
+      "change": "Removed the absent card's asserted position beside the range. Reka types the existing German line into LibreTranslate, checks it and writes her reply by hand. The range anchor and model-download disclosure are unchanged.",
+      "evidence": [
+        "beats[20].popup.body",
+        "beats[20].popup.note"
+      ]
+    },
+    {
+      "id": "kovacs-04",
+      "status": "claim-scoped",
+      "change": "The welcome scene now depends on compatible devices already connected. It remains Bence's manual one-tap task. The capability refers to configured integrations; author notes retain the device-verification boundary and scope the unchanged account disclosure to Home Assistant itself.",
+      "evidence": [
+        "beats[22].capability",
+        "beats[22].popup.body",
+        "beats[22].popup.note",
+        "notes[6]"
+      ]
+    },
+    {
+      "id": "kovacs-05",
+      "status": "copy-updated",
+      "change": "Bence puts the tournament pictures in PhotoPrism's library folder on the Core, indexes them, then browses for the ball crossing the line. No automated goal detection, backup or sharing integration was added.",
+      "evidence": [
+        "beats[15].popup.body",
+        "notes[7]"
+      ]
+    },
+    {
+      "id": "kovacs-06",
+      "status": "copy-updated",
+      "change": "Gabor explicitly loads a saved copy of the Grist readings into JupyterLab. A new concise card note names JupyterLab's plotting role. Adding JupyterLab as a third authored chip was attempted but rejected by the service beat's exact-two-chip validator rule; the existing Grist/Airtable chips and with metadata were preserved.",
+      "evidence": [
+        "beats[11].popup.body",
+        "beats[11].popup.note",
+        "beats[11].popup.chips",
+        "beats[11].with",
+        "notes[7]"
+      ]
+    },
+    {
+      "id": "kovacs-07",
+      "status": "claim-scoped",
+      "change": "Eszter attaches the lesson notes herself and asks her chosen local model; Reka works the ratio on paper and they compare answers. A concise note distinguishes chat-model selection from document-processing providers. No connection to other readers or notes apps is asserted.",
+      "evidence": [
+        "beats[18].capability",
+        "beats[18].popup.body",
+        "beats[18].popup.note",
+        "notes[5]"
+      ]
+    },
+    {
+      "id": "kovacs-08",
+      "status": "metadata-corrected",
+      "change": "Replaced the blanket QA-screenshot/review-exemption assertion with the actual distinction between catalogue-supported use cases, captured tour UI and available QA/sample screens. The notes no longer claim that these prove the narrated workflows.",
+      "evidence": [
+        "notes[0]"
+      ]
+    },
+    {
+      "id": "B2-SH-01",
+      "status": "copy-updated",
+      "change": "Removed agent identities and character traits throughout Kovacs copy without changing operational fields or route IDs. Unattributed setup titles/bodies now use the family as the actor, preserving all member assignments.",
+      "evidence": [
+        "members[0].companion",
+        "members[1].companion",
+        "beats[0].popup",
+        "beats[2].popup.body",
+        "beats[3].popup.body",
+        "beats[4].popup",
+        "beats[5].popup",
+        "beats[5].say.text",
+        "beats[9].popup.body",
+        "beats[12].popup"
+      ]
+    },
+    {
+      "id": "B2-SH-02",
+      "status": "claim-scoped",
+      "change": "Kept the people and app activity as family narration. Removed the unsupported card placement and qualified connected-device control; internal notes distinguish caption/prop captures from functioning app demonstrations. No detail panel or interaction was added.",
+      "evidence": [
+        "beats[20].popup.body",
+        "beats[22].popup.body",
+        "notes[0]",
+        "notes[6]"
+      ]
+    },
+    {
+      "id": "B2-SH-04",
+      "status": "metadata-corrected",
+      "change": "Applied changes to authored hooks, captions, dialogue and notes for parent-owned regeneration of all ten cuts, four character ads and the existing film selection. Existing film flags, CTA and cast are preserved; no generated plan, master or audio was edited or represented as newly approved.",
+      "evidence": [
+        "beats[5].popup",
+        "beats[5].say.text",
+        "beats[9].popup.body",
+        "beats[11].popup.body",
+        "beats[11].popup.note",
+        "beats[12].popup",
+        "notes[7]"
+      ]
+    }
+  ],
+  "notes": [
+    "Verify remains intentional for installed model/version choices, authorised Memory connections, lesson-note processing providers, compatible Home Assistant devices and their network/cloud requirements. No server app was run or configured.",
+    "Steam Headless still needs a compatible TV browser and suitable Core graphics. The existing Valve-account/graphics note is unchanged, as are the BookLore internet, LibreTranslate model-download, installation and external-chat disclosures.",
+    "The current service-chip validator requires exactly two chips for den-notebook and rejected a third JupyterLab chip. The secondary product is now explicit in the source body and card note. Parent owns any later shared chip-rule or propagation change.",
+    "B2-SH-03 concerns the alternate Brennan settings and B2-SH-05 concerns legacy Adeniran ads; neither requires a Kovacs change. All eight Kovacs findings and three applicable shared findings are accounted for.",
+    "No profile bio, day outline or detail panels existed in Kovacs; none was added. Existing family story, jobs/ages/archetypes, separate-day cues, concert recording, school activities and closing remain.",
+    "pnpm run story:validate -- kovacs passed with 0 errors, 0 review findings and 0 warnings: 24 beats, 198 spoken film words, estimated film about 95 seconds. Timing has not been rebaked.",
+    "Compared the final source structurally with the phase-one starting version: protected fields are unchanged. Only permitted text changed and the four companion identity/personality fields were removed. Every existing disclosure note is unchanged.",
+    "Phase one changes only content/families/kovacs.json and this resolution file. Both are frozen after this save for parent-owned generated views; bakes, shared code, manifests, Desktop captures and audit history were not edited.",
+    "Parent review retained named family participation in first-run beats. The room-beat household attribution rule does not apply to first-run or outro; generic chapter headers are not actor badges."
+  ]
+}

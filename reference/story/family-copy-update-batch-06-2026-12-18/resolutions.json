@@ -1,0 +1,708 @@
+[
+  {
+    "family": "adler",
+    "id": "adler-01",
+    "status": "metadata-corrected",
+    "change": "Removed both companion name/personality keys and all persona references in titles, bodies, the self-introduction and author notes. Preserved operational jobs/limits, runtime/voice/memory, human/product names, attribution and the stable landing-lupin ID.",
+    "evidence": [
+      "members[0].companion",
+      "members[1].companion",
+      "beats[id=ftue-hello].popup",
+      "beats[id=ftue-hello].say.text",
+      "beats[id=ruth-draft].popup",
+      "beats[id=landing-lupin].popup",
+      "notes[2]",
+      "notes[3]"
+    ]
+  },
+  {
+    "family": "adler",
+    "id": "adler-02",
+    "status": "claim-scoped",
+    "change": "Noam now configures a workflow that creates a Nextcloud project folder when Ruth submits a brief with the client name. A concise note scopes its brief-submission trigger and authorized Nextcloud access; no browser-opening or new app/control is claimed.",
+    "evidence": [
+      "beats[id=ruth-flow].popup.body",
+      "beats[id=ruth-flow].popup.note"
+    ]
+  },
+  {
+    "family": "adler",
+    "id": "adler-03",
+    "status": "claim-scoped",
+    "change": "Replaced the inherited all-data-on-Core claim with the configured brief-to-project-folder task.",
+    "evidence": [
+      "beats[id=ruth-flow].capability"
+    ]
+  },
+  {
+    "family": "adler",
+    "id": "adler-04",
+    "status": "claim-scoped",
+    "change": "Kept the weather-page motivation and known-domain/client DNS scope. Added a compatible router/forwarder route note and author verification of published DNS port 8053 and a client query; no router or application was configured.",
+    "evidence": [
+      "beats[id=living-dns].popup.note",
+      "notes[5]"
+    ]
+  },
+  {
+    "family": "adler",
+    "id": "adler-05",
+    "status": "copy-updated",
+    "change": "Closing invites exploring Companion Core for client files and parts lists at home, matching the unchanged hardware button and destination. Preserved the bakery/rover outro and engine-managed signoff.",
+    "evidence": [
+      "closing.body",
+      "closing.cta",
+      "beats[id=outro-street].popup"
+    ]
+  },
+  {
+    "family": "adler",
+    "id": "B6-SH-01",
+    "status": "metadata-corrected",
+    "change": "Applied shared identity removal across metadata, visible copy, dialogue and hidden notes while preserving actual product names, cast identity and operational limits.",
+    "evidence": [
+      "members[0].companion",
+      "members[1].companion",
+      "beats[id=ftue-hello].say.text",
+      "beats[id=ruth-draft].popup.body",
+      "beats[id=landing-lupin].popup.body",
+      "notes[2]",
+      "notes[3]"
+    ]
+  },
+  {
+    "family": "adler",
+    "id": "B6-SH-02",
+    "status": "claim-scoped",
+    "change": "Clarified supplied client-name input and the configured folder trigger/access, kept human reading/sending/ordering, removed blanket locality language and scoped DNS routing. No new apps, services, APIs, panels or controls were added.",
+    "evidence": [
+      "beats[id=ruth-flow].capability",
+      "beats[id=ruth-flow].popup",
+      "beats[id=ruth-draft].popup.body",
+      "beats[id=landing-lupin].popup.body",
+      "beats[id=living-dns].popup.note"
+    ]
+  },
+  {
+    "family": "adler",
+    "id": "B6-SH-03",
+    "status": "copy-updated",
+    "change": "Aligned the closing invitation with the existing See Companion Core hardware CTA without changing its exact label or URL.",
+    "evidence": [
+      "closing.body",
+      "closing.cta"
+    ]
+  },
+  {
+    "family": "adler",
+    "id": "B6-SH-04",
+    "status": "copy-updated",
+    "change": "Preserved warm named first-run/outro participation and all existing scene/interaction structure. Setup boundaries are copy scopes rather than assertions that captions, stills or derived scripts prove working apps or approved media.",
+    "evidence": [
+      "beats[id=ftue-unbox].popup.body",
+      "beats[id=ftue-plug-in].popup.body",
+      "beats[id=outro-street].popup.body",
+      "beats[id=ruth-flow].popup.note",
+      "beats[id=living-dns].popup.note",
+      "notes"
+    ]
+  },
+  {
+    "family": "banerjee",
+    "id": "banerjee-01",
+    "status": "copy-updated",
+    "change": "Removed both companion name/personality records and personal identity/trait prose from greeting, release-note and supplier captions, dialogue and author notes. Generic agent wording retains human/software names, settings, approvals and stable IDs.",
+    "evidence": [
+      "members[0].companion",
+      "members[1].companion",
+      "beats[5].popup.title",
+      "beats[5].popup.body",
+      "beats[5].say.text",
+      "beats[7].popup.title",
+      "beats[7].popup.body",
+      "beats[15].popup.body",
+      "beats[15].say.text",
+      "notes[1]"
+    ]
+  },
+  {
+    "family": "banerjee",
+    "id": "banerjee-02",
+    "status": "claim-scoped",
+    "change": "Removed unverified inference-location assertions. Rohan supplies fixes, reviews and pastes the draft; Ananya explicitly saves/pastes her brief and checks draft requirements against it. A short note identifies the selected model as the processing route; the Hermes channel disclosure remains.",
+    "evidence": [
+      "beats[7].popup.body",
+      "beats[7].popup.note",
+      "beats[11].popup.body",
+      "beats[11].popup.note",
+      "notes[1]",
+      "notes[2]"
+    ]
+  },
+  {
+    "family": "banerjee",
+    "id": "banerjee-03",
+    "status": "claim-scoped",
+    "change": "Retained the Thursday/Friday consideration and separate Planning/calendar changes. A concise note establishes that both phone calendar clients connect to the shared Baikal calendar; no cross-app integration was added.",
+    "evidence": [
+      "beats[9].popup.body",
+      "beats[9].popup.note"
+    ]
+  },
+  {
+    "family": "banerjee",
+    "id": "banerjee-04",
+    "status": "claim-scoped",
+    "change": "Removed the unverified Core location from Rohan's Logseq journal caption. The bloom date and earlier notes remain; an author note records that persistent graph storage still needs verification without adding another service.",
+    "evidence": [
+      "beats[21].popup.body",
+      "notes[5]"
+    ]
+  },
+  {
+    "family": "banerjee",
+    "id": "banerjee-05",
+    "status": "claim-scoped",
+    "change": "Kept the supported whiteboard sketch and human discussion. Added a brief deployment-license qualification and author note; no paid requirement, license validity or unrestricted free studio entitlement is asserted.",
+    "evidence": [
+      "beats[13].popup.note",
+      "notes[6]"
+    ]
+  },
+  {
+    "family": "banerjee",
+    "id": "banerjee-06",
+    "status": "copy-updated",
+    "change": "Added the concise Immich first-start note to the photo-backup source card and reconciled its author note. The phone-app/daylight-photo premise and existing Google Photos mapping remain; renderer/export note propagation needs no code change.",
+    "evidence": [
+      "beats[20].popup.note",
+      "beats[20].capability",
+      "notes[3]"
+    ]
+  },
+  {
+    "family": "banerjee",
+    "id": "banerjee-07",
+    "status": "copy-updated",
+    "change": "Closing now leads to seeing how Companion Core fits studio work and home routines. Exact CTA label/URL remain and the engine adds its signoff.",
+    "evidence": [
+      "closing.body",
+      "closing.cta"
+    ]
+  },
+  {
+    "family": "banerjee",
+    "id": "B6-SH-01",
+    "status": "copy-updated",
+    "change": "Removed all personal digital identity/personality fields and prose while retaining functional jobs/limits, runtime/voice/memory, cast and attribution IDs, product names and warm first-run/outro participation.",
+    "evidence": [
+      "members[0].companion",
+      "members[1].companion",
+      "beats[5].say.text",
+      "beats[7].popup.body",
+      "beats[15].popup.body",
+      "notes[1]"
+    ]
+  },
+  {
+    "family": "banerjee",
+    "id": "B6-SH-02",
+    "status": "claim-scoped",
+    "change": "Made supplier details, review/send and requirements checking explicit; scoped model choice, calendar clients, Logseq graph location and deployment licensing. Preserved manual handoffs and all original disclosures, without adding integrations or blanket privacy/free claims.",
+    "evidence": [
+      "members[0].companion.job",
+      "beats[7].popup.body",
+      "beats[9].popup.note",
+      "beats[11].popup.body",
+      "beats[11].popup.note",
+      "beats[13].popup.note",
+      "beats[15].popup.body",
+      "beats[21].popup.body",
+      "notes[5]",
+      "notes[6]"
+    ]
+  },
+  {
+    "family": "banerjee",
+    "id": "B6-SH-03",
+    "status": "copy-updated",
+    "change": "Aligned the final invitation with the existing See Companion Core hardware button and destination.",
+    "evidence": [
+      "closing.body",
+      "closing.cta"
+    ]
+  },
+  {
+    "family": "banerjee",
+    "id": "B6-SH-04",
+    "status": "claim-scoped",
+    "change": "Kept all existing scenes, controls and warm named setup/outro participation. Copy and internal notes scope intended tasks without asserting that still captures prove app operation, installed equipment or audiovisual approval.",
+    "evidence": [
+      "beats[0].popup.body",
+      "beats[1].popup.body",
+      "beats[2].popup.body",
+      "beats[3].popup",
+      "beats[4].popup",
+      "beats[22].popup.body",
+      "notes[0]"
+    ]
+  },
+  {
+    "family": "jankowski",
+    "id": "jankowski-01",
+    "status": "copy-updated",
+    "change": "Removed both companion name/personality keys and legacy digital identities from titles, narration, self-naming dialogue and hidden notes; real human/software names and stable table-gadget ID remain.",
+    "evidence": [
+      "members[*].companion",
+      "beats[ftue-hello].popup",
+      "beats[ftue-hello].say.text",
+      "beats[table-gadget].popup.body",
+      "beats[desk-deal].popup.body",
+      "notes[3]"
+    ]
+  },
+  {
+    "family": "jankowski",
+    "id": "jankowski-02",
+    "status": "copy-updated",
+    "change": "The browser agent prepares proposed Twenty stage changes; Agnieszka checks, approves and saves. Approval is now within the first two sentences used by the inherited two-part excerpt, and app-session requirements are scoped.",
+    "evidence": [
+      "members[0].companion.job",
+      "members[0].companion.limits",
+      "beats[desk-deal].popup.body",
+      "beats[desk-deal].popup.note",
+      "beats[desk-deal].say.text",
+      "notes[3]"
+    ]
+  },
+  {
+    "family": "jankowski",
+    "id": "jankowski-03",
+    "status": "claim-scoped",
+    "change": "Tomasz manually pastes a notebook summary into Open WebUI and checks it. Local processing is conditioned on the selected model/tools; handovers use supplied notes with human check/send, retaining the exact chat-service disclosure.",
+    "evidence": [
+      "beats[table-notebook].capability",
+      "beats[table-notebook].popup.body",
+      "beats[table-notebook].popup.note",
+      "beats[table-gadget].capability",
+      "beats[table-gadget].popup.body",
+      "beats[table-gadget].popup.note",
+      "members[1].companion.job",
+      "notes[5]"
+    ]
+  },
+  {
+    "family": "jankowski",
+    "id": "jankowski-04",
+    "status": "claim-scoped",
+    "change": "Kept biography reading, place and notes, with on-Core reading data tied to the configured Docker data source rather than an automatic default or unproved paid requirement.",
+    "evidence": [
+      "beats[living-read].capability",
+      "beats[living-read].popup.body",
+      "beats[living-read].popup.note",
+      "notes[5]"
+    ]
+  },
+  {
+    "family": "jankowski",
+    "id": "jankowski-05",
+    "status": "claim-scoped",
+    "change": "Tomasz configures required driveway-zone alerts instead of merely drawing a zone to imply fewer recordings. Notes separate review rules from recording/retention and retain the independently owned camera.",
+    "evidence": [
+      "beats[garden-zone].popup.body",
+      "beats[garden-zone].popup.note",
+      "notes[2]"
+    ]
+  },
+  {
+    "family": "jankowski",
+    "id": "jankowski-06",
+    "status": "claim-scoped",
+    "change": "The Friday flow gathers approved client reports, with configured source access, actions and schedule; Agnieszka reviews them before invoices. No connector or Nextcloud integration was added.",
+    "evidence": [
+      "beats[desk-flow].popup.body",
+      "beats[desk-flow].popup.note",
+      "notes[6]"
+    ]
+  },
+  {
+    "family": "jankowski",
+    "id": "jankowski-07",
+    "status": "copy-updated",
+    "change": "Clarified the boatyard invoice as her firm’s service invoice alongside its own invoices to clients and business expenses, without claiming all clients’ own books are mixed.",
+    "evidence": [
+      "beats[desk-invoice].popup.body"
+    ]
+  },
+  {
+    "family": "jankowski",
+    "id": "jankowski-08",
+    "status": "copy-updated",
+    "change": "Closing now invites viewers to see how a Core fits work and family life, matching the unchanged hardware CTA.",
+    "evidence": [
+      "closing.body",
+      "closing.cta"
+    ]
+  },
+  {
+    "family": "jankowski",
+    "id": "B6-SH-01",
+    "status": "copy-updated",
+    "change": "Removed digital identities and personality records throughout the source while preserving human/product names and operational settings.",
+    "evidence": [
+      "members[*].companion",
+      "beats[ftue-hello]",
+      "beats[table-gadget].popup.body",
+      "beats[desk-deal].popup.body",
+      "notes[3]"
+    ]
+  },
+  {
+    "family": "jankowski",
+    "id": "B6-SH-02",
+    "status": "claim-scoped",
+    "change": "Added task-specific manual-input, human-check, selected-model, reader-storage, sensor, report-access and camera-rule boundaries. Retained existing app IDs, source chips and sacred disclosures.",
+    "evidence": [
+      "beats[living-read].popup",
+      "beats[table-notebook].popup",
+      "beats[table-gadget].popup",
+      "beats[kitchen-sensors].popup.note",
+      "beats[desk-deal].popup",
+      "beats[desk-flow].popup",
+      "beats[garden-zone].popup",
+      "notes"
+    ]
+  },
+  {
+    "family": "jankowski",
+    "id": "B6-SH-03",
+    "status": "copy-updated",
+    "change": "Aligned the invitation with See Companion Core while preserving the exact CTA label/URL and omitting the engine signoff.",
+    "evidence": [
+      "closing.body",
+      "closing.cta"
+    ]
+  },
+  {
+    "family": "jankowski",
+    "id": "B6-SH-04",
+    "status": "claim-scoped",
+    "change": "Preserved all warm first-run actions, exterior recap, existing controls, detail-panel presence and spatial/film metadata. Copy does not claim still UI proves live apps or rendered masters.",
+    "evidence": [
+      "beats[ftue-delivery]",
+      "beats[ftue-unbox]",
+      "beats[ftue-plug-in]",
+      "beats[ftue-join]",
+      "beats[ftue-pick]",
+      "beats[outro-street]",
+      "notes"
+    ]
+  },
+  {
+    "family": "tuala",
+    "id": "tuala-01",
+    "status": "copy-updated",
+    "change": "Removed both companion name/personality fields and digital naming from setup, greeting, review/reply narration, dialogue and notes. Actual software/human names, operational jobs/limits and stable IDs remain.",
+    "evidence": [
+      "members[0].companion",
+      "members[1].companion",
+      "beats[4].popup.body",
+      "beats[5].popup.title",
+      "beats[5].popup.body",
+      "beats[5].say.text",
+      "beats[8].popup.body",
+      "beats[19].popup.body",
+      "notes[3]"
+    ]
+  },
+  {
+    "family": "tuala",
+    "id": "tuala-02",
+    "status": "claim-scoped",
+    "change": "Sione supplies the formula and sample values to Open WebUI and checks the local model's suggestion in Grist. Capability/note specify a configured local model without claiming automatic Grist access or guaranteed correctness.",
+    "evidence": [
+      "beats[7].capability",
+      "beats[7].popup.body",
+      "beats[7].popup.note"
+    ]
+  },
+  {
+    "family": "tuala",
+    "id": "tuala-03",
+    "status": "claim-scoped",
+    "change": "Scoped n8n to workflows hosted on the Core. Its configured email input produces a packing list that Sione checks against source emails for print names and quantities; a short note retains input/output configuration requirements.",
+    "evidence": [
+      "beats[16].capability",
+      "beats[16].popup.body",
+      "beats[16].popup.note"
+    ]
+  },
+  {
+    "family": "tuala",
+    "id": "tuala-04",
+    "status": "claim-scoped",
+    "change": "Malia imports a scan of her pencil fern, traces/sizes it and exports the print. A note scopes export destinations/session storage, and the outro describes illustration work without guaranteeing persistent Core drawing files.",
+    "evidence": [
+      "beats[17].popup.body",
+      "beats[17].popup.note",
+      "beats[21].popup.body",
+      "closing.body"
+    ]
+  },
+  {
+    "family": "tuala",
+    "id": "tuala-05",
+    "status": "metadata-corrected",
+    "change": "Replaced the QA-based review exemption with an accurate evidence limitation. The garden author note now describes reference photography without inventing a plant species or changing the legacy ID/location.",
+    "evidence": [
+      "notes[5]",
+      "notes[7]"
+    ]
+  },
+  {
+    "family": "tuala",
+    "id": "tuala-06",
+    "status": "copy-updated",
+    "change": "The closing invites exploration of Companion Core for illustration work, draft sites and the household list, matching the unchanged button and URL.",
+    "evidence": [
+      "closing.body",
+      "closing.cta"
+    ]
+  },
+  {
+    "family": "tuala",
+    "id": "tuala-07",
+    "status": "claim-scoped",
+    "change": "Sione uses the draw.io sketch as a manual guide to group light widgets in GlassHome. A concise note scopes live controls to a connected controller and compatible lights; no automatic import or new app is claimed.",
+    "evidence": [
+      "beats[10].popup.body",
+      "beats[10].popup.note",
+      "notes[6]"
+    ]
+  },
+  {
+    "family": "tuala",
+    "id": "B6-SH-01",
+    "status": "copy-updated",
+    "change": "Removed digital identities and traits while preserving cast, functional roles, runtime/voice/memory/approval values and legacy source IDs.",
+    "evidence": [
+      "members[0].companion",
+      "members[1].companion",
+      "beats[4].popup.body",
+      "beats[5].popup",
+      "beats[5].say.text",
+      "beats[8].popup.body",
+      "beats[19].popup.body",
+      "notes[3]"
+    ]
+  },
+  {
+    "family": "tuala",
+    "id": "B6-SH-02",
+    "status": "claim-scoped",
+    "change": "Made model, scanned-drawing and email handoffs explicit. Added concise client, reminder, controller and save-location boundaries while retaining human review and existing disclosure notes.",
+    "evidence": [
+      "beats[7].popup",
+      "beats[9].capability",
+      "beats[9].popup",
+      "beats[10].popup",
+      "beats[11].popup.note",
+      "beats[16].capability",
+      "beats[16].popup",
+      "beats[17].popup",
+      "beats[19].popup",
+      "beats[21].popup.body"
+    ]
+  },
+  {
+    "family": "tuala",
+    "id": "B6-SH-03",
+    "status": "copy-updated",
+    "change": "Aligned the invitation with the existing See Companion Core hardware CTA, preserving its label and destination.",
+    "evidence": [
+      "closing.body",
+      "closing.cta"
+    ]
+  },
+  {
+    "family": "tuala",
+    "id": "B6-SH-04",
+    "status": "metadata-corrected",
+    "change": "Corrected the internal screenshot assurance and preserved warm named setup/outro participation. No app demo, new More control, spatial change or audiovisual approval was introduced.",
+    "evidence": [
+      "notes[5]",
+      "beats[0].popup",
+      "beats[1].popup",
+      "beats[2].popup",
+      "beats[21].popup"
+    ]
+  },
+  {
+    "family": "gill",
+    "id": "gill-01",
+    "status": "copy-updated",
+    "change": "Removed both companion name/personality fields, the naming backstory and spoken self-identification. The greeting and two draft tasks use unnamed agents while retaining human inputs, chosen local models, review/send and all operational settings.",
+    "evidence": [
+      "content/families/gill.json#/members/0/companion",
+      "content/families/gill.json#/members/1/companion",
+      "content/families/gill.json#/beats/5/popup",
+      "content/families/gill.json#/beats/5/say/text",
+      "content/families/gill.json#/beats/10/popup/body",
+      "content/families/gill.json#/beats/18/popup",
+      "content/families/gill.json#/notes/2"
+    ]
+  },
+  {
+    "family": "gill",
+    "id": "gill-02",
+    "status": "claim-scoped",
+    "change": "Harpreet now uploads the album scans, checks the pages and adds descriptions to help find them. Removed the every-page recognition promise without claiming Immich lacks OCR. Preserved the first-start disclosure and Google Photos mapping.",
+    "evidence": [
+      "content/families/gill.json#/beats/22/capability",
+      "content/families/gill.json#/beats/22/popup/body",
+      "content/families/gill.json#/beats/22/popup/note",
+      "content/families/gill.json#/notes/4"
+    ]
+  },
+  {
+    "family": "gill",
+    "id": "gill-03",
+    "status": "claim-scoped",
+    "change": "Jaswinder uploads the certificate scan, checks recognized text and tags it herself. Capability now scopes OCR/search to uploaded scans and recognized text rather than guaranteed useful automatic tagging of every page.",
+    "evidence": [
+      "content/families/gill.json#/beats/8/capability",
+      "content/families/gill.json#/beats/8/popup/body",
+      "content/families/gill.json#/notes/6"
+    ]
+  },
+  {
+    "family": "gill",
+    "id": "gill-04",
+    "status": "claim-scoped",
+    "change": "Made the plumber sign-in an intentionally shared VaultWarden collection item. Harpreet retrieves it through the compatible Bitwarden apps; a short note requires collection access and clients connected to their server.",
+    "evidence": [
+      "content/families/gill.json#/beats/12/capability",
+      "content/families/gill.json#/beats/12/popup/body",
+      "content/families/gill.json#/beats/12/popup/note",
+      "content/families/gill.json#/notes/3"
+    ]
+  },
+  {
+    "family": "gill",
+    "id": "gill-05",
+    "status": "claim-scoped",
+    "change": "Jaswinder manually copies dates from the three fridge calendars into her calendar app before Baikal syncs the existing window-cleaner/lunch dates. A note scopes both phones to connected clients; no invitation or email workflow was added.",
+    "evidence": [
+      "content/families/gill.json#/beats/17/popup/body",
+      "content/families/gill.json#/beats/17/popup/note",
+      "content/families/gill.json#/notes/5"
+    ]
+  },
+  {
+    "family": "gill",
+    "id": "gill-06",
+    "status": "claim-scoped",
+    "change": "Preserved Harpreet's reading-light routine. Capability and note require a compatible network bulb with configured local control; no bridge, USB/Bluetooth access, energy saving or additional hardware is assumed.",
+    "evidence": [
+      "content/families/gill.json#/beats/9/capability",
+      "content/families/gill.json#/beats/9/popup/note",
+      "content/families/gill.json#/notes/6"
+    ]
+  },
+  {
+    "family": "gill",
+    "id": "gill-07",
+    "status": "copy-updated",
+    "change": "Aligned the closing with exploring Companion Core for albums, recipes and paperwork. Existing Core CTA label/URL and engine-added signoff remain unchanged.",
+    "evidence": [
+      "content/families/gill.json#/closing/body",
+      "content/families/gill.json#/closing/cta"
+    ]
+  },
+  {
+    "family": "gill",
+    "id": "gill-08",
+    "status": "metadata-corrected",
+    "change": "Corrected the author notes to the resolved garden bench and Garden Room, accurately located first-start versus installation notes, and replaced blanket QA claims with current media/provenance limits. Kept the sound bench caption and anchors.",
+    "evidence": [
+      "content/families/gill.json#/notes/0",
+      "content/families/gill.json#/notes/1",
+      "content/families/gill.json#/notes/4",
+      "content/families/gill.json#/notes/7",
+      "content/families/gill.json#/beats/20/popup/body"
+    ]
+  },
+  {
+    "family": "gill",
+    "id": "gill-09",
+    "status": "claim-scoped",
+    "change": "Narrowed Jellyfin and Audiobookshelf capabilities to compatible devices/clients and added short prepared-library/player requirements. Retained the owned parade video, tablet, audiobook listening and affectionate garlic preparation.",
+    "evidence": [
+      "content/families/gill.json#/beats/6/capability",
+      "content/families/gill.json#/beats/6/popup/note",
+      "content/families/gill.json#/beats/20/capability",
+      "content/families/gill.json#/beats/20/popup/note",
+      "content/families/gill.json#/notes/0"
+    ]
+  },
+  {
+    "family": "gill",
+    "id": "B6-SH-01",
+    "status": "copy-updated",
+    "change": "Removed all authored digital personal identities and traits, preserving Hermes as a real product name, human identities, runtime/voice/memory, jobs/limits, attribution and legacy beat IDs.",
+    "evidence": [
+      "content/families/gill.json#/members/0/companion",
+      "content/families/gill.json#/members/1/companion",
+      "content/families/gill.json#/beats/5",
+      "content/families/gill.json#/beats/10/popup/body",
+      "content/families/gill.json#/beats/18/popup",
+      "content/families/gill.json#/notes/2"
+    ]
+  },
+  {
+    "family": "gill",
+    "id": "B6-SH-02",
+    "status": "claim-scoped",
+    "change": "Added concrete scan uploads/checking, intentional vault sharing, manual date entry, compatible media/light boundaries and preserved all Hermes transit notes. Jaswinder checks the archived map and the categorized ledger entry; no automatic cross-app route was invented.",
+    "evidence": [
+      "content/families/gill.json#/beats/8/popup/body",
+      "content/families/gill.json#/beats/9/popup/note",
+      "content/families/gill.json#/beats/10/popup/note",
+      "content/families/gill.json#/beats/11/popup/body",
+      "content/families/gill.json#/beats/12/popup",
+      "content/families/gill.json#/beats/14/popup/body",
+      "content/families/gill.json#/beats/17/popup",
+      "content/families/gill.json#/beats/18/popup/note",
+      "content/families/gill.json#/beats/22/popup/body"
+    ]
+  },
+  {
+    "family": "gill",
+    "id": "B6-SH-03",
+    "status": "copy-updated",
+    "change": "Replaced the Hub-store shopping invitation with a concise Core invitation while preserving See Companion Core and its /core destination.",
+    "evidence": [
+      "content/families/gill.json#/closing/body",
+      "content/families/gill.json#/closing/cta"
+    ]
+  },
+  {
+    "family": "gill",
+    "id": "B6-SH-04",
+    "status": "claim-scoped",
+    "change": "Preserved named human setup/outro, the recipe and independent family moments, and all scene/control structures. Author notes distinguish actual media metadata and resolved anchors from live app or audiovisual proof.",
+    "evidence": [
+      "content/families/gill.json#/beats/0",
+      "content/families/gill.json#/beats/1",
+      "content/families/gill.json#/beats/2",
+      "content/families/gill.json#/beats/3",
+      "content/families/gill.json#/beats/4",
+      "content/families/gill.json#/beats/16",
+      "content/families/gill.json#/beats/19",
+      "content/families/gill.json#/beats/21",
+      "content/families/gill.json#/beats/23",
+      "content/families/gill.json#/notes/0",
+      "content/families/gill.json#/notes/7"
+    ]
+  }
+]

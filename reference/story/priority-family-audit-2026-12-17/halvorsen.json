@@ -1,0 +1,797 @@
+{
+  "family": "halvorsen",
+  "sourceHome": "aurora",
+  "plannedHome": "lakecabin",
+  "overview": "The live Aurora story gives Ingrid, 38, an events consultancy and Mats, 41, freelance backend clients. Its strongest moments show specific work, shared decisions and checks of the agent’s output. The ten Aurora films broaden this into dinner and hosting examples, sometimes obscuring those distinct jobs and the boundaries between booking records, guest tables and tasks. Aurora remains the current production home; Lake Cabin is the approved review-only destination, not an implemented swap. The planned move needs a future rewrite of the two-study, upstairs-monitor and pool references. Current copy also needs generic references to the agent and more precise explanations of configured automation.",
+  "strengths": [
+    "The venue visit, competing Saturday requests, printed venue packet and two same-name cousins make Ingrid’s consultancy concrete.",
+    "Mats has his own client code, a failing test, tracked hours and reviewed invoices; he is more than the household’s technical helper.",
+    "Ingrid checks changed CRM fields and Mats checks entered hours. Those human decisions are worth preserving.",
+    "Adding dill and lemons from different rooms, comparing diaries on Sunday and alternating the pool chore give the couple shared routines without stereotypes.",
+    "Aurora’s authored hero desk, printer, upstairs writing desk, dual monitors and pool support the current setting. Every supplied baked pose records a direct anchor resolution.",
+    "Home Assistant film playback is present in the demo source. The problem is scene terminology and configuration claims, not a missing simulated movie.",
+    "The closing asks viewers to compare apps and check supported devices; retain that practical invitation."
+  ],
+  "sources": [
+    {
+      "label": "Home Assistant: scenes",
+      "url": "https://www.home-assistant.io/docs/scene/",
+      "verifies": "Scenes apply device states without ordered steps and have no off state. Restoring earlier states requires another scene or saved state."
+    },
+    {
+      "label": "Home Assistant: actions",
+      "url": "https://www.home-assistant.io/docs/automation/action/",
+      "verifies": "Automations and scripts can execute actions in sequence."
+    },
+    {
+      "label": "Home Assistant: local media",
+      "url": "https://www.home-assistant.io/integrations/media_source/",
+      "verifies": "A script or automation can request playback of a local file on a supported player. Player compatibility still matters."
+    },
+    {
+      "label": "Home Assistant: switches",
+      "url": "https://www.home-assistant.io/integrations/switch/",
+      "verifies": "Switch actions are supplied through device integrations; a generic Wi-Fi description does not establish a supported local plug."
+    },
+    {
+      "label": "OpenClaw: browser control",
+      "url": "https://docs.openclaw.ai/tools/browser",
+      "verifies": "The agent can use a separate browser profile to read pages, click and type. This supports the general browser-editing premise, not a verified Twenty or Kimai session."
+    },
+    {
+      "label": "Twenty: product",
+      "url": "https://twenty.com/product",
+      "verifies": "CRM records, custom fields, opportunities, tasks and attachments support the booking-date and headcount example."
+    },
+    {
+      "label": "Vikunja: dates and reminders",
+      "url": "https://vikunja.io/help/dates-and-reminders/",
+      "verifies": "Tasks can have dated reminders and repeating schedules."
+    },
+    {
+      "label": "Stirling-PDF: upstream",
+      "url": "https://github.com/Stirling-Tools/Stirling-PDF",
+      "verifies": "Self-hosting and PDF merging support the venue-packet task."
+    },
+    {
+      "label": "Baserow: tables",
+      "url": "https://baserow.io/user-docs/intro-to-tables",
+      "verifies": "Rows and typed fields support a guest table with names and table numbers. This does not establish a link to Twenty or Forgejo."
+    },
+    {
+      "label": "Baikal: upstream introduction",
+      "url": "https://sabre.io/baikal/",
+      "verifies": "A self-hosted CalDAV/CardDAV server works with compatible calendar clients, including phone clients."
+    },
+    {
+      "label": "Grocy: upstream",
+      "url": "https://grocy.info/",
+      "verifies": "Self-hosted household and shopping-list management fits manually adding dill and lemons."
+    },
+    {
+      "label": "Spliit: upstream",
+      "url": "https://github.com/spliit-app/spliit",
+      "verifies": "Groups, expenses, balances and reimbursement records support splitting a shared bill; this is not a money-transfer service."
+    },
+    {
+      "label": "Forgejo: issue tracking",
+      "url": "https://forgejo.org/docs/v17.0/user/getting-started/issue-tracking-basics/",
+      "verifies": "Issues can record requests and proposed enhancements. Recording a seating-plan request is plausible."
+    },
+    {
+      "label": "Forgejo: pull requests",
+      "url": "https://forgejo.org/docs/latest/user/collaboration/pull-requests-and-git-flow/",
+      "verifies": "Branch changes can be reviewed and merged. That alone does not verify deployment of the family’s sign-up form."
+    },
+    {
+      "label": "Open WebUI: provider connections",
+      "url": "https://docs.openwebui.com/getting-started/quick-start/connect-a-provider/",
+      "verifies": "A chosen local endpoint supports local inference; cloud models and separately configured external services have different data flows."
+    },
+    {
+      "label": "JupyterLab: notebooks",
+      "url": "https://jupyterlab.readthedocs.io/en/stable/user/notebook.html",
+      "verifies": "Notebooks execute code and show its output. Rerunning a failing code example is plausible; no automatic Open WebUI connection is established."
+    },
+    {
+      "label": "Kimai: timesheets",
+      "url": "https://www.kimai.org/documentation/timesheet.html",
+      "verifies": "Timers and manually created or edited time entries support both Mats’s regular tracking and his forgotten-timer exception."
+    },
+    {
+      "label": "Invoice Ninja: documentation",
+      "url": "https://invoiceninja.github.io/",
+      "verifies": "Self-hosted invoicing and time tracking support preparing bills. No Kimai-to-Invoice-Ninja automation is assumed."
+    },
+    {
+      "label": "Donetick: upstream",
+      "url": "https://donetick.com/",
+      "verifies": "Recurring chores, completion and rotating assignments support alternating a weekly household job."
+    },
+    {
+      "label": "Mealie: features",
+      "url": "https://mealie.io/documentation/getting-started/features/",
+      "verifies": "Recipe serving sizes and ingredient quantities can be scaled. The four-to-eight-serving arithmetic is sound."
+    },
+    {
+      "label": "Solidtime: timesheets",
+      "url": "https://docs.solidtime.io/user-guide/timesheet",
+      "verifies": "Users enter and review time by project or task; four hours plus two hours is a valid six-hour example."
+    },
+    {
+      "label": "Solidtime: upstream",
+      "url": "https://github.com/solidtime-io/solidtime",
+      "verifies": "Self-hosting is supported; it does not establish Ingrid’s use or a connection to Mats’s Kimai log."
+    },
+    {
+      "label": "Radicale: documentation",
+      "url": "https://radicale.org/v3.html",
+      "verifies": "Self-hosted calendars sync through CalDAV clients. This is a server-and-client arrangement, not a weather-aware rescheduler."
+    },
+    {
+      "label": "n8n: self-hosting",
+      "url": "https://docs.n8n.io/deploy/host-n8n.md",
+      "verifies": "Workflows can run on infrastructure the user hosts."
+    },
+    {
+      "label": "n8n: Webhook node",
+      "url": "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.webhook",
+      "verifies": "A configured webhook can receive an event and start a workflow."
+    },
+    {
+      "label": "n8n: Baserow node",
+      "url": "https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.baserow",
+      "verifies": "Configured, authenticated row operations are possible. This does not prove the film’s unnamed guest list is Baserow."
+    },
+    {
+      "label": "n8n: Send Email node",
+      "url": "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.sendemail",
+      "verifies": "An email notification needs an SMTP account and configuration. The film does not specify its notification channel."
+    },
+    {
+      "label": "Rallly: introduction",
+      "url": "https://support.rallly.co/introduction",
+      "verifies": "People vote on proposed dates and the organiser chooses a suitable one."
+    },
+    {
+      "label": "Rallly: self-hosting",
+      "url": "https://support.rallly.co/self-hosting/introduction",
+      "verifies": "The polling application can be self-hosted."
+    }
+  ],
+  "findings": [
+    {
+      "id": "halvorsen-01",
+      "priority": "P1",
+      "location": "Planned Lake Cabin relocation: introduction, upstairs chapter, pool chapter, outro and pool material in films 05/08/10",
+      "issue": "Future casting blocker, not a defect in the live Aurora story. Aurora has two Studies, upstairs dual monitors and a pool. Lake Cabin’s authored inventory has one Study with the hero desk and no pool or second study workstation. A slug swap would leave the defining premise and several narrated places unsupported.",
+      "recommendation": "Keep the production association unchanged. Before any later Lake Cabin copy release, rewrite the two-study premise, upstairs workspace and pool references against its actual inventory. Do not add desks, monitors, a pool or replacement activities to make this audit pass.",
+      "evidence": [
+        "content/families/halvorsen.json:4",
+        "content/families/halvorsen.json:11",
+        "content/families/halvorsen.json:92",
+        "content/families/halvorsen.json:784",
+        "content/families/halvorsen.json:805",
+        "content/houses/aurora.json:2327",
+        "content/houses/aurora.json:2358",
+        "content/houses/aurora.json:3752",
+        "content/houses/lakecabin.json:1169",
+        "content/houses/lakecabin.json:1358",
+        "content/houses/lakecabin.json:3137",
+        "assets/showcase.ts:5",
+        "assets/showcase.ts:20"
+      ],
+      "sourceUrls": []
+    },
+    {
+      "id": "halvorsen-02",
+      "priority": "P2",
+      "location": "Member companion profiles; ftue-pick; ftue-hello; office-deal; up-thyme; duplicated house and social copy",
+      "issue": "The authored names Rosemary and Thyme and their personality traits conflict with the instruction to call digital agents 'the agent'. The herb references in kitchen-dinner are actual plants and are a separate matter.",
+      "recommendation": "Use 'the agent' in public narration, headings and dialogue attribution; remove the invented agent names and personality descriptions. Preserve product names, app IDs, speaker/member IDs, the functional jobs and the human checks. For example: 'Ingrid messages the agent' and 'Mats lists Thursday’s hours for the agent.'",
+      "evidence": [
+        "content/families/halvorsen.json:28",
+        "content/families/halvorsen.json:31",
+        "content/families/halvorsen.json:50",
+        "content/families/halvorsen.json:53",
+        "content/families/halvorsen.json:215",
+        "content/families/halvorsen.json:248",
+        "content/families/halvorsen.json:282",
+        "content/families/halvorsen.json:715",
+        "copy/houses/aurora.md:22",
+        "copy/houses/aurora.md:34",
+        "copy/houses/aurora.md:298"
+      ],
+      "sourceUrls": []
+    },
+    {
+      "id": "halvorsen-03",
+      "priority": "P2",
+      "location": "living-scene; Home Assistant film 01; movie-night demo description and reset interpretation",
+      "issue": "The dedicated movie preview orders curtains, dimmers and playback, and also offers a reset. Calling the whole behavior a Home Assistant scene is imprecise: official scenes set states and have no on/off state. A configured script can provide the broader routine; the existing animation does show a film.",
+      "recommendation": "Use “movie-night routine” for the combined example and “Reset preview” for the demonstration reset. Keep the useful one-tap outcome. Do not claim an exact scene or media integration was tested by this scripted preview.",
+      "evidence": [
+        "content/families/halvorsen.json:452",
+        "assets/story/demo-aurora.ts:42",
+        "assets/story/demo-aurora.ts:107",
+        "assets/story/demo-aurora.ts:111",
+        "assets/story/demo-aurora-stage.ts:161",
+        "assets/story/demo-aurora-stage.ts:173",
+        "assets/story/demo-aurora-film.ts:117",
+        "scripts/film/uncloud-series.json:2",
+        "scripts/film/mix-uncloud.json:8",
+        "scripts/film/uncloud-posts.json:2",
+        "copy/houses/aurora.md:316"
+      ],
+      "sourceUrls": [
+        "https://www.home-assistant.io/docs/scene/",
+        "https://www.home-assistant.io/docs/automation/action/",
+        "https://www.home-assistant.io/integrations/media_source/"
+      ]
+    },
+    {
+      "id": "halvorsen-04",
+      "priority": "P2",
+      "location": "up-issue and Forgejo film 06",
+      "issue": "The seating-plan request lands 'alongside the code' without establishing what software connects Ingrid’s consultancy to Mats’s separate client work. Film 06 adds a broken guest-list form and a successful repair after a merge. These are plausible developer examples, but the shared project and deployment are unstated; Forgejo is not established as the seating-plan renderer or live form host.",
+      "recommendation": "Make the supported action explicit: Mats records Ingrid’s request as an issue in Forgejo. Keep any claimed outcome at 'reviewed and merged' unless the relevant project and deployment are verified. Do not invent a Baserow-to-Forgejo connection or turn Mats into the consultancy’s assumed developer.",
+      "evidence": [
+        "content/families/halvorsen.json:11",
+        "content/families/halvorsen.json:46",
+        "content/families/halvorsen.json:561",
+        "content/families/halvorsen.json:638",
+        "copy/houses/aurora.md:350",
+        "scripts/film/uncloud-series.json:7",
+        "scripts/film/mix-uncloud.json:78",
+        "scripts/film/uncloud-posts.json:7",
+        "scripts/film/aurora_inserts.py:229",
+        "scripts/film/aurora_inserts.py:240"
+      ],
+      "sourceUrls": [
+        "https://forgejo.org/docs/v17.0/user/getting-started/issue-tracking-basics/",
+        "https://forgejo.org/docs/latest/user/collaboration/pull-requests-and-git-flow/"
+      ]
+    },
+    {
+      "id": "halvorsen-05",
+      "priority": "P2",
+      "location": "office-deal / office-guests / office-hold versus Twenty film 02 voiceover",
+      "issue": "The tour separates Twenty booking fields, Baserow guest names/table numbers and Vikunja follow-up reminders. Film 02’s booking steps and post fit Twenty, but its voiceover calls the data 'the guest list'. That blurs the family’s clearest division of app roles. Twenty can hold custom records; this is a continuity and noun-choice problem, not an absent-capability claim.",
+      "recommendation": "Use 'booking details' or 'date and headcount' in the Twenty voiceover. Retain the same-name cousins in Baserow and the callback reminder in Vikunja. Do not imply that these three apps share or update records automatically.",
+      "evidence": [
+        "content/families/halvorsen.json:282",
+        "content/families/halvorsen.json:320",
+        "content/families/halvorsen.json:387",
+        "scripts/film/uncloud-series.json:3",
+        "scripts/film/mix-uncloud.json:58",
+        "scripts/film/uncloud-posts.json:3",
+        "copy/videos/aurora-02-twenty.md:25"
+      ],
+      "sourceUrls": [
+        "https://twenty.com/product",
+        "https://baserow.io/user-docs/intro-to-tables",
+        "https://vikunja.io/help/dates-and-reminders/"
+      ]
+    },
+    {
+      "id": "halvorsen-06",
+      "priority": "P2",
+      "location": "Additional examples in films 04/07/08/09/10 and the transition into the full family tour",
+      "issue": "Mealie, Solidtime, Radicale, n8n and Rallly occur in the films but have no authored Halvorsen tour introduction. Their explicit social-entry cards intentionally replace the underlying tour card; this is not a broken route or simultaneous wrong-app caption. The narrative gap appears on continuing into a tour that uses Grocy, Kimai and Baikal and never establishes the other five.",
+      "recommendation": "Identify these as additional scripted examples and add a brief copy cue when moving into the family tour. Explain any distinct owner or purpose already supported by the scripts. Do not silently replace tour apps, invent integrations or describe the text-reveal buttons as operating the real applications.",
+      "evidence": [
+        "content/families/halvorsen.json:203",
+        "content/families/halvorsen.json:297",
+        "content/families/halvorsen.json:371",
+        "content/families/halvorsen.json:401",
+        "content/families/halvorsen.json:467",
+        "content/families/halvorsen.json:660",
+        "scripts/film/uncloud-series.json:5",
+        "scripts/film/uncloud-series.json:8",
+        "scripts/film/uncloud-series.json:9",
+        "scripts/film/uncloud-series.json:10",
+        "scripts/film/uncloud-series.json:11",
+        "scripts/scene-links.mts:50",
+        "assets/story/director.ts:678",
+        "assets/story/director.ts:697",
+        "assets/story/episode.ts:98",
+        "assets/story/episode.ts:129"
+      ],
+      "sourceUrls": []
+    },
+    {
+      "id": "halvorsen-07",
+      "priority": "P2",
+      "location": "n8n film 09: steps, voiceover, post and illustrated workflow",
+      "issue": "An RSVP adds a guest and notifies an unnamed cook. That is a credible n8n workflow, but the input, list destination and recipient are missing from the story, making its usefulness hard to follow. The illustrated flow is a scripted example, not a demonstrated live integration.",
+      "recommendation": "Give the existing RSVP/list/notification example a clear event and recipient; identify the list without inventing automatic connections to other tour apps. Keep the example framing. Verify a real workflow only if publishing this as an operating integration.",
+      "evidence": [
+        "scripts/film/uncloud-series.json:10",
+        "scripts/film/mix-uncloud.json:93",
+        "scripts/film/uncloud-posts.json:10",
+        "scripts/film/aurora_inserts.py:329",
+        "scripts/film/aurora_inserts.py:364",
+        "assets/story/episode.ts:60",
+        "assets/story/episode.ts:129",
+        "content/story/claims.json:2107",
+        "copy/houses/aurora.md:544"
+      ],
+      "sourceUrls": [
+        "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.webhook",
+        "https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.baserow",
+        "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.sendemail"
+      ]
+    },
+    {
+      "id": "halvorsen-08",
+      "priority": "P2",
+      "location": "Venue-packet and bill stories across tour, current social cuts and numbered films 03/05",
+      "issue": "The tour and its social-cut captions describe schedule/floor-plan/supplier PDFs and the crew’s lunch bill. Numbered films instead use Menu/Map/Seating and four friends’ pool-night costs. Both sets are coherent examples, but they are different events. The film drawings explicitly use those alternate documents and costs, so renaming the visible props to match the tour would create another mismatch.",
+      "recommendation": "Keep the specific tour language and the existing film illustrations. Label the numbered films as separate scripted examples rather than summaries of those exact tour events. Align supporting copy and voiceover with each version; do not rename props, alter shots or move the crew bill to a pool party.",
+      "evidence": [
+        "content/families/halvorsen.json:357",
+        "content/families/halvorsen.json:523",
+        "copy/houses/aurora.md:333",
+        "copy/houses/aurora.md:384",
+        "scripts/film/uncloud-series.json:4",
+        "scripts/film/uncloud-series.json:6",
+        "scripts/film/mix-uncloud.json:63",
+        "scripts/film/mix-uncloud.json:73",
+        "scripts/film/uncloud-posts.json:4",
+        "scripts/film/uncloud-posts.json:6",
+        "scripts/film/aurora_inserts.py:113",
+        "scripts/film/aurora_inserts.py:192"
+      ],
+      "sourceUrls": [
+        "https://github.com/Stirling-Tools/Stirling-PDF",
+        "https://github.com/spliit-app/spliit"
+      ]
+    },
+    {
+      "id": "halvorsen-09",
+      "priority": "P2",
+      "location": "garden-plants and the local-device premise",
+      "issue": "Integration requiring verification, with a confirmed source visibility limit: the family notes explicitly assume a drip pump and Wi-Fi plug that are not in the 3D scene. The planter anchor resolves, but this does not verify watering hardware or control. Wi-Fi connectivity alone does not prove a supported local Home Assistant integration; the project’s claims register makes that distinction too.",
+      "recommendation": "Describe Ingrid scheduling the already-connected compatible plug, rather than implying that Wi-Fi alone supplies local control. The planter can be context; avoid promising visible pump operation or water animation in this copy update.",
+      "evidence": [
+        "content/families/halvorsen.json:749",
+        "content/families/halvorsen.json:822",
+        "content/families/halvorsen.bake.json:30",
+        "content/houses/aurora.json:3856",
+        "content/story/claims.json:1499",
+        "content/story/claims.json:1500"
+      ],
+      "sourceUrls": [
+        "https://www.home-assistant.io/integrations/switch/"
+      ]
+    },
+    {
+      "id": "halvorsen-10",
+      "priority": "P2",
+      "location": "Solidtime film 07 and Radicale film 08",
+      "issue": "These additional apps duplicate already-established routines without explaining ownership or scope. Film 07 opens on Mats’s test workspace while voice/post assign design and call hours to Ingrid; that can be her separate business log, not a contradiction of Mats’s Kimai use. Film 08 calls Radicale the family’s migrated shared calendar even though the tour establishes that role in Baikal.",
+      "recommendation": "Identify Solidtime as Ingrid’s separate example of client time, without inventing a design profession or moving Mats’s hours. Present Radicale as a separate calendar example unless an actual narrative migration is verified. State that compatible phone calendar clients sync the edit; do not imply rain triggers rescheduling.",
+      "evidence": [
+        "content/families/halvorsen.json:24",
+        "content/families/halvorsen.json:46",
+        "content/families/halvorsen.json:417",
+        "content/families/halvorsen.json:601",
+        "content/families/halvorsen.json:679",
+        "scripts/film/uncloud-series.json:8",
+        "scripts/film/uncloud-series.json:9",
+        "scripts/film/mix-uncloud.json:83",
+        "scripts/film/mix-uncloud.json:88",
+        "scripts/film/uncloud-posts.json:8",
+        "scripts/film/uncloud-posts.json:9",
+        "scripts/film/aurora_inserts.py:279",
+        "scripts/film/aurora_inserts.py:323"
+      ],
+      "sourceUrls": [
+        "https://docs.solidtime.io/user-guide/timesheet",
+        "https://sabre.io/baikal/",
+        "https://radicale.org/v3.html"
+      ]
+    }
+  ],
+  "stops": [
+    {
+      "id": "ftue-delivery",
+      "verdict": "Keep",
+      "characterFit": "Both partners contribute: Ingrid clears work space and Mats carries the parcel.",
+      "appFit": "Setup only; no third-party app capability is claimed.",
+      "sceneFit": "The supplied bake resolves Aurora’s front door directly; the hero desk is authored downstairs.",
+      "issue": "Clear arrival and household cooperation. The location is valid in live Aurora.",
+      "recommendation": "Keep this division of actions. Recheck the front-door/study wording only during the future Lake Cabin rewrite.",
+      "findings": [
+        "halvorsen-01"
+      ]
+    },
+    {
+      "id": "ftue-unbox",
+      "verdict": "Keep",
+      "characterFit": "Ingrid places the Core while Mats unpacks the accessories.",
+      "appFit": "No third-party app claim; the contents remain narrated setup details.",
+      "sceneFit": "The bake resolves the Core; Aurora’s hero specification supplies its desk. Accessory visibility was not checked.",
+      "issue": "The desk is supported even though the ground-floor room’s item list has no ordinary desk item.",
+      "recommendation": "Keep. Do not flag the desk as missing by ignoring the hero furniture.",
+      "findings": []
+    },
+    {
+      "id": "ftue-plug-in",
+      "verdict": "Keep",
+      "characterFit": "Mats connects power and Ingrid presses the button; neither is assigned all the technical agency.",
+      "appFit": "Core setup is plainly explained; no third-party app operation is implied.",
+      "sceneFit": "The close view resolves the Core directly.",
+      "issue": "Clear short setup beat, with consistent actor and action.",
+      "recommendation": "Keep the existing order and direct wording.",
+      "findings": []
+    },
+    {
+      "id": "ftue-join",
+      "verdict": "Keep",
+      "characterFit": "Ingrid performs the phone setup herself.",
+      "appFit": "The three phone rows distinguish joining the Core from selecting the home network and entering its password.",
+      "sceneFit": "The Core anchor and phone popup fit the setup location; this is not a rendered Wi-Fi settings verification.",
+      "issue": "The sequence is readable and gives Ingrid control.",
+      "recommendation": "Keep all three steps and the distinction between the two networks.",
+      "findings": []
+    },
+    {
+      "id": "ftue-pick",
+      "verdict": "Revise",
+      "characterFit": "Each partner chooses tools for their own work.",
+      "appFit": "OpenClaw, Twenty and Kimai lead into the authored tasks; the internet-install note is useful.",
+      "sceneFit": "The Core and store popup fit Aurora’s desk.",
+      "issue": "The naming ceremony introduces invented agent names.",
+      "recommendation": "Refer to the agent; retain OpenClaw WebCLI, Twenty, Kimai, Companion Memory and the install note.",
+      "findings": [
+        "halvorsen-02",
+        "SH-02"
+      ]
+    },
+    {
+      "id": "ftue-hello",
+      "verdict": "Revise",
+      "characterFit": "The first message follows Ingrid’s client meeting and leads naturally to a changed booking.",
+      "appFit": "A browser-capable agent is plausible; the question does not claim an autonomous booking decision.",
+      "sceneFit": "The Core anchor is appropriate for the first exchange.",
+      "issue": "The headline, body and dialogue attribution use an invented agent name.",
+      "recommendation": "Use 'Ingrid messages the agent'. Keep the functional question about the changed booking and preserve speaker IDs.",
+      "findings": [
+        "halvorsen-02",
+        "SH-02"
+      ]
+    },
+    {
+      "id": "office-deal",
+      "verdict": "Revise",
+      "characterFit": "A changed date and headcount after a venue visit are strong consultancy details; Ingrid checks both.",
+      "appFit": "Twenty custom fields fit the action. Generic browser editing is plausible, not verified here as an actual session.",
+      "sceneFit": "The Core resolves in Ingrid’s ground-floor study.",
+      "issue": "Only the named-agent wording needs revision in this beat; the CRM task itself is sound.",
+      "recommendation": "Replace the agent name with 'the agent' and retain Ingrid’s check of both booking fields.",
+      "findings": [
+        "halvorsen-02",
+        "SH-02"
+      ]
+    },
+    {
+      "id": "office-hold",
+      "verdict": "Keep",
+      "characterFit": "The competing requests and callback deadline make Ingrid’s professional judgment concrete.",
+      "appFit": "Vikunja supports the reminder; Ingrid chooses which visit to book.",
+      "sceneFit": "The supplied room anchor resolves to the ground-floor office.",
+      "issue": "One of the strongest beats: a specific pressure, a human choice and a bounded app action.",
+      "recommendation": "Keep. Preserve the callback rather than implying automatic scheduling or client arbitration.",
+      "findings": []
+    },
+    {
+      "id": "office-pack",
+      "verdict": "Keep",
+      "characterFit": "A schedule, floor plan and supplier list are credible consultancy documents.",
+      "appFit": "Stirling-PDF supports merging. The venue receiving the file and Ingrid printing it remain human workflow steps.",
+      "sceneFit": "Aurora has a ground-floor printer; the bake targets the bookshelf, so printing is narrated rather than demonstrated.",
+      "issue": "The tour version works; numbered film 03 is a different document example.",
+      "recommendation": "Keep the tour packet and distinguish the film example without renaming its illustrated files.",
+      "findings": [
+        "halvorsen-08"
+      ]
+    },
+    {
+      "id": "office-guests",
+      "verdict": "Keep",
+      "characterFit": "Two same-name cousins at different tables are memorable, specific event work.",
+      "appFit": "Baserow rows and fields fit a manually checked guest list; no seating solver or automatic CRM sync is claimed.",
+      "sceneFit": "The Core anchor fits Ingrid’s study; the data is narrated, not a verified visible table.",
+      "issue": "This is the clearest guest-database example and should remain distinct from Twenty bookings.",
+      "recommendation": "Keep the cousins and table numbers. Correct the film voiceover’s data noun instead of weakening this beat.",
+      "findings": [
+        "halvorsen-05"
+      ]
+    },
+    {
+      "id": "living-week",
+      "verdict": "Keep",
+      "characterFit": "Sunday diary comparison connects their independent working weeks.",
+      "appFit": "Baikal sync with configured CalDAV phone clients is credible.",
+      "sceneFit": "The bake resolves Aurora’s living-room sofa.",
+      "issue": "The tour routine works; Radicale’s later shared-calendar claim needs a separate-example cue.",
+      "recommendation": "Keep Baikal and the Sunday habit. Do not infer a silent calendar migration from film 08.",
+      "findings": [
+        "halvorsen-06",
+        "halvorsen-10"
+      ]
+    },
+    {
+      "id": "living-scene",
+      "verdict": "Revise",
+      "characterFit": "Mats setting up a shared movie night is a good domestic use of his technical interest.",
+      "appFit": "State-setting scenes and scripted media actions are supported, but the combined ordered routine needs accurate terminology and configured local integrations.",
+      "sceneFit": "The TV anchor resolves. Demo source closes curtains, dims pendants and paints a moving film on the screen.",
+      "issue": "The ordered routine is called a Home Assistant scene; a reset must not be described as turning that scene off.",
+      "recommendation": "Use 'movie-night routine' and 'Reset preview'; preserve the simulated film and the existing behavior.",
+      "findings": [
+        "halvorsen-03"
+      ]
+    },
+    {
+      "id": "kitchen-dinner",
+      "verdict": "Keep",
+      "characterFit": "Mats adds dill and Ingrid contributes lemons from her study: a small, shared domestic detail.",
+      "appFit": "Grocy fits manual additions to a household shopping list.",
+      "sceneFit": "The range resolves and herb pots are authored; the specification does not prove particular herb species are visually identifiable.",
+      "issue": "The botanical names are ordinary herbs, not prohibited digital personalities. Film 04’s Mealie example is additional.",
+      "recommendation": "Keep the food detail and shared list. Do not infer a Grocy-to-Mealie connection.",
+      "findings": [
+        "halvorsen-06"
+      ]
+    },
+    {
+      "id": "kitchen-crew",
+      "verdict": "Keep",
+      "characterFit": "Splitting a crew lunch follows Ingrid’s event work without turning it into business accounting.",
+      "appFit": "Spliit balances and reimbursement suggestions fit 'who pays whom'; it does not transfer the money.",
+      "sceneFit": "The kitchen-island anchor resolves to a breakfast bar. No crew or payment transaction needs to be claimed as visible.",
+      "issue": "The tour and its social caption agree; film 05 is instead about friends’ pool costs.",
+      "recommendation": "Keep the crew-lunch version and identify the numbered film as a separate example.",
+      "findings": [
+        "halvorsen-08"
+      ]
+    },
+    {
+      "id": "up-push",
+      "verdict": "Keep",
+      "characterFit": "Own-client code and a bug fix strongly establish Mats’s freelance backend work.",
+      "appFit": "Forgejo fits repositories and issue tracking.",
+      "sceneFit": "The bake resolves the upstairs writing desk directly.",
+      "issue": "The current source is coherent; the film’s new guest-form deadline should not retroactively redefine all his client work.",
+      "recommendation": "Keep 'a client project'. Limit film outcomes to supported code-review actions unless deployment is verified.",
+      "findings": [
+        "halvorsen-04"
+      ]
+    },
+    {
+      "id": "up-model",
+      "verdict": "Keep",
+      "characterFit": "Rerunning a failing test before seeking help gives Mats a credible engineering process.",
+      "appFit": "JupyterLab runs code and Open WebUI can use a local model. The project catalog records Hub local-inference wiring; no automatic notebook connection is asserted.",
+      "sceneFit": "The supplied bake resolves the upstairs dual-monitor arm, supporting the two-screen wording in Aurora.",
+      "issue": "The local path is supported by the recorded package premise. It should not become a blanket privacy claim for optional cloud providers.",
+      "recommendation": "Keep the explicit local model and manual rerun. In later polish, prefer 'with his local model' to a general privacy guarantee.",
+      "findings": [
+        "halvorsen-01"
+      ]
+    },
+    {
+      "id": "up-issue",
+      "verdict": "Revise",
+      "characterFit": "Ingrid’s practical print-format request can connect the partners, but its relationship to Mats’s separate client work is unclear.",
+      "appFit": "Forgejo can record a request as an issue; no seating-plan generator or Baserow integration is established.",
+      "sceneFit": "The upstairs bookshelf resolves in Aurora. Calling up the stairs and a second study need future relocation review.",
+      "issue": "'Alongside the code' assumes an unexplained shared software project.",
+      "recommendation": "Say Mats records her request as a Forgejo issue. Leave the printing result pending rather than inventing a software connection.",
+      "findings": [
+        "halvorsen-04",
+        "halvorsen-01"
+      ]
+    },
+    {
+      "id": "up-hours",
+      "verdict": "Keep",
+      "characterFit": "Monday tracking and Friday checks are credible freelance billing habits.",
+      "appFit": "Kimai tracks time and Invoice Ninja prepares invoices. The wording does not claim an automatic transfer between them.",
+      "sceneFit": "The bake resolves Mats’s upstairs writing desk.",
+      "issue": "A useful, bounded work routine; film 07 must not silently substitute Solidtime for Mats’s Kimai.",
+      "recommendation": "Keep the checks and separate invoice preparation. Preserve the distinction between Mats’s log and Ingrid’s additional film example.",
+      "findings": [
+        "halvorsen-10"
+      ]
+    },
+    {
+      "id": "up-thyme",
+      "verdict": "Revise",
+      "characterFit": "Forgetting a timer makes Mats human; his notes and final check keep responsibility with him.",
+      "appFit": "Kimai supports entered time records, and browser entry is a plausible agent task.",
+      "sceneFit": "The supplied room anchor resolves to the upstairs study.",
+      "issue": "The agent name needs removal; the limited task and check are strengths.",
+      "recommendation": "Use 'the agent' in the body and dialogue attribution. Retain the request to compare the entries with Mats’s notes.",
+      "findings": [
+        "halvorsen-02",
+        "SH-02"
+      ]
+    },
+    {
+      "id": "garden-plants",
+      "verdict": "Verify",
+      "characterFit": "Ingrid scheduling the planters before work fits her established routine.",
+      "appFit": "Scheduling an integrated switch is possible, but the plug and pump configuration are only assumed.",
+      "sceneFit": "The planter resolves. The family’s own notes say the pump and Wi-Fi plug are absent from the 3D scene.",
+      "issue": "The text states successful hardware control without verifying the assumed integration.",
+      "recommendation": "Qualify the action as requiring a supported, configured plug; do not claim visible watering or add props.",
+      "findings": [
+        "halvorsen-09"
+      ]
+    },
+    {
+      "id": "garden-pool",
+      "verdict": "Keep",
+      "characterFit": "Mats does this week’s chore and Ingrid takes next week: an equitable, specific household rhythm.",
+      "appFit": "Donetick supports recurring work, completion and rotating assignments.",
+      "sceneFit": "Aurora’s pool is authored and directly resolved by the supplied bake. Lake Cabin has no authored pool.",
+      "issue": "Works in current Aurora. It is a future relocation rewrite issue, not a present missing-pool defect.",
+      "recommendation": "Keep for the live story; do not carry the pool wording into planned Lake Cabin copy.",
+      "findings": [
+        "halvorsen-01"
+      ]
+    },
+    {
+      "id": "outro-street",
+      "verdict": "Keep",
+      "characterFit": "Guest lists, client code and the Sunday calendar bring both partners back together.",
+      "appFit": "The closing recap does not add automatic data movement between apps.",
+      "sceneFit": "The street resolves; 'two studies' accurately describes current Aurora only.",
+      "issue": "The recap and the separate device-support closing are useful. Their location-dependent wording needs future review.",
+      "recommendation": "Keep the live recap and the closing invitation to compare supported devices; rewrite the two-study phrase only for the planned move.",
+      "findings": [
+        "halvorsen-01"
+      ]
+    }
+  ],
+  "videos": [
+    {
+      "number": 1,
+      "app": "home-assistant",
+      "verdict": "Revise",
+      "issue": "Character fit: Mats’s shared movie setup works. App fit: ordered playback needs script/player configuration rather than a scene alone. Scene fit: source does simulate curtains, dimming and an animated film; this is the dedicated hero demo, not a text-only episode.",
+      "recommendation": "Keep the three visible actions. Call the sequence a simulated movie-night routine, explain reset as preview reset, and verify the local integration premise.",
+      "findings": [
+        "halvorsen-03"
+      ]
+    },
+    {
+      "number": 2,
+      "app": "twenty",
+      "verdict": "Revise",
+      "issue": "Character fit: a 24-person booking fits Ingrid’s consultancy. App fit: CRM stages and custom booking fields work, but the voiceover calls them a guest list that the tour instead places in Baserow. Scene fit: the labelled episode replaces the tour card; its buttons reveal scripted steps.",
+      "recommendation": "Use 'booking details' in the voiceover. Retain the existing Lena/Juniper booking and make clear that the example records the steps rather than sends a real menu or confirms real seats.",
+      "findings": [
+        "halvorsen-05"
+      ]
+    },
+    {
+      "number": 3,
+      "app": "stirling-pdf",
+      "verdict": "Revise",
+      "issue": "Character fit: combining event documents fits Ingrid. App fit: merging is supported. Scene fit: the film’s Menu/Map/Seating illustration and text episode are coherent, but differ from the tour’s schedule/floor-plan/supplier packet; the montage also includes Mats’s desk.",
+      "recommendation": "Identify this as a separate packet example and retain its illustrated filenames. Do not present the text-reveal controls as uploading, merging or sending actual PDFs.",
+      "findings": [
+        "halvorsen-08"
+      ]
+    },
+    {
+      "number": 4,
+      "app": "mealie",
+      "verdict": "Revise",
+      "issue": "Character fit: a larger shared dinner is plausible, but Ingrid’s Mealie/Paprika routine has no tour introduction. App fit: four to eight servings is supported. Scene fit: kitchen footage and eight-place illustration fit the example; the social episode replaces the Grocy card and reveals text only.",
+      "recommendation": "Label it as an additional recipe-scaling example, separate from the tour’s Grocy shopping list. Preserve the serving arithmetic and avoid implying a Grocy connection or actual recipe operation.",
+      "findings": [
+        "halvorsen-06"
+      ]
+    },
+    {
+      "number": 5,
+      "app": "spliit",
+      "verdict": "Revise",
+      "issue": "Character fit: a friends’ bill is plausible but is a different event from Ingrid’s crew lunch. App fit: $64 plus $16 split four ways is $20 each; settlement calculations fit. Scene fit: the pool exists in Aurora and the illustration matches the film, while the episode controls only reveal text.",
+      "recommendation": "Mark this as a separate shared-expense example and keep the amounts. Avoid claiming payment execution. Rewrite pool-specific copy only for a future Lake Cabin version.",
+      "findings": [
+        "halvorsen-08",
+        "halvorsen-01"
+      ]
+    },
+    {
+      "number": 6,
+      "app": "forgejo",
+      "verdict": "Revise",
+      "issue": "Character fit: fixing code fits Mats, but the guest-list form and its relationship to Ingrid’s work are unestablished. App fit: review and merge are supported; deployment is not established. Scene fit: developer desk footage fits, while the working-form illustration and text episode are scripted examples.",
+      "recommendation": "Keep the outcome at code reviewed and merged unless deployment is verified. Do not imply Forgejo itself hosts the booking form or generates the seating plan.",
+      "findings": [
+        "halvorsen-04"
+      ]
+    },
+    {
+      "number": 7,
+      "app": "solidtime",
+      "verdict": "Revise",
+      "issue": "Character fit: the voice/post say Ingrid, while the first shot is Mats’s failing-test workspace and 'Design 4h' has little consultancy context. App fit: entering six hours is valid. Scene fit: the episode intentionally supplies its own Solidtime card and text reveals; it does not operate Kimai.",
+      "recommendation": "Identify this as Ingrid’s separate client-time example and add consultancy context without inventing a new profession. Keep Mats’s Kimai and invoice routine distinct.",
+      "findings": [
+        "halvorsen-06",
+        "halvorsen-10"
+      ]
+    },
+    {
+      "number": 8,
+      "app": "radicale",
+      "verdict": "Revise",
+      "issue": "Character fit: rescheduling together is plausible. App fit: configured CalDAV clients can sync an edit, but the declared migration has no explained relationship to the tour’s established Baikal calendar. Scene fit: Aurora’s pool and illustrated rain fit this separate example; buttons reveal dates rather than change calendars.",
+      "recommendation": "Present a separate calendar example, identify human rescheduling, and avoid implying automatic weather response. Treat the pool as valid in current Aurora and requiring future Lake Cabin rewriting.",
+      "findings": [
+        "halvorsen-06",
+        "halvorsen-10",
+        "halvorsen-01"
+      ]
+    },
+    {
+      "number": 9,
+      "app": "n8n",
+      "verdict": "Verify",
+      "issue": "Character fit: RSVP administration could fit Ingrid, but the cook and source/destination roles are undefined. App fit: the configured three-part flow is possible, not verified. Scene fit: office/kitchen shots and the diagram are illustrative; the social-entry buttons reveal text and send no RSVP or note.",
+      "recommendation": "Qualify it as an example of a configured workflow. Verify the trigger, list destination and notification channel before narrating a completed automation.",
+      "findings": [
+        "halvorsen-06",
+        "halvorsen-07"
+      ]
+    },
+    {
+      "number": 10,
+      "app": "rallly",
+      "verdict": "Keep",
+      "issue": "Character fit: Mats polling friends extends their movie-night routine naturally. App fit: three/five/six date votes and choosing Sunday fit Rallly. Scene fit: the sofa supports planning; the pool illustration and splash captions are a stylised backdrop, not proof of a swim. The episode is a text reveal, not a working poll.",
+      "recommendation": "Keep the clear vote progression. Label it as an additional poll example when continuing to the tour, and describe the preview without implying real invitations or votes. Its pool backdrop belongs to current Aurora and needs review before any future Lake Cabin version.",
+      "findings": [
+        "halvorsen-06",
+        "halvorsen-01"
+      ]
+    }
+  ],
+  "nextUpdate": [
+    "Keep Aurora/Halvorsen and Lake Cabin/Chaudhry as current production associations. Treat Halvorsen’s planned Lake Cabin setting as a separate future copy rewrite, with no casting swap in this update.",
+    "Remove invented agent names and personality traits from profiles, tour text, dialogue attribution and repeated social captions; retain the human checks and functional limits.",
+    "Keep Ingrid’s consultancy and Mats’s own backend clients explicit. Preserve the Saturday callback, venue packet, cousins, failing test and reviewed hours as their strongest specific material.",
+    "Use consistent data nouns: Twenty holds booking details, Baserow holds the guest table and Vikunja holds the callback reminder. Preserve manual decisions and do not invent automatic transfers.",
+    "Call movie night a simulated routine; reserve scene terminology for state-setting and describe the reverse control as resetting the preview. Verify the actual local device/player premise before stronger claims.",
+    "Clarify the Forgejo issue as a recorded request and the film fix as reviewed and merged; do not imply a seating-plan integration or automatic deployment.",
+    "Introduce the five video-only apps as additional examples at the transition into the tour. Explain Ingrid’s separate Solidtime example and avoid silently replacing the established Baikal calendar with Radicale.",
+    "Qualify the n8n RSVP flow and the watering setup until their configurations are verified. Do not invent endpoints, recipients, hardware or app connections.",
+    "Retain film-specific Menu/Map/Seating and pool-bill illustrations; label them as separate examples instead of changing props or pretending they are the tour’s venue packet and crew lunch.",
+    "Keep the existing closing invitation to compare apps and check supported devices. Parent report should own exact route and host discrepancies."
+  ],
+  "limits": [
+    "Read-only editorial review apart from this assigned JSON. No story, copy-book, app, scene, prop, path, cast or behavior changes were made.",
+    "Reviewed all 22 authored beats, both member profiles, phone rows, dialogue, capabilities, notes, introduction and closing; all ten Aurora series entries, their voiceovers, sound captions, posts and matching copy/videos files; and copy/houses/aurora.md including its social-cut captions.",
+    "The authored Halvorsen JSON has no per-beat detail.steps or detail.facts objects. The numbered films’ three-step sequences were reviewed in full.",
+    "Inspected the supplied bake, Aurora/Lake Cabin inventories, Home Assistant demo/stage/film source, Aurora film illustrations, app-story controls, episode replacement logic and scene-link selection. Baked resolution and static source inspection are not fresh rendering or geometry verification.",
+    "No fresh videos, screenshots, app sessions, device integrations, agent edits, n8n executions, calendar syncs or Forgejo deployments were run. Existing screenshots were not needed.",
+    "Official/upstream sources establish possible app behavior, not the deployment state of this fictional household. No app capability was rejected merely because it was absent from a short feature list.",
+    "The local catalog records Open WebUI inference wiring to the Core and its cloud-provider caveat; its local-model beat was not treated as a confirmed privacy failure. Live Hub listing pages could not be fetched in this review.",
+    "Explicit social-entry episode cards replace the underlying tour card. Nonhero episodes here reveal scripted text and perform no real app operation or 3D prop update. Additional apps are continuity questions on continuing into the tour, not evidence of broken links.",
+    "Current authored professions govern this audit. Historical casting drafts were not adopted, and the approved review-only Lake Cabin plan was not implemented.",
+    "Exact route/host mismatches and the full interaction table belong to the parent report and are not duplicated here."
+  ],
+  "counts": {
+    "Keep": 15,
+    "Revise": 6,
+    "Verify": 1
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "date": "2026-12-18",
+  "families": [
+    {
+      "family": "mbatha",
+      "stops": 23,
+      "castAndAppMetadataUnchanged": true,
+      "cameraPathsAndPosesUnchanged": true,
+      "agentIdentitiesRemoved": true,
+      "sourceSha256": "a4b8f601f26d3d477b74eeded92360f4981ce6a3cd3929a5aa5118aa9cf37a99"
+    },
+    {
+      "family": "tehrani",
+      "stops": 29,
+      "castAndAppMetadataUnchanged": true,
+      "cameraPathsAndPosesUnchanged": true,
+      "agentIdentitiesRemoved": true,
+      "sourceSha256": "595cf995fb5ee9209e7b45b4bbf972bb04938437f285ba2ac9f347b3bc9b8c5e"
+    },
+    {
+      "family": "steyn",
+      "stops": 29,
+      "castAndAppMetadataUnchanged": true,
+      "cameraPathsAndPosesUnchanged": true,
+      "agentIdentitiesRemoved": true,
+      "sourceSha256": "85307d5f4b55255205b3a6c4be7f125bc8f123900d849e5619e027863e41d5cd"
+    },
+    {
+      "family": "voss",
+      "stops": 28,
+      "castAndAppMetadataUnchanged": true,
+      "cameraPathsAndPosesUnchanged": true,
+      "agentIdentitiesRemoved": true,
+      "sourceSha256": "64130cda63a807fa5e7b9dfd01f29007c4892333b293c31632913c0161e43c11"
+    },
+    {
+      "family": "penhallow",
+      "stops": 29,
+      "castAndAppMetadataUnchanged": true,
+      "cameraPathsAndPosesUnchanged": true,
+      "agentIdentitiesRemoved": true,
+      "sourceSha256": "de2f0e7257167811a110103f323c40908b1bb30c8c26c9e322fc756730532f2a"
+    }
+  ],
+  "totalStops": 138,
+  "sceneVideoScripts": 50,
+  "characterAdScripts": 14,
+  "filmScripts": 5,
+  "houseFilesVerifiedUnchanged": 73,
+  "agentIdentityRecordsRemoved": 10,
+  "storyValidation": "36 families, zero errors/reviews/warnings",
+  "typecheckPassed": true,
+  "testsPassed": 141,
+  "testsFailed": 0,
+  "copyBookRoundTripTestsPassed": 5,
+  "freshScreenshots": 458,
+  "newVideoOrVoiceoverRenders": false,
+  "cloudflareDeployed": false,
+  "remainingSetupVerification": "Copy claims scoped; actual server apps, equipment, file routes, models, licences and integrations were not configured or certified.",
+  "currentSceneCaptionDifferences": 0,
+  "onCardNotesMatchSource": true,
+  "allCaptionBoundsInsideViewport": true,
+  "captionNavigationBarOverlaps": 0,
+  "scrollingCards": {
+    "mbatha": {
+      "desktop": 8,
+      "mobile": 18
+    },
+    "tehrani": {
+      "desktop": 16,
+      "mobile": 24
+    },
+    "steyn": {
+      "desktop": 8,
+      "mobile": 23
+    },
+    "voss": {
+      "desktop": 19,
+      "mobile": 23
+    },
+    "penhallow": {
+      "desktop": 15,
+      "mobile": 24
+    }
+  },
+  "visualReview": "Parent inspected five-home overview and Rademaker desktop/mobile contact sheets; agent source reviews and selected full-frame checks are documented. Automated checks cover every stop and More state."
+}

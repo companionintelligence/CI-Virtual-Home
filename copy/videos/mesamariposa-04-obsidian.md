@@ -8,12 +8,12 @@ Alternative to Notion · Shots guest-match → kids-journal
 
 ## On screen
 
-- **Hook** ✎ What book did our guest love?
-- **Subject** ✎ Reading notes
+- **Hook** ✎ Which book did Kavya’s guest recommend?
+- **Subject** ✎ Kavya’s reading notes
 - **Beat 1** ✎ desert
 - **Beat 2** ✎ Guest picks
 - **Beat 3** ✎ Desert Bloom
-- **Payoff** ✎ Desert Bloom. Saved in your notes.
+- **Payoff** ✎ Kavya finds Desert Bloom in her reading notes.
 - **[Button](../shared.md#download-hub-f9728470)** Download Hub
 
 https://ci.computer/download
@@ -21,8 +21,8 @@ https://ci.computer/download
 ## Voiceover
 
 - **0.63s** ✎ Which book was it?
-- **2.54s** ✎ They moved notes from Notion to Obsidian.
-- **5.98s** ✎ One search at home finds Desert Bloom.
+- **2.54s** ✎ Kavya searches her Obsidian reading notes.
+- **5.98s** ✎ Desert Bloom. A Notion alternative for notes.
 - **[9.49s](../shared.md#signoff-text)** UnCloud your life.
 
 ## Sound captions
@@ -33,8 +33,8 @@ https://ci.computer/download
 
 Draft for a cut with synthetic narration. Check the destination and voice credit against the final video.
 
-- **Post** What book did our guest love?
-- **Post** ✎ A search for “desert” brings back the title, Desert Bloom. The reading list moved from Notion to Obsidian, where the family keeps the notes as plain files.
+- **Post** Which book did Kavya’s guest recommend?
+- **Post** ✎ Kavya searches for “desert” in her Obsidian reading notes. Guest picks brings back Desert Bloom, the book her guest recommended. It’s a Notion alternative for these notes, kept as plain files on the Core.
 - **[Post](../shared.md#companion-hub-lists-the-app-at-0-other-520cfa0a)** Companion Hub lists the app at $0. Other costs can apply. Check the privacy label.
 - **[Post](../shared.md#uncloud-your-life-compare-alternatives-9f5b6814)** UnCloud your life. Compare alternatives https://hub.ci.computer/store?category=alternatives
 - **Post** Try the interactive scene https://homes.ci.computer/s/obsidian

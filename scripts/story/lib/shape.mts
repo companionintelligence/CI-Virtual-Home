@@ -18,7 +18,7 @@ const PROPER = /^(Companion|Core|Hub|Memory|OS|Agents?|Wi-Fi|OpenClaw|Hermes|USB
 
 export function checkShape(story: Story, ctx: Ctx, out: Report): void {
   const names = digitApps(ctx);
-  const personNames = new Set<string>([...story.members.map((m) => m.name), ...story.members.flatMap((m) => (m.companion ? [m.companion.name] : [])), story.family.surname, ...story.family.surname.split('-')]);
+  const personNames = new Set<string>([...story.members.map((m) => m.name), ...story.members.flatMap((m) => (m.companion?.name ? [m.companion.name] : [])), story.family.surname, ...story.family.surname.split('-')]);
   const appWords = new Set<string>(ctx.catalog.apps.flatMap((a) => a.name.split(/[\s-]+/)));
 
   story.beats.forEach((b) => {

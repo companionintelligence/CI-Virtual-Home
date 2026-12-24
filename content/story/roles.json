@@ -8,53 +8,238 @@
     "room": "The centre of the beat's room (use with anchor.room)."
   },
   "items": {
-    "couch": ["sofa", "chesterfield-sofa", "mid-century-sofa", "slipcover-sofa", "tuxedo-sofa", "l-sectional", "modular-sectional", "loveseat", "daybed", "chaise-lounge"],
-    "tv": ["tv-stand", "wall-tv"],
-    "fireplace": ["fireplace"],
-    "bookshelf": ["bookshelf", "low-bookshelf", "ladder-shelf", "open-shelving"],
-    "fridge": ["fridge"],
-    "range": ["range", "range-hood"],
-    "kitchen-island": ["kitchen-island", "breakfast-bar"],
-    "counter": ["counter-run", "sink-run"],
-    "dining-table": ["farmhouse-table", "round-dining-table", "octagonal-table", "bar-table", "trestle-table", "glass-dining-table", "pedestal-dining-table", "oval-dining-table"],
-    "desk": ["writing-desk", "standing-desk", "vanity-desk", "dual-monitor-arm", "laptop", "kids-desk"],
-    "bed": ["headboard-bed", "four-poster-bed", "platform-bed", "canopy-bed", "single-bed", "bunk-bed", "loft-bed", "toddler-bed", "mattress-on-floor", "upholstered-bed", "sleigh-bed", "house-bed"],
-    "crib": ["crib"],
-    "toys": ["toy-box", "play-kitchen", "play-tent", "building-blocks", "rocking-horse", "kids-table"],
-    "music": ["keyboard-piano", "guitar-stand", "record-player", "drum-kit", "grand-piano", "upright-piano"],
-    "laundry": ["washing-machine", "dryer"],
-    "bicycle": ["bicycle"],
-    "easel": ["easel"],
-    "telescope": ["telescope"],
-    "patio-seat": ["patio-set", "outdoor-sofa", "lounger-set", "sun-lounger", "bistro-table", "umbrella-table", "outdoor-table", "picnic-table", "bench"]
+    "couch": [
+      "sofa",
+      "chesterfield-sofa",
+      "mid-century-sofa",
+      "slipcover-sofa",
+      "tuxedo-sofa",
+      "l-sectional",
+      "modular-sectional",
+      "loveseat",
+      "daybed",
+      "chaise-lounge"
+    ],
+    "tv": [
+      "tv-stand",
+      "wall-tv"
+    ],
+    "fireplace": [
+      "fireplace"
+    ],
+    "bookshelf": [
+      "bookshelf",
+      "low-bookshelf",
+      "ladder-shelf",
+      "open-shelving"
+    ],
+    "fridge": [
+      "fridge"
+    ],
+    "range": [
+      "range",
+      "range-hood"
+    ],
+    "kitchen-island": [
+      "kitchen-island",
+      "breakfast-bar"
+    ],
+    "counter": [
+      "counter-run",
+      "sink-run"
+    ],
+    "dining-table": [
+      "farmhouse-table",
+      "round-dining-table",
+      "octagonal-table",
+      "bar-table",
+      "trestle-table",
+      "glass-dining-table",
+      "pedestal-dining-table",
+      "oval-dining-table"
+    ],
+    "desk": [
+      "writing-desk",
+      "standing-desk",
+      "vanity-desk",
+      "dual-monitor-arm",
+      "laptop",
+      "kids-desk"
+    ],
+    "bed": [
+      "headboard-bed",
+      "four-poster-bed",
+      "platform-bed",
+      "canopy-bed",
+      "single-bed",
+      "bunk-bed",
+      "loft-bed",
+      "toddler-bed",
+      "mattress-on-floor",
+      "upholstered-bed",
+      "sleigh-bed",
+      "house-bed"
+    ],
+    "crib": [
+      "crib"
+    ],
+    "toys": [
+      "toy-box",
+      "play-kitchen",
+      "play-tent",
+      "building-blocks",
+      "rocking-horse",
+      "kids-table"
+    ],
+    "music": [
+      "keyboard-piano",
+      "guitar-stand",
+      "record-player",
+      "drum-kit",
+      "grand-piano",
+      "upright-piano"
+    ],
+    "laundry": [
+      "washing-machine",
+      "dryer"
+    ],
+    "bicycle": [
+      "bicycle"
+    ],
+    "easel": [
+      "easel"
+    ],
+    "telescope": [
+      "telescope"
+    ],
+    "patio-seat": [
+      "patio-set",
+      "outdoor-sofa",
+      "lounger-set",
+      "sun-lounger",
+      "bistro-table",
+      "umbrella-table",
+      "outdoor-table",
+      "picnic-table",
+      "bench"
+    ],
+    "art": [
+      "wall-art",
+      "canvas-art",
+      "framed-print",
+      "gallery-wall",
+      "triptych",
+      "wall-hanging"
+    ]
   },
   "siteItems": {
-    "patio-seat": ["loungers", "bench", "firepit", "gazebo", "hottub"],
-    "toys": ["monkeybars", "turtle-pool"]
+    "patio-seat": [
+      "loungers",
+      "bench",
+      "firepit",
+      "gazebo",
+      "hottub"
+    ],
+    "toys": [
+      "monkeybars",
+      "turtle-pool"
+    ]
   },
   "zones": {
-    "garden": ["garden-beds", "greenhouse", "bed", "planter", "flowers", "garden-fountain", "grove", "shrub"],
-    "driveway": ["driveway", "drive"],
-    "pool": ["pool", "hottub", "turtle-pool"],
-    "deck": ["deck", "porch", "patio", "terrace", "roof-terrace"]
+    "garden": [
+      "garden-beds",
+      "greenhouse",
+      "bed",
+      "planter",
+      "flowers",
+      "garden-fountain",
+      "grove",
+      "shrub"
+    ],
+    "driveway": [
+      "driveway",
+      "drive"
+    ],
+    "pool": [
+      "pool",
+      "hottub",
+      "turtle-pool"
+    ],
+    "deck": [
+      "deck",
+      "porch",
+      "patio",
+      "terrace",
+      "roof-terrace"
+    ]
   },
   "zoneRooms": {
     "deck": "terrace|deck|porch|balcony|patio"
   },
   "rooms": {
-    "entry": { "names": "entry|foyer|mudroom|porch|vestibule" },
-    "living": { "kinds": ["living", "lounge"] },
-    "kitchen": { "kinds": ["kitchen"] },
-    "dining": { "kinds": ["dining"] },
-    "office": { "kinds": ["office"] },
-    "bedroom": { "kinds": ["bedroom"] },
-    "kids": { "names": "kid|nursery|play|child|girl|boy|bunk" },
-    "garage": { "kinds": ["garage", "workshop"] },
-    "laundry": { "kinds": ["utility"], "names": "laundry|mudroom" },
-    "bath": { "kinds": ["bath"] },
-    "garden": { "zones": ["garden"] },
-    "patio": { "zones": ["deck", "pool"] },
-    "street": { "builtin": true }
+    "entry": {
+      "names": "entry|foyer|mudroom|porch|vestibule"
+    },
+    "living": {
+      "kinds": [
+        "living",
+        "lounge"
+      ]
+    },
+    "kitchen": {
+      "kinds": [
+        "kitchen"
+      ]
+    },
+    "dining": {
+      "kinds": [
+        "dining"
+      ]
+    },
+    "office": {
+      "kinds": [
+        "office"
+      ]
+    },
+    "bedroom": {
+      "kinds": [
+        "bedroom"
+      ]
+    },
+    "kids": {
+      "names": "kid|nursery|play|child|girl|boy|bunk"
+    },
+    "garage": {
+      "kinds": [
+        "garage",
+        "workshop"
+      ]
+    },
+    "laundry": {
+      "kinds": [
+        "utility"
+      ],
+      "names": "laundry|mudroom"
+    },
+    "bath": {
+      "kinds": [
+        "bath"
+      ]
+    },
+    "garden": {
+      "zones": [
+        "garden"
+      ]
+    },
+    "patio": {
+      "zones": [
+        "deck",
+        "pool"
+      ]
+    },
+    "street": {
+      "builtin": true
+    }
   },
   "kindNames": {
     "circulation": "hall|landing|passage|foyer|entry|vestibule|lobby|stair|atrium|gallery|corridor",
@@ -71,26 +256,85 @@
     "play": "playroom|kids corner|\\bplay"
   },
   "home": {
-    "couch": ["living"],
-    "tv": ["living"],
-    "fireplace": ["living", "dining"],
-    "bookshelf": ["living", "office"],
-    "fridge": ["kitchen"],
-    "range": ["kitchen"],
-    "kitchen-island": ["kitchen", "dining"],
-    "counter": ["kitchen"],
-    "dining-table": ["dining", "kitchen"],
-    "desk": ["office", "bedroom"],
-    "bed": ["bedroom"],
-    "crib": ["bedroom", "kids"],
-    "toys": ["kids", "living"],
-    "music": ["living"],
-    "laundry": ["laundry", "garage"],
-    "bicycle": ["garage", "entry"],
-    "easel": ["office", "living", "kids"],
-    "telescope": ["living", "bedroom"],
-    "patio-seat": ["patio", "garden"]
+    "couch": [
+      "living"
+    ],
+    "tv": [
+      "living"
+    ],
+    "fireplace": [
+      "living",
+      "dining"
+    ],
+    "bookshelf": [
+      "living",
+      "office"
+    ],
+    "fridge": [
+      "kitchen"
+    ],
+    "range": [
+      "kitchen"
+    ],
+    "kitchen-island": [
+      "kitchen",
+      "dining"
+    ],
+    "counter": [
+      "kitchen"
+    ],
+    "dining-table": [
+      "dining",
+      "kitchen"
+    ],
+    "desk": [
+      "office",
+      "bedroom"
+    ],
+    "bed": [
+      "bedroom"
+    ],
+    "crib": [
+      "bedroom",
+      "kids"
+    ],
+    "toys": [
+      "kids",
+      "living"
+    ],
+    "music": [
+      "living"
+    ],
+    "laundry": [
+      "laundry",
+      "garage"
+    ],
+    "bicycle": [
+      "garage",
+      "entry"
+    ],
+    "easel": [
+      "office",
+      "living",
+      "kids"
+    ],
+    "telescope": [
+      "living",
+      "bedroom"
+    ],
+    "patio-seat": [
+      "patio",
+      "garden"
+    ]
   },
-  "universal": ["street", "front-door", "core", "room", "couch", "counter", "garden"],
+  "universal": [
+    "street",
+    "front-door",
+    "core",
+    "room",
+    "couch",
+    "counter",
+    "garden"
+  ],
   "universalNote": "These resolve in all 30 homes. Every other role needs a fallback chain that ends in one of these, or the beat's house must be named in casting.json as having it. The validator fails a beat whose anchor and fallbacks all miss. `room` additionally needs anchor.room (and that room kind to exist in the house)."
 }

@@ -1,0 +1,38 @@
+{
+  "reviewDate": "2026-12-18",
+  "families": [
+    {
+      "slug": "rademaker",
+      "family": "Rademaker",
+      "house": "walkup-duplex",
+      "home": "Walk-up Duplex",
+      "stops": 27,
+      "batch": 8,
+      "status": "Queued",
+      "report": null
+    }
+  ],
+  "sourceHashes": {
+    "content/families/rademaker.json": "701379cb5f476fc333dcc672387ebd619e483ac0f2b863f4e6552853da0011c0",
+    "content/families/rademaker.bake.json": "82990662609fb8e455f8888e232a860dc9dbe9a3b0504b871a2c4e3cb0cc9c32",
+    "content/houses/walkup-duplex.json": "2143f908dbe771380449a2168cb8655bad861497670f6f561ec063754cf7df52",
+    "content/houses/walkup-duplex.plan.json": "de09dc9df8b354640f70139892287f4c766d2d9855ac0e37440d7813d8a149a2"
+  },
+  "scope": {
+    "tourStops": 27,
+    "derivedSceneScripts": 10,
+    "characterAds": 4,
+    "filmPlans": 1,
+    "mainScreenshotFrames": 54,
+    "authoredDetailPanels": 21,
+    "newVideoRenders": false
+  },
+  "snapshotHashes": {
+    "content/story/catalog-apps.json": "1ffafbe7b50d55695f7d9d4999952b567410185da39e5d55ee89d8ff36efdbee",
+    "content/story/ads.json": "6a8010b0e3eaa19ac976980fb70a23d3c1d117aa6c71d772f338ab4722d50462",
+    "scripts/film/uncloud-series.json": "17a3301a159713c5f7740c1a102ab8a210c35460cbfddd60bb3f90cce5d28391",
+    "assets/story/demos.ts": "375809fdcde48fa5af372ccb037dd0d08b09227425d6a608c49f17ecf18a3e42",
+    "scripts/copy-scenes.mts": "359e28b6ab4e33cb8ddeef76f23c70f4b42a0a7f1d0f92a68e260b863588bb61",
+    "dist/story/manifest.json": "bfff0e5e49a02de58caacc3d6604e6f4ce8467007ae92f6f90810dfd845886dd"
+  }
+}

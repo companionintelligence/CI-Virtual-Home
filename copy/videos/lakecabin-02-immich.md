@@ -8,12 +8,12 @@ Alternative to Google Photos · Shots nursery-album → nursery-lullaby
 
 ## On screen
 
-- **Hook** ✎ Where are the baby pictures?
-- **Subject** ✎ Year one
+- **Hook** ✎ A backup for the baby pictures?
+- **Subject** ✎ Year one backup
 - **Beat 1** ✎ Toys
 - **Beat 2** ✎ Nursery
 - **Beat 3** ✎ First nap
-- **Payoff** ✎ Back up the family album at home.
+- **Payoff** ✎ A photo backup for Zara’s first year.
 - **[Button](../shared.md#shop-core-dd894008)** Shop Core
 
 https://ci.computer/core
@@ -21,8 +21,8 @@ https://ci.computer/core
 ## Voiceover
 
 - **0.63s** ✎ Spot the wooden duck?
-- **2.54s** ✎ Noor switched from Google Photos to Immich.
-- **5.98s** ✎ That first nap is backed up at home.
+- **2.54s** ✎ Noor tries Immich instead of Google Photos.
+- **5.98s** ✎ A separate backup for that first nap.
 - **[9.49s](../shared.md#signoff-text)** UnCloud your life.
 
 ## Sound captions
@@ -33,8 +33,8 @@ https://ci.computer/core
 
 Draft for a cut with synthetic narration. Check the destination and voice credit against the final video.
 
-- **Post** Where are the baby pictures?
-- **Post** ✎ There’s the wooden duck, right beside Zara on her first nap. The family chose Immich over Google Photos for backups. The album lives on their Core.
+- **Post** A backup for the baby pictures?
+- **Post** ✎ The wooden duck is beside Zara in the photo of her first nap. Noor tries Immich, a Google Photos alternative, for a separate backup. Imran browses their existing monthly folders in Foldergram.
 - **[Post](../shared.md#companion-hub-lists-the-app-at-0-other-520cfa0a)** Companion Hub lists the app at $0. Other costs can apply. Check the privacy label.
 - **[Post](../shared.md#uncloud-your-life-compare-alternatives-9f5b6814)** UnCloud your life. Compare alternatives https://hub.ci.computer/store?category=alternatives
 - **Post** Try the interactive scene https://homes.ci.computer/s/immich

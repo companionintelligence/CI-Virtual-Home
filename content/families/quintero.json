@@ -8,7 +8,7 @@
     "tagline": "Two parents, two children and one Companion Core on the living room mantel.",
     "household": "young-family",
     "business": false,
-    "story": "Marisol manages a clinic office and Andres works in devops. Camila, ten, and Mateo, seven, each have a room upstairs. One Companion Core on the living room mantel serves all four.",
+    "story": "Marisol manages a clinic office and Andres works in devops. Camila, ten, and Mateo, seven, each have a room upstairs. Across their week, one Core on the living room mantel holds schoolwork, family photos and home projects.",
     "address": {
       "line": "27 Marram Lane",
       "place": "Corran Hill"
@@ -25,14 +25,8 @@
       "colour": "chart-1",
       "archetype": "organiser",
       "companion": {
-        "name": "Willow",
         "runtime": "Hermes",
         "job": "Drafts Marisol’s replies to the school and the swim club from her notes.",
-        "personality": [
-          "calm",
-          "precise",
-          "kind"
-        ],
         "voice": "v-clear-f",
         "memory": false,
         "limits": "Drafts only. Marisol reads every message and sends it herself."
@@ -47,14 +41,8 @@
       "colour": "chart-2",
       "archetype": "builder",
       "companion": {
-        "name": "Thimble",
         "runtime": "Hermes",
         "job": "Drafts Andres’s weekly change notes for the family from his short messages.",
-        "personality": [
-          "steady",
-          "dry",
-          "practical"
-        ],
         "voice": "v-steady-m",
         "memory": false,
         "limits": "Drafts only. Andres reads each note and sends it himself."
@@ -239,7 +227,7 @@
       "popup": {
         "kind": "phone",
         "title": "Pick the first agent and apps",
-        "body": "In the Companion Hub store, Marisol picks Hermes, and the family adds Yuvomi and Linkwarden. Then they walk away.",
+        "body": "Marisol picks Hermes in the Companion Hub store. The family adds Yuvomi and Linkwarden, then returns once installation finishes.",
         "note": "Installing apps uses the internet.",
         "phone": {
           "header": "Companion Hub",
@@ -270,13 +258,13 @@
         "framing": "medium"
       },
       "popup": {
-        "title": "Willow says hello",
-        "body": "Marisol messages Willow, the agent she named. Willow answers from the Core on the mantel beside her.",
+        "title": "A first reply",
+        "body": "With her chat channel paired, Marisol messages the agent. Its reply comes from the Core on the mantel.",
         "note": "Messages pass through the chat service you choose."
       },
       "say": {
         "speaker": "marisol",
-        "text": "Good morning. I am Willow. What shall we start with?"
+        "text": "Good morning, Marisol. Where shall we start?"
       },
       "film": true
     },
@@ -290,7 +278,7 @@
         "id": "ci-planning",
         "replaces": []
       },
-      "capability": "plan tasks and time blocks in one local file on your Core",
+      "capability": "plan tasks and time blocks on your Core",
       "anchor": {
         "role": "couch",
         "room": "living",
@@ -303,7 +291,7 @@
       },
       "popup": {
         "title": "Marisol blocks out her shifts",
-        "body": "On Saturday morning, from the chesterfield, Marisol blocks out her clinic shifts. Companion Planning keeps the time blocks in one local file on the Core.",
+        "body": "From the chesterfield on Saturday morning, Marisol blocks out her clinic shifts in Companion Planning. Her time blocks stay on the Core.",
         "chips": [
           "Companion Planning"
         ]
@@ -429,7 +417,7 @@
         ]
       },
       "service": "evernote",
-      "capability": "scan and file your paperwork; it reads every page, tags it and makes it searchable",
+      "capability": "make imported document scans searchable, with tags to review",
       "anchor": {
         "role": "dining-table",
         "fallback": [
@@ -445,7 +433,7 @@
       },
       "popup": {
         "title": "Searchable school forms",
-        "body": "Marisol kept school forms in Evernote. Now Paperless-ngx reads and tags the scans on her Core. She can search them from the table.",
+        "body": "Marisol imports school form scans into Paperless-ngx on the Core. She checks their labels, then searches for the form she needs.",
         "chips": [
           "Paperless-ngx",
           "alternative to Evernote"
@@ -481,7 +469,7 @@
       },
       "popup": {
         "title": "Andres explains what changed",
-        "body": "Andres sends Thimble three lines about this week’s changes to the Core. Thimble drafts a note for the family. Andres edits and sends it himself.",
+        "body": "Andres gives the agent three lines about this week’s changes to the Core. He reads its draft family note, edits it and sends it himself.",
         "chips": [
           "Hermes"
         ],
@@ -489,7 +477,7 @@
       },
       "say": {
         "speaker": "andres",
-        "text": "Plain version is here. Cut whatever reads like a pipeline."
+        "text": "Here’s the draft family note. Please read it before you send it."
       }
     },
     {
@@ -551,7 +539,7 @@
       },
       "popup": {
         "title": "A missed swim lesson, explained",
-        "body": "Marisol messages Willow about a missed swim lesson. Willow drafts the note to the coach on the Core’s local model. Marisol reads it and sends it herself.",
+        "body": "Marisol asks the agent to explain a missed swim lesson to the coach. Using the selected local model, it drafts her note. She checks and sends it.",
         "chips": [
           "Hermes"
         ],
@@ -673,7 +661,7 @@
       },
       "popup": {
         "title": "Camila maps the moon’s phases",
-        "body": "After school, Camila draws the moon’s phases in her Obsidian notes and labels each one. The notes are plain Markdown files on the Core.",
+        "body": "After school, Camila records the moon’s phases in Obsidian and labels each one. Her written notes are Markdown files on the Core.",
         "chips": [
           "Obsidian",
           "alternative to Notion"
@@ -693,7 +681,7 @@
         ]
       },
       "service": "google-photos",
-      "capability": "find photos by face, object and place, with albums built by date and location",
+      "capability": "organise imported photos in albums on your Core",
       "anchor": {
         "role": "easel",
         "fallback": [
@@ -710,7 +698,7 @@
       },
       "popup": {
         "title": "A portrait of Mateo’s dragon",
-        "body": "Mateo finishes a dragon at his easel. Marisol takes a photo, and LibrePhotos adds it to an album by date on the Core.",
+        "body": "Mateo finishes his dragon. Marisol photographs the drawing, uploads the photo to LibrePhotos on the Core and adds it to the family album.",
         "chips": [
           "LibrePhotos",
           "alternative to Google Photos"
@@ -809,7 +797,7 @@
         ]
       },
       "service": "datadog",
-      "capability": "watch your sites and services and get an alert when one goes down",
+      "capability": "monitor app availability and send alerts through a configured notification route",
       "anchor": {
         "role": "room",
         "room": "office"
@@ -820,7 +808,7 @@
       },
       "popup": {
         "title": "Andres watches the house’s apps",
-        "body": "On Sunday afternoon, Andres points Uptime Kuma at the family’s apps, and the checks run on the Core. When one stops answering, he gets an alert.",
+        "body": "On Sunday, Andres checks app monitors in Uptime Kuma on the Core. With notifications set up and tested, a failed check can trigger an alert.",
         "chips": [
           "Uptime Kuma",
           "alternative to Datadog"
@@ -910,25 +898,26 @@
       },
       "popup": {
         "title": "A family archive on the mantel",
-        "body": "Mateo’s dragon has a place in the family album. The Companion Core on the mantel holds their photos, forms and code."
+        "body": "Marisol adds the uploaded picture of Mateo’s dragon to their album. The Core on the mantel holds their photos, forms and code."
       },
       "film": true
     }
   ],
   "closing": {
-    "body": "Your family’s forms, photos, repositories and homework can live on a Companion Core at home. Browse the Companion Hub store and choose your first apps.",
+    "body": "See the Companion Core for your family’s forms, photos, schoolwork and home projects. Choose the apps that fit your household.",
     "cta": {
       "label": "See Companion Core",
       "url": "https://ci.computer/core"
     }
   },
   "notes": [
-    "The Den has a sofa, an ottoman and nesting tables but no desk: Andres works from the sofa. His den beats anchor on the Den sofa and the Den TV, with room office as the tail; his Thimble beat sits at the dining table.",
+    "The Den has a sofa, ottoman and nesting tables, but no desk. Andres works from the sofa; his family-update draft sits at the dining table. Den TV appears only in den-dns.",
     "The living chapter spans the Living Room (couch beat, chesterfield is couch nth 2 in living) and the Family Room (tv nth 0, tv-stand); the Den TV (wall-tv) is used only in den-dns.",
-    "Mateo (maker) has Jellyfin as his persona-pool app in living-film. LibrePhotos and Blockbench are signature apps outside the maker pool. Blockbench is a static web build: the beat says he saves the model himself.",
-    "No code-server, Calibre-Web, Ollama, Open WebUI or Mealie: none needs a reviewed.json entry. Open WebUI was dropped from camila-moon to keep the fleet under its app cap.",
-    "Hermes beats carry the chat-service note. One Pi-hole instance filters devices that use it for DNS. Marisol keeps her shifts in Companion Planning. The family uses Yuvomi for plans, HomeHub for shopping and monetr for the lesson fee.",
-    "Kids rooms: room kids nth 0 is the Kids Room (desk, single bed), nth 1 the Kids Bedroom (easel, house bed, toy box). Nobody is shown asleep.",
-    "The hero Core sits at the fireplace mantel in the Living Room, so the copy says mantel; casting's coreSpot says shelf."
+    "Mateo’s dragon is narrated, not an identified image on the easel. Marisol imports its photo and chooses the album. Blockbench serves a browser editor; Mateo saves his own model rather than a Core backup.",
+    "Hermes: verify both parents’ trusted messaging identities and the selected local backend. Preserve chat-service disclosures and human review/send steps; no automatic clinic, vault or repository access is claimed.",
+    "Companion Planning holds Marisol’s own time blocks; Yuvomi is for family plans, HomeHub for shopping and monetr for a recorded fee allocation. Verify the installed Planning storage format; no bank payment is claimed.",
+    "Uptime Kuma: verify monitor endpoints and the chosen notification channel, then test delivery before deployment claims. Local checks do not establish a local alert route. Pi-hole applies only to devices using it for DNS.",
+    "Kids Room: desk and single bed. Kids Bedroom: easel, house bed and toy box. The Core sits on the Living Room fireplace mantel; shelf is the hero metadata term. Nobody is shown asleep.",
+    "Verify LibrePhotos upload access, library permissions and installed album behaviour before deployment claims. Tour captions and published app screenshots do not prove these tasks ran; the parent owns derived media regeneration."
   ]
 }

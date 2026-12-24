@@ -1,0 +1,17 @@
+{
+  "embeddedScriptSyntax": "pass",
+  "embeddedJSON": "pass",
+  "canonicalDisplayName": "pass",
+  "homes": 5,
+  "levelSelectorCases": 12,
+  "roomSelectorCases": 87,
+  "relativeSvgLinks": "pass",
+  "findingRoomJump": "pass",
+  "searchAndClear": "pass",
+  "codeFilter": "pass",
+  "adjacentLevelButtons": "pass",
+  "roomPaging": "pass",
+  "printHandler": "pass",
+  "offlineNoFetch": "pass",
+  "method": "Node vm with DOM stubs; no browser/layout engine"
+}

@@ -43,8 +43,8 @@
 - **[Link](../shared.md#start-with-a78c1dbf)** Start with
 - **[Link](../shared.md#beatriz-ac8a9e87)** Beatriz
 - **Text** Charity coordinator.
-- **Text** Tuppence
-- **Text** is Beatriz’s Hermes agent. Drafts emails to the charity’s volunteers from Beatriz’s notes.
+- **[Text](../shared.md#hermes-agent-7d817284)** Hermes agent
+- **Text** . Drafts volunteer emails from the notes Beatriz supplies.
 - **Text** Drafts only. Beatriz reads and sends every message.
 - **[H3](../shared.md#rented-before-on-the-core-now-9ba6aabf)** Rented before, on the Core now
 - **[Text](../shared.md#rented-before-984cc25e)** Rented before
@@ -60,13 +60,13 @@
 - **[Link](../shared.md#planka-d750bbf1)** Planka
 - **[Link](../shared.md#wallos-f7e32d46)** Wallos
 - **[Link](../shared.md#vaultwarden-579e4d52)** VaultWarden
-- **H3** Thursday’s rota needs a volunteer
-- **Text** A volunteer drops out. Beatriz copies Thursday’s shift from her Obsidian notes into a message to Tuppence. She checks the names in the draft and sends it herself.
+- **H3** Thursday’s shift needs a volunteer
+- **Text** A volunteer drops out. Beatriz copies Thursday’s shift from Obsidian into a message for the agent. She checks the draft’s names and sends it herself.
 - **[Link](../shared.md#obsidian-9db22d41)** Obsidian
 - **[Link](../shared.md#hermes-66e0988d)** Hermes
 - **[Text](../shared.md#alternative-to-evernote-ca75ad69)** alternative to Evernote
 - **[Text](../shared.md#scripted-fd4f9ff2)** Scripted
-- **Text** Tuppence: “Draft ready. Check the names before you send it.”
+- **Text** Agent: “Draft ready. Check the names before you send it.”
 - **[Text](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** Three scans become one form
@@ -80,15 +80,17 @@
 - **[Text](../shared.md#alternative-to-trello-53846213)** alternative to Trello
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** Is the broadband worth keeping?
-- **Text** Beatriz enters the household renewals in Wallos. A reminder gives her time to decide whether to keep the broadband plan.
+- **Text** Beatriz records the household renewals in Wallos and sets a reminder for the broadband plan. She decides whether to renew.
 - **[Link](../shared.md#wallos-f7e32d46)** Wallos
 - **[Text](../shared.md#alternative-to-rocket-money-1d61c4e9)** alternative to Rocket Money
+- **Text** Reminders need a saved due date, lead time and notification method.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[Text](../shared.md#the-kitchen-c1fe1d9c)** The kitchen
 - **H3** The school sign-in joins the vault
-- **Text** The school portal wants a new sign-in. Beatriz saves it in the VaultWarden vault on the Core. Tiago finds it through the Bitwarden apps on his phone.
+- **Text** The school portal needs a new sign-in. Beatriz saves a shared household entry in VaultWarden. Tiago opens it through the Bitwarden apps on his phone.
 - **[Link](../shared.md#vaultwarden-579e4d52)** VaultWarden
 - **[Text](../shared.md#alternative-to-lastpass-02d3bdf0)** alternative to LastPass
+- **Text** Shared entries need an authorized collection and compatible clients on this server.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[Text](../shared.md#t-e632b709)** T
 - **[H2](../shared.md#tiago-cbffb8c9)** Tiago
@@ -98,8 +100,8 @@
 - **[Link](../shared.md#start-with-a78c1dbf)** Start with
 - **[Link](../shared.md#tiago-cbffb8c9)** Tiago
 - **Text** At home with Leo.
-- **Text** Dumpling
-- **Text** is Tiago’s Hermes agent. Drafts Tiago’s replies to school and playdate messages.
+- **[Text](../shared.md#hermes-agent-7d817284)** Hermes agent
+- **Text** . Drafts school and playdate replies from messages Tiago supplies.
 - **Text** Drafts only. Tiago reads and sends every reply.
 - **[H3](../shared.md#rented-before-on-the-core-now-9ba6aabf)** Rented before, on the Core now
 - **[Text](../shared.md#rented-before-984cc25e)** Rented before
@@ -139,17 +141,18 @@
 - **[Link](../shared.md#yuvomi-842e3509)** Yuvomi
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** Tiago chooses which playdate to accept
-- **Text** Two playdate invitations land for one Friday. Tiago tells Dumpling which to accept, and Dumpling drafts both replies on the Core’s local model. Tiago reads both, then sends them himself.
+- **Text** Two playdates fall on Friday. Tiago supplies the invitations and chooses one. The agent drafts both replies; Tiago checks and sends them himself.
 - **[Link](../shared.md#hermes-66e0988d)** Hermes
 - **[Text](../shared.md#scripted-fd4f9ff2)** Scripted
-- **Text** Dumpling: “Both replies are ready. Shall I make either one warmer?”
+- **Text** Agent: “Both replies are ready. Shall I make either one warmer?”
 - **[Text](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[Text](../shared.md#out-in-the-garden-6b5c7622)** Out in the garden
 - **H3** Leo spots a real snail
-- **Text** Leo spots a snail. Tiago moved their garden album from Google Photos to PhotoPrism on the Core. The snail goes beside last week’s caterpillar.
+- **Text** Leo spots a snail. Tiago photographs it and uploads the picture to their PhotoPrism garden album beside last week’s caterpillar.
 - **[Link](../shared.md#photoprism-9f06965b)** PhotoPrism
 - **[Text](../shared.md#alternative-to-google-photos-492bd6b0)** alternative to Google Photos
+- **Text** Selected pictures were imported from Google Photos and organized into this album.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[Text](../shared.md#out-in-the-garden-6b5c7622)** Out in the garden
 - **H3** Leo finds the fern a corner
@@ -188,13 +191,14 @@
 - **[Text](../shared.md#alternative-to-audible-9e4e760b)** alternative to Audible
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** A snail story in the tent
-- **Text** Leo wants to hear the story Tiago invented at breakfast. Tiago types it up. Kokoro reads it aloud from the Core as Leo plays in the tent.
+- **Text** Tiago types his breakfast snail story into Kokoro and generates the audio. He plays it on his phone while Leo enjoys the tent.
 - **[Link](../shared.md#kokoro-31ec7a4f)** Kokoro
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** More light for Leo’s puzzle
-- **Text** Leo wants more light for his puzzle. Tiago switches on the floor lamp and table lamp together with a scene in Home Assistant.
+- **Text** Leo wants more light for his puzzle. Tiago activates a Home Assistant scene for the connected floor lamp and table lamp.
 - **[Link](../shared.md#home-assistant-2a366abb)** Home Assistant
 - **[Text](../shared.md#alternative-to-google-home-ce8c64e4)** alternative to Google Home
+- **Text** Both lamps need compatible local connections and a configured scene.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[Text](../shared.md#the-living-room-82bbccbc)** The living room
 - **H3** Leo watches himself learn to walk
@@ -322,7 +326,7 @@
 - **[Link](../shared.md#next-family-540b4600)** Next family
 - **[Link](../shared.md#the-whitaker-family-d0676781)** The Whitaker family
 - **[H2](../shared.md#signoff-text)** UnCloud your life.
-- **Text** Your calendar, shopping list and sign-ins can run on a Companion Core at home. Browse the Companion Hub store for your first apps.
+- **Text** A Companion Core can host your family calendar, shopping list and shared sign-ins at home. See how it could fit your household.
 - **[Link](../shared.md#compare-alternatives)** Compare alternatives
 - **[Link](../shared.md#core-cta)** See Companion Core
 - **[Link](../shared.md#open-the-picture-at-full-size-f0d3b002)** Open the picture at full size
@@ -387,7 +391,7 @@
 - **[alt](../shared.md#obsidian-logo-9ab3e5eb)** Obsidian logo
 - **[aria-label](../shared.md#hermes-on-companion-hub-opens-in-a-new-c80a0ba2)** Hermes on Companion Hub (opens in a new tab)
 - **[alt](../shared.md#hermes-logo-e05baf22)** Hermes logo
-- **aria-label** Watch this moment, Thursday’s rota needs a volunteer
+- **aria-label** Watch this moment, Thursday’s shift needs a volunteer
 - **[aria-label](../shared.md#bentopdf-on-companion-hub-opens-in-a-n-9929f7c5)** BentoPDF on Companion Hub (opens in a new tab)
 - **[alt](../shared.md#bentopdf-logo-f43f9090)** BentoPDF logo
 - **aria-label** Watch this moment, Three scans become one form

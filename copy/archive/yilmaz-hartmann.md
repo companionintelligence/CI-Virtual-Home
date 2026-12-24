@@ -17,24 +17,18 @@ Script source `content/families-retired/yilmaz-hartmann.json`
 
 - **Work** brand designer
 
-**Lale** · OpenClaw
+**Agent** · OpenClaw
 
 - **Job** Opens Penpot in its own browser and exports the logo sizes Elif asks for.
-- **[Trait 1](../shared.md#quick-22c72aa8)** quick
-- **[Trait 2](../shared.md#bright-a87b3e34)** bright
-- **[Trait 3](../shared.md#wry-bd01051d)** wry
 - **Limits** Exports copies. Elif keeps the source files.
 
 ### Jonas · 36 · partner
 
 - **Work** web developer
 
-**Otto** · Hermes
+**Agent** · Hermes
 
 - **Job** Drafts client status notes from the commit notes Jonas texts it.
-- **[Trait 1](../shared.md#dry-b755cb24)** dry
-- **[Trait 2](../shared.md#calm-2b4b2ead)** calm
-- **[Trait 3](../shared.md#wry-bd01051d)** wry
 - **Limits** Drafts only. Jonas sends every note.
 
 ## Tour script
@@ -93,7 +87,7 @@ Script source `content/families-retired/yilmaz-hartmann.json`
 
 - **Headline** Lale says hello
 - **Caption** Elif messages the agent she named Lale. Lale answers, and the Core is running.
-- **Dialogue · Lale** Hello, Elif. I am Lale. What shall I open first?
+- **Dialogue · Agent** Hello, Elif. I am Lale. What shall I open first?
 
 ### Chapter 2
 
@@ -169,7 +163,7 @@ Script source `content/families-retired/yilmaz-hartmann.json`
 - **Caption** Elif asks Lale for the logo in four sizes. Lale opens Penpot in its own browser and exports each one. Elif keeps the source file.
 - **[Chip 1](../shared.md#penpot-3540428c)** Penpot
 - **[Chip 2](../shared.md#replaces-figma-5bf661b5)** replaces Figma
-- **Dialogue · Lale** Four sizes exported. Please check each one.
+- **Dialogue · Agent** Four sizes exported. Please check each one.
 
 #### 14 · Jonas
 
@@ -187,7 +181,7 @@ Script source `content/families-retired/yilmaz-hartmann.json`
 - **Headline** Otto drafts the client note
 - **Caption** Jonas texts Otto his commit notes. Otto drafts a status note for the client, and Jonas reads and sends it himself.
 - **[Note](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
-- **Dialogue · Otto** Here is the note as a draft. Please read it first.
+- **Dialogue · Agent** Here is the note as a draft. Please read it first.
 
 #### 16 · Jonas
 

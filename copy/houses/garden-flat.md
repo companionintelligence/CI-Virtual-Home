@@ -4,7 +4,7 @@
 
 [Play tour](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=garden-flat&family=penhallow) · [Family page](../pages/family-penhallow.md) · [Home page](../pages/homes-garden-flat.md) · [App stories](#app-stories)
 
-29 stops · 6:53 estimated. Times include the camera move. The subject is the camera target. Dialogue is marked separately.
+29 stops · 6:55 estimated. Times include the camera move. The subject is the camera target. Dialogue is marked separately.
 
 Script source `content/families/penhallow.json`
 
@@ -18,9 +18,9 @@ Script source `content/families/penhallow.json`
 - **Kitchen** ✎ A run of counters with a range, a sink and a fridge.
 - **Grandchild's Bedroom** ✎ A small desk with cube shelves beside it.
 - **Garden Terrace** ✎ A patio set and a fire bowl, with planters under string lights.
-- **morning** ✎ Wilfred starts the day with Tamarind's first read of a lease.
+- **morning** ✎ Wilfred checks a first-pass lease summary against the original.
 - **morning** ✎ Anwen lays the week's dates out by the fridge.
-- **midday** ✎ A client calls round and signs at the table.
+- **midday** ✎ A client visits and signs at the table.
 - **afternoon** ✎ Wilfred sets the bills aside on the terrace.
 - **after-school** ✎ Petra curls up at her desk with a story.
 - **weekend** ✎ The family quiz fills the living room with groans and cheers.
@@ -31,27 +31,21 @@ Script source `content/families/penhallow.json`
 ### Wilfred · 67 · grandparent
 
 - **Work** ✎ retired solicitor, still advises two clients
-- **Profile** ✎ Wilfred is a retired solicitor who still advises two clients from the Study, where the Core sits. His folders and drafts sit on the Core, and Tamarind prepares the chores he approves.
+- **Profile** ✎ Wilfred is a retired solicitor who still advises two clients from the Study, where the Core sits. He checks every draft and filed letter.
 
-**Tamarind** · OpenClaw
+**Agent** · OpenClaw
 
-- **Job** ✎ Opens Nextcloud in its own browser and files the letters Wilfred lists.
-- **[Trait 1](../shared.md#steady-57e1f047)** steady
-- **[Trait 2](../shared.md#patient-2295ff7a)** patient
-- **[Trait 3](../shared.md#practical-2e57a032)** practical
-- **Limits** ✎ Files and drafts only. Wilfred reads every page before it stands.
+- **Job** ✎ Drafts from Wilfred's connected documents and files listed letters in Nextcloud.
+- **Limits** ✎ Files and drafts only. Wilfred checks originals and every filed letter.
 
 ### Anwen · 65 · grandparent
 
 - **Work** ✎ cooks and keeps the terrace
-- **Profile** ✎ Anwen cooks for the family and keeps the terrace. Her recipes, lists and photographs sit on the Core, and Fenugreek drafts the messages she approves.
+- **Profile** ✎ Anwen cooks for the family and keeps the terrace. She plans meals, compares garden photos and reviews each message before sending it.
 
-**Fenugreek** · Hermes
+**Agent** · Hermes
 
 - **Job** ✎ Drafts the messages Anwen lists and waits for her to send them.
-- **[Trait 1](../shared.md#warm-0f0aa408)** warm
-- **[Trait 2](../shared.md#patient-2295ff7a)** patient
-- **[Trait 3](../shared.md#calm-2b4b2ead)** calm
 - **Limits** ✎ Drafts only. Anwen reads each message and sends it herself.
 
 ### Petra · 9 · child
@@ -111,111 +105,115 @@ Script source `content/families/penhallow.json`
 - **[Phone row 2](../shared.md#companion-memory-007f97ae)** Companion Memory
 - **Phone row 3** ✎ Apps: Nextcloud, KitchenOwl
 
-#### 06 · Wilfred · 0:50–1:02
+#### 06 · Wilfred · 0:50–1:00
 
 `ftue-hello` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=garden-flat&family=penhallow&beat=ftue-hello) · Camera on core · Caption at 0:50 · Film cut
 
-- **Headline** ✎ Tamarind answers from the desk
-- **Caption** ✎ Wilfred greets the agent he named Tamarind. The answer comes from the Core on the desk beside him.
+- **Headline** ✎ Wilfred chooses the first chore
+- **Caption** ✎ Wilfred greets the agent from his desk and names the first chore.
 - **[Chip 1](../shared.md#openclaw-a7b90ee8)** OpenClaw
-- **Dialogue · Tamarind** ✎ Good morning, Wilfred. Tamarind here. Where shall we start?
+- **Dialogue · Agent** ✎ Good morning, Wilfred. What would you like me to prepare?
 - **Before** ✎ Every reminder and every reply was typed by Wilfred himself, between one client call and the next.
-- **After** ✎ Tamarind runs in its own sandbox on the Core. Wilfred names the chores, and Tamarind prepares them for him to approve.
+- **After** ✎ OpenClaw runs in its own sandbox on the Core. Wilfred chooses a chore, and the agent prepares it for his review.
 - **[Step 1](../shared.md#pick-openclaw-in-the-companion-hub-sto-5776bacf)** Pick OpenClaw in the Companion Hub store
-- **[Step 2](../shared.md#give-the-agent-a-name-69a2f5a7)** Give the agent a name
-- **[Step 3](../shared.md#say-hello-and-name-the-first-chore-5f90e527)** Say hello and name the first chore
+- **Step 2** ✎ Choose a chore for the agent
+- **Step 3** ✎ Review what it prepares
 - **[Fact](../shared.md#openclaw-is-an-agent-with-its-own-brow-c6d43da2)** OpenClaw is an agent with its own browser, running in its own sandbox on your Core.
 
 ### Chapter 2
 
 - **Chapter title** ✎ Wilfred's study
 
-#### 07 · Wilfred · 1:02–1:17
+#### 07 · Wilfred · 1:00–1:16
 
-`study-summary` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=garden-flat&family=penhallow&beat=study-summary) · Camera on core · Caption at 1:03 · Arrives at 1:03
+`study-summary` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=garden-flat&family=penhallow&beat=study-summary) · Camera on core · Caption at 1:01 · Arrives at 1:01
 
 - **Headline** ✎ Wilfred checks the lease summary
-- **Caption** ✎ Tamarind drafts a summary from the lease folder Wilfred connected to Companion Memory. Wilfred checks each point against the original lease.
+- **Caption** ✎ Using his chosen local model, the agent drafts from the lease Wilfred connected to Companion Memory. Wilfred checks every point against the original.
 - **[Chip 1](../shared.md#companion-memory-007f97ae)** Companion Memory
-- **Dialogue · Tamarind** ✎ Here is the summary. Please check it against the lease before you rely on it.
+- **Dialogue · Agent** ✎ Here is the summary. Please check it against the lease before you rely on it.
 - **Before** ✎ A new lease meant reading every page before Wilfred could judge what it said.
-- **After** ✎ Tamarind drafts a summary on the Core from the folder in Companion Memory. Wilfred reads the lease itself and corrects the draft.
-- **Step 1** ✎ Connect the lease folder to Companion Memory
-- **Step 2** ✎ Ask Tamarind for a first-pass summary
-- **Step 3** ✎ Check each point against the lease
-- **Fact** ✎ Companion Memory gives OpenClaw and Hermes individual context from what you connect, and nothing is connected by default.
+- **After** ✎ Using Wilfred's chosen local model, the agent drafts from his connected lease. Wilfred checks the original and corrects the summary.
+- **Step 1** ✎ Connect Wilfred's lease documents to Companion Memory
+- **Step 2** ✎ Request a first-pass summary with his chosen local model
+- **Step 3** ✎ Check each point against the original lease
+- **Fact** ✎ Companion Memory supplies context from connected documents to authorized agents. Nothing is connected by default.
 
-#### 08 · Wilfred · 1:17–1:29
+#### 08 · Wilfred · 1:16–1:27
 
-`study-folders` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=garden-flat&family=penhallow&beat=study-folders) · Camera on room · Caption at 1:20 · Arrives at 1:20 · Office
+`study-folders` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=garden-flat&family=penhallow&beat=study-folders) · Camera on room · Caption at 1:18 · Arrives at 1:19 · Office
 
 - **Headline** ✎ Two clients, two folders
-- **Caption** ✎ When the firm's shared drive closed, Wilfred kept his two clients' folders in Nextcloud. Tamarind files the scanned letters, and Wilfred checks each one.
+- **Caption** ✎ When the firm's shared drive closed, Wilfred kept his two clients' folders in Nextcloud. The agent files listed letters; Wilfred checks each one.
+- **Note** ✎ Requires Wilfred's authorized browser access to the client folders.
 - **[Chip 1](../shared.md#nextcloud-337128aa)** Nextcloud
 - **[Chip 2](../shared.md#alternative-to-onedrive-8fa0a970)** alternative to OneDrive
 - **Before** ✎ Wilfred's client folders lived in a OneDrive the firm ran, and the drive closed when he retired.
-- **After** ✎ Nextcloud keeps one folder per client on the Core. Tamarind files each scanned letter, and Wilfred opens it before it stays.
-- **[Step 1](../shared.md#create-a-folder-for-each-client-e38f4c37)** Create a folder for each client
-- **Step 2** ✎ Tell Tamarind which letters to file
-- **Step 3** ✎ Check each filed letter
-- **[Fact](../shared.md#nextcloud-keeps-your-files-calendar-an-3b754d31)** Nextcloud keeps your files, calendar and contacts on your own Core, synced to your devices.
+- **After** ✎ Nextcloud holds one folder per client. Through Wilfred's authorized browser session, the agent files the letters he lists; Wilfred checks every result.
+- **Step 1** ✎ Create a folder for each client
+- **Step 2** ✎ List the letters for the agent to file
+- **Step 3** ✎ Open and check each filed letter
+- **Fact** ✎ Nextcloud stores files on the Core and can sync them to connected devices.
 
-#### 09 · Wilfred · 1:29–1:38
+#### 09 · Wilfred · 1:27–1:40
 
-`study-backup` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=garden-flat&family=penhallow&beat=study-backup) · Camera on ladder shelf · Caption at 1:30 · Arrives at 1:30 · Office
+`study-backup` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=garden-flat&family=penhallow&beat=study-backup) · Camera on ladder shelf · Caption at 1:28 · Arrives at 1:29 · Office
 
 - **Headline** ✎ A backup on the study shelf
-- **Caption** ✎ Duplicati encrypts the client folders before copying them to a local USB drive. Wilfred keeps the drive on the study shelf.
+- **Caption** ✎ With the backup job configured, Duplicati encrypts the client folders and copies them to a USB drive. Wilfred keeps it on the study shelf.
+- **Note** ✎ Client folders and USB destination need access setup; choose backup encryption.
 - **[Chip 1](../shared.md#duplicati-def890a2)** Duplicati
 - **[Chip 2](../shared.md#alternative-to-carbonite-183ad62a)** alternative to Carbonite
 - **Before** ✎ Wilfred's client folders were copied to Carbonite, and the copy sat out of his sight.
-- **After** ✎ Duplicati encrypts the folders and copies them to a local USB drive. Wilfred keeps the drive on the Study shelf.
-- **Step 1** ✎ Choose the client folders
-- **Step 2** ✎ Pick the USB drive as the destination
-- **Step 3** ✎ Look at the drive each Friday
-- **[Fact](../shared.md#duplicati-backs-up-your-files-with-enc-b34ba5be)** Duplicati backs up your files with encryption before they leave your Core.
+- **After** ✎ With folder and USB access configured, Duplicati runs Wilfred's encrypted backup. He checks the result and restores a file before shelving the drive.
+- **Step 1** ✎ Choose accessible client folders and enable backup encryption
+- **Step 2** ✎ Select the accessible USB destination
+- **Step 3** ✎ Check the completed backup and restore a file
+- **Fact** ✎ Duplicati can encrypt backup jobs. Folder access and destinations need configuration; its settings encryption alone does not configure a backup.
 
 ### Chapter 3
 
 - **Chapter title** ✎ Petra's room
 
-#### 10 · Petra · 1:38–1:52
+#### 10 · Petra · 1:40–1:54
 
-`kids-reader` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=garden-flat&family=penhallow&beat=kids-reader) · Camera on kids desk · Caption at 1:43 · Arrives at 1:43 · Kids · Film cut
+`kids-reader` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=garden-flat&family=penhallow&beat=kids-reader) · Camera on kids desk · Caption at 1:45 · Arrives at 1:46 · Kids · Film cut
 
 - **Headline** ✎ One more chapter for Petra
-- **Caption** ✎ Petra used Apple Books on one tablet. Now she opens a book from the family’s Core in Koodo Reader and turns on read-aloud.
+- **Caption** ✎ Petra opens a family ebook in Koodo Reader's connected library on the Core. She chooses a reading voice and listens to another chapter.
+- **Note** ✎ Requires a connected Core data source and a supported reading voice.
 - **[Chip 1](../shared.md#koodo-reader-d473d3e0)** Koodo Reader
 - **[Chip 2](../shared.md#alternative-to-apple-books-7c863a32)** alternative to Apple Books
 - **Before** ✎ Petra's picture books lived in Apple Books, on one tablet.
-- **After** ✎ Koodo Reader opens the family's own ebooks in a browser, with notes, highlights and read-aloud. The library sits on the Core.
-- **Step 1** ✎ Open Koodo Reader in a browser
-- **Step 2** ✎ Pick the book
-- **Step 3** ✎ Turn on read-aloud
-- **Fact** ✎ Koodo Reader reads ebooks in your browser, with notes, highlights and text-to-speech, and your library lives on your Core.
+- **After** ✎ Koodo Reader opens the family's ebooks from its connected Core library. Petra chooses a supported voice for read-aloud.
+- **Step 1** ✎ Connect Koodo Reader to the Core's ebook data source
+- **Step 2** ✎ Pick a family ebook
+- **Step 3** ✎ Choose an available voice and start read-aloud
+- **Fact** ✎ Koodo Reader supports server-connected libraries and read-aloud. Books need a working data-source connection; voices can use local or online services.
 
-#### 11 · Petra · 1:52–2:04
+#### 11 · Petra · 1:54–2:07
 
-`kids-record` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=garden-flat&family=penhallow&beat=kids-record) · Camera on kids desk · Caption at 1:53 · Arrives at 1:53 · Kids
+`kids-record` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=garden-flat&family=penhallow&beat=kids-record) · Camera on kids desk · Caption at 1:55 · Arrives at 1:56 · Kids
 
 - **Headline** ✎ Petra cuts out a cough
-- **Caption** ✎ Petra records her own story on the tablet. She trims the cough at the start in AudioMass and saves the edited file to her folder on the Core.
+- **Caption** ✎ Petra records her story on the tablet and trims a cough in AudioMass. She exports the edit, then saves it to her chosen folder.
+- **Note** ✎ AudioMass exports in the browser; saving to a Core folder is a separate step.
 - **[Chip 1](../shared.md#audiomass-1ea23e04)** AudioMass
 - **[Chip 2](../shared.md#alternative-to-twistedwave-ff1da698)** alternative to TwistedWave
 - **Before** ✎ Petra's first recordings were TwistedWave files on Wilfred's old laptop.
-- **After** ✎ AudioMass opens in a browser tab served from the Core. Petra cuts, fades and exports, and the file goes where she chooses.
-- **Step 1** ✎ Open the recording in AudioMass
+- **After** ✎ AudioMass edits the recording in Petra's browser. She exports the result, then saves it to her chosen folder.
+- **Step 1** ✎ Open Petra's recording in AudioMass
 - **Step 2** ✎ Cut the cough at the start
-- **Step 3** ✎ Export to her folder on the Core
-- **[Fact](../shared.md#audiomass-edits-audio-in-a-browser-tab-575432cd)** AudioMass edits audio in a browser tab: cut, fade, normalise and export.
+- **Step 3** ✎ Export, then save the file to her chosen folder
+- **Fact** ✎ AudioMass cuts, fades and exports audio in the browser. Saving an export to a Core folder requires a separate file transfer.
 
 ### Chapter 4
 
 - **Chapter title** ✎ The round table
 
-#### 12 · Wilfred · 2:04–2:28
+#### 12 · Wilfred · 2:07–2:31
 
-`dining-merge` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=garden-flat&family=penhallow&beat=dining-merge) · Camera on round dining table · Caption at 2:18 · Arrives at 2:18 · Film cut
+`dining-merge` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=garden-flat&family=penhallow&beat=dining-merge) · Camera on round dining table · Caption at 2:21 · Arrives at 2:22 · Film cut
 
 - **Headline** ✎ Anwen adds to Wilfred’s outline
 - **Caption** ✎ At the round table, Wilfred outlines his law society talk in CryptPad. Anwen reads along on her tablet and adds a line to the same document.
@@ -228,9 +226,9 @@ Script source `content/families/penhallow.json`
 - **Step 3** ✎ Share the pad with Anwen on the home Wi-Fi
 - **[Fact](../shared.md#cryptpad-lets-you-write-draw-and-plan-c1fc8971)** CryptPad lets you write, draw and plan together.
 
-#### 13 · Wilfred · 2:28–2:42
+#### 13 · Wilfred · 2:31–2:45
 
-`dining-sign` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=garden-flat&family=penhallow&beat=dining-sign) · Camera on round dining table · Caption at 2:33 · Arrives at 2:33
+`dining-sign` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=garden-flat&family=penhallow&beat=dining-sign) · Camera on round dining table · Caption at 2:37 · Arrives at 2:37
 
 - **Headline** ✎ Wilfred passes the tablet
 - **Caption** ✎ Wilfred opens the engagement letter in Docuseal and passes his tablet across the round table. His client signs, then Wilfred files her copy.
@@ -247,9 +245,9 @@ Script source `content/families/penhallow.json`
 
 - **[Chapter title](../shared.md#the-living-room-82bbccbc)** The living room
 
-#### 14 · Wilfred · 2:42–2:57
+#### 14 · Wilfred · 2:45–3:00
 
-`living-note` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=garden-flat&family=penhallow&beat=living-note) · Camera on sofa · Caption at 2:47 · Arrives at 2:48
+`living-note` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=garden-flat&family=penhallow&beat=living-note) · Camera on sofa · Caption at 2:50 · Arrives at 2:51
 
 - **Headline** ✎ A password to share once
 - **Caption** ✎ Wilfred makes a one-time link in Cryptgeon and passes his tablet to his client. She reads the password. The link expires after that one use.
@@ -262,9 +260,9 @@ Script source `content/families/penhallow.json`
 - **Step 3** ✎ Let the note destroy itself
 - **[Fact](../shared.md#cryptgeon-sends-a-note-or-file-as-a-on-d8764d67)** Cryptgeon sends a note or file as a one-time link that destroys itself after it is read.
 
-#### 15 · Petra · 2:57–3:20
+#### 15 · Petra · 3:00–3:23
 
-`living-quiz` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=garden-flat&family=penhallow&beat=living-quiz) · Camera on sofa · Caption at 3:11 · Arrives at 3:11
+`living-quiz` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=garden-flat&family=penhallow&beat=living-quiz) · Camera on sofa · Caption at 3:14 · Arrives at 3:14
 
 - **Headline** ✎ Petra writes the family quiz
 - **Caption** ✎ Petra types the questions for the family quiz into Razzia. Wilfred and Anwen answer from the sofa, and Wilfred gets one wrong on purpose.
@@ -276,25 +274,25 @@ Script source `content/families/penhallow.json`
 - **Step 3** ✎ Start the quiz for the family
 - **[Fact](../shared.md#razzia-runs-a-quiz-night-for-a-small-g-8ee735cb)** Razzia runs a quiz night for a small group on your own Core.
 
-#### 16 · Family · 3:20–3:33
+#### 16 · Family · 3:23–3:36
 
-`living-dns` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=garden-flat&family=penhallow&beat=living-dns) · Camera on tv stand · Caption at 3:23 · Arrives at 3:24
+`living-dns` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=garden-flat&family=penhallow&beat=living-dns) · Camera on tv stand · Caption at 3:26 · Arrives at 3:27
 
 - **Headline** ✎ A fox by the planters
 - **Caption** ✎ Over morning tea, the family watches a clip from the terrace camera. Frigate saved it on the Core. A fox noses around the planters.
-- **Note** ✎ Frigate needs IP cameras, which are not part of the Core.
+- **Note** ✎ Frigate needs a configured IP camera; cameras aren't included with the Core.
 - **[Chip 1](../shared.md#frigate-744634a2)** Frigate
 - **[Chip 2](../shared.md#alternative-to-nest-cam-b8ffc878)** alternative to Nest Cam
 - **Before** ✎ The terrace had no camera of its own, and the fox was known only by what it left in the planters.
-- **After** ✎ Frigate stores the clips on the Core and tags the ones where something moved, so Anwen can watch the fox in the morning.
-- **Step 1** ✎ Point Frigate at the terrace camera
-- **Step 2** ✎ Let it keep a clip when something moves
+- **After** ✎ With recording enabled, Frigate keeps the terrace clips on the Core. Over morning tea, the family spots the fox by the planters.
+- **Step 1** ✎ Connect the compatible terrace camera to Frigate
+- **Step 2** ✎ Enable recording for movement at the planters
 - **Step 3** ✎ Watch the morning's clips over tea
 - **Fact** ✎ Frigate is a local video recorder with object detection for your IP cameras.
 
-#### 17 · Anwen · 3:33–3:44
+#### 17 · Anwen · 3:36–3:47
 
-`living-listen` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=garden-flat&family=penhallow&beat=living-listen) · Camera on fireplace · Caption at 3:36 · Arrives at 3:36
+`living-listen` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=garden-flat&family=penhallow&beat=living-listen) · Camera on fireplace · Caption at 3:39 · Arrives at 3:39
 
 - **Headline** ✎ Anwen maps the family’s flights
 - **Caption** ✎ By the fireplace, Anwen adds the autumn flight to Wales in AirTrail. She opens the map to see it alongside earlier flights.
@@ -307,9 +305,9 @@ Script source `content/families/penhallow.json`
 - **Step 3** ✎ Look back at the trips before it
 - **Fact** ✎ AirTrail logs your flights and shows your whole travel history on a world map.
 
-#### 18 · Family · 3:44–3:55
+#### 18 · Family · 3:47–3:58
 
-`living-pair` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=garden-flat&family=penhallow&beat=living-pair) · Camera on room · Caption at 3:46 · Arrives at 3:47 · Living
+`living-pair` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=garden-flat&family=penhallow&beat=living-pair) · Camera on room · Caption at 3:49 · Arrives at 3:50 · Living
 
 - **Headline** ✎ Petra’s school trip photo
 - **Caption** ✎ The family uses PairDrop to send a school trip photo from Anwen’s phone to Wilfred’s tablet. Both devices are on the home Wi-Fi.
@@ -317,7 +315,7 @@ Script source `content/families/penhallow.json`
 - **[Chip 2](../shared.md#alternative-to-airdrop-a70343ba)** alternative to AirDrop
 - **Before** ✎ Photos moved between the family's devices with AirDrop, one device at a time.
 - **After** ✎ PairDrop sends files between phones, tablets and laptops on the same Wi-Fi, in a browser tab on each.
-- **Step 1** ✎ Open PairDrop on both devices
+- **[Step 1](../shared.md#open-pairdrop-on-both-devices-a018a5e0)** Open PairDrop on both devices
 - **Step 2** ✎ Pick the photo
 - **Step 3** ✎ Send it to the other device
 - **[Fact](../shared.md#pairdrop-sends-files-between-phones-an-ea99bc16)** PairDrop sends files between phones and laptops on the same Wi-Fi.
@@ -326,9 +324,9 @@ Script source `content/families/penhallow.json`
 
 - **[Chapter title](../shared.md#the-kitchen-c1fe1d9c)** The kitchen
 
-#### 19 · Anwen · 3:55–4:08
+#### 19 · Anwen · 3:58–4:11
 
-`kitchen-list` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=garden-flat&family=penhallow&beat=kitchen-list) · Camera on counter run · Caption at 4:01 · Arrives at 4:02
+`kitchen-list` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=garden-flat&family=penhallow&beat=kitchen-list) · Camera on counter run · Caption at 4:04 · Arrives at 4:05
 
 - **Headline** ✎ One list for the whole week
 - **Caption** ✎ Anwen plans the week's dinners in KitchenOwl. Wilfred and Petra add to the same shopping list from the sofa.
@@ -338,91 +336,94 @@ Script source `content/families/penhallow.json`
 - **Step 1** ✎ Plan the week's dinners
 - **Step 2** ✎ Add what the pantry lacks
 - **Step 3** ✎ Let the others add to the list
-- **[Fact](../shared.md#kitchenowl-is-a-shared-grocery-list-re-130a644d)** KitchenOwl is a shared grocery list, recipe book, meal planner and expense tracker for the household.
+- **Fact** ✎ KitchenOwl is a shared grocery list, recipe book, meal planner and expense tracker for the household.
 
-#### 20 · Anwen · 4:08–4:20
+#### 20 · Anwen · 4:11–4:23
 
-`kitchen-recipes` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=garden-flat&family=penhallow&beat=kitchen-recipes) · Camera on range · Caption at 4:12 · Arrives at 4:12 · Film cut
+`kitchen-recipes` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=garden-flat&family=penhallow&beat=kitchen-recipes) · Camera on range · Caption at 4:15 · Arrives at 4:15 · Film cut
 
 - **Headline** ✎ What can Anwen make with rhubarb?
 - **Caption** ✎ Anwen links recipes to ingredients in her Logseq notebook. At the range, she searches for rhubarb and finds her pudding recipes.
+- **Note** ✎ The graph's storage location depends on Anwen's client setup.
 - **[Chip 1](../shared.md#logseq-56b4324f)** Logseq
 - **[Chip 2](../shared.md#alternative-to-notion-a122890a)** alternative to Notion
 - **Before** ✎ Anwen's recipes were scattered across a Notion page, a few texts and a card box.
-- **After** ✎ Logseq writes each recipe as a Markdown page on the Core, with links between the pages and a daily journal.
-- **Step 1** ✎ Start a page for the stew
+- **After** ✎ Anwen links recipe pages to ingredient notes in Logseq. Searching rhubarb brings her pudding recipes together.
+- **Step 1** ✎ Start a page for the pudding
 - **Step 2** ✎ Link the ingredients on the page
-- **Step 3** ✎ Search an ingredient to find the dishes
-- **[Fact](../shared.md#logseq-lets-you-write-notes-and-a-dail-25c8c0c2)** Logseq lets you write notes and a daily journal in plain Markdown files.
+- **Step 3** ✎ Search rhubarb to find her pudding recipes
+- **Fact** ✎ Logseq links notes and supports a daily journal. File format and storage location depend on the graph and client in use.
 
-#### 21 · Anwen · 4:20–4:38
+#### 21 · Anwen · 4:23–4:40
 
-`kitchen-text` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=garden-flat&family=penhallow&beat=kitchen-text) · Camera on counter run · Caption at 4:23 · Arrives at 4:23
+`kitchen-text` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=garden-flat&family=penhallow&beat=kitchen-text) · Camera on counter run · Caption at 4:26 · Arrives at 4:26
 
-- **Headline** ✎ Fenugreek drafts the invitation
-- **Caption** ✎ Fenugreek drafts a message inviting the neighbours to Saturday's plant swap on the terrace. Anwen reads it, changes a word and sends it herself.
+- **Headline** ✎ Anwen checks the invitation
+- **Caption** ✎ Using Anwen's details, the agent drafts Saturday's plant-swap invitation for the neighbors. Anwen reads it, changes a word and sends it herself.
 - **[Note](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
 - **[Chip 1](../shared.md#hermes-66e0988d)** Hermes
-- **Dialogue · Fenugreek** ✎ Here is a draft for the neighbours. Please read it before you send it.
+- **Dialogue · Agent** ✎ Here is a draft for the neighbors. Please read it before you send it.
 - **Before** ✎ Every invitation was typed out by hand on Anwen's phone.
-- **After** ✎ Fenugreek runs in a sandbox on the Core and replies through the messaging app Anwen picked. Those messages travel through that chat service.
-- **Step 1** ✎ Ask Fenugreek for a draft
-- **Step 2** ✎ Read it and change a word
-- **Step 3** ✎ Send it herself
-- **[Fact](../shared.md#hermes-runs-in-its-own-sandbox-on-your-09c550c2)** Hermes runs in its own sandbox on your Core and talks to you through the messaging platform you pick.
+- **After** ✎ Hermes drafts from the details Anwen supplies through her chosen chat app. She checks the invitation and sends it; messages travel through that service.
+- **Step 1** ✎ Supply the plant-swap details for a draft
+- **Step 2** ✎ Read the invitation and change a word
+- **Step 3** ✎ Send the invitation herself
+- **Fact** ✎ Hermes runs on the Core and can draft through configured messaging channels. Messages use the selected chat service.
 
-#### 22 · Anwen · 4:38–4:50
+#### 22 · Anwen · 4:40–4:53
 
-`kitchen-schedule` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=garden-flat&family=penhallow&beat=kitchen-schedule) · Camera on fridge · Caption at 4:41 · Arrives at 4:42
+`kitchen-schedule` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=garden-flat&family=penhallow&beat=kitchen-schedule) · Camera on fridge · Caption at 4:44 · Arrives at 4:44
 
 - **Headline** ✎ The school run joins the calendar
-- **Caption** ✎ Anwen puts the school run, the dentist and the plant swap on one calendar in Baikal. Wilfred's phone shows the same week.
+- **Caption** ✎ Anwen adds the school run, dentist and plant swap in her calendar app synced through Baikal. Wilfred's phone shows the same week.
+- **Note** ✎ Both phones need compatible calendar clients connected to the same Baikal calendar.
 - **[Chip 1](../shared.md#baikal-80f2c434)** Baikal
 - **[Chip 2](../shared.md#alternative-to-google-calendar-6ba3f604)** alternative to Google Calendar
 - **Before** ✎ Anwen kept the family's dates in Google Calendar and copied them to Wilfred by hand.
-- **After** ✎ Baikal is a small CalDAV and CardDAV server on the Core. The phones read the one family calendar from it.
-- **Step 1** ✎ Add the Core's calendar to each phone
+- **After** ✎ Baikal hosts the family calendar on the Core. Anwen and Wilfred's connected calendar apps show the same dates.
+- **Step 1** ✎ Connect both calendar apps to the Core's shared calendar
 - **Step 2** ✎ Enter the school run and the dentist
-- **Step 3** ✎ Let Wilfred's phone read the same week
-- **[Fact](../shared.md#baikal-is-a-small-caldav-and-carddav-s-df88e52f)** Baikal is a small CalDAV and CardDAV server for your calendars and contacts.
+- **Step 3** ✎ Check that both phones show the same week
+- **Fact** ✎ Baikal is a CalDAV and CardDAV server. Compatible calendar and contacts apps connect to its calendars and address books.
 
-#### 23 · Family · 4:50–5:02
+#### 23 · Family · 4:53–5:05
 
-`kitchen-receipt` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=garden-flat&family=penhallow&beat=kitchen-receipt) · Camera on sink run · Caption at 4:53 · Arrives at 4:54
+`kitchen-receipt` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=garden-flat&family=penhallow&beat=kitchen-receipt) · Camera on sink run · Caption at 4:56 · Arrives at 4:57
 
 - **Headline** ✎ The kitchen password note comes down
-- **Caption** ✎ The family moves the Wi-Fi password and energy account details into VaultWarden on the Core. The handwritten note by the fridge comes down.
+- **Caption** ✎ The family shares Wi-Fi and energy account passwords through a VaultWarden collection on the Core. The note by the fridge comes down.
+- **Note** ✎ Grant both vault accounts access; connect compatible clients to the Core's vault server.
 - **[Chip 1](../shared.md#vaultwarden-579e4d52)** VaultWarden
 - **[Chip 2](../shared.md#alternative-to-lastpass-02d3bdf0)** alternative to LastPass
 - **Before** ✎ The passwords lived on a note by the fridge and in a LastPass account that only Wilfred understood.
-- **After** ✎ VaultWarden keeps each password in a vault on the Core, and Wilfred and Anwen both open it from their phones.
-- **Step 1** ✎ Move each password into the vault
-- **Step 2** ✎ Add the vault to both phones
-- **Step 3** ✎ Take the note off the fridge
-- **Fact** ✎ VaultWarden stores every password in a vault you host.
+- **After** ✎ VaultWarden keeps shared household entries on the Core. Wilfred and Anwen sign in with their vault accounts, each granted access to the collection.
+- **Step 1** ✎ Connect compatible clients to the Core's vault server
+- **Step 2** ✎ Share household entries in a collection with both accounts
+- **Step 3** ✎ Check access before removing the fridge note
+- **Fact** ✎ VaultWarden serves compatible password-manager clients. Shared collections grant chosen accounts access to selected entries; a personal vault is not automatically shared.
 
 ### Chapter 7
 
 - **[Chapter title](../shared.md#out-on-the-terrace-c3441297)** Out on the terrace
 
-#### 24 · Anwen · 5:02–5:27
+#### 24 · Anwen · 5:05–5:31
 
-`terrace-seasons` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=garden-flat&family=penhallow&beat=terrace-seasons) · Camera on bed · Caption at 5:18 · Arrives at 5:19 · Film cut
+`terrace-seasons` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=garden-flat&family=penhallow&beat=terrace-seasons) · Camera on bed · Caption at 5:22 · Arrives at 5:22 · Film cut
 
 - **Headline** ✎ Three springs in the herb garden
-- **Caption** ✎ Each April, Anwen takes a picture of the same patch of thyme. She compares three years of growth in LibrePhotos albums organised by date.
+- **Caption** ✎ Each April, Anwen takes a picture of the same patch of thyme. She compares three years of growth in LibrePhotos albums organized by date.
 - **[Chip 1](../shared.md#librephotos-76dd3f37)** LibrePhotos
 - **[Chip 2](../shared.md#alternative-to-icloud-photos-b84c99ac)** alternative to iCloud Photos
 - **Before** ✎ The planter's pictures were in iCloud Photos, mixed with everything else on Anwen's phone.
-- **After** ✎ LibrePhotos keeps the photos on the Core and builds albums by date and place. Anwen opens the April album and finds all three years side by side.
+- **After** ✎ Anwen adds the terrace photos to LibrePhotos on the Core. She selects April pictures across three years and compares the thyme's growth.
 - **Step 1** ✎ Add the photos to LibrePhotos
-- **Step 2** ✎ Open the album sorted by date
+- **Step 2** ✎ Select April photos from all three years
 - **Step 3** ✎ Compare the thyme year by year
 - **Fact** ✎ LibrePhotos finds photos by face, object and place, with albums built by date and location.
 
-#### 25 · Anwen · 5:27–5:40
+#### 25 · Anwen · 5:31–5:43
 
-`terrace-music` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=garden-flat&family=penhallow&beat=terrace-music) · Camera on patio · Caption at 5:30 · Arrives at 5:31
+`terrace-music` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=garden-flat&family=penhallow&beat=terrace-music) · Camera on patio · Caption at 5:33 · Arrives at 5:34
 
 - **Headline** ✎ Sunday lunch on the terrace
 - **Caption** ✎ Anwen picks songs from her own collection for Sunday lunch. On the terrace, she opens a browser and streams them from the Core with mStream.
@@ -435,24 +436,25 @@ Script source `content/families/penhallow.json`
 - **Step 3** ✎ Play it in a browser on the terrace
 - **[Fact](../shared.md#mstream-streams-your-own-music-from-yo-1664d59b)** mStream streams your own music from your Core to a browser or an app.
 
-#### 26 · Anwen · 5:40–5:55
+#### 26 · Anwen · 5:43–5:57
 
-`terrace-rota` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=garden-flat&family=penhallow&beat=terrace-rota) · Camera on planter · Caption at 5:45 · Arrives at 5:46
+`terrace-rota` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=garden-flat&family=penhallow&beat=terrace-rota) · Camera on planter · Caption at 5:48 · Arrives at 5:49
 
 - **Headline** ✎ Whose turn to water the pots?
-- **Caption** ✎ Anwen checks the rota in Donetick. After watering the pots, Wilfred taps the tag on the can with his phone to mark the job done.
+- **Caption** ✎ Anwen checks the rota in Donetick. After watering, Wilfred taps the can's configured task tag with his compatible phone to mark it done.
+- **Note** ✎ Requires a programmed NFC task tag, a compatible phone and access to Donetick.
 - **[Chip 1](../shared.md#donetick-51d1f15f)** Donetick
 - **[Chip 2](../shared.md#alternative-to-tody-077bc7e9)** alternative to Tody
 - **Before** ✎ Anwen's chores were in Tody, and the terrace jobs lived on a chart nobody updated.
-- **After** ✎ Donetick assigns each job and its turn on the Core, and a tag on the can marks it done.
-- **Step 1** ✎ Add the terrace jobs and who has them
-- **Step 2** ✎ Stick a tag on the watering can
-- **Step 3** ✎ Tap it to mark the job done
-- **Fact** ✎ Donetick assigns and tracks household chores and recurring tasks, with NFC tag completion.
+- **After** ✎ Donetick tracks turns for the terrace jobs. After watering, Wilfred scans the configured task tag with a compatible phone to record completion.
+- **Step 1** ✎ Assign the terrace jobs and their turns
+- **Step 2** ✎ Program the can's NFC tag with the watering task link
+- **Step 3** ✎ Scan with a compatible phone and check completion
+- **Fact** ✎ Donetick supports recurring chores and NFC completion. Tags need a configured task action and a compatible phone with server access.
 
-#### 27 · Wilfred · 5:55–6:18
+#### 27 · Wilfred · 5:57–6:21
 
-`terrace-sources` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=garden-flat&family=penhallow&beat=terrace-sources) · Camera on bench · Caption at 6:09 · Arrives at 6:09
+`terrace-sources` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=garden-flat&family=penhallow&beat=terrace-sources) · Camera on bench · Caption at 6:11 · Arrives at 6:12
 
 - **Headline** ✎ Wilfred plans for the boiler service
 - **Caption** ✎ On the terrace bench, Wilfred checks when the boiler service and water bill are due. He uses monetr on the Core to budget for both.
@@ -465,9 +467,9 @@ Script source `content/families/penhallow.json`
 - **Step 3** ✎ Check the plan before a bill falls due
 - **Fact** ✎ monetr budgets around recurring expenses by setting money aside for upcoming bills and goals.
 
-#### 28 · Petra · 6:18–6:37
+#### 28 · Petra · 6:21–6:39
 
-`terrace-sketch` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=garden-flat&family=penhallow&beat=terrace-sketch) · Camera on bed · Caption at 6:29 · Arrives at 6:30
+`terrace-sketch` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=garden-flat&family=penhallow&beat=terrace-sketch) · Camera on bed · Caption at 6:32 · Arrives at 6:32
 
 - **Headline** ✎ Petra sketches next year’s garden
 - **Caption** ✎ Petra draws the beds and paths on an Excalidraw whiteboard. Anwen adds the herbs she wants to grow beside the terrace.
@@ -484,16 +486,16 @@ Script source `content/families/penhallow.json`
 
 - **[Chapter title](../shared.md#your-turn-f2d14573)** Your turn
 
-#### 29 · Family · 6:37–6:53
+#### 29 · Family · 6:39–6:55
 
-`outro-street` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=garden-flat&family=penhallow&beat=outro-street) · Camera on street · Caption at 6:46 · Arrives at 6:46 · Film cut
+`outro-street` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=garden-flat&family=penhallow&beat=outro-street) · Camera on street · Caption at 6:48 · Arrives at 6:48 · Film cut
 
 - **Headline** ✎ From the study to the terrace
 - **Caption** ✎ Wilfred’s talk, Petra’s books and three springs of garden pictures all share the Companion Core in the study.
 
 ## Closing
 
-- **Closing line** ✎ Your letters, recipes and family photographs can sit on a Companion Core at home. Browse the Companion Hub store and pick your first apps.
+- **Closing line** ✎ Your family has letters to file, recipes to find and photographs to keep. See how a Companion Core could help.
 - **[Button](../shared.md#core-cta)** See Companion Core
 
 https://ci.computer/core
@@ -502,12 +504,12 @@ https://ci.computer/core
 
 - 0:00 · Stop 03 · Petra switches on the Core
 - 0:09 · Stop 04 · Anwen joins from her phone
-- 0:17 · Stop 06 · Tamarind answers from the desk
-- 0:29 · Stop 10 · One more chapter for Petra
-- 0:40 · Stop 12 · Anwen adds to Wilfred’s outline
-- 0:52 · Stop 20 · What can Anwen make with rhubarb?
-- 1:02 · Stop 24 · Three springs in the herb garden
-- 1:12 · Stop 29 · From the study to the terrace
+- 0:17 · Stop 06 · Wilfred chooses the first chore
+- 0:27 · Stop 10 · One more chapter for Petra
+- 0:38 · Stop 12 · Anwen adds to Wilfred’s outline
+- 0:50 · Stop 20 · What can Anwen make with rhubarb?
+- 1:00 · Stop 24 · Three springs in the herb garden
+- 1:10 · Stop 29 · From the study to the terrace
 
 ## Social videos
 
@@ -518,7 +520,10 @@ Current short scripts from the tour. Previously rendered videos may have differe
 15.9s · kids-reader
 
 - **Hook** One more chapter for Petra
-- **Caption 1** Petra used Apple Books on one tablet. Now she opens a book from the family’s Core in Koodo Reader and turns on read-aloud.
+- **Caption 1** Petra opens a family ebook in Koodo Reader's connected library on the Core. She chooses a reading voice and listens to another chapter.
+- **Note 1** Requires a connected Core data source and a supported reading voice.
+- **[Caption 1 chip](../shared.md#koodo-reader-d473d3e0)** Koodo Reader
+- **[Caption 1 chip](../shared.md#alternative-to-apple-books-7c863a32)** alternative to Apple Books
 - **[Chip](../shared.md#koodo-reader-d473d3e0)** Koodo Reader
 - **[Chip](../shared.md#alternative-to-apple-books-7c863a32)** alternative to Apple Books
 - **[End card](../shared.md#buy-companion-core-93138143)** Buy Companion Core
@@ -536,6 +541,8 @@ ci.computer/core
 
 - **Hook** Anwen adds to Wilfred’s outline
 - **Caption 1** At the round table, Wilfred outlines his law society talk in CryptPad. Anwen reads along on her tablet and adds a line to the same document.
+- **[Caption 1 chip](../shared.md#cryptpad-ecf0baa8)** CryptPad
+- **[Caption 1 chip](../shared.md#alternative-to-microsoft-office-0bca5616)** alternative to Microsoft Office
 - **[Chip](../shared.md#cryptpad-ecf0baa8)** CryptPad
 - **[Chip](../shared.md#alternative-to-microsoft-office-0bca5616)** alternative to Microsoft Office
 - **[End card](../shared.md#download-companion-9135e363)** Download Companion
@@ -553,6 +560,9 @@ ci.computer/download
 
 - **Hook** What can Anwen make with rhubarb?
 - **Caption 1** Anwen links recipes to ingredients in her Logseq notebook. At the range, she searches for rhubarb and finds her pudding recipes.
+- **Note 1** The graph's storage location depends on Anwen's client setup.
+- **[Caption 1 chip](../shared.md#logseq-56b4324f)** Logseq
+- **[Caption 1 chip](../shared.md#alternative-to-notion-a122890a)** alternative to Notion
 - **[Chip](../shared.md#logseq-56b4324f)** Logseq
 - **[Chip](../shared.md#alternative-to-notion-a122890a)** alternative to Notion
 - **[End card](../shared.md#buy-companion-core-93138143)** Buy Companion Core
@@ -569,7 +579,9 @@ ci.computer/core
 16.3s · terrace-seasons
 
 - **Hook** Three springs in the herb garden
-- **Caption 1** Each April, Anwen takes a picture of the same patch of thyme. She compares three years of growth in LibrePhotos albums organised by date.
+- **Caption 1** Each April, Anwen takes a picture of the same patch of thyme. She compares three years of growth in LibrePhotos albums organized by date.
+- **[Caption 1 chip](../shared.md#librephotos-76dd3f37)** LibrePhotos
+- **[Caption 1 chip](../shared.md#alternative-to-icloud-photos-b84c99ac)** alternative to iCloud Photos
 - **[Chip](../shared.md#librephotos-76dd3f37)** LibrePhotos
 - **[Chip](../shared.md#alternative-to-icloud-photos-b84c99ac)** alternative to iCloud Photos
 - **[End card](../shared.md#download-companion-9135e363)** Download Companion
@@ -583,10 +595,11 @@ ci.computer/download
 
 ### penhallow-scene-05-study-summary
 
-15.1s · study-summary
+15.9s · study-summary
 
 - **Hook** Wilfred checks the lease summary
-- **Caption 1** Tamarind drafts a summary from the lease folder Wilfred connected to Companion Memory. Wilfred checks each point against the original lease.
+- **Caption 1** Using his chosen local model, the agent drafts from the lease Wilfred connected to Companion Memory. Wilfred checks every point against the original.
+- **[Caption 1 chip](../shared.md#companion-memory-007f97ae)** Companion Memory
 - **[Chip](../shared.md#companion-memory-007f97ae)** Companion Memory
 - **[End card](../shared.md#buy-companion-core-93138143)** Buy Companion Core
 
@@ -599,10 +612,13 @@ ci.computer/core
 
 ### penhallow-scene-06-study-folders
 
-16.3s · study-folders
+15.9s · study-folders
 
 - **Hook** Two clients, two folders
-- **Caption 1** When the firm's shared drive closed, Wilfred kept his two clients' folders in Nextcloud. Tamarind files the scanned letters, and Wilfred checks each one.
+- **Caption 1** When the firm's shared drive closed, Wilfred kept his two clients' folders in Nextcloud. The agent files listed letters; Wilfred checks each one.
+- **Note 1** Requires Wilfred's authorized browser access to the client folders.
+- **[Caption 1 chip](../shared.md#nextcloud-337128aa)** Nextcloud
+- **[Caption 1 chip](../shared.md#alternative-to-onedrive-8fa0a970)** alternative to OneDrive
 - **[Chip](../shared.md#nextcloud-337128aa)** Nextcloud
 - **[Chip](../shared.md#alternative-to-onedrive-8fa0a970)** alternative to OneDrive
 - **[End card](../shared.md#download-companion-9135e363)** Download Companion
@@ -617,10 +633,13 @@ ci.computer/download
 
 ### penhallow-scene-07-study-backup
 
-15.1s · study-backup
+16.3s · study-backup
 
 - **Hook** A backup on the study shelf
-- **Caption 1** Duplicati encrypts the client folders before copying them to a local USB drive. Wilfred keeps the drive on the study shelf.
+- **Caption 1** With the backup job configured, Duplicati encrypts the client folders and copies them to a USB drive. Wilfred keeps it on the study shelf.
+- **Note 1** Client folders and USB destination need access setup; choose backup encryption.
+- **[Caption 1 chip](../shared.md#duplicati-def890a2)** Duplicati
+- **[Caption 1 chip](../shared.md#alternative-to-carbonite-183ad62a)** alternative to Carbonite
 - **[Chip](../shared.md#duplicati-def890a2)** Duplicati
 - **[Chip](../shared.md#alternative-to-carbonite-183ad62a)** alternative to Carbonite
 - **[End card](../shared.md#buy-companion-core-93138143)** Buy Companion Core
@@ -634,10 +653,13 @@ ci.computer/core
 
 ### penhallow-scene-08-kids-record
 
-17.9s · kids-record
+16.3s · kids-record
 
 - **Hook** Petra cuts out a cough
-- **Caption 1** Petra records her own story on the tablet. She trims the cough at the start in AudioMass and saves the edited file to her folder on the Core.
+- **Caption 1** Petra records her story on the tablet and trims a cough in AudioMass. She exports the edit, then saves it to her chosen folder.
+- **Note 1** AudioMass exports in the browser; saving to a Core folder is a separate step.
+- **[Caption 1 chip](../shared.md#audiomass-1ea23e04)** AudioMass
+- **[Caption 1 chip](../shared.md#alternative-to-twistedwave-ff1da698)** alternative to TwistedWave
 - **[Chip](../shared.md#audiomass-1ea23e04)** AudioMass
 - **[Chip](../shared.md#alternative-to-twistedwave-ff1da698)** alternative to TwistedWave
 - **[End card](../shared.md#download-companion-9135e363)** Download Companion
@@ -655,6 +677,8 @@ ci.computer/download
 
 - **Hook** Wilfred passes the tablet
 - **Caption 1** Wilfred opens the engagement letter in Docuseal and passes his tablet across the round table. His client signs, then Wilfred files her copy.
+- **[Caption 1 chip](../shared.md#docuseal-b09d2d6a)** Docuseal
+- **[Caption 1 chip](../shared.md#alternative-to-docusign-0213f724)** alternative to DocuSign
 - **[Chip](../shared.md#docuseal-b09d2d6a)** Docuseal
 - **[Chip](../shared.md#alternative-to-docusign-0213f724)** alternative to DocuSign
 - **[End card](../shared.md#buy-companion-core-93138143)** Buy Companion Core
@@ -672,6 +696,8 @@ ci.computer/core
 
 - **Hook** A password to share once
 - **Caption 1** Wilfred makes a one-time link in Cryptgeon and passes his tablet to his client. She reads the password. The link expires after that one use.
+- **[Caption 1 chip](../shared.md#cryptgeon-009fb4d2)** Cryptgeon
+- **[Caption 1 chip](../shared.md#alternative-to-privnote-ca7e5d41)** alternative to Privnote
 - **[Chip](../shared.md#cryptgeon-009fb4d2)** Cryptgeon
 - **[Chip](../shared.md#alternative-to-privnote-ca7e5d41)** alternative to Privnote
 - **[End card](../shared.md#download-companion-9135e363)** Download Companion
@@ -708,6 +734,7 @@ kitchen-recipes · 15.066666666666666s
 
 - **Hook** What can Anwen make with rhubarb?
 - **Caption 1** Anwen links recipes to ingredients in her Logseq notebook. At the range, she searches for rhubarb and finds her pudding recipes.
+- **On-card note** The graph's storage location depends on Anwen's client setup.
 - **[Chip](../shared.md#logseq-56b4324f)** Logseq
 - **[Chip](../shared.md#alternative-to-notion-a122890a)** alternative to Notion
 - **[Button](../shared.md#core-cta)** See Companion Core
@@ -724,7 +751,8 @@ https://ci.computer/core
 kids-reader · 15.866666666666667s
 
 - **Hook** One more chapter for Petra
-- **Caption 1** Petra used Apple Books on one tablet. Now she opens a book from the family’s Core in Koodo Reader and turns on read-aloud.
+- **Caption 1** Petra opens a family ebook in Koodo Reader's connected library on the Core. She chooses a reading voice and listens to another chapter.
+- **On-card note** Requires a connected Core data source and a supported reading voice.
 - **[Chip](../shared.md#koodo-reader-d473d3e0)** Koodo Reader
 - **[Chip](../shared.md#alternative-to-apple-books-7c863a32)** alternative to Apple Books
 - **[Button](../shared.md#core-cta)** See Companion Core

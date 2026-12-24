@@ -1,0 +1,166 @@
+{
+  "basis": "Same historical comparison used for the first review packet: modeled indoor room rectangles at the NAHB 2024 survey ratio. Union rectangles per level to avoid double counts; exclude garages and exterior rooms. Rounded to USD 10,000. Not a current quote, property value, household income or fixed narrative fact. Land, local conditions and unmodeled space are excluded.",
+  "benchmark": {
+    "constructionUSD": 428215,
+    "finishedSqFt": 2647,
+    "year": 2024,
+    "source": "https://www.nahb.org/-/media/NAHB/news-and-economics/docs/housing-economics-plus/special-studies/2025/special-study-cost-of-constructing-a-home-2024-january-2025.pdf"
+  },
+  "homes": [
+    {
+      "slug": "brennan-hollin",
+      "house": "bgfamily",
+      "surname": "Brennan",
+      "stops": 26,
+      "interiorAreaM2": 256.35,
+      "interiorAreaSqFt": 2759,
+      "illustrative2024ConstructionUSD": 450000,
+      "includedRooms": [
+        "l1/Sunroom Lounge",
+        "l1/Entry Hall",
+        "l1/Picture Window Bay",
+        "l1/Living Room",
+        "l1/Family Corner",
+        "l1/Dining",
+        "l1/Kitchen",
+        "l1/Stair Hall",
+        "l1/Laundry",
+        "l1/Bathroom",
+        "l1/Study",
+        "l2/Family Bathroom",
+        "l2/Primary Bedroom",
+        "l2/Nursery",
+        "l2/Kids Room",
+        "l2/Upper Hall",
+        "l2/Front Study",
+        "l2/Upper Landing"
+      ],
+      "excludedRooms": [
+        "l1/Porch"
+      ]
+    },
+    {
+      "slug": "brennan-merrow",
+      "house": "familyhouse-nora",
+      "surname": "Brennan",
+      "stops": 28,
+      "interiorAreaM2": 293.67,
+      "interiorAreaSqFt": 3161,
+      "illustrative2024ConstructionUSD": 510000,
+      "includedRooms": [
+        "l0/Laundry",
+        "l0/Craft Room",
+        "l0/Den",
+        "l0/Playroom",
+        "l1/Foyer",
+        "l1/Living Room",
+        "l1/Nook",
+        "l1/Kitchen & Dining",
+        "l1/Pantry",
+        "l1/Hall",
+        "l1/Primary Bedroom",
+        "l1/Walk-in Closet",
+        "l1/Ensuite",
+        "l1/Bath",
+        "l1/Kids Bedroom"
+      ],
+      "excludedRooms": [
+        "l0/Garage",
+        "l1/Terrace",
+        "l1/Loggia"
+      ]
+    },
+    {
+      "slug": "adeniran",
+      "house": "asymmetry",
+      "surname": "Adeniran",
+      "stops": 24,
+      "interiorAreaM2": 409.36,
+      "interiorAreaSqFt": 4406,
+      "illustrative2024ConstructionUSD": 710000,
+      "includedRooms": [
+        "l1/Lower Hall",
+        "l1/Bar Lounge",
+        "l1/Wine Cellar",
+        "l1/Laundry",
+        "l1/Spa & Gym",
+        "l2/Entry",
+        "l2/Stair Hall",
+        "l2/Kitchen",
+        "l2/Dining",
+        "l2/Entry Passage",
+        "l2/Living",
+        "l2/Green Bedroom",
+        "l2/Bay Alcoves",
+        "l3/Upper Landing",
+        "l3/Primary Bedroom",
+        "l3/Stair Landing",
+        "l3/Primary Bath",
+        "l3/Upper Hall",
+        "l3/Window Seat",
+        "l4/Loft Bedroom",
+        "l4/Loft Ensuite"
+      ],
+      "excludedRooms": [
+        "l1/Garage"
+      ]
+    },
+    {
+      "slug": "kovacs",
+      "house": "mediterranean",
+      "surname": "Kovacs",
+      "stops": 24,
+      "interiorAreaM2": 396.8,
+      "interiorAreaSqFt": 4271,
+      "illustrative2024ConstructionUSD": 690000,
+      "includedRooms": [
+        "l1/Stair Hall",
+        "l1/TV Room",
+        "l1/Dining Room",
+        "l1/Salon",
+        "l1/Games Den",
+        "l1/Pantry",
+        "l1/Kitchen",
+        "l1/Scullery",
+        "l1/Guest Bedroom",
+        "l1/Guest Bath",
+        "l2/Upper Landing",
+        "l2/Upper Hall",
+        "l2/West Bedroom",
+        "l2/East Bedroom",
+        "l2/Primary Suite",
+        "l2/Primary Bath"
+      ],
+      "excludedRooms": [
+        "l1/Street Gate"
+      ]
+    },
+    {
+      "slug": "haddad",
+      "house": "epiphany",
+      "surname": "Haddad",
+      "stops": 25,
+      "interiorAreaM2": 282.4,
+      "interiorAreaSqFt": 3040,
+      "illustrative2024ConstructionUSD": 490000,
+      "includedRooms": [
+        "l1/Foyer",
+        "l1/Stair Hall",
+        "l1/Hall",
+        "l1/Bath",
+        "l1/Dining Room",
+        "l1/Kitchen",
+        "l1/Den",
+        "l1/Bedroom",
+        "l1/Lounge",
+        "l1/Link Hall",
+        "l2/Stair Gallery",
+        "l2/Bedroom Two",
+        "l2/Primary Suite"
+      ],
+      "excludedRooms": [
+        "l1/Garage"
+      ]
+    }
+  ]
+}

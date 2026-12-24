@@ -17,24 +17,18 @@ Script source `content/families-retired/nowak-pillai.json`
 
 - **Work** runs a small tutoring practice
 
-**Pia** · Hermes
+**Agent** · Hermes
 
 - **Job** Drafts lesson plans and parent updates from notes Kasia texts it.
-- **[Trait 1](../shared.md#precise-704a1142)** precise
-- **[Trait 2](../shared.md#organized-94fe812e)** organized
-- **[Trait 3](../shared.md#kind-0b27c158)** kind
 - **Limits** Drafts only. Kasia reviews and sends each one.
 
 ### Arun · 37 · parent
 
 - **Work** project manager, hybrid
 
-**Sethu** · OpenClaw
+**Agent** · OpenClaw
 
 - **Job** Opens Yuvomi in its own browser and adds the week's chores and meals.
-- **[Trait 1](../shared.md#curious-a9e7a8af)** curious
-- **[Trait 2](../shared.md#gentle-dca13388)** gentle
-- **[Trait 3](../shared.md#bright-a87b3e34)** bright
 - **Limits** Adds nothing without Arun's yes.
 
 ### Ila · 3 · child
@@ -103,7 +97,7 @@ Script source `content/families-retired/nowak-pillai.json`
 - **Headline** Pia says hello
 - **Caption** Kasia sends the first message to the agent she named Pia. Pia answers, and the Core is running.
 - **[Note](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
-- **Dialogue · Pia** Hello, Kasia. I am Pia. Where would you like to start?
+- **Dialogue · Agent** Hello, Kasia. I am Pia. Where would you like to start?
 
 ### Chapter 2
 
@@ -188,7 +182,7 @@ Script source `content/families-retired/nowak-pillai.json`
 
 - **Headline** Pia drafts, Kasia sends
 - **Caption** After the last lesson, Kasia texts Pia her notes. Pia drafts each family's update, and Kasia sends it herself.
-- **Dialogue · Pia** Here are the drafts. Please read each one before you send it.
+- **Dialogue · Agent** Here are the drafts. Please read each one before you send it.
 
 #### 15 · Kasia
 

@@ -8,7 +8,7 @@
     "tagline": "Two studies, a wisteria porch and one Companion Core.",
     "household": "older-kids",
     "business": true,
-    "story": "Sally runs her consultancy from the Front Study, and John writes code in the Study, where the Core sits. Steve plays in the living room, and Jean works at her desk upstairs. One Companion Core serves all four.",
+    "story": "Sally runs her consultancy in the Front Study, while John writes code downstairs beside the Core. Steve plays in the living room. Jean uses the shared upstairs work area and the glass lounge. One Companion Core serves all four.",
     "address": {
       "line": "7 Tarnside Lane",
       "place": "Hollin Cross"
@@ -102,20 +102,14 @@
       "colour": "chart-1",
       "archetype": "organiser",
       "companion": {
-        "name": "Juniper",
         "runtime": "OpenClaw",
-        "job": "Opens Twenty in its own browser and adds the follow-ups Sally lists.",
-        "personality": [
-          "precise",
-          "brisk",
-          "organised"
-        ],
+        "job": "Prepares Twenty follow-up text from Sally’s notes in its browser for her review.",
         "voice": "v-clear-f",
         "memory": false,
-        "limits": "Drafts only. Sally reads every entry before it stands."
+        "limits": "Prepares text only. Sally checks every entry before saving it."
       },
       "profile": {
-        "bio": "Sally runs a small consultancy from the Front Study and starts most days with a run from the front door. Her client records and papers sit on the Core, and Juniper drafts the chores she approves."
+        "bio": "Sally runs her consultancy from the Front Study and starts most days with a run. Her agent prepares follow-up text from her notes. She checks each entry before saving it with her client records on the Core."
       }
     },
     {
@@ -127,20 +121,14 @@
       "colour": "chart-2",
       "archetype": "builder",
       "companion": {
-        "name": "Quill",
         "runtime": "OpenClaw",
-        "job": "Opens Forgejo in its own browser and files the issues John lists.",
-        "personality": [
-          "dry",
-          "calm",
-          "wry"
-        ],
+        "job": "Prepares Forgejo issue text from John’s test notes in its browser for his review.",
         "voice": "v-deep-m",
         "memory": false,
-        "limits": "Files issues only. John reads each one before it stands."
+        "limits": "Prepares issue text only. John checks each issue before saving it."
       },
       "profile": {
-        "bio": "John writes software from the Study, where the Core sits. His editor and repositories run on the Core, and Quill files the issues he lists."
+        "bio": "John writes software in the downstairs Study, where his editor and repositories run on the Core. His agent prepares issue text from his test notes. John checks each issue before saving it."
       }
     },
     {
@@ -164,7 +152,7 @@
       "colour": "chart-4",
       "archetype": "learner",
       "profile": {
-        "bio": "Jean studies at her desk and designs in the glass lounge. Her notes are plain files on the Core, and she writes her own quiz questions."
+        "bio": "Jean teaches piano and performs at local events, with Friday’s recital coming up. She studies in the shared upstairs work area and designs in the glass lounge. Her notes stay on the Core, and she writes her own quiz questions."
       }
     }
   ],
@@ -332,7 +320,7 @@
       "popup": {
         "kind": "phone",
         "title": "Two agents, two apps to start",
-        "body": "In the Companion Hub store, Sally and John each pick an OpenClaw agent, naming them Juniper and Quill. The family adds Yuvomi and LibreOffice, then walks away.",
+        "body": "In the Companion Hub store, two agents join the family’s tools. Yuvomi and LibreOffice are the first apps to install.",
         "note": "Installing apps uses the internet.",
         "phone": {
           "header": "Companion Hub",
@@ -366,22 +354,22 @@
         "from": "front"
       },
       "popup": {
-        "title": "Juniper answers from downstairs",
-        "body": "Sally greets Juniper, the agent the family named. The answer comes from the Core in the Study downstairs."
+        "title": "A first greeting from downstairs",
+        "body": "Sally greets her agent. Its reply comes from the Core in the Study downstairs."
       },
       "detail": {
         "before": "Sally typed every reminder and every reply herself, between client calls.",
-        "after": "Juniper runs in its own sandbox on the Core. Sally names the chores, and Juniper prepares them for her to approve.",
+        "after": "The agent runs in its own sandbox on the Core. Sally lists a task and checks the proposed text before saving.",
         "steps": [
           "Pick OpenClaw in the Companion Hub store",
-          "Give the agent a name",
-          "Say hello and name the first chore"
+          "List the first task",
+          "Review the proposed text before saving"
         ],
         "fact": "OpenClaw is an agent with its own browser, running in its own sandbox on your Core."
       },
       "say": {
         "speaker": "sally",
-        "text": "Good morning, Sally. Juniper here. What first?"
+        "text": "Good morning, Sally. What would you like to prepare?"
       }
     },
     {
@@ -397,7 +385,7 @@
           "GeForce Now"
         ]
       },
-      "capability": "run Steam on your Core and play it in a browser on a screen in the house",
+      "capability": "run Steam on your Core and stream a session to a compatible browser at home",
       "anchor": {
         "role": "tv",
         "fallback": [
@@ -413,7 +401,7 @@
       },
       "popup": {
         "title": "Steve’s game on the TV",
-        "body": "Steve signs into Steam to play a game he owns. Steam Headless runs it on the Core downstairs. Steve plays in the TV’s browser.",
+        "body": "With a compatible TV browser, Steve can stream an owned game through Steam Headless. The Core runs the session downstairs.",
         "chips": [
           "Steam Headless",
           "alternative to GeForce Now"
@@ -422,13 +410,13 @@
       },
       "detail": {
         "before": "GeForce Now ran each of Steve's sessions on its own servers and streamed it to the screen he played on.",
-        "after": "Steam Headless runs the session on the Core in the Study. Valve keeps the account and the library, and the TV shows the stream in a browser.",
+        "after": "Steam Headless can stream a session from the Core to a compatible TV browser. Steve’s account and library remain with Valve.",
         "steps": [
           "Sign in with his own Valve account",
-          "Start the session on the Core",
-          "Play in a browser on the TV"
+          "Start a compatible game on the Core",
+          "Play through a compatible TV browser at home"
         ],
-        "fact": "Steam Headless runs Steam on your Core and plays it in a browser on a screen in the house."
+        "fact": "Steam Headless runs Steam on the Core and streams a session to a compatible browser."
       },
       "service": "geforce-now"
     },
@@ -565,13 +553,13 @@
       },
       "detail": {
         "before": "Three years of Jean's school notes lived as pages inside Notion.",
-        "after": "Obsidian runs in a browser session on the Core. Her notes are plain Markdown files in a folder, and any text editor opens them.",
+        "after": "Jean opens her exported notes in a browser session on the Core. The Markdown files remain readable in other text editors.",
         "steps": [
-          "Move the notes into the vault folder",
-          "Open the vault in Obsidian",
-          "Find a note from the first year"
+          "Export selected notes as Markdown",
+          "Check the files and attachments",
+          "Open the vault in Obsidian"
         ],
-        "fact": "Obsidian is a note app in your browser. Your notes stay as local Markdown files."
+        "fact": "The packaged Obsidian app opens in a browser session. Notes stay as Markdown files on the Core."
       },
       "service": "notion"
     },
@@ -642,7 +630,7 @@
       },
       "popup": {
         "title": "John's college band plays at lunch",
-        "body": "Steve finds his dad's old demo disc. He streams a copy from the Core through mStream in the kitchen. John hears it from the study.",
+        "body": "Steve finds his dad’s old demo disc. He streams a ripped copy through mStream in the kitchen. John hears it from the study.",
         "chips": [
           "mStream",
           "alternative to Apple Music"
@@ -704,7 +692,7 @@
       },
       "detail": {
         "before": "In Microsoft Office, Sally's proposal was a file on one machine, mailed to herself to finish on the other.",
-        "after": "LibreOffice opens the proposal in her browser at either desk. One file sits on the Core, so there is one version to edit.",
+        "after": "Sally opens the proposal in a browser session at either desk. One file stays on the Core, ready for her next edit.",
         "steps": [
           "Draft the proposal in Writer",
           "Set the fees in Calc",
@@ -753,7 +741,7 @@
       },
       "popup": {
         "title": "Three follow-ups after a client call",
-        "body": "Juniper drafts three follow-ups from Sally’s list in Twenty. Sally reads each one before keeping it in the client’s record on the Core.",
+        "body": "The agent prepares three follow-ups from Sally’s notes. Sally checks each before saving it in Twenty with the client record.",
         "chips": [
           "Twenty",
           "alternative to Salesforce"
@@ -761,17 +749,17 @@
       },
       "detail": {
         "before": "After each call, Sally typed the follow-ups into a Salesforce record by hand.",
-        "after": "Juniper opens Twenty in its own browser and drafts the follow-ups from Sally's list. Sally reads each before it stands, and the record stays on the Core.",
+        "after": "Her agent prepares follow-up text from Sally’s notes. She checks each entry before saving it in Twenty on the Core.",
         "steps": [
           "List the follow-ups after the call",
-          "Juniper adds each to the client's record",
-          "Read every entry before it stands"
+          "Ask the agent to prepare the wording",
+          "Check each entry before saving in Twenty"
         ],
         "fact": "Twenty keeps customers, deals and custom fields in a CRM you host yourself."
       },
       "say": {
         "speaker": "sally",
-        "text": "Drafted. Please read each first."
+        "text": "Three follow-ups are ready to review before you save them."
       },
       "service": "salesforce"
     },
@@ -787,7 +775,7 @@
           "Zapier"
         ]
       },
-      "capability": "connect your apps with workflows, with the data staying on your Core",
+      "capability": "build workflows that run on your Core",
       "anchor": {
         "role": "desk",
         "room": "office",
@@ -811,21 +799,22 @@
       },
       "popup": {
         "title": "Sally’s checklist for new clients",
-        "body": "Sally turns her new-client checklist into an n8n workflow on the Core. She starts it herself each time a client joins.",
+        "body": "Sally starts her new-client checklist in n8n on the Core. She checks each result before moving on.",
         "chips": [
           "n8n",
           "alternative to Zapier"
-        ]
+        ],
+        "note": "Connected services may send data outside the Core."
       },
       "detail": {
         "before": "Sally ran the new-client checklist by hand, and the steps she had automated ran through Zapier.",
-        "after": "n8n runs the same steps as one workflow on the Core.",
+        "after": "Sally builds and tests her checklist in n8n, then starts it for each new client. She checks every result.",
         "steps": [
-          "Sally builds the workflow once",
-          "Sally starts it for a new client",
-          "Check that every step ran"
+          "Build and test the checklist workflow",
+          "Start it when a new client joins",
+          "Check each result before continuing"
         ],
-        "fact": "n8n connects your apps with workflows, with the data staying on your Core."
+        "fact": "n8n lets you build workflows that run on your Core."
       },
       "service": "zapier"
     },
@@ -841,7 +830,7 @@
           "Rocket Money"
         ]
       },
-      "capability": "track every subscription you pay for and get a reminder before it renews",
+      "capability": "track subscriptions and upcoming payments, with reminders once notifications are configured",
       "anchor": {
         "role": "bookshelf",
         "room": "office",
@@ -865,7 +854,7 @@
       },
       "popup": {
         "title": "Sally nearly misses a domain renewal",
-        "body": "A domain renewal nearly slips past Sally, so she lists every tool her practice still pays for. Wallos holds the list and reminds her before each renewal.",
+        "body": "A domain renewal nearly slips past Sally. She lists the practice’s paid tools in Wallos and checks the upcoming dates.",
         "chips": [
           "Wallos",
           "alternative to Rocket Money"
@@ -874,13 +863,13 @@
       },
       "detail": {
         "before": "Sally's renewals were tracked in Rocket Money, one more service on the list.",
-        "after": "The list of renewals sits in Wallos on the Core, with a reminder before each one. The tools Sally has not moved yet stay on it.",
+        "after": "Wallos keeps Sally’s renewal dates on the Core. She checks upcoming payments and can set reminders once notifications are configured.",
         "steps": [
-          "List every tool the practice still pays for",
-          "Add each renewal date",
-          "Read the reminders before they fall due"
+          "List the tools the practice still pays for",
+          "Add renewal dates and check upcoming payments",
+          "Set reminders after configuring notifications"
         ],
-        "fact": "Wallos tracks every subscription you pay for and reminds you before it renews."
+        "fact": "Wallos tracks subscriptions and upcoming payments, with reminders available once notifications are configured."
       },
       "service": "rocket-money"
     },
@@ -920,13 +909,13 @@
       },
       "detail": {
         "before": "A photo the portal refused went to an online compressor, which meant uploading it to another website.",
-        "after": "In the browser, from the Core, Mazanoke resizes and compresses the photos. Nothing is uploaded.",
+        "after": "Mazanoke processes photos in Jean’s browser without uploading them for compression. She sends the smaller copies to the school portal herself.",
         "steps": [
           "Drop the photos into Mazanoke",
           "Pick the smaller size",
           "Send the small copies to the school portal"
         ],
-        "fact": "Mazanoke resizes and compresses images in the browser. Nothing is uploaded."
+        "fact": "Mazanoke resizes and compresses images in the browser without uploading them for processing."
       }
     },
     {
@@ -996,7 +985,7 @@
       },
       "popup": {
         "title": "Why two welcome notes?",
-        "body": "Sally tests her enquiry form and gets two welcome notes. Quill drafts three issues in Forgejo from John’s notes. John checks each and corrects the second title.",
+        "body": "John’s agent prepares three issues from his test notes. John corrects the second title before saving them in Forgejo. The duplicate welcome note needs fixing.",
         "chips": [
           "Forgejo",
           "alternative to GitHub"
@@ -1004,17 +993,17 @@
       },
       "detail": {
         "before": "After each test of Sally’s form, John typed the faults into GitHub one by one.",
-        "after": "Quill drafts issues from John’s test notes in Forgejo on the Core. John checks that the second one says which message arrived twice.",
+        "after": "The agent prepares issue text from John’s test notes. John corrects the second title to identify the duplicate message, then saves the issues in Forgejo.",
         "steps": [
           "Send a test enquiry to the practice",
-          "Ask Quill to file the faults in Forgejo",
-          "Check the issues against the messages Sally received"
+          "Ask the agent to prepare issue text",
+          "Check each issue before saving in Forgejo"
         ],
         "fact": "Forgejo hosts your own Git repositories, issues and pull requests on your Core."
       },
       "say": {
         "speaker": "john",
-        "text": "Three issues are drafted. Please read each before it stands."
+        "text": "Three issues are ready. Please check the wording before you save them."
       },
       "service": "github"
     },
@@ -1183,7 +1172,7 @@
       },
       "popup": {
         "title": "A parcel behind the hydrangea",
-        "body": "John checks the porch footage in Frigate on the Core. The courier left a neighbour’s parcel behind the hydrangea. John walks it over.",
+        "body": "John checks Frigate footage from the family’s separately configured porch camera. A neighbour’s parcel is behind the hydrangea. He walks it over.",
         "chips": [
           "Frigate",
           "alternative to Ring"
@@ -1192,13 +1181,13 @@
       },
       "detail": {
         "before": "A missing parcel meant opening the Ring app and hunting for the clip.",
-        "after": "Frigate records John's own camera to the Core and marks what it detects, so the clip is there to open.",
+        "after": "Frigate stores footage from the separately configured porch camera on the Core. John opens the clip and checks where the parcel was left.",
         "steps": [
           "Open the clip from the porch camera",
           "Spot the parcel by the picket fence",
           "Walk it across the lane"
         ],
-        "fact": "Frigate is a local video recorder with object detection for your IP cameras. The video stays on your Core."
+        "fact": "Frigate records compatible IP camera footage locally and can detect objects. Cameras need separate setup."
       },
       "service": "ring"
     },
@@ -1279,7 +1268,7 @@
       },
       "popup": {
         "title": "Sally checks her day rate",
-        "body": "On the patio, Sally checks the quarter’s figures in Grist. She can copy the whole file, including her Python formula for day rates.",
+        "body": "On the patio, Sally checks the quarter’s figures in Grist. She can download the whole tracker, including her Python day-rate formula.",
         "chips": [
           "Grist",
           "alternative to Airtable"
@@ -1287,11 +1276,11 @@
       },
       "detail": {
         "before": "Sally kept the tracker as a base in Airtable.",
-        "after": "The tracker is a SQLite file on the Core, kept in Grist. It takes real Python formulas, and the file can be copied like any other.",
+        "after": "Her Grist tracker uses Python formulas and stays on the Core. She downloads the document when the quarter closes.",
         "steps": [
           "Rebuild the tracker's tables in Grist",
           "Write the day-rate formula in Python",
-          "Copy the file when the quarter closes"
+          "Download the Grist document when the quarter closes"
         ],
         "fact": "Grist is a spreadsheet-database with real Python formulas, stored as a SQLite file you can copy."
       },
@@ -1314,24 +1303,25 @@
       },
       "popup": {
         "title": "Two studies behind the picket fence",
-        "body": "John keeps his code and Sally keeps her client records on the same Companion Core downstairs."
+        "body": "Client records, code and family music share the same Companion Core downstairs. Both studies keep work close to home."
       }
     }
   ],
   "closing": {
-    "body": "Your client records, code and family music can run on a Companion Core at home. Browse the Companion Hub store and pick your first apps.",
+    "body": "Keep your client records, code and family music on a Companion Core at home. Explore it for your own household.",
     "cta": {
       "label": "See Companion Core",
       "url": "https://ci.computer/core"
     }
   },
   "notes": [
-    "front-camera assumes the family owns an IP camera under the porch roof: cameras are not in the Core box and not in the 3D scene. Frigate is the casting iot app for this home.",
-    "The Study has a toddler bed, the Kids Room a crib and a rocking horse. No beat frames them: John anchors on the Core and the Study bookshelf, Jean on the writing desk and the lounge. Sleeping is never told.",
-    "Both agents run OpenClaw (casting signature ci-openclaw) and act only in apps on the Core with a web interface; no beat opens an outside site, so the OpenClaw website note is not carried.",
-    "Steam Headless: Valve account named, home network only, no frame rate, no game title. front-run says syncing out is optional (Endurain caveat); office-renewals carries the Wallos logo-fetch note.",
-    "Apps outside the casting palette were chosen so as not to repeat the other two Brennan files as they stood at writing: Docuseal, PairDrop, Koodo Reader, Linkwarden, Papra, Jellyfin, Invoice Ninja, Duplicati and Nextcloud are theirs.",
-    "Camera hints were tuned against an in-memory story bake so that no pose, at 16:9, square or tall, shows the toddler bed, crib or rocking horse in line of sight. Re-check by eye after the real bake.",
-    "Sixteen room beats are pair beats with a service from content/story/services.json. The three pair-less room beats are Yuvomi (a household planner that replaces nothing), Razzia and Mazanoke."
+    "Frigate uses a separately configured IP camera under the porch roof. Cameras are not in the Core box or 3D scene. Camera streaming and recording remain unverified.",
+    "The Study has a toddler bed; the Kids Room has a crib and rocking horse. John anchors on the Core and Study shelf, Jean on the shared Front Study vanity surface and lounge. No sleeping scene is told.",
+    "Both agents run OpenClaw (ci-openclaw). They prepare text from supplied notes; Sally or John checks it before saving. Browser writes, model choices and external connections need configuration verification.",
+    "Steam Headless needs a Valve account and compatible game, Core and TV browser. Keep play on the home network. No performance is promised; device support is unverified.",
+    "This is an alternate setting for the same Brennan family, not an additional simultaneous home. Jean teaches piano and performs; Friday’s recital stays in her biography, with no piano or performance scene.",
+    "Screens provide room context. Navigation changes captions and More expands details; neither operates apps or changes props. The monitor shows generic Companion content, not an app screen.",
+    "Endurain uses local GPX uploads with syncing optional. Wallos can fetch service logos externally; reminders need setup. Shared LubeLogger access, the Razzia quiz and Obsidian vault also need configuration.",
+    "The n8n checklist needs configured, tested steps and connections. Running it on the Core does not establish where connected services send data or which telemetry settings are active."
   ]
 }

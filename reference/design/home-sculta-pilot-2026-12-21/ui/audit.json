@@ -1,0 +1,44 @@
+{
+  "profiles": [
+    {
+      "id": "desktop",
+      "width": 1440,
+      "height": 1000,
+      "dpr": 1,
+      "frame": "http://127.0.0.1:8941/reference/design/home-sculta-pilot-2026-12-21/studio.html?site=%2F&home=lakecabin&type=trestle-table&instance=0&version=native&embed=1",
+      "canvasCount": 1,
+      "home": "lakecabin",
+      "type": "trestle-table",
+      "version": "sculta",
+      "performance": "GPU 1.200 \u2192 1.289 ms \u00b7 CPU 0.267 \u2192 0.167 ms",
+      "bodyWidth": 1440,
+      "viewport": 1440,
+      "geometry": 39972,
+      "commentStorageIsolated": true,
+      "materialViewportRestored": true
+    },
+    {
+      "id": "mobile",
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "frame": "http://127.0.0.1:8941/reference/design/home-sculta-pilot-2026-12-21/studio.html?site=%2F&home=lakecabin&type=trestle-table&instance=0&version=native&embed=1",
+      "canvasCount": 1,
+      "home": "lakecabin",
+      "type": "trestle-table",
+      "version": "sculta",
+      "performance": "GPU 1.200 \u2192 1.289 ms \u00b7 CPU 0.267 \u2192 0.167 ms",
+      "bodyWidth": 390,
+      "viewport": 390,
+      "geometry": 39972,
+      "commentStorageIsolated": true,
+      "materialViewportRestored": true
+    }
+  ],
+  "errors": [],
+  "defaultCapturePixelsUnchanged": true,
+  "currentReviewInputHashes": {
+    "studio.js": "cd7dc67567df5351aa23c3e8aaad676bd1e0b512e82f43bf7b4b65080b89e780",
+    "studio.html": "b0971826e98e572b20046ad5b5ae125a3348b0b79fcf374ca60c7dc13c22f474"
+  }
+}

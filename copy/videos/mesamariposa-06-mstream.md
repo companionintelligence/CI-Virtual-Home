@@ -8,21 +8,21 @@ Alternative to Apple Music · Shots records-trim → table-clearing
 
 ## On screen
 
-- **Hook** ✎ Take the music to dinner?
-- **Subject** ✎ Supper set
+- **Hook** ✎ What’s on for dinner?
+- **Subject** ✎ Ravi’s supper playlist
 - **Beat 1** ✎ Cactus jazz
 - **Beat 2** ✎ Mesa trio
 - **Beat 3** ✎ Last light
-- **Payoff** ✎ Stream your collection to the dining room.
+- **Payoff** ✎ Ravi picks a track from his own collection.
 - **[Button](../shared.md#explore-server-on-a-stick-2856291b)** Explore Server on a Stick
 
 https://ci.computer/store/p/server-on-a-stick
 
 ## Voiceover
 
-- **0.63s** ✎ That’s Ravi playing.
-- **2.54s** ✎ He skips Apple Music tonight.
-- **5.98s** ✎ mStream brings his own recordings to dinner.
+- **0.63s** ✎ Ravi picks the dinner music.
+- **2.54s** ✎ mStream plays files from his collection.
+- **5.98s** ✎ His Apple Music alternative for tonight.
 - **[9.49s](../shared.md#signoff-text)** UnCloud your life.
 
 ## Sound captions
@@ -33,8 +33,8 @@ https://ci.computer/store/p/server-on-a-stick
 
 Draft for a cut with synthetic narration. Check the destination and voice credit against the final video.
 
-- **Post** Take the music to dinner?
-- **Post** ✎ The first chord sounds familiar. It’s Ravi’s own recording. For dinner he skips Apple Music and streams his collection from home with mStream.
+- **Post** What’s on for dinner?
+- **Post** ✎ Ravi keeps his own music collection. Tonight he tries mStream for the supper playlist, an Apple Music alternative for files he already owns. Navidrome supplied the breakfast tune; dinner gets a different listen.
 - **[Post](../shared.md#companion-hub-lists-the-app-at-0-other-520cfa0a)** Companion Hub lists the app at $0. Other costs can apply. Check the privacy label.
 - **[Post](../shared.md#uncloud-your-life-compare-alternatives-9f5b6814)** UnCloud your life. Compare alternatives https://hub.ci.computer/store?category=alternatives
 - **Post** Try the interactive scene https://homes.ci.computer/s/mstream

@@ -25,14 +25,8 @@
       "colour": "chart-1",
       "archetype": "organiser",
       "companion": {
-        "name": "Tuppence",
         "runtime": "Hermes",
-        "job": "Drafts emails to the charity’s volunteers from Beatriz’s notes.",
-        "personality": [
-          "brisk",
-          "tidy",
-          "clear"
-        ],
+        "job": "Drafts volunteer emails from the notes Beatriz supplies.",
         "voice": "v-clear-f",
         "memory": false,
         "limits": "Drafts only. Beatriz reads and sends every message."
@@ -47,14 +41,8 @@
       "colour": "chart-2",
       "archetype": "host",
       "companion": {
-        "name": "Dumpling",
         "runtime": "Hermes",
-        "job": "Drafts Tiago’s replies to school and playdate messages.",
-        "personality": [
-          "gentle",
-          "curious",
-          "bright"
-        ],
+        "job": "Drafts school and playdate replies from messages Tiago supplies.",
         "voice": "v-light-m",
         "memory": false,
         "limits": "Drafts only. Tiago reads and sends every reply."
@@ -245,7 +233,7 @@
         "id": "ci-hermes",
         "replaces": []
       },
-      "capability": "talks to you through the messaging platform you pick, on your Core",
+      "capability": "draft messages from text you supply through your chosen chat service",
       "anchor": {
         "role": "core"
       },
@@ -253,13 +241,13 @@
         "framing": "medium"
       },
       "popup": {
-        "title": "Tuppence says hello",
-        "body": "Beatriz messages the agent she named Tuppence. Tuppence answers from the Core beside her.",
+        "title": "Beatriz tries a first message",
+        "body": "Beatriz opens her chosen chat service and sends a message. The agent answers from the Core beside her.",
         "note": "Messages pass through the chat service you choose."
       },
       "say": {
         "speaker": "beatriz",
-        "text": "Hello, Beatriz. I am Tuppence. Where shall we begin?"
+        "text": "Hello, Beatriz. What would you like to draft?"
       },
       "film": true
     },
@@ -290,8 +278,8 @@
         "side": "left"
       },
       "popup": {
-        "title": "Thursday’s rota needs a volunteer",
-        "body": "A volunteer drops out. Beatriz copies Thursday’s shift from her Obsidian notes into a message to Tuppence. She checks the names in the draft and sends it herself.",
+        "title": "Thursday’s shift needs a volunteer",
+        "body": "A volunteer drops out. Beatriz copies Thursday’s shift from Obsidian into a message for the agent. She checks the draft’s names and sends it herself.",
         "chips": [
           "Obsidian",
           "alternative to Evernote"
@@ -422,7 +410,7 @@
         ]
       },
       "service": "rocket-money",
-      "capability": "track every subscription you pay for and get a reminder before it renews",
+      "capability": "track the renewals you record and set reminders before they are due",
       "anchor": {
         "role": "core"
       },
@@ -432,11 +420,12 @@
       },
       "popup": {
         "title": "Is the broadband worth keeping?",
-        "body": "Beatriz enters the household renewals in Wallos. A reminder gives her time to decide whether to keep the broadband plan.",
+        "body": "Beatriz records the household renewals in Wallos and sets a reminder for the broadband plan. She decides whether to renew.",
         "chips": [
           "Wallos",
           "alternative to Rocket Money"
-        ]
+        ],
+        "note": "Reminders need a saved due date, lead time and notification method."
       },
       "film": true
     },
@@ -468,7 +457,7 @@
       },
       "popup": {
         "title": "A snail story in the tent",
-        "body": "Leo wants to hear the story Tiago invented at breakfast. Tiago types it up. Kokoro reads it aloud from the Core as Leo plays in the tent.",
+        "body": "Tiago types his breakfast snail story into Kokoro and generates the audio. He plays it on his phone while Leo enjoys the tent.",
         "chips": [
           "Kokoro"
         ]
@@ -488,7 +477,7 @@
         ]
       },
       "service": "google-home",
-      "capability": "control and automate your smart home from one place, locally",
+      "capability": "control configured smart devices through compatible local integrations",
       "anchor": {
         "role": "toys",
         "room": "kids",
@@ -506,11 +495,12 @@
       },
       "popup": {
         "title": "More light for Leo’s puzzle",
-        "body": "Leo wants more light for his puzzle. Tiago switches on the floor lamp and table lamp together with a scene in Home Assistant.",
+        "body": "Leo wants more light for his puzzle. Tiago activates a Home Assistant scene for the connected floor lamp and table lamp.",
         "chips": [
           "Home Assistant",
           "alternative to Google Home"
-        ]
+        ],
+        "note": "Both lamps need compatible local connections and a configured scene."
       }
     },
     {
@@ -693,7 +683,7 @@
         ]
       },
       "service": "lastpass",
-      "capability": "store every password in a vault you host; works with the Bitwarden apps",
+      "capability": "store passwords in a hosted vault and share selected entries with authorized household accounts",
       "anchor": {
         "role": "counter",
         "room": "kitchen",
@@ -705,11 +695,12 @@
       },
       "popup": {
         "title": "The school sign-in joins the vault",
-        "body": "The school portal wants a new sign-in. Beatriz saves it in the VaultWarden vault on the Core. Tiago finds it through the Bitwarden apps on his phone.",
+        "body": "The school portal needs a new sign-in. Beatriz saves a shared household entry in VaultWarden. Tiago opens it through the Bitwarden apps on his phone.",
         "chips": [
           "VaultWarden",
           "alternative to LastPass"
-        ]
+        ],
+        "note": "Shared entries need an authorized collection and compatible clients on this server."
       }
     },
     {
@@ -724,7 +715,7 @@
         "id": "ci-hermes",
         "replaces": []
       },
-      "capability": "talks to you through the messaging platform you pick, on your Core",
+      "capability": "draft messages from text you supply through your chosen chat service",
       "anchor": {
         "role": "counter",
         "room": "kitchen",
@@ -736,7 +727,7 @@
       },
       "popup": {
         "title": "Tiago chooses which playdate to accept",
-        "body": "Two playdate invitations land for one Friday. Tiago tells Dumpling which to accept, and Dumpling drafts both replies on the Core’s local model. Tiago reads both, then sends them himself.",
+        "body": "Two playdates fall on Friday. Tiago supplies the invitations and chooses one. The agent drafts both replies; Tiago checks and sends them himself.",
         "chips": [
           "Hermes"
         ],
@@ -810,11 +801,12 @@
       },
       "popup": {
         "title": "Leo spots a real snail",
-        "body": "Leo spots a snail. Tiago moved their garden album from Google Photos to PhotoPrism on the Core. The snail goes beside last week’s caterpillar.",
+        "body": "Leo spots a snail. Tiago photographs it and uploads the picture to their PhotoPrism garden album beside last week’s caterpillar.",
         "chips": [
           "PhotoPrism",
           "alternative to Google Photos"
-        ]
+        ],
+        "note": "Selected pictures were imported from Google Photos and organized into this album."
       },
       "film": true
     },
@@ -869,13 +861,13 @@
       },
       "popup": {
         "title": "From the tent to the garden",
-        "body": "The Core on Beatriz’s desk reads Leo’s snail story aloud and holds the family’s garden photos."
+        "body": "The Core on Beatriz’s desk generates Leo’s snail-story audio and holds the garden photos Tiago uploads."
       },
       "film": true
     }
   ],
   "closing": {
-    "body": "Your calendar, shopping list and sign-ins can run on a Companion Core at home. Browse the Companion Hub store for your first apps.",
+    "body": "A Companion Core can host your family calendar, shopping list and shared sign-ins at home. See how it could fit your household.",
     "cta": {
       "label": "See Companion Core",
       "url": "https://ci.computer/core"
@@ -883,12 +875,12 @@
   },
   "notes": [
     "The only desk is the Core’s own, in the family bedroom. Beatriz’s desk beats anchor on the Core; the bed beats use the double bed and the loft bed. No second desk, no bookshelf, no fireplace.",
-    "Leo has no screen of his own: his beats sit at the play tent, the kids table and the loft bed, and an adult sits with him. kids-snail is Kokoro (no replaces chip); the text never says what plays the sound.",
-    "Both companions are Hermes. Beatriz and Tiago message the agent through the chat service the family picks; the note rides on the ftue and on each agent beat.",
+    "Leo has no screen of his own: his beats stay at the play tent, kids table and loft bed with an adult. Tiago plays Kokoro’s generated audio through his phone; this example makes no built-in-speaker claim.",
+    "Both agents use Hermes. Beatriz and Tiago need authorized chat accounts; local inference requires the local backend selected in settings. Preserve every chat-service disclosure.",
     "BentoPDF runs in the browser (listing: nothing is uploaded). The beat says it runs from the Core and never claims the saved file lands anywhere.",
-    "Wallos fetches logos from outside (catalog caveat); no beat says nothing leaves the Core and no beat promises savings.",
+    "Wallos can fetch logos externally. Reminder delivery needs due dates, lead time and a notification method; no savings, bank discovery or cancellation is promised.",
     "Pi-hole covers only devices that use it for DNS; the beat says so and does not call it parental control.",
-    "kids-lamps: the Kids Zone has a floor lamp and a table lamp. Home Assistant controls network devices only (no Zigbee claim, no cloud-account claim about the lamps).",
-    "garden-snail and garden-water anchor on the back patios (role deck), beside the stepping path, the fern and hosta borders and the privacy fence; the front beds are only the fallback."
+    "Kids Zone has both lamps. The scene assumes compatible network-connected lights configured in Home Assistant; actual pairing and local integration remain to verify.",
+    "Garden beats use rear patios by the path, fern/hosta borders and fence; front beds are fallback. PhotoPrism pictures are exported, imported and organized manually; new photos are uploaded. No automatic album transfer or live sync."
   ]
 }

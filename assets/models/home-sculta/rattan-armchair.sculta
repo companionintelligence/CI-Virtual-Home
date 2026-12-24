@@ -1,0 +1,15 @@
+# REVIEW PROTOTYPE; strict results are recorded separately. Metres, Y up, open toward +Z.
+# Keep the native cane material/neutral weave shading and linen seat material.
+units("m")
+R = 0.38
+_arc = 11*pi/9
+_a0 = pi-_arc/2
+_outline = [(sin(_a0+_arc*i/14)*0.3625,-cos(_a0+_arc*i/14)*0.3625) for i in range(15)] + [(sin(_a0+_arc*(14-i)/14)*0.3275,-cos(_a0+_arc*(14-i)/14)*0.3275) for i in range(15)]
+# Closed 35 mm cane shell, not an alpha card or thousands of woven strands.
+_wrap = extrude2d(_outline,0.196,0.674) | bevel(all,0.003,segs=1) | rot(-90,0,0)
+_rim = tube([(sin(_a0+_arc*i/14)*0.365,0.685,cos(_a0+_arc*i/14)*0.365) for i in range(15)],r=0.015)
+_drum = revolve([(0,0.120),(0.320,0.120),(0.340,0.140),(0.340,0.190),(0.326,0.200),(0,0.200)],segs=24) | rot(-90,0,0)
+_legs = [box(0.050,0.144,0.050) | bevel(all,0.003,segs=1) | move((2*(i%2)-1)*0.210,0.072,(2*floor(i/2)-1)*0.210) for i in range(4)]
+wood_cane = union([_wrap,_rim,_drum]+_legs) | smooth(angle=38)
+# Native cushion envelope and Y=.200 base; frame interior radius >=.3275.
+linen_seat = box(0.530,0.100,0.490) | bevel(all,0.030,segs=2) | move(0,0.250,0.040) | smooth(angle=38)

@@ -1,5 +1,4 @@
 #!/usr/bin/env -S node --experimental-strip-types
-// @check-house quick
 // @check-house node-test
 // CPU only. Resolve asset .js imports to current .ts sources so a concurrent
 // parent build cannot make this suite exercise stale/generated JS.

@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-18",
+  "tourStops": 119,
+  "sceneVideoScripts": 50,
+  "characterAds": 19,
+  "filmPlans": 5,
+  "screenshots": 238,
+  "stopVerdicts": {
+    "Keep": 77,
+    "Revise": 29,
+    "Verify": 13
+  },
+  "sceneScriptVerdicts": {
+    "Keep": 30,
+    "Revise": 14,
+    "Verify": 6
+  },
+  "familyFindings": 39,
+  "sharedFindings": 4,
+  "sourceFilesUnchanged": true,
+  "sourceFilesChecked": 20,
+  "productionCopyRewritten": false,
+  "newVideoOrVoiceoverRenders": false,
+  "desktopPacket": "/home/liam/Desktop/Featured family script review/Batch 03 - 2026-12-18"
+}

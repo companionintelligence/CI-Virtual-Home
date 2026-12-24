@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-18",
+  "families": [
+    {
+      "family": "adler",
+      "stops": 24,
+      "castAndAppMetadataUnchanged": true,
+      "cameraPathsAndPosesUnchanged": true,
+      "agentIdentitiesRemoved": true,
+      "sourceSha256": "2115acc6d2e917eb66edda9cd2ed5dfea8762514788e8a5bd6c3b152ec685cfd"
+    },
+    {
+      "family": "banerjee",
+      "stops": 23,
+      "castAndAppMetadataUnchanged": true,
+      "cameraPathsAndPosesUnchanged": true,
+      "agentIdentitiesRemoved": true,
+      "sourceSha256": "2513012cbde6d892dc49e91ecd75c2803899d2a3dc33a8372577d76a4f2aa0d2"
+    },
+    {
+      "family": "jankowski",
+      "stops": 23,
+      "castAndAppMetadataUnchanged": true,
+      "cameraPathsAndPosesUnchanged": true,
+      "agentIdentitiesRemoved": true,
+      "sourceSha256": "132c133233938f92a3f7ac63da90d01c4f05f2ead3f75b9edb64ffa0ff1a6830"
+    },
+    {
+      "family": "tuala",
+      "stops": 22,
+      "castAndAppMetadataUnchanged": true,
+      "cameraPathsAndPosesUnchanged": true,
+      "agentIdentitiesRemoved": true,
+      "sourceSha256": "a733fa70264a1baec1cb3affb16bf755adcf3068c794a4ce21d07a44e4fe89c3"
+    },
+    {
+      "family": "gill",
+      "stops": 24,
+      "castAndAppMetadataUnchanged": true,
+      "cameraPathsAndPosesUnchanged": true,
+      "agentIdentitiesRemoved": true,
+      "sourceSha256": "a47a3ae07a1214f1ecfe37e48d95cf5d769d030bbbe0771f19bba8822734e405"
+    }
+  ],
+  "totalStops": 116,
+  "sceneVideoScripts": 50,
+  "characterAdScripts": 10,
+  "filmScripts": 5,
+  "houseFilesVerifiedUnchanged": 73,
+  "agentIdentityRecordsRemoved": 10,
+  "storyValidation": "36 families, zero errors/reviews/warnings",
+  "typecheckPassed": true,
+  "testsPassed": 141,
+  "testsFailed": 0,
+  "copyBookRoundTripTestsPassed": 5,
+  "freshScreenshots": 232,
+  "newVideoOrVoiceoverRenders": false,
+  "cloudflareDeployed": false,
+  "remainingSetupVerification": "Copy claims scoped; actual server apps, equipment, file routes, models, licences and integrations were not configured or certified.",
+  "sourceAlignedScenePlans": 50,
+  "sourceAlignedCaptionParts": 51,
+  "sourceAlignedCharacterCuts": 10,
+  "filmSelectionsMatchAuthoredFlags": true
+}

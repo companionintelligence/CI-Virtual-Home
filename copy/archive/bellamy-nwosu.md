@@ -17,24 +17,18 @@ Script source `content/families-retired/bellamy-nwosu.json`
 
 - **Work** retired machinist, amateur radio
 
-**Percy** · OpenClaw
+**Agent** · OpenClaw
 
 - **Job** Opens Kiwix in its own browser and pulls up the manual Winston names.
-- **[Trait 1](../shared.md#practical-2e57a032)** practical
-- **[Trait 2](../shared.md#patient-2295ff7a)** patient
-- **[Trait 3](../shared.md#steady-57e1f047)** steady
 - **Limits** Pulls up a page. Winston reads it.
 
 ### Adaeze · 72 · partner
 
 - **Work** retired librarian, quilter
 
-**Opal** · Hermes
+**Agent** · Hermes
 
 - **Job** Finds the book or pattern Adaeze asks about, from what she put in Companion Memory.
-- **[Trait 1](../shared.md#gentle-dca13388)** gentle
-- **[Trait 2](../shared.md#calm-2b4b2ead)** calm
-- **[Trait 3](../shared.md#patient-2295ff7a)** patient
 - **Limits** Finds and reports. Adaeze opens and decides.
 
 ### Kelechi · 15 · visitor
@@ -99,7 +93,7 @@ Script source `content/families-retired/bellamy-nwosu.json`
 - **Headline** Opal says good evening
 - **Caption** Adaeze sends the first message to Opal, the agent she named. Opal answers, and the Core is running.
 - **[Note](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
-- **Dialogue · Opal** Good evening, Adaeze. I am Opal. What shall we find first?
+- **Dialogue · Agent** Good evening, Adaeze. I am Opal. What shall we find first?
 
 ### Chapter 2
 
@@ -183,7 +177,7 @@ Script source `content/families-retired/bellamy-nwosu.json`
 - **Caption** Winston asks Percy for the article on dipole antennas. Percy opens Kiwix in its own browser and pulls it up. Winston reads it, pencil in hand.
 - **[Chip 1](../shared.md#kiwix-2909d566)** Kiwix
 - **[Chip 2](../shared.md#replaces-google-search-d0064f41)** replaces Google Search
-- **Dialogue · Percy** Here is the article. Please read it.
+- **Dialogue · Agent** Here is the article. Please read it.
 
 #### 15 · Adaeze
 
@@ -220,7 +214,7 @@ Script source `content/families-retired/bellamy-nwosu.json`
 
 - **Headline** Opal finds the quilt photo
 - **Caption** Adaeze asks Opal which pattern she used for the blue quilt. Opal finds the photo Adaeze chose to put in Companion Memory. Adaeze opens it herself.
-- **Dialogue · Opal** I found the photo. Please open it to check.
+- **Dialogue · Agent** I found the photo. Please open it to check.
 
 #### 19 · Adaeze
 

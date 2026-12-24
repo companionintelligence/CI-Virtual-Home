@@ -21,8 +21,8 @@ https://ci.computer/core
 ## Voiceover
 
 - **0.63s** ✎ The trail washed out.
-- **2.54s** ✎ Noor moved her map from GitHub to Gitea.
-- **5.98s** ✎ Her server keeps both routes.
+- **2.54s** ✎ Noor chooses Gitea over GitHub for map history.
+- **5.98s** ✎ She saves both map versions.
 - **[9.49s](../shared.md#signoff-text)** UnCloud your life.
 
 ## Sound captions
@@ -34,7 +34,7 @@ https://ci.computer/core
 Draft for a cut with synthetic narration. Check the destination and voice credit against the final video.
 
 - **Post** Did we save the old trail map?
-- **Post** ✎ The crossing washed out. Noor adds the detour to the trail map and keeps both versions in Gitea, her GitHub alternative on the Core.
+- **Post** ✎ The crossing washed out. For her trail map, Noor uses Gitea instead of GitHub. She draws the detour and saves both map versions on the Core.
 - **[Post](../shared.md#companion-hub-lists-the-app-at-0-other-520cfa0a)** Companion Hub lists the app at $0. Other costs can apply. Check the privacy label.
 - **[Post](../shared.md#uncloud-your-life-compare-alternatives-9f5b6814)** UnCloud your life. Compare alternatives https://hub.ci.computer/store?category=alternatives
 - **Post** Try the interactive scene https://homes.ci.computer/s/gitea

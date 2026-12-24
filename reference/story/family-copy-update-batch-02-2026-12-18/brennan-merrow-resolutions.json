@@ -1,0 +1,179 @@
+{
+  "family": "brennan-merrow",
+  "resolutions": [
+    {
+      "id": "brennan-merrow-01",
+      "status": "metadata-corrected",
+      "change": "Removed both companion name/personality fields and all legacy agent identities from profiles, setup, titles, narration, dialogue, details and author notes. Retained operational jobs, runtimes, voices, memory, limits and approval IDs.",
+      "evidence": [
+        "members[0].companion",
+        "members[1].companion",
+        "members[0].profile.bio",
+        "members[1].profile.bio",
+        "beats[5].popup",
+        "beats[5].say.text",
+        "beats[5].detail",
+        "beats[16].popup",
+        "beats[16].detail",
+        "beats[22].popup.body",
+        "beats[22].detail",
+        "notes"
+      ]
+    },
+    {
+      "id": "brennan-merrow-02",
+      "status": "copy-updated",
+      "change": "Jean's profile now carries her established piano teaching, performing and Friday recital alongside school and leisure interests. The handwritten calendar includes the recital; the transferred concert file is an earlier recording. The exterior close includes all four people. No piano or performance action was added.",
+      "evidence": [
+        "family.story",
+        "family.day[2].line",
+        "members[3].profile.bio",
+        "beats[6].detail.after",
+        "beats[6].detail.steps",
+        "beats[11].popup.body",
+        "beats[11].detail",
+        "beats[27].popup.body",
+        "notes"
+      ]
+    },
+    {
+      "id": "brennan-merrow-03",
+      "status": "claim-scoped",
+      "change": "Changed the completed-backup assertion to John's planned backup of Sally's exported invoice files. File/drive access, enabled backup encryption and a sample-file restore are explicit prerequisites/checks. Invoice preparation now includes exporting a copy; no automatic app integration or off-site protection is claimed.",
+      "evidence": [
+        "beats[18].detail.after",
+        "beats[18].detail.steps",
+        "beats[23].capability",
+        "beats[23].popup.body",
+        "beats[23].popup.note",
+        "beats[23].detail",
+        "notes[3]"
+      ]
+    },
+    {
+      "id": "brennan-merrow-04",
+      "status": "claim-scoped",
+      "change": "Kept Jean reading/highlighting her school file while making Core-library storage conditional on a configured local data source. Removed the unconditional persistent Core-library claim from reusable fact copy.",
+      "evidence": [
+        "beats[14].popup.note",
+        "beats[14].detail.after",
+        "beats[14].detail.steps",
+        "beats[14].detail.fact",
+        "notes[3]"
+      ]
+    },
+    {
+      "id": "brennan-merrow-05",
+      "status": "claim-scoped",
+      "change": "Specified Sally editing in a Joplin client, retained the separate-client disclosure and made synchronization conditional on suitable business licensing. Relevant detail now says a commercial licence may cost extra; no business entitlement or zero total cost is asserted.",
+      "evidence": [
+        "members[0].profile.bio",
+        "beats[15].popup.body",
+        "beats[15].popup.note",
+        "beats[15].detail",
+        "notes[3]"
+      ]
+    },
+    {
+      "id": "brennan-merrow-06",
+      "status": "claim-scoped",
+      "change": "Retained the existing Valve-account/Core-graphics popup.note verbatim and described Steve trying a hardware-dependent session. Parent reconciliation confirms the renderer already carries part.card.note; the old review export omitted note/chips. Parent owns the export correction and regenerated views. No new disclaimer propagation logic was added.",
+      "evidence": [
+        "family.day[5].line",
+        "beats[24].popup.body",
+        "beats[24].popup.note",
+        "beats[24].detail",
+        "notes[4]"
+      ]
+    },
+    {
+      "id": "brennan-merrow-07",
+      "status": "claim-scoped",
+      "change": "Removed the absolute upload claim and literal side-by-side interface promise. Jean now browses three summers of existing photos; reusable fact copy scopes the local library and optional internet services. The original-photo/backup note is unchanged.",
+      "evidence": [
+        "beats[26].capability",
+        "beats[26].popup.body",
+        "beats[26].popup.note",
+        "beats[26].detail"
+      ]
+    },
+    {
+      "id": "brennan-merrow-08",
+      "status": "copy-updated",
+      "change": "Aligned the closing invitation with the existing See Companion Core button and retained its exact destination and label. The exterior close includes Sally, John, Jean and Steve.",
+      "evidence": [
+        "beats[27].popup.body",
+        "closing.body",
+        "closing.cta"
+      ]
+    },
+    {
+      "id": "B2-SH-01",
+      "status": "metadata-corrected",
+      "change": "Applied the shared generic-agent rule to this family while preserving all functional settings and person/agent/approval IDs.",
+      "evidence": [
+        "members[0].companion",
+        "members[1].companion",
+        "beats[5].say.text",
+        "beats[16].popup.body",
+        "beats[22].popup.body",
+        "notes"
+      ]
+    },
+    {
+      "id": "B2-SH-02",
+      "status": "claim-scoped",
+      "change": "Kept room-based family narration without claiming that navigation, detail expansion, a bicycle, TV or garden prop performs app operations. Scope now covers configured backup/reader/game possibilities, selected DNS devices and owned music. No audit boilerplate or new controls were added.",
+      "evidence": [
+        "beats[9].capability",
+        "beats[9].popup.body",
+        "beats[9].detail",
+        "beats[10].popup.body",
+        "beats[11].detail.steps",
+        "beats[13].detail.fact",
+        "beats[14].detail",
+        "beats[21].popup.body",
+        "beats[23].popup",
+        "beats[24].popup",
+        "beats[26].detail"
+      ]
+    },
+    {
+      "id": "B2-SH-03",
+      "status": "copy-updated",
+      "change": "Preserved the same cast and ages, identified the home as an alternate setting in author notes, and carried Jean's established interests through existing planning/recording copy.",
+      "evidence": [
+        "family.story",
+        "members[3].profile.bio",
+        "family.day[2].line",
+        "beats[6].detail.after",
+        "beats[11].popup.body",
+        "notes[0]"
+      ]
+    },
+    {
+      "id": "B2-SH-04",
+      "status": "copy-updated",
+      "change": "Updated authored hooks/captions used by the ten derived plans, character ads and selected film. Preserved every film flag and selection. Generated views, timing and audiovisual review remain the parent's work.",
+      "evidence": [
+        "beats[5].popup",
+        "beats[12].popup.body",
+        "beats[16].popup",
+        "beats[21].popup",
+        "beats[24].popup",
+        "beats[27].popup.body",
+        "closing.body",
+        "notes[4]"
+      ]
+    }
+  ],
+  "notes": [
+    "pnpm run story:validate -- brennan-merrow passed: 28 beats, 192 spoken film words, 0 errors, 0 review findings, 0 warnings. Protected fields were compared against the pre-edit source and are unchanged; only text and removal of agent identity fields changed.",
+    "Duplicati source/destination access, enabled encryption and sample restore have not been configured or tested. Koodo Reader's installed storage route/data source and Joplin Server business-use entitlement remain unverified.",
+    "Steam game/Core/TV-browser compatibility remains unverified. The existing graphics/account note is retained; the parent's review-export correction must not be reported as a previously missing renderer disclaimer.",
+    "No live apps, hardware, scene interactions, generated manifests, bakes, screenshots, Desktop packets or media were changed or retested. Parent owns generation, note/chip export visibility, shared caveat code and timing.",
+    "Shared B2-SH-05 concerns Adeniran legacy media only and requires no Brennan–Merrow source change. Existing local masters are not treated as proof of these revised scripts.",
+    "All scene/chapter/beat order, house, slug, cast IDs/ages/roles/archetypes, app/replaces/with/service mappings, member/agent/approval IDs, spatial settings, film flags, phone rows and CTA label/destination were preserved.",
+    "Parent review retained named family participation in first-run beats. The room-beat household attribution rule does not apply to first-run or outro; generic chapter headers are not actor badges."
+  ]
+}

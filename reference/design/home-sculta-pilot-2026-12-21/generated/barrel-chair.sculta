@@ -1,0 +1,19 @@
+# REVIEW PROTOTYPE. Metres; body Y up, +Z front. Export undo: Rx(+90) once.
+# Three semantic roles bind to the actual native shell/cushion/wood materials.
+units("m")
+R = 0.39
+_q = sqrt(2)/2
+# Closed radial profile: 80 mm wall, 40 mm round crown, highest point Y=.760.
+# Four 45-degree crown panels meet at a shared crest; no broad annular top cap.
+_profile = [(0.310,0.396),(R,0.396),(R,0.720),(0.350+0.040*_q,0.720+0.040*_q),(0.350,0.760),(0.350-0.040*_q,0.720+0.040*_q),(0.310,0.720),(0.310,0.396)]
+# Remove the front 120 degrees; radial boundaries land on 24-segment vertices.
+# This exact cut is made before height Z is rotated onto body Y.
+_open = extrude2d([(0,0),(2,-2/sqrt(3)),(-2,-2/sqrt(3))],0.300,0.900)
+_wrap = revolve(_profile,segs=24) | cut(_open) | rot(-90,0,0)
+_drum = revolve([(0,0.080),(0.340,0.080),(0.370,0.120),(0.370,0.370),(0.340,0.400),(0,0.400)],segs=28) | rot(-90,0,0)
+# Smooth across 45-degree crown panels, preserving the 90-degree opening ends.
+fabric_shell = union([_wrap,_drum]) | smooth(angle=50,weighted=false)
+# Cushion and plinth geometry/normal policy are identical to the prior prototype.
+# The 10 mm radial vertex gap gives >=7.34 mm against the faceted inner wall.
+fabric_cushion = revolve([(0,0.400),(0.280,0.400),(0.300,0.430),(0.250,0.475),(0.150,0.490),(0,0.485)],segs=28) | rot(-90,0,0) | smooth(angle=40)
+wood = revolve([(0,0),(0.330,0),(0.350,0.078),(0.348,0.080),(0,0.080)],segs=28) | rot(-90,0,0) | smooth(angle=32)

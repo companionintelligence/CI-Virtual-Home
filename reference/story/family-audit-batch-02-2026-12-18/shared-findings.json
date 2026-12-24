@@ -1,0 +1,67 @@
+[
+  {
+    "id": "B2-SH-01",
+    "priority": "P1",
+    "location": "All five family sources; profiles, setup, dialogue and derived media",
+    "issue": "Ten legacy agent identity/personality records remain. Sixteen authored stops explicitly use those personal names, despite the generic Agent labels in parts of the UI.",
+    "recommendation": "In the next copy pass, remove the identity/personality fields and use the agent or the software name in narration, profiles and dialogue. Keep operational runtime, approvals, memory flags and existing beat IDs.",
+    "evidence": [
+      "mechanical-findings.json",
+      "content/families/brennan-hollin.json",
+      "content/families/brennan-merrow.json",
+      "content/families/adeniran.json",
+      "content/families/kovacs.json",
+      "content/families/haddad.json"
+    ]
+  },
+  {
+    "id": "B2-SH-02",
+    "priority": "P2",
+    "location": "127 stop snapshots and 42 available detail panels",
+    "issue": "These homes currently present tour captions and optional detail panels, not dedicated prop/app demonstrations. Opening More changes the UI text; none of the captured stops has a featured demo pin.",
+    "recommendation": "Keep copy grounded in an illustrated family use case. Label the captured before/after views as detail expansion and avoid promising a real application operation or animated physical change.",
+    "evidence": [
+      "capture-coverage.json",
+      "assets/story/demos.ts",
+      "assets/story/popup.ts"
+    ]
+  },
+  {
+    "id": "B2-SH-03",
+    "priority": "P2",
+    "location": "Brennan variants versus the revised Winthrop family",
+    "issue": "Stone Gable and Split-Level are intentional alternate homes for the same Sally, John, Steve and Jean. The newly established Jean piano teaching/performance interest appears in the revised Winthrop source, while these older variants still present generic school activities. That omission is a continuity opportunity, not proof that her school interests are wrong.",
+    "recommendation": "Keep the same people and ages. Carry relevant established interests into a later copy pass where the existing apps and props support them. Label these as alternate settings; do not imply three simultaneous family homes or add a piano to justify transplanted narration.",
+    "evidence": [
+      "content/story/cast-plan.json",
+      "content/families/brennan.json",
+      "content/families/brennan-hollin.json",
+      "content/families/brennan-merrow.json"
+    ]
+  },
+  {
+    "id": "B2-SH-04",
+    "priority": "P2",
+    "location": "50 scene-cut plans, 19 character ads and five film plans",
+    "issue": "These video plans reuse tour text and selected stops. They are not 50 independently written, voiced 18-second UnCloud episodes, and none of these homes belongs to the current 50-master numbered series.",
+    "recommendation": "Apply approved source revisions to the derived hooks/captions, then render and audit affected media. Keep plan/script review distinct from audiovisual release approval.",
+    "evidence": [
+      "derived-cuts.json",
+      "character-ads.json",
+      "scripts/film/uncloud-series.json",
+      "content/story/ads.json"
+    ]
+  },
+  {
+    "id": "B2-SH-05",
+    "priority": "P1",
+    "location": "Four existing local Adeniran portrait ads",
+    "issue": "All four legacy render records differ from current plan hashes. Folake’s visible old hook says Folake closes the month, while the current plan says Thursday’s invoice deadline. These files cannot serve as proof of the current scripts.",
+    "recommendation": "Retain as dated references. After copy approval, generate current masters and review captions, framing, resolution and any new audio before publication.",
+    "evidence": [
+      "existing-media.json",
+      "video/ads/renders.json",
+      "content/story/ads.json"
+    ]
+  }
+]

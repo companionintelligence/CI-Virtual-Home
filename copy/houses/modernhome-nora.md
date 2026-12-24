@@ -4,7 +4,7 @@
 
 [Play tour](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=modernhome-nora&family=nguyen) · [Family page](../pages/family-nguyen.md) · [Home page](../pages/homes-modernhome-nora.md) · [App stories](#app-stories)
 
-24 stops · 6:13 estimated. Times include the camera move. The subject is the camera target. Dialogue is marked separately.
+24 stops · 6:08 estimated. Times include the camera move. The subject is the camera target. Dialogue is marked separately.
 
 Script source `content/families/nguyen.json`
 
@@ -19,24 +19,18 @@ Script source `content/families/nguyen.json`
 
 - **Work** ✎ hospital scheduler
 
-**Cricket** · OpenClaw
+**Agent** · OpenClaw
 
-- **Job** ✎ Fills in school and club forms from the details Linh gives it.
-- **[Trait 1](../shared.md#quick-22c72aa8)** quick
-- **[Trait 2](../shared.md#tidy-118a1de5)** tidy
-- **[Trait 3](../shared.md#cheerful-a9e20626)** cheerful
-- **Limits** ✎ Prepares forms only. Linh reads each one and sends it.
+- **Job** ✎ Prepares school and club form answers from the details Linh supplies.
+- **Limits** ✎ Prepares answers only. Linh checks them and submits each form herself.
 
 ### Duc · 41 · parent
 
 - **Work** ✎ cloud engineer
 
-**Ember** · Hermes
+**Agent** · Hermes
 
 - **Job** ✎ Drafts short notes from the details Duc messages to it.
-- **[Trait 1](../shared.md#steady-57e1f047)** steady
-- **[Trait 2](../shared.md#dry-b755cb24)** dry
-- **[Trait 3](../shared.md#careful-191c4152)** careful
 - **Limits** ✎ Drafts only. Duc reads every word before he sends it.
 
 ### Mai · 11 · child
@@ -53,30 +47,30 @@ Script source `content/families/nguyen.json`
 
 - **[Chapter title](../shared.md#first-run-4f35f7ed)** First run
 
-#### 01 · Family · 0:00–0:12
+#### 01 · Family · 0:00–0:13
 
 `ftue-delivery` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=modernhome-nora&family=nguyen&beat=ftue-delivery) · Camera on front door · Caption at 0:00 · Film cut
 
 - **Headline** ✎ Duc brings the parcel inside
 - **Caption** ✎ Duc picks up the parcel at the front door and carries it to the living room credenza.
 
-#### 02 · Family · 0:12–0:23
+#### 02 · Family · 0:13–0:23
 
-`ftue-unbox` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=modernhome-nora&family=nguyen&beat=ftue-unbox) · Camera on core · Caption at 0:12
+`ftue-unbox` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=modernhome-nora&family=nguyen&beat=ftue-unbox) · Camera on core · Caption at 0:13
 
 - **[Headline](../shared.md#unbox-the-companion-core-c245f241)** Unbox the Companion Core
 - **Caption** ✎ Inside: the Companion Core, a power cable, a quick-start guide and a recovery USB drive. Mai reads the guide aloud, and Bao holds the cable.
 
 #### 03 · Family · 0:23–0:31
 
-`ftue-plug-in` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=modernhome-nora&family=nguyen&beat=ftue-plug-in) · Camera on core · Caption at 0:23 · Film cut
+`ftue-plug-in` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=modernhome-nora&family=nguyen&beat=ftue-plug-in) · Camera on core · Caption at 0:24 · Film cut
 
 - **Headline** ✎ Bao gets to press the button
 - **Caption** ✎ Duc plugs in the Companion Core. Bao presses the button and the Core opens its own Wi-Fi network.
 
 #### 04 · Family · 0:31–0:40
 
-`ftue-join` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=modernhome-nora&family=nguyen&beat=ftue-join) · Camera on core · Caption at 0:31
+`ftue-join` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=modernhome-nora&family=nguyen&beat=ftue-join) · Camera on core · Caption at 0:32
 
 - **[Headline](../shared.md#join-it-from-a-phone-5cbeb267)** Join it from a phone
 - **Caption** ✎ On her phone, Linh opens the Wi-Fi settings and joins the Core's own network. Then she chooses the home network.
@@ -85,12 +79,12 @@ Script source `content/families/nguyen.json`
 - **[Phone row 2](../shared.md#choose-your-home-network-f57c7a21)** Choose your home network
 - **[Phone row 3](../shared.md#enter-its-password-93dcf286)** Enter its password
 
-#### 05 · Family · 0:40–0:50
+#### 05 · Family · 0:40–0:49
 
 `ftue-pick` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=modernhome-nora&family=nguyen&beat=ftue-pick) · Camera on core · Caption at 0:40
 
 - **Headline** ✎ Choosing the first agents and apps
-- **Caption** ✎ In the Companion Hub store, Linh picks OpenClaw and Duc picks Hermes. They add HomeHub, VaultWarden and Gitea, then walk away.
+- **Caption** ✎ In the Companion Hub store, Linh picks OpenClaw and Duc picks Hermes. They add HomeHub, VaultWarden and Gitea.
 - **[Note](../shared.md#installing-apps-uses-the-internet-e21496fe)** Installing apps uses the internet.
 - **[Chip 1](../shared.md#homehub-666510a5)** HomeHub
 - **[Chip 2](../shared.md#vaultwarden-579e4d52)** VaultWarden
@@ -99,34 +93,34 @@ Script source `content/families/nguyen.json`
 - **[Phone row 1](../shared.md#agents-openclaw-hermes-fc2a28f8)** Agents: OpenClaw, Hermes
 - **Phone row 2** ✎ Apps: HomeHub, VaultWarden, Gitea
 
-#### 06 · Linh · 0:50–1:01
+#### 06 · Linh · 0:49–0:59
 
 `ftue-hello` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=modernhome-nora&family=nguyen&beat=ftue-hello) · Camera on core · Caption at 0:50 · Film cut
 
-- **Headline** ✎ Cricket says good morning
-- **Caption** ✎ Linh greets her new agent, Cricket. The reply comes from the Core on the credenza.
+- **Headline** ✎ A first greeting from the agent
+- **Caption** ✎ Linh greets the agent. The reply comes from the Core on the credenza.
 - **[Chip 1](../shared.md#openclaw-webcli-4ada925d)** OpenClaw WebCLI
-- **Dialogue · Cricket** ✎ Good morning, Linh. I am Cricket. What comes first?
+- **Dialogue · Agent** ✎ Good morning, Linh. What shall we do first?
 
 ### Chapter 2
 
 - **[Chapter title](../shared.md#the-living-room-82bbccbc)** The living room
 
-#### 07 · Duc · 1:01–1:17
+#### 07 · Duc · 0:59–1:15
 
-`living-music` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=modernhome-nora&family=nguyen&beat=living-music) · Camera on mid century sofa · Caption at 1:09 · Arrives at 1:10 · Living
+`living-music` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=modernhome-nora&family=nguyen&beat=living-music) · Camera on mid century sofa · Caption at 1:07 · Arrives at 1:08 · Living
 
 - **Headline** ✎ An album for the afternoon
 - **Caption** ✎ From the sofa, Duc picks an album from his own collection. Navidrome streams it from the Core to his phone.
 - **[Chip 1](../shared.md#navidrome-247ec43d)** Navidrome
 - **[Chip 2](../shared.md#alternative-to-spotify-e10fc78e)** alternative to Spotify
 
-#### 08 · Bao · 1:17–1:32
+#### 08 · Bao · 1:15–1:28
 
-`living-album` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=modernhome-nora&family=nguyen&beat=living-album) · Camera on slipcover sofa · Caption at 1:22 · Arrives at 1:22 · Living
+`living-album` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=modernhome-nora&family=nguyen&beat=living-album) · Camera on slipcover sofa · Caption at 1:20 · Arrives at 1:20 · Living
 
 - **Headline** ✎ Bao finds the ferry photo
-- **Caption** ✎ Immich took a while to start the first time. Now Bao browses the family photos on the Core and picks his favourite from last summer’s ferry trip.
+- **Caption** ✎ Bao browses the family photos in Immich on the Core. From the sofa, he picks his favourite from last summer’s ferry trip.
 - **[Chip 1](../shared.md#immich-9412e72e)** Immich
 - **[Chip 2](../shared.md#alternative-to-google-photos-492bd6b0)** alternative to Google Photos
 
@@ -134,31 +128,32 @@ Script source `content/families/nguyen.json`
 
 - **Chapter title** ✎ Duc in the garage
 
-#### 09 · Duc · 1:32–1:52
+#### 09 · Duc · 1:28–1:49
 
-`garage-repo` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=modernhome-nora&family=nguyen&beat=garage-repo) · Camera on driveway · Caption at 1:44 · Arrives at 1:44 · Film cut
+`garage-repo` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=modernhome-nora&family=nguyen&beat=garage-repo) · Camera on driveway · Caption at 1:40 · Arrives at 1:40 · Film cut
 
 - **Headline** ✎ A weekend project for Duc
-- **Caption** ✎ Duc spends the week building cloud systems. On Saturday, beside his bike, he pushes his cycling script to Gitea on the Core.
+- **Caption** ✎ Duc spends the week building cloud systems. On Saturday, by the garage, he checks his cycling script in Gitea on the Core from his phone.
 - **[Chip 1](../shared.md#gitea-94cb5764)** Gitea
 - **[Chip 2](../shared.md#alternative-to-github-723cea80)** alternative to GitHub
 
-#### 10 · Duc · 1:52–2:17
+#### 10 · Duc · 1:49–2:14
 
-`garage-roller` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=modernhome-nora&family=nguyen&beat=garage-roller) · Camera on driveway · Caption at 2:02 · Arrives at 2:02
+`garage-roller` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=modernhome-nora&family=nguyen&beat=garage-roller) · Camera on driveway · Caption at 1:59 · Arrives at 2:00
 
-- **Headline** ✎ Ember drafts the landlord note
-- **Caption** ✎ The garage door sticks. Duc messages Ember the details. Ember drafts a note for the landlord on the Core's local model. Duc reads it and sends it himself.
+- **Headline** ✎ The agent drafts the landlord note
+- **Caption** ✎ The garage door sticks. Duc supplies details for the agent’s landlord draft, using his chosen local model. He reads it and sends it himself.
 - **[Note](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
 - **[Chip 1](../shared.md#hermes-66e0988d)** Hermes
-- **Dialogue · Ember** ✎ Here it is, short and polite. You decide whether it goes.
+- **Dialogue · Agent** ✎ Here is the landlord draft. Please check the details before you send it.
 
-#### 11 · Duc · 2:17–2:34
+#### 11 · Duc · 2:14–2:29
 
-`garage-ping` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=modernhome-nora&family=nguyen&beat=garage-ping) · Camera on front door · Caption at 2:24 · Arrives at 2:24
+`garage-ping` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=modernhome-nora&family=nguyen&beat=garage-ping) · Camera on front door · Caption at 2:20 · Arrives at 2:21
 
 - **Headline** ✎ A reminder before bin day
-- **Caption** ✎ Duc keeps forgetting the bins on Thursday mornings. He sets up an n8n workflow on the Core to send a reminder through ntfy the afternoon before.
+- **Caption** ✎ Duc sets a Wednesday-afternoon bin reminder in n8n on the Core. With his phone subscribed to ntfy, it can remind him before Thursday.
+- **Note** ✎ ntfy needs a phone subscription; push delivery may use an outside relay.
 - **[Chip 1](../shared.md#n8n-636396f0)** n8n
 - **[Chip 2](../shared.md#ntfy-1d8ada3e)** ntfy
 - **[Chip 3](../shared.md#alternative-to-zapier-e076ea1f)** alternative to Zapier
@@ -167,45 +162,45 @@ Script source `content/families/nguyen.json`
 
 - **Chapter title** ✎ Kitchen and dining
 
-#### 12 · Mai · 2:34–2:55
+#### 12 · Mai · 2:29–2:51
 
-`kitchen-chores` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=modernhome-nora&family=nguyen&beat=kitchen-chores) · Camera on fridge · Caption at 2:46 · Arrives at 2:46
+`kitchen-chores` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=modernhome-nora&family=nguyen&beat=kitchen-chores) · Camera on fridge · Caption at 2:41 · Arrives at 2:41
 
 - **Headline** ✎ Mai sets the table tonight
-- **Caption** ✎ Mai swaps chores with Bao by the fridge. She’ll set the table and he’ll dry the dishes. Their parents can check the swap in Donetick.
+- **Caption** ✎ Mai and Bao agree to swap chores: she’ll set the table, and he’ll dry the dishes. Mai records the assignments in Donetick for their parents to check.
 - **[Chip 1](../shared.md#donetick-51d1f15f)** Donetick
 - **[Chip 2](../shared.md#alternative-to-tody-077bc7e9)** alternative to Tody
 
-#### 13 · Bao · 2:55–3:10
+#### 13 · Bao · 2:51–3:07
 
-`kitchen-list` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=modernhome-nora&family=nguyen&beat=kitchen-list) · Camera on breakfast bar · Caption at 3:01 · Arrives at 3:02
+`kitchen-list` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=modernhome-nora&family=nguyen&beat=kitchen-list) · Camera on breakfast bar · Caption at 2:58 · Arrives at 2:58
 
 - **Headline** ✎ Bao adds eggs to the list
 - **Caption** ✎ At the breakfast bar, Bao adds eggs to the HomeHub shopping list. Mai adds oranges. Both appear on the same list on the Core.
 - **[Chip 1](../shared.md#homehub-666510a5)** HomeHub
 - **[Chip 2](../shared.md#alternative-to-cozi-829991a6)** alternative to Cozi
 
-#### 14 · Linh · 3:10–3:32
+#### 14 · Linh · 3:07–3:27
 
-`dining-week` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=modernhome-nora&family=nguyen&beat=dining-week) · Camera on oval dining table · Caption at 3:22 · Arrives at 3:22
+`dining-week` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=modernhome-nora&family=nguyen&beat=dining-week) · Camera on oval dining table · Caption at 3:18 · Arrives at 3:18
 
 - **Headline** ✎ Linh makes time for the concert
-- **Caption** ✎ At the oval table, Linh fits the school concert around her new hospital shifts. Companion Planning keeps the week in one local file on the Core.
+- **Caption** ✎ At the oval table, Linh fits the school concert around her work hours. Companion Planning keeps the week in one local file on the Core.
 - **[Chip 1](../shared.md#companion-planning-7916aff5)** Companion Planning
 
-#### 15 · Linh · 3:32–3:54
+#### 15 · Linh · 3:27–3:47
 
-`dining-form` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=modernhome-nora&family=nguyen&beat=dining-form) · Camera on oval dining table · Caption at 3:38 · Arrives at 3:38
+`dining-form` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=modernhome-nora&family=nguyen&beat=dining-form) · Camera on oval dining table · Caption at 3:33 · Arrives at 3:33
 
-- **Headline** ✎ Cricket gets the trip form ready
-- **Caption** ✎ The school trip form is due. Linh asks Cricket to fill it in, and Cricket prepares it in its own browser. Linh reads every line before she presses send.
+- **Headline** ✎ A draft for the trip form
+- **Caption** ✎ The school trip form is due. Linh supplies the details for the agent to prepare answers. She checks them and submits the form herself.
 - **[Note](../shared.md#openclaw-reaches-websites-over-your-ho-782b6097)** OpenClaw reaches websites over your home internet.
 - **[Chip 1](../shared.md#openclaw-webcli-4ada925d)** OpenClaw WebCLI
-- **Dialogue · Cricket** ✎ The form is ready. Please read it before you send it.
+- **Dialogue · Agent** ✎ The answers are ready. Please check them before you submit the form.
 
-#### 16 · Linh · 3:54–4:08
+#### 16 · Linh · 3:47–4:01
 
-`dining-vault` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=modernhome-nora&family=nguyen&beat=dining-vault) · Camera on oval dining table · Caption at 3:59 · Arrives at 3:59 · Film cut
+`dining-vault` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=modernhome-nora&family=nguyen&beat=dining-vault) · Camera on oval dining table · Caption at 3:52 · Arrives at 3:53 · Film cut
 
 - **Headline** ✎ Linh finds the forgotten password
 - **Caption** ✎ Mai forgets her reading-site password. Linh finds it in VaultWarden, a vault the family hosts on the Core. It works with the Bitwarden apps.
@@ -216,54 +211,55 @@ Script source `content/families/nguyen.json`
 
 - **Chapter title** ✎ The bunk room
 
-#### 17 · Mai · 4:08–4:39
+#### 17 · Mai · 4:01–4:30
 
-`kids-tides` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=modernhome-nora&family=nguyen&beat=kids-tides) · Camera on laptop · Caption at 4:28 · Arrives at 4:29 · Kids
+`kids-tides` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=modernhome-nora&family=nguyen&beat=kids-tides) · Camera on laptop · Caption at 4:22 · Arrives at 4:22 · Kids
 
 - **Headline** ✎ Mai bookmarks the tides chapter
-- **Caption** ✎ Mai reads the tides chapter of a sea book in Koodo Reader and bookmarks the page for class. The book comes from the family's library on the Core.
+- **Caption** ✎ Mai imports the family’s sea book into Koodo Reader. At the desk, she reads the tides chapter and bookmarks it for class.
+- **Note** ✎ Core storage needs a configured data source; books can otherwise stay in the browser.
 - **[Chip 1](../shared.md#koodo-reader-d473d3e0)** Koodo Reader
 - **[Chip 2](../shared.md#alternative-to-kindle-8c86e5ad)** alternative to Kindle
 
-#### 18 · Bao · 4:39–4:50
+#### 18 · Bao · 4:30–4:41
 
-`kids-bridge` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=modernhome-nora&family=nguyen&beat=kids-bridge) · Camera on laptop · Caption at 4:42 · Arrives at 4:42 · Kids · Film cut
+`kids-bridge` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=modernhome-nora&family=nguyen&beat=kids-bridge) · Camera on laptop · Caption at 4:33 · Arrives at 4:33 · Kids · Film cut
 
 - **Headline** ✎ Bao sketches the marble run
 - **Caption** ✎ At their desk, Bao sketches ramps in Excalidraw for the school fair. Mai adds labels so visitors can follow the marble’s path.
 - **[Chip 1](../shared.md#excalidraw-70eabea3)** Excalidraw
 - **[Chip 2](../shared.md#alternative-to-miro-b4b46550)** alternative to Miro
 
-#### 19 · Mai · 4:50–5:02
+#### 19 · Mai · 4:41–4:54
 
-`kids-welcome` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=modernhome-nora&family=nguyen&beat=kids-welcome) · Camera on laptop · Caption at 4:54 · Arrives at 4:54 · Kids · Film cut
+`kids-welcome` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=modernhome-nora&family=nguyen&beat=kids-welcome) · Camera on laptop · Caption at 4:45 · Arrives at 4:45 · Kids · Film cut
 
 - **Headline** ✎ A welcome for a new classmate
-- **Caption** ✎ Mai wants the welcome sign in Portuguese. She tries LibreTranslate in place of Google Translate. The downloaded language model runs on the Core.
+- **Caption** ✎ Mai wants a Portuguese welcome sign. She types the greeting into LibreTranslate and checks the result. The downloaded language model runs on the Core.
 - **[Chip 1](../shared.md#libretranslate-3c04e287)** LibreTranslate
 - **[Chip 2](../shared.md#alternative-to-google-translate-b2fab1a7)** alternative to Google Translate
 
-#### 20 · Bao · 5:02–5:16
+#### 20 · Bao · 4:54–5:09
 
-`kids-photo` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=modernhome-nora&family=nguyen&beat=kids-photo) · Camera on room · Caption at 5:07 · Arrives at 5:07 · Kids
+`kids-photo` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=modernhome-nora&family=nguyen&beat=kids-photo) · Camera on room · Caption at 4:58 · Arrives at 4:58 · Kids
 
 - **Headline** ✎ Bao shares the finished marble run
-- **Caption** ✎ The cardboard marble run is ready for the fair. Bao uses PairDrop to send its picture from Linh’s phone to the family laptop over home Wi-Fi.
+- **Caption** ✎ The cardboard marble run is ready for the fair. Bao checks the family laptop’s name in PairDrop, then sends the run’s photo from Linh’s phone over home Wi-Fi.
 - **[Chip 1](../shared.md#pairdrop-220ae078)** PairDrop
 - **[Chip 2](../shared.md#alternative-to-airdrop-a70343ba)** alternative to AirDrop
 
-#### 21 · Linh · 5:16–5:32
+#### 21 · Linh · 5:09–5:24
 
-`kids-fractions` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=modernhome-nora&family=nguyen&beat=kids-fractions) · Camera on laptop · Caption at 5:22 · Arrives at 5:22 · Kids
+`kids-fractions` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=modernhome-nora&family=nguyen&beat=kids-fractions) · Camera on laptop · Caption at 5:14 · Arrives at 5:15 · Kids
 
 - **Headline** ✎ Why do volcanoes erupt?
 - **Caption** ✎ Bao asks why volcanoes erupt. Linh asks a local model through Open WebUI and checks the answer against a science book. Mai explains it to Bao.
 - **[Chip 1](../shared.md#open-webui-771dded9)** Open WebUI
 - **[Chip 2](../shared.md#alternative-to-chatgpt-b513be6c)** alternative to ChatGPT
 
-#### 22 · Mai · 5:32–5:42
+#### 22 · Mai · 5:24–5:34
 
-`kids-reading` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=modernhome-nora&family=nguyen&beat=kids-reading) · Camera on laptop · Caption at 5:33 · Arrives at 5:34 · Kids
+`kids-reading` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=modernhome-nora&family=nguyen&beat=kids-reading) · Camera on laptop · Caption at 5:26 · Arrives at 5:26 · Kids
 
 - **Headline** ✎ One note for each book
 - **Caption** ✎ Mai finishes another book and opens her reading log on the laptop. Obsidian saves her notes as plain Markdown files on the Core.
@@ -274,12 +270,13 @@ Script source `content/families/nguyen.json`
 
 - **[Chapter title](../shared.md#out-in-the-garden-6b5c7622)** Out in the garden
 
-#### 23 · Linh · 5:42–5:54
+#### 23 · Linh · 5:34–5:49
 
-`garden-hydrangea` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=modernhome-nora&family=nguyen&beat=garden-hydrangea) · Camera on planter · Caption at 5:42
+`garden-hydrangea` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=modernhome-nora&family=nguyen&beat=garden-hydrangea) · Camera on planter · Caption at 5:35
 
 - **Headline** ✎ Linh checks last spring’s growth
-- **Caption** ✎ By the planter, Linh opens last spring’s garden note on her phone and adds a picture of the new growth. Joplin Server syncs it to her laptop.
+- **Caption** ✎ By the planter, Linh adds a photo to last spring’s note on her phone. After both apps sync through Joplin Server, she checks it on the family laptop.
+- **Note** ✎ The phone and laptop note apps must use the Core’s configured sync target.
 - **[Chip 1](../shared.md#joplin-server-879a6f6a)** Joplin Server
 - **[Chip 2](../shared.md#alternative-to-evernote-ca75ad69)** alternative to Evernote
 
@@ -287,16 +284,16 @@ Script source `content/families/nguyen.json`
 
 - **[Chapter title](../shared.md#your-turn-f2d14573)** Your turn
 
-#### 24 · Family · 5:54–6:13
+#### 24 · Family · 5:49–6:08
 
-`outro-street` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=modernhome-nora&family=nguyen&beat=outro-street) · Camera on street · Caption at 6:06 · Arrives at 6:06 · Film cut
+`outro-street` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=modernhome-nora&family=nguyen&beat=outro-street) · Camera on street · Caption at 6:00 · Arrives at 6:01 · Film cut
 
 - **Headline** ✎ A bike and a marble run
 - **Caption** ✎ Duc’s cycling code and the children’s marble run sketch share the Companion Core on the living room credenza.
 
 ## Closing
 
-- **Closing line** ✎ Your family's lists, passwords and homework can live on a Companion Core at home. Browse the Companion Hub store and pick your first apps.
+- **Closing line** ✎ Keep your family’s lists, passwords and homework on a Companion Core at home. Explore Companion Core for your household.
 - **[Button](../shared.md#core-cta)** See Companion Core
 
 https://ci.computer/core
@@ -304,13 +301,13 @@ https://ci.computer/core
 ## Short film
 
 - 0:00 · Stop 01 · Duc brings the parcel inside
-- 0:12 · Stop 03 · Bao gets to press the button
-- 0:21 · Stop 06 · Cricket says good morning
-- 0:32 · Stop 09 · A weekend project for Duc
-- 0:42 · Stop 16 · Linh finds the forgotten password
-- 0:53 · Stop 18 · Bao sketches the marble run
-- 1:03 · Stop 19 · A welcome for a new classmate
-- 1:16 · Stop 24 · A bike and a marble run
+- 0:13 · Stop 03 · Bao gets to press the button
+- 0:21 · Stop 06 · A first greeting from the agent
+- 0:31 · Stop 09 · A weekend project for Duc
+- 0:43 · Stop 16 · Linh finds the forgotten password
+- 0:54 · Stop 18 · Bao sketches the marble run
+- 1:04 · Stop 19 · A welcome for a new classmate
+- 1:17 · Stop 24 · A bike and a marble run
 
 ## Social videos
 
@@ -318,10 +315,12 @@ Current short scripts from the tour. Previously rendered videos may have differe
 
 ### nguyen-scene-01-garage-repo
 
-15.5s · garage-repo
+16.7s · garage-repo
 
 - **Hook** A weekend project for Duc
-- **Caption 1** Duc spends the week building cloud systems. On Saturday, beside his bike, he pushes his cycling script to Gitea on the Core.
+- **Caption 1** Duc spends the week building cloud systems. On Saturday, by the garage, he checks his cycling script in Gitea on the Core from his phone.
+- **[Caption 1 chip](../shared.md#gitea-94cb5764)** Gitea
+- **[Caption 1 chip](../shared.md#alternative-to-github-723cea80)** alternative to GitHub
 - **[Chip](../shared.md#gitea-94cb5764)** Gitea
 - **[Chip](../shared.md#alternative-to-github-723cea80)** alternative to GitHub
 - **[End card](../shared.md#buy-companion-core-93138143)** Buy Companion Core
@@ -339,6 +338,8 @@ ci.computer/core
 
 - **Hook** Linh finds the forgotten password
 - **Caption 1** Mai forgets her reading-site password. Linh finds it in VaultWarden, a vault the family hosts on the Core. It works with the Bitwarden apps.
+- **[Caption 1 chip](../shared.md#vaultwarden-579e4d52)** VaultWarden
+- **[Caption 1 chip](../shared.md#alternative-to-lastpass-02d3bdf0)** alternative to LastPass
 - **[Chip](../shared.md#vaultwarden-579e4d52)** VaultWarden
 - **[Chip](../shared.md#alternative-to-lastpass-02d3bdf0)** alternative to LastPass
 - **[End card](../shared.md#download-companion-9135e363)** Download Companion
@@ -356,6 +357,8 @@ ci.computer/download
 
 - **Hook** Bao sketches the marble run
 - **Caption 1** At their desk, Bao sketches ramps in Excalidraw for the school fair. Mai adds labels so visitors can follow the marble’s path.
+- **[Caption 1 chip](../shared.md#excalidraw-70eabea3)** Excalidraw
+- **[Caption 1 chip](../shared.md#alternative-to-miro-b4b46550)** alternative to Miro
 - **[Chip](../shared.md#excalidraw-70eabea3)** Excalidraw
 - **[Chip](../shared.md#alternative-to-miro-b4b46550)** alternative to Miro
 - **[End card](../shared.md#buy-companion-core-93138143)** Buy Companion Core
@@ -369,10 +372,12 @@ ci.computer/core
 
 ### nguyen-scene-04-kids-welcome
 
-15.9s · kids-welcome
+16.3s · kids-welcome
 
 - **Hook** A welcome for a new classmate
-- **Caption 1** Mai wants the welcome sign in Portuguese. She tries LibreTranslate in place of Google Translate. The downloaded language model runs on the Core.
+- **Caption 1** Mai wants a Portuguese welcome sign. She types the greeting into LibreTranslate and checks the result. The downloaded language model runs on the Core.
+- **[Caption 1 chip](../shared.md#libretranslate-3c04e287)** LibreTranslate
+- **[Caption 1 chip](../shared.md#alternative-to-google-translate-b2fab1a7)** alternative to Google Translate
 - **[Chip](../shared.md#libretranslate-3c04e287)** LibreTranslate
 - **[Chip](../shared.md#alternative-to-google-translate-b2fab1a7)** alternative to Google Translate
 - **[End card](../shared.md#download-companion-9135e363)** Download Companion
@@ -390,6 +395,8 @@ ci.computer/download
 
 - **Hook** An album for the afternoon
 - **Caption 1** From the sofa, Duc picks an album from his own collection. Navidrome streams it from the Core to his phone.
+- **[Caption 1 chip](../shared.md#navidrome-247ec43d)** Navidrome
+- **[Caption 1 chip](../shared.md#alternative-to-spotify-e10fc78e)** alternative to Spotify
 - **[Chip](../shared.md#navidrome-247ec43d)** Navidrome
 - **[Chip](../shared.md#alternative-to-spotify-e10fc78e)** alternative to Spotify
 - **[End card](../shared.md#buy-companion-core-93138143)** Buy Companion Core
@@ -403,10 +410,12 @@ ci.computer/core
 
 ### nguyen-scene-06-living-album
 
-17.5s · living-album
+15.5s · living-album
 
 - **Hook** Bao finds the ferry photo
-- **Caption 1** Immich took a while to start the first time. Now Bao browses the family photos on the Core and picks his favourite from last summer’s ferry trip.
+- **Caption 1** Bao browses the family photos in Immich on the Core. From the sofa, he picks his favourite from last summer’s ferry trip.
+- **[Caption 1 chip](../shared.md#immich-9412e72e)** Immich
+- **[Caption 1 chip](../shared.md#alternative-to-google-photos-492bd6b0)** alternative to Google Photos
 - **[Chip](../shared.md#immich-9412e72e)** Immich
 - **[Chip](../shared.md#alternative-to-google-photos-492bd6b0)** alternative to Google Photos
 - **[End card](../shared.md#download-companion-9135e363)** Download Companion
@@ -420,10 +429,12 @@ ci.computer/download
 
 ### nguyen-scene-07-garage-roller
 
-17.9s · garage-roller
+16.3s · garage-roller
 
-- **Hook** Ember drafts the landlord note
-- **Caption 1** The garage door sticks. Duc messages Ember the details. Ember drafts a note for the landlord on the Core's local model. Duc reads it and sends it himself.
+- **Hook** The agent drafts the landlord note
+- **Caption 1** The garage door sticks. Duc supplies details for the agent’s landlord draft, using his chosen local model. He reads it and sends it himself.
+- **[Note 1](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
+- **[Caption 1 chip](../shared.md#hermes-66e0988d)** Hermes
 - **[Chip](../shared.md#hermes-66e0988d)** Hermes
 - **[End card](../shared.md#buy-companion-core-93138143)** Buy Companion Core
 
@@ -436,10 +447,13 @@ ci.computer/core
 
 ### nguyen-scene-08-garage-ping
 
-17.1s · garage-ping
+15.9s · garage-ping
 
 - **Hook** A reminder before bin day
-- **Caption 1** Duc keeps forgetting the bins on Thursday mornings. He sets up an n8n workflow on the Core to send a reminder through ntfy the afternoon before.
+- **Caption 1** Duc sets a Wednesday-afternoon bin reminder in n8n on the Core. With his phone subscribed to ntfy, it can remind him before Thursday.
+- **Note 1** ntfy needs a phone subscription; push delivery may use an outside relay.
+- **[Caption 1 chip](../shared.md#n8n-636396f0)** n8n
+- **[Caption 1 chip](../shared.md#alternative-to-zapier-e076ea1f)** alternative to Zapier
 - **[Chip](../shared.md#n8n-636396f0)** n8n
 - **[Chip](../shared.md#alternative-to-zapier-e076ea1f)** alternative to Zapier
 - **[End card](../shared.md#download-companion-9135e363)** Download Companion
@@ -453,10 +467,12 @@ ci.computer/download
 
 ### nguyen-scene-09-kitchen-chores
 
-16.7s · kitchen-chores
+17.5s · kitchen-chores
 
 - **Hook** Mai sets the table tonight
-- **Caption 1** Mai swaps chores with Bao by the fridge. She’ll set the table and he’ll dry the dishes. Their parents can check the swap in Donetick.
+- **Caption 1** Mai and Bao agree to swap chores: she’ll set the table, and he’ll dry the dishes. Mai records the assignments in Donetick for their parents to check.
+- **[Caption 1 chip](../shared.md#donetick-51d1f15f)** Donetick
+- **[Caption 1 chip](../shared.md#alternative-to-tody-077bc7e9)** alternative to Tody
 - **[Chip](../shared.md#donetick-51d1f15f)** Donetick
 - **[Chip](../shared.md#alternative-to-tody-077bc7e9)** alternative to Tody
 - **[End card](../shared.md#buy-companion-core-93138143)** Buy Companion Core
@@ -474,6 +490,8 @@ ci.computer/core
 
 - **Hook** Bao adds eggs to the list
 - **Caption 1** At the breakfast bar, Bao adds eggs to the HomeHub shopping list. Mai adds oranges. Both appear on the same list on the Core.
+- **[Caption 1 chip](../shared.md#homehub-666510a5)** HomeHub
+- **[Caption 1 chip](../shared.md#alternative-to-cozi-829991a6)** alternative to Cozi
 - **[Chip](../shared.md#homehub-666510a5)** HomeHub
 - **[Chip](../shared.md#alternative-to-cozi-829991a6)** alternative to Cozi
 - **[End card](../shared.md#download-companion-9135e363)** Download Companion
@@ -506,10 +524,10 @@ https://ci.computer/core
 
 ### Ad · Duc
 
-garage-repo · 15.466666666666667s
+garage-repo · 16.666666666666668s
 
 - **Hook** A weekend project for Duc
-- **Caption 1** Duc spends the week building cloud systems. On Saturday, beside his bike, he pushes his cycling script to Gitea on the Core.
+- **Caption 1** Duc spends the week building cloud systems. On Saturday, by the garage, he checks his cycling script in Gitea on the Core from his phone.
 - **[Chip](../shared.md#gitea-94cb5764)** Gitea
 - **[Chip](../shared.md#alternative-to-github-723cea80)** alternative to GitHub
 - **[Button](../shared.md#core-cta)** See Companion Core
@@ -523,10 +541,10 @@ https://ci.computer/core
 
 ### Ad · Mai
 
-kids-welcome · 15.866666666666667s
+kids-welcome · 16.266666666666666s
 
 - **Hook** A welcome for a new classmate
-- **Caption 1** Mai wants the welcome sign in Portuguese. She tries LibreTranslate in place of Google Translate. The downloaded language model runs on the Core.
+- **Caption 1** Mai wants a Portuguese welcome sign. She types the greeting into LibreTranslate and checks the result. The downloaded language model runs on the Core.
 - **[Chip](../shared.md#libretranslate-3c04e287)** LibreTranslate
 - **[Chip](../shared.md#alternative-to-google-translate-b2fab1a7)** alternative to Google Translate
 - **[Button](../shared.md#core-cta)** See Companion Core

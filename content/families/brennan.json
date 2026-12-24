@@ -8,7 +8,7 @@
     "tagline": "A house lined with books, a lake out back and one Companion Core.",
     "household": "older-kids",
     "business": true,
-    "story": "Sally runs a small consultancy from the library, with the Companion Core on its writing desk. John writes software in the primary suite, Steve plays upstairs and Jean studies at her own desk. The lake is just out the back.",
+    "story": "Sally runs her consultancy from the library; John writes software in the primary suite. Jean teaches piano and prepares for Friday’s recital. Steve plays upstairs, and the lake is just out the back.",
     "address": {
       "line": "21 Thornwick Rise",
       "place": "Wrenfield"
@@ -78,12 +78,12 @@
       {
         "at": "weekend",
         "beat": "living-film",
-        "line": "Saturday afternoon fills both chesterfields for the lake video."
+        "line": "After Jean’s recital, Saturday brings everyone together for a lake video."
       },
       {
         "at": "weekend",
         "beat": "garden-listen",
-        "line": "By the pool, two phones play the same audiobook."
+        "line": "Jean and Sally listen by the pool, each at her own place."
       }
     ]
   },
@@ -97,20 +97,14 @@
       "colour": "chart-1",
       "archetype": "organiser",
       "companion": {
-        "name": "Juniper",
         "runtime": "Hermes",
         "job": "Drafts replies to Sally’s clients from the notes she sends it.",
-        "personality": [
-          "calm",
-          "warm",
-          "precise"
-        ],
         "voice": "v-warm-f",
         "memory": false,
         "limits": "Drafts only. Sally reads and sends every message."
       },
       "profile": {
-        "bio": "Sally runs a small consultancy from the library. Her week, her client folders and the letters they sign sit on the Core, and Juniper drafts replies that she reads before they go."
+        "bio": "Sally runs a small consultancy from the library. Her week, client folders and signed letters sit on the Core. An agent drafts replies, which Sally reads before sending."
       }
     },
     {
@@ -122,20 +116,14 @@
       "colour": "chart-2",
       "archetype": "builder",
       "companion": {
-        "name": "Quill",
         "runtime": "Hermes",
         "job": "Drafts home automation rules and notes from what John types to it.",
-        "personality": [
-          "steady",
-          "practical",
-          "patient"
-        ],
         "voice": "v-steady-m",
         "memory": false,
         "limits": "Drafts only. John reads every word before it is used."
       },
       "profile": {
-        "bio": "John writes software from the primary suite and keeps a catalogue of the library’s books as a side project. His editor and the house manual sit on the Core, and Quill drafts his rules."
+        "bio": "John writes software from the primary suite and keeps a catalogue of the library’s books as a side project. His editor and house manual sit on the Core. An agent drafts rules for him to review."
       }
     },
     {
@@ -147,7 +135,7 @@
       "colour": "chart-3",
       "archetype": "gamer",
       "profile": {
-        "bio": "Steve plays on the Core from his desk upstairs, with his own Valve account. His phone pictures land on the Core, and he treats bin day as a quest."
+        "bio": "Steve plays on the Core from his desk upstairs, with his own Valve account. He backs up his phone pictures, chooses what to share and earns Habitica points for bin day."
       }
     },
     {
@@ -159,7 +147,7 @@
       "colour": "chart-4",
       "archetype": "learner",
       "profile": {
-        "bio": "Jean writes her French first and checks it after, keeps her books, comics and PDFs on one shelf, and saves her sources. Each tool she uses does one job on the Core."
+        "bio": "Jean teaches piano after school and performs at local events. Friday’s recital is coming up. She still makes time for French, books and comics, with her notes and programme on the family Core."
       }
     }
   ],
@@ -349,20 +337,20 @@
         "framing": "medium"
       },
       "popup": {
-        "title": "Juniper’s first reply",
-        "body": "At the library desk, Sally names her agent Juniper and sends a greeting through her usual chat service.",
+        "title": "A first message to the agent",
+        "body": "Sally opens the agent in her usual chat service. She asks for a draft to send a client.",
         "note": "Messages pass through the chat service you choose."
       },
       "say": {
         "speaker": "sally",
-        "text": "Hello, Sally. Who are we writing to today?"
+        "text": "What should the client reply say?"
       },
       "detail": {
         "before": "Sally composed every client reply herself and kept a mental list of who needed an answer.",
-        "after": "Juniper runs in its own sandbox on the Core. Sally can send notes through her chat service and review a draft before replying to the client.",
+        "after": "The agent runs in its own sandbox on the Core. Sally sends notes through her chat service and reviews the draft before replying to the client.",
         "steps": [
           "Pick Hermes in the Companion Hub store",
-          "Give the agent a name",
+          "Open the agent in the chat service",
           "Send it a first message"
         ],
         "fact": "Hermes runs in its own sandbox on your Core and talks to you through the messaging platform you pick."
@@ -392,14 +380,14 @@
       },
       "popup": {
         "title": "One scan, two client files",
-        "body": "Two clients, one scan. Sally used to upload it to Smallpdf. Stirling-PDF splits it on her Core. She checks both files.",
+        "body": "Sally scans the morning post together. Stirling-PDF separates the two clients’ pages on her Core, where she checks each file before sending it. Smallpdf stays closed.",
         "chips": [
           "Stirling-PDF",
           "alternative to Smallpdf"
         ]
       },
       "detail": {
-        "before": "Sally used to upload the whole scan to Smallpdf before she could separate the two clients’ pages.",
+        "before": "Sally scanned the morning post together, then uploaded it to Smallpdf to separate the two clients’ pages.",
         "after": "Stirling-PDF does the split on the Core. Sally can check that each file contains just one client’s pages before she sends it.",
         "steps": [
           "Open the scan in Stirling-PDF",
@@ -437,13 +425,13 @@
       },
       "detail": {
         "before": "Client calls sat in one calendar, school dates in another, and Monday’s admin hour nowhere at all.",
-        "after": "Companion Planning keeps tasks and time blocks in one local file on the Core. Sally places the admin hour first, then the calls.",
+        "after": "Sally keeps her tasks and time blocks on the Core. She reserves the admin hour first, then fits the calls around it.",
         "steps": [
           "List the week’s calls and deadlines",
           "Block the admin hour first",
           "Fit the school dates around it"
         ],
-        "fact": "Companion Planning plans tasks and time blocks in one local file on your Core. Briefings from a local model are optional."
+        "fact": "Companion Planning keeps tasks and time blocks on your Core. Briefings from a local model are optional."
       }
     },
     {
@@ -496,6 +484,7 @@
     {
       "id": "office-tuning",
       "chapter": "office",
+      "member": "john",
       "category": "home",
       "segment": "consumer",
       "app": {
@@ -525,22 +514,22 @@
         "side": "right"
       },
       "popup": {
-        "title": "The piano’s last tuning",
-        "body": "The piano receipts used to sit in Google Drive. A search for “tuning” in Paperless-ngx on the family’s Core finds both. The latest is from October.",
+        "title": "Who last tuned Jean’s piano?",
+        "body": "Jean rehearses for Friday’s recital. The piano sounds off, so she asks the agent who tuned it last. John checks the original invoice in Paperless-ngx before calling.",
         "chips": [
           "Paperless-ngx",
           "alternative to Google Drive"
         ]
       },
       "detail": {
-        "before": "The family kept photos of receipts in Google Drive. The tuner’s invoice was somewhere between the grocery runs and the school supplies.",
-        "after": "Paperless-ngx reads and tags scanned receipts on the Core. The family can check the dates of the annual service and an earlier pitch correction.",
+        "before": "Jean teaches piano and rehearses at home. With Friday’s recital coming up, she asks the agent who last tuned the grand.",
+        "after": "John searches “tuning” in Paperless-ngx on his phone. Three scanned invoices appear on the family Core. He checks the latest firm and date before calling.",
         "steps": [
-          "Scan the receipts",
-          "Check the tags Paperless-ngx suggests",
-          "Search for “tuning” and compare the dates"
+          "Open Paperless-ngx from the family Hub",
+          "Search “tuning” to find three scanned invoices",
+          "Check the latest invoice before calling the firm"
         ],
-        "fact": "Paperless-ngx scans and files your paperwork: it reads every page, tags it and makes the lot searchable."
+        "fact": "Paperless-ngx reads, tags and searches the documents kept on your Core."
       }
     },
     {
@@ -566,7 +555,7 @@
       },
       "popup": {
         "title": "A reply about a deadline",
-        "body": "Sally sends Juniper three lines about a new deadline. Juniper drafts a reply using the Core’s local model. Sally corrects a date before sending the reply herself.",
+        "body": "Sally sends the agent three lines about a new deadline. It drafts a reply using the Core’s local model. Sally corrects a date before sending it herself.",
         "chips": [
           "Hermes"
         ],
@@ -578,9 +567,9 @@
       },
       "detail": {
         "before": "When a deadline moved, Sally had to find the thread and write a new reply from scratch.",
-        "after": "Juniper uses the local model on the Core to turn Sally’s notes into a draft. She checks the date and sends the reply herself.",
+        "after": "The agent uses the local model on the Core to turn Sally’s notes into a draft. Sally checks the date and sends the reply herself.",
         "steps": [
-          "Text Juniper three lines",
+          "Send the agent three lines",
           "Read the draft and fix what is wrong",
           "Send the reply herself"
         ],
@@ -750,8 +739,8 @@
         "side": "left"
       },
       "popup": {
-        "title": "Steve’s bin day quest",
-        "body": "Steve turns bin day into a quest in Habitica. Once he’s taken out the bins, he ticks off the chore and collects his reward.",
+        "title": "Bin day earns Steve points",
+        "body": "Steve adds bin day as a repeating task in Habitica. After taking out the bins, he checks it off and earns XP. His Todoist list never felt this rewarding.",
         "chips": [
           "Habitica",
           "alternative to Todoist"
@@ -759,11 +748,11 @@
       },
       "detail": {
         "before": "Chores sat in a Todoist list that nobody opened after Tuesday.",
-        "after": "Habitica turns the same chores into quests with rewards, and the game runs on the Core.",
+        "after": "Steve completes his repeating chore in Habitica on the Core. He earns XP for the task; Party Quests are a separate part of the game.",
         "steps": [
-          "Add bin day as a quest",
-          "Take the bins out",
-          "Tick it off and collect the reward"
+          "Add bin day as a repeating Daily",
+          "Take out the bins",
+          "Check off the task and earn XP"
         ],
         "fact": "Habitica turns habits and chores into a game with levels and quests."
       }
@@ -807,8 +796,8 @@
         ]
       },
       "detail": {
-        "before": "John wrote the book catalogue in Cursor, with the project folder on that one laptop.",
-        "after": "Code Server keeps the editor and the catalogue project on the Core. John opens them in a browser over his home network.",
+        "before": "John used Cursor as his editor, with the book catalogue’s project folder on one laptop.",
+        "after": "For editing, John opens Code Server in a browser. The catalogue stays on the Core; model suggestions are a separate step he checks himself.",
         "steps": [
           "Open the editor in a browser tab",
           "Open the project folder on the Core",
@@ -911,7 +900,7 @@
       },
       "popup": {
         "title": "A house manual Sally can search",
-        "body": "Back at his laptop, John writes a chapter about the Core in BookStack. Sally can search the manual, and both can check what changed.",
+        "body": "John writes a page about the Core in BookStack. Sally can search the house manual and check its history, without asking which Notion folder he meant.",
         "chips": [
           "BookStack",
           "alternative to Notion"
@@ -919,11 +908,11 @@
       },
       "detail": {
         "before": "The family kept instructions in Notion, but John was the only one who knew where to look.",
-        "after": "John organises the house manual into chapters on the Core. BookStack lets Sally search for a phrase and check a page’s history.",
+        "after": "John writes the house instructions on BookStack pages, grouped into chapters. Sally searches for the right page and checks what changed.",
         "steps": [
           "Start a book for the house",
-          "Add a chapter for the Core",
-          "Write a page, then read its history"
+          "Write a page about the Core",
+          "Read the page’s history"
         ],
         "fact": "BookStack writes a wiki or a set of manuals in books, chapters and pages, with search and history."
       }
@@ -1011,7 +1000,7 @@
       },
       "popup": {
         "title": "Steve’s summer pictures",
-        "body": "Back on the home Wi-Fi, Steve backs up his summer pictures to Immich. They join the family collection on the Core in the library.",
+        "body": "Steve backs up his summer pictures to Immich over home Wi-Fi. He chooses a few for the shared family album. His private backup stays separate from what he shares.",
         "chips": [
           "Immich",
           "alternative to Google Photos"
@@ -1019,11 +1008,11 @@
       },
       "detail": {
         "before": "Steve’s phone uploaded every picture to Google Photos, and the whole summer sat in that account.",
-        "after": "Steve backs up his pictures to the family collection on the Core over home Wi-Fi. Immich takes a while to start the first time.",
+        "after": "Immich keeps Steve’s backup on the Core. He adds selected photos to a shared album; the family does not automatically receive his whole library.",
         "steps": [
-          "Install Immich from the Companion Hub store",
-          "Sign in on the phone while at home",
-          "Let the first backup finish"
+          "Back up his phone to Immich",
+          "Let the first backup finish",
+          "Choose photos for a shared family album"
         ],
         "fact": "Immich backs up, searches and organises your family photos and videos on your own Core."
       }
@@ -1110,14 +1099,14 @@
       },
       "popup": {
         "title": "Comics and homework on one shelf",
-        "body": "Jean opens her comics, ebooks and school PDFs from the same BookLore shelf. The files are on the Core. Covers and book details come from the internet.",
+        "body": "Between lessons, Jean opens a comic from her BookLore shelf. Her recital programme and school PDFs are there. The files stay on the Core; book details come from the internet.",
         "chips": [
           "BookLore",
           "alternative to Kindle"
         ]
       },
       "detail": {
-        "before": "Jean read in a Kindle account, with her comics and school PDFs kept in other places.",
+        "before": "Jean’s Kindle reading, school PDFs and recital programme were scattered across different places.",
         "after": "BookLore keeps the ebook files, comics and PDFs the family has on one shelf on the Core, with covers and details added from the internet.",
         "steps": [
           "Add an ebook, a comic and a PDF",
@@ -1253,7 +1242,7 @@
       },
       "popup": {
         "title": "One schedule for the pool pump",
-        "body": "Two apps used to time the pool pump. Quill drafts one schedule from John’s instructions. John checks the hours before saving the rule in Home Assistant.",
+        "body": "Two apps used to time the pool pump. The agent drafts one schedule from John’s instructions. John checks the hours before saving the rule in Home Assistant.",
         "chips": [
           "Home Assistant",
           "alternative to Google Home"
@@ -1262,17 +1251,17 @@
       },
       "say": {
         "speaker": "john",
-        "text": "Here’s the draft, John. Do these hours look right?"
+        "text": "Draft schedule ready. Check the hours before saving."
       },
       "detail": {
         "before": "The pump’s plug answered to its maker’s app and to Google Home, each with its own timer.",
-        "after": "John reviews Quill’s draft and saves one schedule in Home Assistant on the Core. The pump’s plug connects over the home network.",
+        "after": "John checks the agent’s draft, then saves one schedule in Home Assistant. The pool pump uses an already-connected, locally supported network plug.",
         "steps": [
-          "Describe the pump hours to Quill",
+          "Describe the pump hours to the agent",
           "Check each line of the drafted rule",
           "Save it in Home Assistant"
         ],
-        "fact": "Home Assistant controls and automates your smart home from one place, locally, without a cloud account."
+        "fact": "Home Assistant schedules compatible devices already connected to it. John’s pump control uses a local network connection."
       }
     },
     {
@@ -1303,7 +1292,7 @@
       },
       "popup": {
         "title": "Two places in one audiobook",
-        "body": "The same audiobook plays on two phones out on the patio. One listener is chapters ahead. Audiobookshelf remembers where each left off.",
+        "body": "By the pool, two listeners open separate Audiobookshelf accounts. One resumes chapter six; the other is chapters ahead. Each keeps her own place.",
         "chips": [
           "Audiobookshelf",
           "alternative to Audible"
@@ -1311,11 +1300,11 @@
       },
       "detail": {
         "before": "Audiobooks played through the Audible app, and each listener’s place in the story was kept there.",
-        "after": "Audiobookshelf organises the audiobook files the family already has on the Core and remembers where each listener stopped.",
+        "after": "The family’s audiobook files stay on the Core. Audiobookshelf tracks Jean’s and Sally’s progress separately through their own accounts.",
         "steps": [
-          "Add the audiobook files to the library",
-          "Press play on a phone by the pool",
-          "Pick up from the same place later"
+          "Open the audiobook in her own account",
+          "Resume at her saved position",
+          "Keep each listener’s progress separate"
         ],
         "fact": "Audiobookshelf organises audiobooks and podcasts and remembers where each listener stopped."
       }
@@ -1335,13 +1324,13 @@
       },
       "popup": {
         "title": "A library for the whole family",
-        "body": "Sally’s library holds the family’s books and their Companion Core. Upstairs, Steve plays and Jean checks her sources."
+        "body": "Jean’s programme, Sally’s client folders and John’s code stay on the Core. After the recital, there is time for Steve’s lake video."
       },
       "film": true
     }
   ],
   "closing": {
-    "body": "Which files would you bring home first? Compare app prices and privacy labels in Companion Hub.",
+    "body": "Keep the family’s paperwork, projects and recordings at home. See Companion Core, or compare the apps and their privacy labels in Companion Hub.",
     "cta": {
       "label": "See Companion Core",
       "url": "https://ci.computer/core"
@@ -1349,10 +1338,11 @@
   },
   "notes": [
     "Told in the v3 shape: sixteen of twenty room beats are pairs. The four pair-less beats are Companion Planning, the Hermes draft, Yuvomi and Kokoro; none of them replaces anything in the catalog.",
-    "Jean is fourteen: no chat model and no agent in her beats (age rule 16). Open WebUI is John’s beat. LibreTranslate, BookLore, Linkwarden and Kokoro are tools that do one job.",
+    "Jean is fourteen and has no personal agent. At the piano she asks the household agent; John checks Paperless-ngx. Open WebUI is John’s beat. LibreTranslate, BookLore, Linkwarden and Kokoro are tools that do one job.",
     "The Nursery is a spare room and never a stage: Steve’s anchors use desk/kids nth 1 and room/kids nth 2, Jean’s use nth 0. No beat anchors on a bed. living-sign is the chess hall bistro table (patio-seat, room living, nth 0).",
     "Steam Headless: Valve account named, no frame rate, no title, home network only. Docuseal: the client signs in person at the chess hall table, and nothing is said about the signature itself.",
-    "Home Assistant: the pump is a plug on the home network, no energy claim. Quill and Juniper reach the family through the chat service they pick, and the Hermes beats carry that note.",
-    "One beat per app: the first-run greeting (ftue-hello) is an agent beat with no app, so Hermes has one story beat (office-draft). Nextcloud and Companion Planning are named in ftue-pick only as the first installs."
+    "Home Assistant: the pump is a plug on the home network, no energy claim. The agents use the family's chosen chat service, and the Hermes beats carry that note.",
+    "One beat per app: the first-run greeting (ftue-hello) is an agent beat with no app, so Hermes has one story beat (office-draft). Nextcloud and Companion Planning are named in ftue-pick only as the first installs.",
+    "Friday is Jean’s recital in every script. She asks the agent; John verifies the original invoice in Paperless-ngx before calling. Additional app videos are separate examples at the existing scene elements."
   ]
 }

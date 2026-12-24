@@ -17,24 +17,18 @@ Script source `content/families-retired/okonkwo-reid.json`
 
 - **Work** podcast producer
 
-**Cass** · OpenClaw
+**Agent** · OpenClaw
 
 - **Job** Opens AudioMass in its own browser and loads the latest interview file.
-- **[Trait 1](../shared.md#quick-22c72aa8)** quick
-- **[Trait 2](../shared.md#wry-bd01051d)** wry
-- **[Trait 3](../shared.md#bright-a87b3e34)** bright
 - **Limits** Loads a copy. Obinna does every edit.
 
 ### Rhiannon · 37 · partner
 
 - **Work** data analyst, works from home
 
-**Gwen** · Hermes
+**Agent** · Hermes
 
 - **Job** Finds the sheet or note Rhiannon asks for, from what she put in Companion Memory.
-- **[Trait 1](../shared.md#calm-2b4b2ead)** calm
-- **[Trait 2](../shared.md#patient-2295ff7a)** patient
-- **[Trait 3](../shared.md#gentle-dca13388)** gentle
 - **Limits** Finds and reports. Rhiannon opens and decides.
 
 ## Tour script
@@ -96,7 +90,7 @@ Script source `content/families-retired/okonkwo-reid.json`
 - **Headline** Gwen says hello
 - **Caption** Rhiannon messages the agent she named Gwen. Gwen answers, and the Core is running.
 - **[Note](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
-- **Dialogue · Gwen** Hello, Rhiannon. Gwen here. Ready when you are.
+- **Dialogue · Agent** Hello, Rhiannon. Gwen here. Ready when you are.
 
 ### Chapter 2
 
@@ -110,7 +104,7 @@ Script source `content/families-retired/okonkwo-reid.json`
 - **Caption** Obinna asks Cass for yesterday's interview. Cass opens AudioMass in its own browser and loads a copy. Obinna makes every cut himself.
 - **[Chip 1](../shared.md#audiomass-1ea23e04)** AudioMass
 - **[Chip 2](../shared.md#replaces-adobe-audition-dfd3f409)** replaces Adobe Audition
-- **Dialogue · Cass** Copy loaded. The edit is yours.
+- **Dialogue · Agent** Copy loaded. The edit is yours.
 
 #### 08 · Obinna
 
@@ -176,7 +170,7 @@ Script source `content/families-retired/okonkwo-reid.json`
 
 - **Headline** Gwen finds the forecast sheet
 - **Caption** Rhiannon asks Gwen where the March sheet went. Gwen finds it from what Rhiannon put into Companion Memory. Rhiannon opens it herself.
-- **Dialogue · Gwen** Found it. Please open the file to check.
+- **Dialogue · Agent** Found it. Please open the file to check.
 
 #### 15 · Rhiannon
 

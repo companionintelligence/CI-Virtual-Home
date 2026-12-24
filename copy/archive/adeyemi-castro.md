@@ -17,24 +17,18 @@ Script source `content/families-retired/adeyemi-castro.json`
 
 - **Work** civil-service planner
 
-**Maren** · Hermes
+**Agent** · Hermes
 
 - **Job** Turns the family's week of messages into one calendar Tunde edits.
-- **[Trait 1](../shared.md#organised-44a9f14d)** organised
-- **[Trait 2](../shared.md#precise-704a1142)** precise
-- **[Trait 3](../shared.md#calm-2b4b2ead)** calm
 - **Limits** Proposes a calendar. Tunde confirms every date.
 
 ### Rafael · 44 · parent
 
 - **Work** regional airline pilot
 
-**Gus** · OpenClaw
+**Agent** · OpenClaw
 
 - **Job** Opens AirTrail in its own browser and logs each flight Rafael names.
-- **[Trait 1](../shared.md#dry-b755cb24)** dry
-- **[Trait 2](../shared.md#calm-2b4b2ead)** calm
-- **[Trait 3](../shared.md#wry-bd01051d)** wry
 - **Limits** Logs what Rafael names. He checks the entry.
 
 ### Sade · 9 · child
@@ -104,7 +98,7 @@ Script source `content/families-retired/adeyemi-castro.json`
 - **Headline** Maren says hello
 - **Caption** Tunde messages the agent he named Maren. Maren answers, and the Core is running.
 - **[Note](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
-- **Dialogue · Maren** Hello, Tunde. Maren here. What is on the calendar?
+- **Dialogue · Agent** Hello, Tunde. Maren here. What is on the calendar?
 
 ### Chapter 2
 
@@ -116,7 +110,7 @@ Script source `content/families-retired/adeyemi-castro.json`
 
 - **Headline** Maren drafts the week
 - **Caption** Tunde texts Maren the week's school and club messages. Maren drafts one plan. Tunde edits it and enters it in Companion Planning himself.
-- **Dialogue · Maren** Draft week ready. Please correct the dates.
+- **Dialogue · Agent** Draft week ready. Please correct the dates.
 
 #### 08 · Tunde
 
@@ -134,7 +128,7 @@ Script source `content/families-retired/adeyemi-castro.json`
 - **Caption** Rafael names the week's flights. Gus opens AirTrail in its own browser and logs each one. Rafael checks the entries on the map.
 - **[Chip 1](../shared.md#airtrail-3ea83802)** AirTrail
 - **Chip 2** replaces Flighty
-- **Dialogue · Gus** Flights logged. Please check the map.
+- **Dialogue · Agent** Flights logged. Please check the map.
 
 ### Chapter 3
 

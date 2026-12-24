@@ -483,6 +483,19 @@
               "color": "#f1e8d4"
             },
             {
+              "type": "wall-art",
+              "artStyle": "contour-hills",
+              "w": 0.74,
+              "h": 0.56,
+              "src": "art@1",
+              "at": [
+                -4.26,
+                -0.778
+              ],
+              "rot": 180,
+              "y": 1.549
+            },
+            {
               "type": "pot-on-hob",
               "at": [
                 -2.559,
@@ -639,6 +652,19 @@
               "color": "#f1efe9"
             },
             {
+              "type": "wall-art",
+              "artStyle": "city-blocks",
+              "w": 0.74,
+              "h": 0.56,
+              "src": "art@1",
+              "at": [
+                -2.122,
+                -2.06
+              ],
+              "rot": 90,
+              "y": 1.549
+            },
+            {
               "type": "candle-trio",
               "at": [
                 -1.4,
@@ -777,11 +803,11 @@
             {
               "type": "canvas-art",
               "at": [
-                -4.9,
+                -4.912,
                 0.3
               ],
               "rot": 90,
-              "y": 1.5,
+              "y": 1.579,
               "w": 0.7,
               "h": 0.5,
               "motif": "landscape"
@@ -816,6 +842,19 @@
               ],
               "color": "#d9c9b8",
               "src": "compose@1"
+            },
+            {
+              "type": "wall-art",
+              "artStyle": "orbital",
+              "w": 0.74,
+              "h": 0.56,
+              "src": "art@1",
+              "at": [
+                -4.025,
+                -0.622
+              ],
+              "rot": 0,
+              "y": 1.549
             }
           ],
           "lock": true
@@ -925,6 +964,19 @@
               ],
               "rot": 270,
               "w": 0.9
+            },
+            {
+              "type": "wall-art",
+              "artStyle": "botanical-branch",
+              "w": 0.74,
+              "h": 0.56,
+              "src": "art@1",
+              "at": [
+                4.095,
+                3.412
+              ],
+              "rot": 180,
+              "y": 1.549
             },
             {
               "type": "dresser-set",
@@ -1061,14 +1113,27 @@
             {
               "type": "canvas-art",
               "at": [
-                0.9,
-                -2.2
+                1.165,
+                -3.412
               ],
-              "rot": 90,
-              "y": 1.5,
+              "rot": 0,
+              "y": 1.629,
               "w": 0.5,
               "h": 0.4,
               "motif": "botanical"
+            },
+            {
+              "type": "wall-art",
+              "artStyle": "woven-grid",
+              "w": 0.74,
+              "h": 0.56,
+              "src": "art@1",
+              "at": [
+                4.912,
+                -2.46
+              ],
+              "rot": 270,
+              "y": 1.549
             }
           ],
           "lock": true

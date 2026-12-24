@@ -25,14 +25,8 @@
       "colour": "chart-1",
       "archetype": "organiser",
       "companion": {
-        "name": "Dahlia",
         "runtime": "Hermes",
         "job": "Drafts replies to Ruth’s clients from the short notes she sends it.",
-        "personality": [
-          "calm",
-          "warm",
-          "precise"
-        ],
         "voice": "v-warm-f",
         "memory": false,
         "limits": "Drafts only. Ruth reads and sends every message."
@@ -47,14 +41,8 @@
       "colour": "chart-2",
       "archetype": "builder",
       "companion": {
-        "name": "Lupin",
         "runtime": "OpenClaw",
         "job": "Fills in supplier order forms in its own browser from Noam’s parts lists.",
-        "personality": [
-          "steady",
-          "exact",
-          "dry"
-        ],
         "voice": "v-steady-m",
         "memory": false,
         "limits": "Fills in the form only. Noam checks it and places the order."
@@ -249,13 +237,13 @@
         "framing": "medium"
       },
       "popup": {
-        "title": "Dahlia says hello",
-        "body": "Ruth messages the agent she named Dahlia. Dahlia answers from the Core across the room.",
+        "title": "Ruth sends her first message",
+        "body": "Ruth messages her agent. It answers from the Core across the room.",
         "note": "Messages pass through the chat service you choose."
       },
       "say": {
         "speaker": "ruth",
-        "text": "Hello, Ruth. I am Dahlia. What is first on the list?"
+        "text": "Hello, Ruth. What is first on the list?"
       },
       "film": true
     },
@@ -321,7 +309,8 @@
         "chips": [
           "Pi-hole",
           "alternative to AdGuard"
-        ]
+        ],
+        "note": "Requires a compatible DNS route from your router or forwarder to the Core."
       }
     },
     {
@@ -404,7 +393,7 @@
       "with": [
         "nextcloud"
       ],
-      "capability": "connect your apps with workflows, with the data staying on your Core",
+      "capability": "connect a configured brief workflow to Nextcloud to create project folders",
       "anchor": {
         "role": "room",
         "room": "office"
@@ -415,11 +404,12 @@
       },
       "popup": {
         "title": "A folder for each brief",
-        "body": "Noam sets up an n8n workflow for Ruth. When a client brief arrives, it opens the matching Nextcloud folder on the Core.",
+        "body": "Noam configures n8n for Ruth. When she submits a brief with the client’s name, the workflow creates a project folder in Nextcloud.",
         "chips": [
           "n8n",
           "alternative to Zapier"
-        ]
+        ],
+        "note": "Requires a configured brief-submission trigger and authorized Nextcloud access."
       }
     },
     {
@@ -445,8 +435,8 @@
         "side": "right"
       },
       "popup": {
-        "title": "Dahlia drafts the delay note",
-        "body": "The print shop runs a day late. Ruth messages Dahlia the new date. Dahlia drafts the bakery note on the Core’s local model, and Ruth reads and sends it herself.",
+        "title": "Ruth checks the delay note",
+        "body": "The print shop runs a day late. Ruth gives her agent the new date. She checks its draft for the bakery, then sends it herself.",
         "chips": [
           "Hermes"
         ],
@@ -733,8 +723,8 @@
         "side": "left"
       },
       "popup": {
-        "title": "Lupin fills in the parts order",
-        "body": "Noam hands his agent Lupin a list of motor parts. Lupin fills in the supplier’s order form in its own browser. Noam reads it and places the order himself.",
+        "title": "Noam checks the parts order",
+        "body": "Noam gives his agent a list of motor parts. It fills the supplier’s order form in its own browser. Noam checks it and places the order himself.",
         "chips": [
           "OpenClaw"
         ],
@@ -859,7 +849,7 @@
     }
   ],
   "closing": {
-    "body": "Your client files and parts lists can sit on a Companion Core at home. Browse the Companion Hub store and pick your first apps.",
+    "body": "Explore Companion Core for your client files and parts lists at home.",
     "cta": {
       "label": "See Companion Core",
       "url": "https://ci.computer/core"
@@ -868,9 +858,9 @@
   "notes": [
     "The Library Lounge has no desk and no bookshelf in the spec: Ruth works from the sofa and the trunk coffee table. Her anchors are the couch, the room and the Core (on a credenza). The print merge is at the Dining trestle table.",
     "No TV and no kitchen island in this house (homeFlags). The media beat is Navidrome from a phone at the couch; kitchen beats say the counter, the range and the fridge.",
-    "Noam's beats sit on the Upper Landing standing desk; lupin uses the loft sofa (couch nth 1), notebook the landing bookshelf (nth 1). ruth-flow is Noam's beat in Ruth's chapter, anchored on the room.",
-    "Dahlia is Hermes (first Hermes beat is ftue-hello, both Hermes beats carry the chat-service note). Lupin is OpenClaw and carries the websites note. No cloud key, no Companion Memory in this file.",
+    "Noam uses the Upper Landing standing desk; the notebook beat anchors to its bookshelf, and the parts-order beat to the loft sofa. He configures Ruth’s workflow in the lounge.",
+    "Ruth’s agent uses Hermes and Noam’s uses OpenClaw, with memory off. Their drafts/forms use supplied inputs and human approval. Local-model wording assumes a configured local backend.",
     "The rover is Noam's weekend hobby, not work code. The garden role resolves to the two daisy beds on the front lawn; the deck beat uses patio-seat nth 1, the Deck Dining outdoor table.",
-    "Noam plots speeds in JupyterLab and asks about the slower wheel in Open WebUI. The Pi-hole beat says devices that use it for DNS, and one household instance."
+    "Noam plots speeds before asking the local model. Pi-hole publishes DNS on host port 8053 (TCP/UDP); verify the router/forwarder route and a client query."
   ]
 }

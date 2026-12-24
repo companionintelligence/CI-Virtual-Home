@@ -2,7 +2,7 @@
 /** Matched PRODUCT details, separate from the full-scene performance audit.
  * No browser/GPU is started without --parent-ready.
  * PORTAL_GL=default node --experimental-strip-types scripts/render-furniture-details.mts \
- *   --before-dir /path/to/previous-textured-build \
+ *   --before-dir /tmp/ci-furniture-bevel-expansion/before-site \
  *   --after-dir /path/to/candidate --out reference/design/featured-surfaces-2026-12-20/renders/furniture-details --parent-ready
  * --plan and --self-test are CPU-only. Neither build is modified.
  */
@@ -210,7 +210,7 @@ function makePose(asset: Data, baseline: Data, profile: Data) {
 
 async function main() {
   const { values: args } = parseArgs({ options: {
-    'before-dir': { type: 'string' },
+    'before-dir': { type: 'string', default: '/tmp/ci-furniture-bevel-expansion/before-site' },
     'after-dir': { type: 'string' }, out: { type: 'string', default: 'reference/design/featured-surfaces-2026-12-20/renders/furniture-details' },
     'parent-ready': { type: 'boolean', default: false }, plan: { type: 'boolean', default: false }, 'self-test': { type: 'boolean', default: false }, help: { type: 'boolean', default: false },
   } });
@@ -228,12 +228,12 @@ async function main() {
     assert.equal(HOMES.length * PROFILES.length * 2 * 2, 40);
     console.log('CPU self-test passed; no browser/server/GPU started.'); return;
   }
-  const beforeDir = args['before-dir'] ? path.resolve(args['before-dir']) : null, afterDir = args['after-dir'] ? path.resolve(args['after-dir']) : null, out = path.resolve(ROOT, args.out);
+  const beforeDir = path.resolve(args['before-dir']), afterDir = args['after-dir'] ? path.resolve(args['after-dir']) : null, out = path.resolve(ROOT, args.out);
   if (args.plan || !args['parent-ready']) {
     console.log(JSON.stringify({ status: 'plan-only; GPU execution requires --parent-ready', beforeDir, afterDir, out, homes: HOMES, profiles: PROFILES,
       subjects: ['rims', 'compound'], expectedPngs: 40, matching: 'after inventory type/ordinal; shared after-derived pose and lights', manifest: 'manifest.json', liveReviewPortForbidden: 8938 }, null, 2)); return;
   }
-  assert(beforeDir && afterDir, '--before-dir and --after-dir are required'); assert.notEqual(fs.realpathSync(beforeDir), fs.realpathSync(afterDir), 'Before and after builds must differ');
+  assert(afterDir, '--after-dir is required'); assert.notEqual(fs.realpathSync(beforeDir), fs.realpathSync(afterDir), 'Before and after builds must differ');
   for (const dir of [beforeDir, afterDir]) for (const file of ['room-creator.html', 'assets/featured-surfaces.js', 'assets/vendor/three/three.module.min.js']) assert(fs.existsSync(path.join(dir, file)), `Missing build file: ${dir}/${file}`);
   fs.mkdirSync(out, { recursive: true });
   const manifest: Data = { schema: 'ci.furniture-detail-renders.v1', startedAt: new Date().toISOString(), complete: false, expectedPngs: 40, captures: [],

@@ -46,8 +46,8 @@
 - **[Link](../shared.md#start-with-a78c1dbf)** Start with
 - **[Link](../shared.md#eszter-b67cfd22)** Eszter
 - **Text** School business manager.
-- **[Text](../shared.md#basil-a3ef49d4)** Basil
-- **Text** is Eszter’s Hermes agent. Drafts Eszter’s letters and replies from the notes she messages it.
+- **[Text](../shared.md#hermes-agent-7d817284)** Hermes agent
+- **Text** . Drafts Eszter’s replies from her notes; uses Companion Memory only when she connects it.
 - **Text** Drafts only. Eszter reads and sends every reply.
 - **[H3](../shared.md#rented-before-on-the-core-now-9ba6aabf)** Rented before, on the Core now
 - **[Text](../shared.md#rented-before-984cc25e)** Rented before
@@ -71,17 +71,18 @@
 - **[Text](../shared.md#alternative-to-microsoft-office-0bca5616)** alternative to Microsoft Office
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** A reply to the stonemason
-- **Text** Eszter asks Basil to reply to a quote. Basil uses the Core’s local model and dates she connected to Companion Memory. Eszter reads and sends the reply herself.
+- **Text** Eszter supplies dates for the stonemason’s quote. With Companion Memory connected, the agent drafts her reply using a chosen local model. She checks it before sending.
 - **[Link](../shared.md#hermes-66e0988d)** Hermes
 - **[Text](../shared.md#scripted-fd4f9ff2)** Scripted
-- **Text** Basil: “Here is the draft reply to the stonemason. Please read it, then send it.”
+- **Text** Agent: “Here is the draft reply. Please check the dates before you send it.”
 - **[Text](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **Text** Reka in the West Bedroom
 - **H3** Two ways to solve a ratio
-- **Text** Reka works out a ratio on paper. Eszter asks a local model in AnythingLLM for another method using the lesson notes. They compare answers.
+- **Text** Reka works out the ratio on paper. Eszter attaches lesson notes in AnythingLLM and asks her chosen local model for another method. They compare answers.
 - **[Link](../shared.md#anythingllm-fc9085f7)** AnythingLLM
 - **[Text](../shared.md#alternative-to-chatgpt-b513be6c)** alternative to ChatGPT
+- **Text** The chat model and document-processing providers are chosen separately.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[Text](../shared.md#the-kitchen-c1fe1d9c)** The kitchen
 - **H3** Eszter shares the household budget
@@ -102,8 +103,8 @@
 - **[Link](../shared.md#start-with-a78c1dbf)** Start with
 - **[Link](../shared.md#gabor-31c4cf20)** Gabor
 - **Text** Embedded software engineer.
-- **Text** Sorrel
-- **Text** is Gabor’s Hermes agent. Drafts Gabor’s notes to suppliers from the part names he sends it.
+- **[Text](../shared.md#hermes-agent-7d817284)** Hermes agent
+- **Text** . Drafts Gabor’s notes to suppliers from the part names he sends it.
 - **Text** Drafts only. Gabor reads and sends every note.
 - **[H3](../shared.md#rented-before-on-the-core-now-9ba6aabf)** Rented before, on the Core now
 - **[Text](../shared.md#rented-before-984cc25e)** Rented before
@@ -127,16 +128,17 @@
 - **[Text](../shared.md#alternative-to-github-723cea80)** alternative to GitHub
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** One sensor drifts off course
-- **Text** Gabor keeps the rooftop readings in Grist. At the counter he plots a week’s figures in JupyterLab. One sensor drifts away from the others.
+- **Text** Gabor keeps rooftop readings in Grist. At the counter, he loads a saved copy into JupyterLab and plots them. One sensor drifts from the others.
 - **[Link](../shared.md#grist-05e7a904)** Grist
 - **[Link](../shared.md#jupyterlab-52187420)** JupyterLab
 - **[Text](../shared.md#alternative-to-airtable-c1af3c42)** alternative to Airtable
+- **Text** JupyterLab plots a saved copy of the readings kept in Grist.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
-- **H3** Sorrel drafts the supplier enquiry
-- **Text** A sensor board has failed. Gabor messages Sorrel the part name, and Sorrel drafts a supplier note on the Core’s local model. Gabor reads it and sends it himself.
+- **H3** The agent drafts a supplier enquiry
+- **Text** A sensor board fails. Gabor supplies its part name for the agent’s draft using his chosen local model. He reads and sends the supplier note himself.
 - **[Link](../shared.md#hermes-66e0988d)** Hermes
 - **[Text](../shared.md#scripted-fd4f9ff2)** Scripted
-- **Text** Sorrel: “The supplier note is ready. Read it first, and send it when it looks right.”
+- **Text** Agent: “The supplier note is ready. Read it first, and send it when it looks right.”
 - **[Text](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[H3](../shared.md#real-screenshots-of-6bc05d3b)** Real screenshots of
@@ -177,7 +179,7 @@
 - **[Text](../shared.md#alternative-to-plex-cade3e94)** alternative to Plex
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** Bence finds the winning goal
-- **Text** Bence copies the tournament pictures to a folder on the Core. In PhotoPrism he finds the frame where the ball just crosses the line.
+- **Text** Bence adds tournament pictures to PhotoPrism’s library folder on the Core and indexes them. He browses for the frame where the ball crosses the line.
 - **[Link](../shared.md#photoprism-9f06965b)** PhotoPrism
 - **[Text](../shared.md#alternative-to-google-photos-492bd6b0)** alternative to Google Photos
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
@@ -188,7 +190,7 @@
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **Text** By the fountain
 - **H3** A welcome for the cousins
-- **Text** Bence wants the fountain running when his cousins arrive. He sets up a Home Assistant scene so one tap starts the fountain and lights the hall lantern.
+- **Text** Bence wants to welcome his cousins. With compatible devices connected, he saves a Home Assistant scene for the fountain and hall lantern, ready for one tap.
 - **[Link](../shared.md#home-assistant-2a366abb)** Home Assistant
 - **[Text](../shared.md#alternative-to-google-home-ce8c64e4)** alternative to Google Home
 - **Text** Home Assistant needs no cloud account.
@@ -227,7 +229,7 @@
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[Text](../shared.md#the-kitchen-c1fe1d9c)** The kitchen
 - **H3** Reka reads her grandmother’s card
-- **Text** A card from Reka’s grandmother leans by the range, with a German line Reka cannot place. LibreTranslate translates it on the Core, and Reka writes her reply by hand.
+- **Text** Reka types a German line from her grandmother’s card into LibreTranslate on the Core. She checks the translation, then writes her reply by hand.
 - **[Link](../shared.md#libretranslate-3c04e287)** LibreTranslate
 - **[Text](../shared.md#alternative-to-google-translate-b2fab1a7)** alternative to Google Translate
 - **[Text](../shared.md#language-models-are-downloaded-once-e73f74ff)** Language models are downloaded once.
@@ -345,7 +347,7 @@
 - **[Link](../shared.md#next-family-540b4600)** Next family
 - **[Link](../shared.md#the-haddad-family-fb0ca3c4)** The Haddad family
 - **[H2](../shared.md#signoff-text)** UnCloud your life.
-- **Text** Keep your family’s plans, code and books on a Companion Core at home. Browse the Companion Hub store and choose your first apps.
+- **Text** Your plans, code and books can live on Companion Core. Explore it for your family’s next project.
 - **[Link](../shared.md#compare-alternatives)** Compare alternatives
 - **[Link](../shared.md#core-cta)** See Companion Core
 - **[Link](../shared.md#open-the-picture-at-full-size-f0d3b002)** Open the picture at full size
@@ -445,7 +447,7 @@
 - **aria-label** Watch this moment, One sensor drifts off course
 - **[aria-label](../shared.md#hermes-on-companion-hub-opens-in-a-new-c80a0ba2)** Hermes on Companion Hub (opens in a new tab)
 - **[alt](../shared.md#hermes-logo-e05baf22)** Hermes logo
-- **aria-label** Watch this moment, Sorrel drafts the supplier enquiry
+- **aria-label** Watch this moment, The agent drafts a supplier enquiry
 - **[aria-label](../shared.md#open-a-larger-screenshot-pi-hole-3ea5ac24)** Open a larger screenshot, Pi-hole
 - **[alt](../shared.md#pi-hole-sign-in-page-in-a-browser-b3ed1ca9)** Pi-hole sign-in page in a browser
 - **[aria-label](../shared.md#open-a-larger-screenshot-forgejo-9bb63c9e)** Open a larger screenshot, Forgejo

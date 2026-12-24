@@ -1,0 +1,32 @@
+[
+  {
+    "family": "kamau",
+    "beforeSeconds": 316.763,
+    "afterSeconds": 319.063,
+    "spatialDataUnchanged": true
+  },
+  {
+    "family": "petrov",
+    "beforeSeconds": 375.6,
+    "afterSeconds": 376.387,
+    "spatialDataUnchanged": true
+  },
+  {
+    "family": "cardoso",
+    "beforeSeconds": 324.044,
+    "afterSeconds": 335.028,
+    "spatialDataUnchanged": true
+  },
+  {
+    "family": "whitaker",
+    "beforeSeconds": 315.658,
+    "afterSeconds": 316.858,
+    "spatialDataUnchanged": true
+  },
+  {
+    "family": "hovsepian",
+    "beforeSeconds": 331.71,
+    "afterSeconds": 334.56,
+    "spatialDataUnchanged": true
+  }
+]

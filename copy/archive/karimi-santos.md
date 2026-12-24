@@ -21,24 +21,18 @@ Script source `content/families-retired/karimi-santos.json`
 
 - **Work** restaurant owner and chef
 
-**Saffi** · OpenClaw
+**Agent** · OpenClaw
 
 - **Job** Opens a supplier's web page in its own browser and saves the prices to Baserow.
-- **[Trait 1](../shared.md#cheerful-a9e20626)** cheerful
-- **[Trait 2](../shared.md#curious-a9e7a8af)** curious
-- **Trait 3** playful
 - **Limits** Saves the prices. Reza decides every order.
 
 ### Luiza · 45 · parent
 
 - **Work** runs the books and the staff rota
 
-**Carmo** · Hermes
+**Agent** · Hermes
 
 - **Job** Drafts the weekly staff rota and supplier notes from what Luiza texts it.
-- **[Trait 1](../shared.md#steady-57e1f047)** steady
-- **[Trait 2](../shared.md#practical-2e57a032)** practical
-- **[Trait 3](../shared.md#patient-2295ff7a)** patient
 - **Limits** Drafts only. Luiza checks and posts the rota herself.
 
 ### Dario · 17 · teen
@@ -102,7 +96,7 @@ Script source `content/families-retired/karimi-santos.json`
 - **Headline** Carmo says hello
 - **Caption** Luiza texts the agent she named Carmo. Carmo answers, and the Core is running.
 - **[Note](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
-- **Dialogue · Carmo** Good evening, Luiza. Carmo here.
+- **Dialogue · Agent** Good evening, Luiza. Carmo here.
 
 ### Chapter 2
 
@@ -178,7 +172,7 @@ Script source `content/families-retired/karimi-santos.json`
 
 - **Headline** Carmo drafts the staff rota
 - **Caption** Luiza texts Carmo the week's shift changes. Carmo drafts the staff rota. Luiza reads it, fixes a name and prints it for the restaurant wall.
-- **Dialogue · Carmo** Rota drafted. Please check the names.
+- **Dialogue · Agent** Rota drafted. Please check the names.
 
 #### 14 · Luiza
 
@@ -207,7 +201,7 @@ Script source `content/families-retired/karimi-santos.json`
 - **[Note](../shared.md#openclaw-reaches-websites-over-your-ho-782b6097)** OpenClaw reaches websites over your home internet.
 - **[Chip 1](../shared.md#baserow-5fe5c882)** Baserow
 - **[Chip 2](../shared.md#replaces-airtable-de89374b)** replaces Airtable
-- **Dialogue · Saffi** Prices saved. The order is yours.
+- **Dialogue · Agent** Prices saved. The order is yours.
 
 #### 17 · Dario
 
