@@ -1,0 +1,8 @@
+# A plump throw pillow, 0.44 m square, standing on its edge; +Z up, front = -Y. Metres.
+units("m")
+def sp(v, e) = v/(abs(v)+0.000000001)*pow(abs(v)+0.000000001, 2/e)
+# rings from the crown out to the seam: round in the middle, square at the edge, the four corners drawn out by the stuffing
+C = [(cos(2*pi*(i+.5)/56), sin(2*pi*(i+.5)/56), sp(cos(2*pi*(i+.5)/56), 7), sp(sin(2*pi*(i+.5)/56), 7), pow(abs(sin(4*pi*(i+.5)/56)),3)) for i in range(56)]
+TH = [(s, .080*pow(1-pow(s,2.4)+.000001,.60)+.003, pow(s,3)) for s in [.08,.24,.42,.60,.76,.88,.955,1]]
+BK = [(s, .080*pow(1-pow(s,2.4)+.000001,.60)+.003, pow(s,3)) for s in [1,.955,.88,.76,.60,.42,.24,.08]]
+fabric = loft([(-1*t, [(.215*s*(1+.06*q*c)*(a*(1-q)+e*q), .215*s*(1+.06*q*c)*(b*(1-q)+f*q)) for (a,b,e,f,c) in C]) for (s,t,q) in TH] + [(t, [(.215*s*(1+.06*q*c)*(a*(1-q)+e*q), .215*s*(1+.06*q*c)*(b*(1-q)+f*q)) for (a,b,e,f,c) in C]) for (s,t,q) in BK]) | rot(90,0,0) | smooth(angle=80)

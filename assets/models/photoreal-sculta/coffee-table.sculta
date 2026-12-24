@@ -1,0 +1,4 @@
+# Low table 1.5 x 1.0 m: a thin rounded top on a shadow gap, splayed tapered legs. +Z up. Metres.
+units("m")
+top = box(1.5, 1.0, .028, at=(0,0,.386)) | bevel(vertical, .07, segs=8) | bevel(outer_rim, .006, segs=3) | smooth(angle=40)
+wood = union([box(1.22, .024, .050, at=(0, sy*.36, .345)) | bevel(all,.003,segs=2) for sy in [-1,1]] + [box(.024, .70, .050, at=(sx*.60, 0, .345)) | bevel(all,.003,segs=2) for sx in [-1,1]] + [cone(.0125, .023, .372, segs=24) | rot(sy*-5,sx*-5,0) | move(sx*.625, sy*.375, .186) for (sx,sy) in [(-1,-1),(1,-1),(-1,1),(1,1)]]) | smooth(angle=35)

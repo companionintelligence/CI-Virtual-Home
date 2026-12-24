@@ -1,0 +1,32 @@
+# Chesterfield, 2.5 m: deep-buttoned leather rolled over the back and both arms, three loose seats, nailed front rail, bun feet.
+units("m")
+# ---- soft goods: a cushion is a loft of rounded-rectangle rings that swells toward its middle. UB: a boxy unit ring; UR: a rounder one
+def sp(v, e) = v/(abs(v)+0.000000001)*pow(abs(v)+0.000000001, 2/e)
+UB = [(sp(cos(2*pi*(i+.5)/56), 12)/2, sp(sin(2*pi*(i+.5)/56), 12)/2, cos(2*pi*(i+.5)/56)/2, sin(2*pi*(i+.5)/56)/2) for i in range(56)]
+UR = [(sp(cos(2*pi*(i+.5)/56), 6)/2, sp(sin(2*pi*(i+.5)/56), 6)/2, cos(2*pi*(i+.5)/56)/2, sin(2*pi*(i+.5)/56)/2) for i in range(56)]
+# rings from the underside to the crown: (scale of the ring, height as a share of h/2, share of the crown, how boxy the ring is)
+RG = [(.06,-1,-.4,0),(.36,-1,-.36,.08),(.66,-1,-.24,.35),(.88,-1,-.08,.75),(1,-1,0,1),(1.45,-.86,0,1),(1.75,-.60,0,1),(2,0,0,1),(1.75,.60,0,1),(1.45,.86,0,1),(1,1,0,1),(.95,1,.10,.88),(.84,1,.29,.62),(.68,1,.54,.34),(.48,1,.77,.13),(.26,1,.93,.03),(.05,1,1,0)]
+# a ring under 1 is part of the top or bottom panel; from 1 to 2 it turns the edge of radius r
+def cush(U, w, d, h, crown, r) = loft([(z*h/2+c*crown, [((x*b+ox*(1-b))*(min(q,1)*(w-2*r)+max(q-1,0)*2*r), (y*b+oy*(1-b))*(min(q,1)*(d-2*r)+max(q-1,0)*2*r)) for (x,y,ox,oy) in U]) for (q,z,c,b) in RG])
+def welt(U, w, d, z) = sweep([(.0055*cos(k*pi/3), .0055*sin(k*pi/3)) for k in range(6)], [(x*w, y*d, z) for (x,y,ox,oy) in U], closed=true)
+W = 2.50
+D = .92
+R = .098
+# the section of the upholstery by arc length s: up the inside face (0.30 m), then over and round the roll.
+# each row: (s, out, up, normal out, normal up, how deep the buttoning is there)
+SEC = [(s, R*(1-cos(max(0,s-.30)/R)), min(s,.30)+R*sin(max(0,s-.30)/R), -1*cos(max(0,s-.30)/R), sin(max(0,s-.30)/R), .026*clamp((.70-s)/.08,0,1)*clamp((s+.02)/.05,0,1)) for s in [j*.70/26 for j in range(27)]]
+# diamond buttoning: pleats run along both diagonals and every crossing is pulled in
+def skin(L, n) = sheet([[(-L/2+L*i/n, y+ny*k*pow(abs(sin(pi*((-L/2+L*i/n)/.20+s/.23))*sin(pi*((-L/2+L*i/n)/.20-s/.23)))+.0001,.42), z+nz*k*pow(abs(sin(pi*((-L/2+L*i/n)/.20+s/.23))*sin(pi*((-L/2+L*i/n)/.20-s/.23)))+.0001,.42)) for i in range(n+1)] for (s,y,z,ny,nz,k) in SEC], t=.012)
+leather_back = skin(W-.36, 108) | move(0, .235, .395) | smooth(angle=80)
+_arm = skin(D-.10, 40)
+leather_arms = union([_arm | rot(0,0,sx*-90) | move(sx*(W/2-.245), -.035, .320) for sx in [-1,1]]) | smooth(angle=80)
+# the scrolled fronts of the arms, and the body behind the buttoning
+def scroll(sx) = union([cyl(R-.004, .05, segs=40) | rot(90,0,0) | move(sx*(W/2-.245+R), -D/2+.045, .62), box(.115, .05, .56) | bevel(all,.012,segs=2) | move(sx*(W/2-.185), -D/2+.045, .345)])
+leather_frame = union([box(W-.13, D-.06, .20, z0=.105) | bevel(all, .02, segs=3), box(W-.20, .10, .52, z0=.20) | bevel(all,.02,segs=2) | move(0, D/2-.085, 0), scroll(-1), scroll(1)] + [box(.10, D-.09, .42, z0=.20) | bevel(all,.02,segs=2) | move(sx*(W/2-.13), 0, 0) for sx in [-1,1]]) | smooth(angle=45)
+SW = (W-.52)/3
+_seat = cush(UB, SW-.006, .66, .130, .034, .030)
+leather_seat = union([_seat | move(i*SW, -.115, .372) for i in [-1,0,1]]) | smooth(angle=60)
+_welt = union([welt(UB, SW-.032, .634, .055), welt(UB, SW-.032, .634, -.055)])
+leather_welt = union([_welt | move(i*SW, -.115, .372) for i in [-1,0,1]]) | smooth(angle=60)
+metal_nails = union([sphere(.0065, segs=8, rings=5, at=(-W/2+.10+i*.03, -D/2+.028, .125)) for i in range(77)]) | smooth(angle=80)
+wood = union([sphere(.05, segs=24, rings=12, at=(sx*(W/2-.12), sy*(D/2-.09), .052)) for (sx,sy) in [(-1,-1),(1,-1),(-1,1),(1,1)]]) | smooth(angle=60)

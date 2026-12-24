@@ -1,0 +1,15 @@
+# Panelled armoire 1.16 x 0.58 x 2.10 m: cornice, two raised-panel doors over a drawer, bracket feet. +Z up, front = -Y. Metres.
+units("m")
+F = -.290
+CORNICE = [(0,0),(.012,0),(.014,.018),(.022,.030),(.036,.040),(.040,.052),(.040,.066),(.046,.070),(.046,.080),(0,.080)]
+paint = union([box(1.16, .56, 1.90, at=(0, .010, 1.07)) | bevel(vertical, .004, segs=2), box(1.18, .60, .030, at=(0,0,.115)) | bevel(all, .006, segs=2), sweep([(o, u) for (o,u) in CORNICE], [(-.56,-.285,-2.02),(.56,-.285,-2.02),(.56,.270,-2.02),(-.56,.270,-2.02)], closed=true) | rot(180,0,0), box(1.13, .56, .030, at=(0,.005,2.085)) | bevel(all,.003,segs=1)] + [box(.10, .10, .105, at=(sx*.525, sy*.235, .052)) | bevel(all, .008, segs=2) for (sx,sy) in [(-1,-1),(1,-1),(-1,1),(1,1)]]) | smooth(angle=30)
+def ring(x0, x1, z0, z1, w) = extrude2d([(x0,z0),(x1,z0),(x1,z1),(x0,z1)], 0, .022, holes=[[(x0+w,z0+w),(x1-w,z0+w),(x1-w,z1-w),(x0+w,z1-w)]]) | bevel(sharp, .0025, segs=1) | rot(90,0,0) | move(0, F+.002, 0)
+# an ogee run round a panel, laid flat: x points out to the stile, y toward the viewer
+OGEE = [(0,0),(.018,0),(.018,.0118),(.0145,.0126),(.0105,.0098),(.0070,.0050),(.0030,.0036),(0,.0022)]
+def run(w, h) = sweep(OGEE, [(.018-w/2, .018-h/2, 0),(w/2-.018, .018-h/2, 0),(w/2-.018, h/2-.018, 0),(.018-w/2, h/2-.018, 0)], closed=true) | rot(180,0,0)
+def field(x0, x1, z0, z1, w) = union([box(x1-x0-2*w+.004, .008, z1-z0-2*w+.004, at=((x0+x1)/2, F-.004, (z0+z1)/2)), box(x1-x0-2*w-.070, .012, z1-z0-2*w-.070, at=((x0+x1)/2, F-.009, (z0+z1)/2)) | bevel(all, .005, segs=2)])
+paint_front = union([ring(-.545,-.003,.36,1.98,.075), ring(.003,.545,.36,1.98,.075), ring(-.545,.545,.135,.345,.045)]) | smooth(angle=30)
+def lay(x0, x1, z0, z1, w) = run(x1-x0-2*w, z1-z0-2*w) | rot(90,0,0) | move((x0+x1)/2, F-.0068, (z0+z1)/2)
+paint_panel = union([field(-.545,-.003,.36,1.98,.075), field(.003,.545,.36,1.98,.075), field(-.545,.545,.135,.345,.045), lay(-.545,-.003,.36,1.98,.075), lay(.003,.545,.36,1.98,.075), lay(-.545,.545,.135,.345,.045)]) | smooth(angle=35)
+def knob(x, z) = revolve([(0,0),(.009,0),(.006,.006),(.0055,.014),(.012,.020),(.0155,.027),(.013,.034),(0,.037)], segs=24) | rot(90,0,0) | move(x, F-.020, z)
+metal = union([knob(-.040,1.14), knob(.040,1.14), knob(-.26,.24), knob(.26,.24)]) | smooth(angle=50)

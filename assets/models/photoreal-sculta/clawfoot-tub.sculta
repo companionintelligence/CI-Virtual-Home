@@ -1,0 +1,10 @@
+# Roll-top bath 1.64 x 0.76 m on four claw feet. The water and the tap stay the home's own. +Z up. Metres.
+units("m")
+C = [(cos(2*pi*i/64), sin(2*pi*i/64)) for i in range(64)]
+# (height, half length, half width): the outside, up from the underside to the rolled rim
+OUT = [(.165,.30,.10),(.170,.44,.17),(.190,.545,.222),(.235,.625,.262),(.32,.690,.295),(.44,.735,.318),(.56,.762,.332),(.632,.775,.340),(.650,.790,.353),(.658,.808,.370),(.676,.820,.381),(.696,.816,.377),(.709,.800,.362),(.711,.782,.346)]
+IN = [(.200,.20,.07),(.202,.40,.145),(.212,.520,.200),(.245,.600,.240),(.323,.665,.273),(.443,.712,.297),(.563,.738,.311),(.665,.750,.320),(.692,.757,.325),(.706,.767,.333),(.720,.785,.349)]
+_bowl = loft([(z, [(a*x, b*y) for (x,y) in C]) for (z,a,b) in IN])
+ceramic = loft([(z, [(a*x, b*y) for (x,y) in C]) for (z,a,b) in OUT]) | cut(_bowl) | smooth(angle=70)
+_foot = union([sphere(.046, segs=24, rings=14, at=(0,0,.046)), tube(bezier([(0,.004,.05),(0,.05,.10),(0,.018,.16),(0,-.055,.255)], segs=16), r=.020)] + [tube(bezier([(.016*i,.010,.105),(.036*i,.052,.085),(.040*i,.052,.045),(.028*i,.040,.010)], segs=10), r=.0085) for i in [-1,0,1]])
+metal = union([_foot | rot(0,0,a) | move(x, y, 0) for (x,y,a) in [(-.44,.215,18),(.44,.215,-18),(-.44,-.215,162),(.44,-.215,198)]]) | smooth(angle=55)

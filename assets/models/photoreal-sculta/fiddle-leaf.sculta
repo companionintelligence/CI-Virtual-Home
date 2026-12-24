@@ -1,0 +1,12 @@
+# Fiddle-leaf fig, 2.4 m in its pot (the pot and soil stay the home's own): three stems and forty waisted, curled leaves. +Z up.
+units("m")
+def rnd(i, k) = sin(i*12.9898+k*78.233)*43758.5453 - floor(sin(i*12.9898+k*78.233)*43758.5453)
+wood = union([tube(bezier([(0,0,.60),(.03*cos(a),.03*sin(a),1.0),(.10*cos(a),.10*sin(a),1.5),(.17*cos(a),.17*sin(a),h)], segs=14), r=.013) for (a,h) in [(.4,2.22),(2.6,1.98),(4.6,1.72)]]) | smooth(angle=60)
+# (place along the leaf, half width): broad past the middle, a waist, a rounded base
+LW = [(j/12, .098*pow(sin(pi*(j/12*.94+.03)),.62)*(.70+.62*j/12-.30*sin(pi*clamp((j/12-.12)*1.9,0,1))*(1-j/12))) for j in range(13)]
+# L length, d droop, w waviness of the edge
+def leaf(L, d, w) = sheet([[(b*L/.36*x, L*t*cos(d*t), .055*L/.36*abs(x)*sin(pi*t)-.9*L*t*sin(d*t)+.010*w*sin(t*17+x*2.2)*abs(x)) for x in [-1,-.66,-.33,0,.33,.66,1]] for (t,b) in LW], t=.0022)
+def stem(a, h0, h1, n) = union([leaf(L, d, w) | rot(lift,0,0) | rot(0,0,spin) | move(.17*cos(a)*g, .17*sin(a)*g, z) for (L,d,w,lift,spin,g,z) in [(.25+.12*rnd(i,3), .35+.75*rnd(i,4), .6+rnd(i,5), 6+46*i/n, i*137.5+a*57.3, pow((h0+(h1-h0)*i/n-.6)/(h1-.6),1.4), h0+(h1-h0)*i/n) for i in range(n+1)]])
+leaf_a = stem(.4, .98, 2.22, 15) | smooth(angle=70)
+leaf_b = stem(2.6, .90, 1.98, 13) | smooth(angle=70)
+leaf_c = stem(4.6, .82, 1.72, 11) | smooth(angle=70)

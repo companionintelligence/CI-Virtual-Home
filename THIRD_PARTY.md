@@ -96,6 +96,9 @@ geometry-authoring tool invoked by `scripts/build-core-sculta.mts`. The authored
 linked into or loaded by the website. Normal browser builds use the already generated geometry and
 do not invoke npm or Sculta. The authoring command pins the tool version and requires strict
 watertight/manifold checks for both solid parts.
+The photoreal homes' furniture and joinery are authored the same way: the sources are `assets/models/photoreal-sculta/*.sculta`
+(written for this repository), `scripts/photoreal/cook-models.mts` runs the same pinned tool offline, and the generated
+vertex/index data is `assets/photoreal/models-<home>.ts`. No model, texture or code of Sculta's is included.
 
 ## The story site (families, tour, voice-over, films)
 
