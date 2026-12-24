@@ -1,0 +1,142 @@
+{
+  "family": "watanabe",
+  "resolutions": [
+    {
+      "id": "watanabe-01",
+      "status": "copy-updated",
+      "change": "Removed all three companion name/personality records and self-naming/legacy-name prose. Operational jobs/limits, human supplied inputs and checks, runtime/voice/memory and attribution remain.",
+      "evidence": [
+        "members[*].companion",
+        "beats[ftue-hello].popup",
+        "beats[ftue-hello].say.text",
+        "beats[living-caption].popup.body",
+        "beats[emi-issue].popup.body",
+        "beats[kitchen-pickles].popup.body",
+        "notes[4]"
+      ]
+    },
+    {
+      "id": "watanabe-02",
+      "status": "claim-scoped",
+      "change": "Yoshiko schedules a connected compatible lamp through a configured local rule. Short notes scope bulb features and the integration without promising cloud-free lamp operation.",
+      "evidence": [
+        "beats[nursery-light].capability",
+        "beats[nursery-light].popup.body",
+        "beats[nursery-light].popup.note",
+        "notes[3]"
+      ]
+    },
+    {
+      "id": "watanabe-03",
+      "status": "claim-scoped",
+      "change": "Kept Emi restoring the earlier recordings from a separate disk. The note requires source/destination access, and capability describes a configured backup without assuming files leave the Core.",
+      "evidence": [
+        "beats[emi-copies].capability",
+        "beats[emi-copies].popup.note"
+      ]
+    },
+    {
+      "id": "watanabe-04",
+      "status": "copy-updated",
+      "change": "Made the Jotty checklist explicitly shared and Yoshiko actively check it. The selected Memos instruction note is shared with Haruo. Sora stays baby context, with adults acting; diapers uses American wording.",
+      "evidence": [
+        "beats[nursery-list].popup.title",
+        "beats[nursery-list].popup.body",
+        "beats[kitchen-boiler].popup.body",
+        "notes[1]"
+      ]
+    },
+    {
+      "id": "watanabe-05",
+      "status": "claim-scoped",
+      "change": "Separated the Core-served Excalidraw app from any promise of saved-board persistence. Kenji and Haruo keep their drawing/measurement task, with deployed save behavior left to verify.",
+      "evidence": [
+        "beats[kenji-bridge].popup.body",
+        "notes[5]"
+      ]
+    },
+    {
+      "id": "watanabe-06",
+      "status": "claim-scoped",
+      "change": "Kept manual review of the independently owned camera, adding concise compatible-stream and recording/retention requirements.",
+      "evidence": [
+        "beats[garden-geese].popup.note",
+        "notes[2]"
+      ]
+    },
+    {
+      "id": "watanabe-07",
+      "status": "metadata-corrected",
+      "change": "Corrected the hidden no-fireplace assertion to acknowledge the Family Room mantel and upstairs fireplace; sofa/media narration and geometry remain unchanged.",
+      "evidence": [
+        "notes[0]"
+      ]
+    },
+    {
+      "id": "watanabe-08",
+      "status": "copy-updated",
+      "change": "Closing now invites viewers to see how a Core fits their family, matching the unchanged hardware CTA label and URL.",
+      "evidence": [
+        "closing.body",
+        "closing.cta"
+      ]
+    },
+    {
+      "id": "B5-SH-01",
+      "status": "copy-updated",
+      "change": "Removed digital identities and personality fields from source and inherited narration inputs; retained all human/software names and protected operational settings.",
+      "evidence": [
+        "members[*].companion",
+        "beats[ftue-hello]",
+        "beats[living-caption].popup.body",
+        "beats[emi-issue].popup.body",
+        "beats[kitchen-pickles].popup.body"
+      ]
+    },
+    {
+      "id": "B5-SH-02",
+      "status": "claim-scoped",
+      "change": "Scoped the actual lamp, backup, checklist/note sharing, drawing-storage and camera routes. Kept supplied drafting inputs, human correction/save/file actions and all existing transport/indexing disclosures.",
+      "evidence": [
+        "beats[nursery-light].popup",
+        "beats[emi-copies].popup.note",
+        "beats[nursery-list].popup.body",
+        "beats[kitchen-boiler].popup.body",
+        "beats[kenji-bridge].popup.body",
+        "beats[garden-geese].popup.note",
+        "notes"
+      ]
+    },
+    {
+      "id": "B5-SH-03",
+      "status": "copy-updated",
+      "change": "Aligned the invitation with See Companion Core while preserving exact navigation.",
+      "evidence": [
+        "closing.body",
+        "closing.cta"
+      ]
+    },
+    {
+      "id": "B5-SH-04",
+      "status": "claim-scoped",
+      "change": "Preserved warm named first-run participation, the exterior recap, all controls/panels, camera paths and film flags. The copy does not claim captures prove app operation or new rendered masters.",
+      "evidence": [
+        "beats[ftue-delivery]",
+        "beats[ftue-unbox]",
+        "beats[ftue-plug-in]",
+        "beats[ftue-join]",
+        "beats[ftue-pick]",
+        "beats[outro-street]",
+        "notes"
+      ]
+    }
+  ],
+  "notes": [
+    "pnpm run story:validate -- watanabe passed: 24 beats, 0 errors, 0 review findings, 0 warnings, 0 allow-listed. Selected film speech is 202 words, estimated about 96 seconds.",
+    "Protected-field comparison with /tmp/ci-batch05-copy-before.json passed. House/slug/cast/roles, chapter/beat order and IDs, attribution, apps/replaces/with/service, anchors/cameras/emphasis, film flags, chips, phone structure, detail-panel presence and CTA are unchanged. The first five setup beats and sacred installation/chat/indexing notes are exact.",
+    "Not configured or verified: authorized messaging accounts/model settings, the n8n error trigger, lamp compatibility and local schedule, backup source/disk access and retained restore point, Jotty/Memos access, deployed Excalidraw persistence/export behavior, camera stream/recording/retention or actual household app data.",
+    "Only authored copy and this resolution file were written. No bakes, manifests, shared code, packages, geometry, Desktop files, captures or media were changed; no installed app session or new audiovisual render was tested. Parent owns regeneration and timing.",
+    "Phase-one source and resolution files are final and frozen before the read-only Jankowski audit; later source concerns will be sent as messages.",
+    "Parent final polish clarifies the supplied-note draft and reminder chronology where applicable, and states reader/backup prerequisites in shorter public notes. All apps, interactions, people and spatial metadata remain unchanged."
+  ]
+}

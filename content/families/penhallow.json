@@ -43,7 +43,7 @@
       {
         "at": "morning",
         "beat": "study-summary",
-        "line": "Wilfred starts the day with Tamarind's first read of a lease."
+        "line": "Wilfred checks a first-pass lease summary against the original."
       },
       {
         "at": "morning",
@@ -53,7 +53,7 @@
       {
         "at": "midday",
         "beat": "dining-sign",
-        "line": "A client calls round and signs at the table."
+        "line": "A client visits and signs at the table."
       },
       {
         "at": "afternoon",
@@ -87,20 +87,14 @@
       "colour": "chart-1",
       "archetype": "lawyer",
       "companion": {
-        "name": "Tamarind",
         "runtime": "OpenClaw",
-        "job": "Opens Nextcloud in its own browser and files the letters Wilfred lists.",
-        "personality": [
-          "steady",
-          "patient",
-          "practical"
-        ],
+        "job": "Drafts from Wilfred's connected documents and files listed letters in Nextcloud.",
         "voice": "v-steady-m",
         "memory": true,
-        "limits": "Files and drafts only. Wilfred reads every page before it stands."
+        "limits": "Files and drafts only. Wilfred checks originals and every filed letter."
       },
       "profile": {
-        "bio": "Wilfred is a retired solicitor who still advises two clients from the Study, where the Core sits. His folders and drafts sit on the Core, and Tamarind prepares the chores he approves."
+        "bio": "Wilfred is a retired solicitor who still advises two clients from the Study, where the Core sits. He checks every draft and filed letter."
       }
     },
     {
@@ -112,20 +106,14 @@
       "colour": "chart-2",
       "archetype": "host",
       "companion": {
-        "name": "Fenugreek",
         "runtime": "Hermes",
         "job": "Drafts the messages Anwen lists and waits for her to send them.",
-        "personality": [
-          "warm",
-          "patient",
-          "calm"
-        ],
         "voice": "v-warm-f",
         "memory": false,
         "limits": "Drafts only. Anwen reads each message and sends it herself."
       },
       "profile": {
-        "bio": "Anwen cooks for the family and keeps the terrace. Her recipes, lists and photographs sit on the Core, and Fenugreek drafts the messages she approves."
+        "bio": "Anwen cooks for the family and keeps the terrace. She plans meals, compares garden photos and reviews each message before sending it."
       }
     },
     {
@@ -326,23 +314,23 @@
         "framing": "medium"
       },
       "popup": {
-        "title": "Tamarind answers from the desk",
-        "body": "Wilfred greets the agent he named Tamarind. The answer comes from the Core on the desk beside him.",
+        "title": "Wilfred chooses the first chore",
+        "body": "Wilfred greets the agent from his desk and names the first chore.",
         "chips": [
           "OpenClaw"
         ]
       },
       "say": {
         "speaker": "wilfred",
-        "text": "Good morning, Wilfred. Tamarind here. Where shall we start?"
+        "text": "Good morning, Wilfred. What would you like me to prepare?"
       },
       "detail": {
         "before": "Every reminder and every reply was typed by Wilfred himself, between one client call and the next.",
-        "after": "Tamarind runs in its own sandbox on the Core. Wilfred names the chores, and Tamarind prepares them for him to approve.",
+        "after": "OpenClaw runs in its own sandbox on the Core. Wilfred chooses a chore, and the agent prepares it for his review.",
         "steps": [
           "Pick OpenClaw in the Companion Hub store",
-          "Give the agent a name",
-          "Say hello and name the first chore"
+          "Choose a chore for the agent",
+          "Review what it prepares"
         ],
         "fact": "OpenClaw is an agent with its own browser, running in its own sandbox on your Core."
       }
@@ -359,7 +347,7 @@
         "id": "ci-memory",
         "replaces": []
       },
-      "capability": "keeps your digital life on your own disk and gives your agents individual context",
+      "capability": "keep connected documents on your Core and supply context to authorized agents",
       "anchor": {
         "role": "core",
         "fallback": [
@@ -375,7 +363,7 @@
       },
       "popup": {
         "title": "Wilfred checks the lease summary",
-        "body": "Tamarind drafts a summary from the lease folder Wilfred connected to Companion Memory. Wilfred checks each point against the original lease.",
+        "body": "Using his chosen local model, the agent drafts from the lease Wilfred connected to Companion Memory. Wilfred checks every point against the original.",
         "chips": [
           "Companion Memory"
         ]
@@ -386,13 +374,13 @@
       },
       "detail": {
         "before": "A new lease meant reading every page before Wilfred could judge what it said.",
-        "after": "Tamarind drafts a summary on the Core from the folder in Companion Memory. Wilfred reads the lease itself and corrects the draft.",
+        "after": "Using Wilfred's chosen local model, the agent drafts from his connected lease. Wilfred checks the original and corrects the summary.",
         "steps": [
-          "Connect the lease folder to Companion Memory",
-          "Ask Tamarind for a first-pass summary",
-          "Check each point against the lease"
+          "Connect Wilfred's lease documents to Companion Memory",
+          "Request a first-pass summary with his chosen local model",
+          "Check each point against the original lease"
         ],
-        "fact": "Companion Memory gives OpenClaw and Hermes individual context from what you connect, and nothing is connected by default."
+        "fact": "Companion Memory supplies context from connected documents to authorized agents. Nothing is connected by default."
       }
     },
     {
@@ -410,7 +398,7 @@
         ]
       },
       "service": "onedrive",
-      "capability": "your files, calendar and contacts on your own Core, synced to your devices",
+      "capability": "store files on your Core and share selected folders with connected devices",
       "anchor": {
         "role": "room",
         "room": "office",
@@ -428,21 +416,22 @@
       },
       "popup": {
         "title": "Two clients, two folders",
-        "body": "When the firm's shared drive closed, Wilfred kept his two clients' folders in Nextcloud. Tamarind files the scanned letters, and Wilfred checks each one.",
+        "body": "When the firm's shared drive closed, Wilfred kept his two clients' folders in Nextcloud. The agent files listed letters; Wilfred checks each one.",
         "chips": [
           "Nextcloud",
           "alternative to OneDrive"
-        ]
+        ],
+        "note": "Requires Wilfred's authorized browser access to the client folders."
       },
       "detail": {
         "before": "Wilfred's client folders lived in a OneDrive the firm ran, and the drive closed when he retired.",
-        "after": "Nextcloud keeps one folder per client on the Core. Tamarind files each scanned letter, and Wilfred opens it before it stays.",
+        "after": "Nextcloud holds one folder per client. Through Wilfred's authorized browser session, the agent files the letters he lists; Wilfred checks every result.",
         "steps": [
           "Create a folder for each client",
-          "Tell Tamarind which letters to file",
-          "Check each filed letter"
+          "List the letters for the agent to file",
+          "Open and check each filed letter"
         ],
-        "fact": "Nextcloud keeps your files, calendar and contacts on your own Core, synced to your devices."
+        "fact": "Nextcloud stores files on the Core and can sync them to connected devices."
       }
     },
     {
@@ -458,7 +447,7 @@
         ]
       },
       "service": "carbonite",
-      "capability": "back up your files with encryption before they leave your Core",
+      "capability": "make encrypted backups of accessible files to a configured destination",
       "anchor": {
         "role": "bookshelf",
         "room": "office",
@@ -477,21 +466,22 @@
       },
       "popup": {
         "title": "A backup on the study shelf",
-        "body": "Duplicati encrypts the client folders before copying them to a local USB drive. Wilfred keeps the drive on the study shelf.",
+        "body": "With the backup job configured, Duplicati encrypts the client folders and copies them to a USB drive. Wilfred keeps it on the study shelf.",
         "chips": [
           "Duplicati",
           "alternative to Carbonite"
-        ]
+        ],
+        "note": "Client folders and USB destination need access setup; choose backup encryption."
       },
       "detail": {
         "before": "Wilfred's client folders were copied to Carbonite, and the copy sat out of his sight.",
-        "after": "Duplicati encrypts the folders and copies them to a local USB drive. Wilfred keeps the drive on the Study shelf.",
+        "after": "With folder and USB access configured, Duplicati runs Wilfred's encrypted backup. He checks the result and restores a file before shelving the drive.",
         "steps": [
-          "Choose the client folders",
-          "Pick the USB drive as the destination",
-          "Look at the drive each Friday"
+          "Choose accessible client folders and enable backup encryption",
+          "Select the accessible USB destination",
+          "Check the completed backup and restore a file"
         ],
-        "fact": "Duplicati backs up your files with encryption before they leave your Core."
+        "fact": "Duplicati can encrypt backup jobs. Folder access and destinations need configuration; its settings encryption alone does not configure a backup."
       }
     },
     {
@@ -508,7 +498,7 @@
         ]
       },
       "service": "apple-books",
-      "capability": "read ebooks in your browser, with notes, highlights and text-to-speech",
+      "capability": "read ebooks in your browser, with notes, highlights and available reading voices",
       "anchor": {
         "role": "desk",
         "room": "kids",
@@ -527,21 +517,22 @@
       },
       "popup": {
         "title": "One more chapter for Petra",
-        "body": "Petra used Apple Books on one tablet. Now she opens a book from the family’s Core in Koodo Reader and turns on read-aloud.",
+        "body": "Petra opens a family ebook in Koodo Reader's connected library on the Core. She chooses a reading voice and listens to another chapter.",
         "chips": [
           "Koodo Reader",
           "alternative to Apple Books"
-        ]
+        ],
+        "note": "Requires a connected Core data source and a supported reading voice."
       },
       "detail": {
         "before": "Petra's picture books lived in Apple Books, on one tablet.",
-        "after": "Koodo Reader opens the family's own ebooks in a browser, with notes, highlights and read-aloud. The library sits on the Core.",
+        "after": "Koodo Reader opens the family's ebooks from its connected Core library. Petra chooses a supported voice for read-aloud.",
         "steps": [
-          "Open Koodo Reader in a browser",
-          "Pick the book",
-          "Turn on read-aloud"
+          "Connect Koodo Reader to the Core's ebook data source",
+          "Pick a family ebook",
+          "Choose an available voice and start read-aloud"
         ],
-        "fact": "Koodo Reader reads ebooks in your browser, with notes, highlights and text-to-speech, and your library lives on your Core."
+        "fact": "Koodo Reader supports server-connected libraries and read-aloud. Books need a working data-source connection; voices can use local or online services."
       }
     },
     {
@@ -557,7 +548,7 @@
         ]
       },
       "service": "twistedwave",
-      "capability": "edit audio in a browser tab: cut, fade, normalise and export",
+      "capability": "edit audio in a browser tab: cut, fade, normalize and export",
       "anchor": {
         "role": "desk",
         "room": "kids",
@@ -576,21 +567,22 @@
       },
       "popup": {
         "title": "Petra cuts out a cough",
-        "body": "Petra records her own story on the tablet. She trims the cough at the start in AudioMass and saves the edited file to her folder on the Core.",
+        "body": "Petra records her story on the tablet and trims a cough in AudioMass. She exports the edit, then saves it to her chosen folder.",
         "chips": [
           "AudioMass",
           "alternative to TwistedWave"
-        ]
+        ],
+        "note": "AudioMass exports in the browser; saving to a Core folder is a separate step."
       },
       "detail": {
         "before": "Petra's first recordings were TwistedWave files on Wilfred's old laptop.",
-        "after": "AudioMass opens in a browser tab served from the Core. Petra cuts, fades and exports, and the file goes where she chooses.",
+        "after": "AudioMass edits the recording in Petra's browser. She exports the result, then saves it to her chosen folder.",
         "steps": [
-          "Open the recording in AudioMass",
+          "Open Petra's recording in AudioMass",
           "Cut the cough at the start",
-          "Export to her folder on the Core"
+          "Export, then save the file to her chosen folder"
         ],
-        "fact": "AudioMass edits audio in a browser tab: cut, fade, normalise and export."
+        "fact": "AudioMass cuts, fades and exports audio in the browser. Saving an export to a Core folder requires a separate file transfer."
       }
     },
     {
@@ -821,14 +813,14 @@
           "Frigate",
           "alternative to Nest Cam"
         ],
-        "note": "Frigate needs IP cameras, which are not part of the Core."
+        "note": "Frigate needs a configured IP camera; cameras aren't included with the Core."
       },
       "detail": {
         "before": "The terrace had no camera of its own, and the fox was known only by what it left in the planters.",
-        "after": "Frigate stores the clips on the Core and tags the ones where something moved, so Anwen can watch the fox in the morning.",
+        "after": "With recording enabled, Frigate keeps the terrace clips on the Core. Over morning tea, the family spots the fox by the planters.",
         "steps": [
-          "Point Frigate at the terrace camera",
-          "Let it keep a clip when something moves",
+          "Connect the compatible terrace camera to Frigate",
+          "Enable recording for movement at the planters",
           "Watch the morning's clips over tea"
         ],
         "fact": "Frigate is a local video recorder with object detection for your IP cameras."
@@ -984,7 +976,7 @@
         ]
       },
       "service": "notion",
-      "capability": "write notes and a daily journal in plain Markdown files",
+      "capability": "link recipe notes and keep a daily journal",
       "anchor": {
         "role": "range",
         "nth": 0,
@@ -1005,17 +997,18 @@
         "chips": [
           "Logseq",
           "alternative to Notion"
-        ]
+        ],
+        "note": "The graph's storage location depends on Anwen's client setup."
       },
       "detail": {
         "before": "Anwen's recipes were scattered across a Notion page, a few texts and a card box.",
-        "after": "Logseq writes each recipe as a Markdown page on the Core, with links between the pages and a daily journal.",
+        "after": "Anwen links recipe pages to ingredient notes in Logseq. Searching rhubarb brings her pudding recipes together.",
         "steps": [
-          "Start a page for the stew",
+          "Start a page for the pudding",
           "Link the ingredients on the page",
-          "Search an ingredient to find the dishes"
+          "Search rhubarb to find her pudding recipes"
         ],
-        "fact": "Logseq lets you write notes and a daily journal in plain Markdown files."
+        "fact": "Logseq links notes and supports a daily journal. File format and storage location depend on the graph and client in use."
       }
     },
     {
@@ -1046,8 +1039,8 @@
         "side": "right"
       },
       "popup": {
-        "title": "Fenugreek drafts the invitation",
-        "body": "Fenugreek drafts a message inviting the neighbours to Saturday's plant swap on the terrace. Anwen reads it, changes a word and sends it herself.",
+        "title": "Anwen checks the invitation",
+        "body": "Using Anwen's details, the agent drafts Saturday's plant-swap invitation for the neighbors. Anwen reads it, changes a word and sends it herself.",
         "chips": [
           "Hermes"
         ],
@@ -1055,17 +1048,17 @@
       },
       "say": {
         "speaker": "anwen",
-        "text": "Here is a draft for the neighbours. Please read it before you send it."
+        "text": "Here is a draft for the neighbors. Please read it before you send it."
       },
       "detail": {
         "before": "Every invitation was typed out by hand on Anwen's phone.",
-        "after": "Fenugreek runs in a sandbox on the Core and replies through the messaging app Anwen picked. Those messages travel through that chat service.",
+        "after": "Hermes drafts from the details Anwen supplies through her chosen chat app. She checks the invitation and sends it; messages travel through that service.",
         "steps": [
-          "Ask Fenugreek for a draft",
-          "Read it and change a word",
-          "Send it herself"
+          "Supply the plant-swap details for a draft",
+          "Read the invitation and change a word",
+          "Send the invitation herself"
         ],
-        "fact": "Hermes runs in its own sandbox on your Core and talks to you through the messaging platform you pick."
+        "fact": "Hermes runs on the Core and can draft through configured messaging channels. Messages use the selected chat service."
       }
     },
     {
@@ -1097,21 +1090,22 @@
       },
       "popup": {
         "title": "The school run joins the calendar",
-        "body": "Anwen puts the school run, the dentist and the plant swap on one calendar in Baikal. Wilfred's phone shows the same week.",
+        "body": "Anwen adds the school run, dentist and plant swap in her calendar app synced through Baikal. Wilfred's phone shows the same week.",
         "chips": [
           "Baikal",
           "alternative to Google Calendar"
-        ]
+        ],
+        "note": "Both phones need compatible calendar clients connected to the same Baikal calendar."
       },
       "detail": {
         "before": "Anwen kept the family's dates in Google Calendar and copied them to Wilfred by hand.",
-        "after": "Baikal is a small CalDAV and CardDAV server on the Core. The phones read the one family calendar from it.",
+        "after": "Baikal hosts the family calendar on the Core. Anwen and Wilfred's connected calendar apps show the same dates.",
         "steps": [
-          "Add the Core's calendar to each phone",
+          "Connect both calendar apps to the Core's shared calendar",
           "Enter the school run and the dentist",
-          "Let Wilfred's phone read the same week"
+          "Check that both phones show the same week"
         ],
-        "fact": "Baikal is a small CalDAV and CardDAV server for your calendars and contacts."
+        "fact": "Baikal is a CalDAV and CardDAV server. Compatible calendar and contacts apps connect to its calendars and address books."
       }
     },
     {
@@ -1126,7 +1120,7 @@
         ]
       },
       "service": "lastpass",
-      "capability": "store every password in a vault you host",
+      "capability": "store selected passwords in a self-hosted vault and share chosen household entries",
       "anchor": {
         "role": "counter",
         "nth": 2,
@@ -1143,21 +1137,22 @@
       },
       "popup": {
         "title": "The kitchen password note comes down",
-        "body": "The family moves the Wi-Fi password and energy account details into VaultWarden on the Core. The handwritten note by the fridge comes down.",
+        "body": "The family shares Wi-Fi and energy account passwords through a VaultWarden collection on the Core. The note by the fridge comes down.",
         "chips": [
           "VaultWarden",
           "alternative to LastPass"
-        ]
+        ],
+        "note": "Grant both vault accounts access; connect compatible clients to the Core's vault server."
       },
       "detail": {
         "before": "The passwords lived on a note by the fridge and in a LastPass account that only Wilfred understood.",
-        "after": "VaultWarden keeps each password in a vault on the Core, and Wilfred and Anwen both open it from their phones.",
+        "after": "VaultWarden keeps shared household entries on the Core. Wilfred and Anwen sign in with their vault accounts, each granted access to the collection.",
         "steps": [
-          "Move each password into the vault",
-          "Add the vault to both phones",
-          "Take the note off the fridge"
+          "Connect compatible clients to the Core's vault server",
+          "Share household entries in a collection with both accounts",
+          "Check access before removing the fridge note"
         ],
-        "fact": "VaultWarden stores every password in a vault you host."
+        "fact": "VaultWarden serves compatible password-manager clients. Shared collections grant chosen accounts access to selected entries; a personal vault is not automatically shared."
       }
     },
     {
@@ -1192,7 +1187,7 @@
       },
       "popup": {
         "title": "Three springs in the herb garden",
-        "body": "Each April, Anwen takes a picture of the same patch of thyme. She compares three years of growth in LibrePhotos albums organised by date.",
+        "body": "Each April, Anwen takes a picture of the same patch of thyme. She compares three years of growth in LibrePhotos albums organized by date.",
         "chips": [
           "LibrePhotos",
           "alternative to iCloud Photos"
@@ -1200,10 +1195,10 @@
       },
       "detail": {
         "before": "The planter's pictures were in iCloud Photos, mixed with everything else on Anwen's phone.",
-        "after": "LibrePhotos keeps the photos on the Core and builds albums by date and place. Anwen opens the April album and finds all three years side by side.",
+        "after": "Anwen adds the terrace photos to LibrePhotos on the Core. She selects April pictures across three years and compares the thyme's growth.",
         "steps": [
           "Add the photos to LibrePhotos",
-          "Open the album sorted by date",
+          "Select April photos from all three years",
           "Compare the thyme year by year"
         ],
         "fact": "LibrePhotos finds photos by face, object and place, with albums built by date and location."
@@ -1272,7 +1267,7 @@
         ]
       },
       "service": "tody",
-      "capability": "assign and track household chores and recurring tasks, with NFC tag completion",
+      "capability": "assign and track recurring chores, with configured NFC completion on compatible phones",
       "anchor": {
         "role": "garden",
         "nth": 3,
@@ -1290,21 +1285,22 @@
       },
       "popup": {
         "title": "Whose turn to water the pots?",
-        "body": "Anwen checks the rota in Donetick. After watering the pots, Wilfred taps the tag on the can with his phone to mark the job done.",
+        "body": "Anwen checks the rota in Donetick. After watering, Wilfred taps the can's configured task tag with his compatible phone to mark it done.",
         "chips": [
           "Donetick",
           "alternative to Tody"
-        ]
+        ],
+        "note": "Requires a programmed NFC task tag, a compatible phone and access to Donetick."
       },
       "detail": {
         "before": "Anwen's chores were in Tody, and the terrace jobs lived on a chart nobody updated.",
-        "after": "Donetick assigns each job and its turn on the Core, and a tag on the can marks it done.",
+        "after": "Donetick tracks turns for the terrace jobs. After watering, Wilfred scans the configured task tag with a compatible phone to record completion.",
         "steps": [
-          "Add the terrace jobs and who has them",
-          "Stick a tag on the watering can",
-          "Tap it to mark the job done"
+          "Assign the terrace jobs and their turns",
+          "Program the can's NFC tag with the watering task link",
+          "Scan with a compatible phone and check completion"
         ],
-        "fact": "Donetick assigns and tracks household chores and recurring tasks, with NFC tag completion."
+        "fact": "Donetick supports recurring chores and NFC completion. Tags need a configured task action and a compatible phone with server access."
       }
     },
     {
@@ -1424,19 +1420,19 @@
     }
   ],
   "closing": {
-    "body": "Your letters, recipes and family photographs can sit on a Companion Core at home. Browse the Companion Hub store and pick your first apps.",
+    "body": "Your family has letters to file, recipes to find and photographs to keep. See how a Companion Core could help.",
     "cta": {
       "label": "See Companion Core",
       "url": "https://ci.computer/core"
     }
   },
   "notes": [
-    "The plan's home-assistant and hortusfox are left out: both are over the fleet's 40 percent cap. The terrace is told through Donetick, LibrePhotos and mStream, and the network through Frigate (the fox on the wall).",
-    "The house has no kitchen island, so the kitchen beats anchor on the counter, the range and the fridge. The Study has no desk item of its own: Wilfred's beats anchor on the Core, the ladder shelf and the room.",
-    "Tamarind (OpenClaw) acts only on Nextcloud on the Core and no beat opens an outside site. Fenugreek (Hermes) drafts and Anwen sends. Three agent lines in the file.",
-    "The Study is narrow: the Core can be framed only from the passage, so the first-run beats and study-summary share that view. The ftue beats carry no side or eye hint for the same reason.",
-    "Terrace beats use the bench, the patio, the planter and two beds. patio-seat nth 1 and garden nth 0 are the communal back garden north of the block, so the beats avoid them. Eyes stand on the pavement over the hedge.",
-    "Every app has a QA screenshot in the catalog, so no reviewed.json entry is needed. Pairs are written alternative to; none is on the lander hold list. Docuseal is in-room only and never called binding.",
-    "No third-party app is in more than two of the six apartments: VaultWarden, CryptPad, monetr, Logseq, Frigate and AirTrail are this flat's. Frigate needs IP cameras, which are not part of the Core."
+    "The plan's home-assistant and hortusfox remain outside the app selection under fleet limits. Terrace tasks use Donetick, LibrePhotos and mStream; Frigate covers the terrace camera.",
+    "The house has no kitchen island: kitchen beats use the counter, range and fridge. The Study has no desk item of its own; its beats use the Core, ladder shelf and room.",
+    "OpenClaw drafts from Wilfred's connected lease using his chosen local model and files only listed letters in Nextcloud. Wilfred checks both. Hermes drafts Anwen's invitation from her details; she edits and sends.",
+    "The Study is narrow. First-run and study-summary keep focus on the Core at the desk; their existing camera hints and anchors are preserved.",
+    "Terrace beats use the bench, patio, planter and two beds. They avoid the communal back-garden anchors. Locked views may look over the hedge from the pavement.",
+    "Review covers scripts and still UI, not app operation. More renders before/after; hidden steps/fact were reviewed too. The catalog's Companion Memory image is sample data. Docuseal is in-room only; no binding claim.",
+    "Fleet limits keep the existing app selection. Frigate needs compatible IP cameras, which are not included with the Core. Camera recording, connected clients, storage routes and NFC setup remain unverified."
   ]
 }

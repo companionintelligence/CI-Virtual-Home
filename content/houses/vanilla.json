@@ -543,6 +543,19 @@
               ],
               "color": "#c4764a",
               "y": 0
+            },
+            {
+              "type": "wall-art",
+              "artStyle": "contour-hills",
+              "w": 0.74,
+              "h": 0.56,
+              "src": "art@1",
+              "at": [
+                -9.078,
+                1.19
+              ],
+              "rot": 270,
+              "y": 1.549
             }
           ],
           "program": "greenhouse",
@@ -650,13 +663,13 @@
             {
               "type": "wall-art",
               "at": [
-                -3.09,
+                -3.088,
                 3.9
               ],
               "rot": 270,
               "w": 0.9,
               "h": 0.6,
-              "y": 1.6,
+              "y": 1.529,
               "motif": "landscape"
             },
             {
@@ -694,6 +707,19 @@
               "w": 1.9,
               "h": 0.9,
               "color": "#6b4a2e"
+            },
+            {
+              "type": "wall-art",
+              "artStyle": "paper-cut",
+              "w": 0.74,
+              "h": 0.56,
+              "src": "art@1",
+              "at": [
+                -6,
+                -0.912
+              ],
+              "rot": 0,
+              "y": 1.549
             }
           ],
           "floor": {
@@ -749,14 +775,14 @@
             {
               "type": "canvas-art",
               "at": [
-                0.17,
-                2.917
+                0.74,
+                2.912
               ],
               "rot": 180,
               "w": 0.77,
               "h": 0.521,
               "motif": "landscape",
-              "y": 1.45,
+              "y": 1.568,
               "src": "compose@1"
             },
             {
@@ -766,6 +792,19 @@
                 0.579
               ],
               "src": "compose@1"
+            },
+            {
+              "type": "wall-art",
+              "artStyle": "botanical-branch",
+              "w": 0.74,
+              "h": 0.56,
+              "src": "art@1",
+              "at": [
+                -1.215,
+                0.078
+              ],
+              "rot": 0,
+              "y": 1.549
             },
             {
               "type": "leaner-mirror",
@@ -933,13 +972,26 @@
             {
               "type": "canvas-art",
               "at": [
-                0.59,
+                0.578,
                 -1.9
               ],
               "rot": 90,
               "w": 0.6,
               "h": 0.8,
-              "y": 1.3
+              "y": 1.429
+            },
+            {
+              "type": "wall-art",
+              "artStyle": "colour-arches",
+              "w": 0.74,
+              "h": 0.56,
+              "src": "art@1",
+              "at": [
+                2.922,
+                -1.75
+              ],
+              "rot": 270,
+              "y": 1.549
             },
             {
               "type": "leaner-mirror",
@@ -1208,13 +1260,13 @@
             {
               "type": "canvas-art",
               "at": [
-                3.1,
-                -2.55
+                3.078,
+                -1.315
               ],
               "rot": 90,
               "w": 1,
               "h": 0.7,
-              "y": 1.55,
+              "y": 1.479,
               "motif": "colourfield"
             },
             {
@@ -1297,6 +1349,19 @@
               "y": 1.45,
               "w": 1.3,
               "color": "#0b0d10"
+            },
+            {
+              "type": "wall-art",
+              "artStyle": "city-blocks",
+              "w": 0.74,
+              "h": 0.56,
+              "src": "art@1",
+              "at": [
+                3.078,
+                2.335
+              ],
+              "rot": 90,
+              "y": 1.549
             },
             {
               "type": "tray-vignette",
@@ -2115,14 +2180,15 @@
             {
               "type": "canvas-art",
               "at": [
-                -5.93,
-                -0.917
+                -3.715,
+                -0.912
               ],
               "w": 1.2,
               "h": 0.859,
               "motif": "botanical",
-              "y": 1.73,
-              "src": "compose@1"
+              "y": 1.399,
+              "src": "compose@1",
+              "rot": 0
             },
             {
               "type": "area-rug",
@@ -2184,6 +2250,19 @@
               ],
               "rot": 270,
               "src": "compose@1"
+            },
+            {
+              "type": "wall-art",
+              "artStyle": "orbital",
+              "w": 0.74,
+              "h": 0.56,
+              "src": "art@1",
+              "at": [
+                -5.995,
+                -0.912
+              ],
+              "rot": 0,
+              "y": 1.549
             },
             {
               "type": "dresser-set",
@@ -2382,14 +2461,15 @@
             {
               "type": "canvas-art",
               "at": [
-                0.677,
-                0.073
+                -0.206,
+                0.078
               ],
               "w": 0.558,
               "h": 0.494,
               "motif": "story-moon",
-              "y": 2.073,
-              "src": "compose@1"
+              "y": 1.582,
+              "src": "compose@1",
+              "rot": 0
             },
             {
               "type": "play-rug",
@@ -2451,6 +2531,19 @@
               "rot": 180,
               "color": "#aad5ca",
               "src": "compose@1"
+            },
+            {
+              "type": "wall-art",
+              "artStyle": "woven-grid",
+              "w": 0.74,
+              "h": 0.56,
+              "src": "art@1",
+              "at": [
+                -1.722,
+                2.198
+              ],
+              "rot": 90,
+              "y": 1.549
             }
           ],
           "program": "bed-kid",

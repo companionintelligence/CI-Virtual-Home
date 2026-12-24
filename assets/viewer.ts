@@ -40,7 +40,10 @@ import { cameraClock } from './camera-clock.js';
 import { displayName } from './home-names.js';
 import { createGlassSwap } from './viewer-glass.js';
 import { bakeStatic, restoreStatic } from './viewer-batch.js';
+import { compactHomeSculta } from './home-sculta.js';
+import { surfaceDetailState } from './featured-surfaces.js';
 import { createFinish } from './viewer-finish.js';
+import { PHOTOREAL_HOMES, applyModels, createPhotoreal, loadLight, loadModels, type Photoreal } from './photoreal.js';
 import { createViewerSky } from './viewer-sky.js';
 import { createViewerWater } from './viewer-water.js';
 import { daylight } from './viewer-daylight.js';
@@ -1018,6 +1021,7 @@ export function mountViewer(api: Api) {
   const finish = no.has('finish') ? null : createFinish(renderer);
   const water = no.has('water') ? null : createViewerWater(THREE, renderer, api.scene);
   let bounce: ReturnType<typeof daylight>;
+  let photoreal: Photoreal | undefined;   // the two front-page homes: path-traced light in place of `bounce` (?no=photoreal)
   const vr = mountImmersive({
     host: el.tools, renderer, scene: api.scene, camera, mode: 'home', className: 'vh-tool vh-vr',
     onChange(active) {
@@ -1035,7 +1039,7 @@ export function mountViewer(api: Api) {
     },
   });
   window.addEventListener('pagehide', e => {
-    if (!e.persisted) { vr.dispose(); bounce?.dispose(); water?.dispose(); sky?.dispose(); finish?.dispose(); }
+    if (!e.persisted) { vr.dispose(); bounce?.dispose(); photoreal?.dispose(); water?.dispose(); sky?.dispose(); finish?.dispose(); }
   });
   let pixelRatio = renderer.getPixelRatio(), perfTime = 0, perfFrames = 0, trial: { fps: number; pr: number } | null = null, settled = false;
   let stepped: number | null = null, upSpent = 0, upTrial: number | null = null, upDone = false;   // the ratio left by the accepted step down; seconds at ≥ upFps; the ratio being tried again
@@ -1083,22 +1087,26 @@ export function mountViewer(api: Api) {
   // While the view moves, the sun's shadow map is redrawn every third frame rather than every frame (nothing in
   // a house moves but the camera, the roof's fade and the Core's fan); a still frame always redraws it. The
   // renderer's own setting is put back after every frame, so the page's __house* hooks render exactly as before.
-  let shadowTick = 0;
+  let shadowTick = 0, again = false;
   let surfaceAuditFrozen = false;
   let surfaceAuditFullFrame = false;
   function render(moving = playing || flying) {
-    const auto = renderer.shadowMap.autoUpdate;
-    renderer.shadowMap.autoUpdate = !moving || shadowTick++ % 3 === 0;
+    const auto = renderer.shadowMap.autoUpdate; again = false;
+    renderer.shadowMap.autoUpdate = photoreal?.shadowsDue ? photoreal.shadowsDue() : !moving || shadowTick++ % 3 === 0;
     try {
       sky?.apply();
       stats.sky = sky?.backend;
       bounce?.update(api.lighting());
+      photoreal?.update(api.lighting());
+      if (photoreal?.reflect(camera)) again = true;   // the room's reflections are drawn a face a frame
       water?.update(camera, moving || scrubbing, hq);
+      if (!renderer.shadowMap.autoUpdate) photoreal?.cull(camera);
       const enhanced = !hq && !(moving && fastMotion)
         && finish?.draw(api.scene, camera, api.lighting());
       if (!enhanced) api.render(hq);
       stats.finish = hq ? 'cinema' : enhanced ? 'depth' : 'direct';
     } finally {
+      photoreal?.uncull();
       sky?.restore();
       renderer.shadowMap.autoUpdate = auto;
     }
@@ -1141,9 +1149,18 @@ export function mountViewer(api: Api) {
         surfaceAuditFrozen = false; selectShot(s, { play: false, at }); frame(0); surfaceAuditFrozen = true;
         render(false); return metrics();
       },
-      render() {
+      setCamera({ position, target, fov = 62, roof = 'off' }: { position: number[]; target: number[]; fov?: number; roof?: string }) {
+        if (![...position, ...target, fov].every(Number.isFinite) || position.length !== 3 || target.length !== 3 || fov < 10 || fov > 110) throw new RangeError('Invalid audit camera');
+        surfaceAuditFrozen = true;
+        camera.position.fromArray(position); camera.lookAt(new THREE.Vector3(...target)); camera.fov = fov;
+        camera.updateProjectionMatrix(); camera.updateMatrixWorld(true);
+        api.dress({ walls: 'up', roof }, camera.position, new THREE.Vector3(...target));
+        render(false); return metrics();
+      },
+      /** moving: as the player draws while a shot plays or the visitor walks (its own shadow cadence), not a frame at rest */
+      render(moving = false) {
         const auto = renderer.info.autoReset; renderer.info.autoReset = false; renderer.info.reset();
-        try { render(false); surfaceAuditFullFrame = true; } finally { renderer.info.autoReset = auto; }
+        try { render(moving === true); surfaceAuditFullFrame = true; } finally { renderer.info.autoReset = auto; }
       },
       metrics,
     };
@@ -1212,7 +1229,7 @@ export function mountViewer(api: Api) {
     if (nowTarget.visible && dirty) { const p = nowTarget.geometry.attributes.position; p.setXYZ(0, controls.target.x, controls.target.y, controls.target.z); p.needsUpdate = true; }
     stats.t = t; stats.playing = playing;   // the tour reads the clock from here
     if (dirty || demoDirty) {
-      render(playing || flyMotion); dirty = demoDirty = false;
+      render(playing || flyMotion); dirty = demoDirty = again;
       if (!litOnce && api.lighting() !== 'day') {
         litOnce = true;
         clearLightingNotice();
@@ -1289,6 +1306,10 @@ export function mountViewer(api: Api) {
     const bake = () => {
       const t0 = performance.now();   // the player's clock, for the report only: nothing drawn depends on it
       const r = bakeStatic(api.THREE, api.scene);
+      // Keep the audited compact attributes after batching merges static meshes.
+      // The adapter only visits replaced props in the two test homes.
+      const modelStorage = compactHomeSculta({ THREE: api.THREE, roots: api.scene.children, detailState: surfaceDetailState });
+      if (modelStorage.length) (r as any).homeModelStorage = modelStorage;
       r.ms = Math.round((performance.now() - t0) * 10) / 10;
       stat.batch = r;
     };
@@ -1330,9 +1351,15 @@ export function mountViewer(api: Api) {
   async function onHouse({ shotKey = null as string | null, at = 0, play = true } = {}) {
     const token = loadToken;
     const h = api.house();
-    bounce?.dispose();
+    bounce?.dispose(); photoreal?.dispose(); bounce = photoreal = undefined;
+    const real = PHOTOREAL_HOMES.has(h.id) && !no.has('photoreal');
+    const [light, models] = real ? await Promise.all([loadLight(h.id, tod || api.lighting()), no.has('models') ? null : loadModels(h.id)]) : [null, null];
+    if (token !== loadToken) return;   // another home was asked for while the light came
+    if (light && models && h !== batchedHouse) stats.models = applyModels(THREE, api.scene, models);   // the Sculta furniture, before the merge
     batchHouse(h);
-    if (!no.has('bounce')) bounce = daylight(api.scene,h.spec,h.anchors.kit?.colors);
+    if (light) photoreal = createPhotoreal(THREE, renderer, api.scene, h.spec, light, tod || api.lighting());
+    stats.photoreal = photoreal;
+    if (!photoreal && !no.has('bounce')) bounce = daylight(api.scene,h.spec,h.anchors.kit?.colors);
     stats.litMaterials = bounce?.count;
     stats.detailMaterials = bounce?.detailed;
     water?.prepare(h);

@@ -13,7 +13,7 @@ Alternative to TripIt · Shots outro-street → garden-camera
 - **Beat 1** ✎ Friday dock
 - **Beat 2** ✎ Pine Cove
 - **Beat 3** ✎ Sunrise hike
-- **Payoff** ✎ Pine Cove. Saved in your trip log.
+- **Payoff** ✎ Pine Cove, in their saved trip journal.
 - **[Button](../shared.md#download-hub-f9728470)** Download Hub
 
 https://ci.computer/download
@@ -21,8 +21,8 @@ https://ci.computer/download
 ## Voiceover
 
 - **0.63s** ✎ Where did we paddle?
-- **2.54s** ✎ AdventureLog finds Pine Cove in their journal at home.
-- **5.98s** ✎ It’s their TripIt alternative.
+- **2.54s** ✎ They find Pine Cove in AdventureLog.
+- **5.98s** ✎ A TripIt alternative for their own journal.
 - **[9.49s](../shared.md#signoff-text)** UnCloud your life.
 
 ## Sound captions
@@ -35,7 +35,7 @@ https://ci.computer/download
 Draft for a cut with synthetic narration. Check the destination and voice credit against the final video.
 
 - **Post** Which cove did we paddle to last year?
-- **Post** ✎ Past the dock, all the way to Pine Cove. The family finds last summer’s paddle in AdventureLog, a TripIt alternative for keeping their own travel journal.
+- **Post** ✎ Which cove was it? Noor and Imran try AdventureLog, a TripIt alternative, for their own trip journal. Last summer’s paddle is there: Pine Cove.
 - **[Post](../shared.md#companion-hub-lists-the-app-at-0-other-520cfa0a)** Companion Hub lists the app at $0. Other costs can apply. Check the privacy label.
 - **[Post](../shared.md#uncloud-your-life-compare-alternatives-9f5b6814)** UnCloud your life. Compare alternatives https://hub.ci.computer/store?category=alternatives
 - **Post** Try the interactive scene https://homes.ci.computer/s/adventurelog

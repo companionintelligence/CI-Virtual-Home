@@ -75,19 +75,21 @@ export function trackingNote(ids: readonly string[]): string {
 
 export function hubDetails(ids: readonly string[], onToggle?: (open: boolean) => void): HTMLElement {
   const tracking = trackingNote(ids);
-  const price = el('strong', '', onToggle ? 'Hub app ' : 'Hub app price ');
-  price.append(el('span', 'st-hub-price', '$0'));
+  const get = ids.length ? hubLink(ids[0], 'Get this app', 'st-hub-get') : el('strong');
+  get.textContent = 'Get it on Hub';
   if (onToggle) {
-    const details = el('details', 'st-hub-details');
+    const group = el('div', 'st-hub-details st-hub-actions');
+    const details = el('details', 'st-hub-policy');
     const summary = el('summary');
-    summary.append(price, ' · ', el('span', '', 'Privacy & costs'));
+    summary.append(el('span', '', 'Privacy & costs'));
     details.append(summary, el('p', '', tracking + 'Check the privacy label in each Hub listing for the data the app collects. ' + costNote));
     details.ontoggle = () => { if (details.isConnected) onToggle(details.open); };
-    return details;
+    group.append(get, details);
+    return group;
   }
   const note = el('p', 'st-hub-details');
   // Every filmed app lists user content. Other tour apps have different labels.
-  note.append(price, ' · The privacy label lists user content. ', tracking, costNote);
+  note.append(get, ' · The privacy label lists user content. ', tracking, costNote);
   return note;
 }
 
@@ -260,7 +262,7 @@ export class BeatCard {
     const kick = hide(el('div', 'st-kicker'));
     if (member) {
       kick.append(disc(member), el('span', 'st-who st-name', member.name));
-      if (agentOwner?.companion) kick.append(el('span', 'st-with', `with ${agentOwner.companion.name}`));
+      if (agentOwner?.companion) kick.append(el('span', 'st-with', 'with the agent'));
     } else kick.append(el('span', 'st-who', chapterTitle));
     // the top line: who, and (when the beat has a detail) the "More" toggle at its right
     const head = el('div', 'st-head');
@@ -315,9 +317,8 @@ export class BeatCard {
     this.sayText = el('p', 'st-say-text');
     this.sayLine = null;
     if (b.say) {
-      const speaker = rs.members.find(m => m.id === b.say!.speaker)?.companion?.name || 'Companion';
       this.sayLine = new Karaoke(this.sayText, b.say.text, timings.say, durMs.say);
-      this.say.append(el('span', 'st-say-who', speaker), this.sayText);
+      this.say.append(el('span', 'st-say-who', 'Agent'), this.sayText);
       c.append(this.say);
     }
     if (b.popup.note) c.append(hide(el('p', 'st-note', b.popup.note)));
@@ -432,7 +433,7 @@ export class BeatCard {
    * `where`: a sheet's place (the solver's): 'top' under the top bar or 'bottom' above the dock. A sheet that stands over the home's own label (the "Fictional family. Real
    * software." chip under the top bar, which a top sheet covers) carries the label on its last line; one at the bottom leaves the chip showing and does not.
    */
-  put(r: Rect, mode: 'card' | 'sheet', where: 'top' | 'bottom' = 'bottom'): void {
+  put(r: Rect, mode: 'card' | 'sheet', where: 'top' | 'bottom' = 'bottom', dock?: 'left' | 'right'): void {
     const c = this.el;
     c.dataset.mode = mode;
     if (mode === 'sheet') {
@@ -454,7 +455,10 @@ export class BeatCard {
       if (mode === 'sheet') h = Math.round(c.getBoundingClientRect().height);
       this.markChips();
     });
-    this.rect = { x: Math.round(r.x), y: Math.round(r.y), w, h };
+    const x = Math.round(r.x) + (mode === 'card' && dock === 'right' ? Math.round(r.w) - w : 0);
+    c.style.left = `${x}px`;
+    if (mode === 'card' && dock) c.dataset.dock = dock; else delete c.dataset.dock;
+    this.rect = { x, y: Math.round(r.y), w, h };
   }
   private rect: Rect = { x: 0, y: 0, w: 0, h: 0 };
   /** the card's box as drawn (px, in the tour's layer): the trimmed width, not the solved one. The leader starts from this edge. */
@@ -468,8 +472,9 @@ export class BeatCard {
   get visible(): boolean { return !this.el.hidden; }
 
   /** Aim the leader: from `from` on the card's edge to `to` on the subject. Null hides it (the subject is behind the camera). In the sheet it is a dot. */
-  aim(line: { from: [number, number]; to: [number, number] } | null, dot: [number, number] | null, mode: 'card' | 'sheet'): void {
+  aim(line: { from: [number, number]; to: [number, number] } | null, dot: [number, number] | null, mode: 'card' | 'sheet', showPin = true): void {
     const v = this.leader;
+    this.pin.style.display = showPin ? '' : 'none';
     if (mode === 'sheet' ? !dot : !line) { v.style.display = 'none'; return; }
     v.style.display = '';
     if (mode === 'card' && line) {

@@ -11,11 +11,14 @@ its licence text lives. When you add, upgrade or adapt one, update this file in 
 | Component | Version | Licence | Where | Licence text |
 |---|---|---|---|---|
 | [three.js](https://threejs.org) — core module build + 23 addon files from `examples/jsm` (OrbitControls, TransformControls, EffectComposer and passes, GTAO, SMAA, bloom, GLTFExporter/Loader, RoomEnvironment, utils) | r169 (`three@0.169.0`) | MIT — © 2010-2024 three.js authors | [`assets/vendor/three/`](assets/vendor/three/) | [`assets/vendor/three/LICENSE`](assets/vendor/three/LICENSE) |
+| Model attribute-tuple welding, adapted from the pinned Three `mergeVertices` | r169 | MIT — © 2010–2024 three.js authors | `assets/home-model-geometry.ts` | `assets/vendor/three/LICENSE` |
 | [pixelmatch](https://github.com/mapbox/pixelmatch) | 7.2.0 | ISC — © 2025 Mapbox | [`scripts/vendor/pixelmatch.mjs`](scripts/vendor/pixelmatch.mjs) | [`scripts/vendor/LICENSE-pixelmatch.txt`](scripts/vendor/LICENSE-pixelmatch.txt) |
 | [Manrope](https://github.com/sharanda/manrope) — variable, Latin subset (from `@fontsource-variable/manrope` 5.3.0, via CI-Common `styles/fonts/files/`) | v4.504 | OFL-1.1 — © 2019 The Manrope Project Authors | [`assets/fonts/manrope-latin-var.woff2`](assets/fonts/manrope-latin-var.woff2) | [`assets/fonts/LICENSE-Manrope.txt`](assets/fonts/LICENSE-Manrope.txt) |
 | [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono) — variable, Latin subset (from `@fontsource-variable/jetbrains-mono` 5.3.0, via CI-Common) | v2.211 | OFL-1.1 — © 2020 The JetBrains Mono Project Authors | [`assets/fonts/jetbrains-mono-latin-var.woff2`](assets/fonts/jetbrains-mono-latin-var.woff2) | [`assets/fonts/LICENSE-JetBrains-Mono.txt`](assets/fonts/LICENSE-JetBrains-Mono.txt) |
 | [Lucide](https://lucide.dev) icon path data (from `lucide-react` 0.469.0), inlined as the SVG sprite | 0.469.0 | ISC — © Lucide Contributors 2022; portions © Cole Bemis 2013-2022 (Feather, MIT) | [`room-creator.html`](room-creator.html) (the `<symbol>` sprite), [`index.html`](index.html) (the gallery's sprite), [`assets/viewer.ts`](assets/viewer.ts) (the player's `ICONS`), [`scripts/office/pages.mts`](scripts/office/pages.mts) (search, down and arrow, in the draft office pages' sprite) | inline, above the room-creator sprite |
 | 3Dinside prop collection (22 packs): baked geometry only - see [ATTRIBUTION.md](ATTRIBUTION.md) | per pack, see ATTRIBUTION.md | CC0 where a pack says so, otherwise owner-asserted rights (Lifescope Inc.); see ATTRIBUTION.md | `assets/props/baked/` (none yet) | [`ATTRIBUTION.md`](ATTRIBUTION.md) |
+
+**Model tuple welding.** `assets/home-model-geometry.ts:weldHomeModel` adapts the attribute-tuple hashing and indexing policy of the pinned three.js r169 `BufferGeometryUtils.mergeVertices` (MIT, © 2010–2024 three.js authors). It accepts the project’s static Float32 tuples and receives `THREE` explicitly so the same source runs in Node and the browser. The retained license is `assets/vendor/three/LICENSE`; no vendor file is modified.
 
 **Local modification.** The three.js files are byte-identical to the `three@0.169.0` npm package except one:
 `postprocessing/GTAOPass.js` `generateNoise()` seeds its `SimplexNoise` with mulberry32 instead of
@@ -83,6 +86,19 @@ empty one. None of these is a dependency of the repository, and none of their co
 External tools the scripts call but this repository does not include: **ffmpeg** (`render-house-shots.mts`,
 `prop-sheet.mts`; LGPL-2.1+/GPL depending on build), **rsvg-convert** from librsvg (`generate_floor_plans.py`,
 `generate_house_iso.py --png`; LGPL-2.1+), and **Python 3** (standard library only).
+
+**Sculta** ([wrong-nebula/sculta](https://github.com/wrong-nebula/sculta),
+[`sculta-3d` 0.4.7](https://www.npmjs.com/package/sculta-3d), GPL-3.0-or-later;
+[upstream licence](https://github.com/wrong-nebula/sculta/blob/v0.4.7/LICENSE)) is an optional offline
+geometry-authoring tool invoked by `scripts/build-core-sculta.mts`. The authored input is
+`assets/models/core-sculta/enclosure.sculta`; its generated vertex/index data is
+`assets/core-sculta-data.ts`. The tool's Rust/WASM engine and JavaScript implementation are not copied,
+linked into or loaded by the website. Normal browser builds use the already generated geometry and
+do not invoke npm or Sculta. The authoring command pins the tool version and requires strict
+watertight/manifold checks for both solid parts.
+The photoreal homes' furniture and joinery are authored the same way: the sources are `assets/models/photoreal-sculta/*.sculta`
+(written for this repository), `scripts/photoreal/cook-models.mts` runs the same pinned tool offline, and the generated
+vertex/index data is `assets/photoreal/models-<home>.ts`. No model, texture or code of Sculta's is included.
 
 ## The story site (families, tour, voice-over, films)
 

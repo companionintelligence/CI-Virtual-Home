@@ -200,9 +200,10 @@ export function lintLayout(spec: any, { only = null as Set<string> | null, items
         }
         // repetition counts
         // (a wall of matched bookcases is one piece of furniture: the library's run of four is not four repeats)
-        if (!isDress(it) && !REPEAT_EXEMPT_GROUPS.has(groupOf(it.type)) && !HERO_SET.has(it.type) && !(PLACEMENT[it.type] && PLACEMENT[it.type].roles.includes('bookcase'))) {
-          houseCount.set(it.type, (houseCount.get(it.type) || 0) + 1);
-          (storeyRooms.get(it.type) || storeyRooms.set(it.type, new Set()).get(it.type)!).add(room.name);
+        if (!isDress(it) && it.src !== 'art-mounted@1' && !REPEAT_EXEMPT_GROUPS.has(groupOf(it.type)) && !HERO_SET.has(it.type) && !(PLACEMENT[it.type] && PLACEMENT[it.type].roles.includes('bookcase'))) {
+          const key = it.artStyle ? `${it.type} (${it.artStyle})` : it.type;
+          houseCount.set(key, (houseCount.get(key) || 0) + 1);
+          (storeyRooms.get(key) || storeyRooms.set(key, new Set()).get(key)!).add(room.name);
         }
       }
       // lanes (0.8 m), in rooms that have somewhere to walk

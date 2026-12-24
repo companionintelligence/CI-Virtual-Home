@@ -1,0 +1,804 @@
+{
+  "family": "valdivia",
+  "sourceHome": "Warehouse Loft (studio-loft)",
+  "plannedHome": "Warehouse Loft (studio-loft), unchanged",
+  "overview": "Zaid, 34, is a freelance marketing consultant; Ximena, 37, is a photographer and screen printmaker. Their shared loft works best when her artwork and his client work remain distinct and they help each other in specific ways, such as checking the poster address. The current and planned home are both Warehouse Loft. All 30 authored beats, their detail copy and closing, and all ten Uncloud scripts, voiceovers and posts were reviewed. The main revision needs are the unsupported ComfyUI proof implication, overbroad claims about local processing and delivery, named agent personalities, and the shift from Zaid's client work to the studio's edition business in older videos. Every video app also occurs in the tour. Different episode anchors are intentional overlays; the continuity concern arises when a visitor continues into the full tour, not from an initially wrong app card.",
+  "strengths": [
+    "The partners have distinct, credible occupations and equal agency. Ximena makes and photographs the work; Zaid advises clients, writes and plans campaigns.",
+    "The open studios poster, Hoist Yard drawing, supplier paper sizes and daylight photographs give the household specific work without relying on cultural stereotypes.",
+    "Inkscape layers suit a three-ink drawing. Penpot layout, tldraw sample grouping and FreeCut editing each have a plausible separate purpose.",
+    "FreeCut correctly uses the editing laptop's browser rather than promising server-side rendering on the Core.",
+    "The tour makes Zaid review posts and messages, Ximena place her own paper order, and Ximena save the signed PDF. Preserve these human decisions.",
+    "The music beat explicitly separates Sunday vinyl from weekday music files. It does not invent a connection between the turntable and mStream.",
+    "The ending returns to the same poster and door, and the PhotoPrism note correctly distinguishes a library from a backup."
+  ],
+  "sources": [
+    {
+      "label": "ComfyUI official first image workflow",
+      "url": "https://docs.comfy.org/get_started/first_generation",
+      "verifies": "Node workflows generate and save images using a model. This does not validate the repository samples as ComfyUI outputs or physical ink proofs."
+    },
+    {
+      "label": "Inkscape official tutorials",
+      "url": "https://inkscape.org/learn/tutorials/",
+      "verifies": "Official vector-path and bitmap-tracing tutorials support the drawing task. The linked tracing page itself was inaccessible during this review."
+    },
+    {
+      "label": "LinuxServer Inkscape image documentation",
+      "url": "https://docs.linuxserver.io/images/docker-inkscape/",
+      "verifies": "An Inkscape desktop can be streamed to a browser. Browser access is credible; it does not mean Inkscape is a native browser editor."
+    },
+    {
+      "label": "Penpot prototyping",
+      "url": "https://help.penpot.app/user-guide/prototyping-testing/prototyping/",
+      "verifies": "Interactive prototypes model navigation and interactions. A prototype is not evidence of a deployed shop or order."
+    },
+    {
+      "label": "Penpot exporting layers",
+      "url": "https://help.penpot.app/user-guide/export-import/exporting-layers/",
+      "verifies": "SVG and PDF exports are supported. Exported PDF appearance can differ, so a layout export should not be sold as a verified production proof."
+    },
+    {
+      "label": "FreeCut upstream README",
+      "url": "https://github.com/walterlow/freecut/blob/main/README.md",
+      "verifies": "Multi-track editing, preview and export run in the editing device's browser; local workspace files hold project data."
+    },
+    {
+      "label": "tldraw upstream README",
+      "url": "https://github.com/tldraw/tldraw",
+      "verifies": "Canvas drawing, images and self-hostable collaboration support sample grouping and layout planning. Deployed Hub configuration was not tested."
+    },
+    {
+      "label": "Baserow filters",
+      "url": "https://baserow.io/user-docs/filters-in-baserow",
+      "verifies": "Filtering table rows is a suitable way to review the consultant's launch dates."
+    },
+    {
+      "label": "Baserow formula field",
+      "url": "https://baserow.io/user-docs/formula-field-overview",
+      "verifies": "Calculated fields can support stock arithmetic. Automatic sales capture is not established by this example."
+    },
+    {
+      "label": "Postiz self-hosting documentation",
+      "url": "https://docs.postiz.com/self-host/installation/docker-compose",
+      "verifies": "Postiz can run on a household server and uses separately configured social providers. It is not a closed local publishing destination."
+    },
+    {
+      "label": "Invoice Ninja invoicing and quotes",
+      "url": "https://invoiceninja.com/invoicing/",
+      "verifies": "Clients, quotes, line items and invoices support Ximena's framing bill. No automatic discovery of omitted costs is established here."
+    },
+    {
+      "label": "DocuSeal quick start",
+      "url": "https://www.docuseal.com/resources/quick-start",
+      "verifies": "Upload a document, prepare signing fields, collect signatures and download the result."
+    },
+    {
+      "label": "DocuSeal shared signing links",
+      "url": "https://www.docuseal.com/resources/collect-signature-via-shared-link",
+      "verifies": "Signing links can be shared without sending email through DocuSeal. A self-hosted link still needs to be reachable by its signer."
+    },
+    {
+      "label": "Linkwarden official documentation",
+      "url": "https://docs.linkwarden.app/",
+      "verifies": "Previously preserved web pages can remain accessible after the live source disappears. This does not recover a page never saved."
+    },
+    {
+      "label": "Ghost newsletter delivery",
+      "url": "https://docs.ghost.org/newsletters",
+      "verifies": "Self-hosted bulk newsletters require configured delivery. The reviewed documentation names Mailgun as the supported bulk provider and rules out basic SMTP for bulk newsletters."
+    },
+    {
+      "label": "n8n privacy",
+      "url": "https://docs.n8n.io/privacy-and-security/privacy.md",
+      "verifies": "Self-hosting and telemetry are distinct. Default telemetry does not mean n8n receives the contents flowing through workflows."
+    },
+    {
+      "label": "n8n isolation configuration",
+      "url": "https://docs.n8n.io/deploy/host-n8n/configure-n8n/basic-configuration/configuration-examples/isolate-n8n.md",
+      "verifies": "Self-hosted instances contact n8n services by default unless configured otherwise. This review did not establish the Hub package's settings."
+    },
+    {
+      "label": "GlassHome upstream README",
+      "url": "https://github.com/glasshome/homeassistant-addon",
+      "verifies": "GlassHome is a dashboard connected to an existing Home Assistant instance; Home Assistant provides device integrations."
+    },
+    {
+      "label": "BookStack content overview",
+      "url": "https://www.bookstackapp.com/docs/user/content-overview/",
+      "verifies": "Notes belong on pages; chapters optionally group pages inside books."
+    },
+    {
+      "label": "Logseq upstream README",
+      "url": "https://github.com/logseq/logseq",
+      "verifies": "Upstream distinguishes database graphs from the file-based workflow. The installed graph mode must be established before promising a Markdown file for every page."
+    },
+    {
+      "label": "PhotoPrism labels",
+      "url": "https://docs.photoprism.app/user-guide/organize/labels/",
+      "verifies": "Automatic labels and manual corrections are supported; optional external AI integrations make blanket statements about all configurations inappropriate."
+    },
+    {
+      "label": "Grocy official site",
+      "url": "https://grocy.info/",
+      "verifies": "Pantry stock, shopping lists, recipes and chores are supported household uses."
+    },
+    {
+      "label": "Jotty upstream README",
+      "url": "https://github.com/fccview/jotty",
+      "verifies": "Shared checklists and Kanban task projects support the open studios preparation story."
+    },
+    {
+      "label": "Koodo Reader upstream README",
+      "url": "https://github.com/koodo-reader/koodo-reader",
+      "verifies": "Web reading, notes and highlights support Zaid's between-call reading task."
+    },
+    {
+      "label": "mStream official site",
+      "url": "https://mstream.io/",
+      "verifies": "A self-hosted server streams a household's music files to players; this is separate from playing physical records."
+    }
+  ],
+  "findings": [
+    {
+      "id": "valdivia-01",
+      "priority": "P1",
+      "location": "loft-wall; featured ComfyUI demo; video 01 voiceover and post",
+      "issue": "Unverified proof claim. The implementation draws the samples in Canvas with fixed colours and procedural grain, while the interface calls them Prepared ComfyUI proofs. Neither a ComfyUI workflow nor output provenance or physical ink/paper validation is established. The voiceover also asks which red although paper is the variable.",
+      "recommendation": "Call the existing samples illustrated paper mock-ups and describe ComfyUI as an image-generation workflow for texture ideas. Retain a claim that these are ComfyUI outputs only after checking saved workflow/output evidence. Ask which paper, and avoid implying calibrated print-material simulation.",
+      "evidence": [
+        "content/families/valdivia.json:1133",
+        "content/families/valdivia.json:1142",
+        "assets/story/demo-loft.ts:15",
+        "assets/story/demo-loft.ts:66",
+        "assets/story/demo-loft.ts:160",
+        "assets/story/demo-loft.ts:212",
+        "assets/story/uncloud.ts:41",
+        "scripts/film/mix-uncloud.json:152",
+        "scripts/film/uncloud-posts.json:32",
+        "copy/houses/studio-loft.md:406"
+      ],
+      "sourceUrls": [
+        "https://docs.comfy.org/get_started/first_generation"
+      ]
+    },
+    {
+      "id": "valdivia-02",
+      "priority": "P1",
+      "location": "bar-report capability and detail.fact",
+      "issue": "Unproven confinement claim. The scene says the report inputs are already on the Core, but the general fact promises that data stays there for app workflows. Local execution alone does not establish every configured destination or telemetry setting. No particular client-data leak was confirmed.",
+      "recommendation": "Say that the report workflow runs on Zaid's Core and uses the figures he has already saved there. Scope any stronger privacy statement to a verified workflow and configuration; preserve his review before sending.",
+      "evidence": [
+        "content/families/valdivia.json:658",
+        "content/families/valdivia.json:678",
+        "content/families/valdivia.json:686",
+        "content/families/valdivia.json:692",
+        "copy/houses/studio-loft.md:254"
+      ],
+      "sourceUrls": [
+        "https://docs.n8n.io/privacy-and-security/privacy.md",
+        "https://docs.n8n.io/deploy/host-n8n/configure-n8n/basic-configuration/configuration-examples/isolate-n8n.md"
+      ]
+    },
+    {
+      "id": "valdivia-03",
+      "priority": "P2",
+      "location": "loft-lamps before/after, steps and fact",
+      "issue": "Unverified household integration. The transition from switching each lamp manually to dragging widgets omits the existing Home Assistant instance and connected light entities required by GlassHome. The source lists ordinary lamp props; it does not establish their control connection. This is not a finding that GlassHome lacks light controls.",
+      "recommendation": "Mention once that these are lamps already connected through Home Assistant, if that is the intended setup. Describe arranging their GlassHome dashboard; do not imply that dragging a widget connects an ordinary lamp. Keep the existing props and behavior.",
+      "evidence": [
+        "content/families/valdivia.json:1172",
+        "content/families/valdivia.json:1178",
+        "content/families/valdivia.json:1181",
+        "content/story/catalog-apps.json:1333",
+        "content/houses/studio-loft.json:432",
+        "content/houses/studio-loft.json:686",
+        "content/families/valdivia.bake.json:35"
+      ],
+      "sourceUrls": [
+        "https://github.com/glasshome/homeassistant-addon"
+      ]
+    },
+    {
+      "id": "valdivia-04",
+      "priority": "P2",
+      "location": "video 10 Ghost voiceover; contrast with couch-list",
+      "issue": "The tour explains that Ghost uses an outside mailer for delivery; the short only says his server sends a preview. That can be shorthand for initiating a send, but it drops the distinction between local drafts and external newsletter delivery.",
+      "recommendation": "Keep the local-drafts benefit and mention the connected mailer once in supporting detail. The voiceover can say Zaid publishes the preview from Ghost without implying a completely local delivery path. Confirm the deployed provider before naming one; do not put configuration steps into the family dialogue.",
+      "evidence": [
+        "scripts/film/mix-uncloud.json:197",
+        "scripts/film/uncloud-series.json:41",
+        "content/families/valdivia.json:907",
+        "content/families/valdivia.json:912",
+        "content/families/valdivia.json:916",
+        "copy/houses/studio-loft.md:326"
+      ],
+      "sourceUrls": [
+        "https://docs.ghost.org/newsletters"
+      ]
+    },
+    {
+      "id": "valdivia-05",
+      "priority": "P2",
+      "location": "family day; both member profiles; ftue-hello; studio-form; couch-draft; derived short captions",
+      "issue": "Confirmed conflict with the requested editorial direction: the agents have invented personal names and personality traits. Their bounded jobs and human approval are useful; the personas are unnecessary.",
+      "recommendation": "Use the agent in reader-facing copy, remove personality descriptions from the proposed copy, and replace the naming instruction with a first-message instruction. Keep Hermes and OpenClaw as product names, and retain each adult's review and sending or ordering decision.",
+      "evidence": [
+        "content/families/valdivia.json:62",
+        "content/families/valdivia.json:91",
+        "content/families/valdivia.json:94",
+        "content/families/valdivia.json:116",
+        "content/families/valdivia.json:119",
+        "content/families/valdivia.json:315",
+        "content/families/valdivia.json:332",
+        "content/families/valdivia.json:484",
+        "content/families/valdivia.json:948",
+        "copy/houses/studio-loft.md:566",
+        "copy/houses/studio-loft.md:632"
+      ],
+      "sourceUrls": []
+    },
+    {
+      "id": "valdivia-06",
+      "priority": "P2",
+      "location": "bar-signing; video 08 Docuseal",
+      "issue": "The document and signer's role change without explanation. The tour has the next-bay framer sign Ximena's commission in person; the video introduces Kit signing an edition release that permits printing. The source does not identify Kit's role or establish that the framer grants artwork reproduction permission. The roller-press insert is a metaphor, not evidence of app-controlled equipment.",
+      "recommendation": "Specify the existing framing commission and refer to the framer consistently. Preserve the home-network tablet visit and Ximena's manual PDF save. If retaining a separate artwork-approval example, explain the signer's role in copy and distinguish it from the framing agreement; do not imply signing operates a press.",
+      "evidence": [
+        "content/families/valdivia.json:822",
+        "content/families/valdivia.json:830",
+        "content/families/valdivia.json:834",
+        "scripts/film/uncloud-series.json:39",
+        "scripts/film/mix-uncloud.json:187",
+        "scripts/film/uncloud-posts.json:39",
+        "scripts/film/studio_inserts.py:571",
+        "copy/houses/studio-loft.md:764"
+      ],
+      "sourceUrls": [
+        "https://www.docuseal.com/resources/quick-start",
+        "https://www.docuseal.com/resources/collect-signature-via-shared-link"
+      ]
+    },
+    {
+      "id": "valdivia-07",
+      "priority": "P2",
+      "location": "videos 05, 06 and 10; transition from edition examples into the full family tour",
+      "issue": "The tour gives Zaid client launch dates, client posts and a client's newsletter list. Older videos give him the studio's edition stock and collector newsletter. Helping Ximena is credible, but the audience and responsibility shift is unstated. These are intentional additional examples, not broken app links or contradictory cards displayed together.",
+      "recommendation": "Add a short bridge identifying when Zaid is helping Ximena with the edition and when he is doing paid client work. Say who maintains the stock log and whose subscribers receive the letter. Keep entered sales counts, bookings, CRM notes and newsletter membership distinct unless an integration is independently verified.",
+      "evidence": [
+        "content/families/valdivia.json:87",
+        "content/families/valdivia.json:628",
+        "content/families/valdivia.json:725",
+        "content/families/valdivia.json:865",
+        "content/families/valdivia.json:907",
+        "scripts/film/uncloud-posts.json:36",
+        "scripts/film/uncloud-posts.json:37",
+        "scripts/film/uncloud-posts.json:41",
+        "assets/story/episode.ts:98",
+        "assets/story/director.ts:703"
+      ],
+      "sourceUrls": [
+        "https://baserow.io/user-docs/formula-field-overview",
+        "https://docs.ghost.org/newsletters"
+      ]
+    },
+    {
+      "id": "valdivia-08",
+      "priority": "P2",
+      "location": "shelf-playbook detail.steps",
+      "issue": "Confirmed instructional error: write the launch notes as chapters conflates BookStack's grouping containers with its content pages.",
+      "recommendation": "Write notes on pages in the client's book; optionally group those pages under a launch chapter. Keep the search and page-history payoff.",
+      "evidence": [
+        "content/families/valdivia.json:999",
+        "content/families/valdivia.json:1007",
+        "content/families/valdivia.json:1010",
+        "copy/houses/studio-loft.md:363"
+      ],
+      "sourceUrls": [
+        "https://www.bookstackapp.com/docs/user/content-overview/"
+      ]
+    },
+    {
+      "id": "valdivia-09",
+      "priority": "P2",
+      "location": "shelf-bundle capability, after and fact",
+      "issue": "Version-dependent statement requiring verification: Logseq writes each page as a Markdown file is appropriate to file graphs, while upstream also has database graphs. The catalog's latest tag does not establish which mode the deployed package uses. No installed-build error was confirmed.",
+      "recommendation": "Check the installed package and graph mode before retaining the per-page file claim. The narrower notes, journal and links description can stand without changing the app or scene.",
+      "evidence": [
+        "content/families/valdivia.json:1029",
+        "content/families/valdivia.json:1057",
+        "content/families/valdivia.json:1063",
+        "content/story/catalog-apps.json:7879",
+        "copy/houses/studio-loft.md:376"
+      ],
+      "sourceUrls": [
+        "https://github.com/logseq/logseq"
+      ]
+    },
+    {
+      "id": "valdivia-10",
+      "priority": "P2",
+      "location": "video 02 Penpot voiceover and post",
+      "issue": "The title and payoff correctly say prototype, but one tap adds a print and mobile shop to the basket can sound like working commerce when heard alone. The episode interaction reveals scripted text; it does not operate Penpot or a shop.",
+      "recommendation": "Keep the additional prototype example and make the spoken boundary explicit: A tap shows the basket in the prototype. Introduce the edition-shop mock-up as an additional design task when connecting it to the poster tour; no checkout or app integration is needed.",
+      "evidence": [
+        "scripts/film/uncloud-series.json:33",
+        "scripts/film/mix-uncloud.json:157",
+        "scripts/film/uncloud-posts.json:33",
+        "scripts/film/studio_inserts.py:217",
+        "assets/story/episode.ts:73",
+        "assets/story/episode.ts:129",
+        "assets/story/episode.ts:137"
+      ],
+      "sourceUrls": [
+        "https://help.penpot.app/user-guide/prototyping-testing/prototyping/"
+      ]
+    },
+    {
+      "id": "valdivia-11",
+      "priority": "P3",
+      "location": "closing.body and existing CTA",
+      "issue": "The invitation says compare creative apps in Companion Hub, while the button offers See Companion Core. The strong two-partner ending becomes a less precise product handoff.",
+      "recommendation": "Align the closing sentence with the existing Core button, for example: Your artwork, your client drafts, one place at home. Explore Companion Core. Preserve the current CTA destination.",
+      "evidence": [
+        "content/families/valdivia.json:1398",
+        "content/families/valdivia.json:1404",
+        "content/families/valdivia.json:1406",
+        "copy/houses/studio-loft.md:508"
+      ],
+      "sourceUrls": []
+    }
+  ],
+  "stops": [
+    {
+      "id": "ftue-delivery",
+      "verdict": "Keep",
+      "characterFit": "Ximena bringing the shared equipment inside is an ordinary, credible introduction.",
+      "appFit": "Setup only; no app capability is claimed.",
+      "sceneFit": "The bake resolves the street-door anchor without fallback; the workshop destination is in the authored home.",
+      "issue": "No material editorial defect; the route into the household is clear.",
+      "recommendation": "Keep the short delivery action and the specific ladder-shelf destination.",
+      "findings": []
+    },
+    {
+      "id": "ftue-unbox",
+      "verdict": "Keep",
+      "characterFit": "Both partners contribute to setting up their shared equipment.",
+      "appFit": "No software affordance is introduced.",
+      "sceneFit": "Core resolves on level l1. Box contents are narrated setup details, not verified animated props.",
+      "issue": "No copy problem identified; supplied accessories were not independently checked against a shipping package.",
+      "recommendation": "Retain the paired action; avoid expanding the accessory list.",
+      "findings": []
+    },
+    {
+      "id": "ftue-plug-in",
+      "verdict": "Keep",
+      "characterFit": "Ximena powers equipment at her work area without invented technical characterization.",
+      "appFit": "The beat introduces the product setup flow, not an app integration.",
+      "sceneFit": "Core and monitor are supported by the house's hero desk specification.",
+      "issue": "The instruction is concrete; the actual Wi-Fi boot sequence was not tested.",
+      "recommendation": "Keep this wording within the established product setup sequence.",
+      "findings": []
+    },
+    {
+      "id": "ftue-join",
+      "verdict": "Keep",
+      "characterFit": "Zaid's phone setup balances the shared introduction.",
+      "appFit": "The three Wi-Fi instructions have a clear order.",
+      "sceneFit": "The Core anchor and phone popup are appropriate; no extra physical screen is required by the text.",
+      "issue": "No editorial contradiction found; this was a script review of the setup sequence.",
+      "recommendation": "Keep the distinction between joining the Core network and selecting home Wi-Fi.",
+      "findings": []
+    },
+    {
+      "id": "ftue-pick",
+      "verdict": "Keep",
+      "characterFit": "Separate choices suit the partners' separate work and permissions.",
+      "appFit": "The selected newsletter, database, layout and photo apps have later uses; installation's internet requirement is stated.",
+      "sceneFit": "Core anchor and Hub phone popup support the installation explanation.",
+      "issue": "This beat does not give agents personal names. Later app use need not imply this short list is exhaustive.",
+      "recommendation": "Keep the product names and explicit Memory connection; avoid expanding into a catalog recital.",
+      "findings": []
+    },
+    {
+      "id": "ftue-hello",
+      "verdict": "Revise",
+      "characterFit": "A first message about writing fits Zaid; a named personality conflicts with the requested voice.",
+      "appFit": "The outside chat-service note usefully bounds the local-agent claim.",
+      "sceneFit": "Core across the loft is a plausible target while Zaid messages from the sofa.",
+      "issue": "The headline, body, detail and naming step personalize the agent.",
+      "recommendation": "Use the agent throughout and retain the first-message exchange and chat-service note.",
+      "findings": [
+        "valdivia-05",
+        "SH-02"
+      ]
+    },
+    {
+      "id": "studio-lines",
+      "verdict": "Keep",
+      "characterFit": "Separating three inks is specific to Ximena's printmaking.",
+      "appFit": "Layers and vector paths fit Inkscape. Browser access through a hosted desktop is credible; no native-web implementation is required.",
+      "sceneFit": "The office room resolves beside the workbench/Core area; the stop does not need a physical printer.",
+      "issue": "The detail correctly describes one drawing with three layers; the popup's saves all three is slightly ambiguous.",
+      "recommendation": "Say saves one drawing with all three ink layers. Preserve the distinction between artwork preparation and physical printing.",
+      "findings": []
+    },
+    {
+      "id": "studio-poster",
+      "verdict": "Keep",
+      "characterFit": "Ximena makes the layout and Zaid checks the address: a convincing small act of partnership.",
+      "appFit": "Type layout and PDF/SVG export are credible Penpot tasks.",
+      "sceneFit": "Core at the studio desk supports the digital layout; printing is not claimed as a scene action.",
+      "issue": "No major defect. Print file should mean a layout export, not a guarantee of press-ready output.",
+      "recommendation": "Keep the address check and call the output an exported poster file if further precision is needed.",
+      "findings": []
+    },
+    {
+      "id": "studio-reel",
+      "verdict": "Keep",
+      "characterFit": "Editing footage of her print work fits Ximena's photography practice.",
+      "appFit": "Multi-track cutting and export fit FreeCut. The note correctly locates processing on her laptop.",
+      "sceneFit": "The Core is a storage context; the narration identifies the laptop as editor. Archived footage does not require a working press in the shot.",
+      "issue": "The runtime distinction is unusually clear. No automatic Core-folder mount or direct server rendering is established or needed.",
+      "recommendation": "Preserve the laptop note and manual clip-selection wording; keep render/export claims on the editing device.",
+      "findings": []
+    },
+    {
+      "id": "studio-form",
+      "verdict": "Revise",
+      "characterFit": "Paper-size and supplier comparison suit Ximena's actual craft needs.",
+      "appFit": "Browser page checks are appropriately bounded; she reviews results and places the order.",
+      "sceneFit": "The Core target is an appropriate place to discuss the agent's result; no physical supplier action is claimed.",
+      "issue": "The useful task is wrapped in a personal agent name. The named stock result is a scripted example, not a live supplier check.",
+      "recommendation": "Replace the name with the agent; retain the three-page scope, internet note and Ximena's ordering decision.",
+      "findings": [
+        "valdivia-05",
+        "SH-02"
+      ]
+    },
+    {
+      "id": "studio-warranty",
+      "verdict": "Keep",
+      "characterFit": "Organizing ink and paper sample pictures is credible studio preparation.",
+      "appFit": "An image board suits tldraw; the text describes comparison and grouping rather than material simulation.",
+      "sceneFit": "The bake resolves bookshelf to the actual ladder shelf in the workshop, without fallback.",
+      "issue": "The legacy stop ID is not reader-facing. Photos of samples are clearly distinguished from a digital ink proof.",
+      "recommendation": "Keep the grouping task and the partners' shared input; preserve existing anchors and ID.",
+      "findings": []
+    },
+    {
+      "id": "fridge-list",
+      "verdict": "Keep",
+      "characterFit": "A shared pantry task gives the couple a life beyond paid work.",
+      "appFit": "Manual quantity updates and a shared shopping list fit Grocy.",
+      "sceneFit": "The fridge resolves directly; no smart-fridge connection is implied.",
+      "issue": "The steps make clear that people check shelves and enter quantities.",
+      "recommendation": "Keep the manual updates and check-before-leaving limit.",
+      "findings": []
+    },
+    {
+      "id": "bar-plan",
+      "verdict": "Keep",
+      "characterFit": "Launch dates and available weeks are natural concerns for a freelance marketing consultant.",
+      "appFit": "A manually maintained date-filtered Baserow table supports the task.",
+      "sceneFit": "The kitchen-island role resolves to the breakfast bar, matching the location in the copy.",
+      "issue": "The tour works on its own. The older edition-stock video needs a role bridge when entering the full tour; it does not invalidate this stop.",
+      "recommendation": "Keep the client schedule. If retaining the sharing step, explain briefly how Ximena uses the availability information.",
+      "findings": [
+        "valdivia-07"
+      ]
+    },
+    {
+      "id": "bar-report",
+      "verdict": "Revise",
+      "characterFit": "A reviewed weekly client report fits Zaid's work.",
+      "appFit": "Scheduled report assembly is plausible; universal data confinement is not established.",
+      "sceneFit": "The range anchor supplies breakfast context. It should not suggest the cooker is connected to n8n.",
+      "issue": "The general capability and fact overstate locality beyond this report's stated local inputs.",
+      "recommendation": "Describe the workflow running on the Core and Zaid reviewing its draft; qualify the privacy statement.",
+      "findings": [
+        "valdivia-02"
+      ]
+    },
+    {
+      "id": "bar-posts",
+      "verdict": "Keep",
+      "characterFit": "Client briefs, post planning and Zaid's approval fit his marketing role.",
+      "appFit": "Drafting and scheduling fit Postiz; the note correctly identifies outside publishing destinations.",
+      "sceneFit": "Breakfast-bar anchor matches the stated work location; the scene does not need a connected appliance.",
+      "issue": "The tour preserves human approval and the external-platform boundary. The short's edition-launch audience could be clearer.",
+      "recommendation": "Keep the approval language and outside-platform note; identify the owner of the campaign in related short copy.",
+      "findings": [
+        "valdivia-07"
+      ]
+    },
+    {
+      "id": "counter-invoice",
+      "verdict": "Keep",
+      "characterFit": "Checking framing costs before billing the gallery gives Ximena business responsibility for her own work.",
+      "appFit": "Quote, expense and invoice use fits Invoice Ninja; no payment-processing claim is made.",
+      "sceneFit": "The counter resolves to a sink run. It supplies kitchen context, not an invoice-producing device.",
+      "issue": "The actor and customer are clear. The video can be more explicit that she adds the framing line.",
+      "recommendation": "Keep her checking and sending actions; make Ximena the subject of any wording about adding omitted costs.",
+      "findings": []
+    },
+    {
+      "id": "bar-signing",
+      "verdict": "Revise",
+      "characterFit": "A nearby framer visiting Ximena fits her studio work, but the agreement needs a clearer purpose.",
+      "appFit": "In-person tablet signing and downloading a PDF fit DocuSeal. The app does not establish what permission the signer holds.",
+      "sceneFit": "The breakfast bar resolves directly. The tablet is narrated, not independently verified as a placed prop.",
+      "issue": "Ximena's commission can mean an artwork commission or a framing order; the older release video adds a different signer and purpose.",
+      "recommendation": "Name the framing commission document and preserve the local visit and manual save in every version.",
+      "findings": [
+        "valdivia-06"
+      ]
+    },
+    {
+      "id": "counter-pipeline",
+      "verdict": "Keep",
+      "characterFit": "Remembering a client's previous conversation is specific and useful consultant work.",
+      "appFit": "Manual contact/deal records and pasted notes fit the stated CRM use; no phone transcription or synchronization is claimed.",
+      "sceneFit": "The kitchen room anchor is consistent with taking a call there.",
+      "issue": "This is a clear example of a person entering information rather than an invented contact integration.",
+      "recommendation": "Keep the explicit paste-notes step and the before-call recall payoff.",
+      "findings": []
+    },
+    {
+      "id": "couch-list",
+      "verdict": "Keep",
+      "characterFit": "Writing an issue for a client fits Zaid's role; the list belongs to that client.",
+      "appFit": "Ghost drafts and membership data are plausible; the outside-mailer requirement is explicitly acknowledged.",
+      "sceneFit": "The resolved sofa matches the narrated writing location.",
+      "issue": "The tour is more accurate than the collector-preview short. Its generic mailer wording can be more specific after package verification.",
+      "recommendation": "Preserve the outside-mailer note and client ownership. Clarify separately when he helps Ximena write to collectors.",
+      "findings": [
+        "valdivia-04",
+        "valdivia-07"
+      ]
+    },
+    {
+      "id": "couch-draft",
+      "verdict": "Revise",
+      "characterFit": "A quarterly brief grounded in a thread Zaid selects fits his consulting work.",
+      "appFit": "The text scopes context sharing and makes him check every figure; it does not claim automatic access to every app.",
+      "sceneFit": "The sofa anchor supports reviewing a draft; the Core need not be the visible working screen.",
+      "issue": "The agent is named throughout, including the headline and first step.",
+      "recommendation": "Use the agent while retaining chosen-thread context, figure checking and Zaid sending the brief himself.",
+      "findings": [
+        "valdivia-05",
+        "SH-02"
+      ]
+    },
+    {
+      "id": "shelf-playbook",
+      "verdict": "Revise",
+      "characterFit": "Searchable launch histories fit Zaid's repeat client relationships.",
+      "appFit": "Books, search and page history fit BookStack; the notes-as-chapters instruction needs correction.",
+      "sceneFit": "The actual bookshelf is a suitable visual cue for the digital book structure.",
+      "issue": "The detail step puts written notes in the wrong content level.",
+      "recommendation": "Write a page of launch notes within the client's book, with an optional chapter to group launch pages.",
+      "findings": [
+        "valdivia-08"
+      ]
+    },
+    {
+      "id": "shelf-bundle",
+      "verdict": "Verify",
+      "characterFit": "Reading notes linked to briefs fit a consultant who draws on reference material.",
+      "appFit": "Notes and page links fit Logseq; the claim that every page is a Markdown file depends on graph mode.",
+      "sceneFit": "The resolved bookshelf supports the reading context without implying physical books import themselves.",
+      "issue": "The installed package and graph mode were not established.",
+      "recommendation": "Verify file-graph use or narrow the fact to notes, journal and links. Keep note entry manual.",
+      "findings": [
+        "valdivia-09"
+      ]
+    },
+    {
+      "id": "couch-audio",
+      "verdict": "Keep",
+      "characterFit": "Reading between calls is a plausible personal habit for Zaid.",
+      "appFit": "Opening his own ebooks, highlighting and returning to notes fit Koodo Reader.",
+      "sceneFit": "The sofa is appropriate. The legacy audio ID does not oblige an audio action.",
+      "issue": "No automatic transfer of Kindle purchases or Kindle highlights is claimed.",
+      "recommendation": "Keep his own ebooks as the scope; refer to the reader's notes in the last step if necessary for clarity.",
+      "findings": []
+    },
+    {
+      "id": "loft-wall",
+      "verdict": "Revise",
+      "characterFit": "Comparing texture ideas suits Ximena, but she should retain judgment over the physical print.",
+      "appFit": "Image generation is credible; the source does not establish calibrated ink/paper prediction or actual generated provenance for the demo samples.",
+      "sceneFit": "The living-room anchor and dedicated easel demo support an illustrated comparison. Canvas changes the prepared poster texture.",
+      "issue": "Prepared proofs overstate what this implementation establishes.",
+      "recommendation": "Use conceptual mock-up wording and verify provenance before attributing these specific samples to ComfyUI.",
+      "findings": [
+        "valdivia-01"
+      ]
+    },
+    {
+      "id": "loft-lamps",
+      "verdict": "Verify",
+      "characterFit": "A shared dashboard is plausible household convenience, with no need to invent a device personality.",
+      "appFit": "GlassHome provides the dashboard; an existing Home Assistant connection supplies the lamp entities.",
+      "sceneFit": "The sofa and ordinary lamp props establish location, not smart-light compatibility.",
+      "issue": "The underlying connection and control capability of these lamps are unverified.",
+      "recommendation": "Qualify the connected-lamp prerequisite in copy or describe dashboard arrangement only, consistent with the existing behavior.",
+      "findings": [
+        "valdivia-03"
+      ]
+    },
+    {
+      "id": "platform-records",
+      "verdict": "Keep",
+      "characterFit": "Ximena's Sunday records supply personal texture without defining her whole personality.",
+      "appFit": "mStream plays her existing files; the text explicitly separates this from vinyl playback.",
+      "sceneFit": "The bake resolves to the record player on l2, matching the physical Sunday activity.",
+      "issue": "This is an honest app/prop association rather than an unsupported turntable integration.",
+      "recommendation": "Keep the Sunday/weekday distinction and the own-files limit.",
+      "findings": []
+    },
+    {
+      "id": "platform-weekend",
+      "verdict": "Keep",
+      "characterFit": "Shared open studios preparation brings their work back into a joint household event.",
+      "appFit": "A shared Kanban checklist fits Jotty.",
+      "sceneFit": "The upstairs room anchor fits checking a board from the platform; completed chores are narrated context.",
+      "issue": "The remaining posters provide a useful link to the opening design and final door.",
+      "recommendation": "Keep the specific remaining job; say share the board with each other rather than with both phones if polishing the step.",
+      "findings": []
+    },
+    {
+      "id": "court-reading",
+      "verdict": "Keep",
+      "characterFit": "Reviewing a previously saved competitor page fits Zaid's campaign research.",
+      "appFit": "Linkwarden preservation suits the task; the earlier save is stated before the page changes.",
+      "sceneFit": "The patio-seat role resolves to the actual back-court bench.",
+      "issue": "The earlier version has a clear provenance. No recovery of an unsaved deleted page is implied.",
+      "recommendation": "Keep the earlier-save wording. The record-sleeve video can remain a separate personal example.",
+      "findings": []
+    },
+    {
+      "id": "court-prints",
+      "verdict": "Keep",
+      "characterFit": "Photographing her finished prints gives Ximena's photography role an explicit task.",
+      "appFit": "Adding photographs, browsing by date and automatic labels fit PhotoPrism; the backup note is useful.",
+      "sceneFit": "The bake resolves to the court planter. Finished prints and taking photographs are authored actions, not freshly verified animated props.",
+      "issue": "The task is sound. Without uploading it anywhere is loose wording for keeping a library on her own server, rather than a universal configuration guarantee.",
+      "recommendation": "Keep the sequence and backup note; prefer on her Core instead of without uploading anywhere in the generic fact.",
+      "findings": []
+    },
+    {
+      "id": "outro-street",
+      "verdict": "Keep",
+      "characterFit": "The final sentence gives equal space to her artwork and his campaign drafts.",
+      "appFit": "It summarizes shared storage rather than inventing cross-app automation.",
+      "sceneFit": "The street-door anchor closes the same open studios poster story.",
+      "issue": "The beat itself is a strong ending. The following closing sentence points to a different product action than its button.",
+      "recommendation": "Keep the poster-ready ending and align the following invitation with the existing Core CTA.",
+      "findings": [
+        "valdivia-11"
+      ]
+    }
+  ],
+  "videos": [
+    {
+      "number": 1,
+      "app": "ComfyUI",
+      "verdict": "Revise",
+      "issue": "Character fit: texture ideas suit Ximena. App fit: image generation is supported, material-proof accuracy and sample provenance are unverified. Scene fit: the hero has a dedicated easel texture comparison. Which red conflicts with the same-red premise.",
+      "recommendation": "Ask which paper; describe illustrated texture mock-ups. Verify saved ComfyUI outputs before claiming these specific samples were made by the app, and avoid a physical proof guarantee.",
+      "findings": [
+        "valdivia-01"
+      ]
+    },
+    {
+      "number": 2,
+      "app": "Penpot",
+      "verdict": "Revise",
+      "issue": "Character fit: an edition-shop mock-up is plausible additional design work. App fit: prototype navigation is supported. Scene fit: the phone/basket insert is illustrative and the social episode reveals text; it does not place an order. The unqualified voiceover weakens that boundary.",
+      "recommendation": "Say a tap shows the basket in the prototype. Frame the shop mock-up as an additional example when continuing to the poster story; retain the intentional overlay anchor.",
+      "findings": [
+        "valdivia-10"
+      ]
+    },
+    {
+      "number": 3,
+      "app": "Inkscape",
+      "verdict": "Keep",
+      "issue": "Character fit: tracing artwork fits Ximena. App fit: vector paths and SVG scaling are credible. Scene fit: the workshop shots and drawn path handles support the subject. The billboard is an additional example, not an established tour commission or a broken link.",
+      "recommendation": "Keep the vector payoff; say vector paths stay sharp. For tighter continuity, make the billboard a scale comparison rather than asserting an otherwise unintroduced paid job.",
+      "findings": []
+    },
+    {
+      "number": 4,
+      "app": "tldraw",
+      "verdict": "Keep",
+      "issue": "Character fit: arranging Ximena's prints suits open studios. App fit: a shared image board supports layout trials. Scene fit: the paper/frame insert illustrates the plan; it does not promise to hang 3D props. The tour's sample board is another valid use.",
+      "recommendation": "Keep as a gallery-layout example and refer to planning where to hang the prints. Connect it to open studios when entering the full tour.",
+      "findings": []
+    },
+    {
+      "number": 5,
+      "app": "Baserow",
+      "verdict": "Revise",
+      "issue": "Character fit: Zaid can help Ximena count an edition, but that responsibility is not introduced. App fit: 20 minus 17 equals 3 is credible entered-data arithmetic. Scene fit: the moving paper stacks are a metaphor, not sales capture or a stock sensor.",
+      "recommendation": "Introduce Zaid helping Ximena update the edition log from entered sales. Keep the arithmetic and distinguish this example from his full-tour client schedule.",
+      "findings": [
+        "valdivia-07"
+      ]
+    },
+    {
+      "number": 6,
+      "app": "Postiz",
+      "verdict": "Keep",
+      "issue": "Character fit: Zaid scheduling a campaign is strong. App fit: timed posts to connected platforms are credible. Scene fit: the clock and time cards illustrate scheduling, not an actual sleeping-household automation demo. The client's campaign versus the studio's launch is mildly ambiguous.",
+      "recommendation": "Keep the eight/nine/five schedule; identify whose launch it is and preserve prior human approval and outside social destinations in related copy.",
+      "findings": [
+        "valdivia-07"
+      ]
+    },
+    {
+      "number": 7,
+      "app": "Invoice Ninja",
+      "verdict": "Keep",
+      "issue": "Character fit: Ximena checks her framing bill. App fit: line items and the $240 total are credible. Scene fit: the frame and invoice-slip insert explains the charge without requiring the kitchen props to calculate it. Adds sixty dollars is slightly impersonal.",
+      "recommendation": "Make the action explicit: Ximena adds the $60 framing line and checks the total. Keep the $180/$60/$240 example and avoid implying omitted costs are discovered automatically.",
+      "findings": []
+    },
+    {
+      "number": 8,
+      "app": "Docuseal",
+      "verdict": "Revise",
+      "issue": "Character fit: Kit's role and authority are unexplained beside the tour's next-bay framer. App fit: collecting a signature is supported; a signature alone does not define the permission granted. Scene fit: the proof and roller insert is illustrative, not a press-control integration.",
+      "recommendation": "Use a clearly identified framing commission and the existing framer, or explicitly introduce the separate approval context. Retain reachable local signing and manual saving; describe the print run as a later human action.",
+      "findings": [
+        "valdivia-06"
+      ]
+    },
+    {
+      "number": 9,
+      "app": "Linkwarden",
+      "verdict": "Keep",
+      "issue": "Character fit: record-sleeve research is a plausible personal extension of the household's vinyl interest. App fit: opening a previously preserved page is supported. Scene fit: the record-player shots and sleeve insert suit the subject without linking Linkwarden to playback. Remember Pocket is deliberately retrospective.",
+      "recommendation": "Say the page was saved before the blog disappeared. Keep it as an additional personal example alongside Zaid's client-research use, with no recovery or player-control promise.",
+      "findings": []
+    },
+    {
+      "number": 10,
+      "app": "Ghost",
+      "verdict": "Revise",
+      "issue": "Character fit: Zaid can help with Ximena's collector letter, but this differs from his client's list in the tour. App fit: drafts and newsletters are credible; self-contained server delivery is misleading. Scene fit: the envelope insert is a metaphor and the social episode is text, not a live send.",
+      "recommendation": "Identify the collector list as Ximena's and Zaid's helping role. Say drafts stay on the Core and delivery uses the configured bulk mailer, preserving the tour's explicit dependency.",
+      "findings": [
+        "valdivia-04",
+        "valdivia-07"
+      ]
+    }
+  ],
+  "nextUpdate": [
+    "First qualify the ComfyUI samples as conceptual illustrations, correct the paper/red question, and verify provenance before retaining generated-output or physical-proof language.",
+    "Narrow the n8n locality claim, restore Ghost's external bulk-mail dependency in the short, and verify the GlassHome/Home Assistant lamp setup before describing control.",
+    "Replace all reader-facing agent names and personalities with the agent across profiles, day text, beats, detail steps and corresponding captions; retain bounded jobs and human decisions.",
+    "Give Zaid a brief, explicit helping role in edition-stock and collector-letter examples. Preserve his separate paid client work and identify each list's owner without inventing synchronization.",
+    "Clarify the framing document and signer consistently across DocuSeal versions; retain local tablet signing and Ximena saving the PDF.",
+    "Correct BookStack pages versus chapters, check the deployed Logseq graph mode, and make Penpot's prototype boundary audible.",
+    "Polish single-drawing Inkscape wording, make Ximena add the invoice line, and align the closing invitation with the existing Core button.",
+    "Reconcile revised copy across authored tour text, tour-derived social captions and the older ten-video set during the next authorized copy update. Keep the current home, anchors, props, apps and scene behavior."
+  ],
+  "limits": [
+    "Review only. The sole document written is reference/story/priority-family-audit-2026-12-17/valdivia.json; story source, copy books, applications and cast assignments were not edited.",
+    "Valdivia remains in Warehouse Loft in both live production and the approved review plan. No other family's proposed relocation was applied.",
+    "Scene fit is based on authored anchors, baked resolved targets, house inventory and demo/compositor code. No fresh render, video playback, camera visibility, collision or geometry verification was performed.",
+    "The house copy book distinguishes current tour-derived shorts from previously rendered wording. The ten Uncloud entries, their matching mix voiceovers/posts and corresponding copy/video documents were reviewed as separate script versions.",
+    "Explicit social-entry episodes replace the underlying tour card. Different app anchors are intentional; this audit makes no broken-route or simultaneous-wrong-caption finding. Parent handles the exact route/host and interaction table.",
+    "Valdivia video 01 has dedicated paper-selection behavior. Its other nine social-entry episodes reveal scripted text, as shown in assets/story/episode.ts:93 and assets/story/director.ts:703; they do not operate apps or update 3D props. Film paper inserts are authored illustrations.",
+    "Official documentation and upstream sources establish general capabilities, not the installed Hub package, household connections, output provenance, file mounts, provider credentials or a recorded real session. Verification findings identify those gaps rather than asserting a capability is absent.",
+    "Product setup, first-party agent sandbox and Memory statements were assessed against the local authored story and catalog snapshot; no hardware boot or deployed agent/Memory integration test was performed."
+  ],
+  "counts": {
+    "Keep": 21,
+    "Revise": 7,
+    "Verify": 2
+  }
+}

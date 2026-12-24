@@ -1,0 +1,1906 @@
+{
+  "reviewDate": "2026-12-17",
+  "gitHead": "5f382ec60439c695f53c80c1e14dc995725f49dd",
+  "validation": {
+    "ok": true,
+    "totals": {
+      "families": 5,
+      "errors": 0,
+      "review": 0,
+      "warnings": 0,
+      "allowed": 0,
+      "problems": 0
+    },
+    "families": [
+      {
+        "slug": "brennan",
+        "file": "content/families/brennan.json",
+        "errors": [],
+        "review": [],
+        "warnings": [],
+        "allowed": [],
+        "stats": {
+          "sayLines": 3,
+          "pairShare": 0.8,
+          "personaPairShare": 0.882,
+          "services": [
+            "audible",
+            "chatgpt",
+            "cursor",
+            "docusign",
+            "dropbox",
+            "geforce-now",
+            "google-drive",
+            "google-home",
+            "google-photos",
+            "google-translate",
+            "kindle",
+            "notion",
+            "plex",
+            "raindrop-io",
+            "smallpdf",
+            "todoist"
+          ],
+          "apps": [
+            "audiobookshelf",
+            "booklore",
+            "bookstack",
+            "ci-hermes",
+            "ci-planning",
+            "code-server",
+            "docuseal",
+            "habitica",
+            "home-assistant",
+            "immich",
+            "jellyfin",
+            "kokoro",
+            "libretranslate",
+            "linkwarden",
+            "nextcloud",
+            "open-webui",
+            "paperless",
+            "steam-headless",
+            "stirling-pdf",
+            "yuvomi"
+          ],
+          "beats": 27,
+          "members": 4,
+          "categories": [
+            "setup",
+            "small-business",
+            "productivity",
+            "home",
+            "media",
+            "food",
+            "privacy",
+            "kids",
+            "iot"
+          ],
+          "smallBusiness": 5,
+          "filmBeats": 8,
+          "filmWords": 202,
+          "filmSec": 96,
+          "archetypes": [
+            "organiser",
+            "builder",
+            "gamer",
+            "learner"
+          ]
+        }
+      },
+      {
+        "slug": "chaudhry",
+        "file": "content/families/chaudhry.json",
+        "errors": [],
+        "review": [],
+        "warnings": [],
+        "allowed": [],
+        "stats": {
+          "sayLines": 1,
+          "pairShare": 0.875,
+          "personaPairShare": 0.875,
+          "services": [
+            "airdrop",
+            "apple-music",
+            "chatgpt",
+            "claude",
+            "github",
+            "gitlab",
+            "google-keep",
+            "miro",
+            "plex",
+            "ring",
+            "spotify",
+            "trello",
+            "ynab",
+            "zapier"
+          ],
+          "apps": [
+            "ci-openclaw",
+            "excalidraw",
+            "firefly-iii",
+            "foldergram",
+            "frigate",
+            "gitea",
+            "jellyfin",
+            "jotty",
+            "kitchenowl",
+            "memos",
+            "n8n",
+            "navidrome",
+            "open-webui",
+            "pairdrop"
+          ],
+          "beats": 23,
+          "members": 3,
+          "categories": [
+            "setup",
+            "productivity",
+            "privacy",
+            "home",
+            "creative",
+            "iot",
+            "media",
+            "food",
+            "money",
+            "kids"
+          ],
+          "smallBusiness": 0,
+          "filmBeats": 8,
+          "filmWords": 205,
+          "filmSec": 97,
+          "archetypes": [
+            "builder",
+            "host"
+          ]
+        }
+      },
+      {
+        "slug": "halvorsen",
+        "file": "content/families/halvorsen.json",
+        "errors": [],
+        "review": [],
+        "warnings": [],
+        "allowed": [],
+        "stats": {
+          "sayLines": 2,
+          "pairShare": 0.933,
+          "personaPairShare": 0.933,
+          "services": [
+            "adobe-acrobat",
+            "airtable",
+            "amazon-alexa",
+            "anylist",
+            "chatgpt",
+            "freshbooks",
+            "github",
+            "gitlab",
+            "google-calendar",
+            "google-home",
+            "salesforce",
+            "splitwise",
+            "todoist",
+            "tody"
+          ],
+          "apps": [
+            "baikal",
+            "baserow",
+            "ci-openclaw",
+            "donetick",
+            "forgejo",
+            "grocy",
+            "home-assistant",
+            "invoice-ninja",
+            "jupyterlab",
+            "kimai",
+            "open-webui",
+            "spliit",
+            "stirling-pdf",
+            "twenty",
+            "vikunja"
+          ],
+          "beats": 22,
+          "members": 2,
+          "categories": [
+            "setup",
+            "small-business",
+            "productivity",
+            "privacy",
+            "home",
+            "iot",
+            "food",
+            "money"
+          ],
+          "smallBusiness": 8,
+          "filmBeats": 8,
+          "filmWords": 203,
+          "filmSec": 97,
+          "archetypes": [
+            "organiser",
+            "builder"
+          ]
+        }
+      },
+      {
+        "slug": "iyer",
+        "file": "content/families/iyer.json",
+        "errors": [],
+        "review": [],
+        "warnings": [],
+        "allowed": [],
+        "stats": {
+          "sayLines": 3,
+          "pairShare": 0.833,
+          "personaPairShare": 0.938,
+          "services": [
+            "adobe-audition",
+            "cozi",
+            "geforce-now",
+            "google-drive",
+            "google-keep",
+            "google-photos",
+            "google-translate",
+            "lastpass",
+            "microsoft-office",
+            "notion",
+            "spotify",
+            "todoist",
+            "tody",
+            "zapier"
+          ],
+          "apps": [
+            "audiomass",
+            "ci-hermes",
+            "ci-planning",
+            "donetick",
+            "homehub",
+            "immich",
+            "libretranslate",
+            "memos",
+            "n8n",
+            "navidrome",
+            "nextcloud",
+            "ntfy",
+            "obsidian",
+            "onlyoffice",
+            "razzia",
+            "steam-headless",
+            "super-productivity",
+            "vaultwarden"
+          ],
+          "beats": 25,
+          "members": 4,
+          "categories": [
+            "setup",
+            "media",
+            "small-business",
+            "home",
+            "food",
+            "iot",
+            "privacy",
+            "kids",
+            "creative",
+            "productivity"
+          ],
+          "smallBusiness": 5,
+          "filmBeats": 8,
+          "filmWords": 210,
+          "filmSec": 99,
+          "archetypes": [
+            "organiser",
+            "maker",
+            "gamer",
+            "learner"
+          ]
+        }
+      },
+      {
+        "slug": "valdivia",
+        "file": "content/families/valdivia.json",
+        "errors": [],
+        "review": [],
+        "warnings": [],
+        "allowed": [],
+        "stats": {
+          "sayLines": 2,
+          "pairShare": 0.826,
+          "personaPairShare": 0.944,
+          "services": [
+            "adobe-illustrator",
+            "airtable",
+            "apple-music",
+            "buffer",
+            "confluence",
+            "docusign",
+            "figma",
+            "freshbooks",
+            "icloud-photos",
+            "kindle",
+            "mailchimp",
+            "midjourney",
+            "miro",
+            "notion",
+            "ourgroceries",
+            "raindrop-io",
+            "salesforce",
+            "trello",
+            "zapier"
+          ],
+          "apps": [
+            "baserow",
+            "bookstack",
+            "ci-hermes",
+            "ci-memory",
+            "ci-openclaw",
+            "comfyui",
+            "docuseal",
+            "freecut",
+            "ghost",
+            "glasshome",
+            "grocy",
+            "inkscape",
+            "invoice-ninja",
+            "jotty",
+            "koodo-reader",
+            "linkwarden",
+            "logseq",
+            "mstream",
+            "n8n",
+            "penpot",
+            "photoprism",
+            "postiz",
+            "tldraw",
+            "twenty"
+          ],
+          "beats": 30,
+          "members": 2,
+          "categories": [
+            "setup",
+            "creative",
+            "home",
+            "food",
+            "productivity",
+            "money",
+            "small-business",
+            "media",
+            "iot",
+            "privacy"
+          ],
+          "smallBusiness": 2,
+          "filmBeats": 8,
+          "filmWords": 209,
+          "filmSec": 99,
+          "archetypes": [
+            "marketer",
+            "creative"
+          ]
+        }
+      }
+    ],
+    "problems": [],
+    "casting": {
+      "families": 36,
+      "withoutFile": [],
+      "strict": false
+    }
+  },
+  "copyCheck": "Blocked: Stale portal data at brennan/ftue-hello. Rebuild the portal first.",
+  "families": [
+    {
+      "slug": "chaudhry",
+      "home": "lakecabin",
+      "stops": 23,
+      "videoScripts": 10,
+      "sceneCuts": 10,
+      "characterCuts": 2,
+      "shortFilms": 1,
+      "videoAppsAbsentTour": [
+        "immich",
+        "grocy",
+        "tandoor",
+        "syncthing",
+        "adventurelog"
+      ],
+      "namedAgentStops": [
+        "ftue-pick",
+        "ftue-hello",
+        "study-triage",
+        "kitchen-pebble"
+      ],
+      "builtCaptionDiffers": []
+    },
+    {
+      "slug": "halvorsen",
+      "home": "aurora",
+      "stops": 22,
+      "videoScripts": 10,
+      "sceneCuts": 10,
+      "characterCuts": 2,
+      "shortFilms": 1,
+      "videoAppsAbsentTour": [
+        "mealie",
+        "solidtime",
+        "radicale",
+        "n8n",
+        "rallly"
+      ],
+      "namedAgentStops": [
+        "ftue-pick",
+        "ftue-hello",
+        "office-deal",
+        "up-thyme"
+      ],
+      "builtCaptionDiffers": []
+    },
+    {
+      "slug": "iyer",
+      "home": "mesamariposa",
+      "stops": 25,
+      "videoScripts": 10,
+      "sceneCuts": 10,
+      "characterCuts": 4,
+      "shortFilms": 1,
+      "videoAppsAbsentTour": [
+        "mstream",
+        "photoprism",
+        "jitsi"
+      ],
+      "namedAgentStops": [
+        "ftue-hello",
+        "table-reschedule",
+        "records-delivery"
+      ],
+      "builtCaptionDiffers": []
+    },
+    {
+      "slug": "valdivia",
+      "home": "studio-loft",
+      "stops": 30,
+      "videoScripts": 10,
+      "sceneCuts": 10,
+      "characterCuts": 2,
+      "shortFilms": 1,
+      "videoAppsAbsentTour": [],
+      "namedAgentStops": [
+        "ftue-hello",
+        "studio-form",
+        "couch-draft"
+      ],
+      "builtCaptionDiffers": []
+    },
+    {
+      "slug": "brennan",
+      "home": "seraphine",
+      "stops": 27,
+      "videoScripts": 10,
+      "sceneCuts": 10,
+      "characterCuts": 4,
+      "shortFilms": 1,
+      "videoAppsAbsentTour": [
+        "homebox",
+        "karakeep",
+        "memos",
+        "miniflux",
+        "baikal"
+      ],
+      "namedAgentStops": [],
+      "builtCaptionDiffers": [
+        "ftue-hello",
+        "office-tuning",
+        "office-draft",
+        "garden-pump"
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "id": "lakecabin-01-frigate",
+      "home": "lakecabin",
+      "family": "chaudhry",
+      "app": "frigate",
+      "beat": "garden-camera",
+      "underlyingApp": "frigate",
+      "sameApp": true,
+      "absentFromTour": false,
+      "interaction": "Dedicated 3D demo",
+      "url": "https://homes.ci.computer/s/frigate",
+      "episodeOverlayReplacesCaption": false
+    },
+    {
+      "id": "lakecabin-02-immich",
+      "home": "lakecabin",
+      "family": "chaudhry",
+      "app": "immich",
+      "beat": "nursery-album",
+      "underlyingApp": "foldergram",
+      "sameApp": false,
+      "absentFromTour": true,
+      "interaction": "Scripted text reveal",
+      "url": "https://homes.ci.computer/s/immich",
+      "episodeOverlayReplacesCaption": true
+    },
+    {
+      "id": "lakecabin-03-navidrome",
+      "home": "lakecabin",
+      "family": "chaudhry",
+      "app": "navidrome",
+      "beat": "nursery-lullaby",
+      "underlyingApp": "navidrome",
+      "sameApp": true,
+      "absentFromTour": false,
+      "interaction": "Scripted text reveal",
+      "url": "https://homes.ci.computer/s/navidrome",
+      "episodeOverlayReplacesCaption": true
+    },
+    {
+      "id": "lakecabin-04-grocy",
+      "home": "lakecabin",
+      "family": "chaudhry",
+      "app": "grocy",
+      "beat": "kitchen-week",
+      "underlyingApp": "jotty",
+      "sameApp": false,
+      "absentFromTour": true,
+      "interaction": "Scripted text reveal",
+      "url": "https://homes.ci.computer/s/grocy",
+      "episodeOverlayReplacesCaption": true
+    },
+    {
+      "id": "lakecabin-05-tandoor",
+      "home": "lakecabin",
+      "family": "chaudhry",
+      "app": "tandoor",
+      "beat": "kitchen-swap",
+      "underlyingApp": "open-webui",
+      "sameApp": false,
+      "absentFromTour": true,
+      "interaction": "Scripted text reveal",
+      "url": "https://homes.ci.computer/s/tandoor",
+      "episodeOverlayReplacesCaption": true
+    },
+    {
+      "id": "lakecabin-06-gitea",
+      "home": "lakecabin",
+      "family": "chaudhry",
+      "app": "gitea",
+      "beat": "study-repo",
+      "underlyingApp": "gitea",
+      "sameApp": true,
+      "absentFromTour": false,
+      "interaction": "Scripted text reveal",
+      "url": "https://homes.ci.computer/s/gitea",
+      "episodeOverlayReplacesCaption": true
+    },
+    {
+      "id": "lakecabin-07-syncthing",
+      "home": "lakecabin",
+      "family": "chaudhry",
+      "app": "syncthing",
+      "beat": "study-easel",
+      "underlyingApp": "excalidraw",
+      "sameApp": false,
+      "absentFromTour": true,
+      "interaction": "Scripted text reveal",
+      "url": "https://homes.ci.computer/s/syncthing",
+      "episodeOverlayReplacesCaption": true
+    },
+    {
+      "id": "lakecabin-08-open-webui",
+      "home": "lakecabin",
+      "family": "chaudhry",
+      "app": "open-webui",
+      "beat": "study-easel",
+      "underlyingApp": "excalidraw",
+      "sameApp": false,
+      "absentFromTour": false,
+      "interaction": "Scripted text reveal",
+      "url": "https://homes.ci.computer/s/open-webui",
+      "episodeOverlayReplacesCaption": true
+    },
+    {
+      "id": "lakecabin-09-jellyfin",
+      "home": "lakecabin",
+      "family": "chaudhry",
+      "app": "jellyfin",
+      "beat": "living-couch",
+      "underlyingApp": "memos",
+      "sameApp": false,
+      "absentFromTour": false,
+      "interaction": "Scripted text reveal",
+      "url": "https://homes.ci.computer/s/jellyfin",
+      "episodeOverlayReplacesCaption": true
+    },
+    {
+      "id": "lakecabin-10-adventurelog",
+      "home": "lakecabin",
+      "family": "chaudhry",
+      "app": "adventurelog",
+      "beat": "garden-camera",
+      "underlyingApp": "frigate",
+      "sameApp": false,
+      "absentFromTour": true,
+      "interaction": "Scripted text reveal",
+      "url": "https://homes.ci.computer/s/adventurelog",
+      "episodeOverlayReplacesCaption": true
+    },
+    {
+      "id": "aurora-01-home-assistant",
+      "home": "aurora",
+      "family": "halvorsen",
+      "app": "home-assistant",
+      "beat": "living-scene",
+      "underlyingApp": "home-assistant",
+      "sameApp": true,
+      "absentFromTour": false,
+      "interaction": "Dedicated 3D demo",
+      "url": "https://homes.ci.computer/s/home-assistant",
+      "episodeOverlayReplacesCaption": false
+    },
+    {
+      "id": "aurora-02-twenty",
+      "home": "aurora",
+      "family": "halvorsen",
+      "app": "twenty",
+      "beat": "office-deal",
+      "underlyingApp": "twenty",
+      "sameApp": true,
+      "absentFromTour": false,
+      "interaction": "Scripted text reveal",
+      "url": "https://homes.ci.computer/s/twenty",
+      "episodeOverlayReplacesCaption": true
+    },
+    {
+      "id": "aurora-03-stirling-pdf",
+      "home": "aurora",
+      "family": "halvorsen",
+      "app": "stirling-pdf",
+      "beat": "office-pack",
+      "underlyingApp": "stirling-pdf",
+      "sameApp": true,
+      "absentFromTour": false,
+      "interaction": "Scripted text reveal",
+      "url": "https://homes.ci.computer/s/stirling-pdf",
+      "episodeOverlayReplacesCaption": true
+    },
+    {
+      "id": "aurora-04-mealie",
+      "home": "aurora",
+      "family": "halvorsen",
+      "app": "mealie",
+      "beat": "kitchen-dinner",
+      "underlyingApp": "grocy",
+      "sameApp": false,
+      "absentFromTour": true,
+      "interaction": "Scripted text reveal",
+      "url": "https://homes.ci.computer/s/mealie",
+      "episodeOverlayReplacesCaption": true
+    },
+    {
+      "id": "aurora-05-spliit",
+      "home": "aurora",
+      "family": "halvorsen",
+      "app": "spliit",
+      "beat": "kitchen-crew",
+      "underlyingApp": "spliit",
+      "sameApp": true,
+      "absentFromTour": false,
+      "interaction": "Scripted text reveal",
+      "url": "https://homes.ci.computer/s/spliit",
+      "episodeOverlayReplacesCaption": true
+    },
+    {
+      "id": "aurora-06-forgejo",
+      "home": "aurora",
+      "family": "halvorsen",
+      "app": "forgejo",
+      "beat": "up-push",
+      "underlyingApp": "forgejo",
+      "sameApp": true,
+      "absentFromTour": false,
+      "interaction": "Scripted text reveal",
+      "url": "https://homes.ci.computer/s/forgejo",
+      "episodeOverlayReplacesCaption": true
+    },
+    {
+      "id": "aurora-07-solidtime",
+      "home": "aurora",
+      "family": "halvorsen",
+      "app": "solidtime",
+      "beat": "up-model",
+      "underlyingApp": "open-webui",
+      "sameApp": false,
+      "absentFromTour": true,
+      "interaction": "Scripted text reveal",
+      "url": "https://homes.ci.computer/s/solidtime",
+      "episodeOverlayReplacesCaption": true
+    },
+    {
+      "id": "aurora-08-radicale",
+      "home": "aurora",
+      "family": "halvorsen",
+      "app": "radicale",
+      "beat": "garden-pool",
+      "underlyingApp": "donetick",
+      "sameApp": false,
+      "absentFromTour": true,
+      "interaction": "Scripted text reveal",
+      "url": "https://homes.ci.computer/s/radicale",
+      "episodeOverlayReplacesCaption": true
+    },
+    {
+      "id": "aurora-09-n8n",
+      "home": "aurora",
+      "family": "halvorsen",
+      "app": "n8n",
+      "beat": "office-deal",
+      "underlyingApp": "twenty",
+      "sameApp": false,
+      "absentFromTour": true,
+      "interaction": "Scripted text reveal",
+      "url": "https://homes.ci.computer/s/n8n",
+      "episodeOverlayReplacesCaption": true
+    },
+    {
+      "id": "aurora-10-rallly",
+      "home": "aurora",
+      "family": "halvorsen",
+      "app": "rallly",
+      "beat": "living-week",
+      "underlyingApp": "baikal",
+      "sameApp": false,
+      "absentFromTour": true,
+      "interaction": "Scripted text reveal",
+      "url": "https://homes.ci.computer/s/rallly",
+      "episodeOverlayReplacesCaption": true
+    },
+    {
+      "id": "mesamariposa-01-audiomass",
+      "home": "mesamariposa",
+      "family": "iyer",
+      "app": "audiomass",
+      "beat": "records-trim",
+      "underlyingApp": "audiomass",
+      "sameApp": true,
+      "absentFromTour": false,
+      "interaction": "Dedicated 3D demo",
+      "url": "https://homes.ci.computer/s/audiomass",
+      "episodeOverlayReplacesCaption": false
+    },
+    {
+      "id": "mesamariposa-02-libretranslate",
+      "home": "mesamariposa",
+      "family": "iyer",
+      "app": "libretranslate",
+      "beat": "kids-label",
+      "underlyingApp": "libretranslate",
+      "sameApp": true,
+      "absentFromTour": false,
+      "interaction": "Scripted text reveal",
+      "url": "https://homes.ci.computer/s/libretranslate",
+      "episodeOverlayReplacesCaption": true
+    },
+    {
+      "id": "mesamariposa-03-homehub",
+      "home": "mesamariposa",
+      "family": "iyer",
+      "app": "homehub",
+      "beat": "table-clearing",
+      "underlyingApp": "donetick",
+      "sameApp": false,
+      "absentFromTour": false,
+      "interaction": "Scripted text reveal",
+      "url": "https://homes.ci.computer/s/homehub",
+      "episodeOverlayReplacesCaption": true
+    },
+    {
+      "id": "mesamariposa-04-obsidian",
+      "home": "mesamariposa",
+      "family": "iyer",
+      "app": "obsidian",
+      "beat": "kids-journal",
+      "underlyingApp": "obsidian",
+      "sameApp": true,
+      "absentFromTour": false,
+      "interaction": "Scripted text reveal",
+      "url": "https://homes.ci.computer/s/obsidian",
+      "episodeOverlayReplacesCaption": true
+    },
+    {
+      "id": "mesamariposa-05-nextcloud",
+      "home": "mesamariposa",
+      "family": "iyer",
+      "app": "nextcloud",
+      "beat": "table-columns",
+      "underlyingApp": "onlyoffice",
+      "sameApp": false,
+      "absentFromTour": false,
+      "interaction": "Scripted text reveal",
+      "url": "https://homes.ci.computer/s/nextcloud",
+      "episodeOverlayReplacesCaption": true
+    },
+    {
+      "id": "mesamariposa-06-mstream",
+      "home": "mesamariposa",
+      "family": "iyer",
+      "app": "mstream",
+      "beat": "records-trim",
+      "underlyingApp": "audiomass",
+      "sameApp": false,
+      "absentFromTour": true,
+      "interaction": "Scripted text reveal",
+      "url": "https://homes.ci.computer/s/mstream",
+      "episodeOverlayReplacesCaption": true
+    },
+    {
+      "id": "mesamariposa-07-photoprism",
+      "home": "mesamariposa",
+      "family": "iyer",
+      "app": "photoprism",
+      "beat": "garden-planter",
+      "underlyingApp": "memos",
+      "sameApp": false,
+      "absentFromTour": true,
+      "interaction": "Scripted text reveal",
+      "url": "https://homes.ci.computer/s/photoprism",
+      "episodeOverlayReplacesCaption": true
+    },
+    {
+      "id": "mesamariposa-08-vaultwarden",
+      "home": "mesamariposa",
+      "family": "iyer",
+      "app": "vaultwarden",
+      "beat": "guest-vault",
+      "underlyingApp": "vaultwarden",
+      "sameApp": true,
+      "absentFromTour": false,
+      "interaction": "Scripted text reveal",
+      "url": "https://homes.ci.computer/s/vaultwarden",
+      "episodeOverlayReplacesCaption": true
+    },
+    {
+      "id": "mesamariposa-09-donetick",
+      "home": "mesamariposa",
+      "family": "iyer",
+      "app": "donetick",
+      "beat": "garden-planter",
+      "underlyingApp": "memos",
+      "sameApp": false,
+      "absentFromTour": false,
+      "interaction": "Scripted text reveal",
+      "url": "https://homes.ci.computer/s/donetick",
+      "episodeOverlayReplacesCaption": true
+    },
+    {
+      "id": "mesamariposa-10-jitsi",
+      "home": "mesamariposa",
+      "family": "iyer",
+      "app": "jitsi",
+      "beat": "guest-match",
+      "underlyingApp": "immich",
+      "sameApp": false,
+      "absentFromTour": true,
+      "interaction": "Scripted text reveal",
+      "url": "https://homes.ci.computer/s/jitsi",
+      "episodeOverlayReplacesCaption": true
+    },
+    {
+      "id": "studio-loft-01-comfyui",
+      "home": "studio-loft",
+      "family": "valdivia",
+      "app": "comfyui",
+      "beat": "loft-wall",
+      "underlyingApp": "comfyui",
+      "sameApp": true,
+      "absentFromTour": false,
+      "interaction": "Dedicated 3D demo",
+      "url": "https://homes.ci.computer/s/comfyui",
+      "episodeOverlayReplacesCaption": false
+    },
+    {
+      "id": "studio-loft-02-penpot",
+      "home": "studio-loft",
+      "family": "valdivia",
+      "app": "penpot",
+      "beat": "studio-lines",
+      "underlyingApp": "inkscape",
+      "sameApp": false,
+      "absentFromTour": false,
+      "interaction": "Scripted text reveal",
+      "url": "https://homes.ci.computer/s/penpot",
+      "episodeOverlayReplacesCaption": true
+    },
+    {
+      "id": "studio-loft-03-inkscape",
+      "home": "studio-loft",
+      "family": "valdivia",
+      "app": "inkscape",
+      "beat": "studio-lines",
+      "underlyingApp": "inkscape",
+      "sameApp": true,
+      "absentFromTour": false,
+      "interaction": "Scripted text reveal",
+      "url": "https://homes.ci.computer/s/inkscape",
+      "episodeOverlayReplacesCaption": true
+    },
+    {
+      "id": "studio-loft-04-tldraw",
+      "home": "studio-loft",
+      "family": "valdivia",
+      "app": "tldraw",
+      "beat": "studio-warranty",
+      "underlyingApp": "tldraw",
+      "sameApp": true,
+      "absentFromTour": false,
+      "interaction": "Scripted text reveal",
+      "url": "https://homes.ci.computer/s/tldraw",
+      "episodeOverlayReplacesCaption": true
+    },
+    {
+      "id": "studio-loft-05-baserow",
+      "home": "studio-loft",
+      "family": "valdivia",
+      "app": "baserow",
+      "beat": "bar-plan",
+      "underlyingApp": "baserow",
+      "sameApp": true,
+      "absentFromTour": false,
+      "interaction": "Scripted text reveal",
+      "url": "https://homes.ci.computer/s/baserow",
+      "episodeOverlayReplacesCaption": true
+    },
+    {
+      "id": "studio-loft-06-postiz",
+      "home": "studio-loft",
+      "family": "valdivia",
+      "app": "postiz",
+      "beat": "bar-posts",
+      "underlyingApp": "postiz",
+      "sameApp": true,
+      "absentFromTour": false,
+      "interaction": "Scripted text reveal",
+      "url": "https://homes.ci.computer/s/postiz",
+      "episodeOverlayReplacesCaption": true
+    },
+    {
+      "id": "studio-loft-07-invoice-ninja",
+      "home": "studio-loft",
+      "family": "valdivia",
+      "app": "invoice-ninja",
+      "beat": "bar-plan",
+      "underlyingApp": "baserow",
+      "sameApp": false,
+      "absentFromTour": false,
+      "interaction": "Scripted text reveal",
+      "url": "https://homes.ci.computer/s/invoice-ninja",
+      "episodeOverlayReplacesCaption": true
+    },
+    {
+      "id": "studio-loft-08-docuseal",
+      "home": "studio-loft",
+      "family": "valdivia",
+      "app": "docuseal",
+      "beat": "shelf-playbook",
+      "underlyingApp": "bookstack",
+      "sameApp": false,
+      "absentFromTour": false,
+      "interaction": "Scripted text reveal",
+      "url": "https://homes.ci.computer/s/docuseal",
+      "episodeOverlayReplacesCaption": true
+    },
+    {
+      "id": "studio-loft-09-linkwarden",
+      "home": "studio-loft",
+      "family": "valdivia",
+      "app": "linkwarden",
+      "beat": "platform-records",
+      "underlyingApp": "mstream",
+      "sameApp": false,
+      "absentFromTour": false,
+      "interaction": "Scripted text reveal",
+      "url": "https://homes.ci.computer/s/linkwarden",
+      "episodeOverlayReplacesCaption": true
+    },
+    {
+      "id": "studio-loft-10-ghost",
+      "home": "studio-loft",
+      "family": "valdivia",
+      "app": "ghost",
+      "beat": "bar-posts",
+      "underlyingApp": "postiz",
+      "sameApp": false,
+      "absentFromTour": false,
+      "interaction": "Scripted text reveal",
+      "url": "https://homes.ci.computer/s/ghost",
+      "episodeOverlayReplacesCaption": true
+    },
+    {
+      "id": "seraphine-01-paperless",
+      "home": "seraphine",
+      "family": "brennan",
+      "app": "paperless",
+      "beat": "office-tuning",
+      "underlyingApp": "paperless",
+      "sameApp": true,
+      "absentFromTour": false,
+      "interaction": "Dedicated 3D demo",
+      "url": "https://homes.ci.computer/s/paperless",
+      "episodeOverlayReplacesCaption": false
+    },
+    {
+      "id": "seraphine-02-homebox",
+      "home": "seraphine",
+      "family": "brennan",
+      "app": "homebox",
+      "beat": "office-letter",
+      "underlyingApp": "nextcloud",
+      "sameApp": false,
+      "absentFromTour": true,
+      "interaction": "Scripted text reveal",
+      "url": "https://homes.ci.computer/s/homebox",
+      "episodeOverlayReplacesCaption": true
+    },
+    {
+      "id": "seraphine-03-habitica",
+      "home": "seraphine",
+      "family": "brennan",
+      "app": "habitica",
+      "beat": "kitchen-quest",
+      "underlyingApp": "habitica",
+      "sameApp": true,
+      "absentFromTour": false,
+      "interaction": "Scripted text reveal",
+      "url": "https://homes.ci.computer/s/habitica",
+      "episodeOverlayReplacesCaption": true
+    },
+    {
+      "id": "seraphine-04-bookstack",
+      "home": "seraphine",
+      "family": "brennan",
+      "app": "bookstack",
+      "beat": "suite-manual",
+      "underlyingApp": "bookstack",
+      "sameApp": true,
+      "absentFromTour": false,
+      "interaction": "Scripted text reveal",
+      "url": "https://homes.ci.computer/s/bookstack",
+      "episodeOverlayReplacesCaption": true
+    },
+    {
+      "id": "seraphine-05-booklore",
+      "home": "seraphine",
+      "family": "brennan",
+      "app": "booklore",
+      "beat": "jean-reader",
+      "underlyingApp": "booklore",
+      "sameApp": true,
+      "absentFromTour": false,
+      "interaction": "Scripted text reveal",
+      "url": "https://homes.ci.computer/s/booklore",
+      "episodeOverlayReplacesCaption": true
+    },
+    {
+      "id": "seraphine-06-audiobookshelf",
+      "home": "seraphine",
+      "family": "brennan",
+      "app": "audiobookshelf",
+      "beat": "jean-reader",
+      "underlyingApp": "booklore",
+      "sameApp": false,
+      "absentFromTour": false,
+      "interaction": "Scripted text reveal",
+      "url": "https://homes.ci.computer/s/audiobookshelf",
+      "episodeOverlayReplacesCaption": true
+    },
+    {
+      "id": "seraphine-07-karakeep",
+      "home": "seraphine",
+      "family": "brennan",
+      "app": "karakeep",
+      "beat": "jean-sources",
+      "underlyingApp": "linkwarden",
+      "sameApp": false,
+      "absentFromTour": true,
+      "interaction": "Scripted text reveal",
+      "url": "https://homes.ci.computer/s/karakeep",
+      "episodeOverlayReplacesCaption": true
+    },
+    {
+      "id": "seraphine-08-memos",
+      "home": "seraphine",
+      "family": "brennan",
+      "app": "memos",
+      "beat": "kitchen-board",
+      "underlyingApp": "yuvomi",
+      "sameApp": false,
+      "absentFromTour": true,
+      "interaction": "Scripted text reveal",
+      "url": "https://homes.ci.computer/s/memos",
+      "episodeOverlayReplacesCaption": true
+    },
+    {
+      "id": "seraphine-09-miniflux",
+      "home": "seraphine",
+      "family": "brennan",
+      "app": "miniflux",
+      "beat": "suite-manual",
+      "underlyingApp": "bookstack",
+      "sameApp": false,
+      "absentFromTour": true,
+      "interaction": "Scripted text reveal",
+      "url": "https://homes.ci.computer/s/miniflux",
+      "episodeOverlayReplacesCaption": true
+    },
+    {
+      "id": "seraphine-10-baikal",
+      "home": "seraphine",
+      "family": "brennan",
+      "app": "baikal",
+      "beat": "office-tuning",
+      "underlyingApp": "paperless",
+      "sameApp": false,
+      "absentFromTour": true,
+      "interaction": "Scripted text reveal",
+      "url": "https://homes.ci.computer/s/baikal",
+      "episodeOverlayReplacesCaption": true
+    }
+  ],
+  "derivedScripts": [
+    {
+      "family": "chaudhry",
+      "kind": "Scene cut",
+      "id": "chaudhry-scene-01-study-repo",
+      "beats": [
+        "study-repo"
+      ],
+      "changedCaptions": [],
+      "unreviewedIndependentText": false
+    },
+    {
+      "family": "chaudhry",
+      "kind": "Scene cut",
+      "id": "chaudhry-scene-02-study-triage",
+      "beats": [
+        "study-triage"
+      ],
+      "changedCaptions": [],
+      "unreviewedIndependentText": false
+    },
+    {
+      "family": "chaudhry",
+      "kind": "Scene cut",
+      "id": "chaudhry-scene-03-kitchen-pebble",
+      "beats": [
+        "kitchen-pebble"
+      ],
+      "changedCaptions": [],
+      "unreviewedIndependentText": false
+    },
+    {
+      "family": "chaudhry",
+      "kind": "Scene cut",
+      "id": "chaudhry-scene-04-nursery-lullaby",
+      "beats": [
+        "nursery-lullaby"
+      ],
+      "changedCaptions": [],
+      "unreviewedIndependentText": false
+    },
+    {
+      "family": "chaudhry",
+      "kind": "Scene cut",
+      "id": "chaudhry-scene-05-study-model",
+      "beats": [
+        "study-model"
+      ],
+      "changedCaptions": [],
+      "unreviewedIndependentText": false
+    },
+    {
+      "family": "chaudhry",
+      "kind": "Scene cut",
+      "id": "chaudhry-scene-06-study-weekend",
+      "beats": [
+        "study-weekend"
+      ],
+      "changedCaptions": [],
+      "unreviewedIndependentText": false
+    },
+    {
+      "family": "chaudhry",
+      "kind": "Scene cut",
+      "id": "chaudhry-scene-07-study-easel",
+      "beats": [
+        "study-easel"
+      ],
+      "changedCaptions": [],
+      "unreviewedIndependentText": false
+    },
+    {
+      "family": "chaudhry",
+      "kind": "Scene cut",
+      "id": "chaudhry-scene-08-garden-camera",
+      "beats": [
+        "garden-camera"
+      ],
+      "changedCaptions": [],
+      "unreviewedIndependentText": false
+    },
+    {
+      "family": "chaudhry",
+      "kind": "Scene cut",
+      "id": "chaudhry-scene-09-garden-heron",
+      "beats": [
+        "garden-heron"
+      ],
+      "changedCaptions": [],
+      "unreviewedIndependentText": false
+    },
+    {
+      "family": "chaudhry",
+      "kind": "Scene cut",
+      "id": "chaudhry-scene-10-living-tv",
+      "beats": [
+        "living-tv"
+      ],
+      "changedCaptions": [],
+      "unreviewedIndependentText": false
+    },
+    {
+      "family": "chaudhry",
+      "kind": "Character ad",
+      "id": "chaudhry-noor",
+      "beats": [
+        "study-repo"
+      ],
+      "changedCaptions": [],
+      "unreviewedIndependentText": false
+    },
+    {
+      "family": "chaudhry",
+      "kind": "Character ad",
+      "id": "chaudhry-imran",
+      "beats": [
+        "kitchen-pebble"
+      ],
+      "changedCaptions": [],
+      "unreviewedIndependentText": false
+    },
+    {
+      "family": "chaudhry",
+      "kind": "Short film",
+      "id": "chaudhry-short-film",
+      "beats": [
+        "ftue-delivery",
+        "ftue-plug-in",
+        "ftue-hello",
+        "study-repo",
+        "study-triage",
+        "kitchen-pebble",
+        "nursery-lullaby",
+        "outro-street"
+      ],
+      "changedCaptions": [],
+      "unreviewedIndependentText": false
+    },
+    {
+      "family": "halvorsen",
+      "kind": "Scene cut",
+      "id": "halvorsen-scene-01-office-deal",
+      "beats": [
+        "office-deal"
+      ],
+      "changedCaptions": [],
+      "unreviewedIndependentText": false
+    },
+    {
+      "family": "halvorsen",
+      "kind": "Scene cut",
+      "id": "halvorsen-scene-02-living-scene",
+      "beats": [
+        "living-scene"
+      ],
+      "changedCaptions": [],
+      "unreviewedIndependentText": false
+    },
+    {
+      "family": "halvorsen",
+      "kind": "Scene cut",
+      "id": "halvorsen-scene-03-kitchen-crew",
+      "beats": [
+        "kitchen-crew"
+      ],
+      "changedCaptions": [],
+      "unreviewedIndependentText": false
+    },
+    {
+      "family": "halvorsen",
+      "kind": "Scene cut",
+      "id": "halvorsen-scene-04-up-issue",
+      "beats": [
+        "up-issue"
+      ],
+      "changedCaptions": [],
+      "unreviewedIndependentText": false
+    },
+    {
+      "family": "halvorsen",
+      "kind": "Scene cut",
+      "id": "halvorsen-scene-05-office-hold",
+      "beats": [
+        "office-hold"
+      ],
+      "changedCaptions": [],
+      "unreviewedIndependentText": false
+    },
+    {
+      "family": "halvorsen",
+      "kind": "Scene cut",
+      "id": "halvorsen-scene-06-office-pack",
+      "beats": [
+        "office-pack"
+      ],
+      "changedCaptions": [],
+      "unreviewedIndependentText": false
+    },
+    {
+      "family": "halvorsen",
+      "kind": "Scene cut",
+      "id": "halvorsen-scene-07-office-guests",
+      "beats": [
+        "office-guests"
+      ],
+      "changedCaptions": [],
+      "unreviewedIndependentText": false
+    },
+    {
+      "family": "halvorsen",
+      "kind": "Scene cut",
+      "id": "halvorsen-scene-08-living-week",
+      "beats": [
+        "living-week"
+      ],
+      "changedCaptions": [],
+      "unreviewedIndependentText": false
+    },
+    {
+      "family": "halvorsen",
+      "kind": "Scene cut",
+      "id": "halvorsen-scene-09-kitchen-dinner",
+      "beats": [
+        "kitchen-dinner"
+      ],
+      "changedCaptions": [],
+      "unreviewedIndependentText": false
+    },
+    {
+      "family": "halvorsen",
+      "kind": "Scene cut",
+      "id": "halvorsen-scene-10-up-push",
+      "beats": [
+        "up-push"
+      ],
+      "changedCaptions": [],
+      "unreviewedIndependentText": false
+    },
+    {
+      "family": "halvorsen",
+      "kind": "Character ad",
+      "id": "halvorsen-ingrid",
+      "beats": [
+        "office-deal"
+      ],
+      "changedCaptions": [],
+      "unreviewedIndependentText": false
+    },
+    {
+      "family": "halvorsen",
+      "kind": "Character ad",
+      "id": "halvorsen-mats",
+      "beats": [
+        "living-scene"
+      ],
+      "changedCaptions": [],
+      "unreviewedIndependentText": false
+    },
+    {
+      "family": "halvorsen",
+      "kind": "Short film",
+      "id": "halvorsen-short-film",
+      "beats": [
+        "ftue-delivery",
+        "ftue-plug-in",
+        "ftue-hello",
+        "office-deal",
+        "living-scene",
+        "kitchen-crew",
+        "up-issue",
+        "outro-street"
+      ],
+      "changedCaptions": [],
+      "unreviewedIndependentText": false
+    },
+    {
+      "family": "iyer",
+      "kind": "Scene cut",
+      "id": "iyer-scene-01-table-brochure",
+      "beats": [
+        "table-brochure"
+      ],
+      "changedCaptions": [],
+      "unreviewedIndependentText": false
+    },
+    {
+      "family": "iyer",
+      "kind": "Scene cut",
+      "id": "iyer-scene-02-guest-session",
+      "beats": [
+        "guest-session"
+      ],
+      "changedCaptions": [],
+      "unreviewedIndependentText": false
+    },
+    {
+      "family": "iyer",
+      "kind": "Scene cut",
+      "id": "iyer-scene-03-kids-tortoise",
+      "beats": [
+        "kids-tortoise",
+        "kids-label"
+      ],
+      "changedCaptions": [
+        "kids-label"
+      ],
+      "unreviewedIndependentText": false,
+      "captionDifferenceKind": "Sentence shortening: same frog translation, final writing-rana sentence omitted; not a contradictory action."
+    },
+    {
+      "family": "iyer",
+      "kind": "Scene cut",
+      "id": "iyer-scene-04-records-trim",
+      "beats": [
+        "records-trim"
+      ],
+      "changedCaptions": [],
+      "unreviewedIndependentText": false
+    },
+    {
+      "family": "iyer",
+      "kind": "Scene cut",
+      "id": "iyer-scene-05-living-playlist",
+      "beats": [
+        "living-playlist"
+      ],
+      "changedCaptions": [],
+      "unreviewedIndependentText": false
+    },
+    {
+      "family": "iyer",
+      "kind": "Scene cut",
+      "id": "iyer-scene-06-table-reschedule",
+      "beats": [
+        "table-reschedule"
+      ],
+      "changedCaptions": [],
+      "unreviewedIndependentText": false
+    },
+    {
+      "family": "iyer",
+      "kind": "Scene cut",
+      "id": "iyer-scene-07-table-clearing",
+      "beats": [
+        "table-clearing"
+      ],
+      "changedCaptions": [],
+      "unreviewedIndependentText": false
+    },
+    {
+      "family": "iyer",
+      "kind": "Scene cut",
+      "id": "iyer-scene-08-table-columns",
+      "beats": [
+        "table-columns"
+      ],
+      "changedCaptions": [],
+      "unreviewedIndependentText": false
+    },
+    {
+      "family": "iyer",
+      "kind": "Scene cut",
+      "id": "iyer-scene-09-table-glossary",
+      "beats": [
+        "table-glossary"
+      ],
+      "changedCaptions": [],
+      "unreviewedIndependentText": false
+    },
+    {
+      "family": "iyer",
+      "kind": "Scene cut",
+      "id": "iyer-scene-10-kitchen-recipe",
+      "beats": [
+        "kitchen-recipe"
+      ],
+      "changedCaptions": [],
+      "unreviewedIndependentText": false
+    },
+    {
+      "family": "iyer",
+      "kind": "Character ad",
+      "id": "iyer-meenakshi",
+      "beats": [
+        "table-brochure"
+      ],
+      "changedCaptions": [],
+      "unreviewedIndependentText": false
+    },
+    {
+      "family": "iyer",
+      "kind": "Character ad",
+      "id": "iyer-ravi",
+      "beats": [
+        "records-trim"
+      ],
+      "changedCaptions": [],
+      "unreviewedIndependentText": false
+    },
+    {
+      "family": "iyer",
+      "kind": "Character ad",
+      "id": "iyer-arjun",
+      "beats": [
+        "guest-session"
+      ],
+      "changedCaptions": [],
+      "unreviewedIndependentText": false
+    },
+    {
+      "family": "iyer",
+      "kind": "Character ad",
+      "id": "iyer-kavya",
+      "beats": [
+        "kids-tortoise",
+        "kids-label"
+      ],
+      "changedCaptions": [
+        "kids-label"
+      ],
+      "unreviewedIndependentText": false,
+      "captionDifferenceKind": "Sentence shortening: same frog translation, final writing-rana sentence omitted; not a contradictory action."
+    },
+    {
+      "family": "iyer",
+      "kind": "Short film",
+      "id": "iyer-short-film",
+      "beats": [
+        "ftue-unbox",
+        "ftue-plug-in",
+        "ftue-hello",
+        "table-brochure",
+        "guest-session",
+        "kids-tortoise",
+        "records-trim",
+        "outro-street"
+      ],
+      "changedCaptions": [],
+      "unreviewedIndependentText": false
+    },
+    {
+      "family": "valdivia",
+      "kind": "Scene cut",
+      "id": "valdivia-scene-01-studio-lines",
+      "beats": [
+        "studio-lines"
+      ],
+      "changedCaptions": [],
+      "unreviewedIndependentText": false
+    },
+    {
+      "family": "valdivia",
+      "kind": "Scene cut",
+      "id": "valdivia-scene-02-bar-posts",
+      "beats": [
+        "bar-posts"
+      ],
+      "changedCaptions": [],
+      "unreviewedIndependentText": false
+    },
+    {
+      "family": "valdivia",
+      "kind": "Scene cut",
+      "id": "valdivia-scene-03-couch-draft",
+      "beats": [
+        "couch-draft"
+      ],
+      "changedCaptions": [],
+      "unreviewedIndependentText": false
+    },
+    {
+      "family": "valdivia",
+      "kind": "Scene cut",
+      "id": "valdivia-scene-04-court-prints",
+      "beats": [
+        "court-prints"
+      ],
+      "changedCaptions": [],
+      "unreviewedIndependentText": false
+    },
+    {
+      "family": "valdivia",
+      "kind": "Scene cut",
+      "id": "valdivia-scene-05-studio-poster",
+      "beats": [
+        "studio-poster"
+      ],
+      "changedCaptions": [],
+      "unreviewedIndependentText": false
+    },
+    {
+      "family": "valdivia",
+      "kind": "Scene cut",
+      "id": "valdivia-scene-06-studio-reel",
+      "beats": [
+        "studio-reel"
+      ],
+      "changedCaptions": [],
+      "unreviewedIndependentText": false
+    },
+    {
+      "family": "valdivia",
+      "kind": "Scene cut",
+      "id": "valdivia-scene-07-studio-form",
+      "beats": [
+        "studio-form"
+      ],
+      "changedCaptions": [],
+      "unreviewedIndependentText": false
+    },
+    {
+      "family": "valdivia",
+      "kind": "Scene cut",
+      "id": "valdivia-scene-08-studio-warranty",
+      "beats": [
+        "studio-warranty"
+      ],
+      "changedCaptions": [],
+      "unreviewedIndependentText": false
+    },
+    {
+      "family": "valdivia",
+      "kind": "Scene cut",
+      "id": "valdivia-scene-09-bar-plan",
+      "beats": [
+        "bar-plan"
+      ],
+      "changedCaptions": [],
+      "unreviewedIndependentText": false
+    },
+    {
+      "family": "valdivia",
+      "kind": "Scene cut",
+      "id": "valdivia-scene-10-bar-report",
+      "beats": [
+        "bar-report"
+      ],
+      "changedCaptions": [],
+      "unreviewedIndependentText": false
+    },
+    {
+      "family": "valdivia",
+      "kind": "Character ad",
+      "id": "valdivia-zaid",
+      "beats": [
+        "bar-posts"
+      ],
+      "changedCaptions": [],
+      "unreviewedIndependentText": false
+    },
+    {
+      "family": "valdivia",
+      "kind": "Character ad",
+      "id": "valdivia-ximena",
+      "beats": [
+        "studio-lines"
+      ],
+      "changedCaptions": [],
+      "unreviewedIndependentText": false
+    },
+    {
+      "family": "valdivia",
+      "kind": "Short film",
+      "id": "valdivia-short-film",
+      "beats": [
+        "ftue-plug-in",
+        "ftue-join",
+        "ftue-hello",
+        "studio-lines",
+        "bar-posts",
+        "couch-draft",
+        "court-prints",
+        "outro-street"
+      ],
+      "changedCaptions": [],
+      "unreviewedIndependentText": false
+    },
+    {
+      "family": "brennan",
+      "kind": "Scene cut",
+      "id": "brennan-scene-01-office-split",
+      "beats": [
+        "office-split"
+      ],
+      "changedCaptions": [],
+      "unreviewedIndependentText": false
+    },
+    {
+      "family": "brennan",
+      "kind": "Scene cut",
+      "id": "brennan-scene-02-suite-code",
+      "beats": [
+        "suite-code"
+      ],
+      "changedCaptions": [],
+      "unreviewedIndependentText": false
+    },
+    {
+      "family": "brennan",
+      "kind": "Scene cut",
+      "id": "brennan-scene-03-steve-session",
+      "beats": [
+        "steve-session"
+      ],
+      "changedCaptions": [],
+      "unreviewedIndependentText": false
+    },
+    {
+      "family": "brennan",
+      "kind": "Scene cut",
+      "id": "brennan-scene-04-jean-sources",
+      "beats": [
+        "jean-sources"
+      ],
+      "changedCaptions": [],
+      "unreviewedIndependentText": false
+    },
+    {
+      "family": "brennan",
+      "kind": "Scene cut",
+      "id": "brennan-scene-05-office-week",
+      "beats": [
+        "office-week"
+      ],
+      "changedCaptions": [],
+      "unreviewedIndependentText": false
+    },
+    {
+      "family": "brennan",
+      "kind": "Scene cut",
+      "id": "brennan-scene-06-office-letter",
+      "beats": [
+        "office-letter"
+      ],
+      "changedCaptions": [],
+      "unreviewedIndependentText": false
+    },
+    {
+      "family": "brennan",
+      "kind": "Scene cut",
+      "id": "brennan-scene-07-office-tuning",
+      "beats": [
+        "office-tuning"
+      ],
+      "changedCaptions": [],
+      "unreviewedIndependentText": false
+    },
+    {
+      "family": "brennan",
+      "kind": "Scene cut",
+      "id": "brennan-scene-08-office-draft",
+      "beats": [
+        "office-draft"
+      ],
+      "changedCaptions": [],
+      "unreviewedIndependentText": false
+    },
+    {
+      "family": "brennan",
+      "kind": "Scene cut",
+      "id": "brennan-scene-09-living-sign",
+      "beats": [
+        "living-sign"
+      ],
+      "changedCaptions": [],
+      "unreviewedIndependentText": false
+    },
+    {
+      "family": "brennan",
+      "kind": "Scene cut",
+      "id": "brennan-scene-10-living-film",
+      "beats": [
+        "living-film"
+      ],
+      "changedCaptions": [],
+      "unreviewedIndependentText": false
+    },
+    {
+      "family": "brennan",
+      "kind": "Character ad",
+      "id": "brennan-sally",
+      "beats": [
+        "office-split"
+      ],
+      "changedCaptions": [],
+      "unreviewedIndependentText": false
+    },
+    {
+      "family": "brennan",
+      "kind": "Character ad",
+      "id": "brennan-john",
+      "beats": [
+        "suite-code"
+      ],
+      "changedCaptions": [],
+      "unreviewedIndependentText": false
+    },
+    {
+      "family": "brennan",
+      "kind": "Character ad",
+      "id": "brennan-steve",
+      "beats": [
+        "steve-session"
+      ],
+      "changedCaptions": [],
+      "unreviewedIndependentText": false
+    },
+    {
+      "family": "brennan",
+      "kind": "Character ad",
+      "id": "brennan-jean",
+      "beats": [
+        "jean-sources"
+      ],
+      "changedCaptions": [],
+      "unreviewedIndependentText": false
+    },
+    {
+      "family": "brennan",
+      "kind": "Short film",
+      "id": "brennan-short-film",
+      "beats": [
+        "ftue-plug-in",
+        "ftue-join",
+        "ftue-hello",
+        "office-split",
+        "suite-code",
+        "steve-session",
+        "jean-sources",
+        "outro-street"
+      ],
+      "changedCaptions": [
+        "ftue-hello"
+      ],
+      "unreviewedIndependentText": false,
+      "captionDifferenceKind": "Built tour copy differs from authored source; regenerate only after copy approval."
+    }
+  ],
+  "sourceHashes": {
+    "assets/showcase.ts": "7cf2c343750af045222f0f118b9b257c6c55f4cdca9b04f93bd98582865a18c1",
+    "assets/story/uncloud.ts": "32c6d0a9391642ad5d38166d1bd883802b50eb82b3503609185ecef2ef0c848e",
+    "assets/story/episode.ts": "88cad96327f48d50c56d0e8dc49bce0cbd13fceea439117497ee4eb778a75187",
+    "assets/story/director.ts": "cd8ecd9ce15681be18d5928113389f9497b2b62b93a9f1e458a509a02b2e0115",
+    "assets/story/demo-receipts.ts": "d3e2e057f1541140e824a30357c34bb7e13c5d1fcc456bb1294465ac634dae04",
+    "scripts/scene-links.mts": "ea48e57a2263b354bf13518391a4c7e870ca0822ba970cf4ef371d972ea13340",
+    "scripts/film/uncloud-series.json": "343c4f73e3ff8066877fbdf6b2f259a7b4461e8ee451724befb68b66df98b3bc",
+    "scripts/film/uncloud-posts.json": "00057c52103525afd9c2264aff0a8a3b0a1b94a58187e4e6143e202074d8af3f",
+    "scripts/film/mix-uncloud.json": "b9a39e79f3b775e8e2a6f2f54eccc9262b51c831c4fb35925c770723229ca308",
+    "content/families/chaudhry.json": "40717e12a0a807c5b6e0eaca7fb1da382526ab68f832cf4328290e958d80054d",
+    "content/families/chaudhry.bake.json": "8c1d5f26f1a4e5095415df8bc5601f6f6e4be0850db12ca8c6316cc2ffdd76dd",
+    "content/families/halvorsen.json": "e7438ae043cc36b73829157e0379d30ad52afbcb58464818c5390c1b84eec7e9",
+    "content/families/halvorsen.bake.json": "45a10d686e1ebdf0eb3e2220f09d41524758cd08b72520926082ce15da5ab831",
+    "content/families/iyer.json": "d157449fdbed234de4298edcb42823102d7920222fac743eaef7a3c42b51dffb",
+    "content/families/iyer.bake.json": "aa5a354d90e5df38e23240f9951f11218e6081a4ceebf995a713a5aefa0fcada",
+    "content/families/valdivia.json": "a184215e4aba8f4c3f3c1ad0ba36caa5dadebf6265ae95402636eeb8c5ac9297",
+    "content/families/valdivia.bake.json": "e048897f855351ea80eda8391fa88879788097a88a9f0ecd7da7c0acfac32eee",
+    "content/families/brennan.json": "052c13983f64bedc92e48573d4ca29e478e1a8c7bb5b7bd77774367311b3025f",
+    "content/families/brennan.bake.json": "f2b97417222e6c31cc76974448895b22cb5aa129131d6989568893650c28ec35"
+  }
+}

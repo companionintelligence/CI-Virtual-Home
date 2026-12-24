@@ -1,0 +1,252 @@
+{
+  "assets": [
+    {
+      "id": "core",
+      "title": "Core",
+      "description": "Fine, seamless normal and roughness texture on the existing enclosure. The vent mask, flush ring and recessed button remain intact.",
+      "renders": [
+        {
+          "label": "Desktop \u00b7 full view",
+          "before": "renders/desktop-core-before-hero.png",
+          "after": "renders/desktop-core-after-hero.png",
+          "width": 1440,
+          "height": 900,
+          "mobile": false
+        },
+        {
+          "label": "Desktop \u00b7 edge / finish detail",
+          "before": "renders/desktop-core-before-detail.png",
+          "after": "renders/desktop-core-after-detail.png",
+          "width": 1440,
+          "height": 900,
+          "mobile": false
+        },
+        {
+          "label": "Mobile \u00b7 full view",
+          "before": "renders/mobile-core-before-hero.png",
+          "after": "renders/mobile-core-after-hero.png",
+          "width": 780,
+          "height": 1688,
+          "mobile": true
+        },
+        {
+          "label": "Mobile \u00b7 edge / finish detail",
+          "before": "renders/mobile-core-before-detail.png",
+          "after": "renders/mobile-core-after-detail.png",
+          "width": 780,
+          "height": 1688,
+          "mobile": true
+        },
+        {
+          "label": "Charcoal finish \u00b7 desktop detail",
+          "before": "renders/desktop-core-before-charcoal-detail.png",
+          "after": "renders/desktop-core-after-charcoal-detail.png",
+          "width": 1440,
+          "height": 900,
+          "secondary": true
+        },
+        {
+          "label": "Charcoal finish \u00b7 mobile detail",
+          "before": "renders/mobile-core-before-charcoal-detail.png",
+          "after": "renders/mobile-core-after-charcoal-detail.png",
+          "width": 780,
+          "height": 1688,
+          "mobile": true
+        }
+      ]
+    },
+    {
+      "id": "table",
+      "title": "Table",
+      "description": "A 3 mm bevel catches the light along the existing tabletop. Same dimensions, materials and legs.",
+      "renders": [
+        {
+          "label": "Desktop \u00b7 full view",
+          "before": "renders/desktop-table-before-hero.png",
+          "after": "renders/desktop-table-after-hero.png",
+          "width": 1440,
+          "height": 900,
+          "mobile": false
+        },
+        {
+          "label": "Desktop \u00b7 edge / finish detail",
+          "before": "renders/desktop-table-before-detail.png",
+          "after": "renders/desktop-table-after-detail.png",
+          "width": 1440,
+          "height": 900,
+          "mobile": false
+        },
+        {
+          "label": "Mobile \u00b7 full view",
+          "before": "renders/mobile-table-before-hero.png",
+          "after": "renders/mobile-table-after-hero.png",
+          "width": 780,
+          "height": 1688,
+          "mobile": true
+        },
+        {
+          "label": "Mobile \u00b7 edge / finish detail",
+          "before": "renders/mobile-table-before-detail.png",
+          "after": "renders/mobile-table-after-detail.png",
+          "width": 780,
+          "height": 1688,
+          "mobile": true
+        }
+      ]
+    },
+    {
+      "id": "chair",
+      "title": "Chair",
+      "description": "A 3 mm seat bevel and 4 mm back bevel soften the existing chair. The source design and dimensions are retained.",
+      "renders": [
+        {
+          "label": "Desktop \u00b7 full view",
+          "before": "renders/desktop-chair-before-hero.png",
+          "after": "renders/desktop-chair-after-hero.png",
+          "width": 1440,
+          "height": 900,
+          "mobile": false
+        },
+        {
+          "label": "Desktop \u00b7 edge / finish detail",
+          "before": "renders/desktop-chair-before-detail.png",
+          "after": "renders/desktop-chair-after-detail.png",
+          "width": 1440,
+          "height": 900,
+          "mobile": false
+        },
+        {
+          "label": "Mobile \u00b7 full view",
+          "before": "renders/mobile-chair-before-hero.png",
+          "after": "renders/mobile-chair-after-hero.png",
+          "width": 780,
+          "height": 1688,
+          "mobile": true
+        },
+        {
+          "label": "Mobile \u00b7 edge / finish detail",
+          "before": "renders/mobile-chair-before-detail.png",
+          "after": "renders/mobile-chair-after-detail.png",
+          "width": 780,
+          "height": 1688,
+          "mobile": true
+        }
+      ]
+    }
+  ],
+  "resourceRows": [
+    {
+      "asset": "Core",
+      "triangles": "7,135 \u2192 7,135",
+      "drawCalls": 0,
+      "memory": "0.667 MiB maps + 45.5 KiB geometry"
+    },
+    {
+      "asset": "Table",
+      "triangles": "204 \u2192 300",
+      "drawCalls": 0,
+      "memory": "2.8 KiB geometry"
+    },
+    {
+      "asset": "Chair",
+      "triangles": "56 \u2192 248",
+      "drawCalls": 0,
+      "memory": "5.6 KiB geometry"
+    }
+  ],
+  "performanceRows": [
+    {
+      "asset": "Core",
+      "profile": "Desktop",
+      "before": "2.75 ms",
+      "after": "3.36 ms",
+      "delta": "+0.62 ms"
+    },
+    {
+      "asset": "Table",
+      "profile": "Desktop",
+      "before": "1.50 ms",
+      "after": "1.28 ms",
+      "delta": "-0.22 ms"
+    },
+    {
+      "asset": "Chair",
+      "profile": "Desktop",
+      "before": "1.25 ms",
+      "after": "1.26 ms",
+      "delta": "+0.01 ms"
+    },
+    {
+      "asset": "Core",
+      "profile": "Mobile emulation",
+      "before": "2.06 ms",
+      "after": "2.54 ms",
+      "delta": "+0.48 ms"
+    },
+    {
+      "asset": "Table",
+      "profile": "Mobile emulation",
+      "before": "0.94 ms",
+      "after": "1.05 ms",
+      "delta": "+0.10 ms"
+    },
+    {
+      "asset": "Chair",
+      "profile": "Mobile emulation",
+      "before": "1.62 ms",
+      "after": "1.83 ms",
+      "delta": "+0.21 ms"
+    }
+  ],
+  "cpuRows": [
+    {
+      "asset": "Core",
+      "profile": "Desktop",
+      "before": "0.27 ms",
+      "after": "0.27 ms",
+      "delta": "+0.00 ms"
+    },
+    {
+      "asset": "Table",
+      "profile": "Desktop",
+      "before": "0.03 ms",
+      "after": "0.04 ms",
+      "delta": "+0.01 ms"
+    },
+    {
+      "asset": "Chair",
+      "profile": "Desktop",
+      "before": "0.03 ms",
+      "after": "0.04 ms",
+      "delta": "+0.01 ms"
+    },
+    {
+      "asset": "Core",
+      "profile": "Mobile emulation",
+      "before": "1.24 ms",
+      "after": "1.19 ms",
+      "delta": "-0.05 ms"
+    },
+    {
+      "asset": "Table",
+      "profile": "Mobile emulation",
+      "before": "0.10 ms",
+      "after": "0.11 ms",
+      "delta": "+0.01 ms"
+    },
+    {
+      "asset": "Chair",
+      "profile": "Mobile emulation",
+      "before": "0.08 ms",
+      "after": "0.08 ms",
+      "delta": "+0.00 ms"
+    }
+  ],
+  "method": [
+    "Host: 13th Gen Intel(R) Core(TM) i9-13950HX; ANGLE (Intel, Mesa Intel(R) Graphics (RPL-S), OpenGL ES 3.2); Chromium 154.0.8037.0. GPU values use EXT_disjoint_timer_query_webgl2, not a wall-time proxy.",
+    "Each comparison uses A/B/B/A trials, 30 warm-up frames, 60 samples per trial and eight renders per sample. The drawing buffer is fixed within each pair, with live shadows and no adaptive resolution. Desktop: 1440 \u00d7 900, DPR 1; mobile: 390 \u00d7 844, DPR 2, 4\u00d7 CPU throttling. Canvas sizes exclude the controls and are recorded in the raw data.",
+    "The longer warmed run above found roughly +0.62 ms for the Core on desktop and +0.48 ms in mobile emulation. Furniture deltas range from \u22120.22 to +0.21 ms. Timing varied between trials and the earlier short run; negative deltas should be treated as measurement variation, not a speed improvement. The raw first run is retained as benchmark-first-run.json.",
+    "Core texture generation took 8.6 ms on desktop and 32 ms with 4\u00d7 CPU throttling in this run. This happens at creation or a parameter change, not every frame. Normal-strength changes reuse the generated texture data."
+  ],
+  "recommendation": "Keep this as a limited pilot. The bevels improve highlights at a small geometry cost; the Core coating has a measurable close-up rendering cost on this host. Profile a furnished home and a physical phone before applying the finish and bevels across the project."
+}

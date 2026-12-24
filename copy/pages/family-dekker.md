@@ -43,8 +43,8 @@
 - **[Link](../shared.md#start-with-a78c1dbf)** Start with
 - **[Link](../shared.md#willem-b57107eb)** Willem
 - **Text** Retired accountant.
-- **Text** Marmalade
-- **Text** is Willem’s Hermes agent. Looks up the papers Willem connects and drafts short messages for him.
+- **[Text](../shared.md#hermes-agent-7d817284)** Hermes agent
+- **Text** . Looks up the papers Willem connects and drafts short messages for him.
 - **Text** Looks up and drafts only. Willem reads and sends every message.
 - **[H3](../shared.md#rented-before-on-the-core-now-9ba6aabf)** Rented before, on the Core now
 - **[Text](../shared.md#rented-before-984cc25e)** Rented before
@@ -69,7 +69,7 @@
 - **[Text](../shared.md#alternative-to-google-drive-c6055f0d)** alternative to Google Drive
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** When was the oven serviced?
-- **Text** Willem asks Marmalade about the oven’s last service. He checks the answer against the letters he connected to Companion Memory.
+- **Text** Willem asks the agent about the oven’s last service. He checks the answer against the letters he connected to Companion Memory.
 - **[Link](../shared.md#companion-memory-007f97ae)** Companion Memory
 - **[Text](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
@@ -80,7 +80,7 @@
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[Text](../shared.md#out-in-the-garden-6b5c7622)** Out in the garden
 - **H3** Willem sends the pool note himself
-- **Text** By the pool, Willem asks Marmalade to draft a note to the pool service about the autumn cover. Willem reads it and sends it himself.
+- **Text** By the pool, Willem asks the agent to draft a note to the pool service about the autumn cover. Willem reads it and sends it himself.
 - **[Link](../shared.md#hermes-66e0988d)** Hermes
 - **[Text](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
@@ -96,9 +96,9 @@
 - **[Link](../shared.md#start-with-a78c1dbf)** Start with
 - **[Link](../shared.md#greet-d4fd03ee)** Greet
 - **Text** Cooks, keeps the garden.
-- **Text** Parsley
-- **Text** is Greet’s OpenClaw agent. Opens web pages in its own browser and fills in the forms Greet lists.
-- **Text** Fills in forms only. Greet checks each one and pays for it herself.
+- **[Text](../shared.md#openclaw-agent-dd024b66)** OpenClaw agent
+- **Text** . Prepares shopping baskets in its browser from the lists Greet supplies.
+- **Text** Prepares baskets only. Greet checks the items and pays herself.
 - **[H3](../shared.md#rented-before-on-the-core-now-9ba6aabf)** Rented before, on the Core now
 - **[Text](../shared.md#rented-before-984cc25e)** Rented before
 - **[Item](../shared.md#google-photos-d6ef7b56)** Google Photos
@@ -121,12 +121,14 @@
 - **Text** Greet moved the family album from Google Photos to Immich on her Core. Beside Joris on the sofa, she finds his first summer.
 - **[Link](../shared.md#immich-9412e72e)** Immich
 - **[Text](../shared.md#alternative-to-google-photos-492bd6b0)** alternative to Google Photos
+- **[Text](../shared.md#immich-s-first-start-takes-a-while-305ded33)** Immich’s first start takes a while.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[Text](../shared.md#the-living-room-82bbccbc)** The living room
-- **H3** A neighbour’s number on both phones
-- **Text** Greet adds a neighbour’s number to their shared address book. Nextcloud syncs it from the Core to Willem’s phone too.
+- **H3** A neighbor’s number on both phones
+- **Text** Greet adds a neighbor’s number to their shared Nextcloud address book. It reaches Willem’s phone through his connected contacts app.
 - **[Link](../shared.md#nextcloud-337128aa)** Nextcloud
 - **[Text](../shared.md#alternative-to-icloud-9655401e)** alternative to iCloud
+- **Text** Requires Contacts sharing and connected phone clients.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** Apple cake from windfalls
 - **Text** Greet adds apple cake to the KitchenOwl meal plan. At the breakfast bar, she checks her baking supplies in Grocy. She has enough flour for two cakes.
@@ -135,15 +137,17 @@
 - **[Text](../shared.md#alternative-to-anylist-ac1d2f41)** alternative to AnyList
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** Time to check the loaf
-- **Text** Greet tends the garden while the bread bakes. When it’s time to check the loaf, Willem’s n8n workflow sends a reminder through ntfy to her phone.
+- **Text** Greet tends the garden while bread bakes. When the timer ends, Willem’s n8n workflow sends her an ntfy reminder to check the loaf.
 - **[Link](../shared.md#n8n-636396f0)** n8n
 - **[Link](../shared.md#ntfy-1d8ada3e)** ntfy
 - **[Text](../shared.md#alternative-to-zapier-e076ea1f)** alternative to Zapier
+- **Text** Requires a configured timer and ntfy phone subscription; push settings vary.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** Friday’s harvest assembly
-- **Text** By the fridge, Greet adds the harvest assembly to the family calendar. Baikal syncs it to Willem’s phone so he knows when to be at school.
+- **Text** By the fridge, Greet adds Friday’s harvest assembly in her calendar app, connected to Baikal. Willem’s synced phone shows when to be at school.
 - **[Link](../shared.md#baikal-80f2c434)** Baikal
 - **[Text](../shared.md#alternative-to-google-calendar-6ba3f604)** alternative to Google Calendar
+- **Text** Both phones connect to the shared Baikal calendar.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **Text** Willem at the dining table
 - **H3** Greet finds the Wi-Fi password
@@ -153,7 +157,7 @@
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[Text](../shared.md#out-in-the-garden-6b5c7622)** Out in the garden
 - **H3** Sweet peas go in the basket
-- **Text** Greet keeps her seed list in Jotty. Parsley reads it in its browser and fills the basket. Greet checks the sweet peas and beans before paying herself.
+- **Text** Greet gives the agent her Jotty seed list. It prepares a basket in its browser. She checks the sweet peas and beans, then pays herself.
 - **[Link](../shared.md#jotty-715d6249)** Jotty
 - **[Link](../shared.md#openclaw-webcli-4ada925d)** OpenClaw WebCLI
 - **[Text](../shared.md#alternative-to-todoist-1aaf6431)** alternative to Todoist
@@ -188,7 +192,7 @@
 - **[Text](../shared.md#alternative-to-audible-9e4e760b)** alternative to Audible
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** What does the honey label say?
-- **Text** A neighbour brings back a jar of honey from a trip. Joris types the label into LibreTranslate. It translates locally using models downloaded once.
+- **Text** A neighbor brings back a jar of honey from a trip. Joris types the label into LibreTranslate. It translates locally using models downloaded once.
 - **[Link](../shared.md#libretranslate-3c04e287)** LibreTranslate
 - **[Text](../shared.md#alternative-to-google-translate-b2fab1a7)** alternative to Google Translate
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
@@ -322,7 +326,7 @@
 - **[Link](../shared.md#next-family-540b4600)** Next family
 - **[Link](../shared.md#the-watanabe-family-9da06491)** The Watanabe family
 - **[H2](../shared.md#signoff-text)** UnCloud your life.
-- **Text** Your paperwork, pictures and recipes can live on a Companion Core at home. Browse the Companion Hub store and pick your first apps.
+- **Text** Keep your family’s paperwork, pictures and lists close to home. See how Companion Core can fit into your day.
 - **[Link](../shared.md#compare-alternatives)** Compare alternatives
 - **[Link](../shared.md#core-cta)** See Companion Core
 - **[Link](../shared.md#open-the-picture-at-full-size-f0d3b002)** Open the picture at full size
@@ -417,7 +421,7 @@
 - **aria-label** Watch this moment, Pictures of Joris’s first summer
 - **[aria-label](../shared.md#nextcloud-on-companion-hub-opens-in-a-27343bfc)** Nextcloud on Companion Hub (opens in a new tab)
 - **[alt](../shared.md#nextcloud-logo-0bd00339)** Nextcloud logo
-- **aria-label** Watch this moment, A neighbour’s number on both phones
+- **aria-label** Watch this moment, A neighbor’s number on both phones
 - **[aria-label](../shared.md#grocy-on-companion-hub-opens-in-a-new-da1e6fc6)** Grocy on Companion Hub (opens in a new tab)
 - **[alt](../shared.md#grocy-logo-8a233540)** Grocy logo
 - **[aria-label](../shared.md#kitchenowl-on-companion-hub-opens-in-a-e326f5d0)** KitchenOwl on Companion Hub (opens in a new tab)

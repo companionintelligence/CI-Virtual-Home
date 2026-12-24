@@ -17,12 +17,9 @@ Script source `content/families-retired/keane.json`
 
 - **Work** technical writer, works from home
 
-**Basil** · OpenClaw
+**Agent** · OpenClaw
 
 - **Job** Opens Docmost in its own browser and files the draft Imani points to.
-- **[Trait 1](../shared.md#dry-b755cb24)** dry
-- **[Trait 2](../shared.md#calm-2b4b2ead)** calm
-- **[Trait 3](../shared.md#wry-bd01051d)** wry
 - **Limits** Files drafts only. Imani reviews every page.
 
 ### Jonah · 31 · visitor
@@ -86,7 +83,7 @@ Script source `content/families-retired/keane.json`
 
 - **Headline** Basil answers, briefly
 - **Caption** Imani messages Basil, the agent she named. Basil answers in one dry line, and the Core is running.
-- **Dialogue · Basil** Hello, Imani. Basil here. Which page first?
+- **Dialogue · Agent** Hello, Imani. Basil here. Which page first?
 
 ### Chapter 2
 
@@ -152,7 +149,7 @@ Script source `content/families-retired/keane.json`
 - **Caption** Imani points Basil at a finished draft. Basil opens Docmost in its own browser and files the page. Imani reviews every page.
 - **[Chip 1](../shared.md#docmost-1e893a34)** Docmost
 - **[Chip 2](../shared.md#replaces-confluence-cfe86312)** replaces Confluence
-- **Dialogue · Basil** Draft filed. Please review the page.
+- **Dialogue · Agent** Draft filed. Please review the page.
 
 #### 13 · Imani
 

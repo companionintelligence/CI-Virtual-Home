@@ -28,7 +28,7 @@
 - **[Text](../shared.md#the-tour-draws-this-home-in-3d-in-your-261fe666)** The tour draws this home in 3D in your browser.
 - **[Link](../shared.md#interactive-3d-c64c8607)** Interactive 3D
 - **[H2](../shared.md#gallery-family)** Meet the family
-- **Text** The Voss family lives here: Esperanza, Takumi, Anouk and Yara. One Companion Core for a solicitor, a bike shop owner and two teens.
+- **Text** The Voss family lives here: Esperanza, Takumi, Anouk and Yara. One Companion Core for a law practice, a bike shop and two teens.
 - **[Text](../shared.md#fictional-family-text)** Fictional family. Real software.
 - **Link** Meet the Voss family
 - **[H2](../shared.md#meet-the-companion-core-dee2959b)** Meet the Companion Core.

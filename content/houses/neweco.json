@@ -564,6 +564,19 @@
               "src": "compose@1"
             },
             {
+              "type": "wall-art",
+              "artStyle": "stone-balance",
+              "w": 0.74,
+              "h": 0.56,
+              "src": "art@1",
+              "at": [
+                3.912,
+                3.735
+              ],
+              "rot": 270,
+              "y": 1.549
+            },
+            {
               "type": "door-mat",
               "at": [
                 2.1,
@@ -712,13 +725,14 @@
               "type": "canvas-art",
               "at": [
                 -1.12,
-                0.073
+                0.078
               ],
               "w": 1.001,
               "h": 0.778,
               "motif": "botanical",
-              "y": 1.539,
-              "src": "compose@1"
+              "y": 1.44,
+              "src": "compose@1",
+              "rot": 0
             },
             {
               "type": "centerpiece",
@@ -1232,14 +1246,14 @@
             {
               "type": "canvas-art",
               "at": [
-                -3.073,
-                -0.98
+                -7.545,
+                -0.078
               ],
-              "rot": 270,
+              "rot": 180,
               "w": 1.001,
               "h": 0.809,
               "motif": "animal",
-              "y": 1.555,
+              "y": 1.424,
               "src": "compose@1"
             },
             {
@@ -1249,6 +1263,19 @@
                 -5.451
               ],
               "src": "compose@1"
+            },
+            {
+              "type": "wall-art",
+              "artStyle": "contour-hills",
+              "w": 0.74,
+              "h": 0.56,
+              "src": "art@1",
+              "at": [
+                -8.185,
+                -5.912
+              ],
+              "rot": 0,
+              "y": 1.549
             },
             {
               "type": "centerpiece",
@@ -1449,15 +1476,28 @@
             {
               "type": "wall-art",
               "at": [
-                -4.1,
-                0.08
+                -7.795,
+                0.078
               ],
               "rot": 0,
-              "y": 1.5,
+              "y": 1.379,
               "w": 1.5,
               "h": 0.9,
               "motif": "landscape",
               "frame": "#4a2a1e"
+            },
+            {
+              "type": "wall-art",
+              "artStyle": "botanical-branch",
+              "w": 0.74,
+              "h": 0.56,
+              "src": "art@1",
+              "at": [
+                -3.785,
+                0.078
+              ],
+              "rot": 0,
+              "y": 1.549
             }
           ]
         }
@@ -1762,14 +1802,14 @@
             {
               "type": "canvas-art",
               "at": [
-                1.927,
-                -3.63
+                -0.125,
+                -5.912
               ],
-              "rot": 270,
+              "rot": 0,
               "w": 1.2,
               "h": 0.844,
               "motif": "abstract",
-              "y": 1.722,
+              "y": 1.407,
               "src": "compose@1"
             },
             {
@@ -1826,6 +1866,19 @@
               "color": "#a8573d",
               "y": 0.72,
               "src": "compose@1"
+            },
+            {
+              "type": "wall-art",
+              "artStyle": "colour-arches",
+              "w": 0.74,
+              "h": 0.56,
+              "src": "art@1",
+              "at": [
+                -2.922,
+                -4.335
+              ],
+              "rot": 90,
+              "y": 1.549
             },
             {
               "type": "dresser-set",
@@ -2234,15 +2287,15 @@
             {
               "type": "gallery-wall",
               "at": [
-                -2.917,
-                4.54
+                -2.912,
+                6.128
               ],
               "rot": 90,
               "w": 1.305,
               "h": 0.718,
               "motifs": "line,botanical,landscape,geometric",
               "color": "#8a8c5a",
-              "y": 1.909,
+              "y": 1.47,
               "src": "compose@1"
             },
             {
@@ -2306,6 +2359,19 @@
               "rot": 180,
               "color": "#e0d6bf",
               "src": "compose@1"
+            },
+            {
+              "type": "wall-art",
+              "artStyle": "tidal-lines",
+              "w": 0.74,
+              "h": 0.56,
+              "src": "art@1",
+              "at": [
+                0.712,
+                6.46
+              ],
+              "rot": 270,
+              "y": 1.549
             },
             {
               "type": "dresser-set",

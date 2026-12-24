@@ -11,6 +11,7 @@ import { refineCores } from './core-enclosure.js';
 import { createCoupledSurfaceLibrary } from './surface-coupled.js';
 import { worldUV } from './textures.js';
 import { addSurfaceTangents } from './surface-tangents.js';
+import { prepareHomeBindings, applyHomeSculta } from './home-sculta.js';
 
 export const SURFACE_HOMES = new Set<string>(showcase.map(h => h.id));
 const libraries = new WeakMap<any, Map<number, any>>(), applied = new WeakMap<any, any>();
@@ -18,6 +19,25 @@ const mappedGeometry = new WeakMap<any, Map<string, any>>();
 const coupledLibraries = new WeakMap<any, any>(), surfaceRegistries = new WeakMap<any, any[]>();
 const PATTERNED = new Set(['wood-grain','wood-planks','brick','siding','stone']);
 export function surfaceMaterials(scene: any) { return surfaceRegistries.get(scene) || []; }
+// Review inventories must point at the CURRENT meshes after a model swap. Keep
+// material objects and recipes; rebuild use counts, coverage and focus bounds.
+// Also exported for an isolated review that applies the shared adapter itself.
+export function reindexSurfaceMaterials({THREE,scene,roots,colors={},nativeUses}: any) {
+  const previous=surfaceMaterials(scene),oldItems=new Map<any,any>(),presets=new Map<any,string>();
+  for(const row of previous){presets.set(row.material,row.preset);for(const item of row.items)oldItems.set(item.mesh,item);}
+  if(nativeUses)for(const items of nativeUses.values())for(const item of items)oldItems.set(item.mesh,item);
+  scene.updateMatrixWorld(true);
+  const current=new Map<any,any[]>(),seen=new Set<any>();
+  for(const root of roots||[scene]){if(root.userData?.world)continue;root.traverse(mesh=>{
+    if(!mesh.isMesh||seen.has(mesh)||!mesh.geometry?.attributes.position?.count)return;seen.add(mesh);
+    const c=context(mesh),tag=mesh.geometry.userData.homeSculta,old=oldItems.get(mesh);
+    const geometryCoverage=tag?{bevel:'unsupported',reason:'Authored Sculta geometry; native bevel coverage does not certify its fillets',vertices:mesh.geometry.attributes.position.count,triangles:(mesh.geometry.index?.count??mesh.geometry.attributes.position.count)/3}:old?.geometryCoverage;
+    const item={mesh,asset:c.type||mesh.name,geometryCoverage,bounds:new THREE.Box3().setFromObject(mesh,true)};
+    for(const material of Array.isArray(mesh.material)?mesh.material:[mesh.material]){if(!material)continue;if(!current.has(material))current.set(material,[]);current.get(material).push(item);}
+  });}
+  const registry=[...current].map(([material,items])=>{const classification=classifySurface(material,items[0].mesh,colors);return{material,items,preset:material.userData.surfaceRecipe?.kind||presets.get(material)||classification.kind||classification.skip||'special'};});
+  surfaceRegistries.set(scene,registry);return registry;
+}
 export function surfaceDetailState(mat: any) { return applied.get(mat); }
 export function updateSurfaceDetail(mat: any, patch: { strength?: number; scale?: number; rotation?: number }) {
   const state = applied.get(mat); if (!state) return false;
@@ -54,6 +74,7 @@ function context(mesh) {
   return{type,role,name,clothRole,siteType};
 }
 export function classifySurface(mat, mesh, colors: any = {}) {
+  if(mat?.userData?.proceduralArt)return{skip:'texture-free vertex artwork'};
   if(!mat || !(mat.isMeshStandardMaterial || mat.isMeshPhysicalMaterial))return{skip:'unlit / display'};
   if(mat.transparent || mat.transmission>0 || mat.opacity<.98)return{skip:'glass / transparency'};
   if(mat.userData?.surface==='water')return{skip:'water'};
@@ -185,13 +206,14 @@ function textureMean(THREE,texture){if(means.has(texture))return means.get(textu
 function disposeOnExit(lib){if(typeof window!=='undefined')window.addEventListener('pagehide',event=>{if(!event.persisted)lib.dispose();});}
 function library(THREE,renderer,resolution){let map=libraries.get(renderer);if(!map){map=new Map();libraries.set(renderer,map);}if(!map.has(resolution)){const lib=createSurfaceNoiseLibrary({THREE,resolution,anisotropy:Math.min(4,renderer.capabilities.getMaxAnisotropy())});map.set(resolution,lib);disposeOnExit(lib);}return map.get(resolution);}
 
-export function applyFeaturedSurfaces({THREE,scene,roots,renderer,id,colors={},search=''}: any) {
+export function applyFeaturedSurfaces({THREE,scene,roots,renderer,id,colors={},search='',homeScultaReview=false}: any) {
   if(!featuredSurfacesEnabled(id,search))return{enabled:false,house:id};
   const begin=performance.now(),params=new URLSearchParams(search),small=typeof matchMedia!=='undefined' && matchMedia('(pointer:coarse)').matches;
   const resolution=params.get('surfaceResolution')==='128'?128:params.get('surfaceResolution')==='256'?256:128;
   const lib=library(THREE,renderer,resolution),report:any={enabled:true,house:id,resolution,materials:0,meshes:0,normalMappedMeshes:0,authoredNormalMapsPreserved:0,vertexNormalsAdded:0,uvBytes:0,beveledMeshes:0,bevelCandidates:0,bevelSkipped:{},bevelTrianglesAdded:0,maxBevelBoundsDelta:0,bevelSafety:[],furnitureFinish:{eligibleMeshes:0,beveledMeshes:0,authoredRoundedMeshes:0,remainingMeshes:0,remainingParts:0,intentionalExclusions:0,remaining:[],exclusions:{}},byPreset:{},skipped:{},bevelByAsset:{},assignments:[],core:[]};
   const inc=(o,k)=>{o[k]=(o[k]||0)+1;};
   const targets=roots.filter(root=>!root.userData?.world);report.backgroundMeshesUnchanged=0;for(const root of roots)if(root.userData?.world)root.traverse(o=>{if(o.isMesh)report.backgroundMeshesUnchanged++;});
+  const homeBindings=prepareHomeBindings({roots:targets,id,search});
   const adapter={__THREE:THREE,__houseDebug:()=>({scene,renderer}),__houseViewer:typeof window!=='undefined'?(window as any).__houseViewer:null};
   for(const root of targets)report.core.push(...refineCores(adapter,root));scene.updateMatrixWorld(true);
   const meshes:any[]=[],seen=new Set();for(const root of targets)root.traverse(o=>{if(o.isMesh && !seen.has(o)){seen.add(o);meshes.push(o);}});
@@ -294,8 +316,11 @@ export function applyFeaturedSurfaces({THREE,scene,roots,renderer,id,colors={},s
     report.materials++;if(hadNormal)report.authoredNormalMapsPreserved++;inc(report.byPreset,chosen.kind);
     if(report.assignments.length<80)report.assignments.push({preset:chosen.kind,reason:chosen.reason,asset:context(chosen.mesh).type||chosen.mesh.name,parts:items.length});
   }
-  if(params.has('materialReview'))surfaceRegistries.set(scene,[...allUses].map(([material,items])=>({material,items:items.map(it=>({...it,bounds:new THREE.Box3().setFromObject(it.mesh,true)})),preset:material.userData.surfaceRecipe?.kind||uses.get(material)?.[0]?.kind||classifySurface(material,items[0].mesh,colors).skip||'special'})));
-  report.tangentBytes=[...new Set<any>(meshes.map(mesh=>mesh.geometry))].reduce((total,g)=>total+(g.attributes.surfaceTangent?.array.byteLength||0),0);
+  const explicitModelReview=params.get('homeModels')==='review'&&(params.has('materialReview')||params.has('surfaceAudit'));
+  report.homeSculta=applyHomeSculta({THREE,scene,roots:targets,id,search,review:homeScultaReview||explicitModelReview,bindings:homeBindings,detailState:surfaceDetailState});
+  if(params.has('materialReview'))reindexSurfaceMaterials({THREE,scene,roots:targets,colors,nativeUses:allUses});
+  const currentMeshes:any[]=[];for(const root of targets)root.traverse(o=>{if(o.isMesh)currentMeshes.push(o);});
+  report.tangentBytes=[...new Set<any>(currentMeshes.map(mesh=>mesh.geometry))].reduce((total,g)=>total+(g.attributes.surfaceTangent?.array.byteLength||0),0);
   report.library=lib.stats();report.coupledLibrary=coupledLibraries.get(renderer)?.stats();report.coupledPackedRoughness=true;report.coreResolution=params.has('surfaceResolution')?resolution:small?128:256;report.ms=performance.now()-begin;report.oneDetailSamplePerFragment=true;report.subpixelDistanceFade=params.has('surfaceAudit')&&params.get('surfaceLod')==='legacy';report.subpixelFootprintFiltering=!report.subpixelDistanceFade;report.precomputedSurfaceFrames=!(params.has('surfaceAudit')&&params.get('surfaceNormalPath')==='derivative');report.detailUniformsPacked=true;report.sharedPresetProgram=true;
   return report;
 }

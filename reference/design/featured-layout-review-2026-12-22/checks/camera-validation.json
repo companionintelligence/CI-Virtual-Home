@@ -1,0 +1,9 @@
+{
+  "existingPathPointsChecked": 6037,
+  "recordedSegmentRuns": 213,
+  "recordedRestStopsChecked": 127,
+  "recordedCutsChecked": 10,
+  "stopXYZToleranceM": 0.000051,
+  "segmentCutBoundary": "left-hand frame checked; no fabricated connector",
+  "method": "Current pure source trackFrameAt, CPU only"
+}

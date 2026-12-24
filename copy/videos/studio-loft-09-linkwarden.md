@@ -9,11 +9,11 @@ Alternative to Pocket · Shots platform-records → loft-lamps
 ## On screen
 
 - **Hook** ✎ That record sleeve blog is gone.
-- **Subject** ✎ Saved pages
+- **Subject** ✎ Saved sleeve research
 - **Beat 1** ✎ sleeves
 - **Beat 2** ✎ Archive
 - **Beat 3** ✎ 1968 jazz covers
-- **Payoff** ✎ Your home archive kept a copy.
+- **Payoff** ✎ The page they saved is still in their archive.
 - **[Button](../shared.md#explore-server-on-a-stick-2856291b)** Explore Server on a Stick
 
 https://ci.computer/store/p/server-on-a-stick
@@ -21,7 +21,7 @@ https://ci.computer/store/p/server-on-a-stick
 ## Voiceover
 
 - **0.63s** ✎ That blog is gone.
-- **2.54s** ✎ Remember Pocket? Linkwarden kept a copy at home.
+- **2.54s** ✎ Remember Pocket? Linkwarden kept their saved page.
 - **5.98s** ✎ Those jazz covers survived.
 - **[9.49s](../shared.md#signoff-text)** UnCloud your life.
 
@@ -34,7 +34,7 @@ https://ci.computer/store/p/server-on-a-stick
 Draft for a cut with synthetic narration. Check the destination and voice credit against the final video.
 
 - **Post** That record sleeve blog is gone.
-- **Post** ✎ Remember saving articles in Pocket? The original blog is gone, but the studio kept a copy in Linkwarden. Those 1968 jazz covers are still there.
+- **Post** ✎ For their own sleeve research, they saved a page in Linkwarden before the blog disappeared. The 1968 jazz covers remain in their archive. It is a Pocket alternative for preserving pages, alongside Zaid's separate client research.
 - **[Post](../shared.md#companion-hub-lists-the-app-at-0-other-520cfa0a)** Companion Hub lists the app at $0. Other costs can apply. Check the privacy label.
 - **[Post](../shared.md#uncloud-your-life-compare-alternatives-9f5b6814)** UnCloud your life. Compare alternatives https://hub.ci.computer/store?category=alternatives
 - **Post** Try the interactive scene https://homes.ci.computer/s/linkwarden

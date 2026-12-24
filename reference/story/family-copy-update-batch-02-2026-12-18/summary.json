@@ -1,0 +1,47 @@
+[
+  {
+    "family": "brennan-hollin",
+    "home": "Stone Gable House",
+    "stops": 26,
+    "sceneScripts": 10,
+    "characterAds": 4,
+    "findingsAddressed": 5,
+    "source": "content/families/brennan-hollin.json"
+  },
+  {
+    "family": "brennan-merrow",
+    "home": "Split-Level Family House",
+    "stops": 28,
+    "sceneScripts": 10,
+    "characterAds": 4,
+    "findingsAddressed": 8,
+    "source": "content/families/brennan-merrow.json"
+  },
+  {
+    "family": "adeniran",
+    "home": "Modern Asymmetry House",
+    "stops": 24,
+    "sceneScripts": 10,
+    "characterAds": 4,
+    "findingsAddressed": 12,
+    "source": "content/families/adeniran.json"
+  },
+  {
+    "family": "kovacs",
+    "home": "Mediterranean Villa",
+    "stops": 24,
+    "sceneScripts": 10,
+    "characterAds": 4,
+    "findingsAddressed": 8,
+    "source": "content/families/kovacs.json"
+  },
+  {
+    "family": "haddad",
+    "home": "Epiphany",
+    "stops": 25,
+    "sceneScripts": 10,
+    "characterAds": 3,
+    "findingsAddressed": 6,
+    "source": "content/families/haddad.json"
+  }
+]

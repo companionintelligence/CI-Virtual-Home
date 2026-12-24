@@ -5,10 +5,10 @@
   "fictional": true,
   "family": {
     "surname": "Chaudhry",
-    "tagline": "Two parents, one baby and one Companion Core in a house on the lake.",
+    "tagline": "Making room for family time by the lake.",
     "household": "young-family",
     "business": false,
-    "story": "Noor writes code from the study, where the Companion Core sits on her desk. Imran is home with Zara, who is one, and keeps the kitchen. The house stands over a lake.",
+    "story": "Noor writes backend code in the study while Imran is home with one-year-old Zara. They trade a wave at the doorway, share lunch and watch family videos by the lake.",
     "address": {
       "line": "12 Moorhen Bank",
       "place": "Halden Water"
@@ -25,17 +25,11 @@
       "colour": "chart-1",
       "archetype": "builder",
       "companion": {
-        "name": "Sparrowhawk",
         "runtime": "OpenClaw",
         "job": "Opens Gitea in its own browser and labels the issues Noor lists.",
-        "personality": [
-          "alert",
-          "dry",
-          "exact"
-        ],
         "voice": "v-clear-f",
         "memory": false,
-        "limits": "Labels issues only. Noor reads every label before it stays."
+        "limits": "Labels issues only. Noor reviews every label before deciding to keep it."
       }
     },
     {
@@ -47,17 +41,11 @@
       "colour": "chart-2",
       "archetype": "host",
       "companion": {
-        "name": "Pebble",
         "runtime": "OpenClaw",
         "job": "Opens the grocer's website and fills a basket from the KitchenOwl list.",
-        "personality": [
-          "patient",
-          "calm",
-          "steady"
-        ],
         "voice": "v-steady-m",
         "memory": true,
-        "limits": "Fills the basket only. Imran checks it and places the order."
+        "limits": "Fills the basket only. Imran checks every item and places the order himself."
       }
     },
     {
@@ -131,7 +119,7 @@
       },
       "popup": {
         "title": "A delivery at the lake",
-        "body": "Imran answers the door with Zara on his hip. Noor picks up the parcel and carries it through to the study."
+        "body": "At the door, the baby rides on Dad’s hip while Mom carries the parcel to the study."
       }
     },
     {
@@ -146,8 +134,8 @@
         "framing": "medium"
       },
       "popup": {
-        "title": "Unpacking the Core with Zara",
-        "body": "Noor lifts out the Companion Core, power cable, quick-start guide and recovery USB drive. The Core goes on her desk. Zara claims the empty carton."
+        "title": "A Core and an empty carton",
+        "body": "Out come the Companion Core, power cable, quick-start guide and recovery USB drive. The Core goes on the desk; the baby claims the empty carton."
       }
     },
     {
@@ -168,7 +156,7 @@
       },
       "popup": {
         "title": "Powering up in the study",
-        "body": "Noor plugs in the power cable. Imran presses the button, and the Companion Core starts its own Wi-Fi network."
+        "body": "Mom plugs in the power cable. Dad presses the button, and the Core starts its setup Wi-Fi network."
       }
     },
     {
@@ -185,8 +173,8 @@
       },
       "popup": {
         "kind": "phone",
-        "title": "Imran connects the Core to Wi-Fi",
-        "body": "Imran joins the Core's network on his phone. Then he chooses the family's home Wi-Fi.",
+        "title": "Joining the home Wi-Fi",
+        "body": "Dad joins the Core’s setup network on his phone. Then he chooses the family’s home Wi-Fi and enters its password.",
         "phone": {
           "header": "Wi-Fi",
           "rows": [
@@ -215,8 +203,8 @@
       ],
       "popup": {
         "kind": "phone",
-        "title": "Code for Noor, groceries for Imran",
-        "body": "Noor picks OpenClaw and Gitea in the Companion Hub store. Imran adds KitchenOwl and connects Companion Memory to his agent, Pebble.",
+        "title": "Code and groceries on the Core",
+        "body": "The family chooses the agent, Gitea and KitchenOwl in Companion Hub. Optional memory is part of Imran’s setup.",
         "note": "Installing apps uses the internet.",
         "phone": {
           "header": "Companion Hub",
@@ -249,12 +237,12 @@
         "framing": "medium"
       },
       "popup": {
-        "title": "Sparrowhawk says hello",
-        "body": "Noor names her agent Sparrowhawk and sends a first message from her study."
+        "title": "A first message to the agent",
+        "body": "From the study, Noor sends the agent a first message. She will choose the issues and review every label."
       },
       "say": {
         "speaker": "noor",
-        "text": "Hello, Noor. Which issues need labels today?"
+        "text": "Which issues should I label, Noor?"
       }
     },
     {
@@ -281,7 +269,7 @@
       },
       "popup": {
         "title": "Noor merges a pull request",
-        "body": "Zara waves from the doorway. Noor waves back and merges her fix in Gitea. She’s moved this project from GitHub to the Core on her desk.",
+        "body": "Zara waves from the doorway. Noor waves back and merges her fix in Gitea. This project now lives on the Core instead of GitHub.",
         "chips": [
           "Gitea",
           "alternative to GitHub"
@@ -320,7 +308,7 @@
       },
       "popup": {
         "title": "Noor investigates a slow query",
-        "body": "Why is this query so slow? Noor asks a local model through Open WebUI. The chat stays on her Core by default. She commits the fix to Gitea.",
+        "body": "Noor asks a model running on her Core about a slow query through Open WebUI. She reviews the suggestion and commits her fix to Gitea.",
         "chips": [
           "Open WebUI",
           "alternative to ChatGPT"
@@ -353,8 +341,8 @@
         "side": "right"
       },
       "popup": {
-        "title": "A folder for each month",
-        "body": "Imran wants to browse Zara’s pictures by month in Foldergram. With Noor’s help, he builds an n8n workflow that saves each photo in the right folder.",
+        "title": "Planning monthly photo folders",
+        "body": "With Noor’s help, Imran plans how n8n could sort their photo files by month. He already browses their folders in Foldergram.",
         "chips": [
           "n8n",
           "alternative to Zapier"
@@ -393,8 +381,8 @@
         "side": "left"
       },
       "popup": {
-        "title": "From the easel to an issue",
-        "body": "Noor draws boxes and arrows on the easel. She redraws the flow in Excalidraw and attaches the sketch to a Gitea issue.",
+        "title": "A service sketch for an issue",
+        "body": "Beside the easel’s house painting, Noor sketches a service flow in Excalidraw. She attaches the digital drawing to a Gitea issue.",
         "chips": [
           "Excalidraw",
           "alternative to Miro"
@@ -426,8 +414,8 @@
         "side": "right"
       },
       "popup": {
-        "title": "Noor reviews Sparrowhawk's labels",
-        "body": "Noor picks out the issues with no recent replies. Sparrowhawk labels them in Gitea using its own browser. Noor checks each label before keeping it.",
+        "title": "Noor reviews the agent's labels",
+        "body": "Noor selects issues with no recent replies. The agent labels them in Gitea using its browser. Noor checks every label before keeping it.",
         "chips": [
           "Gitea",
           "alternative to GitLab"
@@ -461,8 +449,8 @@
         "side": "left"
       },
       "popup": {
-        "title": "Two swans on the deck camera",
-        "body": "Two swans slip past the reeds. Noor chose Frigate over Ring so her deck camera could record straight to the Core in her study.",
+        "title": "Noor spots two swans",
+        "body": "Noor spots two swans passing the reeds in the deck camera clip. She keeps this Frigate recording on her Core to show Zara.",
         "chips": [
           "Frigate",
           "alternative to Ring"
@@ -500,7 +488,7 @@
       },
       "popup": {
         "title": "Imran shows Zara the swans",
-        "body": "Imran sends the Frigate clip from his laptop to his phone over Wi-Fi with PairDrop. He shows Zara the swans, then checks the lake through the telescope.",
+        "body": "Imran uses PairDrop to send the Frigate clip from laptop to phone over home Wi-Fi. He shows Zara the swans, then looks through the telescope.",
         "chips": [
           "PairDrop",
           "alternative to AirDrop"
@@ -535,7 +523,7 @@
       },
       "popup": {
         "title": "Zara's first year on TV",
-        "body": "From the sofa, Imran opens Jellyfin on the TV. He and Noor watch home videos from Zara’s first year, starting with her first morning at the lake.",
+        "body": "Imran opens Jellyfin on the TV. From the sofa, he and Noor watch their home videos, starting with Zara’s first morning at the lake.",
         "chips": [
           "Jellyfin",
           "alternative to Plex"
@@ -568,7 +556,7 @@
       },
       "popup": {
         "title": "The name of that coffee",
-        "body": "From the sofa, Noor finds the name of last month’s coffee blend in Memos. She copies it to the KitchenOwl list for Imran’s next shop.",
+        "body": "On the sofa, Noor finds last month’s coffee blend in Memos. She copies its name to KitchenOwl for Imran’s next grocery order.",
         "chips": [
           "Memos",
           "alternative to Google Keep"
@@ -606,7 +594,7 @@
       },
       "popup": {
         "title": "Dinners for the week",
-        "body": "Imran checks the fridge and plans the week on a Jotty board. He moves soup to Monday and adds the missing ingredients to KitchenOwl.",
+        "body": "Imran checks the fridge and plans dinners on a Jotty board. He moves soup to Monday, then adds missing ingredients to KitchenOwl.",
         "chips": [
           "Jotty",
           "alternative to Trello"
@@ -644,7 +632,7 @@
       },
       "popup": {
         "title": "Pancakes without buttermilk",
-        "body": "Imran runs out of buttermilk halfway through making pancakes. A local model in Open WebUI suggests yoghurt. He adds buttermilk to KitchenOwl for next time.",
+        "body": "Imran runs out of buttermilk while making pancakes. His local model in Open WebUI suggests yogurt. He adds buttermilk to KitchenOwl for next time.",
         "chips": [
           "Open WebUI",
           "alternative to Claude"
@@ -709,7 +697,7 @@
       },
       "popup": {
         "title": "Imran checks the basket",
-        "body": "Pebble uses the KitchenOwl list to fill a basket on the grocer's website. At the breakfast bar, Imran checks each item before he places the order himself.",
+        "body": "The agent opens the grocer's website and fills a basket from Imran's KitchenOwl list. Imran checks each item and places the order himself.",
         "chips": [
           "KitchenOwl"
         ],
@@ -744,7 +732,7 @@
       },
       "popup": {
         "title": "The grocery total",
-        "body": "When the delivery arrives, one tin is missing. Imran checks the refund against the receipt and records the final cost in Firefly III.",
+        "body": "When the delivery arrives, one can is missing. Imran checks the refund against the receipt and records the final cost in Firefly III.",
         "chips": [
           "Firefly III",
           "alternative to YNAB"
@@ -781,7 +769,7 @@
       },
       "popup": {
         "title": "A lullaby by the crib",
-        "body": "Imran’s favourite lullaby is a family recording. He puts Spotify aside and opens Navidrome. Upstairs by the crib, he plays it from Noor’s Core.",
+        "body": "Imran recorded a lullaby for Zara. By her crib, he puts Spotify aside and plays that family recording from the Core through Navidrome.",
         "chips": [
           "Navidrome",
           "alternative to Spotify"
@@ -813,8 +801,8 @@
         "side": "right"
       },
       "popup": {
-        "title": "Zara's blocks, month by month",
-        "body": "Imran adds this month's pictures to Zara's folder on the Core. In Foldergram he can see how much taller her block towers have grown.",
+        "title": "Imran revisits Zara's block towers",
+        "body": "Imran browses Zara’s existing monthly photo folders in Foldergram on the Core. He compares her block towers, a little taller each month.",
         "chips": [
           "Foldergram"
         ]
@@ -836,24 +824,25 @@
       },
       "popup": {
         "title": "A year by the lake",
-        "body": "Noor and Imran can replay the morning the swans came by. The clip is in the study with Zara's pictures."
+        "body": "The family replays the morning the swans came by. That saved clip and the baby’s pictures give them a moment together."
       }
     }
   ],
   "closing": {
-    "body": "What would you keep at home? Find a camera app in Companion Hub and check its price and privacy label.",
+    "body": "See the Companion Core that holds this family’s recordings and pictures. What would you keep at home?",
     "cta": {
       "label": "See Companion Core",
       "url": "https://ci.computer/core"
     }
   },
   "notes": [
-    "The study has no desk item in the spec (the Core's own walnut desk is the only one), so Noor's beats anchor on the core, the study bookshelf, the easel and the room.",
-    "The house has a tv-stand and a sofa in the Living Room, a breakfast bar (kitchen-island role), a crib and blocks in the Nursery, a telescope on the Lake Deck. The deck has no rail. No fireplace is told.",
-    "Both agents run OpenClaw (casting signature ci-openclaw). kitchen-pebble opens a grocer's website, so it carries the OpenClaw website note; Imran checks the basket and places the order himself.",
-    "garden-camera assumes the family owns an IP camera: it is not in the Core box and not in the 3D scene. Frigate faces the water, not people.",
-    "Pebble has Companion Memory connected, by Imran's choice; the first mention is ftue-pick (not a film beat). Sparrowhawk has no memory.",
-    "Zara is a baby: the one beat labelled hers (nursery-album) is told through Imran, because the validator wants a beat for every member under thirteen. Nap time is told in daylight, nobody is shown asleep.",
-    "Chapter order follows the walk: the study, the deck beside it, then the living room and kitchen, up the stair to the nursery."
+    "The Core's walnut desk is the study's only desk. Noor's anchors use the Core, bookshelf, easel and room. The easel shows a house painting; the service diagram is digital.",
+    "Existing props include the living room's TV stand and sofa, kitchen breakfast bar, nursery crib and blocks, and deck telescope. No rail or fireplace is described.",
+    "For each parent, the agent runs OpenClaw (casting signature ci-openclaw). kitchen-pebble keeps the website internet note. Imran reviews every basket item and places the order himself.",
+    "The family already owns the IP camera; it is not included with the Core. The static house omits it. The featured stop supplies a camera prop, and the opened demo supplies simulated swans. Noor identifies the birds.",
+    "Imran chooses Companion Memory for the agent in ftue-pick. Noor leaves memory off for the agent handling issue labels.",
+    "Imran operates Foldergram in nursery-album; Zara is the subject of the photos and block play. The unchanged member tag still gives Zara the actor badge; that ambiguity needs a separate implementation decision.",
+    "Imran already has digital monthly photo folders. study-weekend proposes a configured n8n workflow example for sorting existing photos. Keep the planned workflow distinct from his current Foldergram browsing.",
+    "The current setting is Lake Cabin; the planned Aurora assignment remains review-only. The walk follows the study, deck, living room, kitchen and nursery. Mom and Dad in setup copy are Noor and Imran, respectively."
   ]
 }

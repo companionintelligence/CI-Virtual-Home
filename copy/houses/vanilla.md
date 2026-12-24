@@ -4,7 +4,7 @@
 
 [Play tour](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=vanilla&family=mbatha) · [Family page](../pages/family-mbatha.md) · [Home page](../pages/homes-vanilla.md) · [App stories](#app-stories)
 
-23 stops · 5:05 estimated. Times include the camera move. The subject is the camera target. Dialogue is marked separately.
+23 stops · 5:04 estimated. Times include the camera move. The subject is the camera target. Dialogue is marked separately.
 
 Script source `content/families/mbatha.json`
 
@@ -19,24 +19,18 @@ Script source `content/families/mbatha.json`
 
 - **Work** ✎ grows and sells plants
 
-**Fern** · OpenClaw
+**Agent** · OpenClaw
 
 - **Job** ✎ Fills in courier and supplier web forms from Thandi’s notes.
-- **[Trait 1](../shared.md#warm-0f0aa408)** warm
-- **[Trait 2](../shared.md#patient-2295ff7a)** patient
-- **[Trait 3](../shared.md#careful-191c4152)** careful
 - **Limits** ✎ Prepares only. Thandi checks each form and sends it herself.
 
 ### Sipho · 46 · partner
 
 - **Work** ✎ backend engineer
 
-**Acorn** · OpenClaw
+**Agent** · OpenClaw
 
 - **Job** ✎ Opens courier tracking pages and lists the late parcels for Sipho.
-- **[Trait 1](../shared.md#curious-a9e7a8af)** curious
-- **[Trait 2](../shared.md#gentle-dca13388)** gentle
-- **[Trait 3](../shared.md#bright-a87b3e34)** bright
 - **Limits** ✎ Lists only. Sipho reads each list and writes any email himself.
 
 ## Tour script
@@ -94,10 +88,10 @@ Script source `content/families/mbatha.json`
 
 `ftue-hello` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=vanilla&family=mbatha&beat=ftue-hello) · Camera on core · Caption at 0:59 · Film cut
 
-- **Headline** ✎ Fern says hello
-- **Caption** ✎ At the library desk, Thandi greets her new agent, Fern. The reply comes from the Core beside her.
+- **Headline** ✎ Thandi tries her agent
+- **Caption** ✎ At the library desk, Thandi greets the agent she has chosen. The reply comes from the Companion Core beside her.
 - **[Chip 1](../shared.md#openclaw-webcli-4ada925d)** OpenClaw WebCLI
-- **Dialogue · Fern** ✎ Hello, Thandi. I am Fern. Where shall we begin?
+- **Dialogue · Agent** ✎ Hello. What would you like help with?
 
 ### Chapter 2
 
@@ -121,21 +115,21 @@ Script source `content/families/mbatha.json`
 - **[Chip 1](../shared.md#planka-d750bbf1)** Planka
 - **[Chip 2](../shared.md#alternative-to-trello-53846213)** alternative to Trello
 
-#### 09 · Sipho · 1:38–1:58
+#### 09 · Sipho · 1:38–1:54
 
-`lib-late` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=vanilla&family=mbatha&beat=lib-late) · Camera on room · Caption at 1:42 · Arrives at 1:42 · Office
+`lib-late` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=vanilla&family=mbatha&beat=lib-late) · Camera on room · Caption at 1:39 · Arrives at 1:40 · Office
 
-- **Headline** ✎ Acorn finds the late parcels
-- **Caption** ✎ Sipho keeps tracking numbers in Baserow. Acorn checks the numbers against the courier’s tracking pages in its browser. Sipho reads the list and decides who gets an email.
+- **Headline** ✎ Sipho checks the late parcels
+- **Caption** ✎ Sipho gives his agent tracking numbers from Baserow. It checks the courier’s website for delays. He reads the results and decides which customers need an email.
 - **[Note](../shared.md#openclaw-reaches-websites-over-your-ho-782b6097)** OpenClaw reaches websites over your home internet.
 - **[Chip 1](../shared.md#baserow-5fe5c882)** Baserow
 - **[Chip 2](../shared.md#openclaw-webcli-4ada925d)** OpenClaw WebCLI
 - **[Chip 3](../shared.md#alternative-to-airtable-c1af3c42)** alternative to Airtable
-- **Dialogue · Acorn** ✎ Here are the late parcels. Please read the list before you write.
+- **Dialogue · Agent** ✎ Here are the tracking results. Please check them before writing.
 
-#### 10 · Sipho · 1:58–2:10
+#### 10 · Sipho · 1:54–2:04
 
-`lib-crm` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=vanilla&family=mbatha&beat=lib-crm) · Camera on room · Caption at 2:01 · Arrives at 2:01 · Office
+`lib-crm` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=vanilla&family=mbatha&beat=lib-crm) · Camera on room · Caption at 1:55 · Arrives at 1:55 · Office
 
 - **Headline** ✎ A delivery address for Thandi
 - **Caption** ✎ Sipho’s script adds each new buyer to Twenty on the Core. Before a delivery, Thandi looks up the address in their customer list.
@@ -146,58 +140,59 @@ Script source `content/families/mbatha.json`
 
 - **Chapter title** ✎ Thandi in the greenhouse
 
-#### 11 · Thandi · 2:10–2:21
+#### 11 · Thandi · 2:04–2:15
 
-`green-journal` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=vanilla&family=mbatha&beat=green-journal) · Camera on room · Caption at 2:13 · Arrives at 2:14 · Living · Film cut
+`green-journal` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=vanilla&family=mbatha&beat=green-journal) · Camera on room · Caption at 2:08 · Arrives at 2:08 · Living · Film cut
 
 - **Headline** ✎ Thandi repots the jade plant
 - **Caption** ✎ Thandi repots a jade plant in the greenhouse. She adds a photo and the date to its care history in HortusFox.
 - **[Chip 1](../shared.md#hortusfox-eccaa0ab)** HortusFox
 
-#### 12 · Sipho · 2:21–2:33
+#### 12 · Sipho · 2:15–2:28
 
-`green-buyer` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=vanilla&family=mbatha&beat=green-buyer) · Camera on room · Caption at 2:23 · Arrives at 2:23 · Living
+`green-buyer` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=vanilla&family=mbatha&beat=green-buyer) · Camera on room · Caption at 2:17 · Arrives at 2:17 · Living
 
 - **Headline** ✎ A promise to the garden centre
 - **Caption** ✎ With soil on her hands, Thandi asks Sipho to note her promise to the garden centre. He adds two trays of aloes to Monday’s delivery checklist in Jotty.
 - **[Chip 1](../shared.md#jotty-715d6249)** Jotty
 - **[Chip 2](../shared.md#alternative-to-todoist-1aaf6431)** alternative to Todoist
 
-#### 13 · Thandi · 2:33–2:43
+#### 13 · Thandi · 2:28–2:40
 
-`green-lamps` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=vanilla&family=mbatha&beat=green-lamps) · Camera on room · Caption at 2:34 · Arrives at 2:35 · Living
+`green-lamps` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=vanilla&family=mbatha&beat=green-lamps) · Camera on room · Caption at 2:29 · Arrives at 2:29 · Living
 
 - **Headline** ✎ The greenhouse lights come on early
-- **Caption** ✎ Thandi schedules the greenhouse lights in Home Assistant on the Core. They come on before customers arrive and switch off at closing.
+- **Caption** ✎ Thandi sets an opening-hours schedule in Home Assistant for her connected greenhouse lights. They come on before customers arrive and switch off at closing.
+- **Note** ✎ Requires compatible connected lights and a configured schedule and timezone.
 - **[Chip 1](../shared.md#home-assistant-2a366abb)** Home Assistant
 - **[Chip 2](../shared.md#alternative-to-google-home-ce8c64e4)** alternative to Google Home
 
-#### 14 · Thandi · 2:43–2:59
+#### 14 · Thandi · 2:40–2:56
 
-`green-courier` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=vanilla&family=mbatha&beat=green-courier) · Camera on room · Caption at 2:44 · Arrives at 2:44 · Living
+`green-courier` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=vanilla&family=mbatha&beat=green-courier) · Camera on room · Caption at 2:41 · Arrives at 2:41 · Living
 
-- **Headline** ✎ Fern readies the courier booking
-- **Caption** ✎ At the console table, Thandi wraps aloes for Monday’s wholesale order. Fern fills in the courier’s booking form, and Thandi checks the slot and sends it herself.
+- **Headline** ✎ Thandi checks the courier booking
+- **Caption** ✎ Thandi supplies Monday’s booking details from her notes. Her agent fills in the courier’s form while she packs aloes. She checks the slot and submits it herself.
 - **[Note](../shared.md#openclaw-reaches-websites-over-your-ho-782b6097)** OpenClaw reaches websites over your home internet.
 - **[Chip 1](../shared.md#openclaw-webcli-4ada925d)** OpenClaw WebCLI
-- **Dialogue · Fern** ✎ Here is the booking, filled in. Please check the slot first.
+- **Dialogue · Agent** ✎ Here is the booking, filled in. Please check the slot first.
 
 ### Chapter 4
 
 - **[Chapter title](../shared.md#the-living-room-82bbccbc)** The living room
 
-#### 15 · Sipho · 2:59–3:28
+#### 15 · Sipho · 2:56–3:25
 
-`living-week` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=vanilla&family=mbatha&beat=living-week) · Camera on modular sectional · Caption at 3:19 · Arrives at 3:20
+`living-week` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=vanilla&family=mbatha&beat=living-week) · Camera on modular sectional · Caption at 3:16 · Arrives at 3:17
 
 - **Headline** ✎ Thandi and Sipho split market jobs
 - **Caption** ✎ On the sectional, Sipho splits Saturday’s market jobs with Thandi in Vikunja. She takes the crates and labels. He takes the stall table.
 - **[Chip 1](../shared.md#vikunja-7359a444)** Vikunja
 - **[Chip 2](../shared.md#alternative-to-asana-13a9ccb2)** alternative to Asana
 
-#### 16 · Thandi · 3:28–3:44
+#### 16 · Thandi · 3:25–3:41
 
-`living-film` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=vanilla&family=mbatha&beat=living-film) · Camera on wall tv · Caption at 3:35 · Arrives at 3:36
+`living-film` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=vanilla&family=mbatha&beat=living-film) · Camera on wall tv · Caption at 3:32 · Arrives at 3:33
 
 - **Headline** ✎ The greenhouse goes up again
 - **Caption** ✎ Thandi and Sipho watch their greenhouse take shape in a time-lapse. Jellyfin streams their own video from the Core to the TV.
@@ -208,18 +203,18 @@ Script source `content/families/mbatha.json`
 
 - **[Chapter title](../shared.md#the-dining-table-a0bfb51c)** The dining table
 
-#### 17 · Thandi · 3:44–3:55
+#### 17 · Thandi · 3:41–3:52
 
-`dining-books` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=vanilla&family=mbatha&beat=dining-books) · Camera on pedestal dining table · Caption at 3:46 · Arrives at 3:47 · Film cut
+`dining-books` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=vanilla&family=mbatha&beat=dining-books) · Camera on pedestal dining table · Caption at 3:43 · Arrives at 3:44 · Film cut
 
 - **Headline** ✎ Thandi invoices the garden centre
 - **Caption** ✎ Thandi used to enter Saturday’s takings in QuickBooks. At the dining table she opens Akaunting on her Core and writes the garden centre’s invoice.
 - **[Chip 1](../shared.md#akaunting-37444b68)** Akaunting
 - **[Chip 2](../shared.md#alternative-to-quickbooks-0b31ffdc)** alternative to QuickBooks
 
-#### 18 · Sipho · 3:55–4:08
+#### 18 · Sipho · 3:52–4:05
 
-`dining-photos` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=vanilla&family=mbatha&beat=dining-photos) · Camera on pedestal dining table · Caption at 3:57 · Arrives at 3:57
+`dining-photos` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=vanilla&family=mbatha&beat=dining-photos) · Camera on pedestal dining table · Caption at 3:54 · Arrives at 3:54
 
 - **Headline** ✎ Sipho picks the lead pictures
 - **Caption** ✎ At the dining table, Sipho picks a lead picture for each plant page. Thandi’s plant photos back up to Immich, so the originals stay in a library at home.
@@ -230,21 +225,22 @@ Script source `content/families/mbatha.json`
 
 - **[Chapter title](../shared.md#the-kitchen-c1fe1d9c)** The kitchen
 
-#### 19 · Sipho · 4:08–4:21
+#### 19 · Sipho · 4:05–4:18
 
-`kitchen-meals` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=vanilla&family=mbatha&beat=kitchen-meals) · Camera on breakfast bar · Caption at 4:11 · Arrives at 4:12
+`kitchen-meals` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=vanilla&family=mbatha&beat=kitchen-meals) · Camera on breakfast bar · Caption at 4:08 · Arrives at 4:09
 
 - **Headline** ✎ Thursday’s lunch starts with chives
 - **Caption** ✎ Chives from the greenhouse sit on the breakfast bar. Sipho picks a soup recipe in Grocy for Thursday’s lunch and adds potatoes to the shared list.
 - **[Chip 1](../shared.md#grocy-7a4e73fc)** Grocy
 - **[Chip 2](../shared.md#alternative-to-anylist-ac1d2f41)** alternative to AnyList
 
-#### 20 · Thandi · 4:21–4:31
+#### 20 · Thandi · 4:18–4:31
 
-`kitchen-ping` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=vanilla&family=mbatha&beat=kitchen-ping) · Camera on range · Caption at 4:23 · Arrives at 4:24
+`kitchen-ping` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=vanilla&family=mbatha&beat=kitchen-ping) · Camera on range · Caption at 4:20 · Arrives at 4:21
 
 - **Headline** ✎ An order arrives while Thandi cooks
-- **Caption** ✎ A pot simmers on the range. Thandi’s phone buzzes. Sipho’s n8n workflow sends new order alerts through ntfy on the Core.
+- **Caption** ✎ Thandi cooks while an order alert reaches her subscribed phone. Sipho’s configured n8n workflow connects shop orders to ntfy on the Core.
+- **Note** ✎ Requires a shop trigger and ntfy subscription. Delivery depends on phone and route.
 - **[Chip 1](../shared.md#n8n-636396f0)** n8n
 - **[Chip 2](../shared.md#ntfy-1d8ada3e)** ntfy
 - **[Chip 3](../shared.md#alternative-to-zapier-e076ea1f)** alternative to Zapier
@@ -255,19 +251,20 @@ Script source `content/families/mbatha.json`
 
 #### 21 · Thandi · 4:31–4:42
 
-`garden-beds` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=vanilla&family=mbatha&beat=garden-beds) · Camera on flowers · Caption at 4:32
+`garden-beds` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=vanilla&family=mbatha&beat=garden-beds) · Camera on flowers · Caption at 4:31
 
 - **Headline** ✎ Thandi cuts back the lavender
 - **Caption** ✎ Thandi prunes the lavender beside the pool. In her Logseq journal she records how far she cut it back so she can check next autumn.
 - **[Chip 1](../shared.md#logseq-56b4324f)** Logseq
 - **[Chip 2](../shared.md#alternative-to-notion-a122890a)** alternative to Notion
 
-#### 22 · Sipho · 4:42–4:57
+#### 22 · Sipho · 4:42–4:56
 
 `garden-deck` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=vanilla&family=mbatha&beat=garden-deck) · Camera on loungers · Caption at 4:48 · Arrives at 4:48
 
 - **Headline** ✎ Why is the stock count off?
-- **Caption** ✎ On a lounger, Sipho checks stock figures in JupyterLab. He asks a local model through Open WebUI. By default, the question stays on the Core.
+- **Caption** ✎ Sipho pastes stock figures from JupyterLab into Open WebUI, using a model running on the Core. He checks its explanation against his notebook.
+- **Note** ✎ Uses their configured local model. Hosted providers have different data routes.
 - **[Chip 1](../shared.md#open-webui-771dded9)** Open WebUI
 - **[Chip 2](../shared.md#jupyterlab-52187420)** JupyterLab
 - **[Chip 3](../shared.md#alternative-to-chatgpt-b513be6c)** alternative to ChatGPT
@@ -276,16 +273,16 @@ Script source `content/families/mbatha.json`
 
 - **[Chapter title](../shared.md#your-turn-f2d14573)** Your turn
 
-#### 23 · Family · 4:57–5:05
+#### 23 · Family · 4:56–5:04
 
-`outro-street` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=vanilla&family=mbatha&beat=outro-street) · Camera on street · Caption at 4:57 · Film cut
+`outro-street` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=vanilla&family=mbatha&beat=outro-street) · Camera on street · Caption at 4:56 · Film cut
 
 - **Headline** ✎ From the greenhouse to the shop
 - **Caption** ✎ The Companion Core in the library holds Thandi’s plant journal and invoices alongside Sipho’s shop code.
 
 ## Closing
 
-- **Closing line** ✎ Your customer list, invoices and plant notes can live on a Companion Core at home. Browse the Companion Hub store and pick your first apps.
+- **Closing line** ✎ See how Companion Core could keep your customer list, invoices and plant notes together at home.
 - **[Button](../shared.md#core-cta)** See Companion Core
 
 https://ci.computer/core
@@ -295,7 +292,7 @@ https://ci.computer/core
 - 0:00 · Stop 01 · Sipho carries the parcel in
 - 0:23 · Stop 02 · Thandi lifts the Core out
 - 0:33 · Stop 03 · Thandi switches on the Core
-- 0:41 · Stop 06 · Fern says hello
+- 0:41 · Stop 06 · Thandi tries her agent
 - 0:54 · Stop 07 · A postcode stalls an order
 - 1:08 · Stop 11 · Thandi repots the jade plant
 - 1:18 · Stop 17 · Thandi invoices the garden centre
@@ -311,6 +308,8 @@ Current short scripts from the tour. Previously rendered videos may have differe
 
 - **Hook** A postcode stalls an order
 - **Caption 1** The shop rejects a buyer’s postcode. Sipho pushes a fix to Gitea, which keeps the code and its history on the Core.
+- **[Caption 1 chip](../shared.md#gitea-94cb5764)** Gitea
+- **[Caption 1 chip](../shared.md#alternative-to-github-723cea80)** alternative to GitHub
 - **[Chip](../shared.md#gitea-94cb5764)** Gitea
 - **[Chip](../shared.md#alternative-to-github-723cea80)** alternative to GitHub
 - **[End card](../shared.md#buy-companion-core-93138143)** Buy Companion Core
@@ -328,6 +327,7 @@ ci.computer/core
 
 - **Hook** Thandi repots the jade plant
 - **Caption 1** Thandi repots a jade plant in the greenhouse. She adds a photo and the date to its care history in HortusFox.
+- **[Caption 1 chip](../shared.md#hortusfox-eccaa0ab)** HortusFox
 - **[Chip](../shared.md#hortusfox-eccaa0ab)** HortusFox
 - **[End card](../shared.md#download-companion-9135e363)** Download Companion
 
@@ -343,6 +343,8 @@ ci.computer/download
 
 - **Hook** Thandi invoices the garden centre
 - **Caption 1** Thandi used to enter Saturday’s takings in QuickBooks. At the dining table she opens Akaunting on her Core and writes the garden centre’s invoice.
+- **[Caption 1 chip](../shared.md#akaunting-37444b68)** Akaunting
+- **[Caption 1 chip](../shared.md#alternative-to-quickbooks-0b31ffdc)** alternative to QuickBooks
 - **[Chip](../shared.md#akaunting-37444b68)** Akaunting
 - **[Chip](../shared.md#alternative-to-quickbooks-0b31ffdc)** alternative to QuickBooks
 - **[End card](../shared.md#buy-companion-core-93138143)** Buy Companion Core
@@ -360,6 +362,8 @@ ci.computer/core
 
 - **Hook** Which pot fits this plant?
 - **Caption 1** From the club chair, Thandi adds pot sizes to the shop’s list of changes in Planka. Sipho moves her card to the top of the board.
+- **[Caption 1 chip](../shared.md#planka-d750bbf1)** Planka
+- **[Caption 1 chip](../shared.md#alternative-to-trello-53846213)** alternative to Trello
 - **[Chip](../shared.md#planka-d750bbf1)** Planka
 - **[Chip](../shared.md#alternative-to-trello-53846213)** alternative to Trello
 - **[End card](../shared.md#download-companion-9135e363)** Download Companion
@@ -373,10 +377,13 @@ ci.computer/download
 
 ### mbatha-scene-05-lib-late
 
-17.9s · lib-late
+17.1s · lib-late
 
-- **Hook** Acorn finds the late parcels
-- **Caption 1** Sipho keeps tracking numbers in Baserow. Acorn checks the numbers against the courier’s tracking pages in its browser. Sipho reads the list and decides who gets an email.
+- **Hook** Sipho checks the late parcels
+- **Caption 1** Sipho gives his agent tracking numbers from Baserow. It checks the courier’s website for delays. He reads the results and decides which customers need an email.
+- **[Note 1](../shared.md#openclaw-reaches-websites-over-your-ho-782b6097)** OpenClaw reaches websites over your home internet.
+- **[Caption 1 chip](../shared.md#baserow-5fe5c882)** Baserow
+- **[Caption 1 chip](../shared.md#alternative-to-airtable-c1af3c42)** alternative to Airtable
 - **[Chip](../shared.md#baserow-5fe5c882)** Baserow
 - **[Chip](../shared.md#alternative-to-airtable-c1af3c42)** alternative to Airtable
 - **[End card](../shared.md#buy-companion-core-93138143)** Buy Companion Core
@@ -395,6 +402,8 @@ ci.computer/core
 
 - **Hook** A delivery address for Thandi
 - **Caption 1** Sipho’s script adds each new buyer to Twenty on the Core. Before a delivery, Thandi looks up the address in their customer list.
+- **[Caption 1 chip](../shared.md#twenty-2d4cf62b)** Twenty
+- **[Caption 1 chip](../shared.md#alternative-to-salesforce-140ff872)** alternative to Salesforce
 - **[Chip](../shared.md#twenty-2d4cf62b)** Twenty
 - **[Chip](../shared.md#alternative-to-salesforce-140ff872)** alternative to Salesforce
 - **[End card](../shared.md#download-companion-9135e363)** Download Companion
@@ -412,6 +421,8 @@ ci.computer/download
 
 - **Hook** A promise to the garden centre
 - **Caption 1** With soil on her hands, Thandi asks Sipho to note her promise to the garden centre. He adds two trays of aloes to Monday’s delivery checklist in Jotty.
+- **[Caption 1 chip](../shared.md#jotty-715d6249)** Jotty
+- **[Caption 1 chip](../shared.md#alternative-to-todoist-1aaf6431)** alternative to Todoist
 - **[Chip](../shared.md#jotty-715d6249)** Jotty
 - **[Chip](../shared.md#alternative-to-todoist-1aaf6431)** alternative to Todoist
 - **[End card](../shared.md#buy-companion-core-93138143)** Buy Companion Core
@@ -425,10 +436,13 @@ ci.computer/core
 
 ### mbatha-scene-08-green-lamps
 
-15.5s · green-lamps
+16.3s · green-lamps
 
 - **Hook** The greenhouse lights come on early
-- **Caption 1** Thandi schedules the greenhouse lights in Home Assistant on the Core. They come on before customers arrive and switch off at closing.
+- **Caption 1** Thandi sets an opening-hours schedule in Home Assistant for her connected greenhouse lights. They come on before customers arrive and switch off at closing.
+- **Note 1** Requires compatible connected lights and a configured schedule and timezone.
+- **[Caption 1 chip](../shared.md#home-assistant-2a366abb)** Home Assistant
+- **[Caption 1 chip](../shared.md#alternative-to-google-home-ce8c64e4)** alternative to Google Home
 - **[Chip](../shared.md#home-assistant-2a366abb)** Home Assistant
 - **[Chip](../shared.md#alternative-to-google-home-ce8c64e4)** alternative to Google Home
 - **[End card](../shared.md#download-companion-9135e363)** Download Companion
@@ -444,8 +458,10 @@ ci.computer/download
 
 17.5s · green-courier
 
-- **Hook** Fern readies the courier booking
-- **Caption 1** At the console table, Thandi wraps aloes for Monday’s wholesale order. Fern fills in the courier’s booking form, and Thandi checks the slot and sends it herself.
+- **Hook** Thandi checks the courier booking
+- **Caption 1** Thandi supplies Monday’s booking details from her notes. Her agent fills in the courier’s form while she packs aloes. She checks the slot and submits it herself.
+- **[Note 1](../shared.md#openclaw-reaches-websites-over-your-ho-782b6097)** OpenClaw reaches websites over your home internet.
+- **[Caption 1 chip](../shared.md#openclaw-webcli-4ada925d)** OpenClaw WebCLI
 - **[Chip](../shared.md#openclaw-webcli-4ada925d)** OpenClaw WebCLI
 - **[End card](../shared.md#buy-companion-core-93138143)** Buy Companion Core
 
@@ -462,6 +478,8 @@ ci.computer/core
 
 - **Hook** Thandi and Sipho split market jobs
 - **Caption 1** On the sectional, Sipho splits Saturday’s market jobs with Thandi in Vikunja. She takes the crates and labels. He takes the stall table.
+- **[Caption 1 chip](../shared.md#vikunja-7359a444)** Vikunja
+- **[Caption 1 chip](../shared.md#alternative-to-asana-13a9ccb2)** alternative to Asana
 - **[Chip](../shared.md#vikunja-7359a444)** Vikunja
 - **[Chip](../shared.md#alternative-to-asana-13a9ccb2)** alternative to Asana
 - **[End card](../shared.md#download-companion-9135e363)** Download Companion

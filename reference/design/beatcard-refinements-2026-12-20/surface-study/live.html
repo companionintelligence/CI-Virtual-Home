@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Core and furniture · surface study</title><link rel="stylesheet" href="../canon/tokens.css"><link rel="stylesheet" href="../canon/site-system.css">
+<style>
+@font-face{font-family:Manrope;src:url(../assets/manrope.woff2);font-weight:200 800}*{box-sizing:border-box}[hidden]{display:none!important}html,body{margin:0;height:100%;overflow:hidden}body{background:var(--background);color:var(--foreground);font:var(--type-label)/1.4 var(--font-sans)}main{height:100svh;display:grid;grid-template-rows:minmax(0,1fr) auto}#stage{min-height:0;position:relative}canvas{display:block;width:100%;height:100%;touch-action:none}#status{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}#status[hidden]{display:none}.tools{padding:8px 12px max(8px,env(safe-area-inset-bottom));display:flex;align-items:start;justify-content:center;gap:8px 16px;flex-wrap:wrap}.group{display:flex;gap:4px;flex-wrap:wrap;align-items:start}button,select,input{font:inherit}.ci-btn{min-height:44px!important;padding:8px 10px!important}button[aria-pressed=true]{background:var(--primary)!important;color:var(--primary-foreground)!important}.settings{max-width:900px;margin:auto;padding:0 12px 8px}.settings summary{min-height:32px;cursor:pointer;color:var(--link)}.fields{display:grid;grid-template-columns:repeat(5,minmax(90px,1fr));gap:12px;margin-top:8px}.fields label{display:grid;gap:4px}.fields input{width:100%;min-height:32px;background:var(--card);color:var(--foreground);border:1px solid var(--hairline);padding:4px 6px}.settings[hidden]{display:none}a{color:var(--link)}.run{max-width:900px;margin:auto;padding:0 12px 8px}output{display:block;white-space:pre-wrap}.link{padding:12px 4px}.foot{background:var(--background)}@media(max-width:650px){.tools{gap:6px 12px}.fields{grid-template-columns:repeat(2,minmax(90px,1fr))}.link{display:none}}
+</style><script type="importmap">{"imports":{"three":"../site/assets/vendor/three/three.module.min.js","three/addons/":"../site/assets/vendor/three/"}}</script></head><body>
+<main><div id="stage"><p id="status">Loading the study…</p></div><div class="foot">
+<div class="tools" role="toolbar" aria-label="Surface study controls">
+<div class="group" aria-label="Subject"><button class="ci-btn ci-btn--sm ci-btn--ghost" data-subject="core">Core</button><button class="ci-btn ci-btn--sm ci-btn--ghost" data-subject="table">Table</button><button class="ci-btn ci-btn--sm ci-btn--ghost" data-subject="chair">Chair</button></div>
+<div class="group" aria-label="Treatment"><button class="ci-btn ci-btn--sm ci-btn--ghost" data-version="before">Before</button><button class="ci-btn ci-btn--sm ci-btn--ghost" data-version="after">After</button></div>
+<div class="group" aria-label="View"><button class="ci-btn ci-btn--sm ci-btn--ghost" data-view="hero">Full view</button><button class="ci-btn ci-btn--sm ci-btn--ghost" data-view="detail">Detail</button></div>
+<div class="group" id="finishes"><button class="ci-btn ci-btn--sm ci-btn--ghost" data-finish="chalk">Chalk</button><button class="ci-btn ci-btn--sm ci-btn--ghost" data-finish="charcoal">Charcoal</button></div>
+<a class="link" href="index.html">Renders and performance</a></div>
+<details class="settings" id="settings"><summary>Core coating parameters</summary><div class="fields">
+<label>Seed<input name="seed" type="number" value="1729" step="1"></label><label>Grain size, mm<input name="grainSizeMm" type="number" value="0.35" min="0.12" max="3" step="0.05"></label><label>Normal strength<input name="normalStrength" type="number" value="0.3" min="0" max="1" step="0.05"></label><label>Roughness variation<input name="roughnessVariation" type="number" value="0.045" min="0" max="0.15" step="0.005"></label><label>Tile size, mm<input name="tileSizeMm" type="number" value="12" min="4" max="40" step="1"></label></div></details>
+<details class="run"><summary>Measure on this device</summary><button class="ci-btn ci-btn--sm ci-btn--ghost" id="measure">Run a short before/after comparison</button><output id="measure-result"></output></details>
+</div></main><script>
+// Opening a review file directly gives it an opaque file:// origin. The 3D
+// modules and fetched models need HTTP, so use the running local review server.
+if(location.protocol==='file:'){
+ const preview=new URL('http://127.0.0.1:8937/surface-study/live.html');
+ preview.search=location.search;preview.hash=location.hash;
+ document.querySelector('#status').textContent='Opening the local preview…';
+ location.replace(preview.href);
+}else{
+ import('./study.js').catch(error=>{
+  document.documentElement.dataset.error=error.message||String(error);
+  const status=document.querySelector('#status');status.hidden=false;
+  status.textContent='Unable to start the 3D study. ';
+  const link=document.createElement('a');link.href='index.html';link.textContent='View the before/after renders';
+  status.append(link);status.style.pointerEvents='auto';
+  console.error('Surface study startup:',error);
+ });
+}
+</script></body></html>

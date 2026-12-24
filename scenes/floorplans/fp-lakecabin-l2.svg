@@ -124,6 +124,9 @@
 <g class="item item-floor-lamp">
 <rect class="item" x="1169.9" y="407.97" width="29.79" height="29.79" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
+<g class="item item-wall-art">
+<rect class="item" x="1185.39" y="507.52" width="29.79" height="36.74" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+</g>
 <g class="item item-lounge-chair">
 <polygon class="item" points="1164.16,382.12 1136.17,392.3 1125.98,364.31 1153.98,354.12" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
@@ -139,7 +142,7 @@
 <text x="792.55" y="446.72" fill="#a4c2db" font-family="'Space Grotesk', monospace" font-size="7.5" font-weight="700" text-anchor="middle">FIRE</text>
 </g>
 <g class="item item-sideboard">
-<rect class="item" x="693.25" y="425.35" width="59.58" height="29.79" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+<rect class="item" x="693.25" y="429.32" width="59.58" height="29.79" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-bird-of-paradise">
 <rect class="item" x="800" y="477.48" width="29.79" height="29.79" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
@@ -151,25 +154,25 @@
 <rect class="item" x="894.34" y="658.7" width="29.79" height="29.79" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-console-table">
-<rect class="item" x="842.2" y="680.05" width="44.69" height="29.79" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+<rect class="item" x="842.2" y="677.57" width="44.69" height="29.79" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-canvas-art">
-<rect class="item" x="847.17" y="685.02" width="34.76" height="29.79" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+<rect class="item" x="821.25" y="664.91" width="29.79" height="34.76" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-bathtub">
-<rect class="item" x="688.29" y="668.63" width="79.44" height="29.79" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+<rect class="item" x="690.27" y="664.17" width="79.44" height="29.79" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-shower-cubicle">
-<rect class="item" x="790.07" y="661.19" width="39.72" height="39.72" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+<rect class="item" x="786.1" y="660.19" width="39.72" height="39.72" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-pedestal-sink">
-<rect class="item" x="757.8" y="600.12" width="29.79" height="29.79" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+<rect class="item" x="757.8" y="602.6" width="29.79" height="29.79" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-toilet">
-<rect class="item" x="698.22" y="605.08" width="29.79" height="29.79" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+<rect class="item" x="698.22" y="609.55" width="29.79" height="29.79" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-towel-ladder">
-<rect class="item" x="725.52" y="594.16" width="29.79" height="29.79" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+<rect class="item" x="725.52" y="599.12" width="29.79" height="29.79" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-patterned-rug">
 <rect class="item" x="462.37" y="524.65" width="94.34" height="94.34" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
@@ -194,7 +197,7 @@
 <polygon class="item" points="464.09,675.05 436.09,685.24 425.91,657.25 453.9,647.06" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-teddy-bear">
-<rect class="item" x="430.1" y="651.26" width="29.79" height="29.79" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+<polygon class="item" points="464.09,675.05 436.09,685.24 425.91,657.25 453.9,647.06" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-teddy-bear">
 <rect class="item" x="430.1" y="445.21" width="29.79" height="29.79" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
@@ -203,7 +206,7 @@
 <rect class="item" x="452.44" y="435.28" width="29.79" height="29.79" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-chest-of-drawers">
-<rect class="item" x="410.24" y="527.13" width="29.79" height="29.79" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+<rect class="item" x="417.44" y="527.13" width="29.79" height="29.79" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-floor-lamp">
 <rect class="item" x="596.43" y="673.6" width="29.79" height="29.79" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
@@ -215,7 +218,7 @@
 <polygon class="item" points="624.23,497.83 598.43,482.93 613.32,457.13 639.12,472.03" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-canvas-art">
-<rect class="item" x="404.78" y="594.16" width="29.79" height="24.83" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+<rect class="item" x="404.68" y="630.65" width="29.79" height="24.83" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 </g>
 

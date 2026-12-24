@@ -17,24 +17,18 @@ Script source `content/families-retired/whitlock-mensah.json`
 
 - **Work** landscape designer and owner
 
-**Efua** · Hermes
+**Agent** · Hermes
 
 - **Job** Drafts quotes and client emails from the site notes Kwame texts it.
-- **[Trait 1](../shared.md#warm-0f0aa408)** warm
-- **[Trait 2](../shared.md#patient-2295ff7a)** patient
-- **Trait 3** sharp
 - **Limits** Drafts only. Kwame reads and sends every quote.
 
 ### Imogen · 44 · partner
 
 - **Work** violin teacher
 
-**Corin** · OpenClaw
+**Agent** · OpenClaw
 
 - **Job** Opens AudioMass in its own browser and trims the practice recording Imogen names.
-- **[Trait 1](../shared.md#quick-22c72aa8)** quick
-- **[Trait 2](../shared.md#wry-bd01051d)** wry
-- **[Trait 3](../shared.md#bright-a87b3e34)** bright
 - **Limits** Trims a copy. Imogen keeps the original.
 
 ## Tour script
@@ -94,7 +88,7 @@ Script source `content/families-retired/whitlock-mensah.json`
 - **Headline** Efua says good morning
 - **Caption** Kwame texts the agent he named Efua. She answers before the coffee cools, and the Core is running.
 - **[Note](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
-- **Dialogue · Efua** Morning, Kwame. I am Efua. What is first?
+- **Dialogue · Agent** Morning, Kwame. I am Efua. What is first?
 
 ### Chapter 2
 
@@ -167,7 +161,7 @@ Script source `content/families-retired/whitlock-mensah.json`
 
 - **Headline** Efua drafts the quote
 - **Caption** Kwame texts Efua the site measurements. Efua drafts the quote. Kwame checks every line and sends it himself.
-- **Dialogue · Efua** Here is the draft quote. Please check each line.
+- **Dialogue · Agent** Here is the draft quote. Please check each line.
 
 #### 14 · Kwame
 
@@ -226,7 +220,7 @@ Script source `content/families-retired/whitlock-mensah.json`
 - **Caption** Imogen names her latest practice recording. Corin opens AudioMass in its own browser and trims the silence from a copy. Imogen keeps the original.
 - **[Chip 1](../shared.md#audiomass-1ea23e04)** AudioMass
 - **[Chip 2](../shared.md#replaces-adobe-audition-dfd3f409)** replaces Adobe Audition
-- **Dialogue · Corin** The copy is trimmed. The original is where you left it.
+- **Dialogue · Agent** The copy is trimmed. The original is where you left it.
 
 #### 20 · Imogen
 

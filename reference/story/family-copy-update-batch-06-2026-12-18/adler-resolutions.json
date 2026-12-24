@@ -1,0 +1,114 @@
+{
+  "family": "adler",
+  "resolutions": [
+    {
+      "id": "adler-01",
+      "status": "metadata-corrected",
+      "change": "Removed both companion name/personality keys and all persona references in titles, bodies, the self-introduction and author notes. Preserved operational jobs/limits, runtime/voice/memory, human/product names, attribution and the stable landing-lupin ID.",
+      "evidence": [
+        "members[0].companion",
+        "members[1].companion",
+        "beats[id=ftue-hello].popup",
+        "beats[id=ftue-hello].say.text",
+        "beats[id=ruth-draft].popup",
+        "beats[id=landing-lupin].popup",
+        "notes[2]",
+        "notes[3]"
+      ]
+    },
+    {
+      "id": "adler-02",
+      "status": "claim-scoped",
+      "change": "Noam now configures a workflow that creates a Nextcloud project folder when Ruth submits a brief with the client name. A concise note scopes its brief-submission trigger and authorized Nextcloud access; no browser-opening or new app/control is claimed.",
+      "evidence": [
+        "beats[id=ruth-flow].popup.body",
+        "beats[id=ruth-flow].popup.note"
+      ]
+    },
+    {
+      "id": "adler-03",
+      "status": "claim-scoped",
+      "change": "Replaced the inherited all-data-on-Core claim with the configured brief-to-project-folder task.",
+      "evidence": [
+        "beats[id=ruth-flow].capability"
+      ]
+    },
+    {
+      "id": "adler-04",
+      "status": "claim-scoped",
+      "change": "Kept the weather-page motivation and known-domain/client DNS scope. Added a compatible router/forwarder route note and author verification of published DNS port 8053 and a client query; no router or application was configured.",
+      "evidence": [
+        "beats[id=living-dns].popup.note",
+        "notes[5]"
+      ]
+    },
+    {
+      "id": "adler-05",
+      "status": "copy-updated",
+      "change": "Closing invites exploring Companion Core for client files and parts lists at home, matching the unchanged hardware button and destination. Preserved the bakery/rover outro and engine-managed signoff.",
+      "evidence": [
+        "closing.body",
+        "closing.cta",
+        "beats[id=outro-street].popup"
+      ]
+    },
+    {
+      "id": "B6-SH-01",
+      "status": "metadata-corrected",
+      "change": "Applied shared identity removal across metadata, visible copy, dialogue and hidden notes while preserving actual product names, cast identity and operational limits.",
+      "evidence": [
+        "members[0].companion",
+        "members[1].companion",
+        "beats[id=ftue-hello].say.text",
+        "beats[id=ruth-draft].popup.body",
+        "beats[id=landing-lupin].popup.body",
+        "notes[2]",
+        "notes[3]"
+      ]
+    },
+    {
+      "id": "B6-SH-02",
+      "status": "claim-scoped",
+      "change": "Clarified supplied client-name input and the configured folder trigger/access, kept human reading/sending/ordering, removed blanket locality language and scoped DNS routing. No new apps, services, APIs, panels or controls were added.",
+      "evidence": [
+        "beats[id=ruth-flow].capability",
+        "beats[id=ruth-flow].popup",
+        "beats[id=ruth-draft].popup.body",
+        "beats[id=landing-lupin].popup.body",
+        "beats[id=living-dns].popup.note"
+      ]
+    },
+    {
+      "id": "B6-SH-03",
+      "status": "copy-updated",
+      "change": "Aligned the closing invitation with the existing See Companion Core hardware CTA without changing its exact label or URL.",
+      "evidence": [
+        "closing.body",
+        "closing.cta"
+      ]
+    },
+    {
+      "id": "B6-SH-04",
+      "status": "copy-updated",
+      "change": "Preserved warm named first-run/outro participation and all existing scene/interaction structure. Setup boundaries are copy scopes rather than assertions that captions, stills or derived scripts prove working apps or approved media.",
+      "evidence": [
+        "beats[id=ftue-unbox].popup.body",
+        "beats[id=ftue-plug-in].popup.body",
+        "beats[id=outro-street].popup.body",
+        "beats[id=ruth-flow].popup.note",
+        "beats[id=living-dns].popup.note",
+        "notes"
+      ]
+    }
+  ],
+  "notes": [
+    "pnpm run story:validate -- adler passed: 24 beats, zero errors, zero review findings and zero warnings; 182 spoken film words, within the requested 215-word limit and 205-word target.",
+    "Protected source structure compared against /tmp/ci-batch06-copy-before.json. House/slug/fictional, cast identities/ages/roles/work/archetypes, chapter/beat order and IDs, attribution, apps/replaces/with/service, anchors/cameras/emphasis, film flags, phone headers/rows, chips and CTA label/URL are unchanged. No detail panels or controls added. Original installation/chat/website disclosure notes remain exact.",
+    "The n8n brief-submission trigger, client-folder naming rule, Nextcloud credentials, network route and actual execution remain Verify. The native folder feature is supported; no workflow was configured or run and no telemetry or outbound-data setting was verified.",
+    "Pi-hole’s published DNS endpoint, router/forwarder compatibility and a client query remain Verify. No router/DNS configuration was changed, no domain blocking was tested and no every-banner or safety guarantee is made.",
+    "Local-model route/availability, messaging credentials, supplier-form compatibility, authentication and actual approval enforcement remain untested. Ruth still supplies the new date and reads/sends; Noam supplies parts and checks/places the order himself.",
+    "Parent owns all ten derived scene plans, both ads, film timing, bakes/manifests, shared exports, Desktop material and rendered media. Source text and on-card notes are ready for propagation; no shared file, package, geometry, capture or media was edited here.",
+    "The source and this resolution JSON are final and frozen after validation. Script validation is not proof of installed apps, household equipment, geometry, speech/audio/video or release readiness.",
+    "Parent final wording keeps Ruth’s supplied-date/check/send sequence without an unverified model-location assertion, or narrows the driveway purpose to review alerts rather than all recordings, as applicable. Protected metadata is unchanged."
+  ]
+}

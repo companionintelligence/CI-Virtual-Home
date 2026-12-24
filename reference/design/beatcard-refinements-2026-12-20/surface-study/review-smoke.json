@@ -1,0 +1,86 @@
+{
+  "status": "passed",
+  "rows": [
+    {
+      "profile": "desktop",
+      "layout": {
+        "width": 1440,
+        "scroll": 1440,
+        "images": 28,
+        "links": [
+          "http://127.0.0.1:8937/surface-study/renders/desktop-core-before-hero.png",
+          "http://127.0.0.1:8937/surface-study/renders/desktop-core-after-hero.png",
+          "http://127.0.0.1:8937/surface-study/renders/desktop-core-before-detail.png",
+          "http://127.0.0.1:8937/surface-study/renders/desktop-core-after-detail.png",
+          "http://127.0.0.1:8937/surface-study/renders/mobile-core-before-hero.png",
+          "http://127.0.0.1:8937/surface-study/renders/mobile-core-after-hero.png",
+          "http://127.0.0.1:8937/surface-study/renders/mobile-core-before-detail.png",
+          "http://127.0.0.1:8937/surface-study/renders/mobile-core-after-detail.png",
+          "http://127.0.0.1:8937/surface-study/renders/desktop-core-before-charcoal-detail.png",
+          "http://127.0.0.1:8937/surface-study/renders/desktop-core-after-charcoal-detail.png",
+          "http://127.0.0.1:8937/surface-study/renders/mobile-core-before-charcoal-detail.png",
+          "http://127.0.0.1:8937/surface-study/renders/mobile-core-after-charcoal-detail.png",
+          "http://127.0.0.1:8937/surface-study/renders/desktop-table-before-hero.png",
+          "http://127.0.0.1:8937/surface-study/renders/desktop-table-after-hero.png",
+          "http://127.0.0.1:8937/surface-study/renders/desktop-table-before-detail.png",
+          "http://127.0.0.1:8937/surface-study/renders/desktop-table-after-detail.png",
+          "http://127.0.0.1:8937/surface-study/renders/mobile-table-before-hero.png",
+          "http://127.0.0.1:8937/surface-study/renders/mobile-table-after-hero.png",
+          "http://127.0.0.1:8937/surface-study/renders/mobile-table-before-detail.png",
+          "http://127.0.0.1:8937/surface-study/renders/mobile-table-after-detail.png",
+          "http://127.0.0.1:8937/surface-study/renders/desktop-chair-before-hero.png",
+          "http://127.0.0.1:8937/surface-study/renders/desktop-chair-after-hero.png",
+          "http://127.0.0.1:8937/surface-study/renders/desktop-chair-before-detail.png",
+          "http://127.0.0.1:8937/surface-study/renders/desktop-chair-after-detail.png",
+          "http://127.0.0.1:8937/surface-study/renders/mobile-chair-before-hero.png",
+          "http://127.0.0.1:8937/surface-study/renders/mobile-chair-after-hero.png",
+          "http://127.0.0.1:8937/surface-study/renders/mobile-chair-before-detail.png",
+          "http://127.0.0.1:8937/surface-study/renders/mobile-chair-after-detail.png"
+        ]
+      },
+      "parametersWork": true,
+      "tableAndChairButtonsWork": true
+    },
+    {
+      "profile": "mobile",
+      "layout": {
+        "width": 390,
+        "scroll": 390,
+        "images": 28,
+        "links": [
+          "http://127.0.0.1:8937/surface-study/renders/desktop-core-before-hero.png",
+          "http://127.0.0.1:8937/surface-study/renders/desktop-core-after-hero.png",
+          "http://127.0.0.1:8937/surface-study/renders/desktop-core-before-detail.png",
+          "http://127.0.0.1:8937/surface-study/renders/desktop-core-after-detail.png",
+          "http://127.0.0.1:8937/surface-study/renders/mobile-core-before-hero.png",
+          "http://127.0.0.1:8937/surface-study/renders/mobile-core-after-hero.png",
+          "http://127.0.0.1:8937/surface-study/renders/mobile-core-before-detail.png",
+          "http://127.0.0.1:8937/surface-study/renders/mobile-core-after-detail.png",
+          "http://127.0.0.1:8937/surface-study/renders/desktop-core-before-charcoal-detail.png",
+          "http://127.0.0.1:8937/surface-study/renders/desktop-core-after-charcoal-detail.png",
+          "http://127.0.0.1:8937/surface-study/renders/mobile-core-before-charcoal-detail.png",
+          "http://127.0.0.1:8937/surface-study/renders/mobile-core-after-charcoal-detail.png",
+          "http://127.0.0.1:8937/surface-study/renders/desktop-table-before-hero.png",
+          "http://127.0.0.1:8937/surface-study/renders/desktop-table-after-hero.png",
+          "http://127.0.0.1:8937/surface-study/renders/desktop-table-before-detail.png",
+          "http://127.0.0.1:8937/surface-study/renders/desktop-table-after-detail.png",
+          "http://127.0.0.1:8937/surface-study/renders/mobile-table-before-hero.png",
+          "http://127.0.0.1:8937/surface-study/renders/mobile-table-after-hero.png",
+          "http://127.0.0.1:8937/surface-study/renders/mobile-table-before-detail.png",
+          "http://127.0.0.1:8937/surface-study/renders/mobile-table-after-detail.png",
+          "http://127.0.0.1:8937/surface-study/renders/desktop-chair-before-hero.png",
+          "http://127.0.0.1:8937/surface-study/renders/desktop-chair-after-hero.png",
+          "http://127.0.0.1:8937/surface-study/renders/desktop-chair-before-detail.png",
+          "http://127.0.0.1:8937/surface-study/renders/desktop-chair-after-detail.png",
+          "http://127.0.0.1:8937/surface-study/renders/mobile-chair-before-hero.png",
+          "http://127.0.0.1:8937/surface-study/renders/mobile-chair-after-hero.png",
+          "http://127.0.0.1:8937/surface-study/renders/mobile-chair-before-detail.png",
+          "http://127.0.0.1:8937/surface-study/renders/mobile-chair-after-detail.png"
+        ]
+      },
+      "parametersWork": true,
+      "tableAndChairButtonsWork": true
+    }
+  ],
+  "errors": []
+}

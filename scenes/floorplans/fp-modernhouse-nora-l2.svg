@@ -103,11 +103,8 @@
 <g class="item item-table-lamp">
 <rect class="item" x="1076.32" y="283.5" width="21.67" height="21.67" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
-<g class="item item-cushioned-bench">
-<rect class="item" x="1116.05" y="380.3" width="14.45" height="36.12" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
-</g>
 <g class="item item-table-lamp">
-<rect class="item" x="1112.44" y="409.2" width="21.67" height="21.67" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+<rect class="item" x="1112.44" y="419.31" width="21.67" height="21.67" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-column">
 <rect class="item" x="967.42" y="410.1" width="12.64" height="12.64" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
@@ -131,7 +128,7 @@
 <rect class="item" x="1101.78" y="288.38" width="12.64" height="12.64" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-canvas-art">
-<rect class="item" x="1018.53" y="278.45" width="43.34" height="21.67" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+<rect class="item" x="1018.53" y="278.74" width="43.34" height="21.67" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-lounge-chair">
 <polygon class="item" points="1111.58,296.59 1129.34,309.02 1116.91,326.77 1099.15,314.34" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
@@ -153,6 +150,9 @@
 </g>
 <g class="item item-circular-rug">
 <circle cx="1058.26" cy="420.04" r="72.24" fill="rgba(27, 61, 82, 0.45)" stroke="#ffb900" stroke-width="1.2" opacity="0.8"/>
+</g>
+<g class="item item-wall-art">
+<rect class="item" x="1123.71" y="342.92" width="21.67" height="26.73" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-dresser">
 <rect class="item" x="1056.45" y="584.38" width="46.96" height="18.06" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>

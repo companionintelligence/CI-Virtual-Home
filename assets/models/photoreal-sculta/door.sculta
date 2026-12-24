@@ -1,0 +1,15 @@
+# Two-panel door leaf hung on x = 0, panels raised and fielded on both faces. Metres; +Z up.
+# W and H are set for each size by scripts/photoreal/cook-models.mts.
+units("m")
+T = .046
+S = .108
+def field(z0, z1) = [box(W-2*S, .0165, z1-z0, at=(W/2, sy*(T/2-.0045), (z0+z1)/2)) for sy in [-1,1]]
+# an ogee run round a panel, laid flat: x points out to the stile, y toward the viewer
+OGEE = [(0,0),(.018,0),(.018,.0118),(.0145,.0126),(.0105,.0098),(.0070,.0050),(.0030,.0036),(0,.0022)]
+def run(w, h) = sweep(OGEE, [(.018-w/2, .018-h/2, 0),(w/2-.018, .018-h/2, 0),(w/2-.018, h/2-.018, 0),(.018-w/2, h/2-.018, 0)], closed=true) | rot(180,0,0)
+def raised(z0, z1) = [box(W-2*S-.085, .012, z1-z0-.085, at=(W/2, sy*(T/2-.0095), (z0+z1)/2)) | bevel(all, .0055, segs=2) for sy in [-1,1]]
+LOCK = .025 + H*.43
+_leaf = box(W, T, H, at=(W/2, 0, .025+H/2)) | bevel(all, .0025, segs=2)
+paint = _leaf | cut(union(field(.025+.20, LOCK-.075) + field(LOCK+.075, .025+H-.118))) | smooth(angle=30)
+def both(z0, z1) = [run(W-2*S, z1-z0) | rot(sy*-90,0,0) | move(W/2, sy*(T/2-.0128), (z0+z1)/2) for sy in [-1,1]]
+paint_panel = union(raised(.025+.20, LOCK-.075) + raised(LOCK+.075, .025+H-.118) + both(.025+.20, LOCK-.075) + both(LOCK+.075, .025+H-.118)) | smooth(angle=35)

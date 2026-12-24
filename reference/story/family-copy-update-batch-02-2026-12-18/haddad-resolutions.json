@@ -1,0 +1,132 @@
+{
+  "family": "haddad",
+  "resolutions": [
+    {
+      "id": "haddad-01",
+      "status": "copy-updated",
+      "change": "Removed both companion name/personality fields and all legacy agent identities from titles, narration, the greeting and author notes. Human names, software names, operational jobs, runtime, voices, memory flags and approval owners remain. Neutral wording now feeds the affected scene cuts, Dalia ad and film when the parent regenerates them.",
+      "evidence": [
+        "members[0].companion",
+        "members[1].companion",
+        "beats[id=ftue-hello].popup.title",
+        "beats[id=ftue-hello].popup.body",
+        "beats[id=ftue-hello].say.text",
+        "beats[id=den-enquiry].popup.body",
+        "beats[id=lounge-errand].popup.title",
+        "beats[id=lounge-errand].popup.body",
+        "notes[2]"
+      ]
+    },
+    {
+      "id": "haddad-02",
+      "status": "copy-updated",
+      "change": "The agent prepares enquiry fields in its browser; Dalia checks before saving in Twenty. Her job and limits state preparation followed by human saving/sending. Removed the completed Salesforce-migration assertion while preserving its existing task comparison. The Nextcloud paragraph explicitly uses Dalia's device, and the proof paragraph identifies PDF inputs.",
+      "evidence": [
+        "members[0].companion.job",
+        "members[0].companion.limits",
+        "beats[id=den-enquiry].popup.body",
+        "beats[id=den-enquiry].popup.chips",
+        "beats[id=den-brief].popup.body",
+        "beats[id=lounge-proof].popup.body",
+        "notes[2]"
+      ]
+    },
+    {
+      "id": "haddad-03",
+      "status": "copy-updated",
+      "change": "Framed the room-led stories as moments from the first week. The installation pause now leads into Dalia returning for her greeting. Friday and Sunday remain; the cream lunch and Saturday garden entry explicitly look back. Removed the sketch's conflicting lunch cue, made supper explicit, and called the shared exam/review view a family calendar.",
+      "evidence": [
+        "family.story",
+        "beats[id=ftue-delivery].popup.body",
+        "beats[id=ftue-pick].popup.body",
+        "beats[id=ftue-hello].popup.body",
+        "beats[id=lounge-repo].popup.body",
+        "beats[id=dining-week].popup.title",
+        "beats[id=dining-map].popup.body",
+        "beats[id=kitchen-supper].popup.body",
+        "beats[id=kitchen-expiry].popup.body",
+        "beats[id=garden-topiary].popup.body",
+        "notes[5]"
+      ]
+    },
+    {
+      "id": "haddad-04",
+      "status": "claim-scoped",
+      "change": "Narrowed the inherited Koodo capability to reading/bookmarking imported ebooks in the browser. Kept the sound reference-book popup and existing Kindle task comparison. Author notes place library location with the selected data source and avoid reliance on sync or AI features. This respects the parent reconciliation that server storage is possible without asserting a verified installed/reachable data source.",
+      "evidence": [
+        "beats[id=lounge-read].capability",
+        "beats[id=lounge-read].popup.body",
+        "beats[id=lounge-read].popup.chips",
+        "notes[7]"
+      ]
+    },
+    {
+      "id": "haddad-05",
+      "status": "copy-updated",
+      "change": "Retitled the Grist result 'Two measurements, one flood' and retained the actual sorting/date finding. Linked the earlier preserved source and survey dates to the existing river study, without adding a directional map result or an app integration.",
+      "evidence": [
+        "beats[id=bed-lookup].popup.body",
+        "beats[id=bed-river].popup.title",
+        "beats[id=bed-river].popup.body",
+        "notes[6]"
+      ]
+    },
+    {
+      "id": "haddad-06",
+      "status": "copy-updated",
+      "change": "The final sentence now invites exploration of Companion Core for a home or studio, matching the unchanged hardware CTA. Preserved conditional file-storage wording and left the engine's signoff out of the source.",
+      "evidence": [
+        "closing.body",
+        "closing.cta.label",
+        "closing.cta.url"
+      ]
+    },
+    {
+      "id": "B2-SH-01",
+      "status": "metadata-corrected",
+      "change": "Removed the two legacy companion identity/personality records entirely. Kept the cast, archetypes and operational agent metadata; no replacement persona or device identity was introduced.",
+      "evidence": [
+        "members[0].companion",
+        "members[1].companion"
+      ]
+    },
+    {
+      "id": "B2-SH-02",
+      "status": "claim-scoped",
+      "change": "Kept the scenes as family use cases with human decisions, without promising that navigation operates apps or changes props. Clarified the digital Nextcloud folder and PDF proof inputs; author notes retain the existing desk, sofas, bed/rug and workbench contexts. Added no detail controls or demonstrations.",
+      "evidence": [
+        "beats[id=den-enquiry].popup.body",
+        "beats[id=den-brief].popup.body",
+        "beats[id=lounge-proof].popup.body",
+        "beats[id=bed-stats].popup.body",
+        "notes[0]",
+        "notes[4]"
+      ]
+    },
+    {
+      "id": "B2-SH-04",
+      "status": "copy-updated",
+      "change": "Updated the authored text used by derived hooks/captions and the existing selected film beats. Preserved every film flag and scene route. Generated manifests, timing, media files and audiovisual approval remain with the parent; none was regenerated here.",
+      "evidence": [
+        "beats[id=ftue-hello].popup",
+        "beats[id=den-enquiry].popup.body",
+        "beats[id=lounge-repo].popup.body",
+        "beats[id=lounge-errand].popup",
+        "beats[id=lounge-proof].popup.body",
+        "beats[id=kitchen-expiry].popup.body",
+        "beats[id=bed-lookup].popup.body",
+        "closing.body"
+      ]
+    }
+  ],
+  "notes": [
+    "pnpm run story:validate -- haddad passed: 0 errors, 0 review findings, 0 warnings; 25 beats; estimated film about 95 seconds and 198 spoken words including closing/signoff.",
+    "Protected-field comparison against the pre-edit in-memory source passed: exact house/slug, cast identities/ages/roles/archetypes, chapter/beat IDs and order, app/replaces/with/service metadata, member/agent/approval/speaker IDs, anchors/cameras/emphasis, film flags, controls, phone rows and CTA labels/destinations are unchanged. Both sacred disclosure notes are unchanged.",
+    "Source text budgets passed, and all eight author notes are at most 240 characters. The family has no authored day outline or member profile bios to update. Companion runtime/voice/memory and Samir's operational job/limits remain unchanged.",
+    "Koodo's installed/reachable and selected data source, optional sync/tier terms, and its documented local-port storage limitation remain Verify. No server was run or configured, and no claim is made that Core storage is impossible.",
+    "Twenty browser authentication/handoff, local-model selection, downloaded Dutch language models, completed Linkwarden captures, renewal notifications and monitoring targets remain untested setup questions. The copy changes do not assert those checks passed.",
+    "The parent owns propagation to all ten derived cuts, three character ads, the eight-beat film plan, shared chips/caveats, timing, bakes and generated views. Existing media, screenshots and audit history were not edited.",
+    "B2-SH-03 concerns the Brennan variants and B2-SH-05 concerns Adeniran's legacy ads; neither calls for a Haddad source edit.",
+    "Phase one is complete. content/families/haddad.json and this resolutions record are frozen before the read-only Hwang audit."
+  ]
+}

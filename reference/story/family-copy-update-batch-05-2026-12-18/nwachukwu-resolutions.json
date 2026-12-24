@@ -1,0 +1,143 @@
+{
+  "family": "nwachukwu",
+  "resolutions": [
+    {
+      "id": "nwachukwu-01",
+      "status": "metadata-corrected",
+      "change": "Removed both companion name/personality fields and personal names in the greeting/drafting copy and self-introduction. Preserved operational jobs/limits, runtime, voice, memory, human/product names and all attribution; the literal biscuit wager stays exact.",
+      "evidence": [
+        "members[0].companion",
+        "members[1].companion",
+        "beats[id=ftue-hello].popup",
+        "beats[id=ftue-hello].say.text",
+        "beats[id=living-draft].popup.body",
+        "beats[id=kitchen-reply].popup.body"
+      ]
+    },
+    {
+      "id": "nwachukwu-02",
+      "status": "claim-scoped",
+      "change": "Kept the read-aloud chapter and scoped the Core library to configured storage. Removed the blanket storage capability and added a short Docker-data-source/sync-license note.",
+      "evidence": [
+        "beats[id=kids-reader].capability",
+        "beats[id=kids-reader].popup.body",
+        "beats[id=kids-reader].popup.note",
+        "notes[7]"
+      ]
+    },
+    {
+      "id": "nwachukwu-03",
+      "status": "claim-scoped",
+      "change": "Kept the first-Saturday backup routine while naming a configured encrypted backup of selected family folders to a local disk. Added path/encryption/passphrase boundaries without promising access to every app or offsite protection.",
+      "evidence": [
+        "beats[id=living-backup].capability",
+        "beats[id=living-backup].popup.body",
+        "beats[id=living-backup].popup.note",
+        "notes[4]"
+      ]
+    },
+    {
+      "id": "nwachukwu-04",
+      "status": "claim-scoped",
+      "change": "Emeka now reviews the patio footage himself. A concise note requires a compatible IP camera and recording storage; the author note matches this actual copy and does not promise automated squirrel classification.",
+      "evidence": [
+        "beats[id=garden-camera].popup.body",
+        "beats[id=garden-camera].popup.note",
+        "notes[3]"
+      ]
+    },
+    {
+      "id": "nwachukwu-05",
+      "status": "copy-updated",
+      "change": "Made the manual document handoff explicit: Ngozi saves the agenda and exports/downloads a PDF, uploads the two PDFs to Stirling-PDF, merges agenda then confirmation, downloads and sends the file.",
+      "evidence": [
+        "beats[id=table-agenda].popup.body",
+        "beats[id=table-booking].popup.body"
+      ]
+    },
+    {
+      "id": "nwachukwu-06",
+      "status": "copy-updated",
+      "change": "Changed only the prose surface from deck to patio; preserved the deck anchor role, pose and joint garden task.",
+      "evidence": [
+        "beats[id=garden-trusses].popup.body"
+      ]
+    },
+    {
+      "id": "nwachukwu-07",
+      "status": "metadata-corrected",
+      "change": "Corrected the child-app description to Audiobookshelf, Koodo Reader and mStream. Retained adult-supervised family material and no agent, removing the unsupported no-log/profile assurance without a new access rule or account requirement.",
+      "evidence": [
+        "notes[6]"
+      ]
+    },
+    {
+      "id": "nwachukwu-08",
+      "status": "copy-updated",
+      "change": "Closing now invites exploring Companion Core for the family’s receipts, photos and favorite stories, matching the unchanged See Companion Core button and URL. The biscuit/tomato outro is preserved.",
+      "evidence": [
+        "closing.body",
+        "closing.cta",
+        "beats[id=outro-street].popup"
+      ]
+    },
+    {
+      "id": "B5-SH-01",
+      "status": "metadata-corrected",
+      "change": "Applied shared identity removal across companion metadata, visible prose and dialogue while keeping software/human names, operational boundaries and IDs.",
+      "evidence": [
+        "members[0].companion",
+        "members[1].companion",
+        "beats[id=ftue-hello].say.text",
+        "beats[id=living-draft].popup.body",
+        "beats[id=kitchen-reply].popup.body"
+      ]
+    },
+    {
+      "id": "B5-SH-02",
+      "status": "claim-scoped",
+      "change": "Preserved supplied notes and human read/send, scoped library/backup/camera setup in short card notes and clarified the manual PDF handoff. No apps, controls, integrations or storage services were added.",
+      "evidence": [
+        "beats[id=kids-reader].popup.note",
+        "beats[id=living-backup].popup.note",
+        "beats[id=garden-camera].popup.note",
+        "beats[id=table-agenda].popup.body",
+        "beats[id=table-booking].popup.body",
+        "beats[id=living-draft].popup.body",
+        "beats[id=kitchen-reply].popup.body"
+      ]
+    },
+    {
+      "id": "B5-SH-03",
+      "status": "copy-updated",
+      "change": "Aligned the closing invitation to the existing Core hardware button while preserving its exact label and destination.",
+      "evidence": [
+        "closing.body",
+        "closing.cta"
+      ]
+    },
+    {
+      "id": "B5-SH-04",
+      "status": "copy-updated",
+      "change": "Preserved named family participation in first-run/outro and all existing interaction structure. Scoped hardware and source notes without asserting captures, derived plans or props demonstrate live apps or approved audiovisual masters.",
+      "evidence": [
+        "beats[id=ftue-unbox].popup.body",
+        "beats[id=ftue-plug-in].popup.body",
+        "beats[id=outro-street].popup.body",
+        "beats[id=garden-camera].popup.note",
+        "notes"
+      ]
+    }
+  ],
+  "notes": [
+    "pnpm run story:validate -- nwachukwu passed: 24 beats, zero errors, zero review findings and zero warnings; 184 spoken film words, within the requested 215-word limit and 205-word target.",
+    "Protected fields compared with /tmp/ci-batch05-copy-before.json: house/slug/fictional, cast identity/age/role/work/archetype, chapter/beat order and IDs, all attribution, app/replaces/with/service, anchors/cameras/emphasis, film flags, phone structure, chips and CTA label/URL unchanged. No detail panels or controls added. Original installation and chat-service notes are exact.",
+    "Koodo Reader’s selected Docker source, persisted library, installed version and applicable synchronization license remain Verify. The package supports Core storage; basic reading or read-aloud is not declared paid or unsupported.",
+    "Duplicati’s accessible source/destination mounts, selected folders, enabled encryption, retained passphrase and successful backup remain Verify. No backup or restoration was run.",
+    "Frigate camera compatibility/feed, recording policy, storage and retained footage remain Verify. No camera was paired and no recording, squirrel-class detector, remote-access route or model performance was tested.",
+    "The child’s account/progress/session-retention configuration remains unverified. No named child account, access restriction or absence of listening history is asserted. Hermes local-model and chat credentials were not configured or tested; supplied-input and human read/send boundaries remain.",
+    "Parent owns derived cuts, all three character ads, film timing, bakes, shared exports, Desktop material and media. The final source and on-card notes are ready for propagation; no manifest, geometry, package or shared code was edited here.",
+    "These phase-one source/resolution files are final and frozen after validation. Script validation is not certification of deployed apps, household equipment, geometry, speech/audio/video or release readiness.",
+    "Parent final polish clarifies the supplied-note draft and reminder chronology where applicable, and states reader/backup prerequisites in shorter public notes. All apps, interactions, people and spatial metadata remain unchanged."
+  ]
+}

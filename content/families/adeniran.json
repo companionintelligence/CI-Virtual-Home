@@ -8,7 +8,7 @@
     "tagline": "A tall lakeside house, four people and one Companion Core on a credenza.",
     "household": "older-kids",
     "business": true,
-    "story": "Folake keeps her clients’ books from the living room. Kunle writes firmware at his bench in the garage. Tobi, seventeen, has the loft at the top of the house. Ife, fifteen, has the green bedroom on the main floor. One Companion Core on a credenza is shared by the household.",
+    "story": "Folake runs her bookkeeping practice from the living room; Kunle writes firmware at his garage bench. Tobi has the loft, and Ife the green bedroom. Their week mixes work, homework and time together around one Companion Core on the credenza.",
     "address": {
       "line": "14 Sedgewater Row",
       "place": "Kestrel Bay"
@@ -25,14 +25,8 @@
       "colour": "chart-1",
       "archetype": "organiser",
       "companion": {
-        "name": "Marlow",
         "runtime": "Hermes",
         "job": "Drafts reminders and replies to Folake’s clients from the notes she sends.",
-        "personality": [
-          "calm",
-          "exact",
-          "kind"
-        ],
         "voice": "v-warm-f",
         "memory": false,
         "limits": "Folake asks for drafts, reads each one and sends it herself."
@@ -47,14 +41,8 @@
       "colour": "chart-2",
       "archetype": "builder",
       "companion": {
-        "name": "Tilly",
         "runtime": "Hermes",
         "job": "Drafts Kunle’s questions and notes to his client from what he types.",
-        "personality": [
-          "wry",
-          "quick",
-          "tidy"
-        ],
         "voice": "v-young-f",
         "memory": false,
         "limits": "Kunle asks for drafts, reads every line and sends it himself."
@@ -146,8 +134,8 @@
         "from": "front"
       },
       "popup": {
-        "title": "A delivery up the timber steps",
-        "body": "Kunle carries the parcel in from the top step. Folake clears a space on the living room credenza."
+        "title": "The parcel is inside",
+        "body": "Kunle brings the parcel inside after carrying it up the steps. Folake has cleared a place on the living room credenza."
       },
       "film": true
     },
@@ -233,7 +221,7 @@
       },
       "popup": {
         "title": "Pick the first agent and apps",
-        "body": "In the Companion Hub store, Folake picks Hermes and Paperless-ngx, and Kunle adds Gitea. Then the family walks away.",
+        "body": "The family picks Hermes, Paperless-ngx and Gitea in the Companion Hub store. Once installation finishes, it’s time for the first message.",
         "note": "Installing apps uses the internet.",
         "kind": "phone",
         "phone": {
@@ -265,13 +253,13 @@
         "framing": "medium"
       },
       "popup": {
-        "title": "Marlow says hello",
-        "body": "Folake sends her first chat message to Marlow, the agent she named. Marlow replies from the Core.",
+        "title": "A first reply",
+        "body": "After setup and chat pairing, Folake sends her first message to the agent. The reply comes from the Core.",
         "note": "Messages pass through the chat service you choose."
       },
       "say": {
         "speaker": "folake",
-        "text": "Hello, Folake. I am Marlow. What shall we write first?"
+        "text": "Hello, Folake. What shall we write first?"
       },
       "film": true
     },
@@ -288,7 +276,7 @@
         ]
       },
       "service": "quickbooks",
-      "capability": "invoicing, expenses, customers and profit and loss for a small business",
+      "capability": "create and review invoices for a small business",
       "anchor": {
         "role": "couch",
         "room": "living",
@@ -308,7 +296,7 @@
       },
       "popup": {
         "title": "Thursday’s invoice deadline",
-        "body": "Folake used to invoice clients in QuickBooks. From the couch, she opens Akaunting. The books sit on her living room Core.",
+        "body": "From the couch, Folake reviews her practice’s draft invoice in Akaunting before Thursday’s deadline. She checks the amount before sending it to her client.",
         "chips": [
           "Akaunting",
           "alternative to QuickBooks"
@@ -369,7 +357,7 @@
         ]
       },
       "service": "google-drive",
-      "capability": "scan and file your paperwork; it reads every page, tags it and makes it searchable",
+      "capability": "turn imported receipt scans into searchable documents with tags to review",
       "anchor": {
         "role": "core"
       },
@@ -379,7 +367,7 @@
       },
       "popup": {
         "title": "A shoebox of till receipts",
-        "body": "Folake scans a client’s receipts into Paperless-ngx. It reads and tags each page on the Core. She can search by shop name.",
+        "body": "Folake imports separate receipt scans into Paperless-ngx on the Core. She checks each document’s tags, then searches for a shop name.",
         "chips": [
           "Paperless-ngx",
           "alternative to Google Drive"
@@ -410,8 +398,8 @@
         "side": "left"
       },
       "popup": {
-        "title": "Marlow drafts a client reply",
-        "body": "A client asks when the year end figures will be ready. Folake tells Marlow the date, and Marlow drafts the reply. Folake reads it and sends it herself.",
+        "title": "An agent drafts a client reply",
+        "body": "A client asks when the year end figures will be ready. Folake supplies the date, reads the agent’s draft and sends the reply herself.",
         "chips": [
           "Hermes"
         ],
@@ -457,7 +445,7 @@
       },
       "popup": {
         "title": "Ife gets unstuck in chemistry",
-        "body": "Ife keeps chemistry notes in Obsidian. Folake asks a local model in AnythingLLM about moles, then they check the answer against the textbook.",
+        "body": "Ife’s chemistry notes are in Obsidian. Folake types a question about moles into AnythingLLM using a local model. They check its answer against the textbook.",
         "chips": [
           "Obsidian",
           "alternative to Notion"
@@ -576,7 +564,7 @@
       },
       "popup": {
         "title": "Ife dates the leftover chicken",
-        "body": "A tray of baked chicken goes into the fridge on Tuesday. Ife enters it in the HomeHub expiry tracker, so Wednesday’s lunch gets eaten before it turns.",
+        "body": "Ife records Tuesday’s leftover chicken in HomeHub’s expiry tracker. On Wednesday, she checks the date before choosing it for lunch.",
         "chips": [
           "HomeHub",
           "alternative to Cozi"
@@ -636,7 +624,7 @@
         ]
       },
       "service": "xero",
-      "capability": "invoicing, expenses, customers and profit and loss for a small business",
+      "capability": "record receipts and expenses for a small business",
       "anchor": {
         "role": "kitchen-island",
         "fallback": [
@@ -657,7 +645,7 @@
       },
       "popup": {
         "title": "A receipt for the new probe",
-        "body": "Over breakfast at the island, Kunle hands Folake the receipt for an oscilloscope probe. She records it in Akaunting as a contract expense.",
+        "body": "At breakfast, Folake checks Kunle’s oscilloscope probe receipt. In Akaunting, she adds it to his contract records, separate from her practice’s accounts.",
         "chips": [
           "Akaunting",
           "alternative to Xero"
@@ -721,7 +709,7 @@
       },
       "popup": {
         "title": "The same test fails twice",
-        "body": "Kunle describes the failed test to Tilly. Tilly drafts a question for the client. Kunle reads it and sends it himself.",
+        "body": "Kunle describes the failed test to the agent. It drafts a question for his client. He reads it and sends it himself.",
         "chips": [
           "Hermes"
         ],
@@ -764,7 +752,7 @@
       },
       "popup": {
         "title": "How far was the ride?",
-        "body": "Kunle logs the distance in Wingfit back in the garage. In Endurain he compares today’s ride with his last lap of the lake.",
+        "body": "Back in the garage, Kunle logs his distance in Wingfit. In Endurain, he compares the imported ride with his last lap of the lake.",
         "chips": [
           "Endurain",
           "alternative to Strava"
@@ -879,7 +867,7 @@
       },
       "popup": {
         "title": "Did the parts arrive?",
-        "body": "Kunle checks the driveway footage in Frigate for a parts delivery. He sees the courier leave the parcel behind a planter.",
+        "body": "With recording set up, Kunle reviews a saved driveway clip in Frigate. He spots the courier leaving the parts parcel behind a planter.",
         "chips": [
           "Frigate",
           "alternative to Ring"
@@ -929,26 +917,26 @@
       },
       "popup": {
         "title": "From the garage to the loft",
-        "body": "From the garage, Kunle saves his code on the living room Core. In the loft, Tobi uses the same Core for games."
+        "body": "From the garage to the loft, the household shares one Core for invoices, code, saved reading and games."
       },
       "film": true
     }
   ],
   "closing": {
-    "body": "Your invoices, code and homework can live on a Companion Core in your own home. Start in the Companion Hub store, and pick your first apps.",
+    "body": "See how the Companion Core can support work, study and leisure in your home. Choose the apps that fit your household.",
     "cta": {
       "label": "See Companion Core",
       "url": "https://ci.computer/core"
     }
   },
   "notes": [
-    "No QA-screenshot gaps: every app named has a screenshot on origin/main. Nothing is added to reviewed.json.",
+    "QA provenance: upstream catalogue flags are separate from published screenshots, tour captures and action evidence. None proves these family tasks ran in real apps.",
     "The house has no TV: the media beat at the couch is Navidrome (living-music, Folake’s choir album). Tobi plays in a browser on his laptop in the Loft Bedroom, which has no desk or screen; his anchors are the bed and the room.",
     "The Core stands on a credenza in the Living room (no study in the house). Folake works from the couch; Kunle from the Garage bench (anchor room:garage, bicycle for Wingfit).",
-    "Both companions are Hermes. Messages pass through the chat service the family picks: the note rides on ftue-hello, living-marlow and garage-tilly. People read and send every message.",
-    "AnythingLLM is named only in green-revision as a with app. Steam Headless carries the Valve account note and no frame rate or title.",
-    "Frigate: the drive camera records the family property; the cat is the subject. No claim of prevention. Wingfit logs the distance. Kunle compares rides in Endurain.",
-    "green-lookup: Readeck, replaces Instapaper only (the catalog also lists Pocket, a retired service, which the story never names). Ife saved the article earlier; the beat claims only that Readeck keeps it on the Core.",
+    "Hermes: verify each parent’s trusted-user and chat-channel setup. People read and send replies. Keep the chat-service notes; no memory connection is claimed.",
+    "AnythingLLM: verify the selected local provider and workspace settings; notes are not automatically read from Obsidian. Steam Headless retains the Valve-account note; hardware and game performance remain unverified.",
+    "Frigate: verify a compatible driveway camera, recording and retained footage before making deployment claims. The subject is a parts delivery. Wingfit logging and Endurain ride imports remain separate tasks.",
+    "Akaunting: practice invoices and Kunle’s contract records are separate examples. Verify company limits and paid add-ons before broader accounting claims. Legacy ads are stale references; parent owns regeneration and release review.",
     "Camera (story:spline): beats are in walking order; 2 cuts remain, both the house’s: loft-play (44 m of stairs from the garage) and garden-drive (entry 2.8 m up steps). garden-planters looks from the left: the deck is a dead end."
   ]
 }

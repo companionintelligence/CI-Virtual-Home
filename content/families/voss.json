@@ -5,7 +5,7 @@
   "fictional": true,
   "family": {
     "surname": "Voss",
-    "tagline": "One Companion Core for a solicitor, a bike shop owner and two teens.",
+    "tagline": "One Companion Core for a law practice, a bike shop and two teens.",
     "household": "older-kids",
     "business": true,
     "story": "Esperanza runs her family-law practice from a standing desk. Takumi keeps the bike shop's books in the library nook, two floors above the shop. Anouk games in the long living room, and Yara has a bedroom of her own. One Companion Core stands on the living room console.",
@@ -15,7 +15,7 @@
     },
     "narrator": "v-deep-m",
     "home": {
-      "lede": "A white glass pavilion sits on the stone roof of a corner building, above two shops. A long stair climbs from the pavement to the terrace and the front door. Inside, a long living room with a hearth opens onto a library nook and the kitchen.",
+      "lede": "A white glass pavilion sits on the stone roof of a corner building, above two shops. A long stair climbs from the sidewalk to the terrace and the front door. Inside, a long living room with a hearth opens onto a library nook and the kitchen.",
       "spots": [
         {
           "room": "Living Room",
@@ -68,7 +68,7 @@
       {
         "at": "after-school",
         "beat": "room-quests",
-        "line": "Anouk ticks off tonight's revision quest."
+        "line": "Anouk checks off a study topic and looks at her level."
       },
       {
         "at": "weekend",
@@ -92,20 +92,14 @@
       "colour": "chart-1",
       "archetype": "lawyer",
       "companion": {
-        "name": "Paprika",
         "runtime": "Hermes",
         "job": "Drafts first summaries of a client's letters from the folder Esperanza connected.",
-        "personality": [
-          "precise",
-          "calm",
-          "brisk"
-        ],
         "voice": "v-clear-f",
         "memory": true,
         "limits": "Drafts only. Esperanza checks every line and signs herself."
       },
       "profile": {
-        "bio": "Esperanza runs her family-law practice from a standing desk. Her client folders sit in Nextcloud on the Core, and Paprika drafts first summaries that she checks line by line."
+        "bio": "Esperanza runs her family-law practice from a standing desk. She keeps client files in Nextcloud and checks her agent's summaries against the original letters."
       }
     },
     {
@@ -117,20 +111,14 @@
       "colour": "chart-2",
       "archetype": "business-owner",
       "companion": {
-        "name": "Matcha",
         "runtime": "OpenClaw",
-        "job": "Renames and sorts the shop's product photos from the part numbers Takumi types.",
-        "personality": [
-          "steady",
-          "patient",
-          "practical"
-        ],
+        "job": "Plans photo names from the original filenames and part numbers Takumi supplies.",
         "voice": "v-steady-m",
         "memory": false,
-        "limits": "One folder at a time. Takumi checks each folder before anything goes up."
+        "limits": "One folder at a time. Takumi approves the plan, renames and checks every file."
       },
       "profile": {
-        "bio": "Takumi runs the bike shop in the building and keeps its books at the writing desk in the library nook. Matcha sorts the shop's product photos by part number, and he checks the folders himself."
+        "bio": "Takumi runs the bike shop in the building and keeps its books at the library nook's writing desk. His agent proposes consistent photo names from his list; he checks the plan, applies it and checks every file."
       }
     },
     {
@@ -142,7 +130,7 @@
       "colour": "chart-3",
       "archetype": "gamer",
       "profile": {
-        "bio": "Anouk plays from the sofa in the long living room, on a laptop in her lap. She turns her revision into quests and builds her playlists from the family's music files."
+        "bio": "Anouk plays from the sofa in the long living room, with a laptop in her lap. She checks off study topics in Habitica and builds playlists from the family's music files."
       }
     },
     {
@@ -351,8 +339,8 @@
         "framing": "medium"
       },
       "popup": {
-        "title": "Paprika says hello",
-        "body": "Esperanza messages the agent she named Paprika. The reply comes from the Core, along the hall from her standing desk.",
+        "title": "Esperanza sends a first message",
+        "body": "Esperanza sends Hermes a greeting. The reply arrives from the Core on the living room console, along the hall from her standing desk.",
         "chips": [
           "Hermes"
         ],
@@ -360,18 +348,18 @@
       },
       "say": {
         "speaker": "esperanza",
-        "text": "Hello, Esperanza. This is Paprika. Where shall we begin?"
+        "text": "Hello, Esperanza. What would you like to draft?"
       },
       "film": true,
       "detail": {
-        "before": "Without an agent, Esperanza typed each reminder and reply into a different app herself.",
-        "after": "Paprika runs in a sandbox on the Core and replies through the messaging app Esperanza picked. Those messages travel through that chat service.",
+        "before": "Esperanza wrote reminders and replies herself in the apps she used.",
+        "after": "Hermes replies through Esperanza's chosen messaging service while running on the Core. The chat service still carries those messages.",
         "steps": [
-          "Pick Hermes in the Companion Hub store",
-          "Give the agent a name",
-          "Send it a first message"
+          "Choose Hermes in the Companion Hub store",
+          "Connect the messaging account Esperanza chooses",
+          "Send a first message and read the reply"
         ],
-        "fact": "Hermes is an agent built for messaging: it connects to chat apps, email and more from one self-hosted app."
+        "fact": "Hermes runs as a self-hosted messaging agent. The chosen chat service carries messages between Esperanza and the agent."
       }
     },
     {
@@ -402,21 +390,22 @@
       },
       "popup": {
         "title": "Checks on the bike shop website",
-        "body": "Uptime Kuma checks the bike shop's website from the Core every few minutes. If the site stops responding to a check, the family gets an alert.",
+        "body": "Uptime Kuma checks the bike shop's website from the Core on a schedule. A configured notification route alerts the family when a check fails.",
         "chips": [
           "Uptime Kuma",
           "alternative to Datadog"
-        ]
+        ],
+        "note": "Alerts need a configured notification route."
       },
       "detail": {
-        "before": "When the shop's website went down, the family found out from a customer's message.",
-        "after": "Uptime Kuma checks the shop's website on a schedule. It alerts the family if the site stops responding to a check.",
+        "before": "The family previously learned the shop site was unavailable when a customer contacted them.",
+        "after": "Uptime Kuma checks the shop URL at the chosen interval. Its configured notification route alerts the family when a check fails.",
         "steps": [
-          "Add the shop's website as a check",
-          "Set how often the Core looks",
-          "Choose who gets the alert"
+          "Add the bike shop's website as a monitor",
+          "Choose how often the Core checks it",
+          "Set the notification route and recipients"
         ],
-        "fact": "Uptime Kuma watches your sites and services and sends an alert when one goes down."
+        "fact": "Uptime Kuma performs scheduled checks and can notify selected recipients through configured notification services."
       },
       "service": "datadog"
     },
@@ -458,14 +447,14 @@
         ]
       },
       "detail": {
-        "before": "A note on the fridge gave one delivery entrance and the old Confluence page gave another. The courier often rang from the wrong door.",
-        "after": "The building manual in BookStack on the Core has separate chapters for the flat and the shop. The shop page gives drivers the right entrance.",
+        "before": "The fridge note and an old Confluence page gave different delivery entrances, so drivers sometimes rang the wrong door.",
+        "after": "The BookStack manual keeps flat and shop directions in separate chapters. The family reads the checked shop entrance to the courier.",
         "steps": [
-          "Add the shop’s delivery entrance to the manual",
-          "List the courier’s number beside it",
-          "Check the directions before ringing the driver"
+          "Record the shop's delivery entrance in its chapter",
+          "Keep the courier's number with the delivery directions",
+          "Check the entrance before calling the driver"
         ],
-        "fact": "BookStack writes a wiki or a set of manuals in books, chapters and pages, with search and history."
+        "fact": "BookStack organizes reference material into books, chapters and pages with search and version history."
       }
     },
     {
@@ -481,7 +470,7 @@
         ]
       },
       "service": "midjourney",
-      "capability": "generate images with node-based pipelines on your own AMD GPU",
+      "capability": "generate images with configured workflows on a compatible AMD GPU",
       "anchor": {
         "role": "fireplace",
         "fallback": [
@@ -502,21 +491,22 @@
       },
       "popup": {
         "title": "Concept art by the hearth",
-        "body": "By the hearth, Anouk feeds a character description into a ComfyUI pipeline on the Core. Three sketches come back, and she redraws the best one in her game notes.",
+        "body": "By the hearth, Anouk enters a character description into her configured ComfyUI workflow on the Core. She redraws her favorite of three sketches in her game notes.",
         "chips": [
           "ComfyUI",
           "alternative to Midjourney"
-        ]
+        ],
+        "note": "Needs compatible GPU access, model files and a configured local workflow."
       },
       "detail": {
-        "before": "Anouk's character sketches came from Midjourney prompts, and each result stayed in that service.",
-        "after": "ComfyUI turns the description into sketches on the Core, and she keeps them in a folder beside her game notes.",
+        "before": "Anouk used Midjourney prompts for character sketches, with the results saved in that service.",
+        "after": "Her configured ComfyUI workflow generates sketches on the Core. Anouk saves a favorite with her game notes and redraws it herself.",
         "steps": [
-          "Write the character description",
-          "Run the pipeline and look at the sketches",
-          "Keep the best one in her folder"
+          "Choose a configured local workflow and write the character description",
+          "Run the workflow and compare its sketches",
+          "Save a favorite with her game notes and redraw it"
         ],
-        "fact": "ComfyUI generates images with node-based pipelines on your own AMD GPU."
+        "fact": "ComfyUI generates images with configured workflows. This package needs compatible AMD GPU access and downloaded model files."
       }
     },
     {
@@ -532,7 +522,7 @@
         ]
       },
       "service": "geforce-now",
-      "capability": "run Steam on your Core and play it in a browser on a screen in the house",
+      "capability": "run a Steam session on your Core and stream it to a home browser",
       "anchor": {
         "role": "couch",
         "fallback": [
@@ -558,14 +548,14 @@
       },
       "film": true,
       "detail": {
-        "before": "Steam lived on the laptop on Anouk's knees, and so did every download.",
-        "after": "Steam Headless runs her Steam session on the Core. The laptop only opens it in a browser tab, and Valve still keeps the account and the library.",
+        "before": "Anouk ran Steam and downloaded her games directly onto the laptop she used on the sofa.",
+        "after": "Steam Headless hosts her session on the Core for her laptop's browser. Her account and game library remain with Valve.",
         "steps": [
-          "Sign in with her own Valve account",
-          "Open the session in a browser tab",
-          "Pick a game from her library"
+          "Sign in using Anouk's own Valve account",
+          "Launch Steam Headless in her laptop's browser",
+          "Choose a compatible game from her library"
         ],
-        "fact": "Steam Headless runs Steam on your Core and plays it in a browser on a screen in the house."
+        "fact": "Steam Headless streams a Core-hosted Steam session to a browser. Valve accounts and each game's hardware requirements still apply."
       }
     },
     {
@@ -606,14 +596,14 @@
         "note": "Delivery depends on the mail provider."
       },
       "detail": {
-        "before": "Every customer got the same shop note, whether their bike was due a service or not.",
-        "after": "Keila holds the list on the Core, and Takumi sends the reminder only to the customers whose bikes are due. An outside mail provider delivers it.",
+        "before": "Takumi's shop notes went to every customer, regardless of when a bike was due for service.",
+        "after": "Keila stores the list on the Core. Takumi selects customers whose bikes are due and sends their reminder through the outside mail provider.",
         "steps": [
-          "Pick the customers with bikes due",
-          "Write the spring reminder",
-          "Send it through the mail provider"
+          "Select the customers whose bikes are due",
+          "Write and check the spring service reminder",
+          "Send it through the configured mail provider"
         ],
-        "fact": "Keila sends newsletters and email campaigns from your own Core."
+        "fact": "Keila manages mailing lists and campaigns on the Core; an outside mail provider handles delivery."
       }
     },
     {
@@ -644,20 +634,20 @@
       },
       "popup": {
         "title": "Dinner chosen in turn",
-        "body": "In KitchenOwl on the Core, each night has a name beside it, and that person picks the dish. The shopping list follows the plan.",
+        "body": "The family takes turns choosing dinner, then adds the meals to KitchenOwl on the Core. They build the shopping list from the plan.",
         "chips": [
           "KitchenOwl"
         ]
       },
       "detail": {
-        "before": "Dinner was decided at six each evening, and the shopping list was written for a plan that did not exist.",
-        "after": "KitchenOwl plans the week's dinners on the Core, and the shopping list is built from the plan.",
+        "before": "Dinner choices were left until six, while the shopping list had been written without a meal plan.",
+        "after": "The family agrees who chooses each night's dinner. KitchenOwl holds their meal plan and the shopping list they build from it.",
         "steps": [
-          "Put a name beside each night",
-          "Let that person pick the dish",
-          "Read the shopping list before the run"
+          "Agree who chooses each night's meal",
+          "Add those meals to the weekly plan",
+          "Build and check the shopping list from the recipes"
         ],
-        "fact": "KitchenOwl is a shared grocery list, recipe book, meal planner and expense tracker for the household."
+        "fact": "KitchenOwl combines shared shopping lists, recipes, meal planning and expense tracking for a household."
       }
     },
     {
@@ -701,14 +691,14 @@
         ]
       },
       "detail": {
-        "before": "The shop's stock count sat in an Airtable base, apart from the order list.",
-        "after": "Grist keeps the stock in a table stored as a SQLite file on the Core. Takumi's counts and the order sit side by side.",
+        "before": "Takumi kept the shop's stock counts in Airtable, separate from the list used to place orders.",
+        "after": "Grist stores Takumi's entered counts and order list together on the Core. He uses the recorded stock levels to plan what to buy.",
         "steps": [
-          "Count the tubes, chains and pads",
-          "Type the counts into the stock table",
-          "Write the order from what is low"
+          "Count the tubes, chains and brake pads",
+          "Enter the counts into the stock table",
+          "Use the low counts to write Saturday's order"
         ],
-        "fact": "Grist is a spreadsheet-database with real Python formulas, stored as a SQLite file you can copy."
+        "fact": "Grist combines spreadsheet tables and Python formulas, with documents stored as portable SQLite files."
       }
     },
     {
@@ -748,17 +738,18 @@
         "chips": [
           "LibreTranslate",
           "alternative to DeepL"
-        ]
+        ],
+        "note": "Needs the required language models downloaded to the Core."
       },
       "detail": {
-        "before": "Yara pasted her homework into DeepL to see whether it said what she meant.",
-        "after": "LibreTranslate translates text on the Core. Yara writes the Spanish herself and reads the English back to check it.",
+        "before": "Yara checked the meaning of her own Spanish homework by translating it with DeepL.",
+        "after": "LibreTranslate gives Yara an English reading of her Spanish on the Core. She compares it with her intended meaning and rewrites the unclear lines.",
         "steps": [
-          "Write the paragraph by hand",
-          "Paste it into LibreTranslate",
-          "Fix the lines that read differently"
+          "Write the Spanish paragraph herself",
+          "Translate it into English with LibreTranslate",
+          "Review the meaning and rewrite the unclear Spanish"
         ],
-        "fact": "LibreTranslate translates text and documents on your own Core."
+        "fact": "LibreTranslate translates text and documents locally after the required language models are downloaded."
       }
     },
     {
@@ -773,7 +764,7 @@
         "id": "ci-memory",
         "replaces": []
       },
-      "capability": "keeps your digital life on your own disk and gives your agents individual context",
+      "capability": "provide agents with context from sources you choose to connect",
       "anchor": {
         "role": "counter",
         "fallback": [
@@ -793,7 +784,7 @@
       },
       "popup": {
         "title": "Esperanza checks the summary",
-        "body": "Paprika drafts a summary of letters from a client folder Esperanza connected to Companion Memory. In the kitchen, Esperanza checks each line against the originals.",
+        "body": "Esperanza asks her agent to summarize letters from the client folder she connected to Companion Memory. In the kitchen, she checks every line against the originals.",
         "chips": [
           "Companion Memory"
         ],
@@ -801,14 +792,14 @@
       },
       "film": true,
       "detail": {
-        "before": "A first summary of a long letter file meant reading every page twice before drafting a line.",
-        "after": "Paprika drafts the summary on the Core from the folder Esperanza connected. She checks every line against the letters before it goes anywhere.",
+        "before": "Esperanza read each client letter and wrote the first summary herself.",
+        "after": "The agent drafts from the connected folder. Esperanza checks every line against the letters before using the summary in her work.",
         "steps": [
-          "Connect the client folder to Companion Memory",
-          "Ask Paprika for a first summary",
-          "Check each line against the letters"
+          "Connect only the client folder chosen for this summary",
+          "Ask the agent to draft a first summary",
+          "Check every line against the original letters before use"
         ],
-        "fact": "Companion Memory keeps your digital life on your disk, so your agents know your context."
+        "fact": "Companion Memory supplies context from sources the owner connects. Esperanza's agent drafts; she checks the summary against the originals."
       }
     },
     {
@@ -852,14 +843,14 @@
       },
       "film": true,
       "detail": {
-        "before": "Repair invoices were built in FreshBooks, and each bike's history lived in a separate notebook.",
-        "after": "Invio keeps the invoices on the Core. Takumi prints each one for the customer at the counter.",
+        "before": "Repair invoices were made in FreshBooks, while each bike's history stayed in a separate notebook.",
+        "after": "Invio stores each invoice on the Core. Takumi prints it for the customer at the counter.",
         "steps": [
-          "Open the day's repair tags",
-          "Raise one invoice for each bike",
-          "Print it for the customer"
+          "Read the day's repair tags",
+          "Create an invoice for each repaired bike",
+          "Print the invoice for the customer"
         ],
-        "fact": "Invio creates and shares invoices, with client links for people who can reach your Core."
+        "fact": "Invio creates invoices and client links. A customer can open a link only if they can reach the Core."
       }
     },
     {
@@ -903,17 +894,18 @@
         "chips": [
           "Vikunja",
           "alternative to Todoist"
-        ]
+        ],
+        "note": "Reminder delivery needs a configured channel."
       },
       "detail": {
-        "before": "Repair dates lived on paper tags and in Takumi's head, and a late bike was noticed when the customer called.",
-        "after": "Vikunja keeps each repair as a task with a due date and a reminder on the Core.",
+        "before": "Pickup dates lived on paper tags and in Takumi's memory. An overdue repair became clear when its customer called.",
+        "after": "Each repair has a Vikunja task on the Core with its pickup date. Takumi can read that date back when a customer calls.",
         "steps": [
-          "Add a task for each bike",
-          "Set the pick-up date as the due date",
-          "Tick it off when the bike goes home"
+          "Create a task for each bike repair",
+          "Set its pickup date and any reminder",
+          "Mark it complete when the bike goes home"
         ],
-        "fact": "Vikunja gives you lists, boards and calendars for tasks, with reminders and recurring jobs."
+        "fact": "Vikunja organizes tasks in lists, boards and calendars, with configurable due dates, reminders and recurring tasks."
       }
     },
     {
@@ -955,14 +947,14 @@
         ]
       },
       "detail": {
-        "before": "Warranty cards went into a shoebox, and the scans of them sat in Evernote under no heading anyone remembered.",
-        "after": "Papra archives each card with its receipt on the Core, so the right one turns up while the customer is still on the line.",
+        "before": "The shop kept paper warranties in a shoebox and scans in Evernote, where the right heading was hard to remember.",
+        "after": "Papra holds each scanned warranty card with its receipt on the Core. Takumi retrieves both and checks the dates during the customer's call.",
         "steps": [
-          "Scan the card when the bike is sold",
-          "File it beside the receipt in Papra",
-          "Find it when the customer calls"
+          "Scan the warranty card after a bike sale",
+          "Keep its receipt with the card in Papra",
+          "Find both documents and check the dates"
         ],
-        "fact": "Papra archives the receipts, warranties and contracts you rarely look at, until you need them."
+        "fact": "Papra archives receipts, warranties and contracts for later retrieval. Takumi reads the documents to answer the customer's question."
       }
     },
     {
@@ -977,7 +969,7 @@
         "id": "ci-openclaw",
         "replaces": []
       },
-      "capability": "an agent with browser automation and tool use, running in a sandboxed app on your Core",
+      "capability": "use an agent to prepare a photo naming plan from supplied filenames and part numbers",
       "anchor": {
         "role": "desk",
         "room": "office",
@@ -995,25 +987,25 @@
         "side": "auto"
       },
       "popup": {
-        "title": "Matcha names the product photos",
-        "body": "Matcha renames the week's product photos by part number, using the list Takumi typed. Takumi checks the folders before the shop's listing goes up.",
+        "title": "Takumi checks the photo names",
+        "body": "Takumi gives OpenClaw original filenames and matching part numbers for one folder. He checks the naming plan, renames the files and checks each before listing.",
         "chips": [
           "OpenClaw"
         ]
       },
       "say": {
         "speaker": "takumi",
-        "text": "The photos are renamed and sorted. Please check a few before you list them."
+        "text": "The naming plan is ready. Please check every pair before renaming the files."
       },
       "detail": {
-        "before": "Photos from the shop's phone arrived with camera numbers for names, and each one was renamed by hand.",
-        "after": "Matcha renames each photo from Takumi's list and moves it to the right folder. He checks the folders before anything goes online.",
+        "before": "The shop's photos kept camera filenames, and Takumi worked through the product numbers before renaming them.",
+        "after": "OpenClaw proposes names from Takumi's filenames and matching part numbers. He approves the plan, renames the files and checks each result before listing.",
         "steps": [
-          "Type the list of part numbers",
-          "Ask Matcha for a naming plan for the photos",
-          "Check the folders, then list the parts"
+          "Pair each original filename with its part number",
+          "Ask for a naming plan and check every proposed name",
+          "Rename the files and check every result before listing"
         ],
-        "fact": "OpenClaw is an agent with browser automation and tool use, running in a sandboxed app on your Core."
+        "fact": "OpenClaw prepares a naming plan from the filenames and part numbers Takumi supplies. He applies and checks the changes."
       }
     },
     {
@@ -1029,7 +1021,7 @@
         ]
       },
       "service": "habitify",
-      "capability": "turn habits and chores into a game with levels and quests",
+      "capability": "turn completed habits, daily tasks and to-dos into game progress",
       "anchor": {
         "role": "room",
         "room": "bedroom",
@@ -1039,22 +1031,22 @@
         "framing": "close"
       },
       "popup": {
-        "title": "Anouk turns revision into quests",
-        "body": "Anouk makes a quest in Habitica for each mock exam topic. From her bed, she ticks off the topics she's covered and checks her level.",
+        "title": "Study topics, game progress",
+        "body": "Anouk adds a To-Do in Habitica for each practice exam topic. From her bed, she marks topics complete and checks her level.",
         "chips": [
           "Habitica",
           "alternative to Habitify"
         ]
       },
       "detail": {
-        "before": "Anouk logged her revision habits in Habitify.",
-        "after": "Anouk keeps her revision quests in Habitica on the Core. She checks her level at the end of the week.",
+        "before": "Anouk used Habitify to record her study habits.",
+        "after": "Anouk keeps exam topics as Habitica To-Dos on the Core. She checks off completed work and reviews her level on Sunday.",
         "steps": [
-          "Add a quest for each mock-exam topic",
-          "Tick the topic off when it is done",
-          "Check the level on Sunday"
+          "Add a To-Do for each practice exam topic",
+          "Mark the topic complete after studying it",
+          "Review the level at the end of the week"
         ],
-        "fact": "Habitica turns habits and chores into a game with levels and quests."
+        "fact": "Habitica uses Habits, Dailies and To-Dos for tasks; completed work earns game rewards."
       }
     },
     {
@@ -1070,7 +1062,7 @@
         ]
       },
       "service": "rocket-money",
-      "capability": "track every subscription you pay for and get a reminder before it renews",
+      "capability": "record subscriptions and set renewal reminders",
       "anchor": {
         "role": "room",
         "room": "bedroom",
@@ -1081,21 +1073,22 @@
       },
       "popup": {
         "title": "Reminders before each renewal",
-        "body": "Anouk lists her game and music subscriptions in Wallos. A reminder arrives before each renewal, and she decides whether to keep it.",
+        "body": "Anouk records her game and music subscriptions and renewal dates in Wallos. A reminder helps her decide what to keep before each renewal.",
         "chips": [
           "Wallos",
           "alternative to Rocket Money"
-        ]
+        ],
+        "note": "Reminders need a configured notification channel."
       },
       "detail": {
-        "before": "Rocket Money listed Anouk's subscriptions, and each renewal still came as a surprise.",
-        "after": "Wallos lists every subscription Anouk pays for on the Core and reminds her before each one renews.",
+        "before": "Anouk's subscriptions were listed in Rocket Money, but she still lost track of some renewal dates.",
+        "after": "Anouk enters subscription dates in Wallos on the Core and configures reminders. She reviews them before deciding which subscriptions to keep.",
         "steps": [
-          "Add each subscription and its date",
-          "Read the reminder before the date",
-          "Decide whether to keep it"
+          "Enter each subscription and renewal date",
+          "Choose and configure a reminder delivery channel",
+          "Read reminders and decide what to keep"
         ],
-        "fact": "Wallos tracks every subscription you pay for and sends a reminder before it renews."
+        "fact": "Wallos tracks entered subscriptions and renewal dates and can send reminders through a configured channel."
       }
     },
     {
@@ -1111,7 +1104,7 @@
         ]
       },
       "service": "microsoft-office",
-      "capability": "write documents, spreadsheets and slides with a full office suite in your browser",
+      "capability": "write documents, spreadsheets and slides in a browser-accessed desktop session",
       "anchor": {
         "role": "desk",
         "room": "office",
@@ -1135,14 +1128,14 @@
         ]
       },
       "detail": {
-        "before": "Letters were redrafted in Microsoft Office on two laptops, and the latest version was whichever one was saved last.",
-        "after": "ONLYOFFICE Desktop Editors opens the letter in a browser session from the Core, so there is one copy to redraft.",
+        "before": "The supplier letter had separate Microsoft Office copies on two laptops, making the current draft harder to identify.",
+        "after": "ONLYOFFICE Desktop Editors opens the saved letter in a browser session from the Core. Esperanza redrafts it, then saves it for Takumi.",
         "steps": [
-          "Open the letter in the browser session",
-          "Redraft the paragraphs she wants changed",
-          "Save it for Takumi to read"
+          "Open the saved letter in the browser session",
+          "Redraft the paragraphs she wants to change",
+          "Save the draft for Takumi's review"
         ],
-        "fact": "ONLYOFFICE Desktop Editors writes documents, spreadsheets and slides with a full office suite in your browser."
+        "fact": "ONLYOFFICE Desktop Editors provides document, spreadsheet and presentation tools through a browser-accessed desktop session."
       }
     },
     {
@@ -1176,21 +1169,21 @@
       },
       "popup": {
         "title": "The exhibits go in her order",
-        "body": "The evening before a filing, Esperanza lays the paper index on the standing desk. She merges the exhibit PDFs in Stirling-PDF in the order she set.",
+        "body": "Before tomorrow's filing, Esperanza merges exhibit PDFs in Stirling-PDF following her paper index. At the standing desk, she checks the finished bundle against it.",
         "chips": [
           "Stirling-PDF",
           "alternative to Smallpdf"
         ]
       },
       "detail": {
-        "before": "Loose exhibit PDFs went through Smallpdf to become one bundle, in whatever order they were uploaded.",
-        "after": "Stirling-PDF merges the exhibits on the Core, in the order of the paper index laid beside the keyboard.",
+        "before": "Exhibit PDFs went through Smallpdf as separate uploads before Esperanza assembled the bundle.",
+        "after": "Stirling-PDF merges the exhibits on the Core in her index order. Esperanza checks the completed bundle against the index.",
         "steps": [
-          "Lay the paper index on the desk",
-          "Add each PDF in the index order",
-          "Merge them into one bundle"
+          "Lay the paper index beside the keyboard",
+          "Merge the PDFs in the index's order",
+          "Check the finished bundle against the index"
         ],
-        "fact": "Stirling-PDF merges, splits, compresses and converts PDFs on your own Core."
+        "fact": "Stirling-PDF merges, splits, compresses and converts PDFs. Esperanza sets the order and checks the resulting bundle."
       }
     },
     {
@@ -1206,7 +1199,7 @@
         ]
       },
       "service": "dropbox",
-      "capability": "keep your files, calendar and contacts on your own Core, synced to your devices",
+      "capability": "store and sync files on the Core with configurable account and sharing permissions",
       "anchor": {
         "role": "bookshelf",
         "room": "office",
@@ -1228,21 +1221,22 @@
       },
       "popup": {
         "title": "One Nextcloud, two folders",
-        "body": "The practice keeps its client folders in Nextcloud on the Core, and the shop keeps its papers in another folder. Esperanza opens hers beside the ladder shelf.",
+        "body": "Esperanza opens the practice's client folder in Nextcloud beside the ladder shelf. The shop's papers have a separate folder.",
         "chips": [
           "Nextcloud",
           "alternative to Dropbox"
-        ]
+        ],
+        "note": "Nextcloud users and folder permissions control access."
       },
       "detail": {
-        "before": "The practice's client folders sat in Dropbox, and the shop's papers shared the same sign-in.",
-        "after": "Nextcloud keeps the client folders on the Core, and the shop's papers sit in a folder of their own.",
+        "before": "The practice stored client files in Dropbox, while shop papers used the same sign-in.",
+        "after": "Nextcloud holds separate practice and shop folders. Different accounts and sharing permissions determine who can open them.",
         "steps": [
-          "Create a folder for each client",
-          "Keep the shop's papers in their own folder",
-          "Open a client's folder beside the shelf"
+          "Create separate practice and shop folders",
+          "Check which Nextcloud users can open each folder",
+          "Open the client's folder and confirm who has access"
         ],
-        "fact": "Nextcloud keeps your files, calendar and contacts on your own Core, synced to your devices."
+        "fact": "Nextcloud can store and sync files. Access depends on accounts and configured sharing permissions."
       }
     },
     {
@@ -1280,17 +1274,18 @@
         "chips": [
           "tldraw",
           "alternative to Miro"
-        ]
+        ],
+        "note": "License requirements depend on the hostname and deployed build."
       },
       "detail": {
-        "before": "Yara planned her essays on sticky notes that curled and fell off the wall.",
-        "after": "tldraw keeps the notes on an infinite board on the Core, so she can drag them into a new order.",
+        "before": "Yara's paper essay notes curled at the edges and came loose from the wall.",
+        "after": "Yara keeps essay notes on a tldraw board on the Core. She moves the causes around to plan her argument.",
         "steps": [
-          "Add a note for each cause",
-          "Drag the notes into order",
-          "Write the essay from the board"
+          "Make a note for each cause",
+          "Arrange the notes into the argument's order",
+          "Use the board to guide the essay"
         ],
-        "fact": "tldraw is a shared whiteboard on an infinite canvas."
+        "fact": "This tldraw package can keep board files on the Core. Its hostname and deployed build affect applicable licensing requirements."
       }
     },
     {
@@ -1306,7 +1301,7 @@
         ]
       },
       "service": "google-workspace",
-      "capability": "edit documents, spreadsheets and presentations together in the browser",
+      "capability": "coedit documents, spreadsheets and presentations through a configured document host",
       "anchor": {
         "role": "room",
         "room": "bedroom",
@@ -1317,21 +1312,22 @@
       },
       "popup": {
         "title": "Two laptops, one set of slides",
-        "body": "Yara and Anouk open the same slides in Collabora Online from two laptops. Each edit shows in the other's tab as it happens.",
+        "body": "Yara and Anouk open their shared slides in Collabora Online through the connected document host. They edit from two laptops and read the talk through together.",
         "chips": [
           "Collabora Online",
           "alternative to Google Workspace"
-        ]
+        ],
+        "note": "Coediting needs a configured document host and shared access to the file."
       },
       "detail": {
-        "before": "The class talk's slides were built in Google Workspace and passed back and forth by message.",
-        "after": "Collabora Online opens one file from the Core in both browsers. Yara and Anouk edit the same slides together.",
+        "before": "Yara and Anouk worked on their class slides in Google Workspace and passed versions back and forth by message.",
+        "after": "With the document host connected, Collabora Online opens the same slides for both laptops. Yara and Anouk edit together and review the talk.",
         "steps": [
-          "Open the slides from the Core",
-          "Split the talk between the two laptops",
-          "Read it through before Monday"
+          "Open the shared slides through the configured document host",
+          "Edit each person's part from their own laptop",
+          "Read the complete talk together before Monday"
         ],
-        "fact": "Collabora Online edits documents, spreadsheets and presentations together in the browser."
+        "fact": "Collabora Online coedits documents through a connected document host. Sharing permissions determine who can open and edit the file."
       }
     },
     {
@@ -1366,7 +1362,7 @@
       },
       "popup": {
         "title": "Book club out on the terrace",
-        "body": "Yara's book club picks a novel as an ebook. She keeps it in BookLore on the Core and reads it on the terrace.",
+        "body": "Yara imports a compatible ebook file for her book club's novel into BookLore on the Core. She reads it on the terrace.",
         "chips": [
           "BookLore",
           "alternative to Apple Books"
@@ -1375,14 +1371,14 @@
       },
       "film": true,
       "detail": {
-        "before": "Yara's book club reads were bought in Apple Books, and the library stayed inside that one app.",
-        "after": "BookLore keeps the ebook in a library on the Core and opens it in a browser, so Yara reads wherever the home Wi-Fi reaches.",
+        "before": "Yara kept earlier book club purchases in her Apple Books library.",
+        "after": "Yara imports a compatible ebook file into BookLore's Core library and reads it in her browser wherever the home Wi-Fi reaches.",
         "steps": [
-          "Add the ebook to the family library",
-          "Open it in a browser on her laptop",
-          "Read it out on the terrace"
+          "Import a compatible ebook file she can use",
+          "Open the book in her laptop's browser",
+          "Continue reading on the terrace over home Wi-Fi"
         ],
-        "fact": "BookLore manages and reads books, comics and PDFs, with automatic covers and metadata."
+        "fact": "BookLore manages and reads compatible ebooks, comics and PDFs. Cover and metadata lookups can contact outside services."
       }
     },
     {
@@ -1406,17 +1402,17 @@
     }
   ],
   "closing": {
-    "body": "A practice, a shop and two sets of homework can live on one Companion Core. Browse the Companion Hub store and pick your first apps.",
+    "body": "Explore Companion Core for your practice, bike shop and family schoolwork at home.",
     "cta": {
       "label": "See Companion Core",
       "url": "https://ci.computer/core"
     }
   },
   "notes": [
-    "Eighteen of twenty-one room beats name a service. The KitchenOwl dinner plan, Paprika’s Companion Memory draft and Matcha’s photo sorting have no comparison.",
+    "Eighteen of twenty-one room beats name a service. KitchenOwl dinner planning, the Companion Memory summary and the OpenClaw photo naming plan have no comparison.",
     "Anouk signs in with her Valve account. The GeForce Now comparison stays off the landing page under the existing hold in lander.json.",
     "The home has no TV: Anouk plays in a browser tab on a laptop from the sofa, which is also the media beat at the couch the validator asks for.",
-    "Age rule 16: Anouk (sixteen) and Yara (fourteen) use no chat model or agent; Paprika and Matcha work only for Esperanza and Takumi, who approve every result.",
+    "Anouk and Yara use no chat model or agent in these scenes. Esperanza and Takumi check every agent result. Anouk's ComfyUI scene uses a configured image workflow.",
     "Honest edges carried: Steam needs a Valve account; Keila sends through an outside mail provider; Invio client links reach only people who can reach the Core; BookLore fetches covers from outside.",
     "Camera, for the geometry stream: room-quests is a cut (no walkable leg on l3): the gallery, office and bedrooms are closed bays the camera cannot reach from the open plan. The terrace (entry above ground) and the outro are the other cuts.",
     "Small rooms have one standing place each, so the bedroom and office beats carry no from or side hint. The terrace beat is told from the roof terrace loungers (patio-seat), because no deck of this home can be framed.",

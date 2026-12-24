@@ -1,0 +1,40 @@
+{
+  "repository": "companionintelligence/CI-Common",
+  "ref": "origin/main",
+  "commit": "9469f73ccfd9498d2e009604c4a4833ebd6b78a9",
+  "retrieved": "2026-12-19",
+  "files": {
+    "tokens.css": {
+      "path": "styles/tokens/src/tokens.css",
+      "sha256": "591837a6baee5f50ee49509fa91977948832127d8f4056dde4548ca70cfb8c38"
+    },
+    "colorways.css": {
+      "path": "styles/tokens/src/colorways.css",
+      "sha256": "fc04a86de04ff745fa9a28a149fa35d0f5e5b4ae899179ef0e4e24357c2edf6d"
+    },
+    "tokens.json": {
+      "path": "styles/tokens/src/tokens.json",
+      "sha256": "559f2bca62aaf0ca105086c712bd063261d6d0d3dea90d596568672a6b6f3a8c"
+    },
+    "UI-STYLE-GUIDE.md": {
+      "path": "styles/UI-STYLE-GUIDE.md",
+      "sha256": "9ff4e273045a9238a1100020e574d153ad0159c9d41c30b0e4f5533f79e2bc8b"
+    },
+    "typography.md": {
+      "path": "styles/typography.md",
+      "sha256": "93648e7610eba550d1200853b4527a4fc61bb4c37043b2b636569a245878dbde"
+    },
+    "SKILL.md": {
+      "path": "content/skills/ci-design-canon/SKILL.md",
+      "sha256": "aa15fec2cb0a96b03aa74ebf7436b268990d4a6d21418577cba934c9cc18df63"
+    },
+    "marketing.css": {
+      "path": "packages/marketing/src/styles/marketing.css",
+      "sha256": "e02f382c5a27763c8a99ca1d1127a89e5424a8ee3b7e56077e273221d1c88fda"
+    },
+    "site-system.css": {
+      "path": "packages/marketing/src/styles/site-system.css",
+      "sha256": "4c960a6bfeea4a6b9e0f8b0ff24477429e1516355cffd7335e76fefdd3f59e96"
+    }
+  }
+}

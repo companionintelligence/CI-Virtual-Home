@@ -4,7 +4,7 @@
 
 [Play tour](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=cutestarter&family=nwachukwu) · [Family page](../pages/family-nwachukwu.md) · [Home page](../pages/homes-cutestarter.md) · [App stories](#app-stories)
 
-24 stops · 5:51 estimated. Times include the camera move. The subject is the camera target. Dialogue is marked separately.
+24 stops · 5:30 estimated. Times include the camera move. The subject is the camera target. Dialogue is marked separately.
 
 Script source `content/families/nwachukwu.json`
 
@@ -19,24 +19,18 @@ Script source `content/families/nwachukwu.json`
 
 - **Work** ✎ retired church treasurer
 
-**Gingersnap** · Hermes
+**Agent** · Hermes
 
 - **Job** ✎ Drafts Ngozi’s replies to the hall committee and her sister from short notes.
-- **[Trait 1](../shared.md#gentle-dca13388)** gentle
-- **[Trait 2](../shared.md#warm-0f0aa408)** warm
-- **[Trait 3](../shared.md#patient-2295ff7a)** patient
 - **Limits** ✎ Drafts only. Ngozi reads each draft and sends it herself.
 
 ### Emeka · 70 · grandparent
 
 - **Work** ✎ retired bus driver, cooks and grows tomatoes
 
-**Crumpet** · Hermes
+**Agent** · Hermes
 
 - **Job** ✎ Turns Emeka’s quick notes into short messages for the neighbours and the parish council.
-- **[Trait 1](../shared.md#steady-57e1f047)** steady
-- **[Trait 2](../shared.md#practical-2e57a032)** practical
-- **[Trait 3](../shared.md#cheerful-a9e20626)** cheerful
 - **Limits** ✎ Drafts only. Emeka reads each draft and sends it himself.
 
 ### Chidi · 8 · child
@@ -95,41 +89,42 @@ Script source `content/families/nwachukwu.json`
 - **[Phone row 1](../shared.md#agent-hermes-6be59dbb)** Agent: Hermes
 - **Phone row 2** ✎ Apps: Papra, KitchenOwl, Audiobookshelf
 
-#### 06 · Ngozi · 0:45–0:59
+#### 06 · Ngozi · 0:45–0:56
 
 `ftue-hello` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=cutestarter&family=nwachukwu&beat=ftue-hello) · Camera on core · Caption at 0:46 · Film cut
 
-- **Headline** ✎ Gingersnap says hello
-- **Caption** ✎ From the loveseat, Ngozi sends her first message to the agent she named Gingersnap. The reply comes from the Core nearby.
+- **Headline** ✎ Ngozi sends her first message
+- **Caption** ✎ From the loveseat, Ngozi sends her agent a first message. The reply comes from the Core nearby.
 - **[Note](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
 - **[Chip 1](../shared.md#hermes-66e0988d)** Hermes
-- **Dialogue · Gingersnap** ✎ Good morning, Ngozi. This is Gingersnap. Where shall we begin?
+- **Dialogue · Agent** ✎ Good morning, Ngozi. Where shall we begin?
 
 ### Chapter 2
 
 - **Chapter title** ✎ Chidi’s corner
 
-#### 07 · Chidi · 0:59–1:13
+#### 07 · Chidi · 0:56–1:10
 
-`kids-lookup` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=cutestarter&family=nwachukwu&beat=kids-lookup) · Camera on low bookshelf · Caption at 1:04 · Arrives at 1:04 · Kids · Film cut
+`kids-lookup` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=cutestarter&family=nwachukwu&beat=kids-lookup) · Camera on low bookshelf · Caption at 1:01 · Arrives at 1:02 · Kids · Film cut
 
 - **Headline** ✎ Chidi bets a biscuit
 - **Caption** ✎ Chidi picks a whale story from the family’s Audiobookshelf library on the Core. He bets Grandpa a biscuit he’ll finish listening before the weekend.
 - **[Chip 1](../shared.md#audiobookshelf-d7f06482)** Audiobookshelf
 - **[Chip 2](../shared.md#alternative-to-audible-9e4e760b)** alternative to Audible
 
-#### 08 · Chidi · 1:13–1:30
+#### 08 · Chidi · 1:10–1:23
 
-`kids-reader` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=cutestarter&family=nwachukwu&beat=kids-reader) · Camera on toy box · Caption at 1:19 · Arrives at 1:19 · Kids
+`kids-reader` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=cutestarter&family=nwachukwu&beat=kids-reader) · Camera on toy box · Caption at 1:16 · Arrives at 1:17 · Kids
 
 - **Headline** ✎ Chidi hears the chapter read aloud
-- **Caption** ✎ On the rug by the toy box, Chidi settles into a chapter, and Koodo Reader reads it aloud. The family’s ebooks sit in one library on the Core.
+- **Caption** ✎ Chidi settles on the rug by the toy box. Koodo Reader reads aloud from the family’s configured Core library.
+- **[Note](../shared.md#core-storage-needs-a-configured-data-s-35280115)** Core storage needs a configured data source; sync licensing varies by installed version.
 - **[Chip 1](../shared.md#koodo-reader-d473d3e0)** Koodo Reader
 - **[Chip 2](../shared.md#alternative-to-kindle-8c86e5ad)** alternative to Kindle
 
-#### 09 · Chidi · 1:30–1:45
+#### 09 · Chidi · 1:23–1:39
 
-`kids-stories` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=cutestarter&family=nwachukwu&beat=kids-stories) · Camera on single bed · Caption at 1:36 · Arrives at 1:36 · Kids
+`kids-stories` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=cutestarter&family=nwachukwu&beat=kids-stories) · Camera on single bed · Caption at 1:29 · Arrives at 1:30 · Kids
 
 - **Headline** ✎ Grandpa’s tortoise stories play again
 - **Caption** ✎ After school, Chidi stretches out on his bed. He picks a recording from the family collection in mStream. Grandpa’s tortoise has another trick to try.
@@ -140,37 +135,38 @@ Script source `content/families/nwachukwu.json`
 
 - **[Chapter title](../shared.md#the-living-room-82bbccbc)** The living room
 
-#### 10 · Ngozi · 1:45–2:08
+#### 10 · Ngozi · 1:39–2:01
 
-`living-backup` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=cutestarter&family=nwachukwu&beat=living-backup) · Camera on core · Caption at 1:59 · Arrives at 2:00
+`living-backup` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=cutestarter&family=nwachukwu&beat=living-backup) · Camera on core · Caption at 1:53 · Arrives at 1:53
 
 - **Headline** ✎ A backup of the family files
-- **Caption** ✎ On the first Saturday, Ngozi backs up the family files. Duplicati encrypts them on the Core before copying them to a local disk.
+- **Caption** ✎ On the first Saturday, Ngozi runs her configured Duplicati backup. Selected family folders are encrypted and copied to a local disk.
+- **Note** ✎ Backup needs selected folders, a connected disk, encryption and a saved passphrase.
 - **[Chip 1](../shared.md#duplicati-def890a2)** Duplicati
 - **[Chip 2](../shared.md#alternative-to-backblaze-2d4ce8ce)** alternative to Backblaze
 
-#### 11 · Ngozi · 2:08–2:30
+#### 11 · Ngozi · 2:01–2:23
 
-`living-draft` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=cutestarter&family=nwachukwu&beat=living-draft) · Camera on loveseat · Caption at 2:14 · Arrives at 2:14 · Living
+`living-draft` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=cutestarter&family=nwachukwu&beat=living-draft) · Camera on loveseat · Caption at 2:07 · Arrives at 2:07 · Living
 
 - **Headline** ✎ A change to the hall booking
-- **Caption** ✎ Ngozi types three lines about the new booking. Gingersnap drafts a reply using the Core’s local model. Ngozi reads it on the loveseat and sends it herself.
+- **Caption** ✎ Ngozi types three lines about the new booking. Her agent drafts a reply on the Core’s local model. Ngozi reads it on the loveseat and sends it herself.
 - **[Note](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
 - **[Chip 1](../shared.md#hermes-66e0988d)** Hermes
-- **Dialogue · Gingersnap** ✎ The draft reply is ready. Please read it through before you send it.
+- **Dialogue · Agent** ✎ The draft reply is ready. Please read it through before you send it.
 
-#### 12 · Chidi · 2:30–2:45
+#### 12 · Chidi · 2:23–2:39
 
-`living-photos` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=cutestarter&family=nwachukwu&beat=living-photos) · Camera on loveseat · Caption at 2:36 · Arrives at 2:37 · Living
+`living-photos` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=cutestarter&family=nwachukwu&beat=living-photos) · Camera on loveseat · Caption at 2:30 · Arrives at 2:30 · Living
 
 - **Headline** ✎ Who has Chidi’s smile?
 - **Caption** ✎ On the loveseat, Chidi browses old family photos scanned into PhotoPrism on the Core. One girl has his smile. Grandpa recognises her. It’s Grandma.
 - **[Chip 1](../shared.md#photoprism-9f06965b)** PhotoPrism
 - **[Chip 2](../shared.md#alternative-to-google-photos-492bd6b0)** alternative to Google Photos
 
-#### 13 · Emeka · 2:45–3:06
+#### 13 · Emeka · 2:39–2:49
 
-`living-week` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=cutestarter&family=nwachukwu&beat=living-week) · Camera on room · Caption at 2:57 · Arrives at 2:58 · Living
+`living-week` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=cutestarter&family=nwachukwu&beat=living-week) · Camera on room · Caption at 2:40 · Arrives at 2:40 · Living
 
 - **Headline** ✎ The school run follows sports day
 - **Caption** ✎ At the loveseat, Emeka adds Chidi’s sports day to the family calendar and shifts the school run. Baikal syncs the changes to both phones.
@@ -181,27 +177,27 @@ Script source `content/families/nwachukwu.json`
 
 - **Chapter title** ✎ Emeka’s kitchen
 
-#### 14 · Emeka · 3:06–3:23
+#### 14 · Emeka · 2:49–3:02
 
-`kitchen-list` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=cutestarter&family=nwachukwu&beat=kitchen-list) · Camera on fridge · Caption at 3:13 · Arrives at 3:13 · Film cut
+`kitchen-list` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=cutestarter&family=nwachukwu&beat=kitchen-list) · Camera on fridge · Caption at 2:52 · Arrives at 2:53 · Film cut
 
 - **Headline** ✎ Plantain and tomato paste
 - **Caption** ✎ At the fridge, Emeka adds plantain to the shared KitchenOwl list. By the time he checks it again, Ngozi has added tomato paste from the loveseat.
 - **[Chip 1](../shared.md#kitchenowl-91722405)** KitchenOwl
 
-#### 15 · Emeka · 3:23–3:40
+#### 15 · Emeka · 3:02–3:20
 
-`kitchen-reply` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=cutestarter&family=nwachukwu&beat=kitchen-reply) · Camera on counter run · Caption at 3:24 · Arrives at 3:24
+`kitchen-reply` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=cutestarter&family=nwachukwu&beat=kitchen-reply) · Camera on counter run · Caption at 3:04 · Arrives at 3:04
 
 - **Headline** ✎ The bus shelter needs a bench
-- **Caption** ✎ Emeka tells Crumpet about the missing bench. Crumpet drafts a note to the parish council. Emeka reads it at the counter and sends it himself.
+- **Caption** ✎ Emeka tells his agent about the missing bench. It drafts a note to the parish council. Emeka reads it at the counter and sends it himself.
 - **[Note](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
 - **[Chip 1](../shared.md#hermes-66e0988d)** Hermes
-- **Dialogue · Crumpet** ✎ The note is short and polite. Change a word if you like, then send it.
+- **Dialogue · Agent** ✎ The note is short and polite. Change a word if you like, then send it.
 
-#### 16 · Emeka · 3:40–3:55
+#### 16 · Emeka · 3:20–3:35
 
-`kitchen-music` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=cutestarter&family=nwachukwu&beat=kitchen-music) · Camera on range · Caption at 3:45 · Arrives at 3:45
+`kitchen-music` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=cutestarter&family=nwachukwu&beat=kitchen-music) · Camera on range · Caption at 3:25 · Arrives at 3:25
 
 - **Headline** ✎ Emeka cooks to his own music
 - **Caption** ✎ While the stew simmers on the range, Emeka plays highlife albums from his own collection. Jellyfin serves them from the Core to the phone beside the kettle.
@@ -212,39 +208,39 @@ Script source `content/families/nwachukwu.json`
 
 - **Chapter title** ✎ Papers at the table
 
-#### 17 · Ngozi · 3:55–4:09
+#### 17 · Ngozi · 3:35–3:49
 
-`table-papers` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=cutestarter&family=nwachukwu&beat=table-papers) · Camera on trestle table · Caption at 4:00 · Arrives at 4:00 · Dining · Film cut
+`table-papers` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=cutestarter&family=nwachukwu&beat=table-papers) · Camera on trestle table · Caption at 3:40 · Arrives at 3:40 · Dining · Film cut
 
 - **Headline** ✎ One day left on the warranty
 - **Caption** ✎ The kettle breaks on the last day of its warranty. At the table, Ngozi finds the receipt she filed in Papra on the Core.
 - **[Chip 1](../shared.md#papra-fbb07850)** Papra
 - **[Chip 2](../shared.md#alternative-to-google-drive-c6055f0d)** alternative to Google Drive
 
-#### 18 · Ngozi · 4:09–4:20
+#### 18 · Ngozi · 3:49–4:00
 
-`table-budget` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=cutestarter&family=nwachukwu&beat=table-budget) · Camera on trestle table · Caption at 4:11 · Arrives at 4:11 · Dining
+`table-budget` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=cutestarter&family=nwachukwu&beat=table-budget) · Camera on trestle table · Caption at 3:51 · Arrives at 3:51 · Dining
 
 - **Headline** ✎ Ngozi sorts the household bills
 - **Caption** ✎ Ngozi used to keep the church accounts. At the trestle table, she enters this month’s bills in Firefly III and sorts them by budget.
 - **[Chip 1](../shared.md#firefly-iii-6e0da1a4)** Firefly III
 - **[Chip 2](../shared.md#alternative-to-ynab-5025dff4)** alternative to YNAB
 
-#### 19 · Ngozi · 4:20–4:31
+#### 19 · Ngozi · 4:00–4:12
 
-`table-agenda` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=cutestarter&family=nwachukwu&beat=table-agenda) · Camera on trestle table · Caption at 4:24 · Arrives at 4:24 · Dining
+`table-agenda` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=cutestarter&family=nwachukwu&beat=table-agenda) · Camera on trestle table · Caption at 4:04 · Arrives at 4:04 · Dining
 
 - **Headline** ✎ An agenda for the hall committee
-- **Caption** ✎ Ngozi opens LibreOffice in her browser to draft the hall committee’s agenda. She saves the document on the Core.
+- **Caption** ✎ Ngozi drafts the hall committee’s agenda in LibreOffice in her browser. She saves it on the Core, then exports and downloads a PDF.
 - **[Chip 1](../shared.md#libreoffice-4aa3f3b3)** LibreOffice
 - **[Chip 2](../shared.md#alternative-to-microsoft-office-0bca5616)** alternative to Microsoft Office
 
-#### 20 · Ngozi · 4:31–4:42
+#### 20 · Ngozi · 4:12–4:23
 
-`table-booking` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=cutestarter&family=nwachukwu&beat=table-booking) · Camera on trestle table · Caption at 4:32 · Arrives at 4:33 · Dining
+`table-booking` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=cutestarter&family=nwachukwu&beat=table-booking) · Camera on trestle table · Caption at 4:14 · Arrives at 4:14 · Dining
 
 - **Headline** ✎ One file for the committee
-- **Caption** ✎ The hall booking has a new date. Ngozi puts the confirmation behind the agenda in Stirling-PDF. She sends the committee one file for the meeting.
+- **Caption** ✎ After the booking date changes, Ngozi uploads both PDFs to Stirling-PDF. She merges agenda then confirmation, downloads the file and sends it to the committee.
 - **[Chip 1](../shared.md#stirling-pdf-ebd60128)** Stirling-PDF
 - **[Chip 2](../shared.md#alternative-to-adobe-acrobat-334ba715)** alternative to Adobe Acrobat
 
@@ -252,30 +248,31 @@ Script source `content/families/nwachukwu.json`
 
 - **Chapter title** ✎ Out the back door
 
-#### 21 · Chidi · 4:42–4:52
+#### 21 · Chidi · 4:23–4:33
 
-`garden-journal` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=cutestarter&family=nwachukwu&beat=garden-journal) · Camera on patio · Caption at 4:42 · Patio
+`garden-journal` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=cutestarter&family=nwachukwu&beat=garden-journal) · Camera on patio · Caption at 4:24 · Patio
 
 - **Headline** ✎ Chidi counts the green tomatoes
 - **Caption** ✎ Chidi counts thirteen green tomatoes, up from nine. Emeka adds a row in Grist on the Core, with one column for each plant.
 - **[Chip 1](../shared.md#grist-05e7a904)** Grist
 - **[Chip 2](../shared.md#alternative-to-airtable-c1af3c42)** alternative to Airtable
 
-#### 22 · Emeka · 4:52–5:11
+#### 22 · Emeka · 4:33–4:50
 
-`garden-camera` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=cutestarter&family=nwachukwu&beat=garden-camera) · Camera on patio · Caption at 5:03 · Arrives at 5:03 · Patio · Film cut
+`garden-camera` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=cutestarter&family=nwachukwu&beat=garden-camera) · Camera on patio · Caption at 4:44 · Arrives at 4:45 · Patio · Film cut
 
 - **Headline** ✎ Who took the ripe tomatoes?
-- **Caption** ✎ Who’s been at the tomatoes? Emeka chose Frigate over Ring to record patio footage on his Core. A squirrel fills the frame.
+- **Caption** ✎ Emeka reviews patio footage in Frigate on the Core. A squirrel fills the frame by the tomatoes.
+- **Note** ✎ Requires a compatible IP camera and configured recording storage.
 - **[Chip 1](../shared.md#frigate-744634a2)** Frigate
 - **[Chip 2](../shared.md#alternative-to-ring-3d4a4c1e)** alternative to Ring
 
-#### 23 · Emeka · 5:11–5:34
+#### 23 · Emeka · 4:50–5:14
 
-`garden-trusses` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=cutestarter&family=nwachukwu&beat=garden-trusses) · Camera on patio · Caption at 5:25 · Arrives at 5:25 · Patio
+`garden-trusses` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=cutestarter&family=nwachukwu&beat=garden-trusses) · Camera on patio · Caption at 5:04 · Arrives at 5:05 · Patio
 
 - **Headline** ✎ A job for the tallest tomatoes
-- **Caption** ✎ The tallest tomato plant leans over the deck. Emeka adds canes to his garden checklist in Jotty. Chidi finds enough string for all three plants.
+- **Caption** ✎ The tallest tomato plant leans over the patio. Emeka adds canes to his garden checklist in Jotty. Chidi finds enough string for all three plants.
 - **[Chip 1](../shared.md#jotty-715d6249)** Jotty
 - **[Chip 2](../shared.md#alternative-to-todoist-1aaf6431)** alternative to Todoist
 
@@ -283,16 +280,16 @@ Script source `content/families/nwachukwu.json`
 
 - **[Chapter title](../shared.md#your-turn-f2d14573)** Your turn
 
-#### 24 · Family · 5:34–5:51
+#### 24 · Family · 5:14–5:30
 
-`outro-street` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=cutestarter&family=nwachukwu&beat=outro-street) · Camera on street · Caption at 5:44 · Arrives at 5:45 · Film cut
+`outro-street` · [Play stop](https://codex-five-home-showcase.ci-virtual-home.pages.dev/room-creator?mode=view&house=cutestarter&family=nwachukwu&beat=outro-street) · Camera on street · Caption at 5:24 · Arrives at 5:24 · Film cut
 
 - **Headline** ✎ A biscuit still at stake
 - **Caption** ✎ The tomato mystery is solved. Chidi still has a whale story to finish before the weekend.
 
 ## Closing
 
-- **Closing line** ✎ Keep receipts, family photos and favourite stories on a Companion Core at home. Browse the Companion Hub store and pick your first apps.
+- **Closing line** ✎ Explore Companion Core for your family’s receipts, photos and favorite stories at home.
 - **[Button](../shared.md#core-cta)** See Companion Core
 
 https://ci.computer/core
@@ -301,12 +298,12 @@ https://ci.computer/core
 
 - 0:00 · Stop 01 · Emeka carries the parcel in
 - 0:08 · Stop 03 · The Core wakes up
-- 0:17 · Stop 06 · Gingersnap says hello
-- 0:31 · Stop 07 · Chidi bets a biscuit
-- 0:45 · Stop 14 · Plantain and tomato paste
-- 0:57 · Stop 17 · One day left on the warranty
-- 1:08 · Stop 22 · Who took the ripe tomatoes?
-- 1:18 · Stop 24 · A biscuit still at stake
+- 0:17 · Stop 06 · Ngozi sends her first message
+- 0:28 · Stop 07 · Chidi bets a biscuit
+- 0:42 · Stop 14 · Plantain and tomato paste
+- 0:54 · Stop 17 · One day left on the warranty
+- 1:05 · Stop 22 · Who took the ripe tomatoes?
+- 1:13 · Stop 24 · A biscuit still at stake
 
 ## Social videos
 
@@ -318,6 +315,8 @@ Current short scripts from the tour. Previously rendered videos may have differe
 
 - **Hook** Chidi bets a biscuit
 - **Caption 1** Chidi picks a whale story from the family’s Audiobookshelf library on the Core. He bets Grandpa a biscuit he’ll finish listening before the weekend.
+- **[Caption 1 chip](../shared.md#audiobookshelf-d7f06482)** Audiobookshelf
+- **[Caption 1 chip](../shared.md#alternative-to-audible-9e4e760b)** alternative to Audible
 - **[Chip](../shared.md#audiobookshelf-d7f06482)** Audiobookshelf
 - **[Chip](../shared.md#alternative-to-audible-9e4e760b)** alternative to Audible
 - **[End card](../shared.md#buy-companion-core-93138143)** Buy Companion Core
@@ -335,6 +334,7 @@ ci.computer/core
 
 - **Hook** Plantain and tomato paste
 - **Caption 1** At the fridge, Emeka adds plantain to the shared KitchenOwl list. By the time he checks it again, Ngozi has added tomato paste from the loveseat.
+- **[Caption 1 chip](../shared.md#kitchenowl-91722405)** KitchenOwl
 - **[Chip](../shared.md#kitchenowl-91722405)** KitchenOwl
 - **[End card](../shared.md#download-companion-9135e363)** Download Companion
 
@@ -350,6 +350,8 @@ ci.computer/download
 
 - **Hook** One day left on the warranty
 - **Caption 1** The kettle breaks on the last day of its warranty. At the table, Ngozi finds the receipt she filed in Papra on the Core.
+- **[Caption 1 chip](../shared.md#papra-fbb07850)** Papra
+- **[Caption 1 chip](../shared.md#alternative-to-google-drive-c6055f0d)** alternative to Google Drive
 - **[Chip](../shared.md#papra-fbb07850)** Papra
 - **[Chip](../shared.md#alternative-to-google-drive-c6055f0d)** alternative to Google Drive
 - **[End card](../shared.md#buy-companion-core-93138143)** Buy Companion Core
@@ -363,10 +365,16 @@ ci.computer/core
 
 ### nwachukwu-scene-04-garden-camera
 
-15.5s · garden-camera
+22.0s · garden-camera → garden-trusses
 
 - **Hook** Who took the ripe tomatoes?
-- **Caption 1** Who’s been at the tomatoes? Emeka chose Frigate over Ring to record patio footage on his Core. A squirrel fills the frame.
+- **Caption 1** Emeka reviews patio footage in Frigate on the Core. A squirrel fills the frame by the tomatoes.
+- **Note 1** Requires a compatible IP camera and configured recording storage.
+- **[Caption 1 chip](../shared.md#frigate-744634a2)** Frigate
+- **[Caption 1 chip](../shared.md#alternative-to-ring-3d4a4c1e)** alternative to Ring
+- **Caption 2** The tallest tomato plant leans over the patio. Emeka adds canes to his garden checklist in Jotty.
+- **[Caption 2 chip](../shared.md#jotty-715d6249)** Jotty
+- **[Caption 2 chip](../shared.md#alternative-to-todoist-1aaf6431)** alternative to Todoist
 - **[Chip](../shared.md#frigate-744634a2)** Frigate
 - **[Chip](../shared.md#alternative-to-ring-3d4a4c1e)** alternative to Ring
 - **[End card](../shared.md#download-companion-9135e363)** Download Companion
@@ -380,10 +388,13 @@ ci.computer/download
 
 ### nwachukwu-scene-05-kids-reader
 
-17.9s · kids-reader
+15.0s · kids-reader
 
 - **Hook** Chidi hears the chapter read aloud
-- **Caption 1** On the rug by the toy box, Chidi settles into a chapter, and Koodo Reader reads it aloud. The family’s ebooks sit in one library on the Core.
+- **Caption 1** Chidi settles on the rug by the toy box. Koodo Reader reads aloud from the family’s configured Core library.
+- **[Note 1](../shared.md#core-storage-needs-a-configured-data-s-35280115)** Core storage needs a configured data source; sync licensing varies by installed version.
+- **[Caption 1 chip](../shared.md#koodo-reader-d473d3e0)** Koodo Reader
+- **[Caption 1 chip](../shared.md#alternative-to-kindle-8c86e5ad)** alternative to Kindle
 - **[Chip](../shared.md#koodo-reader-d473d3e0)** Koodo Reader
 - **[Chip](../shared.md#alternative-to-kindle-8c86e5ad)** alternative to Kindle
 - **[End card](../shared.md#buy-companion-core-93138143)** Buy Companion Core
@@ -401,6 +412,8 @@ ci.computer/core
 
 - **Hook** Grandpa’s tortoise stories play again
 - **Caption 1** After school, Chidi stretches out on his bed. He picks a recording from the family collection in mStream. Grandpa’s tortoise has another trick to try.
+- **[Caption 1 chip](../shared.md#mstream-cffb7011)** mStream
+- **[Caption 1 chip](../shared.md#alternative-to-apple-music-726946dc)** alternative to Apple Music
 - **[Chip](../shared.md#mstream-cffb7011)** mStream
 - **[Chip](../shared.md#alternative-to-apple-music-726946dc)** alternative to Apple Music
 - **[End card](../shared.md#download-companion-9135e363)** Download Companion
@@ -414,10 +427,13 @@ ci.computer/download
 
 ### nwachukwu-scene-07-living-backup
 
-15.9s · living-backup
+15.1s · living-backup
 
 - **Hook** A backup of the family files
-- **Caption 1** On the first Saturday, Ngozi backs up the family files. Duplicati encrypts them on the Core before copying them to a local disk.
+- **Caption 1** On the first Saturday, Ngozi runs her configured Duplicati backup. Selected family folders are encrypted and copied to a local disk.
+- **Note 1** Backup needs selected folders, a connected disk, encryption and a saved passphrase.
+- **[Caption 1 chip](../shared.md#duplicati-def890a2)** Duplicati
+- **[Caption 1 chip](../shared.md#alternative-to-backblaze-2d4ce8ce)** alternative to Backblaze
 - **[Chip](../shared.md#duplicati-def890a2)** Duplicati
 - **[Chip](../shared.md#alternative-to-backblaze-2d4ce8ce)** alternative to Backblaze
 - **[End card](../shared.md#buy-companion-core-93138143)** Buy Companion Core
@@ -431,10 +447,12 @@ ci.computer/core
 
 ### nwachukwu-scene-08-living-draft
 
-17.5s · living-draft
+17.9s · living-draft
 
 - **Hook** A change to the hall booking
-- **Caption 1** Ngozi types three lines about the new booking. Gingersnap drafts a reply using the Core’s local model. Ngozi reads it on the loveseat and sends it herself.
+- **Caption 1** Ngozi types three lines about the new booking. Her agent drafts a reply on the Core’s local model. Ngozi reads it on the loveseat and sends it herself.
+- **[Note 1](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
+- **[Caption 1 chip](../shared.md#hermes-66e0988d)** Hermes
 - **[Chip](../shared.md#hermes-66e0988d)** Hermes
 - **[End card](../shared.md#download-companion-9135e363)** Download Companion
 
@@ -451,6 +469,8 @@ ci.computer/download
 
 - **Hook** Who has Chidi’s smile?
 - **Caption 1** On the loveseat, Chidi browses old family photos scanned into PhotoPrism on the Core. One girl has his smile. Grandpa recognises her. It’s Grandma.
+- **[Caption 1 chip](../shared.md#photoprism-9f06965b)** PhotoPrism
+- **[Caption 1 chip](../shared.md#alternative-to-google-photos-492bd6b0)** alternative to Google Photos
 - **[Chip](../shared.md#photoprism-9f06965b)** PhotoPrism
 - **[Chip](../shared.md#alternative-to-google-photos-492bd6b0)** alternative to Google Photos
 - **[End card](../shared.md#buy-companion-core-93138143)** Buy Companion Core
@@ -468,6 +488,8 @@ ci.computer/core
 
 - **Hook** The school run follows sports day
 - **Caption 1** At the loveseat, Emeka adds Chidi’s sports day to the family calendar and shifts the school run. Baikal syncs the changes to both phones.
+- **[Caption 1 chip](../shared.md#baikal-80f2c434)** Baikal
+- **[Caption 1 chip](../shared.md#alternative-to-google-calendar-6ba3f604)** alternative to Google Calendar
 - **[Chip](../shared.md#baikal-80f2c434)** Baikal
 - **[Chip](../shared.md#alternative-to-google-calendar-6ba3f604)** alternative to Google Calendar
 - **[End card](../shared.md#download-companion-9135e363)** Download Companion

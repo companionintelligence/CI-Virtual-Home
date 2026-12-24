@@ -17,12 +17,9 @@ Script source `content/families-retired/ferrante-oyelowo.json`
 
 - **Work** piano teacher
 
-**Tessa** · Hermes
+**Agent** · Hermes
 
 - **Job** Drafts lesson reminders and practice notes from what Antonia texts it.
-- **[Trait 1](../shared.md#precise-704a1142)** precise
-- **[Trait 2](../shared.md#brisk-201cd0cd)** brisk
-- **[Trait 3](../shared.md#kind-0b27c158)** kind
 - **Limits** Drafts only. Antonia sends every reminder.
 
 ### Femi · 26 · visitor
@@ -86,7 +83,7 @@ Script source `content/families-retired/ferrante-oyelowo.json`
 - **Headline** Tessa says hello
 - **Caption** Antonia texts the agent she named Tessa. Tessa answers, and the Core is running.
 - **[Note](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
-- **Dialogue · Tessa** Hello, Antonia. I am Tessa. Which lesson first?
+- **Dialogue · Agent** Hello, Antonia. I am Tessa. Which lesson first?
 
 ### Chapter 2
 
@@ -159,7 +156,7 @@ Script source `content/families-retired/ferrante-oyelowo.json`
 
 - **Headline** Tessa drafts the lesson reminders
 - **Caption** Antonia texts Tessa the week's lessons. Tessa drafts a reminder for each family, and Antonia reads and sends every one.
-- **Dialogue · Tessa** Here are the drafts. Please read each one first.
+- **Dialogue · Agent** Here are the drafts. Please read each one first.
 
 #### 14 · Antonia
 

@@ -1,0 +1,49 @@
+[
+  {
+    "family": "kamau",
+    "legacyAgentIdentities": 2,
+    "stopsContainingAgentNames": [
+      "ftue-pick",
+      "ftue-hello",
+      "nook-rowan",
+      "garden-seeds"
+    ]
+  },
+  {
+    "family": "petrov",
+    "legacyAgentIdentities": 2,
+    "stopsContainingAgentNames": [
+      "ftue-pick",
+      "ftue-hello",
+      "kitchen-barley",
+      "loft-nettle"
+    ]
+  },
+  {
+    "family": "cardoso",
+    "legacyAgentIdentities": 2,
+    "stopsContainingAgentNames": [
+      "ftue-hello",
+      "bedroom-rota",
+      "kitchen-reply"
+    ]
+  },
+  {
+    "family": "whitaker",
+    "legacyAgentIdentities": 2,
+    "stopsContainingAgentNames": [
+      "ftue-hello",
+      "kitchen-lunch",
+      "dining-reminder"
+    ]
+  },
+  {
+    "family": "hovsepian",
+    "legacyAgentIdentities": 2,
+    "stopsContainingAgentNames": [
+      "ftue-hello",
+      "office-newsletter",
+      "living-walnut"
+    ]
+  }
+]

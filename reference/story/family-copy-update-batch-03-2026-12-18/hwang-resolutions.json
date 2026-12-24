@@ -1,0 +1,149 @@
+{
+  "family": "hwang",
+  "resolutions": [
+    {
+      "id": "hwang-01",
+      "status": "copy-updated",
+      "change": "Removed both companion name/personality keys and all personal agent references in greeting, reply, changelog and author notes. Neutral wording retains Hermes, human names, existing jobs/limits, local drafting, Minjung sending and Jiho reviewing/pasting. Legacy beat IDs remain unchanged.",
+      "evidence": [
+        "members[0].companion",
+        "members[1].companion",
+        "beats[id=ftue-hello].popup.title",
+        "beats[id=ftue-hello].popup.body",
+        "beats[id=ftue-hello].say.text",
+        "beats[id=dining-poppy].popup.title",
+        "beats[id=dining-poppy].popup.body",
+        "beats[id=study-linnet].popup.title",
+        "beats[id=study-linnet].popup.body",
+        "notes[3]"
+      ]
+    },
+    {
+      "id": "hwang-03",
+      "status": "claim-scoped",
+      "change": "Yuna now marks the fruit task done in Donetick on the existing family phone. Removed the unpictured NFC tag from the narrated action and capability; kept the Wednesday routine, fruit/fridge context and Tody task comparison without adding a prop or control.",
+      "evidence": [
+        "beats[id=kitchen-chores].capability",
+        "beats[id=kitchen-chores].popup.body",
+        "notes[5]"
+      ]
+    },
+    {
+      "id": "hwang-04",
+      "status": "claim-scoped",
+      "change": "Changed the title to planning a weekly backup. Jiho wants a second copy of the manual/scans and can schedule an encrypted Duplicati job once exported files and a local disk are accessible. Capability and author notes scope file access, destination mounting, encryption and restore prerequisites rather than promising an existing whole-app backup.",
+      "evidence": [
+        "beats[id=dining-backup].popup.title",
+        "beats[id=dining-backup].popup.body",
+        "beats[id=dining-backup].capability",
+        "notes[6]"
+      ]
+    },
+    {
+      "id": "hwang-05",
+      "status": "claim-scoped",
+      "change": "Minjung plans the pool pump schedule in Home Assistant, with execution conditional on a compatible locally controlled smart plug. Author notes retain network-device compatibility; removed the broad no-cloud-account benefit from the scene while preserving the schedule task and Google Home comparison.",
+      "evidence": [
+        "beats[id=garden-pump].popup.title",
+        "beats[id=garden-pump].popup.body",
+        "notes[5]"
+      ]
+    },
+    {
+      "id": "hwang-06",
+      "status": "claim-scoped",
+      "change": "Kept Yuna opening the family's own ebooks and using read-aloud, now explicitly choosing a voice. Removed the unconditional Core-library sentence. Author notes place storage with the selected data source and scope online voice costs/provider choice, keeping the separate Kokoro task independent.",
+      "evidence": [
+        "beats[id=kids-shelf].popup.body",
+        "notes[7]"
+      ]
+    },
+    {
+      "id": "hwang-07",
+      "status": "metadata-corrected",
+      "change": "Corrected the Study annotation to the real desk/chair/lamp/vase/storage setting and removed the modelled-laptop claim. Kept Jiho's personal project and all existing study anchors/tasks; added no device, screen or demonstration.",
+      "evidence": [
+        "notes[2]",
+        "beats[id=study-forge].popup.body",
+        "beats[id=study-notebook].popup.body"
+      ]
+    },
+    {
+      "id": "hwang-08",
+      "status": "copy-updated",
+      "change": "The closing now invites exploration of Companion Core for the household, matching the unchanged hardware CTA. Preserved conditional storage wording and the named otter-to-story outro; no engine signoff was typed into source.",
+      "evidence": [
+        "closing.body",
+        "closing.cta",
+        "beats[id=outro-street].popup"
+      ]
+    },
+    {
+      "id": "B3-SH-01",
+      "status": "metadata-corrected",
+      "change": "Removed both agent identity/personality records without replacing them with new names or traits. Operational runtime/voice/memory/jobs/limits, human cast and stable route IDs remain unchanged.",
+      "evidence": [
+        "members[0].companion",
+        "members[1].companion"
+      ]
+    },
+    {
+      "id": "B3-SH-02",
+      "status": "copy-updated",
+      "change": "Grounded the Study annotation in the visible furniture, replaced the unseen fridge-tag action with phone completion, and identified the otter as Jiho's observation in earlier terrace footage. Warm named first-run and outro participation is preserved.",
+      "evidence": [
+        "notes[2]",
+        "beats[id=kitchen-chores].popup.body",
+        "beats[id=garden-otter].popup.body",
+        "beats[id=ftue-unbox].popup.body",
+        "beats[id=ftue-plug-in].popup.body",
+        "beats[id=outro-street].popup.body"
+      ]
+    },
+    {
+      "id": "B3-SH-03",
+      "status": "claim-scoped",
+      "change": "Applied the backup, pump and Koodo configuration boundaries. Also clarified BookStack's named pump page, Papra's scan handoff, calendar-app use through Baikal and Yuna's comparison with an English translation. These retain existing apps/tasks and human checks without new household biography or integrations.",
+      "evidence": [
+        "beats[id=dining-manual].popup.body",
+        "beats[id=dining-paper].popup.title",
+        "beats[id=dining-paper].popup.body",
+        "beats[id=dining-backup].popup.body",
+        "beats[id=dining-lesson].popup.body",
+        "beats[id=garden-pump].popup.body",
+        "beats[id=kids-korean].popup.body",
+        "beats[id=kids-shelf].popup.body",
+        "notes[4]",
+        "notes[5]",
+        "notes[6]",
+        "notes[7]"
+      ]
+    },
+    {
+      "id": "B3-SH-04",
+      "status": "copy-updated",
+      "change": "Updated the authored strings that supply derived scene hooks/captions, character ads and selected film text while preserving every app, control, film flag and sacred disclosure. Generated scripts/media and release checks remain with the parent; no source text claims navigation operates real apps.",
+      "evidence": [
+        "beats[id=dining-manual].popup.body",
+        "beats[id=dining-poppy].popup",
+        "beats[id=kitchen-chores].popup.body",
+        "beats[id=dining-paper].popup",
+        "beats[id=garden-otter].popup.body",
+        "closing.body"
+      ]
+    }
+  ],
+  "notes": [
+    "pnpm run story:validate -- hwang passed: 0 errors, 0 review findings, 0 warnings; 24 beats; estimated film about 93 seconds, 195 spoken words including closing/signoff.",
+    "Protected fields were compared with /tmp/ci-batch03-copy-before.json and match: exact house/slug, cast IDs/names/ages/roles/work/archetypes, chapter/beat order and IDs, app/replaces/with/service metadata, member/agent/approval/speaker IDs, anchors/cameras/emphasis, film flags, controls, phone rows, CTA labels/destinations and all operational companion jobs/limits/runtime/voice/memory.",
+    "The final audit withdrew hwang-02. The five sound first-run beats other than the revised greeting, and the named outro, remain byte-equivalent as parsed objects. A First run header is a phase label; no household-attribution rewrite was applied.",
+    "All existing sacred disclosure notes and chip text are unchanged. No detail panel or other interaction was added. Eight author notes meet the 240-character limit. The source has no day outline or separate profile bios.",
+    "The Hwang bake and Palm Knoll house/plan hashes match the supplied baseline. No generated manifest, timing, shared code, screenshot, Desktop output or audit-history file was edited.",
+    "Duplicati source/export visibility, destination-disk access, job encryption and a tested restore remain unverified. The copy does not assert those mounts or backups were configured.",
+    "Pump hardware suitability/local control, Koodo's installed/reachable and selected data source, speech provider/voice and any optional licence/quota costs remain unverified. NFC is no longer part of the narrated task; any future physical tag/phone setup would still need verification.",
+    "Camera stream/recording, downloaded translation models, local-model endpoint and calendar-client synchronization were not tested. Jiho remains the otter identifier, Yuna the story author, Minjung the sender and Jiho the changelog reviewer.",
+    "The parent will regenerate all ten derived scene plans, three character ads, the eight-beat film plan and timing from current source, including the existing message-service note in the reply cut. No real server app, licence or device was configured or certified.",
+    "Phase one is complete. content/families/hwang.json and this resolutions record are frozen before the read-only Hovsepian audit.",
+    "Parent refinement scopes the changelog draft to Jiho’s chosen local model; the existing manual review and Forgejo posting remain. No provider, server configuration or connection was tested."
+  ]
+}

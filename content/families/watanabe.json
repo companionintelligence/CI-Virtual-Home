@@ -25,14 +25,8 @@
       "colour": "chart-1",
       "archetype": "host",
       "companion": {
-        "name": "Cinnamon",
         "runtime": "Hermes",
         "job": "Drafts recipe cards from the steps Yoshiko messages to it.",
-        "personality": [
-          "gentle",
-          "tidy",
-          "warm"
-        ],
         "voice": "v-warm-f",
         "memory": false,
         "limits": "Drafts only. Yoshiko reads every card and saves it herself."
@@ -47,14 +41,8 @@
       "colour": "chart-2",
       "archetype": "maker",
       "companion": {
-        "name": "Sesame",
         "runtime": "Hermes",
         "job": "Drafts captions for Haruo’s photographs from the notes he sends.",
-        "personality": [
-          "dry",
-          "calm",
-          "exact"
-        ],
         "voice": "v-deep-m",
         "memory": false,
         "limits": "Drafts only. Haruo reads every caption and adds it himself."
@@ -69,14 +57,8 @@
       "colour": "chart-3",
       "archetype": "builder",
       "companion": {
-        "name": "Chestnut",
         "runtime": "Hermes",
         "job": "Drafts issue write-ups from the errors and notes Emi sends.",
-        "personality": [
-          "brisk",
-          "precise",
-          "patient"
-        ],
         "voice": "v-clear-f",
         "memory": false,
         "limits": "Drafts only. Emi reads each write-up and files it herself."
@@ -276,7 +258,7 @@
         "id": "ci-hermes",
         "replaces": []
       },
-      "capability": "talks to you through the messaging platform you pick, on your Core",
+      "capability": "draft messages from the text you supply through your chosen chat service",
       "anchor": {
         "role": "core"
       },
@@ -284,13 +266,13 @@
         "framing": "medium"
       },
       "popup": {
-        "title": "Cinnamon answers the first message",
-        "body": "Yoshiko messages the agent she named Cinnamon. Cinnamon answers from the Core on the credenza.",
+        "title": "Yoshiko sends a first message",
+        "body": "Yoshiko messages the agent through her chosen chat service. It answers from the Core on the credenza.",
         "note": "Messages pass through the chat service you choose."
       },
       "say": {
         "speaker": "yoshiko",
-        "text": "Good morning, Yoshiko. I am Cinnamon. Which recipe comes first?"
+        "text": "Good morning, Yoshiko. Which recipe would you like to draft?"
       },
       "film": true
     },
@@ -426,7 +408,7 @@
         "id": "ci-hermes",
         "replaces": []
       },
-      "capability": "talks to you through the messaging platform you pick, on your Core",
+      "capability": "draft photo captions from notes you send through your chosen messaging platform",
       "anchor": {
         "role": "toys",
         "room": "living",
@@ -444,7 +426,7 @@
       },
       "popup": {
         "title": "A date for the willow picture",
-        "body": "Kenji asks when Haruo took the willow picture. Haruo sends Sesame the date and lighting notes. He corrects the lens in Sesame’s draft and saves the caption himself.",
+        "body": "Kenji asks when Haruo took the willow photo. Haruo gives his agent the date and lighting notes, then corrects its draft’s lens detail before saving the caption.",
         "chips": [
           "Hermes"
         ],
@@ -526,7 +508,7 @@
       },
       "popup": {
         "title": "Kenji sketches a water wheel",
-        "body": "Beside the toy box, Kenji sketches a school water wheel in Excalidraw. Haruo, a retired surveyor, adds the measurements, and the board is served from the Core.",
+        "body": "Beside the toy box, Kenji sketches a school water wheel in Excalidraw. Haruo adds the measurements. The app runs from the Core.",
         "chips": [
           "Excalidraw",
           "alternative to Miro"
@@ -546,7 +528,7 @@
         ]
       },
       "service": "google-home",
-      "capability": "control and automate your smart home from one place, locally",
+      "capability": "control compatible connected devices through configured local integrations",
       "anchor": {
         "role": "crib",
         "fallback": [
@@ -562,11 +544,12 @@
       },
       "popup": {
         "title": "Yoshiko sets the morning lamp",
-        "body": "Yoshiko sets the nursery globe lamp to come up warm at seven each morning. Home Assistant runs the rule from the Core, and the app needs no cloud account.",
+        "body": "Yoshiko schedules the connected nursery globe lamp to glow warm at seven each morning. Home Assistant runs her configured local rule.",
         "chips": [
           "Home Assistant",
           "alternative to Google Home"
-        ]
+        ],
+        "note": "Warm light and local control require a compatible bulb and integration."
       }
     },
     {
@@ -593,8 +576,8 @@
         "side": "left"
       },
       "popup": {
-        "title": "Emi adds nappies to the list",
-        "body": "Nappies run low on Sora’s changing table. Emi adds them to the nursery checklist in Jotty, and Yoshiko sees the change before her market run.",
+        "title": "Emi adds diapers to the list",
+        "body": "Diapers run low on Sora’s changing table. Emi adds them to their shared Jotty checklist. Yoshiko checks it before her market run.",
         "chips": [
           "Jotty",
           "alternative to Trello"
@@ -713,7 +696,7 @@
       },
       "popup": {
         "title": "Emi files the issue herself",
-        "body": "When a quiz test fails, Emi’s n8n workflow collects the error. She sends it to Chestnut for a draft, then reads and files the issue herself.",
+        "body": "When a quiz test fails, Emi’s configured n8n workflow collects the error. She sends it to the agent, then checks and files the draft herself.",
         "chips": [
           "n8n",
           "alternative to Zapier"
@@ -738,7 +721,7 @@
         ]
       },
       "service": "backblaze",
-      "capability": "back up your files with encryption before they leave your Core",
+      "capability": "back up selected files and restore them from a configured backup",
       "anchor": {
         "role": "room",
         "room": "bedroom",
@@ -754,7 +737,8 @@
         "chips": [
           "Duplicati",
           "alternative to Backblaze"
-        ]
+        ],
+        "note": "Restore needs a completed backup; the job needs access to recordings and disk."
       }
     },
     {
@@ -769,7 +753,7 @@
         "id": "ci-hermes",
         "replaces": []
       },
-      "capability": "talks to you through the messaging platform you pick, on your Core",
+      "capability": "draft recipe cards from steps you send through your chosen messaging platform",
       "anchor": {
         "role": "range",
         "room": "kitchen",
@@ -792,7 +776,7 @@
       },
       "popup": {
         "title": "Yoshiko writes down her mother’s pickles",
-        "body": "Stirring brine at the range, Yoshiko messages Cinnamon the steps as she remembers them. Cinnamon drafts a recipe card, and Yoshiko corrects the salt and saves it herself.",
+        "body": "Stirring brine at the range, Yoshiko messages the agent her mother’s recipe steps. She corrects the salt and saves the draft herself.",
         "chips": [
           "Hermes"
         ],
@@ -878,7 +862,7 @@
       },
       "popup": {
         "title": "The boiler stops one cold morning",
-        "body": "Yoshiko copied the boiler instructions into Memos. When the heating stops, Haruo finds the steps in her notes instead of hunting for the paper.",
+        "body": "Yoshiko copied the boiler instructions into a Memos note shared with Haruo. When the heat stops, he finds the steps without hunting for paper.",
         "chips": [
           "Memos",
           "alternative to Google Keep"
@@ -947,7 +931,8 @@
         "chips": [
           "Frigate",
           "alternative to Ring"
-        ]
+        ],
+        "note": "Clips require a configured camera stream, recording and retention."
       }
     },
     {
@@ -971,19 +956,19 @@
     }
   ],
   "closing": {
-    "body": "Your records, recipes, photographs and code can sit on a Companion Core at home. Browse the Companion Hub store and pick your first apps.",
+    "body": "Your records, recipes, photographs and code can have a home on a Companion Core. See how it could fit your family.",
     "cta": {
       "label": "See Companion Core",
       "url": "https://ci.computer/core"
     }
   },
   "notes": [
-    "The house has no TV, kitchen island or fireplace. The couch media beat is Kenji’s audiobook on the Family Room sofa; Haruo’s record beat anchors on the record player.",
-    "Sora is a baby: no archetype, no companion. The validator needs one beat with member sora, so nursery-list is hers; Emi acts in it. She also appears in the planning beat.",
-    "garden-geese assumes an IP camera the family owns on the lawn (not part of the Core); nothing shows a person.",
-    "Home Assistant runs the nursery lamp only if the bulb is a network device; no hub stick is implied. The no-cloud-account line is about the app, not the lamp.",
-    "All three companions are Hermes. The chat-service note rides on every Hermes beat; Companion Memory is not named.",
-    "Immich first-start caveat rides in the note of garden-willow. Excalidraw is amd64 only (catalog caveat). BookStack and Excalidraw were picked because HortusFox, Open WebUI and Obsidian are already over the fleet cap.",
+    "No TV or kitchen island. The Family Room has a mantel fireplace, with another upstairs. Kenji listens on the sofa; Haruo’s music beat anchors on the record player.",
+    "Sora is a baby with no archetype or companion. In nursery-list, Emi updates supplies and Yoshiko reads the shared list; Sora also appears in Emi’s planning beat.",
+    "The family-owned IP camera is separate from the Core. Frigate needs its compatible stream and recording/retention settings; footage and operation remain unverified. People are narrated offscreen.",
+    "The nursery globe lamp needs a network-connected bulb with warm-light support and a compatible local integration. Home Assistant’s configured schedule controls it; no radio stick or lamp cloud-account guarantee is implied.",
+    "All three agents use Hermes with supplied text and human review. Their chat-service notes stay on every agent beat. Authorized accounts and model settings must be configured separately.",
+    "Immich’s indexing note stays on garden-willow. Excalidraw is amd64 only in the catalog; confirm the deployed variant and board save/export behavior before promising persistence.",
     "Chapters follow the walk: Family Room (east, ground floor), Bedroom Three, the Nursery, Bedroom Two, then down to the Kitchen and out to the pond lawn."
   ]
 }

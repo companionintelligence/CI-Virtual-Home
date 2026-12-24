@@ -78,9 +78,11 @@ export default async function playerMore(ctx: TestCtx): Promise<void> {
       await sleep(40);
       const links = await page.evaluate(() => {
         const card = document.querySelector('.st-card')!;
-        const apps = Array.from(card.querySelectorAll<HTMLAnchorElement>('a[href^="https://hub.ci.computer/store/"]'));
+        const apps = Array.from(card.querySelectorAll<HTMLAnchorElement>('a[href^="https://hub.ci.computer/store/"]:not(.st-hub-get)'));
+        const get = card.querySelector<HTMLAnchorElement>('.st-hub-get');
         return {
           urls: apps.map(a => a.getAttribute('href')),
+          get: get ? { href: get.getAttribute('href'), text: get.textContent, external: get.target === '_blank' && get.relList.contains('noopener') && get.relList.contains('noreferrer') } : null,
           reachable: apps.every(a => a.target === '_blank' && a.relList.contains('noopener') && a.relList.contains('noreferrer') &&
             a.getAttribute('aria-label')?.includes('Companion Hub') && !a.closest('[aria-hidden="true"]') &&
             a.getBoundingClientRect().height >= 43.5 && getComputedStyle(a).pointerEvents !== 'none'),
@@ -89,7 +91,8 @@ export default async function playerMore(ctx: TestCtx): Promise<void> {
       });
       const expected = [...new Set([b.app, ...b.with].filter(Boolean))].map(id => 'https://hub.ci.computer/store/' + id);
       if (expected.join() !== links.urls.join() || !links.reachable ||
-          (expected.length && !/Hub app \$0.*Privacy.*Hardware.*licenses.*services/i.test(links.terms))) linkErrors.push(b.id);
+          (expected.length && (links.get?.href !== expected[0] || links.get?.text !== 'Get it on Hub' || !links.get?.external)) ||
+          (expected.length && !/Get it on Hub.*Privacy.*Hardware.*licenses.*services/i.test(links.terms))) linkErrors.push(b.id);
       if (!b.detail) { if (closed.hasMore) bad.push(`${b.id}: a toggle on a beat with no detail`); continue; }
       if (!closed.hasMore || closed.expanded) { bad.push(`${b.id}: no closed toggle`); continue; }
       worstClosed = Math.max(worstClosed, closed.overlapLive);

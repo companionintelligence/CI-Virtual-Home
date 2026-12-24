@@ -17,24 +17,18 @@ Script source `content/families-retired/nakamura-oduya.json`
 
 - **Work** flower grower, markets and subscriptions
 
-**Hana** · OpenClaw
+**Agent** · OpenClaw
 
 - **Job** Opens HortusFox in its own browser and logs each bed's sowing dates.
-- **[Trait 1](../shared.md#cheerful-a9e20626)** cheerful
-- **[Trait 2](../shared.md#curious-a9e7a8af)** curious
-- **Trait 3** playful
 - **Limits** Logs what Ren reads out. Ren checks the entry.
 
 ### Kemi · 33 · partner
 
 - **Work** graphic designer, works from home
 
-**Bisi** · Hermes
+**Agent** · Hermes
 
 - **Job** Drafts the weekly flower-share note from what Kemi texts it.
-- **[Trait 1](../shared.md#quick-22c72aa8)** quick
-- **[Trait 2](../shared.md#wry-bd01051d)** wry
-- **[Trait 3](../shared.md#bright-a87b3e34)** bright
 - **Limits** Drafts only. Kemi sends the note.
 
 ### Haru · 0 · baby
@@ -99,7 +93,7 @@ Script source `content/families-retired/nakamura-oduya.json`
 - **Headline** Bisi says good morning
 - **Caption** Kemi texts the agent she named Bisi. Bisi replies, and the Core is running.
 - **[Note](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
-- **Dialogue · Bisi** Morning, Kemi. Bisi here. Your move.
+- **Dialogue · Agent** Morning, Kemi. Bisi here. Your move.
 
 ### Chapter 2
 
@@ -120,7 +114,7 @@ Script source `content/families-retired/nakamura-oduya.json`
 
 - **Headline** Bisi drafts the flower-share note
 - **Caption** Kemi texts Bisi this week's blooms. Bisi drafts the subscriber note. Kemi reads it and sends it from Listmonk herself.
-- **[Dialogue · Bisi](../shared.md#draft-ready-please-read-it-before-you-6f7c850f)** Draft ready. Please read it before you send it.
+- **[Dialogue · Agent](../shared.md#draft-ready-please-read-it-before-you-6f7c850f)** Draft ready. Please read it before you send it.
 
 #### 09 · Kemi
 
@@ -141,7 +135,7 @@ Script source `content/families-retired/nakamura-oduya.json`
 - **Headline** Hana logs the sowing dates
 - **Caption** Ren reads out the dahlia bed's sowing dates. Hana opens HortusFox in its own browser and logs each one. Ren checks the entry.
 - **[Chip 1](../shared.md#hortusfox-eccaa0ab)** HortusFox
-- **Dialogue · Hana** Dates logged. Please check the entry.
+- **Dialogue · Agent** Dates logged. Please check the entry.
 
 #### 11 · Kemi
 

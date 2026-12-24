@@ -1,4 +1,4 @@
-# Seraphine · 02 · HomeBox
+# Winthrop Farmhouse · 02 · HomeBox
 
 [Index](../README.md) · [Shared copy](../shared.md)
 
@@ -8,21 +8,21 @@ Alternative to Sortly · Shots living-film → office-letter
 
 ## On screen
 
-- **Hook** ✎ Is the TV still under warranty?
-- **Subject** ✎ Home inventory
+- **Hook** ✎ Is Sally’s TV warranty still current?
+- **Subject** ✎ Sally’s home inventory
 - **Beat 1** ✎ Living room
 - **Beat 2** ✎ Television
 - **Beat 3** ✎ Until 2028
-- **Payoff** ✎ Check the warranty in your own inventory.
+- **Payoff** ✎ The recorded warranty ends in 2028.
 - **[Button](../shared.md#explore-server-on-a-stick-2856291b)** Explore Server on a Stick
 
 https://ci.computer/store/p/server-on-a-stick
 
 ## Voiceover
 
-- **0.48s** ✎ Is the TV covered?
+- **0.48s** ✎ Is the television still covered?
 - **2.44s** ✎ Sally checks HomeBox, her Sortly alternative.
-- **5.60s** ✎ Her home inventory says yes, until 2028.
+- **5.60s** ✎ Her inventory records a warranty until 2028.
 - **[9.49s](../shared.md#signoff-text)** UnCloud your life.
 
 ## Sound captions
@@ -33,8 +33,8 @@ https://ci.computer/store/p/server-on-a-stick
 
 Draft for a cut with synthetic narration. Check the destination and voice credit against the final video.
 
-- **Post** Is the TV still under warranty?
-- **Post** ✎ The television is covered until 2028. Sally finds the warranty in HomeBox, a Sortly alternative that keeps the family’s inventory at home.
+- **Post** Is Sally’s TV warranty still current?
+- **Post** ✎ Before the family’s home movie, Sally checks the television’s warranty entry in HomeBox. Until 2028, as recorded. This Sortly alternative keeps the household inventory on the family Core, ready when somebody asks where the receipt went.
 - **[Post](../shared.md#companion-hub-lists-the-app-at-0-other-520cfa0a)** Companion Hub lists the app at $0. Other costs can apply. Check the privacy label.
 - **[Post](../shared.md#uncloud-your-life-compare-alternatives-9f5b6814)** UnCloud your life. Compare alternatives https://hub.ci.computer/store?category=alternatives
 - **Post** Try the interactive scene https://homes.ci.computer/s/homebox

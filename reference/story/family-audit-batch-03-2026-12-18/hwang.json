@@ -1,0 +1,576 @@
+{
+  "family": "hwang",
+  "home": "Palm Knoll",
+  "sourceHome": "palnknoll",
+  "overview": "Reviewed all 24 authored stops, cast and agent jobs/limits, three agent dialogue lines, full notes/closing, ten derived scene scripts with their real per-part notes/chips, three character ads and the eight-part film selection. Minjung's household administration, Jiho's personal tide-table project and Yuna's otter story fit the established family. Actual desktop/mobile captures support the credenza, sofas, breakfast bar, dining table, pools, study desk and child's bookshelf. The main revisions concern personal agent identities and CTA wording. NFC completion, Duplicati access, local pump control and Koodo storage/voice settings need scope or configuration evidence. None requires a different app, scene or interaction.",
+  "strengths": [
+    "The cast is internally coherent: Minjung, 40, is a school administrator; Jiho, 42, is a mobile developer; Yuna, eight, is a primary-school child. Household planning need not be Minjung's paid work, and Jiho's tide-table app is explicitly a personal project.",
+    "The otter replay leading to Yuna writing, hearing and improving her own short story is the strongest family thread. Jiho identifies the animal from a clip; the words do not claim Frigate automatically recognizes otters. Kokoro speaks Yuna's text rather than answering her questions.",
+    "Minjung reads, changes and sends the lesson reply; Jiho reads and pastes the changelog himself. These human checks are worth retaining when agent identities are removed.",
+    "Own music files in Navidrome, manual pantry updates in Grocy and Pi-hole limited to devices using its DNS are well-scoped examples. The source does not promise Spotify's catalogue, automated food detection or comprehensive parental controls.",
+    "The physical settings fit the main actions. There is a grand piano in the house data, a visible fruit bowl and fridge, a glass dining table, real pools and terrace furniture, an upstairs desk and a low bookshelf. No rendered people are expected.",
+    "The Thursday-to-Friday piano exchange is coherent. Saturday music and a recurring Wednesday chore can be different household moments; they do not establish a contradictory single-day schedule. The separate read-aloud apps also have distinct tasks: Yuna's own text versus existing ebooks."
+  ],
+  "sources": [
+    {
+      "label": "Donetick open-source household chores and NFC",
+      "url": "https://github.com/donetick/donetick",
+      "verifies": "Documents collaborative recurring chores and programmed NFC triggers for completion. Supports the child-sized fruit-bowl task and possible tag workflow. Does not prove this phone/tag, the packaged version's NFC path, authentication or successful completion; hosted-plan marketing is not proof of this self-hosted installation."
+    },
+    {
+      "label": "Duplicati Docker file access",
+      "url": "https://docs.duplicati.com/platform-specific-guides/using-duplicati-from-docker",
+      "verifies": "Host backup files must be mounted into the container, and /data is application state. This corroborates the sibling package's explicitly missing backup-source mounts; it does not demonstrate backup access to BookStack/Papra or an attached disk, or a recoverable backup."
+    },
+    {
+      "label": "Home Assistant local device boundaries",
+      "url": "https://www.home-assistant.io/faq/works-without-internet",
+      "verifies": "Home Assistant can operate locally, but devices that depend on their vendor's cloud retain that dependency. A compatible local integration must be selected. The page does not establish the household's pump plug, its suitability or successful control, and the sibling package does not expose USB/Bluetooth by default."
+    },
+    {
+      "label": "Koodo Reader Docker data source",
+      "url": "https://koodoreader.com/en/document/deploy-docker",
+      "verifies": "Server storage requires the data-source service, reachable routing/origins and selecting the source. Browser storage is otherwise the default. The sibling package enables a server and uploads mount but documents a local-port API limitation. The installed and selected library location remains Verify."
+    },
+    {
+      "label": "Koodo Reader read-aloud voice sources",
+      "url": "https://koodoreader.com/en/document/reading/tts",
+      "verifies": "Read-aloud depends on the selected voice; documented choices include system, online official and custom voices. Some online speech has quotas/charges. This supports the task while requiring a version/provider check before claiming all speech is local or included in the Hub install price; it does not establish a Kokoro connection."
+    },
+    {
+      "label": "LibreTranslate Korean language pairs",
+      "url": "https://docs.libretranslate.com/guides/supported_languages/",
+      "verifies": "Lists English-to-Korean and Korean-to-English models. The sibling package includes ko in its default language selection. Comparing a translation is possible; this does not prove downloaded models, correctness of the birthday greeting or a grammar-checking feature."
+    },
+    {
+      "label": "Frigate camera and recording configuration",
+      "url": "https://docs.frigate.video/guides/getting_started/",
+      "verifies": "Camera streams and recording must be configured. Supports replay of recorded terrace footage, distinct from automatic species classification. Does not establish an actual camera/recording here, an otter-specific detector, detection accuracy or remote access."
+    }
+  ],
+  "findings": [
+    {
+      "id": "hwang-01",
+      "priority": "P1",
+      "location": "Both companion profiles; ftue-hello; dining-poppy; study-linnet; author notes; derived cut 09",
+      "issue": "Confirmed source/editorial mismatch: both agents retain personal names and personality arrays. Their identities remain in greeting title/body/dialogue, lesson-reply and changelog text, and author note 918. Current captures visibly show these names despite the generic 'with the agent' kicker. Hermes is the software product and should remain named.",
+      "recommendation": "In a later copy update, remove companion name/personality fields entirely and use 'the agent', 'Minjung's agent' or 'Jiho's agent' where needed. Preserve jobs, runtime, voice, memory=false, limits and member/agent/approval/speaker IDs, including legacy beat IDs. Keep Minjung sending and Jiho pasting. Propagate the neutral reply hook/text to cut 09; retain its chat-service note and runtime attribution.",
+      "evidence": [
+        "content/families/hwang.json:27",
+        "content/families/hwang.json:49",
+        "content/families/hwang.json:261",
+        "content/families/hwang.json:267",
+        "content/families/hwang.json:472",
+        "content/families/hwang.json:730",
+        "content/families/hwang.json:918",
+        "reference/story/family-audit-batch-03-2026-12-18/script-snapshot.json:365",
+        "assets/story/popup.ts:263",
+        "assets/story/popup.ts:319",
+        "/home/liam/Desktop/Featured family script review/Batch 03 - 2026-12-18/screenshots/hwang/06-mobile.jpg",
+        "/home/liam/Desktop/Featured family script review/Batch 03 - 2026-12-18/screenshots/hwang/19-desktop.jpg"
+      ]
+    },
+    {
+      "id": "hwang-03",
+      "priority": "P2",
+      "location": "kitchen-chores; derived cut 08",
+      "issue": "Donetick genuinely supports NFC completion, and Yuna using a family phone for one chore is age-appropriate. The captured fridge has no distinct visible tag, however, and there is no tag/phone completion interaction. The setup of a written tag and compatible authenticated phone is unverified; neither that gap nor a missing visible tag establishes a Donetick product failure.",
+      "recommendation": "Prefer copy about Yuna marking the fruit-bowl task done in Donetick on the family phone, which fits the existing fruit/fridge scene without a new prop. If NFC is retained, frame it as a configured option in concise author notes and retain Verify for the physical tag, phone and completion path. Do not claim that the 3D pin or navigation tap performs NFC completion, and do not add notifications or new phone ownership.",
+      "evidence": [
+        "content/families/hwang.json:390",
+        "content/families/hwang.json:404",
+        "content/families/hwang.json:920",
+        "content/story/catalog-apps.json:2316",
+        "../CI-Marketplace/apps/donetick/config.json:14",
+        "../CI-Marketplace/apps/donetick/config.json:15",
+        "reference/story/family-audit-batch-03-2026-12-18/script-snapshot.json:335",
+        "/home/liam/Desktop/Featured family script review/Batch 03 - 2026-12-18/screenshots/hwang/10-desktop.jpg",
+        "content/houses/palnknoll.json:885"
+      ]
+    },
+    {
+      "id": "hwang-04",
+      "priority": "P2",
+      "location": "dining-backup; manual/Papra backup scope",
+      "issue": "The body says a weekly backup of the manual/scans is encrypted and copied to a disk plugged into the Core. The inspected sibling Duplicati package mounts only its /data configuration directory; its README explicitly says host/shared backup sources and storage backends are not wired by default. BookStack uses a separate database and Papra has its own app-data mount. This is a confirmed default-package access gap and an unverified configured workflow, not evidence that Duplicati cannot do the job. Settings-database encryption is also not proof that a file-backup job has encryption enabled.",
+      "recommendation": "Scope the copy to Jiho arranging a weekly backup of accessible exported manual/scanned files, conditional on a configured source folder, destination disk and encrypted job. Put those prerequisites in short author notes rather than a server tutorial. Verify source visibility, a consistent manual export/backup, disk access and a restore before claiming a working whole-app backup. Retain the local-disk destination and Backblaze comparison for the backup task only.",
+      "evidence": [
+        "content/families/hwang.json:535",
+        "content/families/hwang.json:546",
+        "content/families/hwang.json:921",
+        "../CI-Marketplace/apps/duplicati/docker-compose.json:10",
+        "../CI-Marketplace/apps/duplicati/docker-compose.json:22",
+        "../CI-Marketplace/apps/duplicati/README.md:51",
+        "../CI-Marketplace/apps/duplicati/README.md:62",
+        "../CI-Marketplace/apps/bookstack/docker-compose.json:33",
+        "../CI-Marketplace/apps/bookstack/docker-compose.json:87",
+        "../CI-Marketplace/apps/papra/docker-compose.json:20",
+        "/home/liam/Desktop/Featured family script review/Batch 03 - 2026-12-18/screenshots/hwang/14-desktop.jpg"
+      ]
+    },
+    {
+      "id": "hwang-05",
+      "priority": "P2",
+      "location": "garden-pump and local-device wording",
+      "issue": "Home Assistant itself can run without its own cloud account, as the body carefully says. That alone does not establish a particular pump plug's local control, compatibility or suitability. The author note specifies a network smart plug, but the app package supplies no household pump/plug configuration, and the pool frame shows neither device. This remains Verify, not a confirmed control failure or a claim that the visible pools cannot be automated.",
+      "recommendation": "Describe Minjung setting a pump schedule with compatible locally controlled equipment, or make that compatibility conditional. Preserve the existing network-device scope in author notes and avoid implying any ordinary plug or a Zigbee stick works out of the box. Keep the Google Home comparison about the schedule shown, with no energy savings or guarantee that all connected devices avoid cloud accounts. Do not imply the pool changes when the caption is opened.",
+      "evidence": [
+        "content/families/hwang.json:641",
+        "content/families/hwang.json:653",
+        "content/families/hwang.json:920",
+        "../CI-Marketplace/apps/home-assistant/docker-compose.json:15",
+        "../CI-Marketplace/apps/home-assistant/docker-compose.json:26",
+        "/home/liam/Desktop/Featured family script review/Batch 03 - 2026-12-18/screenshots/hwang/17-desktop.jpg"
+      ]
+    },
+    {
+      "id": "hwang-06",
+      "priority": "P2",
+      "location": "kids-shelf rendered body and Koodo configuration",
+      "issue": "Unlike an inherited capability-only claim, 'The library lives on the Core' is actually in this popup and current mobile capture. Server storage is possible: the sibling package enables its data server and mounts uploads. It also documents that the storage API is unavailable through the plain local port without the required routing. The selected/reachable source remains unverified. Read-aloud is supported, but its voice/provider is not established; it is not automatically the separate Kokoro app.",
+      "recommendation": "Keep Yuna's own-ebook and read-aloud task. Drop the unconditional library-location sentence unless the selected source is verified; scope any local speech wording to the selected voice. Record voice, network and optional cost boundaries concisely in author notes. Preserve the Kindle comparison for reading supported owned files; do not imply access to Kindle's catalogue, free online speech or a prewired Kokoro integration.",
+      "evidence": [
+        "content/families/hwang.json:862",
+        "content/families/hwang.json:880",
+        "content/story/catalog-apps.json:6492",
+        "../CI-Marketplace/apps/koodo-reader/docker-compose.json:12",
+        "../CI-Marketplace/apps/koodo-reader/docker-compose.json:36",
+        "../CI-Marketplace/apps/koodo-reader/docker-compose.json:40",
+        "../CI-Marketplace/apps/koodo-reader/README.md:81",
+        "/home/liam/Desktop/Featured family script review/Batch 03 - 2026-12-18/screenshots/hwang/23-mobile.jpg"
+      ]
+    },
+    {
+      "id": "hwang-07",
+      "priority": "P3",
+      "location": "Author note about Study; study-forge/linnet/notebook context",
+      "issue": "The author note says the Study has 'a desk and a laptop only'. The actual locked room item list has a writing desk, chair, lamp, vase, storage, rug and side set, and the writing-desk builder does not add a laptop. Full frames 18 and 20 show that desk setting without a laptop. The public study captions do not explicitly claim a visible laptop or functioning screen, so their narrated device use can remain offscreen.",
+      "recommendation": "Correct the author note to the existing desk/room setting and remove the claimed modelled laptop. Keep Jiho's personal code, changelog and notebook tasks as digital actions in that setting. Do not add a laptop prop, screen insert, new device or a claim that the desk is an operating application. Retain the existing anchors/cameras.",
+      "evidence": [
+        "content/families/hwang.json:691",
+        "content/families/hwang.json:731",
+        "content/families/hwang.json:776",
+        "content/families/hwang.json:917",
+        "content/houses/palnknoll.json:2608",
+        "assets/props/tables.ts:185",
+        "/home/liam/Desktop/Featured family script review/Batch 03 - 2026-12-18/screenshots/hwang/18-desktop.jpg",
+        "/home/liam/Desktop/Featured family script review/Batch 03 - 2026-12-18/screenshots/hwang/20-desktop.jpg"
+      ]
+    },
+    {
+      "id": "hwang-08",
+      "priority": "P2",
+      "location": "closing body and CTA",
+      "issue": "The closing asks the visitor to browse the Companion Hub store and pick apps, but its button says 'See Companion Core' and opens the hardware page. That mismatches the immediate invitation. Its conditional 'can sit' wording is not a claim of a verified backup, camera or speech setup.",
+      "recommendation": "Keep the button label and URL. Change the final sentence to invite exploring Companion Core for the visitor's own household. Keep the house-manual, clips, code and stories summary conditional; avoid free-service, migration or blanket privacy promises. Leave the engine's signoff out of source copy.",
+      "evidence": [
+        "content/families/hwang.json:907",
+        "content/families/hwang.json:908",
+        "content/families/hwang.json:910"
+      ]
+    }
+  ],
+  "stops": [
+    {
+      "id": "ftue-delivery",
+      "verdict": "Keep",
+      "characterFit": "Jiho and his eight-year-old daughter can share a parcel-carrying task.",
+      "appFit": "Setup scene, without an app capability claim.",
+      "sceneFit": "Frame 01 shows the entry-level living/stair area; the model has the raised entry and Core credenza.",
+      "issue": "No contradiction; the still is not an animation of people carrying a parcel.",
+      "recommendation": "Keep their cooperative arrival. Do not require rendered humans or claim package handling was demonstrated.",
+      "findings": []
+    },
+    {
+      "id": "ftue-unbox",
+      "verdict": "Keep",
+      "characterFit": "Yuna can help unpack; no autonomous AI use is involved.",
+      "appFit": "The contents belong to the approved setup story.",
+      "sceneFit": "Frame 02 shows the Core on the credenza, not every unpacked component.",
+      "issue": "The setup/outro can name family members while its header identifies the phase. Their actions are plausible and consistent; room-beat attribution rules do not apply here.",
+      "recommendation": "Retain the warm, specific family participation and existing attribution metadata.",
+      "findings": []
+    },
+    {
+      "id": "ftue-plug-in",
+      "verdict": "Keep",
+      "characterFit": "Two parents sharing power setup is natural.",
+      "appFit": "Power then temporary Wi-Fi follows unpacking.",
+      "sceneFit": "Frame 03 shows the Core on the same credenza.",
+      "issue": "The setup/outro can name family members while its header identifies the phase. Their actions are plausible and consistent; room-beat attribution rules do not apply here.",
+      "recommendation": "Retain the warm, specific family participation and existing attribution metadata.",
+      "findings": []
+    },
+    {
+      "id": "ftue-join",
+      "verdict": "Keep",
+      "characterFit": "Minjung operates her own phone; age and role fit.",
+      "appFit": "The temporary-network/home-network/password order is coherent.",
+      "sceneFit": "Frame 04 includes the Core and schematic Wi-Fi rows.",
+      "issue": "No editorial contradiction; the illustration does not provision a real phone.",
+      "recommendation": "Keep the instruction order and generic network wording.",
+      "findings": []
+    },
+    {
+      "id": "ftue-pick",
+      "verdict": "Keep",
+      "characterFit": "The first apps have clear family purposes: code and a house manual.",
+      "appFit": "Hermes, Forgejo and BookStack are consistent with later stops.",
+      "sceneFit": "Frame 05 shows the app choices on a setup card.",
+      "issue": "The setup/outro can name family members while its header identifies the phase. Their actions are plausible and consistent; room-beat attribution rules do not apply here.",
+      "recommendation": "Retain the warm, specific family participation and existing attribution metadata.",
+      "findings": []
+    },
+    {
+      "id": "ftue-hello",
+      "verdict": "Revise",
+      "characterFit": "A first message from Minjung suits her drafting use.",
+      "appFit": "Hermes messaging and the explicit chat-service disclosure fit.",
+      "sceneFit": "Frame 06 visibly retains the agent's personal name; the Core remains context.",
+      "issue": "The source greeting, title and body still give the agent a persona.",
+      "recommendation": "Use a neutral agent throughout and retain the chat-service note and functional metadata.",
+      "findings": [
+        "hwang-01"
+      ]
+    },
+    {
+      "id": "living-music",
+      "verdict": "Keep",
+      "characterFit": "Jiho can choose family music; Yuna's piano lesson later also fits the real piano.",
+      "appFit": "Navidrome is appropriately limited to the family's own music files.",
+      "sceneFit": "Frame 07 shows the sofa setting; the grand piano exists elsewhere in the living-room item list.",
+      "issue": "No unsupported Spotify catalogue or automatic piano connection is claimed.",
+      "recommendation": "Keep the own-file playlist and task-specific comparison.",
+      "findings": []
+    },
+    {
+      "id": "living-dns",
+      "verdict": "Keep",
+      "characterFit": "Router configuration suits Jiho's technical experience.",
+      "appFit": "The body correctly limits Pi-hole to ad/tracker domains on devices using its DNS.",
+      "sceneFit": "Frame 08 shows the loveseat; router configuration is narrated, not a visible router demo.",
+      "issue": "No blanket all-ads, safety or parental-control promise.",
+      "recommendation": "Keep the DNS condition and avoid treating domain logs as anonymous family activity.",
+      "findings": []
+    },
+    {
+      "id": "kitchen-pantry",
+      "verdict": "Keep",
+      "characterFit": "Minjung notices and records a household need; her school job need not be involved.",
+      "appFit": "Grocy supports manual pantry counts and shopping-list additions.",
+      "sceneFit": "Frame 09 shows the breakfast bar/kitchen setting.",
+      "issue": "No automatic rice detection or integration is implied.",
+      "recommendation": "Keep the manual count/list actions and AnyList comparison for this task.",
+      "findings": []
+    },
+    {
+      "id": "kitchen-chores",
+      "verdict": "Verify",
+      "characterFit": "Setting out fruit and recording completion on a family phone suits an eight-year-old.",
+      "appFit": "Recurring chores/NFC are supported; exact tag/phone operation is unverified.",
+      "sceneFit": "Full frame 10 shows fruit and fridge but no distinct NFC tag.",
+      "issue": "The task fits; the named physical tag and its configured completion path are not established.",
+      "recommendation": "Prefer marking the task on the family phone. If retaining NFC, scope the configured option and keep setup Verify.",
+      "findings": [
+        "hwang-03"
+      ]
+    },
+    {
+      "id": "dining-manual",
+      "verdict": "Keep",
+      "characterFit": "A parent writing house instructions for guests is sensible; it does not establish a rental business.",
+      "appFit": "BookStack fits a manual with pages and headings.",
+      "sceneFit": "Frame 11 shows the glass dining table.",
+      "issue": "'Page one' is understandable as the first manual page; the caption does not claim BookStack controls a pump.",
+      "recommendation": "Keep the guide. A named 'Pool pump' page would be more concrete than numbering if polishing later.",
+      "findings": []
+    },
+    {
+      "id": "dining-poppy",
+      "verdict": "Revise",
+      "characterFit": "Minjung reviews a routine lesson-change reply and sends it herself.",
+      "appFit": "A local-model draft is the intended Hermes setup; the chat channel is disclosed.",
+      "sceneFit": "Frame 12 shows dining context and the named agent text, not a real chat session.",
+      "issue": "Personal identity remains; the human review/send sequence is already sound.",
+      "recommendation": "Remove the persona, retain Thursday's request and the human word change/send, and preserve the chat-service note.",
+      "findings": [
+        "hwang-01"
+      ]
+    },
+    {
+      "id": "dining-paper",
+      "verdict": "Keep",
+      "characterFit": "Keeping a mooring-fee letter is an existing household fact, not evidence of income, nationality or paid work.",
+      "appFit": "Papra fits filing/retrieving a scan; the fee is read from the record.",
+      "sceneFit": "Frame 13 shows the table. No scanner or live Papra interface is demonstrated.",
+      "issue": "Scanning and filing are separate narrated steps; no savings or automated bill payment is claimed.",
+      "recommendation": "Keep archive/retrieval. If polishing, 'files a scan' makes the app's role especially clear.",
+      "findings": []
+    },
+    {
+      "id": "dining-backup",
+      "verdict": "Verify",
+      "characterFit": "Jiho arranging household backups fits his technical role.",
+      "appFit": "Duplicati is appropriate once accessible sources, destination and encrypted job are configured.",
+      "sceneFit": "Frame 14 shows the dining setting, not an attached disk or completed backup.",
+      "issue": "The inspected default package does not expose the manual/scans or external disk.",
+      "recommendation": "Scope this as arranging a backup of accessible exports/scans; verify mounts and a restore separately.",
+      "findings": [
+        "hwang-04"
+      ]
+    },
+    {
+      "id": "dining-lesson",
+      "verdict": "Keep",
+      "characterFit": "Minjung edits Yuna's lesson and Jiho coordinates the school run; both parents participate.",
+      "appFit": "Baikal serves a calendar to configured CalDAV clients; it is not itself the phone calendar UI.",
+      "sceneFit": "Frame 15 shows the shared table setting.",
+      "issue": "Thursday's move request followed by Friday confirmation is coherent. Client synchronization is an intended setup, not captured proof.",
+      "recommendation": "Keep the sequence; optionally say 'her calendar app, synced through Baikal' and retain configured-phone scope.",
+      "findings": []
+    },
+    {
+      "id": "garden-otter",
+      "verdict": "Keep",
+      "characterFit": "Jiho replaying footage and noticing an animal gives Yuna's later writing a useful prompt.",
+      "appFit": "Frigate records/replays configured camera footage. The human identifies the otter.",
+      "sceneFit": "Full frame 16 shows the pools and terrace context; it does not display a cushion, animal or video player.",
+      "issue": "The cushion/otter belong to the narrated clip, not a demonstrated live pool change. No automated otter-classifier claim is present.",
+      "recommendation": "Keep Jiho explicitly doing the identification. If polishing, identify it as an earlier terrace clip; retain local-camera setup limits.",
+      "findings": []
+    },
+    {
+      "id": "garden-pump",
+      "verdict": "Verify",
+      "characterFit": "Minjung managing a household schedule is plausible and broadens her practical role.",
+      "appFit": "A local Home Assistant schedule is possible with compatible equipment.",
+      "sceneFit": "Full frame 17 shows the pool/terrace, not a pump plug or timer UI.",
+      "issue": "Local/no-account wording for Home Assistant does not prove the connected device's setup.",
+      "recommendation": "Make local device compatibility conditional and keep the network-only equipment scope.",
+      "findings": [
+        "hwang-05"
+      ]
+    },
+    {
+      "id": "study-forge",
+      "verdict": "Keep",
+      "characterFit": "Jiho's personal tide-table project directly fits a mobile developer.",
+      "appFit": "Forgejo fits storing a pushed change beside its issue; no runner or deployment is claimed.",
+      "sceneFit": "Full frame 18 supports the writing-desk setting, not the author note's laptop.",
+      "issue": "The caption is sound. The later remaining prediction can be another issue or an incomplete fix, rather than a contradiction.",
+      "recommendation": "Keep the personal-project scope; call it a first fix if later copy makes clear it is the same unresolved bug. Correct the separate laptop note.",
+      "findings": [
+        "hwang-07"
+      ]
+    },
+    {
+      "id": "study-linnet",
+      "verdict": "Revise",
+      "characterFit": "Drafting a changelog from Jiho's own fix notes suits his work.",
+      "appFit": "The agent drafts; Jiho reads/pastes into Forgejo himself. This avoids a fabricated direct repository integration.",
+      "sceneFit": "Frame 19 shows the study context and named agent copy; there is no operating browser screen.",
+      "issue": "Personal agent identity remains. The author note separately misstates the visible laptop.",
+      "recommendation": "Use a neutral agent, keep the input notes and human paste/review, and correct the room note.",
+      "findings": [
+        "hwang-01",
+        "hwang-07"
+      ]
+    },
+    {
+      "id": "study-notebook",
+      "verdict": "Keep",
+      "characterFit": "Rerunning calculations and checking reasoning fits Jiho's ongoing prototype work.",
+      "appFit": "JupyterLab plus a separate local-model conversation in Open WebUI fits; no automatic edit/run connection is claimed.",
+      "sceneFit": "Full frame 20 shows the desk/chair/lamp/vase and both app chips, without a laptop.",
+      "issue": "No age, role or app contradiction. A model's suggestion does not establish a correct tide prediction.",
+      "recommendation": "Keep Jiho doing the calculation/check; retain local-model scope and correct the author note.",
+      "findings": [
+        "hwang-07"
+      ]
+    },
+    {
+      "id": "kids-otter",
+      "verdict": "Keep",
+      "characterFit": "An eight-year-old writing three lines and changing the ending is a strong creative payoff.",
+      "appFit": "Kokoro speaks supplied text; it is not a conversational agent assigned to a child.",
+      "sceneFit": "Frame 21 shows the low bookshelf and child's room, not a live speech app.",
+      "issue": "Yuna retains authorship/editorial judgement. No automatic Frigate-to-Kokoro connection is claimed.",
+      "recommendation": "Keep the three-line story and her human revision.",
+      "findings": []
+    },
+    {
+      "id": "kids-korean",
+      "verdict": "Keep",
+      "characterFit": "A birthday greeting is an age-appropriate writing task. Korean is explicit source content, not a licence to invent family heritage.",
+      "appFit": "LibreTranslate has both Korean/English model directions; ko is included in the package defaults.",
+      "sceneFit": "Frame 22 shows the child's room/bed; no new desk or translated physical card is promised.",
+      "issue": "'Checks it' can mean comparing a translation; it should not be expanded into grammar correction or certified fluency.",
+      "recommendation": "Keep the existing card task. If polishing, name the translation direction or comparison; leave correctness with human review and verify downloaded models before a live claim.",
+      "findings": []
+    },
+    {
+      "id": "kids-shelf",
+      "verdict": "Verify",
+      "characterFit": "Owned ebooks and read-aloud fit Yuna's age and reading interest.",
+      "appFit": "Koodo supports reading/speech, with library-source and voice configuration boundaries.",
+      "sceneFit": "Full mobile frame 23 shows the low bookshelf and the actual Core-library claim.",
+      "issue": "Unlike a capability-only issue, the unverified storage statement is rendered narration.",
+      "recommendation": "Keep owned-file/read-aloud use; drop or verify the library location and scope the selected voice.",
+      "findings": [
+        "hwang-06"
+      ]
+    },
+    {
+      "id": "outro-street",
+      "verdict": "Keep",
+      "characterFit": "The camera-to-story recap fairly includes parent and child contributions.",
+      "appFit": "The two apps' separate roles have been established without an integration claim.",
+      "sceneFit": "Frame 24 is the outward house/street view; no family members need to be rendered.",
+      "issue": "The setup/outro can name family members while its header identifies the phase. Their actions are plausible and consistent; room-beat attribution rules do not apply here.",
+      "recommendation": "Retain the warm, specific family participation and existing attribution metadata.",
+      "findings": []
+    }
+  ],
+  "videos": [
+    {
+      "number": 1,
+      "id": "hwang-scene-01-dining-manual",
+      "verdict": "Keep",
+      "issue": "The exact single part, BookStack/Notion chips and glass-table context fit Minjung. There is no per-part note to restore.",
+      "recommendation": "Keep the manual task and Core CTA. If polishing, name the first manual page; do not imply BookStack runs the pool.",
+      "findings": []
+    },
+    {
+      "number": 2,
+      "id": "hwang-scene-02-garden-otter",
+      "verdict": "Keep",
+      "issue": "The exact part has Jiho replaying/identifying the otter; Frigate/Ring chips compare the recording task. The underlying frame is a pool setting, not footage.",
+      "recommendation": "Keep the human identification, camera-configuration prerequisite and Download Companion destination; do not advertise a working otter detector.",
+      "findings": []
+    },
+    {
+      "number": 3,
+      "id": "hwang-scene-03-study-forge",
+      "verdict": "Keep",
+      "issue": "Jiho's personal fix/issue history fits Forgejo. The part makes no visible-laptop claim; that claim is confined to an author note.",
+      "recommendation": "Keep the part, GitHub repository comparison and Core CTA. Correct the separate room note without adding a prop.",
+      "findings": [
+        "hwang-07"
+      ]
+    },
+    {
+      "number": 4,
+      "id": "hwang-scene-04-kids-otter",
+      "verdict": "Keep",
+      "issue": "Yuna authors the short text, Kokoro reads it, and she changes the ending. The bookshelf setting fits.",
+      "recommendation": "Keep the writing-to-listening payoff and Download Companion card. Do not introduce a child chat agent or automatic video-to-story generation.",
+      "findings": []
+    },
+    {
+      "number": 5,
+      "id": "hwang-scene-05-living-music",
+      "verdict": "Keep",
+      "issue": "Own-file music, Jiho's sofa and the house's grand piano are compatible. The part does not promise Spotify's catalogue.",
+      "recommendation": "Keep the task-specific chips and Core CTA; do not invent a piano/music-service integration.",
+      "findings": []
+    },
+    {
+      "number": 6,
+      "id": "hwang-scene-06-living-dns",
+      "verdict": "Keep",
+      "issue": "The exact part limits DNS blocking to devices configured to use Pi-hole. Its AdGuard comparison is already task-local.",
+      "recommendation": "Keep that condition and Download Companion CTA; avoid all-ads or parental-safety guarantees.",
+      "findings": []
+    },
+    {
+      "number": 7,
+      "id": "hwang-scene-07-kitchen-pantry",
+      "verdict": "Keep",
+      "issue": "Manual rice-count and shopping-list updates fit Minjung, Grocy and the breakfast bar.",
+      "recommendation": "Keep the actions, AnyList task comparison and Core CTA; no automatic pantry sensor is needed.",
+      "findings": []
+    },
+    {
+      "number": 8,
+      "id": "hwang-scene-08-kitchen-chores",
+      "verdict": "Verify",
+      "issue": "The exact part names an NFC tag on the fridge, but the captured source scene shows no distinct tag and configuration is unproved.",
+      "recommendation": "Use the family-phone task-completion wording, or retain NFC only as a configured option. Keep Donetick/Tody and the Download Companion card.",
+      "findings": [
+        "hwang-03"
+      ]
+    },
+    {
+      "number": 9,
+      "id": "hwang-scene-09-dining-poppy",
+      "verdict": "Revise",
+      "issue": "Hook and part retain the personal agent name. The new snapshot explicitly includes 'Messages pass through the chat service you choose.' in the part; this disclosure is not missing.",
+      "recommendation": "Neutralize the hook/text while retaining Minjung's review/send, the per-part message note, Hermes chip, runtime end attribution and Core CTA.",
+      "findings": [
+        "hwang-01"
+      ]
+    },
+    {
+      "number": 10,
+      "id": "hwang-scene-10-dining-paper",
+      "verdict": "Keep",
+      "issue": "The exact part archives/retrieves a mooring-letter scan in Papra. It does not promise fee reductions or payment.",
+      "recommendation": "Keep the Evernote comparison about the document archive and the Download Companion card. Optionally say 'files a scan' to separate capture from storage.",
+      "findings": []
+    }
+  ],
+  "derivedAds": [
+    {
+      "id": "hwang-minjung",
+      "verdict": "Keep",
+      "issue": "The ad uses the pool-manual part with BookStack/Notion chips, matching Minjung's household task and the glass table.",
+      "recommendation": "Keep the hook, human writer and Core destination; no guest-business identity or pump-control integration is needed.",
+      "findings": []
+    },
+    {
+      "id": "hwang-jiho",
+      "verdict": "Keep",
+      "issue": "The ad uses the earlier terrace clip; Jiho identifies the animal. It does not promise a species detector or live camera demo.",
+      "recommendation": "Keep that human role and Frigate recording-task comparison; retain setup questions as verification limits.",
+      "findings": []
+    },
+    {
+      "id": "hwang-yuna",
+      "verdict": "Keep",
+      "issue": "The ad preserves Yuna's three-line story and self-directed final-line change. Kokoro is a speech product, not a persona.",
+      "recommendation": "Keep the child as author and the Core CTA; do not introduce chat-model use or automated storytelling.",
+      "findings": []
+    }
+  ],
+  "filmReview": {
+    "verdict": "Revise",
+    "issue": "The estimated 85.117-second film selects eight existing stops and represents all three people in the clip-to-story thread. It avoids the named greeting/reply/changelog. Family participation in unboxing, power-on and the outro is valid under the phase labels. The separate closing invitation still points conceptually to the Hub store instead of its Core hardware CTA; no camera replay, Git operation or speech synthesis has been demonstrated.",
+    "recommendation": "Keep all eight flags, camera ranges and the warm named family participation. Align the closing invitation with Core hardware. Preserve the manual, personal code and otter-story payoffs; refresh estimated timing after the later copy change and keep script review distinct from a rendered master."
+  },
+  "closingReview": {
+    "verdict": "Revise",
+    "issue": "The outro's otter-to-story family payoff works as written; an unattributed outro can name the people involved. The separate closing asks visitors to browse the Hub store while its button opens Core hardware. Conditional storage language does not certify configured devices or backups.",
+    "recommendation": "Keep the existing CTA label/URL and finish by inviting exploration of Companion Core for the household. Keep the story recap and conditional 'can'; do not turn the ending into a free-speech, guaranteed-backup or universal-local-device promise."
+  },
+  "nextUpdate": [
+    "Remove the two companion name/personality records and neutralize affected hello/reply/changelog strings and author notes; preserve all operational metadata, human names, software names and legacy beat IDs.",
+    "Make the fruit chore achievable through the existing family-phone task wording. Keep NFC as an explicitly configured option only if later evidence supports the tag/phone path.",
+    "Scope the backup to accessible exported/scanned files with configured source/destination/encryption, and keep the actual package mount limitation in verification notes rather than claiming a completed whole-app backup.",
+    "Qualify local pump control by equipment compatibility and scope Koodo's library source and speech provider. Do not replace these configuration questions with claims that the software cannot work.",
+    "Correct the Study author note's laptop claim; keep the existing desk and offscreen digital tasks. Align closing invitation and hardware button.",
+    "Propagate applicable source edits into all ten derived plans, the three ads and selected film text through the normal parent workflow. Preserve cut 09's real chat-service note and leave render/audio release checks separate."
+  ],
+  "limits": [
+    "Phase two is read-only apart from this report: reference/story/family-audit-batch-03-2026-12-18/hwang.json. No Hwang source, bake, house/plan, shared code, generated manifest, screenshot or media file was changed, and no capture, build or server configuration was run. Phase-one Haddad files were already saved/validated and frozen before this review; subsequent parent refinements are separate.",
+    "Read content/families/hwang.json and hwang.bake.json, content/houses/palnknoll.json and palnknoll.plan.json, relevant catalog/app-media/casting, actual derived snapshot, current ads, runtime and selected sibling package files. The legacy sourceHome ID is palnknoll; Palm Knoll is the visible home name. The source has no family.day outline or separate member profile bios; the family story, work, companion jobs/limits and all eight notes were reviewed.",
+    "Inspected both contact sheets at /home/liam/Desktop/Featured family script review/Batch 03 - 2026-12-18/contact-sheets/hwang-desktop.jpg and hwang-mobile.jpg, covering every stop in both layouts. Full frames inspected: /home/liam/Desktop/Featured family script review/Batch 03 - 2026-12-18/screenshots/hwang/10-desktop.jpg, 16-desktop.jpg, 17-desktop.jpg, 18-desktop.jpg, 20-desktop.jpg and 23-mobile.jpg. No images were modified.",
+    "The supplied /home/liam/Desktop/Featured family script review/Batch 03 - 2026-12-18/screenshots/hwang/frames.json records 24 stops at 1280x720 desktop and 390x844 mobile, with zero horizontal overflow, recorded maximum target overlap 0 and zero demo pins. All captured bodies match the authored source. These supplied measurements and static views are not independent geometry, full-transition or release certification, and did not determine editorial Keep verdicts.",
+    "All Hwang frames report hasMore=false and the directory has no -more images. There is no dedicated prop/app demo. Caption navigation and metadata/detail expansion change UI only; they do not complete chores, manipulate water, replay actual camera footage, save repositories, run a backup or synthesize speech. Missing rendered people were not treated as a fault.",
+    "Runtime inspected in dist/story/hwang.e3b6c7b0ab.json has estimated durations and empty audio. The actual popup bodies form narration text; separate say.text is agent dialogue despite member-ID speaker keys. A stripped/inherited capability claim is distinct from the rendered Koodo library sentence. No recorded voice was heard.",
+    "All ten reviewed plans come from reference/story/family-audit-batch-03-2026-12-18/script-snapshot.json at houses.hwang. Each is a single-part derived script, about 15.47–17.47 seconds including end cards. Per-part text, note and chips were read; only cut 09 has a non-null per-part note, and its chat disclosure is present. The alternating Core/download destinations and fictional/scripted/art/product/runtime end disclosures were checked. These are not independent voiced 18-second UnCloud masters.",
+    "All three current ads in content/story/ads.json and the eight-part family-film selection were reviewed. The batch existing-media.json was an empty list when read, so no local Hwang media master was available to inspect. No video was rerendered or audiovisual timing approved.",
+    "Seven primary-source references support targeted capability/configuration boundaries, not a claim that every service was tested. Sibling package versions can differ from the curated catalog snapshot: for example, inspected Duplicati is 2.3.0.4 while the catalog names 2.4.0.0. Installed versions, mounts, selected services, physical tag/phone, pump hardware, recorded camera stream, voice and restore results remain unverified.",
+    "Relevant directory rows were reviewed as separate examples, including Pi-hole's blocked-domain vignette and optional authelia, convert, firefox, kwaainet, movim, secondme and threema stories routed to this home. They are not the authored Hwang tour or the ten cuts. A generic TV or writing-double example is not evidence that this household has a TV, a new digital persona or new cultural/hobby biography.",
+    "The captured Hub app $0 label and existing cost caveats do not establish free hosting, equipment, paid voice quotas or connected services. Recommendations keep the existing task mappings; they introduce no unrelated SaaS comparison, saving figure, agent persona, cultural assumption or new household fact."
+  ]
+}

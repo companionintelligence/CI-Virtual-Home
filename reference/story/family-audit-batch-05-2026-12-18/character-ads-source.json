@@ -1,0 +1,1139 @@
+{
+  "nwachukwu": {
+    "bake": "estimated",
+    "cuts": [
+      {
+        "id": "nwachukwu-ngozi",
+        "member": "ngozi",
+        "name": "Ngozi",
+        "archetype": "organiser",
+        "status": "ready",
+        "hook": {
+          "beat": "table-papers",
+          "kind": "title",
+          "text": "One day left on the warranty",
+          "rule": "flagged"
+        },
+        "beats": [
+          "table-papers"
+        ],
+        "captions": [
+          "The kettle breaks on the last day of its warranty. At the table, Ngozi finds the receipt she filed in Papra on the Core."
+        ],
+        "chips": [
+          "Papra",
+          "alternative to Google Drive"
+        ],
+        "apps": [
+          {
+            "id": "papra",
+            "replaces": [
+              "Google Drive"
+            ]
+          }
+        ],
+        "disclosures": [
+          "fictional-family",
+          "scripted-scenes",
+          "stylised-art",
+          "names-owners"
+        ],
+        "cta": {
+          "label": "See Companion Core",
+          "url": "https://ci.computer/core"
+        },
+        "aspects": [
+          "9x16",
+          "1x1",
+          "4x5",
+          "16x9"
+        ],
+        "durationS": 16.266666666666666,
+        "frames": 488,
+        "timeline": {
+          "parts": [
+            {
+              "beat": "table-papers",
+              "kind": "hook",
+              "at": 0,
+              "end": 12.4,
+              "narrAt": 2,
+              "narrEnd": 11.6,
+              "sentences": "2/2",
+              "tour": {
+                "from": 238.985,
+                "to": 249.683
+              }
+            }
+          ],
+          "pads": [
+            {
+              "t0": 12.4,
+              "t1": 12.75,
+              "to": "end"
+            }
+          ],
+          "end": {
+            "t0": 12.75,
+            "t1": 16.267,
+            "panelAt": 12.95
+          }
+        },
+        "notes": [],
+        "hash": "785c3117b51c86e5079df3ec51671e0388067938c376df39f3d113b8af39d343"
+      },
+      {
+        "id": "nwachukwu-emeka",
+        "member": "emeka",
+        "name": "Emeka",
+        "archetype": "host",
+        "status": "ready",
+        "hook": {
+          "beat": "kitchen-list",
+          "kind": "title",
+          "text": "Plantain and tomato paste",
+          "rule": "flagged"
+        },
+        "beats": [
+          "kitchen-list"
+        ],
+        "captions": [
+          "At the fridge, Emeka adds plantain to the shared KitchenOwl list. By the time he checks it again, Ngozi has added tomato paste from the loveseat."
+        ],
+        "chips": [
+          "KitchenOwl"
+        ],
+        "apps": [
+          {
+            "id": "kitchenowl",
+            "replaces": []
+          }
+        ],
+        "disclosures": [
+          "fictional-family",
+          "scripted-scenes",
+          "stylised-art"
+        ],
+        "cta": {
+          "label": "See Companion Core",
+          "url": "https://ci.computer/core"
+        },
+        "aspects": [
+          "9x16",
+          "1x1",
+          "4x5",
+          "16x9"
+        ],
+        "durationS": 17.066666666666666,
+        "frames": 512,
+        "timeline": {
+          "parts": [
+            {
+              "beat": "kitchen-list",
+              "kind": "hook",
+              "at": 0,
+              "end": 13.2,
+              "narrAt": 2,
+              "narrEnd": 12.4,
+              "sentences": "2/2",
+              "tour": {
+                "from": 191.685,
+                "to": 203.183
+              }
+            }
+          ],
+          "pads": [
+            {
+              "t0": 13.2,
+              "t1": 13.55,
+              "to": "end"
+            }
+          ],
+          "end": {
+            "t0": 13.55,
+            "t1": 17.067,
+            "panelAt": 13.75
+          }
+        },
+        "notes": [],
+        "hash": "fab1fdf8308d77610be3e57e66df4bb69d66e8d58852aaa1cc4091b70f553bf2"
+      },
+      {
+        "id": "nwachukwu-chidi",
+        "member": "chidi",
+        "name": "Chidi",
+        "archetype": "learner",
+        "status": "ready",
+        "hook": {
+          "beat": "kids-lookup",
+          "kind": "title",
+          "text": "Chidi bets a biscuit",
+          "rule": "flagged"
+        },
+        "beats": [
+          "kids-lookup"
+        ],
+        "captions": [
+          "Chidi picks a whale story from the family’s Audiobookshelf library on the Core. He bets Grandpa a biscuit he’ll finish listening before the weekend."
+        ],
+        "chips": [
+          "Audiobookshelf",
+          "alternative to Audible"
+        ],
+        "apps": [
+          {
+            "id": "audiobookshelf",
+            "replaces": [
+              "Audible"
+            ]
+          }
+        ],
+        "disclosures": [
+          "fictional-family",
+          "scripted-scenes",
+          "stylised-art",
+          "names-owners"
+        ],
+        "cta": {
+          "label": "See Companion Core",
+          "url": "https://ci.computer/core"
+        },
+        "aspects": [
+          "9x16",
+          "1x1",
+          "4x5",
+          "16x9"
+        ],
+        "durationS": 16.266666666666666,
+        "frames": 488,
+        "timeline": {
+          "parts": [
+            {
+              "beat": "kids-lookup",
+              "kind": "hook",
+              "at": 0,
+              "end": 12.4,
+              "narrAt": 2,
+              "narrEnd": 11.6,
+              "sentences": "2/2",
+              "tour": {
+                "from": 62.8,
+                "to": 73.498
+              }
+            }
+          ],
+          "pads": [
+            {
+              "t0": 12.4,
+              "t1": 12.75,
+              "to": "end"
+            }
+          ],
+          "end": {
+            "t0": 12.75,
+            "t1": 16.267,
+            "panelAt": 12.95
+          }
+        },
+        "notes": [],
+        "hash": "32d33cadcefb7137ff44beeb8e934952bca8cf36c3efc0ef32d777c6ea1100a7"
+      }
+    ]
+  },
+  "dekker": {
+    "bake": "estimated",
+    "cuts": [
+      {
+        "id": "dekker-willem",
+        "member": "willem",
+        "name": "Willem",
+        "archetype": "organiser",
+        "status": "ready",
+        "hook": {
+          "beat": "dining-receipts",
+          "kind": "title",
+          "text": "Willem tips out the biscuit tin",
+          "rule": "flagged"
+        },
+        "beats": [
+          "dining-receipts"
+        ],
+        "captions": [
+          "Willem empties a biscuit tin of receipts onto the dining table. He scans them into Paperless-ngx on the Core and searches for the boiler bill."
+        ],
+        "chips": [
+          "Paperless-ngx",
+          "alternative to Google Drive"
+        ],
+        "apps": [
+          {
+            "id": "paperless",
+            "replaces": [
+              "Google Drive"
+            ]
+          }
+        ],
+        "disclosures": [
+          "fictional-family",
+          "scripted-scenes",
+          "stylised-art",
+          "names-owners"
+        ],
+        "cta": {
+          "label": "See Companion Core",
+          "url": "https://ci.computer/core"
+        },
+        "aspects": [
+          "9x16",
+          "1x1",
+          "4x5",
+          "16x9"
+        ],
+        "durationS": 16.666666666666668,
+        "frames": 500,
+        "timeline": {
+          "parts": [
+            {
+              "beat": "dining-receipts",
+              "kind": "hook",
+              "at": 0,
+              "end": 12.8,
+              "narrAt": 2,
+              "narrEnd": 12,
+              "sentences": "2/2",
+              "tour": {
+                "from": 185.453,
+                "to": 196.551
+              }
+            }
+          ],
+          "pads": [
+            {
+              "t0": 12.8,
+              "t1": 13.15,
+              "to": "end"
+            }
+          ],
+          "end": {
+            "t0": 13.15,
+            "t1": 16.667,
+            "panelAt": 13.35
+          }
+        },
+        "notes": [],
+        "hash": "d0fb0085ce0471408c38cbe87e1debb872cdb7d15fbbfbf5f89c2cb13fa11825"
+      },
+      {
+        "id": "dekker-greet",
+        "member": "greet",
+        "name": "Greet",
+        "archetype": "host",
+        "status": "ready",
+        "hook": {
+          "beat": "living-album",
+          "kind": "title",
+          "text": "Pictures of Joris’s first summer",
+          "rule": "flagged"
+        },
+        "beats": [
+          "living-album"
+        ],
+        "captions": [
+          "Greet moved the family album from Google Photos to Immich on her Core. Beside Joris on the sofa, she finds his first summer."
+        ],
+        "chips": [
+          "Immich",
+          "alternative to Google Photos"
+        ],
+        "apps": [
+          {
+            "id": "immich",
+            "replaces": [
+              "Google Photos"
+            ]
+          }
+        ],
+        "disclosures": [
+          "fictional-family",
+          "scripted-scenes",
+          "stylised-art",
+          "names-owners"
+        ],
+        "cta": {
+          "label": "See Companion Core",
+          "url": "https://ci.computer/core"
+        },
+        "aspects": [
+          "9x16",
+          "1x1",
+          "4x5",
+          "16x9"
+        ],
+        "durationS": 15.866666666666667,
+        "frames": 476,
+        "timeline": {
+          "parts": [
+            {
+              "beat": "living-album",
+              "kind": "hook",
+              "at": 0,
+              "end": 12,
+              "narrAt": 2,
+              "narrEnd": 11.2,
+              "sentences": "2/2",
+              "tour": {
+                "from": 64.348,
+                "to": 74.646
+              }
+            }
+          ],
+          "pads": [
+            {
+              "t0": 12,
+              "t1": 12.35,
+              "to": "end"
+            }
+          ],
+          "end": {
+            "t0": 12.35,
+            "t1": 15.867,
+            "panelAt": 12.55
+          }
+        },
+        "notes": [],
+        "hash": "f1c27f7411c5ee759f5d2f7e37bbc86f2cb655d61fabf129d47f8616d9b7bb6d"
+      },
+      {
+        "id": "dekker-joris",
+        "member": "joris",
+        "name": "Joris",
+        "archetype": "learner",
+        "status": "ready",
+        "hook": {
+          "beat": "joris-windmill",
+          "kind": "title",
+          "text": "Joris starts a windmill story",
+          "rule": "flagged"
+        },
+        "beats": [
+          "joris-windmill"
+        ],
+        "captions": [
+          "On the guest bed, Joris starts the windmill adventure Greet chose for him. Audiobookshelf keeps the book on the Core and saves his place for next time."
+        ],
+        "chips": [
+          "Audiobookshelf",
+          "alternative to Audible"
+        ],
+        "apps": [
+          {
+            "id": "audiobookshelf",
+            "replaces": [
+              "Audible"
+            ]
+          }
+        ],
+        "disclosures": [
+          "fictional-family",
+          "scripted-scenes",
+          "stylised-art",
+          "names-owners"
+        ],
+        "cta": {
+          "label": "See Companion Core",
+          "url": "https://ci.computer/core"
+        },
+        "aspects": [
+          "9x16",
+          "1x1",
+          "4x5",
+          "16x9"
+        ],
+        "durationS": 17.466666666666665,
+        "frames": 524,
+        "timeline": {
+          "parts": [
+            {
+              "beat": "joris-windmill",
+              "kind": "hook",
+              "at": 0,
+              "end": 13.6,
+              "narrAt": 2,
+              "narrEnd": 12.8,
+              "sentences": "2/2",
+              "tour": {
+                "from": 104.169,
+                "to": 116.067
+              }
+            }
+          ],
+          "pads": [
+            {
+              "t0": 13.6,
+              "t1": 13.95,
+              "to": "end"
+            }
+          ],
+          "end": {
+            "t0": 13.95,
+            "t1": 17.467,
+            "panelAt": 14.15
+          }
+        },
+        "notes": [],
+        "hash": "8deac1c7f3a4dd868619bcbf81d3a30421856d31cc14ec9cc3e0c1fcd598ca1e"
+      }
+    ]
+  },
+  "watanabe": {
+    "bake": "estimated",
+    "cuts": [
+      {
+        "id": "watanabe-yoshiko",
+        "member": "yoshiko",
+        "name": "Yoshiko",
+        "archetype": "host",
+        "status": "ready",
+        "hook": {
+          "beat": "kitchen-split",
+          "kind": "title",
+          "text": "This week’s market bill",
+          "rule": "flagged"
+        },
+        "beats": [
+          "kitchen-split"
+        ],
+        "captions": [
+          "At the counter, Yoshiko enters the market receipt in HomeHub. Emi can check the week’s spending in the shared expense tracker."
+        ],
+        "chips": [
+          "HomeHub",
+          "alternative to Cozi"
+        ],
+        "apps": [
+          {
+            "id": "homehub",
+            "replaces": [
+              "Cozi"
+            ]
+          }
+        ],
+        "disclosures": [
+          "fictional-family",
+          "scripted-scenes",
+          "stylised-art",
+          "names-owners"
+        ],
+        "cta": {
+          "label": "See Companion Core",
+          "url": "https://ci.computer/core"
+        },
+        "aspects": [
+          "9x16",
+          "1x1",
+          "4x5",
+          "16x9"
+        ],
+        "durationS": 15.066666666666666,
+        "frames": 452,
+        "timeline": {
+          "parts": [
+            {
+              "beat": "kitchen-split",
+              "kind": "hook",
+              "at": 0,
+              "end": 11.2,
+              "narrAt": 2,
+              "narrEnd": 10.4,
+              "sentences": "2/2",
+              "tour": {
+                "from": 328.165,
+                "to": 337.663
+              }
+            }
+          ],
+          "pads": [
+            {
+              "t0": 11.2,
+              "t1": 11.55,
+              "to": "end"
+            }
+          ],
+          "end": {
+            "t0": 11.55,
+            "t1": 15.067,
+            "panelAt": 11.75
+          }
+        },
+        "notes": [],
+        "hash": "e94863f7fcc55c4b1a101c37a85b72f61c73000a4702453ef18598447c7ed3d4"
+      },
+      {
+        "id": "watanabe-haruo",
+        "member": "haruo",
+        "name": "Haruo",
+        "archetype": "maker",
+        "status": "ready",
+        "hook": {
+          "beat": "living-scratch",
+          "kind": "title",
+          "text": "Side two without the skip",
+          "rule": "flagged"
+        },
+        "beats": [
+          "living-scratch"
+        ],
+        "captions": [
+          "Side two skips again. Haruo skips the Spotify search. Navidrome plays his own digital copy from the Core, right through the scratch."
+        ],
+        "chips": [
+          "Navidrome",
+          "alternative to Spotify"
+        ],
+        "apps": [
+          {
+            "id": "navidrome",
+            "replaces": [
+              "Spotify"
+            ]
+          }
+        ],
+        "disclosures": [
+          "fictional-family",
+          "scripted-scenes",
+          "stylised-art",
+          "names-owners"
+        ],
+        "cta": {
+          "label": "See Companion Core",
+          "url": "https://ci.computer/core"
+        },
+        "aspects": [
+          "9x16",
+          "1x1",
+          "4x5",
+          "16x9"
+        ],
+        "durationS": 15.466666666666667,
+        "frames": 464,
+        "timeline": {
+          "parts": [
+            {
+              "beat": "living-scratch",
+              "kind": "hook",
+              "at": 0,
+              "end": 11.6,
+              "narrAt": 2,
+              "narrEnd": 10.8,
+              "sentences": "3/3",
+              "tour": {
+                "from": 72.854,
+                "to": 82.752
+              }
+            }
+          ],
+          "pads": [
+            {
+              "t0": 11.6,
+              "t1": 11.95,
+              "to": "end"
+            }
+          ],
+          "end": {
+            "t0": 11.95,
+            "t1": 15.467,
+            "panelAt": 12.15
+          }
+        },
+        "notes": [],
+        "hash": "9c9a722f5ec3955a56836ca5c98f434d8e83dd1d1b32e6d0f3bccac78020875d"
+      },
+      {
+        "id": "watanabe-emi",
+        "member": "emi",
+        "name": "Emi",
+        "archetype": "builder",
+        "status": "ready",
+        "hook": {
+          "beat": "emi-quiz",
+          "kind": "title",
+          "text": "Kenji’s river becomes a quiz",
+          "rule": "flagged"
+        },
+        "beats": [
+          "emi-quiz"
+        ],
+        "captions": [
+          "Sitting on the bed, Emi and Kenji write a river quiz together. Emi saves the code in Gitea so they can look back at earlier versions."
+        ],
+        "chips": [
+          "Gitea",
+          "alternative to GitHub"
+        ],
+        "apps": [
+          {
+            "id": "gitea",
+            "replaces": [
+              "GitHub"
+            ]
+          }
+        ],
+        "disclosures": [
+          "fictional-family",
+          "scripted-scenes",
+          "stylised-art",
+          "names-owners"
+        ],
+        "cta": {
+          "label": "See Companion Core",
+          "url": "https://ci.computer/core"
+        },
+        "aspects": [
+          "9x16",
+          "1x1",
+          "4x5",
+          "16x9"
+        ],
+        "durationS": 17.066666666666666,
+        "frames": 512,
+        "timeline": {
+          "parts": [
+            {
+              "beat": "emi-quiz",
+              "kind": "hook",
+              "at": 0,
+              "end": 13.2,
+              "narrAt": 2,
+              "narrEnd": 12.4,
+              "sentences": "2/2",
+              "tour": {
+                "from": 242.171,
+                "to": 253.419
+              }
+            }
+          ],
+          "pads": [
+            {
+              "t0": 13.2,
+              "t1": 13.55,
+              "to": "end"
+            }
+          ],
+          "end": {
+            "t0": 13.55,
+            "t1": 17.067,
+            "panelAt": 13.75
+          }
+        },
+        "notes": [],
+        "hash": "641b050f94f5d98a2ab3aabbbc9b22a6cbe626098da138eaa87efce3c556d068"
+      },
+      {
+        "id": "watanabe-kenji",
+        "member": "kenji",
+        "name": "Kenji",
+        "archetype": "learner",
+        "status": "ready",
+        "hook": {
+          "beat": "kenji-river",
+          "kind": "title",
+          "text": "Kenji tries the word “meander”",
+          "rule": "flagged"
+        },
+        "beats": [
+          "kenji-river"
+        ],
+        "captions": [
+          "Haruo says a river meanders. At his desk, Kenji writes a sentence with the new word. He listens to Kokoro read it, then tries it aloud."
+        ],
+        "chips": [
+          "Kokoro"
+        ],
+        "apps": [
+          {
+            "id": "kokoro",
+            "replaces": []
+          }
+        ],
+        "disclosures": [
+          "fictional-family",
+          "scripted-scenes",
+          "stylised-art"
+        ],
+        "cta": {
+          "label": "See Companion Core",
+          "url": "https://ci.computer/core"
+        },
+        "aspects": [
+          "9x16",
+          "1x1",
+          "4x5",
+          "16x9"
+        ],
+        "durationS": 17.066666666666666,
+        "frames": 512,
+        "timeline": {
+          "parts": [
+            {
+              "beat": "kenji-river",
+              "kind": "hook",
+              "at": 0,
+              "end": 13.2,
+              "narrAt": 2,
+              "narrEnd": 12.4,
+              "sentences": "3/3",
+              "tour": {
+                "from": 156.433,
+                "to": 167.931
+              }
+            }
+          ],
+          "pads": [
+            {
+              "t0": 13.2,
+              "t1": 13.55,
+              "to": "end"
+            }
+          ],
+          "end": {
+            "t0": 13.55,
+            "t1": 17.067,
+            "panelAt": 13.75
+          }
+        },
+        "notes": [],
+        "hash": "b9dc55c91d31bac062d657628de7d0c937d4cf2b23799a1fc802876da6cf65aa"
+      }
+    ]
+  },
+  "rahimi": {
+    "bake": "estimated",
+    "cuts": [
+      {
+        "id": "rahimi-parisa",
+        "member": "parisa",
+        "name": "Parisa",
+        "archetype": "organiser",
+        "status": "ready",
+        "hook": {
+          "beat": "office-slots",
+          "kind": "title",
+          "text": "Parisa moves two lessons",
+          "rule": "flagged"
+        },
+        "beats": [
+          "office-slots"
+        ],
+        "captions": [
+          "Two students swap their Thursday slots, and Parisa moves both lessons in her calendar app. Baikal serves the timetable and contacts from the Core."
+        ],
+        "chips": [
+          "Baikal",
+          "alternative to Google Calendar"
+        ],
+        "apps": [
+          {
+            "id": "baikal",
+            "replaces": [
+              "Google Calendar"
+            ]
+          }
+        ],
+        "disclosures": [
+          "fictional-family",
+          "scripted-scenes",
+          "stylised-art",
+          "names-owners"
+        ],
+        "cta": {
+          "label": "See Companion Core",
+          "url": "https://ci.computer/core"
+        },
+        "aspects": [
+          "9x16",
+          "1x1",
+          "4x5",
+          "16x9"
+        ],
+        "durationS": 16.266666666666666,
+        "frames": 488,
+        "timeline": {
+          "parts": [
+            {
+              "beat": "office-slots",
+              "kind": "hook",
+              "at": 0,
+              "end": 12.4,
+              "narrAt": 2,
+              "narrEnd": 11.6,
+              "sentences": "2/2",
+              "tour": {
+                "from": 70.342,
+                "to": 81.04
+              }
+            }
+          ],
+          "pads": [
+            {
+              "t0": 12.4,
+              "t1": 12.75,
+              "to": "end"
+            }
+          ],
+          "end": {
+            "t0": 12.75,
+            "t1": 16.267,
+            "panelAt": 12.95
+          }
+        },
+        "notes": [],
+        "hash": "a9100d4675ee2946ab0e2802488bdbc3bc7a5675db6b231958ef2f36fc8b2fba"
+      },
+      {
+        "id": "rahimi-kian",
+        "member": "kian",
+        "name": "Kian",
+        "archetype": "maker",
+        "status": "ready",
+        "hook": {
+          "beat": "living-tv",
+          "kind": "title",
+          "text": "Kian picks a concert film",
+          "rule": "flagged"
+        },
+        "beats": [
+          "living-tv"
+        ],
+        "captions": [
+          "Kian used Plex for the family’s concert films. This Sunday he streams one from his Core to the living room TV with Jellyfin."
+        ],
+        "chips": [
+          "Jellyfin",
+          "alternative to Plex"
+        ],
+        "apps": [
+          {
+            "id": "jellyfin",
+            "replaces": [
+              "Plex"
+            ]
+          }
+        ],
+        "disclosures": [
+          "fictional-family",
+          "scripted-scenes",
+          "stylised-art",
+          "names-owners"
+        ],
+        "cta": {
+          "label": "See Companion Core",
+          "url": "https://ci.computer/core"
+        },
+        "aspects": [
+          "9x16",
+          "1x1",
+          "4x5",
+          "16x9"
+        ],
+        "durationS": 15.866666666666667,
+        "frames": 476,
+        "timeline": {
+          "parts": [
+            {
+              "beat": "living-tv",
+              "kind": "hook",
+              "at": 0,
+              "end": 12,
+              "narrAt": 2,
+              "narrEnd": 11.2,
+              "sentences": "2/2",
+              "tour": {
+                "from": 144.947,
+                "to": 155.245
+              }
+            }
+          ],
+          "pads": [
+            {
+              "t0": 12,
+              "t1": 12.35,
+              "to": "end"
+            }
+          ],
+          "end": {
+            "t0": 12.35,
+            "t1": 15.867,
+            "panelAt": 12.55
+          }
+        },
+        "notes": [],
+        "hash": "941f90f4d61fc878dae63d8c810c31e87a31f9dcfef6a7d1fce37a84682bddb2"
+      }
+    ]
+  },
+  "salazar": {
+    "bake": "estimated",
+    "cuts": [
+      {
+        "id": "salazar-valeria",
+        "member": "valeria",
+        "name": "Valeria",
+        "archetype": "maker",
+        "status": "ready",
+        "hook": {
+          "beat": "kitchen-pantry",
+          "kind": "title",
+          "text": "Olive oil and lemons",
+          "rule": "flagged"
+        },
+        "beats": [
+          "kitchen-pantry"
+        ],
+        "captions": [
+          "At the counter, Valeria notices they’re almost out of olive oil. She adds it to their shared list in Grocy. Rafael adds lemons."
+        ],
+        "chips": [
+          "Grocy",
+          "alternative to AnyList"
+        ],
+        "apps": [
+          {
+            "id": "grocy",
+            "replaces": [
+              "AnyList"
+            ]
+          }
+        ],
+        "disclosures": [
+          "fictional-family",
+          "scripted-scenes",
+          "stylised-art",
+          "names-owners"
+        ],
+        "cta": {
+          "label": "See Companion Core",
+          "url": "https://ci.computer/core"
+        },
+        "aspects": [
+          "9x16",
+          "1x1",
+          "4x5",
+          "16x9"
+        ],
+        "durationS": 15.866666666666667,
+        "frames": 476,
+        "timeline": {
+          "parts": [
+            {
+              "beat": "kitchen-pantry",
+              "kind": "hook",
+              "at": 0,
+              "end": 12,
+              "narrAt": 2,
+              "narrEnd": 11.2,
+              "sentences": "3/3",
+              "tour": {
+                "from": 164.692,
+                "to": 174.99
+              }
+            }
+          ],
+          "pads": [
+            {
+              "t0": 12,
+              "t1": 12.35,
+              "to": "end"
+            }
+          ],
+          "end": {
+            "t0": 12.35,
+            "t1": 15.867,
+            "panelAt": 12.55
+          }
+        },
+        "notes": [],
+        "hash": "0af7f3fe504c2db9dc76a119fcfcbbfabc671c38d03c1572cddda1666c6f91ff"
+      },
+      {
+        "id": "salazar-rafael",
+        "member": "rafael",
+        "name": "Rafael",
+        "archetype": "builder",
+        "status": "ready",
+        "hook": {
+          "beat": "nook-tag",
+          "kind": "title",
+          "text": "Rafael tags the invoice script",
+          "rule": "flagged"
+        },
+        "beats": [
+          "nook-tag"
+        ],
+        "captions": [
+          "A client needs the latest invoice script. Rafael tags the release in Forgejo, where he keeps the code and its history on the Core."
+        ],
+        "chips": [
+          "Forgejo",
+          "alternative to GitHub"
+        ],
+        "apps": [
+          {
+            "id": "forgejo",
+            "replaces": [
+              "GitHub"
+            ]
+          }
+        ],
+        "disclosures": [
+          "fictional-family",
+          "scripted-scenes",
+          "stylised-art",
+          "names-owners"
+        ],
+        "cta": {
+          "label": "See Companion Core",
+          "url": "https://ci.computer/core"
+        },
+        "aspects": [
+          "9x16",
+          "1x1",
+          "4x5",
+          "16x9"
+        ],
+        "durationS": 16.266666666666666,
+        "frames": 488,
+        "timeline": {
+          "parts": [
+            {
+              "beat": "nook-tag",
+              "kind": "hook",
+              "at": 0,
+              "end": 12.4,
+              "narrAt": 2,
+              "narrEnd": 11.6,
+              "sentences": "2/2",
+              "tour": {
+                "from": 68.026,
+                "to": 78.724
+              }
+            }
+          ],
+          "pads": [
+            {
+              "t0": 12.4,
+              "t1": 12.75,
+              "to": "end"
+            }
+          ],
+          "end": {
+            "t0": 12.75,
+            "t1": 16.267,
+            "panelAt": 12.95
+          }
+        },
+        "notes": [],
+        "hash": "dc0c3371c6468b2d5a3ef1b4c0bce5f0bd396589117a40a458dedcf0ad0bcd02"
+      }
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+[
+  {
+    "id": "B3-SH-01",
+    "priority": "P1",
+    "location": "All five authored family scripts and inherited cut copy",
+    "issue": "10 personal agent identities/personality records remain, with named-agent copy in 15 tour stops. Generic UI labels do not remove the source personas.",
+    "recommendation": "Remove the identity/personality fields and replace public references with the agent or the real software product name in the later copy pass. Keep human names, jobs, approval, runtime/memory/voice and stable route IDs."
+  },
+  {
+    "id": "B3-SH-02",
+    "priority": "P2",
+    "location": "Room/prop descriptions and author notes",
+    "issue": "Several captions or notes overstate what the locked views contain: a bicycle beside an exterior stop, an upstairs child-room label over a parents’ bedroom view, a claimed modeled laptop, and stale breakfast-bar/loft notes.",
+    "recommendation": "Use the actual room/prop as context and explicitly cue short visits or digital/offscreen actions where needed. Fix source annotations; retain existing apps, anchors, furniture and cameras."
+  },
+  {
+    "id": "B3-SH-03",
+    "priority": "P2",
+    "location": "Imported photos, OCR, backups, reading and message/reminder workflows",
+    "issue": "Some outcomes omit a human step or depend on selected storage, model, provider, file access or notification setup. The package can support a use without this household’s configuration being proved.",
+    "recommendation": "Name the import, file handoff, tag check or configured connection needed by the existing task. Scope the claim rather than asserting an app failure, inventing a migration or implying that all optional services are local/free."
+  },
+  {
+    "id": "B3-SH-04",
+    "priority": "P2",
+    "location": "119 tour stops, 50 derived scene scripts, 19 character ads and five film selections",
+    "issue": "The screenshots show captions and contextual scenes. These homes have no dedicated prop/app demos or new rendered masters. The current derived-script export now includes the real on-card notes/chips.",
+    "recommendation": "Keep those qualifications with standalone cuts. Treat these as script/scene reviews, not proof of operating apps or approved audiovisual output. Preserve specific, loving family participation in setup; a generic First run header is not an actor badge."
+  }
+]

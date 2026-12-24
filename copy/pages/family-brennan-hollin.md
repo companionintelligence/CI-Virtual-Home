@@ -25,7 +25,7 @@
 - **[Link](../shared.md#core-cta)** See Companion Core
 - **[Text](../shared.md#the-tour-draws-the-home-in-3d-in-your-55667faf)** The tour draws the home in 3D in your browser.
 - **[H2](../shared.md#gallery-family)** Meet the family
-- **Text** Sally runs her consultancy from the Front Study, and John writes code in the Study, where the Core sits. Steve plays in the living room, and Jean works at her desk upstairs. One Companion Core serves all four.
+- **Text** Sally runs her consultancy in the Front Study, while John writes code downstairs beside the Core. Steve plays in the living room. Jean uses the shared upstairs work area and the glass lounge. One Companion Core serves all four.
 - **[Link](../shared.md#s-8de0b3c4)** S
 - **[Link](../shared.md#sally-161c61c5)** Sally
 - **[Link](../shared.md#organiser-ed385c36)** Organiser
@@ -45,10 +45,10 @@
 - **[Text](../shared.md#front-study-4f9d25ea)** Front study
 - **[Link](../shared.md#start-with-a78c1dbf)** Start with
 - **[Link](../shared.md#sally-161c61c5)** Sally
-- **Text** Sally runs a small consultancy from the Front Study and starts most days with a run from the front door. Her client records and papers sit on the Core, and Juniper drafts the chores she approves.
-- **[Text](../shared.md#juniper-fe6a448e)** Juniper
-- **Text** is Sally’s OpenClaw agent. Opens Twenty in its own browser and adds the follow-ups Sally lists.
-- **Text** Drafts only. Sally reads every entry before it stands.
+- **Text** Sally runs her consultancy from the Front Study and starts most days with a run. Her agent prepares follow-up text from her notes. She checks each entry before saving it with her client records on the Core.
+- **[Text](../shared.md#openclaw-agent-dd024b66)** OpenClaw agent
+- **Text** . Prepares Twenty follow-up text from Sally’s notes in its browser for her review.
+- **Text** Prepares text only. Sally checks every entry before saving it.
 - **[H3](../shared.md#rented-before-on-the-core-now-9ba6aabf)** Rented before, on the Core now
 - **[Text](../shared.md#rented-before-984cc25e)** Rented before
 - **[Item](../shared.md#microsoft-office-033b4ae8)** Microsoft Office
@@ -73,7 +73,7 @@
 - **[Item](../shared.md#before-9bb72500)** Before
 - **Item** In Microsoft Office, Sally's proposal was a file on one machine, mailed to herself to finish on the other.
 - **[Item](../shared.md#now-fe18013d)** Now
-- **Item** LibreOffice opens the proposal in her browser at either desk. One file sits on the Core, so there is one version to edit.
+- **Item** Sally opens the proposal in a browser session at either desk. One file stays on the Core, ready for her next edit.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
 - **Item** Draft the proposal in Writer
 - **Item** Set the fees in Calc
@@ -82,41 +82,42 @@
 - **Text** LibreOffice is an office suite with Writer, Calc and more, running in your browser.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** Three follow-ups after a client call
-- **Text** Juniper drafts three follow-ups from Sally’s list in Twenty. Sally reads each one before keeping it in the client’s record on the Core.
+- **Text** The agent prepares three follow-ups from Sally’s notes. Sally checks each before saving it in Twenty with the client record.
 - **[Link](../shared.md#twenty-2d4cf62b)** Twenty
 - **[Text](../shared.md#alternative-to-salesforce-140ff872)** alternative to Salesforce
 - **[Text](../shared.md#scripted-fd4f9ff2)** Scripted
-- **Text** Juniper: “Drafted. Please read each first.”
+- **Text** Agent: “Three follow-ups are ready to review before you save them.”
 - **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
 - **[Item](../shared.md#before-9bb72500)** Before
 - **Item** After each call, Sally typed the follow-ups into a Salesforce record by hand.
 - **[Item](../shared.md#now-fe18013d)** Now
-- **Item** Juniper opens Twenty in its own browser and drafts the follow-ups from Sally's list. Sally reads each before it stands, and the record stays on the Core.
+- **Item** Her agent prepares follow-up text from Sally’s notes. She checks each entry before saving it in Twenty on the Core.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
 - **Item** List the follow-ups after the call
-- **Item** Juniper adds each to the client's record
-- **Item** Read every entry before it stands
+- **Item** Ask the agent to prepare the wording
+- **Item** Check each entry before saving in Twenty
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
 - **[Text](../shared.md#twenty-keeps-customers-deals-and-custo-9f3b780b)** Twenty keeps customers, deals and custom fields in a CRM you host yourself.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** Sally’s checklist for new clients
-- **Text** Sally turns her new-client checklist into an n8n workflow on the Core. She starts it herself each time a client joins.
+- **Text** Sally starts her new-client checklist in n8n on the Core. She checks each result before moving on.
 - **[Link](../shared.md#n8n-636396f0)** n8n
 - **[Text](../shared.md#alternative-to-zapier-e076ea1f)** alternative to Zapier
+- **Text** Connected services may send data outside the Core.
 - **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
 - **[Item](../shared.md#before-9bb72500)** Before
 - **Item** Sally ran the new-client checklist by hand, and the steps she had automated ran through Zapier.
 - **[Item](../shared.md#now-fe18013d)** Now
-- **Item** n8n runs the same steps as one workflow on the Core.
+- **Item** Sally builds and tests her checklist in n8n, then starts it for each new client. She checks every result.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
-- **Item** Sally builds the workflow once
-- **Item** Sally starts it for a new client
-- **Item** Check that every step ran
+- **Item** Build and test the checklist workflow
+- **Item** Start it when a new client joins
+- **Item** Check each result before continuing
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
-- **[Text](../shared.md#n8n-connects-your-apps-with-workflows-f8e297d9)** n8n connects your apps with workflows, with the data staying on your Core.
+- **Text** n8n lets you build workflows that run on your Core.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** Sally nearly misses a domain renewal
-- **Text** A domain renewal nearly slips past Sally, so she lists every tool her practice still pays for. Wallos holds the list and reminds her before each renewal.
+- **Text** A domain renewal nearly slips past Sally. She lists the practice’s paid tools in Wallos and checks the upcoming dates.
 - **[Link](../shared.md#wallos-f7e32d46)** Wallos
 - **[Text](../shared.md#alternative-to-rocket-money-1d61c4e9)** alternative to Rocket Money
 - **[Text](../shared.md#wallos-fetches-service-logos-from-outs-613d1ed0)** Wallos fetches service logos from outside.
@@ -124,13 +125,13 @@
 - **[Item](../shared.md#before-9bb72500)** Before
 - **Item** Sally's renewals were tracked in Rocket Money, one more service on the list.
 - **[Item](../shared.md#now-fe18013d)** Now
-- **Item** The list of renewals sits in Wallos on the Core, with a reminder before each one. The tools Sally has not moved yet stay on it.
+- **Item** Wallos keeps Sally’s renewal dates on the Core. She checks upcoming payments and can set reminders once notifications are configured.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
-- **Item** List every tool the practice still pays for
-- **Item** Add each renewal date
-- **Item** Read the reminders before they fall due
+- **Item** List the tools the practice still pays for
+- **Item** Add renewal dates and check upcoming payments
+- **Item** Set reminders after configuring notifications
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
-- **[Text](../shared.md#wallos-tracks-every-subscription-you-p-36564052)** Wallos tracks every subscription you pay for and reminds you before it renews.
+- **Text** Wallos tracks subscriptions and upcoming payments, with reminders available once notifications are configured.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[Text](../shared.md#out-front-e53b5157)** Out front
 - **H3** A run from the front door
@@ -151,18 +152,18 @@
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **Text** Behind the white fence
 - **H3** Sally checks her day rate
-- **Text** On the patio, Sally checks the quarter’s figures in Grist. She can copy the whole file, including her Python formula for day rates.
+- **Text** On the patio, Sally checks the quarter’s figures in Grist. She can download the whole tracker, including her Python day-rate formula.
 - **[Link](../shared.md#grist-05e7a904)** Grist
 - **[Text](../shared.md#alternative-to-airtable-c1af3c42)** alternative to Airtable
 - **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
 - **[Item](../shared.md#before-9bb72500)** Before
 - **Item** Sally kept the tracker as a base in Airtable.
 - **[Item](../shared.md#now-fe18013d)** Now
-- **Item** The tracker is a SQLite file on the Core, kept in Grist. It takes real Python formulas, and the file can be copied like any other.
+- **Item** Her Grist tracker uses Python formulas and stays on the Core. She downloads the document when the quarter closes.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
 - **Item** Rebuild the tracker's tables in Grist
 - **Item** Write the day-rate formula in Python
-- **Item** Copy the file when the quarter closes
+- **Item** Download the Grist document when the quarter closes
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
 - **[Text](../shared.md#grist-is-a-spreadsheet-database-with-r-85ba4494)** Grist is a spreadsheet-database with real Python formulas, stored as a SQLite file you can copy.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
@@ -178,10 +179,10 @@
 - **[Text](../shared.md#study-3ff5620b)** Study
 - **[Link](../shared.md#start-with-a78c1dbf)** Start with
 - **[Link](../shared.md#john-a8cfcd74)** John
-- **Text** John writes software from the Study, where the Core sits. His editor and repositories run on the Core, and Quill files the issues he lists.
-- **[Text](../shared.md#quill-8ead7a25)** Quill
-- **Text** is John’s OpenClaw agent. Opens Forgejo in its own browser and files the issues John lists.
-- **Text** Files issues only. John reads each one before it stands.
+- **Text** John writes software in the downstairs Study, where his editor and repositories run on the Core. His agent prepares issue text from his test notes. John checks each issue before saving it.
+- **[Text](../shared.md#openclaw-agent-dd024b66)** OpenClaw agent
+- **Text** . Prepares Forgejo issue text from John’s test notes in its browser for his review.
+- **Text** Prepares issue text only. John checks each issue before saving it.
 - **[H3](../shared.md#rented-before-on-the-core-now-9ba6aabf)** Rented before, on the Core now
 - **[Text](../shared.md#rented-before-984cc25e)** Rented before
 - **Item** VS Code (Proprietary)
@@ -211,20 +212,20 @@
 - **Text** Code Server lets you write code in VS Code in your browser, with the editor and your files on your Core.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** Why two welcome notes?
-- **Text** Sally tests her enquiry form and gets two welcome notes. Quill drafts three issues in Forgejo from John’s notes. John checks each and corrects the second title.
+- **Text** John’s agent prepares three issues from his test notes. John corrects the second title before saving them in Forgejo. The duplicate welcome note needs fixing.
 - **[Link](../shared.md#forgejo-f4e62146)** Forgejo
 - **[Text](../shared.md#alternative-to-github-723cea80)** alternative to GitHub
 - **[Text](../shared.md#scripted-fd4f9ff2)** Scripted
-- **Text** Quill: “Three issues are drafted. Please read each before it stands.”
+- **Text** Agent: “Three issues are ready. Please check the wording before you save them.”
 - **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
 - **[Item](../shared.md#before-9bb72500)** Before
 - **Item** After each test of Sally’s form, John typed the faults into GitHub one by one.
 - **[Item](../shared.md#now-fe18013d)** Now
-- **Item** Quill drafts issues from John’s test notes in Forgejo on the Core. John checks that the second one says which message arrived twice.
+- **Item** The agent prepares issue text from John’s test notes. John corrects the second title to identify the duplicate message, then saves the issues in Forgejo.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
 - **Item** Send a test enquiry to the practice
-- **Item** Ask Quill to file the faults in Forgejo
-- **Item** Check the issues against the messages Sally received
+- **Item** Ask the agent to prepare issue text
+- **Item** Check each issue before saving in Forgejo
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
 - **[Text](../shared.md#forgejo-hosts-your-own-git-repositorie-3ebc5701)** Forgejo hosts your own Git repositories, issues and pull requests on your Core.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
@@ -246,7 +247,7 @@
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[Text](../shared.md#out-front-e53b5157)** Out front
 - **H3** A parcel behind the hydrangea
-- **Text** John checks the porch footage in Frigate on the Core. The courier left a neighbour’s parcel behind the hydrangea. John walks it over.
+- **Text** John checks Frigate footage from the family’s separately configured porch camera. A neighbour’s parcel is behind the hydrangea. He walks it over.
 - **[Link](../shared.md#frigate-744634a2)** Frigate
 - **[Text](../shared.md#alternative-to-ring-3d4a4c1e)** alternative to Ring
 - **Text** Cameras are not part of the Core.
@@ -254,13 +255,13 @@
 - **[Item](../shared.md#before-9bb72500)** Before
 - **Item** A missing parcel meant opening the Ring app and hunting for the clip.
 - **[Item](../shared.md#now-fe18013d)** Now
-- **Item** Frigate records John's own camera to the Core and marks what it detects, so the clip is there to open.
+- **Item** Frigate stores footage from the separately configured porch camera on the Core. John opens the clip and checks where the parcel was left.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
 - **Item** Open the clip from the porch camera
 - **Item** Spot the parcel by the picket fence
 - **Item** Walk it across the lane
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
-- **Text** Frigate is a local video recorder with object detection for your IP cameras. The video stays on your Core.
+- **Text** Frigate records compatible IP camera footage locally and can detect objects. Cameras need separate setup.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[H3](../shared.md#real-screenshots-of-6bc05d3b)** Real screenshots of
 - **[H3](../shared.md#john-a8cfcd74)** John
@@ -287,7 +288,7 @@
 - **[Link](../shared.md#mstream-cffb7011)** mStream
 - **[Link](../shared.md#lubelogger-f20b57ca)** LubeLogger
 - **H3** Steve’s game on the TV
-- **Text** Steve signs into Steam to play a game he owns. Steam Headless runs it on the Core downstairs. Steve plays in the TV’s browser.
+- **Text** With a compatible TV browser, Steve can stream an owned game through Steam Headless. The Core runs the session downstairs.
 - **[Link](../shared.md#steam-headless-c8535ac6)** Steam Headless
 - **[Text](../shared.md#alternative-to-geforce-now-1f225b21)** alternative to GeForce Now
 - **[Text](../shared.md#steam-needs-a-valve-account-588d62f9)** Steam needs a Valve account.
@@ -295,13 +296,13 @@
 - **[Item](../shared.md#before-9bb72500)** Before
 - **Item** GeForce Now ran each of Steve's sessions on its own servers and streamed it to the screen he played on.
 - **[Item](../shared.md#now-fe18013d)** Now
-- **Item** Steam Headless runs the session on the Core in the Study. Valve keeps the account and the library, and the TV shows the stream in a browser.
+- **Item** Steam Headless can stream a session from the Core to a compatible TV browser. Steve’s account and library remain with Valve.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
 - **[Item](../shared.md#sign-in-with-his-own-valve-account-2765fab2)** Sign in with his own Valve account
-- **Item** Start the session on the Core
-- **Item** Play in a browser on the TV
+- **Item** Start a compatible game on the Core
+- **Item** Play through a compatible TV browser at home
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
-- **[Text](../shared.md#steam-headless-runs-steam-on-your-core-8d508d49)** Steam Headless runs Steam on your Core and plays it in a browser on a screen in the house.
+- **Text** Steam Headless runs Steam on the Core and streams a session to a compatible browser.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** Steve builds the porch in blocks
 - **Text** Steve's model of the wisteria porch sat in a MagicaVoxel file on one PC. Now he builds it block by block in Blockbench, in a browser tab.
@@ -313,7 +314,7 @@
 - **[Item](../shared.md#now-fe18013d)** Now
 - **Item** Blockbench opens in a browser tab served from the Core, so there is nothing to install on the PC.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
-- **[Item](../shared.md#open-blockbench-in-a-browser-tab-cbd66ab9)** Open Blockbench in a browser tab
+- **Item** Open Blockbench in a browser tab
 - **Item** Block out the porch posts and rails
 - **Item** Add the wisteria last
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
@@ -321,7 +322,7 @@
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[Text](../shared.md#the-kitchen-c1fe1d9c)** The kitchen
 - **H3** John's college band plays at lunch
-- **Text** Steve finds his dad's old demo disc. He streams a copy from the Core through mStream in the kitchen. John hears it from the study.
+- **Text** Steve finds his dad’s old demo disc. He streams a ripped copy through mStream in the kitchen. John hears it from the study.
 - **[Link](../shared.md#mstream-cffb7011)** mStream
 - **[Text](../shared.md#alternative-to-apple-music-726946dc)** alternative to Apple Music
 - **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
@@ -360,7 +361,7 @@
 - **[Text](../shared.md#jean-s-room-28708735)** Jean's room
 - **[Link](../shared.md#start-with-a78c1dbf)** Start with
 - **[Link](../shared.md#jean-56ec4fee)** Jean
-- **Text** Jean studies at her desk and designs in the glass lounge. Her notes are plain files on the Core, and she writes her own quiz questions.
+- **Text** Jean teaches piano and performs at local events, with Friday’s recital coming up. She studies in the shared upstairs work area and designs in the glass lounge. Her notes stay on the Core, and she writes her own quiz questions.
 - **[H3](../shared.md#rented-before-on-the-core-now-9ba6aabf)** Rented before, on the Core now
 - **[Text](../shared.md#rented-before-984cc25e)** Rented before
 - **[Item](../shared.md#figma-ce460410)** Figma
@@ -394,13 +395,13 @@
 - **[Item](../shared.md#before-9bb72500)** Before
 - **Item** Three years of Jean's school notes lived as pages inside Notion.
 - **[Item](../shared.md#now-fe18013d)** Now
-- **Item** Obsidian runs in a browser session on the Core. Her notes are plain Markdown files in a folder, and any text editor opens them.
+- **Item** Jean opens her exported notes in a browser session on the Core. The Markdown files remain readable in other text editors.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
-- **[Item](../shared.md#move-the-notes-into-the-vault-folder-3d2060bb)** Move the notes into the vault folder
+- **Item** Export selected notes as Markdown
+- **Item** Check the files and attachments
 - **Item** Open the vault in Obsidian
-- **Item** Find a note from the first year
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
-- **[Text](../shared.md#obsidian-is-a-note-app-in-your-browser-55f86608)** Obsidian is a note app in your browser. Your notes stay as local Markdown files.
+- **Text** The packaged Obsidian app opens in a browser session. Notes stay as Markdown files on the Core.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **Text** Sally's front study
 - **H3** Photos that fit the school portal
@@ -410,13 +411,13 @@
 - **[Item](../shared.md#before-9bb72500)** Before
 - **Item** A photo the portal refused went to an online compressor, which meant uploading it to another website.
 - **[Item](../shared.md#now-fe18013d)** Now
-- **Item** In the browser, from the Core, Mazanoke resizes and compresses the photos. Nothing is uploaded.
+- **Item** Mazanoke processes photos in Jean’s browser without uploading them for compression. She sends the smaller copies to the school portal herself.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
 - **[Item](../shared.md#drop-the-photos-into-mazanoke-5f4ba618)** Drop the photos into Mazanoke
 - **Item** Pick the smaller size
 - **Item** Send the small copies to the school portal
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
-- **Text** Mazanoke resizes and compresses images in the browser. Nothing is uploaded.
+- **Text** Mazanoke resizes and compresses images in the browser without uploading them for processing.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[Text](../shared.md#the-dining-table-a0bfb51c)** The dining table
 - **H3** Jean writes the family quiz
@@ -635,7 +636,7 @@
 - **[Link](../shared.md#next-family-540b4600)** Next family
 - **[Link](../shared.md#the-brennan-family-of-merrow-ford-a79b427d)** The Brennan family of Merrow Ford
 - **[H2](../shared.md#signoff-text)** UnCloud your life.
-- **Text** Your client records, code and family music can run on a Companion Core at home. Browse the Companion Hub store and pick your first apps.
+- **Text** Keep your client records, code and family music on a Companion Core at home. Explore it for your own household.
 - **[Link](../shared.md#compare-alternatives)** Compare alternatives
 - **[Link](../shared.md#core-cta)** See Companion Core
 - **[Link](../shared.md#open-the-picture-at-full-size-f0d3b002)** Open the picture at full size

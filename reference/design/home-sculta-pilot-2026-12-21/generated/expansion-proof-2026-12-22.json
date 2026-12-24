@@ -1,0 +1,959 @@
+{
+  "schemaVersion": 1,
+  "status": "cpu-data-ready-parent-full-scene-and-placement-qa-pending",
+  "version": "0.4.7",
+  "homes": [
+    "lakecabin",
+    "mesamariposa",
+    "aurora",
+    "seraphine",
+    "studio-loft"
+  ],
+  "inventory": {
+    "modelTypes": 11,
+    "instances": 65,
+    "byHome": {
+      "lakecabin": 19,
+      "mesamariposa": 27,
+      "aurora": 11,
+      "seraphine": 7,
+      "studio-loft": 1
+    },
+    "homeTypePairs": 26,
+    "exactSizeExports": 20,
+    "basis": "current authored HouseSpec item inventory; no scene was built"
+  },
+  "addedScope": {
+    "homes": [
+      "aurora",
+      "seraphine",
+      "studio-loft"
+    ],
+    "placements": 19,
+    "homeTypePairs": 9,
+    "exactParameterVariants": 4
+  },
+  "sourceManifestSha256": "b90f727c9890cda3ba5e2a1e80781179baaa81c66af28f545bad3b230af5e36f",
+  "generatedManifestSha256": "15d1ed0aca7c48e844dd39e7145e5d2051f23bd59a7acf6a2f16131993871ea4",
+  "cookedDataSha256": "931927f2ccb8f54f2ee37924dfe1f7413d3b1845de54d86f262e54ca974c54df",
+  "currentHouseSha256": {
+    "content/houses/lakecabin.json": "14823f3872e5b7ba3b7d641b51878e8113c6504f4b0527ec7302d7a3b3f597c0",
+    "content/houses/mesamariposa.json": "79c4249211e14b4f94bd241550656b618f12b32f6b75dc639d12c68b4a61db0a",
+    "content/houses/aurora.json": "584979c3759ed99e207879355b5c39ce07eaffd4d8a00dc912fce55b5645d31a",
+    "content/houses/seraphine.json": "4a78ff242898ea0e1824b39d4dc90f9a43af0d7b0e24c2e37c0e8e48fc21db95",
+    "content/houses/studio-loft.json": "aaf0921ccba9b795c2f2f215e87b6ff74e62383b229dc6c769f09fc74fe1d410"
+  },
+  "sourceInstances": [
+    {
+      "home": "lakecabin",
+      "type": "trestle-table",
+      "sourcePointer": "/levels/0/rooms/2/items/0",
+      "sourceItemSha256": "893c38ebd18305555f43b3e215a9a5abb52bb065eeddc9a2aa08b69d6e3a870f",
+      "params": {
+        "w": 2.6,
+        "d": 0.95
+      },
+      "artifact": "trestle-table--v1"
+    },
+    {
+      "home": "lakecabin",
+      "type": "ladderback-chair",
+      "sourcePointer": "/levels/0/rooms/2/items/1",
+      "sourceItemSha256": "c4bdd79f56069ae361b266ed4c3c33ca6e5ba9e939d5a1756ce5cc4f15cad273",
+      "params": {},
+      "artifact": "ladderback-chair"
+    },
+    {
+      "home": "lakecabin",
+      "type": "ladderback-chair",
+      "sourcePointer": "/levels/0/rooms/2/items/2",
+      "sourceItemSha256": "dd89ac7b4c33f4cf243e6a5cb388d3dd92d141e6b1835f37f13d1d3d0e34b6d7",
+      "params": {},
+      "artifact": "ladderback-chair"
+    },
+    {
+      "home": "lakecabin",
+      "type": "ladderback-chair",
+      "sourcePointer": "/levels/0/rooms/2/items/3",
+      "sourceItemSha256": "8612348c5104908281165fd56250b899c73ced67510fe1bca3c6296a97073781",
+      "params": {},
+      "artifact": "ladderback-chair"
+    },
+    {
+      "home": "lakecabin",
+      "type": "ladderback-chair",
+      "sourcePointer": "/levels/0/rooms/2/items/4",
+      "sourceItemSha256": "9387817415cf0696bf15001360c328ca8e1dfce1d9dfc743ac0cfadfe6a94b31",
+      "params": {},
+      "artifact": "ladderback-chair"
+    },
+    {
+      "home": "lakecabin",
+      "type": "ladderback-chair",
+      "sourcePointer": "/levels/0/rooms/2/items/5",
+      "sourceItemSha256": "0287e94dbc6bf65304717710eb1bbd35de372a4b60b6a46ac9ee66752cbb63af",
+      "params": {},
+      "artifact": "ladderback-chair"
+    },
+    {
+      "home": "lakecabin",
+      "type": "ladderback-chair",
+      "sourcePointer": "/levels/0/rooms/2/items/6",
+      "sourceItemSha256": "39db1926f3054abbae89810d4a412fcda6c2ab6228f63654efee8d714dc7816e",
+      "params": {},
+      "artifact": "ladderback-chair"
+    },
+    {
+      "home": "lakecabin",
+      "type": "rocking-chair",
+      "sourcePointer": "/levels/0/rooms/5/items/1",
+      "sourceItemSha256": "5aede78146f6a1187056336ebd808ecd8b5bdaae5b8d7a4b95c5a6deb36d1664",
+      "params": {},
+      "artifact": "rocking-chair"
+    },
+    {
+      "home": "lakecabin",
+      "type": "rocking-chair",
+      "sourcePointer": "/levels/0/rooms/5/items/2",
+      "sourceItemSha256": "d1e96a02bdaeba6ce69ef102af04ed6280d68b3ffa29baa7450aebeb48692f4d",
+      "params": {},
+      "artifact": "rocking-chair"
+    },
+    {
+      "home": "lakecabin",
+      "type": "rocking-chair",
+      "sourcePointer": "/levels/0/rooms/5/items/3",
+      "sourceItemSha256": "358c8dba463c5827fc2c29537bc33fe914d0a0d268e9aa14a3c598e495256186",
+      "params": {},
+      "artifact": "rocking-chair"
+    },
+    {
+      "home": "lakecabin",
+      "type": "rocking-chair",
+      "sourcePointer": "/levels/0/rooms/6/items/3",
+      "sourceItemSha256": "9466b7ffa2689574be795294d94a2f21abece57f7e0a0496d0160ddfa6eeff19",
+      "params": {},
+      "artifact": "rocking-chair"
+    },
+    {
+      "home": "lakecabin",
+      "type": "nesting-tables",
+      "sourcePointer": "/levels/0/rooms/0/items/3",
+      "sourceItemSha256": "26f39b37287d2df22229764534161cf37af18ef5d7d4e02db97b6992367a7876",
+      "params": {
+        "compact": 0
+      },
+      "artifact": "nesting-tables"
+    },
+    {
+      "home": "lakecabin",
+      "type": "nesting-tables",
+      "sourcePointer": "/levels/0/rooms/5/items/4",
+      "sourceItemSha256": "c37ceffdce05bb46458450e0743549ff4e1c85b9cfdcaec3b393c6dd92fd324a",
+      "params": {
+        "compact": 0
+      },
+      "artifact": "nesting-tables"
+    },
+    {
+      "home": "lakecabin",
+      "type": "round-coffee-table",
+      "sourcePointer": "/levels/1/rooms/1/items/1",
+      "sourceItemSha256": "f76d7bf6e370efd776d452140922bf78ff1d40471561614aecc82ca7276c7af7",
+      "params": {
+        "r": 0.3
+      },
+      "artifact": "round-coffee-table--v1"
+    },
+    {
+      "home": "lakecabin",
+      "type": "barrel-chair",
+      "sourcePointer": "/levels/0/rooms/0/items/2",
+      "sourceItemSha256": "a6341fa5bba6a52c13306e23602c8e1e71b19aeabd3f30f548841da3a115d53b",
+      "params": {},
+      "artifact": "barrel-chair"
+    },
+    {
+      "home": "lakecabin",
+      "type": "bird-of-paradise",
+      "sourcePointer": "/levels/0/rooms/2/items/8",
+      "sourceItemSha256": "a4aad27f08de2d96056af7b87c93c36cfc894e1e90ee48cde99e37ff5b401c24",
+      "params": {},
+      "artifact": "bird-of-paradise"
+    },
+    {
+      "home": "lakecabin",
+      "type": "bird-of-paradise",
+      "sourcePointer": "/levels/0/rooms/3/items/9",
+      "sourceItemSha256": "1c5b346f2c67519716ad0d298a475afe77eca63f96961afacc6e20e21e2f0a84",
+      "params": {},
+      "artifact": "bird-of-paradise"
+    },
+    {
+      "home": "lakecabin",
+      "type": "bird-of-paradise",
+      "sourcePointer": "/levels/1/rooms/2/items/2",
+      "sourceItemSha256": "74e63f859cf828c9b912f4fb27591296c5f7558ac7300896d9b7ec14324a4d46",
+      "params": {},
+      "artifact": "bird-of-paradise"
+    },
+    {
+      "home": "lakecabin",
+      "type": "sleigh-bed",
+      "sourcePointer": "/levels/1/rooms/0/items/0",
+      "sourceItemSha256": "e4a16d19643f3b00e9ed8fa2e586fd341feeb5a3f831000ef8600143e13b7079",
+      "params": {
+        "w": 1.8,
+        "d": 2.3
+      },
+      "artifact": "sleigh-bed--v1"
+    },
+    {
+      "home": "mesamariposa",
+      "type": "trestle-table",
+      "sourcePointer": "/levels/0/rooms/0/items/6",
+      "sourceItemSha256": "49d053338256cefd36fa8c4533a7314b0245593030d97ccce7c36d434073f4c7",
+      "params": {
+        "w": 2.3,
+        "d": 1
+      },
+      "artifact": "trestle-table--v2"
+    },
+    {
+      "home": "mesamariposa",
+      "type": "ladderback-chair",
+      "sourcePointer": "/levels/0/rooms/0/items/7",
+      "sourceItemSha256": "d07ef3ae172685156c5d7bf3efa52aa013b6d1984d4d18c0c945aa7c49244c48",
+      "params": {},
+      "artifact": "ladderback-chair"
+    },
+    {
+      "home": "mesamariposa",
+      "type": "ladderback-chair",
+      "sourcePointer": "/levels/0/rooms/0/items/8",
+      "sourceItemSha256": "5182c4175c039e736b1ea651acb6c87f499cf0a515ed12f228ede399ec7ac81d",
+      "params": {},
+      "artifact": "ladderback-chair"
+    },
+    {
+      "home": "mesamariposa",
+      "type": "ladderback-chair",
+      "sourcePointer": "/levels/0/rooms/0/items/9",
+      "sourceItemSha256": "891b27287476886b062e927a1d939190135bebd9488135c33f167015dae8d2f7",
+      "params": {},
+      "artifact": "ladderback-chair"
+    },
+    {
+      "home": "mesamariposa",
+      "type": "ladderback-chair",
+      "sourcePointer": "/levels/0/rooms/0/items/10",
+      "sourceItemSha256": "2a8152e3bf28d135ab38f62ea73bdac7abf7e885372c3f892de90339be23d929",
+      "params": {},
+      "artifact": "ladderback-chair"
+    },
+    {
+      "home": "mesamariposa",
+      "type": "ladderback-chair",
+      "sourcePointer": "/levels/0/rooms/0/items/11",
+      "sourceItemSha256": "9b3419e55082789c1fe04d05554173d8cc941065d66f3ef86559b1f9a0e14689",
+      "params": {},
+      "artifact": "ladderback-chair"
+    },
+    {
+      "home": "mesamariposa",
+      "type": "ladderback-chair",
+      "sourcePointer": "/levels/0/rooms/0/items/12",
+      "sourceItemSha256": "9715831348b4336ad2129bee1dac8b1bfb9b54aac68063e71b01870fcc721c8b",
+      "params": {},
+      "artifact": "ladderback-chair"
+    },
+    {
+      "home": "mesamariposa",
+      "type": "ladderback-chair",
+      "sourcePointer": "/levels/0/rooms/0/items/13",
+      "sourceItemSha256": "69efd9927d8cbd29d1221f95f676e971fc68c7b1e267a9e2d785844cc64274d8",
+      "params": {},
+      "artifact": "ladderback-chair"
+    },
+    {
+      "home": "mesamariposa",
+      "type": "ladderback-chair",
+      "sourcePointer": "/levels/0/rooms/0/items/14",
+      "sourceItemSha256": "6f188c939dd368c4d83b498ae24aa55e179e5daa7feba9a6f360e942b677f5f2",
+      "params": {},
+      "artifact": "ladderback-chair"
+    },
+    {
+      "home": "mesamariposa",
+      "type": "rocking-chair",
+      "sourcePointer": "/levels/0/rooms/7/items/0",
+      "sourceItemSha256": "3e082bd8436026b4d1626fdaa3b344cc97cbe02f15f940b026007e9cac842df5",
+      "params": {},
+      "artifact": "rocking-chair"
+    },
+    {
+      "home": "mesamariposa",
+      "type": "rocking-chair",
+      "sourcePointer": "/levels/0/rooms/7/items/3",
+      "sourceItemSha256": "598815754e0c88450d7fd9e0d1c57b7c5c4ab233f081189256089eb7550c7eb6",
+      "params": {},
+      "artifact": "rocking-chair"
+    },
+    {
+      "home": "mesamariposa",
+      "type": "nesting-tables",
+      "sourcePointer": "/levels/0/rooms/7/items/1",
+      "sourceItemSha256": "460b61a4a6aef0d32da9416e79ad4fc8757647ee573f03253337fbace11a42b0",
+      "params": {
+        "compact": 0
+      },
+      "artifact": "nesting-tables"
+    },
+    {
+      "home": "mesamariposa",
+      "type": "nesting-tables",
+      "sourcePointer": "/levels/0/rooms/7/items/4",
+      "sourceItemSha256": "660024069f27dd4b0fb4f7d60a0ab5c90124820e0e307534254620bce9a94df5",
+      "params": {
+        "compact": 0
+      },
+      "artifact": "nesting-tables"
+    },
+    {
+      "home": "mesamariposa",
+      "type": "nesting-tables",
+      "sourcePointer": "/levels/0/rooms/7/items/11",
+      "sourceItemSha256": "a0cf1fd468b9637af48e5d26e92d446acd6fe61542a166fa36ca44d2ed8ac5af",
+      "params": {
+        "compact": 0
+      },
+      "artifact": "nesting-tables"
+    },
+    {
+      "home": "mesamariposa",
+      "type": "nesting-tables",
+      "sourcePointer": "/levels/0/rooms/7/items/13",
+      "sourceItemSha256": "30d701177cd694af04fbebe7a8ff8dc6a3069750d9a96f10c815ddf36d4193a0",
+      "params": {
+        "compact": 0
+      },
+      "artifact": "nesting-tables"
+    },
+    {
+      "home": "mesamariposa",
+      "type": "nesting-tables",
+      "sourcePointer": "/levels/1/rooms/5/items/3",
+      "sourceItemSha256": "715fa4db85b0246d8c4b0247560b5f027707043ae9a4f06ce7dbbf30a8b0f77c",
+      "params": {
+        "compact": 0
+      },
+      "artifact": "nesting-tables"
+    },
+    {
+      "home": "mesamariposa",
+      "type": "round-coffee-table",
+      "sourcePointer": "/levels/0/rooms/10/items/1",
+      "sourceItemSha256": "0ccda8aba75fb23b366a36c7cd0ab8e621c4ae1e48cb6fbbcd94bac7d7b5bf23",
+      "params": {
+        "r": 0.4
+      },
+      "artifact": "round-coffee-table--v2"
+    },
+    {
+      "home": "mesamariposa",
+      "type": "mission-armchair",
+      "sourcePointer": "/levels/0/rooms/1/items/3",
+      "sourceItemSha256": "0a5f5e176ecabd2384189940d6bf97ec84e906557b82e08fd397ee721f124151",
+      "params": {},
+      "artifact": "mission-armchair"
+    },
+    {
+      "home": "mesamariposa",
+      "type": "mission-armchair",
+      "sourcePointer": "/levels/0/rooms/1/items/4",
+      "sourceItemSha256": "75e836ab6b5eddcaf83991ebb0ef61d76690ad1eb6fbb98c5c10047925f660ea",
+      "params": {},
+      "artifact": "mission-armchair"
+    },
+    {
+      "home": "mesamariposa",
+      "type": "rattan-armchair",
+      "sourcePointer": "/levels/0/rooms/10/items/2",
+      "sourceItemSha256": "8cacbfa41e639575cf1dfe00f137e63f86086e95d0326300603a6683b857e465",
+      "params": {},
+      "artifact": "rattan-armchair"
+    },
+    {
+      "home": "mesamariposa",
+      "type": "rattan-armchair",
+      "sourcePointer": "/levels/0/rooms/10/items/3",
+      "sourceItemSha256": "a8faf69a1155c02877782513d0554ee7cd748a498822f693edfc3a1c5b8da672",
+      "params": {},
+      "artifact": "rattan-armchair"
+    },
+    {
+      "home": "mesamariposa",
+      "type": "rattan-armchair",
+      "sourcePointer": "/levels/1/rooms/5/items/2",
+      "sourceItemSha256": "2b634554ed123bc0f5ddd8d21d4cc598fe2f6acba4b7b85babd13173d92f3aa4",
+      "params": {},
+      "artifact": "rattan-armchair"
+    },
+    {
+      "home": "mesamariposa",
+      "type": "bird-of-paradise",
+      "sourcePointer": "/levels/0/rooms/0/items/4",
+      "sourceItemSha256": "388164a3a019d19c8cc7fc0aed50908e7275a835ed9ca54154c6aa549a06cb2f",
+      "params": {},
+      "artifact": "bird-of-paradise"
+    },
+    {
+      "home": "mesamariposa",
+      "type": "bird-of-paradise",
+      "sourcePointer": "/levels/0/rooms/0/items/5",
+      "sourceItemSha256": "d8ef2cd780cac0ed3213fec4fcb3e34d9a78a538c25af6ce1202dd6e2f7afc96",
+      "params": {},
+      "artifact": "bird-of-paradise"
+    },
+    {
+      "home": "mesamariposa",
+      "type": "bird-of-paradise",
+      "sourcePointer": "/levels/0/rooms/7/items/6",
+      "sourceItemSha256": "32124256f664d86f848afd4930d52e11b81a999eb8c146c3d784a5523f3e0af6",
+      "params": {},
+      "artifact": "bird-of-paradise"
+    },
+    {
+      "home": "mesamariposa",
+      "type": "bird-of-paradise",
+      "sourcePointer": "/levels/0/rooms/7/items/7",
+      "sourceItemSha256": "59e8cde72b5a1886ba602ce25a7329abe24215302bf4531b86aa3859fb1680b8",
+      "params": {},
+      "artifact": "bird-of-paradise"
+    },
+    {
+      "home": "mesamariposa",
+      "type": "canopy-bed",
+      "sourcePointer": "/levels/1/rooms/0/items/0",
+      "sourceItemSha256": "702fe719ced638b57ff78366f01aa3308b293999efd8821bddb5b1853c868886",
+      "params": {
+        "w": 1.6,
+        "d": 2.1,
+        "h": 2.2
+      },
+      "artifact": "canopy-bed"
+    },
+    {
+      "home": "aurora",
+      "type": "nesting-tables",
+      "sourcePointer": "/levels/0/rooms/4/items/7",
+      "sourceItemSha256": "841d91ab091e2694e1f4e00feb0faddc4f41cc40a6dedba63bbef7d259b41f3f",
+      "params": {
+        "compact": 0
+      },
+      "artifact": "nesting-tables"
+    },
+    {
+      "home": "aurora",
+      "type": "nesting-tables",
+      "sourcePointer": "/levels/0/rooms/4/items/9",
+      "sourceItemSha256": "16a14557a65282c121d9d794e2b889951134fb33adbc8d4e17f434ec8b8c3a0e",
+      "params": {
+        "compact": 0
+      },
+      "artifact": "nesting-tables"
+    },
+    {
+      "home": "aurora",
+      "type": "nesting-tables",
+      "sourcePointer": "/levels/2/rooms/1/items/5",
+      "sourceItemSha256": "501dd9c36c220194d955087973004c4ad0a2be8518fad8cea45ef813e21edfba",
+      "params": {
+        "compact": 0
+      },
+      "artifact": "nesting-tables"
+    },
+    {
+      "home": "aurora",
+      "type": "round-coffee-table",
+      "sourcePointer": "/levels/0/rooms/8/items/1",
+      "sourceItemSha256": "a0cd9853f9e6fd534382125426e23275ba1008b7747cf2790d21c1f7a2a6977b",
+      "params": {
+        "r": 0.42
+      },
+      "artifact": "round-coffee-table--v3"
+    },
+    {
+      "home": "aurora",
+      "type": "round-coffee-table",
+      "sourcePointer": "/levels/0/rooms/10/items/4",
+      "sourceItemSha256": "06a2e4ba4a6ebda4bcb118d5960df70345f71662f5c2262720628c26139d2468",
+      "params": {
+        "r": 0.5
+      },
+      "artifact": "round-coffee-table--v4"
+    },
+    {
+      "home": "aurora",
+      "type": "barrel-chair",
+      "sourcePointer": "/levels/0/rooms/8/items/3",
+      "sourceItemSha256": "2874e80ba3e95255e3d427847cfebfdac89a3606a43fc6e46c9dab7016d897cb",
+      "params": {},
+      "artifact": "barrel-chair"
+    },
+    {
+      "home": "aurora",
+      "type": "rattan-armchair",
+      "sourcePointer": "/levels/1/rooms/8/items/0",
+      "sourceItemSha256": "b81a026788d3bd02100fe7b59e9ac3bc2b6087d143da447c74c317a93ab7a2f3",
+      "params": {},
+      "artifact": "rattan-armchair"
+    },
+    {
+      "home": "aurora",
+      "type": "rattan-armchair",
+      "sourcePointer": "/levels/1/rooms/8/items/1",
+      "sourceItemSha256": "009e9275cf09453d4fd0b5c4417acbf7770f26cfed8f2c179e430417c096773d",
+      "params": {},
+      "artifact": "rattan-armchair"
+    },
+    {
+      "home": "aurora",
+      "type": "bird-of-paradise",
+      "sourcePointer": "/levels/0/rooms/6/items/6",
+      "sourceItemSha256": "e4ce2c4bb96f7deea3b7d07c8db1d4cbc003f037a97ddc87725a30168748981a",
+      "params": {},
+      "artifact": "bird-of-paradise"
+    },
+    {
+      "home": "aurora",
+      "type": "bird-of-paradise",
+      "sourcePointer": "/levels/0/rooms/8/items/4",
+      "sourceItemSha256": "b8c17d9fd35014b1bc5bbff1f83d62de420724e157397e554c8f9b9355e57d88",
+      "params": {},
+      "artifact": "bird-of-paradise"
+    },
+    {
+      "home": "aurora",
+      "type": "bird-of-paradise",
+      "sourcePointer": "/levels/1/rooms/8/items/3",
+      "sourceItemSha256": "a208f21235072cb59fcb14a96639b84f2e3893477b2821191b43aec2706957aa",
+      "params": {},
+      "artifact": "bird-of-paradise"
+    },
+    {
+      "home": "seraphine",
+      "type": "ladderback-chair",
+      "sourcePointer": "/levels/0/rooms/1/items/19",
+      "sourceItemSha256": "8bfb5407f80365fbd1a2e841b5570cd6ee559be6ae660863fcb9d1ac65f4cb38",
+      "params": {},
+      "artifact": "ladderback-chair"
+    },
+    {
+      "home": "seraphine",
+      "type": "ladderback-chair",
+      "sourcePointer": "/levels/1/rooms/2/items/12",
+      "sourceItemSha256": "48802b5ed1ad0886ec8d246a8b9f0cfee87982b129ad135324e82a37c8e6a744",
+      "params": {},
+      "artifact": "ladderback-chair"
+    },
+    {
+      "home": "seraphine",
+      "type": "nesting-tables",
+      "sourcePointer": "/levels/0/rooms/6/items/6",
+      "sourceItemSha256": "a5d38ddf1dba232356afde1790021dbe73f78992296b3f7b685306551b4d4114",
+      "params": {
+        "compact": 0
+      },
+      "artifact": "nesting-tables"
+    },
+    {
+      "home": "seraphine",
+      "type": "nesting-tables",
+      "sourcePointer": "/levels/1/rooms/4/items/1",
+      "sourceItemSha256": "50867cdf26b4ae2c5a987686c77e5cbe02c4412e30d10588410a1cdc0a85698e",
+      "params": {
+        "compact": 1
+      },
+      "artifact": "nesting-tables--v1"
+    },
+    {
+      "home": "seraphine",
+      "type": "nesting-tables",
+      "sourcePointer": "/levels/1/rooms/5/items/1",
+      "sourceItemSha256": "def58073703b3591f9106ecde41285ee8ec7c53c9ccaba7d8eec8eeaec43e459",
+      "params": {
+        "compact": 1
+      },
+      "artifact": "nesting-tables--v1"
+    },
+    {
+      "home": "seraphine",
+      "type": "bird-of-paradise",
+      "sourcePointer": "/levels/0/rooms/5/items/1",
+      "sourceItemSha256": "bd3a8de0246dce8cb47c952d417b6b8f8ea86263461a59596bff9946f91eb3cb",
+      "params": {},
+      "artifact": "bird-of-paradise"
+    },
+    {
+      "home": "seraphine",
+      "type": "bird-of-paradise",
+      "sourcePointer": "/levels/0/rooms/5/items/2",
+      "sourceItemSha256": "3abd37f0641a788319aec9bd79a6bc063485fe05b2fdcd229a67bb705af79a58",
+      "params": {},
+      "artifact": "bird-of-paradise"
+    },
+    {
+      "home": "studio-loft",
+      "type": "sleigh-bed",
+      "sourcePointer": "/levels/1/rooms/0/items/1",
+      "sourceItemSha256": "93305d9fff8c1746d32b1dc39f03d8c9030a4e3335e007e041e8943c50e592d9",
+      "params": {
+        "w": 1.2,
+        "d": 2.3
+      },
+      "artifact": "sleigh-bed--v2"
+    }
+  ],
+  "preservedPilotExports": [
+    {
+      "id": "trestle-table",
+      "fileSha256": "1619d08b36512a4cb86ba2ccd7512422841f29321dba4657b1e277e30c804648",
+      "exactBytesPreserved": true,
+      "recipeParameterProofAndMeasurementsPreserved": true,
+      "existingAcceptanceAtGenerationPreserved": true
+    },
+    {
+      "id": "trestle-table--v1",
+      "fileSha256": "5ef8600aab3fbb87b696c616f0e58651dad84706c587b854b2ba809cc7ea7109",
+      "exactBytesPreserved": true,
+      "recipeParameterProofAndMeasurementsPreserved": true,
+      "existingAcceptanceAtGenerationPreserved": true
+    },
+    {
+      "id": "trestle-table--v2",
+      "fileSha256": "40630aff034be1b49fe59a87db63f456ec28e3db595c8a1cf2b51cb10245c47a",
+      "exactBytesPreserved": true,
+      "recipeParameterProofAndMeasurementsPreserved": true,
+      "existingAcceptanceAtGenerationPreserved": true
+    },
+    {
+      "id": "ladderback-chair",
+      "fileSha256": "c734e6015a246c696ef83f97b1fe276a069bdc566511c586464125d197c5b859",
+      "exactBytesPreserved": true,
+      "recipeParameterProofAndMeasurementsPreserved": true,
+      "existingAcceptanceAtGenerationPreserved": true
+    },
+    {
+      "id": "rocking-chair",
+      "fileSha256": "63ac231543214124d958bda4a249775b374bfe095c19eb62ab6d4a067af64f53",
+      "exactBytesPreserved": true,
+      "recipeParameterProofAndMeasurementsPreserved": true,
+      "existingAcceptanceAtGenerationPreserved": true
+    },
+    {
+      "id": "nesting-tables",
+      "fileSha256": "de5dd5a412017445dfcbcd07343f48c49fc2ba8ad6a4f539d38b9ebbb74ae840",
+      "exactBytesPreserved": true,
+      "recipeParameterProofAndMeasurementsPreserved": true,
+      "existingAcceptanceAtGenerationPreserved": true
+    },
+    {
+      "id": "round-coffee-table",
+      "fileSha256": "f0d203e2e5695d11724863e29afb3084e67d3e80d22dab50ee8c0734d70f8887",
+      "exactBytesPreserved": true,
+      "recipeParameterProofAndMeasurementsPreserved": true,
+      "existingAcceptanceAtGenerationPreserved": true
+    },
+    {
+      "id": "round-coffee-table--v1",
+      "fileSha256": "b49ce2509f1d1b2c2b4cbec7771d04838e2403a49990f76bcf3e4b70a61efa26",
+      "exactBytesPreserved": true,
+      "recipeParameterProofAndMeasurementsPreserved": true,
+      "existingAcceptanceAtGenerationPreserved": true
+    },
+    {
+      "id": "round-coffee-table--v2",
+      "fileSha256": "d8dfa6f1e38046818b38bab71b5eea7e189a433e5c0b621bf47bdc48d3d15c23",
+      "exactBytesPreserved": true,
+      "recipeParameterProofAndMeasurementsPreserved": true,
+      "existingAcceptanceAtGenerationPreserved": true
+    },
+    {
+      "id": "barrel-chair",
+      "fileSha256": "5f63677ab88caf7e21e0deddb75b95171645f325b3922b0cc18f33399d3f6939",
+      "exactBytesPreserved": true,
+      "recipeParameterProofAndMeasurementsPreserved": true,
+      "existingAcceptanceAtGenerationPreserved": true
+    },
+    {
+      "id": "mission-armchair",
+      "fileSha256": "a6adc656b3bfa91a65016b8a2c6ff0d9df3976b7345dfedc6cee83d172a6338f",
+      "exactBytesPreserved": true,
+      "recipeParameterProofAndMeasurementsPreserved": true,
+      "existingAcceptanceAtGenerationPreserved": true
+    },
+    {
+      "id": "rattan-armchair",
+      "fileSha256": "cef10f784407e3075cdfc9642e4dbcbab4a15a9b2457b5b4f5a0459e8fbf8576",
+      "exactBytesPreserved": true,
+      "recipeParameterProofAndMeasurementsPreserved": true,
+      "existingAcceptanceAtGenerationPreserved": true
+    },
+    {
+      "id": "bird-of-paradise",
+      "fileSha256": "6c582dd6062887839d21f77dd96ddef0fcec54619839d9400b1890107d0ddd00",
+      "exactBytesPreserved": true,
+      "recipeParameterProofAndMeasurementsPreserved": true,
+      "existingAcceptanceAtGenerationPreserved": true
+    },
+    {
+      "id": "sleigh-bed",
+      "fileSha256": "92587127aa7d92e4847a9c869caa51702512ad23066b1569e65801e4817a5d13",
+      "exactBytesPreserved": true,
+      "recipeParameterProofAndMeasurementsPreserved": true,
+      "existingAcceptanceAtGenerationPreserved": true
+    },
+    {
+      "id": "sleigh-bed--v1",
+      "fileSha256": "ad6603d16e7a79cfce00ec37a2fba1635fea2af738f0ccc3d2b377b32516b600",
+      "exactBytesPreserved": true,
+      "recipeParameterProofAndMeasurementsPreserved": true,
+      "existingAcceptanceAtGenerationPreserved": true
+    },
+    {
+      "id": "canopy-bed",
+      "fileSha256": "08416ca4ba72288282db4039e1fd650b30ce0fdf2c9bbf704f3261026ca87dd4",
+      "exactBytesPreserved": true,
+      "recipeParameterProofAndMeasurementsPreserved": true,
+      "existingAcceptanceAtGenerationPreserved": true
+    }
+  ],
+  "addedVariants": [
+    {
+      "id": "nesting-tables--v1",
+      "params": {
+        "compact": 1
+      },
+      "homes": [
+        "seraphine"
+      ],
+      "measured": {
+        "triangles": 684,
+        "drawCalls": 4,
+        "geometryBytes": 36936,
+        "boundsNative": [
+          -0.27000001072883606,
+          -1.977804665296755e-17,
+          -0.3249999880790711,
+          0.27000001072883606,
+          0.5,
+          0.32499998807907104
+        ]
+      },
+      "fileSha256": "bec8bae07e4a8762413fe277d08106585b340335050a620a3d92c8bd975a587d"
+    },
+    {
+      "id": "round-coffee-table--v3",
+      "params": {
+        "r": 0.42
+      },
+      "homes": [
+        "aurora"
+      ],
+      "measured": {
+        "triangles": 820,
+        "drawCalls": 1,
+        "geometryBytes": 26568,
+        "boundsNative": [
+          -0.41999998688697815,
+          -9.258330124061928e-18,
+          -0.41999998688697815,
+          0.41999998688697815,
+          0.41999998688697815,
+          0.41999998688697815
+        ]
+      },
+      "fileSha256": "e73df1b384a18280185d6bd9589b81a9ae4f6940743e16520dd43881ed46ed29"
+    },
+    {
+      "id": "round-coffee-table--v4",
+      "params": {
+        "r": 0.5
+      },
+      "homes": [
+        "aurora"
+      ],
+      "measured": {
+        "triangles": 820,
+        "drawCalls": 1,
+        "geometryBytes": 26568,
+        "boundsNative": [
+          -0.5,
+          -1.1021821630294004e-17,
+          -0.5,
+          0.5,
+          0.4199999868869782,
+          0.5
+        ]
+      },
+      "fileSha256": "ffc7d1d5da7368aadeead978b0b38dd24f4203f78a2969360eab903009ad617e"
+    },
+    {
+      "id": "sleigh-bed--v2",
+      "params": {
+        "w": 1.2,
+        "d": 2.3
+      },
+      "homes": [
+        "studio-loft"
+      ],
+      "measured": {
+        "triangles": 420,
+        "drawCalls": 2,
+        "geometryBytes": 16344,
+        "boundsNative": [
+          -0.6800000071525574,
+          -7.03253403387912e-17,
+          -1.2200000286102295,
+          0.6800000071525574,
+          1.0499999523162842,
+          1.2200000286102295
+        ]
+      },
+      "fileSha256": "ec88f8bd50cc4e055bbf64ae29c35a05b7ca4962bf02a7a1569a93687aaac459"
+    }
+  ],
+  "unchangedRecipeSha256": {
+    "assets/models/home-sculta/mission-armchair.sculta": "72ed0dfc0e2e83e99787361ca70990e70b9db7bfb4d82a2dea64bfd27b049d65",
+    "assets/models/home-sculta/rattan-armchair.sculta": "b6fddc9cb846c89bff1c1fe19feb6daf9676649f3263405112a560dde0d25a45",
+    "assets/models/home-sculta/barrel-chair.sculta": "7004821963bfd9a3818d5b5dad9f600c6261920df3a399a867ea3f285e730293",
+    "assets/models/home-sculta/rocking-chair.sculta": "b2cb00b125d8d1f3d16bfaec0543bc5a452a6d6fb3a35ae67ca0368c4846d664",
+    "assets/models/home-sculta/canopy-bed.sculta": "b13149dea64df524be264f82d03970f1f6b03120fdd70b675cc3a97d356370ef",
+    "assets/models/home-sculta/round-coffee-table.sculta": "e76261e15adae0a2606d3e3191ec2184b9d971471d3cc72759440edf1166d89c",
+    "assets/models/home-sculta/trestle-table.sculta": "5358b983bb8d130bad98b47c39ea2d7b89cccfb7519cbf13dd1c26d369cfe52e",
+    "assets/models/home-sculta/nesting-tables.sculta": "fd9b3f61c597f52565e93c04f8cb5eda7381c263daac6a150d18a1e8f504c600",
+    "assets/models/home-sculta/sleigh-bed.sculta": "fac82503db3726ee3d9c3032ca8066b6f0517d40704a6a404321e92bdc1a52d3",
+    "assets/models/home-sculta/bird-of-paradise.sculta": "a2ba2d51febbdbf02f670ec6c995d08b52bd9097390d86b72e5fb4f83ba289d8",
+    "assets/models/home-sculta/ladderback-chair.sculta": "306270e4c79b0112ca51839785f2f81e6a9c0f2b54a23330426b6699e976fd4e"
+  },
+  "topology": {
+    "independentlyCheckedExports": 20,
+    "independentlyCheckedPrimitives": 41,
+    "method": "position-weld-1e-7m-edge-incidence-orientation-and-single-cycle-vertex-links",
+    "boundaryEdges": 0,
+    "nonManifoldEdges": 0,
+    "miswoundEdges": 0,
+    "nonManifoldVertices": 0,
+    "finiteUnitNormalsChecked": true
+  },
+  "nativeRetainedRequirements": [
+    {
+      "type": "bird-of-paradise",
+      "requiredRetained": [
+        "all existing seeded leaves and stalks, including original vertex colours and shadow flags"
+      ],
+      "verification": "parent GPU/full-scene QA; not promoted by CPU generation"
+    },
+    {
+      "type": "sleigh-bed",
+      "requiredRetained": [
+        "layBedding output",
+        "mattress",
+        "duvet and quilt pattern/UVs",
+        "sleeping and accent pillows",
+        "throws",
+        "all material objects and existing shader/vertex attributes"
+      ],
+      "verification": "parent GPU/full-scene QA; not promoted by CPU generation"
+    },
+    {
+      "type": "canopy-bed",
+      "requiredRetained": [
+        "layBedding output",
+        "mattress",
+        "duvet",
+        "sleeping and accent pillows",
+        "throws",
+        "all material objects and existing shader/vertex attributes"
+      ],
+      "verification": "parent GPU/full-scene QA; not promoted by CPU generation"
+    }
+  ],
+  "validation": {
+    "targetedTypeScriptCheck": "passed",
+    "finalCookCheck": {
+      "mode": "verified",
+      "homes": [
+        "lakecabin",
+        "mesamariposa",
+        "aurora",
+        "seraphine",
+        "studio-loft"
+      ],
+      "types": 11,
+      "artifacts": 20,
+      "placements": 65,
+      "byHome": {
+        "lakecabin": 19,
+        "mesamariposa": 27,
+        "aurora": 11,
+        "seraphine": 7,
+        "studio-loft": 1
+      },
+      "sourceInventoryMismatches": [],
+      "bytes": 886699,
+      "applicationBuilt": false
+    },
+    "rejectionChecks": {
+      "validInputsAccepted": true,
+      "unusedHomeRejected": true,
+      "staleInstanceHashRejected": true,
+      "missingExactSizeRejected": true,
+      "forgedStrictExtrasWithOpenEdgeRejected": true,
+      "fixtureOnly": true,
+      "gpuUsed": false
+    }
+  },
+  "generationRunsThisWorker": 1,
+  "approvalPromotionsThisWorker": 0,
+  "websiteBuilt": false,
+  "gpuOrBrowserUsedThisWorker": false,
+  "changedPaths": [
+    "assets/home-sculta-data.ts",
+    "assets/models/home-sculta/manifest.json",
+    "reference/design/home-sculta-pilot-2026-12-21/expansion-2026-12-22.md",
+    "reference/design/home-sculta-pilot-2026-12-21/generated/barrel-chair.log",
+    "reference/design/home-sculta-pilot-2026-12-21/generated/bird-of-paradise.log",
+    "reference/design/home-sculta-pilot-2026-12-21/generated/canopy-bed.log",
+    "reference/design/home-sculta-pilot-2026-12-21/generated/expansion-proof-2026-12-22.json",
+    "reference/design/home-sculta-pilot-2026-12-21/generated/ladderback-chair.log",
+    "reference/design/home-sculta-pilot-2026-12-21/generated/manifest.json",
+    "reference/design/home-sculta-pilot-2026-12-21/generated/mission-armchair.log",
+    "reference/design/home-sculta-pilot-2026-12-21/generated/nesting-tables--v1.glb",
+    "reference/design/home-sculta-pilot-2026-12-21/generated/nesting-tables--v1.log",
+    "reference/design/home-sculta-pilot-2026-12-21/generated/nesting-tables--v1.sculta",
+    "reference/design/home-sculta-pilot-2026-12-21/generated/nesting-tables.log",
+    "reference/design/home-sculta-pilot-2026-12-21/generated/rattan-armchair.log",
+    "reference/design/home-sculta-pilot-2026-12-21/generated/rocking-chair.log",
+    "reference/design/home-sculta-pilot-2026-12-21/generated/round-coffee-table--v1.log",
+    "reference/design/home-sculta-pilot-2026-12-21/generated/round-coffee-table--v2.log",
+    "reference/design/home-sculta-pilot-2026-12-21/generated/round-coffee-table--v3.glb",
+    "reference/design/home-sculta-pilot-2026-12-21/generated/round-coffee-table--v3.log",
+    "reference/design/home-sculta-pilot-2026-12-21/generated/round-coffee-table--v3.sculta",
+    "reference/design/home-sculta-pilot-2026-12-21/generated/round-coffee-table--v4.glb",
+    "reference/design/home-sculta-pilot-2026-12-21/generated/round-coffee-table--v4.log",
+    "reference/design/home-sculta-pilot-2026-12-21/generated/round-coffee-table--v4.sculta",
+    "reference/design/home-sculta-pilot-2026-12-21/generated/round-coffee-table.log",
+    "reference/design/home-sculta-pilot-2026-12-21/generated/sleigh-bed--v1.log",
+    "reference/design/home-sculta-pilot-2026-12-21/generated/sleigh-bed--v2.glb",
+    "reference/design/home-sculta-pilot-2026-12-21/generated/sleigh-bed--v2.log",
+    "reference/design/home-sculta-pilot-2026-12-21/generated/sleigh-bed--v2.sculta",
+    "reference/design/home-sculta-pilot-2026-12-21/generated/sleigh-bed.log",
+    "reference/design/home-sculta-pilot-2026-12-21/generated/trestle-table--v1.log",
+    "reference/design/home-sculta-pilot-2026-12-21/generated/trestle-table--v2.log",
+    "reference/design/home-sculta-pilot-2026-12-21/generated/trestle-table.log",
+    "scripts/cook-home-sculta.mts",
+    "scripts/prepare-home-sculta.mts"
+  ]
+}

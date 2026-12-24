@@ -120,7 +120,7 @@ export function filmText(rs: RuntimeStory, claims: Claims = loadClaims(), o: { s
   const fam = rs.family, fictional = disclosure(claims, FILM_DISCLOSURES.fictional);
   const lines = filmLineIds(rs, !!o.silent).map(id => disclosure(claims, id));
   const url = rs.closing.cta.url.replace(/^https?:\/\//, '');
-  const names: Record<string, string> = {}; for (const m of rs.members) names[m.id] = m.companion ? m.companion.name : m.name;
+  const names: Record<string, string> = {}; for (const m of rs.members) names[m.id] = m.companion ? 'Agent' : m.name;
   return {
     title: { heading: `The ${fam.surname} family`, address: `${fam.address.line}, ${fam.address.place}`, tagline: fam.tagline, fictional },
     end: { signoff: 'UnCloud your life.', url, fictional, lines }, badge: fictional, names,

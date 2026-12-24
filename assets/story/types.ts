@@ -9,7 +9,7 @@ export const HOUSEHOLDS = ['solo-or-couple', 'young-family', 'older-kids', 'gran
 export const CATEGORIES = ['setup', 'home', 'food', 'iot', 'productivity', 'money', 'privacy', 'kids', 'media', 'creative', 'small-business'] as const;
 export const SEGMENTS = ['consumer', 'small-business'] as const;
 export const ROOM_ROLES = ['entry', 'living', 'kitchen', 'dining', 'office', 'bedroom', 'kids', 'garage', 'laundry', 'bath', 'garden', 'patio', 'street'] as const;
-export const ROLE_IDS = ['street', 'front-door', 'core', 'room', 'couch', 'tv', 'fireplace', 'bookshelf', 'fridge', 'range', 'kitchen-island', 'counter', 'dining-table', 'desk', 'bed', 'crib', 'toys', 'music', 'laundry', 'bicycle', 'easel', 'telescope', 'patio-seat', 'garden', 'driveway', 'pool', 'deck'] as const;
+export const ROLE_IDS = ['street', 'front-door', 'core', 'room', 'couch', 'tv', 'fireplace', 'bookshelf', 'fridge', 'range', 'kitchen-island', 'counter', 'dining-table', 'desk', 'bed', 'crib', 'toys', 'music', 'laundry', 'bicycle', 'easel', 'telescope', 'patio-seat', 'garden', 'driveway', 'pool', 'deck', 'art'] as const;
 export const MEMBER_ROLES = ['parent', 'partner', 'adult-child', 'teen', 'child', 'baby', 'grandparent', 'housemate', 'visitor'] as const;
 export const CHAPTER_KINDS = ['ftue', 'room', 'outside', 'outro'] as const;
 export const COLOURS = ['chart-1', 'chart-2', 'chart-3', 'chart-4', 'chart-5'] as const;
@@ -68,7 +68,9 @@ export interface AnchorRef extends AnchorLeaf { fallback?: AnchorLeaf[] }
 export interface CameraHint { fit?: 'subject'; framing?: 'wide' | 'medium' | 'close'; from?: 'front' | 'left' | 'right' | 'behind' | 'above'; side?: 'left' | 'right' | 'auto'; eye?: 'standing' | 'seated' | 'low' | 'aerial' }
 
 export interface Companion {
-  name: string; runtime: Runtime; job: string; personality: [string, string, string]; voice: VoiceKey; memory: boolean; limits: string;
+  /** Optional legacy identity fields; not required or shown as agent personas. */
+  name?: string; personality?: [string, string, string];
+  runtime: Runtime; job: string; voice: VoiceKey; memory: boolean; limits: string;
 }
 /** Story v2. Optional on a member: who they are and how they use the Core (at most 45 words, third person, no age). */
 export interface MemberProfile { bio: string }
@@ -122,7 +124,7 @@ export interface Story {
 // ---- company/v1 (office-build-contract.md section 3) -----------------------------------------------------
 export interface CompanyMember {
   id: Id; name: string; function: CompanyFunction; title: string; colour: Colour; ownsCore?: boolean;
-  companion?: Companion; profile?: MemberProfile;
+  companion?: Companion & Required<Pick<Companion, 'name' | 'personality'>>; profile?: MemberProfile;
 }
 export interface CompanyInfo {
   name: string; tagline: string; sector: string; size: CompanySize; scope: CompanyScope;

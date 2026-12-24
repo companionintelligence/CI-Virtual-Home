@@ -1,0 +1,181 @@
+{
+  "family": "whitaker",
+  "resolutions": [
+    {
+      "id": "whitaker-01",
+      "status": "copy-updated",
+      "change": "Removed both companion name/personality fields and all self-naming or persona references. The greeting and drafting scenes use Hermes while retaining operational jobs, limits and human review/send.",
+      "evidence": [
+        "members[0].companion",
+        "members[1].companion",
+        "beats[5].popup.title",
+        "beats[5].popup.body",
+        "beats[5].say.text",
+        "beats[11].popup.body",
+        "beats[14].popup.title",
+        "beats[14].popup.body",
+        "notes[4]"
+      ]
+    },
+    {
+      "id": "whitaker-02",
+      "status": "claim-scoped",
+      "change": "Hannah and Callum check a shared Baikal calendar before setting work time; a concise note identifies connected CalDAV clients as the sharing requirement.",
+      "evidence": [
+        "beats[6].popup.body",
+        "beats[6].popup.note"
+      ]
+    },
+    {
+      "id": "whitaker-03",
+      "status": "copy-updated",
+      "change": "Callum films the first steps and explicitly uploads that clip to Immich on the Core, earning the existing outro's film payoff without promising instant background backup.",
+      "evidence": [
+        "beats[7].popup.body"
+      ]
+    },
+    {
+      "id": "whitaker-04",
+      "status": "copy-updated",
+      "change": "Applied optional wording polish: Nell calls out bananas, Callum adds them, and the family shares one Core-hosted list. No child-access restriction or claim about baby app operation was introduced.",
+      "evidence": [
+        "beats[9].popup.body"
+      ]
+    },
+    {
+      "id": "whitaker-05",
+      "status": "claim-scoped",
+      "change": "Hannah supplies the invoice list to her n8n workflow, gives Hermes three overdue amounts, checks each draft against the list and sends reminders herself. An internal note retains workflow input/credential configuration as unverified.",
+      "evidence": [
+        "beats[14].popup.title",
+        "beats[14].popup.body",
+        "beats[14].popup.note",
+        "notes[6]"
+      ]
+    },
+    {
+      "id": "whitaker-06",
+      "status": "claim-scoped",
+      "change": "The timed greenhouse action uses a connected fan with a concise compatibility/cloud-integration note. Removed the broad no-cloud sentence; no device actuation or energy saving is claimed.",
+      "evidence": [
+        "beats[19].popup.body",
+        "beats[19].popup.note"
+      ]
+    },
+    {
+      "id": "whitaker-07",
+      "status": "copy-updated",
+      "change": "Kokoro reads Callum's supplied spelling words; Nell spells them aloud and Callum checks the list. The app is not assigned grading or recognition.",
+      "evidence": [
+        "beats[20].popup.body"
+      ]
+    },
+    {
+      "id": "whitaker-08",
+      "status": "claim-scoped",
+      "change": "Nell opens an imported family book, returns to her saved place and reads to her teddy. Capability copy no longer guarantees Core storage; a note scopes it to a configured local data source.",
+      "evidence": [
+        "beats[21].capability",
+        "beats[21].popup.body",
+        "beats[21].popup.note"
+      ]
+    },
+    {
+      "id": "whitaker-09",
+      "status": "metadata-corrected",
+      "change": "Replaced the blanket QA assurance with the actual limits of raw Memos setup imagery and approved Home Assistant welcome imagery, retaining the greenhouse's nearest-bed anchor explanation.",
+      "evidence": [
+        "notes[5]"
+      ]
+    },
+    {
+      "id": "whitaker-10",
+      "status": "copy-updated",
+      "change": "The closing now invites exploration of Companion Core for household work and everyday moments, matching the unchanged See Companion Core button and destination.",
+      "evidence": [
+        "closing.body",
+        "closing.cta"
+      ]
+    },
+    {
+      "id": "whitaker-11",
+      "status": "claim-scoped",
+      "change": "Added the existing exact chat-service disclosure to kitchen-lunch so the standalone invitation cut can inherit it; existing greeting and reminder disclosures remain exact.",
+      "evidence": [
+        "beats[11].popup.note",
+        "beats[5].popup.note",
+        "beats[14].popup.note",
+        "notes[4]"
+      ]
+    },
+    {
+      "id": "whitaker-12",
+      "status": "copy-updated",
+      "change": "Replaced the pounds-specific amount with a small shortfall, retaining Hannah's password lookup, statement check and fee explanation.",
+      "evidence": [
+        "beats[10].popup.body"
+      ]
+    },
+    {
+      "id": "B4-SH-01",
+      "status": "copy-updated",
+      "change": "Removed digital identities and character traits while preserving every human name, stable ID, runtime, voice, memory and approval value.",
+      "evidence": [
+        "members[0].companion",
+        "members[1].companion",
+        "beats[5].popup",
+        "beats[5].say.text",
+        "beats[11].popup",
+        "beats[14].popup",
+        "notes[4]"
+      ]
+    },
+    {
+      "id": "B4-SH-02",
+      "status": "claim-scoped",
+      "change": "Made the upload and supplied-input handoffs explicit, bounded client/device/storage requirements, retained human checks and carried transport qualification into the invitation scene.",
+      "evidence": [
+        "beats[6].popup",
+        "beats[7].popup.body",
+        "beats[11].popup.note",
+        "beats[14].popup",
+        "beats[19].popup",
+        "beats[20].popup.body",
+        "beats[21].capability",
+        "beats[21].popup",
+        "notes[6]"
+      ]
+    },
+    {
+      "id": "B4-SH-03",
+      "status": "copy-updated",
+      "change": "Aligned the invitation with the existing Core hardware CTA without changing its label or URL.",
+      "evidence": [
+        "closing.body",
+        "closing.cta"
+      ]
+    },
+    {
+      "id": "B4-SH-04",
+      "status": "metadata-corrected",
+      "change": "Corrected the internal QA claim and retained warm named family participation in setup/outro. No app demo, More panel, scene change or audiovisual certification was introduced.",
+      "evidence": [
+        "notes[5]",
+        "beats[0].popup",
+        "beats[1].popup",
+        "beats[2].popup",
+        "beats[23].popup"
+      ]
+    }
+  ],
+  "notes": [
+    "pnpm run story:validate -- whitaker passed: 0 errors, 0 review, 0 warnings; 24 beats, 192 spoken film words, estimated film about 92 seconds.",
+    "Protected metadata compared against /tmp/ci-batch04-copy-before.json: house/slug, cast identity/age/role/work/archetype, chapter/beat order and IDs, app/replaces/with/service, member/agent/approval/speaker, anchors/cameras/emphasis, film flags, controls, panel presence and CTA are unchanged.",
+    "All existing popup disclosure notes remain exact. Authored chips are unchanged; the existing secondary app Hermes is identified in reminder body copy. No detail panel was added.",
+    "Calendar accounts, compatible clients and permissions; n8n workflow inputs/credentials; fan compatibility/integration/local schedule; and Koodo data-source routing and persistence remain real-setup Verify items. No installed apps, hardware, licences or storage were configured or tested.",
+    "The source narrates a manual Immich clip upload; its occurrence is part of the fictional story, not an assertion that captures demonstrate app operation.",
+    "Screenshots and existing QA imagery establish scene/copy context only. The parent owns derived scripts, ads, timing, exports and audiovisual review.",
+    "Phase-one source and this resolution file are final and frozen before the Rahimi audit.",
+    "Parent final polish uses American English for the requested family brief while preserving all people, actions and metadata. Storage/backup notes state prerequisites without implying a completed live configuration or restore."
+  ]
+}

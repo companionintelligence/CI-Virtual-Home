@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Material review · Featured homes</title>
+    <title>Materials &amp; models · Featured homes</title>
     <script>
       if (location.protocol === "file:") {
-        location.replace("http://127.0.0.1:8938/reference/design/featured-surfaces-2026-12-20/materials.html" + location.search + location.hash);
+        location.replace("http://127.0.0.1:8941/reference/design/featured-surfaces-2026-12-20/materials.html" + location.search + location.hash);
       }
     </script>
     <link rel="stylesheet" href="canon/tokens.css">
@@ -14,6 +14,7 @@
     <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="materials.css">
     <script src="materials.js" defer></script>
+    <script src="models.js" defer></script>
   </head>
   <body>
     <header class="page-header">
@@ -21,29 +22,45 @@
         <a class="eyebrow ci-link" href="index.html">Featured homes / Surface study</a>
         <h1>Materials, in place.</h1>
         <p class="hint">Adjust a real surface. Check its maps. Leave a review.</p>
+        <nav class="review-navigation" aria-label="Review section">
+          <button class="ci-btn ci-btn--ghost" id="materials-pane-button" type="button" aria-pressed="true" aria-controls="review-workspace">Materials</button>
+          <button class="ci-btn ci-btn--ghost" id="models-pane-button" type="button" aria-pressed="false" aria-controls="review-workspace">Models · Featured homes</button>
+          <a class="ci-link" href="../featured-layout-review-2026-12-22/index.html">Room plans &amp; camera paths ↗</a>
+          <a class="ci-link" href="../core-sculta-2026-12-21/review.html?site=../../../">Core Sculta reference ↗</a>
+        </nav>
       </div>
-      <div class="header-actions" aria-label="Review files">
+      <div class="header-actions" id="material-review-actions" aria-label="Material review files">
         <button class="ci-btn ci-btn--primary ci-btn--header" id="save-review" type="button">Save review</button>
         <button class="ci-btn ci-btn--ghost" id="export-review" type="button">Export JSON</button>
         <button class="ci-btn ci-btn--ghost" id="import-review" type="button">Import JSON</button>
         <input id="import-file" type="file" accept=".json,application/json" hidden>
       </div>
+      <div class="header-actions" id="model-review-actions" aria-label="Model review files" hidden>
+        <button class="ci-btn ci-btn--primary ci-btn--header" id="save-model-review" type="button">Save model notes</button>
+        <button class="ci-btn ci-btn--ghost" id="export-model-review" type="button">Export model JSON</button>
+        <button class="ci-btn ci-btn--ghost" id="import-model-review" type="button">Import model JSON</button>
+        <input id="import-model-file" type="file" accept=".json,application/json" hidden>
+      </div>
     </header>
 
-    <div class="save-summary">
+    <div class="save-summary" id="material-save-summary">
       <p class="hint" id="save-status" role="status" aria-live="polite">Loading saved review…</p>
       <p class="message" id="page-message" role="status" aria-live="polite" hidden></p>
     </div>
+    <div class="save-summary" id="model-save-summary" hidden>
+      <p class="hint" id="model-save-status" role="status" aria-live="polite">Model notes save separately from texture comments.</p>
+      <p class="message" id="model-page-message" role="status" aria-live="polite" hidden></p>
+    </div>
 
-    <main class="workspace" aria-label="Live material review">
-      <aside class="catalogue panel" aria-labelledby="materials-heading">
+    <main class="workspace" id="review-workspace" data-review-pane="materials" aria-label="Live material review">
+      <aside class="catalogue panel" id="materials-catalogue" aria-labelledby="materials-heading">
         <div class="catalogue-controls">
           <div class="field home-field">
             <label for="home-select">Home</label>
             <select class="ci-input" id="home-select">
               <option value="lakecabin">Lake Cabin</option>
-              <option value="aurora">Aurora</option>
-              <option value="seraphine">Winthrop</option>
+              <option value="aurora">Aurora Villa</option>
+              <option value="seraphine">Winthrop Farmhouse</option>
               <option value="studio-loft">Warehouse Loft</option>
               <option value="mesamariposa">Villa Mesa Mariposa</option>
             </select>
@@ -67,6 +84,48 @@
         <p class="list-empty hint" id="list-empty">The actual material list will appear when the home is ready.</p>
       </aside>
 
+      <aside class="catalogue panel" id="models-catalogue" aria-labelledby="models-heading" hidden>
+        <div class="catalogue-controls">
+          <div>
+            <h2 id="models-heading">Models review</h2>
+            <p class="hint">The five featured homes. Native materials and interactions retained.</p>
+          </div>
+          <div class="field">
+            <label for="model-home-select">Home</label>
+            <select class="ci-input" id="model-home-select">
+              <option value="lakecabin">Lake Cabin</option>
+              <option value="mesamariposa">Villa Mesa Mariposa</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="model-asset-select">Asset</label>
+            <select class="ci-input" id="model-asset-select" aria-controls="model-details">
+              <option value="trestle-table">Trestle table</option>
+              <option value="ladderback-chair">Ladderback chair</option>
+              <option value="rocking-chair">Rocking chair</option>
+              <option value="nesting-tables">Nesting tables</option>
+              <option value="round-coffee-table">Round coffee table</option>
+              <option value="barrel-chair">Barrel chair</option>
+              <option value="bird-of-paradise">Bird of paradise</option>
+              <option value="sleigh-bed">Sleigh bed</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="model-instance-select">Placement</label>
+            <select class="ci-input" id="model-instance-select" disabled><option value="0">Awaiting inventory</option></select>
+          </div>
+          <span class="model-badge" id="model-generation-state">Isolated review only</span>
+          <p class="hint" id="model-manifest-state" role="status" aria-live="polite">Loading source and saved-export inventory. Full-home builds and measurements remain pending.</p>
+          <button class="ci-btn ci-btn--ghost" id="refresh-model-manifest" type="button">Check saved files</button>
+        </div>
+        <div class="section-heading catalogue-heading">
+          <h3>Source drafts</h3>
+          <span class="hint" id="model-total">8 types in Lake Cabin</span>
+        </div>
+        <ul class="material-list model-list" id="model-list" aria-label="Models in this home"></ul>
+        <p class="list-empty hint">Checking saved files only reads metadata. It never runs Sculta or replaces a public scene model.</p>
+      </aside>
+
       <section class="viewer panel" aria-labelledby="viewer-heading">
         <div class="viewer-toolbar">
           <div>
@@ -86,10 +145,11 @@
             </div>
           </div>
         </div>
-        <p class="viewer-hint hint">Drag to look. Scroll or pinch to move closer. WASD moves on desktop.</p>
+        <p class="viewer-hint hint" id="material-viewer-hint">Drag to look. Scroll or pinch to move closer. WASD moves on desktop.</p>
+        <p class="viewer-hint hint" id="model-viewer-hint" hidden>Before · the current home, using the same viewport. Source drafts are not applied here.</p>
       </section>
 
-      <aside class="inspector panel" aria-labelledby="inspector-heading">
+      <aside class="inspector panel" id="materials-inspector" aria-labelledby="inspector-heading">
         <h2 id="inspector-heading" class="eyebrow">Selected material</h2>
         <p class="hint" id="selection-empty">Choose a material once the home is ready.</p>
         <div id="material-editor" hidden>
@@ -188,6 +248,85 @@
               <textarea class="ci-input" id="material-comment" rows="4" maxlength="20000" placeholder="What needs adjusting on this material?"></textarea>
             </div>
             <p class="hint">Notes and settings save in this browser. Project saving is available when the local server supports it.</p>
+          </section>
+        </div>
+      </aside>
+
+      <aside class="inspector panel model-inspector" id="models-inspector" aria-labelledby="model-inspector-heading" hidden>
+        <h2 class="eyebrow" id="model-inspector-heading">Selected model</h2>
+        <div id="model-details">
+          <div class="material-heading">
+            <h3 id="model-title">Trestle table</h3>
+            <p class="hint" id="model-goal">Refine the tabletop edge and trestle joints while preserving the wood grain.</p>
+            <span class="model-badge" id="model-source-state">Draft · awaiting source inventory</span>
+            <code class="model-source-path" id="model-source-path">Source path awaits the draft manifest.</code>
+            <a class="ci-link" id="model-source-link" hidden>Read Sculta source ↗</a>
+          </div>
+
+          <div class="material-actions model-compare-actions" aria-label="Model comparison">
+            <button class="ci-btn ci-btn--ghost" id="model-before" type="button" disabled>Before · native model</button>
+            <button class="ci-btn ci-btn--ghost" id="model-after" type="button" disabled aria-describedby="model-artifact-state">After · review model</button>
+            <button class="ci-btn ci-btn--ghost" id="model-materials" type="button">Material sliders</button>
+          </div>
+          <div class="model-file-actions">
+            <a class="ci-link" id="model-studio-link" hidden>Open isolated studio ↗</a>
+            <button class="ci-btn ci-btn--ghost" id="model-download" type="button" disabled>Download checked GLB ↓</button>
+          </div>
+          <p class="hint" id="model-artifact-state" role="status" aria-live="polite">After: awaiting saved-file check. No speed result is inferred from the mesh.</p>
+
+          <section class="inspector-section model-measurements" aria-labelledby="model-geometry-heading">
+            <h3 id="model-geometry-heading">Geometry · isolated studio measurements</h3>
+            <p class="hint" id="model-dimensions">Source dimensions: awaiting manifest. Units: metres.</p>
+            <div class="model-table-wrap">
+              <table class="model-table">
+                <caption class="sr-only">Current and generated model measurements</caption>
+                <thead><tr><th scope="col">Measure</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Triangles</th><td id="model-before-triangles">Not measured</td><td id="model-after-triangles">Awaiting review</td></tr>
+                  <tr><th scope="row">Draw calls</th><td id="model-before-calls">Not measured</td><td id="model-after-calls">Awaiting review</td></tr>
+                  <tr><th scope="row">Geometry bytes</th><td id="model-before-bytes">Not measured</td><td id="model-after-bytes">Awaiting review</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="hint">Both versions use the project’s static batching policy. These are isolated asset counts, including retained bedding, rather than full-home draw calls or speed measurements.</p>
+          </section>
+
+          <section class="inspector-section" aria-labelledby="model-performance-heading">
+            <h3 id="model-performance-heading">Performance · actuals</h3>
+            <dl class="model-facts">
+              <div><dt>Desktop</dt><dd id="model-desktop-performance">Awaiting matched audit</dd></div>
+              <div><dt>Mobile</dt><dd id="model-mobile-performance">Awaiting matched audit</dd></div>
+              <div><dt>Speed change</dt><dd id="model-speed-change">Unavailable · no measured comparison</dd></div>
+            </dl>
+            <p class="hint">Desktop and mobile must be measured separately, with the same camera, lighting and quality settings. Emulation must be identified.</p>
+          </section>
+
+          <details class="inspector-section model-requirements" open>
+            <summary>Targets &amp; material requirements</summary>
+            <p class="hint" id="model-budget-targets">Targets, not results: no extra textures; aim for no increase in draw calls or frame time.</p>
+            <ul class="hint">
+              <li>Keep the canonical shaders, material slots, colours, roughness and review sliders.</li>
+              <li>Preserve grain direction and scale. Colour, normal and roughness must share aligned UVs; keep surface tangents finite.</li>
+              <li>Keep dimensions, placement, contact points and story interaction targets. Use small bevels and smooth silhouettes where visible.</li>
+              <li>Sculta exports require a +90° X rotation back into source Y-up coordinates. Apply it once in a future review adapter.</li>
+            </ul>
+          </details>
+
+          <section class="inspector-section review-note" aria-labelledby="model-note-heading">
+            <h3 id="model-note-heading">Model review</h3>
+            <div class="field">
+              <label for="model-review-status">Status</label>
+              <select class="ci-input" id="model-review-status">
+                <option value="Draft">Draft</option>
+                <option value="Needs changes">Needs changes</option>
+                <option value="Approved">Approved</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="model-comment">Review note</label>
+              <textarea class="ci-input" id="model-comment" rows="4" maxlength="20000" placeholder="Shape, joinery, grain, realism or cost to render…"></textarea>
+            </div>
+            <p class="hint">Approval records a design opinion. It does not validate geometry, materials or performance. Model notes are separate from texture comments and save only in this browser or your exported JSON.</p>
           </section>
         </div>
       </aside>

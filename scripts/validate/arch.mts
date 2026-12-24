@@ -163,7 +163,7 @@ const check: Check = (spec, ctx) => {
       return upEdges.some(e => e.side === op.side && Math.abs((horiz ? e.a[1] : e.a[0]) - (horiz ? sz : sx)) < 0.4 && (horiz ? op.at >= e.a[0] && op.at <= e.b[0] : op.at >= e.a[1] && op.at <= e.b[1])
         && Math.abs((horiz ? sx : sz) - op.at) < (op.w || 1) / 2);
     });
-    const onDeck = (spec.site || []).some(s => s.type === 'deck' && Array.isArray(s.at) && Math.abs((s.y || 0) + (s.h ?? 0.12) - up.y) < 0.35
+    const onDeck = (spec.site || []).some(s => s.enabled !== false && s.type === 'deck' && Array.isArray(s.at) && Math.abs((s.y || 0) + (s.h ?? 0.12) - up.y) < 0.35
       && Math.abs(sx - s.at[0]) < (((s.rot || 0) % 180 === 90 ? s.d : s.w) || 3) / 2 + 0.1 && Math.abs(sz - s.at[1]) < (((s.rot || 0) % 180 === 90 ? s.w : s.d) || 3) / 2 + 0.1);
     if (atDoor || onDeck) continue;
     if (!up.footprint.some(r => inRect(sx, sz, r, -0.05))) warn(`${S} tops out at (${sx}, ${sz}), outside ${up.id}'s footprint`, 'stair-step-off');

@@ -16,7 +16,7 @@
 // time may come from the real page; scripts/test-builder-seams.mts checks SITE_KIT_TYPES (site.ts) against the kit's
 // build() cases.
 import { perimeterEdges, outlineLoops, rectCentre } from './house-geometry.js';
-import { createSiteKit } from './site.js';
+import { createSiteKit, createTreeClearance } from './site.js';
 import { buildWorld } from './world.js';
 import { DEG, hex, mix } from './build-context.js';
 import { createSiteStructures } from './site-structures.js';
@@ -185,7 +185,7 @@ export function createSiteBuild(bctx) {
   // of it: a pool's basin is a closed box, so that is its rim (its `y`); the turtle pool is open down to its
   // mosaic, 0.79 m below the rim.
   const waterRect = s => {
-    if (!['pool', 'turtle-pool', 'pond'].includes(s.type) || !Array.isArray(s.at) || isShapedWater(s)) return null;   // (shaped water: buildGround)
+    if (s.enabled === false || !['pool', 'turtle-pool', 'pond'].includes(s.type) || !Array.isArray(s.at) || isShapedWater(s)) return null;   // (shaped water: buildGround)
     const rot90 = Math.round(((s.rot || 0) % 180) / 90) === 1;
     const w0 = s.w || (s.type === 'turtle-pool' ? 8 : s.type === 'pond' ? 4 : 6), d0 = s.d || (s.type === 'turtle-pool' ? 6 : s.type === 'pond' ? 3 : 4);
     const w = rot90 ? d0 : w0, d = rot90 ? w0 : d0;
@@ -206,7 +206,7 @@ export function createSiteBuild(bctx) {
     c.polygonOffset = true; c.polygonOffsetFactor = 0; c.polygonOffsetUnits = -4 - 3 * rank;
     m.material = c;
   });
-  const isGroundSlab = (q: any) => q && (q.type === 'patio' || q.type === 'driveway');
+  const isGroundSlab = (q: any) => q && q.enabled !== false && (q.type === 'patio' || q.type === 'driveway');
   const overlaps = (a, b) => a.x < b.x + b.w && a.x + a.w > b.x && a.z < b.z + b.d && a.z + a.d > b.z;
   function slabWithHoles(rect, holes, color, h, y = 0, polys = []) {
     const g = group('Slab');
@@ -364,18 +364,21 @@ export function createSiteBuild(bctx) {
   const TREE_TYPES = new Set(['tree', 'cypress', 'palm']);
   const STRUCTURE_SOLIDS = { gazebo: 'structure', greenhouse: 'structure', cabana: 'structure', porch: 'structure', car: 'car', monkeybars: 'play', 'soccer-goal': 'play', firepit: 'furniture', loungers: 'furniture', bench: 'furniture', planter: 'planter', cactus: 'plant', 'garden-beds': 'planter', hottub: 'water', pool: 'water', 'turtle-pool': 'water', pond: 'water', deck: 'deck', steps: 'stair', bridge: 'deck', turf: null, patio: null, driveway: null };
 
-  function buildSite({ spec, kit, siteKit, put, anchors, water }) {
+  function buildSite({ spec, kit, siteKit, put, anchors, water, roofs = [] }) {
     // ---- site
     const site = spec.site || [], ctx = siteKit.context();
     anchors0 = anchors; siteKitNow = siteKit;
     // the ground follows the terraces (A3): what stands on one stands on it. With no terrace everything stands at its
     // own `y` or 0, exactly as before.
-    const terraced = site.some(s => s.type === 'terrace');
+    const terraced = site.some(s => s.enabled !== false && s.type === 'terrace');
     const groundAt = (x, z) => (terraced ? ctx.groundAt(x, z) : 0);
+    const treeClearance = createTreeClearance({ THREE, spec, roofs });
     const solids = anchors.siteSolids = [], edges = anchors.siteEdges = [];
     const rep = s => (Array.isArray(s.at) ? s.at : Array.isArray(s.poly) && s.poly.length ? centroid(s.poly) : Array.isArray(s.path) && s.path.length ? s.path[Math.floor(s.path.length / 2)] : Array.isArray(s.from) ? s.from : [0, 0]);
     const rot3 = (pts, rotDeg) => turn(pts, rotDeg);
     const buildItem = (s, si) => {
+      // Keep disabled entries in spec.site: filtering first would change later seeds and exported site indices.
+      if (s.enabled === false) return;
       // the site kit's types (tree, shrub, flowers, rock, bed, path, hedge, scatter, grove, planting …) — seeded per item
       const own = siteKit.build(s, si);
       if (own) {
@@ -390,6 +393,8 @@ export function createSiteBuild(bctx) {
         // per mesh with its world box, shape and colour — the Python generator draws these instead of porting
         // the seeded builders
         o.updateMatrixWorld(true);
+        const treeMoves = treeClearance.clear(o, { groundAt, fixedY: s.y !== undefined });
+        if (treeMoves.length) (anchors.siteTreeMoves ||= []).push(...treeMoves.map(m => ({ site: si, ...m })));
         if (o.userData.isoParts) {
           // a generator's own list (a planting: its beds as polygons and one box per plant)
           for (const q of o.userData.isoParts) (anchors.siteInstances ||= []).push({ site: si, type: s.type, ...q });
@@ -624,7 +629,7 @@ export function createSiteBuild(bctx) {
   function buildTerrace(s, si, { spec, ctx, put, solids, kit }) {
     const poly = ctx.terracePoly(s); if (poly.length < 3 || typeof s.y !== 'number') return;
     if (!(s.y > 0.02)) { (anchors0.siteDropped ||= []).push({ site: si, type: 'terrace' }); return; }   // (a sunken court is not built: the validator refuses it)
-    const lower = (spec.site || []).filter(o => o !== s && o.type === 'terrace' && typeof o.y === 'number' && o.y < s.y);
+    const lower = (spec.site || []).filter(o => o.enabled !== false && o !== s && o.type === 'terrace' && typeof o.y === 'number' && o.y < s.y);
     // the ground it stands on at a point: the highest lower terrace under it, else the lot. One terrace can stand partly on
     // another and partly on the ground, so this is asked corner by corner
     const baseAt = (p: P2) => lower.reduce((y, o) => (o.y > y && inPolyG(p[0], p[1], ctx.terracePoly(o)) ? o.y : y), 0);
@@ -658,6 +663,7 @@ export function createSiteBuild(bctx) {
     // at its height (2 cm inside it)
     const holes = [];
     (spec.site || []).forEach((o, oi) => {
+      if (o.enabled === false) return;
       const w = waterOutline(o, oi, spec.id, ctx.groundAt);
       const outline = w ? (s.y > w.rim - w.depth + 0.05 && s.y <= w.rim + 0.06 ? w.poly : null)
         : (o.type === 'pool' || o.type === 'turtle-pool') && Array.isArray(o.at) && Math.abs((o.y ?? ctx.groundAt(o.at[0], o.at[1])) - s.y) < 0.06 ? rectPoly(o.at, o.w || (o.type === 'turtle-pool' ? 8 : 6), o.d || (o.type === 'turtle-pool' ? 6 : 4), o.rot || 0) : null;

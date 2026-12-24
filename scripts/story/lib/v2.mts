@@ -184,7 +184,7 @@ function checkDay(story: Story, out: Report, adults: Member[]): void {
 
 export function checkV2(story: Story, ctx: Ctx, out: Report): void {
   const f = story.family;
-  const people = new Set<string>([...story.members.map((m) => m.name), ...story.members.flatMap((m) => (m.companion ? [m.companion.name] : [])), f.surname, ...f.surname.split('-')]);
+  const people = new Set<string>([...story.members.map((m) => m.name), ...story.members.flatMap((m) => (m.companion?.name ? [m.companion.name] : [])), f.surname, ...f.surname.split('-')]);
   const names = digitApps(ctx);
   const adults = story.members.filter((m) => m.age >= 13);
   const members = new Map(story.members.map((m) => [m.id, m]));

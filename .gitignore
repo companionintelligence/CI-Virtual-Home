@@ -46,3 +46,20 @@ __pycache__/
 .DS_Store
 .idea/
 .vscode/
+
+# Local design iterations and raw measurement dumps. The current Sculta review
+# and standalone floor-plan pack remain versioned; older renders stay on Desktop.
+reference/design/beatcard-options-2026-12-19/renders/
+reference/design/beatcard-refinements-2026-12-20/renders/
+reference/design/beatcard-refinements-2026-12-20/verification/
+reference/design/featured-surfaces-2026-12-20/renders/
+reference/design/featured-surfaces-2026-12-20/verification/
+reference/design/featured-surfaces-2026-12-20/benchmark*.json
+reference/design/featured-surfaces-2026-12-20/render-audit*.json
+reference/design/featured-surfaces-2026-12-20/material-review-audit.json
+reference/design/**/archive/
+reference/design/**/history/
+reference/design/**/.history/
+reference/design/**/previous-generated/
+# The lossless .json.gz copy is versioned; the expanded local audit exceeds GitHub's limit.
+reference/design/home-sculta-pilot-2026-12-21/scenes/audit.json

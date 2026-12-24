@@ -8,21 +8,21 @@ Alternative to Mailchimp · Shots outro-street → bar-posts
 
 ## On screen
 
-- **Hook** ✎ How do we tell the regulars first?
-- **Subject** ✎ Collector letter
+- **Hook** ✎ Who gets Ximena's edition preview first?
+- **Subject** ✎ Ximena's collector letter
 - **Beat 1** ✎ New edition
 - **Beat 2** ✎ Preview link
 - **Beat 3** ✎ Send to members
-- **Payoff** ✎ Publish from a newsletter you host.
+- **Payoff** ✎ Drafts on the Core. Delivery through a connected mailer.
 - **[Button](../shared.md#shop-core-dd894008)** Shop Core
 
 https://ci.computer/core
 
 ## Voiceover
 
-- **0.63s** ✎ Who gets first look?
-- **2.54s** ✎ Zaid moved the newsletter from Mailchimp to Ghost.
-- **5.98s** ✎ His server sends collectors a preview.
+- **0.63s** ✎ Who gets Ximena's preview first?
+- **2.54s** ✎ Zaid helps draft in Ghost, a Mailchimp alternative.
+- **5.98s** ✎ They review. The connected mailer delivers.
 - **[9.49s](../shared.md#signoff-text)** UnCloud your life.
 
 ## Sound captions
@@ -33,8 +33,8 @@ https://ci.computer/core
 
 Draft for a cut with synthetic narration. Check the destination and voice credit against the final video.
 
-- **Post** How do we tell the regulars first?
-- **Post** ✎ Collectors get a preview link before the edition goes on sale. Zaid moved the newsletter from Mailchimp to Ghost on the studio’s server.
+- **Post** Who gets Ximena's edition preview first?
+- **Post** ✎ Alongside client newsletters, Zaid helps Ximena draft her collector letter in Ghost, a Mailchimp alternative for this issue. Her Core holds the drafts and her collector subscriber list. They review the preview before Zaid sends it through the connected mailer.
 - **[Post](../shared.md#companion-hub-lists-the-app-at-0-other-520cfa0a)** Companion Hub lists the app at $0. Other costs can apply. Check the privacy label.
 - **[Post](../shared.md#uncloud-your-life-compare-alternatives-9f5b6814)** UnCloud your life. Compare alternatives https://hub.ci.computer/store?category=alternatives
 - **Post** Try the interactive scene https://homes.ci.computer/s/ghost

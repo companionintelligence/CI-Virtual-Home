@@ -1,0 +1,564 @@
+{
+  "family": "dekker",
+  "home": "Blue Dormer Cottage",
+  "sourceHome": "onestory",
+  "overview": "Reviewed the complete 23-stop authored tour, cast/jobs/limits, dialogue, capabilities, author notes and closing; all ten current derived scene scripts, three character ads and the eight-part film selection. Willem's paperwork, Greet's cooking/gardening and Joris's listening, translation and bee project fit the declared family. Main changes are agent identity removal, a room-label correction, source-note reconciliation and the Core closing invitation. Contact/calendar sync, phone reminders and browser access need bounded setup verification, not app-failure claims. Both contact sheets and selected full frames support the principal furniture and props.",
+  "strengths": [
+    "The family shares setup and household tasks warmly. Joris can help with the parcel and cable; generic First run/outro headings do not create an attribution error.",
+    "Willem supplies connected letters and checks the answer; he also reads and sends the pool-service draft himself. Greet reviews the seed basket and pays herself.",
+    "Nextcloud contacts and Baikal calendar are sensible separate examples. KitchenOwl planning/Grocy stock checks and Memos-to-HortusFox copying are also explicit separate tasks, not unsupported automatic integrations.",
+    "The choir recording, Greet-chosen audiobook, typed honey label and simple Markdown bee notes fit the stated interests and ages without assuming a cultural biography or a child's agent persona.",
+    "Captured sofa/loveseat, guest bed, breakfast bar, range, fridge, dining table, deck planter area and pool support the ordinary household story. Offscreen people, phones, receipts and food need no additional prop demos.",
+    "Existing comparisons concern the actual photo, address-book, music, audiobook, notes, pantry, workflow, calendar, document, password and budgeting tasks. No savings figure, bank transfer or blanket no-egress promise is made."
+  ],
+  "sources": [
+    {
+      "label": "Nextcloud Contacts user manual",
+      "url": "https://docs.nextcloud.com/server/latest/user_manual/en/groupware/contacts.html",
+      "verifies": "Manual contact entry, shared address books and CardDAV client sync are supported. This rolling guide currently describes Nextcloud 36; it does not establish Contacts enablement or phone sharing on the inspected 34.0.3 Hub package."
+    },
+    {
+      "label": "Baikal official introduction",
+      "url": "https://sabre.io/baikal/",
+      "verifies": "Baikal is a CalDAV/CardDAV server with an administrative interface and compatible calendar/contact clients. It supports the assembly-calendar use, but does not prove the family's calendar, permissions or phone clients are configured."
+    },
+    {
+      "label": "ntfy server configuration: iOS instant notifications",
+      "url": "https://docs.ntfy.sh/config/#ios-instant-notifications",
+      "verifies": "Prompt background delivery on iOS needs an upstream poll-request relay; other client paths differ. The Hub package leaves that relay blank by default. This does not identify Greet's phone or establish her subscription and notification settings."
+    },
+    {
+      "label": "OpenClaw managed browser documentation",
+      "url": "https://docs.openclaw.ai/tools/browser",
+      "verifies": "The controlled browser can read pages, click and type in its own profile. This supports preparing a shopping basket, not automatic access to Greet's Jotty account, her personal browser session or every shop. The inspected CI package separately bundles Chromium."
+    },
+    {
+      "label": "LinuxServer Obsidian container documentation",
+      "url": "https://docs.linuxserver.io/images/docker-obsidian/",
+      "verifies": "The desktop application is accessible through a browser, and /config persists user files. The inspected Hub package maps /config, supporting Core-resident notes when the vault is there; no installed session or vault location was tested."
+    },
+    {
+      "label": "LibreTranslate installation documentation",
+      "url": "https://docs.libretranslate.com/guides/installation/",
+      "verifies": "Self-hosting, selectable loaded languages and model updates are documented. Together with the package's persistent model volume and language selection, this supports local typed-text translation after required downloads, not universal language coverage or a never-update guarantee."
+    },
+    {
+      "label": "monetr manual-budget setup",
+      "url": "https://monetr.app/documentation/use/getting_started",
+      "verifies": "A manual budget, manually entered balances/transactions and funding schedule are supported without a bank connection. This supports Willem's stated budgeting method; it does not mean monetr transfers savings or verifies his figures."
+    }
+  ],
+  "findings": [
+    {
+      "id": "dekker-01",
+      "priority": "P1",
+      "location": "Companion records; ftue-hello; dining-service; garden-seeds/pool; hidden notes; cut 04 and film",
+      "issue": "Two personal agent names and personality arrays remain, including self-naming greeting dialogue, four caption bodies and author notes. Generic rendered Agent labels do not remove those source identities.",
+      "recommendation": "Remove companion name/personality keys and all identity references in prose. Use 'the agent', retaining actual Hermes, OpenClaw and Companion Memory product names where permitted. Preserve runtime/voice/memory, bounded jobs/limits, human approvals, speaker/member IDs and stable beat IDs. Keep the named family setup.",
+      "evidence": [
+        "content/families/dekker.json:28",
+        "content/families/dekker.json:31",
+        "content/families/dekker.json:50",
+        "content/families/dekker.json:53",
+        "content/families/dekker.json:236",
+        "content/families/dekker.json:681",
+        "content/families/dekker.json:761",
+        "content/families/dekker.json:804",
+        "content/families/dekker.json:867",
+        "content/families/dekker.json:868",
+        "reference/story/family-audit-batch-05-2026-12-18/script-snapshot.json:314"
+      ]
+    },
+    {
+      "id": "dekker-02",
+      "priority": "P2",
+      "location": "living-contacts; kitchen-diary; derived cut 05",
+      "issue": "The shared address book and school calendar are valid uses, but installation alone does not establish Contacts enablement/sharing, the Baikal calendar or compatible clients on both phones. The current captions leave those prerequisites implicit. These are setup questions, not contradictions between two different apps.",
+      "recommendation": "Briefly establish an already shared Nextcloud address book and configured contact clients. Describe the assembly entry through a calendar client connected to their Baikal calendar. Put unavoidable configuration in a concise note; keep the two distinct tasks and existing iCloud/Google Calendar mappings.",
+      "evidence": [
+        "content/families/dekker.json:324",
+        "content/families/dekker.json:578",
+        "../CI-Marketplace/apps/nextcloud/metadata/description.md:11",
+        "../CI-Marketplace/apps/nextcloud/docker-compose.json:6",
+        "../CI-Marketplace/apps/baikal/metadata/description.md:8",
+        "../CI-Marketplace/apps/baikal/metadata/description.md:12",
+        "reference/story/family-audit-batch-05-2026-12-18/script-snapshot.json:342"
+      ]
+    },
+    {
+      "id": "dekker-03",
+      "priority": "P2",
+      "location": "kitchen-loaf; author timer note; derived cut 10",
+      "issue": "Willem's authored workflow is a sensible timer example; nothing claims an oven sensor. Timely delivery to Greet's unspecified phone still requires a configured trigger, ntfy topic/subscription and client notification path. The package's iOS relay is blank by default, so a universal instant/local phone-delivery claim would be unsupported.",
+      "recommendation": "Keep Greet gardening while bread bakes and Willem's configured reminder. Make the timer trigger clear and, if needed, add a short note about the connected phone's notification settings. Verify the actual delivery path separately; do not invent a phone OS, oven integration or no-cloud push guarantee.",
+      "evidence": [
+        "content/families/dekker.json:543",
+        "content/families/dekker.json:870",
+        "../CI-Marketplace/apps/n8n/docker-compose.json:5",
+        "../CI-Marketplace/apps/ntfy/config.json:42",
+        "../CI-Marketplace/apps/ntfy/config.json:45",
+        "../CI-Marketplace/apps/ntfy/docker-compose.json:39",
+        "../CI-Marketplace/apps/ntfy/metadata/description.md:6",
+        "reference/story/family-audit-batch-05-2026-12-18/script-snapshot.json:492"
+      ]
+    },
+    {
+      "id": "dekker-04",
+      "priority": "P3",
+      "location": "Joris chapter title; joris-bees pose; author location/legacy-copy notes",
+      "issue": "The chapter labels all three school/listening stops 'Joris in the guest room'. The audiobook/honey views use the guest room, but the bee-project bake and full frame 12 face the primary bedroom's sleigh bed. The bee caption itself does not claim a guest-room location. Notes also wrongly put Audiobookshelf on a couch and claim obsolete rented-storage/photo-cloud lines are used.",
+      "recommendation": "Use a location-neutral chapter title such as 'Joris's stories and schoolwork', preserving the existing shots and factual caption. Correct the audiobook annotation to the guest bed, acknowledge the bee shot's actual setting where needed, and remove stale claims about absent pricing lines. Do not add a desk, tablet, new household fact or relocated scene.",
+      "evidence": [
+        "content/families/dekker.json:89",
+        "content/families/dekker.json:436",
+        "content/families/dekker.json:865",
+        "content/families/dekker.json:870",
+        "content/families/dekker.bake.json:20",
+        "content/families/dekker.bake.json:22",
+        "content/houses/onestory.json:1617",
+        "content/houses/onestory.json:1811",
+        "content/houses/onestory.plan.json:1",
+        "/home/liam/Desktop/Featured family script review/Batch 05 - 2026-12-18/screenshots/dekker/frames.json:888"
+      ]
+    },
+    {
+      "id": "dekker-05",
+      "priority": "P2",
+      "location": "living-album source note; author notes; cut 01, Greet ad and selected film",
+      "issue": "An author note says the Immich beat carries the slow-first-start disclosure, but living-album has no popup.note. The current cut also explicitly has note:null, and the full desktop card shows no such note. This is a source omission, not a renderer losing an existing qualification. Greet's already moved album is otherwise a sound premise.",
+      "recommendation": "Add the concise catalog startup note to the authored Immich card and reconcile the author annotation. Preserve the already imported album and Google Photos photo-task comparison; do not imply automatic migration of every album/history item. Parent can regenerate the inherited cut/ad/film metadata from source.",
+      "evidence": [
+        "content/families/dekker.json:290",
+        "content/families/dekker.json:869",
+        "content/story/catalog-apps.json:1001",
+        "reference/story/family-audit-batch-05-2026-12-18/script-snapshot.json:224",
+        "content/story/ads.json:2162",
+        "/home/liam/Desktop/Featured family script review/Batch 05 - 2026-12-18/screenshots/dekker/frames.json:483"
+      ]
+    },
+    {
+      "id": "dekker-06",
+      "priority": "P2",
+      "location": "garden-seeds browser/list handoff and Greet's operational job/limits",
+      "issue": "The browser can prepare a basket, and Greet already checks and pays. Reading her private Jotty list in the agent's isolated browser presumes she supplied access or the choices; this household access/session and shop behavior were not verified. The package's browser capability is not evidence of an automatic Jotty integration.",
+      "recommendation": "After removing the personal agent name, make Greet opening/providing the Jotty list or supplying its seed choices explicit. Keep basket preparation in the browser and Greet's review/payment. Scope the operational job/limits to that errand and retain the website-internet note; no new API integration, account access or automatic checkout.",
+      "evidence": [
+        "content/families/dekker.json:52",
+        "content/families/dekker.json:61",
+        "content/families/dekker.json:761",
+        "content/families/dekker.json:868",
+        "../CI-Marketplace/apps/ci-openclaw/metadata/description.md:16",
+        "../CI-Marketplace/apps/ci-openclaw/docker-compose.json:6",
+        "/home/liam/Desktop/Featured family script review/Batch 05 - 2026-12-18/screenshots/dekker/frames.json:1536"
+      ]
+    },
+    {
+      "id": "dekker-07",
+      "priority": "P2",
+      "location": "closing.body and actual CTA",
+      "issue": "The closing invites browsing the Companion Hub store, while its button says See Companion Core and opens the Core hardware page. This is a confirmed copy/destination mismatch, independent of any price/privacy claim.",
+      "recommendation": "End with an invitation to see how Companion Core fits the family's paperwork, pictures and lists. Preserve the CTA label/URL and leave the signoff to the engine; app exploration remains available through existing app links.",
+      "evidence": [
+        "content/families/dekker.json:858",
+        "content/families/dekker.json:860",
+        "content/families/dekker.json:861"
+      ]
+    }
+  ],
+  "stops": [
+    {
+      "id": "ftue-delivery",
+      "verdict": "Keep",
+      "characterFit": "Willem carries the parcel while Greet clears space: warm shared setup.",
+      "appFit": "Hardware arrival introduces the Core without an app claim.",
+      "sceneFit": "Entry view and blue cottage exterior support arrival; the narrated parcel/people may be offscreen.",
+      "issue": "No concrete contradiction.",
+      "recommendation": "Keep the shared arrival and shelf motivation.",
+      "findings": []
+    },
+    {
+      "id": "ftue-unbox",
+      "verdict": "Keep",
+      "characterFit": "Joris helps Greet unpack; age ten does not make this participation implausible.",
+      "appFit": "Lists the existing setup items without adding service capabilities.",
+      "sceneFit": "The Core is visibly on its living-room shelf; unboxing is narrated.",
+      "issue": "No additional animated packaging or people are required.",
+      "recommendation": "Keep the named family participation and current controls.",
+      "findings": []
+    },
+    {
+      "id": "ftue-plug-in",
+      "verdict": "Keep",
+      "characterFit": "Joris handles the cable and Willem the button, sharing setup naturally.",
+      "appFit": "Continues the declared Core first-run sequence.",
+      "sceneFit": "Captured close-up shows the Core; caption navigation is not live network operation.",
+      "issue": "No household-doer issue: this is first-run.",
+      "recommendation": "Keep the action and existing wake emphasis.",
+      "findings": []
+    },
+    {
+      "id": "ftue-join",
+      "verdict": "Keep",
+      "characterFit": "Willem joins from his phone without an age-based competence assumption.",
+      "appFit": "Core-network to home-network order is coherent with setup.",
+      "sceneFit": "The phone-style card is illustrative setup copy around the real Core prop.",
+      "issue": "The still does not verify a device network change.",
+      "recommendation": "Keep the concise sequence and phone-row structure.",
+      "findings": []
+    },
+    {
+      "id": "ftue-pick",
+      "verdict": "Keep",
+      "characterFit": "Both grandparents choose tools and the family adds its first apps.",
+      "appFit": "Actual Hermes/OpenClaw product names are valid; the installation-internet disclosure exists.",
+      "sceneFit": "Core shelf and phone-style app selection fit this setup phase.",
+      "issue": "No personal agent naming occurs here; walking away need not mean setup can never continue.",
+      "recommendation": "Keep the warm named choices and disclosure; do not anonymise the phase.",
+      "findings": []
+    },
+    {
+      "id": "ftue-hello",
+      "verdict": "Revise",
+      "characterFit": "Willem trying a short message fits his bounded drafting/retrieval use.",
+      "appFit": "Hermes messaging is plausible and the chat-service note already qualifies the channel.",
+      "sceneFit": "Shelf/Core are visible; a returned message is narrated, not an operating-app demo.",
+      "issue": "Title, body and dialogue give the agent a personal identity.",
+      "recommendation": "Use a generic agent greeting without self-naming; retain Willem, Hermes, the note and attribution IDs.",
+      "findings": [
+        "dekker-01"
+      ]
+    },
+    {
+      "id": "living-album",
+      "verdict": "Revise",
+      "characterFit": "Greet sharing Joris's earlier pictures is affectionate and consistent with the family.",
+      "appFit": "An already moved photo library is a sensible Immich task, not full Google Photos feature parity.",
+      "sceneFit": "Both sheets/full frame 07 show the specified sofa; no TV is invoked.",
+      "issue": "The source lacks the startup note its own author annotation claims is present.",
+      "recommendation": "Keep the album scene and add the short startup note in source for all derived uses.",
+      "findings": [
+        "dekker-05"
+      ]
+    },
+    {
+      "id": "living-contacts",
+      "verdict": "Verify",
+      "characterFit": "Greet entering a neighbour's number for both grandparents is a practical shared task.",
+      "appFit": "Nextcloud supports contacts sharing/CardDAV with the relevant app and clients configured.",
+      "sceneFit": "The living-room sofa matches; contact editing may happen on an offscreen phone.",
+      "issue": "Shared address-book and phone-client setup is unverified.",
+      "recommendation": "Name the already shared book/connected contact clients concisely; verify that setup separately.",
+      "findings": [
+        "dekker-02"
+      ]
+    },
+    {
+      "id": "living-audio",
+      "verdict": "Keep",
+      "characterFit": "Willem's explicitly authored choir/brother recording is a personal interest, not inferred biography.",
+      "appFit": "mStream plays an existing personal audio file; no analogue tape conversion or Spotify-catalogue access is claimed.",
+      "sceneFit": "The captured fireside loveseat matches the nook and loveseat wording.",
+      "issue": "No concrete contradiction.",
+      "recommendation": "Keep the owned recording and listening moment; avoid broad streaming-service parity.",
+      "findings": []
+    },
+    {
+      "id": "joris-windmill",
+      "verdict": "Keep",
+      "characterFit": "A ten-year-old listening to a story Greet selected is well motivated.",
+      "appFit": "Audiobookshelf's library/progress task fits; no Audible-purchase import is asserted.",
+      "sceneFit": "Full frame 10 shows the actual guest bed, matching the body.",
+      "issue": "The desktop card covers about 16.7% of the measured bed target; the bed remains legible. This is a layout measurement, not a false story premise.",
+      "recommendation": "Keep the story and library/progress example. Parent can assess the bounded overlap separately; no copy/scene relocation is needed.",
+      "findings": []
+    },
+    {
+      "id": "joris-honey",
+      "verdict": "Keep",
+      "characterFit": "Typing an unfamiliar label is a concrete school-age curiosity leading to the bee project.",
+      "appFit": "Local LibreTranslate after language-model downloads matches the inspected package; no OCR is claimed.",
+      "sceneFit": "Guest-room view supports the quiet task. The small jar can be narrated without a dedicated prop.",
+      "issue": "No need to infer the neighbour's destination or the family's languages from names or the windmill story.",
+      "recommendation": "Keep the typed-label/local-model premise; any later verification should check the required language pair, not invent one.",
+      "findings": []
+    },
+    {
+      "id": "joris-bees",
+      "verdict": "Revise",
+      "characterFit": "One fact per line in a bee project suits Joris's learner role.",
+      "appFit": "Browser-delivered Obsidian with a persisted Markdown vault is supported by the Hub package.",
+      "sceneFit": "Full frame 12 and the bake face the primary sleigh bed, unlike the guest bed in the prior two stops.",
+      "issue": "The chapter's guest-room label overstates the setting; this caption is already location-neutral.",
+      "recommendation": "Keep the caption, app and shot. Make the chapter title location-neutral and reconcile author location notes.",
+      "findings": [
+        "dekker-04"
+      ]
+    },
+    {
+      "id": "kitchen-apples",
+      "verdict": "Keep",
+      "characterFit": "Greet's meal plan and baking supplies connect her cooking interest to the cake.",
+      "appFit": "KitchenOwl planning followed by checking entered stock in Grocy is a clear manual sequence.",
+      "sceneFit": "The actual breakfast bar resolves the island anchor and matches the body.",
+      "issue": "No automatic transfer or literal apple-tree/visible-cake requirement is implied.",
+      "recommendation": "Keep the two-app sequence and existing comparison/chip contract.",
+      "findings": []
+    },
+    {
+      "id": "kitchen-loaf",
+      "verdict": "Verify",
+      "characterFit": "Greet gardens while baking; Willem's authored timer supports her routine. A technical workflow is not inherently implausible for a retired accountant.",
+      "appFit": "n8n can publish to ntfy, but prompt phone delivery depends on its configured subscription/client path.",
+      "sceneFit": "The range is visible; no sensor or smart-oven demo is claimed.",
+      "issue": "The timer/phone configuration is not established by the still or install metadata.",
+      "recommendation": "Keep the configured timer premise, make its trigger clear and briefly scope phone notifications. Do not infer an OS or promise all-local push.",
+      "findings": [
+        "dekker-03"
+      ]
+    },
+    {
+      "id": "kitchen-diary",
+      "verdict": "Verify",
+      "characterFit": "Greet adds a school assembly so Willem can attend: coherent grandparent participation.",
+      "appFit": "Baikal serves calendars to compatible clients; its web admin is not itself a full everyday calendar client.",
+      "sceneFit": "The fridge/kitchen view matches the narrated location.",
+      "issue": "The family calendar and phone-client connection need verification.",
+      "recommendation": "Describe Greet entering the assembly in a calendar client already connected to Baikal; keep the existing Google Calendar task comparison.",
+      "findings": [
+        "dekker-02"
+      ]
+    },
+    {
+      "id": "dining-receipts",
+      "verdict": "Keep",
+      "characterFit": "Willem's household paperwork follows his declared retired-accountant interest without depicting incapacity.",
+      "appFit": "Human scanning/import followed by Paperless-ngx search is an appropriate scan/OCR/archive task.",
+      "sceneFit": "The dining table is visible. A tin, receipts and scanning device can be narrated; a dedicated scanner prop is unnecessary.",
+      "issue": "No concrete caption contradiction or new Office-conversion/AI feature is asserted.",
+      "recommendation": "Keep the manual scan-and-search sequence and task-specific Drive comparison.",
+      "findings": []
+    },
+    {
+      "id": "dining-vault",
+      "verdict": "Keep",
+      "characterFit": "Greet looks up a saved password for a visitor, a normal shared-household task.",
+      "appFit": "VaultWarden hosting with compatible Bitwarden clients is appropriately scoped.",
+      "sceneFit": "The dining room supports the visit; no visible keyboard or person is required.",
+      "issue": "No automatic router discovery, password change or sharing integration is claimed.",
+      "recommendation": "Keep the saved-entry lookup and compatibility wording.",
+      "findings": []
+    },
+    {
+      "id": "dining-service",
+      "verdict": "Revise",
+      "characterFit": "Willem asks about a household service and checks the result against his chosen letters.",
+      "appFit": "The explicit connected-Memory inputs and human check are strong boundaries; no automatic Paperless-to-Memory import is asserted.",
+      "sceneFit": "Dining table matches the paperwork setting, including full mobile frame 18.",
+      "issue": "The agent's personal name remains; the Memory connection itself is explicitly chosen, not an automatic-access contradiction.",
+      "recommendation": "Replace the identity with 'the agent', preserving the connected letters, checked answer, product name, chat note and attribution.",
+      "findings": [
+        "dekker-01"
+      ]
+    },
+    {
+      "id": "dining-insurance",
+      "verdict": "Keep",
+      "characterFit": "Willem plans for a future annual bill; no unsupported income or financial hardship is inferred.",
+      "appFit": "monetr supports manual budgets and scheduled allocations without a bank link.",
+      "sceneFit": "The dining-table paperwork setting fits; no monetary operation needs animation.",
+      "issue": "Setting money aside is ordinary budgeting language, not proof the software transfers funds.",
+      "recommendation": "Keep the typed-figures/no-bank boundary and recurring-insurance example; no savings promise or advice is needed.",
+      "findings": []
+    },
+    {
+      "id": "garden-seeds",
+      "verdict": "Revise",
+      "characterFit": "Greet's seed choices directly serve her declared gardening interest; she checks and pays.",
+      "appFit": "Jotty lists and OpenClaw browser basket preparation fit, subject to provided list/site access.",
+      "sceneFit": "Deck/garden exterior supports planning an order; the browser is intentionally offscreen.",
+      "issue": "A personal agent identity remains and access to the private list is implicit.",
+      "recommendation": "Use a generic agent and explicit supplied/opened Jotty list; retain browser preparation, Greet's payment and the existing website note. Verify browser access separately.",
+      "findings": [
+        "dekker-01",
+        "dekker-06"
+      ]
+    },
+    {
+      "id": "garden-beds",
+      "verdict": "Keep",
+      "characterFit": "Joris pots a cutting and Greet copies his care note: warm shared gardening without a new biography.",
+      "appFit": "Memos note followed by explicit copying/photo journaling in HortusFox avoids an invented integration.",
+      "sceneFit": "House/plan contain the deck-edge planter. Full frame 21 shows its partly screened area behind the rail; mobile foreground is largely the outdoor table.",
+      "issue": "A close-up of the cutting or an animated planting task is not required. Do not equate partial visibility with an absent planter.",
+      "recommendation": "Keep the planter task and manual handoff; no new demo, device or prop is needed.",
+      "findings": []
+    },
+    {
+      "id": "garden-pool",
+      "verdict": "Revise",
+      "characterFit": "Willem drafts a note about the existing pool cover and retains responsibility for sending it.",
+      "appFit": "Hermes drafting from his request, followed by review/send, is appropriately bounded; the chat note exists.",
+      "sceneFit": "The actual pool is clearly visible in both sheets.",
+      "issue": "Only the agent's personal identity needs removal; a visible autumn cover/service worker is not required.",
+      "recommendation": "Replace the identity with 'the agent' while retaining the request, human review/manual send and disclosure.",
+      "findings": [
+        "dekker-01"
+      ]
+    },
+    {
+      "id": "outro-street",
+      "verdict": "Keep",
+      "characterFit": "The bee notes and receipts bring Joris's and Willem's tasks together.",
+      "appFit": "Summarises previously stored files without adding integration, price or network claims.",
+      "sceneFit": "Exterior view closes the tour; the already established living-room shelf may be mentioned offscreen.",
+      "issue": "No room-beat attribution rule applies to this outro. The separate closing invitation needs correction.",
+      "recommendation": "Keep this callback and its unchanged film selection; align closing.body separately.",
+      "findings": []
+    }
+  ],
+  "videos": [
+    {
+      "number": 1,
+      "id": "dekker-scene-01-living-album",
+      "verdict": "Revise",
+      "issue": "The excerpt is otherwise sound, but its part explicitly has note:null while the source annotation promises the catalog's startup note.",
+      "recommendation": "Add the concise startup note in source and let the parent regenerate the inherited metadata. Retain the imported-album caption, photo comparison and existing end/CTA.",
+      "findings": [
+        "dekker-05"
+      ]
+    },
+    {
+      "number": 2,
+      "id": "dekker-scene-02-joris-windmill",
+      "verdict": "Keep",
+      "issue": "The guest-bed listening caption, hook and Audible task comparison agree. The plan is not a recording of a real playback session.",
+      "recommendation": "Keep the selected-book/progress excerpt and current download end. Assess the desktop bed-overlap measurement independently of copy.",
+      "findings": []
+    },
+    {
+      "number": 3,
+      "id": "dekker-scene-03-dining-receipts",
+      "verdict": "Keep",
+      "issue": "A sound manual scan/search excerpt; a separate tin or scanner animation is unnecessary.",
+      "recommendation": "Keep the caption, document-task chips and Core end; do not expand it into automatic document capture or full Drive parity.",
+      "findings": []
+    },
+    {
+      "number": 4,
+      "id": "dekker-scene-04-dining-service",
+      "verdict": "Revise",
+      "issue": "The agent identity is inherited. The part already carries its chat-service note and explicitly connected letters/human check.",
+      "recommendation": "Remove the personal identity in source, preserving connected Memory context, review and the existing per-part disclosure/download end.",
+      "findings": [
+        "dekker-01"
+      ]
+    },
+    {
+      "number": 5,
+      "id": "dekker-scene-05-living-contacts",
+      "verdict": "Verify",
+      "issue": "Shared contact sync depends on enabled Contacts, sharing and connected phone clients; the standalone cut leaves those implicit.",
+      "recommendation": "Establish the configured shared address book briefly in source/note, then regenerate. Preserve the address-book comparison and Core end.",
+      "findings": [
+        "dekker-02"
+      ]
+    },
+    {
+      "number": 6,
+      "id": "dekker-scene-06-living-audio",
+      "verdict": "Keep",
+      "issue": "The family choir recording and visible nook/loveseat fit mStream; there is no analogue conversion or subscription-catalogue promise.",
+      "recommendation": "Keep the listening memory, personal-file premise, music comparison and download end.",
+      "findings": []
+    },
+    {
+      "number": 7,
+      "id": "dekker-scene-07-joris-honey",
+      "verdict": "Keep",
+      "issue": "Typed text and downloaded models support this narrow local-translation example. No language, nationality or trip destination is specified.",
+      "recommendation": "Keep the label question, typed input and model-download qualification; avoid inferring languages or promising every pair.",
+      "findings": []
+    },
+    {
+      "number": 8,
+      "id": "dekker-scene-08-joris-bees",
+      "verdict": "Keep",
+      "issue": "Unlike the tour chapter title, this cut's hook/body do not claim the guest room. The browser Obsidian/Markdown task is supported by packaging.",
+      "recommendation": "Retain the location-neutral excerpt and existing download end. Fix the tour chapter/author annotation separately without moving the shot.",
+      "findings": []
+    },
+    {
+      "number": 9,
+      "id": "dekker-scene-09-kitchen-apples",
+      "verdict": "Keep",
+      "issue": "The breakfast-bar scene and sequential KitchenOwl plan/Grocy check are coherent.",
+      "recommendation": "Keep the manual two-app task, existing source chip contract and Core end; no cross-app automation is needed.",
+      "findings": []
+    },
+    {
+      "number": 10,
+      "id": "dekker-scene-10-kitchen-loaf",
+      "verdict": "Verify",
+      "issue": "The reminder is plausible but timed delivery depends on the authored timer and configured ntfy phone path.",
+      "recommendation": "Carry concise timer/client qualification from source when regenerated. Keep ntfy in the existing declared task, n8n's existing service chips and the download end.",
+      "findings": [
+        "dekker-03"
+      ]
+    }
+  ],
+  "derivedAds": [
+    {
+      "id": "dekker-willem",
+      "verdict": "Keep",
+      "issue": "Current manifest selects only dining-receipts. The paperwork/search hook fits Willem and the dining table; its Core CTA matches its destination.",
+      "recommendation": "Keep this excerpt and disclosures. It does not require an agent identity, invented scanner prop or new cloud/storage comparison.",
+      "findings": []
+    },
+    {
+      "id": "dekker-greet",
+      "verdict": "Revise",
+      "issue": "Current manifest inherits living-album, including its source startup-note omission; this is not evidence of a renderer dropping an existing note.",
+      "recommendation": "After the concise source note is added, regenerate the ad/notes. Keep the warm album caption, photo-task comparison and Core CTA.",
+      "findings": [
+        "dekker-05"
+      ]
+    },
+    {
+      "id": "dekker-joris",
+      "verdict": "Keep",
+      "issue": "Current manifest selects the guest-bed audiobook scene, not the later primary-bedroom bee-project view. The selected story and progress task fit Joris.",
+      "recommendation": "Keep the Greet-selected audiobook, guest-bed caption, disclosures and Core CTA; do not transplant the tour's separate chapter-label issue into this sound excerpt.",
+      "findings": []
+    }
+  ],
+  "filmReview": {
+    "verdict": "Revise",
+    "issue": "The selected eight parts are delivery, plug-in, greeting, album, audiobook, receipts, connected-Memory service lookup and outro. They form a coherent family introduction, but inherit the greeting/service agent identity and Immich source-note omission. The ~86.05-second timeline and null voiceSha are plan evidence, not a verified audiovisual master.",
+    "recommendation": "Keep the selection and human checks; remove agent identities and add the concise source startup note before parent regeneration/timing. The bee-note callback can mention an offscreen earlier task without inserting a new film scene. Do not call these plans new independent 18-second masters."
+  },
+  "closingReview": {
+    "verdict": "Revise",
+    "issue": "The final street caption works. closing.body invites Hub-store browsing while the actual button opens Companion Core.",
+    "recommendation": "Keep the family benefit and lead to the existing See Companion Core button. Preserve its label/URL, existing app links and engine-added signoff."
+  },
+  "nextUpdate": [
+    "Remove both personal agent identity/personality records and every public/hidden prose reference, preserving operational settings, product names, human checks and stable IDs.",
+    "Briefly establish configured shared contact/calendar clients, the timer/phone delivery path and supplied seed-list/browser access. Verify deployment separately instead of adding server tutorials or blanket local/private claims.",
+    "Use a location-neutral Joris chapter title and reconcile stale author notes with the guest-bed audiobook, primary-bedroom bee view and actual current comparison copy.",
+    "Add the concise Immich startup note in source; its absence is confirmed in this snapshot, while existing Hermes/OpenClaw notes are already carried in per-part metadata.",
+    "Align closing.body with the unchanged Core hardware CTA. Keep the sound manual budgeting, scan/search, pantry, listening and garden examples.",
+    "Parent can regenerate the ten derived cuts, three ads and film plan from approved future copy and assess the single desktop bed-overlap measurement. No source, app, scene, interaction, capture or generated manifest was changed by this audit."
+  ],
+  "limits": [
+    "Audit only: the sole Phase2 write is this report. Dekker production source, bake, house/plan, apps, controls, captures and manifests remain unchanged.",
+    "Inspected both complete 23-frame contact sheets plus full frames 07-desktop, 10-desktop, 12-desktop, 18-mobile, 20-desktop, 21-desktop and 21-mobile. The frame index records 46 shown cards, zero page horizontal overflow, zero More panels and zero demo pins.",
+    "The desktop joris-windmill index reports overlap 0.1673228905 and planned.ok:false; the bed remains recognizable. Other bounded cards can scroll. Initial footer/note cropping is not automatically inaccessible text, and Keep is not a placement/geometry or release certification.",
+    "No rendered people or live app/prop demonstrations are expected. Caption/phone navigation changes illustrative UI only; stills do not verify app execution, hardware state or every camera transition.",
+    "No installed service, licence, phone OS, model route, browser login, calendar/contact client, notification delivery or vault location was operated or configured. Verify rows identify specific setup boundaries rather than product failures.",
+    "Seven focused primary documentation sources were used for disputed capabilities, alongside the actual Hub packages/catalog/media metadata. Rolling docs may describe newer versions; they do not certify the deployed release or each app independently.",
+    "The family contains cast/job/limit records and author notes, but no separate authored day outline, profile-bio section or detail/More panels to review. The autumn garden/assembly examples and future spring insurance bill need not occur on one literal day.",
+    "Reviewed all ten exact derived script hooks/parts/notes/chips/ends, all three current character-ad selections and the eight-part film plan. Existing per-part notes are not presumed lost by the renderer. These are script reviews, not newly watched rendered videos.",
+    "Parent reports no matching local MP4/WebM masters in its repo/Desktop inventory search; no additional render discovery was run. App-media QA screenshots are product/sample evidence, not recordings of this family's sessions.",
+    "Task-specific replaces labels and UI price links do not establish whole-service parity, household savings, every paid-feature entitlement or construction affordability. No new price, privacy or cultural-biography claims are recommended."
+  ]
+}

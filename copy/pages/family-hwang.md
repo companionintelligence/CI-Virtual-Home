@@ -43,8 +43,8 @@
 - **[Link](../shared.md#start-with-a78c1dbf)** Start with
 - **[Link](../shared.md#minjung-7476f1af)** Minjung
 - **Text** School administrator.
-- **Text** Poppy
-- **Text** is Minjung’s Hermes agent. Drafts replies to the piano teacher and the swimming club from Minjung’s short notes.
+- **[Text](../shared.md#hermes-agent-7d817284)** Hermes agent
+- **Text** . Drafts replies to the piano teacher and the swimming club from Minjung’s short notes.
 - **Text** Drafts only. Minjung reads and sends every message.
 - **[H3](../shared.md#rented-before-on-the-core-now-9ba6aabf)** Rented before, on the Core now
 - **[Text](../shared.md#rented-before-984cc25e)** Rented before
@@ -67,30 +67,30 @@
 - **[Text](../shared.md#alternative-to-anylist-ac1d2f41)** alternative to AnyList
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** A pool guide for guests
-- **Text** At the glass table, Minjung writes a guest manual in BookStack. Page one covers the water shutoff and restarting the pool pump.
+- **Text** At the glass table, Minjung writes a guest guide in BookStack. Her “Pool pump” page covers the water shutoff and restarting the pump.
 - **[Link](../shared.md#bookstack-4b62ec52)** BookStack
 - **[Text](../shared.md#alternative-to-notion-a122890a)** alternative to Notion
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
-- **H3** Poppy drafts the reply
-- **Text** The piano teacher asks to move Thursday’s lesson. Poppy drafts the reply on the Core’s local model. Minjung reads it, changes one word and sends it herself.
+- **H3** A reply for the piano teacher
+- **Text** The piano teacher asks to move Thursday’s lesson. The agent drafts a reply locally on the Core. Minjung reads it, changes one word and sends it herself.
 - **[Link](../shared.md#hermes-66e0988d)** Hermes
 - **[Text](../shared.md#scripted-fd4f9ff2)** Scripted
-- **Text** Poppy: “Here is a draft reply. Please read it before you send it.”
+- **Text** Agent: “Here is a draft reply. Please read it before you send it.”
 - **[Text](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
-- **H3** Minjung scans the mooring letter
-- **Text** Minjung scans a mooring letter at the table and files it in Papra on the Core. When the next bill comes, she pulls up last year’s fee.
+- **H3** Minjung files the mooring letter
+- **Text** At the table, Minjung files a scan of the mooring letter in Papra. Later, she checks last year’s fee against the next bill.
 - **[Link](../shared.md#papra-fbb07850)** Papra
 - **[Text](../shared.md#alternative-to-evernote-ca75ad69)** alternative to Evernote
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** A new time for piano
-- **Text** The teacher confirms Friday. Minjung moves Yuna’s lesson on the family calendar. Baikal syncs the change to Jiho’s phone before he plans the school run.
+- **Text** The teacher confirms Friday. Minjung moves Yuna’s lesson in her calendar app. With Baikal syncing both phones, Jiho can check before planning the school run.
 - **[Link](../shared.md#baikal-80f2c434)** Baikal
 - **[Text](../shared.md#alternative-to-google-calendar-6ba3f604)** alternative to Google Calendar
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **Text** Out by the pools
-- **H3** Minjung sets the pump timer
-- **Text** Minjung connects the pool pump to a smart plug and sets its timer in Home Assistant. The app works locally without a cloud account of its own.
+- **H3** Minjung plans the pump schedule
+- **Text** Minjung plans the pool pump’s schedule in Home Assistant. With a compatible locally controlled smart plug, she can set its running times.
 - **[Link](../shared.md#home-assistant-2a366abb)** Home Assistant
 - **[Text](../shared.md#alternative-to-google-home-ce8c64e4)** alternative to Google Home
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
@@ -106,8 +106,8 @@
 - **[Link](../shared.md#start-with-a78c1dbf)** Start with
 - **[Link](../shared.md#jiho-503c7e6f)** Jiho
 - **Text** Mobile developer.
-- **Text** Linnet
-- **Text** is Jiho’s Hermes agent. Drafts changelogs and commit notes from Jiho’s rough fix notes.
+- **[Text](../shared.md#hermes-agent-7d817284)** Hermes agent
+- **Text** . Drafts changelogs and commit notes from Jiho’s rough fix notes.
 - **Text** Drafts only. Jiho reads every word before it is used.
 - **[H3](../shared.md#rented-before-on-the-core-now-9ba6aabf)** Rented before, on the Core now
 - **[Text](../shared.md#rented-before-984cc25e)** Rented before
@@ -137,14 +137,14 @@
 - **[Text](../shared.md#alternative-to-adguard-66efbc72)** alternative to AdGuard
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[Text](../shared.md#the-dining-room-3c9fc9c2)** The dining room
-- **H3** Jiho backs up the manual
-- **Text** Jiho schedules a weekly backup of the manual and scans. Duplicati encrypts the files before copying them to a disk plugged into the Core.
+- **H3** Jiho plans the weekly backup
+- **Text** Jiho wants a second copy of the manual and scans. With the exported files and local disk accessible, he can schedule an encrypted weekly backup in Duplicati.
 - **[Link](../shared.md#duplicati-def890a2)** Duplicati
 - **[Text](../shared.md#alternative-to-backblaze-2d4ce8ce)** alternative to Backblaze
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **Text** Out by the pools
 - **H3** Who moved the cushion?
-- **Text** Another cushion in the pool. Jiho chose Frigate over Ring to record terrace footage on his Core. He replays the clip. An otter.
+- **Text** Another cushion in the pool. Jiho replays earlier terrace footage in Frigate on the Core and spots the otter.
 - **[Link](../shared.md#frigate-744634a2)** Frigate
 - **[Text](../shared.md#alternative-to-ring-3d4a4c1e)** alternative to Ring
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
@@ -153,12 +153,12 @@
 - **[Link](../shared.md#forgejo-f4e62146)** Forgejo
 - **[Text](../shared.md#alternative-to-github-723cea80)** alternative to GitHub
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
-- **H3** Linnet drafts the changelog
-- **Text** Jiho types his fix notes to Linnet in his browser. Linnet drafts the changelog on the Core’s local model, and Jiho reads it before he pastes it into Forgejo himself.
+- **H3** The agent drafts the changelog
+- **Text** Jiho sends his fix notes to the agent. Using his chosen local model, it drafts a changelog. Jiho reads it before posting it in Forgejo.
 - **[Link](../shared.md#hermes-66e0988d)** Hermes
 - **[Link](../shared.md#forgejo-f4e62146)** Forgejo
 - **[Text](../shared.md#scripted-fd4f9ff2)** Scripted
-- **Text** Linnet: “Here is the changelog. Please read it before you paste it.”
+- **Text** Agent: “Here is the changelog. Please read it before you paste it.”
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** Why is high tide late?
 - **Text** One prediction is still an hour late. Jiho reruns the calculations in JupyterLab. Through Open WebUI, he asks a local model to check his reasoning.
@@ -191,7 +191,7 @@
 - **[Link](../shared.md#koodo-reader-d473d3e0)** Koodo Reader
 - **[Text](../shared.md#the-kitchen-c1fe1d9c)** The kitchen
 - **H3** Yuna’s turn to set out fruit
-- **Text** Yuna sets out the fruit bowl every Wednesday. She taps the tag on the fridge with the family phone to mark the job done in Donetick.
+- **Text** Every Wednesday, Yuna sets out the fruit bowl. On the family phone, she marks her task done in Donetick.
 - **[Link](../shared.md#donetick-51d1f15f)** Donetick
 - **[Text](../shared.md#alternative-to-tody-077bc7e9)** alternative to Tody
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
@@ -200,12 +200,12 @@
 - **[Link](../shared.md#kokoro-31ec7a4f)** Kokoro
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** A card for her grandmother
-- **Text** Yuna writes a birthday card in Korean, then checks it with LibreTranslate. The language models were downloaded once. The Core does the translation.
+- **Text** Yuna writes a birthday card in Korean. She compares her greeting with an English translation in LibreTranslate on the Core, using downloaded models.
 - **[Link](../shared.md#libretranslate-3c04e287)** LibreTranslate
 - **[Text](../shared.md#alternative-to-google-translate-b2fab1a7)** alternative to Google Translate
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** Yuna has the page read aloud
-- **Text** Beside the low bookshelf, Yuna opens the family’s own ebooks in Koodo Reader and has it read the page aloud. The library lives on the Core.
+- **Text** Beside the low bookshelf, Yuna opens one of the family’s ebooks in Koodo Reader. She chooses a read-aloud voice and listens to the page.
 - **[Link](../shared.md#koodo-reader-d473d3e0)** Koodo Reader
 - **[Text](../shared.md#alternative-to-kindle-8c86e5ad)** alternative to Kindle
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
@@ -324,7 +324,7 @@
 - **[Link](../shared.md#next-family-540b4600)** Next family
 - **[Link](../shared.md#the-kamau-family-868c8943)** The Kamau family
 - **[H2](../shared.md#signoff-text)** UnCloud your life.
-- **Text** Your house manual, camera clips, code and read-aloud stories can sit on a Companion Core. Browse the Companion Hub store and pick your first apps.
+- **Text** Your house manual, camera clips, code and read-aloud stories can sit on a Companion Core. Explore Companion Core for your household.
 - **[Link](../shared.md#compare-alternatives)** Compare alternatives
 - **[Link](../shared.md#core-cta)** See Companion Core
 - **[Link](../shared.md#open-the-picture-at-full-size-f0d3b002)** Open the picture at full size
@@ -393,16 +393,16 @@
 - **aria-label** Watch this moment, A pool guide for guests
 - **[aria-label](../shared.md#hermes-on-companion-hub-opens-in-a-new-c80a0ba2)** Hermes on Companion Hub (opens in a new tab)
 - **[alt](../shared.md#hermes-logo-e05baf22)** Hermes logo
-- **aria-label** Watch this moment, Poppy drafts the reply
+- **aria-label** Watch this moment, A reply for the piano teacher
 - **[aria-label](../shared.md#papra-on-companion-hub-opens-in-a-new-b0a9af5e)** Papra on Companion Hub (opens in a new tab)
 - **[alt](../shared.md#papra-logo-e6533729)** Papra logo
-- **aria-label** Watch this moment, Minjung scans the mooring letter
+- **aria-label** Watch this moment, Minjung files the mooring letter
 - **[aria-label](../shared.md#baikal-on-companion-hub-opens-in-a-new-ed54b178)** Baikal on Companion Hub (opens in a new tab)
 - **[alt](../shared.md#baikal-logo-c4526032)** Baikal logo
 - **aria-label** Watch this moment, A new time for piano
 - **[aria-label](../shared.md#home-assistant-on-companion-hub-opens-47c23f25)** Home Assistant on Companion Hub (opens in a new tab)
 - **[alt](../shared.md#home-assistant-logo-71d79a32)** Home Assistant logo
-- **aria-label** Watch this moment, Minjung sets the pump timer
+- **aria-label** Watch this moment, Minjung plans the pump schedule
 - **[aria-label](../shared.md#open-a-larger-screenshot-home-assistan-6b0eecd4)** Open a larger screenshot, Home Assistant
 - **[alt](../shared.md#home-assistant-welcome-page-in-a-brows-7015ce42)** Home Assistant welcome page in a browser
 - **[aria-label](../shared.md#navidrome-on-companion-hub-opens-in-a-b5f550dc)** Navidrome on Companion Hub (opens in a new tab)
@@ -427,7 +427,7 @@
 - **aria-label** Watch this moment, Fewer ads on the home network
 - **[aria-label](../shared.md#duplicati-on-companion-hub-opens-in-a-977c6a23)** Duplicati on Companion Hub (opens in a new tab)
 - **[alt](../shared.md#duplicati-logo-7c27d534)** Duplicati logo
-- **aria-label** Watch this moment, Jiho backs up the manual
+- **aria-label** Watch this moment, Jiho plans the weekly backup
 - **[aria-label](../shared.md#frigate-on-companion-hub-opens-in-a-ne-935ac490)** Frigate on Companion Hub (opens in a new tab)
 - **[alt](../shared.md#frigate-logo-604f5db4)** Frigate logo
 - **aria-label** Watch this moment, Who moved the cushion?
@@ -438,7 +438,7 @@
 - **[alt](../shared.md#hermes-logo-e05baf22)** Hermes logo
 - **[aria-label](../shared.md#forgejo-on-companion-hub-opens-in-a-ne-d071d74c)** Forgejo on Companion Hub (opens in a new tab)
 - **[alt](../shared.md#forgejo-logo-80a39994)** Forgejo logo
-- **aria-label** Watch this moment, Linnet drafts the changelog
+- **aria-label** Watch this moment, The agent drafts the changelog
 - **[aria-label](../shared.md#open-webui-on-companion-hub-opens-in-a-2ee7c78b)** Open WebUI on Companion Hub (opens in a new tab)
 - **[alt](../shared.md#open-webui-logo-d631d0e3)** Open WebUI logo
 - **[aria-label](../shared.md#jupyterlab-on-companion-hub-opens-in-a-0a028d36)** JupyterLab on Companion Hub (opens in a new tab)

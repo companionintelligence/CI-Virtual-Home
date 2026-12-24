@@ -1,4 +1,4 @@
-# Aurora · 08 · Radicale
+# Aurora Villa · 08 · Radicale
 
 [Index](../README.md) · [Shared copy](../shared.md)
 
@@ -9,11 +9,11 @@ Alternative to Google Calendar · Shots garden-pool → garden-plants
 ## On screen
 
 - **Hook** ✎ Pool party rained out?
-- **Subject** ✎ Shared calendar
+- **Subject** ✎ Pool-party calendar
 - **Beat 1** ✎ Saturday
 - **Beat 2** ✎ Rain delay
 - **Beat 3** ✎ Sunday 2 PM
-- **Payoff** ✎ Sync the new date from home.
+- **Payoff** ✎ Sunday, 2 PM. Mats’s calendar apps sync the change.
 - **[Button](../shared.md#explore-server-on-a-stick-2856291b)** Explore Server on a Stick
 
 https://ci.computer/store/p/server-on-a-stick
@@ -21,8 +21,8 @@ https://ci.computer/store/p/server-on-a-stick
 ## Voiceover
 
 - **0.63s** ✎ Rain on Saturday.
-- **2.54s** ✎ They switched from Google Calendar to Radicale.
-- **5.98s** ✎ One change at home. Both phones say Sunday.
+- **2.54s** ✎ Mats tries Radicale for the pool-party calendar.
+- **5.98s** ✎ His Google Calendar alternative syncs Sunday’s new time.
 - **[9.49s](../shared.md#signoff-text)** UnCloud your life.
 
 ## Sound captions
@@ -35,7 +35,7 @@ https://ci.computer/store/p/server-on-a-stick
 Draft for a cut with synthetic narration. Check the destination and voice credit against the final video.
 
 - **Post** Pool party rained out?
-- **Post** ✎ Saturday’s a washout. The family moved their shared calendar from Google Calendar to Radicale. One edit at home puts Sunday at two on both phones.
+- **Post** ✎ Rain has other plans for Saturday. Mats tries Radicale, a Google Calendar alternative, for the pool-party calendar and moves it to Sunday at 2 PM. His configured calendar apps sync the change; the couple’s usual diary stays in Baikal.
 - **[Post](../shared.md#companion-hub-lists-the-app-at-0-other-520cfa0a)** Companion Hub lists the app at $0. Other costs can apply. Check the privacy label.
 - **[Post](../shared.md#uncloud-your-life-compare-alternatives-9f5b6814)** UnCloud your life. Compare alternatives https://hub.ci.computer/store?category=alternatives
 - **Post** Try the interactive scene https://homes.ci.computer/s/radicale

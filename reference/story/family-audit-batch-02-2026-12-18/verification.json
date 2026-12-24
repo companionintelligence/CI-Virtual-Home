@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-18",
+  "scope": {
+    "tourStops": 127,
+    "derivedSceneScripts": 50,
+    "characterAds": 19,
+    "filmPlans": 5,
+    "independentUncloudSeriesMastersForTheseHomes": 0,
+    "legacyLocalRenderedCharacterAds": 4,
+    "freshTourScreenshotFrames": 338,
+    "notes": "Tour snapshots and available detail-panel interactions captured on desktop/mobile. Existing videos are stale references; derived plans are not independent 18-second episodes or newly rendered masters."
+  },
+  "sourceFilesUnchanged": true,
+  "sourceFilesVerified": 20,
+  "storyValidator": {
+    "passed": true,
+    "errors": 0,
+    "reviews": 0,
+    "warnings": 0
+  },
+  "stopVerdicts": {
+    "Keep": 82,
+    "Revise": 33,
+    "Verify": 12
+  },
+  "sceneScriptVerdicts": {
+    "Verify": 4,
+    "Keep": 34,
+    "Revise": 12
+  },
+  "characterAdVerdicts": {
+    "Revise": 5,
+    "Keep": 10,
+    "Verify": 4
+  },
+  "familyFindings": 39,
+  "sharedFindings": 5,
+  "productionCopyRewritten": false,
+  "newVideoOrVoiceoverRenders": false,
+  "cloudflareDeployed": false,
+  "desktopPacket": "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18"
+}

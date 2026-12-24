@@ -3,9 +3,10 @@ import { el } from './popup.js';
 
 // Fictional, in-memory records. Never persist or submit visitors' searches.
 const receipts = [
-  { date: '18 Oct 2026', title: 'Piano tuning', detail: 'Grand piano · Annual service', total: '$185' },
-  { date: '12 Sep 2025', title: 'Piano tuning', detail: 'Grand piano · Pitch correction', total: '$210' },
-  { date: '21 May 2025', title: 'Bench repair', detail: 'Piano bench · Hinge replacement', total: '$65' },
+  { date: '18 Oct 2026', title: 'Piano tuning', firm: 'Brightwater Piano Service', detail: 'Grand piano · Annual service', total: '$185' },
+  { date: '12 Sep 2025', title: 'Piano tuning', firm: 'Wrenfield Piano Care', detail: 'Grand piano · Pitch correction', total: '$210' },
+  { date: '03 Apr 2024', title: 'Piano tuning', firm: 'Wrenfield Piano Care', detail: 'Grand piano · Annual service', total: '$170' },
+  { date: '21 May 2025', title: 'Bench repair', firm: 'Wrenfield Piano Care', detail: 'Piano bench · Hinge replacement', total: '$65' },
 ];
 type Receipt = typeof receipts[number];
 
@@ -24,14 +25,18 @@ function paper(receipt?: Receipt) {
     c.font = '32px sans-serif';
     c.fillText(receipt.title, 24, 158);
     c.font = 'bold 48px sans-serif';
-    c.fillText(receipt.date, 24, 250);
+    c.fillText(receipt.date, 24, 242);
     c.strokeStyle = '#b34832';
     c.lineWidth = 5;
-    c.beginPath(); c.ellipse(184, 234, 170, 49, -.06, 0, 2 * Math.PI); c.stroke();
+    c.beginPath(); c.ellipse(184, 228, 170, 49, -.06, 0, 2 * Math.PI); c.stroke();
+    c.font = '22px sans-serif';
+    c.fillText(receipt.firm, 24, 306);
+    c.fillText(receipt.detail.split(' · ')[1], 24, 347);
+    c.font = '20px sans-serif';
+    c.fillText('FAMILY HUB · SAMPLE', 24, 389);
+    c.fillRect(24, 416, 336, 2);
     c.font = '28px sans-serif';
-    c.fillText(receipt.detail.split(' · ')[1], 24, 360);
-    c.fillRect(24, 394, 336, 2);
-    c.fillText('Paid  ' + receipt.total, 24, 456);
+    c.fillText('Paid  ' + receipt.total, 24, 467);
   } else {
     for (let page = 0; page < 2; page++) {
       const x = 30 + page * 384;
@@ -134,6 +139,7 @@ export function receiptsDemo(ctx: DemoContext): Demo {
   if (signal.aborted) return { dispose() {} };
   const piano = mountPiano(ctx);
   const panel = el('div', 'demo-receipts');
+  const path = el('p', 'receipt-path', 'John’s phone · Family Hub → Paperless-ngx');
   const row = el('div', 'receipt-query');
   const input = el('input');
   input.type = 'search';
@@ -147,11 +153,11 @@ export function receiptsDemo(ctx: DemoContext): Demo {
   const clear = el('button', '', 'Clear');
   example.type = bench.type = clear.type = 'button';
   const results = el('div');
-  const hint = el('p', '', 'When was the piano last tuned?');
+  const hint = el('p', '', 'Who last tuned Jean’s piano?');
   const options = el('div', 'receipt-options');
   options.append(bench, clear);
   row.append(input, example);
-  panel.append(hint, row, results, options);
+  panel.append(path, hint, row, results, options);
   body.append(panel);
 
   function search() {
@@ -162,25 +168,25 @@ export function receiptsDemo(ctx: DemoContext): Demo {
     }) : [];
     results.replaceChildren();
     piano?.show(matches[0]);
-    if (!terms[0]) { hint.textContent = 'When was the piano last tuned?'; status(''); return; }
+    if (!terms[0]) { hint.textContent = 'Who last tuned Jean’s piano?'; status(''); return; }
     for (const receipt of matches) {
       const result = el('details');
       const title = el('summary');
-      title.append(el('strong', '', receipt.title), el('time', '', receipt.date));
-      result.append(title, el('p', '', receipt.detail + ' · Paid ' + receipt.total));
+      title.append(el('strong', '', receipt.title), el('span', 'receipt-firm', receipt.firm), el('time', '', receipt.date));
+      result.append(title, el('p', '', receipt.firm + ' · ' + receipt.detail + ' · Paid ' + receipt.total));
       result.ontoggle = () => {
         if (!result.isConnected) return;
         if (result.open) {
           for (const other of results.querySelectorAll('details')) if (other !== result) other.open = false;
           piano?.show(receipt);
-          status(receipt.title + ', ' + receipt.date + '. Paid ' + receipt.total + '.');
+          status(receipt.title + ', ' + receipt.date + '. ' + receipt.firm + '.');
         } else if (!results.querySelector('details[open]')) piano?.show(matches[0]);
       };
       results.append(result);
     }
     const n = matches.length;
     hint.textContent = n ? n + (n === 1 ? ' sample receipt' : ' sample receipts') + ' · Latest first' : 'No matches. Try “tuning” or “bench”.';
-    status(hint.textContent + (n ? '. Latest, ' + matches[0].date + '.' : ''));
+    status(hint.textContent + (n ? '. Three tuner invoices are together on the family Core.' : ''));
   }
   input.oninput = search;
   example.onclick = () => { input.value = 'tuning'; search(); };

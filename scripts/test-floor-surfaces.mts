@@ -99,6 +99,21 @@ assert.equal(build(spec, upper)(1.1, 1.6)[0].point.y.toFixed(3), '2.700');
   const plate = new THREE.Mesh(new THREE.BoxGeometry(1, 0.025, 0.2), mat);
   plate.position.y = 0.0125; threshold.add(plate);
   const original = m.geometry, plateGeometry = plate.geometry;
+  // The bootstrap enriches meshes before joining them. Both cached variants must retain the shader
+  // inputs, including attributes on newly split vertices; restoring a bare variant caused HDR NaNs.
+  const uv = original.attributes.uv;
+  original.setAttribute('surfaceUv', new THREE.BufferAttribute(new Float32Array(uv.array), 2));
+  const tangents = new Float32Array(original.attributes.position.count * 4);
+  for (let i = 0; i < tangents.length; i += 4) { tangents[i] = 1; tangents[i + 3] = 1; }
+  original.setAttribute('surfaceTangent', new THREE.BufferAttribute(tangents, 4));
+  const enriched = geometry => {
+    for (const name of ['uv', 'normal', 'surfaceUv', 'surfaceTangent']) {
+      const a = geometry.attributes[name];
+      assert(a, `variant lost ${name}`);
+      assert.equal(a.count, geometry.attributes.position.count, `${name} is missing split vertices`);
+      assert(Array.from(a.array).every(Number.isFinite), `${name} contains non-finite values`);
+    }
+  };
   scene.add(slab, landing, threshold);
   const sync = joinFloorSurfaces(THREE, scene.children);
   const contact = (x, z) => {
@@ -107,12 +122,20 @@ assert.equal(build(spec, upper)(1.1, 1.6)[0].point.y.toFixed(3), '2.700');
   };
   assert(contact(-0.4, 0.3) && contact(0.4, 0.03) && !contact(0.4, 0.3));
   assert.equal(m.geometry.attributes.uv.count, m.geometry.attributes.position.count);
+  enriched(m.geometry);
   assert.equal(plate.geometry, plateGeometry);
   slab.visible = false; sync();
   assert.equal(m.geometry, original);
+  enriched(m.geometry);
   assert(contact(0.4, 0.3));
   slab.visible = true; sync();
   assert(!contact(0.4, 0.3));
+  enriched(m.geometry);
+  threshold.scale.y = 0.3;
+  landing.scale.y = 0.3; sync();
+  assert.equal(m.geometry, original); enriched(m.geometry);
+  landing.scale.y = 1; sync();
+  assert.notEqual(m.geometry, original); enriched(m.geometry);
   let disposed = false;
   original.addEventListener('dispose', () => { disposed = true; });
   scene.remove(slab);

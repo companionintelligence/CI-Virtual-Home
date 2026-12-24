@@ -8,7 +8,7 @@
     "tagline": "One Companion Core, one kitchen whiteboard, and two teens sharing a room.",
     "household": "older-kids",
     "business": true,
-    "story": "Sally runs a small consultancy from the craft room, and John writes software at the garage workbench. Steve claims the den downstairs, and Jean studies at the desk in the room she shares with him. One Companion Core stands in the kitchen, beside the whiteboard.",
+    "story": "Sally runs her consultancy from the craft room. John writes software and builds shelves in the garage. The teens share a bedroom and a desk. Steve listens through headphones while Jean studies and looks ahead to Friday's recital. One Companion Core stands beside the kitchen whiteboard.",
     "address": {
       "line": "18 Fieldfare Lane",
       "place": "Merrow Ford"
@@ -53,12 +53,12 @@
       {
         "at": "midday",
         "beat": "kitchen-board",
-        "line": "At lunch the family reads the week off the whiteboard."
+        "line": "At lunch, the whiteboard holds dinners, appointments and Friday's recital."
       },
       {
         "at": "afternoon",
         "beat": "office-invoice",
-        "line": "The month's invoices go out before the weekend."
+        "line": "Sally checks the month's invoices before the weekend."
       },
       {
         "at": "after-school",
@@ -68,7 +68,7 @@
       {
         "at": "after-school",
         "beat": "den-steam",
-        "line": "Steve starts a session in the den."
+        "line": "Steve tries a game on the den TV."
       },
       {
         "at": "weekend",
@@ -78,7 +78,7 @@
       {
         "at": "weekend",
         "beat": "garden-lavender",
-        "line": "Jean takes the August picture from the stepping stone."
+        "line": "Each August, Jean returns to the same stepping stone for her photo."
       }
     ]
   },
@@ -92,20 +92,14 @@
       "colour": "chart-1",
       "archetype": "organiser",
       "companion": {
-        "name": "Juniper",
         "runtime": "Hermes",
         "job": "Drafts replies and proposals for Sally's clients from the context she connected.",
-        "personality": [
-          "calm",
-          "careful",
-          "brisk"
-        ],
         "voice": "v-clear-f",
         "memory": true,
         "limits": "Drafts only. Sally reads and sends every message."
       },
       "profile": {
-        "bio": "Sally runs a small consultancy from the craft room. Her call notes, client sign-ins and invoices sit on the Core, and Juniper drafts replies that she reads before she sends them."
+        "bio": "Sally runs her consultancy from the craft room. She keeps client notes, sign-ins and invoices together and checks the agent's drafts before sending replies."
       }
     },
     {
@@ -117,20 +111,14 @@
       "colour": "chart-2",
       "archetype": "builder",
       "companion": {
-        "name": "Quill",
         "runtime": "OpenClaw",
         "job": "Opens supplier order forms and fills in the details John typed.",
-        "personality": [
-          "dry",
-          "patient",
-          "exact"
-        ],
         "voice": "v-deep-m",
         "memory": false,
         "limits": "One form at a time. John reads each field and sends it himself."
       },
       "profile": {
-        "bio": "John writes software and builds shelves in the garage. His code sits in Gitea on the Core, and Quill fills in the order forms that he checks and sends himself."
+        "bio": "John writes software and builds shelves in the garage. His code sits in Gitea on the Core. The agent fills in supplier forms; John checks every field and sends each order himself."
       }
     },
     {
@@ -154,7 +142,7 @@
       "colour": "chart-4",
       "archetype": "learner",
       "profile": {
-        "bio": "Jean studies at the desk she shares with her brother. She keeps a note for every French test, draws her maths in a browser and reads her set text, with tools that each do one job on the Core."
+        "bio": "Jean teaches piano after school and performs at local events. Friday's recital is coming up. At the shared desk, she studies French, draws diagrams and reads her set text. Computing club and her annual lavender photos give her other things to explore."
       }
     }
   ],
@@ -319,8 +307,8 @@
       },
       "popup": {
         "kind": "phone",
-        "title": "Sally and John choose their agents",
-        "body": "In the Companion Hub store, Sally picks Hermes and John picks OpenClaw. Companion Memory comes along, with Yuvomi, Joplin Server and Gitea. Then they walk away.",
+        "title": "Agents and apps for the week",
+        "body": "Hermes and OpenClaw are picked in Companion Hub, alongside Companion Memory, Yuvomi, Joplin Server and Gitea. Installation starts while the family gets on with the day.",
         "note": "Installing apps uses the internet.",
         "phone": {
           "header": "Companion Hub",
@@ -352,8 +340,8 @@
         "framing": "medium"
       },
       "popup": {
-        "title": "Juniper says hello",
-        "body": "Sally messages the agent she named Juniper. The reply comes from the Core, a floor above her craft room.",
+        "title": "Sally sends her first message",
+        "body": "Sally messages the agent from her craft room. The reply comes from the kitchen Core, one floor above.",
         "chips": [
           "Hermes"
         ],
@@ -361,16 +349,16 @@
       },
       "say": {
         "speaker": "sally",
-        "text": "Hello, Sally. I am Juniper. What should we start with?"
+        "text": "Hello, Sally. What should we start with?"
       },
       "film": true,
       "detail": {
         "before": "Without an agent, Sally wrote every reply and reminder herself, one app at a time.",
-        "after": "Juniper runs in a sandbox on the Core and replies through the messaging app Sally picked. Those messages travel through that chat service.",
+        "after": "The agent runs in a sandbox on the Core and replies through Sally's chosen messaging app. Messages travel through that service.",
         "steps": [
           "Pick Hermes in the Companion Hub store",
-          "Give the agent a name",
-          "Send it a first message"
+          "Choose the messaging app",
+          "Send the first message"
         ],
         "fact": "Hermes runs in its own sandbox on your Core and talks to you through the messaging platform you pick."
       }
@@ -403,7 +391,7 @@
       },
       "popup": {
         "title": "Thursday disappears from the whiteboard",
-        "body": "A sleeve wipes Thursday off the kitchen whiteboard. The family checks Yuvomi for the dental appointment and dinner plans.",
+        "body": "A sleeve wipes Thursday off the whiteboard. The family checks Yuvomi for the dental appointment and dinner plans.",
         "chips": [
           "Yuvomi"
         ]
@@ -411,10 +399,10 @@
       "film": true,
       "detail": {
         "before": "The week lived on the whiteboard and, copied by hand, in a calendar service on each phone. When they disagreed, nobody knew which was right.",
-        "after": "Yuvomi keeps the calendar, tasks, shopping and meals in a database on the Core. The whiteboard stays on the wall as the copy everyone reads.",
+        "after": "Yuvomi keeps appointments, dinners and Friday's recital on the Core. The whiteboard remains the handwritten copy the family reads together.",
         "steps": [
           "Copy Sunday's whiteboard into Yuvomi",
-          "Add the dinners and the shopping list",
+          "Add dinners, shopping and Friday's recital",
           "Read Thursday back when the board is wiped"
         ],
         "fact": "Yuvomi is a family planner with a shared calendar, tasks, shopping, meals and notes, stored in SQLite on your Core."
@@ -529,7 +517,7 @@
         ]
       },
       "service": "nextdns",
-      "capability": "block ads, trackers and bad domains for every device on your network at the DNS level",
+      "capability": "filter DNS requests for devices configured to use your network's filter",
       "anchor": {
         "role": "couch",
         "room": "living",
@@ -542,7 +530,7 @@
       },
       "popup": {
         "title": "Jean’s vocabulary site reopens",
-        "body": "Jean settles on the sofa to study, but her vocabulary site won’t load. John adds it to the Pi-hole allow list. The page opens.",
+        "body": "Jean's vocabulary site won't load on the sofa. John checks Pi-hole's blocked domains, allows the vocabulary site and reloads. The page opens.",
         "chips": [
           "Pi-hole",
           "alternative to NextDNS"
@@ -551,13 +539,13 @@
       },
       "detail": {
         "before": "NextDNS answered the house's DNS lookups, and the allow list lived in its settings.",
-        "after": "Pi-hole answers the house's DNS on the Core. John keeps the allow list there and adds a site when the family needs a page back.",
+        "after": "Pi-hole answers lookups from devices configured to use it. John checks the blocked domains before allowing the vocabulary site.",
         "steps": [
           "Find the blocked site",
           "Add it to the allow list",
           "Reload the page on the sofa"
         ],
-        "fact": "Pi-hole blocks ads, trackers and bad domains for every device on your network at the DNS level."
+        "fact": "Pi-hole filters DNS requests for devices configured to use it. Unblocked lookups still go to the chosen DNS provider."
       }
     },
     {
@@ -573,7 +561,7 @@
         ]
       },
       "service": "spotify",
-      "capability": "stream your own music collection to any device",
+      "capability": "stream your own music files to compatible devices",
       "anchor": {
         "role": "bed",
         "room": "kids",
@@ -593,7 +581,7 @@
       },
       "popup": {
         "title": "Headphones on, the shared room quiet",
-        "body": "Steve streams the albums the family owns from the Core to his phone. His headphones keep the room quiet for Jean. Navidrome plays only the files the family holds.",
+        "body": "Steve streams the family's own albums from the Core to his phone with Navidrome. Headphones keep the shared room quiet for Jean.",
         "chips": [
           "Navidrome",
           "alternative to Spotify"
@@ -607,7 +595,7 @@
           "Pick a folder of the family's music",
           "Put the headphones on"
         ],
-        "fact": "Navidrome streams your own music collection to any device."
+        "fact": "Navidrome streams your own music collection to compatible devices."
       }
     },
     {
@@ -642,7 +630,7 @@
       },
       "popup": {
         "title": "Too big for the family chat",
-        "body": "Jean needs the concert video on her school laptop. At the desk, Steve sends it from his phone with PairDrop over the home Wi-Fi.",
+        "body": "Jean needs an earlier concert recording on her school laptop. At their desk, Steve sends it from his phone through PairDrop over the home Wi-Fi.",
         "chips": [
           "PairDrop",
           "alternative to AirDrop"
@@ -650,11 +638,11 @@
       },
       "detail": {
         "before": "Steve's phone and Jean's school laptop are different makes, so a video too big for the family chat went by cable.",
-        "after": "PairDrop sends the file straight from Steve's phone to Jean's laptop over the home Wi-Fi, with no chat app between.",
+        "after": "PairDrop sends the earlier concert video from Steve's phone to Jean's laptop over home Wi-Fi. Jean checks the sending device and accepts the transfer.",
         "steps": [
-          "Open PairDrop on the phone and the laptop",
-          "Choose the laptop from the phone",
-          "Send the video across the room"
+          "Open PairDrop on both devices",
+          "Choose Jean's laptop from Steve's phone",
+          "Accept the video on Jean's laptop"
         ],
         "fact": "PairDrop sends files between phones and laptops on the same Wi-Fi."
       }
@@ -691,7 +679,7 @@
       },
       "popup": {
         "title": "The shared room, drawn to scale",
-        "body": "Jean usually draws diagrams in Lucidchart. Today she opens draw.io from the Core and draws her bedroom to scale. Will the shelf fit?",
+        "body": "Jean measures the beds, desk and shelf. She draws the shared room to scale in draw.io. Will the shelf fit?",
         "chips": [
           "draw.io",
           "alternative to Lucidchart"
@@ -753,7 +741,7 @@
           "Read three entries",
           "Copy the names onto a card for John"
         ],
-        "fact": "Spellbook is a searchable catalog of local-AI and self-hosting tools."
+        "fact": "Spellbook is a searchable catalog of local-AI and self-hosting tools. Following a project link opens an outside site."
       }
     },
     {
@@ -799,17 +787,17 @@
           "Koodo Reader",
           "alternative to Apple Books"
         ],
-        "note": "It opens the family's own ebook files."
+        "note": "It opens the family's own ebook files. Core storage needs a local data source."
       },
       "detail": {
         "before": "Jean read her set texts in Apple Books, with her notes kept in that app.",
-        "after": "Koodo Reader opens the school's file in a browser, from a library on the Core. Jean highlights the lines she wants in the same app.",
+        "after": "Koodo Reader opens the school's file in Jean's browser. With a local data source configured, her library can be saved on the Core.",
         "steps": [
-          "Put the school's file in the library",
-          "Open it in Koodo Reader",
-          "Highlight the lines she wants"
+          "Open the school's ebook file",
+          "Highlight the lines for class",
+          "Keep a separate copy of the original"
         ],
-        "fact": "Koodo Reader reads ebooks in your browser, with notes, highlights and text-to-speech, and keeps the library on your Core."
+        "fact": "Koodo Reader opens ebook files with notes and highlights. A configured local data source is needed to save the library on the Core."
       }
     },
     {
@@ -844,22 +832,22 @@
       },
       "popup": {
         "title": "Last week's calls, this week's list",
-        "body": "Sally has moved four years of client notes into Joplin Server on the Core. At the standing desk on Monday, she turns Friday's calls into the week's to-do list.",
+        "body": "On Monday, Sally turns Friday's client calls into to-dos in the Joplin client. Joplin Server on the Core can sync her laptop and phone.",
         "chips": [
           "Joplin Server",
           "alternative to Evernote"
         ],
-        "note": "Joplin Server is the server. The Joplin apps are separate."
+        "note": "Joplin Server is the server. The Joplin apps are separate. Check business-use licensing."
       },
       "detail": {
-        "before": "Four years of call notes sat in Evernote, one notebook per client, and the to-do list lived somewhere else.",
-        "after": "Joplin Server syncs the notes and the to-do list between her laptop and her phone, through the server on the Core.",
+        "before": "Four years of call notes sat in Evernote, one notebook per client. The to-do list lived somewhere else.",
+        "after": "With suitable business licensing, Joplin Server can sync Sally's client notes through the Core. A commercial licence may cost extra.",
         "steps": [
-          "Open Friday's call notes",
+          "Open Friday's notes in the Joplin client",
           "Turn each action into a to-do",
-          "Check the list on her phone"
+          "Sync and check the list on her phone"
         ],
-        "fact": "Joplin Server lets you take notes and keep to-dos that sync across your devices through your own server."
+        "fact": "Joplin Server syncs notes and to-dos between separately installed Joplin clients."
       }
     },
     {
@@ -874,7 +862,7 @@
         "id": "ci-memory",
         "replaces": []
       },
-      "capability": "keeps your digital life on your own disk and gives your agents individual context",
+      "capability": "give the agent context from the data you choose to connect",
       "anchor": {
         "role": "desk",
         "room": "office",
@@ -892,8 +880,8 @@
         "side": "left"
       },
       "popup": {
-        "title": "Juniper drafts the renewal, Sally checks",
-        "body": "Juniper drafts a renewal reply from last spring's thread, which Sally connected to Companion Memory. Sally checks the figures, then sends it herself.",
+        "title": "Sally checks the renewal draft",
+        "body": "Sally connects last spring's thread to Companion Memory. She checks the agent's renewal draft and sends it herself.",
         "chips": [
           "Companion Memory"
         ],
@@ -902,13 +890,13 @@
       "film": true,
       "detail": {
         "before": "A renewal reply meant digging out last spring's thread and rebuilding the figures by hand.",
-        "after": "Juniper drafts the reply on the Core from the thread Sally connected in Companion Memory. She checks every figure, then sends it herself.",
+        "after": "The agent drafts a renewal reply from the thread Sally connected in Companion Memory. Sally checks every figure against that thread before sending.",
         "steps": [
-          "Ask Juniper for the renewal reply",
-          "Check each figure against the thread",
+          "Ask the agent for a renewal draft",
+          "Check each figure against the connected thread",
           "Send the reply herself"
         ],
-        "fact": "Companion Memory keeps your digital life on your disk, so your agents know your context."
+        "fact": "Companion Memory gives agents context from data you choose to connect."
       }
     },
     {
@@ -1005,11 +993,12 @@
       },
       "detail": {
         "before": "Invoices were built in FreshBooks, and the client list and every past quote lived there too.",
-        "after": "Invoice Ninja holds the clients, quotes, invoices and tracked time on the Core. Sally builds the month's invoices from what is already there.",
+        "after": "Invoice Ninja keeps clients, quotes, invoices and tracked time on the Core. Sally checks the invoice and exports a copy for backup.",
         "steps": [
           "Open the client in Invoice Ninja",
           "Add the month's tracked hours",
-          "Send the invoice"
+          "Check the quoted rate and send the invoice",
+          "Export an invoice copy for backup"
         ],
         "fact": "Invoice Ninja sends invoices and quotes and tracks expenses and time."
       }
@@ -1045,8 +1034,8 @@
         "side": "auto"
       },
       "popup": {
-        "title": "The mailing list stays at home",
-        "body": "Sally writes the practice's quarterly newsletter in Listmonk, and the subscriber list sits on the Core. Sending still goes through an outside mail provider.",
+        "title": "The practice's quarterly newsletter",
+        "body": "Sally writes and checks the practice's quarterly newsletter in Listmonk. The subscriber list stays on the Core; an outside mail provider sends the issue.",
         "chips": [
           "Listmonk",
           "alternative to Mailchimp"
@@ -1058,7 +1047,7 @@
         "after": "Listmonk holds the subscriber list and the drafts on the Core. An outside mail provider sends each issue.",
         "steps": [
           "Write the issue in Listmonk",
-          "Check the subscriber list",
+          "Check the issue and subscriber list",
           "Send it through the mail provider"
         ],
         "fact": "Listmonk writes and sends newsletters to your own mailing list."
@@ -1135,8 +1124,8 @@
         "side": "left"
       },
       "popup": {
-        "title": "John pushes the shelf-jig branch",
-        "body": "Before leaving the garage, John pushes his shelf-jig branch to Gitea. The Core holds the code, issues and pull requests.",
+        "title": "John saves the shelf-jig code",
+        "body": "John pushes his shelf-jig code to Gitea before leaving the garage. His issues and pull requests stay beside it.",
         "chips": [
           "Gitea",
           "alternative to GitHub"
@@ -1183,7 +1172,7 @@
       },
       "popup": {
         "title": "Brackets for the new shelves",
-        "body": "While the washing machine runs, Quill fills in the supplier's form for shelf brackets. John checks each field and sends the order himself.",
+        "body": "While the washing machine runs, the agent fills in the supplier's form for shelf brackets. John checks every field and sends the order himself.",
         "chips": [
           "OpenClaw"
         ],
@@ -1195,10 +1184,10 @@
       },
       "detail": {
         "before": "Ordering hardware meant typing the same details into a supplier's form, field by field.",
-        "after": "Quill opens the supplier's page in its browser and fills in the form from what John typed. John reads every field and sends it himself.",
+        "after": "The agent opens the supplier's page and fills in the form from John's instructions. John checks every field and sends the order himself.",
         "steps": [
           "Type what he needs",
-          "Let Quill fill in the form",
+          "Let the agent fill in the form",
           "Read every field, then send it"
         ],
         "fact": "OpenClaw is an agent with browser automation and tool use, running in a sandboxed app on your Core."
@@ -1217,7 +1206,7 @@
         ]
       },
       "service": "carbonite",
-      "capability": "back up your files with encryption before they leave your Core",
+      "capability": "back up accessible files to a chosen destination, with encryption enabled for the backup",
       "anchor": {
         "role": "bicycle",
         "fallback": [
@@ -1234,21 +1223,23 @@
       },
       "popup": {
         "title": "A second copy of the invoices",
-        "body": "John backs up Sally’s invoice folder with Duplicati. He checks the copy before returning the labelled drive to the garage.",
+        "body": "John plans a Duplicati backup of Sally's exported invoice files to a local drive. Once set up, he can check a restored file before storing the drive.",
         "chips": [
           "Duplicati",
           "alternative to Carbonite"
-        ]
+        ],
+        "note": "File and drive access must be configured. Enable encryption before backing up."
       },
       "detail": {
         "before": "The practice kept its second copy of the invoices in a Carbonite account.",
-        "after": "Duplicati encrypts the practice’s invoice files as it backs them up from the Core to a local drive. John keeps the drive downstairs.",
+        "after": "With file and drive access configured, Duplicati can encrypt the exported invoices for backup. John can restore a sample file before putting the drive away.",
         "steps": [
-          "Plug the labelled drive into the Core",
-          "Back up the invoice folder in Duplicati",
-          "Check the backup before putting the drive away"
+          "Configure access to the exported invoices and local drive",
+          "Enable encryption for this backup",
+          "Run the backup, then restore a sample file",
+          "Check the file before storing the drive downstairs"
         ],
-        "fact": "Duplicati backs up your files with encryption before they leave your Core."
+        "fact": "Duplicati can back up accessible files to a configured local drive, with encryption enabled for the backup."
       }
     },
     {
@@ -1282,7 +1273,7 @@
       },
       "popup": {
         "title": "Steve plays on the den TV",
-        "body": "Steve signs into his Valve account. Steam Headless runs his game on the kitchen Core. He plays in the browser on the den TV.",
+        "body": "Steve signs into his Valve account to try Steam Headless on the den TV's browser. Game compatibility depends on the Core's graphics.",
         "chips": [
           "Steam Headless",
           "alternative to GeForce Now"
@@ -1292,13 +1283,13 @@
       "film": true,
       "detail": {
         "before": "Steve played his Steam library through GeForce Now, with the session running somewhere else.",
-        "after": "Steam Headless runs Steam on the Core. The session shows in a browser on the den TV, and Valve still keeps the account and the library.",
+        "after": "Steam Headless can run a compatible game on the Core for a supported TV browser. Valve keeps the account and library.",
         "steps": [
           "Sign in with the Valve account",
-          "Open the session in the TV's browser",
-          "Pick a game from the library"
+          "Check the game's requirements against the Core",
+          "Try the session in a supported TV browser"
         ],
-        "fact": "Steam Headless runs Steam on your Core and plays it in a browser on a screen in the house."
+        "fact": "Steam Headless supports home-network browser streaming. Game and browser compatibility depend on the configured hardware."
       }
     },
     {
@@ -1362,7 +1353,7 @@
         ]
       },
       "service": "icloud-photos",
-      "capability": "browse and share your photo library, with automatic tagging, without uploading it anywhere",
+      "capability": "browse and tag photos in your configured local library",
       "anchor": {
         "role": "garden",
         "nth": 1
@@ -1373,7 +1364,7 @@
       },
       "popup": {
         "title": "Three summers of lavender",
-        "body": "Every August, Jean photographs the lavender from the same stepping stone. In PhotoPrism, she compares three summers of pictures from the family library.",
+        "body": "Every August, Jean photographs the lavender from the same stepping stone. In PhotoPrism, she looks through the family library's pictures from three summers.",
         "chips": [
           "PhotoPrism",
           "alternative to iCloud Photos"
@@ -1382,13 +1373,13 @@
       },
       "detail": {
         "before": "The lavender pictures sat in iCloud Photos among everything else, and nobody had lined the summers up.",
-        "after": "PhotoPrism browses the family library on the Core, so Jean can set the three Augusts next to each other.",
+        "after": "PhotoPrism browses the family's local library. Jean finds each August's lavender photos and looks for changes between summers.",
         "steps": [
           "Take the August picture from the stepping stone",
           "Add it to the family library",
-          "Set the three summers side by side"
+          "Browse the three summers of lavender photos"
         ],
-        "fact": "PhotoPrism browses and shares your photo library, with automatic tagging, without uploading it anywhere."
+        "fact": "PhotoPrism browses and tags a configured local photo library. Optional services, such as place-name lookup, can use the internet."
       }
     },
     {
@@ -1406,22 +1397,24 @@
       },
       "popup": {
         "title": "Upstairs by the whiteboard",
-        "body": "The kitchen Core holds the family calendar and John’s code. Downstairs, Steve uses it for games."
+        "body": "Sally's work, John's code, Jean's studies and Steve's games share the Core. Friday's recital is on the family calendar."
       },
       "film": true
     }
   ],
   "closing": {
-    "body": "Your family's week, notes and homework can live on a Companion Core. Browse the Companion Hub store and pick your first apps.",
+    "body": "Bring your family's week, work and school notes together. See Companion Core and choose where to begin.",
     "cta": {
       "label": "See Companion Core",
       "url": "https://ci.computer/core"
     }
   },
   "notes": [
-    "Told in the v3 shape: 17 of 21 room beats are pair beats naming a service from content/story/services.json; the four pair-less ones are the Yuvomi whiteboard twin, Spellbook, the Companion Memory draft and Quill's order form.",
-    "Age rule 16: Jean (14) and Steve (16) use no chat model or agent in their own beats; Juniper and Quill work only for Sally and John, who approve every result.",
-    "Honest edges carried: Steam needs a Valve account; Pi-hole forwards unblocked lookups to the family's DNS provider; Listmonk sends through an outside mail provider; a photo library is not a backup, so John copies to a local drive.",
-    "Apps chosen to stay clear of the other two Brennan tours: only Yuvomi, Code Server, Steam Headless and the first-party agents are shared, as the cast plan assigns them."
+    "The same Sally, John, Steve and Jean family appears in an alternate setting. Jean teaches piano and prepares for Friday's recital; no piano activity is staged in this home.",
+    "The week combines work, school and leisure snapshots. The concert file is an earlier recording; the August photos are an annual habit.",
+    "Jean (14) and Steve (16) use no chat model or agent in their own beats. The agents work for Sally and John, who check and send the results themselves.",
+    "Duplicati's file and drive access, encryption and restore remain setup checks. Koodo Reader's Core storage needs a local data source. Joplin Server business-use permission remains unverified.",
+    "Steam's account and graphics caveat stays in popup.note. The renderer already carries it; the parent corrects the review export and regenerates the derived plans.",
+    "Existing apps, comparisons, scene anchors and film selections are retained. The kitchen whiteboard remains a handwritten copy."
   ]
 }

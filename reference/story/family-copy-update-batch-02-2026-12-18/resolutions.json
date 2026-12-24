@@ -1,0 +1,783 @@
+[
+  {
+    "family": "brennan-hollin",
+    "id": "brennan-hollin-01",
+    "status": "copy-updated",
+    "change": "Removed both companion name/personality fields and all personal helper references from biographies, setup, greeting, client follow-ups and issue preparation. Human/product names, functional runtime/voice/memory and all existing IDs remain. Parent will derive updated ads and film captions from this source.",
+    "evidence": [
+      "members[0].companion",
+      "members[1].companion",
+      "members[0].profile.bio",
+      "members[1].profile.bio",
+      "beats[4].popup.body",
+      "beats[5].popup.title",
+      "beats[5].popup.body",
+      "beats[5].detail",
+      "beats[5].say.text",
+      "beats[13].popup.body",
+      "beats[18].popup.body",
+      "notes"
+    ]
+  },
+  {
+    "family": "brennan-hollin",
+    "id": "brennan-hollin-02",
+    "status": "copy-updated",
+    "change": "Jean’s biography now retains her established piano teaching, local performing and Friday recital alongside studying, design, notes and quiz writing. Author notes identify the house as an alternate setting. Existing school and family scenes retain their activities; no piano prop or performance action was added.",
+    "evidence": [
+      "members[3].profile.bio",
+      "notes[4]"
+    ]
+  },
+  {
+    "family": "brennan-hollin",
+    "id": "brennan-hollin-03",
+    "status": "copy-updated",
+    "change": "Agent jobs/limits and scene prose consistently prepare text from supplied notes for human review before saving. Sally checks each proposed follow-up; John corrects the second issue title before saving. The following Planka scene still gives John the fix and Sally the retest.",
+    "evidence": [
+      "members[0].companion.job",
+      "members[0].companion.limits",
+      "members[1].companion.job",
+      "members[1].companion.limits",
+      "members[0].profile.bio",
+      "members[1].profile.bio",
+      "beats[13].popup.body",
+      "beats[13].detail",
+      "beats[13].say.text",
+      "beats[18].popup.body",
+      "beats[18].detail",
+      "beats[18].say.text",
+      "notes[2]"
+    ]
+  },
+  {
+    "family": "brennan-hollin",
+    "id": "brennan-hollin-04",
+    "status": "claim-scoped",
+    "change": "n8n capability/fact now describe workflows running on the Core. The caption keeps Sally starting and checking the checklist; detail calls for building/testing it. A short note scopes external connections, with node destinations and telemetry configuration left unverified.",
+    "evidence": [
+      "beats[14].capability",
+      "beats[14].popup.body",
+      "beats[14].popup.note",
+      "beats[14].detail",
+      "notes[7]"
+    ]
+  },
+  {
+    "family": "brennan-hollin",
+    "id": "brennan-hollin-05",
+    "status": "metadata-corrected",
+    "change": "The overview and Jean’s biography use the shared upstairs work area. The author annotation identifies the Front Study vanity surface and lounge accurately, retaining the current anchors and avoiding a bedroom or app-screen claim.",
+    "evidence": [
+      "family.story",
+      "members[3].profile.bio",
+      "notes[1]"
+    ]
+  },
+  {
+    "family": "brennan-hollin",
+    "id": "B2-SH-01",
+    "status": "copy-updated",
+    "change": "Applied neutral helper language and removed identity/personality fields throughout this family while preserving operational metadata and beat IDs, including the legacy study-quill ID.",
+    "evidence": [
+      "members[0].companion",
+      "members[1].companion",
+      "beats[4].popup.body",
+      "beats[5].say.text",
+      "beats[13].detail",
+      "beats[18].detail",
+      "notes"
+    ]
+  },
+  {
+    "family": "brennan-hollin",
+    "id": "B2-SH-02",
+    "status": "claim-scoped",
+    "change": "Kept public scenes focused on family activities without audit boilerplate. Scoped TV compatibility, manually started workflows, configured camera footage, renewal-date checks, local image processing and document download. Author notes distinguish navigation/More from app operation and generic screens from application footage.",
+    "evidence": [
+      "beats[6].popup.body",
+      "beats[6].detail",
+      "beats[14].popup",
+      "beats[15].popup.body",
+      "beats[15].detail",
+      "beats[22].popup.body",
+      "beats[22].detail",
+      "beats[16].detail",
+      "beats[24].popup.body",
+      "beats[24].detail",
+      "notes[5]"
+    ]
+  },
+  {
+    "family": "brennan-hollin",
+    "id": "B2-SH-03",
+    "status": "copy-updated",
+    "change": "Preserved the same cast, ages and interests, with Jean’s established teaching/performing continuity at biography level and alternate-setting context in author notes.",
+    "evidence": [
+      "members[3].profile.bio",
+      "family.story",
+      "notes[4]"
+    ]
+  },
+  {
+    "family": "brennan-hollin",
+    "id": "B2-SH-04",
+    "status": "claim-scoped",
+    "change": "Updated the authored words that feed the ten scene cuts, character ads and selected film. No generated plan, timing, master, voice or release status was changed or certified; parent owns regeneration. The spoken film budget remains within the requested limit.",
+    "evidence": [
+      "beats[2].popup.body",
+      "beats[3].popup.body",
+      "beats[5].popup",
+      "beats[6].popup.body",
+      "beats[13].popup.body",
+      "beats[15].popup.body",
+      "beats[25].popup.body",
+      "closing"
+    ]
+  },
+  {
+    "family": "brennan-merrow",
+    "id": "brennan-merrow-01",
+    "status": "metadata-corrected",
+    "change": "Removed both companion name/personality fields and all legacy agent identities from profiles, setup, titles, narration, dialogue, details and author notes. Retained operational jobs, runtimes, voices, memory, limits and approval IDs.",
+    "evidence": [
+      "members[0].companion",
+      "members[1].companion",
+      "members[0].profile.bio",
+      "members[1].profile.bio",
+      "beats[5].popup",
+      "beats[5].say.text",
+      "beats[5].detail",
+      "beats[16].popup",
+      "beats[16].detail",
+      "beats[22].popup.body",
+      "beats[22].detail",
+      "notes"
+    ]
+  },
+  {
+    "family": "brennan-merrow",
+    "id": "brennan-merrow-02",
+    "status": "copy-updated",
+    "change": "Jean's profile now carries her established piano teaching, performing and Friday recital alongside school and leisure interests. The handwritten calendar includes the recital; the transferred concert file is an earlier recording. The exterior close includes all four people. No piano or performance action was added.",
+    "evidence": [
+      "family.story",
+      "family.day[2].line",
+      "members[3].profile.bio",
+      "beats[6].detail.after",
+      "beats[6].detail.steps",
+      "beats[11].popup.body",
+      "beats[11].detail",
+      "beats[27].popup.body",
+      "notes"
+    ]
+  },
+  {
+    "family": "brennan-merrow",
+    "id": "brennan-merrow-03",
+    "status": "claim-scoped",
+    "change": "Changed the completed-backup assertion to John's planned backup of Sally's exported invoice files. File/drive access, enabled backup encryption and a sample-file restore are explicit prerequisites/checks. Invoice preparation now includes exporting a copy; no automatic app integration or off-site protection is claimed.",
+    "evidence": [
+      "beats[18].detail.after",
+      "beats[18].detail.steps",
+      "beats[23].capability",
+      "beats[23].popup.body",
+      "beats[23].popup.note",
+      "beats[23].detail",
+      "notes[3]"
+    ]
+  },
+  {
+    "family": "brennan-merrow",
+    "id": "brennan-merrow-04",
+    "status": "claim-scoped",
+    "change": "Kept Jean reading/highlighting her school file while making Core-library storage conditional on a configured local data source. Removed the unconditional persistent Core-library claim from reusable fact copy.",
+    "evidence": [
+      "beats[14].popup.note",
+      "beats[14].detail.after",
+      "beats[14].detail.steps",
+      "beats[14].detail.fact",
+      "notes[3]"
+    ]
+  },
+  {
+    "family": "brennan-merrow",
+    "id": "brennan-merrow-05",
+    "status": "claim-scoped",
+    "change": "Specified Sally editing in a Joplin client, retained the separate-client disclosure and made synchronization conditional on suitable business licensing. Relevant detail now says a commercial licence may cost extra; no business entitlement or zero total cost is asserted.",
+    "evidence": [
+      "members[0].profile.bio",
+      "beats[15].popup.body",
+      "beats[15].popup.note",
+      "beats[15].detail",
+      "notes[3]"
+    ]
+  },
+  {
+    "family": "brennan-merrow",
+    "id": "brennan-merrow-06",
+    "status": "claim-scoped",
+    "change": "Retained the existing Valve-account/Core-graphics popup.note verbatim and described Steve trying a hardware-dependent session. Parent reconciliation confirms the renderer already carries part.card.note; the old review export omitted note/chips. Parent owns the export correction and regenerated views. No new disclaimer propagation logic was added.",
+    "evidence": [
+      "family.day[5].line",
+      "beats[24].popup.body",
+      "beats[24].popup.note",
+      "beats[24].detail",
+      "notes[4]"
+    ]
+  },
+  {
+    "family": "brennan-merrow",
+    "id": "brennan-merrow-07",
+    "status": "claim-scoped",
+    "change": "Removed the absolute upload claim and literal side-by-side interface promise. Jean now browses three summers of existing photos; reusable fact copy scopes the local library and optional internet services. The original-photo/backup note is unchanged.",
+    "evidence": [
+      "beats[26].capability",
+      "beats[26].popup.body",
+      "beats[26].popup.note",
+      "beats[26].detail"
+    ]
+  },
+  {
+    "family": "brennan-merrow",
+    "id": "brennan-merrow-08",
+    "status": "copy-updated",
+    "change": "Aligned the closing invitation with the existing See Companion Core button and retained its exact destination and label. The exterior close includes Sally, John, Jean and Steve.",
+    "evidence": [
+      "beats[27].popup.body",
+      "closing.body",
+      "closing.cta"
+    ]
+  },
+  {
+    "family": "brennan-merrow",
+    "id": "B2-SH-01",
+    "status": "metadata-corrected",
+    "change": "Applied the shared generic-agent rule to this family while preserving all functional settings and person/agent/approval IDs.",
+    "evidence": [
+      "members[0].companion",
+      "members[1].companion",
+      "beats[5].say.text",
+      "beats[16].popup.body",
+      "beats[22].popup.body",
+      "notes"
+    ]
+  },
+  {
+    "family": "brennan-merrow",
+    "id": "B2-SH-02",
+    "status": "claim-scoped",
+    "change": "Kept room-based family narration without claiming that navigation, detail expansion, a bicycle, TV or garden prop performs app operations. Scope now covers configured backup/reader/game possibilities, selected DNS devices and owned music. No audit boilerplate or new controls were added.",
+    "evidence": [
+      "beats[9].capability",
+      "beats[9].popup.body",
+      "beats[9].detail",
+      "beats[10].popup.body",
+      "beats[11].detail.steps",
+      "beats[13].detail.fact",
+      "beats[14].detail",
+      "beats[21].popup.body",
+      "beats[23].popup",
+      "beats[24].popup",
+      "beats[26].detail"
+    ]
+  },
+  {
+    "family": "brennan-merrow",
+    "id": "B2-SH-03",
+    "status": "copy-updated",
+    "change": "Preserved the same cast and ages, identified the home as an alternate setting in author notes, and carried Jean's established interests through existing planning/recording copy.",
+    "evidence": [
+      "family.story",
+      "members[3].profile.bio",
+      "family.day[2].line",
+      "beats[6].detail.after",
+      "beats[11].popup.body",
+      "notes[0]"
+    ]
+  },
+  {
+    "family": "brennan-merrow",
+    "id": "B2-SH-04",
+    "status": "copy-updated",
+    "change": "Updated authored hooks/captions used by the ten derived plans, character ads and selected film. Preserved every film flag and selection. Generated views, timing and audiovisual review remain the parent's work.",
+    "evidence": [
+      "beats[5].popup",
+      "beats[12].popup.body",
+      "beats[16].popup",
+      "beats[21].popup",
+      "beats[24].popup",
+      "beats[27].popup.body",
+      "closing.body",
+      "notes[4]"
+    ]
+  },
+  {
+    "family": "adeniran",
+    "id": "adeniran-01",
+    "status": "copy-updated",
+    "change": "Removed both companion name/personality fields and personal agent identities from the greeting and client-draft narration. Retained operational jobs, runtime, voice, memory, limits and every beat/member/agent/approval ID. Casting inputs are outside this write scope and remain for the parent workflow.",
+    "evidence": [
+      "members[0].companion",
+      "members[1].companion",
+      "beats[5].popup.title",
+      "beats[5].popup.body",
+      "beats[5].say.text",
+      "beats[9].popup.title",
+      "beats[9].popup.body",
+      "beats[17].popup.body",
+      "notes[3]"
+    ]
+  },
+  {
+    "family": "adeniran",
+    "id": "adeniran-02",
+    "status": "copy-updated",
+    "change": "Folake now reviews her practice's draft invoice before Thursday and checks its amount before sending it. The existing hook, Akaunting mapping and film selection remain; the parent will derive the revised scene cut and ad from this source.",
+    "evidence": [
+      "beats[6].popup.body",
+      "beats[6].capability"
+    ]
+  },
+  {
+    "family": "adeniran",
+    "id": "adeniran-03",
+    "status": "claim-scoped",
+    "change": "Separated Folake's practice billing from Kunle's probe entry in his contract records. Narrowed capability text to invoice review and expense recording, and retained edition/company/add-on verification in author notes rather than promising complete professional-accounting parity.",
+    "evidence": [
+      "family.story",
+      "beats[6].popup.body",
+      "beats[6].capability",
+      "beats[15].popup.body",
+      "beats[15].capability",
+      "notes[6]"
+    ]
+  },
+  {
+    "family": "adeniran",
+    "id": "adeniran-04",
+    "status": "copy-updated",
+    "change": "Introduced the household's week in the overview, replaced walking away with an installation-to-message bridge, and placed the first reply after setup/pairing. Retained room order and the separate Tuesday, Wednesday and after-school moments. Household setup and outro bodies no longer give named individuals active verb subjects.",
+    "evidence": [
+      "family.story",
+      "beats[0].popup.body",
+      "beats[2].popup.body",
+      "beats[3].popup.body",
+      "beats[4].popup.body",
+      "beats[5].popup.body",
+      "beats[23].popup.body"
+    ]
+  },
+  {
+    "family": "adeniran",
+    "id": "adeniran-05",
+    "status": "claim-scoped",
+    "change": "Replaced guaranteed each-page reading/tagging with importing separate receipt scans, checking document tags and searching a shop name. The Core is the processing/storage context, not a physical scanner.",
+    "evidence": [
+      "beats[8].capability",
+      "beats[8].popup.body"
+    ]
+  },
+  {
+    "family": "adeniran",
+    "id": "adeniran-06",
+    "status": "claim-scoped",
+    "change": "Placed the greeting after chat pairing and kept all sacred channel disclosures. Folake explicitly types the chemistry question in AnythingLLM while Obsidian remains the notes activity; the textbook check stays. Trusted messaging identities, local provider and workspace configuration remain unverified in author notes.",
+    "evidence": [
+      "beats[5].popup.body",
+      "beats[5].popup.note",
+      "beats[9].popup.body",
+      "beats[9].popup.note",
+      "beats[10].popup.body",
+      "beats[17].popup.body",
+      "beats[17].popup.note",
+      "notes[3]",
+      "notes[4]"
+    ]
+  },
+  {
+    "family": "adeniran",
+    "id": "adeniran-07",
+    "status": "copy-updated",
+    "change": "Ife records Tuesday's leftovers and checks the date before choosing Wednesday's lunch. Removed the implication that an expiry entry guarantees consumption or determines food condition.",
+    "evidence": [
+      "beats[13].popup.body"
+    ]
+  },
+  {
+    "family": "adeniran",
+    "id": "adeniran-08",
+    "status": "claim-scoped",
+    "change": "Made recording setup a prerequisite to reviewing a saved driveway clip. Kunle, rather than the software, spots the courier. Camera compatibility, recording and retained footage remain verification questions in author notes.",
+    "evidence": [
+      "beats[21].popup.body",
+      "notes[5]"
+    ]
+  },
+  {
+    "family": "adeniran",
+    "id": "adeniran-09",
+    "status": "copy-updated",
+    "change": "The outro now includes invoices, code, saved reading and games without changing attribution. The closing invites visitors to see the Core for work, study and leisure, matching the unchanged See Companion Core label and destination.",
+    "evidence": [
+      "beats[23].popup.body",
+      "closing.body",
+      "closing.cta"
+    ]
+  },
+  {
+    "family": "adeniran",
+    "id": "adeniran-10",
+    "status": "copy-updated",
+    "change": "Retitled the delivery to The parcel is inside and described arrival after the climb upstairs, matching the captured interior emphasis while preserving the route, anchor and delivery action.",
+    "evidence": [
+      "beats[0].popup.title",
+      "beats[0].popup.body"
+    ]
+  },
+  {
+    "family": "adeniran",
+    "id": "adeniran-11",
+    "status": "metadata-corrected",
+    "change": "Marked legacy ads as stale references in author notes. Approved tour wording is the input for the parent's forthcoming derived-plan refresh. No legacy video, hash, generated ad manifest or release status was changed or certified.",
+    "evidence": [
+      "beats[6].popup.body",
+      "notes[6]"
+    ]
+  },
+  {
+    "family": "adeniran",
+    "id": "adeniran-12",
+    "status": "metadata-corrected",
+    "change": "Replaced the blanket QA-screenshot assertion with distinct provenance layers and corrected the stale cat note to the parts delivery. Retained the distinction between contextual imagery and actual action evidence.",
+    "evidence": [
+      "notes[0]",
+      "notes[5]"
+    ]
+  },
+  {
+    "family": "adeniran",
+    "id": "B2-SH-01",
+    "status": "copy-updated",
+    "change": "Removed Adeniran's two legacy agent identity/personality records and their public references. Human names, Hermes and the operational agent settings remain.",
+    "evidence": [
+      "members[0].companion",
+      "members[1].companion",
+      "beats[5].popup",
+      "beats[5].say.text",
+      "beats[9].popup",
+      "beats[17].popup",
+      "notes[3]"
+    ]
+  },
+  {
+    "family": "adeniran",
+    "id": "B2-SH-02",
+    "status": "claim-scoped",
+    "change": "Kept the family tasks as narrated use cases without adding public audit boilerplate, live app results or prop operations. Source notes distinguish screenshots and action evidence; all controls and spatial data remain unchanged.",
+    "evidence": [
+      "beats[0].popup",
+      "beats[8].popup.body",
+      "beats[21].popup.body",
+      "notes[0]",
+      "notes[1]",
+      "notes[2]"
+    ]
+  },
+  {
+    "family": "adeniran",
+    "id": "B2-SH-04",
+    "status": "metadata-corrected",
+    "change": "Updated only the authored text that feeds the ten scene plans, four character ads and selected film. Generation, timing refresh and audiovisual review remain with the parent; no independent voiced master or release approval is asserted.",
+    "evidence": [
+      "beats[5].popup",
+      "beats[6].popup.body",
+      "beats[8].popup.body",
+      "beats[9].popup",
+      "beats[10].popup.body",
+      "beats[13].popup.body",
+      "closing.body",
+      "notes[6]"
+    ]
+  },
+  {
+    "family": "adeniran",
+    "id": "B2-SH-05",
+    "status": "metadata-corrected",
+    "change": "Retained the four existing local character-ad videos as stale references, with the need for parent regeneration/release review recorded in source notes. Their visible copy drift and nonmatching hashes were not represented as repaired media.",
+    "evidence": [
+      "notes[6]"
+    ]
+  },
+  {
+    "family": "kovacs",
+    "id": "kovacs-01",
+    "status": "copy-updated",
+    "change": "Removed both companion name/personality fields and all personal naming from the three agent stops and greeting. Retained operational runtime, jobs, voices, memory flags, limits, owner/approval IDs and the den-sorrel beat ID.",
+    "evidence": [
+      "members[0].companion.name",
+      "members[0].companion.personality",
+      "members[1].companion.name",
+      "members[1].companion.personality",
+      "beats[5].popup.title",
+      "beats[5].popup.body",
+      "beats[5].say.text",
+      "beats[9].popup.body",
+      "beats[12].popup.title",
+      "beats[12].popup.body",
+      "notes[4]"
+    ]
+  },
+  {
+    "family": "kovacs",
+    "id": "kovacs-02",
+    "status": "claim-scoped",
+    "change": "Eszter supplies the stonemason dates and checks the draft before sending. Memory use is conditional on connection, and the reply uses a chosen local model. Gabor supplies the failed board's part name, uses his chosen local model and sends his own reviewed note. External-chat disclosures remain exact.",
+    "evidence": [
+      "members[0].companion.job",
+      "beats[9].popup.body",
+      "beats[9].popup.note",
+      "beats[9].say.text",
+      "beats[12].popup.body",
+      "beats[12].popup.note",
+      "notes[4]"
+    ]
+  },
+  {
+    "family": "kovacs",
+    "id": "kovacs-03",
+    "status": "copy-updated",
+    "change": "Removed the absent card's asserted position beside the range. Reka types the existing German line into LibreTranslate, checks it and writes her reply by hand. The range anchor and model-download disclosure are unchanged.",
+    "evidence": [
+      "beats[20].popup.body",
+      "beats[20].popup.note"
+    ]
+  },
+  {
+    "family": "kovacs",
+    "id": "kovacs-04",
+    "status": "claim-scoped",
+    "change": "The welcome scene now depends on compatible devices already connected. It remains Bence's manual one-tap task. The capability refers to configured integrations; author notes retain the device-verification boundary and scope the unchanged account disclosure to Home Assistant itself.",
+    "evidence": [
+      "beats[22].capability",
+      "beats[22].popup.body",
+      "beats[22].popup.note",
+      "notes[6]"
+    ]
+  },
+  {
+    "family": "kovacs",
+    "id": "kovacs-05",
+    "status": "copy-updated",
+    "change": "Bence puts the tournament pictures in PhotoPrism's library folder on the Core, indexes them, then browses for the ball crossing the line. No automated goal detection, backup or sharing integration was added.",
+    "evidence": [
+      "beats[15].popup.body",
+      "notes[7]"
+    ]
+  },
+  {
+    "family": "kovacs",
+    "id": "kovacs-06",
+    "status": "copy-updated",
+    "change": "Gabor explicitly loads a saved copy of the Grist readings into JupyterLab. A new concise card note names JupyterLab's plotting role. Adding JupyterLab as a third authored chip was attempted but rejected by the service beat's exact-two-chip validator rule; the existing Grist/Airtable chips and with metadata were preserved.",
+    "evidence": [
+      "beats[11].popup.body",
+      "beats[11].popup.note",
+      "beats[11].popup.chips",
+      "beats[11].with",
+      "notes[7]"
+    ]
+  },
+  {
+    "family": "kovacs",
+    "id": "kovacs-07",
+    "status": "claim-scoped",
+    "change": "Eszter attaches the lesson notes herself and asks her chosen local model; Reka works the ratio on paper and they compare answers. A concise note distinguishes chat-model selection from document-processing providers. No connection to other readers or notes apps is asserted.",
+    "evidence": [
+      "beats[18].capability",
+      "beats[18].popup.body",
+      "beats[18].popup.note",
+      "notes[5]"
+    ]
+  },
+  {
+    "family": "kovacs",
+    "id": "kovacs-08",
+    "status": "metadata-corrected",
+    "change": "Replaced the blanket QA-screenshot/review-exemption assertion with the actual distinction between catalogue-supported use cases, captured tour UI and available QA/sample screens. The notes no longer claim that these prove the narrated workflows.",
+    "evidence": [
+      "notes[0]"
+    ]
+  },
+  {
+    "family": "kovacs",
+    "id": "B2-SH-01",
+    "status": "copy-updated",
+    "change": "Removed agent identities and character traits throughout Kovacs copy without changing operational fields or route IDs. Unattributed setup titles/bodies now use the family as the actor, preserving all member assignments.",
+    "evidence": [
+      "members[0].companion",
+      "members[1].companion",
+      "beats[0].popup",
+      "beats[2].popup.body",
+      "beats[3].popup.body",
+      "beats[4].popup",
+      "beats[5].popup",
+      "beats[5].say.text",
+      "beats[9].popup.body",
+      "beats[12].popup"
+    ]
+  },
+  {
+    "family": "kovacs",
+    "id": "B2-SH-02",
+    "status": "claim-scoped",
+    "change": "Kept the people and app activity as family narration. Removed the unsupported card placement and qualified connected-device control; internal notes distinguish caption/prop captures from functioning app demonstrations. No detail panel or interaction was added.",
+    "evidence": [
+      "beats[20].popup.body",
+      "beats[22].popup.body",
+      "notes[0]",
+      "notes[6]"
+    ]
+  },
+  {
+    "family": "kovacs",
+    "id": "B2-SH-04",
+    "status": "metadata-corrected",
+    "change": "Applied changes to authored hooks, captions, dialogue and notes for parent-owned regeneration of all ten cuts, four character ads and the existing film selection. Existing film flags, CTA and cast are preserved; no generated plan, master or audio was edited or represented as newly approved.",
+    "evidence": [
+      "beats[5].popup",
+      "beats[5].say.text",
+      "beats[9].popup.body",
+      "beats[11].popup.body",
+      "beats[11].popup.note",
+      "beats[12].popup",
+      "notes[7]"
+    ]
+  },
+  {
+    "family": "haddad",
+    "id": "haddad-01",
+    "status": "copy-updated",
+    "change": "Removed both companion name/personality fields and all legacy agent identities from titles, narration, the greeting and author notes. Human names, software names, operational jobs, runtime, voices, memory flags and approval owners remain. Neutral wording now feeds the affected scene cuts, Dalia ad and film when the parent regenerates them.",
+    "evidence": [
+      "members[0].companion",
+      "members[1].companion",
+      "beats[id=ftue-hello].popup.title",
+      "beats[id=ftue-hello].popup.body",
+      "beats[id=ftue-hello].say.text",
+      "beats[id=den-enquiry].popup.body",
+      "beats[id=lounge-errand].popup.title",
+      "beats[id=lounge-errand].popup.body",
+      "notes[2]"
+    ]
+  },
+  {
+    "family": "haddad",
+    "id": "haddad-02",
+    "status": "copy-updated",
+    "change": "The agent prepares enquiry fields in its browser; Dalia checks before saving in Twenty. Her job and limits state preparation followed by human saving/sending. Removed the completed Salesforce-migration assertion while preserving its existing task comparison. The Nextcloud paragraph explicitly uses Dalia's device, and the proof paragraph identifies PDF inputs.",
+    "evidence": [
+      "members[0].companion.job",
+      "members[0].companion.limits",
+      "beats[id=den-enquiry].popup.body",
+      "beats[id=den-enquiry].popup.chips",
+      "beats[id=den-brief].popup.body",
+      "beats[id=lounge-proof].popup.body",
+      "notes[2]"
+    ]
+  },
+  {
+    "family": "haddad",
+    "id": "haddad-03",
+    "status": "copy-updated",
+    "change": "Framed the room-led stories as moments from the first week. The installation pause now leads into Dalia returning for her greeting. Friday and Sunday remain; the cream lunch and Saturday garden entry explicitly look back. Removed the sketch's conflicting lunch cue, made supper explicit, and called the shared exam/review view a family calendar.",
+    "evidence": [
+      "family.story",
+      "beats[id=ftue-delivery].popup.body",
+      "beats[id=ftue-pick].popup.body",
+      "beats[id=ftue-hello].popup.body",
+      "beats[id=lounge-repo].popup.body",
+      "beats[id=dining-week].popup.title",
+      "beats[id=dining-map].popup.body",
+      "beats[id=kitchen-supper].popup.body",
+      "beats[id=kitchen-expiry].popup.body",
+      "beats[id=garden-topiary].popup.body",
+      "notes[5]"
+    ]
+  },
+  {
+    "family": "haddad",
+    "id": "haddad-04",
+    "status": "claim-scoped",
+    "change": "Narrowed the inherited Koodo capability to reading/bookmarking imported ebooks in the browser. Kept the sound reference-book popup and existing Kindle task comparison. Author notes place library location with the selected data source and avoid reliance on sync or AI features. This respects the parent reconciliation that server storage is possible without asserting a verified installed/reachable data source.",
+    "evidence": [
+      "beats[id=lounge-read].capability",
+      "beats[id=lounge-read].popup.body",
+      "beats[id=lounge-read].popup.chips",
+      "notes[7]"
+    ]
+  },
+  {
+    "family": "haddad",
+    "id": "haddad-05",
+    "status": "copy-updated",
+    "change": "Retitled the Grist result 'Two measurements, one flood' and retained the actual sorting/date finding. Linked the earlier preserved source and survey dates to the existing river study, without adding a directional map result or an app integration.",
+    "evidence": [
+      "beats[id=bed-lookup].popup.body",
+      "beats[id=bed-river].popup.title",
+      "beats[id=bed-river].popup.body",
+      "notes[6]"
+    ]
+  },
+  {
+    "family": "haddad",
+    "id": "haddad-06",
+    "status": "copy-updated",
+    "change": "The final sentence now invites exploration of Companion Core for a home or studio, matching the unchanged hardware CTA. Preserved conditional file-storage wording and left the engine's signoff out of the source.",
+    "evidence": [
+      "closing.body",
+      "closing.cta.label",
+      "closing.cta.url"
+    ]
+  },
+  {
+    "family": "haddad",
+    "id": "B2-SH-01",
+    "status": "metadata-corrected",
+    "change": "Removed the two legacy companion identity/personality records entirely. Kept the cast, archetypes and operational agent metadata; no replacement persona or device identity was introduced.",
+    "evidence": [
+      "members[0].companion",
+      "members[1].companion"
+    ]
+  },
+  {
+    "family": "haddad",
+    "id": "B2-SH-02",
+    "status": "claim-scoped",
+    "change": "Kept the scenes as family use cases with human decisions, without promising that navigation operates apps or changes props. Clarified the digital Nextcloud folder and PDF proof inputs; author notes retain the existing desk, sofas, bed/rug and workbench contexts. Added no detail controls or demonstrations.",
+    "evidence": [
+      "beats[id=den-enquiry].popup.body",
+      "beats[id=den-brief].popup.body",
+      "beats[id=lounge-proof].popup.body",
+      "beats[id=bed-stats].popup.body",
+      "notes[0]",
+      "notes[4]"
+    ]
+  },
+  {
+    "family": "haddad",
+    "id": "B2-SH-04",
+    "status": "copy-updated",
+    "change": "Updated the authored text used by derived hooks/captions and the existing selected film beats. Preserved every film flag and scene route. Generated manifests, timing, media files and audiovisual approval remain with the parent; none was regenerated here.",
+    "evidence": [
+      "beats[id=ftue-hello].popup",
+      "beats[id=den-enquiry].popup.body",
+      "beats[id=lounge-repo].popup.body",
+      "beats[id=lounge-errand].popup",
+      "beats[id=lounge-proof].popup.body",
+      "beats[id=kitchen-expiry].popup.body",
+      "beats[id=bed-lookup].popup.body",
+      "closing.body"
+    ]
+  }
+]

@@ -8,14 +8,14 @@
     "tagline": "A stationery shop below, a reporter's desk above, one Companion Core.",
     "household": "solo-or-couple",
     "business": true,
-    "story": "Nasrin runs the stationery shop on the ground floor of their building. Saeed reports for a living from the Desk Nook upstairs, where the Companion Core sits on his desk. One Core serves them both.",
+    "story": "Nasrin runs the stationery shop on the ground floor of their building. Saeed reports from the Desk Nook upstairs, with the Companion Core on his desk. One Core serves them both.",
     "address": {
       "line": "12 Chandler Row",
       "place": "Linton Square"
     },
     "narrator": "v-young-f",
     "home": {
-      "lede": "A pale-rendered mid-rise stands on a city street, with shops behind tall glass below and a teal lobby door. The flat on the first floor up opens its living room and kitchen onto a steel-railed balcony over the street.",
+      "lede": "A pale midrise stands on a city street, with tall shopfronts and a teal lobby door. One floor up, the apartment's living room and kitchen open onto a steel-railed balcony above the street.",
       "spots": [
         {
           "room": "Desk Nook",
@@ -53,12 +53,12 @@
       {
         "at": "midday",
         "beat": "living-invoice",
-        "line": "Nasrin writes up the school's order on the sofa after lunch."
+        "line": "Nasrin checks the school's invoice on the sofa after lunch."
       },
       {
         "at": "midday",
         "beat": "front-ride",
-        "line": "Saeed rides to an interview from the street door."
+        "line": "Saeed logs his interview ride at the street door."
       },
       {
         "at": "afternoon",
@@ -68,7 +68,7 @@
       {
         "at": "afternoon",
         "beat": "living-visits",
-        "line": "Nasrin checks how many people looked at the new range."
+        "line": "Nasrin compares weekly visits to the notebook ranges."
       },
       {
         "at": "weekend",
@@ -92,20 +92,14 @@
       "colour": "chart-1",
       "archetype": "business-owner",
       "companion": {
-        "name": "Sumac",
         "runtime": "OpenClaw",
-        "job": "Opens Invoice Ninja in its own browser and drafts the invoices Nasrin lists.",
-        "personality": [
-          "brisk",
-          "precise",
-          "organised"
-        ],
+        "job": "Prepares Invoice Ninja drafts in its browser from Nasrin's supplied items and amounts.",
         "voice": "v-clear-f",
         "memory": false,
-        "limits": "Drafts only. Nasrin reads every line before it stands."
+        "limits": "Drafts only. Nasrin checks every line and saves the invoice herself."
       },
       "profile": {
-        "bio": "Nasrin runs the stationery shop below the flat and does the shop's books on the sofa. Her invoices, stock and customer list sit on the Core, and Sumac drafts the invoices she approves."
+        "bio": "Nasrin runs the stationery shop below the apartment, keeping its books on the sofa. She supplies invoice details, checks the agent's draft and saves it herself."
       }
     },
     {
@@ -117,20 +111,14 @@
       "colour": "chart-2",
       "archetype": "journalist",
       "companion": {
-        "name": "Barberry",
         "runtime": "Hermes",
-        "job": "Lists the claims in Saeed's notes that have no source beside them.",
-        "personality": [
-          "curious",
-          "gentle",
-          "bright"
-        ],
+        "job": "Lists claims without source references in the story text Saeed supplies.",
         "voice": "v-light-m",
         "memory": false,
-        "limits": "Lists only. Saeed checks every claim against the file."
+        "limits": "Lists only. Saeed checks each claim against his source file."
       },
       "profile": {
-        "bio": "Saeed reports from the Desk Nook, where the Core sits on his desk. His notes, saved pages and records are plain files there, and Barberry lists the claims he still has to check."
+        "bio": "Saeed reports from the Desk Nook, where the Core sits on his desk. He supplies selected story text to the agent and checks its list of uncited claims against his sources."
       }
     }
   ],
@@ -208,7 +196,7 @@
       },
       "popup": {
         "title": "A delivery for the upstairs flat",
-        "body": "Nasrin meets the courier at the building entrance. Saeed carries their Companion Core up the stairs to the flat above her stationery shop."
+        "body": "Nasrin meets the courier at the building entrance. Saeed carries their Companion Core upstairs to the apartment above her stationery shop."
       }
     },
     {
@@ -330,23 +318,23 @@
         "side": "left"
       },
       "popup": {
-        "title": "Saeed names his agent Barberry",
-        "body": "Saeed names his agent Barberry and sends a first message. The reply comes from the Core on his desk.",
+        "title": "Saeed sends a first message",
+        "body": "Saeed sends the agent a first message. He reads the reply beside the Core on his desk.",
         "note": "Messages pass through the chat service you choose."
       },
       "say": {
         "speaker": "saeed",
-        "text": "Hello, Saeed. I am Barberry. Where shall we begin?"
+        "text": "Hello, Saeed. What would you like to work on?"
       },
       "detail": {
-        "before": "Saeed kept his reminders in a notebook and wrote each follow-up from a blank page.",
-        "after": "Barberry runs in its own sandbox on the Core. Saeed texts it a few lines and reads whatever draft comes back.",
+        "before": "Saeed's reporting notes needed a separate pass to find claims without a source.",
+        "after": "The agent runs on the Core. Saeed supplies a passage, reads its list of uncited claims and checks the source file.",
         "steps": [
           "Pick Hermes in the Companion Hub store",
-          "Give the agent a name",
-          "Send it a first message"
+          "Connect the messaging service you choose",
+          "Send a passage to check for uncited claims"
         ],
-        "fact": "Hermes runs in its own sandbox on your Core and talks to you through the messaging platform you pick."
+        "fact": "Hermes runs on the Core and exchanges messages through the chat service you choose."
       }
     },
     {
@@ -402,7 +390,7 @@
           "Carbonite"
         ]
       },
-      "capability": "back up your files with encryption before they leave your Core",
+      "capability": "back up selected files to a configured destination, with backup encryption enabled",
       "service": "carbonite",
       "anchor": {
         "role": "bookshelf",
@@ -420,21 +408,22 @@
       },
       "popup": {
         "title": "A weekly copy to a disk",
-        "body": "Duplicati copies the shop's invoices and Saeed's notes to a disk on the ladder shelf each Friday. The disk stays in the flat, not with a backup service.",
+        "body": "Duplicati backs up exported invoices and Saeed's notes each Friday to the connected disk on the ladder shelf. The copy stays in the apartment.",
         "chips": [
           "Duplicati",
           "alternative to Carbonite"
-        ]
+        ],
+        "note": "Source folders and the connected disk must be accessible to Duplicati."
       },
       "detail": {
-        "before": "Their backups went to Carbonite, away from the flat and out of their sight.",
-        "after": "Duplicati copies the chosen folders to a local disk on the shelf, with encryption, as they leave the Core.",
+        "before": "The couple used Carbonite for a copy away from the apartment.",
+        "after": "With the selected invoice exports, notes and disk accessible, Duplicati encrypts the Friday copy kept at home.",
         "steps": [
-          "Pick the invoices and the notes folders",
-          "Choose the disk on the shelf",
+          "Export invoices and select the accessible notes folder",
+          "Choose the connected disk and enable backup encryption",
           "Set the Friday schedule"
         ],
-        "fact": "Duplicati backs up your files with encryption before they leave your Core."
+        "fact": "Duplicati can make encrypted backups of files it can access, to a destination you configure."
       }
     },
     {
@@ -452,7 +441,7 @@
           "Evernote"
         ]
       },
-      "capability": "the Obsidian note app in your browser; notes stay as local Markdown files",
+      "capability": "the Obsidian note editor in your browser, with Markdown notes in a chosen vault",
       "service": "evernote",
       "anchor": {
         "role": "desk",
@@ -471,7 +460,7 @@
       },
       "popup": {
         "title": "Checking the sources",
-        "body": "Saeed moved his reporting notes from Evernote to plain files in Obsidian on his Core. Barberry flags missing sources. Saeed checks each one.",
+        "body": "Saeed keeps his reporting notes in Obsidian on the Core. He sends the agent selected text, then checks its list of uncited claims.",
         "chips": [
           "Obsidian",
           "alternative to Evernote"
@@ -480,13 +469,13 @@
       },
       "detail": {
         "before": "Years of Saeed's reporting notes lived as pages inside Evernote.",
-        "after": "Obsidian opens the vault in a browser tab from the Core. The notes are Markdown files, and Barberry reads them to list the gaps.",
+        "after": "Saeed opens his Markdown notes in Obsidian and sends selected text to the agent. He checks its list of uncited claims against his sources.",
         "steps": [
-          "Move the notes into the vault folder",
-          "Text Barberry the story's name",
-          "Check each listed claim against the file"
+          "Move the reporting notes into the persisted vault folder",
+          "Send selected story text to the agent",
+          "Check each listed claim against the source file"
         ],
-        "fact": "Obsidian is a note app in your browser. Your notes stay as local Markdown files."
+        "fact": "Obsidian serves the note editor in a browser and stores a chosen vault as Markdown files."
       }
     },
     {
@@ -605,13 +594,13 @@
       },
       "detail": {
         "before": "His flowcharts lived in Lucidchart, away from the notes they explained.",
-        "after": "Saeed keeps the draw.io file beside his reporting notes on the Core. He checks the diagram against the minutes before it goes to the paper.",
+        "after": "Saeed saves the draw.io file in his chosen persistent folder. He checks the diagram against the minutes before it goes to the paper.",
         "steps": [
           "Draw a shape for each committee",
           "Mark the vote that released the funds",
-          "Check the dates against the minutes"
+          "Check dates against the minutes; save to a persistent folder"
         ],
-        "fact": "draw.io draws flowcharts, floor plans and network maps in the browser."
+        "fact": "draw.io edits diagrams in your browser; you choose where to save the file."
       }
     },
     {
@@ -682,7 +671,7 @@
           "QuickBooks"
         ]
       },
-      "capability": "send invoices and quotes, and track expenses and time",
+      "capability": "prepare invoices and quotes, and track expenses and time",
       "service": "quickbooks",
       "anchor": {
         "role": "couch",
@@ -699,8 +688,8 @@
         "from": "right"
       },
       "popup": {
-        "title": "Sumac drafts the school's invoice",
-        "body": "A school orders notebooks. Sumac drafts the invoice in Invoice Ninja from Nasrin's list, and she reads every line first.",
+        "title": "Nasrin checks the school's invoice",
+        "body": "A school orders notebooks. Nasrin gives the agent her item list for an Invoice Ninja draft, then checks and saves it herself.",
         "chips": [
           "Invoice Ninja",
           "alternative to QuickBooks"
@@ -712,13 +701,13 @@
       },
       "detail": {
         "before": "Nasrin typed every school invoice into QuickBooks by hand, from the order list.",
-        "after": "Sumac opens Invoice Ninja in its own browser and drafts the invoice from Nasrin's list. She reads every line before it stands.",
+        "after": "The agent fills an Invoice Ninja draft from Nasrin's item list. She checks every line and saves the invoice herself.",
         "steps": [
           "List the school's items and amounts",
-          "Sumac drafts the invoice in Invoice Ninja",
-          "Read every line before it stands"
+          "Ask the agent to prepare an Invoice Ninja draft",
+          "Check every line, then save the invoice yourself"
         ],
-        "fact": "Invoice Ninja sends invoices and quotes and tracks expenses and time."
+        "fact": "Invoice Ninja creates invoices and quotes and tracks expenses and time."
       }
     },
     {
@@ -733,7 +722,7 @@
           "Zapier"
         ]
       },
-      "capability": "connect your apps with visual automations",
+      "capability": "connect configured apps through triggers and actions",
       "service": "zapier",
       "anchor": {
         "role": "couch",
@@ -750,22 +739,23 @@
         "eye": "seated"
       },
       "popup": {
-        "title": "Every order email becomes a row",
-        "body": "When an order email arrives, Activepieces on the Core adds a line to the shop's stock table. Nasrin checks the lines on the sofa each evening.",
+        "title": "Order rows for Nasrin to check",
+        "body": "Nasrin's configured Activepieces flow adds order details to the shop's connected stock table. She checks and corrects the rows on the sofa each evening.",
         "chips": [
           "Activepieces",
           "alternative to Zapier"
-        ]
+        ],
+        "note": "Requires connected email and table accounts, mapped fields and a published flow."
       },
       "detail": {
         "before": "Order emails were copied into the stock table by hand, and some were forgotten until a customer asked.",
-        "after": "Activepieces watches for the order email and adds the line to the stock table on the Core. Nasrin reads it and corrects anything wrong.",
+        "after": "The configured Activepieces flow maps order email fields into the connected stock table. Nasrin reviews the rows and corrects errors.",
         "steps": [
-          "Pick the order email as the starting point",
-          "Add the step that writes a stock line",
-          "Check the new lines each evening"
+          "Connect the order mailbox and choose the email trigger",
+          "Map order fields to the connected table's columns",
+          "Publish the flow; check and correct the rows each evening"
         ],
-        "fact": "Activepieces connects your apps with visual automations."
+        "fact": "Activepieces runs configured triggers and actions between connected apps."
       }
     },
     {
@@ -917,7 +907,7 @@
           "Apple Podcasts"
         ]
       },
-      "capability": "listen to audiobooks and podcasts and pick up where you left off",
+      "capability": "listen to audiobooks and podcasts, saving progress across compatible connected players",
       "service": "apple-podcasts",
       "anchor": {
         "role": "couch",
@@ -935,7 +925,7 @@
       },
       "popup": {
         "title": "Episodes that keep his place",
-        "body": "Saeed follows a local history podcast for his story. Audiobookshelf keeps the episodes on the Core and picks up where he left off on any device.",
+        "body": "Saeed follows a local history podcast for his story. Audiobookshelf keeps the episodes and his place on the Core, ready for his connected players.",
         "chips": [
           "Audiobookshelf",
           "alternative to Apple Podcasts"
@@ -943,13 +933,13 @@
       },
       "detail": {
         "before": "Saeed's podcast subscriptions and listening history lived in Apple Podcasts.",
-        "after": "Audiobookshelf holds the episodes and his place in each on the Core, and any device picks up where he stopped.",
+        "after": "Audiobookshelf stores the episodes and Saeed's listening position on the Core. His connected player can resume where he stopped.",
         "steps": [
           "Add the podcast's feed to Audiobookshelf",
           "Play an episode on the sofa",
-          "Pick it up again on the phone"
+          "Resume on a compatible phone player using his account"
         ],
-        "fact": "Audiobookshelf lets you listen to audiobooks and podcasts, and pick up where you left off on any device."
+        "fact": "Audiobookshelf serves audiobooks and podcasts and saves listening progress for compatible connected players."
       }
     },
     {
@@ -984,21 +974,21 @@
       },
       "popup": {
         "title": "A reminder to wash the bedding",
-        "body": "Every other Sunday, Vikunja reminds Nasrin to wash the bedding. She ticks it off at the machine, and the task repeats in a fortnight.",
+        "body": "Every other Sunday, Vikunja shows Nasrin her bedding reminder. She checks it off at the machine, and the next due date moves forward two weeks.",
         "chips": [
           "Vikunja",
           "alternative to Todoist"
         ]
       },
       "detail": {
-        "before": "The wash days lived in Todoist as one-off reminders that Nasrin retyped each fortnight.",
-        "after": "Vikunja repeats the job on its own schedule and keeps the list on the Core, shared with Saeed.",
+        "before": "Nasrin used one-off Todoist reminders and reentered the wash every two weeks.",
+        "after": "Vikunja keeps the shared bedding task on the Core. With a Sunday due date, two-week repeat and reminder set, Nasrin can check each wash off.",
         "steps": [
-          "Add the bedding wash as a task",
-          "Set it to repeat every second Sunday",
-          "Tick it off at the machine"
+          "Add bedding with the first Sunday due date",
+          "Set a two-week repeat and choose a reminder time",
+          "Check it off at the machine"
         ],
-        "fact": "Vikunja gives you lists, boards and calendars for tasks, with reminders and recurring jobs."
+        "fact": "Vikunja supports shared tasks, recurrence and reminders. Due dates, repeat intervals and reminder times are set separately."
       }
     },
     {
@@ -1030,21 +1020,22 @@
       },
       "popup": {
         "title": "Redrawing the stamp in daylight",
-        "body": "Nasrin redraws the shop's gift-wrap stamp at the balcony table in the morning light. Inkscape saves it as a vector file on the Core.",
+        "body": "In the balcony's morning light, Nasrin redraws the shop's gift-wrap stamp in Inkscape. She saves the vector file to her chosen folder.",
         "chips": [
           "Inkscape",
           "alternative to Adobe Illustrator"
-        ]
+        ],
+        "note": "Choose a persistent location when saving the vector file."
       },
       "detail": {
         "before": "The stamp artwork was an Adobe Illustrator file that only one laptop could open.",
-        "after": "Inkscape opens in a browser tab served by the Core, so the artwork opens on any laptop in the flat.",
+        "after": "Nasrin opens Inkscape through the Core in a browser and redraws the stamp. She saves the vector file to a chosen persistent folder.",
         "steps": [
           "Open Inkscape in a browser tab",
           "Redraw the stamp's border and lettering",
-          "Save the file on the Core"
+          "Save the vector file to a persistent folder"
         ],
-        "fact": "Inkscape draws logos, diagrams and line art as vector graphics, in your browser."
+        "fact": "Inkscape is a vector editor available here through a browser session. Files need an explicitly chosen save location."
       }
     },
     {
@@ -1057,7 +1048,7 @@
         "id": "freshrss",
         "replaces": []
       },
-      "capability": "read the sites you follow in one feed, on your own Core",
+      "capability": "read the RSS and Atom feeds you follow on your Core",
       "anchor": {
         "role": "counter",
         "nth": 1
@@ -1069,20 +1060,20 @@
       },
       "popup": {
         "title": "The morning feeds in one place",
-        "body": "Saeed follows council minutes, court lists and two local papers. FreshRSS gathers the sites in one feed on the Core, and he reads it over coffee.",
+        "body": "Saeed follows feeds for council minutes, court lists and two local papers. FreshRSS gathers new items on the Core for him to read over coffee.",
         "chips": [
           "FreshRSS"
         ]
       },
       "detail": {
         "before": "Saeed opened a dozen sites one after another each morning to see what had changed.",
-        "after": "FreshRSS pulls the sites he follows into one feed on the Core, so one list shows what is new.",
+        "after": "FreshRSS collects new items from the feeds Saeed adds. He groups them by story and reads one list over coffee.",
         "steps": [
-          "Add each site he follows to FreshRSS",
-          "Group the sites by story",
+          "Add available RSS or Atom feeds to FreshRSS",
+          "Group the feeds by story",
           "Read the new items over coffee"
         ],
-        "fact": "FreshRSS lets you read the sites you follow in one feed, on your own Core."
+        "fact": "FreshRSS lets you read the sites you follow through available RSS or Atom feeds on your Core."
       }
     },
     {
@@ -1097,7 +1088,7 @@
           "Rocket Money"
         ]
       },
-      "capability": "track every subscription you pay for and get a reminder before it renews",
+      "capability": "track entered subscriptions and send reminders through configured delivery settings",
       "service": "rocket-money",
       "anchor": {
         "role": "counter",
@@ -1109,7 +1100,7 @@
       },
       "popup": {
         "title": "The papers he pays to read",
-        "body": "Saeed lists every paper and archive he pays to read. Wallos holds the renewal dates on the Core and reminds him before each one.",
+        "body": "Saeed records renewal dates for the papers and archives he pays to read. Wallos sends the reminders he enabled, and he decides what to keep.",
         "chips": [
           "Wallos",
           "alternative to Rocket Money"
@@ -1118,13 +1109,13 @@
       },
       "detail": {
         "before": "Saeed tracked his reading subscriptions in Rocket Money.",
-        "after": "Wallos holds the renewal dates on the Core and sends a reminder before each one. He decides whether to keep it.",
+        "after": "Wallos keeps Saeed's entered dates on the Core and uses his configured reminder delivery. He decides which subscriptions to keep.",
         "steps": [
-          "List each paper and archive he pays for",
-          "Add every renewal date",
-          "Read the reminder before the date"
+          "List the papers and archives and enter renewal dates",
+          "Choose and enable the reminder delivery method",
+          "Read each reminder before deciding whether to renew"
         ],
-        "fact": "Wallos tracks every subscription you pay for and reminds you before it renews."
+        "fact": "Wallos tracks subscriptions you enter and sends reminders through configured delivery settings."
       }
     },
     {
@@ -1151,21 +1142,22 @@
       },
       "popup": {
         "title": "Deliveries and interviews, one calendar",
-        "body": "Supplier deliveries, school visits and Saeed's interviews share one calendar. Baikal serves it from the Core, and both phones read it over the home Wi-Fi.",
+        "body": "Nasrin adds deliveries and school visits alongside Saeed's interviews in their shared Baikal calendar. Their connected phone calendars read it over home Wi-Fi.",
         "chips": [
           "Baikal",
           "alternative to Google Calendar"
-        ]
+        ],
+        "note": "Both phones use calendar clients connected to the shared Baikal calendar."
       },
       "detail": {
         "before": "Deliveries lived on a Google Calendar that Saeed never saw, so his interviews clashed with them.",
-        "after": "Baikal serves one calendar from the Core. Deliveries, school visits and interviews sit on it, and both phones read it.",
+        "after": "Baikal serves their shared calendar from the Core. Both phone calendar clients connect to it, keeping deliveries, school visits and interviews together.",
         "steps": [
-          "Add the supplier's delivery days",
-          "Add Saeed's interviews as they are booked",
-          "Check the week from either phone"
+          "Connect both phone calendar clients to the shared Baikal calendar",
+          "Add delivery days, school visits and booked interviews",
+          "Check the week from either phone over home Wi-Fi"
         ],
-        "fact": "Baikal is a small CalDAV and CardDAV server for your calendars and contacts."
+        "fact": "Baikal serves calendars and contacts through CalDAV and CardDAV to compatible clients."
       }
     },
     {
@@ -1203,12 +1195,12 @@
         ]
       },
       "detail": {
-        "before": "Their lists lived in Cozi, and the shop's late delivery days never made it onto them.",
-        "after": "HomeHub keeps one set of lists on the Core, and the shop's delivery days sit beside the dinners.",
+        "before": "Delivery days were not noted beside their Cozi shopping lists.",
+        "after": "HomeHub keeps their dinner and delivery-day notes beside the shared shopping list on the Core. The couple updates both by hand.",
         "steps": [
-          "Add the week's dinners",
-          "Mark the shop's delivery days",
-          "Read the list at the fridge"
+          "Note the week's dinners",
+          "Add the shop's late delivery days to the notes",
+          "Check the shopping list at the fridge"
         ],
         "fact": "HomeHub is a shared household hub for notes, shopping, chores and expenses, with a recipe book and an expiry tracker."
       }
@@ -1376,20 +1368,20 @@
     }
   ],
   "closing": {
-    "body": "Your invoices, orders and reporting notes can run on a Companion Core at home. Browse the Companion Hub store and pick your first apps.",
+    "body": "Keep the shop's orders and your reporting notes close to home. See how Companion Core can fit into your day.",
     "cta": {
       "label": "See Companion Core",
       "url": "https://ci.computer/core"
     }
   },
   "notes": [
-    "Paperless-ngx is over the 40 percent app cap, so the plan's paperless was swapped. Papra is told in two other flats and is left out here; the plan lists Twenty instead.",
-    "Whisper-WebUI would suit Saeed's interview tape but has no QA screenshot, so it needs an owner entry in reviewed.json; it is left out and the tape is not told.",
-    "Umami and Hi.Events carry the catalog's public-access caveat. Each beat carries the note and tells a count or a guest list at home, never a public link.",
-    "Listmonk sending needs an outside mail provider; the beat says so and promises no delivery. Docuseal: the supplier signs in the room, never from outside the home network.",
-    "Endurain: syncing out is optional (catalog caveat); the beat logs rides only and makes no health claim. Wallos carries its logo-fetch note.",
-    "Barberry (Hermes) acts on Obsidian through its MCP entry and only lists; Sumac (OpenClaw) opens Invoice Ninja and only drafts. Both are approved line by line by their owner.",
+    "Duplicati copies selected invoice exports and notes after source folders and the existing disk are accessible. The job enables backup encryption and runs Fridays; it does not automatically back up every app database.",
+    "draw.io has a separate save location. Inkscape's browser package has no persistent volume declared. Both examples use an explicitly chosen persistent folder; no extra storage app is named.",
+    "Umami and Hi.Events retain public-access notes. Nasrin reads analytics and checks a local guest list; public pages need outside access. Free events need no payment provider.",
+    "Listmonk delivery depends on the outside mail provider. Activepieces requires connected mail/table accounts, mapped fields and a published flow; Nasrin reviews and corrects the rows.",
+    "Endurain logs uploaded GPX rides with optional syncing off; no health outcomes are promised. Wallos uses entered dates and configured reminder delivery; retain its logo-fetch note.",
+    "Hermes lists uncited claims from the text Saeed supplies; he checks the sources. OpenClaw fills Invoice Ninja drafts from Nasrin's item list; she checks and saves. Keep the chat-service notes.",
     "Camera: the first run walks the street to the Core, then every room beat is on the second level; the only walk off it is down to the street for out-front and the outro. No TV: the couch media beat is the podcast.",
-    "No third-party app is in more than two of the six apartments: Vikunja, Kimai, Activepieces, draw.io and CryptPad are this flat's. Kimai and the Homarr start page are pair-less."
+    "Vikunja uses a first Sunday due date, two-week repeat and set reminder. Wallos delivery and Baikal's shared calendar/phone clients need configuration. Kimai and Homarr retain their pair-less chips."
   ]
 }

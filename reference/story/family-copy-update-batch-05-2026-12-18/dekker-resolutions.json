@@ -1,0 +1,147 @@
+{
+  "family": "dekker",
+  "resolutions": [
+    {
+      "id": "dekker-01",
+      "status": "copy-updated",
+      "change": "Removed both agent name/personality records and all personal identity prose, including greeting dialogue and hidden author notes. Generic agent wording retains actual software/human names, functional settings and human checks.",
+      "evidence": [
+        "members[0].companion",
+        "members[1].companion",
+        "beats[5].popup.title",
+        "beats[5].popup.body",
+        "beats[5].say.text",
+        "beats[17].popup.body",
+        "beats[19].popup.body",
+        "beats[21].popup.body",
+        "notes[2]",
+        "notes[3]"
+      ]
+    },
+    {
+      "id": "dekker-02",
+      "status": "claim-scoped",
+      "change": "Contact copy establishes the shared Nextcloud address book and Willem's connected client. Calendar copy uses Greet's calendar app connected to Baikal; concise notes establish sharing and phone-client prerequisites while preserving the separate tasks.",
+      "evidence": [
+        "beats[7].capability",
+        "beats[7].popup.title",
+        "beats[7].popup.body",
+        "beats[7].popup.note",
+        "beats[14].popup.body",
+        "beats[14].popup.note"
+      ]
+    },
+    {
+      "id": "dekker-03",
+      "status": "claim-scoped",
+      "change": "The loaf reminder explicitly follows a timer ending. Its short note scopes timer configuration, ntfy phone subscription and variable push settings; the story retains Greet gardening and Willem's workflow without inventing an oven sensor or phone OS.",
+      "evidence": [
+        "beats[13].popup.body",
+        "beats[13].popup.note",
+        "notes[5]"
+      ]
+    },
+    {
+      "id": "dekker-04",
+      "status": "metadata-corrected",
+      "change": "Changed the chapter to the location-neutral 'Joris’s stories and notes'. Author notes now place the audiobook on the guest bed, identify the existing bee shot's primary-bedroom view and omit obsolete pricing-tail assertions. All scenes, poses and factual captions remain.",
+      "evidence": [
+        "chapters[2].title",
+        "notes[0]",
+        "notes[1]",
+        "notes[5]"
+      ]
+    },
+    {
+      "id": "dekker-05",
+      "status": "copy-updated",
+      "change": "Added the concise Immich first-start note to the source album card. The already moved album premise remains. The author annotation now matches the card; renderer/export note propagation requires no code change.",
+      "evidence": [
+        "beats[6].popup.note",
+        "notes[4]"
+      ]
+    },
+    {
+      "id": "dekker-06",
+      "status": "claim-scoped",
+      "change": "Greet explicitly gives the agent her Jotty seed list before browser basket preparation, then checks the items and pays herself. Her operational job/limits now describe that bounded errand; the website-internet disclosure is unchanged.",
+      "evidence": [
+        "members[1].companion.job",
+        "members[1].companion.limits",
+        "beats[19].popup.body",
+        "beats[19].popup.note",
+        "notes[3]"
+      ]
+    },
+    {
+      "id": "dekker-07",
+      "status": "copy-updated",
+      "change": "Closing invites seeing how Companion Core fits family life, matching the existing hardware button. CTA label/URL are unchanged and the engine supplies the signoff.",
+      "evidence": [
+        "closing.body",
+        "closing.cta"
+      ]
+    },
+    {
+      "id": "B5-SH-01",
+      "status": "copy-updated",
+      "change": "Removed personal digital identities and personality fields throughout visible and hidden prose, preserving runtime/voice/memory, cast and attribution IDs, human participation and stable beat IDs.",
+      "evidence": [
+        "members[0].companion",
+        "members[1].companion",
+        "beats[5].say.text",
+        "beats[17].popup.body",
+        "beats[19].popup.body",
+        "beats[21].popup.body",
+        "notes[2]",
+        "notes[3]"
+      ]
+    },
+    {
+      "id": "B5-SH-02",
+      "status": "claim-scoped",
+      "change": "Scoped connected contact/calendar clients, timed phone notifications and the supplied seed-list handoff. Companion Memory capability now refers to chosen connected information; the checked letters, manual send/payment and all original disclosures remain.",
+      "evidence": [
+        "beats[7].capability",
+        "beats[7].popup.note",
+        "beats[13].popup.body",
+        "beats[13].popup.note",
+        "beats[14].popup.note",
+        "beats[17].capability",
+        "beats[17].popup.body",
+        "beats[19].popup.body",
+        "beats[21].popup.body"
+      ]
+    },
+    {
+      "id": "B5-SH-03",
+      "status": "copy-updated",
+      "change": "Aligned closing prose with See Companion Core while preserving its exact label and destination.",
+      "evidence": [
+        "closing.body",
+        "closing.cta"
+      ]
+    },
+    {
+      "id": "B5-SH-04",
+      "status": "claim-scoped",
+      "change": "Retained named human first-run/outro participation, all existing controls and scene paths. Copy describes the intended family tasks; no operating-app, new demo or audiovisual-master proof was added.",
+      "evidence": [
+        "beats[0].popup.body",
+        "beats[1].popup.body",
+        "beats[2].popup.body",
+        "beats[3].popup",
+        "beats[4].popup",
+        "beats[22].popup.body",
+        "notes[0]"
+      ]
+    }
+  ],
+  "notes": [
+    "pnpm run story:validate -- dekker passed: 23 beats, 198 spoken film words, 0 errors, 0 review, 0 warnings.",
+    "Protected fields match /tmp/ci-batch05-copy-before.json. The first five setup beats, all pre-existing disclosures, phone structure/headers/row counts and detail-panel presence remain unchanged. Only allowed copy and removal of agent identity fields changed.",
+    "Contact/Calendar sharing and phone clients, timer trigger, ntfy subscription/push delivery, shop/browser session, model route, Memory inputs and persisted vault/media setup were not configured or tested. Copy bounds these uses without asserting deployment verification.",
+    "Existing per-part notes/chips already propagate. Parent owns regenerated cuts, ads, film/timing, bakes, manifests, shared code and Desktop material. This pass did not build, capture, render or change interactions.",
+    "All seven dekker findings and applicable B5-SH-01 through B5-SH-04 are accounted for. Source and this resolution file are frozen after the saved validation checkpoint."
+  ]
+}

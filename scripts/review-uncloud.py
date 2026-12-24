@@ -12,7 +12,7 @@ STORY = ROOT / 'content/story'
 EDITIONS = {'': 'Narrated', 'clean': 'Separate captions', 'music-effects': 'No narrator',
             'variants': 'Opening B', 'auditions': 'Voice B'}
 HOMES = {'lakecabin': 'Lake Cabin', 'aurora': 'Aurora', 'mesamariposa': 'Villa Mesa Mariposa',
-         'studio-loft': 'Warehouse Loft', 'seraphine': 'Seraphine'}
+         'studio-loft': 'Warehouse Loft', 'seraphine': 'Winthrop'}
 
 
 def read(path):

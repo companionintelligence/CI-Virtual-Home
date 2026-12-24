@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "summary": {
+    "rooms": 87,
+    "footprints": 851,
+    "findings": 66,
+    "flaggedItems": 65,
+    "stops": 127,
+    "svgFiles": 99
+  },
+  "reviewSha256": "7600a855c4b2282895e3672e844142949d1cc6c9805559fda123a6634245ac15",
+  "sourcesMatch": true,
+  "allSvgXmlValid": true,
+  "svgLinksResolve": true,
+  "csvMatches": true,
+  "browserControls": "Five homes passed on desktop and mobile emulation; /tmp/ci-home-models-fix-20261222/ui-settled/audit.json",
+  "websiteBuilt": false
+}

@@ -190,6 +190,8 @@ assets/                    the three.js engine, in TypeScript. house-builder.ts 
   viewer.ts                the portal's player: shots, scrubber, time of day, path, fly (room-creator ?mode=view)
   viewer-batch.ts          the player's live-only static batching: merges each toggle unit's static opaque meshes (a third of the draw
                            calls); only viewer.ts imports it, `?no=batch` switches it off, the recorder / goldens / editor never see it
+  photoreal.ts, photoreal/ the player's live-only photoreal layer for the two homes that open the front page (Photoreal homes, below)
+  models/photoreal-sculta/ the Sculta sources of that layer's furniture and joinery
 content/houses/            <id>.json — the 36 HouseSpecs (source; pass 6 baked each room's dress@1 items into them); <id>.plan.json and index.json — derived
 content/house-catalog.json every item type's measured footprint, height and iso parts (derived)
 scenes/                    isometric SVG + Lottie, CAD floor plans, and their manifests (all derived, committed)
@@ -200,7 +202,8 @@ models/                    manifest.json (the shipped 3Dinside derivatives), pac
                            never a source pack, an image or a texture. ATTRIBUTION.md (generated) lists every pack
 assets/props/baked/        the baked derivatives, data-only modules (geometry + role-named flat materials) behind `?baked=0`
 scripts/bake/              the bake pipeline (Blender), the attribution generator, review sheets
-scripts/review/            the review rig: capture, luma, sheets, A/B, cost, verify, the committed baselines' tools
+scripts/review/            the review rig: capture, luma, sheets, A/B, cost, verify, the committed baselines' tools; photoreal.mts, the photoreal homes' before and after
+scripts/photoreal/         the photoreal homes' offline tools: the light baker (a path tracer) and the Sculta cook
 test/review/baselines/     the rig's frozen BEFORE and the stability baselines (before.manifest.json, before.metrics.json, cost.json, census.json,
                            prop-boxes.json, build-neutrality.json, compose-fixtures.json)
 reference/                 HOUSE-SPEC.md (the schema), APARTMENTS.md (a unit in a block: the recipe, the six, what adding a home changes),
@@ -750,6 +753,46 @@ lights per house), `review:ab generate` for the blind pairs. Run them one GPU jo
 
 **Third-party models.** The owner's 3Dinside collection (22 packs) may appear only as baked derivatives (CLAUDE.md → Licensing); `ATTRIBUTION.md` is generated and must be current
 (`scripts/bake/attribution.mts --check`, run by `test-baked`), and `test-no-third-party-bytes` fails on any model, image or archive file under `assets/props/` or `models/`.
+
+## Photoreal homes
+
+The two homes that open the front page's row (`lakecabin` and `mesamariposa`, `assets/showcase.ts`) have a second look in the live player: `assets/photoreal.ts` and `assets/photoreal/`.
+It is **live only**. The editor, the recorder, the films and the goldens never load it, and `?no=photoreal` gives the player's ordinary picture back, pixel for pixel. The Companion Core
+keeps its own stylised model and finish in it (it is only lit by the room), and nothing in it is a photograph or a third party's model.
+
+| Part | Where | What it does | Switch |
+|---|---|---|---|
+| Light | `light-<home>-<day\|golden>.ts`, baked by `scripts/photoreal/bake-light.mts` | Path-traced light on a grid of points in every room, and a view of each room for reflections; dusk uses the golden bake, night the day's | `photoreal` |
+| Reflections | `photoreal.ts` | The room the visitor is in, drawn once into a cube, a face a frame: mirrors, glass, polish | `reflections` |
+| Finishes | `surfaces.ts` | 25 kinds of colour, relief and roughness map, drawn on the GPU as the home opens (timber, tile, plaster, cloth, leather, stone …) | `surfaces` |
+| Models | `models-<home>.ts`, from `assets/models/photoreal-sculta/*.sculta` by `scripts/photoreal/cook-models.mts` | Sofas, a chesterfield, storage, a tub, a fig, tables, panelled doors and their handles, made in Sculta | `models` |
+| Leaves | `foliage.ts` | Sprays of leaves in place of the faceted crowns and shrubs | `foliage` |
+| What is drawn | `photoreal.ts` | The sun's shadows are redrawn only when something moved; parts under two pixels and rooms that cannot be seen from this one are skipped | `shadowcache`, `cull` |
+
+A phone, or graphics that share the computer's memory (`modest()`), gets the maps at half size and the baked reflections only; `?no=fullres` shows that tier anywhere.
+
+After a change to one of these homes' layout, windows or finishes, bake its light again (about 80 s a home and hour); `--only sees` traces the lines of sight alone. `scripts/test-photoreal.mts` (quick)
+holds the data together, and `scripts/review/photoreal-sight.mts <home>` compares what is drawn with and without the skipping from several hundred places.
+
+```bash
+node --experimental-strip-types scripts/review/photoreal.mts capture --label after                         # 16 pictures into test/qa/photoreal/
+node --experimental-strip-types scripts/review/photoreal.mts capture --label off --query no=photoreal      # the same, as they were
+node --experimental-strip-types scripts/review/photoreal.mts bench --label new [--throttle 4]              # one browser at a time
+```
+
+Measured 2026-12-23 on a GeForce RTX 4090 and a Ryzen 9 7900X (Windows 11, 1600 x 900), old and new in turn, two runs each, the mean of eight views:
+
+| | Lake Cabin, before | after | Villa Mesa Mariposa, before | after |
+|---|---|---|---|---|
+| Frame while the camera moves | 3.8 ms | 3.1 ms | 5.5 ms | 4.7 ms |
+| Frame at rest | 4.9 ms | 3.2 ms | 7.0 ms | 4.7 ms |
+| Moving, CPU slowed 4x (five views) | 24.8 ms | 23.2 ms | 40.7 ms | 33.3 ms |
+| Draw calls, a frame at rest | 1269 | 548 | 1811 | 761 |
+| Texture memory (the modest tier) | 108 MB | 219 MB (75) | 218 MB | 332 MB (103) |
+| Time to ready | 4.2 s | 5.7 s | 7.3 s | 9.2 s |
+| Extra download, compressed | | 2.3 MB | | 2.6 MB |
+
+A pixel costs about two and a half times what it did (0.03 to 0.04 ms a million pixels before, 0.08 to 0.10 after, on that card). It has not been timed on integrated graphics.
 
 ## Geometry detectors
 

@@ -159,9 +159,10 @@ async function render(id: string, shots: Shot[]): Promise<void> {
           if (!stop) throw new Error('Unknown showcase beat ' + beat);
           d.presets['house:' + d.house.id + ':gallery'] = presetFromStory(W.__THREE, story.track, { world: W.__houseShotWorld() });
           const r = W.__houseRenderBegin({ shot: 'gallery', res, fps: 30 });
-          const frame = Math.round(stop.rest / r.duration * (r.frames - 1));
-          jpeg = 'data:image/jpeg;base64,' + W.__houseRenderFrames(frame, 1, 1)[0];
-          W.__houseRenderEnd();
+          try {
+            const frame = Math.round(stop.rest / r.duration * (r.frames - 1));
+            jpeg = 'data:image/jpeg;base64,' + W.__houseRenderFrames(frame, 1, 1)[0];
+          } finally { W.__houseRenderEnd(); }
         } else jpeg = W.__houseSnapshot({ res, dressing: { walls: 'up', roof: 'on' }, quality: 1 });
         const img = new Image(); img.src = jpeg; await img.decode();
         const c = document.createElement('canvas'); c.width = w; c.height = h;

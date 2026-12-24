@@ -831,6 +831,8 @@ def draw_balustrade(sh, b):
 
 
 def draw_site_outline(sh, s):
+    if s.get("enabled") is False:
+        return ""
     typ = s.get("type")
     at = s.get("at")
     if typ not in ("pool", "deck", "porch") or not (isinstance(at, list) and len(at) >= 2):
@@ -866,6 +868,8 @@ def draw_hero_marker(sh, hero):
 # per-house view: every level of a house shares one scale + position
 # -----------------------------------------------------------------------------
 def site_outline_bbox(s_):
+    if s_.get("enabled") is False:
+        return None
     at = s_.get("at")
     if s_.get("type") not in ("pool", "deck", "porch") or not (isinstance(at, list) and len(at) >= 2):
         return None

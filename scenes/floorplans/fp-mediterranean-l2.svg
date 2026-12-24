@@ -187,6 +187,9 @@
 <g class="item item-bookshelf">
 <rect class="item" x="554.35" y="624.73" width="14.87" height="51" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
+<g class="item item-wall-art">
+<rect class="item" x="622.99" y="421.06" width="31.45" height="25.5" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+</g>
 <g class="item item-four-poster-bed">
 <rect class="item" x="921.98" y="465.86" width="63.75" height="25.5" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
@@ -215,13 +218,16 @@
 <rect class="item" x="965.5" y="560.08" width="25.5" height="25.5" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-canvas-art">
-<rect class="item" x="958.74" y="571.9" width="21.25" height="25.5" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+<rect class="item" x="958.74" y="571.68" width="21.25" height="25.5" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-armoire">
 <rect class="item" x="1010.38" y="558.64" width="25.5" height="25.5" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-rubber-plant">
 <rect class="item" x="1019" y="440.66" width="25.5" height="25.5" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
+</g>
+<g class="item item-wall-art">
+<rect class="item" x="923.89" y="571.68" width="31.45" height="25.5" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>
 </g>
 <g class="item item-canopy-bed">
 <rect class="item" x="655.5" y="175.5" width="76.5" height="93.5" rx="3" fill="rgba(20, 52, 77, 0.55)" stroke="#72ddd4" stroke-width="1.1"/>

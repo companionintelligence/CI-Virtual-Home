@@ -25,7 +25,7 @@
 - **[Link](../shared.md#core-cta)** See Companion Core
 - **[Text](../shared.md#the-tour-draws-the-home-in-3d-in-your-55667faf)** The tour draws the home in 3D in your browser.
 - **[H2](../shared.md#gallery-family)** Meet the family
-- **Text** Sally runs a small consultancy from the craft room, and John writes software at the garage workbench. Steve claims the den downstairs, and Jean studies at the desk in the room she shares with him. One Companion Core stands in the kitchen, beside the whiteboard.
+- **Text** Sally runs her consultancy from the craft room. John writes software and builds shelves in the garage. The teens share a bedroom and a desk. Steve listens through headphones while Jean studies and looks ahead to Friday's recital. One Companion Core stands beside the kitchen whiteboard.
 - **[Link](../shared.md#s-8de0b3c4)** S
 - **[Link](../shared.md#sally-161c61c5)** Sally
 - **[Link](../shared.md#organiser-ed385c36)** Organiser
@@ -45,9 +45,9 @@
 - **[Text](../shared.md#craft-room-8fc0425d)** Craft room
 - **[Link](../shared.md#start-with-a78c1dbf)** Start with
 - **[Link](../shared.md#sally-161c61c5)** Sally
-- **Text** Sally runs a small consultancy from the craft room. Her call notes, client sign-ins and invoices sit on the Core, and Juniper drafts replies that she reads before she sends them.
-- **[Text](../shared.md#juniper-fe6a448e)** Juniper
-- **Text** is Sally’s Hermes agent. Drafts replies and proposals for Sally's clients from the context she connected.
+- **Text** Sally runs her consultancy from the craft room. She keeps client notes, sign-ins and invoices together and checks the agent's drafts before sending replies.
+- **[Text](../shared.md#hermes-agent-7d817284)** Hermes agent
+- **Text** . Drafts replies and proposals for Sally's clients from the context she connected.
 - **[Text](../shared.md#drafts-only-sally-reads-and-sends-ever-c10548e2)** Drafts only. Sally reads and sends every message.
 - **[H3](../shared.md#rented-before-on-the-core-now-9ba6aabf)** Rented before, on the Core now
 - **[Text](../shared.md#rented-before-984cc25e)** Rented before
@@ -63,37 +63,37 @@
 - **[Link](../shared.md#invoice-ninja-423cd012)** Invoice Ninja
 - **[Link](../shared.md#listmonk-38aa5832)** Listmonk
 - **H3** Last week's calls, this week's list
-- **Text** Sally has moved four years of client notes into Joplin Server on the Core. At the standing desk on Monday, she turns Friday's calls into the week's to-do list.
+- **Text** On Monday, Sally turns Friday's client calls into to-dos in the Joplin client. Joplin Server on the Core can sync her laptop and phone.
 - **[Link](../shared.md#joplin-server-879a6f6a)** Joplin Server
 - **[Text](../shared.md#alternative-to-evernote-ca75ad69)** alternative to Evernote
-- **[Text](../shared.md#joplin-server-is-the-server-the-joplin-cf742756)** Joplin Server is the server. The Joplin apps are separate.
+- **Text** Joplin Server is the server. The Joplin apps are separate. Check business-use licensing.
 - **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
 - **[Item](../shared.md#before-9bb72500)** Before
-- **Item** Four years of call notes sat in Evernote, one notebook per client, and the to-do list lived somewhere else.
+- **Item** Four years of call notes sat in Evernote, one notebook per client. The to-do list lived somewhere else.
 - **[Item](../shared.md#now-fe18013d)** Now
-- **Item** Joplin Server syncs the notes and the to-do list between her laptop and her phone, through the server on the Core.
+- **Item** With suitable business licensing, Joplin Server can sync Sally's client notes through the Core. A commercial licence may cost extra.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
-- **Item** Open Friday's call notes
+- **Item** Open Friday's notes in the Joplin client
 - **Item** Turn each action into a to-do
-- **Item** Check the list on her phone
+- **Item** Sync and check the list on her phone
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
-- **[Text](../shared.md#joplin-server-lets-you-take-notes-and-28440ce8)** Joplin Server lets you take notes and keep to-dos that sync across your devices through your own server.
+- **Text** Joplin Server syncs notes and to-dos between separately installed Joplin clients.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
-- **H3** Juniper drafts the renewal, Sally checks
-- **Text** Juniper drafts a renewal reply from last spring's thread, which Sally connected to Companion Memory. Sally checks the figures, then sends it herself.
+- **H3** Sally checks the renewal draft
+- **Text** Sally connects last spring's thread to Companion Memory. She checks the agent's renewal draft and sends it herself.
 - **[Link](../shared.md#companion-memory-007f97ae)** Companion Memory
 - **[Text](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
 - **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
 - **[Item](../shared.md#before-9bb72500)** Before
 - **Item** A renewal reply meant digging out last spring's thread and rebuilding the figures by hand.
 - **[Item](../shared.md#now-fe18013d)** Now
-- **Item** Juniper drafts the reply on the Core from the thread Sally connected in Companion Memory. She checks every figure, then sends it herself.
+- **Item** The agent drafts a renewal reply from the thread Sally connected in Companion Memory. Sally checks every figure against that thread before sending.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
-- **Item** Ask Juniper for the renewal reply
-- **[Item](../shared.md#check-each-figure-against-the-thread-bf8c42d4)** Check each figure against the thread
+- **Item** Ask the agent for a renewal draft
+- **Item** Check each figure against the connected thread
 - **[Item](../shared.md#send-the-reply-herself-ba37b964)** Send the reply herself
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
-- **[Text](../shared.md#companion-memory-keeps-your-digital-li-ab08a6b4)** Companion Memory keeps your digital life on your disk, so your agents know your context.
+- **Text** Companion Memory gives agents context from data you choose to connect.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** Sally tests the new vault
 - **Text** Sally checks each client sign-in in the Bitwarden apps before closing her old account. VaultWarden keeps the new vault on the Core.
@@ -119,16 +119,17 @@
 - **[Item](../shared.md#before-9bb72500)** Before
 - **Item** Invoices were built in FreshBooks, and the client list and every past quote lived there too.
 - **[Item](../shared.md#now-fe18013d)** Now
-- **Item** Invoice Ninja holds the clients, quotes, invoices and tracked time on the Core. Sally builds the month's invoices from what is already there.
+- **Item** Invoice Ninja keeps clients, quotes, invoices and tracked time on the Core. Sally checks the invoice and exports a copy for backup.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
 - **Item** Open the client in Invoice Ninja
 - **Item** Add the month's tracked hours
-- **Item** Send the invoice
+- **Item** Check the quoted rate and send the invoice
+- **Item** Export an invoice copy for backup
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
 - **[Text](../shared.md#invoice-ninja-sends-invoices-and-quote-4d6433dd)** Invoice Ninja sends invoices and quotes and tracks expenses and time.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
-- **H3** The mailing list stays at home
-- **Text** Sally writes the practice's quarterly newsletter in Listmonk, and the subscriber list sits on the Core. Sending still goes through an outside mail provider.
+- **H3** The practice's quarterly newsletter
+- **Text** Sally writes and checks the practice's quarterly newsletter in Listmonk. The subscriber list stays on the Core; an outside mail provider sends the issue.
 - **[Link](../shared.md#listmonk-38aa5832)** Listmonk
 - **[Text](../shared.md#alternative-to-mailchimp-3e30848b)** alternative to Mailchimp
 - **[Text](../shared.md#delivery-depends-on-the-mail-provider-3b8a8082)** Delivery depends on the mail provider.
@@ -139,7 +140,7 @@
 - **Item** Listmonk holds the subscriber list and the drafts on the Core. An outside mail provider sends each issue.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
 - **Item** Write the issue in Listmonk
-- **Item** Check the subscriber list
+- **Item** Check the issue and subscriber list
 - **[Item](../shared.md#send-it-through-the-mail-provider-7771e387)** Send it through the mail provider
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
 - **[Text](../shared.md#listmonk-writes-and-sends-newsletters-2602012c)** Listmonk writes and sends newsletters to your own mailing list.
@@ -155,9 +156,9 @@
 - **[Text](../shared.md#garage-b15f6253)** Garage
 - **[Link](../shared.md#start-with-a78c1dbf)** Start with
 - **[Link](../shared.md#john-a8cfcd74)** John
-- **Text** John writes software and builds shelves in the garage. His code sits in Gitea on the Core, and Quill fills in the order forms that he checks and sends himself.
-- **[Text](../shared.md#quill-8ead7a25)** Quill
-- **Text** is John’s OpenClaw agent. Opens supplier order forms and fills in the details John typed.
+- **Text** John writes software and builds shelves in the garage. His code sits in Gitea on the Core. The agent fills in supplier forms; John checks every field and sends each order himself.
+- **[Text](../shared.md#openclaw-agent-dd024b66)** OpenClaw agent
+- **Text** . Opens supplier order forms and fills in the details John typed.
 - **Text** One form at a time. John reads each field and sends it himself.
 - **[H3](../shared.md#rented-before-on-the-core-now-9ba6aabf)** Rented before, on the Core now
 - **[Text](../shared.md#rented-before-984cc25e)** Rented before
@@ -173,21 +174,21 @@
 - **[Link](../shared.md#duplicati-def890a2)** Duplicati
 - **[Text](../shared.md#the-living-room-82bbccbc)** The living room
 - **H3** Jean’s vocabulary site reopens
-- **Text** Jean settles on the sofa to study, but her vocabulary site won’t load. John adds it to the Pi-hole allow list. The page opens.
+- **Text** Jean's vocabulary site won't load on the sofa. John checks Pi-hole's blocked domains, allows the vocabulary site and reloads. The page opens.
 - **[Link](../shared.md#pi-hole-9e8f280a)** Pi-hole
 - **[Text](../shared.md#alternative-to-nextdns-bd4cfb50)** alternative to NextDNS
-- **[Text](../shared.md#lookups-it-does-not-block-still-go-to-78d8f55b)** Lookups it does not block still go to the DNS provider the family picked.
+- **Text** Lookups it does not block still go to the DNS provider the family picked.
 - **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
 - **[Item](../shared.md#before-9bb72500)** Before
 - **Item** NextDNS answered the house's DNS lookups, and the allow list lived in its settings.
 - **[Item](../shared.md#now-fe18013d)** Now
-- **Item** Pi-hole answers the house's DNS on the Core. John keeps the allow list there and adds a site when the family needs a page back.
+- **Item** Pi-hole answers lookups from devices configured to use it. John checks the blocked domains before allowing the vocabulary site.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
 - **Item** Find the blocked site
 - **Item** Add it to the allow list
 - **Item** Reload the page on the sofa
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
-- **[Text](../shared.md#pi-hole-blocks-ads-trackers-and-bad-do-1a18687e)** Pi-hole blocks ads, trackers and bad domains for every device on your network at the DNS level.
+- **Text** Pi-hole filters DNS requests for devices configured to use it. Unblocked lookups still go to the chosen DNS provider.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** The joiner needs shorter shelves
 - **Text** A joiner needs shorter shelves for a shop fitting. John adjusts the cut-list script in Code Server on the Core. His extension comes from an outside registry.
@@ -205,8 +206,8 @@
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
 - **[Text](../shared.md#code-server-runs-vs-code-in-your-brows-f6108e6a)** Code Server runs VS Code in your browser, with the editor and your files on your Core.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
-- **H3** John pushes the shelf-jig branch
-- **Text** Before leaving the garage, John pushes his shelf-jig branch to Gitea. The Core holds the code, issues and pull requests.
+- **H3** John saves the shelf-jig code
+- **Text** John pushes his shelf-jig code to Gitea before leaving the garage. His issues and pull requests stay beside it.
 - **[Link](../shared.md#gitea-94cb5764)** Gitea
 - **[Text](../shared.md#alternative-to-github-723cea80)** alternative to GitHub
 - **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
@@ -222,38 +223,40 @@
 - **Text** Gitea hosts private Git repositories, pull requests and issues on your Core.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** Brackets for the new shelves
-- **Text** While the washing machine runs, Quill fills in the supplier's form for shelf brackets. John checks each field and sends the order himself.
+- **Text** While the washing machine runs, the agent fills in the supplier's form for shelf brackets. John checks every field and sends the order himself.
 - **[Link](../shared.md#openclaw-a7b90ee8)** OpenClaw
 - **[Text](../shared.md#scripted-fd4f9ff2)** Scripted
-- **Text** Quill: “The order form is filled in. Please check the delivery address before you send it.”
+- **Text** Agent: “The order form is filled in. Please check the delivery address before you send it.”
 - **[Text](../shared.md#openclaw-reaches-websites-over-your-ho-782b6097)** OpenClaw reaches websites over your home internet.
 - **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
 - **[Item](../shared.md#before-9bb72500)** Before
 - **Item** Ordering hardware meant typing the same details into a supplier's form, field by field.
 - **[Item](../shared.md#now-fe18013d)** Now
-- **Item** Quill opens the supplier's page in its browser and fills in the form from what John typed. John reads every field and sends it himself.
+- **Item** The agent opens the supplier's page and fills in the form from John's instructions. John checks every field and sends the order himself.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
 - **Item** Type what he needs
-- **Item** Let Quill fill in the form
+- **Item** Let the agent fill in the form
 - **Item** Read every field, then send it
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
 - **[Text](../shared.md#openclaw-is-an-agent-with-browser-auto-533348a8)** OpenClaw is an agent with browser automation and tool use, running in a sandboxed app on your Core.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** A second copy of the invoices
-- **Text** John backs up Sally’s invoice folder with Duplicati. He checks the copy before returning the labelled drive to the garage.
+- **Text** John plans a Duplicati backup of Sally's exported invoice files to a local drive. Once set up, he can check a restored file before storing the drive.
 - **[Link](../shared.md#duplicati-def890a2)** Duplicati
 - **[Text](../shared.md#alternative-to-carbonite-183ad62a)** alternative to Carbonite
+- **Text** File and drive access must be configured. Enable encryption before backing up.
 - **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
 - **[Item](../shared.md#before-9bb72500)** Before
 - **Item** The practice kept its second copy of the invoices in a Carbonite account.
 - **[Item](../shared.md#now-fe18013d)** Now
-- **Item** Duplicati encrypts the practice’s invoice files as it backs them up from the Core to a local drive. John keeps the drive downstairs.
+- **Item** With file and drive access configured, Duplicati can encrypt the exported invoices for backup. John can restore a sample file before putting the drive away.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
-- **Item** Plug the labelled drive into the Core
-- **Item** Back up the invoice folder in Duplicati
-- **Item** Check the backup before putting the drive away
+- **Item** Configure access to the exported invoices and local drive
+- **Item** Enable encryption for this backup
+- **Item** Run the backup, then restore a sample file
+- **Item** Check the file before storing the drive downstairs
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
-- **[Text](../shared.md#duplicati-backs-up-your-files-with-enc-b34ba5be)** Duplicati backs up your files with encryption before they leave your Core.
+- **Text** Duplicati can back up accessible files to a configured local drive, with encryption enabled for the backup.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[H3](../shared.md#real-screenshots-of-6bc05d3b)** Real screenshots of
 - **[H3](../shared.md#john-a8cfcd74)** John
@@ -280,7 +283,7 @@
 - **[Link](../shared.md#steam-headless-c8535ac6)** Steam Headless
 - **[Link](../shared.md#audiomass-1ea23e04)** AudioMass
 - **H3** Headphones on, the shared room quiet
-- **Text** Steve streams the albums the family owns from the Core to his phone. His headphones keep the room quiet for Jean. Navidrome plays only the files the family holds.
+- **Text** Steve streams the family's own albums from the Core to his phone with Navidrome. Headphones keep the shared room quiet for Jean.
 - **[Link](../shared.md#navidrome-247ec43d)** Navidrome
 - **[Text](../shared.md#alternative-to-spotify-e10fc78e)** alternative to Spotify
 - **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
@@ -293,27 +296,27 @@
 - **Item** Pick a folder of the family's music
 - **Item** Put the headphones on
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
-- **[Text](../shared.md#navidrome-streams-your-own-music-colle-b3b1f1f3)** Navidrome streams your own music collection to any device.
+- **Text** Navidrome streams your own music collection to compatible devices.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** Too big for the family chat
-- **Text** Jean needs the concert video on her school laptop. At the desk, Steve sends it from his phone with PairDrop over the home Wi-Fi.
+- **Text** Jean needs an earlier concert recording on her school laptop. At their desk, Steve sends it from his phone through PairDrop over the home Wi-Fi.
 - **[Link](../shared.md#pairdrop-220ae078)** PairDrop
 - **[Text](../shared.md#alternative-to-airdrop-a70343ba)** alternative to AirDrop
 - **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
 - **[Item](../shared.md#before-9bb72500)** Before
 - **Item** Steve's phone and Jean's school laptop are different makes, so a video too big for the family chat went by cable.
 - **[Item](../shared.md#now-fe18013d)** Now
-- **Item** PairDrop sends the file straight from Steve's phone to Jean's laptop over the home Wi-Fi, with no chat app between.
+- **Item** PairDrop sends the earlier concert video from Steve's phone to Jean's laptop over home Wi-Fi. Jean checks the sending device and accepts the transfer.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
-- **Item** Open PairDrop on the phone and the laptop
-- **Item** Choose the laptop from the phone
-- **Item** Send the video across the room
+- **[Item](../shared.md#open-pairdrop-on-both-devices-a018a5e0)** Open PairDrop on both devices
+- **Item** Choose Jean's laptop from Steve's phone
+- **Item** Accept the video on Jean's laptop
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
 - **[Text](../shared.md#pairdrop-sends-files-between-phones-an-ea99bc16)** PairDrop sends files between phones and laptops on the same Wi-Fi.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **Text** Steve's den
 - **H3** Steve plays on the den TV
-- **Text** Steve signs into his Valve account. Steam Headless runs his game on the kitchen Core. He plays in the browser on the den TV.
+- **Text** Steve signs into his Valve account to try Steam Headless on the den TV's browser. Game compatibility depends on the Core's graphics.
 - **[Link](../shared.md#steam-headless-c8535ac6)** Steam Headless
 - **[Text](../shared.md#alternative-to-geforce-now-1f225b21)** alternative to GeForce Now
 - **[Text](../shared.md#steam-needs-a-valve-account-a-core-may-78b11a41)** Steam needs a Valve account. A Core may lack the graphics power a game wants.
@@ -321,13 +324,13 @@
 - **[Item](../shared.md#before-9bb72500)** Before
 - **Item** Steve played his Steam library through GeForce Now, with the session running somewhere else.
 - **[Item](../shared.md#now-fe18013d)** Now
-- **Item** Steam Headless runs Steam on the Core. The session shows in a browser on the den TV, and Valve still keeps the account and the library.
+- **Item** Steam Headless can run a compatible game on the Core for a supported TV browser. Valve keeps the account and library.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
 - **Item** Sign in with the Valve account
-- **Item** Open the session in the TV's browser
-- **Item** Pick a game from the library
+- **Item** Check the game's requirements against the Core
+- **Item** Try the session in a supported TV browser
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
-- **[Text](../shared.md#steam-headless-runs-steam-on-your-core-8d508d49)** Steam Headless runs Steam on your Core and plays it in a browser on a screen in the house.
+- **Text** Steam Headless supports home-network browser streaming. Game and browser compatibility depend on the configured hardware.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **Text** Steve's den
 - **H3** Steve trims the drum track
@@ -357,7 +360,7 @@
 - **[Text](../shared.md#kids-bedroom-9d9d92cc)** Kids bedroom
 - **[Link](../shared.md#start-with-a78c1dbf)** Start with
 - **[Link](../shared.md#jean-56ec4fee)** Jean
-- **Text** Jean studies at the desk she shares with her brother. She keeps a note for every French test, draws her maths in a browser and reads her set text, with tools that each do one job on the Core.
+- **Text** Jean teaches piano after school and performs at local events. Friday's recital is coming up. At the shared desk, she studies French, draws diagrams and reads her set text. Computing club and her annual lavender photos give her other things to explore.
 - **[H3](../shared.md#rented-before-on-the-core-now-9ba6aabf)** Rented before, on the Core now
 - **[Text](../shared.md#rented-before-984cc25e)** Rented before
 - **[Item](../shared.md#google-keep-f8192f1c)** Google Keep
@@ -388,7 +391,7 @@
 - **[Text](../shared.md#memos-captures-quick-notes-and-journal-398fb9df)** Memos captures quick notes and journal entries in Markdown.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** The shared room, drawn to scale
-- **Text** Jean usually draws diagrams in Lucidchart. Today she opens draw.io from the Core and draws her bedroom to scale. Will the shelf fit?
+- **Text** Jean measures the beds, desk and shelf. She draws the shared room to scale in draw.io. Will the shelf fit?
 - **[Link](../shared.md#draw-io-ee7c2980)** draw.io
 - **[Text](../shared.md#alternative-to-lucidchart-06d8b2a9)** alternative to Lucidchart
 - **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
@@ -401,7 +404,7 @@
 - **Item** Draw the plan to scale in draw.io
 - **Item** Check the drawing against the room
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
-- **[Text](../shared.md#draw-io-draws-flowcharts-floor-plans-a-4b5cd9b9)** draw.io draws flowcharts, floor plans and network maps in the browser.
+- **Text** draw.io draws flowcharts, floor plans and network maps in the browser.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** Three tools for computing club
 - **Text** Jean searches Spellbook on the Core for a computing club project. She copies three tool names onto a card for John to read at dinner.
@@ -417,28 +420,28 @@
 - **Item** Read three entries
 - **Item** Copy the names onto a card for John
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
-- **Text** Spellbook is a searchable catalog of local-AI and self-hosting tools.
+- **Text** Spellbook is a searchable catalog of local-AI and self-hosting tools. Following a project link opens an outside site.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** Jean marks a passage for class
 - **Text** At the desk, Jean opens the school ebook in Koodo Reader. She highlights the lines she wants to discuss in class.
 - **[Link](../shared.md#koodo-reader-d473d3e0)** Koodo Reader
 - **[Text](../shared.md#alternative-to-apple-books-7c863a32)** alternative to Apple Books
-- **Text** It opens the family's own ebook files.
+- **Text** It opens the family's own ebook files. Core storage needs a local data source.
 - **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
 - **[Item](../shared.md#before-9bb72500)** Before
 - **Item** Jean read her set texts in Apple Books, with her notes kept in that app.
 - **[Item](../shared.md#now-fe18013d)** Now
-- **Item** Koodo Reader opens the school's file in a browser, from a library on the Core. Jean highlights the lines she wants in the same app.
+- **Item** Koodo Reader opens the school's file in Jean's browser. With a local data source configured, her library can be saved on the Core.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
-- **Item** Put the school's file in the library
-- **Item** Open it in Koodo Reader
-- **Item** Highlight the lines she wants
+- **Item** Open the school's ebook file
+- **Item** Highlight the lines for class
+- **Item** Keep a separate copy of the original
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
-- **Text** Koodo Reader reads ebooks in your browser, with notes, highlights and text-to-speech, and keeps the library on your Core.
+- **Text** Koodo Reader opens ebook files with notes and highlights. A configured local data source is needed to save the library on the Core.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **Text** Out by the lavender
 - **H3** Three summers of lavender
-- **Text** Every August, Jean photographs the lavender from the same stepping stone. In PhotoPrism, she compares three summers of pictures from the family library.
+- **Text** Every August, Jean photographs the lavender from the same stepping stone. In PhotoPrism, she looks through the family library's pictures from three summers.
 - **[Link](../shared.md#photoprism-9f06965b)** PhotoPrism
 - **[Text](../shared.md#alternative-to-icloud-photos-b84c99ac)** alternative to iCloud Photos
 - **[Text](../shared.md#a-photo-library-is-not-a-backup-keep-t-124d5252)** A photo library is not a backup. Keep the originals.
@@ -446,13 +449,13 @@
 - **[Item](../shared.md#before-9bb72500)** Before
 - **Item** The lavender pictures sat in iCloud Photos among everything else, and nobody had lined the summers up.
 - **[Item](../shared.md#now-fe18013d)** Now
-- **Item** PhotoPrism browses the family library on the Core, so Jean can set the three Augusts next to each other.
+- **Item** PhotoPrism browses the family's local library. Jean finds each August's lavender photos and looks for changes between summers.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
 - **Item** Take the August picture from the stepping stone
 - **Item** Add it to the family library
-- **Item** Set the three summers side by side
+- **Item** Browse the three summers of lavender photos
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
-- **[Text](../shared.md#photoprism-browses-and-shares-your-pho-9b4a87a6)** PhotoPrism browses and shares your photo library, with automatic tagging, without uploading it anywhere.
+- **Text** PhotoPrism browses and tags a configured local photo library. Optional services, such as place-name lookup, can use the internet.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[H3](../shared.md#real-screenshots-of-6bc05d3b)** Real screenshots of
 - **[H3](../shared.md#jean-56ec4fee)** Jean
@@ -462,16 +465,16 @@
 - **[H2](../shared.md#around-the-house-24e04af6)** Around the house
 - **[Text](../shared.md#the-kitchen-c1fe1d9c)** The kitchen
 - **H3** Thursday disappears from the whiteboard
-- **Text** A sleeve wipes Thursday off the kitchen whiteboard. The family checks Yuvomi for the dental appointment and dinner plans.
+- **Text** A sleeve wipes Thursday off the whiteboard. The family checks Yuvomi for the dental appointment and dinner plans.
 - **[Link](../shared.md#yuvomi-842e3509)** Yuvomi
 - **[Summary](../shared.md#more-about-this-moment-09b943a4)** More about this moment
 - **[Item](../shared.md#before-9bb72500)** Before
 - **Item** The week lived on the whiteboard and, copied by hand, in a calendar service on each phone. When they disagreed, nobody knew which was right.
 - **[Item](../shared.md#now-fe18013d)** Now
-- **Item** Yuvomi keeps the calendar, tasks, shopping and meals in a database on the Core. The whiteboard stays on the wall as the copy everyone reads.
+- **Item** Yuvomi keeps appointments, dinners and Friday's recital on the Core. The whiteboard remains the handwritten copy the family reads together.
 - **[Text](../shared.md#what-you-do-0c48e2ed)** What you do
 - **Item** Copy Sunday's whiteboard into Yuvomi
-- **Item** Add the dinners and the shopping list
+- **Item** Add dinners, shopping and Friday's recital
 - **Item** Read Thursday back when the board is wiped
 - **[Text](../shared.md#good-to-know-aab76851)** Good to know
 - **Text** Yuvomi is a family planner with a shared calendar, tasks, shopping, meals and notes, stored in SQLite on your Core.
@@ -505,12 +508,12 @@
 - **Text** John opens the cut list at the workbench.
 - **Link** The joiner needs shorter shelves
 - **[H3](../shared.md#midday-66c33cf7)** Midday
-- **Text** At lunch the family reads the week off the whiteboard.
+- **Text** At lunch, the whiteboard holds dinners, appointments and Friday's recital.
 - **Link** Thursday disappears from the whiteboard
 - **[H3](../shared.md#afternoon-fb847b43)** Afternoon
 - **[Item](../shared.md#s-8de0b3c4)** S
 - **[Text](../shared.md#sally-161c61c5)** Sally
-- **Text** The month's invoices go out before the weekend.
+- **Text** Sally checks the month's invoices before the weekend.
 - **Link** What rate did Sally quote?
 - **[H3](../shared.md#after-school-3894d495)** After school
 - **[Item](../shared.md#j-6da43b94)** J
@@ -519,7 +522,7 @@
 - **Link** Which words did Jean miss?
 - **[Item](../shared.md#s-8de0b3c4)** S
 - **[Text](../shared.md#steve-6f0773d2)** Steve
-- **Text** Steve starts a session in the den.
+- **Text** Steve tries a game on the den TV.
 - **Link** Steve plays on the den TV
 - **[H3](../shared.md#weekend-25014bff)** Weekend
 - **[Item](../shared.md#s-8de0b3c4)** S
@@ -528,7 +531,7 @@
 - **Link** Steve trims the drum track
 - **[Item](../shared.md#j-6da43b94)** J
 - **[Text](../shared.md#jean-56ec4fee)** Jean
-- **Text** Jean takes the August picture from the stepping stone.
+- **Text** Each August, Jean returns to the same stepping stone for her photo.
 - **Link** Three summers of lavender
 - **[H2](../shared.md#the-home-36476585)** The home
 - **Text** A mid-century raised ranch with a garage tucked under it, between fieldstone piers. The main floor sits a storey up, behind a brick-walled loggia. Stepping stones cross a lavender garden to the stoop.
@@ -675,7 +678,7 @@
 - **[Link](../shared.md#next-family-540b4600)** Next family
 - **[Link](../shared.md#the-adeniran-family-5b38323c)** The Adeniran family
 - **[H2](../shared.md#signoff-text)** UnCloud your life.
-- **Text** Your family's week, notes and homework can live on a Companion Core. Browse the Companion Hub store and pick your first apps.
+- **Text** Bring your family's week, work and school notes together. See Companion Core and choose where to begin.
 - **[Link](../shared.md#compare-alternatives)** Compare alternatives
 - **[Link](../shared.md#core-cta)** See Companion Core
 - **[Link](../shared.md#open-the-picture-at-full-size-f0d3b002)** Open the picture at full size
@@ -742,7 +745,7 @@
 - **aria-label** Watch this moment, Last week's calls, this week's list
 - **[aria-label](../shared.md#companion-memory-on-companion-hub-open-2b5b826f)** Companion Memory on Companion Hub (opens in a new tab)
 - **[alt](../shared.md#companion-memory-logo-faef91d9)** Companion Memory logo
-- **aria-label** Watch this moment, Juniper drafts the renewal, Sally checks
+- **aria-label** Watch this moment, Sally checks the renewal draft
 - **[aria-label](../shared.md#vaultwarden-on-companion-hub-opens-in-fa302d36)** VaultWarden on Companion Hub (opens in a new tab)
 - **[alt](../shared.md#vaultwarden-logo-64ebb333)** VaultWarden logo
 - **aria-label** Watch this moment, Sally tests the new vault
@@ -751,7 +754,7 @@
 - **aria-label** Watch this moment, What rate did Sally quote?
 - **[aria-label](../shared.md#listmonk-on-companion-hub-opens-in-a-n-6813920c)** Listmonk on Companion Hub (opens in a new tab)
 - **[alt](../shared.md#listmonk-logo-1ee3a58f)** Listmonk logo
-- **aria-label** Watch this moment, The mailing list stays at home
+- **aria-label** Watch this moment, The practice's quarterly newsletter
 - **[aria-label](../shared.md#open-a-larger-screenshot-companion-mem-9486aca8)** Open a larger screenshot, Companion Memory
 - **[alt](../shared.md#companion-memory-file-gallery-with-sam-4b66a00b)** Companion Memory file gallery with sample pictures in a browser
 - **[aria-label](../shared.md#pi-hole-on-companion-hub-opens-in-a-ne-59a81cd6)** Pi-hole on Companion Hub (opens in a new tab)
@@ -772,7 +775,7 @@
 - **aria-label** Watch this moment, The joiner needs shorter shelves
 - **[aria-label](../shared.md#gitea-on-companion-hub-opens-in-a-new-282e97f1)** Gitea on Companion Hub (opens in a new tab)
 - **[alt](../shared.md#gitea-logo-dee6f135)** Gitea logo
-- **aria-label** Watch this moment, John pushes the shelf-jig branch
+- **aria-label** Watch this moment, John saves the shelf-jig code
 - **[aria-label](../shared.md#openclaw-on-companion-hub-opens-in-a-n-93da5b8f)** OpenClaw on Companion Hub (opens in a new tab)
 - **[alt](../shared.md#openclaw-webcli-logo-5f77201f)** OpenClaw WebCLI logo
 - **aria-label** Watch this moment, Brackets for the new shelves

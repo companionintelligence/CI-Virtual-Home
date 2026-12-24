@@ -5,7 +5,7 @@
   "author": "Schnuck01",
   "source": "SimsTree slide 12",
   "style": "Two-storey teal lap-siding colonial with taupe-brick garage and entry gables, a hipped roof with a big front cross gable and a nested bay gable, black louvred shutters and flower boxes, a low hipped east wing; warm taupe-and-cherry fireside interior; walled stone pool terrace",
-  "emoji": "\ud83c\udfe0",
+  "emoji": "🏠",
   "lot": {
     "w": 34,
     "d": 30,
@@ -739,13 +739,26 @@
               "type": "triptych",
               "at": [
                 5.6,
-                -0.7
+                -0.722
               ],
               "rot": 0,
               "w": 1.3,
               "h": 0.55,
-              "y": 1.55,
+              "y": 1.554,
               "motif": "botanical"
+            },
+            {
+              "type": "wall-art",
+              "artStyle": "contour-hills",
+              "w": 0.74,
+              "h": 0.56,
+              "src": "art@1",
+              "at": [
+                -0.922,
+                1.245
+              ],
+              "rot": 90,
+              "y": 1.549
             },
             {
               "type": "tray-vignette",
@@ -970,6 +983,19 @@
               "drop": 0.9
             },
             {
+              "type": "wall-art",
+              "artStyle": "sun-study",
+              "w": 0.74,
+              "h": 0.56,
+              "src": "art@1",
+              "at": [
+                -1.665,
+                -0.878
+              ],
+              "rot": 180,
+              "y": 1.549
+            },
+            {
               "type": "pot-on-hob",
               "at": [
                 0.561,
@@ -1164,6 +1190,19 @@
               "src": "compose@1"
             },
             {
+              "type": "wall-art",
+              "artStyle": "botanical-branch",
+              "w": 0.74,
+              "h": 0.56,
+              "src": "art@1",
+              "at": [
+                5.21,
+                -0.878
+              ],
+              "rot": 180,
+              "y": 1.549
+            },
+            {
               "type": "candle-trio",
               "at": [
                 4.3,
@@ -1345,6 +1384,19 @@
               "src": "compose@1"
             },
             {
+              "type": "wall-art",
+              "artStyle": "colour-arches",
+              "w": 0.74,
+              "h": 0.56,
+              "src": "art@1",
+              "at": [
+                7.078,
+                2.275
+              ],
+              "rot": 90,
+              "y": 1.549
+            },
+            {
               "type": "side-set",
               "at": [
                 7.324,
@@ -1466,6 +1518,19 @@
               ],
               "rot": 0,
               "h": 0.8
+            },
+            {
+              "type": "wall-art",
+              "artStyle": "paper-cut",
+              "w": 0.74,
+              "h": 0.56,
+              "src": "art@1",
+              "at": [
+                1.885,
+                4.512
+              ],
+              "rot": 180,
+              "y": 1.549
             },
             {
               "type": "floor-lamp",
@@ -1806,7 +1871,7 @@
             {
               "type": "gallery-wall",
               "at": [
-                -6.517,
+                -6.512,
                 -6.01
               ],
               "rot": 90,
@@ -1814,7 +1879,7 @@
               "h": 0.668,
               "motifs": "line,botanical,landscape,geometric",
               "color": "#ccc3bb",
-              "y": 1.598,
+              "y": 1.495,
               "src": "compose@1"
             },
             {
@@ -2428,6 +2493,19 @@
               "color": "#ece8dc"
             },
             {
+              "type": "wall-art",
+              "artStyle": "tidal-lines",
+              "w": 0.74,
+              "h": 0.56,
+              "src": "art@1",
+              "at": [
+                5.76,
+                0.278
+              ],
+              "rot": 0,
+              "y": 1.549
+            },
+            {
               "type": "dresser-set",
               "at": [
                 2.99,
@@ -2668,13 +2746,13 @@
             {
               "type": "canvas-art",
               "at": [
-                2.2,
-                0.48
+                2.722,
+                2.838
               ],
-              "rot": 0,
+              "rot": 270,
               "w": 0.6,
               "h": 0.45,
-              "y": 1.5,
+              "y": 1.604,
               "motif": "botanical"
             },
             {
@@ -2868,14 +2946,14 @@
             {
               "type": "canvas-art",
               "at": [
-                -4.917,
-                2.077
+                -4.912,
+                1.154
               ],
               "rot": 90,
               "w": 0.558,
               "h": 0.503,
               "motif": "story-moon",
-              "y": 2.077,
+              "y": 1.577,
               "src": "compose@1"
             },
             {
@@ -2953,14 +3031,27 @@
               "type": "canvas-art",
               "at": [
                 -3.505,
-                3.917
+                3.912
               ],
               "rot": 180,
               "w": 0.677,
               "h": 0.555,
               "motif": "line",
-              "y": 1.45,
+              "y": 1.551,
               "src": "compose@1"
+            },
+            {
+              "type": "wall-art",
+              "artStyle": "stone-balance",
+              "w": 0.74,
+              "h": 0.56,
+              "src": "art@1",
+              "at": [
+                -3.395,
+                0.478
+              ],
+              "rot": 0,
+              "y": 1.549
             }
           ],
           "program": "bed-kid",
@@ -3017,13 +3108,14 @@
               "type": "canvas-art",
               "at": [
                 -1.42,
-                -2.917
+                -2.912
               ],
               "w": 0.55,
               "h": 0.505,
               "motif": "animal",
-              "y": 1.45,
-              "src": "compose@1"
+              "y": 1.576,
+              "src": "compose@1",
+              "rot": 0
             },
             {
               "type": "play-rug",
@@ -3119,13 +3211,13 @@
               "type": "canvas-art",
               "at": [
                 -3.305,
-                0.327
+                0.322
               ],
               "rot": 180,
               "w": 0.677,
               "h": 0.637,
               "motif": "landscape",
-              "y": 1.45,
+              "y": 1.51,
               "src": "compose@1"
             }
           ],

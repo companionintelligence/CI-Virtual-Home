@@ -628,7 +628,7 @@ honoured params and `place`ment: what it backs onto, the clear floor it needs, w
 | Kitchen | `corner-run` (`hand`), worktop `top` on `counter-run` `sink-run` `breakfast-bar` `corner-run`: `stone` (default) `marble` `butcher` `concrete` `quartz` `terrazzo`; `glass: true` on `upper-cabinets`; `toaster` `kettle` |
 | Music, gym, kids | `grand-piano` `upright-piano`; `exercise-bike` `weight-bench` `yoga-mat`; `changing-table` `kids-desk` |
 | Rugs | `patterned-rug` (`pattern`: `solid border stripe check diamond kilim medallion dots abstract play shag jute flatweave hide`; `shape: "round"`); `shag-rug` `flatweave-rug` `hide-rug` `play-rug` |
-| Art | `wall-art` and `framed-print` `canvas-art` `triptych` (`motif`: `abstract geometric line landscape botanical seascape sunset sunburst map animal story-moon story-whale story-balloon mountains floral arches colourfield skyline lemons`; `frame` colour), `gallery-wall` (`motifs`), `plate-set`, `arch-mirror` |
+| Art | `wall-art` and `framed-print` `canvas-art` `triptych` (`motif`: `abstract geometric line landscape botanical seascape sunset sunburst map animal story-moon story-whale story-balloon mountains floral arches colourfield skyline lemons`; `frame` colour), `gallery-wall` (`motifs`), `plate-set`, `arch-mirror`. `wall-art.artStyle` selects a texture-free coloured mesh: `contour-hills botanical-branch colour-arches tidal-lines stone-balance sun-study paper-cut city-blocks orbital woven-grid`. |
 | Lamps, decor | table lamps `ginger-lamp` `column-lamp` `globe-lamp` `mushroom-lamp` `tripod-table-lamp`; `ceramic-bowl` `sculpture` `candelabra` `flower-jug` `terrarium` `table-clock` `desk-globe` |
 | Plants | `bird-of-paradise` `rubber-plant` `zz-plant` `dracaena` `peace-lily` `aloe-pot` `ponytail-palm` `jade-plant` `calathea` |
 
@@ -656,6 +656,13 @@ its wall, a lamp at the desk default, `focus.bed` and `focus.island`).
 Planting generators, curves, hardscape, water, fences, structures, the lot and its world (`assets/spec/site.ts`,
 `scripts/validate/site.mts`, `assets/scene-qa/site.ts`; fixtures `test/fixtures/houses/s4-site-*.json`; metrics
 `scripts/test-site.mts`, `scripts/test-site-species.mts` (the species' silhouettes and triangle costs held to the geometry), `scripts/test-site-iso.mts`, which draws every fixture through the isometric twin, and `scripts/test-site-fuzz.mts`, which builds seeded random lots). Every field is optional: a lot that uses none builds exactly as before.
+
+**Disabling a site item.** Every `site[]` item accepts `enabled` (boolean, default `true`). Set `enabled: false`
+to omit its 3D geometry, isometric drawing and floor-plan outline without deleting its array entry. Disabling keeps
+the seed slot: later items retain their original array indices, random streams and exported `site` indices. Do not
+filter or compact `spec.site` before enumerating it. Disabled items contribute no context obstacles, terrace elevation,
+water cutouts or slab layering rank; context lookups by index or `id` do not resolve them. For example,
+`{ "type": "cactus", "at": [-5.7, 7.25], "enabled": false }` keeps its slot while removing the cactus from the scene.
 
 **The planting generator** — `{ "type": "planting", "kind", "along" | "poly" | "at", "depth", "layers", "mix",
 "density", "bloom", "side", "edge", "mulch", "seed" }` lays out beds and plants them back to front: a back layer

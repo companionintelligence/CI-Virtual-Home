@@ -132,6 +132,7 @@
 }
 .demo-receipts p { margin: 5px 0; }
 .demo-receipts > p { font-weight: 600; }
+.demo-receipts .receipt-path { font-size: .8em; font-weight: 700; color: var(--muted-foreground); }
 .receipt-query { display: flex; gap: 6px; margin-bottom: 5px; }
 .receipt-query input, .receipt-query button { font: inherit; border-radius: var(--st-r-ctl); min-height: 44px; padding: 0 8px; border: 1px solid var(--vh-ring); }
 .receipt-query input { background: var(--st-paper); color: var(--foreground); color-scheme: light; width: 100%; }
@@ -169,6 +170,7 @@
   .st-demo .demo-vinyl { gap: 3px; }
 }
 @media (max-width: 680px) {
+  .demo-receipts summary .receipt-firm { display: none; }
   .vh-flybar:has(.st-map-btn) .vh-flybar-label { display: none; }
   .vh .vh-flybar:has(.st-map-btn) { padding: 5px; gap: 2px; }
   .vh .vh-flybar:has(.st-map-btn) .vh-pill { padding-inline: clamp(5px, 2vw, 12px); min-height: 44px; white-space: nowrap; }

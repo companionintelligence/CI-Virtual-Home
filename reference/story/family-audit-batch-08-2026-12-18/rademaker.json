@@ -1,0 +1,609 @@
+{
+  "family": "rademaker",
+  "home": "Walk-up Duplex",
+  "sourceHome": "walkup-duplex",
+  "overview": "The 27-stop tour gives a teacher, a developer and two school-age brothers distinct, plausible reasons to use the existing apps. The gallery entrance, Core desk, kitchen, balcony, landing workstation and bedrooms fit the house and captured views. Review covered all 21 detail records, including source-only steps/fact, ten exact derived scene plans, four current character ads and the eight-part film selection. The main changes concern named agent personas, browser-versus-Core storage, the scope of hidden privacy/context claims and the closing invitation. Unknown household configuration is not evidence of a broken app.",
+  "strengths": [
+    "Fernanda supplies a previous letter, checks dates, rewrites the reminder and sends it herself. Chike supplies form details, checks every field and submits himself. Their functional jobs and limits agree with these actions.",
+    "Ayaan checks a translation against a textbook, verifies a history quotation and rewrites his own essay after listening. Translation and speech synthesis are not chat-agent use; his age creates no contradiction here.",
+    "Dmitri’s games, low-poly design work and owned-music playlist fit his established interests. Splitting a present with his brother is a warm family moment; the text explicitly leaves payment to them.",
+    "The Thursday handout and Friday diagram form a coherent lesson sequence. Sunday shopping and weekend project maintenance are separate examples within the closing’s four different days, not a contradictory single-day schedule.",
+    "Both contact sheets and selected full main/More frames support the named furniture and room locations. Ordinary offscreen people, phones, documents and digital actions need not be modeled.",
+    "Steam account/graphics, Joplin client/server, messaging, DNS upstream, Donetick notification and BookLore metadata disclosures already exist. Exact scene parts retain their applicable notes; empty manifest planning notes do not prove a missing rendered caveat.",
+    "Comparisons concern the existing mapped task: handouts, diagrams, repositories, reading, stock, chores and uptime. They do not promise replacement of an entire competing suite or quantified savings."
+  ],
+  "sources": [
+    {
+      "label": "Blockbench upstream repository",
+      "url": "https://github.com/JannisX11/blockbench",
+      "verifies": "Establishes the low-poly editor and browser web build. The sibling Hub package additionally identifies a static, client-side build without model storage; neither source proves a household Core-folder save or cross-laptop file route."
+    },
+    {
+      "label": "Super Productivity upstream repository",
+      "url": "https://github.com/super-productivity/super-productivity",
+      "verifies": "Personal task planning, time tracking and Pomodoro sessions fit marking batches. Data stays on the user device unless synchronization is selected. This does not establish Core-side task persistence in the packaged browser app."
+    },
+    {
+      "label": "Pi-hole network prerequisites",
+      "url": "https://docs.pi-hole.net/main/prerequisites/",
+      "verifies": "DNS requires reachable TCP/UDP port 53. The reviewed Hub package publishes container port 53 on host port 8053; a compatible household DNS route is unverified. Documentation does not certify this router or universal device coverage."
+    },
+    {
+      "label": "n8n self-hosted privacy documentation",
+      "url": "https://docs.n8n.io/privacy-and-security/privacy.md",
+      "verifies": "Distinguishes self-hosted workflow payloads from usage/diagnostic telemetry, which is enabled by default. Payload destinations still depend on the selected workflow endpoints. No household workflows or credentials were inspected."
+    },
+    {
+      "label": "Steam Headless upstream documentation",
+      "url": "https://github.com/Steam-Headless/docker-steam-headless",
+      "verifies": "Supports browser game sessions and persistent library/home paths, with hardware configuration affecting use. It does not establish that this Core runs Dmitri’s unspecified games well. The existing Valve-account and graphics caveat remains necessary."
+    },
+    {
+      "label": "Companion Memory upstream repository",
+      "url": "https://github.com/companionintelligence/Companion-Memory",
+      "verifies": "Documents import/ETL and context infrastructure. The local catalog explicitly makes imports opt-in and revocable. Neither repository architecture nor catalog availability proves Fernanda’s letter was imported or accessible to her agent."
+    },
+    {
+      "label": "Joplin Server source license",
+      "url": "https://github.com/laurent22/joplin/blob/dev/packages/server/LICENSE.md",
+      "verifies": "The license covers non-commercial personal/professional note use and separately restricts commercial use or hosting. Fernanda’s personal lesson archive does not establish a mandatory paid requirement. Actual institutional deployment scope and installed-version terms remain unverified."
+    }
+  ],
+  "findings": [
+    {
+      "id": "rademaker-01",
+      "priority": "P2",
+      "location": "Adult companion profiles; bios; ftue-hello; kitchen-draft; study-permit; author notes; selected film",
+      "issue": "Both companions still have personal names and personality arrays. Those identities recur in bios, titles, narration, dialogue, More text, source-only steps and an author note. The greeting also instructs the visitor to name the agent. Generic actor badges do not remove this authored identity copy.",
+      "recommendation": "Remove companion name/personality keys and all self-naming or persona prose. Refer naturally to Hermes, OpenClaw or the agent only where declared. Retain human names, functional jobs/limits, runtime/voice/memory, attribution and stable IDs. Replace the naming step with a bounded first-message action; preserve the adults’ checks and the messaging disclosure.",
+      "evidence": [
+        "content/families/rademaker.json:95",
+        "content/families/rademaker.json:98",
+        "content/families/rademaker.json:108",
+        "content/families/rademaker.json:120",
+        "content/families/rademaker.json:123",
+        "content/families/rademaker.json:133",
+        "content/families/rademaker.json:349",
+        "content/families/rademaker.json:358",
+        "content/families/rademaker.json:363",
+        "content/families/rademaker.json:837",
+        "content/families/rademaker.json:847",
+        "content/families/rademaker.json:1197",
+        "content/families/rademaker.json:1213",
+        "content/families/rademaker.json:1447"
+      ]
+    },
+    {
+      "id": "rademaker-02",
+      "priority": "P2",
+      "location": "Dmitri bio; living-model caption/detail; kitchen-diagram file destination; derived cuts 07/09",
+      "issue": "The bio says Dmitri’s models run on the Core, but the packaged Blockbench editor executes in the browser and its server never stores models. The More claim that every laptop opens the same file is not supplied by that package. Saving a Blockbench model or Excalidraw export in a Core folder could be a manual workflow, but the destination/access route is not established. Excalidraw’s catalog upstream also differs from the reviewed package, which has no drawing-data volume. The screenshots show these authored assertions, not file operations.",
+      "recommendation": "Describe Blockbench as browser modeling served by the Core. Make exporting, saving and reopening the project explicit rather than promising automatic shared files. For Excalidraw, retain the Friday diagram and make the manual export/save beside the handout clear only if that existing folder route is confirmed; otherwise describe saving the drawing without asserting Core storage. Do not add a storage app, integration or control.",
+      "evidence": [
+        "content/families/rademaker.json:157",
+        "content/families/rademaker.json:566",
+        "content/families/rademaker.json:574",
+        "content/families/rademaker.json:578",
+        "content/families/rademaker.json:731",
+        "content/families/rademaker.json:739",
+        "../CI-Marketplace/apps/blockbench/config.json:16",
+        "../CI-Marketplace/apps/blockbench/docker-compose.json:6",
+        "../CI-Marketplace/apps/excalidraw/docker-compose.json:16",
+        "../CI-Marketplace/apps/excalidraw/docker-compose.json:25",
+        "content/story/catalog-apps.json:8547",
+        "reference/story/family-audit-batch-08-2026-12-18/script-snapshot.json:441",
+        "reference/story/family-audit-batch-08-2026-12-18/script-snapshot.json:501"
+      ]
+    },
+    {
+      "id": "rademaker-03",
+      "priority": "P2",
+      "location": "kitchen-merge detail.after, visible in More",
+      "issue": "The caption’s timer and marking rounds are sound. More instead places the marking list and timer together on the Core. This packaged Super Productivity app persists tasks/settings in the accessing browser by default, with no server-side task store. Hosting its web files on the Core does not establish Core-persisted tasks.",
+      "recommendation": "Keep Fernanda’s five-essay batches and breaks. Say the list and timer are together in Super Productivity, without locating task storage on the Core. If durable synchronization is essential, retain it as a configuration question rather than inventing a provider or integration. The standalone timer cut does not inherit this omitted detail error.",
+      "evidence": [
+        "content/families/rademaker.json:792",
+        "../CI-Marketplace/apps/super-productivity/config.json:13",
+        "../CI-Marketplace/apps/super-productivity/docker-compose.json:6",
+        "reference/story/family-audit-batch-08-2026-12-18/script-snapshot.json:531"
+      ]
+    },
+    {
+      "id": "rademaker-04",
+      "priority": "P2",
+      "location": "kitchen-draft capability and detail.fact, source-only",
+      "issue": "The public reminder is already bounded to the letter Fernanda connected, followed by her rewrite and send. The hidden capability/fact broaden that into keeping her digital life on disk and giving agents her context, losing the selected-input and access boundary.",
+      "recommendation": "Scope capability/fact to selected, imported material made available to the permitted agent. Keep the concrete prior-letter premise, date check, rewrite and personal send; do not imply default whole-account access or autonomous sending. No additional public tutorial is needed.",
+      "evidence": [
+        "content/families/rademaker.json:813",
+        "content/families/rademaker.json:838",
+        "content/families/rademaker.json:845",
+        "content/families/rademaker.json:851",
+        "content/story/catalog-apps.json:60",
+        "assets/story/popup.ts:305"
+      ]
+    },
+    {
+      "id": "rademaker-05",
+      "priority": "P2",
+      "location": "living-dns capability, detail.steps/fact and household DNS setup; derived cut 08",
+      "issue": "The caption and visible More correctly limit filtering to devices using that DNS setting and disclose upstream lookups. The hidden capability/fact revert to every network device. The step to set the router DNS to the Core omits a deployment dependency: this package exposes DNS on host port 8053, while ordinary DNS clients use port 53. No suitable forwarder/router route was established; this is an unverified deployment, not a Pi-hole product failure.",
+      "recommendation": "Carry the existing devices-using-this-DNS scope into capability/fact. Keep Chike’s router change and blocked-domain check, but condition the setup step on a compatible, configured DNS route, using a concise qualification. Preserve the upstream disclosure and avoid promising protection for bypassing devices.",
+      "evidence": [
+        "content/families/rademaker.json:596",
+        "content/families/rademaker.json:631",
+        "content/families/rademaker.json:634",
+        "../CI-Marketplace/apps/pi-hole/docker-compose.json:15",
+        "../CI-Marketplace/apps/pi-hole/docker-compose.json:16",
+        "../CI-Marketplace/apps/pi-hole/docker-compose.json:20",
+        "../CI-Marketplace/apps/pi-hole/docker-compose.json:21",
+        "reference/story/family-audit-batch-08-2026-12-18/script-snapshot.json:471"
+      ]
+    },
+    {
+      "id": "rademaker-06",
+      "priority": "P2",
+      "location": "study-flow detail.fact and local-flow setup",
+      "issue": "The source-only fact makes local data retention a general n8n property. The caption/More describe a narrower, plausible case involving Chike’s installed apps, and the authored steps already say to rebuild and inspect a workflow. Its actual endpoints/access are unspecified. Default telemetry is separate from workflow payloads and should not be misrepresented as disclosure of their contents.",
+      "recommendation": "Limit the fact to workflows between configured local endpoints. Preserve rebuilding, connecting supplied app access, and checking the result; do not imply automatic Zapier migration, guaranteed connectors or zero outside traffic. Keep payload routing and optional diagnostic settings as separate verification matters.",
+      "evidence": [
+        "content/families/rademaker.json:1153",
+        "content/families/rademaker.json:1159",
+        "../CI-Marketplace/apps/n8n/docker-compose.json:5",
+        "../CI-Marketplace/apps/n8n/docker-compose.json:35",
+        "../CI-Marketplace/apps/n8n/docker-compose.json:67",
+        "assets/story/popup.ts:305"
+      ]
+    },
+    {
+      "id": "rademaker-07",
+      "priority": "P2",
+      "location": "closing.body versus closing.cta",
+      "issue": "The prose invites visitors to browse the Companion Hub store and pick apps, but the button says See Companion Core and links to the Core hardware page. These are different next actions.",
+      "recommendation": "Keep the exact CTA label/destination and align the closing invitation with exploring the Companion Core. Retain the household payoff and let the engine supply its signoff. Do not add another CTA or a saving/privacy promise.",
+      "evidence": [
+        "content/families/rademaker.json:1437",
+        "content/families/rademaker.json:1439",
+        "content/families/rademaker.json:1440"
+      ]
+    }
+  ],
+  "stops": [
+    {
+      "id": "ftue-delivery",
+      "verdict": "Keep",
+      "characterFit": "Chike carrying a household parcel is ordinary, warm setup participation.",
+      "appFit": "Introduces delivery rather than an app capability.",
+      "sceneFit": "Gallery doorway and access steps agree with the house exterior and entrance capture.",
+      "issue": "No concrete editorial contradiction. People and parcel motion are narrated, not required rendered props.",
+      "recommendation": "Keep the delivery and named human action under First run.",
+      "findings": []
+    },
+    {
+      "id": "ftue-unbox",
+      "verdict": "Keep",
+      "characterFit": "The brothers helping together fits their ages and the family setup.",
+      "appFit": "Names the supplied Core package contents without asserting an app workflow.",
+      "sceneFit": "The target is the Core desk; an animated unboxing is not promised.",
+      "issue": "No separate attribution or prop defect established.",
+      "recommendation": "Keep the shared setup warmth and existing package description.",
+      "findings": []
+    },
+    {
+      "id": "ftue-plug-in",
+      "verdict": "Keep",
+      "characterFit": "Fernanda taking a turn in setup is credible.",
+      "appFit": "Core power and initial network are the described setup premise, not a tested connection.",
+      "sceneFit": "Core, cable context and desk by the doorway fit source and both views.",
+      "issue": "No copy contradiction; stills do not verify network startup.",
+      "recommendation": "Keep the action and film selection.",
+      "findings": []
+    },
+    {
+      "id": "ftue-join",
+      "verdict": "Keep",
+      "characterFit": "Chike choosing the household network is plausible.",
+      "appFit": "The existing three phone rows explain the initial network handoff.",
+      "sceneFit": "Core desk remains the focus; a physical phone need not be rendered.",
+      "issue": "No attribution issue under the phase header. The phone rows are UI instructions, not evidence of a live join.",
+      "recommendation": "Keep human participation and existing phone controls.",
+      "findings": []
+    },
+    {
+      "id": "ftue-pick",
+      "verdict": "Keep",
+      "characterFit": "Both adults choose their own tools; the household apps serve shared tasks later.",
+      "appFit": "Uses the declared Hub apps and retains the installation internet disclosure.",
+      "sceneFit": "Core/Hub setup at the same desk gives a coherent sequence.",
+      "issue": "No proof of installation is implied by the static phone control. Bounded scrolling is not an inaccessible-text finding.",
+      "recommendation": "Keep the app choices, sequence and disclosure.",
+      "findings": []
+    },
+    {
+      "id": "ftue-hello",
+      "verdict": "Revise",
+      "characterFit": "Fernanda’s first message is sound; the digital name/personality is unnecessary.",
+      "appFit": "Hermes messaging and chosen outside chat service are correctly distinguished. The naming step, not that boundary, needs changing.",
+      "sceneFit": "Core desk and More expansion match the source; they do not demonstrate a live agent reply.",
+      "issue": "Title/body, say text, More after and hidden naming step retain a personal agent identity. Before/fact otherwise fit the bounded messaging premise.",
+      "recommendation": "Use an unnamed functional greeting and first-message step. Retain the adult’s agency and messaging-service note.",
+      "findings": [
+        "rademaker-01"
+      ]
+    },
+    {
+      "id": "living-session",
+      "verdict": "Verify",
+      "characterFit": "A 16-year-old gamer playing his own library on household laptops fits Dmitri.",
+      "appFit": "Browser sessions are supported; Valve account and game/hardware limits are already disclosed in the caption note. Before/after/steps/fact describe one household session, not simultaneous independent players.",
+      "sceneFit": "The Core desk is visible. A gameplay demo is neither shown nor required.",
+      "issue": "Selected game compatibility, graphics access and performance on this Core are unverified. Existing wording avoids frame-rate or gaming-PC claims.",
+      "recommendation": "Keep the premise and account/graphics caveat; retain device/game suitability as Verify.",
+      "findings": []
+    },
+    {
+      "id": "living-notes",
+      "verdict": "Keep",
+      "characterFit": "Reusing years of lesson planning fits Fernanda’s established teaching role.",
+      "appFit": "Joplin Server syncs separately installed clients, as the existing note says. Before/after and import/search/copy steps are plausible client work. Professional personal notes alone do not establish a paid requirement.",
+      "sceneFit": "Open shelving beside the living workspace is an appropriate archive anchor.",
+      "issue": "Archive import and client sync were not tested; no contrary feature claim is established.",
+      "recommendation": "Keep the archive story and client/server note. Describe editing/import through clients if polishing the generic fact; verify any actual institutional license scope separately.",
+      "findings": []
+    },
+    {
+      "id": "living-audiobook",
+      "verdict": "Keep",
+      "characterFit": "Owned music while designing the boat connects Dmitri’s interests naturally.",
+      "appFit": "Navidrome serves the family’s existing files. All detail fields concern selecting and playing that library, not importing an Apple Music subscription catalog.",
+      "sceneFit": "The couch is visible; no TV is claimed. The legacy beat ID does not make the current playlist an audiobook claim.",
+      "issue": "No substantive copy issue. Device playback and library availability remain ordinary untested setup.",
+      "recommendation": "Keep the owned-music wording, sofa setting and stable ID.",
+      "findings": []
+    },
+    {
+      "id": "living-model",
+      "verdict": "Revise",
+      "characterFit": "A low-poly course boat fits Dmitri’s design interest and age.",
+      "appFit": "Blockbench’s browser modeling is supported. Core model execution in the bio and automatic shared-file availability in More are not supplied by this static package.",
+      "sceneFit": "Living workspace appears in both views; the boat is a digital model and need not be a physical prop. The full More frame confirms the shared-file wording.",
+      "issue": "Caption/steps assert a Core coursework destination without its save route; More implies shared state. Before/fact otherwise fit browser modeling.",
+      "recommendation": "Distinguish browser execution from hosting; describe explicit export/save/reopen and verify any retained Core destination.",
+      "findings": [
+        "rademaker-02"
+      ]
+    },
+    {
+      "id": "living-dns",
+      "verdict": "Verify",
+      "characterFit": "Chike’s technical role fits replacing a household router DNS setting.",
+      "appFit": "Caption/More are correctly DNS-device scoped and disclose upstream lookups. Hidden capability/fact are broader; the packaged 8053 exposure needs a compatible LAN route.",
+      "sceneFit": "Core desk is appropriate; the router can be offscreen. Full More shows the existing limited scope and upstream note.",
+      "issue": "Actual DNS reachability and router compatibility are unknown; universal coverage in hidden source needs narrowing.",
+      "recommendation": "Carry the caption scope into source-only claims and qualify the configuration step without a setup tutorial.",
+      "findings": [
+        "rademaker-05"
+      ]
+    },
+    {
+      "id": "kitchen-handout",
+      "verdict": "Keep",
+      "characterFit": "Writing a class handout is a direct fit for Fernanda.",
+      "appFit": "The packaged browser-accessible LibreOffice desktop supports writing and saving a document on the Core. Before/after/steps/fact stay within this task, not full Workspace equivalence.",
+      "sceneFit": "The oval dining table is in the house/plan and both captured views.",
+      "issue": "A particular lesson-folder path was not operated; no supported feature contradiction is established.",
+      "recommendation": "Keep Thursday’s handout, manual save and existing app comparison. Avoid adding shared-drive or collaboration claims.",
+      "findings": []
+    },
+    {
+      "id": "kitchen-diagram",
+      "verdict": "Verify",
+      "characterFit": "Friday’s water-cycle sketch sensibly follows Thursday’s handout.",
+      "appFit": "Excalidraw fits classroom diagrams. Package export/browser storage is supported; a common Core lesson-folder route is not established.",
+      "sceneFit": "Same dining table and mobile More view agree with the authored setting.",
+      "issue": "Caption, More after and save step name the handout’s folder without explaining the manual export/destination. Before/fact do not create an additional issue.",
+      "recommendation": "Keep the lesson sequence and diagram. Make export/save explicit if retaining the verified folder route; otherwise avoid specifying Core storage.",
+      "findings": [
+        "rademaker-02"
+      ]
+    },
+    {
+      "id": "kitchen-merge",
+      "verdict": "Revise",
+      "characterFit": "A teacher timing five-essay marking batches is a concrete personal productivity use.",
+      "appFit": "Task lists, Pomodoro sessions and breaks fit the app’s personal-work target. Hidden steps/fact and the main caption are sound.",
+      "sceneFit": "Breakfast bar and stools are visible; the desktop More frame contains the disputed storage sentence.",
+      "issue": "Only More after incorrectly locates the list/timer state on the Core by default.",
+      "recommendation": "Keep the active marking story; locate the list and timer in the app, with browser storage distinguished from any separately configured sync.",
+      "findings": [
+        "rademaker-03"
+      ]
+    },
+    {
+      "id": "kitchen-draft",
+      "verdict": "Revise",
+      "characterFit": "Fernanda supplies a past letter, checks dates, rewrites and sends; her job/limits and detail steps preserve human responsibility.",
+      "appFit": "Selected Memory context can support the draft. The hidden digital-life capability/fact overstate the scope, while the public input boundary is already specific.",
+      "sceneFit": "Table setting and mobile More match; expansion is copy, not proof the letter was imported.",
+      "issue": "Personal agent identity remains across title/body/after/steps. Context access and actual import remain unverified.",
+      "recommendation": "Remove the persona and scope hidden context prose to the connected letter; retain the date check, rewrite and personal send.",
+      "findings": [
+        "rademaker-01",
+        "rademaker-04"
+      ]
+    },
+    {
+      "id": "kitchen-shop",
+      "verdict": "Keep",
+      "characterFit": "The family’s fridge check before shopping is shared, loving household participation.",
+      "appFit": "Grocy supports stock and shopping lists. Source steps explicitly count supplies and add low items, so More need not imply automatic inventory sensing.",
+      "sceneFit": "Fridge and kitchen are visible and match the anchor.",
+      "issue": "No concrete contradiction. The before text describes this family’s previous list, not a universal claim about OurGroceries.",
+      "recommendation": "Keep the manual count/add/check sequence and collective attribution. Do not introduce sensors or automatic replenishment.",
+      "findings": []
+    },
+    {
+      "id": "kitchen-chores",
+      "verdict": "Keep",
+      "characterFit": "A four-person rota includes both parents and teens without assigning stereotyped chores.",
+      "appFit": "Recurring chores and completion tracking fit Donetick. Notification routing is already disclosed; before/after/steps/fact form a plausible shared rota.",
+      "sceneFit": "Kitchen counter setting and household chapter badge are appropriate shared narration.",
+      "issue": "No attribution defect established by the legacy household beat. The past phone confusion does not establish an assertion that Tody cannot share tasks.",
+      "recommendation": "Keep the collective rota and outside-notification note. Actual reminder configuration remains untested.",
+      "findings": []
+    },
+    {
+      "id": "balcony-papers",
+      "verdict": "Verify",
+      "characterFit": "Monitoring the developer’s weekend bus page links naturally to his later repository work.",
+      "appFit": "HTTP uptime history and configured notifications fit Uptime Kuma. The comparison is a narrow availability check, not replacement of all New Relic observability.",
+      "sceneFit": "Full desktop frame shows the balcony bistro table/chair; a narrated phone is unnecessary.",
+      "issue": "The alert recipient/channel and delivery are unverified. Choosing a recipient alone does not establish notification setup. Before/fact otherwise fit the task.",
+      "recommendation": "Keep the monitoring story. In the existing steps, specify a configured alert route before relying on delivery; do not invent a provider or claim a successful live alert.",
+      "findings": []
+    },
+    {
+      "id": "balcony-settext",
+      "verdict": "Keep",
+      "characterFit": "Ayaan taking school reading outside fits his student role.",
+      "appFit": "BookLore supports the supplied school file and reading progress; hidden steps explicitly add that file. Existing note explains external metadata. No Apple Books DRM transfer is promised.",
+      "sceneFit": "Back balcony seating and railing appear in both views.",
+      "issue": "No concrete capability mismatch. Progress/account configuration and the actual input file are untested; the described basic task does not assert every optional integration is local.",
+      "recommendation": "Keep the supplied-file premise and metadata disclosure. Retain a reachable library and personal reading account as implementation verification.",
+      "findings": []
+    },
+    {
+      "id": "study-repos",
+      "verdict": "Keep",
+      "characterFit": "Chike’s backend work and independent timetable project fit Git hosting.",
+      "appFit": "Forgejo hosts repositories, issues and pull requests. Before/after/steps/fact concern manual Git remote/push/review, not automatic migration, hosted CI parity or deployment.",
+      "sceneFit": "Landing desk, laptop and shelving match house/plan and captured frame.",
+      "issue": "No substantive copy contradiction. The repository and credentials were not operated.",
+      "recommendation": "Keep the weekend code contribution and bounded GitLab comparison.",
+      "findings": []
+    },
+    {
+      "id": "study-flow",
+      "verdict": "Revise",
+      "characterFit": "Rebuilding three small automations fits a backend developer’s technical ability.",
+      "appFit": "n8n supports configured workflows. Source steps already require rebuilding, connecting and inspecting a run; the generic local-data fact needs scope.",
+      "sceneFit": "The second desk target is the laptop on the same landing workstation, not an unsupported extra desk. Full More confirms the installed-app wording.",
+      "issue": "Source-only fact implies all workflow data stays on the Core. Specific local app credentials/endpoints and any diagnostic settings are not established.",
+      "recommendation": "Scope the fact to configured local endpoints, retain the rebuild/check sequence, and keep payload routing separate from telemetry.",
+      "findings": [
+        "rademaker-06"
+      ]
+    },
+    {
+      "id": "study-permit",
+      "verdict": "Revise",
+      "characterFit": "Chike supplies vehicle/bay details, reads every field and submits. His functional browser job and limits agree.",
+      "appFit": "OpenClaw browser assistance fits the task; existing internet note correctly separates remote council access. Source after/steps explicitly supply human input.",
+      "sceneFit": "Landing laptop is visible. The council site and form can be narrated offscreen; no working browser session was shown.",
+      "issue": "Title/body/More/step/bio retain a digital persona. Actual site access, authentication and form compatibility remain unverified.",
+      "recommendation": "Remove the persona while preserving supplied inputs, field check, personal submit and internet disclosure.",
+      "findings": [
+        "rademaker-01"
+      ]
+    },
+    {
+      "id": "bedroom-sources",
+      "verdict": "Keep",
+      "characterFit": "Ayaan checking a saved quotation for his own history essay is credible independent schoolwork.",
+      "appFit": "Readeck’s saved article copy supports later source checking. Before/after/steps/fact do not guarantee capture of every website or replace checking provenance.",
+      "sceneFit": "Bedroom Two and its headboard bed are consistent with source and the captured views.",
+      "issue": "No concrete contradiction or agent-age issue. No rendered student or essay is necessary.",
+      "recommendation": "Keep the save/tag/reopen sequence and human quotation check.",
+      "findings": []
+    },
+    {
+      "id": "bedroom-german",
+      "verdict": "Keep",
+      "characterFit": "A 13-year-old checking a sentence against his textbook keeps learning and judgment with Ayaan.",
+      "appFit": "LibreTranslate is translation, not a chat agent. The sibling package includes English/German model selection; source steps and fact fit text translation.",
+      "sceneFit": "Same bedroom setting is coherent with the preceding schoolwork.",
+      "issue": "Model download/runtime readiness and translation quality were not tested. The text does not promise authoritative correctness or offline installation.",
+      "recommendation": "Keep both-way checking and the textbook’s final say; retain model availability as setup verification.",
+      "findings": []
+    },
+    {
+      "id": "bedroom-aloud",
+      "verdict": "Keep",
+      "characterFit": "Listening to his own essay and rewriting awkward lines preserves Ayaan’s authorship.",
+      "appFit": "The Kokoro package includes a web player as well as an API, supporting pasted text and local speech. All detail fields fit listening and manual revision; this is not a chat-model interaction.",
+      "sceneFit": "Full mobile More shows the correct Bedroom Two bed and revision narrative.",
+      "issue": "No product/UI mismatch established. A live voice, model and audio output were not tested.",
+      "recommendation": "Keep the paste/listen/mark/rewrite sequence and human learning payoff.",
+      "findings": []
+    },
+    {
+      "id": "three-split",
+      "verdict": "Keep",
+      "characterFit": "The brothers sharing their mother’s present is a warm, age-appropriate use of an expense tally.",
+      "appFit": "Spliit calculates shares/settlements. Caption, More after, final step and author note make clear the brothers handle actual payment. The generic settle-up fact is consistent with that context.",
+      "sceneFit": "Bedroom Three is visible, distinct from Ayaan’s room. Payment need not be animated.",
+      "issue": "No evidence of money movement by the app or an invented child-access requirement.",
+      "recommendation": "Keep the gift and manual payment boundary; do not add payment integrations.",
+      "findings": []
+    },
+    {
+      "id": "outro-street",
+      "verdict": "Keep",
+      "characterFit": "The recap gives all four people a place in the shared household.",
+      "appFit": "Summarizes established work rather than adding app capabilities.",
+      "sceneFit": "Exterior view supports the two-level middle-bay home and gallery building.",
+      "issue": "No attribution error under Your turn. The separate closing invitation has a CTA mismatch; this recap does not.",
+      "recommendation": "Keep the warm recap and film endpoint; revise the separate closing body.",
+      "findings": []
+    }
+  ],
+  "videos": [
+    {
+      "number": 1,
+      "id": "rademaker-scene-01-living-session",
+      "verdict": "Verify",
+      "issue": "Exact single-part caption includes Valve sign-in and the plan carries the graphics/account note. It does not establish this Core’s game suitability.",
+      "recommendation": "Keep hook, two mapped chips and hardware end card; preserve the note and retain game/hardware suitability as Verify.",
+      "findings": []
+    },
+    {
+      "number": 2,
+      "id": "rademaker-scene-02-kitchen-handout",
+      "verdict": "Keep",
+      "issue": "The complete two-sentence excerpt fits Fernanda, the dining table and browser LibreOffice. Its download end card adds no new app/storage claim.",
+      "recommendation": "Keep the manual handout/save story and mapped comparison; do not add automatic shared-folder behavior.",
+      "findings": []
+    },
+    {
+      "number": 3,
+      "id": "rademaker-scene-03-study-repos",
+      "verdict": "Keep",
+      "issue": "Complete manual Git-push excerpt fits Chike and the landing desk; hosting repos/issues/pull requests is a bounded claim.",
+      "recommendation": "Keep the hook, existing chips and Core end card.",
+      "findings": []
+    },
+    {
+      "number": 4,
+      "id": "rademaker-scene-04-bedroom-sources",
+      "verdict": "Keep",
+      "issue": "The complete quotation-check excerpt preserves Ayaan’s own work and a previously saved copy. No omitted detail creates a contradiction.",
+      "recommendation": "Keep the source-checking payoff, two chips and download end card.",
+      "findings": []
+    },
+    {
+      "number": 5,
+      "id": "rademaker-scene-05-living-notes",
+      "verdict": "Keep",
+      "issue": "The archive-reuse excerpt retains the explicit Joplin Server/separate-clients note in its part. No compulsory paid license follows merely from personal professional notes.",
+      "recommendation": "Keep the teaching archive story, client/server caveat, chips and Core end card.",
+      "findings": []
+    },
+    {
+      "number": 6,
+      "id": "rademaker-scene-06-living-audiobook",
+      "verdict": "Keep",
+      "issue": "Current text is an owned-music playlist for design work, despite the legacy audiobook ID. It promises no Apple Music catalog transfer.",
+      "recommendation": "Keep the playlist, sofa setting, two chips and download end card; leave the stable ID unchanged.",
+      "findings": []
+    },
+    {
+      "number": 7,
+      "id": "rademaker-scene-07-living-model",
+      "verdict": "Revise",
+      "issue": "The complete caption carries the unverified Core coursework-folder destination. The tour’s stronger same-file claim is not in this excerpt.",
+      "recommendation": "Keep the low-poly boat and mapped comparison; clarify explicit export/save and avoid unsupported Core storage. Preserve its Core end card.",
+      "findings": [
+        "rademaker-02"
+      ]
+    },
+    {
+      "number": 8,
+      "id": "rademaker-scene-08-living-dns",
+      "verdict": "Verify",
+      "issue": "Part text already limits coverage to devices using that DNS and includes the upstream note. The router-to-8053 route remains unverified; the hidden universal fact is not in this cut.",
+      "recommendation": "Keep the limited wording, note, two chips and download end card. Add only a concise setup boundary if needed for the actual route.",
+      "findings": [
+        "rademaker-05"
+      ]
+    },
+    {
+      "number": 9,
+      "id": "rademaker-scene-09-kitchen-diagram",
+      "verdict": "Verify",
+      "issue": "Friday’s diagram follows the handout coherently, but the caption names a shared Core lesson-folder destination not supplied by the reviewed browser package alone.",
+      "recommendation": "Keep the lesson and chips; describe a manual export/save if that existing route is confirmed, otherwise omit the specific Core destination.",
+      "findings": [
+        "rademaker-02"
+      ]
+    },
+    {
+      "number": 10,
+      "id": "rademaker-scene-10-kitchen-merge",
+      "verdict": "Keep",
+      "issue": "The exact timer/break excerpt is sound and does not contain the erroneous Core-persisted list claim from More.",
+      "recommendation": "Keep the personal marking batches, two chips and download end card. Do not extend the standalone copy into an unverified synchronization claim.",
+      "findings": []
+    }
+  ],
+  "derivedAds": [
+    {
+      "id": "rademaker-fernanda",
+      "verdict": "Keep",
+      "issue": "Current manifest selects the full kitchen-handout caption, appropriate educator hook and mapped LibreOffice/Workspace chips. Core CTA and scripted/stylised disclosures fit.",
+      "recommendation": "Keep this bounded handout task. Current scripts/plan are not proof of a rendered or voiced advertisement.",
+      "findings": []
+    },
+    {
+      "id": "rademaker-chike",
+      "verdict": "Keep",
+      "issue": "Current single-part Forgejo cut suits his builder role and manual repository workflow; it does not claim CI parity or automated deployment.",
+      "recommendation": "Keep the landing-workspace story, chips, Core CTA and disclosures.",
+      "findings": []
+    },
+    {
+      "id": "rademaker-ayaan",
+      "verdict": "Keep",
+      "issue": "Current saved-article quotation check suits the learner role and retains Ayaan’s independent authorship. No agent, provider or payment promise is added.",
+      "recommendation": "Keep the complete excerpt, mapped chips, Core CTA and disclosures.",
+      "findings": []
+    },
+    {
+      "id": "rademaker-dmitri",
+      "verdict": "Verify",
+      "issue": "The current Steam caption includes Valve sign-in; source card planning carries popup.note. Manifest notes is planning diagnostics, so its empty array does not establish loss of the graphics caveat. Actual game/hardware fit is unknown.",
+      "recommendation": "Keep the gamer premise and inherited account/graphics note, mapped chips, Core CTA and disclosures. Verify device/game suitability before any operational performance claim.",
+      "findings": []
+    }
+  ],
+  "filmReview": {
+    "verdict": "Revise",
+    "issue": "The exact eight-part selection is plug-in, network join, hello, Steam session, handout, repositories, saved sources and exterior recap. It gives each person a plausible moment and follows setup into household use. The selected hello retains the named persona; Steam still depends on account/hardware suitability. Bake duration is estimated at 82.9 seconds with voiceSha null, not an existing voiced master.",
+    "recommendation": "Remove the persona from the selected hello and dialogue while preserving selection/order, family participation and existing messaging/Steam notes. Keep the four role-specific excerpts and exterior recap. Parent can refresh derived timing after copy approval; this review does not certify audiovisual timing, rendering or live workflows."
+  },
+  "closingReview": {
+    "verdict": "Revise",
+    "issue": "The family recap is warm and supported, but the separate closing invites Hub-store browsing while its actual button is See Companion Core linking to hardware.",
+    "recommendation": "Align the closing invitation with exploring the Core, preserve the exact CTA and avoid adding a store control, savings claim or typed engine signoff."
+  },
+  "nextUpdate": [
+    "Apply a later copy-only identity cleanup across both adult companion profiles, bios, dialogue, captions, all affected detail fields and hidden notes; preserve functional jobs/limits and all IDs.",
+    "Correct browser execution/storage wording for Blockbench and Super Productivity. Confirm or remove specific Core-folder destinations and describe manual export/save for the existing model/diagram tasks.",
+    "Scope Memory context, Pi-hole coverage and n8n local-data facts to selected inputs, participating devices and configured endpoints. Preserve current human checks and disclosures.",
+    "Keep DNS reachability, game/hardware compatibility, notification route, selected context permissions, file access and actual clients/models as Verify. None requires operating installed apps for this editorial audit.",
+    "Align closing prose to the existing Core CTA. Parent can then propagate approved source changes into cuts, ads, film and reports without changing apps, geometry, interactions or selection.",
+    "Retain sound timer, owned-music, manual stock/chores, reading, translation, speech, Git and gift-tally moments. Do not transfer hidden-detail errors to standalone excerpts that omit them."
+  ],
+  "limits": [
+    "Read-only audit. No production, bake, package, shared code, manifest, screenshot or media changes; only this report is written.",
+    "Reviewed source matched inputs.json SHA-256 701379cb5f476fc333dcc672387ebd619e483ac0f2b863f4e6552853da0011c0. House JSON, plan, bake poses, catalog, app-media metadata, relevant sibling configurations and current script/ad/film snapshots were inspected.",
+    "Coverage: 27/27 stops in source order; all 21 detail objects including before/after, every step and fact; four cast profiles and both companion jobs/limits; all ten exact scene plans, four manifest ads, selected film and closing. Steps/fact and capabilities remain authored source-only claims; assets/story/popup.ts:305 renders before/after in More.",
+    "Inspected both complete contact sheets at /home/liam/Desktop/Featured family script review/Archive/Batch 08 before copy update - 2026-12-19/contact-sheets/rademaker-desktop.jpg and rademaker-mobile.jpg. Selected full frames under screenshots/rademaker/: 10-desktop-more.jpg, 14-desktop-more.jpg, 15-mobile-more.jpg, 21-desktop-more.jpg, 11-desktop-more.jpg, 13-mobile-more.jpg, 18-desktop.jpg and 25-mobile-more.jpg. These establish visible context and copy, not app operation.",
+    "Parent capture index records 54 main plus 42 expanded frames: 96 total, 21 More panels in each viewport, zero horizontal page overflow and no demo pins. This review did not independently exercise every panel or certify accessibility, geometry, release quality or app/device behavior. Bounded card scrolling and initial footer crops are not automatic defects.",
+    "House scenes support the entrance/Core desk, living sofa/shelves, oval dining table, breakfast bar, fridge, balcony bistro seating, landing desk/laptop and separate bedrooms. No rendered humans, active phone, printed handout, physical model boat or animated digital task is required by these narrated examples.",
+    "Seven targeted primary sources were consulted for disputed product boundaries. Catalog and sibling package provenance/version can differ; notably Excalidraw catalog upstream differs from current compose. No selected household provider, import, credential, storage mount, DNS forwarder, notification channel, institution/license deployment, model runtime or GPU/game session was tested.",
+    "All ten scene plans are derived scripts, approximately 15.9–17.5 seconds by estimated planning, not ten independent voiced 18-second UnCloud masters. The four ad manifest cuts are plans; source card notes are copied by assets/story/film/cut/plan.ts:244, while manifest notes in scripts/film/ads-lib.mts:232 are planning diagnostics. No omission is inferred solely from that empty array.",
+    "Existing-media.json is empty and parent reports no matching local family/home MP4/WebM files. Generic app-media logos or the Excalidraw QA screenshot establish product/media provenance, not this family using it or persistence in its workflow. No new audiovisual masters were reviewed.",
+    "The unit-only cost reference counts 106.92 square meters across occupied l2/l3 rooms, excluding other flats, common building circulation, parking, balcony and top flats. Its historical construction illustration is not a current property price, family wealth inference or app-saving claim; none is added to the story.",
+    "Shared household chapter narration is assessed as rendered, without inventing member-ID violations. First-run and outro may name family participants. Human names/roles/interests are accepted as authored; no cultural or country biography is inferred."
+  ]
+}

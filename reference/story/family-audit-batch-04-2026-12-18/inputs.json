@@ -1,0 +1,93 @@
+{
+  "reviewDate": "2026-12-18",
+  "families": [
+    {
+      "slug": "kamau",
+      "family": "Kamau",
+      "house": "gardennook",
+      "home": "Garden Nook",
+      "stops": 24,
+      "batch": 4,
+      "status": "Queued",
+      "report": null
+    },
+    {
+      "slug": "petrov",
+      "family": "Petrov",
+      "house": "newcrest",
+      "home": "Newcrest House",
+      "stops": 23,
+      "batch": 4,
+      "status": "Queued",
+      "report": null
+    },
+    {
+      "slug": "cardoso",
+      "family": "Cardoso",
+      "house": "starter18k",
+      "home": "Grey Starter Cottage",
+      "stops": 24,
+      "batch": 4,
+      "status": "Queued",
+      "report": null
+    },
+    {
+      "slug": "whitaker",
+      "family": "Whitaker",
+      "house": "familyhome",
+      "home": "Yellow Family Home",
+      "stops": 24,
+      "batch": 4,
+      "status": "Queued",
+      "report": null
+    },
+    {
+      "slug": "hovsepian",
+      "family": "Hovsepian",
+      "house": "bghouse-olcia",
+      "home": "Twin Gable House",
+      "stops": 24,
+      "batch": 4,
+      "status": "Queued",
+      "report": null
+    }
+  ],
+  "sourceHashes": {
+    "content/families/kamau.json": "e7b5230a660878c571213641dbacd8a7222d34206b8f8c549b902ced06bc25ef",
+    "content/families/kamau.bake.json": "451229ebe9a3bb578efe84511285aa305b06a131285f0c194006c9e29db2128d",
+    "content/houses/gardennook.json": "5df2006f91c1b2be9d0a6154788aa9073b29041f1eedbd56eb6571a47c75abab",
+    "content/houses/gardennook.plan.json": "2829ca3fb65117f177545041de1a7bf8f0fb7bcccc7cc5064007a083a0267d56",
+    "content/families/petrov.json": "843512ae4ef5ac853a9428a43d3f69872d7c929f9d71658d1f63be977978aa35",
+    "content/families/petrov.bake.json": "691c6ec7b683c67ed8e308ccf0cc76ba8c957e3fdff46b180f704e8f170b5b2a",
+    "content/houses/newcrest.json": "274c43d3a2b6587ad47da035d445d5fb7afcbbb1bc57c1960337865537d616ab",
+    "content/houses/newcrest.plan.json": "522ed7cbc842cec71166f051604c360ed0e823e44d22216ca6c96078a9ae5678",
+    "content/families/cardoso.json": "df11d205b5ff71feff99ff49bb999bf3c00131eb11dd2acbf57e9b8ce477573b",
+    "content/families/cardoso.bake.json": "df1f811ae7604bd63f607fedacefb243976ba49b0e36f1ffee9cd6777d49d5cf",
+    "content/houses/starter18k.json": "ecf0c99d7f213368b4f26be54800c9b1f62c0b114af68b9eb19829bc7072d4ef",
+    "content/houses/starter18k.plan.json": "cfc935663359c0e7e29c1b59af7fd90a67b1e003160c2a00ade18160566936f7",
+    "content/families/whitaker.json": "7ba9146c73b3adc59d474d7b496a2394abaf50ae2524d4bcbad699151d67f8cc",
+    "content/families/whitaker.bake.json": "cb6e03c8d16adf9bc856dba878508fc494995504eba3d6223cf115a6b0311c69",
+    "content/houses/familyhome.json": "d25985ddead06a0ca85f764dc2b395e5546530daaff0f73d9f9f5b9109c7fb19",
+    "content/houses/familyhome.plan.json": "cb001461c9607d8af1e2a991bfeb4fd3793aaee3c89a3846e89e38b42d2db73d",
+    "content/families/hovsepian.json": "229056cc9a179bff6431281c9378eea68683a4b51cabdb94f3c2b2b4285233b4",
+    "content/families/hovsepian.bake.json": "5e69f7fce57559601fadfc14adeccb36d0a9469dc4a68dc236836de5d92ebb95",
+    "content/houses/bghouse-olcia.json": "a8a4152ed4c8bf201fa03995317c6ea17da5708c8edb2c19eb3ee34ee9792216",
+    "content/houses/bghouse-olcia.plan.json": "f99c68545e5633ecef59eb2050cf0a03af60352e49f3f6afc1b303d16584609f"
+  },
+  "scope": {
+    "tourStops": 119,
+    "derivedSceneScripts": 50,
+    "characterAds": 13,
+    "filmPlans": 5,
+    "freshScreenshotFrames": 238,
+    "newVideoRenders": false
+  },
+  "snapshotHashes": {
+    "content/story/catalog-apps.json": "1ffafbe7b50d55695f7d9d4999952b567410185da39e5d55ee89d8ff36efdbee",
+    "content/story/ads.json": "798edb44ba5377142851ad1b206cda014dc95c4e8c69bdf10144a3e536e43e66",
+    "scripts/film/uncloud-series.json": "17a3301a159713c5f7740c1a102ab8a210c35460cbfddd60bb3f90cce5d28391",
+    "assets/story/demos.ts": "375809fdcde48fa5af372ccb037dd0d08b09227425d6a608c49f17ecf18a3e42",
+    "scripts/copy-scenes.mts": "359e28b6ab4e33cb8ddeef76f23c70f4b42a0a7f1d0f92a68e260b863588bb61",
+    "dist/story/manifest.json": "7fb563ffe4654348febeb69a8b3b9e5550cc500a4961d74b74c59c661dca8c98"
+  }
+}

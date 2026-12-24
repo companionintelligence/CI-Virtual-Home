@@ -558,6 +558,8 @@ class HouseRenderer:
         psite = (plan or {}).get("site")
         for q in (psite.get("solids", []) if isinstance(psite, dict) else []): self.plan_solids.setdefault(q.get("site"), []).append(q)
         for i, s in enumerate(self.spec.get("site", [])):
+            # Skip inside enumerate: disabled items retain the seed/export slot of every later item.
+            if s.get("enabled") is False: continue
             self.cur_site = i
             t = s.get("type")
             # anything the builder described itself (a kit type, or an S4 item in a new form: a shaped pool, a

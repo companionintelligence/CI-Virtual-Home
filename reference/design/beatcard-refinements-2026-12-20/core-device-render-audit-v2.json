@@ -1,0 +1,434 @@
+[
+  {
+    "mode": "desktop",
+    "finish": "chalk",
+    "view": "perspective",
+    "canvas": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 932
+    },
+    "subject": {
+      "left": 243.03711952073604,
+      "right": 1169.6125346941672,
+      "top": 221.2668587613969,
+      "bottom": 854.3333333333335
+    },
+    "clip": {
+      "x": 195,
+      "y": 173,
+      "width": 1023,
+      "height": 730
+    },
+    "internalCasters": 0,
+    "masks": 3,
+    "ready": true,
+    "overflow": false
+  },
+  {
+    "mode": "desktop",
+    "finish": "chalk",
+    "view": "top",
+    "canvas": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 932
+    },
+    "subject": {
+      "left": 314.8228782708406,
+      "right": 1153.9514690399367,
+      "top": 77.6666666666668,
+      "bottom": 832.9915218734733
+    },
+    "clip": {
+      "x": 266,
+      "y": 29,
+      "width": 936,
+      "height": 852
+    },
+    "internalCasters": 0,
+    "masks": 3,
+    "ready": true,
+    "overflow": false
+  },
+  {
+    "mode": "desktop",
+    "finish": "chalk",
+    "view": "side",
+    "canvas": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 932
+    },
+    "subject": {
+      "left": 120.00000000000021,
+      "right": 1319.9999999999995,
+      "top": 276.76799969103485,
+      "bottom": 801.9801844265558
+    },
+    "clip": {
+      "x": 72,
+      "y": 228,
+      "width": 1296,
+      "height": 622
+    },
+    "internalCasters": 0,
+    "masks": 3,
+    "ready": true,
+    "overflow": false
+  },
+  {
+    "mode": "desktop",
+    "finish": "chalk",
+    "view": "button",
+    "canvas": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 932
+    },
+    "subject": {
+      "left": 515.5128619847259,
+      "right": 905.4511534356764,
+      "top": 275.9225757882692,
+      "bottom": 694.9015263542257
+    },
+    "clip": {
+      "x": 495,
+      "y": 255,
+      "width": 431,
+      "height": 460
+    },
+    "internalCasters": 0,
+    "masks": 3,
+    "ready": true,
+    "overflow": false
+  },
+  {
+    "mode": "desktop",
+    "finish": "charcoal",
+    "view": "perspective",
+    "canvas": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 932
+    },
+    "subject": {
+      "left": 243.03711952073604,
+      "right": 1169.6125346941672,
+      "top": 221.2668587613969,
+      "bottom": 854.3333333333335
+    },
+    "clip": {
+      "x": 195,
+      "y": 173,
+      "width": 1023,
+      "height": 730
+    },
+    "internalCasters": 0,
+    "masks": 3,
+    "ready": true,
+    "overflow": false
+  },
+  {
+    "mode": "desktop",
+    "finish": "charcoal",
+    "view": "top",
+    "canvas": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 932
+    },
+    "subject": {
+      "left": 314.8228782708406,
+      "right": 1153.9514690399367,
+      "top": 77.6666666666668,
+      "bottom": 832.9915218734733
+    },
+    "clip": {
+      "x": 266,
+      "y": 29,
+      "width": 936,
+      "height": 852
+    },
+    "internalCasters": 0,
+    "masks": 3,
+    "ready": true,
+    "overflow": false
+  },
+  {
+    "mode": "desktop",
+    "finish": "charcoal",
+    "view": "side",
+    "canvas": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 932
+    },
+    "subject": {
+      "left": 120.00000000000021,
+      "right": 1319.9999999999995,
+      "top": 276.76799969103485,
+      "bottom": 801.9801844265558
+    },
+    "clip": {
+      "x": 72,
+      "y": 228,
+      "width": 1296,
+      "height": 622
+    },
+    "internalCasters": 0,
+    "masks": 3,
+    "ready": true,
+    "overflow": false
+  },
+  {
+    "mode": "desktop",
+    "finish": "charcoal",
+    "view": "button",
+    "canvas": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 932
+    },
+    "subject": {
+      "left": 515.5128619847259,
+      "right": 905.4511534356764,
+      "top": 275.9225757882692,
+      "bottom": 694.9015263542257
+    },
+    "clip": {
+      "x": 495,
+      "y": 255,
+      "width": 431,
+      "height": 460
+    },
+    "internalCasters": 0,
+    "masks": 3,
+    "ready": true,
+    "overflow": false
+  },
+  {
+    "mode": "mobile",
+    "finish": "chalk",
+    "view": "perspective",
+    "canvas": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 724
+    },
+    "subject": {
+      "left": 32.50000000000008,
+      "right": 353.2773099824668,
+      "top": 265.80740627497227,
+      "bottom": 480.3328015765054
+    },
+    "clip": {
+      "x": 0,
+      "y": 217,
+      "width": 390,
+      "height": 312
+    },
+    "internalCasters": 0,
+    "masks": 3,
+    "ready": true,
+    "overflow": false
+  },
+  {
+    "mode": "mobile",
+    "finish": "chalk",
+    "view": "top",
+    "canvas": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 724
+    },
+    "subject": {
+      "left": 37.878794084294825,
+      "right": 357.49999999999994,
+      "top": 209.9705815316592,
+      "bottom": 508.524760681719
+    },
+    "clip": {
+      "x": 0,
+      "y": 161,
+      "width": 390,
+      "height": 396
+    },
+    "internalCasters": 0,
+    "masks": 3,
+    "ready": true,
+    "overflow": false
+  },
+  {
+    "mode": "mobile",
+    "finish": "chalk",
+    "view": "side",
+    "canvas": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 724
+    },
+    "subject": {
+      "left": 32.499999999999865,
+      "right": 357.4999999999998,
+      "top": 289.4176109897629,
+      "bottom": 455.47527104505747
+    },
+    "clip": {
+      "x": 0,
+      "y": 241,
+      "width": 390,
+      "height": 263
+    },
+    "internalCasters": 0,
+    "masks": 3,
+    "ready": true,
+    "overflow": false
+  },
+  {
+    "mode": "mobile",
+    "finish": "chalk",
+    "view": "button",
+    "canvas": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 724
+    },
+    "subject": {
+      "left": 105.46002123225212,
+      "right": 275.57870284273713,
+      "top": 275.56391835512636,
+      "bottom": 460.2374463652737
+    },
+    "clip": {
+      "x": 85,
+      "y": 255,
+      "width": 211,
+      "height": 226
+    },
+    "internalCasters": 0,
+    "masks": 3,
+    "ready": true,
+    "overflow": false
+  },
+  {
+    "mode": "mobile",
+    "finish": "charcoal",
+    "view": "perspective",
+    "canvas": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 724
+    },
+    "subject": {
+      "left": 32.50000000000008,
+      "right": 353.2773099824668,
+      "top": 265.80740627497227,
+      "bottom": 480.3328015765054
+    },
+    "clip": {
+      "x": 0,
+      "y": 217,
+      "width": 390,
+      "height": 312
+    },
+    "internalCasters": 0,
+    "masks": 3,
+    "ready": true,
+    "overflow": false
+  },
+  {
+    "mode": "mobile",
+    "finish": "charcoal",
+    "view": "top",
+    "canvas": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 724
+    },
+    "subject": {
+      "left": 37.878794084294825,
+      "right": 357.49999999999994,
+      "top": 209.9705815316592,
+      "bottom": 508.524760681719
+    },
+    "clip": {
+      "x": 0,
+      "y": 161,
+      "width": 390,
+      "height": 396
+    },
+    "internalCasters": 0,
+    "masks": 3,
+    "ready": true,
+    "overflow": false
+  },
+  {
+    "mode": "mobile",
+    "finish": "charcoal",
+    "view": "side",
+    "canvas": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 724
+    },
+    "subject": {
+      "left": 32.499999999999865,
+      "right": 357.4999999999998,
+      "top": 289.4176109897629,
+      "bottom": 455.47527104505747
+    },
+    "clip": {
+      "x": 0,
+      "y": 241,
+      "width": 390,
+      "height": 263
+    },
+    "internalCasters": 0,
+    "masks": 3,
+    "ready": true,
+    "overflow": false
+  },
+  {
+    "mode": "mobile",
+    "finish": "charcoal",
+    "view": "button",
+    "canvas": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 724
+    },
+    "subject": {
+      "left": 105.46002123225212,
+      "right": 275.57870284273713,
+      "top": 275.56391835512636,
+      "bottom": 460.2374463652737
+    },
+    "clip": {
+      "x": 85,
+      "y": 255,
+      "width": 211,
+      "height": 226
+    },
+    "internalCasters": 0,
+    "masks": 3,
+    "ready": true,
+    "overflow": false
+  }
+]

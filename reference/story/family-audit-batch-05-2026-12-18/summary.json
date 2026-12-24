@@ -1,0 +1,146 @@
+[
+  {
+    "family": "nwachukwu",
+    "surname": "Nwachukwu",
+    "home": "Cute Starter Cottage",
+    "stops": 24,
+    "stopVerdicts": {
+      "Keep": 15,
+      "Revise": 6,
+      "Verify": 3
+    },
+    "sceneScripts": 10,
+    "sceneScriptVerdicts": {
+      "Keep": 6,
+      "Verify": 3,
+      "Revise": 1
+    },
+    "characterAds": 3,
+    "findings": 8,
+    "headline": "Two grandparents, one grandchild and one Companion Core in a small cottage.",
+    "overview": "A loving, coherent grandparents-and-grandchild household. Ngozi’s papers and committee drafts fit her established experience; Emeka’s cooking, garden and practical messages fit his interests; Chidi’s stories, family photos and tomato counting suit an eight-year-old. Most premises should stay. Eight targeted findings cover authored agent identities, configured ebook/backup/camera boundaries, a clearer PDF handoff, patio wording, an inaccurate hidden child-privacy note and the closing CTA mismatch. Reviewed all 24 stops, ten derived scripts, three character ads and the selected film independently of capture automation labels.",
+    "nextUpdate": [
+      "Remove both agent identities/personality fields and all three affected-stop prose references plus the self-naming dialogue under nwachukwu-01. Retain human names, product names, operational boundaries and legacy IDs.",
+      "Scope the selected Core ebook library and configured encrypted local backup under nwachukwu-02 and nwachukwu-03. Keep unresolved installed-version, licence, mount and key questions as Verify rather than claiming tests passed.",
+      "Clarify Emeka reviewing his configured camera’s recorded patio clip and correct the mismatched Frigate author note under nwachukwu-04. Retain the human tomato mystery without inventing an object-detection promise.",
+      "Make the short agenda PDF handoff explicit under nwachukwu-05 and replace prose deck with patio under nwachukwu-06. Preserve apps, anchor IDs and all interactions.",
+      "Correct the hidden child-app/count/privacy note under nwachukwu-07. Keep the age-appropriate listening stories, family supervision intent and absence of an agent for Chidi.",
+      "Align the closing invitation with the unchanged Core hardware CTA under nwachukwu-08. Preserve warm named first-run and outro participation.",
+      "Parent can propagate final authorized text and existing notes/chips into all ten derived plans, three ads and the selected film. Script regeneration does not establish an audiovisual master or a live household app session."
+    ]
+  },
+  {
+    "family": "dekker",
+    "surname": "Dekker",
+    "home": "Blue Dormer Cottage",
+    "stops": 23,
+    "stopVerdicts": {
+      "Keep": 14,
+      "Revise": 6,
+      "Verify": 3
+    },
+    "sceneScripts": 10,
+    "sceneScriptVerdicts": {
+      "Revise": 2,
+      "Keep": 6,
+      "Verify": 2
+    },
+    "characterAds": 3,
+    "findings": 7,
+    "headline": "Two grandparents, a grandson and one Companion Core on a living-room shelf.",
+    "overview": "Reviewed the complete 23-stop authored tour, cast/jobs/limits, dialogue, capabilities, author notes and closing; all ten current derived scene scripts, three character ads and the eight-part film selection. Willem's paperwork, Greet's cooking/gardening and Joris's listening, translation and bee project fit the declared family. Main changes are agent identity removal, a room-label correction, source-note reconciliation and the Core closing invitation. Contact/calendar sync, phone reminders and browser access need bounded setup verification, not app-failure claims. Both contact sheets and selected full frames support the principal furniture and props.",
+    "nextUpdate": [
+      "Remove both personal agent identity/personality records and every public/hidden prose reference, preserving operational settings, product names, human checks and stable IDs.",
+      "Briefly establish configured shared contact/calendar clients, the timer/phone delivery path and supplied seed-list/browser access. Verify deployment separately instead of adding server tutorials or blanket local/private claims.",
+      "Use a location-neutral Joris chapter title and reconcile stale author notes with the guest-bed audiobook, primary-bedroom bee view and actual current comparison copy.",
+      "Add the concise Immich startup note in source; its absence is confirmed in this snapshot, while existing Hermes/OpenClaw notes are already carried in per-part metadata.",
+      "Align closing.body with the unchanged Core hardware CTA. Keep the sound manual budgeting, scan/search, pantry, listening and garden examples.",
+      "Parent can regenerate the ten derived cuts, three ads and film plan from approved future copy and assess the single desktop bed-overlap measurement. No source, app, scene, interaction, capture or generated manifest was changed by this audit."
+    ]
+  },
+  {
+    "family": "watanabe",
+    "surname": "Watanabe",
+    "home": "Riverbend Drive",
+    "stops": 24,
+    "stopVerdicts": {
+      "Keep": 14,
+      "Revise": 4,
+      "Verify": 6
+    },
+    "sceneScripts": 10,
+    "sceneScriptVerdicts": {
+      "Keep": 6,
+      "Revise": 1,
+      "Verify": 3
+    },
+    "characterAds": 4,
+    "findings": 8,
+    "headline": "Three generations, one Companion Core and a river behind the house.",
+    "overview": "Reviewed all 24 authored stops, five cast records, three agent jobs/limits, all capabilities, dialogue, author notes and closing, ten exact derived scene scripts, four character-ad plans and the eight-beat film selection. The affectionate three-generation story fits the stated roles: Yoshiko cooks, retired surveyor Haruo keeps music and photographs, developer Emi writes the quiz with nine-year-old Kenji, and adults care for baby Sora. Both contact sheets and selected full frames were inspected independently of automation labels. Main recommendations remove agent personas, scope concrete device/storage/access assumptions, correct a hidden fireplace note and align the closing with its Core button. The river behind the house is explicitly modeled in the lot context; the visible pond is a separate feature, not a contradiction.",
+    "nextUpdate": [
+      "Remove all three digital identity/personality fields and named-agent prose while preserving human/software names, runtime/voice/memory, operational jobs/limits, stable IDs and supplied-input/human-approval actions.",
+      "Scope the compatible nursery lamp, Duplicati source/disk access, Jotty/Memos sharing, Excalidraw app-versus-board storage and Frigate recording setup with concise notes or task wording. Leave actual household configuration under Verify, without new apps, hardware, panels or demonstrations.",
+      "Correct the hidden no-fireplace inventory note under watanabe-07 and align the closing under watanabe-08. Preserve the confirmed river/pond distinction, actual room assignments and all spatial paths.",
+      "Keep the sound separate music, audiobook, typed-survey, word-practice, coding, planning and expense examples. Do not anonymize warm first-run actions or change Sora's contextual attribution when Emi clearly acts.",
+      "After authorized source edits, parent regeneration should carry text and existing notes/chips into all ten scene plans, four character ads and film timing. Captures and manifest ready statuses remain evidence of copy/layout, not verified app sessions or approved audiovisual masters."
+    ]
+  },
+  {
+    "family": "rahimi",
+    "surname": "Rahimi",
+    "home": "Modern Pavilion",
+    "stops": 23,
+    "stopVerdicts": {
+      "Keep": 18,
+      "Revise": 4,
+      "Verify": 1
+    },
+    "sceneScripts": 10,
+    "sceneScriptVerdicts": {
+      "Keep": 8,
+      "Revise": 2
+    },
+    "characterAds": 2,
+    "findings": 5,
+    "headline": "Two teachers, one guitar and a Companion Core in the hall.",
+    "overview": "The music-school story fits Parisa's school administration and Kian's guitar teaching, with a coherent mix of work, shared leisure and household tasks. The hall desk, living-room TV, round dining table, deck, flower bed and upstairs guitar support the narrated settings. Keep the existing apps, scenes and interactions. Remove the two digital personas, align the closing with its Core CTA, and clarify the audio recording sequence. The order-form handoff and scheduled phone notifications remain household-configuration Verify items, not product failures.",
+    "nextUpdate": [
+      "Make a later copy-only pass for rahimi-01 through rahimi-05. Retain the exact house/slug, cast identities/ages/work/archetypes, app and service mappings, attribution/approval IDs, beat/chapter order, spatial values, film flags, controls and CTA.",
+      "Remove both companion identities and personality fields, visible self-naming and hidden legacy references while retaining operational jobs, runtime, voice, memory and human review/send limits. Keep legacy IDs stable.",
+      "Leave the installed browser handoff and scheduled-notification setup under Verify. Scope any immediately updated copy through supplied inputs and concrete human actions, without new controls or server tutorials.",
+      "Clarify the optional audio recording/import sequence and align the closing invitation with Core. Preserve the source notes that already qualify chat, indexing, public forms, telemetry and website access.",
+      "After source approval, let the parent regenerate the ten derived plans, two character ads and film timing. No app, scene, prop or interaction change is recommended."
+    ]
+  },
+  {
+    "family": "salazar",
+    "surname": "Salazar",
+    "home": "Payorote",
+    "stops": 23,
+    "stopVerdicts": {
+      "Keep": 15,
+      "Revise": 4,
+      "Verify": 4
+    },
+    "sceneScripts": 10,
+    "sceneScriptVerdicts": {
+      "Keep": 4,
+      "Verify": 3,
+      "Revise": 3
+    },
+    "characterAds": 2,
+    "findings": 7,
+    "headline": "A painter, a developer and one Companion Core in a treehouse.",
+    "overview": "The 23-stop tour gives Valeria a coherent print-making business and Rafael credible development work, with shared shopping, chores, art viewing and a planned ride. The actual treehouse rooms support the story. The clearest editorial changes are removing personal agent identities, narrowing n8n’s inherited privacy wording and aligning the closing with its Core CTA. Browser handoff, vector-file persistence, ride-file transfer and connected-device setup remain Verify. These are script/configuration boundaries, not demonstrated product failures or reasons to change apps, scenes or controls.",
+    "nextUpdate": [
+      "Resolve salazar-01 throughout companion records, greeting, task captions/dialogue and author notes. Preserve human names, operational boundaries, approval IDs and legacy beat IDs.",
+      "Narrow n8n’s absolute local-data capability and make the packing-slip input/check/output concrete (salazar-02). Keep Rafael as the workflow builder without inventing a connector, service or completed deployment.",
+      "Clarify the manual Endurain/Wanderer route step and Inkscape image/export step (salazar-03/-04), retaining configuration-dependent file paths and installed-version questions under Verify.",
+      "Keep Valeria’s supplied order list and field-by-field review/send while scoping actual browser handoff and site access (salazar-05). Preserve both existing OpenClaw website-internet notes, which already reach their exact derived cuts.",
+      "Scope compatible lamp/TV/media prerequisites without deleting the sound Home Assistant itself qualifier (salazar-06). Preserve owned media, network-device limits and the absence of energy/savings claims.",
+      "Align closing.body with its protected Core CTA (salazar-07). Preserve the sound pantry, chores, catalogue draft, colour notes, proposal reading and named first-run/outro participation.",
+      "After approved source changes, parent should regenerate all ten derived cuts, both actual character ads and the selected film timing, retaining exact app/service metadata, controls, spatial values and disclosures. No source, bake, manifest, export or screenshot was changed by this audit."
+    ]
+  }
+]

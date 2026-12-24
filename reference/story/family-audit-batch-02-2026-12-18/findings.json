@@ -1,0 +1,719 @@
+[
+  {
+    "family": "brennan-hollin",
+    "id": "brennan-hollin-01",
+    "priority": "P1",
+    "location": "members[].companion and profiles; ftue-pick; ftue-hello; office-follow; study-quill; Sally ad; derived video 03; selected family film",
+    "issue": "Confirmed source and visible-copy noncompliance: Sally’s and John’s agents retain personal names and personality arrays. Names also appear in biographies, setup instructions, dialogue and app captions. The captured office-follow card labels the helper generically above a body that still names it. A generic UI label has not removed these source identities. The supplied cut 03 and Sally ad repeat the same name.",
+    "recommendation": "In the later copy-only pass, remove companion name/personality fields and replace personal references with “Sally’s agent”, “John’s agent” or “the agent”, including the greeting and naming instruction. Preserve human names, functional jobs, voices, approval ownership and actual product names such as OpenClaw, Twenty and Forgejo. Apply the same wording to the affected ad, derived cut and film captions.",
+    "evidence": [
+      "content/families/brennan-hollin.json:105",
+      "content/families/brennan-hollin.json:108",
+      "content/families/brennan-hollin.json:130",
+      "content/families/brennan-hollin.json:335",
+      "content/families/brennan-hollin.json:369",
+      "content/families/brennan-hollin.json:377",
+      "content/families/brennan-hollin.json:384",
+      "content/families/brennan-hollin.json:756",
+      "content/families/brennan-hollin.json:999",
+      "content/story/ads.json:1021",
+      "assets/story/popup.ts:263",
+      "assets/story/popup.ts:319",
+      "/tmp/ci-family-audit-batch-02-scenes.json:1",
+      "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/screenshots/brennan-hollin/frames.json:1130",
+      "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/screenshots/brennan-hollin/14-desktop.jpg",
+      "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/screenshots/brennan-hollin/14-desktop-more.jpg"
+    ]
+  },
+  {
+    "family": "brennan-hollin",
+    "id": "brennan-hollin-02",
+    "priority": "P2",
+    "location": "Jean profile and family overview/day continuity with updated Winthrop Brennan",
+    "issue": "Continuity omission, not a surname collision or a contradiction in the school scenes: this alternate home omits Jean’s established piano teaching and performing interest. Updated Winthrop identifies Friday’s recital. The current Stone Gable house and captured scenes establish no piano or performance space.",
+    "recommendation": "Add her teaching/performing interest to her biography or a short off-screen family summary. If the upcoming event is mentioned, retain Friday’s recital. Keep the school fair, art submissions, notes and quiz as separate activities; do not turn their rooms into piano lessons or rehearsal scenes, or invent a second recital date.",
+    "evidence": [
+      "content/families/brennan-hollin.json:11",
+      "content/families/brennan-hollin.json:167",
+      "content/families/brennan-hollin.json:511",
+      "content/families/brennan.json:150",
+      "reference/story/priority-family-copy-update-2026-12-17/README.md:13",
+      "content/houses/bgfamily.json:323",
+      "content/houses/bgfamily.json:2529",
+      "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/contact-sheets/brennan-hollin-desktop.jpg",
+      "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/contact-sheets/brennan-hollin-mobile.jpg"
+    ]
+  },
+  {
+    "family": "brennan-hollin",
+    "id": "brennan-hollin-03",
+    "priority": "P2",
+    "location": "Sally/John agent jobs and limits; office-follow; study-quill; Sally ad and derived video 03",
+    "issue": "The human review is a strength, but the source alternates between preparing drafts and adding/file-writing before the person approves. Sally’s job says the agent adds follow-ups, her limits say drafts only, and the steps add entries before review. John’s equivalent job/limits have the same ambiguity. Screenshots show a vanity surface or contextual Core desk, not draft records, saved issues or an approval transaction. A staged-draft integration and successful browser writes remain unverified.",
+    "recommendation": "State a single boundary: the agent prepares proposed entries from the person’s notes; the person checks them before saving. Keep John’s specific title correction and Sally’s review. Describe browser automation as a configured scripted example unless the actual review/save workflow is evidenced later; do not imply that More, caption navigation or the generic monitor screen creates records.",
+    "evidence": [
+      "content/families/brennan-hollin.json:107",
+      "content/families/brennan-hollin.json:115",
+      "content/families/brennan-hollin.json:132",
+      "content/families/brennan-hollin.json:140",
+      "content/families/brennan-hollin.json:764",
+      "content/families/brennan-hollin.json:767",
+      "content/families/brennan-hollin.json:1007",
+      "content/families/brennan-hollin.json:1010",
+      "content/story/catalog-apps.json:493",
+      "content/story/catalog-apps.json:3622",
+      "content/story/catalog-apps.json:7000",
+      "assets/story/popup.ts:305",
+      "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/screenshots/brennan-hollin/frames.json:1130",
+      "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/screenshots/brennan-hollin/14-desktop-more.jpg",
+      "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/screenshots/brennan-hollin/18-desktop.jpg"
+    ]
+  },
+  {
+    "family": "brennan-hollin",
+    "id": "brennan-hollin-04",
+    "priority": "P2",
+    "location": "office-intake capability/detail.fact and catalog inheritance; workflow setup",
+    "issue": "The blanket “data staying on your Core” claim is inherited from the catalog into capability and detail.fact. It is not in the exact derived video 09 narration, and the inspected More panel renders Before/Now rather than this fact. Running n8n locally does not establish every connected destination or telemetry setting. The actual checklist nodes and results are also unspecified, so no particular integration has been demonstrated.",
+    "recommendation": "Replace the inherited fact/capability with “Build workflows that run on your Core.” Keep the accurate human-started checklist caption; describe it as a configured example. Avoid claims of automatic Zapier migration, wholly local payloads or verified integrations. Identify destinations only after configuration evidence exists.",
+    "evidence": [
+      "content/families/brennan-hollin.json:790",
+      "content/families/brennan-hollin.json:814",
+      "content/families/brennan-hollin.json:822",
+      "content/families/brennan-hollin.json:828",
+      "content/story/catalog-apps.json:4768",
+      "assets/story/popup.ts:305",
+      "/tmp/ci-family-audit-batch-02-scenes.json:1",
+      "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/screenshots/brennan-hollin/frames.json:1221",
+      "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/screenshots/brennan-hollin/15-desktop-more.jpg"
+    ]
+  },
+  {
+    "family": "brennan-hollin",
+    "id": "brennan-hollin-05",
+    "priority": "P3",
+    "location": "family.story/profile workspace wording; kids-photos and source notes versus resolved upstairs anchors",
+    "issue": "Confirmed annotation drift: the internal note says Jean anchors on the writing desk, but kids-photos resolves to the Front Study vanity-desk, also used by office-follow. The full mobile frame shows that surface and its mirror; no computer is shown there. This does not make image compression implausible, and the public caption does not falsely call it a bedroom. It does leave “her desk upstairs” and the annotation less precise than the captured shared workspace.",
+    "recommendation": "Correct the source annotation to the shared Front Study surface. Optionally clarify in the overview that Jean also uses the upstairs work area and glass lounge. Keep the existing Mazanoke task and anchors; do not claim the mirror is an app screen or add a device, nursery biography or bedroom scene.",
+    "evidence": [
+      "content/families/brennan-hollin.json:11",
+      "content/families/brennan-hollin.json:167",
+      "content/families/brennan-hollin.json:899",
+      "content/families/brennan-hollin.json:1330",
+      "content/families/brennan-hollin.bake.json:27",
+      "content/houses/bgfamily.json:2529",
+      "content/houses/bgfamily.json:2573",
+      "content/houses/bgfamily.plan.json:1",
+      "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/screenshots/brennan-hollin/frames.json:1403",
+      "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/screenshots/brennan-hollin/17-mobile.jpg",
+      "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/screenshots/brennan-hollin/14-desktop.jpg"
+    ]
+  },
+  {
+    "family": "brennan-merrow",
+    "id": "brennan-merrow-01",
+    "priority": "P1",
+    "location": "Member companion fields/profiles; ftue-hello; office-draft; garage-errand; derived cut 03; Sally ad; selected film",
+    "issue": "Personal agent names and personality arrays remain in source. Names also remain in popup titles/bodies, More text, greeting dialogue, steps and author notes. The generic Agent/with the agent UI labels do not remove these identities: 06-mobile-more.jpg visibly retains the old name. The derived renewal hook/caption and Sally ad inherit it.",
+    "recommendation": "Remove the agents' personal name/personality fields and use 'the agent' throughout these copy surfaces, including the naming setup step and greeting. Retain Hermes, OpenClaw and Companion Memory as software names, functional jobs, voice/runtime settings and human approval. Preserve the owner-ID dialogue mechanism.",
+    "evidence": [
+      "content/families/brennan-merrow.json:95",
+      "content/families/brennan-merrow.json:98",
+      "content/families/brennan-merrow.json:120",
+      "content/families/brennan-merrow.json:123",
+      "content/families/brennan-merrow.json:355",
+      "content/families/brennan-merrow.json:364",
+      "content/families/brennan-merrow.json:372",
+      "content/families/brennan-merrow.json:895",
+      "content/families/brennan-merrow.json:1186",
+      "content/families/brennan-merrow.json:1422",
+      "content/story/ads.json:1332",
+      "assets/story/popup.ts:319",
+      "/tmp/ci-family-audit-batch-02-scenes.json:1",
+      "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/screenshots/brennan-merrow/frames.json:402"
+    ]
+  },
+  {
+    "family": "brennan-merrow",
+    "id": "brennan-merrow-02",
+    "priority": "P2",
+    "location": "Jean profile; family day/story; optional calendar/concert context; outro-street and selected film close",
+    "issue": "This is the same family as updated Winthrop, but Jean's profile omits her piano teaching, performing and upcoming Friday recital. Her school and garden interests are compatible with those activities, not contradictions. The existing concert file is undated and is not evidence of Friday's future recital having already happened. The exterior close names John's code and Steve's games while Sally and Jean disappear.",
+    "recommendation": "Carry Jean's teaching/performing interest and Friday recital into her profile. If a light thread is wanted, mention the event in existing calendar copy or identify the transferred file as an earlier performance recording; preserve the dental/dinner and school examples. End with a benefit for all four people. Do not add a piano, lesson, rehearsal or recital action to these rooms.",
+    "evidence": [
+      "content/families/brennan-merrow.json:42",
+      "content/families/brennan-merrow.json:157",
+      "content/families/brennan-merrow.json:406",
+      "content/families/brennan-merrow.json:645",
+      "content/families/brennan-merrow.json:1409",
+      "content/families/brennan.json:150",
+      "content/families/brennan.json:518",
+      "reference/story/priority-family-copy-update-2026-12-17/README.md:13",
+      "content/houses/familyhouse-nora.json:2637",
+      "content/families/brennan-merrow.bake.json:72"
+    ]
+  },
+  {
+    "family": "brennan-merrow",
+    "id": "brennan-merrow-03",
+    "priority": "P1",
+    "location": "garage-backup; invoice-folder handoff",
+    "issue": "The copy presents a completed encrypted backup to a removable local drive. The inspected sibling Marketplace package mounts only Duplicati's configuration directory, and its README explicitly says other apps' source storage and destinations are not pre-wired. This confirms a default-package limitation; the family's installed version/custom mounts remain unverified. Invoice Ninja data is not automatically an exported invoice folder. The bicycle frame and expanded caption show no drive or backup operation.",
+    "recommendation": "Describe an already configured backup of Sally's exported invoice files only if accessible source and destination mounts are established. Otherwise qualify this as the intended task after setup. Say encryption is enabled for that backup and make 'checks the copy' a sample-file restore check. Keep the local-drive example, without promising automatic Invoice Ninja integration or off-site protection.",
+    "evidence": [
+      "content/families/brennan-merrow.json:1008",
+      "content/families/brennan-merrow.json:1237",
+      "content/families/brennan-merrow.json:1245",
+      "content/families/brennan-merrow.json:1247",
+      "content/story/catalog-apps.json:5630",
+      "../CI-Marketplace/apps/duplicati/docker-compose.json:10",
+      "../CI-Marketplace/apps/duplicati/README.md:64",
+      "../CI-Marketplace/apps/duplicati/README.md:73",
+      "content/families/brennan-merrow.bake.json:34",
+      "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/screenshots/brennan-merrow/frames.json:2040"
+    ]
+  },
+  {
+    "family": "brennan-merrow",
+    "id": "brennan-merrow-04",
+    "priority": "P2",
+    "location": "kids-reader.detail.after/detail.fact; inherited Koodo catalog storage description",
+    "issue": "Reading and highlighting fit Jean. The visible More panel specifically asserts a library on the Core, however. Upstream defaults to browser storage. The sibling package does enable server storage and bind uploads, so this is not an inherently browser-only app; its packaging notes also identify a local-port routing limitation. The family's chosen data source and working storage route are unverified.",
+    "recommendation": "Keep the school-file/highlight caption. Qualify or omit the persistent Core-library assertion until the installed package, reachable storage API and selected local data source are confirmed. Do not treat cloud sync, Pro features or clearing-browser-cache resilience as included by merely serving the reader from the Core.",
+    "evidence": [
+      "content/families/brennan-merrow.json:796",
+      "content/families/brennan-merrow.json:806",
+      "content/families/brennan-merrow.json:813",
+      "content/story/catalog-apps.json:6481",
+      "../CI-Marketplace/apps/koodo-reader/docker-compose.json:13",
+      "../CI-Marketplace/apps/koodo-reader/docker-compose.json:40",
+      "../CI-Marketplace/apps/koodo-reader/README.md:81",
+      "content/story/app-media.json:841",
+      "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/screenshots/brennan-merrow/frames.json:1221"
+    ]
+  },
+  {
+    "family": "brennan-merrow",
+    "id": "brennan-merrow-05",
+    "priority": "P2",
+    "location": "office-notes; Sally consultancy profile; associated Hub price context",
+    "issue": "Client notes and to-dos are a strong feature fit. Commercial-use entitlement for Sally's practice is not established: current upstream directs businesses to a commercial Server licence. The visible Hub app $0 line is a listing price, not that entitlement. This review does not determine a licence violation. The existing separate-client note is accurate, but the main caption's 'into Joplin Server' obscures where Sally edits.",
+    "recommendation": "Identify Sally working in the Joplin client, synced through Joplin Server on the Core. Verify the applicable business-use permission/licence and disclose any required licence cost in relevant cost detail. Keep the Evernote comparison limited to her notes/sync task; do not claim the practice's total service cost is zero.",
+    "evidence": [
+      "content/families/brennan-merrow.json:91",
+      "content/families/brennan-merrow.json:847",
+      "content/families/brennan-merrow.json:852",
+      "content/families/brennan-merrow.json:856",
+      "content/story/catalog-apps.json:7832",
+      "content/story/hub-listings.json:4322",
+      "content/story/hub-listings.json:4330",
+      "assets/story/app-stories.ts:20",
+      "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/screenshots/brennan-merrow/frames.json:1312"
+    ]
+  },
+  {
+    "family": "brennan-merrow",
+    "id": "brennan-merrow-06",
+    "priority": "P2",
+    "location": "den-steam; derived scene 05; Steve ad; film export review",
+    "issue": "The full tour includes Valve-account and Core-graphics caveats. Derived scene 05 and Steve's ad retain the successful game-on-TV statement but omit the graphics qualification from their supplied text/end disclosures. Steam Headless supports browser streaming; this particular Core/game/TV setup is unverified. The inspected TV is blank, not a recorded session.",
+    "recommendation": "Retain the account requirement and carry a short hardware/compatible-browser qualification into standalone copy or its visible end detail. Keep home-network framing and the existing GeForce Now task comparison. Do not add game counts, titles, performance, universal compatibility or savings. Ensure any later film export retains the tour's qualification.",
+    "evidence": [
+      "content/families/brennan-merrow.json:1285",
+      "content/families/brennan-merrow.json:1290",
+      "content/story/catalog-apps.json:6878",
+      "content/story/app-media.json:1320",
+      "content/story/ads.json:1489",
+      "/tmp/ci-family-audit-batch-02-scenes.json:1",
+      "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/screenshots/brennan-merrow/frames.json:2131"
+    ]
+  },
+  {
+    "family": "brennan-merrow",
+    "id": "brennan-merrow-07",
+    "priority": "P3",
+    "location": "garden-lavender.capability/detail.fact; PhotoPrism catalog inheritance",
+    "issue": "The annual-photo caption and rendered More text are restrained. The broader 'without uploading it anywhere' statement is inherited in capability/fact metadata, not the displayed narration or expanded Before/Now text inspected here. It should not become an absolute no-external-service promise: PhotoPrism has configurable location lookup and other optional services. No photo leak was observed, and the garden frame proves neither a library nor a literal three-image comparison interface.",
+    "recommendation": "Keep Jean browsing the family's existing August pictures and the originals/backup note. Scope reusable fact copy to the configured local photo library; do not imply zero network traffic or a demonstrated side-by-side comparison widget. Plain 'looks through the three August photos' is sufficient if that interface has not been verified.",
+    "evidence": [
+      "content/families/brennan-merrow.json:1365",
+      "content/families/brennan-merrow.json:1376",
+      "content/families/brennan-merrow.json:1385",
+      "content/families/brennan-merrow.json:1391",
+      "content/story/catalog-apps.json:1023",
+      "assets/story/popup.ts:270",
+      "assets/story/popup.ts:305",
+      "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/screenshots/brennan-merrow/frames.json:2313"
+    ]
+  },
+  {
+    "family": "brennan-merrow",
+    "id": "brennan-merrow-08",
+    "priority": "P2",
+    "location": "closing.body and closing.cta",
+    "issue": "The closing instructs visitors to browse the Hub store and pick apps, while its sole authored button opens the Core product page. This is a destination mismatch, not a broken URL.",
+    "recommendation": "Make the final invitation lead to seeing Companion Core, matching the existing button. Keep app exploration in the already available app links. Preserve the warm family benefit without implying every library, integration or licence is automatically configured.",
+    "evidence": [
+      "content/families/brennan-merrow.json:1415",
+      "content/families/brennan-merrow.json:1417",
+      "reference/story/priority-family-audit-2026-12-17/brennan.json:674"
+    ]
+  },
+  {
+    "family": "adeniran",
+    "id": "adeniran-01",
+    "priority": "P1",
+    "location": "member companion fields; ftue-hello; living-marlow; garage-tilly; derived scene 07; casting inputs",
+    "issue": "Confirmed inherited source identities remain: Folake's agent is named Marlow and Kunle's Tilly, with personality triples. Titles, popup bodies and the greeting still name them. The UI's generic Agent label and generic profile heading do not remove those authored identities; scene 07 directly inherits the named narration.",
+    "recommendation": "In a later copy pass remove personal agent names and personality traits, using the agent or her/his agent in public prose and dialogue. Retain Hermes as the actual product name and preserve functional jobs, review/send limits, voices and memory settings. Reconcile legacy casting names as source copy, while retaining existing beat/member IDs and routes.",
+    "evidence": [
+      "content/families/adeniran.json:27",
+      "content/families/adeniran.json:49",
+      "content/families/adeniran.json:268",
+      "content/families/adeniran.json:413",
+      "content/families/adeniran.json:724",
+      "content/story/casting.json:466",
+      "content/story/cast-plan.json:98",
+      "assets/story/popup.ts:319",
+      "scripts/story/pages.mts:364"
+    ]
+  },
+  {
+    "family": "adeniran",
+    "id": "adeniran-02",
+    "priority": "P2",
+    "location": "living-books; derived scene 01; adeniran-folake ad; selected family film",
+    "issue": "Confirmed hook/payoff mismatch: Thursday's invoice deadline leads only to opening Akaunting and saying where the books are stored. No draft invoice, check or completion addresses the deadline. This is the principal Folake ad and a selected film beat, so the missing action is repeated.",
+    "recommendation": "Give Folake one concrete practice-billing action, such as checking her draft invoice before Thursday, or soften the hook to opening her practice's books. Keep her as the operator and describe a scripted task rather than a demonstrated invoice transaction.",
+    "evidence": [
+      "content/families/adeniran.json:310",
+      "content/story/ads.json:31",
+      "content/families/adeniran.bake.json:64",
+      "/tmp/ci-family-audit-batch-02-scenes.json:1 (houses.adeniran.variants[0])"
+    ]
+  },
+  {
+    "family": "adeniran",
+    "id": "adeniran-03",
+    "priority": "P2",
+    "location": "family story/casting care; living-books; kitchen-hours; accounting comparisons",
+    "issue": "The introduction says Folake keeps clients' books, living-books describes invoicing her own clients, and kitchen-hours adds Kunle's probe as an unspecified contract expense. These are all plausible bookkeeping jobs, but the owning business/account is unclear. The QuickBooks and Xero mappings are permitted separate examples, not proof of two migrations or complete professional-accounting parity. Multi-client arrangements and paid accounting extensions are unverified, not proven unavailable.",
+    "recommendation": "Identify Folake's practice invoice separately from the probe entry in Kunle's contract records. Preserve her bookkeeping profession without suggesting all client ledgers, statutory work or professional add-ons come with a base installation. Keep each existing comparison specific to invoicing or expense recording; verify company separation and any paid Double-Entry functionality only if stronger copy is later proposed.",
+    "evidence": [
+      "content/families/adeniran.json:11",
+      "content/families/adeniran.json:311",
+      "content/families/adeniran.json:660",
+      "content/story/casting.json:449",
+      "content/story/catalog-apps.json:3459",
+      "assets/story/app-stories.ts:19",
+      "assets/story/app-stories.ts:64"
+    ]
+  },
+  {
+    "family": "adeniran",
+    "id": "adeniran-04",
+    "priority": "P3",
+    "location": "ftue-pick to ftue-hello; full-tour weekly chronology; absent family.day",
+    "issue": "The family walks away immediately before Folake's first greeting, with no installation/return bridge. Later room-ordered scenes move among Tuesday leftovers, Wednesday lunch, breakfast, after lessons and Wednesday before school. They work as separate weekly moments, but lack a framing transition. There is no authored family.day timeline; this is not a confirmed impossible single-day schedule.",
+    "recommendation": "Replace the abrupt walk-away ending with a brief installation/return transition, then introduce the room tour as moments across the family's week. Preserve room order and sensible separate examples. If a day timeline is later authored, order its morning and after-school entries explicitly without moving scenes.",
+    "evidence": [
+      "content/families/adeniran.json:236",
+      "content/families/adeniran.json:269",
+      "content/families/adeniran.json:579",
+      "content/families/adeniran.json:660",
+      "content/families/adeniran.json:806",
+      "content/families/adeniran.json:911",
+      "scripts/story/pages.mts:375"
+    ]
+  },
+  {
+    "family": "adeniran",
+    "id": "adeniran-05",
+    "priority": "P2",
+    "location": "living-paper; derived scene 06",
+    "issue": "Reads and tags each page overstates both granularity and reliability: Paperless matches document metadata after OCR, with rules/training and human review. A multi-page receipt batch is not automatically a set of separately tagged receipt records. The full frame shows the Core, not a scanner or receipt-processing result.",
+    "recommendation": "Describe importing receipt scans, searching the extracted shop name and Folake checking document tags. If each receipt must be individually searchable/tagged, make clear the inputs are separate scans. Keep processing on the Core as the configured scenario; do not imply that the Core scans physical paper or that classification is infallible.",
+    "evidence": [
+      "content/families/adeniran.json:372",
+      "content/families/adeniran.json:382",
+      "content/story/catalog-apps.json:3106",
+      "content/story/app-media.json:1168",
+      "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/screenshots/adeniran/09-desktop.jpg"
+    ]
+  },
+  {
+    "family": "adeniran",
+    "id": "adeniran-06",
+    "priority": "P2",
+    "location": "ftue-hello; living-marlow; garage-tilly; green-revision; derived scenes 07 and 08",
+    "issue": "Setup verification, not a confirmed capability contradiction: choosing Hermes in the store does not establish that both parents' messaging identities are configured. The catalogue describes one initially trusted messaging user ID. AnythingLLM can use local or cloud models; its empty-chat QA image does not verify the local chemistry conversation or an Obsidian connection. The adult-operated textbook check is already appropriate.",
+    "recommendation": "Frame messaging as happening after the chosen channel is paired, without claiming a particular shared/two-instance arrangement. Retain the chat-service note and read/send limits. For chemistry, keep Folake typing the question into a configured local model and checking the textbook; describe Obsidian notes as a separate activity. Leave installed provider, workspace override and trusted-user questions under Verify, without adding integrations or claiming nothing leaves the Core.",
+    "evidence": [
+      "content/families/adeniran.json:270",
+      "content/families/adeniran.json:414",
+      "content/families/adeniran.json:460",
+      "content/families/adeniran.json:728",
+      "content/story/catalog-apps.json:456",
+      "content/story/catalog-apps.json:7427",
+      "content/story/app-media.json:47"
+    ]
+  },
+  {
+    "family": "adeniran",
+    "id": "adeniran-07",
+    "priority": "P2",
+    "location": "kitchen-fridge; derived scene 10",
+    "issue": "The date-recording task fits Ife and HomeHub, but entering the tray does not ensure Wednesday's lunch gets eaten before it turns. That payoff conflates a recorded date with a person's later action and the condition of food. The visible fridge is contextual; there is no live expiry result or fridge sensor demo.",
+    "recommendation": "Say Ife records when the leftovers were put away and checks the date when planning Wednesday's lunch. Let the family choose and eat the lunch. Avoid implying that HomeHub detects spoilage, determines safety or guarantees consumption.",
+    "evidence": [
+      "content/families/adeniran.json:560",
+      "content/families/adeniran.json:579",
+      "/tmp/ci-family-audit-batch-02-scenes.json:1 (houses.adeniran.variants[9])",
+      "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/screenshots/adeniran/14-mobile.jpg"
+    ]
+  },
+  {
+    "family": "adeniran",
+    "id": "adeniran-08",
+    "priority": "P2",
+    "location": "garden-drive",
+    "issue": "The driveway/parts-delivery story fits Kunle, but a configured compatible camera, enabled recording, retained clip and a view of the parcel behind the planter are unverified. The actual capture shows the house, drive/street context and planting, not a camera feed, courier or parcel. Frigate is not being demonstrated operating.",
+    "recommendation": "Describe Kunle reviewing a saved clip from an already configured driveway camera. Keep his interpretation of the footage human. Retain the planter detail only as a scripted event, not a claim that the present view or a generic Ring replacement proves that camera angle, parcel detection or prevention. Leave camera/recording/version questions under Verify.",
+    "evidence": [
+      "content/families/adeniran.json:867",
+      "content/families/adeniran.json:882",
+      "content/story/catalog-apps.json:1693",
+      "content/families/adeniran.bake.json:32",
+      "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/screenshots/adeniran/22-desktop.jpg"
+    ]
+  },
+  {
+    "family": "adeniran",
+    "id": "adeniran-09",
+    "priority": "P2",
+    "location": "outro-street and closing; family film ending",
+    "issue": "Confirmed destination mismatch: the closing tells visitors to start in the Hub store and pick apps, but the button opens the Core product page. The preceding outro's garage-to-loft connection is sound, though it leaves Folake and Ife out of the final household recap.",
+    "recommendation": "Keep the existing Core button and end with an invitation to see the Core that supports the family's work, study and leisure. Optionally echo Folake's invoice check and Ife's saved reading alongside Kunle and Tobi. Keep app comparisons in their existing task-specific links.",
+    "evidence": [
+      "content/families/adeniran.json:932",
+      "content/families/adeniran.json:938",
+      "content/families/adeniran.json:940",
+      "content/families/adeniran.bake.json:136"
+    ]
+  },
+  {
+    "family": "adeniran",
+    "id": "adeniran-10",
+    "priority": "P3",
+    "location": "ftue-delivery; selected film opening",
+    "issue": "At the supplied captured time, both desktop and mobile are already inside facing the kitchen/passage, while the hook foregrounds the timber steps. The steps do exist in the house data; this is a mismatch between the pictured moment and the copy emphasis, not a claim that the house lacks them or that the entire opening path was inspected.",
+    "recommendation": "Use an arrival/bringing-the-parcel-inside hook and let the body place Kunle just inside after carrying it upstairs. Preserve the camera, anchor and delivery action; avoid presenting this sampled frame as a view of the exterior steps.",
+    "evidence": [
+      "content/families/adeniran.json:149",
+      "content/houses/asymmetry.json:360",
+      "content/families/adeniran.bake.json:11",
+      "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/screenshots/adeniran/frames.json:7",
+      "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/screenshots/adeniran/01-desktop.jpg",
+      "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/screenshots/adeniran/01-mobile.jpg"
+    ]
+  },
+  {
+    "family": "adeniran",
+    "id": "adeniran-11",
+    "priority": "P2",
+    "location": "all four legacy character-ad MP4s versus current content/story/ads.json",
+    "issue": "All four inventory planHashMatches values are false. Independently, inspected frames prove visible copy drift: Folake's old hook is Folake closes the month and captions refer to her clients' invoices and other people's books; Ife's old hook is Ife reads a saved article; Kunle's older captions end with the issue and code sitting together on the Core. Current hooks/body wording differ. All four old chips say replaces where current plans say alternative to. Tobi's sampled narrative excerpts otherwise agree with current copy; no additional body mismatch is established from those samples.",
+    "recommendation": "Keep the four MP4s labelled stale silent references. After the later copy decision, regenerate ads from approved plans and review their complete captions and timing before using them as current deliverables. Do not treat equal durations, a matching hook, metadata status ready or four sampled frames as render certification. No new rendering is requested by this audit.",
+    "evidence": [
+      "reference/story/family-audit-batch-02-2026-12-18/existing-media.json:3",
+      "reference/story/family-audit-batch-02-2026-12-18/existing-media.json:28",
+      "reference/story/family-audit-batch-02-2026-12-18/existing-media.json:53",
+      "reference/story/family-audit-batch-02-2026-12-18/existing-media.json:78",
+      "content/story/ads.json:35",
+      "content/story/ads.json:120",
+      "content/story/ads.json:200",
+      "content/story/ads.json:275",
+      "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/video-frames/adeniran-folake.9x16.r360-sheet.jpg",
+      "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/video-frames/adeniran-ife.9x16.r360-sheet.jpg",
+      "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/video-frames/adeniran-kunle.9x16.r360-sheet.jpg",
+      "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/video-frames/adeniran-tobi.9x16.r360-sheet.jpg"
+    ]
+  },
+  {
+    "family": "adeniran",
+    "id": "adeniran-12",
+    "priority": "P3",
+    "location": "non-rendered authored notes; catalogue/media provenance",
+    "issue": "The internal Frigate note still says the cat is the subject, although current narration is a parts delivery. The no-QA-screenshot-gaps note refers to origin/main, whereas published app-media entries for most used apps have shot:null. Those are different evidence layers, not proof the upstream screenshots never existed. Only AnythingLLM, Immich and HortusFox among the used apps have published shots, depicting an empty chat, welcome library and dashboard rather than these family actions.",
+    "recommendation": "Later update the stale cat note and distinguish upstream QA references, published app screenshots, tour captures and actual action evidence. Keep this as an internal provenance correction; do not report the cat as rendered dialogue or claim the current tours operate real apps.",
+    "evidence": [
+      "content/families/adeniran.json:945",
+      "content/families/adeniran.json:950",
+      "content/story/catalog-apps.json:15",
+      "content/story/app-media.json:47",
+      "content/story/app-media.json:1168",
+      "assets/story/runtime.ts:27",
+      "assets/story/app-stories.ts:69"
+    ]
+  },
+  {
+    "family": "kovacs",
+    "id": "kovacs-01",
+    "priority": "P1",
+    "location": "Member companion profiles; ftue-hello dialogue; salon-draft; den-sorrel; scene variants 07 and 09; selected film",
+    "issue": "Confirmed editorial mismatch: the source retains Basil and Sorrel plus personality arrays. The greeting explicitly says the agent was named and identifies itself by that name. This is not merely dormant metadata: supplied frame 06 visibly prints the name in its title/body despite the generic 'with the agent' badge; variants 07/09 inherit the other named copy.",
+    "recommendation": "In a later copy pass remove agent name/personality fields and personal naming from titles, bodies and greeting dialogue. Use 'the agent' for its role and Hermes for the software product. Preserve functional jobs, voices, memory settings, human approval and existing route/member IDs, including den-sorrel.",
+    "evidence": [
+      "content/families/kovacs.json:27",
+      "content/families/kovacs.json:49",
+      "content/families/kovacs.json:268",
+      "content/families/kovacs.json:274",
+      "content/families/kovacs.json:411",
+      "content/families/kovacs.json:533",
+      "assets/story/popup.ts:319",
+      "assets/story/film/index.ts:94",
+      "/tmp/ci-family-audit-batch-02-scenes.json:1",
+      "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/screenshots/kovacs/06-desktop.jpg"
+    ]
+  },
+  {
+    "family": "kovacs",
+    "id": "kovacs-02",
+    "priority": "P2",
+    "location": "salon-draft; den-sorrel; local-model and Companion Memory context in variants 07/09",
+    "issue": "Verify setup, not a confirmed unsupported feature: the catalogue and upstream support the intended Hermes workflow. Neither captions nor tour captures establish Eszter's authorised date source, working Memory connection or the selected model. The short installation vignette is selective and does not itself prove these later connections.",
+    "recommendation": "Describe Eszter deliberately supplying the relevant dates. Retain Memory retrieval only as a configured example, pending installation evidence. Preserve the external-chat note and both adults' read-and-send actions; do not extend 'local model' into an absolute privacy claim.",
+    "evidence": [
+      "content/families/kovacs.json:237",
+      "content/families/kovacs.json:411",
+      "content/families/kovacs.json:415",
+      "content/families/kovacs.json:534",
+      "content/story/catalog-apps.json:393",
+      "content/story/catalog-apps.json:452",
+      "content/story/catalog-apps.json:456",
+      "content/story/catalog-apps.json:460",
+      "/tmp/ci-family-audit-batch-02-scenes.json:1"
+    ]
+  },
+  {
+    "family": "kovacs",
+    "id": "kovacs-03",
+    "priority": "P2",
+    "location": "kitchen-card",
+    "issue": "Confirmed visual mismatch: the caption places a card leaning by the range. Full desktop frame 21 shows the hob, pot, adjacent counters and food props without that card; the mobile frame shows the oven. The house's kitchen item list also contains no card. Translation input is unstated, so the scene should not imply that LibreTranslate reads the physical handwriting.",
+    "recommendation": "Keep the grandmother's card as story material without asserting its visible position. Say Reka types its German line into LibreTranslate on the Core, then writes her reply by hand. Preserve the existing range anchor; add no prop, OCR step or inferred nationality/family biography.",
+    "evidence": [
+      "content/families/kovacs.json:835",
+      "content/families/kovacs.json:836",
+      "content/families/kovacs.json:841",
+      "content/houses/mediterranean.json:1616",
+      "content/story/catalog-apps.json:8125",
+      "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/screenshots/kovacs/21-desktop.jpg",
+      "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/screenshots/kovacs/21-mobile.jpg",
+      "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/screenshots/kovacs/frames.json:1617"
+    ]
+  },
+  {
+    "family": "kovacs",
+    "id": "kovacs-04",
+    "priority": "P2",
+    "location": "garden-fountain and its Home Assistant note",
+    "issue": "Verify device setup: applying pump/light states with one scene is a valid Home Assistant task. The source note asserts network devices without configuration evidence. Full frame 23 already depicts flowing water; caption navigation does not start it or light the hall. Home Assistant needing no cloud account does not establish every attached device's connectivity.",
+    "recommendation": "Make the example conditional on a compatible pump switch and hall light already connected to Home Assistant. Keep Bence's manual one-tap welcome, and scope the account note to Home Assistant itself. Describe the fountain as the setting, without claiming the viewer controls the rendered water or that all integrations operate locally.",
+    "evidence": [
+      "content/families/kovacs.json:899",
+      "content/families/kovacs.json:904",
+      "content/families/kovacs.json:941",
+      "content/houses/mediterranean.json:557",
+      "content/houses/mediterranean.json:3982",
+      "content/houses/mediterranean.plan.json:1",
+      "content/story/catalog-apps.json:1307",
+      "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/screenshots/kovacs/23-desktop.jpg",
+      "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/screenshots/kovacs/frames.json:1779"
+    ]
+  },
+  {
+    "family": "kovacs",
+    "id": "kovacs-05",
+    "priority": "P3",
+    "location": "tv-photos",
+    "issue": "Small workflow gap: Bence copies tournament pictures to 'a folder on the Core' and immediately finds them in PhotoPrism. The folder's inclusion in the indexed library is unspecified. Nothing here establishes automatic recognition of the winning goal; the present human browsing task is sensible.",
+    "recommendation": "Name the PhotoPrism library folder and indexing step, then have Bence browse the tournament pictures to choose the frame. Keep this a photo task, without automatic goal detection or an invented backup/sharing integration.",
+    "evidence": [
+      "content/families/kovacs.json:641",
+      "content/families/kovacs.json:653",
+      "content/story/catalog-apps.json:1023",
+      "content/story/app-media.json:1192",
+      "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/contact-sheets/kovacs-desktop.jpg",
+      "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/contact-sheets/kovacs-mobile.jpg"
+    ]
+  },
+  {
+    "family": "kovacs",
+    "id": "kovacs-06",
+    "priority": "P3",
+    "location": "den-notebook; derived scene variant 08",
+    "issue": "The full tour correctly identifies both Grist and JupyterLab, confirmed in full frame 12. Variant 08 narrates JupyterLab's plotting but its supplied chip list names only Grist and the Airtable comparison. The source also leaves the readings' handoff implicit; it does not prove an automatic connection between the apps.",
+    "recommendation": "Retain both existing tools and identify JupyterLab alongside Grist in the later cut's copy/chips. If clarifying the workflow, say Gabor loads a saved copy of the week's readings into JupyterLab. Keep the Airtable comparison attached to Grist's table/database task.",
+    "evidence": [
+      "content/families/kovacs.json:475",
+      "content/families/kovacs.json:497",
+      "content/story/catalog-apps.json:4719",
+      "content/story/catalog-apps.json:7104",
+      "scripts/film/ads-lib.mts:166",
+      "assets/story/film/cut/plan.ts:207",
+      "/tmp/ci-family-audit-batch-02-scenes.json:1",
+      "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/screenshots/kovacs/12-desktop.jpg"
+    ]
+  },
+  {
+    "family": "kovacs",
+    "id": "kovacs-07",
+    "priority": "P2",
+    "location": "west-homework",
+    "issue": "Verify setup: the parent-guided comparison is appropriate, and the story explicitly chooses a local model. 'Using the lesson notes' still needs an input path. AnythingLLM's document intake and optional embedding provider are separate configuration choices; the bookshelf image and an empty-chat QA screenshot do not demonstrate retrieval or local document processing.",
+    "recommendation": "Add that Eszter supplies the relevant lesson notes to the chat, retaining Reka's paper attempt and their comparison. Verify the installed model and any document-processing providers before stronger local-data claims. Do not imply automatic access to BookLore, Obsidian or the physical books.",
+    "evidence": [
+      "content/families/kovacs.json:752",
+      "content/families/kovacs.json:770",
+      "content/story/catalog-apps.json:7417",
+      "content/story/catalog-apps.json:7427",
+      "content/story/app-media.json:59",
+      "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/contact-sheets/kovacs-desktop.jpg",
+      "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/contact-sheets/kovacs-mobile.jpg"
+    ]
+  },
+  {
+    "family": "kovacs",
+    "id": "kovacs-08",
+    "priority": "P2",
+    "location": "Internal source notes and QA/provenance assertions across the tour, videos and ads",
+    "issue": "Inherited provenance overstatement, not rendered narration: note 935 says every used app has a QA screenshot and therefore no Kovacs review entry is needed. The approved media manifest has shot:null for numerous used apps and rejects Paperless's login wall, Steam Headless's blank page and BookLore's setup form, among others. Accepted Forgejo/Grist/LibreOffice/Home Assistant images are home, welcome or start pages. These establish limited screen evidence, not the narrated workflows. Earlier QA files may exist; neither their existence nor the new tour captures certifies app operation.",
+    "recommendation": "Replace the internal blanket QA assertion in a later editorial pass with the actual distinction: catalog-supported fictional use cases, available app media and current tour UI captures. Keep recorded-workflow or integration claims contingent on separate evidence. Do not require new app tests to complete this copy audit.",
+    "evidence": [
+      "content/families/kovacs.json:935",
+      "content/story/catalog-apps.json:467",
+      "content/story/app-media.json:564",
+      "content/story/app-media.json:626",
+      "content/story/app-media.json:852",
+      "content/story/app-media.json:4021",
+      "content/story/app-media.json:4459",
+      "content/story/app-media.json:4567",
+      "assets/story/runtime.ts:85",
+      "assets/story/app-stories.ts:68",
+      "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/screenshots/kovacs/frames.json:1"
+    ]
+  },
+  {
+    "family": "haddad",
+    "id": "haddad-01",
+    "priority": "P1",
+    "location": "Member companion profiles; ftue-hello; den-enquiry; lounge-errand; source notes/casting; derived scenes 01 and 08; Dalia ad; family film",
+    "issue": "Confirmed editorial mismatch with the requested neutral identity standard: the two companion profiles still contain personal names and personality lists. The hello title/body/dialogue, enquiry body and release-note title/body use those names; current desktop/mobile captures visibly retain them. The UI kicker says 'with the agent' and dialogue is labeled 'Agent', but that does not neutralize the authored sentences. These are source identities, not additional human family members.",
+    "recommendation": "In the later copy update, remove companion name/personality fields and use 'Dalia's agent', 'Samir's agent' or 'the agent' in the affected title, body, dialogue and notes. Preserve the functional jobs, runtime, voice, memory setting, limits, member IDs and approval owner. Use a neutral hello such as 'The agent answers Dalia'; retain OpenClaw and other actual software product names. Carry the same wording into scenes 01/08, Dalia's ad and the selected film text; do not merely relabel the UI.",
+    "evidence": [
+      "content/families/haddad.json:27",
+      "content/families/haddad.json:49",
+      "content/families/haddad.json:269",
+      "content/families/haddad.json:306",
+      "content/families/haddad.json:481",
+      "content/families/haddad.json:933",
+      "content/story/casting.json:709",
+      "content/story/ads.json:2474",
+      "assets/story/popup.ts:263",
+      "assets/story/popup.ts:319",
+      "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/screenshots/haddad/07-desktop.jpg",
+      "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/contact-sheets/haddad-mobile.jpg"
+    ]
+  },
+  {
+    "family": "haddad",
+    "id": "haddad-02",
+    "priority": "P2",
+    "location": "den-enquiry; Dalia companion job/limits; scene 01; haddad-dalia ad; film enquiry",
+    "issue": "The profile promises preparation only, with Dalia checking every field before pressing send. The body instead says the agent 'records the enquiry and Dalia checks it', which can read as a committed CRM change before review. That approval-order ambiguity is confirmed in the copy. Whether the agent can actually reach/authenticate to Twenty and leave the fields for Dalia is an unverified setup question, not a proven product failure. Twenty's catalog API entry has no Hub wiring. The full frame shows the Core's product-information monitor, not a Twenty form or browser handoff.",
+    "recommendation": "Describe the agent preparing the enquiry fields in its browser, followed by Dalia checking and saving the enquiry herself. Keep the architect/courtyard context and the Salesforce comparison specifically about keeping client enquiries. Do not imply automatic email intake, CRM integration, a completed migration or a demonstrated form submission. Require separate setup evidence before presenting this workflow as a tested operation; the existing caption controls supply none.",
+    "evidence": [
+      "content/families/haddad.json:30",
+      "content/families/haddad.json:38",
+      "content/families/haddad.json:282",
+      "content/families/haddad.json:306",
+      "content/story/catalog-apps.json:3636",
+      "content/story/ads.json:2474",
+      "assets/story/app-stories.ts:69",
+      "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/screenshots/haddad/07-desktop.jpg",
+      "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/screenshots/haddad/frames.json:1"
+    ]
+  },
+  {
+    "family": "haddad",
+    "id": "haddad-03",
+    "priority": "P2",
+    "location": "ftue-pick to ftue-hello; lounge-repo; dining-week/map; kitchen-supper/expiry; garden-topiary; film",
+    "issue": "The walk is explicitly arranged by room, but its time markers move from Tuesday delivery to Friday afternoon, after Sunday lunch, over lunch, supper preparation and then Saturday morning. These can be separate vignettes; they are not evidence of an impossible household schedule. What is missing is a montage/flashback signpost. There is also a small adjacency gap when everyone walks away at ftue-pick and Dalia is immediately beside the Core for the hello.",
+    "recommendation": "Keep the physical route, all stop IDs and film flags. Frame the room stories as moments from the family's first week, then mark the garden as an earlier Saturday moment or use a less specific weekend cue. Make lunch/supper references separate meals where needed. Add a short return cue to the hello after app installation. Do not reorder scenes or force the two studio/study threads into one continuous day.",
+    "evidence": [
+      "content/families/haddad.json:148",
+      "content/families/haddad.json:238",
+      "content/families/haddad.json:270",
+      "content/families/haddad.json:413",
+      "content/families/haddad.json:591",
+      "content/families/haddad.json:658",
+      "content/families/haddad.json:693",
+      "content/families/haddad.json:727",
+      "content/families/haddad.json:897",
+      "content/families/haddad.json:936",
+      "content/families/haddad.bake.json:66"
+    ]
+  },
+  {
+    "family": "haddad",
+    "id": "haddad-04",
+    "priority": "P2",
+    "location": "lounge-read capability; inherited Koodo catalog description; future explanatory/review copy",
+    "issue": "The authored capability says the reference library is on the Core, inherited from the catalog. Current Koodo Docker documentation says the reader stores data in the browser by default unless a server data source is configured. This is an unverified storage setup, not proof that Dalia cannot read/bookmark a book. Crucially, the actual popup, derived scene 07 and caption narration only describe reading and bookmarking; runtime generation strips the capability field. The closing's conditional 'can sit' wording is also not the same as claiming the present library was verified. Cross-review of the sibling Hub package finds server storage enabled and an uploads mount, alongside a documented local-port storage-API limitation. The outstanding question is its installed/reachable and selected data source, not whether Koodo can ever store files on the Core.",
+    "recommendation": "Keep Dalia's reference-book task. Narrow the inherited capability/explanatory wording to opening and bookmarking an imported ebook in Koodo Reader, or retain the Core-library detail only after confirming the packaged data-source configuration. Keep the Kindle comparison about reading supported files; do not imply access to a Kindle purchase/subscription library. Do not add free sync, cloud-free sync or AI features on the strength of the Hub install price; check the build, configuration and applicable tier first.",
+    "evidence": [
+      "content/families/haddad.json:434",
+      "content/families/haddad.json:452",
+      "content/families/haddad.json:924",
+      "content/story/catalog-apps.json:6492",
+      "content/story/catalog-apps.json:6514",
+      "content/story/app-media.json:850",
+      "assets/story/runtime.ts:93",
+      "scripts/copy-scenes.mts:19",
+      "../CI-Marketplace/apps/koodo-reader/docker-compose.json:13",
+      "../CI-Marketplace/apps/koodo-reader/docker-compose.json:40",
+      "../CI-Marketplace/apps/koodo-reader/README.md:81"
+    ]
+  },
+  {
+    "family": "haddad",
+    "id": "haddad-05",
+    "priority": "P2",
+    "location": "bed-river title and Yasmin's geography payoff",
+    "issue": "The visible title asserts 'The river moves east', while the body only establishes that two measurements belong to the same flood after Yasmin sorts survey dates. Neither that action nor the captured bedroom scene establishes an eastward change. This is a title/payoff mismatch, not a Grist capability problem.",
+    "recommendation": "Change the title to the finding actually described, such as 'Two measurements, one flood' or 'Yasmin checks the survey dates'. Keep her sorting and interpretation. A brief reference to her river survey can connect the earlier sketch/source work without adding a map, directional result, automatic notebook transfer or new interaction.",
+    "evidence": [
+      "content/families/haddad.json:657",
+      "content/families/haddad.json:766",
+      "content/families/haddad.json:838",
+      "content/families/haddad.json:869",
+      "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/contact-sheets/haddad-desktop.jpg",
+      "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/contact-sheets/haddad-mobile.jpg"
+    ]
+  },
+  {
+    "family": "haddad",
+    "id": "haddad-06",
+    "priority": "P2",
+    "location": "closing body and CTA",
+    "issue": "The closing asks the visitor to browse the Hub store and pick apps, while its only authored button says 'See Companion Core' and leads to the Core hardware page. This is a destination-expectation mismatch. The preceding conditional file/storage sentence is reasonable and makes no savings promise.",
+    "recommendation": "Keep the existing CTA and URL. Change only the final sentence to invite the visitor to explore Companion Core for their own home or studio. Leave the separate app-store links on app cards to handle browsing apps; do not promise that the hardware button opens the store.",
+    "evidence": [
+      "content/families/haddad.json:923",
+      "content/families/haddad.json:926",
+      "reference/story/priority-family-copy-update-2026-12-17/README.md:19"
+    ]
+  }
+]

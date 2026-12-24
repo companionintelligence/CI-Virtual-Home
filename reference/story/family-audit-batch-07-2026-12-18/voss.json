@@ -1,0 +1,662 @@
+{
+  "family": "voss",
+  "home": "Corner Penthouse",
+  "sourceHome": "corner-penthouse",
+  "overview": "The family story connects Esperanza's legal practice, Takumi's bike shop and the teenagers' schoolwork and leisure without requiring new household facts. The occupied penthouse rooms, desks, hearth and terrace support the settings. Preserve the apps, scenes and controls. Remove digital personas from profiles, captions, dialogue and detail copy; clarify photo-file access and approval, correct Habitica task instructions, and distinguish folder organisation from access control. Collabora hosting, image-generation setup, tldraw deployment/licensing and notification routes remain Verify. The closing invitation needs to match its Core button.",
+  "strengths": [
+    "The family participates warmly in setup. Generic First run headings validly accompany named people, and the shared delivery/manual and dinner-planning scenes need no invented actor-attribution violation.",
+    "Esperanza checks a summary against original letters; Takumi reads her supplier-letter draft. These are concrete human review steps, not claims that software supplies legal judgment.",
+    "Takumi manually counts parts, raises repair invoices, records collection dates and checks archived warranty documents. The tasks fit the bike shop and have distinct app purposes.",
+    "Yara writes her own Spanish before reading a translation back, organises essay causes herself and collaborates on slides. The tools assist her work rather than claiming to write it for her.",
+    "Anouk's concept-art workflow includes her own redrawing. Her browser-based Steam scene does not require a TV, which the home does not have.",
+    "Steam's account/hardware note, Keila's outside mail delivery, Invio's client-link reachability and BookLore's external metadata note are present. Their actual derived scene parts retain the relevant qualifications.",
+    "The packaged FoxxMD tldraw implementation has file-backed rooms and a Core data mount. Its persistence claim must not be rejected merely because a generic tldraw SDK example uses browser storage.",
+    "The house supplies separate bedrooms for the teens, an office standing desk, the library writing desk and terrace loungers. Narrated laptops, paper indexes and people can remain offscreen."
+  ],
+  "sources": [
+    {
+      "label": "Habitica official FAQ",
+      "url": "https://habitica.com/static/faq",
+      "verifies": "Habits, Dailies and To-Dos are task types; Quests use a separate party/quest-scroll mechanism. This supports study-topic To-Dos and game progress, not creating a native Quest for each exam topic."
+    },
+    {
+      "label": "Nextcloud file-sharing documentation",
+      "url": "https://docs.nextcloud.com/server/stable/user_manual/en/files/sharing.html",
+      "verifies": "File access depends on users/groups, shares and adjustable permissions. Separate folder names alone do not establish separation between practice, shop and family access."
+    },
+    {
+      "label": "Nextcloud's Collabora integration project",
+      "url": "https://github.com/nextcloud/richdocuments",
+      "verifies": "Collabora supports real-time document collaboration through an integrated host; this project connects its document storage to a separate Collabora server. It supports the coediting premise but does not establish this household's document-host connection."
+    },
+    {
+      "label": "FoxxMD tldraw self-hosted implementation",
+      "url": "https://github.com/FoxxMD/tldraw-selfhosted",
+      "verifies": "The exact image family provides file-backed rooms/uploads and multiplayer sync. Its README distinguishes localhost use from builds for SSL domains requiring a valid SDK licence, including an application-based hobby option. Actual hostname/build/licence state remains unverified; no paid requirement is assumed."
+    },
+    {
+      "label": "ComfyUI first-generation workflow documentation",
+      "url": "https://docs.comfy.org/get_started/first_generation",
+      "verifies": "Local text-to-image work uses a configured node workflow and model files, with output written by a save node. This supports Anouk's creative task, not a guarantee that every installed Core already has a runnable workflow, weights or suitable runtime."
+    },
+    {
+      "label": "BookLore upstream project",
+      "url": "https://github.com/booklore-app/booklore",
+      "verifies": "BookLore imports files into a server library, reads supported ebook formats and fetches metadata externally. This supports an imported compatible ebook, not an established migration path for every earlier Apple Books purchase."
+    },
+    {
+      "label": "Invio upstream project",
+      "url": "https://github.com/kittendevv/invio",
+      "verifies": "Invio targets self-hosted invoicing. This supports turning repair information into invoices; it does not prove this household's print/client-access route or establish accounting, tax or jurisdictional compliance."
+    }
+  ],
+  "findings": [
+    {
+      "id": "voss-01",
+      "priority": "P1",
+      "location": "members[].companion and profile.bio; ftue-hello; kitchen-draft; nook-order; detail.after/steps; notes",
+      "issue": "Confirmed editorial conflict: two personal agent identities and personality records remain in profiles, visible captions/dialogue, rendered More text and hidden authored steps. The greeting also instructs naming the agent. A generic Agent UI badge does not remove these source identities.",
+      "recommendation": "Remove companion name/personality keys and all digital self-naming or persona prose. Use an unnamed agent or the actual runtime name where appropriate. Update both profiles, every affected caption/dialogue/detail field and author note, including the hidden naming step. Preserve human names, functional limits, runtime/voice/memory and all stable IDs. Keep the real product name Papra.",
+      "evidence": [
+        "content/families/voss.json:95",
+        "content/families/voss.json:108",
+        "content/families/voss.json:120",
+        "content/families/voss.json:133",
+        "content/families/voss.json:354",
+        "content/families/voss.json:368",
+        "content/families/voss.json:371",
+        "content/families/voss.json:796",
+        "content/families/voss.json:805",
+        "content/families/voss.json:808",
+        "content/families/voss.json:998",
+        "content/families/voss.json:1416",
+        "content/families/voss.json:1419"
+      ]
+    },
+    {
+      "id": "voss-02",
+      "priority": "P2",
+      "location": "Takumi companion job/limits/profile; nook-order caption, say and all detail fields",
+      "issue": "The caption/More after/dialogue announce completed renaming, while the hidden steps ask for a naming plan. The supplied part-number list does not explain which original file maps to which part, and access to the shop photo folder is unverified. 'Check a few' weakens the fuller folder-check boundary.",
+      "recommendation": "Make Takumi supply original-name/part-number pairs and an explicitly accessible folder. Have the agent propose a plan, Takumi approve it before changes, and check all resulting mappings before listing. Keep folder/tool access Verify. Copy requiring no filesystem proof can have the agent prepare names for Takumi to apply himself. Align job, limits, profile, caption, spoken line and steps; do not claim arbitrary access to other apps' files.",
+      "evidence": [
+        "content/families/voss.json:120",
+        "content/families/voss.json:133",
+        "content/families/voss.json:999",
+        "content/families/voss.json:1006",
+        "content/families/voss.json:1010",
+        "content/families/voss.json:1013",
+        "../CI-Marketplace/apps/ci-openclaw/docker-compose.json:6",
+        "../CI-Marketplace/apps/ci-openclaw/docker-compose.json:16"
+      ]
+    },
+    {
+      "id": "voss-03",
+      "priority": "P2",
+      "location": "room-quests caption/detail; Anouk profile and day line",
+      "issue": "The study-game premise fits Anouk, but 'makes a quest for each topic' and the hidden 'Add a quest' step describe the wrong native task type. Habitica Quests are distinct from checkable To-Dos.",
+      "recommendation": "Use study-topic To-Dos or a suitable Daily, with Anouk checking them off and watching her game progress. A playful quest metaphor may remain if clearly separated from the actual task instructions. Align caption, More after, steps, profile/day wording without changing the app, age or stable room-quests ID. Do not invent a paid quest requirement.",
+      "evidence": [
+        "content/families/voss.json:70",
+        "content/families/voss.json:1020",
+        "content/families/voss.json:1051",
+        "content/families/voss.json:1053"
+      ]
+    },
+    {
+      "id": "voss-04",
+      "priority": "P2",
+      "location": "office-folders caption and detail.before/after/steps; related client-folder context",
+      "issue": "The rendered before/after comparison moves from a shared sign-in to separate folders, leaving the impression that organisation resolves access separation. Folder names alone do not establish who can open practice files. No actual permission configuration was verified.",
+      "recommendation": "Keep the two-folder organisation, but scope restricted access to separate accounts and appropriate sharing permissions. Make the detail steps reflect that boundary if privacy separation is intended; otherwise describe organisation alone. Limit memory access to the client folder Esperanza deliberately connects, retain the chat-service disclosure and describe review before professional use rather than implying no data travels before review.",
+      "evidence": [
+        "content/families/voss.json:1197",
+        "content/families/voss.json:1238",
+        "content/families/voss.json:1239",
+        "content/families/voss.json:805",
+        "../CI-Marketplace/apps/nextcloud/docker-compose.json:40",
+        "assets/story/popup.ts:305"
+      ]
+    },
+    {
+      "id": "voss-05",
+      "priority": "P2",
+      "location": "yara-slides caption and detail.after/steps",
+      "issue": "Real-time coediting is supported, but the inspected Collabora CODE package is an editor service with a configurable host allowance, not evidence of a ready document-storage connection. Opening the same saved file in two browsers depends on a configured document host and access path.",
+      "recommendation": "Keep the shared-slides task and human read-through. Scope it to a file opened through an already configured document host, using a concise note/detail qualification. Leave the host, file permissions and browser route Verify. Do not add an app ID, storage service or integration implementation, or treat an untested connection as Collabora failure.",
+      "evidence": [
+        "content/families/voss.json:1297",
+        "content/families/voss.json:1328",
+        "content/story/catalog-apps.json:5812",
+        "../CI-Marketplace/apps/collabora-online/docker-compose.json:6",
+        "../CI-Marketplace/apps/collabora-online/docker-compose.json:24"
+      ]
+    },
+    {
+      "id": "voss-06",
+      "priority": "P2",
+      "location": "yara-essay; tldraw deployment boundary",
+      "issue": "The correct packaged wrapper supports server-side board files and has a data mount, so the More storage claim has support. Its public-domain licensing/build boundary is nevertheless unresolved for the installed hostname. This is not evidence of browser-only storage or a mandatory paid subscription.",
+      "recommendation": "Keep Yara's note-arranging task and supported Core-storage wording. Verify the deployed route/build against the wrapper's localhost/domain licence conditions. If a non-localhost deployment is intended, scope that requirement in a concise note or author note. Do not claim a paid licence is always needed or change the app.",
+      "evidence": [
+        "content/families/voss.json:1249",
+        "content/families/voss.json:1287",
+        "content/story/catalog-apps.json:8553",
+        "../CI-Marketplace/apps/tldraw/docker-compose.json:6",
+        "../CI-Marketplace/apps/tldraw/docker-compose.json:13"
+      ]
+    },
+    {
+      "id": "voss-07",
+      "priority": "P2",
+      "location": "living-playlist caption/detail/capability; derived scene 05",
+      "issue": "Anouk's image-reference task is sound, and the package declares AMD GPU devices and persistent model/output paths. A working host GPU runtime, downloaded model files and configured image workflow are not established. The current caption/More omit that setup boundary.",
+      "recommendation": "Keep the character description, a configured local image workflow and Anouk redrawing her preferred result. Add a short compatible-GPU/model/workflow qualification in note/detail as needed. Leave runtime, model fit and permissions Verify; promise no speed, quality equivalence or automatic model availability. This is image generation, not a claim that the teen uses a conversational agent.",
+      "evidence": [
+        "content/families/voss.json:472",
+        "content/families/voss.json:505",
+        "content/story/catalog-apps.json:8382",
+        "../CI-Marketplace/apps/comfyui/docker-compose.json:16",
+        "../CI-Marketplace/apps/comfyui/docker-compose.json:18",
+        "../CI-Marketplace/apps/comfyui/docker-compose.json:27",
+        "../CI-Marketplace/apps/comfyui/docker-compose.json:31",
+        "reference/story/family-audit-batch-07-2026-12-18/script-snapshot.json:2839"
+      ]
+    },
+    {
+      "id": "voss-08",
+      "priority": "P3",
+      "location": "terrace-read caption and detail.before/after/steps; cut 04; Yara ad; selected film",
+      "issue": "The reading task is supported, but the current ebook input is unspecified beside a before comparison involving purchased Apple Books titles. This does not prove an attempted migration or an incompatible book; a small qualifier would make the independent example clearer.",
+      "recommendation": "Have Yara add an imported compatible ebook file she can use, keeping the book-club purpose and external metadata note. Do not imply every earlier purchase automatically transfers, invent a purchase or introduce a conversion/bypass workflow. Keep actual file compatibility and import setup under Verify.",
+      "evidence": [
+        "content/families/voss.json:1338",
+        "content/families/voss.json:1378",
+        "../CI-Marketplace/apps/booklore/docker-compose.json:45",
+        "../CI-Marketplace/apps/booklore/docker-compose.json:49",
+        "../CI-Marketplace/apps/booklore/docker-compose.json:53",
+        "reference/story/family-audit-batch-07-2026-12-18/script-snapshot.json:2809",
+        "content/story/ads.json:8221"
+      ]
+    },
+    {
+      "id": "voss-09",
+      "priority": "P2",
+      "location": "closing.body versus closing.cta",
+      "issue": "Confirmed destination mismatch: the invitation says to browse the Companion Hub store and pick apps, but the actual button is See Companion Core at https://ci.computer/core.",
+      "recommendation": "Invite exploration of Companion Core for the practice, shop and family schoolwork. Preserve the button label and destination, avoid blanket privacy/free/storage promises and leave the engine-added signoff out of authored copy.",
+      "evidence": [
+        "content/families/voss.json:1408"
+      ]
+    }
+  ],
+  "stops": [
+    {
+      "id": "ftue-delivery",
+      "verdict": "Keep",
+      "characterFit": "Takumi carrying the parcel upstairs is ordinary family participation.",
+      "appFit": "Product arrival, with no app capability asserted.",
+      "sceneFit": "The penthouse entry/terrace and building's long stair support the route; the entire stair need not appear in this crop.",
+      "issue": "No concrete contradiction or missing-person defect.",
+      "recommendation": "Keep the warm arrival and existing scene/control values.",
+      "findings": []
+    },
+    {
+      "id": "ftue-unbox",
+      "verdict": "Keep",
+      "characterFit": "Both teenagers help with unpacking, appropriate to their ages.",
+      "appFit": "The contents are setup information, not proof of operating software.",
+      "sceneFit": "The Core's console location is supported; loose packaging can be narrated.",
+      "issue": "No actor-badge correction is needed under the First run phase heading.",
+      "recommendation": "Keep Anouk's and Yara's participation and existing controls.",
+      "findings": []
+    },
+    {
+      "id": "ftue-plug-in",
+      "verdict": "Keep",
+      "characterFit": "Esperanza connects the household device.",
+      "appFit": "The wake/network sequence fits setup.",
+      "sceneFit": "The Core is on the living-room console as described.",
+      "issue": "The still depicts the tour illustration, not hardware verification.",
+      "recommendation": "Keep the human action, wake/ring emphasis and film flag.",
+      "findings": []
+    },
+    {
+      "id": "ftue-join",
+      "verdict": "Keep",
+      "characterFit": "Takumi joins from his phone and chooses the family network.",
+      "appFit": "The network sequence is coherent.",
+      "sceneFit": "The phone card is an existing UI control at the Core.",
+      "issue": "No attribution issue or real network test is established.",
+      "recommendation": "Keep the named participation and exact phone-control structure.",
+      "findings": []
+    },
+    {
+      "id": "ftue-pick",
+      "verdict": "Keep",
+      "characterFit": "The adults choose agents for their own work and tools for the household.",
+      "appFit": "The named products match later uses; Memory installation does not itself claim every folder is connected.",
+      "sceneFit": "Continues at the living-room Core.",
+      "issue": "Installation's internet disclosure is present. No new control or automatic data import is needed.",
+      "recommendation": "Keep the product choices and installation note, preserving warm human setup.",
+      "findings": []
+    },
+    {
+      "id": "ftue-hello",
+      "verdict": "Revise",
+      "characterFit": "Esperanza initiates the first message herself.",
+      "appFit": "Hermes messaging and the external chat-service note fit.",
+      "sceneFit": "The console and hall-to-office relationship are supported.",
+      "issue": "Persona appears in caption, dialogue and rendered More after; a hidden step instructs giving the agent a name.",
+      "recommendation": "Remove digital naming throughout popup/say/detail, preserving the greeting, transport disclosure and human IDs.",
+      "findings": [
+        "voss-01"
+      ]
+    },
+    {
+      "id": "living-start",
+      "verdict": "Verify",
+      "characterFit": "Monitoring the shop website serves the family business; an unattributed household beat is valid.",
+      "appFit": "Scheduled endpoint checks fit Uptime Kuma and the scoped Datadog comparison.",
+      "sceneFit": "The Core/long-living-room context is appropriate without an actual monitor screen.",
+      "issue": "More describes adding a check and selecting recipients, but the notification route and resulting alerts remain untested.",
+      "recommendation": "Keep the endpoint-check purpose; scope delivery to a configured notification route and avoid treating one successful check as full-site health certification.",
+      "findings": []
+    },
+    {
+      "id": "living-house-book",
+      "verdict": "Keep",
+      "characterFit": "The family reading directions to a courier is plausible cooperation.",
+      "appFit": "BookStack chapters can organise flat/shop delivery instructions; the content-maintenance benefit is task-specific.",
+      "sceneFit": "The upstairs living area and ground-floor shop arrangement fit the story; wheels/courier can be offscreen.",
+      "issue": "More describes an old inconsistent household manual, not a proven Confluence product limitation.",
+      "recommendation": "Keep the current manual and human direction check, without implying BookStack uniquely supports correct instructions.",
+      "findings": []
+    },
+    {
+      "id": "living-playlist",
+      "verdict": "Verify",
+      "characterFit": "A sixteen-year-old gamer developing and redrawing concept art is a sound creative purpose.",
+      "appFit": "ComfyUI supports configured image workflows; host GPU/runtime/model setup remains Verify.",
+      "sceneFit": "Full desktop frame 09 confirms the hearth context. No rendered generated art is required.",
+      "issue": "Caption and More treat the pipeline as ready without its model/runtime qualification; hidden fact names the AMD GPU requirement.",
+      "recommendation": "Keep the creative human payoff and briefly scope configured workflow/model/GPU requirements.",
+      "findings": [
+        "voss-07"
+      ]
+    },
+    {
+      "id": "living-game",
+      "verdict": "Verify",
+      "characterFit": "Anouk plays on her own laptop/account, fitting her stated interest and age.",
+      "appFit": "Steam Headless can stream a desktop session to a browser; the source already includes Valve-account and graphics caveats.",
+      "sceneFit": "The sofa exists; the home has no TV and the copy does not require one.",
+      "issue": "A particular game's compatibility/performance and browser/audio route are untested. More does not promise a performance figure.",
+      "recommendation": "Keep the account/hardware note and home-network scope; do not infer smooth play or game compatibility from the still.",
+      "findings": []
+    },
+    {
+      "id": "living-sunday",
+      "verdict": "Keep",
+      "characterFit": "Takumi selects customers whose bikes are due and writes the shop reminder.",
+      "appFit": "Keila list selection/campaign drafting fits; external mail delivery is explicitly stated in caption, note and More.",
+      "sceneFit": "The living-room seating supports offscreen work.",
+      "issue": "No automatic knowledge of bike condition or provider-independent delivery is claimed.",
+      "recommendation": "Keep manual customer selection, human sending and the mail-provider qualification.",
+      "findings": []
+    },
+    {
+      "id": "kitchen-pantry",
+      "verdict": "Keep",
+      "characterFit": "Taking turns choosing dinners is a warm collective household routine.",
+      "appFit": "Meal planning and shopping lists fit KitchenOwl; recipes/ingredients still need household input.",
+      "sceneFit": "Kitchen fixtures match the setting; no physical shopping-list demo is needed.",
+      "issue": "The shared room narration is valid. The plan/list language can describe an ordinary household workflow.",
+      "recommendation": "Keep family choice and list review, without expanding it into automatic stock sensing or a native person-assignment guarantee.",
+      "findings": []
+    },
+    {
+      "id": "kitchen-stock",
+      "verdict": "Keep",
+      "characterFit": "Takumi counts actual parts at the shop, then enters them upstairs.",
+      "appFit": "Manual stock/order tables fit Grist; no automatic inventory integration is implied.",
+      "sceneFit": "The caption explicitly places counting offscreen at the shop and data entry in the kitchen.",
+      "issue": "No need to demand bike parts in the kitchen frame. More's additional chains are another sensible stock item.",
+      "recommendation": "Keep the count/type/low-stock-order sequence and scoped Airtable comparison.",
+      "findings": []
+    },
+    {
+      "id": "kitchen-translate",
+      "verdict": "Keep",
+      "characterFit": "Yara writes Spanish herself and uses a translation as feedback.",
+      "appFit": "LibreTranslate's text translation fits; downloaded language models are a setup requirement.",
+      "sceneFit": "The breakfast bar is supported; no modeled laptop is necessary.",
+      "issue": "More explains her own writing and revision. This is not a claim of automatic grading or a chat-agent session.",
+      "recommendation": "Keep the learning purpose and human rewrite, with actual language-model setup outside screenshot proof.",
+      "findings": []
+    },
+    {
+      "id": "kitchen-draft",
+      "verdict": "Revise",
+      "characterFit": "Esperanza checks every summary line against original client letters, consistent with her professional role.",
+      "appFit": "An agent can draft from explicitly connected Memory context; the note discloses chat transport.",
+      "sceneFit": "The kitchen is the narrated review location; the still does not display client documents or app operation.",
+      "issue": "Persona remains in caption/More/hidden steps. 'Before it goes anywhere' should mean professional use or onward sending, not a guarantee about transport.",
+      "recommendation": "Use an unnamed agent, preserve connected-folder scope and line checking, and bound access/transport rather than claiming universal client-data isolation.",
+      "findings": [
+        "voss-01",
+        "voss-04"
+      ]
+    },
+    {
+      "id": "nook-invoice",
+      "verdict": "Keep",
+      "characterFit": "Takumi turns repair tags into customer invoices, fitting his work.",
+      "appFit": "Basic invoice creation fits Invio; the client-link reachability note is already accurate.",
+      "sceneFit": "The library writing desk is present. A later printed invoice/customer counter can be offscreen.",
+      "issue": "More's printing workflow and actual client connection were not operated; no bank, tax or full-accounting parity is promised.",
+      "recommendation": "Keep manual tag input, invoicing and the existing link-access disclosure without adding compliance or savings claims.",
+      "findings": []
+    },
+    {
+      "id": "nook-tags",
+      "verdict": "Keep",
+      "characterFit": "Takumi records collection dates and reads them when customers call.",
+      "appFit": "Dated tasks/reminders fit Vikunja; its checklist is distinct from invoices and inventory.",
+      "sceneFit": "The nook workspace supports the task.",
+      "issue": "More steps are concrete manual entries; actual reminder delivery remains configuration.",
+      "recommendation": "Keep the task/date/readback workflow and task-specific Todoist comparison.",
+      "findings": []
+    },
+    {
+      "id": "nook-warranty",
+      "verdict": "Keep",
+      "characterFit": "Takumi retrieves the scanned card and receipt rather than guessing a warranty outcome.",
+      "appFit": "Papra archives existing documents; looking up their dates fits.",
+      "sceneFit": "The nook supports offscreen document work; a rendered card or scanner is unnecessary.",
+      "issue": "The caption checks dates and makes no legal promise of warranty coverage. Papra is a real product, not the similarly named agent persona.",
+      "recommendation": "Keep the supplied-scan/search/check sequence and existing comparison.",
+      "findings": []
+    },
+    {
+      "id": "nook-order",
+      "verdict": "Revise",
+      "characterFit": "Sorting product photos is useful shop administration, with Takumi responsible for the listing.",
+      "appFit": "The agent's supplied-folder/tool access is unverified; the package does not establish arbitrary shared-folder access.",
+      "sceneFit": "Full expanded desktop frame 19 supports the library desk but proves only text expansion.",
+      "issue": "Completed renaming, a requested naming plan and 'check a few' are inconsistent across fields.",
+      "recommendation": "Align mapping input, pre-change approval and full result checking; keep file access Verify and remove the persona everywhere.",
+      "findings": [
+        "voss-01",
+        "voss-02"
+      ]
+    },
+    {
+      "id": "room-quests",
+      "verdict": "Revise",
+      "characterFit": "Turning study tasks into game progress fits Anouk's interests.",
+      "appFit": "Checkable study topics fit Habitica To-Dos; native Quests are a separate mechanism.",
+      "sceneFit": "The bedroom/bed and existing cut are supported; no screen or person must be rendered.",
+      "issue": "Caption and More use native-Quest wording; the hidden steps specifically say to add a Quest per exam topic.",
+      "recommendation": "Use To-Dos/checklists and earned game progress, preserving the playful motivation and stable ID.",
+      "findings": [
+        "voss-03"
+      ]
+    },
+    {
+      "id": "room-subscriptions",
+      "verdict": "Verify",
+      "characterFit": "Anouk recording her own subscriptions and deciding whether to keep them is plausible.",
+      "appFit": "Wallos fits manually entered subscriptions and configured reminders, without proving a cancellation/banking integration.",
+      "sceneFit": "The bedroom context fits; no billing document must be visible.",
+      "issue": "Reminder delivery is not established. More's previous surprise is a household experience, not proof Rocket Money lacks reminder features.",
+      "recommendation": "Keep entry/date/decision steps and qualify delivery through a configured channel; promise no saving or automatic cancellation.",
+      "findings": []
+    },
+    {
+      "id": "office-letter",
+      "verdict": "Keep",
+      "characterFit": "Esperanza redrafts a family-shop letter and Takumi reads the final copy.",
+      "appFit": "The source correctly names ONLYOFFICE Desktop Editors and a browser session, distinct from Document Server.",
+      "sceneFit": "The office standing desk is present; ordinary keyboard/paper work can be offscreen.",
+      "issue": "The inspected desktop image has persistent configuration storage. Its actual saved document/session and print/send route were not tested.",
+      "recommendation": "Keep one saved draft and Takumi's review; avoid implying a native collaborative web editor or legal sufficiency.",
+      "findings": []
+    },
+    {
+      "id": "office-bundle",
+      "verdict": "Keep",
+      "characterFit": "Esperanza setting exhibit order against her own index fits document preparation.",
+      "appFit": "Manual PDF merge fits Stirling-PDF; no court filing or legal judgment is automated.",
+      "sceneFit": "The standing desk exists. A paper index beside a keyboard is a plausible offscreen item.",
+      "issue": "The earlier upload-order example is a workflow description, not a proven Smallpdf limitation.",
+      "recommendation": "Keep her chosen order and scope to assembling the bundle; a final index/output check is sensible before professional use.",
+      "findings": []
+    },
+    {
+      "id": "office-folders",
+      "verdict": "Revise",
+      "characterFit": "Esperanza organising practice files apart from shop papers fits her responsibilities.",
+      "appFit": "Nextcloud supports both folder organisation and configurable account/sharing controls.",
+      "sceneFit": "Full desktop frame 24 confirms the named ladder shelf in the office.",
+      "issue": "Rendered More compares a shared sign-in with separate folders without establishing access separation.",
+      "recommendation": "Distinguish organisation from account/permission controls, leaving actual permissions Verify.",
+      "findings": [
+        "voss-04"
+      ]
+    },
+    {
+      "id": "yara-essay",
+      "verdict": "Verify",
+      "characterFit": "Yara arranging causes herself supports learning and planning.",
+      "appFit": "The actual packaged tldraw wrapper has server file storage and sync; Core storage is supported in principle.",
+      "sceneFit": "Yara's bedroom/bed context is consistent with the locked pose and mobile More view.",
+      "issue": "Hostname/build/licence conditions remain unverified; a browser-only-persistence criticism would be inaccurate for this package.",
+      "recommendation": "Keep the board task and verify the deployed route/licence boundary without asserting a paid requirement.",
+      "findings": [
+        "voss-06"
+      ]
+    },
+    {
+      "id": "yara-slides",
+      "verdict": "Verify",
+      "characterFit": "Both teens dividing a talk and reading it through are active participants.",
+      "appFit": "Collabora supports real-time coediting with an integrated document host; that host/file route remains unverified.",
+      "sceneFit": "The same bedroom supports an offscreen two-laptop task. Full main/More views show UI text changes only.",
+      "issue": "The package alone does not establish the same stored file opening in both browsers.",
+      "recommendation": "Keep collaboration and review, scoped to a configured host and file permissions.",
+      "findings": [
+        "voss-05"
+      ]
+    },
+    {
+      "id": "terrace-read",
+      "verdict": "Revise",
+      "characterFit": "Yara reading her book-club novel on the terrace fits her stated interest.",
+      "appFit": "BookLore supports imported compatible files and server reading; external metadata fetching is disclosed.",
+      "sceneFit": "The captured loungers support the terrace location and home-Wi-Fi scope.",
+      "issue": "A small input qualifier would clarify the independent ebook example beside earlier Apple Books purchases.",
+      "recommendation": "Name a compatible imported file, retain the metadata note and do not imply automatic purchase migration.",
+      "findings": [
+        "voss-08"
+      ]
+    },
+    {
+      "id": "outro-street",
+      "verdict": "Keep",
+      "characterFit": "The recap gives the adults' work and the teens' shared slides a place.",
+      "appFit": "Invoices/files fit earlier tasks; slide hosting depends on the configuration addressed earlier.",
+      "sceneFit": "The exterior closes the occupied penthouse story, not the other flats' lives.",
+      "issue": "No room-beat attribution correction applies. The separate closing invitation has the Core/store mismatch.",
+      "recommendation": "Keep the family recap and existing path; scope slide hosting earlier and align the separate closing.",
+      "findings": [
+        "voss-05",
+        "voss-09"
+      ]
+    }
+  ],
+  "videos": [
+    {
+      "number": 1,
+      "id": "voss-scene-01-living-game",
+      "verdict": "Verify",
+      "issue": "The exact part retains both the Valve-account sentence and its actual account/graphics note. Browser gameplay and particular hardware/game compatibility remain untested.",
+      "recommendation": "Keep the complete qualified excerpt, current chips, Core CTA and disclosures. Do not infer performance or remove the existing comparison hold on the separate landing page.",
+      "findings": []
+    },
+    {
+      "number": 2,
+      "id": "voss-scene-02-kitchen-draft",
+      "verdict": "Revise",
+      "issue": "The exact caption retains the agent persona. The connected-folder scope, human line check and actual chat-service note are present.",
+      "recommendation": "Carry unnamed-agent wording and bounded professional-use review from source, preserving the note and runtime attribution.",
+      "findings": [
+        "voss-01",
+        "voss-04"
+      ]
+    },
+    {
+      "number": 3,
+      "id": "voss-scene-03-nook-invoice",
+      "verdict": "Keep",
+      "issue": "Repair-tag invoicing fits Takumi and Invio. The actual part includes client-link reachability; FreshBooks comparison and Core destination fit.",
+      "recommendation": "Keep the manual input and note without adding bank automation, tax claims or a full-accounting comparison.",
+      "findings": []
+    },
+    {
+      "number": 4,
+      "id": "voss-scene-04-terrace-read",
+      "verdict": "Revise",
+      "issue": "The caption's independent reading example has no explicit compatible-file input. Its actual external metadata note is present.",
+      "recommendation": "Carry the concise import qualifier from source, retaining BookLore/Apple Books chips, download CTA and existing disclosures.",
+      "findings": [
+        "voss-08"
+      ]
+    },
+    {
+      "number": 5,
+      "id": "voss-scene-05-living-playlist",
+      "verdict": "Verify",
+      "issue": "The full text preserves Anouk's own redraw after three generated sketches. The per-part note is null; workflow/model/GPU setup has not been established.",
+      "recommendation": "Carry a short configuration qualification from source, keeping the human creative payoff and avoiding speed/quality promises. The current estimated 18.267-second plan is not evidence of an existing 18-second master.",
+      "findings": [
+        "voss-07"
+      ]
+    },
+    {
+      "number": 6,
+      "id": "voss-scene-06-living-sunday",
+      "verdict": "Keep",
+      "issue": "The exact part identifies manual campaign writing and outside mail delivery, with the actual provider-dependence note.",
+      "recommendation": "Keep the targeted reminder, Keila/Mailchimp chips, download CTA and existing disclosures.",
+      "findings": []
+    },
+    {
+      "number": 7,
+      "id": "voss-scene-07-kitchen-stock",
+      "verdict": "Keep",
+      "issue": "The caption clearly separates shop counting from kitchen data entry. Grist/Airtable comparison and Core CTA fit.",
+      "recommendation": "Keep the manual counts/order purpose; no bike-part prop or automatic inventory claim is needed.",
+      "findings": []
+    },
+    {
+      "number": 8,
+      "id": "voss-scene-08-kitchen-translate",
+      "verdict": "Keep",
+      "issue": "Yara supplies her own Spanish and uses the translation to spot lines to rewrite. The excerpt does not assign grading or authorship to the app.",
+      "recommendation": "Keep the learning task, LibreTranslate/DeepL comparison and download CTA; language-model availability remains deployment scope.",
+      "findings": []
+    },
+    {
+      "number": 9,
+      "id": "voss-scene-09-nook-tags",
+      "verdict": "Keep",
+      "issue": "A dated repair task and human readback fit Vikunja, Takumi and the Todoist comparison.",
+      "recommendation": "Keep the concrete task/date action and Core CTA. Any notification delivery needs its own configured route.",
+      "findings": []
+    },
+    {
+      "number": 10,
+      "id": "voss-scene-10-nook-warranty",
+      "verdict": "Keep",
+      "issue": "Takumi consults existing scanned documents and checks a receipt date. Papra/Evernote chips and download CTA fit archiving.",
+      "recommendation": "Keep document retrieval; do not turn the question into an automatic warranty-entitlement decision.",
+      "findings": []
+    }
+  ],
+  "derivedAds": [
+    {
+      "id": "voss-esperanza",
+      "verdict": "Revise",
+      "issue": "The manifest selects kitchen-draft and inherits the persona in its caption. Connected client context and her line-by-line review fit the role.",
+      "recommendation": "Carry source identity removal and bounded review/permission wording. Preserve the source chat-service qualification and attribution; the manifest's notes array is not a reliable substitute for render-plan card notes.",
+      "findings": [
+        "voss-01",
+        "voss-04"
+      ]
+    },
+    {
+      "id": "voss-takumi",
+      "verdict": "Keep",
+      "issue": "The manifest selects repair-tag invoicing, fitting Takumi, Invio and the writing desk. No digital persona appears in this excerpt.",
+      "recommendation": "Keep the caption, client-access qualification, FreshBooks chips, disclosures and Core CTA; ready status is not a configured-app test.",
+      "findings": []
+    },
+    {
+      "id": "voss-anouk",
+      "verdict": "Verify",
+      "issue": "The manifest selects Steam browser gameplay and explicitly retains her Valve account. Hardware/game suitability remains unverified; the source card carries the graphics qualification.",
+      "recommendation": "Keep that source qualification in the render plan and preserve current disclosures/CTA. Do not claim tested gameplay or assume the manifest's diagnostic notes array contains all card notes.",
+      "findings": []
+    },
+    {
+      "id": "voss-yara",
+      "verdict": "Revise",
+      "issue": "The manifest selects the terrace ebook scene and inherits its implicit file input.",
+      "recommendation": "Carry the compatible imported-file wording while retaining the metadata-fetch disclosure, BookLore/Apple Books comparison and Core CTA.",
+      "findings": [
+        "voss-08"
+      ]
+    }
+  ],
+  "filmReview": {
+    "verdict": "Revise",
+    "issue": "The eight selected parts are ftue-plug-in, ftue-join, ftue-hello, living-game, kitchen-draft, nook-invoice, terrace-read and outro-street. They cover the family coherently but inherit persona text and the ebook-input qualification; gameplay and slide-hosting configuration remain unverified. The plan estimates 85.964 seconds, with estimated baked durations and no voice lock.",
+    "recommendation": "Keep all eight flags, order and spatial values. Carry the source identity/input scopes and retain chat, game/account/hardware, client-link and metadata disclosures. Let the parent refresh timing; this is a script/selection review, not a newly voiced or approved audiovisual master."
+  },
+  "closingReview": {
+    "verdict": "Revise",
+    "issue": "The prose invites a Hub-store visit while the button says See Companion Core and opens https://ci.computer/core.",
+    "recommendation": "Invite exploration of Core for the practice, shop and schoolwork, preserving the label/URL. Keep privacy and setup claims task-specific and do not type the engine-added signoff."
+  },
+  "nextUpdate": [
+    "Make a later copy-only source pass for voss-01 through voss-09, retaining the exact cast/ages/work/archetypes, house/slug, app and service mappings, all IDs, attribution/approval, anchors/cameras/emphasis, film flags, existing More/control structure and CTA.",
+    "Remove identities across profiles, captions, spoken lines, rendered detail before/after, hidden detail steps/facts and notes. Preserve operational runtime/voice/memory and human approval; keep Papra and other real software names.",
+    "Align photo inputs, an approved naming plan and full result checks. Keep actual connected-folder/tool access Verify; do not promise arbitrary file access.",
+    "Correct Habitica native task terminology, distinguish Nextcloud permissions from folder names and qualify Collabora's configured document host.",
+    "Keep verified tldraw wrapper capabilities; leave domain/build/licence state and ComfyUI runtime/model setup under Verify without inventing paid requirements or performance claims.",
+    "Clarify the compatible ebook input, preserve all current source/cut qualifications and align the closing invitation. Respect protected professional/school metadata and avoid invented jurisdiction, grade or cultural biography.",
+    "The parent owns generated cuts/ads/film timing, exports, Desktop packaging and final wording. No operational testing, new props, app wiring, camera changes or media rendering is recommended in this audit."
+  ],
+  "limits": [
+    "Read-only audit of all 28 stops, profiles/jobs/limits, home description, day outline, capabilities, dialogue, notes and closing; all 22 authored detail objects; house/plan and locked poses; relevant catalogue/media/package metadata; ten exact derived scene plans; four current character ads; and the eight-part film selection.",
+    "Current More renders detail.before and detail.after only (assets/story/popup.ts:305). Every authored steps/fact field was also reviewed as hidden source/review copy. No separate why/how/result/local/paid/free detail keys are present; capability/cost boundaries were assessed where actually authored.",
+    "Viewed both /home/liam/Desktop/Featured family script review/Archive/Batch 07 before copy update - 2026-12-18/contact-sheets/voss-desktop.jpg and voss-mobile.jpg. Inspected full main frames 09-desktop.jpg, 24-desktop.jpg and 26-mobile.jpg, and expanded frames 06-desktop-more.jpg, 15-mobile-more.jpg, 19-desktop-more.jpg, 20-desktop-more.jpg, 25-mobile-more.jpg, 26-desktop-more.jpg and 27-mobile-more.jpg.",
+    "The index records 56 main and 44 expanded frames, all main cards shown and every recorded expansion changing text. There is no page overflow or demo pin; maximum recorded target overlap is about 12.8%. The parent confirmed open/close checks for all More panels. Bounded cards may scroll, so initial footer crops are not inaccessible-text findings.",
+    "More expansion changes UI copy, not 3D props, apps, models, files or hardware. Visual Keep/Verify judgments do not certify full geometry, camera transitions, release readiness or real service operation.",
+    "The occupied l3 unit has the living-room console, library writing desk, office standing desk/shelf and separate teen bedrooms; the terrace pose resolves to loungers. Narrated laptops, documents, people, couriers, wheels and printers need not be modeled.",
+    "Locked bedroom/office/terrace poses and the source's intentional camera-cut notes were reviewed. No new spatial path or room mapping is proposed, and no assertion that all building spaces are walkable is made.",
+    "The recorded housing comparison covers only the occupied penthouse level: 134.4 square metres, about 1,447 square feet, including its furnished stair hall. Other flats, shops, lower common levels and terrace are excluded. The historical construction method is not a current property quote, household income or family biography.",
+    "The exact scene-plan parts retain their actual notes: Steam account/graphics, Memory chat transport, Invio reachability, BookLore metadata and Keila provider dependence. Full captions and complete-sentence excerpts were checked directly, rather than assuming template text or an omitted note.",
+    "Character-ad manifest notes are planning diagnostics, while current ad-plan handling also includes source card.note (scripts/film/ads-lib.mts). No missing disclosure was inferred solely from an empty manifest notes array. Actual rendered audiovisual outputs were not established or inspected.",
+    "No new audiovisual masters or game/video rerenders were produced. These ten plans and four ads are derived scripts, not independent voiced 18-second UnCloud masters; baked durations are estimated and voiceSha is null.",
+    "Seven focused primary sources were used. Blocked vendor SDK/blog pages were not treated as verified content; the accessible integration project and package configuration support the bounded Collabora finding.",
+    "ComfyUI's compose declares /dev/dri and /dev/kfd plus persistent model/output paths. Actual host driver/runtime, model files, pipeline and fit remain Verify. Steam's inspected package declares no GPU device, and the existing source already warns about graphics suitability.",
+    "The tldraw image is FoxxMD's file-backed implementation with /app/data mounted. A generic browser-only persistence criticism would be inaccurate. Actual hostname/build/licence conditions remain Verify; no mandatory payment or production entitlement was established.",
+    "OpenClaw has its own app data mount, but shop-photo access and original-file/part-number mapping are unverified. No cross-app mount, filesystem tool, approved mutation or live photo result was tested.",
+    "Collabora document-host integration, Nextcloud users/sharing rules, Memory folder import/model route, notification channels, ebook-file compatibility and client-link/print paths remain household setup questions. No apps, accounts, licences, games or devices were configured or tested.",
+    "Package pins differ from some catalogue versions, including first-party agents, Invio, Habitica, Nextcloud and BookLore. Current upstream documentation establishes possibilities, not the installed household version or legal/professional compliance.",
+    "Professional document work was assessed as drafting, checking and file handling. No jurisdiction, legal advice, guaranteed filing compliance or warranty entitlement was inferred. Existing separate family workflows were not misrepresented as proof that a comparison service lacks equivalent features.",
+    "First-run/outro may name human participants without member IDs. The legacy shared room narration is assessed in its actual UI context; no actor/schema violation was invented. The teens' described tasks do not assert conversational-agent use or require inferred cultural background."
+  ]
+}

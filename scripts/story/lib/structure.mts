@@ -24,7 +24,8 @@ export function checkCasting(story: Story, ctx: Ctx, out: Report): void {
   if (cast.narrator !== story.family.narrator) out.E('casting', 'narrator', `casting says ${cast.narrator}`);
 
   // The re-cast fixes who lives where (content/story/cast-plan.json): the surname, the place, and each member's id, name, age, role, archetype and
-  // companion's name. A family file tells these people and no others. (The older casting listed members without ids: nothing to compare then.)
+  // companion's presence and, when the story supplies it, legacy name. A family file tells these people and no others.
+  // (The older casting listed members without ids: nothing to compare then.)
   if (cast.surname && cast.surname !== story.family.surname) out.E('casting', 'surname', `casting says the family is ${cast.surname}`);
   if (cast.place && cast.place !== story.family.address.place) out.E('casting', 'place', `casting says the address is in ${cast.place}`);
   const cm = (cast.members ?? []).filter((c) => c.id);
@@ -38,7 +39,7 @@ export function checkCasting(story: Story, ctx: Ctx, out: Report): void {
       if (m.age !== Number(c.age)) out.E('casting', at, `casting says ${c.name} is ${c.age}, the story ${m.age}`);
       if (m.role !== c.role) out.E('casting', at, `casting says ${c.name} is a ${c.role}, the story ${m.role}`);
       if (c.archetype !== undefined && (m.archetype ?? null) !== c.archetype) out.E('casting', at, `casting makes ${c.name} ${c.archetype ? `the ${c.archetype}` : 'nobody in particular'}, the story ${m.archetype ? `the ${m.archetype}` : 'no archetype'}`, 'The archetype is set by the cast plan (reference/story/personas.md).');
-      if ((m.companion?.name ?? null) !== (c.companion ?? null)) out.E('casting', at, `casting gives ${c.name} ${c.companion ? `the companion ${c.companion}` : 'no companion'}, the story ${m.companion ? m.companion.name : 'none'}`);
+      if (!!m.companion !== !!c.companion || (m.companion?.name !== undefined && m.companion.name !== c.companion)) out.E('casting', at, `casting gives ${c.name} ${c.companion ? `the companion ${c.companion}` : 'no companion'}, the story ${m.companion ? m.companion.name ?? 'an unnamed companion' : 'none'}`);
     }
     for (const m of story.members) if (!cm.some((c) => c.id === m.id)) out.E('casting', `member.${m.id}`, `${m.name} (${m.id}) is not in the casting for this home`, 'Add the person to content/story/cast-plan.json (and run story:cast), or take them out of the story.');
   }
@@ -63,7 +64,7 @@ export function checkMembers(story: Story, ctx: Ctx, out: Report): Map<string, M
     // age rule 16 (owner decision 2026-10-19): replaces the under-13 test; an error in a v3 family, a warning in every other
     if (m.age < CHAT_MIN_AGE) out.add(v3Severity(story), 'age-companion', m.id, `${m.name} is ${m.age} and has a companion (an agent companion needs age ${CHAT_MIN_AGE} or older)`, `Take the companion from ${m.name} (and from the cast plan), or give it to a member of ${CHAT_MIN_AGE} or older.`);
   }
-  const compNames = comps.map((m) => m.companion!.name);
+  const compNames = comps.flatMap((m) => m.companion?.name ? [m.companion.name] : []);
   if (new Set(compNames).size !== compNames.length) out.E('members', 'companions', 'companion names are distinct within a family');
   if (story.members.some((m) => m.age < 13) && !story.beats.some((b) => b.category === 'kids')) out.E('categories', 'kids', 'a household with children needs a kids beat');
 

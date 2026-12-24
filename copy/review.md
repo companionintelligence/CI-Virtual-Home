@@ -40,7 +40,7 @@ The review compared each stop with its camera subject, speaker, app and claims. 
 | [Palm Knoll](houses/palnknoll.md) | 23 | 15 | 11 | 15 | -23 |
 | [Payorote](houses/payorote.md) | 23 | 12 | 11 | 12 | -21 |
 | [Riverbend Drive](houses/riverbend.md) | 23 | 10 | 9 | 10 | -25 |
-| [Seraphine](houses/seraphine.md) | 27 | 27 | 27 | 27 | -50 |
+| [Winthrop](houses/seraphine.md) | 27 | 27 | 27 | 27 | -50 |
 | [Split-Level Family House](houses/familyhouse-nora.md) | 28 | 16 | 15 | 15 | -50 |
 | [Stone Gable House](houses/bgfamily.md) | 26 | 16 | 16 | 14 | -51 |
 | [Sunny Home](houses/sunnyhome.md) | 24 | 13 | 12 | 13 | -51 |

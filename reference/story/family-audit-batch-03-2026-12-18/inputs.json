@@ -1,0 +1,77 @@
+{
+  "reviewDate": "2026-12-18",
+  "families": [
+    {
+      "slug": "tesfaye",
+      "family": "Tesfaye",
+      "house": "mirage",
+      "home": "The Mirage",
+      "stops": 23,
+      "batch": 3,
+      "status": "Queued",
+      "report": null
+    },
+    {
+      "slug": "moreau",
+      "family": "Moreau",
+      "house": "modernhouse1",
+      "home": "Modern Studio House",
+      "stops": 24,
+      "batch": 3,
+      "status": "Queued",
+      "report": null
+    },
+    {
+      "slug": "quintero",
+      "family": "Quintero",
+      "house": "cocoon",
+      "home": "Cocoon",
+      "stops": 24,
+      "batch": 3,
+      "status": "Queued",
+      "report": null
+    },
+    {
+      "slug": "nguyen",
+      "family": "Nguyen",
+      "house": "modernhome-nora",
+      "home": "Black Tower Modern",
+      "stops": 24,
+      "batch": 3,
+      "status": "Queued",
+      "report": null
+    },
+    {
+      "slug": "hwang",
+      "family": "Hwang",
+      "house": "palnknoll",
+      "home": "Palm Knoll",
+      "stops": 24,
+      "batch": 3,
+      "status": "Queued",
+      "report": null
+    }
+  ],
+  "sourceHashes": {
+    "content/families/tesfaye.json": "c1b396ae2f3b48621bfff81c5ae020268b6cd9703fecc6ef37a3693598889f06",
+    "content/families/tesfaye.bake.json": "cc6b5c4e84d8e5d963194b154d831531077634639a72cee41f73693e9dbff886",
+    "content/houses/mirage.json": "680c4fcdb18a1bb22cd3f2fc73f67d9e07021e915af2a440c399eeb706b63d90",
+    "content/houses/mirage.plan.json": "2e9724ba4af8c19f56edfb1f67377e7b7ccf95d2b97dd8a0e06cd0713224de25",
+    "content/families/moreau.json": "2c807b0949967d099cc673d40ce275b66d1104548c7634dcf68a8e32fbf06014",
+    "content/families/moreau.bake.json": "c0159e4c7bb6a742e11931295858a1fe798f1c5653821e82cfb60405fd0c01bd",
+    "content/houses/modernhouse1.json": "8c9db60bbd8a3930890481c4480d47d9a22ac0ba50ef303dacbbfc5024274f4a",
+    "content/houses/modernhouse1.plan.json": "b0c1bfa97098f5005f5ac66e1e4f28ad775c6e96625e89200c71b163718c07b8",
+    "content/families/quintero.json": "7cb35d5d0d95900ae77d615f5b5f1b1590fa8c78fd1ccb70495bddf71f6a432e",
+    "content/families/quintero.bake.json": "a5bb9c83e98a6b6c0a589f10ac494580951f92dfe82dcaa14d4ebc47972234b3",
+    "content/houses/cocoon.json": "8c06c6e083ee8e1a789243fdc92f297af36c0d97d9eab5ea14ae9cbdb998548d",
+    "content/houses/cocoon.plan.json": "d7eb43b0fdc4aa548632e28e05bb53ed18f79c25b530c9e8beccc70d1afdc76d",
+    "content/families/nguyen.json": "75a34e90e2a0ac38b5227497bf02a7475642a9f82bce1c7a8568d6e3025ae5e2",
+    "content/families/nguyen.bake.json": "6478442ce0280c027b47cbc86ebb9cec57a0ddd38f79d69021b5390fa27317ad",
+    "content/houses/modernhome-nora.json": "e1367fe882c842fb1ab9747417b726201749bfa98125ed360c23135a970fb0d6",
+    "content/houses/modernhome-nora.plan.json": "0fcc6d2484be5eab8a82c887f89d92d52bec7bdb7b4579368441ed01cf225ca7",
+    "content/families/hwang.json": "39d02792bffa17612bb2cd998b9459280a72c09fe77e7fdc501af21773addfa7",
+    "content/families/hwang.bake.json": "78e491cb1755e6303802fb1bca7809dba77a8626782def2ea456a09969430fc6",
+    "content/houses/palnknoll.json": "dfc3ca7a11bc882c835097b190353b082abe49e71a7299be348433330288817a",
+    "content/houses/palnknoll.plan.json": "0701cfe403f75037d0d9bf98c2b23d9ae88b0c95db8707ce5fc1411ce5f4f705"
+  }
+}

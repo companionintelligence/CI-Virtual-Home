@@ -38,7 +38,7 @@
             "living-books"
           ],
           "captions": [
-            "Folake used to invoice clients in QuickBooks. From the couch, she opens Akaunting. The books sit on her living room Core."
+            "From the couch, Folake reviews her practice’s draft invoice in Akaunting before Thursday’s deadline. She checks the amount before sending it to her client."
           ],
           "chips": [
             "Akaunting",
@@ -68,39 +68,39 @@
             "4x5",
             "16x9"
           ],
-          "durationS": 15.066666666666666,
-          "frames": 452,
+          "durationS": 16.266666666666666,
+          "frames": 488,
           "timeline": {
             "parts": [
               {
                 "beat": "living-books",
                 "kind": "hook",
                 "at": 0,
-                "end": 11.2,
+                "end": 12.4,
                 "narrAt": 2,
-                "narrEnd": 10.4,
-                "sentences": "3/3",
+                "narrEnd": 11.6,
+                "sentences": "2/2",
                 "tour": {
-                  "from": 74.408,
-                  "to": 83.906
+                  "from": 78.803,
+                  "to": 89.501
                 }
               }
             ],
             "pads": [
               {
-                "t0": 11.2,
-                "t1": 11.55,
+                "t0": 12.4,
+                "t1": 12.75,
                 "to": "end"
               }
             ],
             "end": {
-              "t0": 11.55,
-              "t1": 15.067,
-              "panelAt": 11.75
+              "t0": 12.75,
+              "t1": 16.267,
+              "panelAt": 12.95
             }
           },
           "notes": [],
-          "hash": "98f4e2cd01eaa56f31ee1a9f08b43afbf511523ca5aacda1f079aa809b346588"
+          "hash": "4bb5a36dcae2ef475370eb4d2db96c10809d826e994bbf31dfab92833bb250f7"
         },
         {
           "id": "adeniran-kunle",
@@ -161,8 +161,8 @@
                 "narrEnd": 11.2,
                 "sentences": "2/2",
                 "tour": {
-                  "from": 218.606,
-                  "to": 228.904
+                  "from": 225.001,
+                  "to": 235.299
                 }
               }
             ],
@@ -180,7 +180,7 @@
             }
           },
           "notes": [],
-          "hash": "f7c3d7dc3fd6873968f9d249c595ae1bf68ad3214c88f89f709c1cbdc2157fa3"
+          "hash": "cb61487bbfb6d2bea4ffb50dbc1a8ba2eace5cb9ac3139d5b2a56f5922c4771c"
         },
         {
           "id": "adeniran-tobi",
@@ -241,8 +241,8 @@
                 "narrEnd": 12.4,
                 "sentences": "2/2",
                 "tour": {
-                  "from": 255.549,
-                  "to": 267.147
+                  "from": 262.744,
+                  "to": 274.342
                 }
               }
             ],
@@ -260,7 +260,7 @@
             }
           },
           "notes": [],
-          "hash": "ed8261288df79679dd70881acafd4aa6ab0cd921ef349caab15d44d2491c6d58"
+          "hash": "d6d2ec6274293bf8118b5c30205142d98de43ec4aaac3732f2b95e5114b829da"
         },
         {
           "id": "adeniran-ife",
@@ -321,8 +321,8 @@
                 "narrEnd": 11.2,
                 "sentences": "2/2",
                 "tour": {
-                  "from": 140.494,
-                  "to": 150.792
+                  "from": 146.889,
+                  "to": 157.187
                 }
               }
             ],
@@ -340,7 +340,7 @@
             }
           },
           "notes": [],
-          "hash": "e32b61df682bb682aafe3d46c5cca2e6ebfe6626eb1f6004746b13936cc7ce9a"
+          "hash": "1305ab05bbdf9121e6bdbfa230ca931383e6cbfe25a3ac3dec1cecfd80430978"
         }
       ]
     },
@@ -425,7 +425,7 @@
             }
           },
           "notes": [],
-          "hash": "87e5fb12b8b4f9adc9f4ec21e3859871058519f99a8798a463817134fa6457a2"
+          "hash": "dd0d3e49028b095f6bf8683e6c1a5e8eb09d2447f94ef4aefae69a3cdd51301b"
         },
         {
           "id": "adler-noam",
@@ -486,8 +486,8 @@
                 "narrEnd": 10,
                 "sentences": "2/2",
                 "tour": {
-                  "from": 271.543,
-                  "to": 280.641
+                  "from": 273.193,
+                  "to": 282.291
                 }
               }
             ],
@@ -505,7 +505,7 @@
             }
           },
           "notes": [],
-          "hash": "82bd2691d41c96b20ea2f5d37dab780bbcdee9fa70b3824df2f7cf4201e4d9bc"
+          "hash": "b2ca981a61760bdb9cd6ba83efb7395cf23f1e33d6e4e0a366f5dcab1244a14c"
         }
       ]
     },
@@ -571,8 +571,8 @@
                 "narrEnd": 11.6,
                 "sentences": "2/2",
                 "tour": {
-                  "from": 185.842,
-                  "to": 196.54
+                  "from": 190.057,
+                  "to": 200.755
                 }
               }
             ],
@@ -590,7 +590,7 @@
             }
           },
           "notes": [],
-          "hash": "e54bec923ce3db27917c8c26256fd346f16a140837063502fd7eeb98f3d94f8b"
+          "hash": "7dc95ce2505e691a9aecaf27c3431d092e733121d38465729a55711c40b2b54e"
         },
         {
           "id": "banerjee-rohan",
@@ -651,8 +651,8 @@
                 "narrEnd": 10.4,
                 "sentences": "2/2",
                 "tour": {
-                  "from": 62.208,
-                  "to": 71.706
+                  "from": 66.423,
+                  "to": 75.921
                 }
               }
             ],
@@ -670,7 +670,7 @@
             }
           },
           "notes": [],
-          "hash": "1e9534f94ccfa56af5a9ca0e6d0a55bb62ed54ac9860da9cf544ad273f14da63"
+          "hash": "4708c1d122815a15079a8f3cedce3a1f87fdee909ee75910899b207a816328ef"
         }
       ]
     },
@@ -693,7 +693,7 @@
             "office-split"
           ],
           "captions": [
-            "Two clients, one scan. Sally used to upload it to Smallpdf. Stirling-PDF splits it on her Core. She checks both files."
+            "Sally scans the morning post together. Stirling-PDF separates the two clients’ pages on her Core, where she checks each file before sending it. Smallpdf stays closed."
           ],
           "chips": [
             "Stirling-PDF",
@@ -723,39 +723,39 @@
             "4x5",
             "16x9"
           ],
-          "durationS": 15.066666666666666,
-          "frames": 452,
+          "durationS": 17.066666666666666,
+          "frames": 512,
           "timeline": {
             "parts": [
               {
                 "beat": "office-split",
                 "kind": "hook",
                 "at": 0,
-                "end": 11.2,
+                "end": 13.2,
                 "narrAt": 2,
-                "narrEnd": 10.4,
-                "sentences": "4/4",
+                "narrEnd": 12.4,
+                "sentences": "3/3",
                 "tour": {
                   "from": 64.892,
-                  "to": 74.14
+                  "to": 76.14
                 }
               }
             ],
             "pads": [
               {
-                "t0": 11.2,
-                "t1": 11.55,
+                "t0": 13.2,
+                "t1": 13.55,
                 "to": "end"
               }
             ],
             "end": {
-              "t0": 11.55,
-              "t1": 15.067,
-              "panelAt": 11.75
+              "t0": 13.55,
+              "t1": 17.067,
+              "panelAt": 13.75
             }
           },
           "notes": [],
-          "hash": "949eabb72cb684f1202735e69d9d17bf775fc56484cff28d04db048aceae7637"
+          "hash": "c50c30a83f94673403f6bffca1e4c66fcdcf860a627d269ab7a9ddf6e93cbd7b"
         },
         {
           "id": "brennan-john",
@@ -816,8 +816,8 @@
                 "narrEnd": 12.8,
                 "sentences": "2/2",
                 "tour": {
-                  "from": 209.462,
-                  "to": 221.36
+                  "from": 213.862,
+                  "to": 225.76
                 }
               }
             ],
@@ -835,7 +835,7 @@
             }
           },
           "notes": [],
-          "hash": "8eccf606bb34e816ed41ad79e6761127dc18d9695e485935aed07dec5beac45f"
+          "hash": "2f2bffd35ad9f536a3faa967a86647971642640d6a7afc83263311961e3669b9"
         },
         {
           "id": "brennan-steve",
@@ -896,8 +896,8 @@
                 "narrEnd": 13.2,
                 "sentences": "2/2",
                 "tour": {
-                  "from": 273.874,
-                  "to": 286.172
+                  "from": 279.074,
+                  "to": 291.372
                 }
               }
             ],
@@ -915,7 +915,7 @@
             }
           },
           "notes": [],
-          "hash": "cbc0bae476a20ac5feee51915f81fb046c8c4dfa06c7700c38c902d45c7f6025"
+          "hash": "06120ae09dd0cec14691c06ade1921efd0feadce8d604b8bdd8b78373e1c8563"
         },
         {
           "id": "brennan-jean",
@@ -976,8 +976,8 @@
                 "narrEnd": 10.8,
                 "sentences": "2/2",
                 "tour": {
-                  "from": 333.31,
-                  "to": 342.958
+                  "from": 341.71,
+                  "to": 351.358
                 }
               }
             ],
@@ -995,7 +995,7 @@
             }
           },
           "notes": [],
-          "hash": "ecd21f8af7f7872592b6c05546622186f98e7ca76c13e9e8f5103c774e3b7c94"
+          "hash": "b12d023febfd38a646ce19db510bd034f3cf99cbe2b7494c6387348177fe4205"
         }
       ]
     },
@@ -1018,7 +1018,7 @@
             "office-follow"
           ],
           "captions": [
-            "Juniper drafts three follow-ups from Sally’s list in Twenty. Sally reads each one before keeping it in the client’s record on the Core."
+            "The agent prepares three follow-ups from Sally’s notes. Sally checks each before saving it in Twenty with the client record."
           ],
           "chips": [
             "Twenty",
@@ -1049,39 +1049,39 @@
             "4x5",
             "16x9"
           ],
-          "durationS": 15.866666666666667,
-          "frames": 476,
+          "durationS": 15,
+          "frames": 450,
           "timeline": {
             "parts": [
               {
                 "beat": "office-follow",
                 "kind": "hook",
                 "at": 0,
-                "end": 12,
+                "end": 10.8,
                 "narrAt": 2,
-                "narrEnd": 11.2,
+                "narrEnd": 10,
                 "sentences": "2/2",
                 "tour": {
                   "from": 187.244,
-                  "to": 199.244
+                  "to": 198.044
                 }
               }
             ],
             "pads": [
               {
-                "t0": 12,
-                "t1": 12.35,
+                "t0": 10.8,
+                "t1": 11.15,
                 "to": "end"
               }
             ],
             "end": {
-              "t0": 12.35,
-              "t1": 15.867,
-              "panelAt": 12.55
+              "t0": 11.15,
+              "t1": 15,
+              "panelAt": 11.35
             }
           },
           "notes": [],
-          "hash": "6bcbe219ea70ef19c2d5fd0c772bd5fd9befc39d5a28fa765d0d1d35956a714a"
+          "hash": "93aa740b03832b4a3e4195590168c7bd49e8f99ea6e9d1ec41935d1f9e02c5f7"
         },
         {
           "id": "brennan-hollin-john",
@@ -1142,8 +1142,8 @@
                 "narrEnd": 12.4,
                 "sentences": "2/2",
                 "tour": {
-                  "from": 236.322,
-                  "to": 247.62
+                  "from": 237.372,
+                  "to": 248.67
                 }
               }
             ],
@@ -1161,7 +1161,7 @@
             }
           },
           "notes": [],
-          "hash": "06dcb64f762c81d8744117b65b7d478fd7c8813aacd2d8dc1c625ad043ba912f"
+          "hash": "cf55b5e9e8010924640533d6e4e08eb2e8f7e6196edd58b3bcf7e82ac283acfa"
         },
         {
           "id": "brennan-hollin-steve",
@@ -1179,7 +1179,7 @@
             "living-session"
           ],
           "captions": [
-            "Steve signs into Steam to play a game he owns. Steam Headless runs it on the Core downstairs. Steve plays in the TV’s browser."
+            "With a compatible TV browser, Steve can stream an owned game through Steam Headless. The Core runs the session downstairs."
           ],
           "chips": [
             "Steam Headless",
@@ -1209,18 +1209,18 @@
             "4x5",
             "16x9"
           ],
-          "durationS": 16.266666666666666,
-          "frames": 488,
+          "durationS": 15,
+          "frames": 450,
           "timeline": {
             "parts": [
               {
                 "beat": "living-session",
                 "kind": "hook",
                 "at": 0,
-                "end": 12.4,
+                "end": 10.8,
                 "narrAt": 2,
-                "narrEnd": 11.6,
-                "sentences": "3/3",
+                "narrEnd": 10,
+                "sentences": "2/2",
                 "tour": {
                   "from": 69.369,
                   "to": 80.067
@@ -1229,19 +1229,19 @@
             ],
             "pads": [
               {
-                "t0": 12.4,
-                "t1": 12.75,
+                "t0": 10.8,
+                "t1": 11.15,
                 "to": "end"
               }
             ],
             "end": {
-              "t0": 12.75,
-              "t1": 16.267,
-              "panelAt": 12.95
+              "t0": 11.15,
+              "t1": 15,
+              "panelAt": 11.35
             }
           },
           "notes": [],
-          "hash": "9e513ef736933aa3d516a6f614aa7c5c42d14623419811a14450eeeef34979b0"
+          "hash": "f4da477696aa259837ff2dd1466dbc1783d464cf8ccf2fe579384d37150b9c48"
         },
         {
           "id": "brennan-hollin-jean",
@@ -1321,7 +1321,7 @@
             }
           },
           "notes": [],
-          "hash": "26ef1e857f707c57535f6e0a2ae6948d6c9e940e9910cddf73bec6c60086182c"
+          "hash": "91e3f823dc16af1e13db92d3ccf07f57d9a21b84986fe872dc18805e0882f693"
         }
       ]
     },
@@ -1337,14 +1337,16 @@
           "hook": {
             "beat": "office-draft",
             "kind": "title",
-            "text": "Juniper drafts the renewal, Sally checks",
+            "text": "Sally checks the renewal draft",
             "rule": "flagged"
           },
           "beats": [
-            "office-draft"
+            "office-draft",
+            "office-vault"
           ],
           "captions": [
-            "Juniper drafts a renewal reply from last spring's thread, which Sally connected to Companion Memory. Sally checks the figures, then sends it herself."
+            "Sally connects last spring's thread to Companion Memory. She checks the agent's renewal draft and sends it herself.",
+            "Sally checks each client sign-in in the Bitwarden apps before closing her old account. VaultWarden keeps the new vault on the Core."
           ],
           "chips": [
             "Companion Memory"
@@ -1353,12 +1355,19 @@
             {
               "id": "ci-memory",
               "replaces": []
+            },
+            {
+              "id": "vaultwarden",
+              "replaces": [
+                "LastPass"
+              ]
             }
           ],
           "disclosures": [
             "fictional-family",
             "scripted-scenes",
             "stylised-art",
+            "names-owners",
             "attribution-agents"
           ],
           "cta": {
@@ -1371,39 +1380,59 @@
             "4x5",
             "16x9"
           ],
-          "durationS": 15.866666666666667,
-          "frames": 476,
+          "durationS": 24.4,
+          "frames": 732,
           "timeline": {
             "parts": [
               {
                 "beat": "office-draft",
                 "kind": "hook",
                 "at": 0,
-                "end": 12,
+                "end": 10,
                 "narrAt": 2,
-                "narrEnd": 11.2,
+                "narrEnd": 9.2,
                 "sentences": "2/2",
                 "tour": {
-                  "from": 243.428,
-                  "to": 253.726
+                  "from": 245.561,
+                  "to": 255.561
+                }
+              },
+              {
+                "beat": "office-vault",
+                "kind": "extend",
+                "at": 10.35,
+                "end": 20.55,
+                "narrAt": 10.95,
+                "narrEnd": 19.75,
+                "sentences": "2/2",
+                "tour": {
+                  "from": 269.749,
+                  "to": 278.247
                 }
               }
             ],
             "pads": [
               {
-                "t0": 12,
-                "t1": 12.35,
+                "t0": 10,
+                "t1": 10.35,
+                "to": 1
+              },
+              {
+                "t0": 20.55,
+                "t1": 20.9,
                 "to": "end"
               }
             ],
             "end": {
-              "t0": 12.35,
-              "t1": 15.867,
-              "panelAt": 12.55
+              "t0": 20.9,
+              "t1": 24.4,
+              "panelAt": 21.1
             }
           },
-          "notes": [],
-          "hash": "65978cdf1a6a1b21157c543ba3db4b3e92f0b1454d6e807564ad024b83753292"
+          "notes": [
+            "office-draft alone is under 15 s: the cut goes on to office-vault (2 of 2 sentences)"
+          ],
+          "hash": "af890ad2048e926fd9d8e1460660e541f430613ffd764fa695d142c54cfdcb69"
         },
         {
           "id": "brennan-merrow-john",
@@ -1414,14 +1443,14 @@
           "hook": {
             "beat": "garage-repos",
             "kind": "title",
-            "text": "John pushes the shelf-jig branch",
+            "text": "John saves the shelf-jig code",
             "rule": "flagged"
           },
           "beats": [
             "garage-repos"
           ],
           "captions": [
-            "Before leaving the garage, John pushes his shelf-jig branch to Gitea. The Core holds the code, issues and pull requests."
+            "John pushes his shelf-jig code to Gitea before leaving the garage. His issues and pull requests stay beside it."
           ],
           "chips": [
             "Gitea",
@@ -1459,31 +1488,31 @@
                 "beat": "garage-repos",
                 "kind": "hook",
                 "at": 0,
-                "end": 10.8,
+                "end": 10.633,
                 "narrAt": 2,
-                "narrEnd": 10,
+                "narrEnd": 9.6,
                 "sentences": "2/2",
                 "tour": {
-                  "from": 315.125,
-                  "to": 324.223
+                  "from": 317.258,
+                  "to": 326.356
                 }
               }
             ],
             "pads": [
               {
-                "t0": 10.8,
-                "t1": 11.15,
+                "t0": 10.633,
+                "t1": 10.983,
                 "to": "end"
               }
             ],
             "end": {
-              "t0": 11.15,
+              "t0": 10.983,
               "t1": 15,
-              "panelAt": 11.35
+              "panelAt": 11.183
             }
           },
           "notes": [],
-          "hash": "87f35811721fd5f8e8d6d8e9f4a04871bab16e885cea759f091c800aa1b5151c"
+          "hash": "817fe95b11fc1bf34c288e1a2aa872bd64b136a7b068004e1ffe8d8230d23cfa"
         },
         {
           "id": "brennan-merrow-steve",
@@ -1501,7 +1530,7 @@
             "den-steam"
           ],
           "captions": [
-            "Steve signs into his Valve account. Steam Headless runs his game on the kitchen Core. He plays in the browser on the den TV."
+            "Steve signs into his Valve account to try Steam Headless on the den TV's browser. Game compatibility depends on the Core's graphics."
           ],
           "chips": [
             "Steam Headless",
@@ -1531,39 +1560,39 @@
             "4x5",
             "16x9"
           ],
-          "durationS": 16.266666666666666,
-          "frames": 488,
+          "durationS": 15.466666666666667,
+          "frames": 464,
           "timeline": {
             "parts": [
               {
                 "beat": "den-steam",
                 "kind": "hook",
                 "at": 0,
-                "end": 12.4,
+                "end": 11.6,
                 "narrAt": 2,
-                "narrEnd": 11.6,
-                "sentences": "3/3",
+                "narrEnd": 10.8,
+                "sentences": "2/2",
                 "tour": {
-                  "from": 379.597,
-                  "to": 390.295
+                  "from": 384.93,
+                  "to": 395.628
                 }
               }
             ],
             "pads": [
               {
-                "t0": 12.4,
-                "t1": 12.75,
+                "t0": 11.6,
+                "t1": 11.95,
                 "to": "end"
               }
             ],
             "end": {
-              "t0": 12.75,
-              "t1": 16.267,
-              "panelAt": 12.95
+              "t0": 11.95,
+              "t1": 15.467,
+              "panelAt": 12.15
             }
           },
           "notes": [],
-          "hash": "8997c50752970de54a295bd539dafa33f736af64fcd92a0608943b10e8106468"
+          "hash": "9c646e602dfbbc05c8c5e0324ad2bc05836aad143081215bd14263d41f5f8384"
         },
         {
           "id": "brennan-merrow-jean",
@@ -1581,7 +1610,7 @@
             "kids-floorplan"
           ],
           "captions": [
-            "Jean usually draws diagrams in Lucidchart. Today she opens draw.io from the Core and draws her bedroom to scale. Will the shelf fit?"
+            "Jean measures the beds, desk and shelf. She draws the shared room to scale in draw.io. Will the shelf fit?"
           ],
           "chips": [
             "draw.io",
@@ -1611,39 +1640,39 @@
             "4x5",
             "16x9"
           ],
-          "durationS": 15.866666666666667,
-          "frames": 476,
+          "durationS": 15,
+          "frames": 450,
           "timeline": {
             "parts": [
               {
                 "beat": "kids-floorplan",
                 "kind": "hook",
                 "at": 0,
-                "end": 12,
+                "end": 10.8,
                 "narrAt": 2,
-                "narrEnd": 11.2,
+                "narrEnd": 10,
                 "sentences": "3/3",
                 "tour": {
-                  "from": 175.784,
-                  "to": 186.082
+                  "from": 176.184,
+                  "to": 186.482
                 }
               }
             ],
             "pads": [
               {
-                "t0": 12,
-                "t1": 12.35,
+                "t0": 10.8,
+                "t1": 11.15,
                 "to": "end"
               }
             ],
             "end": {
-              "t0": 12.35,
-              "t1": 15.867,
-              "panelAt": 12.55
+              "t0": 11.15,
+              "t1": 15,
+              "panelAt": 11.35
             }
           },
           "notes": [],
-          "hash": "1a7e651869bd2ee7ec934ac78d87370c2cebc4c8e52a30768c25b00822ec2564"
+          "hash": "475837adc775a49d7af7ea27ae8aba41b02048232a0804a865a538a3b20a4118"
         }
       ]
     },
@@ -1666,7 +1695,7 @@
             "bedroom-renewals"
           ],
           "captions": [
-            "Beatriz enters the household renewals in Wallos. A reminder gives her time to decide whether to keep the broadband plan."
+            "Beatriz records the household renewals in Wallos and sets a reminder for the broadband plan. She decides whether to renew."
           ],
           "chips": [
             "Wallos",
@@ -1709,8 +1738,8 @@
                 "narrEnd": 10,
                 "sentences": "2/2",
                 "tour": {
-                  "from": 128.074,
-                  "to": 136.984
+                  "from": 135.52,
+                  "to": 146.32
                 }
               }
             ],
@@ -1728,7 +1757,7 @@
             }
           },
           "notes": [],
-          "hash": "340a88f772896eeb3c8aa29f7ff1177e40c8b60ed77ce7d393fe74f9073c2fb8"
+          "hash": "7af8d787f93cc0edbebfedc26c214328d63e8b28d8282b8f622934cd80afb058"
         },
         {
           "id": "cardoso-tiago",
@@ -1785,8 +1814,8 @@
                 "narrEnd": 11.6,
                 "sentences": "2/2",
                 "tour": {
-                  "from": 240.301,
-                  "to": 250.999
+                  "from": 250.135,
+                  "to": 260.833
                 }
               }
             ],
@@ -1804,7 +1833,7 @@
             }
           },
           "notes": [],
-          "hash": "00a208011554809c87dc858f5309731b5438352b014e4b7c0cc521e19923cd8f"
+          "hash": "f73151ffb25946ad001479014aa567d3f866344a3d9d3dd525fe661fac37157e"
         },
         {
           "id": "cardoso-leo",
@@ -1822,7 +1851,7 @@
             "kids-snail"
           ],
           "captions": [
-            "Leo wants to hear the story Tiago invented at breakfast. Tiago types it up. Kokoro reads it aloud from the Core as Leo plays in the tent."
+            "Tiago types his breakfast snail story into Kokoro and generates the audio. He plays it on his phone while Leo enjoys the tent."
           ],
           "chips": [
             "Kokoro"
@@ -1848,39 +1877,39 @@
             "4x5",
             "16x9"
           ],
-          "durationS": 17.466666666666665,
-          "frames": 524,
+          "durationS": 15.866666666666667,
+          "frames": 476,
           "timeline": {
             "parts": [
               {
                 "beat": "kids-snail",
                 "kind": "hook",
                 "at": 0,
-                "end": 13.6,
+                "end": 12,
                 "narrAt": 2,
-                "narrEnd": 12.8,
-                "sentences": "3/3",
+                "narrEnd": 11.2,
+                "sentences": "2/2",
                 "tour": {
-                  "from": 141.394,
-                  "to": 153.292
+                  "from": 151.228,
+                  "to": 163.126
                 }
               }
             ],
             "pads": [
               {
-                "t0": 13.6,
-                "t1": 13.95,
+                "t0": 12,
+                "t1": 12.35,
                 "to": "end"
               }
             ],
             "end": {
-              "t0": 13.95,
-              "t1": 17.467,
-              "panelAt": 14.15
+              "t0": 12.35,
+              "t1": 15.867,
+              "panelAt": 12.55
             }
           },
           "notes": [],
-          "hash": "0827ec3dd5bfd0ba1c40f0d4edc94591f0430c47a420b86f1ae164a1f6591d98"
+          "hash": "a72a10ea7f2fa38bb280fb7a311b7fb41acf6dd9c1a885a818a3998ffd739553"
         }
       ]
     },
@@ -1903,7 +1932,7 @@
             "study-repo"
           ],
           "captions": [
-            "Zara waves from the doorway. Noor waves back and merges her fix in Gitea. She’s moved this project from GitHub to the Core on her desk."
+            "Zara waves from the doorway. Noor waves back and merges her fix in Gitea. This project now lives on the Core instead of GitHub."
           ],
           "chips": [
             "Gitea",
@@ -1933,39 +1962,39 @@
             "4x5",
             "16x9"
           ],
-          "durationS": 17.066666666666666,
-          "frames": 512,
+          "durationS": 16.266666666666666,
+          "frames": 488,
           "timeline": {
             "parts": [
               {
                 "beat": "study-repo",
                 "kind": "hook",
                 "at": 0,
-                "end": 13.2,
+                "end": 12.4,
                 "narrAt": 2,
-                "narrEnd": 12.4,
+                "narrEnd": 11.6,
                 "sentences": "3/3",
                 "tour": {
-                  "from": 63.292,
-                  "to": 74.79
+                  "from": 80.591,
+                  "to": 92.089
                 }
               }
             ],
             "pads": [
               {
-                "t0": 13.2,
-                "t1": 13.55,
+                "t0": 12.4,
+                "t1": 12.75,
                 "to": "end"
               }
             ],
             "end": {
-              "t0": 13.55,
-              "t1": 17.067,
-              "panelAt": 13.75
+              "t0": 12.75,
+              "t1": 16.267,
+              "panelAt": 12.95
             }
           },
           "notes": [],
-          "hash": "f0d01333ce7198aeac359211f518bdc4537ebec0ffd0e4eba6e9e5831f10050f"
+          "hash": "3215c95a4a8c54a8e64ab3272375baba762b8bf0c45bf1881d7bc6f97f5da245"
         },
         {
           "id": "chaudhry-imran",
@@ -1983,7 +2012,7 @@
             "kitchen-pebble"
           ],
           "captions": [
-            "Pebble uses the KitchenOwl list to fill a basket on the grocer's website. At the breakfast bar, Imran checks each item before he places the order himself."
+            "The agent opens the grocer's website and fills a basket from Imran's KitchenOwl list. Imran checks each item and places the order himself."
           ],
           "chips": [
             "KitchenOwl"
@@ -2010,39 +2039,39 @@
             "4x5",
             "16x9"
           ],
-          "durationS": 17.466666666666665,
-          "frames": 524,
+          "durationS": 15.866666666666667,
+          "frames": 476,
           "timeline": {
             "parts": [
               {
                 "beat": "kitchen-pebble",
                 "kind": "hook",
                 "at": 0,
-                "end": 13.6,
+                "end": 12,
                 "narrAt": 2,
-                "narrEnd": 12.8,
+                "narrEnd": 11.2,
                 "sentences": "2/2",
                 "tour": {
-                  "from": 231.399,
-                  "to": 243.297
+                  "from": 248.698,
+                  "to": 260.596
                 }
               }
             ],
             "pads": [
               {
-                "t0": 13.6,
-                "t1": 13.95,
+                "t0": 12,
+                "t1": 12.35,
                 "to": "end"
               }
             ],
             "end": {
-              "t0": 13.95,
-              "t1": 17.467,
-              "panelAt": 14.15
+              "t0": 12.35,
+              "t1": 15.867,
+              "panelAt": 12.55
             }
           },
           "notes": [],
-          "hash": "c8c1b7ae8b47ceaaf28121432ca519df5a2e351c67d9d26d11d15efad7da2110"
+          "hash": "a1357f46223fe1bcf388ccc93fe8268aae77c1e1c3bf4171464de20c050c3071"
         }
       ]
     },
@@ -2108,8 +2137,8 @@
                 "narrEnd": 12,
                 "sentences": "2/2",
                 "tour": {
-                  "from": 185.453,
-                  "to": 196.551
+                  "from": 190.334,
+                  "to": 201.432
                 }
               }
             ],
@@ -2127,7 +2156,7 @@
             }
           },
           "notes": [],
-          "hash": "d0fb0085ce0471408c38cbe87e1debb872cdb7d15fbbfbf5f89c2cb13fa11825"
+          "hash": "eb143a3a36aa8c15fadeff87016c55001c5a1dd3009fb80d9444d9e841f1f68b"
         },
         {
           "id": "dekker-greet",
@@ -2188,8 +2217,8 @@
                 "narrEnd": 11.2,
                 "sentences": "2/2",
                 "tour": {
-                  "from": 64.348,
-                  "to": 74.646
+                  "from": 69.229,
+                  "to": 79.527
                 }
               }
             ],
@@ -2207,7 +2236,7 @@
             }
           },
           "notes": [],
-          "hash": "f1c27f7411c5ee759f5d2f7e37bbc86f2cb655d61fabf129d47f8616d9b7bb6d"
+          "hash": "b69747b0265f03e34c42a9b44e348d9c6bff8c9e76e1ba66477a24085f5e7ea8"
         },
         {
           "id": "dekker-joris",
@@ -2268,8 +2297,8 @@
                 "narrEnd": 12.8,
                 "sentences": "2/2",
                 "tour": {
-                  "from": 104.169,
-                  "to": 116.067
+                  "from": 109.05,
+                  "to": 120.948
                 }
               }
             ],
@@ -2287,7 +2316,7 @@
             }
           },
           "notes": [],
-          "hash": "8deac1c7f3a4dd868619bcbf81d3a30421856d31cc14ec9cc3e0c1fcd598ca1e"
+          "hash": "5f99dfb4e9bd539f74e4802afe9fa503c2a9cf04cbe2ede9c00b94dc4fd27bd2"
         }
       ]
     },
@@ -2349,8 +2378,8 @@
                 "narrEnd": 10,
                 "sentences": "3/3",
                 "tour": {
-                  "from": 212.912,
-                  "to": 222.01
+                  "from": 215.312,
+                  "to": 224.41
                 }
               }
             ],
@@ -2368,7 +2397,7 @@
             }
           },
           "notes": [],
-          "hash": "1d39da4ebb85424faf294dc07ab96e1f83ca0dd49367378f32042080a57c1203"
+          "hash": "7f38fa6f337a57d8bbd103f167a0cc2c6e53c77a8fd5a6479ff76bb10cd491df"
         },
         {
           "id": "gill-jaswinder",
@@ -2386,7 +2415,7 @@
             "reading-vault"
           ],
           "captions": [
-            "Jaswinder saves their sign-in for the plumber’s website in VaultWarden on the Core. Harpreet finds it through the Bitwarden apps on his phone."
+            "Jaswinder saves the plumber’s sign-in in their shared VaultWarden collection on the Core. Harpreet retrieves it through the Bitwarden apps on his phone."
           ],
           "chips": [
             "VaultWarden",
@@ -2429,8 +2458,8 @@
                 "narrEnd": 11.2,
                 "sentences": "2/2",
                 "tour": {
-                  "from": 159.8,
-                  "to": 170.098
+                  "from": 162.2,
+                  "to": 172.498
                 }
               }
             ],
@@ -2448,7 +2477,7 @@
             }
           },
           "notes": [],
-          "hash": "2d1beab3a421f41be3b0cbb756f04e75b98ded1383473eb606c5c9a4916ac61b"
+          "hash": "34cefbeeaadf1ea4a91cb49138a48c137509439ad64bd65e6bf29611c93f78ca"
         }
       ]
     },
@@ -2471,7 +2500,7 @@
             "den-enquiry"
           ],
           "captions": [
-            "Dalia switched from Salesforce to Twenty on her Core. An architect asks about a courtyard house. Pippin records the enquiry and Dalia checks it."
+            "An architect asks about a courtyard house. The agent prepares fields in its browser; Dalia checks before saving the enquiry in Twenty."
           ],
           "chips": [
             "Twenty",
@@ -2502,18 +2531,18 @@
             "4x5",
             "16x9"
           ],
-          "durationS": 16.266666666666666,
-          "frames": 488,
+          "durationS": 15.466666666666667,
+          "frames": 464,
           "timeline": {
             "parts": [
               {
                 "beat": "den-enquiry",
                 "kind": "hook",
                 "at": 0,
-                "end": 12.4,
+                "end": 11.6,
                 "narrAt": 2,
-                "narrEnd": 11.6,
-                "sentences": "3/3",
+                "narrEnd": 10.8,
+                "sentences": "2/2",
                 "tour": {
                   "from": 73.765,
                   "to": 84.463
@@ -2522,19 +2551,19 @@
             ],
             "pads": [
               {
-                "t0": 12.4,
-                "t1": 12.75,
+                "t0": 11.6,
+                "t1": 11.95,
                 "to": "end"
               }
             ],
             "end": {
-              "t0": 12.75,
-              "t1": 16.267,
-              "panelAt": 12.95
+              "t0": 11.95,
+              "t1": 15.467,
+              "panelAt": 12.15
             }
           },
           "notes": [],
-          "hash": "ecb44282ab6211d15cd85a9f0174b95d7f14867b5b05037eaf2057b613776374"
+          "hash": "fdcf1f1dab9458460e42998647a3ad863b43c2e8ba43af91ab4e5a473553dc50"
         },
         {
           "id": "haddad-samir",
@@ -2552,7 +2581,7 @@
             "lounge-repo"
           ],
           "captions": [
-            "Friday afternoon, the export script runs clean. Samir tags it and pushes it to Forgejo from the sofa. The history stays on the Core."
+            "By Friday afternoon, the export script runs clean. Samir tags it and pushes it to Forgejo from the sofa. The history stays on the Core."
           ],
           "chips": [
             "Forgejo",
@@ -2582,39 +2611,39 @@
             "4x5",
             "16x9"
           ],
-          "durationS": 16.266666666666666,
-          "frames": 488,
+          "durationS": 16.666666666666668,
+          "frames": 500,
           "timeline": {
             "parts": [
               {
                 "beat": "lounge-repo",
                 "kind": "hook",
                 "at": 0,
-                "end": 12.4,
+                "end": 12.8,
                 "narrAt": 2,
-                "narrEnd": 11.6,
+                "narrEnd": 12,
                 "sentences": "3/3",
                 "tour": {
-                  "from": 110.211,
-                  "to": 120.909
+                  "from": 111.011,
+                  "to": 122.109
                 }
               }
             ],
             "pads": [
               {
-                "t0": 12.4,
-                "t1": 12.75,
+                "t0": 12.8,
+                "t1": 13.15,
                 "to": "end"
               }
             ],
             "end": {
-              "t0": 12.75,
-              "t1": 16.267,
-              "panelAt": 12.95
+              "t0": 13.15,
+              "t1": 16.667,
+              "panelAt": 13.35
             }
           },
           "notes": [],
-          "hash": "8522efbe13026dcd7b9f95ca7a5012e028f6ff3f136bd6d19e6a7488e90fc5eb"
+          "hash": "b9f31f0b6c7efc1e210f7c911cae1760251fff518b7e3164b0f0d84514059c2f"
         },
         {
           "id": "haddad-yasmin",
@@ -2632,7 +2661,7 @@
             "bed-lookup"
           ],
           "captions": [
-            "Reading in bed, Yasmin finds a broken link in her essay. She opens the screenshot and PDF she saved earlier in Linkwarden on the Core."
+            "Yasmin’s river essay has a broken link. Reading in bed, she opens the screenshot and PDF saved earlier in Linkwarden on the Core."
           ],
           "chips": [
             "Linkwarden",
@@ -2662,39 +2691,39 @@
             "4x5",
             "16x9"
           ],
-          "durationS": 16.666666666666668,
-          "frames": 500,
+          "durationS": 15.866666666666667,
+          "frames": 476,
           "timeline": {
             "parts": [
               {
                 "beat": "bed-lookup",
                 "kind": "hook",
                 "at": 0,
-                "end": 12.8,
+                "end": 12,
                 "narrAt": 2,
-                "narrEnd": 12,
+                "narrEnd": 11.2,
                 "sentences": "2/2",
                 "tour": {
-                  "from": 280.063,
-                  "to": 290.911
+                  "from": 282.463,
+                  "to": 293.311
                 }
               }
             ],
             "pads": [
               {
-                "t0": 12.8,
-                "t1": 13.15,
+                "t0": 12,
+                "t1": 12.35,
                 "to": "end"
               }
             ],
             "end": {
-              "t0": 13.15,
-              "t1": 16.667,
-              "panelAt": 13.35
+              "t0": 12.35,
+              "t1": 15.867,
+              "panelAt": 12.55
             }
           },
           "notes": [],
-          "hash": "3f7ba31f897ca4936c5add3826655fa5f5da5c4a584a6e1eaeac2b7d2d3ffb69"
+          "hash": "76164494fe9713414d78133e24401b15ed86529fd1cf977bfc1cc80622c9af00"
         }
       ]
     },
@@ -2717,7 +2746,7 @@
             "office-deal"
           ],
           "captions": [
-            "After the venue visit, Ingrid gives Rosemary a new date and headcount. Rosemary updates the deal in Twenty on Ingrid’s Core. Ingrid checks both fields."
+            "After the venue visit, Ingrid gives the agent the anniversary dinner’s new date and headcount. The agent updates Twenty; Ingrid checks both fields."
           ],
           "chips": [
             "Twenty",
@@ -2748,18 +2777,18 @@
             "4x5",
             "16x9"
           ],
-          "durationS": 16.666666666666668,
-          "frames": 500,
+          "durationS": 15.866666666666667,
+          "frames": 476,
           "timeline": {
             "parts": [
               {
                 "beat": "office-deal",
                 "kind": "hook",
                 "at": 0,
-                "end": 12.8,
+                "end": 12,
                 "narrAt": 2,
-                "narrEnd": 12,
-                "sentences": "3/3",
+                "narrEnd": 11.2,
+                "sentences": "2/2",
                 "tour": {
                   "from": 59.031,
                   "to": 70.129
@@ -2768,19 +2797,19 @@
             ],
             "pads": [
               {
-                "t0": 12.8,
-                "t1": 13.15,
+                "t0": 12,
+                "t1": 12.35,
                 "to": "end"
               }
             ],
             "end": {
-              "t0": 13.15,
-              "t1": 16.667,
-              "panelAt": 13.35
+              "t0": 12.35,
+              "t1": 15.867,
+              "panelAt": 12.55
             }
           },
           "notes": [],
-          "hash": "5032dcd0de28a471e97c17ec6dc145f357c55cf079dbee30b450781b0410a407"
+          "hash": "22c7be84afb77bf3b212ed782d2630c8885972ec7c552a3bb812c57afe78cc1d"
         },
         {
           "id": "halvorsen-mats",
@@ -2798,7 +2827,7 @@
             "living-scene"
           ],
           "captions": [
-            "Mats used Google Home for movie night. Now one tap in Home Assistant closes the curtains, dims the lights and starts the film. The scene runs locally."
+            "Mats previews a movie-night routine in Home Assistant. One tap closes the curtains, dims the lights and starts the film."
           ],
           "chips": [
             "Home Assistant",
@@ -2828,39 +2857,39 @@
             "4x5",
             "16x9"
           ],
-          "durationS": 17.466666666666665,
-          "frames": 524,
+          "durationS": 15,
+          "frames": 450,
           "timeline": {
             "parts": [
               {
                 "beat": "living-scene",
                 "kind": "hook",
                 "at": 0,
-                "end": 13.6,
+                "end": 10.8,
                 "narrAt": 2,
-                "narrEnd": 12.8,
-                "sentences": "3/3",
+                "narrEnd": 10,
+                "sentences": "2/2",
                 "tour": {
                   "from": 129.723,
-                  "to": 141.621
+                  "to": 140.523
                 }
               }
             ],
             "pads": [
               {
-                "t0": 13.6,
-                "t1": 13.95,
+                "t0": 10.8,
+                "t1": 11.15,
                 "to": "end"
               }
             ],
             "end": {
-              "t0": 13.95,
-              "t1": 17.467,
-              "panelAt": 14.15
+              "t0": 11.15,
+              "t1": 15,
+              "panelAt": 11.35
             }
           },
           "notes": [],
-          "hash": "838990ec28024d40feac4d7376579204c89de9ef8b41421796b69dd277c9b5e0"
+          "hash": "871dccaf76e345745c42067d4135d42c540a400c84b683defeb2deff437e89b1"
         }
       ]
     },
@@ -2883,7 +2912,7 @@
             "office-contract"
           ],
           "captions": [
-            "Araxi moved the contracts from Google Drive to Paperless-ngx on her Core. Hagop calls upstairs for a renewal date. She searches the scans and calls back."
+            "Araxi keeps contract scans in Paperless-ngx on her Core. Hagop calls upstairs for a renewal date. She finds the scan, checks the date and calls back."
           ],
           "chips": [
             "Paperless-ngx",
@@ -2945,7 +2974,7 @@
             }
           },
           "notes": [],
-          "hash": "b26019336b036e6c4a5dbaa58d2798d3e16807bf5811752b717b6fc9ac8dd32f"
+          "hash": "def04095d7f4bc50c6db349074643792dea695dba4c13f978c292b0185c84fba"
         },
         {
           "id": "hovsepian-hagop",
@@ -3025,7 +3054,7 @@
             }
           },
           "notes": [],
-          "hash": "053b8617b19dfb04e1c2b62ff6c2a50adccc149b4b0d5f46e7931c4e3404112e"
+          "hash": "f22d179362a9afbcc69841e9637223fc537ddb96564ae06454cf5e4b34d5033b"
         },
         {
           "id": "hovsepian-nare",
@@ -3043,7 +3072,7 @@
             "living-tapes"
           ],
           "captions": [
-            "On Saturday morning Nare picks a clip from Hagop’s digitised holiday tapes. Jellyfin plays it from the Core to the family room TV."
+            "On Saturday morning Nare picks a clip from Hagop’s digitized holiday tapes. Jellyfin plays it from the Core to the family room TV."
           ],
           "chips": [
             "Jellyfin",
@@ -3105,7 +3134,7 @@
             }
           },
           "notes": [],
-          "hash": "fa636febf9e268b9030656871f3fb07ab9072dae59bd89c580cc077a1841f0f4"
+          "hash": "9bce3434a7db285c24d4e5ce3baa9ae3c19ec83f298b42082e39d1c7d184f81d"
         }
       ]
     },
@@ -3128,7 +3157,7 @@
             "dining-manual"
           ],
           "captions": [
-            "At the glass table, Minjung writes a guest manual in BookStack. Page one covers the water shutoff and restarting the pool pump."
+            "At the glass table, Minjung writes a guest guide in BookStack. Her “Pool pump” page covers the water shutoff and restarting the pump."
           ],
           "chips": [
             "BookStack",
@@ -3158,39 +3187,39 @@
             "4x5",
             "16x9"
           ],
-          "durationS": 15.466666666666667,
-          "frames": 464,
+          "durationS": 15.866666666666667,
+          "frames": 476,
           "timeline": {
             "parts": [
               {
                 "beat": "dining-manual",
                 "kind": "hook",
                 "at": 0,
-                "end": 11.6,
+                "end": 12,
                 "narrAt": 2,
-                "narrEnd": 10.8,
+                "narrEnd": 11.2,
                 "sentences": "2/2",
                 "tour": {
                   "from": 146.026,
-                  "to": 155.924
+                  "to": 156.324
                 }
               }
             ],
             "pads": [
               {
-                "t0": 11.6,
-                "t1": 11.95,
+                "t0": 12,
+                "t1": 12.35,
                 "to": "end"
               }
             ],
             "end": {
-              "t0": 11.95,
-              "t1": 15.467,
-              "panelAt": 12.15
+              "t0": 12.35,
+              "t1": 15.867,
+              "panelAt": 12.55
             }
           },
           "notes": [],
-          "hash": "dc484c598bf4198fbf1a6195f86dcd921213e030e7258594d6d2930171be7165"
+          "hash": "10c1cda397e59e0d0f27e3fb93bf0134ecd0ed7ea6200a21e2d7cd42c9d333a5"
         },
         {
           "id": "hwang-jiho",
@@ -3208,7 +3237,7 @@
             "garden-otter"
           ],
           "captions": [
-            "Another cushion in the pool. Jiho chose Frigate over Ring to record terrace footage on his Core. He replays the clip. An otter."
+            "Another cushion in the pool. Jiho replays earlier terrace footage in Frigate on the Core and spots the otter."
           ],
           "chips": [
             "Frigate",
@@ -3238,39 +3267,39 @@
             "4x5",
             "16x9"
           ],
-          "durationS": 15.866666666666667,
-          "frames": 476,
+          "durationS": 15,
+          "frames": 450,
           "timeline": {
             "parts": [
               {
                 "beat": "garden-otter",
                 "kind": "hook",
                 "at": 0,
-                "end": 12,
+                "end": 10.633,
                 "narrAt": 2,
-                "narrEnd": 11.2,
-                "sentences": "4/4",
+                "narrEnd": 9.6,
+                "sentences": "2/2",
                 "tour": {
-                  "from": 223.948,
-                  "to": 233.996
+                  "from": 225.548,
+                  "to": 235.596
                 }
               }
             ],
             "pads": [
               {
-                "t0": 12,
-                "t1": 12.35,
+                "t0": 10.633,
+                "t1": 10.983,
                 "to": "end"
               }
             ],
             "end": {
-              "t0": 12.35,
-              "t1": 15.867,
-              "panelAt": 12.55
+              "t0": 10.983,
+              "t1": 15,
+              "panelAt": 11.183
             }
           },
           "notes": [],
-          "hash": "a6c49dca682512d19105e539c48fdf535d220d7b5601cca52f013568550ae223"
+          "hash": "a2b111e48f521e73fae2de911c29ec68177dc9d1093045e1b14515e3e60373bd"
         },
         {
           "id": "hwang-yuna",
@@ -3327,8 +3356,8 @@
                 "narrEnd": 12.4,
                 "sentences": "3/3",
                 "tour": {
-                  "from": 304.337,
-                  "to": 315.835
+                  "from": 305.937,
+                  "to": 317.435
                 }
               }
             ],
@@ -3346,7 +3375,7 @@
             }
           },
           "notes": [],
-          "hash": "01bd6064260696fe62228db0ed6bfdcccefec733695d35717712fb5e8ff4ef20"
+          "hash": "bfe26f4b1619404691cdf2af20f7e7085c15d5987e3c8ce11e6ae5328b454756"
         }
       ]
     },
@@ -3412,8 +3441,8 @@
                 "narrEnd": 12.4,
                 "sentences": "3/3",
                 "tour": {
-                  "from": 84.598,
-                  "to": 96.096
+                  "from": 87.844,
+                  "to": 99.342
                 }
               }
             ],
@@ -3431,7 +3460,7 @@
             }
           },
           "notes": [],
-          "hash": "764c7df9b5527cd47852f408235dab0fdebfdaddf68abe2f0ab97087b91ba22a"
+          "hash": "d14508b1f0b275154167bb4f7baf0fd51b641596130b77a858c3a6f3644ddc40"
         },
         {
           "id": "iyer-ravi",
@@ -3449,7 +3478,7 @@
             "records-trim"
           ],
           "captions": [
-            "Two taps before the music starts. Ravi trims them with AudioMass in his browser. For this edit, Adobe Audition can stay closed."
+            "Ravi trims two taps from a sample recording in AudioMass, then compares both versions in his browser. Adobe Audition can stay closed for this edit."
           ],
           "chips": [
             "AudioMass",
@@ -3479,39 +3508,39 @@
             "4x5",
             "16x9"
           ],
-          "durationS": 15.466666666666667,
-          "frames": 464,
+          "durationS": 16.666666666666668,
+          "frames": 500,
           "timeline": {
             "parts": [
               {
                 "beat": "records-trim",
                 "kind": "hook",
                 "at": 0,
-                "end": 11.6,
+                "end": 12.8,
                 "narrAt": 2,
-                "narrEnd": 10.8,
-                "sentences": "3/3",
+                "narrEnd": 12,
+                "sentences": "2/2",
                 "tour": {
-                  "from": 284.667,
-                  "to": 294.565
+                  "from": 287.913,
+                  "to": 299.011
                 }
               }
             ],
             "pads": [
               {
-                "t0": 11.6,
-                "t1": 11.95,
+                "t0": 12.8,
+                "t1": 13.15,
                 "to": "end"
               }
             ],
             "end": {
-              "t0": 11.95,
-              "t1": 15.467,
-              "panelAt": 12.15
+              "t0": 13.15,
+              "t1": 16.667,
+              "panelAt": 13.35
             }
           },
           "notes": [],
-          "hash": "ec28edda4a8edff397dc4861313a7831dd77b197e371ffa4ff96c938a36281db"
+          "hash": "7ff0f7de516faf12b70fc7380367c1b1377bc6ec6ade1378cbbba0dae1922309"
         },
         {
           "id": "iyer-arjun",
@@ -3572,8 +3601,8 @@
                 "narrEnd": 12.8,
                 "sentences": "2/2",
                 "tour": {
-                  "from": 192.021,
-                  "to": 203.919
+                  "from": 195.267,
+                  "to": 207.165
                 }
               }
             ],
@@ -3591,7 +3620,7 @@
             }
           },
           "notes": [],
-          "hash": "9f1e86650f13a6d8a71bee09417c36eca88b34e98f0df10b01d7c884903d4913"
+          "hash": "407619225306fa00c0a42f388bc99d4cf2141ccf421f18e0976024601f785b90"
         },
         {
           "id": "iyer-kavya",
@@ -3657,8 +3686,8 @@
                 "narrEnd": 9.2,
                 "sentences": "2/2",
                 "tour": {
-                  "from": 241.755,
-                  "to": 250.053
+                  "from": 245.001,
+                  "to": 253.299
                 }
               },
               {
@@ -3670,8 +3699,8 @@
                 "narrEnd": 18.55,
                 "sentences": "2/3",
                 "tour": {
-                  "from": 252.902,
-                  "to": 261.902
+                  "from": 256.148,
+                  "to": 265.148
                 }
               }
             ],
@@ -3696,7 +3725,7 @@
           "notes": [
             "kids-tortoise alone is under 15 s: the cut goes on to kids-label (2 of 3 sentences)"
           ],
-          "hash": "0c8041cc86696711c4c891680265ff1a69b8ac1c09b2468ed7f3b12008e54ac6"
+          "hash": "c9f32624603e9ac1472fb3228da07ac13374be98a2d8683a1be5e4125a19eeec"
         }
       ]
     },
@@ -3721,7 +3750,7 @@
           ],
           "captions": [
             "Agnieszka used Google Drive for payroll. Upstairs, she saves this month’s report in Nextcloud on the Core downstairs.",
-            "The boatyard has signed its letter. Truffle opens the deal in Twenty on the Core."
+            "The boatyard has signed its letter. The agent proposes a stage change in Twenty; Agnieszka checks, approves and saves it."
           ],
           "chips": [
             "Nextcloud",
@@ -3758,8 +3787,8 @@
             "4x5",
             "16x9"
           ],
-          "durationS": 21.6,
-          "frames": 648,
+          "durationS": 23.6,
+          "frames": 708,
           "timeline": {
             "parts": [
               {
@@ -3771,21 +3800,21 @@
                 "narrEnd": 9.2,
                 "sentences": "2/2",
                 "tour": {
-                  "from": 206.612,
-                  "to": 214.66
+                  "from": 208.545,
+                  "to": 216.593
                 }
               },
               {
                 "beat": "desk-deal",
                 "kind": "extend",
                 "at": 10.35,
-                "end": 17.75,
+                "end": 19.75,
                 "narrAt": 10.95,
-                "narrEnd": 16.95,
-                "sentences": "2/3",
+                "narrEnd": 18.95,
+                "sentences": "2/2",
                 "tour": {
-                  "from": 216.962,
-                  "to": 224.362
+                  "from": 218.895,
+                  "to": 228.295
                 }
               }
             ],
@@ -3796,21 +3825,21 @@
                 "to": 1
               },
               {
-                "t0": 17.75,
-                "t1": 18.1,
+                "t0": 19.75,
+                "t1": 20.1,
                 "to": "end"
               }
             ],
             "end": {
-              "t0": 18.1,
-              "t1": 21.6,
-              "panelAt": 18.3
+              "t0": 20.1,
+              "t1": 23.6,
+              "panelAt": 20.3
             }
           },
           "notes": [
-            "desk-payroll alone is under 15 s: the cut goes on to desk-deal (2 of 3 sentences)"
+            "desk-payroll alone is under 15 s: the cut goes on to desk-deal (2 of 2 sentences)"
           ],
-          "hash": "23b1082260931eea849a6e799346de14addb673c2de2f6b5c08cd1cc7a468daa"
+          "hash": "74abdc07f6eb56616ac94256535432b73bbdacb158ceb391e3ef3699e387cf60"
         },
         {
           "id": "jankowski-tomasz",
@@ -3890,7 +3919,7 @@
             }
           },
           "notes": [],
-          "hash": "2e78362334af4c347f100a999cc00959fa6cfc1e1c3f3a7e95d9a1648ea5dd2e"
+          "hash": "aa4e9ca204d8102be1353699da3df2df242d69465b020596062828fa0de37868"
         }
       ]
     },
@@ -3975,7 +4004,7 @@
             }
           },
           "notes": [],
-          "hash": "6fd1468df6483c019443b7539cf7fa1fac474fcc3813389a3f3db5db60e26182"
+          "hash": "eec4c50d266b4e6d447a772df3c8c11cadbd8fa8046b4d2f296e1a6714e3bd57"
         },
         {
           "id": "kamau-juma",
@@ -4055,7 +4084,7 @@
             }
           },
           "notes": [],
-          "hash": "f7c46964ed71cc6d09d34a7bc80ec6a60d9fff877f702dffdd00d20c26f1a1b0"
+          "hash": "016e20bd0ca7ad3ce9bcda0d4fdfec7330d6543e25650bb47a6ae6b76665ed41"
         }
       ]
     },
@@ -4140,7 +4169,7 @@
             }
           },
           "notes": [],
-          "hash": "519b22864558f1755af18efe27ce5db4314dcbc0b0c94bfac0faeabc7ac3e5cc"
+          "hash": "21092a52ae6190054ac28428471442dfe4aa368b34f0551bf5fb6ae0156b0922"
         },
         {
           "id": "kovacs-gabor",
@@ -4220,7 +4249,7 @@
             }
           },
           "notes": [],
-          "hash": "4de6d8b510fd6ebc909f15ad9e223b24d6d6a85c431a19b9cd9b5b2eb5b3ac7d"
+          "hash": "0320d2d2ae4cafa087611a7f8f42a235f8ef5a727c3d35dfa533bdfe33b62f86"
         },
         {
           "id": "kovacs-bence",
@@ -4281,8 +4310,8 @@
                 "narrEnd": 11.6,
                 "sentences": "2/2",
                 "tour": {
-                  "from": 196.641,
-                  "to": 207.339
+                  "from": 197.041,
+                  "to": 207.739
                 }
               }
             ],
@@ -4300,7 +4329,7 @@
             }
           },
           "notes": [],
-          "hash": "127250a8d8eb2477943fb2ed415e2867c2ba30c308a8e51d0e66a46f9471c476"
+          "hash": "04a8491df6330b4ba7f2c91ef1c3c2d5ccc73bb1ad51853f62d2e002952f4bf7"
         },
         {
           "id": "kovacs-reka",
@@ -4361,8 +4390,8 @@
                 "narrEnd": 12,
                 "sentences": "2/2",
                 "tour": {
-                  "from": 255.933,
-                  "to": 267.031
+                  "from": 256.733,
+                  "to": 267.831
                 }
               }
             ],
@@ -4380,7 +4409,7 @@
             }
           },
           "notes": [],
-          "hash": "c0145c3354d3c0db72b52770654c2cc79f2124e90a73f95bbaf917eca772b76e"
+          "hash": "b3c58f602d11a6d2497ff1a29c4aecb976b45171c5e01ca75a04dbb5f31bb00e"
         }
       ]
     },
@@ -4461,7 +4490,7 @@
             }
           },
           "notes": [],
-          "hash": "2dd4d8663bef7850b558c0d51f92f9945024d7fd871219620230b28cdd610e54"
+          "hash": "8ba2d5f7841319276d01403987ef2abb8982c7909f5df309dbef5192229eec13"
         },
         {
           "id": "mbatha-sipho",
@@ -4541,7 +4570,7 @@
             }
           },
           "notes": [],
-          "hash": "8169fc54defad0fdf121f4012385a191a443cd5f4d5e5efad8ae51c2b5cf3ca9"
+          "hash": "946bebe3a644ce662667681f05632410f4a18f9b99a9a0a93277448e490f463c"
         }
       ]
     },
@@ -4561,10 +4590,12 @@
             "rule": "flagged"
           },
           "beats": [
-            "lounge-forms"
+            "lounge-forms",
+            "lounge-tansy"
           ],
           "captions": [
-            "Claire used Google Drive for scans. Now Paperless-ngx reads and tags the morning post on her Core. She searches for the invoice."
+            "Claire searches the household scans she added to Paperless-ngx. She finds the invoice and checks its original scan.",
+            "Claire gives the agent the dentist's proposed time. It drafts her confirmation; she checks the time, reads the reply and sends it herself."
           ],
           "chips": [
             "Paperless-ngx",
@@ -4576,13 +4607,18 @@
               "replaces": [
                 "Google Drive"
               ]
+            },
+            {
+              "id": "ci-hermes",
+              "replaces": []
             }
           ],
           "disclosures": [
             "fictional-family",
             "scripted-scenes",
             "stylised-art",
-            "names-owners"
+            "names-owners",
+            "attribution-agents"
           ],
           "cta": {
             "label": "See Companion Core",
@@ -4594,39 +4630,59 @@
             "4x5",
             "16x9"
           ],
-          "durationS": 15.466666666666667,
-          "frames": 464,
+          "durationS": 24.8,
+          "frames": 744,
           "timeline": {
             "parts": [
               {
                 "beat": "lounge-forms",
                 "kind": "hook",
                 "at": 0,
-                "end": 11.6,
+                "end": 10,
                 "narrAt": 2,
-                "narrEnd": 10.8,
-                "sentences": "3/3",
+                "narrEnd": 9.2,
+                "sentences": "2/2",
                 "tour": {
                   "from": 63.426,
                   "to": 73.324
+                }
+              },
+              {
+                "beat": "lounge-tansy",
+                "kind": "extend",
+                "at": 10.35,
+                "end": 20.95,
+                "narrAt": 10.95,
+                "narrEnd": 20.15,
+                "sentences": "2/2",
+                "tour": {
+                  "from": 90.967,
+                  "to": 101.567
                 }
               }
             ],
             "pads": [
               {
-                "t0": 11.6,
-                "t1": 11.95,
+                "t0": 10,
+                "t1": 10.35,
+                "to": 1
+              },
+              {
+                "t0": 20.95,
+                "t1": 21.3,
                 "to": "end"
               }
             ],
             "end": {
-              "t0": 11.95,
-              "t1": 15.467,
-              "panelAt": 12.15
+              "t0": 21.3,
+              "t1": 24.8,
+              "panelAt": 21.5
             }
           },
-          "notes": [],
-          "hash": "596f9beb7fb83c70394d4fa7d56c1a9a967eac7a7cc6bc834ce373ef626ea2a9"
+          "notes": [
+            "lounge-forms alone is under 15 s: the cut goes on to lounge-tansy (2 of 2 sentences)"
+          ],
+          "hash": "1223480c10e62f284c79a659d1d2cc9f1ae3a2a4a379683089bdd0d33f9db7d7"
         },
         {
           "id": "moreau-etienne",
@@ -4644,7 +4700,7 @@
             "gardenroom-repos"
           ],
           "captions": [
-            "A playtester finds a door that won’t open. From the chaise, Etienne logs the bug in Forgejo and keeps the fix alongside it on the Core."
+            "A playtester reports a stuck door. From the chaise, Etienne logs the bug in Forgejo and saves a proposed patch on the Core."
           ],
           "chips": [
             "Forgejo",
@@ -4674,17 +4730,17 @@
             "4x5",
             "16x9"
           ],
-          "durationS": 17.066666666666666,
-          "frames": 512,
+          "durationS": 15.866666666666667,
+          "frames": 476,
           "timeline": {
             "parts": [
               {
                 "beat": "gardenroom-repos",
                 "kind": "hook",
                 "at": 0,
-                "end": 13.2,
+                "end": 12,
                 "narrAt": 2,
-                "narrEnd": 12.4,
+                "narrEnd": 11.2,
                 "sentences": "2/2",
                 "tour": {
                   "from": 181.593,
@@ -4694,19 +4750,19 @@
             ],
             "pads": [
               {
-                "t0": 13.2,
-                "t1": 13.55,
+                "t0": 12,
+                "t1": 12.35,
                 "to": "end"
               }
             ],
             "end": {
-              "t0": 13.55,
-              "t1": 17.067,
-              "panelAt": 13.75
+              "t0": 12.35,
+              "t1": 15.867,
+              "panelAt": 12.55
             }
           },
           "notes": [],
-          "hash": "28a5838873682510050cc5ce4ef2a02ff9459989dccadc556f32ae77dcc1ba2e"
+          "hash": "30c03ac2902757e595637c3a88ceb1cd5a39386edc914bcf857054c406a00e4d"
         },
         {
           "id": "moreau-hugo",
@@ -4717,14 +4773,16 @@
           "hook": {
             "beat": "hugo-play",
             "kind": "title",
-            "text": "Hugo opens his Steam library",
+            "text": "Hugo tries a game upstairs",
             "rule": "flagged"
           },
           "beats": [
-            "hugo-play"
+            "hugo-play",
+            "hugo-model"
           ],
           "captions": [
-            "From his bed, Hugo opens Steam in a browser. Steam Headless runs the session on the Core, where his games are installed."
+            "From his bed, Hugo tries an installed game through Steam Headless in a browser on the home network.",
+            "Cross-legged on the platform bed, Hugo shapes a low-poly lantern in Blockbench for his father’s game."
           ],
           "chips": [
             "Steam Headless",
@@ -4735,6 +4793,12 @@
               "id": "steam-headless",
               "replaces": [
                 "GeForce Now"
+              ]
+            },
+            {
+              "id": "blockbench",
+              "replaces": [
+                "MagicaVoxel"
               ]
             }
           ],
@@ -4754,39 +4818,59 @@
             "4x5",
             "16x9"
           ],
-          "durationS": 15.466666666666667,
-          "frames": 464,
+          "durationS": 22,
+          "frames": 660,
           "timeline": {
             "parts": [
               {
                 "beat": "hugo-play",
                 "kind": "hook",
                 "at": 0,
-                "end": 11.6,
+                "end": 10,
                 "narrAt": 2,
-                "narrEnd": 10.8,
-                "sentences": "2/2",
+                "narrEnd": 9.2,
+                "sentences": "1/1",
                 "tour": {
-                  "from": 229.61,
-                  "to": 241.21
+                  "from": 230.41,
+                  "to": 240.41
+                }
+              },
+              {
+                "beat": "hugo-model",
+                "kind": "extend",
+                "at": 10.35,
+                "end": 18.15,
+                "narrAt": 10.95,
+                "narrEnd": 17.35,
+                "sentences": "1/2",
+                "tour": {
+                  "from": 247.343,
+                  "to": 255.143
                 }
               }
             ],
             "pads": [
               {
-                "t0": 11.6,
-                "t1": 11.95,
+                "t0": 10,
+                "t1": 10.35,
+                "to": 1
+              },
+              {
+                "t0": 18.15,
+                "t1": 18.5,
                 "to": "end"
               }
             ],
             "end": {
-              "t0": 11.95,
-              "t1": 15.467,
-              "panelAt": 12.15
+              "t0": 18.5,
+              "t1": 22,
+              "panelAt": 18.7
             }
           },
-          "notes": [],
-          "hash": "5a5771d83de4c8662ea4291fe21a4a9cc7ba9cb0bf7155858f1d1ba6dcc1cf28"
+          "notes": [
+            "hugo-play alone is under 15 s: the cut goes on to hugo-model (1 of 2 sentences)"
+          ],
+          "hash": "773da0245f40b5dc799900c41a91ad4a3f3918d54f9308c2211184990eddd5c4"
         },
         {
           "id": "moreau-lea",
@@ -4847,8 +4931,8 @@
                 "narrEnd": 10,
                 "sentences": "2/2",
                 "tour": {
-                  "from": 289.897,
-                  "to": 298.995
+                  "from": 291.497,
+                  "to": 300.595
                 }
               }
             ],
@@ -4866,7 +4950,7 @@
             }
           },
           "notes": [],
-          "hash": "28df02cef349c817fe3121a94eb68b04a349ce2f0bb4383f140ac03c330451e7"
+          "hash": "0652e4ab81b793cd6fc93614fafac2a7c580dd89c8e41efaff8b33eabccdc449"
         }
       ]
     },
@@ -4932,8 +5016,8 @@
                 "narrEnd": 11.6,
                 "sentences": "3/3",
                 "tour": {
-                  "from": 237.659,
-                  "to": 248.357
+                  "from": 239.659,
+                  "to": 250.357
                 }
               }
             ],
@@ -4951,7 +5035,7 @@
             }
           },
           "notes": [],
-          "hash": "02199cea3075894191927ea114e1d8ca2c64aba597de55d5d0ad1ef4e337abd4"
+          "hash": "16e8a51ce6de0c2fbd624c81a319d290513cb0a88ad7bfd966249a0b867430f5"
         },
         {
           "id": "nguyen-duc",
@@ -4969,7 +5053,7 @@
             "garage-repo"
           ],
           "captions": [
-            "Duc spends the week building cloud systems. On Saturday, beside his bike, he pushes his cycling script to Gitea on the Core."
+            "Duc spends the week building cloud systems. On Saturday, by the garage, he checks his cycling script in Gitea on the Core from his phone."
           ],
           "chips": [
             "Gitea",
@@ -4999,39 +5083,39 @@
             "4x5",
             "16x9"
           ],
-          "durationS": 15.466666666666667,
-          "frames": 464,
+          "durationS": 16.666666666666668,
+          "frames": 500,
           "timeline": {
             "parts": [
               {
                 "beat": "garage-repo",
                 "kind": "hook",
                 "at": 0,
-                "end": 11.6,
+                "end": 12.8,
                 "narrAt": 2,
-                "narrEnd": 10.8,
+                "narrEnd": 12,
                 "sentences": "2/2",
                 "tour": {
                   "from": 102.694,
-                  "to": 112.592
+                  "to": 113.792
                 }
               }
             ],
             "pads": [
               {
-                "t0": 11.6,
-                "t1": 11.95,
+                "t0": 12.8,
+                "t1": 13.15,
                 "to": "end"
               }
             ],
             "end": {
-              "t0": 11.95,
-              "t1": 15.467,
-              "panelAt": 12.15
+              "t0": 13.15,
+              "t1": 16.667,
+              "panelAt": 13.35
             }
           },
           "notes": [],
-          "hash": "e1c2e745f6eb12caa55869ea504e510d07ddff7bb84e792a1978b7bb3af17dc2"
+          "hash": "f4a0a8ffcb9616f5c0f0d3ac0fdaf40a8d9429dd4d2bc2bff150e9350b2bc7d7"
         },
         {
           "id": "nguyen-mai",
@@ -5049,7 +5133,7 @@
             "kids-welcome"
           ],
           "captions": [
-            "Mai wants the welcome sign in Portuguese. She tries LibreTranslate in place of Google Translate. The downloaded language model runs on the Core."
+            "Mai wants a Portuguese welcome sign. She types the greeting into LibreTranslate and checks the result. The downloaded language model runs on the Core."
           ],
           "chips": [
             "LibreTranslate",
@@ -5079,39 +5163,39 @@
             "4x5",
             "16x9"
           ],
-          "durationS": 15.866666666666667,
-          "frames": 476,
+          "durationS": 16.266666666666666,
+          "frames": 488,
           "timeline": {
             "parts": [
               {
                 "beat": "kids-welcome",
                 "kind": "hook",
                 "at": 0,
-                "end": 12,
+                "end": 12.4,
                 "narrAt": 2,
-                "narrEnd": 11.2,
+                "narrEnd": 11.6,
                 "sentences": "3/3",
                 "tour": {
-                  "from": 292.495,
-                  "to": 302.793
+                  "from": 294.495,
+                  "to": 305.193
                 }
               }
             ],
             "pads": [
               {
-                "t0": 12,
-                "t1": 12.35,
+                "t0": 12.4,
+                "t1": 12.75,
                 "to": "end"
               }
             ],
             "end": {
-              "t0": 12.35,
-              "t1": 15.867,
-              "panelAt": 12.55
+              "t0": 12.75,
+              "t1": 16.267,
+              "panelAt": 12.95
             }
           },
           "notes": [],
-          "hash": "aa16350cbd545166e960b72030ef8f93b0e22b4122523b015709e5e7ed340d1a"
+          "hash": "2b7f3f1052da45250e84b3af814d9d291effad27bf39b37aa618cf0ff0e498b5"
         },
         {
           "id": "nguyen-bao",
@@ -5172,8 +5256,8 @@
                 "narrEnd": 10.8,
                 "sentences": "2/2",
                 "tour": {
-                  "from": 280.582,
-                  "to": 290.48
+                  "from": 282.582,
+                  "to": 292.48
                 }
               }
             ],
@@ -5191,7 +5275,7 @@
             }
           },
           "notes": [],
-          "hash": "e7abffb0f77cc2d101eccc964ee2b9ad4e8b78b1ac8d2b082aa65baf8fa5f7d6"
+          "hash": "af66487ba246688eb3009813e617614c58c0c641f51e802f5118d9a779ac378f"
         }
       ]
     },
@@ -5257,8 +5341,8 @@
                 "narrEnd": 11.6,
                 "sentences": "2/2",
                 "tour": {
-                  "from": 238.985,
-                  "to": 249.683
+                  "from": 239.785,
+                  "to": 250.483
                 }
               }
             ],
@@ -5276,7 +5360,7 @@
             }
           },
           "notes": [],
-          "hash": "785c3117b51c86e5079df3ec51671e0388067938c376df39f3d113b8af39d343"
+          "hash": "146992bb263fa0a8090bfc735281860c4d42dc191615e96c42e9891e5184a5cd"
         },
         {
           "id": "nwachukwu-emeka",
@@ -5333,8 +5417,8 @@
                 "narrEnd": 12.4,
                 "sentences": "2/2",
                 "tour": {
-                  "from": 191.685,
-                  "to": 203.183
+                  "from": 192.085,
+                  "to": 203.583
                 }
               }
             ],
@@ -5352,7 +5436,7 @@
             }
           },
           "notes": [],
-          "hash": "fab1fdf8308d77610be3e57e66df4bb69d66e8d58852aaa1cc4091b70f553bf2"
+          "hash": "c8c2db1f824f13b5ddc0cdaea82498688e0a51ef3039fc62410c8ad4680b6d5c"
         },
         {
           "id": "nwachukwu-chidi",
@@ -5432,7 +5516,7 @@
             }
           },
           "notes": [],
-          "hash": "32d33cadcefb7137ff44beeb8e934952bca8cf36c3efc0ef32d777c6ea1100a7"
+          "hash": "c3c9026f47efd1e32808d2e5c3c103a0e67c1c932ebcf50cb18231268a50a195"
         }
       ]
     },
@@ -5498,8 +5582,8 @@
                 "narrEnd": 12.4,
                 "sentences": "2/2",
                 "tour": {
-                  "from": 136.811,
-                  "to": 148.309
+                  "from": 142.494,
+                  "to": 153.992
                 }
               }
             ],
@@ -5517,7 +5601,7 @@
             }
           },
           "notes": [],
-          "hash": "33d226e2111e525f0971aa8eda1245b6aaa8a72bfdb6e957efa1db7e4b76632d"
+          "hash": "cfb49d7dcbba2ba8649ab73291985c2c14e3021d2191ec22226172805f226dec"
         },
         {
           "id": "penhallow-anwen",
@@ -5578,8 +5662,8 @@
                 "narrEnd": 10.4,
                 "sentences": "2/2",
                 "tour": {
-                  "from": 250.574,
-                  "to": 260.072
+                  "from": 256.474,
+                  "to": 265.972
                 }
               }
             ],
@@ -5597,7 +5681,7 @@
             }
           },
           "notes": [],
-          "hash": "6316286446e9b4299aa70db201105c51624de5cb9d49623f3e1d29e75f26bf2c"
+          "hash": "9cd35c2474906654ceb20ef26413284a95487a2f77b09db021aef97dc62be071"
         },
         {
           "id": "penhallow-petra",
@@ -5615,7 +5699,7 @@
             "kids-reader"
           ],
           "captions": [
-            "Petra used Apple Books on one tablet. Now she opens a book from the family’s Core in Koodo Reader and turns on read-aloud."
+            "Petra opens a family ebook in Koodo Reader's connected library on the Core. She chooses a reading voice and listens to another chapter."
           ],
           "chips": [
             "Koodo Reader",
@@ -5658,8 +5742,8 @@
                 "narrEnd": 11.2,
                 "sentences": "2/2",
                 "tour": {
-                  "from": 101.845,
-                  "to": 112.143
+                  "from": 106.195,
+                  "to": 116.493
                 }
               }
             ],
@@ -5677,7 +5761,7 @@
             }
           },
           "notes": [],
-          "hash": "171021811f37643df6a8a421aea5faae68716f85a719e5816de8d1643d83c3b1"
+          "hash": "0c596333a1aacee4df07dc2d9d6c442bcbc3e5ffa46fe3e19e63d21e05547983"
         }
       ]
     },
@@ -5762,7 +5846,7 @@
             }
           },
           "notes": [],
-          "hash": "2495606debdfa39703afe3151a88beec65372d491855617facbe07bd40c476c6"
+          "hash": "180644df433f9326eaf8b5391a30a4d6a7cb53a5c39f7aaa13c1b87a34663671"
         },
         {
           "id": "petrov-nikolai",
@@ -5842,7 +5926,7 @@
             }
           },
           "notes": [],
-          "hash": "d156c8be1a52258abd147588ea60f05590a2a015dc597591f54e8f54c224ecd6"
+          "hash": "ee1a92454a14a9f966a39e1b6fc6b9e5d290e7d8cb6080e76dd3db7174ae58af"
         }
       ]
     },
@@ -5865,7 +5949,7 @@
             "dining-forms"
           ],
           "captions": [
-            "Marisol kept school forms in Evernote. Now Paperless-ngx reads and tags the scans on her Core. She can search them from the table."
+            "Marisol imports school form scans into Paperless-ngx on the Core. She checks their labels, then searches for the form she needs."
           ],
           "chips": [
             "Paperless-ngx",
@@ -5895,18 +5979,18 @@
             "4x5",
             "16x9"
           ],
-          "durationS": 15.866666666666667,
-          "frames": 476,
+          "durationS": 15.066666666666666,
+          "frames": 452,
           "timeline": {
             "parts": [
               {
                 "beat": "dining-forms",
                 "kind": "hook",
                 "at": 0,
-                "end": 12,
+                "end": 11.2,
                 "narrAt": 2,
-                "narrEnd": 11.2,
-                "sentences": "3/3",
+                "narrEnd": 10.4,
+                "sentences": "2/2",
                 "tour": {
                   "from": 133.92,
                   "to": 144.218
@@ -5915,19 +5999,19 @@
             ],
             "pads": [
               {
-                "t0": 12,
-                "t1": 12.35,
+                "t0": 11.2,
+                "t1": 11.55,
                 "to": "end"
               }
             ],
             "end": {
-              "t0": 12.35,
-              "t1": 15.867,
-              "panelAt": 12.55
+              "t0": 11.55,
+              "t1": 15.067,
+              "panelAt": 11.75
             }
           },
           "notes": [],
-          "hash": "d54d650fa7df252f81a152f63127c8be53c790cc108334015292d70f168e0c2b"
+          "hash": "f5ef121aa1a67b9d8e1b4f0a48b43c35f77437c974e853941fd9fdf9889d267f"
         },
         {
           "id": "quintero-andres",
@@ -5988,8 +6072,8 @@
                 "narrEnd": 12.4,
                 "sentences": "2/2",
                 "tour": {
-                  "from": 283.105,
-                  "to": 294.603
+                  "from": 283.905,
+                  "to": 295.403
                 }
               }
             ],
@@ -6007,7 +6091,7 @@
             }
           },
           "notes": [],
-          "hash": "fba86de68485388bf2a7f3d751edb688025eb319445f447099ab0f873721a223"
+          "hash": "3c4219c52bfbbadef21e3ea8e67eb8c9f1be604dced9cf8a6514e58128401d4c"
         },
         {
           "id": "quintero-camila",
@@ -6068,8 +6152,8 @@
                 "narrEnd": 12,
                 "sentences": "2/2",
                 "tour": {
-                  "from": 204.873,
-                  "to": 215.971
+                  "from": 205.673,
+                  "to": 216.771
                 }
               }
             ],
@@ -6087,7 +6171,7 @@
             }
           },
           "notes": [],
-          "hash": "0bae5d8883111f7ebc0a318a8652a4e1c5552dfa30c8995dfa932e4f9a420df2"
+          "hash": "a82525082cdd71966e8979ad722a31f8712f8d1e4001f9a00920274236372e42"
         },
         {
           "id": "quintero-mateo",
@@ -6105,7 +6189,7 @@
             "mateo-paint"
           ],
           "captions": [
-            "Mateo finishes a dragon at his easel. Marisol takes a photo, and LibrePhotos adds it to an album by date on the Core."
+            "Mateo finishes his dragon. Marisol photographs the drawing, uploads the photo to LibrePhotos on the Core and adds it to the family album."
           ],
           "chips": [
             "LibrePhotos",
@@ -6148,8 +6232,8 @@
                 "narrEnd": 11.2,
                 "sentences": "2/2",
                 "tour": {
-                  "from": 248.197,
-                  "to": 258.495
+                  "from": 248.997,
+                  "to": 259.295
                 }
               }
             ],
@@ -6167,7 +6251,7 @@
             }
           },
           "notes": [],
-          "hash": "304c619a0601743c8ad3d5ac04788890c69c14871d6320010aa505decab57c85"
+          "hash": "d753945ff68042da80274c12f9f25f1a377d8c92492389d66e5a34a0754b1491"
         }
       ]
     },
@@ -6233,8 +6317,8 @@
                 "narrEnd": 11.2,
                 "sentences": "2/2",
                 "tour": {
-                  "from": 144.842,
-                  "to": 155.14
+                  "from": 147.037,
+                  "to": 157.335
                 }
               }
             ],
@@ -6252,7 +6336,7 @@
             }
           },
           "notes": [],
-          "hash": "655c4794c6da58dd326568e2bcb86f2806ef90d7f782728cb7b5cb1bf04ee57c"
+          "hash": "e3b11490c5835bdd7979f7e14ec96c2dc640a327050653205dc59b98f556338f"
         },
         {
           "id": "rademaker-chike",
@@ -6313,8 +6397,8 @@
                 "narrEnd": 11.6,
                 "sentences": "2/2",
                 "tour": {
-                  "from": 262.771,
-                  "to": 273.469
+                  "from": 264.966,
+                  "to": 275.664
                 }
               }
             ],
@@ -6332,7 +6416,7 @@
             }
           },
           "notes": [],
-          "hash": "a9eb31f95bc57bb26ed28d8026e82885245ff65a47b0bdc04c55a6383c9187fd"
+          "hash": "25692c1bd8713cc906ccf1899f83de0ae1804b207d706e749ad54d106d12ecd7"
         },
         {
           "id": "rademaker-ayaan",
@@ -6393,8 +6477,8 @@
                 "narrEnd": 11.2,
                 "sentences": "2/2",
                 "tour": {
-                  "from": 312.398,
-                  "to": 322.696
+                  "from": 314.593,
+                  "to": 324.891
                 }
               }
             ],
@@ -6412,7 +6496,7 @@
             }
           },
           "notes": [],
-          "hash": "be0f6991716150291c2fab14545d80e485931c25e33ba7d36b0c0f7af158e995"
+          "hash": "7ac65a6da8ccfe31bbb79a28e8e753b00a4ac44447cfcadd9fa2f12e7306d57f"
         },
         {
           "id": "rademaker-dmitri",
@@ -6473,8 +6557,8 @@
                 "narrEnd": 12,
                 "sentences": "2/2",
                 "tour": {
-                  "from": 71.458,
-                  "to": 83.923
+                  "from": 73.653,
+                  "to": 86.118
                 }
               }
             ],
@@ -6492,7 +6576,7 @@
             }
           },
           "notes": [],
-          "hash": "57813ec0692bfbeb50a0e4edcc9177b5fc51fbacff399b2ea8f10bc02b1d57c9"
+          "hash": "11df29f0d9706245b67245237a9db25f35083998be705ad259721285f96a408b"
         }
       ]
     },
@@ -6577,7 +6661,7 @@
             }
           },
           "notes": [],
-          "hash": "a9100d4675ee2946ab0e2802488bdbc3bc7a5675db6b231958ef2f36fc8b2fba"
+          "hash": "6615b1e106ec7b7c2ff48a3e7304d14b7ed2572e6fa84550bdd1959dd7735ef9"
         },
         {
           "id": "rahimi-kian",
@@ -6657,7 +6741,7 @@
             }
           },
           "notes": [],
-          "hash": "941f90f4d61fc878dae63d8c810c31e87a31f9dcfef6a7d1fce37a84682bddb2"
+          "hash": "335801324842037002dd7a38f7416de710722c3e2be1f3acb1b58b8cb175a449"
         }
       ]
     },
@@ -6723,8 +6807,8 @@
                 "narrEnd": 11.2,
                 "sentences": "3/3",
                 "tour": {
-                  "from": 164.692,
-                  "to": 174.99
+                  "from": 166.084,
+                  "to": 176.382
                 }
               }
             ],
@@ -6742,7 +6826,7 @@
             }
           },
           "notes": [],
-          "hash": "0af7f3fe504c2db9dc76a119fcfcbbfabc671c38d03c1572cddda1666c6f91ff"
+          "hash": "22e3df94f78643ba8e7eb74991a96918576e5e5b31a3056d7254bbd15d9bbcb8"
         },
         {
           "id": "salazar-rafael",
@@ -6822,7 +6906,7 @@
             }
           },
           "notes": [],
-          "hash": "dc0c3371c6468b2d5a3ef1b4c0bce5f0bd396589117a40a458dedcf0ad0bcd02"
+          "hash": "c7c6332476936f7cdca1acd7bdf1b9cccd451ec453db56f2778a5fa3dbcaa33e"
         }
       ]
     },
@@ -6907,7 +6991,7 @@
             }
           },
           "notes": [],
-          "hash": "5d0cac2a520fd17f335a300e2c6ec3dcc238dac558ae71ecb7552fc9029e4882"
+          "hash": "0731102285aba7fb96cb8086b4a25dc35ca15a3cc3295f32f5c0715788cb6948"
         },
         {
           "id": "steyn-matthias",
@@ -6987,7 +7071,7 @@
             }
           },
           "notes": [],
-          "hash": "31ee5c1aab1b4f461eab57a2b0b2dfb453e4468a100fccb00a1a19c382d50de4"
+          "hash": "2d6d5a8ecc550e0a8187b60df31d40352364d827a3751b3ee6815b3cface1468"
         },
         {
           "id": "steyn-tamsin",
@@ -7067,7 +7151,7 @@
             }
           },
           "notes": [],
-          "hash": "c58fd402c8545a6d477c79de53d8f3bde4284aabae33d7f454ae552355b3e40f"
+          "hash": "bafb1775b4346c93ea1a21596f7e0f4d391b9124c41ad564b30a7b95d4019afb"
         }
       ]
     },
@@ -7083,14 +7167,14 @@
           "hook": {
             "beat": "living-invoice",
             "kind": "title",
-            "text": "Sumac drafts the school's invoice",
+            "text": "Nasrin checks the school's invoice",
             "rule": "flagged"
           },
           "beats": [
             "living-invoice"
           ],
           "captions": [
-            "A school orders notebooks. Sumac drafts the invoice in Invoice Ninja from Nasrin's list, and she reads every line first."
+            "A school orders notebooks. Nasrin gives the agent her item list for an Invoice Ninja draft, then checks and saves it herself."
           ],
           "chips": [
             "Invoice Ninja",
@@ -7121,39 +7205,39 @@
             "4x5",
             "16x9"
           ],
-          "durationS": 15,
-          "frames": 450,
+          "durationS": 15.466666666666667,
+          "frames": 464,
           "timeline": {
             "parts": [
               {
                 "beat": "living-invoice",
                 "kind": "hook",
                 "at": 0,
-                "end": 10.8,
+                "end": 11.6,
                 "narrAt": 2,
-                "narrEnd": 10,
+                "narrEnd": 10.8,
                 "sentences": "2/2",
                 "tour": {
                   "from": 184.321,
-                  "to": 195.121
+                  "to": 195.921
                 }
               }
             ],
             "pads": [
               {
-                "t0": 10.8,
-                "t1": 11.15,
+                "t0": 11.6,
+                "t1": 11.95,
                 "to": "end"
               }
             ],
             "end": {
-              "t0": 11.15,
-              "t1": 15,
-              "panelAt": 11.35
+              "t0": 11.95,
+              "t1": 15.467,
+              "panelAt": 12.15
             }
           },
           "notes": [],
-          "hash": "ede8c9eefe99c7086ddacc9dfc46dc8b4343470d63a982ccbf7eadbb1dc162b5"
+          "hash": "659cd3cb9e43c8f65bf6094b84733b7b4ba52b663050148482bdc7349e0b338b"
         },
         {
           "id": "tehrani-saeed",
@@ -7171,7 +7255,7 @@
             "nook-vault"
           ],
           "captions": [
-            "Saeed moved his reporting notes from Evernote to plain files in Obsidian on his Core. Barberry flags missing sources. Saeed checks each one."
+            "Saeed keeps his reporting notes in Obsidian on the Core. He sends the agent selected text, then checks its list of uncited claims."
           ],
           "chips": [
             "Obsidian",
@@ -7213,7 +7297,7 @@
                 "end": 12,
                 "narrAt": 2,
                 "narrEnd": 11.2,
-                "sentences": "3/3",
+                "sentences": "2/2",
                 "tour": {
                   "from": 116.192,
                   "to": 126.49
@@ -7234,7 +7318,7 @@
             }
           },
           "notes": [],
-          "hash": "7ae2f34a1c2972feb1b43c2ed49b6eb21fd049bf0c4bfe2a5034f65a7ed8439d"
+          "hash": "670ae8fdd46fd4adc67e043f1bd131332e442265fa5ec760845382b1fba67864"
         }
       ]
     },
@@ -7300,8 +7384,8 @@
                 "narrEnd": 10.8,
                 "sentences": "2/2",
                 "tour": {
-                  "from": 246.04,
-                  "to": 255.938
+                  "from": 247.24,
+                  "to": 257.138
                 }
               }
             ],
@@ -7319,7 +7403,7 @@
             }
           },
           "notes": [],
-          "hash": "17d5ff116a88292152703faa15edebd559bb87387f9bc5122cb87c6953bafc04"
+          "hash": "b5563fb6f44ccfe0e8b06d94eda7353417d6053df57ccad469621d23b40146ab"
         },
         {
           "id": "tesfaye-dawit",
@@ -7399,7 +7483,7 @@
             }
           },
           "notes": [],
-          "hash": "52edb0437169d3610f60be6b615342a6b6f9ce242f05d2719d2dbc44ec6a4d07"
+          "hash": "27c6c73083716330c2c258e8b68dd5645f0ebffeea50eba1d991529f8b9e0a80"
         },
         {
           "id": "tesfaye-selam",
@@ -7460,8 +7544,8 @@
                 "narrEnd": 10.8,
                 "sentences": "2/2",
                 "tour": {
-                  "from": 323.594,
-                  "to": 333.492
+                  "from": 324.794,
+                  "to": 334.692
                 }
               }
             ],
@@ -7479,7 +7563,7 @@
             }
           },
           "notes": [],
-          "hash": "6c65a20d0c10539cd9a10b7f87f8fa9f7c401d0c914e41cdab46f36490c94b18"
+          "hash": "98062ec5b71a0d0def3931515f753089417028895bbc4ae16167dfb0f22ce1f1"
         },
         {
           "id": "tesfaye-bruk",
@@ -7497,7 +7581,7 @@
             "living-photos"
           ],
           "captions": [
-            "Bruk chose PhotoPrism over Google Photos for his portfolio. It tags the originals on his Core. From the sofa, he compares his favourites."
+            "From the sofa, Bruk compares portfolio candidates in PhotoPrism. Its library labels help him find favourites on the family Core. He chooses the final photo himself."
           ],
           "chips": [
             "PhotoPrism",
@@ -7527,39 +7611,39 @@
             "4x5",
             "16x9"
           ],
-          "durationS": 15.866666666666667,
-          "frames": 476,
+          "durationS": 17.066666666666666,
+          "frames": 512,
           "timeline": {
             "parts": [
               {
                 "beat": "living-photos",
                 "kind": "hook",
                 "at": 0,
-                "end": 12,
+                "end": 13.2,
                 "narrAt": 2,
-                "narrEnd": 11.2,
+                "narrEnd": 12.4,
                 "sentences": "3/3",
                 "tour": {
                   "from": 172.469,
-                  "to": 182.517
+                  "to": 183.717
                 }
               }
             ],
             "pads": [
               {
-                "t0": 12,
-                "t1": 12.35,
+                "t0": 13.2,
+                "t1": 13.55,
                 "to": "end"
               }
             ],
             "end": {
-              "t0": 12.35,
-              "t1": 15.867,
-              "panelAt": 12.55
+              "t0": 13.55,
+              "t1": 17.067,
+              "panelAt": 13.75
             }
           },
           "notes": [],
-          "hash": "d8d4c88107a3aab128d49be042e4b12a08a0e0c154b70a5e2352c712cb9a156a"
+          "hash": "f32bdfae88ac3d8a25ea89e50387ccbd73bdc80699ccce413de082a02ba38644"
         }
       ]
     },
@@ -7625,8 +7709,8 @@
                 "narrEnd": 12,
                 "sentences": "2/2",
                 "tour": {
-                  "from": 170.634,
-                  "to": 181.732
+                  "from": 172.234,
+                  "to": 183.332
                 }
               }
             ],
@@ -7644,7 +7728,7 @@
             }
           },
           "notes": [],
-          "hash": "f0fe0fdf1bcffb839dc2b85c6fc2a81bc88985690698c69f445e931b90ef12f7"
+          "hash": "f54b042496c7c9b0130139cc439ed5edfd0c933efec8224a18e1636bf69cc539"
         },
         {
           "id": "tuala-sione",
@@ -7724,7 +7808,7 @@
             }
           },
           "notes": [],
-          "hash": "dc25cf6ae2260f5e46e432216789256dde5f510e8f00b6d4a8fc7c7457936516"
+          "hash": "72903e0f20a5e919531d874ff4cb82e90e5e6752f09fdc498bdb4c95f33cd57a"
         }
       ]
     },
@@ -7790,8 +7874,8 @@
                 "narrEnd": 12.8,
                 "sentences": "3/3",
                 "tour": {
-                  "from": 163.108,
-                  "to": 175.006
+                  "from": 164.708,
+                  "to": 176.606
                 }
               }
             ],
@@ -7809,7 +7893,7 @@
             }
           },
           "notes": [],
-          "hash": "3224d3cd2222410ccaaadc9caef105e252d50278c1cc9eb97dfc2ce2ca3c76af"
+          "hash": "7fc511002d818cd7bd47e194b6eafe190f315f28c65edec7bcb9012e9766500a"
         },
         {
           "id": "valdivia-ximena",
@@ -7827,7 +7911,7 @@
             "studio-lines"
           ],
           "captions": [
-            "Ximena used to draw in Adobe Illustrator. In Inkscape she gives each ink its own layer and saves all three on her Core."
+            "Ximena used to draw in Adobe Illustrator. In Inkscape, each ink has its own layer. She saves one drawing with all three ink layers on her Core."
           ],
           "chips": [
             "Inkscape",
@@ -7857,39 +7941,39 @@
             "4x5",
             "16x9"
           ],
-          "durationS": 15.866666666666667,
-          "frames": 476,
+          "durationS": 17.466666666666665,
+          "frames": 524,
           "timeline": {
             "parts": [
               {
                 "beat": "studio-lines",
                 "kind": "hook",
                 "at": 0,
-                "end": 12,
+                "end": 13.6,
                 "narrAt": 2,
-                "narrEnd": 11.2,
-                "sentences": "2/2",
+                "narrEnd": 12.8,
+                "sentences": "3/3",
                 "tour": {
                   "from": 62.758,
-                  "to": 73.056
+                  "to": 74.656
                 }
               }
             ],
             "pads": [
               {
-                "t0": 12,
-                "t1": 12.35,
+                "t0": 13.6,
+                "t1": 13.95,
                 "to": "end"
               }
             ],
             "end": {
-              "t0": 12.35,
-              "t1": 15.867,
-              "panelAt": 12.55
+              "t0": 13.95,
+              "t1": 17.467,
+              "panelAt": 14.15
             }
           },
           "notes": [],
-          "hash": "6abb13b14cf8926b6281739f059927c56494feaa2b481fcbc15da4a4fc8c3999"
+          "hash": "71da7d3b93bcc85ac78e5213ee9ccca47ebdd443633f4194e9e9ff808e5b1302"
         }
       ]
     },
@@ -7912,7 +7996,7 @@
             "kitchen-draft"
           ],
           "captions": [
-            "Paprika drafts a summary of letters from a client folder Esperanza connected to Companion Memory. In the kitchen, Esperanza checks each line against the originals."
+            "Esperanza asks her agent to summarize letters from the client folder she connected to Companion Memory. In the kitchen, she checks every line against the originals."
           ],
           "chips": [
             "Companion Memory"
@@ -7939,39 +8023,39 @@
             "4x5",
             "16x9"
           ],
-          "durationS": 16.666666666666668,
-          "frames": 500,
+          "durationS": 17.066666666666666,
+          "frames": 512,
           "timeline": {
             "parts": [
               {
                 "beat": "kitchen-draft",
                 "kind": "hook",
                 "at": 0,
-                "end": 12.8,
+                "end": 13.2,
                 "narrAt": 2,
-                "narrEnd": 12,
+                "narrEnd": 12.4,
                 "sentences": "2/2",
                 "tour": {
-                  "from": 200.759,
-                  "to": 211.857
+                  "from": 204.95,
+                  "to": 216.448
                 }
               }
             ],
             "pads": [
               {
-                "t0": 12.8,
-                "t1": 13.15,
+                "t0": 13.2,
+                "t1": 13.55,
                 "to": "end"
               }
             ],
             "end": {
-              "t0": 13.15,
-              "t1": 16.667,
-              "panelAt": 13.35
+              "t0": 13.55,
+              "t1": 17.067,
+              "panelAt": 13.75
             }
           },
           "notes": [],
-          "hash": "8462e6471b6c1000f8695a46c6a0b81964b158af457e40bf4357d5429730bfd8"
+          "hash": "8919536334f8bc59a80968ce0177538cfa444fa3c20f3dbd49bfa7003a8468d2"
         },
         {
           "id": "voss-takumi",
@@ -8032,8 +8116,8 @@
                 "narrEnd": 10.4,
                 "sentences": "2/2",
                 "tour": {
-                  "from": 214.656,
-                  "to": 224.154
+                  "from": 219.247,
+                  "to": 228.745
                 }
               }
             ],
@@ -8051,7 +8135,7 @@
             }
           },
           "notes": [],
-          "hash": "52044d72facb4d6e4f4ada55e847ad93af33d957d389eea8ed2657fac1095b52"
+          "hash": "742e7392a1b3cf92d6ff56fc4dae9a6b259210c46687e9ba9bf97887e1dbb8be"
         },
         {
           "id": "voss-anouk",
@@ -8112,8 +8196,8 @@
                 "narrEnd": 11.2,
                 "sentences": "2/2",
                 "tour": {
-                  "from": 121.258,
-                  "to": 133.258
+                  "from": 125.449,
+                  "to": 137.449
                 }
               }
             ],
@@ -8131,7 +8215,7 @@
             }
           },
           "notes": [],
-          "hash": "8edea3fc4ae86c5c92ce033254a353d1e9a5cc3ad88b42ae99d09b16bef2036d"
+          "hash": "61835d7a0ebdc3e783b23bd07b0db4ffa7dc6ece350e9ae7b47ec05842c174a9"
         },
         {
           "id": "voss-yara",
@@ -8149,7 +8233,7 @@
             "terrace-read"
           ],
           "captions": [
-            "Yara's book club picks a novel as an ebook. She keeps it in BookLore on the Core and reads it on the terrace."
+            "Yara imports a compatible ebook file for her book club's novel into BookLore on the Core. She reads it on the terrace."
           ],
           "chips": [
             "BookLore",
@@ -8179,39 +8263,39 @@
             "4x5",
             "16x9"
           ],
-          "durationS": 15.866666666666667,
-          "frames": 476,
+          "durationS": 15.466666666666667,
+          "frames": 464,
           "timeline": {
             "parts": [
               {
                 "beat": "terrace-read",
                 "kind": "hook",
                 "at": 0,
-                "end": 12,
+                "end": 11.6,
                 "narrAt": 2,
-                "narrEnd": 11.2,
+                "narrEnd": 10.8,
                 "sentences": "2/2",
                 "tour": {
-                  "from": 369.24,
-                  "to": 380.538
+                  "from": 378.614,
+                  "to": 389.912
                 }
               }
             ],
             "pads": [
               {
-                "t0": 12,
-                "t1": 12.35,
+                "t0": 11.6,
+                "t1": 11.95,
                 "to": "end"
               }
             ],
             "end": {
-              "t0": 12.35,
-              "t1": 15.867,
-              "panelAt": 12.55
+              "t0": 11.95,
+              "t1": 15.467,
+              "panelAt": 12.15
             }
           },
           "notes": [],
-          "hash": "0f0ec42ee9abe560fabbdee6cd35da8f69484201197a4e08249d39f4492935ef"
+          "hash": "d8bd64216983a4a057abc06b8e2e107f627a24be70acd38c63f613f307cb4c6c"
         }
       ]
     },
@@ -8277,8 +8361,8 @@
                 "narrEnd": 10.4,
                 "sentences": "2/2",
                 "tour": {
-                  "from": 328.165,
-                  "to": 337.663
+                  "from": 332.956,
+                  "to": 342.454
                 }
               }
             ],
@@ -8296,7 +8380,7 @@
             }
           },
           "notes": [],
-          "hash": "e94863f7fcc55c4b1a101c37a85b72f61c73000a4702453ef18598447c7ed3d4"
+          "hash": "3cd1c7cb1ef87274e4fe98c1a6508e251a698c828b43ba692e9af7b9bcc0a9a4"
         },
         {
           "id": "watanabe-haruo",
@@ -8357,8 +8441,8 @@
                 "narrEnd": 10.8,
                 "sentences": "3/3",
                 "tour": {
-                  "from": 72.854,
-                  "to": 82.752
+                  "from": 77.545,
+                  "to": 87.443
                 }
               }
             ],
@@ -8376,7 +8460,7 @@
             }
           },
           "notes": [],
-          "hash": "9c9a722f5ec3955a56836ca5c98f434d8e83dd1d1b32e6d0f3bccac78020875d"
+          "hash": "7fa6cd79dacaa8714ea7b7340c972abdb0cf8179f63bc084eddaf4be6202d60c"
         },
         {
           "id": "watanabe-emi",
@@ -8437,8 +8521,8 @@
                 "narrEnd": 12.4,
                 "sentences": "2/2",
                 "tour": {
-                  "from": 242.171,
-                  "to": 253.419
+                  "from": 246.862,
+                  "to": 258.11
                 }
               }
             ],
@@ -8456,7 +8540,7 @@
             }
           },
           "notes": [],
-          "hash": "641b050f94f5d98a2ab3aabbbc9b22a6cbe626098da138eaa87efce3c556d068"
+          "hash": "cc8992c7ea4793146adbcb59153bd09742069faece1254044492c196ede11a03"
         },
         {
           "id": "watanabe-kenji",
@@ -8513,8 +8597,8 @@
                 "narrEnd": 12.4,
                 "sentences": "3/3",
                 "tour": {
-                  "from": 156.433,
-                  "to": 167.931
+                  "from": 161.124,
+                  "to": 172.622
                 }
               }
             ],
@@ -8532,7 +8616,7 @@
             }
           },
           "notes": [],
-          "hash": "b9dc55c91d31bac062d657628de7d0c937d4cf2b23799a1fc802876da6cf65aa"
+          "hash": "af5f31f742a42dc00ba9b514c051947fcdcb047e297fd4612f712e64d71a7989"
         }
       ]
     },
@@ -8617,7 +8701,7 @@
             }
           },
           "notes": [],
-          "hash": "d7f1f41adaf15110fe5cc78a854d4446c27b4b0b5778bdb200836c27be19087b"
+          "hash": "1deed6c3f4182dc06ac9b7507dba9b41cdc571cda85cc07b84ca4e11685442e5"
         },
         {
           "id": "whitaker-callum",
@@ -8635,7 +8719,7 @@
             "living-photos"
           ],
           "captions": [
-            "Alfie takes his first steps towards the loveseat. Callum films them. He chose Immich over Google Photos to back up family videos on his Core."
+            "Alfie takes his first steps towards the loveseat. Callum films them, then uploads the clip to Immich on the Core."
           ],
           "chips": [
             "Immich",
@@ -8665,39 +8749,39 @@
             "4x5",
             "16x9"
           ],
-          "durationS": 16.666666666666668,
-          "frames": 500,
+          "durationS": 15,
+          "frames": 450,
           "timeline": {
             "parts": [
               {
                 "beat": "living-photos",
                 "kind": "hook",
                 "at": 0,
-                "end": 12.8,
+                "end": 10.8,
                 "narrAt": 2,
-                "narrEnd": 12,
-                "sentences": "3/3",
+                "narrEnd": 10,
+                "sentences": "2/2",
                 "tour": {
                   "from": 79.425,
-                  "to": 90.523
+                  "to": 90.225
                 }
               }
             ],
             "pads": [
               {
-                "t0": 12.8,
-                "t1": 13.15,
+                "t0": 10.8,
+                "t1": 11.15,
                 "to": "end"
               }
             ],
             "end": {
-              "t0": 13.15,
-              "t1": 16.667,
-              "panelAt": 13.35
+              "t0": 11.15,
+              "t1": 15,
+              "panelAt": 11.35
             }
           },
           "notes": [],
-          "hash": "9db059ff274918aa3bac8988c3e4fdf1a61107604bf70f746d0a556e4be18972"
+          "hash": "ebec1bbed68dedeb77bbba2d22507e73c8c6255af9527d5aed247a3087bcaa02"
         },
         {
           "id": "whitaker-nell",
@@ -8708,14 +8792,14 @@
           "hook": {
             "beat": "kids-lookup",
             "kind": "title",
-            "text": "Nell practises for her spelling test",
+            "text": "Nell practices for her spelling test",
             "rule": "flagged"
           },
           "beats": [
             "kids-lookup"
           ],
           "captions": [
-            "At Nell's desk, Callum types Friday's spelling words into Kokoro. Nell listens as the Core reads each word aloud, then says it back."
+            "At Nell's desk, Callum enters Friday's spelling words into Kokoro. Nell listens, then spells each word aloud while Callum checks the list."
           ],
           "chips": [
             "Kokoro"
@@ -8741,39 +8825,39 @@
             "4x5",
             "16x9"
           ],
-          "durationS": 15.866666666666667,
-          "frames": 476,
+          "durationS": 15.466666666666667,
+          "frames": 464,
           "timeline": {
             "parts": [
               {
                 "beat": "kids-lookup",
                 "kind": "hook",
                 "at": 0,
-                "end": 12,
+                "end": 11.6,
                 "narrAt": 2,
-                "narrEnd": 11.2,
+                "narrEnd": 10.8,
                 "sentences": "2/2",
                 "tour": {
-                  "from": 269.022,
-                  "to": 279.07
+                  "from": 270.222,
+                  "to": 280.27
                 }
               }
             ],
             "pads": [
               {
-                "t0": 12,
-                "t1": 12.35,
+                "t0": 11.6,
+                "t1": 11.95,
                 "to": "end"
               }
             ],
             "end": {
-              "t0": 12.35,
-              "t1": 15.867,
-              "panelAt": 12.55
+              "t0": 11.95,
+              "t1": 15.467,
+              "panelAt": 12.15
             }
           },
           "notes": [],
-          "hash": "455664140842de607d55ecab5e5bf1167da5fab91bf273ca9731cea48d6202de"
+          "hash": "988b138db1d5b55b36b3563dd16bea042b151e68dedcde1923a0e5f105066245"
         }
       ]
     }

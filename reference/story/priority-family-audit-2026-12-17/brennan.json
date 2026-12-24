@@ -1,0 +1,677 @@
+{
+  "family": "Brennan",
+  "sourceHome": "Winthrop",
+  "plannedHome": "Winthrop",
+  "overview": "Most character/app pairings are plausible and grounded: Sally’s consultancy, John’s coding and house manual, Steve’s games and photos, Jean’s studies and new piano work. The most important weaknesses are the agent-to-human handoff at the piano, overlapping video-only apps, loose Habitica terminology, and uneven continuity across captions, tour and review exports.",
+  "strengths": [
+    "Human review is explicit in client drafts, code suggestions and pump rules.",
+    "Piano, TV, desks, bistro table and patio give usable physical contexts.",
+    "Jean can be a student who teaches and performs; no age or family role needs to be invented to justify her interest."
+  ],
+  "sources": [
+    {
+      "label": "Paperless document archive",
+      "url": "https://docs.paperless-ngx.com/usage/",
+      "verifies": "OCR and document search; not proof of this demo’s agent integration."
+    },
+    {
+      "label": "Habitica task types",
+      "url": "https://habitica.com/static/faq",
+      "verifies": "Habits, repeating Dailies and one-off To-Dos."
+    },
+    {
+      "label": "Habitica Quests",
+      "url": "https://habitica.com/static/features",
+      "verifies": "Party Quests are distinct from completing household tasks."
+    },
+    {
+      "label": "BookStack organization",
+      "url": "https://www.bookstackapp.com/docs/user/content-overview/",
+      "verifies": "Books, optional chapters and named pages."
+    },
+    {
+      "label": "Immich sharing",
+      "url": "https://docs.immich.app/features/partner-sharing/",
+      "verifies": "Sharing is a configured action distinct from phone backup."
+    },
+    {
+      "label": "Audiobookshelf",
+      "url": "https://github.com/advplyr/audiobookshelf",
+      "verifies": "Progress is per user and synced across devices."
+    },
+    {
+      "label": "DocuSeal in-person signing",
+      "url": "https://www.docuseal.com/resources/sign-documents-in-person",
+      "verifies": "Prepared recipient submission can be signed on the same device."
+    },
+    {
+      "label": "Code Server",
+      "url": "https://coder.com/docs/code-server/FAQ",
+      "verifies": "Browser editor, extension differences; no automatic Cursor AI parity."
+    },
+    {
+      "label": "Baikal",
+      "url": "https://sabre.io/baikal/",
+      "verifies": "CalDAV/CardDAV server used through compatible clients."
+    },
+    {
+      "label": "Linkwarden preservation",
+      "url": "https://docs.linkwarden.app/usage/preservation",
+      "verifies": "Preserved screenshot/PDF must have been successfully captured."
+    },
+    {
+      "label": "Karakeep",
+      "url": "https://github.com/karakeep-app/karakeep",
+      "verifies": "Bookmarks, notes, images and search."
+    },
+    {
+      "label": "BookLore formats",
+      "url": "https://github.com/booklore-app/booklore-docs/blob/master/docs/reader-preferences.md",
+      "verifies": "PDF, ebook and comic reader formats."
+    },
+    {
+      "label": "Yuvomi",
+      "url": "https://github.com/ulsklyc/yuvomi",
+      "verifies": "Family meals, shopping, calendar and tasks."
+    },
+    {
+      "label": "LibreTranslate",
+      "url": "https://docs.libretranslate.com/",
+      "verifies": "Self-hosted machine translation."
+    },
+    {
+      "label": "Kokoro",
+      "url": "https://github.com/remsky/Kokoro-FastAPI",
+      "verifies": "Text-to-speech; editorial judgement is the human’s."
+    },
+    {
+      "label": "Steam Headless",
+      "url": "https://github.com/Steam-Headless/docker-steam-headless",
+      "verifies": "Browser game streaming exists; actual game/hardware not retested."
+    },
+    {
+      "label": "Nextcloud files",
+      "url": "https://docs.nextcloud.com/server/latest/user_manual/en/files/index.html",
+      "verifies": "Files, sync and sharing."
+    },
+    {
+      "label": "Companion Planning",
+      "url": "https://github.com/companionintelligence/CI-Planning",
+      "verifies": "Current upstream describes Markdown storage plus SQLite indexing."
+    },
+    {
+      "label": "Miniflux",
+      "url": "https://miniflux.app/features.html",
+      "verifies": "Feed reader, article categories and bookmarks."
+    }
+  ],
+  "findings": [
+    {
+      "id": "BR-01",
+      "priority": "P2",
+      "location": "office-tuning; Paperless film and review copies",
+      "issue": "Jean asks the agent, but the payoff jumps to John searching Paperless. The demo only filters fictional invoice records; it does not show an agent querying Paperless or booking a tuner. The home piano also needs to be identified as her rehearsal/teaching instrument, rather than the venue instrument.",
+      "recommendation": "Preserve Jean asking the agent. State that John checks the original invoice before calling; do not promise an automatic agent-to-Paperless connection. Mention rehearsing Saturday’s programme and keep the existing three invoice records.",
+      "evidence": [
+        "content/families/brennan.json:497",
+        "assets/story/demo-receipts.ts:137"
+      ],
+      "sourceUrls": [
+        "https://docs.paperless-ngx.com/usage/"
+      ]
+    },
+    {
+      "id": "BR-02",
+      "priority": "P2",
+      "location": "ftue-hello",
+      "issue": "The headline promises a first reply, while the dialogue is a clarification question. It is understandable but does not yet demonstrate the useful draft described in the narration.",
+      "recommendation": "Call this the first message to the agent, or make the existing dialogue a short client-reply draft; use the same version in the review script and film.",
+      "evidence": [
+        "content/families/brennan.json:338"
+      ],
+      "sourceUrls": []
+    },
+    {
+      "id": "BR-03",
+      "priority": "P3",
+      "location": "office-split",
+      "issue": "Splitting a scan is credible for Sally’s consultancy, but two clients in one scan appears without a reason. The privacy benefit would be clearer with a familiar batch-scanning setup.",
+      "recommendation": "Add a brief reason: Sally scanned the morning post together and now separates the two clients’ pages. Retain the existing split/check action.",
+      "evidence": [
+        "content/families/brennan.json:373"
+      ],
+      "sourceUrls": []
+    },
+    {
+      "id": "BR-04",
+      "priority": "P2",
+      "location": "kitchen-quest; seraphine-03-habitica",
+      "issue": "The app fit is good for Steve, but bin day is presented as a Quest that he creates by adding a chore. Habitica distinguishes tasks from Party Quests. The social film also switches from bins to breakfast cleanup without naming Steve.",
+      "recommendation": "Use a repeating task/Daily for bin day and say he earns XP for completing it. For current dish imagery, keep the dish task but name Steve and make it another task in the same family routine.",
+      "evidence": [
+        "content/families/brennan.json:728",
+        "scripts/film/uncloud-series.json:44"
+      ],
+      "sourceUrls": [
+        "https://habitica.com/static/faq",
+        "https://habitica.com/static/features"
+      ]
+    },
+    {
+      "id": "BR-05",
+      "priority": "P2",
+      "location": "steve-photos",
+      "issue": "Backing up Steve’s phone is appropriate. The script jumps from his backup to the family collection, but a backup to his account does not by itself establish that his family can see it.",
+      "recommendation": "Say he adds selected summer photos to a shared family album; distinguish his private backup from what he chooses to share.",
+      "evidence": [
+        "content/families/brennan.json:984"
+      ],
+      "sourceUrls": [
+        "https://docs.immich.app/features/partner-sharing/"
+      ]
+    },
+    {
+      "id": "BR-06",
+      "priority": "P2",
+      "location": "garden-listen; seraphine-06-audiobookshelf",
+      "issue": "Separate listening positions are supported per user, but the tour only specifies two phones and unnamed listeners. The video names Jean and shows chapter six instead.",
+      "recommendation": "Name the two listeners and their separate accounts. Keep Jean at chapter six in both the video and corresponding tour detail.",
+      "evidence": [
+        "content/families/brennan.json:1280",
+        "scripts/film/uncloud-series.json:47"
+      ],
+      "sourceUrls": [
+        "https://github.com/advplyr/audiobookshelf"
+      ]
+    },
+    {
+      "id": "BR-07",
+      "priority": "P2",
+      "location": "seraphine videos 02, 07, 08, 09, 10 and linked examples",
+      "issue": "HomeBox, Karakeep, Memos, Miniflux and Baikal are video-only apps. Explicit social entry replaces the underlying caption with the episode’s own card, so the routes are intentional. Continuing into the tour returns to different apps without introducing why this family uses both; Karakeep and Linkwarden overlap especially.",
+      "recommendation": "Treat these as separate optional vignettes and preserve a named user/purpose across the episode and full tour. Keep Linkwarden for preserved research pages and Karakeep for finding a saved link. Do not claim these scripted cards operate real apps or change the 3D prop.",
+      "evidence": [
+        "scripts/scene-links.mts:17",
+        "scripts/film/uncloud-series.json:48",
+        "scripts/scene-links.mts:50",
+        "assets/story/director.ts:693",
+        "assets/story/episode.ts:113"
+      ],
+      "sourceUrls": [
+        "https://docs.linkwarden.app/usage/preservation",
+        "https://github.com/karakeep-app/karakeep"
+      ]
+    },
+    {
+      "id": "BR-08",
+      "priority": "P2",
+      "location": "family profile; office-tuning; seraphine-10-baikal",
+      "issue": "Jean’s new teaching/performing interest appears in her profile and piano stop, while the other scripts remain generic school/reading vignettes. The piano cut introduces a Saturday show and the calendar film a Friday recital; it is unclear whether these are the same event.",
+      "recommendation": "Use one named upcoming performance as a light thread through rehearsal, programme reading and the family calendar. Keep her schooling and other interests; name separate events explicitly if Friday and Saturday are both retained.",
+      "evidence": [
+        "content/families/brennan.json:154",
+        "scripts/film/uncloud-series.json:51"
+      ],
+      "sourceUrls": [
+        "https://sabre.io/baikal/"
+      ]
+    },
+    {
+      "id": "BR-09",
+      "priority": "P2",
+      "location": "suite-code comparison",
+      "issue": "Code Server fits John’s software work and the desk. The Cursor comparison is scoped to browser editing in the body, but a short label alone can suggest Cursor’s AI capabilities are included.",
+      "recommendation": "Retain the comparison as an alternative for the editor/workspace task. Let Open WebUI carry the separate local-model explanation; do not imply feature parity with Cursor.",
+      "evidence": [
+        "content/families/brennan.json:773"
+      ],
+      "sourceUrls": [
+        "https://coder.com/docs/code-server/FAQ"
+      ]
+    },
+    {
+      "id": "BR-10",
+      "priority": "P2",
+      "location": "seraphine-04-bookstack",
+      "issue": "The house-manual use fits John, but the film searches for page 4 and illustrates a mechanical dial, while the tour has a digital BookStack page and a Home Assistant schedule. These can describe different things, but the distinction is not made.",
+      "recommendation": "Use the saved page title “Pool timer” or “Pool schedule”. Describe reading the instructions, then changing the schedule separately in Home Assistant. Keep the current illustration as contextual imagery without claiming it is a literal BookStack screen.",
+      "evidence": [
+        "scripts/film/uncloud-series.json:45",
+        "scripts/film/seraphine_inserts.py:168"
+      ],
+      "sourceUrls": [
+        "https://www.bookstackapp.com/docs/user/content-overview/"
+      ]
+    },
+    {
+      "id": "BR-11",
+      "priority": "P2",
+      "location": "office-week; family planning",
+      "issue": "Sally’s admin hour is a strong, plausible use. “One local file” is a detailed storage claim taken from the catalog snapshot, while current upstream describes Markdown on disk plus a SQLite index. That wording requires a version check rather than being central to the story.",
+      "recommendation": "Say her tasks and time blocks stay on the Core. Keep precise storage-format claims in verified technical documentation, not the spoken family scene.",
+      "evidence": [
+        "content/families/brennan.json:414"
+      ],
+      "sourceUrls": [
+        "https://github.com/companionintelligence/CI-Planning"
+      ]
+    }
+  ],
+  "stops": [
+    {
+      "id": "ftue-delivery",
+      "verdict": "Keep",
+      "characterFit": "Family participation feels natural.",
+      "appFit": "Approved setup action.",
+      "sceneFit": "Front door and delivery route fit.",
+      "issue": "No editorial contradiction found.",
+      "recommendation": "Keep the concise arrival sequence.",
+      "findings": []
+    },
+    {
+      "id": "ftue-unbox",
+      "verdict": "Keep",
+      "characterFit": "Steve and Jean share a practical task.",
+      "appFit": "Unboxing, not an app claim.",
+      "sceneFit": "Core desk matches the anchor.",
+      "issue": "No editorial contradiction found.",
+      "recommendation": "Keep.",
+      "findings": []
+    },
+    {
+      "id": "ftue-plug-in",
+      "verdict": "Keep",
+      "characterFit": "Jean operates the device with Steve.",
+      "appFit": "Uses the documented project setup story.",
+      "sceneFit": "Core/power anchor fits.",
+      "issue": "No new hardware verification in this review.",
+      "recommendation": "Keep approved setup wording.",
+      "findings": []
+    },
+    {
+      "id": "ftue-join",
+      "verdict": "Keep",
+      "characterFit": "Jean can choose Wi-Fi on her phone.",
+      "appFit": "Network setup is described in order.",
+      "sceneFit": "Core plus phone overlay supports it.",
+      "issue": "No editorial contradiction found.",
+      "recommendation": "Keep the three visible setup steps.",
+      "findings": []
+    },
+    {
+      "id": "ftue-pick",
+      "verdict": "Keep",
+      "characterFit": "Sally chooses a tool for her client replies.",
+      "appFit": "Hermes, Planning and Nextcloud each have a stated task.",
+      "sceneFit": "Hub phone overlay provides the app context.",
+      "issue": "No personal agent name in current copy.",
+      "recommendation": "Keep software product names as product identifiers.",
+      "findings": []
+    },
+    {
+      "id": "ftue-hello",
+      "verdict": "Revise",
+      "characterFit": "Client administration fits Sally.",
+      "appFit": "Agent draft/review is plausible.",
+      "sceneFit": "Core and chat context fit.",
+      "issue": "Headline and dialogue have a small payoff mismatch.",
+      "recommendation": "Name it a first message, or show the draft in the existing dialogue.",
+      "findings": [
+        "BR-02"
+      ]
+    },
+    {
+      "id": "office-split",
+      "verdict": "Revise",
+      "characterFit": "Sensitive client paperwork fits her work.",
+      "appFit": "Splitting a PDF is correct.",
+      "sceneFit": "Core context is adequate; no physical split is promised.",
+      "issue": "Why two clients share one scan is unstated.",
+      "recommendation": "Explain the batch scan in a few words.",
+      "findings": [
+        "BR-03"
+      ]
+    },
+    {
+      "id": "office-week",
+      "verdict": "Verify",
+      "characterFit": "Planning an admin hour fits Sally.",
+      "appFit": "Task/time-block planning fits; exact file architecture needs checking.",
+      "sceneFit": "Core desk is a credible workplace.",
+      "issue": "Specific single-file claim may be dated.",
+      "recommendation": "Keep benefit and verify or drop storage-format detail.",
+      "findings": [
+        "BR-11"
+      ]
+    },
+    {
+      "id": "office-letter",
+      "verdict": "Keep",
+      "characterFit": "Client archive fits Sally’s consultancy.",
+      "appFit": "File storage/sync is a good Nextcloud task.",
+      "sceneFit": "Bookshelf is context; laptop is in narration.",
+      "issue": "Files and contacts are separate Nextcloud functions.",
+      "recommendation": "Keep, and avoid implying automatic client-record merging.",
+      "findings": []
+    },
+    {
+      "id": "office-tuning",
+      "verdict": "Revise",
+      "characterFit": "Jean’s teaching/rehearsal and John checking receipts fit.",
+      "appFit": "Invoice retrieval fits Paperless; agent handoff is unproven.",
+      "sceneFit": "Grand piano and changing sample receipt support it.",
+      "issue": "Question to agent jumps to a manual search; Saturday/Friday continuity unresolved.",
+      "recommendation": "Clarify human verification and one performance date.",
+      "findings": [
+        "BR-01",
+        "BR-08"
+      ]
+    },
+    {
+      "id": "office-draft",
+      "verdict": "Keep",
+      "characterFit": "Sally handles her client’s changed deadline.",
+      "appFit": "Local draft followed by human review fits.",
+      "sceneFit": "Core/chat framing supports it.",
+      "issue": "Current copy uses a generic agent and Sally sends it.",
+      "recommendation": "Keep the date correction; it makes her judgement visible.",
+      "findings": []
+    },
+    {
+      "id": "living-sign",
+      "verdict": "Keep",
+      "characterFit": "Signing a client letter fits the consultancy.",
+      "appFit": "In-person signing is supported by DocuSeal.",
+      "sceneFit": "Bistro-table anchor matches the laptop handover.",
+      "issue": "The prepared signing request is implicit.",
+      "recommendation": "Keep; optionally say she opens the prepared signing form.",
+      "findings": []
+    },
+    {
+      "id": "living-film",
+      "verdict": "Keep",
+      "characterFit": "Steve shares a family memory.",
+      "appFit": "Streaming existing home video fits Jellyfin.",
+      "sceneFit": "TV and sofas directly support the action.",
+      "issue": "The video belongs to the family.",
+      "recommendation": "Keep this as the family payoff.",
+      "findings": []
+    },
+    {
+      "id": "kitchen-board",
+      "verdict": "Keep",
+      "characterFit": "Shared household planning includes everyone.",
+      "appFit": "Calendar, meals and shopping fit Yuvomi.",
+      "sceneFit": "Breakfast-bar anchor matches the meeting.",
+      "issue": "No automatic cross-app sync is promised.",
+      "recommendation": "Keep one concrete constraint, the dentist appointment.",
+      "findings": []
+    },
+    {
+      "id": "kitchen-quest",
+      "verdict": "Revise",
+      "characterFit": "A game-like reward fits Steve’s stated interests.",
+      "appFit": "A repeating task earns XP; it is not itself a Party Quest.",
+      "sceneFit": "Fridge is household context; bins are off camera.",
+      "issue": "Video switches to dishes and loses Steve.",
+      "recommendation": "Use task/Daily terminology and identify Steve.",
+      "findings": [
+        "BR-04"
+      ]
+    },
+    {
+      "id": "suite-code",
+      "verdict": "Revise",
+      "characterFit": "The book catalogue connects John’s job and home.",
+      "appFit": "Browser IDE task is sound; AI parity with Cursor is not established.",
+      "sceneFit": "Writing desk is appropriate.",
+      "issue": "Comparison label needs the task scope.",
+      "recommendation": "Say alternative for browser editing.",
+      "findings": [
+        "BR-09"
+      ]
+    },
+    {
+      "id": "suite-ask",
+      "verdict": "Keep",
+      "characterFit": "John investigates his own code.",
+      "appFit": "Explicitly local model, explanation checked against code.",
+      "sceneFit": "Loveseat/laptop context is plausible.",
+      "issue": "It does not claim the model writes or fixes code autonomously.",
+      "recommendation": "Keep the human verification.",
+      "findings": []
+    },
+    {
+      "id": "suite-manual",
+      "verdict": "Keep",
+      "characterFit": "John documenting the home for Sally is useful and caring.",
+      "appFit": "Book/chapter/page, search and history fit BookStack.",
+      "sceneFit": "Resolved laptop matches the writing action.",
+      "issue": "Tour is sound; timer film needs alignment.",
+      "recommendation": "Keep the house-manual story.",
+      "findings": [
+        "BR-10"
+      ]
+    },
+    {
+      "id": "steve-session",
+      "verdict": "Keep",
+      "characterFit": "Gaming fits Steve.",
+      "appFit": "Browser access is supported; account and home network are stated.",
+      "sceneFit": "Kids desk is the intended play location.",
+      "issue": "No frame-rate or title compatibility claim.",
+      "recommendation": "Keep current restraint and match any future screenshots to verified hardware.",
+      "findings": []
+    },
+    {
+      "id": "steve-photos",
+      "verdict": "Revise",
+      "characterFit": "Summer photos give Steve an interest beyond gaming.",
+      "appFit": "Backup fits Immich; sharing needs a separate choice.",
+      "sceneFit": "Phone use at his desk is plausible.",
+      "issue": "Backup is conflated with sharing to the family.",
+      "recommendation": "Mention a selected shared album.",
+      "findings": [
+        "BR-05"
+      ]
+    },
+    {
+      "id": "jean-french",
+      "verdict": "Keep",
+      "characterFit": "Schoolwork remains compatible with teaching piano.",
+      "appFit": "Machine translation as a check is appropriate.",
+      "sceneFit": "Her desk fits handwriting and comparison.",
+      "issue": "Back-translation is not proof of correctness.",
+      "recommendation": "Keep her own judgement explicit.",
+      "findings": []
+    },
+    {
+      "id": "jean-reader",
+      "verdict": "Keep",
+      "characterFit": "Books, comics and school PDFs match her profile.",
+      "appFit": "BookLore supports those library formats.",
+      "sceneFit": "Room anchor is context, not a claimed app screenshot.",
+      "issue": "Files owned by family and online metadata are distinguished.",
+      "recommendation": "Keep; programme research could connect lightly to her performance.",
+      "findings": []
+    },
+    {
+      "id": "jean-sources",
+      "verdict": "Keep",
+      "characterFit": "Checking a quotation shows a specific learner task.",
+      "appFit": "A previously preserved screenshot/PDF fits Linkwarden.",
+      "sceneFit": "Her desk supports source work.",
+      "issue": "A successful saved copy is assumed, not instant recovery after deletion.",
+      "recommendation": "Keep and retain “she saved”.",
+      "findings": []
+    },
+    {
+      "id": "jean-aloud",
+      "verdict": "Keep",
+      "characterFit": "Listening to her own draft is purposeful revision.",
+      "appFit": "Text-to-speech fits Kokoro.",
+      "sceneFit": "Desk and written essay are coherent.",
+      "issue": "Jean, not the software, marks long sentences.",
+      "recommendation": "Keep.",
+      "findings": []
+    },
+    {
+      "id": "garden-pump",
+      "verdict": "Verify",
+      "characterFit": "John reviews a household automation rule.",
+      "appFit": "A configured local plug can run the schedule; device support needs confirmation.",
+      "sceneFit": "Pool is visible context; a pump or relay is not proven visible.",
+      "issue": "Do not imply any generic pool pump becomes locally controlled.",
+      "recommendation": "Keep the human check; state an already-connected compatible plug in detail.",
+      "findings": []
+    },
+    {
+      "id": "garden-listen",
+      "verdict": "Revise",
+      "characterFit": "Shared leisure is credible but listeners are unnamed.",
+      "appFit": "Independent progress is per user.",
+      "sceneFit": "Patio matches listening outside.",
+      "issue": "Two phones do not establish two profiles.",
+      "recommendation": "Name listeners and separate accounts.",
+      "findings": [
+        "BR-06"
+      ]
+    },
+    {
+      "id": "outro-street",
+      "verdict": "Revise",
+      "characterFit": "Warm family close, but Jean’s new interest disappears.",
+      "appFit": "No new app action.",
+      "sceneFit": "Exterior is appropriate for the close.",
+      "issue": "The conclusion falls back to generic school sources.",
+      "recommendation": "Echo her rehearsal or teaching alongside Sally’s work and Steve’s play.",
+      "findings": [
+        "BR-08"
+      ]
+    }
+  ],
+  "videos": [
+    {
+      "number": 1,
+      "app": "paperless",
+      "verdict": "Revise",
+      "issue": "Tour asks who tuned it; short hook asks when; narration adds an agent without a demonstrated search connection.",
+      "recommendation": "Keep the same rehearsal, invoice and last firm across versions; John verifies it.",
+      "findings": [
+        "BR-01",
+        "BR-08"
+      ]
+    },
+    {
+      "number": 2,
+      "app": "homebox",
+      "verdict": "Revise",
+      "issue": "Warranty archive fits a parent but HomeBox is absent from the tour; full tour resumes at Sally’s Nextcloud client folders.",
+      "recommendation": "Introduce a separate household inventory example and name Sally; keep warranty as recorded information, not an automatic coverage decision.",
+      "findings": [
+        "BR-07"
+      ]
+    },
+    {
+      "number": 3,
+      "app": "habitica",
+      "verdict": "Revise",
+      "issue": "Dishes are plausible for Steve, but the tour shows bin day and Quest terminology is loose.",
+      "recommendation": "Name Steve and use a chore task/XP, keeping the existing dishes illustration.",
+      "findings": [
+        "BR-04"
+      ]
+    },
+    {
+      "number": 4,
+      "app": "bookstack",
+      "verdict": "Revise",
+      "issue": "House manual fits John; numbered page and mechanical timer are not clearly the same as the tour’s digital schedule.",
+      "recommendation": "Read the saved “Pool timer” page, then check the schedule in Home Assistant; do not promise UI parity.",
+      "findings": [
+        "BR-10"
+      ]
+    },
+    {
+      "number": 5,
+      "app": "booklore",
+      "verdict": "Keep",
+      "issue": "Jean’s reading interest and BookLore’s library are aligned; this is a separate reading vignette.",
+      "recommendation": "Keep owned-file language and avoid implying access to an Apple Books subscription catalog.",
+      "findings": []
+    },
+    {
+      "number": 6,
+      "app": "audiobookshelf",
+      "verdict": "Revise",
+      "issue": "Jean and chapter six provide a better specific actor than the unnamed two-phone tour, but the details differ.",
+      "recommendation": "Use Jean’s account and the same audiobook/position in the linked example.",
+      "findings": [
+        "BR-06"
+      ]
+    },
+    {
+      "number": 7,
+      "app": "karakeep",
+      "verdict": "Revise",
+      "issue": "A science-fair bookmark is plausible, but the full tour resumes at a Linkwarden preservation story and Karakeep is not introduced.",
+      "recommendation": "Make this explicitly an optional saved-link example, or align future copy to the existing Linkwarden task.",
+      "findings": [
+        "BR-07"
+      ]
+    },
+    {
+      "number": 8,
+      "app": "memos",
+      "verdict": "Revise",
+      "issue": "Recipe notes fit the family; Memos is an extra app attached to a Yuvomi household-planning stop.",
+      "recommendation": "Name the cook and explain the note is separate from meal planning; one dill detail is enough.",
+      "findings": [
+        "BR-07"
+      ]
+    },
+    {
+      "number": 9,
+      "app": "miniflux",
+      "verdict": "Revise",
+      "issue": "Chess fits the home but John’s reading habit is introduced only in the post. the underlying tour at that laptop is BookStack’s manual.",
+      "recommendation": "Name John in the hook/context and identify the chess-feed example as a separate activity; feeds still fetch from publishers.",
+      "findings": [
+        "BR-07"
+      ]
+    },
+    {
+      "number": 10,
+      "app": "baikal",
+      "verdict": "Revise",
+      "issue": "A recital fits Jean’s new interest; Baikal is absent from the tour and Friday conflicts with an unnamed Saturday show.",
+      "recommendation": "Use the same named event/date, and say she edits her calendar app with Baikal syncing configured devices.",
+      "findings": [
+        "BR-07",
+        "BR-08"
+      ]
+    }
+  ],
+  "nextUpdate": [
+    "Use Jean preparing Saturday’s programme as a light family thread, while keeping each person’s existing interests.",
+    "Keep the agent generic and show John verifying the original invoice; do not add a new automation to the demo.",
+    "Align the five video-only app examples with the captions visitors see on arrival.",
+    "Revise bin-day task terminology, shared-photo choice and separate audiobook profiles.",
+    "Refresh generated copies from approved source only after the copy pass is accepted."
+  ],
+  "limits": [
+    "This is a script/anchor/code review with one existing piano screenshot inspected, not a fresh mobile/desktop geometry or video-frame audit.",
+    "The fictional receipt search does not prove Paperless integration or agent access.",
+    "Upstream documentation confirms the class of task; the deployed Hub version and hardware were not retested."
+  ],
+  "counts": {
+    "Keep": 17,
+    "Revise": 8,
+    "Verify": 2
+  },
+  "closingReview": {
+    "verdict": "Revise",
+    "issue": "The closing asks the visitor to compare apps in the Hub while the only closing button offers Companion Core. Both are valid destinations, but the sentence does not lead naturally to that button.",
+    "recommendation": "End with the household benefit and an invitation to see the Core; keep app comparisons in the existing app-listing links."
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-23T06:10:06.581Z",
+  "generated": "2026-12-21T22:42:25.595Z",
   "houses": [
     {
       "id": "asymmetry",
@@ -13,7 +13,7 @@
     },
     {
       "id": "aurora",
-      "name": "Base Game Aurora",
+      "name": "Aurora Villa",
       "author": "Ornilia",
       "emoji": "🏢",
       "style": "Layered white modern villa on a canal: picture-frame boxes with charcoal and taupe-board infill, a floating roof slab over two dark pavilions, a carport terrace, a front balcony and a pool forecourt",
@@ -283,7 +283,7 @@
     },
     {
       "id": "seraphine",
-      "name": "Base Game Seraphine",
+      "name": "Winthrop Farmhouse",
       "author": "Ornilia",
       "emoji": "🏡",
       "style": "Queen Anne brick farmhouse: a cascade of front gables over a dark shingle roof with twin chimneys and dormers, white-columned front porch, book-lined open ground floor, lakeside pool garden",

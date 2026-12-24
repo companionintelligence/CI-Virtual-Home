@@ -17,24 +17,18 @@ Script source `content/families-retired/tran-mcallister.json`
 
 - **Work** nurse on rotating shifts
 
-**Juno** · Hermes
+**Agent** · Hermes
 
 - **Job** Turns the family's week of messages into a shift and dinner plan.
-- **[Trait 1](../shared.md#quick-22c72aa8)** quick
-- **[Trait 2](../shared.md#wry-bd01051d)** wry
-- **[Trait 3](../shared.md#bright-a87b3e34)** bright
 - **Limits** Proposes a plan. Linh edits and confirms it.
 
 ### Rory · 40 · parent
 
 - **[Work](../shared.md#primary-school-teacher-837ed02d)** primary-school teacher
 
-**Angus** · OpenClaw
+**Agent** · OpenClaw
 
 - **Job** Opens KitchenOwl in its own browser and types in the recipes Rory points to.
-- **[Trait 1](../shared.md#gentle-dca13388)** gentle
-- **Trait 2** thoughtful
-- **[Trait 3](../shared.md#patient-2295ff7a)** patient
 - **Limits** Saves a copy. Rory edits the recipe.
 
 ### Mai · 6 · child
@@ -99,7 +93,7 @@ Script source `content/families-retired/tran-mcallister.json`
 - **Headline** Juno says hello
 - **Caption** Linh sends the first message to Juno, the agent she named. Juno answers, and the Core is running.
 - **[Note](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
-- **Dialogue · Juno** Hello, Linh. Juno here. What does the week look like?
+- **Dialogue · Agent** Hello, Linh. Juno here. What does the week look like?
 
 ### Chapter 2
 
@@ -142,7 +136,7 @@ Script source `content/families-retired/tran-mcallister.json`
 
 - **Headline** Juno drafts the week
 - **Caption** On Sunday evening, Linh sends Juno the week's messages. Juno drafts a plan of shifts and dinners. Linh edits it in Yuvomi.
-- **Dialogue · Juno** Plan drafted. Please edit before you confirm.
+- **Dialogue · Agent** Plan drafted. Please edit before you confirm.
 
 #### 11 · Rory
 
@@ -176,7 +170,7 @@ Script source `content/families-retired/tran-mcallister.json`
 - **Headline** Angus keeps the old recipes
 - **Caption** Rory reads out the recipe Linh's grandmother used to make. Angus opens KitchenOwl in its own browser and types it in. Rory corrects the quantities.
 - **[Chip 1](../shared.md#kitchenowl-91722405)** KitchenOwl
-- **Dialogue · Angus** Recipe saved. Please check the quantities.
+- **Dialogue · Agent** Recipe saved. Please check the quantities.
 
 ### Chapter 4
 

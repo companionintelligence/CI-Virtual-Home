@@ -1,0 +1,425 @@
+{
+  "generatedAt": "2026-12-22T03:39:07.878Z",
+  "sources": [
+    {
+      "file": "content/houses/lakecabin.json",
+      "sha256": "a4259f8c2d71f657e36575512704204d875908d1e169ec874f7502d371938bec"
+    },
+    {
+      "file": "content/houses/mesamariposa.json",
+      "sha256": "eb48c8bf72ebb9fee89151fde55940110c81cedd7e73d1edc1ed6d674ec0402a"
+    },
+    {
+      "file": "content/houses/aurora.json",
+      "sha256": "584979c3759ed99e207879355b5c39ce07eaffd4d8a00dc912fce55b5645d31a"
+    },
+    {
+      "file": "content/houses/seraphine.json",
+      "sha256": "4a78ff242898ea0e1824b39d4dc90f9a43af0d7b0e24c2e37c0e8e48fc21db95"
+    },
+    {
+      "file": "content/houses/studio-loft.json",
+      "sha256": "aaf0921ccba9b795c2f2f215e87b6ff74e62383b229dc6c769f09fc74fe1d410"
+    },
+    {
+      "file": "content/families/chaudhry.json",
+      "sha256": "10456f33d0c8230275b33fbc1c89bb9c4b89b5fa9c242b0cd1db2cc2a9a8d165"
+    },
+    {
+      "file": "content/families/chaudhry.bake.json",
+      "sha256": "5440489643c1339476e5c94ef6df63f0ef0d493427b19d44707f377f0c438328"
+    },
+    {
+      "file": "content/families/iyer.json",
+      "sha256": "bdafbda082947849d1329a034404d9d81315acc293d36caa4d031979eb8beccd"
+    },
+    {
+      "file": "content/families/iyer.bake.json",
+      "sha256": "31b7d30b4aaccccc627541fc7f1f3e2be65d1ca66094b3496f0d4b70c44cf155"
+    },
+    {
+      "file": "content/families/halvorsen.json",
+      "sha256": "ceafa7ade286637b04aa33e40a07935af61c89e4d2f67758f21f01125420f33d"
+    },
+    {
+      "file": "content/families/halvorsen.bake.json",
+      "sha256": "b10c14ddd604a1168095053d6a2c639ca31a90aa2a514257090d5233ba4a870f"
+    },
+    {
+      "file": "content/families/brennan.json",
+      "sha256": "1c933e142c49391c7d92b8e9a0e5a902191f02be311b2ae2468bf6e76cb12d3c"
+    },
+    {
+      "file": "content/families/brennan.bake.json",
+      "sha256": "632e740693bca44c01f702e882051d4072f7efaf8626888dba44e7d22373fe05"
+    },
+    {
+      "file": "content/families/valdivia.json",
+      "sha256": "ae44e172c5c4cf164e3d1eba4b8247dacf8e5a296bf71d44e15cfad2d7dfb687"
+    },
+    {
+      "file": "content/families/valdivia.bake.json",
+      "sha256": "1d10f5e29799e369b82d0d7340e38158bf6ecb8f1850df814bab6e36b1db53f5"
+    }
+  ],
+  "helperInputs": [
+    {
+      "file": "assets/arch-plan.ts",
+      "sha256": "0e5eabe61f37418710e8f2858dbcc9458a58d1a3221730763da4e0850b15d6f9"
+    },
+    {
+      "file": "assets/build-context.ts",
+      "sha256": "966a6ad76c4cb85e6ea7e2f771332eae94d2fa8083b4f99101b8cea0940daa7e"
+    },
+    {
+      "file": "assets/camera-motion.ts",
+      "sha256": "61646868ab2e569d101cb590c26a1e6080676c5488965f620e71994a757ed41a"
+    },
+    {
+      "file": "assets/core-orbit.ts",
+      "sha256": "43bbd995bd4d9f61b1ff8b5f1c6421bda7d738085b9ae8858c2695701d9eb758"
+    },
+    {
+      "file": "assets/detmath.ts",
+      "sha256": "e66b82ed90daaf8ea4daf5b1b65a959ce1664f118bf37573b46f0c764f6a8ceb"
+    },
+    {
+      "file": "assets/dress-curtains.ts",
+      "sha256": "890c1076a621d4e0a9e81923ce17c3f78e978f4ac6af5c8e64cce87ace1560fd"
+    },
+    {
+      "file": "assets/dress-leaves.ts",
+      "sha256": "fefa0a3b6647f26f85c90a6807f625b4cb9cd33c5906db9f3c7ee22efbd6925b"
+    },
+    {
+      "file": "assets/dress-recipes.ts",
+      "sha256": "05392b6aeb1feee1c4e220265ca6d75a20c42643712355e776a0cbf0ba0dc068"
+    },
+    {
+      "file": "assets/environment.ts",
+      "sha256": "e8ce9b218161d2e0c46bade8170d1f0f9f8c65ccdb54254e476b750d40bed6e0"
+    },
+    {
+      "file": "assets/fixtures.ts",
+      "sha256": "b55e6fa8db2b7e4638e043f38601361233d3d9e44ade0e00cf07118b9b495c18"
+    },
+    {
+      "file": "assets/floor-surfaces.ts",
+      "sha256": "06722fb3bf5f9b4688b60b3fbebf220c5fc74d0a419225a76f43532c9231b9a6"
+    },
+    {
+      "file": "assets/framing.ts",
+      "sha256": "9c22dfb298a9e2f68d33e7b0b41c2be83c12dc9b684b4f4017305bdc4ab528fe"
+    },
+    {
+      "file": "assets/hero-frame.ts",
+      "sha256": "aa75798d81a229b7b178c9acf57ef09f18029b5022ab6c12856ce7fa3fa65ac2"
+    },
+    {
+      "file": "assets/home-names.ts",
+      "sha256": "0d8de46d9924a38c287b61515f651416e22cdd7face650417babad5c5b571e95"
+    },
+    {
+      "file": "assets/house-geometry.ts",
+      "sha256": "d8dba0ea04b967e2d938d7b7a7c9f788e47a3ecef91f34f4eaf92a79adea0aa9"
+    },
+    {
+      "file": "assets/house-scheme-dress.ts",
+      "sha256": "c7481d4fe34964be70167e471ffbd149419441b511861f6903b6bd0dc741ae71"
+    },
+    {
+      "file": "assets/house-scheme.ts",
+      "sha256": "72c38bfdaa902c41059793ac56505535255c6c357f182913f994959eac675dbd"
+    },
+    {
+      "file": "assets/house-styles.ts",
+      "sha256": "f91e68a00b18337de3094fb6a28b1edccc0a62f57d2704b3bf1731bd4c3821c6"
+    },
+    {
+      "file": "assets/item-map.ts",
+      "sha256": "12cdc22b68ff46b3e1384ea7acb70a0fc534291add14bb6027fda71712a91296"
+    },
+    {
+      "file": "assets/item-meta.ts",
+      "sha256": "8073d6317a43cacd769e1fdfacfbc08b9e91cda28ab78a7b7ce7e9e6212864d3"
+    },
+    {
+      "file": "assets/kit-rules.ts",
+      "sha256": "5703a751ad09eb7c89fd8c14804c4a587a08d11b6ef7e5344cebd7dea2a557af"
+    },
+    {
+      "file": "assets/layout-lint.ts",
+      "sha256": "e4cf2d5edf56d1878b31c1d63de27e32a6d838811909decba41d0beafe888239"
+    },
+    {
+      "file": "assets/materials.ts",
+      "sha256": "29a76da82734d6ffee090b214079ed303ca237fbc7ada907627d81270ec15592"
+    },
+    {
+      "file": "assets/props/baked.ts",
+      "sha256": "2a2bde05844128b155fc5e790f9a5da68728b2e8ea2bf30004294dd68dddb42d"
+    },
+    {
+      "file": "assets/props/baked/bath.ts",
+      "sha256": "efc9aa2937bcb02183a2a692538c6bf311b821324aef45fb2037f170a32341ab"
+    },
+    {
+      "file": "assets/props/baked/bedroom.ts",
+      "sha256": "913857f7013ebc7e40faec2df2792405a80dbfe4dc6924ebc442f3242733a8b9"
+    },
+    {
+      "file": "assets/props/baked/storage.ts",
+      "sha256": "3e5332ddd776b461fbfafcc3e70e8abb9c132fa668ad4395e85c59a14d16c166"
+    },
+    {
+      "file": "assets/props/bathroom.ts",
+      "sha256": "2744eda512a23d6099d6938e1af4c2b9543767bbfc310b3beac77faec7205c30"
+    },
+    {
+      "file": "assets/props/beds.ts",
+      "sha256": "e649177cc71b7f6d618a530fcc7939d81b77357dba6f1bb4d82f8c70f4b9f16a"
+    },
+    {
+      "file": "assets/props/decor.ts",
+      "sha256": "754914d53a3d40f5df4adfbcc093e20abdf3913278ff48a7884394b85d51c6d7"
+    },
+    {
+      "file": "assets/props/dress-bath.ts",
+      "sha256": "56924ce2ee335deb498d28d9d29fb29405f0e8502b5ce98a480a6443cedc71c3"
+    },
+    {
+      "file": "assets/props/dress-bed.ts",
+      "sha256": "44622475f600b2b1da2d0c02a36caab532daa0626793e37179b34a640ddc58ee"
+    },
+    {
+      "file": "assets/props/dress-hall.ts",
+      "sha256": "4c76f27b9c20a32e3a758f9451e8428e526d832b0ab3eb12dbdac2f1a3f5c48c"
+    },
+    {
+      "file": "assets/props/dress-kit.ts",
+      "sha256": "4a5322b7f397e8159794c50ede9034e0b60554a28470b5edbf75c9f358541b87"
+    },
+    {
+      "file": "assets/props/dress-kitchen.ts",
+      "sha256": "106b10465541c5a1aa8468e7b77879f118bde481737bba82b870ba463d781646"
+    },
+    {
+      "file": "assets/props/dress-living.ts",
+      "sha256": "022acc0e825a21b74fe1beeac5a2c1f1448713e83b36e5500d5ac31153c4098b"
+    },
+    {
+      "file": "assets/props/dress-table.ts",
+      "sha256": "fba0e403557aae66261651826468a2984b268679a60d9c4b245cbd3e99ea8551"
+    },
+    {
+      "file": "assets/props/finish-roles.ts",
+      "sha256": "7441faedc5806b0c8a2991e4bf7c01bd274af1b62797038228710fcf9b2526d4"
+    },
+    {
+      "file": "assets/props/hobby.ts",
+      "sha256": "5c1d7928338b7a7732ac141e63e2e607ee099c2cada3bc8f803d2ff0fa4632ba"
+    },
+    {
+      "file": "assets/props/index.ts",
+      "sha256": "5ba839c2c5cb7e74730a0c27dada3ea3887bce6b5959b2f533c545a93d78ce00"
+    },
+    {
+      "file": "assets/props/kids.ts",
+      "sha256": "531d92a67d2f1cba04a0c40b10f1bda4f76d60fc1f91675f64eafe852d3814f9"
+    },
+    {
+      "file": "assets/props/kitchen.ts",
+      "sha256": "b9b9b1e8dc2accbec56a0eac18bd789f409368d08b82afce60838a6ee250e796"
+    },
+    {
+      "file": "assets/props/lighting.ts",
+      "sha256": "363fceed49af50aac306b7582c933c28ed7bfc77b09c9f911e312b1042930110"
+    },
+    {
+      "file": "assets/props/measured.ts",
+      "sha256": "8c1305f901ccff3ef0ac71a14795f27e41ded91226f6bc58cab8f288675141cb"
+    },
+    {
+      "file": "assets/props/model-kit.ts",
+      "sha256": "2190af92848b227bd267ded55945edae0f67269051a5733addab37e36362951e"
+    },
+    {
+      "file": "assets/props/office.ts",
+      "sha256": "3b179d566b6e8641a5e1e3e7d71210501acce45ee9d95e7a788975d795236601"
+    },
+    {
+      "file": "assets/props/outdoor.ts",
+      "sha256": "41518a0a8ea561b14e028b3a1363be1c79d88c32c47df8413e693ca69e841add"
+    },
+    {
+      "file": "assets/props/page-place.ts",
+      "sha256": "9099af86ae55930e2147352cb9856b7f1d8475cac4f63ff5afad75310d06fe98"
+    },
+    {
+      "file": "assets/props/patterns.ts",
+      "sha256": "397f863a6e7a7cea401fec133de5b19b872a40a3f9f02ddf6374d01af0404b3b"
+    },
+    {
+      "file": "assets/props/place-kit.ts",
+      "sha256": "24bf24700daf1e7d08fc3830d7dde7a4d46e0aa40ba8cd19e65d59d3dd4b9f97"
+    },
+    {
+      "file": "assets/props/placement.ts",
+      "sha256": "e4c43b07a7979fad9a90779f08eb59bd76ed06271b63ff65841c7950ad3ec098"
+    },
+    {
+      "file": "assets/props/plants.ts",
+      "sha256": "a6fde20a5d5e6aac8f6901b9db76a429c71c29059151f7735b8554019189d852"
+    },
+    {
+      "file": "assets/props/plants2.ts",
+      "sha256": "e29e110552e084e430e3ecf01fd51f8ce4f4826ef5fcbaf68eb9c06fa0d84ad3"
+    },
+    {
+      "file": "assets/props/procedural-art.ts",
+      "sha256": "c728a10e4dd49389ff60507900775f406b4920e4a9b4bcfd7fe3abb3b00b7dcd"
+    },
+    {
+      "file": "assets/props/racing-display.ts",
+      "sha256": "d6a45bf79ed8f896dacd6dbbeced0734e07ff90578d9f06dd7ca1db633240a7d"
+    },
+    {
+      "file": "assets/props/registry.ts",
+      "sha256": "dfcb83eb6f2f553be4013d2fe01eb431104d4a002ef3cee6a5aa9352361b068f"
+    },
+    {
+      "file": "assets/props/seating.ts",
+      "sha256": "eec4fe68dd5dd2e4b513799e6bfa7c6dfa6f6c275715ea36ddeb748721489f9a"
+    },
+    {
+      "file": "assets/props/soft.ts",
+      "sha256": "712aa9aaa8a2954eac64e65d43e6c1860199b50ed6a877a3a757f3dab78f7850"
+    },
+    {
+      "file": "assets/props/soft2.ts",
+      "sha256": "a175f5bd19eebaafeb27fcd782684fde0e85ee527c6a27466f8d0cc4259d8ef2"
+    },
+    {
+      "file": "assets/props/softkit.ts",
+      "sha256": "58894e07fae59449157588428d442376b5b2004089c953b8f3b94c297418ed8c"
+    },
+    {
+      "file": "assets/props/softplant.ts",
+      "sha256": "fa9249cc62fba618009bf1917b048cc81d9b62a336b568a1d420cbfb659757a8"
+    },
+    {
+      "file": "assets/props/softseat.ts",
+      "sha256": "7bd6de376d9b69880e272cbad51135ac715a2ef3df34a4bc8f7826e16beeeeca"
+    },
+    {
+      "file": "assets/props/storage.ts",
+      "sha256": "ccc2c0d92c73afb6e80f16aa2d45d28ba2bb49f82c20d11efe720d4a29ba93a9"
+    },
+    {
+      "file": "assets/props/tables.ts",
+      "sha256": "91e3c218e4f2fbb6d2763ab90c670e7632a68c26c44506c2e115ae06d9a4d87f"
+    },
+    {
+      "file": "assets/props/tableware.ts",
+      "sha256": "3593f2f8e8133d4802c8e4b1886fde710783a37dfb36d5130d9b1e7e5aee563c"
+    },
+    {
+      "file": "assets/props/windows.ts",
+      "sha256": "0c92a980529674a00bd4f248667103738656ece4c4ee8f16954fa0c4568b9a3d"
+    },
+    {
+      "file": "assets/room-clip.ts",
+      "sha256": "f8e83745473db6bb7148dfcb33c41515ea95fe150ba4239df2092015fadff07d"
+    },
+    {
+      "file": "assets/room-composer.ts",
+      "sha256": "d1adbba8edc3a7be074aac170aa6f8d6752d6f043aafbb2fb24dce36d9baba74"
+    },
+    {
+      "file": "assets/room-dress-hosts.ts",
+      "sha256": "e046a1ac2054bcbf004da1a262b3e24d12873d0d94a1134ebec3cd150753c9d6"
+    },
+    {
+      "file": "assets/room-dress.ts",
+      "sha256": "e842231fb470c2b66d4704de9ddde6947a58bca12412f42f62d85f0c59ace258"
+    },
+    {
+      "file": "assets/room-finish.ts",
+      "sha256": "f6753e6e0a0e534d92c214b59695e2f36a317a77dc5592b62746f79693d7790a"
+    },
+    {
+      "file": "assets/room-geo.ts",
+      "sha256": "0377f8369798ceb337c099a7a52ebdbafbbe483b4c27991e3b82c1b80f1cdce5"
+    },
+    {
+      "file": "assets/room-programs.ts",
+      "sha256": "b2173ace2b74204efb3beede53a13bc7a0f3c67fc4ae0db3240ed3f2a2cba70a"
+    },
+    {
+      "file": "assets/room-units.ts",
+      "sha256": "9e91d4fd268cc623ec70c0810480fdff858abfbcdc37609039753bf5ee0f10f2"
+    },
+    {
+      "file": "assets/shot-doors.ts",
+      "sha256": "4e586708a07ade92b85dcb880ae3fbcba58717b78647bddc5177e6620e2df8f9"
+    },
+    {
+      "file": "assets/shot-nav.ts",
+      "sha256": "63a5a39a4dbdd9405b9dcf5080840dd3ad00a222c17fc3018117e87ced0b7746"
+    },
+    {
+      "file": "assets/shot-planner.ts",
+      "sha256": "e135a1f8ee061bd92a3e057022a781182c771dcc6406ef715a93770a943758f6"
+    },
+    {
+      "file": "assets/shot-probe.ts",
+      "sha256": "0b0ddde353b2cda2fe7931f8b47e4ada04df7aecb7be8c5aa8ffb0373f0db19f"
+    },
+    {
+      "file": "assets/shot-spec.ts",
+      "sha256": "c309b8d9d77ff460061ef073c4db5b973d156b588dca604b9752a306a0cd3a2c"
+    },
+    {
+      "file": "assets/shot-world.ts",
+      "sha256": "ffb25dee95b73f2096bd6da7fb88c10a5470503c9c43bd3a6a62c342beac51f6"
+    },
+    {
+      "file": "assets/spec/index.ts",
+      "sha256": "481f1a22719502eefbe7c076c92631abd0d07d2f42d75f4f5520d421ea17b1b9"
+    },
+    {
+      "file": "assets/stairs.ts",
+      "sha256": "3fe3a3f429df074257b78b48a538986268a5afb4bdb8cc8223d5a1209ce96922"
+    },
+    {
+      "file": "assets/story/poses.ts",
+      "sha256": "2384bc4b450d890a0bfd74d6b3d2eaebe3244a8c59463a3008daf021e108d41c"
+    },
+    {
+      "file": "assets/story/roles.ts",
+      "sha256": "42f1751d976da2b3a6f8a5ec307bb0d1aaabfc488d3f30aa94ccb37959a1856d"
+    },
+    {
+      "file": "assets/story/route.ts",
+      "sha256": "ede11c3f47e796241d396684b7b8ea668ccd61ad573d4aeaddbd3f41f3414180"
+    },
+    {
+      "file": "assets/story/track.ts",
+      "sha256": "9f7e8b66773bdce14f2bd9b053f5661f1db1e77ea9c4b3f3f5e6e3d689e3a918"
+    },
+    {
+      "file": "assets/textures.ts",
+      "sha256": "e998fd235990de8e5e6b65533b7c1608d5794fcb8b57ddd19008732581c8a5f2"
+    },
+    {
+      "file": "scripts/apartment-unit.mts",
+      "sha256": "10ca048ed217e51d3818ccea4a31f630873fd2b11ae2ec7383fc43f38e2c1db3"
+    },
+    {
+      "file": "scripts/wall-art-layout.mts",
+      "sha256": "ce9800d26d33251c50a90d80af8247400f434d486fe7efbcf66d54830deda096"
+    }
+  ],
+  "helperBundleTemporary": "/tmp/ci-room-plan-source-IKv37T",
+  "sourcePreference": "Relative .js imports resolve to live .ts when present. No existing frontend bundle or saved plan is read."
+}

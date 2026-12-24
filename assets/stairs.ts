@@ -248,6 +248,53 @@ export function createStairBuilder({ THREE, ProceduralArchitecture, textures = {
     return g;
   }
 
+  // A timber flight that opens a slab finishes at a landing, not at the end of
+  // an exposed ramp. The page factory runs its inclined spine all the way to
+  // (run, rise): the beam's upper corner then sticks through the landing. Its
+  // last tread also overlaps the floor by 2 cm, and its rotated rectangular
+  // glass projects beyond the step-off. Keep the same walking line and native
+  // materials, but terminate these parts under/at the last tread. Legacy
+  // flights without autoVoid retain the page factory's original geometry.
+  function finishTimberLanding(g: any, f: Flight) {
+    const diag = Math.hypot(f.run, f.rise), sin = f.rise / diag, cos = f.run / diag;
+    for (const m of g.children) {
+      if (!m.isMesh) continue;
+      const geo = m.geometry, p = geo?.parameters;
+      if (geo.type === 'BoxGeometry' && p.width === 0.18 && p.height === 0.12) {
+        // Six millimetres below the tread soffit, including the inclined
+        // beam's half-depth. The foot of the beam is unchanged.
+        const cut = (0.045 + 0.006 + p.height / 2 * cos) / sin;
+        const next = new THREE.BoxGeometry(p.width, p.height, diag - cut);
+        m.geometry = next; geo.dispose();
+        m.position.y -= cut * sin / 2; m.position.z -= cut * cos / 2;
+      } else if (geo.type === 'BoxGeometry' && p.width === f.w && p.height === 0.045) {
+        // The native centre leaves every tread 0.5 mm proud of its nominal
+        // level. Put the upper face exactly on that level.
+        m.position.y -= 0.0005;
+        if (Math.abs(m.position.y + p.height / 2 - f.rise) < 1e-6) {
+          // Only the landing end loses its overhanging nosing. Keep the
+          // original normals and UVs (the grain must stay aligned).
+          const next = geo.clone(), pos = next.attributes.position, end = f.run - m.position.z;
+          for (let i = 0; i < pos.count; i++) if (pos.getZ(i) > end) pos.setZ(i, end);
+          pos.needsUpdate = true; next.computeBoundingBox(); next.computeBoundingSphere();
+          m.geometry = next; geo.dispose();
+        }
+      } else if (geo.type === 'PlaneGeometry' && m.material?.isMeshPhysicalMaterial) {
+        // Vertical ends at the first/last riser. A rotated rectangle instead
+        // overhangs the landing by ~33 cm on a full-height flight.
+        const x = m.position.x, next = new THREE.BufferGeometry();
+        next.setAttribute('position', new THREE.Float32BufferAttribute([
+          x, 0.04, 0, x, f.rise + 0.04, f.run,
+          x, f.rise + 0.94, f.run, x, 0.94, 0,
+        ], 3));
+        next.setAttribute('uv', new THREE.Float32BufferAttribute([0, 0, 1, 0, 1, 1, 0, 1], 2));
+        next.setIndex([0, 1, 2, 0, 2, 3]); next.computeVertexNormals();
+        next.computeBoundingBox(); next.computeBoundingSphere();
+        m.geometry = next; geo.dispose(); m.position.set(0, 0, 0); m.rotation.set(0, 0, 0);
+      }
+    }
+  }
+
   // one flight, as the page builds it (the v1 calls, unchanged, when the spec adds nothing)
   function flightGroup(f: Flight, st: any, rail?: string, mats: any = {}) {
     const extra: any = {};
@@ -260,6 +307,7 @@ export function createStairBuilder({ THREE, ProceduralArchitecture, textures = {
     }
     if (f.style === 'closed') return closedFlight({ totalHeight: f.rise, steps: f.steps, width: f.w, run: f.run, stringer: st.stringer, handrailSide: hs || 'left', tread: mats.tread });
     const g = ProceduralArchitecture.createFloatingTimberStairs({ totalHeight: f.rise, steps: f.steps, width: f.w, run: f.run, ...extra, ...(hs ? { handrailSide: hs } : {}) });
+    if (st.autoVoid) finishTimberLanding(g, f);
     if (st.stringer !== undefined) g.traverse(o => { if (o.isMesh && o.geometry && o.geometry.parameters && o.geometry.parameters.width === 0.18 && o.geometry.parameters.height === 0.12) { o.material = o.material.clone(); o.material.color.setHex(hexOf(st.stringer, 0x1e242b)); } });
     if (st.riser === 'closed') {   // riser boards between the floating treads
       const rm = std(hexOf(st.stringer, 0xefe9df), { roughness: 0.55 }), rh = f.rise / f.steps, td = f.run / f.steps;

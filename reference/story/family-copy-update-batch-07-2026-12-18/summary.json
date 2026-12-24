@@ -1,0 +1,47 @@
+[
+  {
+    "family": "mbatha",
+    "home": "Vanilla House",
+    "stops": 23,
+    "sceneScripts": 10,
+    "characterAds": 2,
+    "findingsAddressed": 6,
+    "source": "content/families/mbatha.json"
+  },
+  {
+    "family": "tehrani",
+    "home": "City One-Bedroom",
+    "stops": 29,
+    "sceneScripts": 10,
+    "characterAds": 2,
+    "findingsAddressed": 8,
+    "source": "content/families/tehrani.json"
+  },
+  {
+    "family": "steyn",
+    "home": "Two-Bedroom Flat",
+    "stops": 29,
+    "sceneScripts": 10,
+    "characterAds": 3,
+    "findingsAddressed": 8,
+    "source": "content/families/steyn.json"
+  },
+  {
+    "family": "voss",
+    "home": "Corner Penthouse",
+    "stops": 28,
+    "sceneScripts": 10,
+    "characterAds": 4,
+    "findingsAddressed": 9,
+    "source": "content/families/voss.json"
+  },
+  {
+    "family": "penhallow",
+    "home": "Garden Flat",
+    "stops": 29,
+    "sceneScripts": 10,
+    "characterAds": 3,
+    "findingsAddressed": 10,
+    "source": "content/families/penhallow.json"
+  }
+]

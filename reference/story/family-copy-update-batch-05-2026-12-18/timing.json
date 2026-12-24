@@ -1,0 +1,32 @@
+[
+  {
+    "family": "nwachukwu",
+    "beforeSeconds": 350.826,
+    "afterSeconds": 353.226,
+    "spatialDataUnchanged": true
+  },
+  {
+    "family": "dekker",
+    "beforeSeconds": 314.993,
+    "afterSeconds": 320.674,
+    "spatialDataUnchanged": true
+  },
+  {
+    "family": "watanabe",
+    "beforeSeconds": 386.517,
+    "afterSeconds": 391.308,
+    "spatialDataUnchanged": true
+  },
+  {
+    "family": "rahimi",
+    "beforeSeconds": 321.963,
+    "afterSeconds": 321.963,
+    "spatialDataUnchanged": true
+  },
+  {
+    "family": "salazar",
+    "beforeSeconds": 308.702,
+    "afterSeconds": 311.994,
+    "spatialDataUnchanged": true
+  }
+]

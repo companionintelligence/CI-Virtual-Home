@@ -1,0 +1,52 @@
+{
+  "checked": "2026-12-20",
+  "factory": {
+    "repository": "companionintelligence/CI-Virtual-Home",
+    "ref": "main",
+    "path": "room-creator.html",
+    "sha256": "9b09fd56f8a191350a964a072de9a4b2eaead35898c52e231f891547b585614e",
+    "matchesFetchedMain": true
+  },
+  "olderGlbCommit": "ddeece63",
+  "olderGlbDate": "2026-09-15",
+  "hardware192": "https://ci.computer/store/p/core-192",
+  "photo": {
+    "path": "assets/core-photo-reference.png",
+    "source": "CI-Common/assets/graphics/devices/photo-chalk-front-cutout.png",
+    "description": "Photograph, background removed",
+    "sha256": "799c0ca51f71ac0c97a66021fe2a3e0514713e3838c3075b0b646338a558959e"
+  },
+  "study": "Rendering refinement of the current enclosure; not a Core 192 asset",
+  "productionChanged": false,
+  "assetRevision": 2,
+  "holeDiameterScale": 0.7,
+  "holeDiameterMetres": 0.0014,
+  "buttonRecessMetres": 0.0006,
+  "ringFlush": true,
+  "assetModule": {
+    "path": "core-refinement.js",
+    "sha256": "9a148d8f01086ba4d7466ca15f3aca886174aa8145e428cfb1d137cd31088334"
+  },
+  "exports": [
+    {
+      "path": "models/core-chalk-prone.glb",
+      "bytes": 1229964,
+      "sha256": "47b0603af7cc54828e5c8221e719990b92bcc9fd896267379afc2c33a26ddb97"
+    },
+    {
+      "path": "models/core-chalk-upright.glb",
+      "bytes": 1214992,
+      "sha256": "ff2de6e70ab25b68e4af29b5606c951a7404444ec601168a7c317db9e87d7b07"
+    },
+    {
+      "path": "models/core-charcoal-prone.glb",
+      "bytes": 1229944,
+      "sha256": "ed6eeaf85732ba900b26a89d74db07ee2436b299f0e56d4d98d4cb4233185754"
+    },
+    {
+      "path": "models/core-charcoal-upright.glb",
+      "bytes": 1214976,
+      "sha256": "dcadfe6f62e6b22f14384c7230e4800c726dd68129c5134932343f31f47d310d"
+    }
+  ]
+}

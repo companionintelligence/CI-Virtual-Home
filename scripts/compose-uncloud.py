@@ -23,7 +23,7 @@ HOMES = {
     'aurora': ('Aurora', 'a1e6ff'),
     'mesamariposa': ('Villa Mesa Mariposa', 'ffcb90'),
     'studio-loft': ('Warehouse Loft', 'ffbba6'),
-    'seraphine': ('Seraphine', 'dbcbff'),
+    'seraphine': ('Winthrop', 'dbcbff'),
 }
 MOTIFS = {'aurora':'aurora','lakecabin':'lake','mesamariposa':'villa',
           'studio-loft':'studio','seraphine':'seraphine'}

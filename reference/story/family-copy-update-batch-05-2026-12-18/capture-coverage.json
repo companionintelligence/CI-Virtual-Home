@@ -1,0 +1,92 @@
+{
+  "nwachukwu": {
+    "stops": 24,
+    "mainFrames": 48,
+    "expandedFrames": 0,
+    "horizontalOverflows": 0,
+    "demoPins": 0,
+    "frameIndex": "/home/liam/Desktop/Featured family script review/Batch 05 - 2026-12-18/screenshots/nwachukwu/frames.json",
+    "viewports": {
+      "desktop": [
+        1280,
+        720
+      ],
+      "mobile": [
+        390,
+        844
+      ]
+    }
+  },
+  "dekker": {
+    "stops": 23,
+    "mainFrames": 46,
+    "expandedFrames": 0,
+    "horizontalOverflows": 0,
+    "demoPins": 0,
+    "frameIndex": "/home/liam/Desktop/Featured family script review/Batch 05 - 2026-12-18/screenshots/dekker/frames.json",
+    "viewports": {
+      "desktop": [
+        1280,
+        720
+      ],
+      "mobile": [
+        390,
+        844
+      ]
+    }
+  },
+  "watanabe": {
+    "stops": 24,
+    "mainFrames": 48,
+    "expandedFrames": 0,
+    "horizontalOverflows": 0,
+    "demoPins": 0,
+    "frameIndex": "/home/liam/Desktop/Featured family script review/Batch 05 - 2026-12-18/screenshots/watanabe/frames.json",
+    "viewports": {
+      "desktop": [
+        1280,
+        720
+      ],
+      "mobile": [
+        390,
+        844
+      ]
+    }
+  },
+  "rahimi": {
+    "stops": 23,
+    "mainFrames": 46,
+    "expandedFrames": 0,
+    "horizontalOverflows": 0,
+    "demoPins": 0,
+    "frameIndex": "/home/liam/Desktop/Featured family script review/Batch 05 - 2026-12-18/screenshots/rahimi/frames.json",
+    "viewports": {
+      "desktop": [
+        1280,
+        720
+      ],
+      "mobile": [
+        390,
+        844
+      ]
+    }
+  },
+  "salazar": {
+    "stops": 23,
+    "mainFrames": 46,
+    "expandedFrames": 0,
+    "horizontalOverflows": 0,
+    "demoPins": 0,
+    "frameIndex": "/home/liam/Desktop/Featured family script review/Batch 05 - 2026-12-18/screenshots/salazar/frames.json",
+    "viewports": {
+      "desktop": [
+        1280,
+        720
+      ],
+      "mobile": [
+        390,
+        844
+      ]
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "date": "2026-12-18",
+  "families": [
+    {
+      "family": "nwachukwu",
+      "stops": 24,
+      "castAndAppMetadataUnchanged": true,
+      "cameraPathsAndPosesUnchanged": true,
+      "agentIdentitiesRemoved": true,
+      "sourceSha256": "73087fce3734e487f47b5e87b4e35855d3a66ef8d3e372b9ee2ca40243d8e9ab"
+    },
+    {
+      "family": "dekker",
+      "stops": 23,
+      "castAndAppMetadataUnchanged": true,
+      "cameraPathsAndPosesUnchanged": true,
+      "agentIdentitiesRemoved": true,
+      "sourceSha256": "dbace05ef294ae1f730bd6faa7d65e854f4c3a7e6f0512e27c3b78e908da4a5c"
+    },
+    {
+      "family": "watanabe",
+      "stops": 24,
+      "castAndAppMetadataUnchanged": true,
+      "cameraPathsAndPosesUnchanged": true,
+      "agentIdentitiesRemoved": true,
+      "sourceSha256": "db73fbfc09baafb7564015be05c47410178290d1bdd13d9967f2d02ef83342cd"
+    },
+    {
+      "family": "rahimi",
+      "stops": 23,
+      "castAndAppMetadataUnchanged": true,
+      "cameraPathsAndPosesUnchanged": true,
+      "agentIdentitiesRemoved": true,
+      "sourceSha256": "53b94992a1748d89591295a3d5887df0a093ab233ddb0e267d435395e2244b80"
+    },
+    {
+      "family": "salazar",
+      "stops": 23,
+      "castAndAppMetadataUnchanged": true,
+      "cameraPathsAndPosesUnchanged": true,
+      "agentIdentitiesRemoved": true,
+      "sourceSha256": "2ba758333a0443ba3e301efe18c435375aa8ca121e9b7802332bf7412d456ab5"
+    }
+  ],
+  "totalStops": 117,
+  "sceneVideoScripts": 50,
+  "characterAdScripts": 14,
+  "filmScripts": 5,
+  "houseFilesVerifiedUnchanged": 73,
+  "agentIdentityRecordsRemoved": 11,
+  "storyValidation": "36 families, zero errors/reviews/warnings",
+  "typecheckPassed": true,
+  "testsPassed": 141,
+  "testsFailed": 0,
+  "copyBookRoundTripTestsPassed": 5,
+  "freshScreenshots": 234,
+  "newVideoOrVoiceoverRenders": false,
+  "cloudflareDeployed": false,
+  "remainingSetupVerification": "Copy claims scoped; actual server apps, equipment, file routes, models, licences and integrations were not configured or certified.",
+  "sourceAlignedScenePlans": 50,
+  "sourceAlignedCaptionParts": 51,
+  "intentionalSentenceExcerpts": [
+    {
+      "family": "nwachukwu",
+      "variant": "nwachukwu-scene-04-garden-camera",
+      "beat": "garden-trusses",
+      "scope": "Renderer uses the first two complete sentences; Chidi’s additional string-finding sentence remains in the tour."
+    }
+  ],
+  "sourceAlignedCharacterCuts": 14,
+  "filmSelectionsMatchAuthoredFlags": true
+}

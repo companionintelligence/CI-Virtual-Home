@@ -1,0 +1,798 @@
+[
+  {
+    "family": "mbatha",
+    "id": "mbatha-01",
+    "status": "Resolved in copy",
+    "change": "Removed both companion names and personality fields; replaced self-naming and named-agent copy with functional wording.",
+    "evidence": [
+      "content/families/mbatha.json: members; beats.ftue-hello; beats.lib-late; beats.green-courier; notes"
+    ]
+  },
+  {
+    "family": "mbatha",
+    "id": "mbatha-02",
+    "status": "Resolved in copy",
+    "change": "Sipho supplies tracking numbers and decides which emails to write. Thandi supplies booking notes, checks the slot and submits the courier form herself.",
+    "evidence": [
+      "content/families/mbatha.json: beats.lib-late; beats.green-courier"
+    ]
+  },
+  {
+    "family": "mbatha",
+    "id": "mbatha-03",
+    "status": "Resolved in copy",
+    "change": "Kept the greenhouse opening-hours schedule, scoped to compatible connected lights and configured schedule/timezone.",
+    "evidence": [
+      "content/families/mbatha.json: beats.green-lamps; notes"
+    ]
+  },
+  {
+    "family": "mbatha",
+    "id": "mbatha-04",
+    "status": "Resolved in copy",
+    "change": "Scoped order alerts to the configured shop trigger and subscribed phone; delivery depends on phone platform and route.",
+    "evidence": [
+      "content/families/mbatha.json: beats.kitchen-ping; notes"
+    ]
+  },
+  {
+    "family": "mbatha",
+    "id": "mbatha-05",
+    "status": "Resolved in copy",
+    "change": "Sipho pastes notebook figures into Open WebUI using their configured local model and checks the explanation against his notebook.",
+    "evidence": [
+      "content/families/mbatha.json: beats.garden-deck"
+    ]
+  },
+  {
+    "family": "mbatha",
+    "id": "mbatha-06",
+    "status": "Resolved in copy",
+    "change": "Closing now invites exploring Companion Core, matching the existing button and destination.",
+    "evidence": [
+      "content/families/mbatha.json: closing.body"
+    ]
+  },
+  {
+    "family": "mbatha",
+    "id": "B7-SH-01",
+    "status": "Resolved in copy",
+    "change": "Removed agent identities from source prose and operational notes without changing runtime, attribution or limits.",
+    "evidence": [
+      "content/families/mbatha.json: members; beats; notes"
+    ]
+  },
+  {
+    "family": "mbatha",
+    "id": "B7-SH-02",
+    "status": "Resolved in copy",
+    "change": "Clarified supplied tracking/booking inputs, configured lights and order alerts, and the selected local-model backend; retained human checks and approvals.",
+    "evidence": [
+      "content/families/mbatha.json: beats.lib-late, green-courier, green-lamps, kitchen-ping, garden-deck"
+    ]
+  },
+  {
+    "family": "mbatha",
+    "id": "B7-SH-03",
+    "status": "Resolved in copy",
+    "change": "Aligned the closing invitation to Companion Core with the existing See Companion Core label and URL.",
+    "evidence": [
+      "content/families/mbatha.json: closing"
+    ]
+  },
+  {
+    "family": "mbatha",
+    "id": "B7-SH-04",
+    "status": "Resolved in copy",
+    "change": "Tour source drives refreshed scene/ad/film scripts and 46 desktop/mobile caption views. Mbatha has no More panels; screenshots do not certify app operations or new media.",
+    "evidence": [
+      "content/families/mbatha.json",
+      "verification.json",
+      "capture-coverage.json"
+    ]
+  },
+  {
+    "family": "tehrani",
+    "id": "tehrani-01",
+    "status": "copy-updated",
+    "change": "Removed both companion name/personality records and personal identities throughout profiles, dialogue, captions, detail text/steps and author notes. Replaced the naming instruction with the chosen messaging connection. Nasrin supplies invoice details, checks the draft and saves it herself; operational settings and attribution IDs remain.",
+    "evidence": [
+      "members[0].companion",
+      "members[0].profile.bio",
+      "members[1].companion",
+      "members[1].profile.bio",
+      "beats[5].popup",
+      "beats[5].say.text",
+      "beats[5].detail",
+      "beats[8].popup.body",
+      "beats[8].detail",
+      "beats[13].popup",
+      "beats[13].detail",
+      "notes[5]"
+    ]
+  },
+  {
+    "family": "tehrani",
+    "id": "tehrani-02",
+    "status": "claim-scoped",
+    "change": "Saeed now supplies selected story text instead of assuming automatic MCP access from a story name. His job, profile, caption and detail consistently list uncited claims for his own source check. The vault step specifies persisted storage and the original chat-service note remains.",
+    "evidence": [
+      "members[1].companion.job",
+      "members[1].companion.limits",
+      "members[1].profile.bio",
+      "beats[8].capability",
+      "beats[8].popup.body",
+      "beats[8].popup.note",
+      "beats[8].detail.after",
+      "beats[8].detail.steps",
+      "beats[8].detail.fact",
+      "notes[5]"
+    ]
+  },
+  {
+    "family": "tehrani",
+    "id": "tehrani-03",
+    "status": "claim-scoped",
+    "change": "Backup copy specifies selected invoice exports/notes, accessible source folders, the connected existing disk and enabled backup encryption on the Friday job. Capability, note and all detail fields no longer imply automatic protection of every app database or a configured job from installation alone.",
+    "evidence": [
+      "beats[7].capability",
+      "beats[7].popup.body",
+      "beats[7].popup.note",
+      "beats[7].detail.before",
+      "beats[7].detail.after",
+      "beats[7].detail.steps",
+      "beats[7].detail.fact",
+      "notes[0]"
+    ]
+  },
+  {
+    "family": "tehrani",
+    "id": "tehrani-04",
+    "status": "claim-scoped",
+    "change": "draw.io detail now describes Saeed manually saving to his chosen persistent folder and checking the minutes. Inkscape caption/note/detail specify Nasrin's deliberate save location, replacing the unverified Core-storage promise. Both editor tasks and all scenes remain.",
+    "evidence": [
+      "beats[11].detail.after",
+      "beats[11].detail.steps",
+      "beats[11].detail.fact",
+      "beats[20].popup.body",
+      "beats[20].popup.note",
+      "beats[20].detail.after",
+      "beats[20].detail.steps",
+      "beats[20].detail.fact",
+      "notes[1]"
+    ]
+  },
+  {
+    "family": "tehrani",
+    "id": "tehrani-05",
+    "status": "claim-scoped",
+    "change": "Replaced the universal every-email hook with rows for Nasrin to check. The configured flow, connected mailbox/table, mapped fields and publication are explicit in concise copy; Nasrin still reviews and corrects the result. No table app, automatic stock reconciliation or integration metadata was added.",
+    "evidence": [
+      "beats[14].capability",
+      "beats[14].popup.title",
+      "beats[14].popup.body",
+      "beats[14].popup.note",
+      "beats[14].detail.after",
+      "beats[14].detail.steps",
+      "beats[14].detail.fact",
+      "notes[3]"
+    ]
+  },
+  {
+    "family": "tehrani",
+    "id": "tehrani-06",
+    "status": "claim-scoped",
+    "change": "Vikunja uses an explicit first Sunday, two-week recurrence and selected reminder; no external delivery is presumed. Wallos uses entered renewal dates and enabled delivery settings, with its logo-fetch disclosure unchanged. Baikal uses both connected phone calendar clients over home Wi-Fi.",
+    "evidence": [
+      "beats[19].popup.body",
+      "beats[19].detail",
+      "beats[22].capability",
+      "beats[22].popup.body",
+      "beats[22].popup.note",
+      "beats[22].detail.after",
+      "beats[22].detail.steps",
+      "beats[22].detail.fact",
+      "beats[23].popup.body",
+      "beats[23].popup.note",
+      "beats[23].detail.after",
+      "beats[23].detail.steps",
+      "beats[23].detail.fact",
+      "notes[4]",
+      "notes[7]"
+    ]
+  },
+  {
+    "family": "tehrani",
+    "id": "tehrani-07",
+    "status": "metadata-corrected",
+    "change": "Removed obsolete signing and historical allocation annotations, replacing them with boundaries for the actual tasks. The ride day line now matches logging the interview ride at the street door. Existing IDs, actors and scenes are unchanged.",
+    "evidence": [
+      "family.day[3].line",
+      "notes[0]",
+      "notes[1]",
+      "notes[3]",
+      "notes[5]",
+      "notes[7]"
+    ]
+  },
+  {
+    "family": "tehrani",
+    "id": "tehrani-08",
+    "status": "copy-updated",
+    "change": "Closing now invites seeing how Companion Core fits the shop/reporting household, matching the exact unchanged See Companion Core label and URL. The engine supplies the signoff.",
+    "evidence": [
+      "closing.body",
+      "closing.cta"
+    ]
+  },
+  {
+    "family": "tehrani",
+    "id": "B7-SH-01",
+    "status": "copy-updated",
+    "change": "Removed all personal agent identities/personality fields and prose while retaining human/product names, bounded jobs/limits, runtime/voice/memory and protected IDs. No legitimate ingredient or flower wording was removed.",
+    "evidence": [
+      "members[0].companion",
+      "members[1].companion",
+      "members[0].profile.bio",
+      "members[1].profile.bio",
+      "beats[5].say.text",
+      "beats[5].detail.steps",
+      "beats[8].detail",
+      "beats[13].detail",
+      "notes[5]"
+    ]
+  },
+  {
+    "family": "tehrani",
+    "id": "B7-SH-02",
+    "status": "claim-scoped",
+    "change": "Scoped supplied story/order inputs, accessible backups, manual file saving, flow connections, reminders and calendar clients. Also narrowed podcast continuation to compatible connected players, FreshRSS inputs to available feeds, and HomeHub planning to manually maintained notes/lists. Original disclosures remain unchanged.",
+    "evidence": [
+      "beats[7].popup.note",
+      "beats[8].detail.steps",
+      "beats[11].detail.after",
+      "beats[13].detail.after",
+      "beats[14].popup.note",
+      "beats[18].capability",
+      "beats[18].popup.body",
+      "beats[18].detail",
+      "beats[19].detail.steps",
+      "beats[20].popup.note",
+      "beats[21].capability",
+      "beats[21].popup.body",
+      "beats[21].detail",
+      "beats[22].detail.steps",
+      "beats[23].popup.note",
+      "beats[24].detail"
+    ]
+  },
+  {
+    "family": "tehrani",
+    "id": "B7-SH-03",
+    "status": "copy-updated",
+    "change": "Aligned the closing invitation with the existing Core hardware CTA, preserving its exact label and destination.",
+    "evidence": [
+      "closing.body",
+      "closing.cta"
+    ]
+  },
+  {
+    "family": "tehrani",
+    "id": "B7-SH-04",
+    "status": "claim-scoped",
+    "change": "Reviewed all 23 full detail records, including source-only steps/facts, and revised affected claims. Preserved every detail's presence and original step count, existing More/phone controls, shared room narration and warm named setup/outro. No app-operation or audiovisual proof is asserted.",
+    "evidence": [
+      "beats[0].popup.body",
+      "beats[5].detail",
+      "beats[7].detail",
+      "beats[8].detail",
+      "beats[11].detail",
+      "beats[13].detail",
+      "beats[14].detail",
+      "beats[19].detail",
+      "beats[20].detail",
+      "beats[22].detail",
+      "beats[23].detail",
+      "beats[24].detail",
+      "beats[28].popup.body"
+    ]
+  },
+  {
+    "family": "steyn",
+    "id": "steyn-01",
+    "status": "copy-updated",
+    "change": "Removed both companion name/personality fields and every legacy digital identity or naming instruction from bios, day copy, captions, dialogue and detail fields. Human/software names, runtime, voice, memory, attribution and stable IDs remain.",
+    "evidence": [
+      "members[0].companion",
+      "members[1].companion",
+      "members[0].profile.bio",
+      "members[1].profile.bio",
+      "family.day[4].line",
+      "beats[ftue-hello].popup",
+      "beats[ftue-hello].say.text",
+      "beats[ftue-hello].detail",
+      "beats[dining-draft].popup.body",
+      "beats[dining-draft].detail",
+      "beats[alcove-tracker].popup.body",
+      "beats[alcove-tracker].detail"
+    ]
+  },
+  {
+    "family": "steyn",
+    "id": "steyn-02",
+    "status": "claim-scoped",
+    "change": "Lindiwe supplies the leaflet list; the agent enters rows through a signed-in browser with document access, and she checks/corrects them before use. No listening route or staged-save mechanism is asserted. Hermes drafts from supplied notes; Matthias corrects the date and sends. Model selection is explicit without an unverified local-inference claim, and the chat-service disclosure is exact.",
+    "evidence": [
+      "members[0].companion.job",
+      "members[0].companion.limits",
+      "members[1].companion.job",
+      "members[1].companion.limits",
+      "beats[ftue-hello].detail",
+      "beats[dining-draft].popup",
+      "beats[dining-draft].detail.after",
+      "beats[dining-draft].detail.steps",
+      "beats[dining-draft].detail.fact",
+      "beats[alcove-tracker].popup",
+      "beats[alcove-tracker].say.text",
+      "beats[alcove-tracker].detail",
+      "notes[5]"
+    ]
+  },
+  {
+    "family": "steyn",
+    "id": "steyn-03",
+    "status": "claim-scoped",
+    "change": "Kept Lindiwe's three-job plan and timer while distinguishing the Core-served app from browser-held data. Detail states the default storage and optional sync boundary; her bio no longer puts every list on the Core. No sync service was added.",
+    "evidence": [
+      "members[0].profile.bio",
+      "beats[alcove-plan].popup.body",
+      "beats[alcove-plan].detail.after",
+      "beats[alcove-plan].detail.fact"
+    ]
+  },
+  {
+    "family": "steyn",
+    "id": "steyn-04",
+    "status": "claim-scoped",
+    "change": "Mazanoke resizes in Lindiwe's browser; she downloads the copies and deliberately saves them beside the existing Core originals. AudioMass is served by the Core while Matthias edits/exports a copy in his browser and checks the clip. No automatic server write or storage integration is implied.",
+    "evidence": [
+      "beats[alcove-icon].popup.body",
+      "beats[alcove-icon].detail.after",
+      "beats[alcove-icon].detail.steps[2]",
+      "beats[dining-tape].detail.after"
+    ]
+  },
+  {
+    "family": "steyn",
+    "id": "steyn-05",
+    "status": "copy-updated",
+    "change": "Clarified that the searchable Markdown note is stored in Memos' database on the Core. Preserved the court-bench capture and tag/search steps without introducing an individual-file export.",
+    "evidence": [
+      "beats[court-call].detail.after",
+      "beats[court-call].detail.steps",
+      "beats[court-call].detail.fact"
+    ]
+  },
+  {
+    "family": "steyn",
+    "id": "steyn-06",
+    "status": "claim-scoped",
+    "change": "Bound the capability and source-only DNS fact to devices actually using Pi-hole. Kept the already bounded caption/More after and allow-list step, and made the earlier NextDNS arrangement explicitly this family's setup rather than a product limitation.",
+    "evidence": [
+      "beats[living-dns].capability",
+      "beats[living-dns].detail.before",
+      "beats[living-dns].detail.after",
+      "beats[living-dns].detail.fact"
+    ]
+  },
+  {
+    "family": "steyn",
+    "id": "steyn-07",
+    "status": "copy-updated",
+    "change": "The closing now invites viewers to consider a Companion Core for their family, matching the unchanged hardware CTA. Its recap names the hosted tracker, drafts and gallery rather than every list/file, and omits the engine signoff.",
+    "evidence": [
+      "closing.body",
+      "closing.cta"
+    ]
+  },
+  {
+    "family": "steyn",
+    "id": "steyn-08",
+    "status": "metadata-corrected",
+    "change": "Corrected the author annotation to eighteen compared beats and four without comparisons, including Mazanoke. Clarified that fleet selections are separate from app-to-service mappings; all app/comparison metadata is unchanged.",
+    "evidence": [
+      "notes[0]",
+      "notes[5]"
+    ]
+  },
+  {
+    "family": "steyn",
+    "id": "B7-SH-01",
+    "status": "copy-updated",
+    "change": "Removed digital identity/personality records and naming prose throughout visible and hidden copy, preserving human/product names and operational settings.",
+    "evidence": [
+      "members[*].companion",
+      "members[*].profile.bio",
+      "family.day[4].line",
+      "beats[ftue-hello]",
+      "beats[dining-draft]",
+      "beats[alcove-tracker]"
+    ]
+  },
+  {
+    "family": "steyn",
+    "id": "B7-SH-02",
+    "status": "claim-scoped",
+    "change": "Scoped browser storage, file downloads/manual copy-back, database notes, configured DNS, agent access/input and model selection. Retained the sound photo/import/manual tasks and exact installation, Wi-Fi, chat and mail-provider disclosures. No new app, integration or paid requirement was added.",
+    "evidence": [
+      "beats[living-dns].capability",
+      "beats[living-dns].detail",
+      "beats[dining-tape].detail.after",
+      "beats[dining-draft].detail",
+      "beats[alcove-plan].popup.body",
+      "beats[alcove-plan].detail",
+      "beats[alcove-icon].popup.body",
+      "beats[alcove-icon].detail",
+      "beats[alcove-tracker].popup.note",
+      "beats[alcove-tracker].detail",
+      "beats[court-call].detail.after",
+      "notes[5]"
+    ]
+  },
+  {
+    "family": "steyn",
+    "id": "B7-SH-03",
+    "status": "copy-updated",
+    "change": "Aligned the family invitation with See Companion Core, preserving the exact label/URL and leaving the signoff to the engine.",
+    "evidence": [
+      "closing.body",
+      "closing.cta"
+    ]
+  },
+  {
+    "family": "steyn",
+    "id": "B7-SH-04",
+    "status": "claim-scoped",
+    "change": "Reviewed every caption and all 23 before/after/steps/fact records, including hidden naming/storage/DNS claims. Preserved the existing More presence, step counts, phone controls, first-run/outro participation, scene paths and film flags. Copy changes do not assert screenshots prove real app operation or new audiovisual masters.",
+    "evidence": [
+      "beats[*].popup",
+      "beats[*].detail",
+      "beats[ftue-delivery]",
+      "beats[ftue-unbox]",
+      "beats[ftue-plug-in]",
+      "beats[ftue-join]",
+      "beats[ftue-pick]",
+      "beats[outro-street]"
+    ]
+  },
+  {
+    "family": "voss",
+    "id": "voss-01",
+    "status": "Resolved in copy",
+    "change": "Removed both agent names and personality fields, self-naming, profile references and naming instructions. Human and product names remain.",
+    "evidence": [
+      "content/families/voss.json: members; beats.ftue-hello; beats.kitchen-draft; beats.nook-order; notes"
+    ]
+  },
+  {
+    "family": "voss",
+    "id": "voss-02",
+    "status": "Resolved in copy",
+    "change": "Takumi supplies filename/part-number pairs. The agent proposes a naming plan; Takumi approves it, applies the names himself and checks each mapping.",
+    "evidence": [
+      "content/families/voss.json: members.takumi; beats.nook-order"
+    ]
+  },
+  {
+    "family": "voss",
+    "id": "voss-03",
+    "status": "Resolved in copy",
+    "change": "Anouk records practice-exam topics as Habitica To-Dos, checks completed study and reviews her game progress. Profile/day wording agrees.",
+    "evidence": [
+      "content/families/voss.json: members.anouk; family.day; beats.room-quests"
+    ]
+  },
+  {
+    "family": "voss",
+    "id": "voss-04",
+    "status": "Resolved in copy",
+    "change": "Nextcloud access is scoped to its own users and folder permissions. Esperanza connects only the chosen client folder and checks summaries against originals; chat disclosure remains.",
+    "evidence": [
+      "content/families/voss.json: beats.office-folders; beats.kitchen-draft"
+    ]
+  },
+  {
+    "family": "voss",
+    "id": "voss-05",
+    "status": "Resolved in copy",
+    "change": "The sisters open the shared slides through a configured document host and review their talk together. File sharing and host setup remain verification tasks.",
+    "evidence": [
+      "content/families/voss.json: beats.yara-slides"
+    ]
+  },
+  {
+    "family": "voss",
+    "id": "voss-06",
+    "status": "Resolved in copy",
+    "change": "Kept Yara arranging essay notes; the note now scopes tldraw licensing to the deployed hostname and build. No universal paid requirement is claimed.",
+    "evidence": [
+      "content/families/voss.json: beats.yara-essay"
+    ]
+  },
+  {
+    "family": "voss",
+    "id": "voss-07",
+    "status": "Resolved in copy",
+    "change": "Kept the character-description workflow and Anouk redrawing her favorite result. Added compatible GPU/model/workflow requirements without speed or quality promises.",
+    "evidence": [
+      "content/families/voss.json: beats.living-playlist"
+    ]
+  },
+  {
+    "family": "voss",
+    "id": "voss-08",
+    "status": "Resolved in copy",
+    "change": "Yara imports a compatible ebook file she can use for book club. No automatic transfer from prior purchases or file-conversion workflow is promised; external metadata note remains.",
+    "evidence": [
+      "content/families/voss.json: beats.terrace-read"
+    ]
+  },
+  {
+    "family": "voss",
+    "id": "voss-09",
+    "status": "Resolved in copy",
+    "change": "Closing invites exploring Companion Core for practice, shop and schoolwork, matching its existing button and destination.",
+    "evidence": [
+      "content/families/voss.json: closing"
+    ]
+  },
+  {
+    "family": "voss",
+    "id": "B7-SH-01",
+    "status": "Resolved in copy",
+    "change": "Removed digital names and personas from profiles, dialogue, captions and detail records while preserving attribution and operational limits.",
+    "evidence": [
+      "content/families/voss.json: members; beats; notes"
+    ]
+  },
+  {
+    "family": "voss",
+    "id": "B7-SH-02",
+    "status": "Resolved in copy",
+    "change": "Clarified supplied inputs, reviewed outputs, app permissions, imports, document-host connection and configured model/device setup.",
+    "evidence": [
+      "content/families/voss.json: beats; members"
+    ]
+  },
+  {
+    "family": "voss",
+    "id": "B7-SH-03",
+    "status": "Resolved in copy",
+    "change": "Aligned the Core invitation with the existing See Companion Core label and URL.",
+    "evidence": [
+      "content/families/voss.json: closing"
+    ]
+  },
+  {
+    "family": "voss",
+    "id": "B7-SH-04",
+    "status": "Resolved in copy",
+    "change": "Tour source drives refreshed scene/ad/film scripts. Desktop/mobile captures retain all 22 existing More panels; they establish text expansion only. Hidden steps/fact were reviewed.",
+    "evidence": [
+      "content/families/voss.json: beats; capture-coverage.json; verification.json"
+    ]
+  },
+  {
+    "family": "penhallow",
+    "id": "penhallow-01",
+    "status": "copy-updated",
+    "change": "Removed both companion name/personality records and every identity reference, naming instruction and self-introduction. Profiles, the lease day line, captions, dialogue, detail steps/after text and author notes now describe human tasks or real software. Functional runtime, voice and memory remain unchanged.",
+    "evidence": [
+      "/members/0/companion",
+      "/members/1/companion",
+      "/members/0/profile/bio",
+      "/members/1/profile/bio",
+      "/family/day/0/line",
+      "/beats/5/popup",
+      "/beats/5/say/text",
+      "/beats/5/detail",
+      "/beats/6/detail",
+      "/beats/7/detail",
+      "/beats/20/popup",
+      "/beats/20/detail",
+      "/notes/2"
+    ]
+  },
+  {
+    "family": "penhallow",
+    "id": "penhallow-02",
+    "status": "claim-scoped",
+    "change": "Wilfred supplies connected lease documents and uses his chosen local model; he checks the original and filed letters. Authorized browser access is explicit for Nextcloud. The bounded job/limits and author note now cover both document drafting and listed-letter filing. Anwen supplies invitation details, edits and sends; the chat-transit disclosure remains.",
+    "evidence": [
+      "/members/0/companion/job",
+      "/members/0/companion/limits",
+      "/beats/6/capability",
+      "/beats/6/popup/body",
+      "/beats/6/detail",
+      "/beats/7/popup/note",
+      "/beats/7/detail",
+      "/beats/20/popup/body",
+      "/beats/20/detail",
+      "/notes/2"
+    ]
+  },
+  {
+    "family": "penhallow",
+    "id": "penhallow-03",
+    "status": "claim-scoped",
+    "change": "Duplicati now describes a configured encrypted backup job with accessible client folders and USB destination. The hidden Friday look-at-drive instruction became checking completion and restoring a file. Capability/fact distinguish configured backup encryption from settings encryption.",
+    "evidence": [
+      "/beats/8/capability",
+      "/beats/8/popup/body",
+      "/beats/8/popup/note",
+      "/beats/8/detail/after",
+      "/beats/8/detail/steps",
+      "/beats/8/detail/fact"
+    ]
+  },
+  {
+    "family": "penhallow",
+    "id": "penhallow-04",
+    "status": "claim-scoped",
+    "change": "Petra opens a family ebook through Koodo Reader's connected Core library and chooses an available voice. Caption/note and all affected detail fields state the data-source/voice boundary without inventing a paid requirement or universal offline operation. Parent can inherit this wording into the cut, ad and film.",
+    "evidence": [
+      "/beats/9/capability",
+      "/beats/9/popup/body",
+      "/beats/9/popup/note",
+      "/beats/9/detail/after",
+      "/beats/9/detail/steps",
+      "/beats/9/detail/fact"
+    ]
+  },
+  {
+    "family": "penhallow",
+    "id": "penhallow-05",
+    "status": "claim-scoped",
+    "change": "Petra records and edits her story, exports the edit, then saves to her chosen folder. The note, hidden export step and fact make any Core-folder transfer a separate handoff rather than an AudioMass server-write integration.",
+    "evidence": [
+      "/beats/10/popup/body",
+      "/beats/10/popup/note",
+      "/beats/10/detail/after",
+      "/beats/10/detail/steps",
+      "/beats/10/detail/fact"
+    ]
+  },
+  {
+    "family": "penhallow",
+    "id": "penhallow-06",
+    "status": "claim-scoped",
+    "change": "Kept the rhubarb search and linked recipe notebook. Removed the Markdown-on-Core guarantee from visible More and scoped graph format/storage in note/fact/capability. Anwen's bio no longer guarantees that all recipes live on the Core. The pudding step follows the existing caption.",
+    "evidence": [
+      "/members/1/profile/bio",
+      "/beats/19/capability",
+      "/beats/19/popup/note",
+      "/beats/19/detail/after",
+      "/beats/19/detail/steps",
+      "/beats/19/detail/fact"
+    ]
+  },
+  {
+    "family": "penhallow",
+    "id": "penhallow-07",
+    "status": "claim-scoped",
+    "change": "Calendar dates are entered in Anwen's calendar app synced through Baikal; compatible connected clients and checking both phones remain explicit. Household passwords use a shared VaultWarden collection with access granted to both vault accounts. Capability, note and details distinguish chosen shared entries from a personal vault or platform-account isolation.",
+    "evidence": [
+      "/beats/21/popup/body",
+      "/beats/21/popup/note",
+      "/beats/21/detail",
+      "/beats/22/capability",
+      "/beats/22/popup/body",
+      "/beats/22/popup/note",
+      "/beats/22/detail"
+    ]
+  },
+  {
+    "family": "penhallow",
+    "id": "penhallow-08",
+    "status": "claim-scoped",
+    "change": "Kept the watering rota and existing tag/phone action. Caption, note, capability and details specify a programmed task tag, compatible phone and server access. The hidden step programs the watering-task link and completion is checked. No demo, hardware addition or paid-plan claim was made.",
+    "evidence": [
+      "/beats/25/capability",
+      "/beats/25/popup/body",
+      "/beats/25/popup/note",
+      "/beats/25/detail/after",
+      "/beats/25/detail/steps",
+      "/beats/25/detail/fact"
+    ]
+  },
+  {
+    "family": "penhallow",
+    "id": "penhallow-09",
+    "status": "copy-updated",
+    "change": "Closing retains letters, recipes and photographs as family motivations and invites viewers to see how a Companion Core could help. The See Companion Core CTA label and URL remain exact; engine signoff is absent from authored closing text.",
+    "evidence": [
+      "/closing/body",
+      "/closing/cta"
+    ]
+  },
+  {
+    "family": "penhallow",
+    "id": "penhallow-10",
+    "status": "metadata-corrected",
+    "change": "Replaced the blanket QA-screenshot assertion with accurate script/still-UI review scope, visible versus hidden More fields and Companion Memory sample-image provenance. The author note preserves the in-room Docuseal/no-binding boundary; camera equipment disclosure remains scoped.",
+    "evidence": [
+      "/notes/5",
+      "/notes/6",
+      "/beats/15/popup/note"
+    ]
+  },
+  {
+    "family": "penhallow",
+    "id": "B7-SH-01",
+    "status": "copy-updated",
+    "change": "Removed digital identities/personality fields and all prose references while preserving human/software names, stable IDs, operational roles and attribution. No household participant was anonymized.",
+    "evidence": [
+      "/members",
+      "/family/day/0/line",
+      "/beats/5",
+      "/beats/6",
+      "/beats/7",
+      "/beats/20",
+      "/notes/2"
+    ]
+  },
+  {
+    "family": "penhallow",
+    "id": "B7-SH-02",
+    "status": "claim-scoped",
+    "change": "Clarified supplied document/invitation inputs, chosen model, checked filing, configured backup, connected reading library/voice, export/save handoff, recipe storage, calendar/vault clients and programmed NFC action. Frigate's existing extra-camera disclosure now specifies configuration; detail steps enable recording. Anwen explicitly selects April photos across three years instead of implying an automatic cross-year comparison.",
+    "evidence": [
+      "/beats/6",
+      "/beats/7",
+      "/beats/8",
+      "/beats/9",
+      "/beats/10",
+      "/beats/15/popup/note",
+      "/beats/15/detail",
+      "/beats/19",
+      "/beats/20",
+      "/beats/21",
+      "/beats/22",
+      "/beats/23/detail",
+      "/beats/25"
+    ]
+  },
+  {
+    "family": "penhallow",
+    "id": "B7-SH-03",
+    "status": "copy-updated",
+    "change": "Aligned closing prose with the fixed Core hardware invitation while preserving its CTA label and destination.",
+    "evidence": [
+      "/closing/body",
+      "/closing/cta"
+    ]
+  },
+  {
+    "family": "penhallow",
+    "id": "B7-SH-04",
+    "status": "metadata-corrected",
+    "change": "Reviewed all 23 existing detail objects, including source-only steps/fact. Revised affected claims while preserving each panel, three-step structure, control and camera. Author notes distinguish scripts/still UI and More text expansion from app operation or new audiovisual masters.",
+    "evidence": [
+      "/beats/5/detail",
+      "/beats/6/detail",
+      "/beats/7/detail",
+      "/beats/8/detail",
+      "/beats/9/detail",
+      "/beats/10/detail",
+      "/beats/15/detail",
+      "/beats/19/detail",
+      "/beats/20/detail",
+      "/beats/21/detail",
+      "/beats/22/detail",
+      "/beats/23/detail",
+      "/beats/25/detail",
+      "/notes/5",
+      "/notes/6"
+    ]
+  }
+]

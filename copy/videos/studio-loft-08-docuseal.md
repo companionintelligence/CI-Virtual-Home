@@ -8,21 +8,21 @@ Alternative to DocuSign · Shots loft-wall → shelf-playbook
 
 ## On screen
 
-- **Hook** ✎ Do we have permission to print?
-- **Subject** ✎ Edition release
+- **Hook** ✎ Has the client approved the proof?
+- **Subject** ✎ Client proof approval
 - **Beat 1** ✎ Upload proof
 - **Beat 2** ✎ Request signature
 - **Beat 3** ✎ Signed by Kit
-- **Payoff** ✎ Collect signatures on your server.
+- **Payoff** ✎ Kit signs the proof. Ximena saves the PDF herself.
 - **[Button](../shared.md#download-hub-f9728470)** Download Hub
 
 https://ci.computer/download
 
 ## Voiceover
 
-- **0.63s** ✎ Can we print yet?
-- **2.54s** ✎ The studio chose Docuseal over DocuSign.
-- **5.98s** ✎ Kit signs on their server. Presses roll.
+- **0.63s** ✎ Has the client checked the proof?
+- **2.54s** ✎ Ximena uses Docuseal, her DocuSign alternative.
+- **5.98s** ✎ Client Kit signs. Ximena saves the PDF.
 - **[9.49s](../shared.md#signoff-text)** UnCloud your life.
 
 ## Sound captions
@@ -33,8 +33,8 @@ https://ci.computer/download
 
 Draft for a cut with synthetic narration. Check the destination and voice credit against the final video.
 
-- **Post** Do we have permission to print?
-- **Post** ✎ Kit signs the release and the print run can start. The studio chose Docuseal over DocuSign to collect signatures on its own server.
+- **Post** Has the client approved the proof?
+- **Post** ✎ In a separate commission example, client Kit signs Ximena's proof in Docuseal, her DocuSign alternative for collecting signatures. They review it together on the loft's home network. Ximena saves the signed PDF and decides when to print.
 - **[Post](../shared.md#companion-hub-lists-the-app-at-0-other-520cfa0a)** Companion Hub lists the app at $0. Other costs can apply. Check the privacy label.
 - **[Post](../shared.md#uncloud-your-life-compare-alternatives-9f5b6814)** UnCloud your life. Compare alternatives https://hub.ci.computer/store?category=alternatives
 - **Post** Try the interactive scene https://homes.ci.computer/s/docuseal

@@ -1,0 +1,147 @@
+[
+  {
+    "family": "kamau",
+    "surname": "Kamau",
+    "home": "Garden Nook",
+    "stops": 24,
+    "stopVerdicts": {
+      "Keep": 13,
+      "Revise": 8,
+      "Verify": 3
+    },
+    "sceneScripts": 10,
+    "sceneScriptVerdicts": {
+      "Keep": 5,
+      "Revise": 3,
+      "Verify": 2
+    },
+    "characterAds": 2,
+    "findings": 9,
+    "headline": "A baby, two parents and one Companion Core in a cottage with a garden nook.",
+    "overview": "A warm, credible young-family story: Wanjiru develops and rehearses a talk, Juma keeps garden and household records, and both parents care for Zuri. The room-led examples need targeted copy changes, not a new plot or different apps. Remove the two authored digital identities; correct literal disk/fridge-list references unsupported by the captures, the watering decision, the seedling-request logic and the closing invitation. Treat connected devices, backup access and the selected ebook storage/licence as setup verification. All 24 stops, ten derived cuts, two character ads and the eight-beat film selection were reviewed independently of automation Keep labels.",
+    "nextUpdate": [
+      "Apply kamau-01 across both companion objects, four affected stops and the introductory dialogue; keep all stable IDs and the already bounded operational jobs/limits.",
+      "Correct the literal backup-disk placement and fridge-list reference (kamau-02, kamau-06) in existing copy. Retain the recovery and shared-shopping motivations and all scenes/controls.",
+      "Scope Home Assistant/n8n claims to configured compatible devices and this workflow (kamau-03, kamau-04); retain Verify for installed device routes, authentication and schedule timezone.",
+      "Add Juma’s soil check before watering (kamau-05), scope the configured Koodo library and verify applicable storage/licence (kamau-07), and clarify the mistaken seedling-request clash (kamau-08).",
+      "Align closing invitation with See Companion Core (kamau-09). Preserve the warm joint setup/outro; no household-doer correction is required for those phases.",
+      "After authorized copy edits, parent can regenerate the ten derived cuts, the two ads and film timing from source. Preserve per-part notes/chips, existing product comparisons, disclosure lines and CTA destinations. Do not claim generated plans are existing voiced masters."
+    ]
+  },
+  {
+    "family": "petrov",
+    "surname": "Petrov",
+    "home": "Newcrest House",
+    "stops": 23,
+    "stopVerdicts": {
+      "Keep": 15,
+      "Revise": 5,
+      "Verify": 3
+    },
+    "sceneScripts": 10,
+    "sceneScriptVerdicts": {
+      "Keep": 6,
+      "Revise": 2,
+      "Verify": 2
+    },
+    "characterAds": 2,
+    "findings": 8,
+    "headline": "A loft desk, a busy kitchen and a nursery, run from one Companion Core.",
+    "overview": "Reviewed the 23-stop family source, operational character records, dialogue/notes/closing, bake, Newcrest house/plan, relevant catalog/media and packages, ten derived cuts, two character ads, eight film selections and supplied desktop/mobile captures. Elena's project work and Nikolai's household care fit their stated roles; one-year-old Mila participates as a supervised child and music listener. Recommendations concern agent identities, one model-location claim, configured calendar/lamp/reminder assumptions, the digital form of old recordings, a stale desk annotation and the closing destination. Reasonable setup, nap and separate family moments are preserved.",
+    "nextUpdate": [
+      "Remove both personal agent identity/personality records and prose references, including the hidden author note. Preserve operational settings, stable IDs, actual software names and warm named family setup.",
+      "Scope the shopping draft's local-model assertion; retain supplied meals, human review/manual list entry, Elena's typed points and explicit chosen Memory context.",
+      "Qualify shared-calendar phone sync, local nursery-light control and Wallos reminders as configured uses. Do not call untested household configuration a product failure.",
+      "Clarify that the old family recordings are already digitised music files, keeping Nikolai as operator and Mila as the scene's subject.",
+      "Correct the stale living-vault annotation; its loft caption and captured desk already agree. Leave scene paths and furniture unchanged.",
+      "Align closing.body with the existing Core button. Keep sound photo, recipe, warranty, planning, film and garden examples scoped to their actual tasks.",
+      "Parent can later regenerate the ten cuts, two ads, film plan and timing from approved copy. No new independent master or operating-app demonstration is established by those plans."
+    ]
+  },
+  {
+    "family": "cardoso",
+    "surname": "Cardoso",
+    "home": "Grey Starter Cottage",
+    "stops": 24,
+    "stopVerdicts": {
+      "Keep": 15,
+      "Revise": 7,
+      "Verify": 2
+    },
+    "sceneScripts": 10,
+    "sceneScriptVerdicts": {
+      "Verify": 2,
+      "Revise": 3,
+      "Keep": 5
+    },
+    "characterAds": 3,
+    "findings": 8,
+    "headline": "Two parents, a six-year-old and one Companion Core in a small cottage.",
+    "overview": "Reviewed all 24 authored stops, the three members and two agent configurations, all dialogue, capabilities, author notes and closing, ten derived scene scripts, three current character-ad plans and the eight-beat film selection. The loving family premise fits: Beatriz coordinates charity volunteers, Tiago manages home and school arrangements, and six-year-old Leo enjoys stories, puzzles, cooking with an adult and garden discoveries. The main changes concern digital personas, audio and photo handoffs, explicit password sharing, bounded configuration claims and the closing destination. Both contact sheets and selected full frames were inspected independently of automation verdicts. bedroom-rota is indoors at the family bedroom desk, with the garden beyond the glazing; it is not a terrace or rooftop scene.",
+    "nextUpdate": [
+      "Copy-only priority: remove both digital identity/personality fields and all named-agent prose while preserving human names, product names, operational limits and every stable ID.",
+      "Clarify the actual audio playback and photo addition, deliberate shared household credential access, and the closing's Core destination. Carry these changes into the existing derived plans through parent regeneration.",
+      "Scope local inference, authorized messaging accounts, lamp entities/scenes and renewal reminders in concise notes or conditional task wording. Keep their actual setup under Verify; do not add panels, demos, apps or integrations.",
+      "Retain the sound setup, independent app examples, family cooperation, offscreen portable-device use, disclosures and spatial paths. Record bedroom-rota as the indoor family bedroom desk in downstream scene annotations.",
+      "After authorized source changes, the parent should refresh plans/timing and recheck inherited hooks, bodies, notes, chips and end cards. This audit does not authorize source edits or certify releases."
+    ]
+  },
+  {
+    "family": "whitaker",
+    "surname": "Whitaker",
+    "home": "Yellow Family Home",
+    "stops": 24,
+    "stopVerdicts": {
+      "Keep": 14,
+      "Revise": 7,
+      "Verify": 3
+    },
+    "sceneScripts": 10,
+    "sceneScriptVerdicts": {
+      "Revise": 6,
+      "Keep": 3,
+      "Verify": 1
+    },
+    "characterAds": 3,
+    "findings": 12,
+    "headline": "Two parents, two small children and one Companion Core in a yellow house.",
+    "overview": "The family story fits Hannah's bookkeeping, Callum's care of Alfie, and seven-year-old Nell's learning. The room sequence and inspected desktop/mobile views support the domestic setting. Retain the existing apps, scenes and interactions. Revise the two digital personas, several small story-payoff and locale details, and the Hub-store invitation that leads to Core hardware. Calendar sharing, invoice workflow input, fan control and reader storage remain household-setup verification questions. These are script recommendations, not findings that the products failed.",
+    "nextUpdate": [
+      "Make a later copy-only source pass for whitaker-01 through whitaker-12. Preserve cast identities/ages/roles, app/service mappings, all IDs, anchors, camera/emphasis values, controls, film selection and CTA.",
+      "Remove companion identities/traits while retaining bounded drafting jobs and every human approval/send step. Preserve existing disclosure notes and carry the chat-service note into the standalone invitation context.",
+      "Keep uncertain calendar, invoice-input, fan and Koodo storage configuration under Verify; scope public wording through short notes or conditional tasks rather than server tutorials or new detail panels.",
+      "Tighten the clip-backup bridge, list participants, spelling payoff, currency wording, closing invitation and internal QA provenance note.",
+      "After source approval, let the parent regenerate the ten derived plans, three character ads and film timing. No capture, scene, app or interaction change is recommended."
+    ]
+  },
+  {
+    "family": "hovsepian",
+    "surname": "Hovsepian",
+    "home": "Twin Gable House",
+    "stops": 24,
+    "stopVerdicts": {
+      "Keep": 15,
+      "Revise": 4,
+      "Verify": 5
+    },
+    "sceneScripts": 10,
+    "sceneScriptVerdicts": {
+      "Keep": 6,
+      "Verify": 3,
+      "Revise": 1
+    },
+    "characterAds": 3,
+    "findings": 9,
+    "headline": "Two grandparents, one grandchild and a Companion Core in the study.",
+    "overview": "The 24-stop tour gives Araxi a credible newsletter routine, Hagop distinct work for his two clients, and eleven-year-old Nare reading, shopping-list and quiz participation with her grandparents. Most premises fit their people and rooms. Copy changes should remove agent personas, carry the chat-service qualification into the standalone newsletter cut, scope backup and device claims, clarify translation checking, align the closing with its configured Core CTA, and refresh two stale author notes. Configuration questions remain Verify. The bedroom science question and its narrated offscreen experiment are sound; absent people or experiment props are not defects.",
+    "nextUpdate": [
+      "Apply hovsepian-01 across source fields, captions and greeting dialogue; remove name/personality keys while retaining operational agent settings and stable IDs.",
+      "Resolve hovsepian-02 and hovsepian-04 through concise messaging and translation wording; keep the existing human review/send checks and sacred disclosures.",
+      "Use conditional or planning language and short author notes for the backup, calendar, retained footage and compatible-media boundaries in hovsepian-03, -05, -06 and -09.",
+      "Align closing.body with its Core CTA (hovsepian-07) and refresh the two stale author notes (hovsepian-08). Do not change apps, scenes, spatial values, interaction controls or CTA metadata.",
+      "Retain sound client/server distinctions: Joplin clients edit notes and Joplin Server syncs them; a calendar client uses Baikal. Do not invent calendar invitations, mail delivery or cross-app integrations.",
+      "Preserve the bedroom digital question and narrated offscreen experiment. Keep the existing cast, affectionate participation and distinct routine examples; do not create a new day outline or inferred cultural biography.",
+      "After any approved copy changes, parent should regenerate the ten derived plans, three character ads and selected film timing from source, retaining their disclosures. No source, bake or manifest was changed by this audit."
+    ]
+  }
+]

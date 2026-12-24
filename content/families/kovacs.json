@@ -25,14 +25,8 @@
       "colour": "chart-1",
       "archetype": "organiser",
       "companion": {
-        "name": "Basil",
         "runtime": "Hermes",
-        "job": "Drafts Eszter’s letters and replies from the notes she messages it.",
-        "personality": [
-          "warm",
-          "exact",
-          "patient"
-        ],
+        "job": "Drafts Eszter’s replies from her notes; uses Companion Memory only when she connects it.",
         "voice": "v-warm-f",
         "memory": true,
         "limits": "Drafts only. Eszter reads and sends every reply."
@@ -47,14 +41,8 @@
       "colour": "chart-2",
       "archetype": "builder",
       "companion": {
-        "name": "Sorrel",
         "runtime": "Hermes",
         "job": "Drafts Gabor’s notes to suppliers from the part names he sends it.",
-        "personality": [
-          "dry",
-          "calm",
-          "wry"
-        ],
         "voice": "v-deep-m",
         "memory": false,
         "limits": "Drafts only. Gabor reads and sends every note."
@@ -233,8 +221,8 @@
       },
       "popup": {
         "kind": "phone",
-        "title": "Eszter picks the family planner",
-        "body": "Eszter chooses Hermes in the Companion Hub store. The family adds Yuvomi to plan meals and LibreOffice for documents.",
+        "title": "Pick the family’s first apps",
+        "body": "The family chooses Hermes in the Companion Hub store. Yuvomi is for meals, and LibreOffice for documents.",
         "note": "Installing apps uses the internet.",
         "phone": {
           "header": "Companion Hub",
@@ -265,13 +253,13 @@
         "framing": "medium"
       },
       "popup": {
-        "title": "Basil says hello",
-        "body": "Eszter types a first message to Basil, the agent she named. Basil answers from the Core.",
+        "title": "A first message to the agent",
+        "body": "Eszter sends the agent a first message. A reply comes back from the Core.",
         "note": "Messages pass through the chat service you choose."
       },
       "say": {
         "speaker": "eszter",
-        "text": "Hello, Eszter. This is Basil. What shall we do first?"
+        "text": "Hello, Eszter. What shall we do first?"
       },
       "film": true
     },
@@ -408,7 +396,7 @@
       },
       "popup": {
         "title": "A reply to the stonemason",
-        "body": "Eszter asks Basil to reply to a quote. Basil uses the Core’s local model and dates she connected to Companion Memory. Eszter reads and sends the reply herself.",
+        "body": "Eszter supplies dates for the stonemason’s quote. With Companion Memory connected, the agent drafts her reply using a chosen local model. She checks it before sending.",
         "chips": [
           "Hermes"
         ],
@@ -416,7 +404,7 @@
       },
       "say": {
         "speaker": "eszter",
-        "text": "Here is the draft reply to the stonemason. Please read it, then send it."
+        "text": "Here is the draft reply. Please check the dates before you send it."
       }
     },
     {
@@ -494,11 +482,12 @@
       },
       "popup": {
         "title": "One sensor drifts off course",
-        "body": "Gabor keeps the rooftop readings in Grist. At the counter he plots a week’s figures in JupyterLab. One sensor drifts away from the others.",
+        "body": "Gabor keeps rooftop readings in Grist. At the counter, he loads a saved copy into JupyterLab and plots them. One sensor drifts from the others.",
         "chips": [
           "Grist",
           "alternative to Airtable"
-        ]
+        ],
+        "note": "JupyterLab plots a saved copy of the readings kept in Grist."
       }
     },
     {
@@ -530,8 +519,8 @@
         "side": "left"
       },
       "popup": {
-        "title": "Sorrel drafts the supplier enquiry",
-        "body": "A sensor board has failed. Gabor messages Sorrel the part name, and Sorrel drafts a supplier note on the Core’s local model. Gabor reads it and sends it himself.",
+        "title": "The agent drafts a supplier enquiry",
+        "body": "A sensor board fails. Gabor supplies its part name for the agent’s draft using his chosen local model. He reads and sends the supplier note himself.",
         "chips": [
           "Hermes"
         ],
@@ -650,7 +639,7 @@
       },
       "popup": {
         "title": "Bence finds the winning goal",
-        "body": "Bence copies the tournament pictures to a folder on the Core. In PhotoPrism he finds the frame where the ball just crosses the line.",
+        "body": "Bence adds tournament pictures to PhotoPrism’s library folder on the Core and indexes them. He browses for the frame where the ball crosses the line.",
         "chips": [
           "PhotoPrism",
           "alternative to Google Photos"
@@ -749,7 +738,7 @@
         ]
       },
       "service": "chatgpt",
-      "capability": "Ask a local model about your own documents.",
+      "capability": "Ask a chosen local model about documents you supply.",
       "anchor": {
         "role": "bookshelf",
         "room": "bedroom",
@@ -767,11 +756,12 @@
       },
       "popup": {
         "title": "Two ways to solve a ratio",
-        "body": "Reka works out a ratio on paper. Eszter asks a local model in AnythingLLM for another method using the lesson notes. They compare answers.",
+        "body": "Reka works out the ratio on paper. Eszter attaches lesson notes in AnythingLLM and asks her chosen local model for another method. They compare answers.",
         "chips": [
           "AnythingLLM",
           "alternative to ChatGPT"
-        ]
+        ],
+        "note": "The chat model and document-processing providers are chosen separately."
       }
     },
     {
@@ -833,7 +823,7 @@
       },
       "popup": {
         "title": "Reka reads her grandmother’s card",
-        "body": "A card from Reka’s grandmother leans by the range, with a German line Reka cannot place. LibreTranslate translates it on the Core, and Reka writes her reply by hand.",
+        "body": "Reka types a German line from her grandmother’s card into LibreTranslate on the Core. She checks the translation, then writes her reply by hand.",
         "chips": [
           "LibreTranslate",
           "alternative to Google Translate"
@@ -886,7 +876,7 @@
         ]
       },
       "service": "google-home",
-      "capability": "control and automate your smart home from one place, locally",
+      "capability": "Control compatible smart-home devices through configured integrations.",
       "anchor": {
         "role": "garden"
       },
@@ -896,7 +886,7 @@
       },
       "popup": {
         "title": "A welcome for the cousins",
-        "body": "Bence wants the fountain running when his cousins arrive. He sets up a Home Assistant scene so one tap starts the fountain and lights the hall lantern.",
+        "body": "Bence wants to welcome his cousins. With compatible devices connected, he saves a Home Assistant scene for the fountain and hall lantern, ready for one tap.",
         "chips": [
           "Home Assistant",
           "alternative to Google Home"
@@ -925,20 +915,20 @@
     }
   ],
   "closing": {
-    "body": "Keep your family’s plans, code and books on a Companion Core at home. Browse the Companion Hub store and choose your first apps.",
+    "body": "Your plans, code and books can live on Companion Core. Explore it for your family’s next project.",
     "cta": {
       "label": "See Companion Core",
       "url": "https://ci.computer/core"
     }
   },
   "notes": [
-    "No beat uses an app without a QA screenshot (Code Server, Ollama, Calibre-Web and Mealie left out), so reviewed.json needs no kovacs entry. The household suite is LibreOffice, one suite per household.",
-    "The house has no desk, only the Core shelf. Gabor works at the Games Den trestle table, the counter with two stools and the fireplace; the text never says desk.",
+    "These are catalogue-supported family use cases. Tour captures show captions and house props; available QA or sample screens do not verify the narrated workflows. LibreOffice is the household’s document suite.",
+    "The house has no desk. The Core sits on the Salon shelf; Gabor works at the Games Den table and counter. The fireplace provides context for his supplier note.",
     "In the resolver the Salon, Games Den and TV Room are living rooms by area: room living nth 0 is the Salon, nth 2 the TV Room. Couch nth 0 and 1 are the Salon sofas, nth 2 the sectional.",
     "bed nth 2 with room bedroom is the West Bedroom canopy bed. The garden role resolves to the forecourt fountain, so the garden beat stands at the front after the kitchen.",
-    "Both agents run Hermes: the chat note rides on ftue-hello, salon-draft and den-sorrel. The only Companion Memory mention is in salon-draft. In every agent beat the person reads and sends.",
-    "Steam Headless: Valve account named, no frame rate, no title, home network only. west-homework compares with ChatGPT; the text names a model on the Core and never a cloud key.",
-    "Pi-hole covers only devices that use it for DNS, one household instance set up by Gabor. Home Assistant needs no cloud account of its own; the fountain pump and hall lantern sit on network devices.",
-    "west-reading carries the BookLore cloud-link note (covers and details come from outside). salon-dns carries the privacy topic."
+    "Both agents run Hermes. Eszter supplies her dates; Companion Memory is used only when she connects it. Local model and memory configuration still need verification. Both adults review and send their own drafts.",
+    "Steam Headless retains the Valve account and graphics caveat for home-network use. AnythingLLM receives Eszter’s supplied lesson notes; chat and document-processing providers still need verification.",
+    "Pi-hole filters only devices using its DNS. The welcome scene assumes compatible pump and hall-light connections; device setup remains unverified. Home Assistant’s account note does not describe connected devices.",
+    "Room vignettes span separate days. BookLore retains its metadata internet note; PhotoPrism indexes the library pictures. Grist stores readings and JupyterLab plots a saved copy. Derived media must retain these scopes."
   ]
 }

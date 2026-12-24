@@ -1,0 +1,4 @@
+# A pair of turned levers on their roses, either side of a 46 mm leaf; the spindle is the origin, the levers point to -X. Metres.
+units("m")
+def lever(sy) = union([revolve([(0,0),(.026,0),(.026,.004),(.023,.0075),(.012,.009),(.0095,.014),(.0085,.040),(.0085,.052),(0,.054)], segs=32) | rot(sy*-90,0,0) | move(0, sy*.023, 0), tube(bezier([(0, sy*.067, 0),(-.025, sy*.073, 0),(-.070, sy*.070, .002),(-.118, sy*.064, -.004)], segs=14), r=.0080), sphere(.0082, segs=16, rings=8, at=(-.118, sy*.064, -.004))])
+metal = union([lever(1), lever(-1)]) | smooth(angle=50)

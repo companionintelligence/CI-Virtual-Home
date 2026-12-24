@@ -17,24 +17,18 @@ Script source `content/families-retired/oyelaran-brandt.json`
 
 - **Work** freelance bookkeeper for eight clients
 
-**Tamar** · Hermes
+**Agent** · Hermes
 
 - **Job** Drafts monthly client summaries from the notes Folake texts it.
-- **[Trait 1](../shared.md#organised-44a9f14d)** organised
-- **[Trait 2](../shared.md#precise-704a1142)** precise
-- **[Trait 3](../shared.md#calm-2b4b2ead)** calm
 - **Limits** Drafts only. Folake sends every summary.
 
 ### Tobias · 43 · parent
 
 - **Work** secondary-school teacher
 
-**Fenn** · OpenClaw
+**Agent** · OpenClaw
 
 - **Job** Opens Vikunja in its own browser and files the term's marking tasks.
-- **[Trait 1](../shared.md#dry-b755cb24)** dry
-- **[Trait 2](../shared.md#calm-2b4b2ead)** calm
-- **[Trait 3](../shared.md#wry-bd01051d)** wry
 - **Limits** Adds tasks Tobias names. He ticks them off.
 
 ### Bayo · 10 · child
@@ -103,7 +97,7 @@ Script source `content/families-retired/oyelaran-brandt.json`
 - **Headline** Tamar says hello
 - **Caption** Folake messages the agent she named Tamar. Tamar answers, and the Core is running.
 - **[Note](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
-- **Dialogue · Tamar** Hello, Folake. Tamar here. Where shall we start?
+- **Dialogue · Agent** Hello, Folake. Tamar here. Where shall we start?
 
 ### Chapter 2
 
@@ -199,7 +193,7 @@ Script source `content/families-retired/oyelaran-brandt.json`
 - **Caption** Tobias reads out the term's marking deadlines. Fenn opens Vikunja in its own browser and adds each one. Tobias ticks them off himself.
 - **[Chip 1](../shared.md#vikunja-7359a444)** Vikunja
 - **[Chip 2](../shared.md#replaces-todoist-9f91d5c0)** replaces Todoist
-- **Dialogue · Fenn** Tasks added. Please check the list.
+- **Dialogue · Agent** Tasks added. Please check the list.
 
 ### Chapter 6
 
@@ -220,7 +214,7 @@ Script source `content/families-retired/oyelaran-brandt.json`
 
 - **Headline** Tamar drafts the month's summary
 - **Caption** Folake texts Tamar her notes on a client's month. Tamar drafts the summary from the context Folake connected to Companion Memory. Folake reads it and sends it herself.
-- **[Dialogue · Tamar](../shared.md#draft-ready-please-read-it-before-you-6f7c850f)** Draft ready. Please read it before you send it.
+- **[Dialogue · Agent](../shared.md#draft-ready-please-read-it-before-you-6f7c850f)** Draft ready. Please read it before you send it.
 
 #### 18 · Folake
 

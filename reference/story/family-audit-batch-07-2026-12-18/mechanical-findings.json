@@ -1,0 +1,48 @@
+[
+  {
+    "family": "mbatha",
+    "legacyAgentIdentities": 2,
+    "stopsContainingAgentNames": [
+      "ftue-hello",
+      "lib-late",
+      "green-courier"
+    ]
+  },
+  {
+    "family": "tehrani",
+    "legacyAgentIdentities": 2,
+    "stopsContainingAgentNames": [
+      "ftue-hello",
+      "nook-vault",
+      "living-invoice"
+    ]
+  },
+  {
+    "family": "steyn",
+    "legacyAgentIdentities": 2,
+    "stopsContainingAgentNames": [
+      "ftue-hello",
+      "dining-draft",
+      "alcove-tracker"
+    ]
+  },
+  {
+    "family": "voss",
+    "legacyAgentIdentities": 2,
+    "stopsContainingAgentNames": [
+      "ftue-hello",
+      "kitchen-draft",
+      "nook-order"
+    ]
+  },
+  {
+    "family": "penhallow",
+    "legacyAgentIdentities": 2,
+    "stopsContainingAgentNames": [
+      "ftue-hello",
+      "study-summary",
+      "study-folders",
+      "kitchen-text"
+    ]
+  }
+]

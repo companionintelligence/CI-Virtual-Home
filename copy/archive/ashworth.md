@@ -17,12 +17,9 @@ Script source `content/families-retired/ashworth.json`
 
 - **Work** painter and printmaker
 
-**Alma** · Hermes
+**Agent** · Hermes
 
 - **Job** Drafts print descriptions and replies to card orders from what Hester texts it.
-- **[Trait 1](../shared.md#gentle-dca13388)** gentle
-- **[Trait 2](../shared.md#patient-2295ff7a)** patient
-- **[Trait 3](../shared.md#warm-0f0aa408)** warm
 - **Limits** Drafts only. Hester sends every reply.
 
 ### Anika · 11 · visitor
@@ -91,7 +88,7 @@ Script source `content/families-retired/ashworth.json`
 - **Headline** Alma says hello
 - **Caption** Hester texts the agent she named Alma. Alma answers, and the Core is running.
 - **[Note](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
-- **Dialogue · Alma** Hello, Hester. I am Alma. Shall we begin with the paintings?
+- **Dialogue · Agent** Hello, Hester. I am Alma. Shall we begin with the paintings?
 
 ### Chapter 2
 
@@ -185,7 +182,7 @@ Script source `content/families-retired/ashworth.json`
 
 - **Headline** Alma drafts the reply
 - **Caption** A buyer asks about a print. Hester texts Alma, who drafts a reply from the catalog notes in Companion Memory (beta). Hester sends it herself.
-- **Dialogue · Alma** This is only a draft. The reply is yours to send.
+- **Dialogue · Agent** This is only a draft. The reply is yours to send.
 
 #### 16 · Rohan
 

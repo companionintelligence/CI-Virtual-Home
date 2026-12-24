@@ -1,0 +1,113 @@
+{
+  "family": "voss",
+  "resolutions": [
+    {
+      "id": "voss-01",
+      "status": "Resolved in copy",
+      "change": "Removed both agent names and personality fields, self-naming, profile references and naming instructions. Human and product names remain.",
+      "evidence": [
+        "content/families/voss.json: members; beats.ftue-hello; beats.kitchen-draft; beats.nook-order; notes"
+      ]
+    },
+    {
+      "id": "voss-02",
+      "status": "Resolved in copy",
+      "change": "Takumi supplies filename/part-number pairs. The agent proposes a naming plan; Takumi approves it, applies the names himself and checks each mapping.",
+      "evidence": [
+        "content/families/voss.json: members.takumi; beats.nook-order"
+      ]
+    },
+    {
+      "id": "voss-03",
+      "status": "Resolved in copy",
+      "change": "Anouk records practice-exam topics as Habitica To-Dos, checks completed study and reviews her game progress. Profile/day wording agrees.",
+      "evidence": [
+        "content/families/voss.json: members.anouk; family.day; beats.room-quests"
+      ]
+    },
+    {
+      "id": "voss-04",
+      "status": "Resolved in copy",
+      "change": "Nextcloud access is scoped to its own users and folder permissions. Esperanza connects only the chosen client folder and checks summaries against originals; chat disclosure remains.",
+      "evidence": [
+        "content/families/voss.json: beats.office-folders; beats.kitchen-draft"
+      ]
+    },
+    {
+      "id": "voss-05",
+      "status": "Resolved in copy",
+      "change": "The sisters open the shared slides through a configured document host and review their talk together. File sharing and host setup remain verification tasks.",
+      "evidence": [
+        "content/families/voss.json: beats.yara-slides"
+      ]
+    },
+    {
+      "id": "voss-06",
+      "status": "Resolved in copy",
+      "change": "Kept Yara arranging essay notes; the note now scopes tldraw licensing to the deployed hostname and build. No universal paid requirement is claimed.",
+      "evidence": [
+        "content/families/voss.json: beats.yara-essay"
+      ]
+    },
+    {
+      "id": "voss-07",
+      "status": "Resolved in copy",
+      "change": "Kept the character-description workflow and Anouk redrawing her favorite result. Added compatible GPU/model/workflow requirements without speed or quality promises.",
+      "evidence": [
+        "content/families/voss.json: beats.living-playlist"
+      ]
+    },
+    {
+      "id": "voss-08",
+      "status": "Resolved in copy",
+      "change": "Yara imports a compatible ebook file she can use for book club. No automatic transfer from prior purchases or file-conversion workflow is promised; external metadata note remains.",
+      "evidence": [
+        "content/families/voss.json: beats.terrace-read"
+      ]
+    },
+    {
+      "id": "voss-09",
+      "status": "Resolved in copy",
+      "change": "Closing invites exploring Companion Core for practice, shop and schoolwork, matching its existing button and destination.",
+      "evidence": [
+        "content/families/voss.json: closing"
+      ]
+    },
+    {
+      "id": "B7-SH-01",
+      "status": "Resolved in copy",
+      "change": "Removed digital names and personas from profiles, dialogue, captions and detail records while preserving attribution and operational limits.",
+      "evidence": [
+        "content/families/voss.json: members; beats; notes"
+      ]
+    },
+    {
+      "id": "B7-SH-02",
+      "status": "Resolved in copy",
+      "change": "Clarified supplied inputs, reviewed outputs, app permissions, imports, document-host connection and configured model/device setup.",
+      "evidence": [
+        "content/families/voss.json: beats; members"
+      ]
+    },
+    {
+      "id": "B7-SH-03",
+      "status": "Resolved in copy",
+      "change": "Aligned the Core invitation with the existing See Companion Core label and URL.",
+      "evidence": [
+        "content/families/voss.json: closing"
+      ]
+    },
+    {
+      "id": "B7-SH-04",
+      "status": "Resolved in copy",
+      "change": "Tour source drives refreshed scene/ad/film scripts. Desktop/mobile captures retain all 22 existing More panels; they establish text expansion only. Hidden steps/fact were reviewed.",
+      "evidence": [
+        "content/families/voss.json: beats; capture-coverage.json; verification.json"
+      ]
+    }
+  ],
+  "notes": [
+    "Nextcloud users/sharing, connected document host and shared-file permissions, tldraw deployment licence, compatible GPU/model/workflow, ebook import, agent/model access, storage and notification routes remain setup verification tasks.",
+    "Existing apps, cast, routes, camera metadata, popup kinds, detail presence/step counts and CTA are retained. New exports and stills do not establish new video/audio masters or app execution."
+  ]
+}

@@ -1,0 +1,6 @@
+# Media console 1.52 x 0.44 x 0.51 m: two slatted doors either side of an open bay, splayed legs. The set and player stay. Metres.
+units("m")
+F = -.220
+wood = union([box(1.52, .44, .026, at=(0,0,.497)) | bevel(all, .008, segs=3), box(1.50, .42, .024, at=(0,0,.134)) | bevel(all, .006, segs=2), box(1.46, .012, .34, at=(0,.200,.315))] + [box(.022, .41, .34, at=(x,0,.315)) | bevel(all,.003,segs=1) for x in [-.739,-.300,.300,.739]] + [box(.58, .34, .016, at=(0,.02,.320)) | bevel(all,.003,segs=1)]) | smooth(angle=32)
+wood_front = union([box(.0125, .016, .318, at=(-.7195+i*.0193, F+.022, .315)) | bevel(vertical, .004, segs=2) for i in range(22)] + [box(.0125, .016, .318, at=(.3145+i*.0193, F+.022, .315)) | bevel(vertical, .004, segs=2) for i in range(22)] + [box(.41, .008, .324, at=(sx*.5195, F+.032, .315)) for sx in [-1,1]]) | smooth(angle=32)
+metal = union([cone(.010, .017, .122, segs=20) | rot(sy*-7,sx*-7,0) | move(sx*.655, sy*.135, .061) for (sx,sy) in [(-1,-1),(1,-1),(-1,1),(1,1)]]) | smooth(angle=45)

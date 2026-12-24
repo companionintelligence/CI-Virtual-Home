@@ -33,7 +33,7 @@ export function userStrings(story: Story): Str[] {
     S(`member ${m.id}.name`, m.name); S(`member ${m.id}.work`, m.work); S(`member ${m.id}.profile`, m.profile?.bio);
     if (m.companion) {
       S(`member ${m.id}.companion.name`, m.companion.name); S(`member ${m.id}.companion.job`, m.companion.job);
-      S(`member ${m.id}.companion.personality`, m.companion.personality.join(', ')); S(`member ${m.id}.companion.limits`, m.companion.limits);
+      S(`member ${m.id}.companion.personality`, m.companion.personality?.join(', ')); S(`member ${m.id}.companion.limits`, m.companion.limits);
     }
   });
   story.beats.forEach((b) => {

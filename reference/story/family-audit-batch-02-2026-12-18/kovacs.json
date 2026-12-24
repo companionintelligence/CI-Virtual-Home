@@ -1,0 +1,608 @@
+{
+  "family": "kovacs",
+  "home": "Mediterranean Villa",
+  "sourceHome": "mediterranean",
+  "overview": "The 24-stop spatial tour largely suits this affectionate household: Eszter's organisational skills support home administration, Gabor's engineering supports a weather-station hobby, and both teenagers have school, creative, leisure and family responsibilities. The supplied desktop/mobile images support the principal room and furniture references. Required copy corrections concern named agent personas, a card asserted beside the range but absent from the captured view, and an inherited QA assurance that overstates current functional evidence. Memory, document ingestion and connected-device operation remain configuration questions. The ten supplied scene variants and four character ads were reviewed independently of their generated ready statuses.",
+  "strengths": [
+    "The first-run tasks are shared across parents and teenagers; budgeting together, replaying Reka's concert and welcoming cousins establish a loving family.",
+    "Gabor's Forgejo issues, sensor readings and supplier correspondence fit an embedded software engineer. Grist and JupyterLab are credible tools for his hobby despite their broader professional audiences.",
+    "Eszter's home paperwork and scheduling are plausible uses of a school business manager's skills. The source does not import school personnel, pupil or employer records into the household story.",
+    "Bence's games, photographs and meal planning, and Reka's history, drama and mathematics, give the teenagers interests beyond their archetype labels.",
+    "Human review and sending remain explicit in both adults' agent drafts. The homework scene starts with Reka's own paper solution and ends with a comparison.",
+    "The inspected images show the delivery-route piano, Salon Core shelf and sofas, Games Den table/counter/fireplace, TV and sectional, West Bedroom bookshelf/canopy bed, kitchen fittings and forecourt fountain. These are usable settings for illustrative stories.",
+    "The chronology can be kept: after-school gaming and Saturday writing are separate vignettes in a room tour; Thursday/Friday are future meal plans. The recorded concert and current class play need not be the same event.",
+    "Comparisons use existing mappings and are mostly appropriately narrow: documents, repository hosting, DNS filtering, owned media and personal budgeting. No invented savings are needed."
+  ],
+  "sources": [
+    {
+      "label": "CI-Hermes: Memory setup, inference and messaging architecture",
+      "url": "https://github.com/companionintelligence/CI-Hermes",
+      "verifies": "Documents authenticated Memory-provider setup, configured inference and a separate messaging gateway. Supports the intended workflow; does not prove this household's credentials, chosen model, imported dates or per-user setup."
+    },
+    {
+      "label": "AnythingLLM: using documents",
+      "url": "https://docs.anythingllm.com/chatting-with-documents/introduction",
+      "verifies": "Documents must be attached to a chat or embedded in a workspace. Supports lesson-note questions; does not establish that this scene's notes were supplied or that the generated mathematics is correct."
+    },
+    {
+      "label": "AnythingLLM: embedder configuration",
+      "url": "https://docs.anythingllm.com/setup/embedder-configuration/overview",
+      "verifies": "Embedding is configured separately from chat models, with local and cloud options. A local chat model alone does not certify a fully local document-processing path."
+    },
+    {
+      "label": "Home Assistant: scenes",
+      "url": "https://www.home-assistant.io/docs/scene/",
+      "verifies": "A scene applies chosen entity states together when activated. One tap is appropriate; the docs do not establish compatible pump/light entities, their integration's cloud requirements or control of this rendered fountain."
+    },
+    {
+      "label": "Steam Headless: upstream features",
+      "url": "https://github.com/Steam-Headless/docker-steam-headless",
+      "verifies": "Supports browser access to a streamed desktop with audio and GPU support. Does not certify this Core's graphics configuration, TV browser, game compatibility or performance."
+    },
+    {
+      "label": "PhotoPrism: indexing originals",
+      "url": "https://docs.photoprism.app/user-guide/library/originals/",
+      "verifies": "The originals directory must be configured and indexed; manual indexing is available, and automatic paths depend on configuration or ingestion method. Copying pictures to an arbitrary Core folder is insufficient."
+    },
+    {
+      "label": "LibreTranslate: self-hosted translation",
+      "url": "https://docs.libretranslate.com/",
+      "verifies": "Supports self-hosted text translation and distinguishes it from the managed API. Does not establish OCR of a handwritten card or this installation's downloaded language models."
+    }
+  ],
+  "findings": [
+    {
+      "id": "kovacs-01",
+      "priority": "P1",
+      "location": "Member companion profiles; ftue-hello dialogue; salon-draft; den-sorrel; scene variants 07 and 09; selected film",
+      "issue": "Confirmed editorial mismatch: the source retains Basil and Sorrel plus personality arrays. The greeting explicitly says the agent was named and identifies itself by that name. This is not merely dormant metadata: supplied frame 06 visibly prints the name in its title/body despite the generic 'with the agent' badge; variants 07/09 inherit the other named copy.",
+      "recommendation": "In a later copy pass remove agent name/personality fields and personal naming from titles, bodies and greeting dialogue. Use 'the agent' for its role and Hermes for the software product. Preserve functional jobs, voices, memory settings, human approval and existing route/member IDs, including den-sorrel.",
+      "evidence": [
+        "content/families/kovacs.json:27",
+        "content/families/kovacs.json:49",
+        "content/families/kovacs.json:268",
+        "content/families/kovacs.json:274",
+        "content/families/kovacs.json:411",
+        "content/families/kovacs.json:533",
+        "assets/story/popup.ts:319",
+        "assets/story/film/index.ts:94",
+        "/tmp/ci-family-audit-batch-02-scenes.json:1",
+        "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/screenshots/kovacs/06-desktop.jpg"
+      ]
+    },
+    {
+      "id": "kovacs-02",
+      "priority": "P2",
+      "location": "salon-draft; den-sorrel; local-model and Companion Memory context in variants 07/09",
+      "issue": "Verify setup, not a confirmed unsupported feature: the catalogue and upstream support the intended Hermes workflow. Neither captions nor tour captures establish Eszter's authorised date source, working Memory connection or the selected model. The short installation vignette is selective and does not itself prove these later connections.",
+      "recommendation": "Describe Eszter deliberately supplying the relevant dates. Retain Memory retrieval only as a configured example, pending installation evidence. Preserve the external-chat note and both adults' read-and-send actions; do not extend 'local model' into an absolute privacy claim.",
+      "evidence": [
+        "content/families/kovacs.json:237",
+        "content/families/kovacs.json:411",
+        "content/families/kovacs.json:415",
+        "content/families/kovacs.json:534",
+        "content/story/catalog-apps.json:393",
+        "content/story/catalog-apps.json:452",
+        "content/story/catalog-apps.json:456",
+        "content/story/catalog-apps.json:460",
+        "/tmp/ci-family-audit-batch-02-scenes.json:1"
+      ]
+    },
+    {
+      "id": "kovacs-03",
+      "priority": "P2",
+      "location": "kitchen-card",
+      "issue": "Confirmed visual mismatch: the caption places a card leaning by the range. Full desktop frame 21 shows the hob, pot, adjacent counters and food props without that card; the mobile frame shows the oven. The house's kitchen item list also contains no card. Translation input is unstated, so the scene should not imply that LibreTranslate reads the physical handwriting.",
+      "recommendation": "Keep the grandmother's card as story material without asserting its visible position. Say Reka types its German line into LibreTranslate on the Core, then writes her reply by hand. Preserve the existing range anchor; add no prop, OCR step or inferred nationality/family biography.",
+      "evidence": [
+        "content/families/kovacs.json:835",
+        "content/families/kovacs.json:836",
+        "content/families/kovacs.json:841",
+        "content/houses/mediterranean.json:1616",
+        "content/story/catalog-apps.json:8125",
+        "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/screenshots/kovacs/21-desktop.jpg",
+        "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/screenshots/kovacs/21-mobile.jpg",
+        "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/screenshots/kovacs/frames.json:1617"
+      ]
+    },
+    {
+      "id": "kovacs-04",
+      "priority": "P2",
+      "location": "garden-fountain and its Home Assistant note",
+      "issue": "Verify device setup: applying pump/light states with one scene is a valid Home Assistant task. The source note asserts network devices without configuration evidence. Full frame 23 already depicts flowing water; caption navigation does not start it or light the hall. Home Assistant needing no cloud account does not establish every attached device's connectivity.",
+      "recommendation": "Make the example conditional on a compatible pump switch and hall light already connected to Home Assistant. Keep Bence's manual one-tap welcome, and scope the account note to Home Assistant itself. Describe the fountain as the setting, without claiming the viewer controls the rendered water or that all integrations operate locally.",
+      "evidence": [
+        "content/families/kovacs.json:899",
+        "content/families/kovacs.json:904",
+        "content/families/kovacs.json:941",
+        "content/houses/mediterranean.json:557",
+        "content/houses/mediterranean.json:3982",
+        "content/houses/mediterranean.plan.json:1",
+        "content/story/catalog-apps.json:1307",
+        "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/screenshots/kovacs/23-desktop.jpg",
+        "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/screenshots/kovacs/frames.json:1779"
+      ]
+    },
+    {
+      "id": "kovacs-05",
+      "priority": "P3",
+      "location": "tv-photos",
+      "issue": "Small workflow gap: Bence copies tournament pictures to 'a folder on the Core' and immediately finds them in PhotoPrism. The folder's inclusion in the indexed library is unspecified. Nothing here establishes automatic recognition of the winning goal; the present human browsing task is sensible.",
+      "recommendation": "Name the PhotoPrism library folder and indexing step, then have Bence browse the tournament pictures to choose the frame. Keep this a photo task, without automatic goal detection or an invented backup/sharing integration.",
+      "evidence": [
+        "content/families/kovacs.json:641",
+        "content/families/kovacs.json:653",
+        "content/story/catalog-apps.json:1023",
+        "content/story/app-media.json:1192",
+        "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/contact-sheets/kovacs-desktop.jpg",
+        "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/contact-sheets/kovacs-mobile.jpg"
+      ]
+    },
+    {
+      "id": "kovacs-06",
+      "priority": "P3",
+      "location": "den-notebook; derived scene variant 08",
+      "issue": "The full tour correctly identifies both Grist and JupyterLab, confirmed in full frame 12. Variant 08 narrates JupyterLab's plotting but its supplied chip list names only Grist and the Airtable comparison. The source also leaves the readings' handoff implicit; it does not prove an automatic connection between the apps.",
+      "recommendation": "Retain both existing tools and identify JupyterLab alongside Grist in the later cut's copy/chips. If clarifying the workflow, say Gabor loads a saved copy of the week's readings into JupyterLab. Keep the Airtable comparison attached to Grist's table/database task.",
+      "evidence": [
+        "content/families/kovacs.json:475",
+        "content/families/kovacs.json:497",
+        "content/story/catalog-apps.json:4719",
+        "content/story/catalog-apps.json:7104",
+        "scripts/film/ads-lib.mts:166",
+        "assets/story/film/cut/plan.ts:207",
+        "/tmp/ci-family-audit-batch-02-scenes.json:1",
+        "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/screenshots/kovacs/12-desktop.jpg"
+      ]
+    },
+    {
+      "id": "kovacs-07",
+      "priority": "P2",
+      "location": "west-homework",
+      "issue": "Verify setup: the parent-guided comparison is appropriate, and the story explicitly chooses a local model. 'Using the lesson notes' still needs an input path. AnythingLLM's document intake and optional embedding provider are separate configuration choices; the bookshelf image and an empty-chat QA screenshot do not demonstrate retrieval or local document processing.",
+      "recommendation": "Add that Eszter supplies the relevant lesson notes to the chat, retaining Reka's paper attempt and their comparison. Verify the installed model and any document-processing providers before stronger local-data claims. Do not imply automatic access to BookLore, Obsidian or the physical books.",
+      "evidence": [
+        "content/families/kovacs.json:752",
+        "content/families/kovacs.json:770",
+        "content/story/catalog-apps.json:7417",
+        "content/story/catalog-apps.json:7427",
+        "content/story/app-media.json:59",
+        "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/contact-sheets/kovacs-desktop.jpg",
+        "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/contact-sheets/kovacs-mobile.jpg"
+      ]
+    },
+    {
+      "id": "kovacs-08",
+      "priority": "P2",
+      "location": "Internal source notes and QA/provenance assertions across the tour, videos and ads",
+      "issue": "Inherited provenance overstatement, not rendered narration: note 935 says every used app has a QA screenshot and therefore no Kovacs review entry is needed. The approved media manifest has shot:null for numerous used apps and rejects Paperless's login wall, Steam Headless's blank page and BookLore's setup form, among others. Accepted Forgejo/Grist/LibreOffice/Home Assistant images are home, welcome or start pages. These establish limited screen evidence, not the narrated workflows. Earlier QA files may exist; neither their existence nor the new tour captures certifies app operation.",
+      "recommendation": "Replace the internal blanket QA assertion in a later editorial pass with the actual distinction: catalog-supported fictional use cases, available app media and current tour UI captures. Keep recorded-workflow or integration claims contingent on separate evidence. Do not require new app tests to complete this copy audit.",
+      "evidence": [
+        "content/families/kovacs.json:935",
+        "content/story/catalog-apps.json:467",
+        "content/story/app-media.json:564",
+        "content/story/app-media.json:626",
+        "content/story/app-media.json:852",
+        "content/story/app-media.json:4021",
+        "content/story/app-media.json:4459",
+        "content/story/app-media.json:4567",
+        "assets/story/runtime.ts:85",
+        "assets/story/app-stories.ts:68",
+        "/home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/screenshots/kovacs/frames.json:1"
+      ]
+    }
+  ],
+  "stops": [
+    {
+      "id": "ftue-delivery",
+      "verdict": "Keep",
+      "characterFit": "Bence and Reka can share carrying the small Core into their family home.",
+      "appFit": "Arrival/setup story; no third-party capability claim.",
+      "sceneFit": "Full desktop frame 01 shows the piano beside the route into the Salon; mobile sheet shows the interior route.",
+      "issue": "No editorial contradiction. The narrated family action is illustrative.",
+      "recommendation": "Keep the joint delivery and piano landmark.",
+      "findings": []
+    },
+    {
+      "id": "ftue-unbox",
+      "verdict": "Keep",
+      "characterFit": "Reka reading while Gabor lifts the device is a credible shared task.",
+      "appFit": "Authored setup contents, not evidence of an app running.",
+      "sceneFit": "Both contact sheets show the Core on its Salon shelf.",
+      "issue": "No copy mismatch requiring a rewrite; the guide and packaging actions are narrated.",
+      "recommendation": "Keep the short family exchange without presenting the illustration as packaging verification.",
+      "findings": []
+    },
+    {
+      "id": "ftue-plug-in",
+      "verdict": "Keep",
+      "characterFit": "Gabor and Bence cooperate on a simple setup action.",
+      "appFit": "Power-on precedes the authored Wi-Fi instructions.",
+      "sceneFit": "Core and power emphasis match the shelf images.",
+      "issue": "No editorial contradiction; screenshots do not test actual network setup.",
+      "recommendation": "Keep the sequence.",
+      "findings": []
+    },
+    {
+      "id": "ftue-join",
+      "verdict": "Keep",
+      "characterFit": "Eszter operates her own phone.",
+      "appFit": "The three authored steps put joining the Core before choosing home Wi-Fi.",
+      "sceneFit": "Core shelf and explanatory phone card provide the context.",
+      "issue": "This is a UI instruction example, not a live phone settings session.",
+      "recommendation": "Keep the existing step order and explicit home-network choice.",
+      "findings": []
+    },
+    {
+      "id": "ftue-pick",
+      "verdict": "Keep",
+      "characterFit": "Eszter's planning skills suit choosing a family planner and document suite.",
+      "appFit": "Hermes, Yuvomi and LibreOffice have distinct functions; no second office suite is introduced.",
+      "sceneFit": "The Hub phone card and Core illustration are appropriate setup context.",
+      "issue": "Selective first-app setup does not certify every later configuration.",
+      "recommendation": "Keep the three products and installation internet note.",
+      "findings": []
+    },
+    {
+      "id": "ftue-hello",
+      "verdict": "Revise",
+      "characterFit": "Eszter trying the agent before asking it to draft is coherent.",
+      "appFit": "A greeting is a modest Hermes example; the chat-service note is useful.",
+      "sceneFit": "Full frame 06 visibly retains the personal name despite the generic agent badge.",
+      "issue": "Personal naming appears in the title, body and authored agent line.",
+      "recommendation": "Use a first-message greeting from 'the agent'; retain Hermes as the product and the external-channel note.",
+      "findings": [
+        "kovacs-01"
+      ]
+    },
+    {
+      "id": "salon-warranty",
+      "verdict": "Keep",
+      "characterFit": "Retrieving a home-maintenance invoice suits Eszter's organisational skills.",
+      "appFit": "Searching an archived scan is a sound Paperless-ngx use; Evernote comparison is for document retrieval.",
+      "sceneFit": "Frame 07 shows the Core shelf. The house has a rear pool; this stop need not show the pump.",
+      "issue": "No story contradiction. Neither invoice retrieval nor a pump diagnosis is demonstrated on screen.",
+      "recommendation": "Keep the installer-invoice search and avoid implying automatic repair or supplier contact.",
+      "findings": []
+    },
+    {
+      "id": "salon-dns",
+      "verdict": "Keep",
+      "characterFit": "A weather forum fits Gabor's sensor interest.",
+      "appFit": "The body correctly limits Pi-hole to listed domains and devices using its DNS.",
+      "sceneFit": "The supplied views show the Salon sofa; tablet browsing is narrated.",
+      "issue": "No blanket ad-removal, parental-control or no-tracking claim is made.",
+      "recommendation": "Keep 'fewer' and the DNS condition; preserve the existing privacy label and task-specific NextDNS comparison.",
+      "findings": []
+    },
+    {
+      "id": "salon-docs",
+      "verdict": "Keep",
+      "characterFit": "Half-term scheduling fits Eszter as a parent and organiser without inventing employer work.",
+      "appFit": "A browser-packaged office suite saving a schedule is consistent with the catalogued LibreOffice use.",
+      "sceneFit": "Both sheets show the named sofa; no document-editing display is demonstrated.",
+      "issue": "No editorial contradiction or promise of full Microsoft Office parity.",
+      "recommendation": "Keep the household scheduling example and existing suite comparison.",
+      "findings": []
+    },
+    {
+      "id": "salon-draft",
+      "verdict": "Revise",
+      "characterFit": "Eszter reviewing a household quote and sending her own reply is plausible.",
+      "appFit": "Drafting fits Hermes; Memory access remains a configured example.",
+      "sceneFit": "Salon context is visible; the room is not a live correspondence interface.",
+      "issue": "Named persona persists, and the date-retrieval setup remains unverified.",
+      "recommendation": "Use 'the agent', identify dates Eszter deliberately supplies, and preserve her final read/send decision.",
+      "findings": [
+        "kovacs-01",
+        "kovacs-02"
+      ]
+    },
+    {
+      "id": "den-repos",
+      "verdict": "Keep",
+      "characterFit": "An embedded engineer maintaining weather-station code is a strong match.",
+      "appFit": "Issues and merging code fit Forgejo; the source promises no CI runner or automatic deployment.",
+      "sceneFit": "Full frame 11 shows the Games Den trestle table and chairs, not a fabricated desk.",
+      "issue": "No confirmed contradiction. Logging and merging are fictional human actions; a merge is not proof that a physical sensor was repaired.",
+      "recommendation": "Keep the repository example. Treat the later drifting sensor as another maintenance observation unless a future copy pass explicitly connects the faults.",
+      "findings": []
+    },
+    {
+      "id": "den-notebook",
+      "verdict": "Keep",
+      "characterFit": "Comparing rooftop readings and plotting a week of data suits Gabor's engineering hobby.",
+      "appFit": "Grist stores the readings; JupyterLab handles the notebook plot. Their purposes are sensibly separate.",
+      "sceneFit": "Full frame 12 shows the counter/stools and both app chips; no plot or rooftop sensor is rendered.",
+      "issue": "The full-tour pairing is sound; variant 08 drops the secondary app label, and data transfer is implicit.",
+      "recommendation": "Keep the two-tool example; clarify a saved-data handoff if editing and restore JupyterLab identification in cut 08.",
+      "findings": [
+        "kovacs-06"
+      ]
+    },
+    {
+      "id": "den-sorrel",
+      "verdict": "Revise",
+      "characterFit": "Gabor providing a failed board's part name and reviewing a supplier note fits his role.",
+      "appFit": "Agent-assisted drafting is plausible; no purchasing or sending automation is claimed.",
+      "sceneFit": "Both sheets show the Games Den fireplace; it is conversational context, not an app terminal.",
+      "issue": "Personal agent name/persona remains; selected-model setup is unverified.",
+      "recommendation": "Refer to the agent and retain Gabor's own read/send action, with local-model wording scoped to his configured example.",
+      "findings": [
+        "kovacs-01",
+        "kovacs-02"
+      ]
+    },
+    {
+      "id": "tv-steam",
+      "verdict": "Keep",
+      "characterFit": "After-school gaming fits sixteen-year-old Bence's stated interest.",
+      "appFit": "Browser streaming is supported; the source names his Valve account and cautions about graphics capability.",
+      "sceneFit": "Full frame 14 shows the TV with a plain blue screen, not running Steam or gameplay.",
+      "issue": "No editorial contradiction. Actual TV-browser compatibility and Core graphics remain unverified.",
+      "recommendation": "Keep the narrow session-at-home claim and hardware note through any later cut; avoid performance or cloud-library parity claims.",
+      "findings": []
+    },
+    {
+      "id": "tv-films",
+      "verdict": "Keep",
+      "characterFit": "Bence operating the TV while the family enjoys Reka's concert is affectionate and age appropriate.",
+      "appFit": "Jellyfin streaming their own recording is a strong personal-media use.",
+      "sceneFit": "The sectional and TV room match the supplied images; the concert video itself is not shown.",
+      "issue": "No contradiction with Reka's separate class-play note.",
+      "recommendation": "Keep the owned recording and family viewing; do not broaden the Plex comparison into licensed streaming-content access.",
+      "findings": []
+    },
+    {
+      "id": "tv-photos",
+      "verdict": "Revise",
+      "characterFit": "Bence selecting a tournament photograph fits a teenager with interests beyond gaming.",
+      "appFit": "PhotoPrism browsing fits; library inclusion/indexing is missing from the stated workflow.",
+      "sceneFit": "The TV-room context is visible in both sheets; the winning-goal frame is not a rendered prop.",
+      "issue": "An arbitrary copied folder is not necessarily a searchable photo library.",
+      "recommendation": "Name the indexed PhotoPrism library and Bence's browsing/selection.",
+      "findings": [
+        "kovacs-05"
+      ]
+    },
+    {
+      "id": "west-reading",
+      "verdict": "Keep",
+      "characterFit": "A teacher-provided history chapter suits thirteen-year-old Reka.",
+      "appFit": "Reading an existing PDF in BookLore fits its catalogue capabilities.",
+      "sceneFit": "Full frame 17 shows the upstairs bookshelf; the PDF remains a narrated digital file.",
+      "issue": "No implication that the physical books are scanned, or that a Kindle purchase can be imported.",
+      "recommendation": "Keep the shared PDF and existing covers/metadata internet note.",
+      "findings": []
+    },
+    {
+      "id": "west-notes",
+      "verdict": "Keep",
+      "characterFit": "Writing a character note gives Reka a credible creative school interest.",
+      "appFit": "Human-written notes stored as files fit the browser-packaged Obsidian app.",
+      "sceneFit": "Both sheets show the West Bedroom canopy bed.",
+      "issue": "Saturday morning is a separate vignette; the room-tour order does not require it to follow the previous after-school scene on the same day.",
+      "recommendation": "Keep the drama task and explicit Saturday cue; avoid calling Obsidian open source or promising automatic app-to-app sync.",
+      "findings": []
+    },
+    {
+      "id": "west-homework",
+      "verdict": "Verify",
+      "characterFit": "Reka tries the ratio first; Eszter supports comparison rather than handing over the homework.",
+      "appFit": "Questions grounded in supplied lesson notes fit AnythingLLM with the chosen local configuration.",
+      "sceneFit": "The upstairs bookshelf is visible; no paper solution or app retrieval is demonstrated.",
+      "issue": "Lesson-note intake and any embedding configuration remain unverified.",
+      "recommendation": "Name Eszter supplying the relevant notes and retain their own comparison against the lesson.",
+      "findings": [
+        "kovacs-07"
+      ]
+    },
+    {
+      "id": "kitchen-supper",
+      "verdict": "Keep",
+      "characterFit": "Bence helping the family adapt dinner to training is a practical responsibility.",
+      "appFit": "Meal rescheduling and manually updating shopping fit Yuvomi's family-planning market.",
+      "sceneFit": "Both sheets show the kitchen/fridge setting.",
+      "issue": "Thursday training and Friday supper are compatible plans; no automatic ingredient update is promised.",
+      "recommendation": "Keep both deliberate updates. Retain the named meal without inferring cultural biography from it.",
+      "findings": []
+    },
+    {
+      "id": "kitchen-card",
+      "verdict": "Revise",
+      "characterFit": "Reka translating a line and writing to her grandmother is warm and age appropriate.",
+      "appFit": "Typed text translation fits LibreTranslate after language-model installation.",
+      "sceneFit": "Full desktop/mobile frame 21 shows the range without the card asserted beside it.",
+      "issue": "The exact physical placement is unsupported, and translation input is unstated.",
+      "recommendation": "Remove the visible-placement assertion and describe typing the line; retain the handwritten reply and existing anchor.",
+      "findings": [
+        "kovacs-03"
+      ]
+    },
+    {
+      "id": "kitchen-budget",
+      "verdict": "Keep",
+      "characterFit": "Eszter and Gabor reviewing groceries together is a credible shared household decision.",
+      "appFit": "Firefly III is personal-finance software; category spending review fits without savings or bank-import promises.",
+      "sceneFit": "Both sheets show the kitchen counter.",
+      "issue": "Looking at a total together does not require shared user accounts or an integration with Yuvomi.",
+      "recommendation": "Keep the joint review on one view; retain the YNAB comparison for budgeting and avoid invented synchronisation.",
+      "findings": []
+    },
+    {
+      "id": "garden-fountain",
+      "verdict": "Verify",
+      "characterFit": "Bence preparing a welcome for cousins fits his practical family participation.",
+      "appFit": "A manually activated scene is appropriate once compatible entities are configured.",
+      "sceneFit": "Full frame 23 shows the forecourt fountain already illustrated with flowing water; the hall lantern is an existing house prop outside this close view.",
+      "issue": "Device connectivity and real control are unverified, and no tour interaction changes these props.",
+      "recommendation": "State the prior compatible-device setup and keep the one-tap scene as an illustrative workflow.",
+      "findings": [
+        "kovacs-04"
+      ]
+    },
+    {
+      "id": "outro-street",
+      "verdict": "Keep",
+      "characterFit": "Gabor's code and Reka's reading provide concrete examples of the household's range.",
+      "appFit": "Restates local storage purposes already introduced, without implying the apps share data.",
+      "sceneFit": "The supplied exterior views return to the entry and place the Core downstairs consistently.",
+      "issue": "No new app, privacy, price or chronology claim.",
+      "recommendation": "Keep the compact return to the home and the family-wide closing invitation.",
+      "findings": []
+    }
+  ],
+  "videos": [
+    {
+      "number": 1,
+      "id": "kovacs-scene-01-salon-docs",
+      "verdict": "Keep",
+      "issue": "The complete two-sentence LibreOffice task fits Eszter, the sofa setting and the document comparison. The supplied end card discloses a fictional scripted illustration.",
+      "recommendation": "Keep the exact scheduling purpose, existing chips and Core CTA; do not describe a demonstrated editing session.",
+      "findings": []
+    },
+    {
+      "number": 2,
+      "id": "kovacs-scene-02-den-repos",
+      "verdict": "Keep",
+      "issue": "The Forgejo hook, human issue/merge action and GitHub comparison fit Gabor. The isolated cut need not carry the other sensor-maintenance examples.",
+      "recommendation": "Keep this as code maintenance, with no added CI execution, firmware deployment or proven physical repair. The Download Companion end CTA is intentional.",
+      "findings": []
+    },
+    {
+      "number": 3,
+      "id": "kovacs-scene-03-tv-steam",
+      "verdict": "Keep",
+      "issue": "The caption keeps Bence's own Valve account and modest browser-access claim. Hardware suitability is not established by the blue-screen TV illustration.",
+      "recommendation": "Retain the existing hardware note in the planned card and keep the GeForce Now comparison task specific. No gameplay or performance certification.",
+      "findings": []
+    },
+    {
+      "number": 4,
+      "id": "kovacs-scene-04-west-reading",
+      "verdict": "Keep",
+      "issue": "The history-PDF hook and full caption fit Reka and BookLore. The physical bookshelf is context for reading a digital file.",
+      "recommendation": "Keep the PDF provenance and planned covers/metadata internet note; do not imply access to purchased Kindle titles.",
+      "findings": []
+    },
+    {
+      "number": 5,
+      "id": "kovacs-scene-05-salon-warranty",
+      "verdict": "Keep",
+      "issue": "Finding the installer invoice is a coherent standalone Paperless-ngx task. Neither the Core illustration nor the rejected login screenshot proves that search.",
+      "recommendation": "Keep it as an illustrative archive-retrieval story with the existing Evernote mapping and scripted-scene disclosure.",
+      "findings": []
+    },
+    {
+      "number": 6,
+      "id": "kovacs-scene-06-salon-dns",
+      "verdict": "Keep",
+      "issue": "Both 'fewer banners' and the devices-using-Pi-hole condition survive the cut. There is no blanket safety or privacy claim.",
+      "recommendation": "Keep the DNS restriction, existing NextDNS comparison and disclosure. Preserve the privacy/cost label wherever the app story is presented.",
+      "findings": []
+    },
+    {
+      "number": 7,
+      "id": "kovacs-scene-07-salon-draft",
+      "verdict": "Revise",
+      "issue": "The supplied parts text inherits the personal agent name and configured Memory/date claim. Human read/send approval survives intact. The runtime-attribution end line does not validate a connection.",
+      "recommendation": "Use the agent's functional role and Eszter's deliberately supplied dates; keep Hermes, the configured-example boundary and the planned external-chat note.",
+      "findings": [
+        "kovacs-01",
+        "kovacs-02"
+      ]
+    },
+    {
+      "number": 8,
+      "id": "kovacs-scene-08-den-notebook",
+      "verdict": "Revise",
+      "issue": "The exact parts text names JupyterLab but the supplied chips identify only Grist/Airtable. The two tools fit Gabor; their automatic integration is not established.",
+      "recommendation": "Identify the existing JupyterLab tool alongside Grist, with any data handoff described as Gabor loading saved readings.",
+      "findings": [
+        "kovacs-06"
+      ]
+    },
+    {
+      "number": 9,
+      "id": "kovacs-scene-09-den-sorrel",
+      "verdict": "Revise",
+      "issue": "Both hook and complete supplier-note text retain the personal agent name. The local-model example needs configuration evidence; Gabor still reviews and sends.",
+      "recommendation": "Use 'the agent' in hook/body, retain Hermes and Gabor's decision, and carry the chat-service note through the planned card.",
+      "findings": [
+        "kovacs-01",
+        "kovacs-02"
+      ]
+    },
+    {
+      "number": 10,
+      "id": "kovacs-scene-10-tv-films",
+      "verdict": "Keep",
+      "issue": "The hook and complete caption identify the family's own concert recording and shared viewing. The Jellyfin/Plex mapping is appropriately about personal media.",
+      "recommendation": "Keep the named family activity, existing chips, Download Companion CTA and scripted-scene disclosure.",
+      "findings": []
+    }
+  ],
+  "derivedAds": [
+    {
+      "id": "kovacs-eszter",
+      "verdict": "Keep",
+      "issue": "The ad selects salon-docs and retains its complete caption: household scheduling suits Eszter, LibreOffice and the sofa. Generated ready status is not evidence that the sheet was edited.",
+      "recommendation": "Keep the concrete half-term task and existing Microsoft Office comparison; retain the fictional/scripted/stylised disclosures and See Companion Core CTA.",
+      "findings": []
+    },
+    {
+      "id": "kovacs-gabor",
+      "verdict": "Keep",
+      "issue": "The den-repos hook fits the engineer and his hobby; full frame 11 supports the table setting. It is not a recorded repository or repair demonstration.",
+      "recommendation": "Keep the issue/merge story and GitHub mapping without adding CI, deployment or a verified sensor-fix outcome.",
+      "findings": []
+    },
+    {
+      "id": "kovacs-bence",
+      "verdict": "Keep",
+      "issue": "The tv-steam caption retains his Valve account. Actual browser and graphics compatibility remain unverified; the card planner preserves the source hardware note even though this manifest's caption field omits notes.",
+      "recommendation": "Keep the account, hardware note and narrow at-home streaming task with the existing GeForce Now mapping.",
+      "findings": []
+    },
+    {
+      "id": "kovacs-reka",
+      "verdict": "Keep",
+      "issue": "The west-reading hook and full history-PDF caption fit Reka. The bookshelf does not demonstrate a BookLore session or conversion of a physical book.",
+      "recommendation": "Keep the teacher-shared PDF, metadata internet note and Kindle comparison scoped to reading/library management.",
+      "findings": []
+    }
+  ],
+  "filmReview": {
+    "verdict": "Revise",
+    "issue": "The authored/baked selection contains eight stops: ftue-delivery, ftue-plug-in, ftue-hello, salon-docs, den-repos, tv-steam, west-reading and outro-street, with estimated duration 90.308 seconds. It covers all four family members through setup and characteristic tasks, but inherits the named greeting. Separate scene variants do not redefine this selection, and none of these metadata establishes an existing 18-second UnCloud master.",
+    "recommendation": "Keep the selected stops and current scene mapping. Apply kovacs-01 to the greeting, preserve Steam/BookLore notes and fictional disclosures, and label the film as an estimated selection until an actual render/audio review exists. Do not invent new shots or claim fresh masters."
+  },
+  "closingReview": {
+    "verdict": "Keep",
+    "issue": "The exterior payoff connects code and reading; the closing invites the family to keep plans, code and books on a Core and browse the Hub. Its See Companion Core link is consistent with the authored CTA. It promises no savings, automatic integrations or universal privacy.",
+    "recommendation": "Keep the concise closing and product names. Present the preceding rooms as separate everyday vignettes, without adding a single-day timeline or inferred cultural biography."
+  },
+  "nextUpdate": [
+    "Make the later copy pass remove agent names/personality fields and personal naming from the three agent stops, greeting dialogue and derived cuts 07/09; preserve the existing functional roles, product names, IDs and approval actions.",
+    "Remove the asserted card placement and state typed translation input. Clarify PhotoPrism library indexing and JupyterLab's separate plotting role using the existing apps and anchors.",
+    "Keep unresolved Hermes/Memory, AnythingLLM document-provider and Home Assistant device questions under Verify. Conditional or supplied-input wording can make the examples accurate without running real apps.",
+    "Replace the internal blanket QA-screenshot assertion with the evidence actually available. Preserve accepted media captions' distinction between QA/sample screens and this fictional family.",
+    "Carry source notes and task-specific comparisons through later copy/video exports. The planner already retains notes; their absence from the supplied condensed transcript is not evidence of omission from a rendered card.",
+    "Retain the present tour, ten variant IDs, four ad IDs, film stop selection and closing. A later owner can refresh derived words/timing after copy approval; this audit requests no app, interaction, geometry or scene changes."
+  ],
+  "limits": [
+    "No blockers to completing this audit. Only reference/story/family-audit-batch-02-2026-12-18/kovacs.json was written; no source, shared metadata, screenshot, build, capture, app or scene was changed.",
+    "Reviewed all 24 authored stops and all three say lines, member profiles, chapter/day cues, closing, source/bake film selection, all ten exact variants in /tmp/ci-family-audit-batch-02-scenes.json houses['kovacs'], and all four content/story/ads.json families['kovacs'].cuts. The temporary scene extract is one physical JSON line.",
+    "Read Mediterranean house JSON and generated plan, the relevant app catalogue and accepted/rejected media entries, app-story TSVs and story-control/cut runtime code. Existing directory examples with different tasks are separate optional examples, not contradictions or proof of this family's activity.",
+    "Independently inspected both supplied contact sheets, covering every desktop/mobile stop, and full frames 01-desktop, 06-desktop, 11-desktop, 12-desktop, 14-desktop, 17-desktop, 21-desktop, 21-mobile and 23-desktop. Sheet paths: /home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/contact-sheets/kovacs-desktop.jpg and kovacs-mobile.jpg.",
+    "Read /home/liam/Desktop/Featured family script review/Batch 02 - 2026-12-18/screenshots/kovacs/frames.json. Its 48 capture entries report cards shown, no horizontal overflow, zero demo pins, and maximum reported target overlap about 3.02%. These capture-time measurements support layout observations, not editorial Keep decisions or whole-tour geometry certification.",
+    "For Kovacs all 48 entries report hasMore:false and the screenshot folder contains no -more images. No dedicated prop/app demo is present. Navigation, privacy/cost details and any available UI expansion do not execute real software, retrieve family records or change 3D props.",
+    "No installed app was operated or independently tested. Seven linked primary documentation sources resolve selected capability/configuration boundaries; other straightforward task fit was checked against repository catalogue/media metadata. Upstream documentation does not certify the catalogued installed version or household device configuration.",
+    "The bake says durations:'estimated' and voiceSha:null; the character-ad manifest also says estimated. Source bodies, authored dialogue and extracted script timings were reviewed, not newly recorded narration or audiovisual masters. Runtime copies authored body/say text into captions, while generic agent labels do not erase personal names inside that text.",
+    "Cut planning copies popup.note into each planned card (assets/story/film/cut/plan.ts:244; assets/story/film/cut/page.ts:101). The ten supplied condensed variants omit that field. I did not infer missing rendered notes from that omission or inspect a newly rendered cut.",
+    "Keep means no material copy contradiction was found for the stated task and setting. It is not certification of app operation, hardware, integrations, camera geometry, every scroll position, pricing or privacy isolation. Household collaboration does not imply native multi-user finance features, automatic cross-app sync or access to another person's private library.",
+    "Existing Hub price/privacy descriptions were treated as labelled catalogue statements, not current independently verified pricing or guarantees. Keep hardware/provider/licence costs, Pi-hole tracking labels, external chat transport, optional imports and model selection task specific.",
+    "No nationality, migration history, language fluency or cultural motivation was inferred from the surname, German card line, named meal or house style. The parents' jobs and teenagers' interests were assessed from authored facts.",
+    "The inspected family, bake, house and plan hashes match the parent's inputs.json snapshot. Screenshot observations are evidence of these captured views; they do not prove unseen app screens or results."
+  ]
+}

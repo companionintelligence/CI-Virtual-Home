@@ -1,0 +1,92 @@
+{
+  "adler": {
+    "stops": 24,
+    "mainFrames": 48,
+    "expandedFrames": 0,
+    "horizontalOverflows": 0,
+    "demoPins": 0,
+    "frameIndex": "/home/liam/Desktop/Featured family script review/Batch 06 - 2026-12-18/screenshots/adler/frames.json",
+    "viewports": {
+      "desktop": [
+        1280,
+        720
+      ],
+      "mobile": [
+        390,
+        844
+      ]
+    }
+  },
+  "banerjee": {
+    "stops": 23,
+    "mainFrames": 46,
+    "expandedFrames": 0,
+    "horizontalOverflows": 0,
+    "demoPins": 0,
+    "frameIndex": "/home/liam/Desktop/Featured family script review/Batch 06 - 2026-12-18/screenshots/banerjee/frames.json",
+    "viewports": {
+      "desktop": [
+        1280,
+        720
+      ],
+      "mobile": [
+        390,
+        844
+      ]
+    }
+  },
+  "jankowski": {
+    "stops": 23,
+    "mainFrames": 46,
+    "expandedFrames": 0,
+    "horizontalOverflows": 0,
+    "demoPins": 0,
+    "frameIndex": "/home/liam/Desktop/Featured family script review/Batch 06 - 2026-12-18/screenshots/jankowski/frames.json",
+    "viewports": {
+      "desktop": [
+        1280,
+        720
+      ],
+      "mobile": [
+        390,
+        844
+      ]
+    }
+  },
+  "tuala": {
+    "stops": 22,
+    "mainFrames": 44,
+    "expandedFrames": 0,
+    "horizontalOverflows": 0,
+    "demoPins": 0,
+    "frameIndex": "/home/liam/Desktop/Featured family script review/Batch 06 - 2026-12-18/screenshots/tuala/frames.json",
+    "viewports": {
+      "desktop": [
+        1280,
+        720
+      ],
+      "mobile": [
+        390,
+        844
+      ]
+    }
+  },
+  "gill": {
+    "stops": 24,
+    "mainFrames": 48,
+    "expandedFrames": 0,
+    "horizontalOverflows": 0,
+    "demoPins": 0,
+    "frameIndex": "/home/liam/Desktop/Featured family script review/Batch 06 - 2026-12-18/screenshots/gill/frames.json",
+    "viewports": {
+      "desktop": [
+        1280,
+        720
+      ],
+      "mobile": [
+        390,
+        844
+      ]
+    }
+  }
+}

@@ -17,24 +17,18 @@ Script source `content/families-retired/papadakis-roy.json`
 
 - **Work** home baker, pre-order sourdough
 
-**Iris** · Hermes
+**Agent** · Hermes
 
 - **Job** Drafts the weekly pre-order menu and customer notes from what Eleni texts it.
-- **[Trait 1](../shared.md#cheerful-a9e20626)** cheerful
-- **Trait 2** playful
-- **[Trait 3](../shared.md#curious-a9e7a8af)** curious
 - **Limits** Drafts only. Eleni sends the menu.
 
 ### Marcus · 39 · parent
 
 - **Work** logistics coordinator, works from home
 
-**Walt** · OpenClaw
+**Agent** · OpenClaw
 
 - **Job** Opens NocoDB in its own browser and updates the weekend order table.
-- **[Trait 1](../shared.md#gentle-dca13388)** gentle
-- **Trait 2** thoughtful
-- **[Trait 3](../shared.md#patient-2295ff7a)** patient
 - **Limits** Updates rows Marcus names. He checks the table.
 
 ### Ari · 0 · baby
@@ -99,7 +93,7 @@ Script source `content/families-retired/papadakis-roy.json`
 - **Headline** Iris says good morning
 - **Caption** Eleni texts the agent she named Iris. Iris answers, and the Core is running.
 - **[Note](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
-- **Dialogue · Iris** Good morning, Eleni. Iris here. What are we baking?
+- **Dialogue · Agent** Good morning, Eleni. Iris here. What are we baking?
 
 ### Chapter 2
 
@@ -137,7 +131,7 @@ Script source `content/families-retired/papadakis-roy.json`
 
 - **Headline** Iris drafts the weekend menu
 - **Caption** Eleni texts Iris this weekend's loaves. Iris drafts the menu note. Eleni sends it from Listmonk herself.
-- **[Dialogue · Iris](../shared.md#draft-ready-please-read-it-before-you-6f7c850f)** Draft ready. Please read it before you send it.
+- **[Dialogue · Agent](../shared.md#draft-ready-please-read-it-before-you-6f7c850f)** Draft ready. Please read it before you send it.
 
 ### Chapter 3
 
@@ -151,7 +145,7 @@ Script source `content/families-retired/papadakis-roy.json`
 - **Caption** Marcus tells Walt which sourdough customers confirmed. Walt opens NocoDB in its own browser and updates the order table. Marcus checks every row.
 - **[Chip 1](../shared.md#nocodb-8464c6d8)** NocoDB
 - **[Chip 2](../shared.md#replaces-airtable-de89374b)** replaces Airtable
-- **Dialogue · Walt** Rows updated. Please check them.
+- **Dialogue · Agent** Rows updated. Please check them.
 
 #### 12 · Eleni
 

@@ -1,0 +1,136 @@
+{
+  "family": "tesfaye",
+  "resolutions": [
+    {
+      "id": "tesfaye-01",
+      "status": "copy-updated",
+      "change": "Removed both companion name/personality keys and every legacy helper identity in visible and hidden prose. Hana’s first greeting, Dawit’s form check and Hana’s regatta lookup now use neutral agents. Human names, product names, existing jobs/limits, runtime/voice/memory and approval ownership remain.",
+      "evidence": [
+        "members[0].companion",
+        "members[1].companion",
+        "beats[5].popup.title",
+        "beats[5].popup.body",
+        "beats[5].say.text",
+        "beats[8].popup",
+        "beats[18].popup",
+        "notes[3]"
+      ]
+    },
+    {
+      "id": "tesfaye-02",
+      "status": "claim-scoped",
+      "change": "Paperless-ngx now receives existing scans, with Hana checking recognized text and tags before searching for the boiler letter. The capability describes searchable scans and configured tags rather than assured classification of every page. No scanner prop, AI tool or detail panel was added.",
+      "evidence": [
+        "beats[7].capability",
+        "beats[7].popup.body",
+        "notes[5]"
+      ]
+    },
+    {
+      "id": "tesfaye-03",
+      "status": "claim-scoped",
+      "change": "PhotoPrism capability now describes browsing/labeling photos stored on the Core. Bruk compares portfolio candidates using library labels and chooses the final photo himself. Removed the blanket upload claim and ambiguous original-file tagging; optional location/map services remain scoped in author notes.",
+      "evidence": [
+        "beats[12].capability",
+        "beats[12].popup.body",
+        "notes[4]"
+      ]
+    },
+    {
+      "id": "tesfaye-04",
+      "status": "claim-scoped",
+      "change": "The practice-hour scene is planned by Dawit, and saving pendant/floor-lamp settings is conditional on compatible connected lamps. The capability refers to connected compatible devices. Removed the unqualified no-cloud-account statement; author notes retain unresolved integration/hardware boundaries.",
+      "evidence": [
+        "beats[13].capability",
+        "beats[13].popup.body",
+        "notes[4]"
+      ]
+    },
+    {
+      "id": "tesfaye-05",
+      "status": "metadata-corrected",
+      "change": "Corrected the author annotation to the main-floor breakfast bar, separate round kitchen table, salon sofa/upright piano and loft daybed. Existing kitchen-counter narration and all spatial values remain unchanged.",
+      "evidence": [
+        "notes[0]",
+        "notes[1]"
+      ]
+    },
+    {
+      "id": "tesfaye-06",
+      "status": "copy-updated",
+      "change": "Changed the closing invitation from browsing the app store to exploring Companion Core for the household. Preserved the existing See Companion Core button label and hardware URL exactly.",
+      "evidence": [
+        "closing.body",
+        "closing.cta"
+      ]
+    },
+    {
+      "id": "B3-SH-01",
+      "status": "copy-updated",
+      "change": "Removed source agent identity/personality records and named-agent text while retaining real software names, warm human participation and all operational/route metadata.",
+      "evidence": [
+        "members[0].companion",
+        "members[1].companion",
+        "beats[5].popup",
+        "beats[8].popup",
+        "beats[18].popup",
+        "notes[3]"
+      ]
+    },
+    {
+      "id": "B3-SH-02",
+      "status": "metadata-corrected",
+      "change": "Aligned this family’s internal room/prop annotations with the actual breakfast bar and separate loft daybed. Kept existing app activities, rooms, props, anchors and cameras, with people’s actions remaining narrated rather than requiring rendered humans.",
+      "evidence": [
+        "notes[0]",
+        "notes[1]"
+      ]
+    },
+    {
+      "id": "B3-SH-03",
+      "status": "claim-scoped",
+      "change": "Added Hana’s OCR/tag check, Dawit supplying the rota calculation and checking a date before saving, and Bruk adding existing takes to Navidrome’s scanned folder before Hana listens after refresh. Scoped Memory to selected saved notes, lamp connections to compatible setup, and LibreTranslate use to downloaded models.",
+      "evidence": [
+        "beats[7].popup.body",
+        "beats[9].popup.body",
+        "beats[14].capability",
+        "beats[14].popup.body",
+        "beats[18].capability",
+        "beats[18].popup.body",
+        "beats[21].popup.body",
+        "notes[2]",
+        "notes[3]",
+        "notes[4]",
+        "notes[5]",
+        "notes[6]"
+      ]
+    },
+    {
+      "id": "B3-SH-04",
+      "status": "claim-scoped",
+      "change": "Kept specific named family participation in delivery, unpacking, power, Wi-Fi selection, app selection and outro. Preserved existing disclosure notes, chip arrays and interaction structure. Updated only source words feeding later cuts/ads/film; author notes distinguish caption controls from actual app/prop operation. Parent owns regeneration and media review.",
+      "evidence": [
+        "beats[0].popup",
+        "beats[1].popup",
+        "beats[2].popup",
+        "beats[3].popup",
+        "beats[4].popup",
+        "beats[22].popup",
+        "beats[5].popup.note",
+        "beats[8].popup.note",
+        "beats[20].popup.note",
+        "notes[7]"
+      ]
+    }
+  ],
+  "notes": [
+    "pnpm run story:validate -- tesfaye passed: 23 beats; zero errors, zero review findings and zero warnings. The validator reports 193 spoken film words, within the requested 215-word limit and 205-word target.",
+    "Protected fields were compared against /tmp/ci-batch03-copy-before.json. House/slug, cast identities/names/ages/roles/work/archetypes, chapter/beat order and IDs, apps/replaces/with/service, member/agent/approval/speaker IDs, anchors/cameras/emphasis, film flags, phone rows, controls and CTA labels/destinations are unchanged. No detail panels, profiles or day entries were added.",
+    "Existing companion jobs/limits and runtime/voice/memory values remain unchanged. All original popup disclosure notes and chip arrays remain verbatim. Sound setup and outro popup copy remains verbatim; household-doer constraints were not applied to these phase-labeled moments.",
+    "Open WebUI endpoints/model choices, selected Memory imports/agent connection/chat transport, club website form access, Paperless matching/OCR results, PhotoPrism settings, Home Assistant lamp integrations and Navidrome folder/refresh/client setup remain Verify. No actual server app, account, licence or hardware was configured or tested.",
+    "LibreTranslate language-model availability and translation quality remain unverified; Selam writes her own version. Her Grist/JupyterLab activities remain separate human actions, without an invented automatic integration or transfer method.",
+    "The lake-club rota remains Dawit’s personal project. The existing ingredients, household pickup, portfolio/tutor/exhibition work, piano practice and poetry homework remain; no employment, cultural, travel or family facts were added. Thursday, Friday, Saturday and holiday scenes are separate moments in the walk.",
+    "All six final Tesfaye findings, including the parent’s closing correction, and all four applicable shared findings are accounted for. Revised authored captions/notes feed the parent’s later ten-cut, character-ad and film regeneration. No bake, manifest, shared code, Desktop packet, screenshot, copy book or audit history was edited.",
+    "The source and this resolution file are frozen after validation for parent integration. Script validation is not an application-operation, geometry, audio/video, release or deployed-configuration certification."
+  ]
+}

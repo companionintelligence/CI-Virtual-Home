@@ -8,21 +8,21 @@ Alternative to Buffer · Shots bar-posts → platform-weekend
 
 ## On screen
 
-- **Hook** ✎ Launch day. Can I sleep in?
-- **Subject** ✎ Launch posts
+- **Hook** ✎ Launch day. Can they sleep in?
+- **Subject** ✎ Ximena's edition launch
 - **Beat 1** ✎ Teaser 8 AM
 - **Beat 2** ✎ Drop 9 AM
 - **Beat 3** ✎ Recap 5 PM
-- **Payoff** ✎ Schedule the launch from home.
+- **Payoff** ✎ Zaid approves the posts before they reach social platforms.
 - **[Button](../shared.md#shop-core-dd894008)** Shop Core
 
 https://ci.computer/core
 
 ## Voiceover
 
-- **0.63s** ✎ Launch day. Sleep in?
-- **2.54s** ✎ Zaid schedules with Postiz, his Buffer alternative.
-- **6.37s** ✎ His server posts at eight.
+- **0.63s** ✎ Ximena's edition launches today.
+- **2.54s** ✎ Zaid approves and schedules with Postiz.
+- **6.37s** ✎ His Buffer alternative posts at eight.
 - **[9.49s](../shared.md#signoff-text)** UnCloud your life.
 
 ## Sound captions
@@ -33,8 +33,8 @@ https://ci.computer/core
 
 Draft for a cut with synthetic narration. Check the destination and voice credit against the final video.
 
-- **Post** Launch day. Can I sleep in?
-- **Post** ✎ The first teaser goes out at eight while the studio sleeps. Zaid schedules the launch with Postiz, a Buffer alternative he runs on his Core.
+- **Post** Launch day. Can they sleep in?
+- **Post** ✎ Alongside his client campaigns, Zaid helps Ximena launch her edition with Postiz, a Buffer alternative for scheduling. He approves posts for connected social platforms: teaser at 8 AM, drop at 9 AM, recap at 5 PM.
 - **[Post](../shared.md#companion-hub-lists-the-app-at-0-other-520cfa0a)** Companion Hub lists the app at $0. Other costs can apply. Check the privacy label.
 - **[Post](../shared.md#uncloud-your-life-compare-alternatives-9f5b6814)** UnCloud your life. Compare alternatives https://hub.ci.computer/store?category=alternatives
 - **Post** Try the interactive scene https://homes.ci.computer/s/postiz

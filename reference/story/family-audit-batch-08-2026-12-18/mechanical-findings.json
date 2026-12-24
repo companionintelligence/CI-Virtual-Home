@@ -1,0 +1,11 @@
+[
+  {
+    "family": "rademaker",
+    "legacyAgentIdentities": 2,
+    "stopsContainingAgentNames": [
+      "ftue-hello",
+      "kitchen-draft",
+      "study-permit"
+    ]
+  }
+]

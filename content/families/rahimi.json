@@ -25,14 +25,8 @@
       "colour": "chart-1",
       "archetype": "organiser",
       "companion": {
-        "name": "Quince",
         "runtime": "Hermes",
         "job": "Drafts lesson notices and reschedule messages from what Parisa sends it.",
-        "personality": [
-          "precise",
-          "brisk",
-          "kind"
-        ],
         "voice": "v-clear-f",
         "memory": false,
         "limits": "Drafts only. Parisa reads and sends every message."
@@ -47,17 +41,11 @@
       "colour": "chart-2",
       "archetype": "maker",
       "companion": {
-        "name": "Plum",
         "runtime": "OpenClaw",
-        "job": "Opens websites in its own browser and fills in the forms Kian asks for.",
-        "personality": [
-          "gentle",
-          "thoughtful",
-          "patient"
-        ],
+        "job": "Opens websites and prepares order details from Kian's instructions.",
         "voice": "v-storyteller-m",
         "memory": false,
-        "limits": "Fills in forms only. Kian checks and sends every one."
+        "limits": "Prepares details only. Kian checks them, then places the order himself."
       }
     }
   ],
@@ -243,13 +231,13 @@
         "framing": "medium"
       },
       "popup": {
-        "title": "Quince says good morning",
-        "body": "From the hall desk, Parisa messages the agent she named Quince. Quince answers from the Core beside her, and the day's lessons begin.",
+        "title": "Parisa sends a morning greeting",
+        "body": "From the hall desk, Parisa sends Hermes a greeting. The reply arrives from the Core beside her before the day's lessons begin.",
         "note": "Messages pass through the chat service you choose."
       },
       "say": {
         "speaker": "parisa",
-        "text": "Good morning, Parisa. Quince here. Which student first?"
+        "text": "Good morning, Parisa. What would you like to draft?"
       },
       "film": true
     },
@@ -312,8 +300,8 @@
         "side": "left"
       },
       "popup": {
-        "title": "Quince drafts the holiday notices",
-        "body": "Three lessons move for a holiday. Parisa messages Quince the new times, and Quince drafts a note for each student. Parisa reads each one and sends it herself.",
+        "title": "Parisa checks the holiday notices",
+        "body": "Three lessons move for a holiday. Parisa gives Hermes the new times and asks for a notice per student. She checks each draft and sends it herself.",
         "chips": [
           "Hermes"
         ],
@@ -603,12 +591,12 @@
       },
       "popup": {
         "title": "A sound check before class",
-        "body": "On the deck, Parisa gets a reminder to test the microphone before class. Her Activepieces workflow on the Core sends it through ntfy before each trial lesson.",
+        "body": "Parisa adds trial-lesson times to her Activepieces workflow on the Core. Later, on the deck, ntfy reminds her to check the microphone before class.",
         "chips": [
           "Activepieces",
           "alternative to Zapier"
         ],
-        "note": "On an iPhone, ntfy relays the push through an upstream server."
+        "note": "Phone subscription required; instant iPhone push needs a configured upstream relay."
       }
     },
     {
@@ -677,7 +665,7 @@
       },
       "popup": {
         "title": "A tricky chord change",
-        "body": "Beside the guitar stand, Kian records a tricky chord change for Friday's lesson. He opens AudioMass from the Core and trims the clip in his browser.",
+        "body": "Beside the guitar stand, Kian opens AudioMass from the Core. In his browser, he records and trims a tricky chord change for Friday's lesson.",
         "chips": [
           "AudioMass",
           "alternative to Adobe Audition"
@@ -801,7 +789,7 @@
         "id": "ci-openclaw",
         "replaces": []
       },
-      "capability": "errands and browser automation on your Core, prepared for you to approve",
+      "capability": "browser errands that prepare information for you to check and use",
       "anchor": {
         "role": "music",
         "room": "bedroom",
@@ -817,8 +805,8 @@
         "side": "left"
       },
       "popup": {
-        "title": "Plum fills in the string order",
-        "body": "The old strings have gone dull. Kian asks Plum to open the supplier's website and fill in the order form. He checks every field and sends it himself.",
+        "title": "Kian checks his string order",
+        "body": "The strings have gone dull. OpenClaw opens the supplier's page and prepares Kian's order details. Kian checks them, then enters and submits the order himself.",
         "chips": [
           "OpenClaw"
         ],
@@ -826,7 +814,7 @@
       },
       "say": {
         "speaker": "kian",
-        "text": "The order form is filled in. The address is the field to check."
+        "text": "The order details are ready. Please check them before entering the order yourself."
       }
     },
     {
@@ -850,7 +838,7 @@
     }
   ],
   "closing": {
-    "body": "Your lesson calendar, forms and music can run on a Companion Core at home. Browse the Companion Hub store and pick your first apps.",
+    "body": "Bring your lesson calendar, forms and music together at home. Explore Companion Core for the schoolwork and everyday moments you share.",
     "cta": {
       "label": "See Companion Core",
       "url": "https://ci.computer/core"
@@ -859,9 +847,9 @@
   "notes": [
     "The Core stands on the only desk, in the Desk Hall. Parisa's office beats anchor on the Core or the hall; no second desk is named. Kian's room has a guitar stand, bed, cushioned bench and lounge chair; no screen, so no beat names one.",
     "kitchen-intake: OpnForm carries the public-access caveat as a note. The beat never says how students reach the form, and no remote access is claimed.",
-    "Hermes (Quince) is Parisa's; OpenClaw (Plum) is Kian's. Every agent beat has the person read and send. The OpenClaw website note rides on bed-strings.",
+    "Parisa uses Hermes for drafts she reads and sends. Kian uses OpenClaw to prepare order details; he checks them, enters the order and submits it himself. Website access uses the home internet.",
     "Companion Planning and the two agents send crash reports to Companion Intelligence unless switched off; bed-term carries that note and nothing says that nothing leaves the Core.",
-    "garden-ntfy: the iPhone relay caveat from the ntfy listing is in the note. Parisa schedules the reminders in Activepieces on the Core.",
+    "Parisa supplies trial-lesson times to her Activepieces workflow. ntfy needs a subscribed phone; instant iPhone push also needs an upstream relay. Those connections remain configuration requirements.",
     "No Companion Memory, no Steam, no code host. AudioMass is described only as a browser-tab editor served from the Core; no beat says recordings are stored on the Core. Film: eight beats, both members, six chapters, one small-business beat."
   ]
 }

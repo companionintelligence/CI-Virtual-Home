@@ -40,8 +40,8 @@
 - **[Link](../shared.md#start-with-a78c1dbf)** Start with
 - **[Link](../shared.md#parisa-94b96ca6)** Parisa
 - **Text** Runs an online music school.
-- **Text** Quince
-- **Text** is Parisa’s Hermes agent. Drafts lesson notices and reschedule messages from what Parisa sends it.
+- **[Text](../shared.md#hermes-agent-7d817284)** Hermes agent
+- **Text** . Drafts lesson notices and reschedule messages from what Parisa sends it.
 - **Text** Drafts only. Parisa reads and sends every message.
 - **[H3](../shared.md#rented-before-on-the-core-now-9ba6aabf)** Rented before, on the Core now
 - **[Text](../shared.md#rented-before-984cc25e)** Rented before
@@ -68,11 +68,11 @@
 - **[Link](../shared.md#baikal-80f2c434)** Baikal
 - **[Text](../shared.md#alternative-to-google-calendar-6ba3f604)** alternative to Google Calendar
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
-- **H3** Quince drafts the holiday notices
-- **Text** Three lessons move for a holiday. Parisa messages Quince the new times, and Quince drafts a note for each student. Parisa reads each one and sends it herself.
+- **H3** Parisa checks the holiday notices
+- **Text** Three lessons move for a holiday. Parisa gives Hermes the new times and asks for a notice per student. She checks each draft and sends it herself.
 - **[Link](../shared.md#hermes-66e0988d)** Hermes
 - **[Text](../shared.md#scripted-fd4f9ff2)** Scripted
-- **Text** Quince: “Three drafts, one for each student. Each is yours to read and send.”
+- **Text** Agent: “Three drafts, one for each student. Each is yours to read and send.”
 - **[Text](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** The school's passwords in one vault
@@ -108,11 +108,11 @@
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[Text](../shared.md#out-by-the-pool-4beb53f4)** Out by the pool
 - **H3** A sound check before class
-- **Text** On the deck, Parisa gets a reminder to test the microphone before class. Her Activepieces workflow on the Core sends it through ntfy before each trial lesson.
+- **Text** Parisa adds trial-lesson times to her Activepieces workflow on the Core. Later, on the deck, ntfy reminds her to check the microphone before class.
 - **[Link](../shared.md#activepieces-5421e62f)** Activepieces
 - **[Link](../shared.md#ntfy-1d8ada3e)** ntfy
 - **[Text](../shared.md#alternative-to-zapier-e076ea1f)** alternative to Zapier
-- **Text** On an iPhone, ntfy relays the push through an upstream server.
+- **Text** Phone subscription required; instant iPhone push needs a configured upstream relay.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **Text** Kian and the guitar stand
 - **H3** Time for reports and enrolment
@@ -134,9 +134,9 @@
 - **[Link](../shared.md#start-with-a78c1dbf)** Start with
 - **[Link](../shared.md#kian-1babd359)** Kian
 - **Text** Guitarist and teacher.
-- **Text** Plum
-- **Text** is Kian’s OpenClaw agent. Opens websites in its own browser and fills in the forms Kian asks for.
-- **Text** Fills in forms only. Kian checks and sends every one.
+- **[Text](../shared.md#openclaw-agent-dd024b66)** OpenClaw agent
+- **Text** . Opens websites and prepares order details from Kian's instructions.
+- **Text** Prepares details only. Kian checks them, then places the order himself.
 - **[H3](../shared.md#rented-before-on-the-core-now-9ba6aabf)** Rented before, on the Core now
 - **[Text](../shared.md#rented-before-984cc25e)** Rented before
 - **[Item](../shared.md#plex-f9624fd5)** Plex
@@ -172,7 +172,7 @@
 - **[Text](../shared.md#alternative-to-google-keep-23ddac47)** alternative to Google Keep
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** A tricky chord change
-- **Text** Beside the guitar stand, Kian records a tricky chord change for Friday's lesson. He opens AudioMass from the Core and trims the clip in his browser.
+- **Text** Beside the guitar stand, Kian opens AudioMass from the Core. In his browser, he records and trims a tricky chord change for Friday's lesson.
 - **[Link](../shared.md#audiomass-1ea23e04)** AudioMass
 - **[Text](../shared.md#alternative-to-adobe-audition-0fa789ec)** alternative to Adobe Audition
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
@@ -186,11 +186,11 @@
 - **[Link](../shared.md#navidrome-247ec43d)** Navidrome
 - **[Text](../shared.md#alternative-to-spotify-e10fc78e)** alternative to Spotify
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
-- **H3** Plum fills in the string order
-- **Text** The old strings have gone dull. Kian asks Plum to open the supplier's website and fill in the order form. He checks every field and sends it himself.
+- **H3** Kian checks his string order
+- **Text** The strings have gone dull. OpenClaw opens the supplier's page and prepares Kian's order details. Kian checks them, then enters and submits the order himself.
 - **[Link](../shared.md#openclaw-a7b90ee8)** OpenClaw
 - **[Text](../shared.md#scripted-fd4f9ff2)** Scripted
-- **Text** Plum: “The order form is filled in. The address is the field to check.”
+- **Text** Agent: “The order details are ready. Please check them before entering the order yourself.”
 - **[Text](../shared.md#openclaw-reaches-websites-over-your-ho-782b6097)** OpenClaw reaches websites over your home internet.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[H2](../shared.md#the-home-36476585)** The home
@@ -309,7 +309,7 @@
 - **[Link](../shared.md#next-family-540b4600)** Next family
 - **[Link](../shared.md#the-salazar-family-5f49ba01)** The Salazar family
 - **[H2](../shared.md#signoff-text)** UnCloud your life.
-- **Text** Your lesson calendar, forms and music can run on a Companion Core at home. Browse the Companion Hub store and pick your first apps.
+- **Text** Bring your lesson calendar, forms and music together at home. Explore Companion Core for the schoolwork and everyday moments you share.
 - **[Link](../shared.md#compare-alternatives)** Compare alternatives
 - **[Link](../shared.md#core-cta)** See Companion Core
 - **[Link](../shared.md#open-the-picture-at-full-size-f0d3b002)** Open the picture at full size
@@ -380,7 +380,7 @@
 - **aria-label** Watch this moment, Parisa moves two lessons
 - **[aria-label](../shared.md#hermes-on-companion-hub-opens-in-a-new-c80a0ba2)** Hermes on Companion Hub (opens in a new tab)
 - **[alt](../shared.md#hermes-logo-e05baf22)** Hermes logo
-- **aria-label** Watch this moment, Quince drafts the holiday notices
+- **aria-label** Watch this moment, Parisa checks the holiday notices
 - **[aria-label](../shared.md#vaultwarden-on-companion-hub-opens-in-fa302d36)** VaultWarden on Companion Hub (opens in a new tab)
 - **[alt](../shared.md#vaultwarden-logo-64ebb333)** VaultWarden logo
 - **aria-label** Watch this moment, The school's passwords in one vault
@@ -442,7 +442,7 @@
 - **aria-label** Watch this moment, Kian tries the slower take
 - **[aria-label](../shared.md#openclaw-on-companion-hub-opens-in-a-n-93da5b8f)** OpenClaw on Companion Hub (opens in a new tab)
 - **[alt](../shared.md#openclaw-webcli-logo-5f77201f)** OpenClaw WebCLI logo
-- **aria-label** Watch this moment, Plum fills in the string order
+- **aria-label** Watch this moment, Kian checks his string order
 - **[aria-label](../shared.md#the-home-in-numbers-ec5771c9)** The home in numbers
 - **[aria-label](../shared.md#floors-f20080f9)** Floors
 - **[aria-label](../shared.md#ground-floor-plan-it-scrolls-sideways-ab2a4768)** Ground floor plan. It scrolls sideways on a small screen.

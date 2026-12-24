@@ -1,0 +1,15 @@
+# REVIEW PROTOTYPE; strict results are recorded separately. Metres, Y up, opens toward +Z.
+# Preserve the native timber and separately tinted rush-seat materials.
+units("m")
+W = 0.46
+D = 0.46
+def eased(w,h,d,r) = box(w,h,d) | bevel(all,r,segs=1)
+_front = [eased(0.040,0.470,0.040,0.002) | move((2*i-1)*0.210,0.235,0.210) for i in range(2)]
+_rear = [eased(0.040,1.020,0.040,0.002) | move((2*i-1)*0.210,0.510,-0.210) for i in range(2)]
+_stretchers = [eased(0.020,0.030,0.388,0.002) | move((2*i-1)*0.210,0.180,0) for i in range(2)]
+# Gentle 8 mm bow into the sitter's back; ends bury 4 mm into the posts.
+def slat(y) = sheet([[(-0.194+0.388*i/4,y-0.030+0.060*j,-0.210+0.008*sin(pi*i/4)) for i in range(5)] for j in range(2)],t=0.018)
+_slats = [slat(0.580+0.120*i) for i in range(4)]
+wood = union(_front+_rear+_stretchers+_slats) | smooth(angle=32)
+# Closed, dished rush surface: perimeter stays at the original seat height.
+wood_rush = sheet([[(-0.190+0.380*i/4,0.450-0.003*sin(pi*i/4)*sin(pi*j/2),-0.210+0.420*j/2) for i in range(5)] for j in range(3)],t=0.035) | smooth(angle=38)

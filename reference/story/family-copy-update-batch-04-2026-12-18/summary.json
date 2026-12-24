@@ -1,0 +1,47 @@
+[
+  {
+    "family": "kamau",
+    "home": "Garden Nook",
+    "stops": 24,
+    "sceneScripts": 10,
+    "characterAds": 2,
+    "findingsAddressed": 9,
+    "source": "content/families/kamau.json"
+  },
+  {
+    "family": "petrov",
+    "home": "Newcrest House",
+    "stops": 23,
+    "sceneScripts": 10,
+    "characterAds": 2,
+    "findingsAddressed": 8,
+    "source": "content/families/petrov.json"
+  },
+  {
+    "family": "cardoso",
+    "home": "Grey Starter Cottage",
+    "stops": 24,
+    "sceneScripts": 10,
+    "characterAds": 3,
+    "findingsAddressed": 8,
+    "source": "content/families/cardoso.json"
+  },
+  {
+    "family": "whitaker",
+    "home": "Yellow Family Home",
+    "stops": 24,
+    "sceneScripts": 10,
+    "characterAds": 3,
+    "findingsAddressed": 12,
+    "source": "content/families/whitaker.json"
+  },
+  {
+    "family": "hovsepian",
+    "home": "Twin Gable House",
+    "stops": 24,
+    "sceneScripts": 10,
+    "characterAds": 3,
+    "findingsAddressed": 9,
+    "source": "content/families/hovsepian.json"
+  }
+]

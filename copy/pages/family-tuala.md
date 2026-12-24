@@ -40,8 +40,8 @@
 - **[Link](../shared.md#start-with-a78c1dbf)** Start with
 - **[Link](../shared.md#malia-6322bf93)** Malia
 - **Text** Botanical illustrator.
-- **Text** Marigold
-- **Text** is Malia’s Hermes agent. Drafts replies to print customers from the notes Malia sends it.
+- **[Text](../shared.md#hermes-agent-7d817284)** Hermes agent
+- **Text** . Drafts replies to print customers from the notes Malia sends it.
 - **Text** Drafts only. Malia reads and sends every message.
 - **[H3](../shared.md#rented-before-on-the-core-now-9ba6aabf)** Rented before, on the Core now
 - **[Text](../shared.md#rented-before-984cc25e)** Rented before
@@ -66,6 +66,7 @@
 - **Text** Tea beside her, Malia writes down when the ferns unfurled. The notes sync to Joplin Server on the Core, so her other devices find them there.
 - **[Link](../shared.md#joplin-server-879a6f6a)** Joplin Server
 - **[Text](../shared.md#alternative-to-evernote-ca75ad69)** alternative to Evernote
+- **Text** Sync needs Joplin clients connected to the same server account.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[Text](../shared.md#the-living-room-82bbccbc)** The living room
 - **H3** Malia puts summer on the TV
@@ -86,9 +87,10 @@
 - **[Text](../shared.md#alternative-to-todoist-1aaf6431)** alternative to Todoist
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** A fern to fit
-- **Text** A customer sends the measurements of a narrow frame. Malia traces her pencil fern in Inkscape and sizes the print to fit.
+- **Text** A customer sends measurements for a narrow frame. Malia imports a scan of her pencil fern into Inkscape, traces and sizes it, then exports the print.
 - **[Link](../shared.md#inkscape-8c27d11d)** Inkscape
 - **[Text](../shared.md#alternative-to-adobe-illustrator-eca44534)** alternative to Adobe Illustrator
+- **Text** Save exports to a chosen destination; app-session storage may be temporary.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** Malia captions the columbines
 - **Text** The columbines on the catalogue page still need captions. Malia types them at the bistro table in WordPress, and the draft waits on the Core until she is happy.
@@ -96,7 +98,7 @@
 - **[Text](../shared.md#alternative-to-wix-00357c58)** alternative to Wix
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** Which print fits a narrow hall?
-- **Text** A customer needs a print for a narrow hall. Marigold drafts a reply using notes Malia connected to Companion Memory. Malia checks it and sends it herself.
+- **Text** A customer needs a print for a narrow hall. Hermes drafts a reply using notes Malia connected to Companion Memory. Malia checks it and sends it herself.
 - **[Link](../shared.md#hermes-66e0988d)** Hermes
 - **[Link](../shared.md#companion-memory-007f97ae)** Companion Memory
 - **[Text](../shared.md#messages-pass-through-the-chat-service-811adeb7)** Messages pass through the chat service you choose.
@@ -120,8 +122,8 @@
 - **[Link](../shared.md#start-with-a78c1dbf)** Start with
 - **[Link](../shared.md#sione-145e57ac)** Sione
 - **Text** Freelance web developer.
-- **Text** Chai
-- **Text** is Sione’s OpenClaw agent. Walks the pages of Sione’s draft sites and lists what needs fixing.
+- **[Text](../shared.md#openclaw-agent-dd024b66)** OpenClaw agent
+- **Text** . Walks the pages of Sione’s draft sites and lists what needs fixing.
 - **Text** Lists only. Sione reads every list and makes the changes.
 - **[H3](../shared.md#rented-before-on-the-core-now-9ba6aabf)** Rented before, on the Core now
 - **[Text](../shared.md#rented-before-984cc25e)** Rented before
@@ -145,30 +147,33 @@
 - **[Text](../shared.md#alternative-to-squarespace-6bfa7650)** alternative to Squarespace
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** Why is the total wrong?
-- **Text** A client’s price list in Grist doesn’t add up. Sione uses Open WebUI to ask a model on the Core about the formula.
+- **Text** A client's price list in Grist doesn't add up. Sione pastes the formula and sample values into Open WebUI, then checks the local model's suggestion in Grist.
 - **[Link](../shared.md#open-webui-771dded9)** Open WebUI
 - **[Link](../shared.md#grist-05e7a904)** Grist
 - **[Text](../shared.md#alternative-to-chatgpt-b513be6c)** alternative to ChatGPT
+- **Text** Uses a configured local model for this task.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **H3** Which pictures need descriptions?
-- **Text** Chai checks the cheesemaker’s draft pages in WordPress and lists pictures without descriptions. Sione checks the list before editing the pages.
+- **Text** OpenClaw reviews the cheesemaker's draft WordPress pages and lists pictures without descriptions. Sione checks the list before editing the pages.
 - **[Link](../shared.md#wordpress-71229789)** WordPress
 - **[Link](../shared.md#openclaw-webcli-4ada925d)** OpenClaw WebCLI
 - **[Text](../shared.md#alternative-to-medium-628f43c9)** alternative to Medium
 - **[Text](../shared.md#scripted-fd4f9ff2)** Scripted
-- **Text** Chai: “Here is the list. Please read it before you change a page.”
+- **Text** Agent: “Here is the list. Please read it before you change a page.”
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
-- **H3** Malia asks about the font licence
-- **Text** Malia asks when the font licence renews. Sione looks it up in Wallos by the fireplace. The date sits on the Core, with a reminder before it.
+- **H3** Malia asks about the font license
+- **Text** Malia asks when the font license renews. Sione checks the date he entered in Wallos by the fireplace and sets a reminder.
 - **[Link](../shared.md#wallos-f7e32d46)** Wallos
 - **[Text](../shared.md#alternative-to-rocket-money-1d61c4e9)** alternative to Rocket Money
+- **Text** Reminder delivery needs a configured notification channel.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[Text](../shared.md#the-living-room-82bbccbc)** The living room
 - **H3** Two rooms on one dashboard
-- **Text** From the sofa, Sione sketches both rooms in draw.io. He uses the plan to arrange the lights on his GlassHome dashboard, with the sunroom lamps together.
+- **Text** From the sofa, Sione sketches both rooms in draw.io. Using it as a guide, he groups the sunroom's light widgets on his GlassHome dashboard.
 - **[Link](../shared.md#draw-io-ee7c2980)** draw.io
 - **[Link](../shared.md#glasshome-a8e69876)** GlassHome
 - **[Text](../shared.md#alternative-to-lucidchart-06d8b2a9)** alternative to Lucidchart
+- **Text** Live controls need a connected home controller and compatible lights.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[Text](../shared.md#the-kitchen-c1fe1d9c)** The kitchen
 - **H3** Enough flour for coconut buns?
@@ -179,9 +184,10 @@
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **Text** Around the farmhouse table
 - **H3** A packing list from order emails
-- **Text** At the farmhouse table, Sione checks which prints to pack. His n8n workflow on the Core adds a line to the packing list for each order email.
+- **Text** Sione's n8n workflow turns connected order emails into a packing list. At the farmhouse table, he checks print names and quantities against the emails before packing.
 - **[Link](../shared.md#n8n-636396f0)** n8n
 - **[Text](../shared.md#alternative-to-zapier-e076ea1f)** alternative to Zapier
+- **Text** Email access and list output need a configured workflow.
 - **[Link](../shared.md#watch-this-moment-4deb7791)** Watch this moment
 - **[H3](../shared.md#real-screenshots-of-6bc05d3b)** Real screenshots of
 - **[H3](../shared.md#sione-145e57ac)** Sione
@@ -297,7 +303,7 @@
 - **[Link](../shared.md#next-family-540b4600)** Next family
 - **[Link](../shared.md#the-gill-family-9bbf59d8)** The Gill family
 - **[H2](../shared.md#signoff-text)** UnCloud your life.
-- **Text** Your drawings, draft sites and shopping list can run on a Companion Core at home. Browse the Companion Hub store and pick your first apps.
+- **Text** Explore Companion Core for your illustration work, draft sites and shared shopping list at home.
 - **[Link](../shared.md#compare-alternatives)** Compare alternatives
 - **[Link](../shared.md#core-cta)** See Companion Core
 - **[Link](../shared.md#open-the-picture-at-full-size-f0d3b002)** Open the picture at full size
@@ -420,7 +426,7 @@
 - **aria-label** Watch this moment, Which pictures need descriptions?
 - **[aria-label](../shared.md#wallos-on-companion-hub-opens-in-a-new-f17a48b2)** Wallos on Companion Hub (opens in a new tab)
 - **[alt](../shared.md#wallos-logo-ee34f471)** Wallos logo
-- **aria-label** Watch this moment, Malia asks about the font licence
+- **aria-label** Watch this moment, Malia asks about the font license
 - **[aria-label](../shared.md#draw-io-on-companion-hub-opens-in-a-ne-39ea4388)** draw.io on Companion Hub (opens in a new tab)
 - **[alt](../shared.md#draw-io-logo-ad80ddd6)** draw.io logo
 - **[aria-label](../shared.md#glasshome-on-companion-hub-opens-in-a-f701147f)** GlassHome on Companion Hub (opens in a new tab)

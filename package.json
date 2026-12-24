@@ -15,6 +15,7 @@
     "copy:apply": "python3 -B scripts/copy-book.py apply",
     "copy:test": "python3 -B scripts/test-copy-book.py",
     "build": "node --experimental-strip-types scripts/build-house-assets.mts",
+    "core:geometry": "node --experimental-strip-types scripts/build-core-sculta.mts",
     "typecheck": "tsc --noEmit && tsc --noEmit -p assets/tsconfig.json",
     "validate": "node --experimental-strip-types scripts/validate-house-spec.mts",
     "test": "node --experimental-strip-types --test scripts/test-floorplan-graph.mts scripts/test-stories.mts",

@@ -1,0 +1,3135 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-20T23:33:30.740Z",
+  "status": "pilot-validated-no-rollout",
+  "source": {
+    "page": "site/room-creator.html via option-wide.html?core=original",
+    "factory": "window.__houseAssetFactory.createDiningTable",
+    "factorySha256": "004585e560bc6913a4949e82398df352d669cd82fdca4540d761b82b5184862a",
+    "threeRevision": "169",
+    "packetSourceSha256": "8d3ba7db401884eed9ee36a2f3fe82735f50641c63912fac8806c1a09e15f5c1",
+    "productionSourceSha256": "a29536c3cd24cb083d4a4e0573cc953b164a6a41a9dce4fca630c0c63808d35b",
+    "sourcePagesUntouched": true,
+    "algorithmReference": "assets/props/dress-kit.ts roundedBox(w,h,d,r,1,true), reproduced with original BoxGeometry face UVs/groups"
+  },
+  "scope": {
+    "core": "Parent owns all Core material/texture work; no Core module touched",
+    "rollout": false,
+    "allowedWrites": [
+      "furniture-bevel.js",
+      "export-furniture.mts",
+      "models/table-before.glb",
+      "models/table-after.glb",
+      "models/chair-before.glb",
+      "models/chair-after.glb",
+      "furniture-audit.json"
+    ],
+    "baseline": "Exact factory mesh geometry/materials/shadows/transforms; meaningful names only. Chair is detached and its group position/rotation reset as specified.",
+    "shadows": "Procedural flags unchanged. GLB mesh extras.furnitureShadow stores castShadow/receiveShadow; restore these flags after loading because glTF has no standard shadow flags. Round-trip check includes restoration.",
+    "uv": "Original per-face affine UV mapping retained across new topology; no texture or material added. The planar field stays aligned and original face UV footprints continue across rounded borders."
+  },
+  "acceptance": {
+    "maxBoundsDelta": 0.00001,
+    "maxNormalLengthError": 0.000001,
+    "expectedAddedMeshes": 0,
+    "expectedAddedMaterials": 0,
+    "expectedAddedPrimaryDrawCalls": 0,
+    "expectedTrianglesPerBeveledPart": 108,
+    "allPassed": true
+  },
+  "environment": {
+    "platform": "linux",
+    "arch": "x64",
+    "cpu": "13th Gen Intel(R) Core(TM) i9-13950HX",
+    "logicalCpus": 32,
+    "loadAverage": [
+      1.44,
+      1.14,
+      0.77
+    ],
+    "browser": "154.0.8037.0",
+    "portalGl": "default",
+    "launchArgs": [
+      "--use-gl=angle",
+      "--use-angle=default",
+      "--ignore-gpu-blocklist",
+      "--enable-gpu-rasterization",
+      "--no-sandbox"
+    ]
+  },
+  "assets": [
+    {
+      "id": "table",
+      "source": "AssetFactory.createDiningTable(2.1, 1, { chairs: 0 })",
+      "baselineUnchanged": true,
+      "sameMaterialObjects": true,
+      "transformsAndShadowsUnchanged": true,
+      "nonBoxGeometryUnchanged": true,
+      "algorithm": "dress-kit roundedBox cube projection, m=1",
+      "segments": 2,
+      "tolerance": 0.00001,
+      "before": {
+        "meshes": 5,
+        "materials": 2,
+        "geometries": 5,
+        "triangles": 204,
+        "vertices": 328,
+        "drawCalls": 5,
+        "bounds": {
+          "min": [
+            -1.0499999523162842,
+            1.3113021835042815e-8,
+            -0.5
+          ],
+          "max": [
+            1.0499999523162842,
+            0.765000000372529,
+            0.5
+          ],
+          "size": [
+            2.0999999046325684,
+            0.7649999872595072,
+            1
+          ]
+        },
+        "normals": {
+          "finite": true,
+          "maxLengthError": 2.7104717803538847e-8,
+          "mixedAxisVertices": 104
+        },
+        "parts": [
+          {
+            "name": "tabletop",
+            "geometry": "BoxGeometry",
+            "triangles": 12,
+            "vertices": 24,
+            "drawCalls": 1,
+            "bounds": {
+              "min": [
+                -1.0499999523162842,
+                -0.02500000037252903,
+                -0.5
+              ],
+              "max": [
+                1.0499999523162842,
+                0.02500000037252903,
+                0.5
+              ],
+              "size": [
+                2.0999999046325684,
+                0.05000000074505806,
+                1
+              ]
+            },
+            "uvCount": 24,
+            "castShadow": true,
+            "receiveShadow": false,
+            "position": [
+              0,
+              0.74,
+              0
+            ],
+            "quaternion": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "materialIndices": [
+              0
+            ]
+          },
+          {
+            "name": "table-leg-negative-x-negative-z",
+            "geometry": "CylinderGeometry",
+            "triangles": 48,
+            "vertices": 76,
+            "drawCalls": 1,
+            "bounds": {
+              "min": [
+                -0.029999999329447746,
+                -0.35749998688697815,
+                -0.029999999329447746
+              ],
+              "max": [
+                0.029999999329447746,
+                0.35749998688697815,
+                0.029999999329447746
+              ],
+              "size": [
+                0.05999999865889549,
+                0.7149999737739563,
+                0.05999999865889549
+              ]
+            },
+            "uvCount": 76,
+            "castShadow": true,
+            "receiveShadow": false,
+            "position": [
+              -0.9,
+              0.3575,
+              -0.38
+            ],
+            "quaternion": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "materialIndices": [
+              1
+            ]
+          },
+          {
+            "name": "table-leg-negative-x-positive-z",
+            "geometry": "CylinderGeometry",
+            "triangles": 48,
+            "vertices": 76,
+            "drawCalls": 1,
+            "bounds": {
+              "min": [
+                -0.029999999329447746,
+                -0.35749998688697815,
+                -0.029999999329447746
+              ],
+              "max": [
+                0.029999999329447746,
+                0.35749998688697815,
+                0.029999999329447746
+              ],
+              "size": [
+                0.05999999865889549,
+                0.7149999737739563,
+                0.05999999865889549
+              ]
+            },
+            "uvCount": 76,
+            "castShadow": true,
+            "receiveShadow": false,
+            "position": [
+              -0.9,
+              0.3575,
+              0.38
+            ],
+            "quaternion": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "materialIndices": [
+              1
+            ]
+          },
+          {
+            "name": "table-leg-positive-x-negative-z",
+            "geometry": "CylinderGeometry",
+            "triangles": 48,
+            "vertices": 76,
+            "drawCalls": 1,
+            "bounds": {
+              "min": [
+                -0.029999999329447746,
+                -0.35749998688697815,
+                -0.029999999329447746
+              ],
+              "max": [
+                0.029999999329447746,
+                0.35749998688697815,
+                0.029999999329447746
+              ],
+              "size": [
+                0.05999999865889549,
+                0.7149999737739563,
+                0.05999999865889549
+              ]
+            },
+            "uvCount": 76,
+            "castShadow": true,
+            "receiveShadow": false,
+            "position": [
+              0.9,
+              0.3575,
+              -0.38
+            ],
+            "quaternion": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "materialIndices": [
+              1
+            ]
+          },
+          {
+            "name": "table-leg-positive-x-positive-z",
+            "geometry": "CylinderGeometry",
+            "triangles": 48,
+            "vertices": 76,
+            "drawCalls": 1,
+            "bounds": {
+              "min": [
+                -0.029999999329447746,
+                -0.35749998688697815,
+                -0.029999999329447746
+              ],
+              "max": [
+                0.029999999329447746,
+                0.35749998688697815,
+                0.029999999329447746
+              ],
+              "size": [
+                0.05999999865889549,
+                0.7149999737739563,
+                0.05999999865889549
+              ]
+            },
+            "uvCount": 76,
+            "castShadow": true,
+            "receiveShadow": false,
+            "position": [
+              0.9,
+              0.3575,
+              0.38
+            ],
+            "quaternion": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "materialIndices": [
+              1
+            ]
+          }
+        ]
+      },
+      "after": {
+        "meshes": 5,
+        "materials": 2,
+        "geometries": 5,
+        "triangles": 300,
+        "vertices": 400,
+        "drawCalls": 5,
+        "bounds": {
+          "min": [
+            -1.0499999523162842,
+            1.3113021835042815e-8,
+            -0.5
+          ],
+          "max": [
+            1.0499999523162842,
+            0.765000000372529,
+            0.5
+          ],
+          "size": [
+            2.0999999046325684,
+            0.7649999872595072,
+            1
+          ]
+        },
+        "normals": {
+          "finite": true,
+          "maxLengthError": 2.7104717803538847e-8,
+          "mixedAxisVertices": 176
+        },
+        "parts": [
+          {
+            "name": "tabletop",
+            "geometry": "BufferGeometry",
+            "triangles": 108,
+            "vertices": 96,
+            "drawCalls": 1,
+            "bounds": {
+              "min": [
+                -1.0499999523162842,
+                -0.02500000037252903,
+                -0.5
+              ],
+              "max": [
+                1.0499999523162842,
+                0.02500000037252903,
+                0.5
+              ],
+              "size": [
+                2.0999999046325684,
+                0.05000000074505806,
+                1
+              ]
+            },
+            "uvCount": 96,
+            "castShadow": true,
+            "receiveShadow": false,
+            "position": [
+              0,
+              0.74,
+              0
+            ],
+            "quaternion": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "materialIndices": [
+              0
+            ]
+          },
+          {
+            "name": "table-leg-negative-x-negative-z",
+            "geometry": "CylinderGeometry",
+            "triangles": 48,
+            "vertices": 76,
+            "drawCalls": 1,
+            "bounds": {
+              "min": [
+                -0.029999999329447746,
+                -0.35749998688697815,
+                -0.029999999329447746
+              ],
+              "max": [
+                0.029999999329447746,
+                0.35749998688697815,
+                0.029999999329447746
+              ],
+              "size": [
+                0.05999999865889549,
+                0.7149999737739563,
+                0.05999999865889549
+              ]
+            },
+            "uvCount": 76,
+            "castShadow": true,
+            "receiveShadow": false,
+            "position": [
+              -0.9,
+              0.3575,
+              -0.38
+            ],
+            "quaternion": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "materialIndices": [
+              1
+            ]
+          },
+          {
+            "name": "table-leg-negative-x-positive-z",
+            "geometry": "CylinderGeometry",
+            "triangles": 48,
+            "vertices": 76,
+            "drawCalls": 1,
+            "bounds": {
+              "min": [
+                -0.029999999329447746,
+                -0.35749998688697815,
+                -0.029999999329447746
+              ],
+              "max": [
+                0.029999999329447746,
+                0.35749998688697815,
+                0.029999999329447746
+              ],
+              "size": [
+                0.05999999865889549,
+                0.7149999737739563,
+                0.05999999865889549
+              ]
+            },
+            "uvCount": 76,
+            "castShadow": true,
+            "receiveShadow": false,
+            "position": [
+              -0.9,
+              0.3575,
+              0.38
+            ],
+            "quaternion": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "materialIndices": [
+              1
+            ]
+          },
+          {
+            "name": "table-leg-positive-x-negative-z",
+            "geometry": "CylinderGeometry",
+            "triangles": 48,
+            "vertices": 76,
+            "drawCalls": 1,
+            "bounds": {
+              "min": [
+                -0.029999999329447746,
+                -0.35749998688697815,
+                -0.029999999329447746
+              ],
+              "max": [
+                0.029999999329447746,
+                0.35749998688697815,
+                0.029999999329447746
+              ],
+              "size": [
+                0.05999999865889549,
+                0.7149999737739563,
+                0.05999999865889549
+              ]
+            },
+            "uvCount": 76,
+            "castShadow": true,
+            "receiveShadow": false,
+            "position": [
+              0.9,
+              0.3575,
+              -0.38
+            ],
+            "quaternion": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "materialIndices": [
+              1
+            ]
+          },
+          {
+            "name": "table-leg-positive-x-positive-z",
+            "geometry": "CylinderGeometry",
+            "triangles": 48,
+            "vertices": 76,
+            "drawCalls": 1,
+            "bounds": {
+              "min": [
+                -0.029999999329447746,
+                -0.35749998688697815,
+                -0.029999999329447746
+              ],
+              "max": [
+                0.029999999329447746,
+                0.35749998688697815,
+                0.029999999329447746
+              ],
+              "size": [
+                0.05999999865889549,
+                0.7149999737739563,
+                0.05999999865889549
+              ]
+            },
+            "uvCount": 76,
+            "castShadow": true,
+            "receiveShadow": false,
+            "position": [
+              0.9,
+              0.3575,
+              0.38
+            ],
+            "quaternion": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "materialIndices": [
+              1
+            ]
+          }
+        ]
+      },
+      "maxBoundsDelta": 0,
+      "skipped": [],
+      "parts": [
+        {
+          "name": "tabletop",
+          "radius": 0.003,
+          "trianglesBefore": 12,
+          "trianglesAfter": 108,
+          "displacedVertices": 72,
+          "maxDisplacement": 0.0021961524227065497,
+          "boundsDelta": 0,
+          "uvTransfer": "Original per-face affine UVs sampled on the unrounded cube; same orientation, scale and footprint"
+        }
+      ],
+      "geometryProof": [
+        {
+          "name": "tabletop",
+          "cornerRetreat": 0.0012426530522525736,
+          "expectedCornerRetreat": 0.0012426406871192854,
+          "planarFaceDelta": 0,
+          "minDoubleArea": 0.0000030785129766090323,
+          "minNormalDot": 0.9392255686820468
+        }
+      ],
+      "beforeGlb": {
+        "id": "table",
+        "version": "before",
+        "filename": "table-before.glb",
+        "roundTrip": {
+          "meshes": 5,
+          "materials": 2,
+          "geometries": 5,
+          "triangles": 204,
+          "vertices": 328,
+          "drawCalls": 5,
+          "bounds": {
+            "min": [
+              -1.0499999523162842,
+              1.3113021835042815e-8,
+              -0.5
+            ],
+            "max": [
+              1.0499999523162842,
+              0.765000000372529,
+              0.5
+            ],
+            "size": [
+              2.0999999046325684,
+              0.7649999872595072,
+              1
+            ]
+          },
+          "normals": {
+            "finite": true,
+            "maxLengthError": 2.7104717803538847e-8,
+            "mixedAxisVertices": 104
+          },
+          "parts": [
+            {
+              "name": "tabletop",
+              "geometry": "BufferGeometry",
+              "triangles": 12,
+              "vertices": 24,
+              "drawCalls": 1,
+              "bounds": {
+                "min": [
+                  -1.0499999523162842,
+                  -0.02500000037252903,
+                  -0.5
+                ],
+                "max": [
+                  1.0499999523162842,
+                  0.02500000037252903,
+                  0.5
+                ],
+                "size": [
+                  2.0999999046325684,
+                  0.05000000074505806,
+                  1
+                ]
+              },
+              "uvCount": 24,
+              "castShadow": true,
+              "receiveShadow": false,
+              "position": [
+                0,
+                0.74,
+                0
+              ],
+              "quaternion": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "materialIndices": [
+                0
+              ]
+            },
+            {
+              "name": "table-leg-negative-x-negative-z",
+              "geometry": "BufferGeometry",
+              "triangles": 48,
+              "vertices": 76,
+              "drawCalls": 1,
+              "bounds": {
+                "min": [
+                  -0.029999999329447746,
+                  -0.35749998688697815,
+                  -0.029999999329447746
+                ],
+                "max": [
+                  0.029999999329447746,
+                  0.35749998688697815,
+                  0.029999999329447746
+                ],
+                "size": [
+                  0.05999999865889549,
+                  0.7149999737739563,
+                  0.05999999865889549
+                ]
+              },
+              "uvCount": 76,
+              "castShadow": true,
+              "receiveShadow": false,
+              "position": [
+                -0.9,
+                0.3575,
+                -0.38
+              ],
+              "quaternion": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "materialIndices": [
+                1
+              ]
+            },
+            {
+              "name": "table-leg-negative-x-positive-z",
+              "geometry": "BufferGeometry",
+              "triangles": 48,
+              "vertices": 76,
+              "drawCalls": 1,
+              "bounds": {
+                "min": [
+                  -0.029999999329447746,
+                  -0.35749998688697815,
+                  -0.029999999329447746
+                ],
+                "max": [
+                  0.029999999329447746,
+                  0.35749998688697815,
+                  0.029999999329447746
+                ],
+                "size": [
+                  0.05999999865889549,
+                  0.7149999737739563,
+                  0.05999999865889549
+                ]
+              },
+              "uvCount": 76,
+              "castShadow": true,
+              "receiveShadow": false,
+              "position": [
+                -0.9,
+                0.3575,
+                0.38
+              ],
+              "quaternion": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "materialIndices": [
+                1
+              ]
+            },
+            {
+              "name": "table-leg-positive-x-negative-z",
+              "geometry": "BufferGeometry",
+              "triangles": 48,
+              "vertices": 76,
+              "drawCalls": 1,
+              "bounds": {
+                "min": [
+                  -0.029999999329447746,
+                  -0.35749998688697815,
+                  -0.029999999329447746
+                ],
+                "max": [
+                  0.029999999329447746,
+                  0.35749998688697815,
+                  0.029999999329447746
+                ],
+                "size": [
+                  0.05999999865889549,
+                  0.7149999737739563,
+                  0.05999999865889549
+                ]
+              },
+              "uvCount": 76,
+              "castShadow": true,
+              "receiveShadow": false,
+              "position": [
+                0.9,
+                0.3575,
+                -0.38
+              ],
+              "quaternion": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "materialIndices": [
+                1
+              ]
+            },
+            {
+              "name": "table-leg-positive-x-positive-z",
+              "geometry": "BufferGeometry",
+              "triangles": 48,
+              "vertices": 76,
+              "drawCalls": 1,
+              "bounds": {
+                "min": [
+                  -0.029999999329447746,
+                  -0.35749998688697815,
+                  -0.029999999329447746
+                ],
+                "max": [
+                  0.029999999329447746,
+                  0.35749998688697815,
+                  0.029999999329447746
+                ],
+                "size": [
+                  0.05999999865889549,
+                  0.7149999737739563,
+                  0.05999999865889549
+                ]
+              },
+              "uvCount": 76,
+              "castShadow": true,
+              "receiveShadow": false,
+              "position": [
+                0.9,
+                0.3575,
+                0.38
+              ],
+              "quaternion": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "materialIndices": [
+                1
+              ]
+            }
+          ]
+        },
+        "maxBoundsDelta": 0,
+        "shadowFlagsRestored": 5,
+        "bytes": 17936,
+        "sha256": "d01f2f6eb215d77229d2b479161c5fd6f395c66b46747fad82d69da2d5208db6",
+        "meshes": 5,
+        "meshNodes": 5,
+        "materials": 2,
+        "primitives": 5,
+        "triangles": 204,
+        "images": 0,
+        "textures": 0,
+        "namedParts": [
+          "tabletop",
+          "table-leg-negative-x-negative-z",
+          "table-leg-negative-x-positive-z",
+          "table-leg-positive-x-negative-z",
+          "table-leg-positive-x-positive-z"
+        ],
+        "shadowMetadata": true
+      },
+      "afterGlb": {
+        "id": "table",
+        "version": "after",
+        "filename": "table-after.glb",
+        "roundTrip": {
+          "meshes": 5,
+          "materials": 2,
+          "geometries": 5,
+          "triangles": 300,
+          "vertices": 400,
+          "drawCalls": 5,
+          "bounds": {
+            "min": [
+              -1.0499999523162842,
+              1.3113021835042815e-8,
+              -0.5
+            ],
+            "max": [
+              1.0499999523162842,
+              0.765000000372529,
+              0.5
+            ],
+            "size": [
+              2.0999999046325684,
+              0.7649999872595072,
+              1
+            ]
+          },
+          "normals": {
+            "finite": true,
+            "maxLengthError": 2.7104717803538847e-8,
+            "mixedAxisVertices": 176
+          },
+          "parts": [
+            {
+              "name": "tabletop",
+              "geometry": "BufferGeometry",
+              "triangles": 108,
+              "vertices": 96,
+              "drawCalls": 1,
+              "bounds": {
+                "min": [
+                  -1.0499999523162842,
+                  -0.02500000037252903,
+                  -0.5
+                ],
+                "max": [
+                  1.0499999523162842,
+                  0.02500000037252903,
+                  0.5
+                ],
+                "size": [
+                  2.0999999046325684,
+                  0.05000000074505806,
+                  1
+                ]
+              },
+              "uvCount": 96,
+              "castShadow": true,
+              "receiveShadow": false,
+              "position": [
+                0,
+                0.74,
+                0
+              ],
+              "quaternion": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "materialIndices": [
+                0
+              ]
+            },
+            {
+              "name": "table-leg-negative-x-negative-z",
+              "geometry": "BufferGeometry",
+              "triangles": 48,
+              "vertices": 76,
+              "drawCalls": 1,
+              "bounds": {
+                "min": [
+                  -0.029999999329447746,
+                  -0.35749998688697815,
+                  -0.029999999329447746
+                ],
+                "max": [
+                  0.029999999329447746,
+                  0.35749998688697815,
+                  0.029999999329447746
+                ],
+                "size": [
+                  0.05999999865889549,
+                  0.7149999737739563,
+                  0.05999999865889549
+                ]
+              },
+              "uvCount": 76,
+              "castShadow": true,
+              "receiveShadow": false,
+              "position": [
+                -0.9,
+                0.3575,
+                -0.38
+              ],
+              "quaternion": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "materialIndices": [
+                1
+              ]
+            },
+            {
+              "name": "table-leg-negative-x-positive-z",
+              "geometry": "BufferGeometry",
+              "triangles": 48,
+              "vertices": 76,
+              "drawCalls": 1,
+              "bounds": {
+                "min": [
+                  -0.029999999329447746,
+                  -0.35749998688697815,
+                  -0.029999999329447746
+                ],
+                "max": [
+                  0.029999999329447746,
+                  0.35749998688697815,
+                  0.029999999329447746
+                ],
+                "size": [
+                  0.05999999865889549,
+                  0.7149999737739563,
+                  0.05999999865889549
+                ]
+              },
+              "uvCount": 76,
+              "castShadow": true,
+              "receiveShadow": false,
+              "position": [
+                -0.9,
+                0.3575,
+                0.38
+              ],
+              "quaternion": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "materialIndices": [
+                1
+              ]
+            },
+            {
+              "name": "table-leg-positive-x-negative-z",
+              "geometry": "BufferGeometry",
+              "triangles": 48,
+              "vertices": 76,
+              "drawCalls": 1,
+              "bounds": {
+                "min": [
+                  -0.029999999329447746,
+                  -0.35749998688697815,
+                  -0.029999999329447746
+                ],
+                "max": [
+                  0.029999999329447746,
+                  0.35749998688697815,
+                  0.029999999329447746
+                ],
+                "size": [
+                  0.05999999865889549,
+                  0.7149999737739563,
+                  0.05999999865889549
+                ]
+              },
+              "uvCount": 76,
+              "castShadow": true,
+              "receiveShadow": false,
+              "position": [
+                0.9,
+                0.3575,
+                -0.38
+              ],
+              "quaternion": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "materialIndices": [
+                1
+              ]
+            },
+            {
+              "name": "table-leg-positive-x-positive-z",
+              "geometry": "BufferGeometry",
+              "triangles": 48,
+              "vertices": 76,
+              "drawCalls": 1,
+              "bounds": {
+                "min": [
+                  -0.029999999329447746,
+                  -0.35749998688697815,
+                  -0.029999999329447746
+                ],
+                "max": [
+                  0.029999999329447746,
+                  0.35749998688697815,
+                  0.029999999329447746
+                ],
+                "size": [
+                  0.05999999865889549,
+                  0.7149999737739563,
+                  0.05999999865889549
+                ]
+              },
+              "uvCount": 76,
+              "castShadow": true,
+              "receiveShadow": false,
+              "position": [
+                0.9,
+                0.3575,
+                0.38
+              ],
+              "quaternion": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "materialIndices": [
+                1
+              ]
+            }
+          ]
+        },
+        "maxBoundsDelta": 0,
+        "shadowFlagsRestored": 5,
+        "bytes": 20832,
+        "sha256": "4091d2cf1b80e703a7db346d2a045b8d9955d9f898ccff351a21c33eff04cd07",
+        "meshes": 5,
+        "meshNodes": 5,
+        "materials": 2,
+        "primitives": 5,
+        "triangles": 300,
+        "images": 0,
+        "textures": 0,
+        "namedParts": [
+          "tabletop",
+          "table-leg-negative-x-negative-z",
+          "table-leg-negative-x-positive-z",
+          "table-leg-positive-x-negative-z",
+          "table-leg-positive-x-positive-z"
+        ],
+        "shadowMetadata": true
+      }
+    },
+    {
+      "id": "chair",
+      "source": "First existing chair child group of AssetFactory.createDiningTable(2.1, 1, { chairs: 2 }); detach and reset only chair group position/rotation",
+      "extraction": {
+        "childIndex": 5,
+        "position": [
+          0,
+          0,
+          -0.8200000000000001
+        ],
+        "quaternion": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "children": 3
+      },
+      "supportNote": "One existing central cylindrical support retained; no legs or other shapes added",
+      "baselineUnchanged": true,
+      "sameMaterialObjects": true,
+      "transformsAndShadowsUnchanged": true,
+      "nonBoxGeometryUnchanged": true,
+      "algorithm": "dress-kit roundedBox cube projection, m=1",
+      "segments": 2,
+      "tolerance": 0.00001,
+      "before": {
+        "meshes": 3,
+        "materials": 2,
+        "geometries": 3,
+        "triangles": 56,
+        "vertices": 100,
+        "drawCalls": 3,
+        "bounds": {
+          "min": [
+            -0.20999999344348907,
+            1.1920928966180355e-9,
+            -0.20000000298023224
+          ],
+          "max": [
+            0.20999999344348907,
+            0.8300000071525574,
+            0.20000000298023224
+          ],
+          "size": [
+            0.41999998688697815,
+            0.8300000059604645,
+            0.4000000059604645
+          ]
+        },
+        "normals": {
+          "finite": true,
+          "maxLengthError": 1.711427100037355e-8,
+          "mixedAxisVertices": 8
+        },
+        "parts": [
+          {
+            "name": "chair-seat",
+            "geometry": "BoxGeometry",
+            "triangles": 12,
+            "vertices": 24,
+            "drawCalls": 1,
+            "bounds": {
+              "min": [
+                -0.20999999344348907,
+                -0.019999999552965164,
+                -0.20000000298023224
+              ],
+              "max": [
+                0.20999999344348907,
+                0.019999999552965164,
+                0.20000000298023224
+              ],
+              "size": [
+                0.41999998688697815,
+                0.03999999910593033,
+                0.4000000059604645
+              ]
+            },
+            "uvCount": 24,
+            "castShadow": false,
+            "receiveShadow": false,
+            "position": [
+              0,
+              0.45,
+              0
+            ],
+            "quaternion": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "materialIndices": [
+              0
+            ]
+          },
+          {
+            "name": "chair-back",
+            "geometry": "BoxGeometry",
+            "triangles": 12,
+            "vertices": 24,
+            "drawCalls": 1,
+            "bounds": {
+              "min": [
+                -0.20999999344348907,
+                -0.18000000715255737,
+                -0.019999999552965164
+              ],
+              "max": [
+                0.20999999344348907,
+                0.18000000715255737,
+                0.019999999552965164
+              ],
+              "size": [
+                0.41999998688697815,
+                0.36000001430511475,
+                0.03999999910593033
+              ]
+            },
+            "uvCount": 24,
+            "castShadow": false,
+            "receiveShadow": false,
+            "position": [
+              0,
+              0.65,
+              -0.18
+            ],
+            "quaternion": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "materialIndices": [
+              0
+            ]
+          },
+          {
+            "name": "chair-central-support",
+            "geometry": "CylinderGeometry",
+            "triangles": 32,
+            "vertices": 52,
+            "drawCalls": 1,
+            "bounds": {
+              "min": [
+                -0.014999999664723873,
+                -0.2199999988079071,
+                -0.014999999664723873
+              ],
+              "max": [
+                0.014999999664723873,
+                0.2199999988079071,
+                0.014999999664723873
+              ],
+              "size": [
+                0.029999999329447746,
+                0.4399999976158142,
+                0.029999999329447746
+              ]
+            },
+            "uvCount": 52,
+            "castShadow": false,
+            "receiveShadow": false,
+            "position": [
+              0,
+              0.22,
+              0
+            ],
+            "quaternion": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "materialIndices": [
+              1
+            ]
+          }
+        ]
+      },
+      "after": {
+        "meshes": 3,
+        "materials": 2,
+        "geometries": 3,
+        "triangles": 248,
+        "vertices": 244,
+        "drawCalls": 3,
+        "bounds": {
+          "min": [
+            -0.20999999344348907,
+            1.1920928966180355e-9,
+            -0.20000000298023224
+          ],
+          "max": [
+            0.20999999344348907,
+            0.8300000071525574,
+            0.20000000298023224
+          ],
+          "size": [
+            0.41999998688697815,
+            0.8300000059604645,
+            0.4000000059604645
+          ]
+        },
+        "normals": {
+          "finite": true,
+          "maxLengthError": 1.7948231567643802e-8,
+          "mixedAxisVertices": 152
+        },
+        "parts": [
+          {
+            "name": "chair-seat",
+            "geometry": "BufferGeometry",
+            "triangles": 108,
+            "vertices": 96,
+            "drawCalls": 1,
+            "bounds": {
+              "min": [
+                -0.20999999344348907,
+                -0.019999999552965164,
+                -0.20000000298023224
+              ],
+              "max": [
+                0.20999999344348907,
+                0.019999999552965164,
+                0.20000000298023224
+              ],
+              "size": [
+                0.41999998688697815,
+                0.03999999910593033,
+                0.4000000059604645
+              ]
+            },
+            "uvCount": 96,
+            "castShadow": false,
+            "receiveShadow": false,
+            "position": [
+              0,
+              0.45,
+              0
+            ],
+            "quaternion": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "materialIndices": [
+              0
+            ]
+          },
+          {
+            "name": "chair-back",
+            "geometry": "BufferGeometry",
+            "triangles": 108,
+            "vertices": 96,
+            "drawCalls": 1,
+            "bounds": {
+              "min": [
+                -0.20999999344348907,
+                -0.18000000715255737,
+                -0.019999999552965164
+              ],
+              "max": [
+                0.20999999344348907,
+                0.18000000715255737,
+                0.019999999552965164
+              ],
+              "size": [
+                0.41999998688697815,
+                0.36000001430511475,
+                0.03999999910593033
+              ]
+            },
+            "uvCount": 96,
+            "castShadow": false,
+            "receiveShadow": false,
+            "position": [
+              0,
+              0.65,
+              -0.18
+            ],
+            "quaternion": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "materialIndices": [
+              0
+            ]
+          },
+          {
+            "name": "chair-central-support",
+            "geometry": "CylinderGeometry",
+            "triangles": 32,
+            "vertices": 52,
+            "drawCalls": 1,
+            "bounds": {
+              "min": [
+                -0.014999999664723873,
+                -0.2199999988079071,
+                -0.014999999664723873
+              ],
+              "max": [
+                0.014999999664723873,
+                0.2199999988079071,
+                0.014999999664723873
+              ],
+              "size": [
+                0.029999999329447746,
+                0.4399999976158142,
+                0.029999999329447746
+              ]
+            },
+            "uvCount": 52,
+            "castShadow": false,
+            "receiveShadow": false,
+            "position": [
+              0,
+              0.22,
+              0
+            ],
+            "quaternion": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "materialIndices": [
+              1
+            ]
+          }
+        ]
+      },
+      "maxBoundsDelta": 0,
+      "skipped": [],
+      "parts": [
+        {
+          "name": "chair-seat",
+          "radius": 0.003,
+          "trianglesBefore": 12,
+          "trianglesAfter": 108,
+          "displacedVertices": 72,
+          "maxDisplacement": 0.002196152422706626,
+          "boundsDelta": 0,
+          "uvTransfer": "Original per-face affine UVs sampled on the unrounded cube; same orientation, scale and footprint"
+        },
+        {
+          "name": "chair-back",
+          "radius": 0.004,
+          "trianglesBefore": 12,
+          "trianglesAfter": 108,
+          "displacedVertices": 72,
+          "maxDisplacement": 0.002928203230275512,
+          "boundsDelta": 0,
+          "uvTransfer": "Original per-face affine UVs sampled on the unrounded cube; same orientation, scale and footprint"
+        }
+      ],
+      "geometryProof": [
+        {
+          "name": "chair-seat",
+          "cornerRetreat": 0.0012426403333647904,
+          "expectedCornerRetreat": 0.0012426406871192854,
+          "planarFaceDelta": 0,
+          "minDoubleArea": 0.0000030785602002633384,
+          "minNormalDot": 0.9392428896863012
+        },
+        {
+          "name": "chair-back",
+          "cornerRetreat": 0.001656855835236011,
+          "expectedCornerRetreat": 0.0016568542494923807,
+          "planarFaceDelta": 0,
+          "minDoubleArea": 0.000005472985348756962,
+          "minNormalDot": 0.9392415820536568
+        }
+      ],
+      "beforeGlb": {
+        "id": "chair",
+        "version": "before",
+        "filename": "chair-before.glb",
+        "roundTrip": {
+          "meshes": 3,
+          "materials": 2,
+          "geometries": 3,
+          "triangles": 56,
+          "vertices": 100,
+          "drawCalls": 3,
+          "bounds": {
+            "min": [
+              -0.20999999344348907,
+              1.1920928966180355e-9,
+              -0.20000000298023224
+            ],
+            "max": [
+              0.20999999344348907,
+              0.8300000071525574,
+              0.20000000298023224
+            ],
+            "size": [
+              0.41999998688697815,
+              0.8300000059604645,
+              0.4000000059604645
+            ]
+          },
+          "normals": {
+            "finite": true,
+            "maxLengthError": 1.711427100037355e-8,
+            "mixedAxisVertices": 8
+          },
+          "parts": [
+            {
+              "name": "chair-seat",
+              "geometry": "BufferGeometry",
+              "triangles": 12,
+              "vertices": 24,
+              "drawCalls": 1,
+              "bounds": {
+                "min": [
+                  -0.20999999344348907,
+                  -0.019999999552965164,
+                  -0.20000000298023224
+                ],
+                "max": [
+                  0.20999999344348907,
+                  0.019999999552965164,
+                  0.20000000298023224
+                ],
+                "size": [
+                  0.41999998688697815,
+                  0.03999999910593033,
+                  0.4000000059604645
+                ]
+              },
+              "uvCount": 24,
+              "castShadow": false,
+              "receiveShadow": false,
+              "position": [
+                0,
+                0.45,
+                0
+              ],
+              "quaternion": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "materialIndices": [
+                0
+              ]
+            },
+            {
+              "name": "chair-back",
+              "geometry": "BufferGeometry",
+              "triangles": 12,
+              "vertices": 24,
+              "drawCalls": 1,
+              "bounds": {
+                "min": [
+                  -0.20999999344348907,
+                  -0.18000000715255737,
+                  -0.019999999552965164
+                ],
+                "max": [
+                  0.20999999344348907,
+                  0.18000000715255737,
+                  0.019999999552965164
+                ],
+                "size": [
+                  0.41999998688697815,
+                  0.36000001430511475,
+                  0.03999999910593033
+                ]
+              },
+              "uvCount": 24,
+              "castShadow": false,
+              "receiveShadow": false,
+              "position": [
+                0,
+                0.65,
+                -0.18
+              ],
+              "quaternion": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "materialIndices": [
+                0
+              ]
+            },
+            {
+              "name": "chair-central-support",
+              "geometry": "BufferGeometry",
+              "triangles": 32,
+              "vertices": 52,
+              "drawCalls": 1,
+              "bounds": {
+                "min": [
+                  -0.014999999664723873,
+                  -0.2199999988079071,
+                  -0.014999999664723873
+                ],
+                "max": [
+                  0.014999999664723873,
+                  0.2199999988079071,
+                  0.014999999664723873
+                ],
+                "size": [
+                  0.029999999329447746,
+                  0.4399999976158142,
+                  0.029999999329447746
+                ]
+              },
+              "uvCount": 52,
+              "castShadow": false,
+              "receiveShadow": false,
+              "position": [
+                0,
+                0.22,
+                0
+              ],
+              "quaternion": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "materialIndices": [
+                1
+              ]
+            }
+          ]
+        },
+        "maxBoundsDelta": 0,
+        "shadowFlagsRestored": 3,
+        "bytes": 7248,
+        "sha256": "1e8eac95feac8c11269dc08b1f9505713a1feb34180e22308ca027a1ace6c536",
+        "meshes": 3,
+        "meshNodes": 3,
+        "materials": 2,
+        "primitives": 3,
+        "triangles": 56,
+        "images": 0,
+        "textures": 0,
+        "namedParts": [
+          "chair-seat",
+          "chair-back",
+          "chair-central-support"
+        ],
+        "shadowMetadata": true
+      },
+      "afterGlb": {
+        "id": "chair",
+        "version": "after",
+        "filename": "chair-after.glb",
+        "roundTrip": {
+          "meshes": 3,
+          "materials": 2,
+          "geometries": 3,
+          "triangles": 248,
+          "vertices": 244,
+          "drawCalls": 3,
+          "bounds": {
+            "min": [
+              -0.20999999344348907,
+              1.1920928966180355e-9,
+              -0.20000000298023224
+            ],
+            "max": [
+              0.20999999344348907,
+              0.8300000071525574,
+              0.20000000298023224
+            ],
+            "size": [
+              0.41999998688697815,
+              0.8300000059604645,
+              0.4000000059604645
+            ]
+          },
+          "normals": {
+            "finite": true,
+            "maxLengthError": 1.7948231567643802e-8,
+            "mixedAxisVertices": 152
+          },
+          "parts": [
+            {
+              "name": "chair-seat",
+              "geometry": "BufferGeometry",
+              "triangles": 108,
+              "vertices": 96,
+              "drawCalls": 1,
+              "bounds": {
+                "min": [
+                  -0.20999999344348907,
+                  -0.019999999552965164,
+                  -0.20000000298023224
+                ],
+                "max": [
+                  0.20999999344348907,
+                  0.019999999552965164,
+                  0.20000000298023224
+                ],
+                "size": [
+                  0.41999998688697815,
+                  0.03999999910593033,
+                  0.4000000059604645
+                ]
+              },
+              "uvCount": 96,
+              "castShadow": false,
+              "receiveShadow": false,
+              "position": [
+                0,
+                0.45,
+                0
+              ],
+              "quaternion": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "materialIndices": [
+                0
+              ]
+            },
+            {
+              "name": "chair-back",
+              "geometry": "BufferGeometry",
+              "triangles": 108,
+              "vertices": 96,
+              "drawCalls": 1,
+              "bounds": {
+                "min": [
+                  -0.20999999344348907,
+                  -0.18000000715255737,
+                  -0.019999999552965164
+                ],
+                "max": [
+                  0.20999999344348907,
+                  0.18000000715255737,
+                  0.019999999552965164
+                ],
+                "size": [
+                  0.41999998688697815,
+                  0.36000001430511475,
+                  0.03999999910593033
+                ]
+              },
+              "uvCount": 96,
+              "castShadow": false,
+              "receiveShadow": false,
+              "position": [
+                0,
+                0.65,
+                -0.18
+              ],
+              "quaternion": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "materialIndices": [
+                0
+              ]
+            },
+            {
+              "name": "chair-central-support",
+              "geometry": "BufferGeometry",
+              "triangles": 32,
+              "vertices": 52,
+              "drawCalls": 1,
+              "bounds": {
+                "min": [
+                  -0.014999999664723873,
+                  -0.2199999988079071,
+                  -0.014999999664723873
+                ],
+                "max": [
+                  0.014999999664723873,
+                  0.2199999988079071,
+                  0.014999999664723873
+                ],
+                "size": [
+                  0.029999999329447746,
+                  0.4399999976158142,
+                  0.029999999329447746
+                ]
+              },
+              "uvCount": 52,
+              "castShadow": false,
+              "receiveShadow": false,
+              "position": [
+                0,
+                0.22,
+                0
+              ],
+              "quaternion": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "materialIndices": [
+                1
+              ]
+            }
+          ]
+        },
+        "maxBoundsDelta": 0,
+        "shadowFlagsRestored": 3,
+        "bytes": 13020,
+        "sha256": "c35bb17698b4d25254ace0c1100e2a55b2d9f29cf27677b50276a2efc38c8843",
+        "meshes": 3,
+        "meshNodes": 3,
+        "materials": 2,
+        "primitives": 3,
+        "triangles": 248,
+        "images": 0,
+        "textures": 0,
+        "namedParts": [
+          "chair-seat",
+          "chair-back",
+          "chair-central-support"
+        ],
+        "shadowMetadata": true
+      }
+    }
+  ],
+  "performance": [
+    {
+      "profile": {
+        "name": "desktop",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "deviceScaleFactor": 1,
+        "isMobile": false,
+        "hasTouch": false,
+        "cpuThrottlingRate": 1
+      },
+      "drawingBuffer": {
+        "width": 1440,
+        "height": 900
+      },
+      "gpu": {
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, Mesa Intel(R) Graphics (RPL-S), OpenGL ES 3.2)",
+        "timerQuery": true
+      },
+      "method": {
+        "scope": "Isolated original furniture assets, native THREE and material instances, matched cameras/lights/shadows; live house paused in disposable page",
+        "rounds": 3,
+        "warmupFramesPerRun": 12,
+        "framesPerRun": 60,
+        "rendersPerFrame": 8,
+        "timings": "CPU submission and GPU timer per render; rAF intervals for each batch of 8 renders. Vsync limits rAF; viewport emulation is not physical mobile hardware."
+      },
+      "rows": [
+        {
+          "id": "table",
+          "camera": {
+            "position": [
+              1.8537554345678209,
+              1.6658691537512667,
+              2.8519314377966474
+            ],
+            "target": [
+              0,
+              0.3825000067427754,
+              0
+            ],
+            "fov": 36
+          },
+          "versions": {
+            "before": {
+              "renderCalls": 5,
+              "renderTriangles": 204,
+              "cpuMs": {
+                "samples": 180,
+                "min": 0.012499995529651642,
+                "median": 0.025000005960464478,
+                "p95": 0.07500000298023224,
+                "mean": 0.0350000001076195
+              },
+              "rafMs": {
+                "samples": 180,
+                "min": 16.5,
+                "median": 16.69999999999891,
+                "p95": 16.700000000000728,
+                "mean": 16.665555555555553
+              },
+              "gpuMs": {
+                "samples": 180,
+                "min": 0.342486875,
+                "median": 2.060566375,
+                "p95": 2.45488925,
+                "mean": 2.0200868562500007
+              },
+              "runs": [
+                {
+                  "round": 0,
+                  "calls": 5,
+                  "triangles": 204,
+                  "cpuMs": {
+                    "samples": 60,
+                    "min": 0.02499999850988388,
+                    "median": 0.03750000149011612,
+                    "p95": 0.08749999850988388,
+                    "mean": 0.04937500009934107
+                  },
+                  "rafMs": {
+                    "samples": 60,
+                    "min": 16.5,
+                    "median": 16.69999999999891,
+                    "p95": 16.800000000000182,
+                    "mean": 16.666666666666668
+                  },
+                  "gpuMs": {
+                    "samples": 60,
+                    "min": 0.358763,
+                    "median": 2.06391275,
+                    "p95": 2.52265625,
+                    "mean": 2.0337986562500006
+                  },
+                  "gpuDisjoint": false
+                },
+                {
+                  "round": 1,
+                  "calls": 5,
+                  "triangles": 204,
+                  "cpuMs": {
+                    "samples": 60,
+                    "min": 0.012499995529651642,
+                    "median": 0.02499999850988388,
+                    "p95": 0.03750000149011612,
+                    "mean": 0.02958333318432172
+                  },
+                  "rafMs": {
+                    "samples": 60,
+                    "min": 16.599999999998545,
+                    "median": 16.69999999999891,
+                    "p95": 16.700000000000728,
+                    "mean": 16.664999999999996
+                  },
+                  "gpuMs": {
+                    "samples": 60,
+                    "min": 0.342486875,
+                    "median": 2.0806315,
+                    "p95": 2.41266925,
+                    "mean": 1.9854862750000004
+                  },
+                  "gpuDisjoint": false
+                },
+                {
+                  "round": 2,
+                  "calls": 5,
+                  "triangles": 204,
+                  "cpuMs": {
+                    "samples": 60,
+                    "min": 0.012499995529651642,
+                    "median": 0.02499999850988388,
+                    "p95": 0.03750000149011612,
+                    "mean": 0.026041667039195696
+                  },
+                  "rafMs": {
+                    "samples": 60,
+                    "min": 16.599999999998545,
+                    "median": 16.69999999999891,
+                    "p95": 16.700000000000728,
+                    "mean": 16.664999999999996
+                  },
+                  "gpuMs": {
+                    "samples": 60,
+                    "min": 0.644309875,
+                    "median": 2.05739575,
+                    "p95": 2.41222,
+                    "mean": 2.0409756374999994
+                  },
+                  "gpuDisjoint": false
+                }
+              ]
+            },
+            "after": {
+              "renderCalls": 5,
+              "renderTriangles": 300,
+              "cpuMs": {
+                "samples": 180,
+                "min": 0.012499995529651642,
+                "median": 0.02499999850988388,
+                "p95": 0.03750000149011612,
+                "mean": 0.029374999842709967
+              },
+              "rafMs": {
+                "samples": 180,
+                "min": 16.599999999998545,
+                "median": 16.69999999999891,
+                "p95": 16.700000000000728,
+                "mean": 16.666666666666668
+              },
+              "gpuMs": {
+                "samples": 180,
+                "min": 0.36425125,
+                "median": 2.042154875,
+                "p95": 2.5034895,
+                "mean": 2.0227148583333334
+              },
+              "runs": [
+                {
+                  "round": 0,
+                  "calls": 5,
+                  "triangles": 300,
+                  "cpuMs": {
+                    "samples": 60,
+                    "min": 0.012499995529651642,
+                    "median": 0.02499999850988388,
+                    "p95": 0.03750000149011612,
+                    "mean": 0.028749999528129896
+                  },
+                  "rafMs": {
+                    "samples": 60,
+                    "min": 16.599999999998545,
+                    "median": 16.69999999999891,
+                    "p95": 16.700000000000728,
+                    "mean": 16.666666666666668
+                  },
+                  "gpuMs": {
+                    "samples": 60,
+                    "min": 0.36425125,
+                    "median": 2.060305875,
+                    "p95": 2.60611325,
+                    "mean": 2.0500398791666674
+                  },
+                  "gpuDisjoint": false
+                },
+                {
+                  "round": 1,
+                  "calls": 5,
+                  "triangles": 300,
+                  "cpuMs": {
+                    "samples": 60,
+                    "min": 0.02499999850988388,
+                    "median": 0.025000005960464478,
+                    "p95": 0.04999999701976776,
+                    "mean": 0.03145833350718021
+                  },
+                  "rafMs": {
+                    "samples": 60,
+                    "min": 16.600000000000364,
+                    "median": 16.69999999999891,
+                    "p95": 16.700000000000728,
+                    "mean": 16.666666666666668
+                  },
+                  "gpuMs": {
+                    "samples": 60,
+                    "min": 0.42518225,
+                    "median": 2.0322265,
+                    "p95": 2.409680875,
+                    "mean": 1.9778882791666665
+                  },
+                  "gpuDisjoint": false
+                },
+                {
+                  "round": 2,
+                  "calls": 5,
+                  "triangles": 300,
+                  "cpuMs": {
+                    "samples": 60,
+                    "min": 0.012499995529651642,
+                    "median": 0.02499999850988388,
+                    "p95": 0.03750000149011612,
+                    "mean": 0.027916666492819785
+                  },
+                  "rafMs": {
+                    "samples": 60,
+                    "min": 16.599999999998545,
+                    "median": 16.69999999999891,
+                    "p95": 16.700000000000728,
+                    "mean": 16.666666666666668
+                  },
+                  "gpuMs": {
+                    "samples": 60,
+                    "min": 0.376171875,
+                    "median": 2.05554025,
+                    "p95": 2.3881575,
+                    "mean": 2.040216416666666
+                  },
+                  "gpuDisjoint": false
+                }
+              ]
+            }
+          },
+          "delta": {
+            "drawCalls": 0,
+            "triangles": 96,
+            "cpuMedianMs": -7.450580596923828e-9,
+            "gpuMedianMs": -0.018411500000000025
+          }
+        },
+        {
+          "id": "chair",
+          "camera": {
+            "position": [
+              1.172279688848647,
+              1.2265782502983116,
+              1.8035072136133032
+            ],
+            "target": [
+              0,
+              0.41500000417232513,
+              0
+            ],
+            "fov": 36
+          },
+          "versions": {
+            "before": {
+              "renderCalls": 3,
+              "renderTriangles": 56,
+              "cpuMs": {
+                "samples": 180,
+                "min": 0,
+                "median": 0.02499999850988388,
+                "p95": 0.03750000149011612,
+                "mean": 0.02222222230500645
+              },
+              "rafMs": {
+                "samples": 180,
+                "min": 16.5,
+                "median": 16.69999999999891,
+                "p95": 16.799999999999272,
+                "mean": 16.66555555555556
+              },
+              "gpuMs": {
+                "samples": 180,
+                "min": 0.286276,
+                "median": 2.025319,
+                "p95": 2.299069,
+                "mean": 1.8054595756944438
+              },
+              "runs": [
+                {
+                  "round": 0,
+                  "calls": 3,
+                  "triangles": 56,
+                  "cpuMs": {
+                    "samples": 60,
+                    "min": 0,
+                    "median": 0.02499999850988388,
+                    "p95": 0.05000000447034836,
+                    "mean": 0.02687499945362409
+                  },
+                  "rafMs": {
+                    "samples": 60,
+                    "min": 16.5,
+                    "median": 16.69999999999891,
+                    "p95": 16.700000000000728,
+                    "mean": 16.666666666666696
+                  },
+                  "gpuMs": {
+                    "samples": 60,
+                    "min": 0.286276,
+                    "median": 2.012135375,
+                    "p95": 2.349622375,
+                    "mean": 1.6763393437500005
+                  },
+                  "gpuDisjoint": false
+                },
+                {
+                  "round": 1,
+                  "calls": 3,
+                  "triangles": 56,
+                  "cpuMs": {
+                    "samples": 60,
+                    "min": 0.012499995529651642,
+                    "median": 0.02499999850988388,
+                    "p95": 0.025000005960464478,
+                    "mean": 0.01979166679084301
+                  },
+                  "rafMs": {
+                    "samples": 60,
+                    "min": 16.5,
+                    "median": 16.69999999999709,
+                    "p95": 16.799999999999272,
+                    "mean": 16.666666666666668
+                  },
+                  "gpuMs": {
+                    "samples": 60,
+                    "min": 0.32204425,
+                    "median": 1.99362625,
+                    "p95": 2.299069,
+                    "mean": 1.6973706083333335
+                  },
+                  "gpuDisjoint": false
+                },
+                {
+                  "round": 2,
+                  "calls": 3,
+                  "triangles": 56,
+                  "cpuMs": {
+                    "samples": 60,
+                    "min": 0,
+                    "median": 0.012500002980232239,
+                    "p95": 0.03750000149011612,
+                    "mean": 0.020000000670552253
+                  },
+                  "rafMs": {
+                    "samples": 60,
+                    "min": 16.599999999998545,
+                    "median": 16.700000000000728,
+                    "p95": 16.700000000000728,
+                    "mean": 16.66333333333332
+                  },
+                  "gpuMs": {
+                    "samples": 60,
+                    "min": 0.92210275,
+                    "median": 2.093860625,
+                    "p95": 2.25895825,
+                    "mean": 2.0426687749999997
+                  },
+                  "gpuDisjoint": false
+                }
+              ]
+            },
+            "after": {
+              "renderCalls": 3,
+              "renderTriangles": 248,
+              "cpuMs": {
+                "samples": 180,
+                "min": 0,
+                "median": 0.02499999850988388,
+                "p95": 0.04999999701976776,
+                "mean": 0.022152777885397275
+              },
+              "rafMs": {
+                "samples": 180,
+                "min": 16.5,
+                "median": 16.700000000000728,
+                "p95": 16.700000000000728,
+                "mean": 16.66555555555553
+              },
+              "gpuMs": {
+                "samples": 180,
+                "min": 0.50927725,
+                "median": 2.048802,
+                "p95": 2.450403625,
+                "mean": 2.0352011472222227
+              },
+              "runs": [
+                {
+                  "round": 0,
+                  "calls": 3,
+                  "triangles": 248,
+                  "cpuMs": {
+                    "samples": 60,
+                    "min": 0,
+                    "median": 0.02499999850988388,
+                    "p95": 0.04999999701976776,
+                    "mean": 0.025416666393478712
+                  },
+                  "rafMs": {
+                    "samples": 60,
+                    "min": 16.5,
+                    "median": 16.700000000000728,
+                    "p95": 16.700000000000728,
+                    "mean": 16.664999999999964
+                  },
+                  "gpuMs": {
+                    "samples": 60,
+                    "min": 0.864667875,
+                    "median": 2.052154875,
+                    "p95": 2.292337125,
+                    "mean": 2.036292150000001
+                  },
+                  "gpuDisjoint": false
+                },
+                {
+                  "round": 1,
+                  "calls": 3,
+                  "triangles": 248,
+                  "cpuMs": {
+                    "samples": 60,
+                    "min": 0,
+                    "median": 0.02499999850988388,
+                    "p95": 0.04999999701976776,
+                    "mean": 0.023750000447034837
+                  },
+                  "rafMs": {
+                    "samples": 60,
+                    "min": 16.5,
+                    "median": 16.700000000000728,
+                    "p95": 16.799999999999272,
+                    "mean": 16.666666666666668
+                  },
+                  "gpuMs": {
+                    "samples": 60,
+                    "min": 0.847936125,
+                    "median": 2.044615875,
+                    "p95": 2.402929625,
+                    "mean": 2.0337279104166663
+                  },
+                  "gpuDisjoint": false
+                },
+                {
+                  "round": 2,
+                  "calls": 3,
+                  "triangles": 248,
+                  "cpuMs": {
+                    "samples": 60,
+                    "min": 0,
+                    "median": 0.012500002980232239,
+                    "p95": 0.025000005960464478,
+                    "mean": 0.01729166681567828
+                  },
+                  "rafMs": {
+                    "samples": 60,
+                    "min": 16.599999999998545,
+                    "median": 16.700000000000728,
+                    "p95": 16.700000000000728,
+                    "mean": 16.664999999999964
+                  },
+                  "gpuMs": {
+                    "samples": 60,
+                    "min": 0.50927725,
+                    "median": 2.0416015,
+                    "p95": 2.468417875,
+                    "mean": 2.0355833812500004
+                  },
+                  "gpuDisjoint": false
+                }
+              ]
+            }
+          },
+          "delta": {
+            "drawCalls": 0,
+            "triangles": 192,
+            "cpuMedianMs": 0,
+            "gpuMedianMs": 0.0234829999999997
+          }
+        }
+      ],
+      "detailComparisons": [
+        {
+          "name": "tabletop",
+          "changedPixels": 71638,
+          "meanAbsoluteRgbDifference": 1.9832970679012345,
+          "maxChannelDifference": 208,
+          "camera": {
+            "position": [
+              1.1299999523162843,
+              0.8350000003725291,
+              0.61
+            ],
+            "target": [
+              1.0439999523162842,
+              0.760000000372529,
+              0.494
+            ],
+            "fov": 36
+          }
+        },
+        {
+          "name": "chair-seat",
+          "changedPixels": 73047,
+          "meanAbsoluteRgbDifference": 2.144130401234568,
+          "maxChannelDifference": 198,
+          "camera": {
+            "position": [
+              0.2899999934434891,
+              0.5399999995529652,
+              0.3100000029802322
+            ],
+            "target": [
+              0.20399999344348907,
+              0.46499999955296517,
+              0.19400000298023223
+            ],
+            "fov": 36
+          }
+        },
+        {
+          "name": "chair-back",
+          "changedPixels": 75004,
+          "meanAbsoluteRgbDifference": 2.450634516460905,
+          "maxChannelDifference": 198,
+          "camera": {
+            "position": [
+              0.2899999934434891,
+              0.9000000071525573,
+              -0.05000000044703483
+            ],
+            "target": [
+              0.20399999344348907,
+              0.8250000071525574,
+              -0.16600000044703483
+            ],
+            "fov": 36
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "name": "mobile",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "deviceScaleFactor": 2,
+        "isMobile": true,
+        "hasTouch": true,
+        "cpuThrottlingRate": 4
+      },
+      "drawingBuffer": {
+        "width": 780,
+        "height": 1688
+      },
+      "gpu": {
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, Mesa Intel(R) Graphics (RPL-S), OpenGL ES 3.2)",
+        "timerQuery": true
+      },
+      "method": {
+        "scope": "Isolated original furniture assets, native THREE and material instances, matched cameras/lights/shadows; live house paused in disposable page",
+        "rounds": 3,
+        "warmupFramesPerRun": 12,
+        "framesPerRun": 60,
+        "rendersPerFrame": 8,
+        "timings": "CPU submission and GPU timer per render; rAF intervals for each batch of 8 renders. Vsync limits rAF; viewport emulation is not physical mobile hardware."
+      },
+      "rows": [
+        {
+          "id": "table",
+          "camera": {
+            "position": [
+              6.418747022667654,
+              4.82624794551269,
+              9.8749954194887
+            ],
+            "target": [
+              0,
+              0.3825000067427754,
+              0
+            ],
+            "fov": 36
+          },
+          "versions": {
+            "before": {
+              "renderCalls": 5,
+              "renderTriangles": 204,
+              "cpuMs": {
+                "samples": 180,
+                "min": 0.012499995529651642,
+                "median": 0.13750000298023224,
+                "p95": 0.2749999985098839,
+                "mean": 0.14861111148364015
+              },
+              "rafMs": {
+                "samples": 180,
+                "min": 16.5,
+                "median": 16.69999999999891,
+                "p95": 16.700000000000728,
+                "mean": 16.666666666666668
+              },
+              "gpuMs": {
+                "samples": 180,
+                "min": 0.223691375,
+                "median": 2.060358,
+                "p95": 2.49237625,
+                "mean": 1.997025404166667
+              },
+              "runs": [
+                {
+                  "round": 0,
+                  "calls": 5,
+                  "triangles": 204,
+                  "cpuMs": {
+                    "samples": 60,
+                    "min": 0.04999999701976776,
+                    "median": 0.16250000149011612,
+                    "p95": 0.25,
+                    "mean": 0.17041666731238364
+                  },
+                  "rafMs": {
+                    "samples": 60,
+                    "min": 16.5,
+                    "median": 16.699999999999818,
+                    "p95": 16.800000000000182,
+                    "mean": 16.666666666666668
+                  },
+                  "gpuMs": {
+                    "samples": 60,
+                    "min": 0.586712125,
+                    "median": 2.059192625,
+                    "p95": 2.439212125,
+                    "mean": 2.0330848999999995
+                  },
+                  "gpuDisjoint": false
+                },
+                {
+                  "round": 1,
+                  "calls": 5,
+                  "triangles": 204,
+                  "cpuMs": {
+                    "samples": 60,
+                    "min": 0.03749999403953552,
+                    "median": 0.13749999552965164,
+                    "p95": 0.42499999701976776,
+                    "mean": 0.16041666691501935
+                  },
+                  "rafMs": {
+                    "samples": 60,
+                    "min": 16.5,
+                    "median": 16.69999999999891,
+                    "p95": 16.700000000000728,
+                    "mean": 16.666666666666668
+                  },
+                  "gpuMs": {
+                    "samples": 60,
+                    "min": 0.2240625,
+                    "median": 2.116985625,
+                    "p95": 2.477180875,
+                    "mean": 1.9850868520833325
+                  },
+                  "gpuDisjoint": false
+                },
+                {
+                  "round": 2,
+                  "calls": 5,
+                  "triangles": 204,
+                  "cpuMs": {
+                    "samples": 60,
+                    "min": 0.012499995529651642,
+                    "median": 0.11250000447034836,
+                    "p95": 0.16250000149011612,
+                    "mean": 0.11500000022351742
+                  },
+                  "rafMs": {
+                    "samples": 60,
+                    "min": 16.5,
+                    "median": 16.69999999999891,
+                    "p95": 16.700000000000728,
+                    "mean": 16.666666666666668
+                  },
+                  "gpuMs": {
+                    "samples": 60,
+                    "min": 0.223691375,
+                    "median": 2.049609375,
+                    "p95": 2.55298825,
+                    "mean": 1.9729044604166666
+                  },
+                  "gpuDisjoint": false
+                }
+              ]
+            },
+            "after": {
+              "renderCalls": 5,
+              "renderTriangles": 300,
+              "cpuMs": {
+                "samples": 180,
+                "min": 0.02499999850988388,
+                "median": 0.11249999701976776,
+                "p95": 0.17500000447034836,
+                "mean": 0.1154861110366053
+              },
+              "rafMs": {
+                "samples": 180,
+                "min": 16.5,
+                "median": 16.699999999999818,
+                "p95": 16.799999999999272,
+                "mean": 16.666666666666668
+              },
+              "gpuMs": {
+                "samples": 180,
+                "min": 0.278125,
+                "median": 2.083268125,
+                "p95": 2.46429025,
+                "mean": 2.0253189152777775
+              },
+              "runs": [
+                {
+                  "round": 0,
+                  "calls": 5,
+                  "triangles": 300,
+                  "cpuMs": {
+                    "samples": 60,
+                    "min": 0.02499999850988388,
+                    "median": 0.11250000447034836,
+                    "p95": 0.1875,
+                    "mean": 0.12020833293596904
+                  },
+                  "rafMs": {
+                    "samples": 60,
+                    "min": 16.599999999999454,
+                    "median": 16.699999999999818,
+                    "p95": 16.700000000000728,
+                    "mean": 16.666666666666668
+                  },
+                  "gpuMs": {
+                    "samples": 60,
+                    "min": 0.278125,
+                    "median": 2.08182275,
+                    "p95": 2.46429025,
+                    "mean": 1.9848972958333333
+                  },
+                  "gpuDisjoint": false
+                },
+                {
+                  "round": 1,
+                  "calls": 5,
+                  "triangles": 300,
+                  "cpuMs": {
+                    "samples": 60,
+                    "min": 0.03750000149011612,
+                    "median": 0.11249999701976776,
+                    "p95": 0.17500000447034836,
+                    "mean": 0.11500000034769377
+                  },
+                  "rafMs": {
+                    "samples": 60,
+                    "min": 16.599999999999454,
+                    "median": 16.699999999999818,
+                    "p95": 16.699999999999818,
+                    "mean": 16.666666666666668
+                  },
+                  "gpuMs": {
+                    "samples": 60,
+                    "min": 0.648710875,
+                    "median": 2.096347625,
+                    "p95": 2.454973875,
+                    "mean": 2.04302305
+                  },
+                  "gpuDisjoint": false
+                },
+                {
+                  "round": 2,
+                  "calls": 5,
+                  "triangles": 300,
+                  "cpuMs": {
+                    "samples": 60,
+                    "min": 0.04999999701976776,
+                    "median": 0.11249999701976776,
+                    "p95": 0.16250000149011612,
+                    "mean": 0.11124999982615312
+                  },
+                  "rafMs": {
+                    "samples": 60,
+                    "min": 16.5,
+                    "median": 16.69999999999891,
+                    "p95": 16.799999999999272,
+                    "mean": 16.666666666666668
+                  },
+                  "gpuMs": {
+                    "samples": 60,
+                    "min": 0.285292875,
+                    "median": 2.083268125,
+                    "p95": 2.335677,
+                    "mean": 2.0480364
+                  },
+                  "gpuDisjoint": false
+                }
+              ]
+            }
+          },
+          "delta": {
+            "drawCalls": 0,
+            "triangles": 96,
+            "cpuMedianMs": -0.025000005960464478,
+            "gpuMedianMs": 0.022910125000000114
+          }
+        },
+        {
+          "id": "chair",
+          "camera": {
+            "position": [
+              1.2837494227519668,
+              1.3037496045390715,
+              1.9749991119261028
+            ],
+            "target": [
+              0,
+              0.41500000417232513,
+              0
+            ],
+            "fov": 36
+          },
+          "versions": {
+            "before": {
+              "renderCalls": 3,
+              "renderTriangles": 56,
+              "cpuMs": {
+                "samples": 180,
+                "min": 0,
+                "median": 0.08750000596046448,
+                "p95": 0.13750000298023224,
+                "mean": 0.08604166665010982
+              },
+              "rafMs": {
+                "samples": 180,
+                "min": 16.5,
+                "median": 16.69999999999891,
+                "p95": 16.700000000000728,
+                "mean": 16.666111111111118
+              },
+              "gpuMs": {
+                "samples": 180,
+                "min": 0.442246,
+                "median": 2.0550455,
+                "p95": 2.549108,
+                "mean": 2.031679415277776
+              },
+              "runs": [
+                {
+                  "round": 0,
+                  "calls": 3,
+                  "triangles": 56,
+                  "cpuMs": {
+                    "samples": 60,
+                    "min": 0,
+                    "median": 0.10000000149011612,
+                    "p95": 0.13750000298023224,
+                    "mean": 0.0891666665673256
+                  },
+                  "rafMs": {
+                    "samples": 60,
+                    "min": 16.599999999998545,
+                    "median": 16.69999999999891,
+                    "p95": 16.700000000000728,
+                    "mean": 16.666666666666668
+                  },
+                  "gpuMs": {
+                    "samples": 60,
+                    "min": 0.66674475,
+                    "median": 2.0613215,
+                    "p95": 2.549108,
+                    "mean": 2.01292138125
+                  },
+                  "gpuDisjoint": false
+                },
+                {
+                  "round": 1,
+                  "calls": 3,
+                  "triangles": 56,
+                  "cpuMs": {
+                    "samples": 60,
+                    "min": 0,
+                    "median": 0.10000000149011612,
+                    "p95": 0.14999999850988388,
+                    "mean": 0.09458333365619183
+                  },
+                  "rafMs": {
+                    "samples": 60,
+                    "min": 16.599999999998545,
+                    "median": 16.69999999999891,
+                    "p95": 16.799999999999272,
+                    "mean": 16.666666666666668
+                  },
+                  "gpuMs": {
+                    "samples": 60,
+                    "min": 0.741289,
+                    "median": 2.0437955,
+                    "p95": 2.376035125,
+                    "mean": 2.03628510625
+                  },
+                  "gpuDisjoint": false
+                },
+                {
+                  "round": 2,
+                  "calls": 3,
+                  "triangles": 56,
+                  "cpuMs": {
+                    "samples": 60,
+                    "min": 0.012499995529651642,
+                    "median": 0.07500000298023224,
+                    "p95": 0.125,
+                    "mean": 0.07437499972681204
+                  },
+                  "rafMs": {
+                    "samples": 60,
+                    "min": 16.5,
+                    "median": 16.69999999999709,
+                    "p95": 16.700000000000728,
+                    "mean": 16.665000000000024
+                  },
+                  "gpuMs": {
+                    "samples": 60,
+                    "min": 0.442246,
+                    "median": 2.074798125,
+                    "p95": 2.47272775,
+                    "mean": 2.045831758333333
+                  },
+                  "gpuDisjoint": false
+                }
+              ]
+            },
+            "after": {
+              "renderCalls": 3,
+              "renderTriangles": 248,
+              "cpuMs": {
+                "samples": 180,
+                "min": 0,
+                "median": 0.08749999850988388,
+                "p95": 0.125,
+                "mean": 0.08111111124356588
+              },
+              "rafMs": {
+                "samples": 180,
+                "min": 16.5,
+                "median": 16.69999999999891,
+                "p95": 16.700000000000728,
+                "mean": 16.66555555555556
+              },
+              "gpuMs": {
+                "samples": 180,
+                "min": 0.4478255,
+                "median": 2.047955625,
+                "p95": 2.562460875,
+                "mean": 2.043314104166667
+              },
+              "runs": [
+                {
+                  "round": 0,
+                  "calls": 3,
+                  "triangles": 248,
+                  "cpuMs": {
+                    "samples": 60,
+                    "min": 0.012499995529651642,
+                    "median": 0.10000000149011612,
+                    "p95": 0.13749999552965164,
+                    "mean": 0.09083333350718022
+                  },
+                  "rafMs": {
+                    "samples": 60,
+                    "min": 16.599999999998545,
+                    "median": 16.69999999999891,
+                    "p95": 16.700000000000728,
+                    "mean": 16.664999999999996
+                  },
+                  "gpuMs": {
+                    "samples": 60,
+                    "min": 0.870592375,
+                    "median": 2.06329425,
+                    "p95": 2.388509,
+                    "mean": 2.034316560416667
+                  },
+                  "gpuDisjoint": false
+                },
+                {
+                  "round": 1,
+                  "calls": 3,
+                  "triangles": 248,
+                  "cpuMs": {
+                    "samples": 60,
+                    "min": 0.012499995529651642,
+                    "median": 0.08749999850988388,
+                    "p95": 0.125,
+                    "mean": 0.08124999987582365
+                  },
+                  "rafMs": {
+                    "samples": 60,
+                    "min": 16.5,
+                    "median": 16.69999999999891,
+                    "p95": 16.700000000000728,
+                    "mean": 16.666666666666668
+                  },
+                  "gpuMs": {
+                    "samples": 60,
+                    "min": 0.7250325,
+                    "median": 2.050566375,
+                    "p95": 2.42210275,
+                    "mean": 2.0544026083333327
+                  },
+                  "gpuDisjoint": false
+                },
+                {
+                  "round": 2,
+                  "calls": 3,
+                  "triangles": 248,
+                  "cpuMs": {
+                    "samples": 60,
+                    "min": 0,
+                    "median": 0.07500000298023224,
+                    "p95": 0.125,
+                    "mean": 0.07125000034769376
+                  },
+                  "rafMs": {
+                    "samples": 60,
+                    "min": 16.599999999998545,
+                    "median": 16.69999999999709,
+                    "p95": 16.700000000000728,
+                    "mean": 16.665000000000024
+                  },
+                  "gpuMs": {
+                    "samples": 60,
+                    "min": 0.4478255,
+                    "median": 2.047955625,
+                    "p95": 2.730957,
+                    "mean": 2.04122314375
+                  },
+                  "gpuDisjoint": false
+                }
+              ]
+            }
+          },
+          "delta": {
+            "drawCalls": 0,
+            "triangles": 192,
+            "cpuMedianMs": -7.450580596923828e-9,
+            "gpuMedianMs": -0.00708987499999969
+          }
+        }
+      ],
+      "detailComparisons": [
+        {
+          "name": "tabletop",
+          "changedPixels": 109645,
+          "meanAbsoluteRgbDifference": 2.3517595293069227,
+          "maxChannelDifference": 208,
+          "camera": {
+            "position": [
+              1.1299999523162843,
+              0.8350000003725291,
+              0.61
+            ],
+            "target": [
+              1.0439999523162842,
+              0.760000000372529,
+              0.494
+            ],
+            "fov": 36
+          }
+        },
+        {
+          "name": "chair-seat",
+          "changedPixels": 108025,
+          "meanAbsoluteRgbDifference": 2.612546836391623,
+          "maxChannelDifference": 198,
+          "camera": {
+            "position": [
+              0.2899999934434891,
+              0.5399999995529652,
+              0.3100000029802322
+            ],
+            "target": [
+              0.20399999344348907,
+              0.46499999955296517,
+              0.19400000298023223
+            ],
+            "fov": 36
+          }
+        },
+        {
+          "name": "chair-back",
+          "changedPixels": 172469,
+          "meanAbsoluteRgbDifference": 5.947105004658322,
+          "maxChannelDifference": 198,
+          "camera": {
+            "position": [
+              0.2899999934434891,
+              0.9000000071525573,
+              -0.05000000044703483
+            ],
+            "target": [
+              0.20399999344348907,
+              0.8250000071525574,
+              -0.16600000044703483
+            ],
+            "fov": 36
+          }
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Performance is an isolated furniture comparison on this host, not a full-house rollout budget or physical mobile measurement.",
+    "Mobile uses a 390x844 viewport, DPR 2 and 4x CPU throttling; GPU hardware remains the host GPU.",
+    "No production integration, Core changes, review UI, screenshots or other review files are written."
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "reviewDate": "2026-12-18",
+  "families": [
+    {
+      "slug": "adler",
+      "family": "Adler",
+      "house": "sunnyhome",
+      "home": "Sunny Home",
+      "stops": 24,
+      "batch": 6,
+      "status": "Queued",
+      "report": null
+    },
+    {
+      "slug": "banerjee",
+      "family": "Banerjee",
+      "house": "palms",
+      "home": "The Palms",
+      "stops": 23,
+      "batch": 6,
+      "status": "Queued",
+      "report": null
+    },
+    {
+      "slug": "jankowski",
+      "family": "Jankowski",
+      "house": "neweco",
+      "home": "New Eco House",
+      "stops": 23,
+      "batch": 6,
+      "status": "Queued",
+      "report": null
+    },
+    {
+      "slug": "tuala",
+      "family": "Tuala",
+      "house": "flowerycottage",
+      "home": "Flowery Cottage",
+      "stops": 22,
+      "batch": 6,
+      "status": "Queued",
+      "report": null
+    },
+    {
+      "slug": "gill",
+      "family": "Gill",
+      "house": "valleyview",
+      "home": "Valley-View Villa",
+      "stops": 24,
+      "batch": 6,
+      "status": "Queued",
+      "report": null
+    }
+  ],
+  "sourceHashes": {
+    "content/families/adler.json": "aac47e5f5e9b693d7f038da2702394ade27daf8f3865733cf47470628890fbfd",
+    "content/families/adler.bake.json": "bbd17a4d79c088ec669bc763e63917fbf923b35d588a365c2a4508a3194a8fe6",
+    "content/houses/sunnyhome.json": "d2f7ebfeceea36de9c0a4eba9bc4a4796865975bb84243208822d470120fa1b3",
+    "content/houses/sunnyhome.plan.json": "e62b45a74ef435869817b6f65f425a840b92ea52a7bb4a23f74c2c5153261411",
+    "content/families/banerjee.json": "c0527d8c6e68c1df2f814b388f157f8a7d46a70f96bc379e600e4748ba07cce4",
+    "content/families/banerjee.bake.json": "ac9e221109ede064efb63ce2a368698b2fb3697c7771db7883ed89a8fe1c0d22",
+    "content/houses/palms.json": "2d862b5c3c2a2fb28a54da56659f7c81cc71d1eb6990a65fb1029ed57616fbed",
+    "content/houses/palms.plan.json": "2ff57207b5a4fab57e4b51d22c5e2aaa5b1e5ea022c192aab24648c63aebcfd4",
+    "content/families/jankowski.json": "854e3d29a966cedbfecae14bf894b4378a48dabddd611a7cfc481d29346e2037",
+    "content/families/jankowski.bake.json": "c35df353f5907252d3a1b2ef751dc0c07dff4f21b09a974fbe860377da5cf874",
+    "content/houses/neweco.json": "01a5375eeef3cb489aea1bcf8f369a97a47f15872fb0be01841ff2fe6c1c2463",
+    "content/houses/neweco.plan.json": "968c8a18c30dc93124a86a9b9e9c1686657852c51f8607c826afc28feb858560",
+    "content/families/tuala.json": "899ba0ccb9d36e3c37e614356f6490f9055082a18c7bb78107f907d8ef3da793",
+    "content/families/tuala.bake.json": "3d51cf7fff629051ecd9c63d62d82bd0a83e5cacdccb52cc2ba85f5f5ba9784a",
+    "content/houses/flowerycottage.json": "08e418554fcc63c1b250d30e1c78da7a8bc3bdc0f651c0b0242e9d3b7a2b7380",
+    "content/houses/flowerycottage.plan.json": "79609d518ffe3f1e921442ded917d933625e068794c32b2529f18d02f2229951",
+    "content/families/gill.json": "a1379ecc62164433a793212d006f7c14d57d0d5612b089286a11293433b6bdb9",
+    "content/families/gill.bake.json": "24d50955217cc2c06899d5a0551d2e650536d5398a9ec4a09320a54e3d6da21b",
+    "content/houses/valleyview.json": "fcc81918ee04c7d98cf600b20d197dd545d84cf9c5ed7ab8d1688e915028eaa3",
+    "content/houses/valleyview.plan.json": "645e58d3cbbb317e41147bccf9d2962c66a6fbf2537729cd3a05b3d1532667c3"
+  },
+  "scope": {
+    "tourStops": 116,
+    "derivedSceneScripts": 50,
+    "characterAds": 10,
+    "filmPlans": 5,
+    "freshScreenshotFrames": 232,
+    "newVideoRenders": false
+  },
+  "snapshotHashes": {
+    "content/story/catalog-apps.json": "1ffafbe7b50d55695f7d9d4999952b567410185da39e5d55ee89d8ff36efdbee",
+    "content/story/ads.json": "615bbc9e359aa175d264ca5943a7b1a9cce0d6215b624708465e7134495a0d6c",
+    "scripts/film/uncloud-series.json": "17a3301a159713c5f7740c1a102ab8a210c35460cbfddd60bb3f90cce5d28391",
+    "assets/story/demos.ts": "375809fdcde48fa5af372ccb037dd0d08b09227425d6a608c49f17ecf18a3e42",
+    "scripts/copy-scenes.mts": "359e28b6ab4e33cb8ddeef76f23c70f4b42a0a7f1d0f92a68e260b863588bb61",
+    "dist/story/manifest.json": "7eb08ac4dc1daf5fe3e3e4bbd768541fe3787cb9a137a0d5fca3fbe0f1dae6a5"
+  }
+}

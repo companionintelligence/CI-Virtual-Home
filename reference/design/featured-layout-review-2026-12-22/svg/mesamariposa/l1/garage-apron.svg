@@ -1,0 +1,190 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="940" viewBox="0 0 1280 940" role="img" aria-labelledby="title desc"><title id="title">Villa Mesa Mariposa · Ground Floor · Garage Apron</title><desc id="desc">Top-down source plan, X east/right and Z south/down, in metres. Red indicates suspected placement review, not proven mesh intersection. Current oriented furniture footprints, actual perimeter/partitions/opening frames, source stairs, and recorded family camera paths with numbered rest stops. Camera labels may be displaced by leader lines; small blue dots mark exact eyes.</desc>
+<defs><clipPath id="viewport"><rect x="42" y="132" width="1196" height="650"/></clipPath><clipPath id="camera-clip"><rect x="169.44" y="329.56" width="941.11" height="254.89" /></clipPath><pattern id="void" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M-2,2 L2,-2 M0,8 L8,0 M6,10 L10,6" stroke="#bcc4c4" stroke-width="1"/></pattern><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8" fill="#766247"/></marker></defs>
+<style>text{font-family:system-ui,Segoe UI,sans-serif;fill:#203e3e} .small{font-size:12px} .meta{font-size:13px;fill:#526967} .boundary{fill:none;stroke:#a8b8b2;stroke-dasharray:4 4;stroke-width:1} .wall{stroke:#2e4544;stroke-linecap:butt} .glass{stroke:#559eab;stroke-linecap:butt} .path{fill:none;stroke:#2a69b8;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;opacity:.85} a:hover text{text-decoration:underline}</style>
+<rect width="1280" height="940" fill="#f7f6ef"/><text x="42" y="35" font-size="12" letter-spacing="2">FEATURED HOME / SOURCE LAYOUT REVIEW</text><text x="42" y="75" font-size="27" font-weight="650">Villa Mesa Mariposa · Garage Apron</text><text x="42" y="105" class="meta">Ground Floor (l1), floor Y 0 m · 4 footprint labels · 0 suspected findings · 0 recorded camera stops here</text>
+<g clip-path="url(#viewport)">
+<rect x="-2614.69" y="-562.54" width="1078.36" height="882.3" fill="#e9eee7" stroke="none"/>
+<rect x="-2614.69" y="-1640.9" width="1127.38" height="1078.36" fill="#e9eee7" stroke="none"/>
+<rect x="-1536.33" y="-1640.9" width="705.84" height="1078.36" fill="#e9eee7" stroke="none"/>
+<rect x="-1585.34" y="-611.56" width="754.85" height="637.21" fill="#e9eee7" stroke="none"/>
+<rect x="-879.51" y="-1640.9" width="1039.15" height="1568.52" fill="#e9eee7" stroke="none"/>
+<rect x="110.62" y="-954.67" width="1019.54" height="1274.43" fill="#e9eee7" stroke="none"/>
+<rect x="110.62" y="-2229.1" width="1019.54" height="1323.44" fill="#e9eee7" stroke="none"/>
+<rect x="-2614.69" y="-562.54" width="1078.36" height="882.3" fill="#f4f4ec" fill-opacity=".25" class="boundary"/>
+<text x="-2608.69" y="-546.54" font-size="12" fill="#789088" opacity=".65">1 · Conservatory Dining</text>
+<rect x="-2614.69" y="-1640.9" width="1078.36" height="1078.36" fill="#f4f4ec" fill-opacity=".25" class="boundary"/>
+<text x="-2608.69" y="-1624.9" font-size="12" fill="#789088" opacity=".65">2 · Living Room</text>
+<rect x="-1536.33" y="-954.67" width="705.84" height="980.33" fill="#f4f4ec" fill-opacity=".25" class="boundary"/>
+<text x="-1530.33" y="-938.67" font-size="12" fill="#789088" opacity=".65">3 · Kitchen</text>
+<rect x="-1536.33" y="-1640.9" width="705.84" height="686.23" fill="#f4f4ec" fill-opacity=".25" class="boundary"/>
+<text x="-1530.33" y="-1624.9" font-size="12" fill="#789088" opacity=".65">4 · Utility</text>
+<rect x="-830.49" y="-954.67" width="941.11" height="882.3" fill="#f4f4ec" fill-opacity=".25" class="boundary"/>
+<text x="-824.49" y="-938.67" font-size="12" fill="#789088" opacity=".65">5 · Entry Hall</text>
+<rect x="-830.49" y="-1640.9" width="941.11" height="686.23" fill="#f4f4ec" fill-opacity=".25" class="boundary"/>
+<text x="-824.49" y="-1624.9" font-size="12" fill="#789088" opacity=".65">6 · Stair Hall</text>
+<rect x="110.62" y="-954.67" width="1019.54" height="1274.43" fill="#f4f4ec" fill-opacity=".25" class="boundary"/>
+<text x="116.62" y="-938.67" font-size="12" fill="#789088" opacity=".65">7 · Garage</text>
+<rect x="110.62" y="-2229.1" width="1019.54" height="1274.43" fill="#f4f4ec" fill-opacity=".25" class="boundary"/>
+<text x="116.62" y="-2213.1" font-size="12" fill="#789088" opacity=".65">8 · Sun Room</text>
+<rect x="-742.26" y="-62.57" width="764.66" height="352.92" fill="#f4f4ec" fill-opacity=".25" class="boundary"/>
+<text x="-736.26" y="-46.57" font-size="12" fill="#789088" opacity=".65">9 · Porch</text>
+<rect x="169.44" y="329.56" width="941.11" height="254.89" fill="#fffef8" fill-opacity=".75" class="boundary"/>
+<text x="175.44" y="345.56" font-size="12" fill="#789088" opacity=".65">10 · Garage Apron</text>
+<rect x="-879.51" y="-2072.25" width="931.31" height="415.66" fill="#f4f4ec" fill-opacity=".25" class="boundary"/>
+<text x="-873.51" y="-2056.25" font-size="12" fill="#789088" opacity=".65">11 · Covered Lounge</text>
+<polygon points="110.62,-346.87 -124.66,-346.87 -124.66,-660.57 110.62,-660.57" fill="#e8bb75" fill-opacity=".12" stroke="#b88a4b" stroke-width="1" stroke-dasharray="5 4"><title>Stair foot/arrival clearance envelope, usually 1.6 m</title></polygon>
+<line x1="-830.49" y1="-72.38" x2="-497.18" y2="-72.38" class="wall" stroke-width="31.37" opacity=".8"/>
+<line x1="-222.69" y1="-72.38" x2="110.62" y2="-72.38" class="wall" stroke-width="31.37" opacity=".8"/>
+<line x1="-1536.33" y1="25.66" x2="-830.49" y2="25.66" class="wall" stroke-width="31.37" opacity=".8"/>
+<line x1="-2614.69" y1="319.75" x2="-1536.33" y2="319.75" class="wall" stroke-width="31.37" opacity=".8"/>
+<line x1="110.62" y1="319.75" x2="326.3" y2="319.75" class="wall" stroke-width="31.37" opacity=".8"/>
+<line x1="914.49" y1="319.75" x2="1130.16" y2="319.75" class="wall" stroke-width="31.37" opacity=".8"/>
+<line x1="110.62" y1="-2229.1" x2="385.11" y2="-2229.1" class="wall" stroke-width="31.37" opacity=".8"/>
+<line x1="855.67" y1="-2229.1" x2="1130.16" y2="-2229.1" class="wall" stroke-width="31.37" opacity=".8"/>
+<line x1="-2614.69" y1="-1640.9" x2="-2575.48" y2="-1640.9" class="wall" stroke-width="31.37" opacity=".8"/>
+<line x1="-2144.13" y1="-1640.9" x2="-1413.79" y2="-1640.9" class="wall" stroke-width="31.37" opacity=".8"/>
+<line x1="-1227.52" y1="-1640.9" x2="-595.21" y2="-1640.9" class="wall" stroke-width="31.37" opacity=".8"/>
+<line x1="-124.66" y1="-1640.9" x2="110.62" y2="-1640.9" class="wall" stroke-width="31.37" opacity=".8"/>
+<line x1="-1536.33" y1="25.66" x2="-1536.33" y2="319.75" class="wall" stroke-width="31.37" opacity=".8"/>
+<line x1="-830.49" y1="-72.38" x2="-830.49" y2="25.66" class="wall" stroke-width="31.37" opacity=".8"/>
+<line x1="1130.16" y1="-2229.1" x2="1130.16" y2="319.75" class="wall" stroke-width="31.37" opacity=".8"/>
+<line x1="-2614.69" y1="-1640.9" x2="-2614.69" y2="319.75" class="wall" stroke-width="31.37" opacity=".8"/>
+<line x1="110.62" y1="-2229.1" x2="110.62" y2="-1640.9" class="wall" stroke-width="31.37" opacity=".8"/>
+<line x1="110.62" y1="-72.38" x2="110.62" y2="319.75" class="wall" stroke-width="31.37" opacity=".8"/>
+<line x1="-1536.33" y1="-954.67" x2="-1536.33" y2="-837.03" class="wall" stroke-width="27.45" opacity=".8"/>
+<line x1="-1536.33" y1="-601.75" x2="-1536.33" y2="-562.54" class="wall" stroke-width="27.45" opacity=".8"/>
+<line x1="-1536.33" y1="-562.54" x2="-1536.33" y2="-395.89" class="wall" stroke-width="27.45" opacity=".8"/>
+<line x1="-1536.33" y1="-141" x2="-1536.33" y2="25.66" class="wall" stroke-width="27.45" opacity=".8"/>
+<line x1="-1536.33" y1="-1640.9" x2="-1536.33" y2="-954.67" class="wall" stroke-width="27.45" opacity=".8"/>
+<line x1="-2614.69" y1="-562.54" x2="-1536.33" y2="-562.54" class="wall" stroke-width="27.45" opacity=".8"/>
+<line x1="-830.49" y1="-1640.9" x2="-830.49" y2="-1376.21" class="wall" stroke-width="27.45" opacity=".8"/>
+<line x1="-830.49" y1="-1199.75" x2="-830.49" y2="-954.67" class="wall" stroke-width="27.45" opacity=".8"/>
+<line x1="-830.49" y1="-954.67" x2="-830.49" y2="-444.9" class="wall" stroke-width="27.45" opacity=".8"/>
+<line x1="-830.49" y1="-248.84" x2="-830.49" y2="-72.38" class="wall" stroke-width="27.45" opacity=".8"/>
+<line x1="-1536.33" y1="-954.67" x2="-1271.64" y2="-954.67" class="wall" stroke-width="27.45" opacity=".8"/>
+<line x1="-1095.18" y1="-954.67" x2="-830.49" y2="-954.67" class="wall" stroke-width="27.45" opacity=".8"/>
+<line x1="110.62" y1="-954.67" x2="110.62" y2="-513.52" class="wall" stroke-width="27.45" opacity=".8"/>
+<line x1="110.62" y1="-337.07" x2="110.62" y2="-72.38" class="wall" stroke-width="27.45" opacity=".8"/>
+<line x1="110.62" y1="-1640.9" x2="110.62" y2="-1591.89" class="wall" stroke-width="27.45" opacity=".8"/>
+<line x1="110.62" y1="-1337" x2="110.62" y2="-954.67" class="wall" stroke-width="27.45" opacity=".8"/>
+<line x1="110.62" y1="-954.67" x2="845.87" y2="-954.67" class="wall" stroke-width="27.45" opacity=".8"/>
+<line x1="1022.33" y1="-954.67" x2="1130.16" y2="-954.67" class="wall" stroke-width="27.45" opacity=".8"/>
+<line x1="-2555.87" y1="319.75" x2="-1595.15" y2="319.75" stroke="#f7f6ef" stroke-width="37.252459016393445"/>
+<line x1="-2555.87" y1="319.75" x2="-1595.15" y2="319.75" stroke="#418fa4" stroke-width="10.78360655737705" />
+<line x1="-1448.1" y1="25.66" x2="-918.72" y2="25.66" stroke="#f7f6ef" stroke-width="37.252459016393445"/>
+<line x1="-1448.1" y1="25.66" x2="-918.72" y2="25.66" stroke="#418fa4" stroke-width="10.78360655737705" />
+<line x1="-497.18" y1="-72.38" x2="-222.69" y2="-72.38" stroke="#f7f6ef" stroke-width="37.252459016393445"/>
+<line x1="-497.18" y1="-72.38" x2="-222.69" y2="-72.38" stroke="#80998c" stroke-width="10.78360655737705" />
+<line x1="-624.62" y1="-72.38" x2="-526.59" y2="-72.38" stroke="#f7f6ef" stroke-width="37.252459016393445"/>
+<line x1="-624.62" y1="-72.38" x2="-526.59" y2="-72.38" stroke="#418fa4" stroke-width="10.78360655737705" />
+<line x1="-193.28" y1="-72.38" x2="-95.25" y2="-72.38" stroke="#f7f6ef" stroke-width="37.252459016393445"/>
+<line x1="-193.28" y1="-72.38" x2="-95.25" y2="-72.38" stroke="#418fa4" stroke-width="10.78360655737705" />
+<line x1="326.3" y1="319.75" x2="914.49" y2="319.75" stroke="#f7f6ef" stroke-width="37.252459016393445"/>
+<line x1="326.3" y1="319.75" x2="914.49" y2="319.75" stroke="#80998c" stroke-width="10.78360655737705" stroke-dasharray="5 3"/>
+<line x1="-2614.69" y1="-513.52" x2="-2614.69" y2="270.74" stroke="#f7f6ef" stroke-width="37.252459016393445"/>
+<line x1="-2614.69" y1="-513.52" x2="-2614.69" y2="270.74" stroke="#418fa4" stroke-width="10.78360655737705" />
+<line x1="-2614.69" y1="-1386.02" x2="-2614.69" y2="-797.82" stroke="#f7f6ef" stroke-width="37.252459016393445"/>
+<line x1="-2614.69" y1="-1386.02" x2="-2614.69" y2="-797.82" stroke="#418fa4" stroke-width="10.78360655737705" />
+<line x1="1130.16" y1="-464.51" x2="1130.16" y2="-229.23" stroke="#f7f6ef" stroke-width="37.252459016393445"/>
+<line x1="1130.16" y1="-464.51" x2="1130.16" y2="-229.23" stroke="#418fa4" stroke-width="10.78360655737705" />
+<line x1="1130.16" y1="-1895.79" x2="1130.16" y2="-1582.08" stroke="#f7f6ef" stroke-width="37.252459016393445"/>
+<line x1="1130.16" y1="-1895.79" x2="1130.16" y2="-1582.08" stroke="#418fa4" stroke-width="10.78360655737705" />
+<line x1="-2055.9" y1="-1640.9" x2="-1683.38" y2="-1640.9" stroke="#f7f6ef" stroke-width="37.252459016393445"/>
+<line x1="-2055.9" y1="-1640.9" x2="-1683.38" y2="-1640.9" stroke="#418fa4" stroke-width="10.78360655737705" />
+<line x1="-1413.79" y1="-1640.9" x2="-1227.52" y2="-1640.9" stroke="#f7f6ef" stroke-width="37.252459016393445"/>
+<line x1="-1413.79" y1="-1640.9" x2="-1227.52" y2="-1640.9" stroke="#80998c" stroke-width="10.78360655737705" />
+<line x1="-1065.77" y1="-1640.9" x2="-908.92" y2="-1640.9" stroke="#f7f6ef" stroke-width="37.252459016393445"/>
+<line x1="-1065.77" y1="-1640.9" x2="-908.92" y2="-1640.9" stroke="#418fa4" stroke-width="10.78360655737705" />
+<line x1="-595.21" y1="-1640.9" x2="-124.66" y2="-1640.9" stroke="#f7f6ef" stroke-width="37.252459016393445"/>
+<line x1="-595.21" y1="-1640.9" x2="-124.66" y2="-1640.9" stroke="#80998c" stroke-width="10.78360655737705" stroke-dasharray="5 3"/>
+<line x1="385.11" y1="-2229.1" x2="855.67" y2="-2229.1" stroke="#f7f6ef" stroke-width="37.252459016393445"/>
+<line x1="385.11" y1="-2229.1" x2="855.67" y2="-2229.1" stroke="#80998c" stroke-width="10.78360655737705" stroke-dasharray="5 3"/>
+<line x1="110.62" y1="-2052.64" x2="110.62" y2="-1817.36" stroke="#f7f6ef" stroke-width="37.252459016393445"/>
+<line x1="110.62" y1="-2052.64" x2="110.62" y2="-1817.36" stroke="#418fa4" stroke-width="10.78360655737705" />
+<line x1="-2575.48" y1="-1640.9" x2="-2144.13" y2="-1640.9" stroke="#f7f6ef" stroke-width="37.252459016393445"/>
+<line x1="-2575.48" y1="-1640.9" x2="-2144.13" y2="-1640.9" stroke="#80998c" stroke-width="10.78360655737705" />
+<polygon points="-1653.97,-837.03 -1418.69,-837.03 -1418.69,-601.75 -1653.97,-601.75" fill="none" stroke="#bd9356" stroke-width="1" stroke-dasharray="3 5" opacity=".6"><title>partition-0-door-0: 0.6 m approach on either side</title></polygon>
+<polygon points="-1653.97,-395.89 -1418.69,-395.89 -1418.69,-141 -1653.97,-141" fill="none" stroke="#bd9356" stroke-width="1" stroke-dasharray="3 5" opacity=".6"><title>partition-1-door-0: 0.6 m approach on either side</title></polygon>
+<polygon points="-948.13,-1376.21 -712.85,-1376.21 -712.85,-1199.75 -948.13,-1199.75" fill="none" stroke="#bd9356" stroke-width="1" stroke-dasharray="3 5" opacity=".6"><title>partition-4-door-0: 0.6 m approach on either side</title></polygon>
+<path d="M-830.49,-1199.75 A176.46,176.46 0 0 1 -1006.95,-1376.21" fill="none" stroke="#a38960" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="-830.49" y1="-1376.21" x2="-1006.95" y2="-1376.21" stroke="#a38960" stroke-width="1.5"/>
+<polygon points="-948.13,-444.9 -712.85,-444.9 -712.85,-248.84 -948.13,-248.84" fill="none" stroke="#bd9356" stroke-width="1" stroke-dasharray="3 5" opacity=".6"><title>partition-5-door-0: 0.6 m approach on either side</title></polygon>
+<path d="M-830.49,-248.84 A196.07,196.07 0 0 1 -1026.56,-444.9" fill="none" stroke="#a38960" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="-830.49" y1="-444.9" x2="-1026.56" y2="-444.9" stroke="#a38960" stroke-width="1.5"/>
+<polygon points="-1271.64,-837.03 -1271.64,-1072.31 -1095.18,-1072.31 -1095.18,-837.03" fill="none" stroke="#bd9356" stroke-width="1" stroke-dasharray="3 5" opacity=".6"><title>partition-6-door-0: 0.6 m approach on either side</title></polygon>
+<path d="M-1095.18,-954.67 A176.46,176.46 0 0 1 -1271.64,-778.21" fill="none" stroke="#a38960" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="-1271.64" y1="-954.67" x2="-1271.64" y2="-778.21" stroke="#a38960" stroke-width="1.5"/>
+<polygon points="-7.02,-513.52 228.26,-513.52 228.26,-337.07 -7.02,-337.07" fill="none" stroke="#bd9356" stroke-width="1" stroke-dasharray="3 5" opacity=".6"><title>partition-7-door-0: 0.6 m approach on either side</title></polygon>
+<path d="M110.62,-337.07 A176.46,176.46 0 0 1 -65.84,-513.52" fill="none" stroke="#a38960" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="110.62" y1="-513.52" x2="-65.84" y2="-513.52" stroke="#a38960" stroke-width="1.5"/>
+<polygon points="-7.02,-1591.89 228.26,-1591.89 228.26,-1337 -7.02,-1337" fill="none" stroke="#bd9356" stroke-width="1" stroke-dasharray="3 5" opacity=".6"><title>partition-8-door-0: 0.6 m approach on either side</title></polygon>
+<polygon points="845.87,-837.03 845.87,-1072.31 1022.33,-1072.31 1022.33,-837.03" fill="none" stroke="#bd9356" stroke-width="1" stroke-dasharray="3 5" opacity=".6"><title>partition-9-door-0: 0.6 m approach on either side</title></polygon>
+<path d="M1022.33,-954.67 A176.46,176.46 0 0 1 845.87,-778.21" fill="none" stroke="#a38960" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="845.87" y1="-954.67" x2="845.87" y2="-778.21" stroke="#a38960" stroke-width="1.5"/>
+<polygon points="-497.18,45.26 -497.18,-190.02 -222.69,-190.02 -222.69,45.26" fill="none" stroke="#bd9356" stroke-width="1" stroke-dasharray="3 5" opacity=".6"><title>opening-2: 0.6 m approach on either side</title></polygon>
+<path d="M-359.93,-72.38 A137.25,137.25 0 0 0 -497.18,-209.62" fill="none" stroke="#a38960" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="-497.18" y1="-72.38" x2="-497.18" y2="-209.62" stroke="#a38960" stroke-width="1.5"/>
+<line x1="-222.69" y1="-72.38" x2="-222.69" y2="-209.62" stroke="#a38960" stroke-width="1.5"/>
+<polygon points="326.3,437.39 326.3,202.11 914.49,202.11 914.49,437.39" fill="none" stroke="#bd9356" stroke-width="1" stroke-dasharray="3 5" opacity=".6"><title>opening-5: 0.6 m approach on either side</title></polygon>
+<polygon points="-1413.79,-1523.26 -1413.79,-1758.54 -1227.52,-1758.54 -1227.52,-1523.26" fill="none" stroke="#bd9356" stroke-width="1" stroke-dasharray="3 5" opacity=".6"><title>opening-11: 0.6 m approach on either side</title></polygon>
+<path d="M-1227.52,-1640.9 A186.26,186.26 0 0 1 -1413.79,-1454.64" fill="none" stroke="#a38960" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="-1413.79" y1="-1640.9" x2="-1413.79" y2="-1454.64" stroke="#a38960" stroke-width="1.5"/>
+<polygon points="-595.21,-1523.26 -595.21,-1758.54 -124.66,-1758.54 -124.66,-1523.26" fill="none" stroke="#bd9356" stroke-width="1" stroke-dasharray="3 5" opacity=".6"><title>opening-13: 0.6 m approach on either side</title></polygon>
+<polygon points="385.11,-2111.46 385.11,-2346.74 855.67,-2346.74 855.67,-2111.46" fill="none" stroke="#bd9356" stroke-width="1" stroke-dasharray="3 5" opacity=".6"><title>opening-14: 0.6 m approach on either side</title></polygon>
+<polygon points="-2575.48,-1523.26 -2575.48,-1758.54 -2144.13,-1758.54 -2144.13,-1523.26" fill="none" stroke="#bd9356" stroke-width="1" stroke-dasharray="3 5" opacity=".6"><title>opening-16: 0.6 m approach on either side</title></polygon>
+<polygon points="100.82,-660.57 -114.85,-660.57 -114.85,-1319.35 100.82,-1319.35" fill="#e3dccb" fill-opacity=".82" stroke="#887456" stroke-width="1.2"/>
+<line x1="100.82" y1="-660.57" x2="-114.85" y2="-660.57" stroke="#a69578" stroke-width=".8"/>
+<line x1="100.82" y1="-701.75" x2="-114.85" y2="-701.75" stroke="#a69578" stroke-width=".8"/>
+<line x1="100.82" y1="-742.92" x2="-114.85" y2="-742.92" stroke="#a69578" stroke-width=".8"/>
+<line x1="100.82" y1="-784.1" x2="-114.85" y2="-784.1" stroke="#a69578" stroke-width=".8"/>
+<line x1="100.82" y1="-825.27" x2="-114.85" y2="-825.27" stroke="#a69578" stroke-width=".8"/>
+<line x1="100.82" y1="-866.44" x2="-114.85" y2="-866.44" stroke="#a69578" stroke-width=".8"/>
+<line x1="100.82" y1="-907.62" x2="-114.85" y2="-907.62" stroke="#a69578" stroke-width=".8"/>
+<line x1="100.82" y1="-948.79" x2="-114.85" y2="-948.79" stroke="#a69578" stroke-width=".8"/>
+<line x1="100.82" y1="-989.96" x2="-114.85" y2="-989.96" stroke="#a69578" stroke-width=".8"/>
+<line x1="100.82" y1="-1031.14" x2="-114.85" y2="-1031.14" stroke="#a69578" stroke-width=".8"/>
+<line x1="100.82" y1="-1072.31" x2="-114.85" y2="-1072.31" stroke="#a69578" stroke-width=".8"/>
+<line x1="100.82" y1="-1113.49" x2="-114.85" y2="-1113.49" stroke="#a69578" stroke-width=".8"/>
+<line x1="100.82" y1="-1154.66" x2="-114.85" y2="-1154.66" stroke="#a69578" stroke-width=".8"/>
+<line x1="100.82" y1="-1195.83" x2="-114.85" y2="-1195.83" stroke="#a69578" stroke-width=".8"/>
+<line x1="100.82" y1="-1237.01" x2="-114.85" y2="-1237.01" stroke="#a69578" stroke-width=".8"/>
+<line x1="100.82" y1="-1278.18" x2="-114.85" y2="-1278.18" stroke="#a69578" stroke-width=".8"/>
+<line x1="100.82" y1="-1319.35" x2="-114.85" y2="-1319.35" stroke="#a69578" stroke-width=".8"/>
+<polyline points="-7.02,-660.57 -7.02,-1319.35" fill="none" stroke="#766247" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="-1.0199999999999996" y="-1327.35" class="small" font-weight="700" paint-order="stroke" stroke="#f7f6ef" stroke-width="3">↑ UP l2</text>
+<g id="mesamariposa.l1.garage.cube-storage-2" opacity=".26"><title>7.2 · cube-storage · Garage | /levels/0/rooms/6/items/1</title><polygon points="125.33,237.41 125.33,88.4 201.79,88.4 201.79,237.41" fill="#b7cbc1" fill-opacity=".72" stroke="#6f8c7f" stroke-width="1" /></g>
+<g id="mesamariposa.l1.garage.bicycle-3" opacity=".26"><title>7.3 · bicycle · Garage | /levels/0/rooms/6/items/2</title><polygon points="1038.01,301.13 924.3,301.13 924.3,-38.07 1038.01,-38.07" fill="#b7cbc1" fill-opacity=".72" stroke="#6f8c7f" stroke-width="1" /></g>
+<g id="mesamariposa.l1.porch.ponytail-palm-4" opacity="1"><title>9.4 · ponytail-palm · Porch | /levels/0/rooms/8/items/3 | REVIEW: ponytail-palm: oriented bounds enter perimeter exterior-11-0 by 0.097 m. Door gaps are removed; wall depth is a conservative source envelope.</title><polygon points="-69.17,57.22 113.96,57.22 113.96,229.37 -69.17,229.37" fill="#e87a79" fill-opacity=".72" stroke="#b8202c" stroke-width="2.1" /></g>
+<g id="mesamariposa.l1.garage-apron.tall-cactus-3" opacity="1"><title>10.3 · tall-cactus · Garage Apron | /levels/0/rooms/9/items/2</title><polygon points="145.91,374.65 232.18,374.65 232.18,441.31 145.91,441.31" fill="#b7cbc1" fill-opacity=".72" stroke="#6f8c7f" stroke-width="1" /></g>
+<g id="mesamariposa.l1.garage-apron.tall-cactus-4" opacity="1"><title>10.4 · tall-cactus · Garage Apron | /levels/0/rooms/9/items/3</title><polygon points="1018.41,374.65 1104.68,374.65 1104.68,441.31 1018.41,441.31" fill="#b7cbc1" fill-opacity=".72" stroke="#6f8c7f" stroke-width="1" /></g>
+<g id="mesamariposa.l1.garage-apron.wall-sconce-1" opacity="1"><title>10.1 · wall-sconce · Garage Apron | /levels/0/rooms/9/items/0</title><polygon points="209.83,335.44 246.69,335.44 246.69,383.28 209.83,383.28" fill="#bdadcb" fill-opacity=".72" stroke="#796782" stroke-width="1" stroke-dasharray="4 2"/></g>
+<g id="mesamariposa.l1.garage-apron.wall-sconce-2" opacity="1"><title>10.2 · wall-sconce · Garage Apron | /levels/0/rooms/9/items/1</title><polygon points="994.09,335.44 1030.95,335.44 1030.95,383.28 994.09,383.28" fill="#bdadcb" fill-opacity=".72" stroke="#796782" stroke-width="1" stroke-dasharray="4 2"/></g>
+<g clip-path="url(#camera-clip)">
+<polyline points="-359.93,292.95 -359.93,235.58 -359.93,181.61 -359.93,133.32 -359.93,92.26 -359.93,58.56 -359.93,30.87 -359.93,7.11 -359.93,-14.69 -359.93,-35.69 -359.93,-56.28 -359.93,-76.26 -359.93,-95.38 -359.93,-113.69 -359.99,-131.35 -360.44,-148.22 -362.13,-163.74 -366.42,-177.37 -374.6,-188.8 -386.83,-198.23 -402.15,-206.25 -419.09,-213.56 -436.58,-220.68 -454.2,-227.74 -471.85,-234.78 -489.47,-241.82 -507.2,-248.93 -525.37,-256.21 -544.75,-263.95 -566.39,-272.62 -591.13,-282.54 -619.04,-293.72 -649.03,-305.66 -679.34,-317.5 -708.7,-328.18 -736.89,-336.67 -764.55,-342.36 -792.24,-345.36 -820.02,-346.54 -847.88,-346.83 -875.78,-346.89 -903.82,-347.08 -932.29,-347.93 -961.5,-350.4 -991.5,-355.69 -1021.81,-364.93 -1051.97,-378.73 -1081.87,-397.02 -1111.67,-418.88 -1141.57,-442.88 -1171.57,-467.72 -1201.62,-492.76 -1231.68,-517.8 -1261.74,-542.84 -1291.72,-567.83 -1321.46,-592.62 -1350.4,-616.71 -1377.79,-639.56 -1403.04,-660.61 -1425.92,-679.67 -1446.53,-696.51 -1465.04,-710.57 -1481.88,-720.71 -1497.59,-725.96 -1512.58,-726.82 -1527.07,-725.92 -1541.46,-726.88 -1556.44,-732.08 -1572.8,-741.92 -1590.72,-755.65 -1609.89,-772.27 -1629.99,-790.82 -1651.1,-810.74 -1673.79,-832.25 -1698.81,-855.95 -1726.69,-882.36 -1757.43,-911.52 -1790.43,-942.83 -1824.35,-975.02 -1857.48,-1006.45 -1888.44,-1035.84 -1916.5,-1062.47 -1941.38,-1086.06 -1963.04,-1106.58 -1981.49,-1124.07 -1996.65,-1138.44 -2008.24,-1149.42 -2016.14,-1156.91 -2021.12,-1161.68 -2027.47,-1167.76 -2033.06,-1173.05 -2038.57,-1178.23 -2043.9,-1183.3 -2049.18,-1188.28 -2054.37,-1193.19 -2059.47,-1198.05 -2064.43,-1202.79 -2069.31,-1207.5 -2074.21,-1212.13 -2079.02,-1216.64 -2083.76,-1221.14 -2088.43,-1225.62 -2093.04,-1229.93 -2097.6,-1234.24 -2102.08,-1238.54 -2106.49,-1242.73 -2110.88,-1246.95 -2115.29,-1251.06 -2119.64,-1255.14 -2123.9,-1259.22 -2128.13,-1263.26 -2132.35,-1267.28 -2136.56,-1271.22 -2140.72,-1275.14 -2144.84,-1279.06 -2148.95,-1282.98 -2153.01,-1286.89 -2156.95,-1290.81 -2160.86,-1294.73 -2164.6,-1298.65 -2168.07,-1302.55 -2172.36,-1307.96 -2175.52,-1312.67 -2178.19,-1317.35 -2180.4,-1322.39 -2182.15,-1327.77 -2183.19,-1333.82 -2183.42,-1340.49 -2182.58,-1347.86 -2181.38,-1353.06 -2179.74,-1358.27 -2177.7,-1363.37 -2175.33,-1368.31 -2172.7,-1373.15 -2169.82,-1377.86 -2166.66,-1382.35 -2163.29,-1386.7 -2159.76,-1390.86 -2156.03,-1394.84 -2152.07,-1398.66 -2147.88,-1402.29 -2143.48,-1405.66 -2138.96,-1408.74 -2134.23,-1411.49 -2129.37,-1413.98 -2124.64,-1416.17 -2118.13,-1418.54 -2112.58,-1419.66 -2106.41,-1419.94 -2100.37,-1419.13 -2095.11,-1417.78 -2090.25,-1414.88 -2086.04,-1412.11 -2081.72,-1408.72 -2077.17,-1405.19 -2072.29,-1401.66 -2067.23,-1398.21 -2061.88,-1394.82 -2056.35,-1391.45 -2050.51,-1388.23 -2044.53,-1385.09 -2038.37,-1382.15 -2032.02,-1379.33 -2025.65,-1376.74 -2019.08,-1374.39 -2012.59,-1372.19 -2005.87,-1370.23 -1999.22,-1368.45 -1992.44,-1366.88 -1985.63,-1365.65 -1978.89,-1364.55 -1972.73,-1363.74 -1966.85,-1363.16 -1960.97,-1362.72 -1955.08,-1362.43 -1949.22,-1362.29 -1943.34,-1362.33 -1937.54,-1362.57 -1931.77,-1362.94 -1925.89,-1363.45 -1920.11,-1364.14 -1914.42,-1364.94 -1908.79,-1365.94 -1903.28,-1367.04 -1897.87,-1368.23 -1892.58,-1369.59 -1887.4,-1371.06 -1882.34,-1372.55 -1877.46,-1374.19 -1872.72,-1375.86 -1868.09,-1377.66 -1862.21,-1380.11 -1856.62,-1382.66 -1851.19,-1385.27 -1846.07,-1387.96 -1841.37,-1390.57 -1836.9,-1393.17 -1832.66,-1395.8 -1827.62,-1399.05 -1822.78,-1402.39 -1818.27,-1405.76 -1813.96,-1409.07 -1809.84,-1412.45 -1805.94,-1415.8 -1802.08,-1419.17 -1797.88,-1423.21 -1793.76,-1427.29 -1789.88,-1431.39 -1786.23,-1435.41 -1782.61,-1439.62 -1781.61,-1440.91" class="path" ><title>content/families/iyer.bake.json segment 0, ftue, 5.991–61.658 seconds</title></polyline>
+<polyline points="-1781.61,-1440.91 -1781.33,-1433.39 -1781.04,-1424.25 -1780.66,-1412.82 -1780.27,-1400.43 -1779.88,-1387.8 -1779.47,-1375.1 -1779.06,-1362.41 -1778.65,-1349.72 -1778.23,-1337 -1777.84,-1324.26 -1777.43,-1311.51 -1777.02,-1298.77 -1776.61,-1286.02 -1776.19,-1273.28 -1775.78,-1260.53 -1775.37,-1247.79 -1774.98,-1235.05 -1774.57,-1222.32 -1774.16,-1209.64 -1773.74,-1196.95 -1773.33,-1184.25 -1772.94,-1171.62 -1772.55,-1159.23 -1772.18,-1147.8 -1771.88,-1138.66 -1771.68,-1132.97 -1771.61,-1131.13" class="path" ><title>content/families/iyer.bake.json segment 1, move, 61.658–65.098 seconds</title></polyline>
+<polyline points="-1771.61,-1131.13 -1776.43,-1129.97 -1781.78,-1128.68 -1786.64,-1127.52 -1791.66,-1126.31 -1796.53,-1125.15 -1801.35,-1123.99 -1806.23,-1122.82 -1806.7,-1122.7" class="path" ><title>content/families/iyer.bake.json segment 2, hold, 65.098–74.198 seconds</title></polyline>
+<polyline points="-1806.7,-1122.7 -1804.7,-1118.21 -1798.59,-1104.37 -1788.76,-1082.25 -1776.55,-1054.67 -1763.35,-1024.9 -1749.92,-994.57 -1736.37,-964.04 -1722.85,-933.52 -1709.3,-902.99 -1695.79,-872.54 -1682.48,-842.8 -1669.67,-815.39 -1657.54,-792.25 -1646.01,-774.25 -1634.93,-760.86 -1624.01,-750.86 -1612.22,-743.12 -1597.64,-736.61 -1578.17,-730.37 -1554.25,-723.88 -1529.58,-717.26 -1507.74,-710.75 -1489.27,-704.08 -1472.7,-696.61 -1457.08,-688 -1442.1,-678.12 -1427.57,-666.81 -1412.83,-653.63 -1397.49,-637.89 -1382.18,-619.22 -1368.63,-597.93 -1358.52,-574.6 -1352.61,-549.54 -1350.79,-522.64 -1352.12,-493.78 -1355.26,-463.31 -1359.05,-432.06 -1362.97,-400.61 -1366.87,-369.34 -1370.71,-338.63 -1374.26,-310.18 -1377.12,-287.34 -1378.91,-273.07 -1379.48,-268.44" class="path" ><title>content/families/iyer.bake.json segment 3, move, 74.198–79.698 seconds</title></polyline>
+<polyline points="-1379.48,-268.44 -1384.48,-267.6 -1389.67,-266.74 -1395.04,-265.85 -1399.91,-265.03 -1405.2,-264.15 -1410.26,-263.31 -1414.77,-262.56" class="path" ><title>content/families/iyer.bake.json segment 4, hold, 79.698–89.198 seconds</title></polyline>
+<polyline points="-1414.77,-262.56 -1409.79,-263.36 -1402.73,-264.54 -1395.24,-265.82 -1387.85,-267.09 -1381.73,-268.09 -1379.48,-268.44" class="path" ><title>content/families/iyer.bake.json segment 5, move, 89.198–90.814 seconds</title></polyline>
+<polyline points="-1379.48,-268.44 -1384.1,-270.27 -1388.73,-272.07 -1393.51,-273.95 -1398.14,-275.76 -1402.91,-277.64 -1404.96,-278.44" class="path" ><title>content/families/iyer.bake.json segment 6, hold, 90.814–103.598 seconds</title></polyline>
+<polyline points="-1404.96,-278.44 -1398.43,-287.68 -1390.51,-298.87 -1380.55,-312.95 -1369.69,-328.3 -1358.59,-343.99 -1347.42,-359.81 -1336.32,-375.53 -1325.46,-390.91 -1315.5,-404.96 -1307.58,-416.12 -1302.66,-423.04 -1301.05,-425.3" class="path" ><title>content/families/iyer.bake.json segment 7, move, 103.598–105.165 seconds</title></polyline>
+<polyline points="-1301.05,-425.3 -1305.89,-423.59 -1310.97,-421.82 -1316.24,-419.98 -1321.05,-418.3 -1325.73,-416.67 -1330.52,-414.98 -1335.3,-413.32 -1336.93,-412.75" class="path" ><title>content/families/iyer.bake.json segment 8, hold, 105.165–114.848 seconds</title></polyline>
+<polyline points="-1336.93,-412.75 -1348.1,-403 -1361.63,-391.24 -1378.42,-376.71 -1395.94,-361.63 -1412.41,-347.79 -1427.26,-336.03 -1440.94,-326.28 -1454.43,-317.99 -1468.29,-310.73 -1482.82,-304.38 -1498.68,-298.73 -1516.96,-293.3 -1537.99,-287.72 -1560.72,-281.95 -1582.56,-276.48 -1600.19,-272.07 -1611.19,-269.32 -1614.75,-268.44" class="path" ><title>content/families/iyer.bake.json segment 9, move, 114.848–117.215 seconds</title></polyline>
+<polyline points="-1614.75,-268.44 -1614.75,-268.44" class="path" ><title>content/families/iyer.bake.json segment 10, hold, 117.215–126.315 seconds</title></polyline>
+<polyline points="-1614.75,-268.44 -1600.83,-268.44 -1583.89,-268.44 -1562.48,-268.44 -1539.15,-268.44 -1516.29,-268.46 -1496.31,-268.64 -1481.27,-269.17 -1470.88,-270.34 -1463.1,-272.34 -1456.25,-275.27 -1449.51,-279.34 -1442.16,-285.19 -1433.94,-292.68 -1426.12,-300.28 -1420.59,-305.75 -1418.69,-307.66" class="path" ><title>content/families/iyer.bake.json segment 11, move, 126.315–128.348 seconds</title></polyline>
+<polyline points="-1418.69,-307.66 -1423.73,-306.46 -1428.92,-305.24 -1434.04,-304.05 -1439.28,-302.81 -1444.14,-301.66 -1449.29,-300.46 -1452.02,-299.81" class="path" ><title>content/families/iyer.bake.json segment 12, hold, 128.348–135.448 seconds</title></polyline>
+<polyline points="-1452.02,-299.81 -1460.78,-298.93 -1466.74,-298.34 -1473.19,-297.72 -1479.76,-297.09 -1486.37,-296.46 -1493,-295.81 -1499.6,-295.17 -1506.17,-294.52 -1512.74,-293.87 -1519.31,-293.21 -1525.9,-292.56 -1532.5,-291.91 -1539.13,-291.25 -1545.74,-290.6 -1552.35,-289.95 -1558.97,-289.28 -1565.58,-288.64 -1572.21,-288.01 -1578.82,-287.38 -1585.44,-286.74 -1592.07,-286.09 -1598.68,-285.44 -1605.26,-284.77 -1611.81,-284.13 -1618.36,-283.48 -1624.95,-282.81 -1631.56,-282.17 -1638.18,-281.52 -1644.81,-280.87 -1651.42,-280.25 -1658.05,-279.62 -1664.65,-278.97 -1671.28,-278.3 -1677.89,-277.66 -1684.51,-277.01 -1691.12,-276.34 -1697.73,-275.7 -1704.32,-275.05 -1710.89,-274.38 -1717.45,-273.74 -1724.02,-273.09 -1730.63,-272.44 -1737.26,-271.8 -1743.86,-271.17 -1750.43,-270.54 -1756.88,-269.91 -1762.84,-269.32 -1770.63,-268.54 -1771.61,-268.44" class="path" ><title>content/families/iyer.bake.json segment 13, move, 135.448–141.931 seconds</title></polyline>
+<polyline points="-1771.61,-268.44 -1766.7,-270.09 -1761.59,-271.8 -1756.31,-273.56 -1751.61,-275.15 -1746.22,-276.95 -1741.41,-278.56 -1736.41,-280.23 -1734.75,-280.79" class="path" ><title>content/families/iyer.bake.json segment 14, hold, 141.931–150.631 seconds</title></polyline>
+<polyline points="-1734.75,-280.79 -1717.69,-280.05 -1697.08,-279.11 -1671.38,-277.95 -1643.65,-276.74 -1615.77,-275.54 -1589.19,-274.6 -1565.27,-274.23 -1544.33,-274.83 -1525.47,-276.7 -1507.68,-279.95 -1490.59,-284.6 -1474.12,-290.66 -1458.31,-298.11 -1443.12,-307.01 -1428.57,-317.3 -1414.61,-329.07 -1400.87,-342.67 -1386.57,-358.67 -1371.18,-377.16 -1354.91,-397.24 -1338.54,-417.63 -1323.32,-436.63 -1311.15,-451.86 -1303.52,-461.41 -1301.05,-464.51" class="path" ><title>content/families/iyer.bake.json segment 15, move, 150.631–153.864 seconds</title></polyline>
+<polyline points="-1301.05,-464.51 -1296.81,-467.21 -1292.34,-470.08 -1287.99,-472.86 -1283.72,-475.61 -1281.44,-477.06" class="path" ><title>content/families/iyer.bake.json segment 16, hold, 153.864–163.764 seconds</title></polyline>
+<polyline points="-1281.44,-477.06 -1276.54,-475.51 -1261.44,-470.72 -1237.33,-463.12 -1207.25,-453.63 -1174.82,-443.35 -1141.79,-432.88 -1108.51,-422.37 -1075.24,-411.86 -1041.97,-401.36 -1008.7,-390.83 -975.7,-380.42 -944.11,-370.67 -915.6,-362.55 -890.63,-356.79 -867.67,-353.52 -844.26,-352.52 -818.18,-353.52 -788.36,-356.08 -755.52,-359.55 -721.32,-363.34 -686.85,-367.18 -652.37,-371 -617.88,-374.83 -583.39,-378.67 -548.92,-382.51 -514.43,-386.34 -479.95,-390.16 -445.46,-394 -410.99,-397.85 -376.5,-401.67 -342.23,-405.49 -309.19,-409.3 -279.27,-413.14 -253.65,-417.35 -231.69,-422.53 -211.85,-429.12 -193.2,-437.27 -175.52,-447.06 -158.83,-458.45 -143.14,-471.47 -128.26,-486.37 -113.52,-503.98 -97.72,-525.46 -80.19,-550.99 -61.31,-579.15 -42.37,-608.15 -25.68,-636.3 -14.13,-661.89 -8.6,-683.81 -7.13,-702.65 -7.02,-720.04 -7.02,-737.14 -7.02,-754.21 -7.02,-771.29 -7.02,-788.37 -7.02,-805.45 -7.02,-822.52 -7.02,-839.6 -7.02,-856.68 -7.02,-873.76 -7.02,-890.81 -7.02,-907.87 -7.02,-924.91 -7.02,-941.97 -7.02,-959.04 -7.02,-976.12 -7.02,-993.2 -7.02,-1010.28 -7.02,-1027.35" class="path" ><title>content/families/iyer.bake.json segment 17, move, 163.764–172.373 seconds</title></polyline>
+</g>
+<rect x="996.92" y="351.86" width="31.2" height="15" rx="3" fill="#fffef8" opacity=".88"/><text x="1012.52" y="362.86" text-anchor="middle" font-size="10.5" font-weight="550" style="fill:#34534c">10.2</text>
+<rect x="212.66" y="351.86" width="31.2" height="15" rx="3" fill="#fffef8" opacity=".88"/><text x="228.26" y="362.86" text-anchor="middle" font-size="10.5" font-weight="550" style="fill:#34534c">10.1</text>
+<rect x="1045.94" y="400.48" width="31.2" height="15" rx="3" fill="#fffef8" opacity=".88"/><text x="1061.54" y="411.48" text-anchor="middle" font-size="10.5" font-weight="550" style="fill:#34534c">10.4</text>
+<rect x="173.45000000000002" y="400.48" width="31.2" height="15" rx="3" fill="#fffef8" opacity=".88"/><text x="189.05" y="411.48" text-anchor="middle" font-size="10.5" font-weight="550" style="fill:#34534c">10.3</text>
+</g>
+<path d="M48,800 h196.066 m-196.066,-4 v8 m196.066,-8 v8" stroke="#36544a" fill="none" stroke-width="1.5"/><text x="48" y="823" class="small">1 m · X east → · Z south ↓</text><text x="950" y="806" class="small">↑ N (−Z) · body Y up</text>
+<text x="42" y="852" class="small"><tspan fill="#b8202c" font-weight="700">RED = suspected review item</tspan> · sage body · blue surface · purple wall · dashed rug/ceiling · ochre door/stair clearance</text><text x="42" y="874" class="small">Blue path + numbered circles = recorded camera eyes; small dots are exact eye positions. Labels may use leader lines. × = recorded cut.</text><text x="42" y="896" class="small">content/families/iyer.bake.json · STALE source hash: current layout/anchors may differ.</text><text x="42" y="920" class="small">No level below / ↑ l2 · content/houses/mesamariposa.json · SHA eb48c8bf72eb · furniture label = room number.item number</text>
+<a href="../l2/overview.svg"><text x="1090" y="920" class="small" font-weight="700">↑ Open l2</text></a>
+</svg>

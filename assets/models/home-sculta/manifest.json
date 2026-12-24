@@ -1,0 +1,2598 @@
+{
+  "schemaVersion": 1,
+  "status": "source-ready",
+  "generationStatus": "isolated-generated",
+  "homes": [
+    "lakecabin",
+    "mesamariposa",
+    "aurora",
+    "seraphine",
+    "studio-loft"
+  ],
+  "units": "m",
+  "coordinates": {
+    "x": "width",
+    "y": "up",
+    "z": "depth",
+    "front": "+Z",
+    "bedHead": "-Z",
+    "origin": "existing floor/footprint-centred native parent"
+  },
+  "exportTransform": {
+    "scultaGlbFromSource": "(X,Y,Z) -> (X,Z,-Y)",
+    "reviewLoaderUndo": "Rx(+90 degrees), exactly once"
+  },
+  "strict": true,
+  "validationStatus": {
+    "scultaEvaluation": "All 11 frozen default recipes and 9 exact-parameter variants passed offline strict Sculta 0.4.7 (20 exports, including the existing native compact nesting-table switch).",
+    "watertightness": "All 20 exports / 41 primitives passed independent position-welded edge-incidence/orientation and single-cycle vertex-link checks; zero boundary, nonmanifold, miswound edges or nonmanifold vertices.",
+    "normals": "All 20 exports passed finite unit-normal checks; raw Sculta topology and canonical role checks also passed.",
+    "exports": "20 isolated review GLBs; all 16 existing GLB bytes and proof/acceptance fields retained. No sourceEnabled or productionEnabled promotion.",
+    "bounds": "Five-home native envelope verification pending; historical two-home evidence is scoped under pilotEvidence.",
+    "materials": "Five-home native material/shader/texture and attribute-transfer verification pending.",
+    "interactions": "Native bedding and seeded foliage must remain; five-home interactions pending.",
+    "renders": "No new renders in this CPU-only expansion; parent owns the GPU slot.",
+    "performance": "No new performance measurements in this CPU-only expansion; parent owns five-home audit."
+  },
+  "budgetsPolicy": "Authored target ceilings for replacement geometry, not measured statistics or claimed savings. Actual measurements live in the separate generated review manifest. Native retained bedding/props and post-batching scene costs must be counted separately; strictness and material identity must never be relaxed to meet a budget.",
+  "integrationPolicy": [
+    "Review-only candidates for the five manifest homes. Source inventory/generation/cooking do not build the website or approve runtime substitution.",
+    "Invoke the existing native factory first so RNG, material identities, group names, metadata and interaction handles survive. Bind native roles before surface enrichment; replace static child geometry only under explicit review or a separately approved per-home source gate.",
+    "Map exact exported node names before falling back to longest semantic prefix. Reuse original material objects, maps, shader callbacks, review uniforms and local texture scale/orientation.",
+    "Recreate source UVs, neutral vertex shade multipliers, surfaceUv, surfaceTangent and finite normal/tangent attributes before comparing. Do not import default Sculta materials.",
+    "Keep per-item at/rot/y, original measured native envelopes, support planes, child ordering used by interactions, prop IDs, story anchors, click targets and camera paths.",
+    "No Sculta/WASM runtime dependency, per-frame geometry work, new texture, light or material appearance authored here.",
+    "Strict WT=ok and NM=0 required after generation. Stop and fix any SCULTA_BOOLEAN_APPROXIMATE result; no permissive fallback."
+  ],
+  "sourceSnapshotsSha256": {
+    "content/houses/lakecabin.json": "a4259f8c2d71f657e36575512704204d875908d1e169ec874f7502d371938bec",
+    "content/houses/mesamariposa.json": "eb48c8bf72ebb9fee89151fde55940110c81cedd7e73d1edc1ed6d674ec0402a",
+    "assets/props/tables.ts": "91e3c218e4f2fbb6d2763ab90c670e7632a68c26c44506c2e115ae06d9a4d87f",
+    "assets/props/seating.ts": "eec4fe68dd5dd2e4b513799e6bfa7c6dfa6f6c275715ea36ddeb748721489f9a",
+    "assets/props/beds.ts": "e649177cc71b7f6d618a530fcc7939d81b77357dba6f1bb4d82f8c70f4b9f16a",
+    "assets/props/plants.ts": "a6fde20a5d5e6aac8f6901b9db76a429c71c29059151f7735b8554019189d852",
+    "assets/props/plants2.ts": "e29e110552e084e430e3ecf01fd51f8ce4f4826ef5fcbaf68eb9c06fa0d84ad3",
+    "assets/props/softseat.ts": "7bd6de376d9b69880e272cbad51135ac715a2ef3df34a4bc8f7826e16beeeeca",
+    "assets/props/softplant.ts": "fa9249cc62fba618009bf1917b048cc81d9b62a336b568a1d420cbfb659757a8",
+    "assets/props/softkit.ts": "58894e07fae59449157588428d442376b5b2004089c953b8f3b94c297418ed8c",
+    "assets/props/measured.ts": "8c1305f901ccff3ef0ac71a14795f27e41ded91226f6bc58cab8f288675141cb",
+    "content/houses/aurora.json": "584979c3759ed99e207879355b5c39ce07eaffd4d8a00dc912fce55b5645d31a",
+    "content/houses/seraphine.json": "4a78ff242898ea0e1824b39d4dc90f9a43af0d7b0e24c2e37c0e8e48fc21db95",
+    "content/houses/studio-loft.json": "aaf0921ccba9b795c2f2f215e87b6ff74e62383b229dc6c769f09fc74fe1d410"
+  },
+  "models": [
+    {
+      "id": "trestle-table",
+      "type": "trestle-table",
+      "source": "assets/models/home-sculta/trestle-table.sculta",
+      "status": "source-ready",
+      "generationStatus": "isolated-generated",
+      "roles": [
+        "wood"
+      ],
+      "dimensions": {
+        "w": 2,
+        "d": 0.9,
+        "h": 0.76
+      },
+      "dimensionsBasis": "Exact registered default footprint width/depth and declared height; not a measured candidate bound.",
+      "nativeReferenceEnvelope": {
+        "source": "assets/props/measured.ts",
+        "seedScope": "catalogue default reference, not every instance",
+        "x": [
+          -1,
+          1
+        ],
+        "y": [
+          0,
+          0.76
+        ],
+        "z": [
+          -0.45,
+          0.45
+        ]
+      },
+      "canonicalSupport": {
+        "top": 0.76
+      },
+      "params": {
+        "w": {
+          "scalar": "W",
+          "default": 2,
+          "source": "existing native item parameter"
+        },
+        "d": {
+          "scalar": "D",
+          "default": 0.9,
+          "source": "existing native item parameter"
+        }
+      },
+      "passThroughParams": [
+        "color"
+      ],
+      "roleParts": [
+        {
+          "node": "wood",
+          "semanticRole": "wood",
+          "bindNative": "original table wood material"
+        }
+      ],
+      "budgets": {
+        "trianglesMax": 900,
+        "drawCallsMax": 1
+      },
+      "budgetStatus": "authored-target-ceilings-not-measurements",
+      "instanceCounts": {
+        "lakecabin": 1,
+        "mesamariposa": 1,
+        "aurora": 0,
+        "seraphine": 0,
+        "studio-loft": 0,
+        "total": 2
+      },
+      "instances": {
+        "lakecabin": [
+          {
+            "at": [
+              -7.55,
+              1.3
+            ],
+            "rot": 90,
+            "w": 2.6,
+            "d": 0.95,
+            "color": "#3a2a1e",
+            "room": "Dining",
+            "levelIndex": 0,
+            "itemIndex": 0,
+            "sourcePointer": "/levels/0/rooms/2/items/0",
+            "sourceItemSha256": "893c38ebd18305555f43b3e215a9a5abb52bb065eeddc9a2aa08b69d6e3a870f"
+          }
+        ],
+        "mesamariposa": [
+          {
+            "at": [
+              -7.8,
+              5.6
+            ],
+            "w": 2.3,
+            "d": 1,
+            "color": "#3b2a1e",
+            "src": "compose@1",
+            "rot": 0,
+            "room": "Conservatory Dining",
+            "levelIndex": 0,
+            "itemIndex": 6,
+            "sourcePointer": "/levels/0/rooms/0/items/6",
+            "sourceItemSha256": "49d053338256cefd36fa8c4533a7314b0245593030d97ccce7c36d434073f4c7"
+          }
+        ],
+        "aurora": [],
+        "seraphine": [],
+        "studio-loft": []
+      },
+      "nativeSources": [
+        "assets/props/tables.ts"
+      ],
+      "retainedNative": [],
+      "boundsStatus": "five-home-native-envelope-review-pending; historical pilot scope recorded separately",
+      "materialsStatus": "five-home-native-binding-and-attribute-review-pending; historical pilot scope recorded separately",
+      "sourceSha256": "5358b983bb8d130bad98b47c39ea2d7b89cccfb7519cbf13dd1c26d369cfe52e",
+      "sourceStatus": "frozen-strict-reviewed",
+      "reviewStatus": "five-home-review-pending",
+      "reviewDecisions": {
+        "lakecabin": "Review candidate",
+        "mesamariposa": "Keep native pending further optimization"
+      },
+      "pilotEvidence": {
+        "homes": [
+          "lakecabin",
+          "mesamariposa"
+        ],
+        "boundsStatus": "all-existing-placements-checked-with-5mm-outward-envelope-limit",
+        "materialsStatus": "native-identities-and-UV-transfer-verified-in-isolated-study"
+      },
+      "homes": [
+        "lakecabin",
+        "mesamariposa"
+      ],
+      "defaultHomes": [],
+      "parameterGroups": [
+        {
+          "id": "trestle-table",
+          "params": {
+            "w": 2,
+            "d": 0.9
+          },
+          "homes": [],
+          "instances": 0
+        },
+        {
+          "id": "trestle-table--v1",
+          "params": {
+            "w": 2.6,
+            "d": 0.95
+          },
+          "homes": [
+            "lakecabin"
+          ],
+          "instances": 1
+        },
+        {
+          "id": "trestle-table--v2",
+          "params": {
+            "w": 2.3,
+            "d": 1
+          },
+          "homes": [
+            "mesamariposa"
+          ],
+          "instances": 1
+        }
+      ]
+    },
+    {
+      "id": "ladderback-chair",
+      "type": "ladderback-chair",
+      "source": "assets/models/home-sculta/ladderback-chair.sculta",
+      "status": "source-ready",
+      "generationStatus": "isolated-generated",
+      "roles": [
+        "wood",
+        "wood_rush"
+      ],
+      "dimensions": {
+        "w": 0.46,
+        "d": 0.46,
+        "h": 1.02
+      },
+      "dimensionsBasis": "Exact registered default footprint width/depth and declared height; not a measured candidate bound.",
+      "nativeReferenceEnvelope": {
+        "source": "assets/props/measured.ts",
+        "seedScope": "catalogue default reference, not every instance",
+        "x": [
+          -0.23,
+          0.23
+        ],
+        "y": [
+          0,
+          1.02
+        ],
+        "z": [
+          -0.23,
+          0.23
+        ]
+      },
+      "canonicalSupport": {
+        "seatRimTop": 0.4675
+      },
+      "params": {},
+      "passThroughParams": [
+        "color"
+      ],
+      "roleParts": [
+        {
+          "node": "wood",
+          "semanticRole": "wood",
+          "bindNative": "original frame wood material"
+        },
+        {
+          "node": "wood_rush",
+          "semanticRole": "wood",
+          "bindNative": "original rush seat material, including its existing tint"
+        }
+      ],
+      "budgets": {
+        "trianglesMax": 1100,
+        "drawCallsMax": 2
+      },
+      "budgetStatus": "authored-target-ceilings-not-measurements",
+      "instanceCounts": {
+        "lakecabin": 6,
+        "mesamariposa": 8,
+        "aurora": 0,
+        "seraphine": 2,
+        "studio-loft": 0,
+        "total": 16
+      },
+      "instances": {
+        "lakecabin": [
+          {
+            "at": [
+              -8.3,
+              0.3
+            ],
+            "rot": 90,
+            "color": "#2a211b",
+            "room": "Dining",
+            "levelIndex": 0,
+            "itemIndex": 1,
+            "sourcePointer": "/levels/0/rooms/2/items/1",
+            "sourceItemSha256": "c4bdd79f56069ae361b266ed4c3c33ca6e5ba9e939d5a1756ce5cc4f15cad273"
+          },
+          {
+            "at": [
+              -8.3,
+              1.2
+            ],
+            "rot": 90,
+            "color": "#2a211b",
+            "room": "Dining",
+            "levelIndex": 0,
+            "itemIndex": 2,
+            "sourcePointer": "/levels/0/rooms/2/items/2",
+            "sourceItemSha256": "dd89ac7b4c33f4cf243e6a5cb388d3dd92d141e6b1835f37f13d1d3d0e34b6d7"
+          },
+          {
+            "at": [
+              -8.3,
+              2.1
+            ],
+            "rot": 90,
+            "color": "#2a211b",
+            "room": "Dining",
+            "levelIndex": 0,
+            "itemIndex": 3,
+            "sourcePointer": "/levels/0/rooms/2/items/3",
+            "sourceItemSha256": "8612348c5104908281165fd56250b899c73ced67510fe1bca3c6296a97073781"
+          },
+          {
+            "at": [
+              -6.8,
+              0.3
+            ],
+            "rot": 270,
+            "color": "#2a211b",
+            "room": "Dining",
+            "levelIndex": 0,
+            "itemIndex": 4,
+            "sourcePointer": "/levels/0/rooms/2/items/4",
+            "sourceItemSha256": "9387817415cf0696bf15001360c328ca8e1dfce1d9dfc743ac0cfadfe6a94b31"
+          },
+          {
+            "at": [
+              -6.8,
+              1.2
+            ],
+            "rot": 270,
+            "color": "#2a211b",
+            "room": "Dining",
+            "levelIndex": 0,
+            "itemIndex": 5,
+            "sourcePointer": "/levels/0/rooms/2/items/5",
+            "sourceItemSha256": "0287e94dbc6bf65304717710eb1bbd35de372a4b60b6a46ac9ee66752cbb63af"
+          },
+          {
+            "at": [
+              -6.8,
+              2.1
+            ],
+            "rot": 270,
+            "color": "#2a211b",
+            "room": "Dining",
+            "levelIndex": 0,
+            "itemIndex": 6,
+            "sourcePointer": "/levels/0/rooms/2/items/6",
+            "sourceItemSha256": "39db1926f3054abbae89810d4a412fcda6c2ab6228f63654efee8d714dc7816e"
+          }
+        ],
+        "mesamariposa": [
+          {
+            "at": [
+              -8.775,
+              4.913
+            ],
+            "color": "#3b2a1e",
+            "src": "compose@1",
+            "rot": 0,
+            "room": "Conservatory Dining",
+            "levelIndex": 0,
+            "itemIndex": 7,
+            "sourcePointer": "/levels/0/rooms/0/items/7",
+            "sourceItemSha256": "d07ef3ae172685156c5d7bf3efa52aa013b6d1984d4d18c0c945aa7c49244c48"
+          },
+          {
+            "at": [
+              -8.775,
+              6.287
+            ],
+            "rot": 180,
+            "color": "#3b2a1e",
+            "src": "compose@1",
+            "room": "Conservatory Dining",
+            "levelIndex": 0,
+            "itemIndex": 8,
+            "sourcePointer": "/levels/0/rooms/0/items/8",
+            "sourceItemSha256": "5182c4175c039e736b1ea651acb6c87f499cf0a515ed12f228ede399ec7ac81d"
+          },
+          {
+            "at": [
+              -8.125,
+              4.913
+            ],
+            "color": "#3b2a1e",
+            "src": "compose@1",
+            "rot": 0,
+            "room": "Conservatory Dining",
+            "levelIndex": 0,
+            "itemIndex": 9,
+            "sourcePointer": "/levels/0/rooms/0/items/9",
+            "sourceItemSha256": "891b27287476886b062e927a1d939190135bebd9488135c33f167015dae8d2f7"
+          },
+          {
+            "at": [
+              -8.125,
+              6.287
+            ],
+            "rot": 180,
+            "color": "#3b2a1e",
+            "src": "compose@1",
+            "room": "Conservatory Dining",
+            "levelIndex": 0,
+            "itemIndex": 10,
+            "sourcePointer": "/levels/0/rooms/0/items/10",
+            "sourceItemSha256": "2a8152e3bf28d135ab38f62ea73bdac7abf7e885372c3f892de90339be23d929"
+          },
+          {
+            "at": [
+              -7.475,
+              4.913
+            ],
+            "color": "#3b2a1e",
+            "src": "compose@1",
+            "rot": 0,
+            "room": "Conservatory Dining",
+            "levelIndex": 0,
+            "itemIndex": 11,
+            "sourcePointer": "/levels/0/rooms/0/items/11",
+            "sourceItemSha256": "9b3419e55082789c1fe04d05554173d8cc941065d66f3ef86559b1f9a0e14689"
+          },
+          {
+            "at": [
+              -7.475,
+              6.287
+            ],
+            "rot": 180,
+            "color": "#3b2a1e",
+            "src": "compose@1",
+            "room": "Conservatory Dining",
+            "levelIndex": 0,
+            "itemIndex": 12,
+            "sourcePointer": "/levels/0/rooms/0/items/12",
+            "sourceItemSha256": "9715831348b4336ad2129bee1dac8b1bfb9b54aac68063e71b01870fcc721c8b"
+          },
+          {
+            "at": [
+              -6.825,
+              4.913
+            ],
+            "color": "#3b2a1e",
+            "src": "compose@1",
+            "rot": 0,
+            "room": "Conservatory Dining",
+            "levelIndex": 0,
+            "itemIndex": 13,
+            "sourcePointer": "/levels/0/rooms/0/items/13",
+            "sourceItemSha256": "69efd9927d8cbd29d1221f95f676e971fc68c7b1e267a9e2d785844cc64274d8"
+          },
+          {
+            "at": [
+              -6.825,
+              6.287
+            ],
+            "rot": 180,
+            "color": "#3b2a1e",
+            "src": "compose@1",
+            "room": "Conservatory Dining",
+            "levelIndex": 0,
+            "itemIndex": 14,
+            "sourcePointer": "/levels/0/rooms/0/items/14",
+            "sourceItemSha256": "6f188c939dd368c4d83b498ae24aa55e179e5daa7feba9a6f360e942b677f5f2"
+          }
+        ],
+        "aurora": [],
+        "seraphine": [
+          {
+            "at": [
+              7.75,
+              4.5
+            ],
+            "rot": 0,
+            "color": "#d9d2c6",
+            "room": "Master Suite",
+            "levelIndex": 0,
+            "itemIndex": 19,
+            "sourcePointer": "/levels/0/rooms/1/items/19",
+            "sourceItemSha256": "8bfb5407f80365fbd1a2e841b5570cd6ee559be6ae660863fcb9d1ac65f4cb38"
+          },
+          {
+            "at": [
+              -1.95,
+              -0.615
+            ],
+            "rot": 0,
+            "color": "#d9d2c6",
+            "room": "Guest Room",
+            "levelIndex": 1,
+            "itemIndex": 12,
+            "sourcePointer": "/levels/1/rooms/2/items/12",
+            "sourceItemSha256": "48802b5ed1ad0886ec8d246a8b9f0cfee87982b129ad135324e82a37c8e6a744"
+          }
+        ],
+        "studio-loft": []
+      },
+      "nativeSources": [
+        "assets/props/seating.ts"
+      ],
+      "retainedNative": [],
+      "boundsStatus": "five-home-native-envelope-review-pending; historical pilot scope recorded separately",
+      "materialsStatus": "five-home-native-binding-and-attribute-review-pending; historical pilot scope recorded separately",
+      "sourceSha256": "306270e4c79b0112ca51839785f2f81e6a9c0f2b54a23330426b6699e976fd4e",
+      "sourceStatus": "frozen-strict-reviewed",
+      "reviewStatus": "five-home-review-pending",
+      "reviewDecisions": {
+        "lakecabin": "Review candidate",
+        "mesamariposa": "Review candidate"
+      },
+      "pilotEvidence": {
+        "homes": [
+          "lakecabin",
+          "mesamariposa"
+        ],
+        "boundsStatus": "all-existing-placements-checked-with-5mm-outward-envelope-limit",
+        "materialsStatus": "native-identities-and-UV-transfer-verified-in-isolated-study"
+      },
+      "homes": [
+        "lakecabin",
+        "mesamariposa",
+        "seraphine"
+      ],
+      "defaultHomes": [
+        "lakecabin",
+        "mesamariposa",
+        "seraphine"
+      ],
+      "parameterGroups": [
+        {
+          "id": "ladderback-chair",
+          "params": {},
+          "homes": [
+            "lakecabin",
+            "mesamariposa",
+            "seraphine"
+          ],
+          "instances": 16
+        }
+      ]
+    },
+    {
+      "id": "rocking-chair",
+      "type": "rocking-chair",
+      "source": "assets/models/home-sculta/rocking-chair.sculta",
+      "status": "source-ready",
+      "generationStatus": "isolated-generated",
+      "roles": [
+        "wood",
+        "fabric_seat"
+      ],
+      "dimensions": {
+        "w": 0.66,
+        "d": 0.92,
+        "h": 1.05
+      },
+      "dimensionsBasis": "Exact registered default footprint width/depth and declared height; not a measured candidate bound.",
+      "nativeReferenceEnvelope": {
+        "source": "assets/props/measured.ts",
+        "seedScope": "catalogue default reference, not every instance",
+        "x": [
+          -0.33,
+          0.33
+        ],
+        "y": [
+          0.002,
+          1.026
+        ],
+        "z": [
+          -0.464,
+          0.464
+        ]
+      },
+      "canonicalSupport": {
+        "woodSeatTop": 0.44,
+        "cushionNominalTop": 0.49,
+        "crestTop": 1.026
+      },
+      "params": {},
+      "passThroughParams": [
+        "color"
+      ],
+      "roleParts": [
+        {
+          "node": "wood",
+          "semanticRole": "wood",
+          "bindNative": "original frame material"
+        },
+        {
+          "node": "fabric_seat",
+          "semanticRole": "fabric",
+          "bindNative": "original cushion material"
+        }
+      ],
+      "budgets": {
+        "trianglesMax": 1600,
+        "drawCallsMax": 2
+      },
+      "budgetStatus": "authored-target-ceilings-not-measurements",
+      "instanceCounts": {
+        "lakecabin": 4,
+        "mesamariposa": 2,
+        "aurora": 0,
+        "seraphine": 0,
+        "studio-loft": 0,
+        "total": 6
+      },
+      "instances": {
+        "lakecabin": [
+          {
+            "at": [
+              4.75,
+              -6.75
+            ],
+            "rot": 190,
+            "color": "#4a3526",
+            "room": "Lake Deck",
+            "levelIndex": 0,
+            "itemIndex": 1,
+            "sourcePointer": "/levels/0/rooms/5/items/1",
+            "sourceItemSha256": "5aede78146f6a1187056336ebd808ecd8b5bdaae5b8d7a4b95c5a6deb36d1664"
+          },
+          {
+            "at": [
+              5.8,
+              -7.45
+            ],
+            "rot": 180,
+            "color": "#4a3526",
+            "room": "Lake Deck",
+            "levelIndex": 0,
+            "itemIndex": 2,
+            "sourcePointer": "/levels/0/rooms/5/items/2",
+            "sourceItemSha256": "d1e96a02bdaeba6ce69ef102af04ed6280d68b3ffa29baa7450aebeb48692f4d"
+          },
+          {
+            "at": [
+              8.7,
+              -6.75
+            ],
+            "rot": 160,
+            "color": "#4a3526",
+            "room": "Lake Deck",
+            "levelIndex": 0,
+            "itemIndex": 3,
+            "sourcePointer": "/levels/0/rooms/5/items/3",
+            "sourceItemSha256": "358c8dba463c5827fc2c29537bc33fe914d0a0d268e9aa14a3c598e495256186"
+          },
+          {
+            "at": [
+              7.55,
+              -3.4
+            ],
+            "rot": 200,
+            "color": "#5a3a28",
+            "room": "Lake Hall",
+            "levelIndex": 0,
+            "itemIndex": 3,
+            "sourcePointer": "/levels/0/rooms/6/items/3",
+            "sourceItemSha256": "9466b7ffa2689574be795294d94a2f21abece57f7e0a0496d0160ddfa6eeff19"
+          }
+        ],
+        "mesamariposa": [
+          {
+            "at": [
+              4.333,
+              0.647
+            ],
+            "rot": 135,
+            "color": "#e9ddce",
+            "src": "compose@1",
+            "room": "Sun Room",
+            "levelIndex": 0,
+            "itemIndex": 0,
+            "sourcePointer": "/levels/0/rooms/7/items/0",
+            "sourceItemSha256": "3e082bd8436026b4d1626fdaa3b344cc97cbe02f15f940b026007e9cac842df5"
+          },
+          {
+            "at": [
+              7.657,
+              -4.137
+            ],
+            "rot": 315,
+            "color": "#e9ddce",
+            "src": "compose@1",
+            "room": "Sun Room",
+            "levelIndex": 0,
+            "itemIndex": 3,
+            "sourcePointer": "/levels/0/rooms/7/items/3",
+            "sourceItemSha256": "598815754e0c88450d7fd9e0d1c57b7c5c4ab233f081189256089eb7550c7eb6"
+          }
+        ],
+        "aurora": [],
+        "seraphine": [],
+        "studio-loft": []
+      },
+      "nativeSources": [
+        "assets/props/seating.ts",
+        "assets/props/softseat.ts"
+      ],
+      "retainedNative": [],
+      "boundsStatus": "five-home-native-envelope-review-pending; historical pilot scope recorded separately",
+      "materialsStatus": "five-home-native-binding-and-attribute-review-pending; historical pilot scope recorded separately",
+      "sourceSha256": "b2cb00b125d8d1f3d16bfaec0543bc5a452a6d6fb3a35ae67ca0368c4846d664",
+      "sourceStatus": "frozen-strict-reviewed",
+      "reviewStatus": "five-home-review-pending",
+      "reviewDecisions": {
+        "lakecabin": "Review candidate",
+        "mesamariposa": "Review candidate"
+      },
+      "pilotEvidence": {
+        "homes": [
+          "lakecabin",
+          "mesamariposa"
+        ],
+        "boundsStatus": "all-existing-placements-checked-with-5mm-outward-envelope-limit",
+        "materialsStatus": "native-identities-and-UV-transfer-verified-in-isolated-study"
+      },
+      "homes": [
+        "lakecabin",
+        "mesamariposa"
+      ],
+      "defaultHomes": [
+        "lakecabin",
+        "mesamariposa"
+      ],
+      "parameterGroups": [
+        {
+          "id": "rocking-chair",
+          "params": {},
+          "homes": [
+            "lakecabin",
+            "mesamariposa"
+          ],
+          "instances": 6
+        }
+      ]
+    },
+    {
+      "id": "nesting-tables",
+      "type": "nesting-tables",
+      "source": "assets/models/home-sculta/nesting-tables.sculta",
+      "status": "source-ready",
+      "generationStatus": "isolated-generated",
+      "roles": [
+        "wood_top_0",
+        "wood_top_1",
+        "wood_top_2",
+        "metal"
+      ],
+      "dimensions": {
+        "w": 0.6,
+        "d": 0.65,
+        "h": 0.5
+      },
+      "dimensionsBasis": "Exact registered default footprint width/depth and declared height; not a measured candidate bound.",
+      "nativeReferenceEnvelope": {
+        "source": "assets/props/measured.ts",
+        "seedScope": "catalogue default reference, not every instance",
+        "x": [
+          -0.3,
+          0.3
+        ],
+        "y": [
+          0,
+          0.5
+        ],
+        "z": [
+          -0.325,
+          0.325
+        ]
+      },
+      "canonicalSupport": {
+        "tops": [
+          0.5,
+          0.44,
+          0.38
+        ],
+        "topCentresZ": [
+          -0.1,
+          0.025,
+          0.15
+        ]
+      },
+      "params": {
+        "compact": {
+          "scalar": "compact",
+          "default": 0,
+          "internal": true,
+          "allowedValues": [
+            0,
+            1
+          ],
+          "source": "existing native it.src === 'compose@1' && compactNests.has(tableKey(it)); not a public HouseSpec size parameter"
+        }
+      },
+      "passThroughParams": [
+        "color"
+      ],
+      "roleParts": [
+        {
+          "node": "wood_top_0",
+          "semanticRole": "wood",
+          "bindNative": "original first top material"
+        },
+        {
+          "node": "wood_top_1",
+          "semanticRole": "wood",
+          "bindNative": "original second top material; preserve graded tint"
+        },
+        {
+          "node": "wood_top_2",
+          "semanticRole": "wood",
+          "bindNative": "original third top material; preserve graded tint"
+        },
+        {
+          "node": "metal",
+          "semanticRole": "metal",
+          "bindNative": "original shared metal material"
+        }
+      ],
+      "budgets": {
+        "trianglesMax": 1600,
+        "drawCallsMax": 4
+      },
+      "budgetStatus": "authored-target-ceilings-not-measurements",
+      "instanceCounts": {
+        "lakecabin": 2,
+        "mesamariposa": 5,
+        "aurora": 3,
+        "seraphine": 3,
+        "studio-loft": 0,
+        "total": 13
+      },
+      "instances": {
+        "lakecabin": [
+          {
+            "at": [
+              -2.2,
+              0.25
+            ],
+            "color": "#3a2a20",
+            "rot": 0,
+            "room": "Living Room",
+            "levelIndex": 0,
+            "itemIndex": 3,
+            "sourcePointer": "/levels/0/rooms/0/items/3",
+            "sourceItemSha256": "26f39b37287d2df22229764534161cf37af18ef5d7d4e02db97b6992367a7876",
+            "compact": 0
+          },
+          {
+            "at": [
+              5.7,
+              -6.4
+            ],
+            "color": "#3a2a20",
+            "rot": 0,
+            "room": "Lake Deck",
+            "levelIndex": 0,
+            "itemIndex": 4,
+            "sourcePointer": "/levels/0/rooms/5/items/4",
+            "sourceItemSha256": "c37ceffdce05bb46458450e0743549ff4e1c85b9cfdcaec3b393c6dd92fd324a",
+            "compact": 0
+          }
+        ],
+        "mesamariposa": [
+          {
+            "at": [
+              3.944,
+              0.117
+            ],
+            "rot": 135,
+            "color": "#8a6a4a",
+            "src": "compose@1",
+            "room": "Sun Room",
+            "levelIndex": 0,
+            "itemIndex": 1,
+            "sourcePointer": "/levels/0/rooms/7/items/1",
+            "sourceItemSha256": "460b61a4a6aef0d32da9416e79ad4fc8757647ee573f03253337fbace11a42b0",
+            "compact": 0
+          },
+          {
+            "at": [
+              8.046,
+              -3.607
+            ],
+            "rot": 315,
+            "color": "#8a6a4a",
+            "src": "compose@1",
+            "room": "Sun Room",
+            "levelIndex": 0,
+            "itemIndex": 4,
+            "sourcePointer": "/levels/0/rooms/7/items/4",
+            "sourceItemSha256": "660024069f27dd4b0fb4f7d60a0ab5c90124820e0e307534254620bce9a94df5",
+            "compact": 0
+          },
+          {
+            "at": [
+              4.25,
+              -1.45
+            ],
+            "rot": 180,
+            "color": "#8a6a4a",
+            "src": "compose@1",
+            "room": "Sun Room",
+            "levelIndex": 0,
+            "itemIndex": 11,
+            "sourcePointer": "/levels/0/rooms/7/items/11",
+            "sourceItemSha256": "a0cf1fd468b9637af48e5d26e92d446acd6fe61542a166fa36ca44d2ed8ac5af",
+            "compact": 0
+          },
+          {
+            "at": [
+              6.95,
+              -1.45
+            ],
+            "rot": 180,
+            "color": "#8a6a4a",
+            "src": "compose@1",
+            "room": "Sun Room",
+            "levelIndex": 0,
+            "itemIndex": 13,
+            "sourcePointer": "/levels/0/rooms/7/items/13",
+            "sourceItemSha256": "30d701177cd694af04fbebe7a8ff8dc6a3069750d9a96f10c815ddf36d4193a0",
+            "compact": 0
+          },
+          {
+            "at": [
+              0.02,
+              1.65
+            ],
+            "rot": 180,
+            "color": "#754835",
+            "src": "compose@1",
+            "room": "Upper Lounge",
+            "levelIndex": 1,
+            "itemIndex": 3,
+            "sourcePointer": "/levels/1/rooms/5/items/3",
+            "sourceItemSha256": "715fa4db85b0246d8c4b0247560b5f027707043ae9a4f06ce7dbbf30a8b0f77c",
+            "compact": 0
+          }
+        ],
+        "aurora": [
+          {
+            "at": [
+              6.9,
+              -1
+            ],
+            "rot": 0,
+            "color": "#e4e0d8",
+            "room": "Living",
+            "levelIndex": 0,
+            "itemIndex": 7,
+            "sourcePointer": "/levels/0/rooms/4/items/7",
+            "sourceItemSha256": "841d91ab091e2694e1f4e00feb0faddc4f41cc40a6dedba63bbef7d259b41f3f",
+            "compact": 0
+          },
+          {
+            "at": [
+              10.4,
+              -1.2
+            ],
+            "rot": 0,
+            "color": "#e4e0d8",
+            "room": "Living",
+            "levelIndex": 0,
+            "itemIndex": 9,
+            "sourcePointer": "/levels/0/rooms/4/items/9",
+            "sourceItemSha256": "16a14557a65282c121d9d794e2b889951134fb33adbc8d4e17f434ec8b8c3a0e",
+            "compact": 0
+          },
+          {
+            "at": [
+              5.096,
+              1.174
+            ],
+            "rot": 180,
+            "color": "#c9b8a0",
+            "src": "compose@1",
+            "room": "Sky Lounge",
+            "levelIndex": 2,
+            "itemIndex": 5,
+            "sourcePointer": "/levels/2/rooms/1/items/5",
+            "sourceItemSha256": "501dd9c36c220194d955087973004c4ad0a2be8518fad8cea45ef813e21edfba",
+            "compact": 0
+          }
+        ],
+        "seraphine": [
+          {
+            "at": [
+              -9.95,
+              2.5
+            ],
+            "rot": 0,
+            "color": "#5a4636",
+            "room": "Living Room",
+            "levelIndex": 0,
+            "itemIndex": 6,
+            "sourcePointer": "/levels/0/rooms/6/items/6",
+            "sourceItemSha256": "a5d38ddf1dba232356afde1790021dbe73f78992296b3f7b685306551b4d4114",
+            "compact": 0
+          },
+          {
+            "at": [
+              8.274,
+              1.98
+            ],
+            "rot": 180,
+            "color": "#e2cfb8",
+            "src": "compose@1",
+            "room": "Girl's Room",
+            "levelIndex": 1,
+            "itemIndex": 1,
+            "sourcePointer": "/levels/1/rooms/4/items/1",
+            "sourceItemSha256": "50867cdf26b4ae2c5a987686c77e5cbe02c4412e30d10588410a1cdc0a85698e",
+            "compact": 1
+          },
+          {
+            "at": [
+              6.28,
+              2.82
+            ],
+            "color": "#1f1f22",
+            "src": "compose@1",
+            "rot": 0,
+            "room": "Boy's Room",
+            "levelIndex": 1,
+            "itemIndex": 1,
+            "sourcePointer": "/levels/1/rooms/5/items/1",
+            "sourceItemSha256": "def58073703b3591f9106ecde41285ee8ec7c53c9ccaba7d8eec8eeaec43e459",
+            "compact": 1
+          }
+        ],
+        "studio-loft": []
+      },
+      "nativeSources": [
+        "assets/props/tables.ts"
+      ],
+      "retainedNative": [],
+      "boundsStatus": "five-home-native-envelope-review-pending; historical pilot scope recorded separately",
+      "materialsStatus": "five-home-native-binding-and-attribute-review-pending; historical pilot scope recorded separately",
+      "internalParitySwitch": {
+        "scalar": "compact",
+        "default": 0,
+        "widthReduction": 0.06,
+        "source": "existing compactNests/tableKey logic; no new public size parameter",
+        "currentPilotMatches": 0,
+        "parameter": "compact",
+        "sourceFile": "assets/props/tables.ts",
+        "sourceSet": "compactNests",
+        "scope": "Resolve from the current native key set and untouched source item; compact=1 reduces each table width by 0.06 m.",
+        "currentFeaturedMatches": 2
+      },
+      "materialPolicy": "Preserve all three top material objects and the native graded RNG decision. Do not merge differently tinted tops merely to hit a draw-call budget.",
+      "sourceSha256": "fd9b3f61c597f52565e93c04f8cb5eda7381c263daac6a150d18a1e8f504c600",
+      "sourceStatus": "frozen-strict-reviewed",
+      "reviewStatus": "five-home-review-pending",
+      "reviewDecisions": {
+        "lakecabin": "Keep native pending further optimization",
+        "mesamariposa": "Keep native pending further optimization"
+      },
+      "pilotEvidence": {
+        "homes": [
+          "lakecabin",
+          "mesamariposa"
+        ],
+        "boundsStatus": "all-existing-placements-checked-with-5mm-outward-envelope-limit",
+        "materialsStatus": "native-identities-and-UV-transfer-verified-in-isolated-study"
+      },
+      "homes": [
+        "lakecabin",
+        "mesamariposa",
+        "aurora",
+        "seraphine"
+      ],
+      "defaultHomes": [
+        "lakecabin",
+        "mesamariposa",
+        "aurora",
+        "seraphine"
+      ],
+      "parameterGroups": [
+        {
+          "id": "nesting-tables",
+          "params": {
+            "compact": 0
+          },
+          "homes": [
+            "lakecabin",
+            "mesamariposa",
+            "aurora",
+            "seraphine"
+          ],
+          "instances": 11
+        },
+        {
+          "id": "nesting-tables--v1",
+          "params": {
+            "compact": 1
+          },
+          "homes": [
+            "seraphine"
+          ],
+          "instances": 2
+        }
+      ]
+    },
+    {
+      "id": "round-coffee-table",
+      "type": "round-coffee-table",
+      "source": "assets/models/home-sculta/round-coffee-table.sculta",
+      "status": "source-ready",
+      "generationStatus": "isolated-generated",
+      "roles": [
+        "wood"
+      ],
+      "dimensions": {
+        "w": 0.9,
+        "d": 0.9,
+        "h": 0.42
+      },
+      "dimensionsBasis": "Exact registered default footprint width/depth and declared height; not a measured candidate bound.",
+      "nativeReferenceEnvelope": {
+        "source": "assets/props/measured.ts",
+        "seedScope": "catalogue default reference, not every instance",
+        "x": [
+          -0.45,
+          0.45
+        ],
+        "y": [
+          0,
+          0.42
+        ],
+        "z": [
+          -0.45,
+          0.45
+        ]
+      },
+      "canonicalSupport": {
+        "top": 0.42,
+        "shelfTop": 0.1325
+      },
+      "params": {
+        "r": {
+          "scalar": "R",
+          "default": 0.45,
+          "source": "existing native item parameter"
+        }
+      },
+      "passThroughParams": [
+        "color"
+      ],
+      "roleParts": [
+        {
+          "node": "wood",
+          "semanticRole": "wood",
+          "bindNative": "original table wood material"
+        }
+      ],
+      "budgets": {
+        "trianglesMax": 1600,
+        "drawCallsMax": 1
+      },
+      "budgetStatus": "authored-target-ceilings-not-measurements",
+      "instanceCounts": {
+        "lakecabin": 1,
+        "mesamariposa": 1,
+        "aurora": 2,
+        "seraphine": 0,
+        "studio-loft": 0,
+        "total": 4
+      },
+      "instances": {
+        "lakecabin": [
+          {
+            "at": [
+              6.1,
+              -3.6
+            ],
+            "r": 0.3,
+            "color": "#3a2a20",
+            "rot": 0,
+            "room": "Glass Prow",
+            "levelIndex": 1,
+            "itemIndex": 1,
+            "sourcePointer": "/levels/1/rooms/1/items/1",
+            "sourceItemSha256": "f76d7bf6e370efd776d452140922bf78ff1d40471561614aecc82ca7276c7af7"
+          }
+        ],
+        "mesamariposa": [
+          {
+            "at": [
+              0.2,
+              -3.5
+            ],
+            "rot": 0,
+            "r": 0.4,
+            "color": "#5a3418",
+            "y": 0.08,
+            "room": "Covered Lounge",
+            "levelIndex": 0,
+            "itemIndex": 1,
+            "sourcePointer": "/levels/0/rooms/10/items/1",
+            "sourceItemSha256": "0ccda8aba75fb23b366a36c7cd0ab8e621c4ae1e48cb6fbbcd94bac7d7b5bf23"
+          }
+        ],
+        "aurora": [
+          {
+            "at": [
+              10.7,
+              3.85
+            ],
+            "rot": 0,
+            "r": 0.42,
+            "color": "#cdd6da",
+            "room": "Covered Patio",
+            "levelIndex": 0,
+            "itemIndex": 1,
+            "sourcePointer": "/levels/0/rooms/8/items/1",
+            "sourceItemSha256": "a0cd9853f9e6fd534382125426e23275ba1008b7747cf2790d21c1f7a2a6977b"
+          },
+          {
+            "at": [
+              -1.1,
+              -7.45
+            ],
+            "rot": 0,
+            "r": 0.5,
+            "color": "#ece9e2",
+            "y": 0.1,
+            "room": "Garden Lounge",
+            "levelIndex": 0,
+            "itemIndex": 4,
+            "sourcePointer": "/levels/0/rooms/10/items/4",
+            "sourceItemSha256": "06a2e4ba4a6ebda4bcb118d5960df70345f71662f5c2262720628c26139d2468"
+          }
+        ],
+        "seraphine": [],
+        "studio-loft": []
+      },
+      "nativeSources": [
+        "assets/props/tables.ts"
+      ],
+      "retainedNative": [],
+      "boundsStatus": "five-home-native-envelope-review-pending; historical pilot scope recorded separately",
+      "materialsStatus": "five-home-native-binding-and-attribute-review-pending; historical pilot scope recorded separately",
+      "sourceSha256": "e76261e15adae0a2606d3e3191ec2184b9d971471d3cc72759440edf1166d89c",
+      "sourceStatus": "frozen-strict-reviewed",
+      "reviewStatus": "five-home-review-pending",
+      "reviewDecisions": {
+        "lakecabin": "Review candidate",
+        "mesamariposa": "Keep native pending further optimization"
+      },
+      "pilotEvidence": {
+        "homes": [
+          "lakecabin",
+          "mesamariposa"
+        ],
+        "boundsStatus": "all-existing-placements-checked-with-5mm-outward-envelope-limit",
+        "materialsStatus": "native-identities-and-UV-transfer-verified-in-isolated-study"
+      },
+      "homes": [
+        "lakecabin",
+        "mesamariposa",
+        "aurora"
+      ],
+      "defaultHomes": [],
+      "parameterGroups": [
+        {
+          "id": "round-coffee-table",
+          "params": {
+            "r": 0.45
+          },
+          "homes": [],
+          "instances": 0
+        },
+        {
+          "id": "round-coffee-table--v1",
+          "params": {
+            "r": 0.3
+          },
+          "homes": [
+            "lakecabin"
+          ],
+          "instances": 1
+        },
+        {
+          "id": "round-coffee-table--v2",
+          "params": {
+            "r": 0.4
+          },
+          "homes": [
+            "mesamariposa"
+          ],
+          "instances": 1
+        },
+        {
+          "id": "round-coffee-table--v3",
+          "params": {
+            "r": 0.42
+          },
+          "homes": [
+            "aurora"
+          ],
+          "instances": 1
+        },
+        {
+          "id": "round-coffee-table--v4",
+          "params": {
+            "r": 0.5
+          },
+          "homes": [
+            "aurora"
+          ],
+          "instances": 1
+        }
+      ]
+    },
+    {
+      "id": "barrel-chair",
+      "type": "barrel-chair",
+      "source": "assets/models/home-sculta/barrel-chair.sculta",
+      "status": "source-ready",
+      "generationStatus": "isolated-generated",
+      "roles": [
+        "fabric_shell",
+        "fabric_cushion",
+        "wood"
+      ],
+      "dimensions": {
+        "w": 0.78,
+        "d": 0.78,
+        "h": 0.76
+      },
+      "dimensionsBasis": "Exact registered default footprint width/depth and declared height; not a measured candidate bound.",
+      "nativeReferenceEnvelope": {
+        "source": "assets/props/measured.ts",
+        "seedScope": "catalogue default reference, not every instance",
+        "x": [
+          -0.39,
+          0.39
+        ],
+        "y": [
+          0,
+          0.76
+        ],
+        "z": [
+          -0.39,
+          0.37
+        ]
+      },
+      "canonicalSupport": {
+        "seatCrown": 0.49,
+        "wrapTop": 0.76
+      },
+      "params": {},
+      "passThroughParams": [
+        "color"
+      ],
+      "roleParts": [
+        {
+          "node": "fabric_shell",
+          "semanticRole": "fabric",
+          "bindNative": "original upholstery material"
+        },
+        {
+          "node": "fabric_cushion",
+          "semanticRole": "fabric",
+          "bindNative": "original lifted cushion material"
+        },
+        {
+          "node": "wood",
+          "semanticRole": "wood",
+          "bindNative": "original plinth material"
+        }
+      ],
+      "budgets": {
+        "trianglesMax": 1800,
+        "drawCallsMax": 3
+      },
+      "budgetStatus": "authored-target-ceilings-not-measurements",
+      "instanceCounts": {
+        "lakecabin": 1,
+        "mesamariposa": 0,
+        "aurora": 1,
+        "seraphine": 0,
+        "studio-loft": 0,
+        "total": 2
+      },
+      "instances": {
+        "lakecabin": [
+          {
+            "at": [
+              -2.2,
+              -1
+            ],
+            "rot": 55,
+            "color": "#c9b294",
+            "room": "Living Room",
+            "levelIndex": 0,
+            "itemIndex": 2,
+            "sourcePointer": "/levels/0/rooms/0/items/2",
+            "sourceItemSha256": "a6341fa5bba6a52c13306e23602c8e1e71b19aeabd3f30f548841da3a115d53b"
+          }
+        ],
+        "mesamariposa": [],
+        "aurora": [
+          {
+            "at": [
+              12,
+              3.85
+            ],
+            "rot": 270,
+            "color": "#d9c8ad",
+            "room": "Covered Patio",
+            "levelIndex": 0,
+            "itemIndex": 3,
+            "sourcePointer": "/levels/0/rooms/8/items/3",
+            "sourceItemSha256": "2874e80ba3e95255e3d427847cfebfdac89a3606a43fc6e46c9dab7016d897cb"
+          }
+        ],
+        "seraphine": [],
+        "studio-loft": []
+      },
+      "nativeSources": [
+        "assets/props/seating.ts",
+        "assets/props/softseat.ts"
+      ],
+      "retainedNative": [],
+      "boundsStatus": "five-home-native-envelope-review-pending; historical pilot scope recorded separately",
+      "materialsStatus": "five-home-native-binding-and-attribute-review-pending; historical pilot scope recorded separately",
+      "sourceSha256": "7004821963bfd9a3818d5b5dad9f600c6261920df3a399a867ea3f285e730293",
+      "sourceStatus": "rim-normal-revision-after-visual-audit",
+      "reviewStatus": "five-home-review-pending",
+      "reviewDecisions": {
+        "lakecabin": "Rim shading needs polish; keep native"
+      },
+      "pilotEvidence": {
+        "homes": [
+          "lakecabin",
+          "mesamariposa"
+        ],
+        "boundsStatus": "all-existing-placements-checked-with-5mm-outward-envelope-limit",
+        "materialsStatus": "native-identities-and-UV-transfer-verified-in-isolated-study"
+      },
+      "homes": [
+        "lakecabin",
+        "aurora"
+      ],
+      "defaultHomes": [
+        "lakecabin",
+        "aurora"
+      ],
+      "parameterGroups": [
+        {
+          "id": "barrel-chair",
+          "params": {},
+          "homes": [
+            "lakecabin",
+            "aurora"
+          ],
+          "instances": 2
+        }
+      ]
+    },
+    {
+      "id": "mission-armchair",
+      "type": "mission-armchair",
+      "source": "assets/models/home-sculta/mission-armchair.sculta",
+      "status": "source-ready",
+      "generationStatus": "isolated-generated",
+      "roles": [
+        "wood",
+        "fabric_seat",
+        "fabric_back"
+      ],
+      "dimensions": {
+        "w": 0.78,
+        "d": 0.84,
+        "h": 0.95
+      },
+      "dimensionsBasis": "Exact registered default footprint width/depth and declared height; not a measured candidate bound.",
+      "nativeReferenceEnvelope": {
+        "source": "assets/props/measured.ts",
+        "seedScope": "catalogue default reference, not every instance",
+        "x": [
+          -0.415,
+          0.415
+        ],
+        "y": [
+          0,
+          0.95
+        ],
+        "z": [
+          -0.42,
+          0.46
+        ]
+      },
+      "canonicalSupport": {
+        "deckTop": 0.355,
+        "seatCrown": 0.475,
+        "armsTop": 0.65,
+        "postTop": 0.95
+      },
+      "params": {},
+      "passThroughParams": [
+        "color"
+      ],
+      "roleParts": [
+        {
+          "node": "wood",
+          "semanticRole": "wood",
+          "bindNative": "original oak frame material"
+        },
+        {
+          "node": "fabric_seat",
+          "semanticRole": "fabric",
+          "bindNative": "original cushion material"
+        },
+        {
+          "node": "fabric_back",
+          "semanticRole": "fabric",
+          "bindNative": "original lifted backpad material"
+        }
+      ],
+      "budgets": {
+        "trianglesMax": 2200,
+        "drawCallsMax": 3
+      },
+      "budgetStatus": "authored-target-ceilings-not-measurements",
+      "instanceCounts": {
+        "lakecabin": 0,
+        "mesamariposa": 2,
+        "aurora": 0,
+        "seraphine": 0,
+        "studio-loft": 0,
+        "total": 2
+      },
+      "instances": {
+        "lakecabin": [],
+        "mesamariposa": [
+          {
+            "at": [
+              -9.675,
+              -0.8
+            ],
+            "rot": 40,
+            "color": "#3a302a",
+            "room": "Living Room",
+            "levelIndex": 0,
+            "itemIndex": 3,
+            "sourcePointer": "/levels/0/rooms/1/items/3",
+            "sourceItemSha256": "0a5f5e176ecabd2384189940d6bf97ec84e906557b82e08fd397ee721f124151"
+          },
+          {
+            "at": [
+              -8.425,
+              -0.8
+            ],
+            "rot": 320,
+            "color": "#3a302a",
+            "room": "Living Room",
+            "levelIndex": 0,
+            "itemIndex": 4,
+            "sourcePointer": "/levels/0/rooms/1/items/4",
+            "sourceItemSha256": "75e836ab6b5eddcaf83991ebb0ef61d76690ad1eb6fbb98c5c10047925f660ea"
+          }
+        ],
+        "aurora": [],
+        "seraphine": [],
+        "studio-loft": []
+      },
+      "nativeSources": [
+        "assets/props/seating.ts",
+        "assets/props/softseat.ts"
+      ],
+      "retainedNative": [],
+      "boundsStatus": "five-home-native-envelope-review-pending; historical pilot scope recorded separately",
+      "materialsStatus": "five-home-native-binding-and-attribute-review-pending; historical pilot scope recorded separately",
+      "sourceSha256": "72ed0dfc0e2e83e99787361ca70990e70b9db7bfb4d82a2dea64bfd27b049d65",
+      "sourceStatus": "frozen-strict-reviewed",
+      "reviewStatus": "five-home-review-pending",
+      "reviewDecisions": {
+        "mesamariposa": "Keep native pending further optimization"
+      },
+      "pilotEvidence": {
+        "homes": [
+          "lakecabin",
+          "mesamariposa"
+        ],
+        "boundsStatus": "all-existing-placements-checked-with-5mm-outward-envelope-limit",
+        "materialsStatus": "native-identities-and-UV-transfer-verified-in-isolated-study"
+      },
+      "homes": [
+        "mesamariposa"
+      ],
+      "defaultHomes": [
+        "mesamariposa"
+      ],
+      "parameterGroups": [
+        {
+          "id": "mission-armchair",
+          "params": {},
+          "homes": [
+            "mesamariposa"
+          ],
+          "instances": 2
+        }
+      ]
+    },
+    {
+      "id": "rattan-armchair",
+      "type": "rattan-armchair",
+      "source": "assets/models/home-sculta/rattan-armchair.sculta",
+      "status": "source-ready",
+      "generationStatus": "isolated-generated",
+      "roles": [
+        "wood_cane",
+        "linen_seat"
+      ],
+      "dimensions": {
+        "w": 0.8,
+        "d": 0.8,
+        "h": 0.8
+      },
+      "dimensionsBasis": "Exact registered default footprint width/depth and declared height; not a measured candidate bound.",
+      "nativeReferenceEnvelope": {
+        "source": "assets/props/measured.ts",
+        "seedScope": "catalogue default reference, not every instance",
+        "x": [
+          -0.379,
+          0.379
+        ],
+        "y": [
+          0,
+          0.7
+        ],
+        "z": [
+          -0.38,
+          0.34
+        ]
+      },
+      "canonicalSupport": {
+        "seatBase": 0.2,
+        "cushionNominalTop": 0.3,
+        "rolledRimTop": 0.7
+      },
+      "params": {},
+      "passThroughParams": [
+        "color"
+      ],
+      "roleParts": [
+        {
+          "node": "wood_cane",
+          "semanticRole": "wood",
+          "bindNative": "original mixed cane material plus neutral weave vertex shading"
+        },
+        {
+          "node": "linen_seat",
+          "semanticRole": "linen",
+          "bindNative": "original cushion material; retain per-item color override"
+        }
+      ],
+      "budgets": {
+        "trianglesMax": 2000,
+        "drawCallsMax": 2
+      },
+      "budgetStatus": "authored-target-ceilings-not-measurements",
+      "instanceCounts": {
+        "lakecabin": 0,
+        "mesamariposa": 3,
+        "aurora": 2,
+        "seraphine": 0,
+        "studio-loft": 0,
+        "total": 5
+      },
+      "instances": {
+        "lakecabin": [],
+        "mesamariposa": [
+          {
+            "at": [
+              -1.15,
+              -3.6
+            ],
+            "rot": 270,
+            "color": "#8a5a38",
+            "y": 0.08,
+            "room": "Covered Lounge",
+            "levelIndex": 0,
+            "itemIndex": 2,
+            "sourcePointer": "/levels/0/rooms/10/items/2",
+            "sourceItemSha256": "8cacbfa41e639575cf1dfe00f137e63f86086e95d0326300603a6683b857e465"
+          },
+          {
+            "at": [
+              1.55,
+              -3.6
+            ],
+            "rot": 90,
+            "color": "#8a5a38",
+            "y": 0.08,
+            "room": "Covered Lounge",
+            "levelIndex": 0,
+            "itemIndex": 3,
+            "sourcePointer": "/levels/0/rooms/10/items/3",
+            "sourceItemSha256": "a8faf69a1155c02877782513d0554ee7cd748a498822f693edfc3a1c5b8da672"
+          },
+          {
+            "at": [
+              0.058,
+              0.417
+            ],
+            "rot": 130.3,
+            "color": "#d8cbb4",
+            "src": "compose@1",
+            "room": "Upper Lounge",
+            "levelIndex": 1,
+            "itemIndex": 2,
+            "sourcePointer": "/levels/1/rooms/5/items/2",
+            "sourceItemSha256": "2b634554ed123bc0f5ddd8d21d4cc598fe2f6acba4b7b85babd13173d92f3aa4"
+          }
+        ],
+        "aurora": [
+          {
+            "at": [
+              -11.1,
+              0
+            ],
+            "rot": 135,
+            "y": 0.25,
+            "color": "#e4ded2",
+            "room": "Roof Terrace",
+            "levelIndex": 1,
+            "itemIndex": 0,
+            "sourcePointer": "/levels/1/rooms/8/items/0",
+            "sourceItemSha256": "b81a026788d3bd02100fe7b59e9ac3bc2b6087d143da447c74c317a93ab7a2f3"
+          },
+          {
+            "at": [
+              -9.85,
+              -0.1
+            ],
+            "rot": 225,
+            "y": 0.25,
+            "color": "#e4ded2",
+            "room": "Roof Terrace",
+            "levelIndex": 1,
+            "itemIndex": 1,
+            "sourcePointer": "/levels/1/rooms/8/items/1",
+            "sourceItemSha256": "009e9275cf09453d4fd0b5c4417acbf7770f26cfed8f2c179e430417c096773d"
+          }
+        ],
+        "seraphine": [],
+        "studio-loft": []
+      },
+      "nativeSources": [
+        "assets/props/seating.ts",
+        "assets/props/softseat.ts"
+      ],
+      "retainedNative": [],
+      "boundsStatus": "five-home-native-envelope-review-pending; historical pilot scope recorded separately",
+      "materialsStatus": "five-home-native-binding-and-attribute-review-pending; historical pilot scope recorded separately",
+      "sourceSha256": "b6fddc9cb846c89bff1c1fe19feb6daf9676649f3263405112a560dde0d25a45",
+      "sourceStatus": "frozen-strict-reviewed",
+      "reviewStatus": "five-home-review-pending",
+      "reviewDecisions": {
+        "mesamariposa": "Keep native pending further optimization"
+      },
+      "pilotEvidence": {
+        "homes": [
+          "lakecabin",
+          "mesamariposa"
+        ],
+        "boundsStatus": "all-existing-placements-checked-with-5mm-outward-envelope-limit",
+        "materialsStatus": "native-identities-and-UV-transfer-verified-in-isolated-study"
+      },
+      "homes": [
+        "mesamariposa",
+        "aurora"
+      ],
+      "defaultHomes": [
+        "mesamariposa",
+        "aurora"
+      ],
+      "parameterGroups": [
+        {
+          "id": "rattan-armchair",
+          "params": {},
+          "homes": [
+            "mesamariposa",
+            "aurora"
+          ],
+          "instances": 5
+        }
+      ]
+    },
+    {
+      "id": "bird-of-paradise",
+      "type": "bird-of-paradise",
+      "source": "assets/models/home-sculta/bird-of-paradise.sculta",
+      "status": "source-ready",
+      "generationStatus": "isolated-generated",
+      "roles": [
+        "ceramic",
+        "soil"
+      ],
+      "dimensions": {
+        "w": 0.9,
+        "d": 0.8,
+        "h": 1.7
+      },
+      "dimensionsBasis": "Exact registered default footprint width/depth and declared height; not a measured candidate bound.",
+      "nativeReferenceEnvelope": {
+        "source": "assets/props/measured.ts",
+        "seedScope": "catalogue default reference, not every instance",
+        "x": [
+          -0.625,
+          0.625
+        ],
+        "y": [
+          0,
+          1.638
+        ],
+        "z": [
+          -0.588,
+          0.588
+        ]
+      },
+      "canonicalSupport": {
+        "potRim": 0.4,
+        "soil": 0.382
+      },
+      "params": {},
+      "passThroughParams": [
+        "color",
+        "h"
+      ],
+      "roleParts": [
+        {
+          "node": "ceramic",
+          "semanticRole": "ceramic",
+          "bindNative": "original ceramic pot surface binding, excluding the soil surface"
+        },
+        {
+          "node": "soil",
+          "semanticRole": "soil",
+          "bindNative": "original native soil-face material and existing vertex attributes; no new ceramic tint, multiplier, shader modifier or texture"
+        }
+      ],
+      "budgets": {
+        "trianglesMax": 700,
+        "drawCallsMax": 2
+      },
+      "budgetStatus": "authored-target-ceilings-not-measurements",
+      "instanceCounts": {
+        "lakecabin": 3,
+        "mesamariposa": 4,
+        "aurora": 3,
+        "seraphine": 2,
+        "studio-loft": 0,
+        "total": 12
+      },
+      "instances": {
+        "lakecabin": [
+          {
+            "at": [
+              -4.45,
+              2.5
+            ],
+            "rot": 0,
+            "room": "Dining",
+            "levelIndex": 0,
+            "itemIndex": 8,
+            "sourcePointer": "/levels/0/rooms/2/items/8",
+            "sourceItemSha256": "a4aad27f08de2d96056af7b87c93c36cfc894e1e90ee48cde99e37ff5b401c24"
+          },
+          {
+            "at": [
+              -8.15,
+              -2.88
+            ],
+            "color": "#3a2a20",
+            "rot": 0,
+            "room": "Kitchen",
+            "levelIndex": 0,
+            "itemIndex": 9,
+            "sourcePointer": "/levels/0/rooms/3/items/9",
+            "sourceItemSha256": "1c5b346f2c67519716ad0d298a475afe77eca63f96961afacc6e20e21e2f0a84"
+          },
+          {
+            "at": [
+              0.65,
+              -1.3
+            ],
+            "rot": 0,
+            "room": "Upper Hall",
+            "levelIndex": 1,
+            "itemIndex": 2,
+            "sourcePointer": "/levels/1/rooms/2/items/2",
+            "sourceItemSha256": "74e63f859cf828c9b912f4fb27591296c5f7558ac7300896d9b7ec14324a4d46"
+          }
+        ],
+        "mesamariposa": [
+          {
+            "at": [
+              -9.9,
+              7.2
+            ],
+            "rot": 0,
+            "room": "Conservatory Dining",
+            "levelIndex": 0,
+            "itemIndex": 4,
+            "sourcePointer": "/levels/0/rooms/0/items/4",
+            "sourceItemSha256": "388164a3a019d19c8cc7fc0aed50908e7275a835ed9ca54154c6aa549a06cb2f"
+          },
+          {
+            "at": [
+              -5.7,
+              7.25
+            ],
+            "rot": 0,
+            "room": "Conservatory Dining",
+            "levelIndex": 0,
+            "itemIndex": 5,
+            "sourcePointer": "/levels/0/rooms/0/items/5",
+            "sourceItemSha256": "d8ef2cd780cac0ed3213fec4fcb3e34d9a78a538c25af6ce1202dd6e2f7afc96"
+          },
+          {
+            "at": [
+              3.947,
+              -4.451
+            ],
+            "color": "#c97a4a",
+            "src": "compose@1",
+            "rot": 0,
+            "room": "Sun Room",
+            "levelIndex": 0,
+            "itemIndex": 6,
+            "sourcePointer": "/levels/0/rooms/7/items/6",
+            "sourceItemSha256": "32124256f664d86f848afd4930d52e11b81a999eb8c146c3d784a5523f3e0af6"
+          },
+          {
+            "at": [
+              3.99,
+              -2.474
+            ],
+            "rot": 90,
+            "color": "#c97a4a",
+            "src": "compose@1",
+            "room": "Sun Room",
+            "levelIndex": 0,
+            "itemIndex": 7,
+            "sourcePointer": "/levels/0/rooms/7/items/7",
+            "sourceItemSha256": "59e8cde72b5a1886ba602ce25a7329abe24215302bf4531b86aa3859fb1680b8"
+          }
+        ],
+        "aurora": [
+          {
+            "at": [
+              -6.25,
+              2.65
+            ],
+            "rot": 180,
+            "color": "#858a86",
+            "src": "compose@1",
+            "room": "Mudroom",
+            "levelIndex": 0,
+            "itemIndex": 6,
+            "sourcePointer": "/levels/0/rooms/6/items/6",
+            "sourceItemSha256": "e4ce2c4bb96f7deea3b7d07c8db1d4cbc003f037a97ddc87725a30168748981a"
+          },
+          {
+            "at": [
+              12.1,
+              2.6
+            ],
+            "rot": 0,
+            "h": 1.3,
+            "room": "Covered Patio",
+            "levelIndex": 0,
+            "itemIndex": 4,
+            "sourcePointer": "/levels/0/rooms/8/items/4",
+            "sourceItemSha256": "b8c17d9fd35014b1bc5bbff1f83d62de420724e157397e554c8f9b9355e57d88"
+          },
+          {
+            "at": [
+              -11.9,
+              1.15
+            ],
+            "rot": 0,
+            "y": 0.25,
+            "h": 1.3,
+            "room": "Roof Terrace",
+            "levelIndex": 1,
+            "itemIndex": 3,
+            "sourcePointer": "/levels/1/rooms/8/items/3",
+            "sourceItemSha256": "a208f21235072cb59fcb14a96639b84f2e3893477b2821191b43aec2706957aa"
+          }
+        ],
+        "seraphine": [
+          {
+            "at": [
+              -6.5,
+              6.5
+            ],
+            "rot": 0,
+            "room": "Window Bay",
+            "levelIndex": 0,
+            "itemIndex": 1,
+            "sourcePointer": "/levels/0/rooms/5/items/1",
+            "sourceItemSha256": "bd3a8de0246dce8cb47c952d417b6b8f8ea86263461a59596bff9946f91eb3cb"
+          },
+          {
+            "at": [
+              -1.9,
+              6.5
+            ],
+            "rot": 0,
+            "room": "Window Bay",
+            "levelIndex": 0,
+            "itemIndex": 2,
+            "sourcePointer": "/levels/0/rooms/5/items/2",
+            "sourceItemSha256": "3abd37f0641a788319aec9bd79a6bc063485fe05b2fdcd229a67bb705af79a58"
+          }
+        ],
+        "studio-loft": []
+      },
+      "nativeSources": [
+        "assets/props/plants.ts",
+        "assets/props/plants2.ts",
+        "assets/props/softplant.ts"
+      ],
+      "retainedNative": [
+        "all existing seeded leaves and stalks, including original vertex colours and shadow flags"
+      ],
+      "boundsStatus": "five-home-native-envelope-review-pending; historical pilot scope recorded separately",
+      "materialsStatus": "five-home-native-binding-and-attribute-review-pending; historical pilot scope recorded separately",
+      "envelopePolicy": "Retain native seeded foliage without scaling or relocation. Replace pottery and soil only; compare the complete hybrid asset against its original bounds.",
+      "potDimensions": {
+        "rimRadius": 0.22,
+        "baseRadius": 0.18,
+        "height": 0.4,
+        "flaredRimRadius": 0.231
+      },
+      "nativeEnvelopeRows": [
+        [
+          "def",
+          -0.574,
+          -0.568,
+          0.605,
+          0.565,
+          1.74,
+          0
+        ],
+        [
+          1.31,
+          -0.364,
+          -0.407,
+          0.371,
+          0.324,
+          1.31,
+          0
+        ],
+        [
+          1.74,
+          -0.526,
+          -0.582,
+          0.52,
+          0.449,
+          1.738,
+          0
+        ],
+        [
+          2.35,
+          -0.755,
+          -0.83,
+          0.732,
+          0.641,
+          2.346,
+          0
+        ]
+      ],
+      "soilBindingStatus": "Pending native face extraction: softplant.ts currently puts soil in the pot accumulator with its existing neutral vertex shading. Preserve those original soil-face material/attribute values on the separate soil node; do not invent a separate appearance.",
+      "sourceSha256": "a2ba2d51febbdbf02f670ec6c995d08b52bd9097390d86b72e5fb4f83ba289d8",
+      "sourceStatus": "pot-only-revision-after-visual-audit",
+      "reviewStatus": "five-home-review-pending",
+      "reviewDecision": "Reject experimental foliage: 2220 total triangles versus944 native, 16-21cm larger extent and higher buffers. Review a hybrid with native foliage and Sculta pottery.",
+      "reviewDecisions": {
+        "lakecabin": "Keep native pending further optimization",
+        "mesamariposa": "Keep native pending further optimization"
+      },
+      "pilotEvidence": {
+        "homes": [
+          "lakecabin",
+          "mesamariposa"
+        ],
+        "boundsStatus": "all-existing-placements-checked-with-5mm-outward-envelope-limit",
+        "materialsStatus": "native-identities-and-UV-transfer-verified-in-isolated-study"
+      },
+      "homes": [
+        "lakecabin",
+        "mesamariposa",
+        "aurora",
+        "seraphine"
+      ],
+      "defaultHomes": [
+        "lakecabin",
+        "mesamariposa",
+        "aurora",
+        "seraphine"
+      ],
+      "parameterGroups": [
+        {
+          "id": "bird-of-paradise",
+          "params": {},
+          "homes": [
+            "lakecabin",
+            "mesamariposa",
+            "aurora",
+            "seraphine"
+          ],
+          "instances": 12
+        }
+      ]
+    },
+    {
+      "id": "sleigh-bed",
+      "type": "sleigh-bed",
+      "source": "assets/models/home-sculta/sleigh-bed.sculta",
+      "status": "source-ready",
+      "generationStatus": "isolated-generated",
+      "roles": [
+        "wood",
+        "wood_deck"
+      ],
+      "dimensions": {
+        "w": 1.76,
+        "d": 2.3,
+        "h": 1.12
+      },
+      "dimensionsBasis": "Exact registered default footprint width/depth and declared height; not a measured candidate bound.",
+      "nativeReferenceEnvelope": {
+        "source": "assets/props/measured.ts",
+        "seedScope": "catalogue default reference, not every instance",
+        "x": [
+          -0.88,
+          0.88
+        ],
+        "y": [
+          0,
+          1.05
+        ],
+        "z": [
+          -1.22,
+          1.22
+        ]
+      },
+      "canonicalSupport": {
+        "deckTop": 0.34,
+        "mattressBase": 0.34,
+        "headTop": 1.05,
+        "footTop": 0.62
+      },
+      "params": {
+        "w": {
+          "scalar": "W",
+          "default": 1.6,
+          "source": "existing native item parameter"
+        },
+        "d": {
+          "scalar": "D",
+          "default": 2.3,
+          "source": "existing native item parameter"
+        }
+      },
+      "passThroughParams": [
+        "color",
+        "quilt"
+      ],
+      "roleParts": [
+        {
+          "node": "wood",
+          "semanticRole": "wood",
+          "bindNative": "original exposed timber material"
+        },
+        {
+          "node": "wood_deck",
+          "semanticRole": "wood",
+          "bindNative": "original distinct deck material"
+        }
+      ],
+      "budgets": {
+        "trianglesMax": 1600,
+        "drawCallsMax": 2
+      },
+      "budgetStatus": "authored-target-ceilings-not-measurements",
+      "instanceCounts": {
+        "lakecabin": 1,
+        "mesamariposa": 0,
+        "aurora": 0,
+        "seraphine": 0,
+        "studio-loft": 1,
+        "total": 2
+      },
+      "instances": {
+        "lakecabin": [
+          {
+            "at": [
+              5.75,
+              1.7
+            ],
+            "rot": 180,
+            "w": 1.8,
+            "color": "#6b4a33",
+            "quilt": "check",
+            "room": "Master Bedroom",
+            "levelIndex": 1,
+            "itemIndex": 0,
+            "sourcePointer": "/levels/1/rooms/0/items/0",
+            "sourceItemSha256": "e4a16d19643f3b00e9ed8fa2e586fd341feeb5a3f831000ef8600143e13b7079"
+          }
+        ],
+        "mesamariposa": [],
+        "aurora": [],
+        "seraphine": [],
+        "studio-loft": [
+          {
+            "at": [
+              -2.805,
+              0.16
+            ],
+            "rot": 270,
+            "w": 1.2,
+            "quilt": "check",
+            "color": "#aa7f4e",
+            "src": "compose@1",
+            "room": "Sleeping Platform",
+            "levelIndex": 1,
+            "itemIndex": 1,
+            "sourcePointer": "/levels/1/rooms/0/items/1",
+            "sourceItemSha256": "93305d9fff8c1746d32b1dc39f03d8c9030a4e3335e007e041e8943c50e592d9"
+          }
+        ]
+      },
+      "nativeSources": [
+        "assets/props/beds.ts"
+      ],
+      "retainedNative": [
+        "layBedding output",
+        "mattress",
+        "duvet and quilt pattern/UVs",
+        "sleeping and accent pillows",
+        "throws",
+        "all material objects and existing shader/vertex attributes"
+      ],
+      "boundsStatus": "five-home-native-envelope-review-pending; historical pilot scope recorded separately",
+      "materialsStatus": "five-home-native-binding-and-attribute-review-pending; historical pilot scope recorded separately",
+      "scope": "Timber frame/scrolls only; budget excludes retained native bedding.",
+      "materialPolicy": "Keep original exposed wood and deck material objects as separate nodes. Deck roughness is .7 and exposed timber .45 before native enrichment; neither value is authored in Sculta.",
+      "sourceSha256": "fac82503db3726ee3d9c3032ca8066b6f0517d40704a6a404321e92bdc1a52d3",
+      "sourceStatus": "frozen-strict-reviewed",
+      "reviewStatus": "five-home-review-pending",
+      "reviewDecisions": {
+        "lakecabin": "Keep native pending further optimization"
+      },
+      "pilotEvidence": {
+        "homes": [
+          "lakecabin",
+          "mesamariposa"
+        ],
+        "boundsStatus": "all-existing-placements-checked-with-5mm-outward-envelope-limit",
+        "materialsStatus": "native-identities-and-UV-transfer-verified-in-isolated-study"
+      },
+      "homes": [
+        "lakecabin",
+        "studio-loft"
+      ],
+      "defaultHomes": [],
+      "parameterGroups": [
+        {
+          "id": "sleigh-bed",
+          "params": {
+            "w": 1.6,
+            "d": 2.3
+          },
+          "homes": [],
+          "instances": 0
+        },
+        {
+          "id": "sleigh-bed--v1",
+          "params": {
+            "w": 1.8,
+            "d": 2.3
+          },
+          "homes": [
+            "lakecabin"
+          ],
+          "instances": 1
+        },
+        {
+          "id": "sleigh-bed--v2",
+          "params": {
+            "w": 1.2,
+            "d": 2.3
+          },
+          "homes": [
+            "studio-loft"
+          ],
+          "instances": 1
+        }
+      ]
+    },
+    {
+      "id": "canopy-bed",
+      "type": "canopy-bed",
+      "source": "assets/models/home-sculta/canopy-bed.sculta",
+      "status": "source-ready",
+      "generationStatus": "isolated-generated",
+      "roles": [
+        "metal",
+        "wood",
+        "fabric_headboard",
+        "linen_canopy",
+        "linen_drapes"
+      ],
+      "dimensions": {
+        "w": 1.7,
+        "d": 2.2,
+        "h": 2.2
+      },
+      "dimensionsBasis": "Exact registered default footprint width/depth and declared height; not a measured candidate bound.",
+      "nativeReferenceEnvelope": {
+        "source": "assets/props/measured.ts",
+        "seedScope": "catalogue default reference, not every instance",
+        "x": [
+          -0.85,
+          0.85
+        ],
+        "y": [
+          0,
+          2.2
+        ],
+        "z": [
+          -1.1,
+          1.1
+        ]
+      },
+      "canonicalSupport": {
+        "frameTop": 0.36,
+        "mattressBase": 0.36,
+        "headboardTop": 0.91,
+        "canopyTop": "H"
+      },
+      "params": {
+        "w": {
+          "scalar": "W",
+          "default": 1.6,
+          "source": "existing native item parameter"
+        },
+        "d": {
+          "scalar": "D",
+          "default": 2.1,
+          "source": "existing native item parameter"
+        },
+        "h": {
+          "scalar": "H",
+          "default": 2.2,
+          "source": "existing native item parameter"
+        }
+      },
+      "passThroughParams": [
+        "color"
+      ],
+      "roleParts": [
+        {
+          "node": "metal",
+          "semanticRole": "metal",
+          "bindNative": "original post/top-frame metal material"
+        },
+        {
+          "node": "wood",
+          "semanticRole": "wood",
+          "bindNative": "original timber legs/base material"
+        },
+        {
+          "node": "fabric_headboard",
+          "semanticRole": "fabric",
+          "bindNative": "original fabric2 headboard material"
+        },
+        {
+          "node": "linen_canopy",
+          "semanticRole": "linen",
+          "bindNative": "original plain linen canopy/valance material"
+        },
+        {
+          "node": "linen_drapes",
+          "semanticRole": "linen",
+          "bindNative": "original mixed linen/fabric2 drape material"
+        }
+      ],
+      "budgets": {
+        "trianglesMax": 2200,
+        "drawCallsMax": 5
+      },
+      "budgetStatus": "authored-target-ceilings-not-measurements",
+      "instanceCounts": {
+        "lakecabin": 0,
+        "mesamariposa": 1,
+        "aurora": 0,
+        "seraphine": 0,
+        "studio-loft": 0,
+        "total": 1
+      },
+      "instances": {
+        "lakecabin": [],
+        "mesamariposa": [
+          {
+            "at": [
+              -8.87,
+              0.015
+            ],
+            "rot": 180,
+            "w": 1.6,
+            "color": "#8a5a38",
+            "src": "compose@1",
+            "room": "Primary Bedroom",
+            "levelIndex": 1,
+            "itemIndex": 0,
+            "sourcePointer": "/levels/1/rooms/0/items/0",
+            "sourceItemSha256": "702fe719ced638b57ff78366f01aa3308b293999efd8821bddb5b1853c868886"
+          }
+        ],
+        "aurora": [],
+        "seraphine": [],
+        "studio-loft": []
+      },
+      "nativeSources": [
+        "assets/props/beds.ts"
+      ],
+      "retainedNative": [
+        "layBedding output",
+        "mattress",
+        "duvet",
+        "sleeping and accent pillows",
+        "throws",
+        "all material objects and existing shader/vertex attributes"
+      ],
+      "boundsStatus": "five-home-native-envelope-review-pending; historical pilot scope recorded separately",
+      "materialsStatus": "five-home-native-binding-and-attribute-review-pending; historical pilot scope recorded separately",
+      "scope": "Static frame, headboard, canopy and gathered drapes only; budget excludes retained native bedding.",
+      "sourceSha256": "b13149dea64df524be264f82d03970f1f6b03120fdd70b675cc3a97d356370ef",
+      "sourceStatus": "frozen-strict-reviewed",
+      "reviewStatus": "five-home-review-pending",
+      "reviewDecisions": {
+        "mesamariposa": "Keep native pending further optimization"
+      },
+      "pilotEvidence": {
+        "homes": [
+          "lakecabin",
+          "mesamariposa"
+        ],
+        "boundsStatus": "all-existing-placements-checked-with-5mm-outward-envelope-limit",
+        "materialsStatus": "native-identities-and-UV-transfer-verified-in-isolated-study"
+      },
+      "homes": [
+        "mesamariposa"
+      ],
+      "defaultHomes": [
+        "mesamariposa"
+      ],
+      "parameterGroups": [
+        {
+          "id": "canopy-bed",
+          "params": {
+            "w": 1.6,
+            "d": 2.1,
+            "h": 2.2
+          },
+          "homes": [
+            "mesamariposa"
+          ],
+          "instances": 1
+        }
+      ]
+    }
+  ],
+  "inventoryTotals": {
+    "modelTypes": 11,
+    "instances": 65,
+    "byHome": {
+      "lakecabin": 19,
+      "mesamariposa": 27,
+      "aurora": 11,
+      "seraphine": 7,
+      "studio-loft": 1
+    },
+    "homeTypePairs": 26,
+    "exactSizeExports": 20,
+    "basis": "current authored HouseSpec item inventory; no scene was built"
+  },
+  "sourceStatus": "frozen-recipes-expanded-source-inventory",
+  "reviewStatus": "five-home-visual-material-interaction-performance-review-pending",
+  "generatedReviewManifest": "reference/design/home-sculta-pilot-2026-12-21/generated/manifest.json",
+  "pilotEvidence": {
+    "homes": [
+      "lakecabin",
+      "mesamariposa"
+    ],
+    "inventoryTotals": {
+      "modelTypes": 11,
+      "instances": 46,
+      "byHome": {
+        "lakecabin": 19,
+        "mesamariposa": 27
+      },
+      "basis": "read-only authored HouseSpec item inventory; no scene was built"
+    },
+    "validationStatus": {
+      "scultaEvaluation": "11 default recipes and 5 exact-size variants passed strict Sculta 0.4.7",
+      "watertightness": "all 16 exports passed independent welded-edge incidence and orientation checks",
+      "normals": "all 16 exports passed finite unit-normal checks",
+      "exports": "isolated review GLBs generated; production disabled",
+      "bounds": "92 desktop/mobile placement checks passed; outward expansion <=5mm",
+      "materials": "exact native material/shader/texture identities verified; affine native UV transfer",
+      "interactions": "retained bedding/foliage geometry and materials verified; full-home interactions deferred until requested build",
+      "renders": "68 matched desktop/mobile captures; per-model visual holds recorded in Review.md",
+      "performance": "34 warmed ABBA cases,6528 valid GPU samples; isolated host measurements only"
+    },
+    "sourceSnapshotsSha256": {
+      "content/houses/lakecabin.json": "69183bd0691507d36c84e1d3c45c90200a1283975b0b014fef0f215fbb9b97b8",
+      "content/houses/mesamariposa.json": "79c4249211e14b4f94bd241550656b618f12b32f6b75dc639d12c68b4a61db0a",
+      "assets/props/tables.ts": "91e3c218e4f2fbb6d2763ab90c670e7632a68c26c44506c2e115ae06d9a4d87f",
+      "assets/props/seating.ts": "eec4fe68dd5dd2e4b513799e6bfa7c6dfa6f6c275715ea36ddeb748721489f9a",
+      "assets/props/beds.ts": "e649177cc71b7f6d618a530fcc7939d81b77357dba6f1bb4d82f8c70f4b9f16a",
+      "assets/props/plants.ts": "a6fde20a5d5e6aac8f6901b9db76a429c71c29059151f7735b8554019189d852",
+      "assets/props/plants2.ts": "e29e110552e084e430e3ecf01fd51f8ce4f4826ef5fcbaf68eb9c06fa0d84ad3",
+      "assets/props/softseat.ts": "7bd6de376d9b69880e272cbad51135ac715a2ef3df34a4bc8f7826e16beeeeca",
+      "assets/props/softplant.ts": "fa9249cc62fba618009bf1917b048cc81d9b62a336b568a1d420cbfb659757a8",
+      "assets/props/softkit.ts": "58894e07fae59449157588428d442376b5b2004089c953b8f3b94c297418ed8c",
+      "assets/props/measured.ts": "8c1305f901ccff3ef0ac71a14795f27e41ded91226f6bc58cab8f288675141cb"
+    },
+    "note": "Historical two-home isolated review only. Current generated acceptance remains the authority; these receipts do not approve added homes or the current full-home integration."
+  },
+  "expansionStatus": "strict-generated-and-source-cooked-five-home-review-pending",
+  "reviewByHome": {
+    "lakecabin": {
+      "status": "review-pending",
+      "sourceEnabled": false,
+      "productionEnabled": false
+    },
+    "mesamariposa": {
+      "status": "review-pending",
+      "sourceEnabled": false,
+      "productionEnabled": false
+    },
+    "aurora": {
+      "status": "review-pending",
+      "sourceEnabled": false,
+      "productionEnabled": false
+    },
+    "seraphine": {
+      "status": "review-pending",
+      "sourceEnabled": false,
+      "productionEnabled": false
+    },
+    "studio-loft": {
+      "status": "review-pending",
+      "sourceEnabled": false,
+      "productionEnabled": false
+    }
+  },
+  "sourceInstanceHashBasis": "SHA-256 of JSON.stringify(original parsed HouseSpec item, including type and original key order); sourcePointer addresses the untouched source item"
+}

@@ -96,8 +96,10 @@ try {
         };
         await expectQuestion();
         assert.ok((await shell.innerText()).includes(story.question));
-        assert.equal(await shell.locator('a').count(), 4);
-        assert.equal(await shell.locator('a[target="_blank"][rel~="noopener"][rel~="noreferrer"]').count(), 4);
+        assert.equal(await shell.locator('a').count(), 5);
+        assert.equal(await shell.locator('a[target="_blank"][rel~="noopener"][rel~="noreferrer"]').count(), 5);
+        assert.equal(await shell.locator('.st-hub-get').innerText(), 'Get it on Hub');
+        assert.equal(await shell.locator('.st-hub-get').getAttribute('href'), 'https://hub.ci.computer/store/' + story.slug);
         assert.equal(await loc('.st-uncloud-app').getAttribute('href'), 'https://hub.ci.computer/store/' + story.slug);
         assert.equal(await loc('.st-uncloud-alternatives').getAttribute('href'), hubAlternatives);
         assert.match(await loc('.st-uncloud-alternatives').textContent(), /UnCloud your life/);
@@ -152,13 +154,13 @@ try {
             break;
           case 'seraphine': {
             const input = loc('.receipt-query input');
+            assert.match(await loc('.receipt-path').innerText(), /John’s phone.*Family Hub.*Paperless-ngx/);
             await input.fill('xyz');
             assert.equal(await page.locator('.demo-receipts details').count(), 0);
             await expectQuestion();
             await hit('.receipt-query button');
-            assert.equal(await page.locator('.demo-receipts details').count(), 2);
-            await hit('.demo-receipts summary');
-            assert.match(await loc('.demo-receipts details[open]').innerText(), /Paid/);
+            assert.equal(await page.locator('.demo-receipts details').count(), 3);
+            assert.match((await page.locator('.demo-receipts details').allInnerTexts()).join(' '), /18 Oct 2026.*12 Sep 2025.*03 Apr 2024/s);
             break;
           }
           case 'lakecabin':
@@ -179,6 +181,7 @@ try {
             break;
         }
         await page.waitForTimeout(240);
+        if (id === 'seraphine') await page.waitForFunction(() => document.querySelector('.st-demo')?.getAttribute('data-uncloud') === 'payoff');
         assert.equal(await shell.getAttribute('data-uncloud'), 'payoff');
         assert.equal(await loc('.st-uncloud-outcome').innerText(), story.payoff);
         await fits('.st-uncloud-outcome');
@@ -209,6 +212,7 @@ try {
           await input.fill('bench');
           await expectQuestion();
           await input.fill('tuning');
+          await page.waitForFunction(() => document.querySelector('.st-demo')?.getAttribute('data-uncloud') === 'payoff');
           assert.equal(await shell.getAttribute('data-uncloud'), 'payoff');
           assert.ok((await shell.locator('[role="status"]').textContent()).includes(story.payoff));
           await input.fill('');
@@ -251,7 +255,11 @@ try {
         console.log(JSON.stringify({ id, layout, ...initial, result: 'passed' }));
       } catch (err) {
         failures++;
-        console.error(layout, id, String(err).slice(0, 700), errors);
+        const demoState = await page.evaluate(() => ({
+          outcome: document.querySelector('.st-demo')?.getAttribute('data-uncloud'),
+          openReceipts: Array.from(document.querySelectorAll<HTMLDetailsElement>('.demo-receipts details')).map(item => item.open),
+        })).catch(() => null);
+        console.error(layout, id, String(err).slice(0, 700), errors, demoState);
         await shot('failed').catch(() => {});
       } finally { checks++; await page.close(); }
     }

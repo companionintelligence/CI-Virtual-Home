@@ -44,7 +44,7 @@
 
 ## scripts/film/aurora_inserts.py
 
-- **[Line 91](../shared.md#juniper-fe6a448e)** Juniper
+- **Line 91** Juniper
 - **Line 96** Confirmed
 - **Line 102** Lena
 - **[Line 113](../shared.md#map-be176b00)** Map
@@ -129,7 +129,7 @@
 - **Line 114** Bloom
 - **Line 114** notes
 - **Line 169** Guest Wi-Fi
-- **[Line 190](../shared.md#basil-a3ef49d4)** Basil
+- **Line 190** Basil
 - **Line 190** Mint
 - **Line 204** Abuela
 - **[Line 204](../shared.md#ravi-c3d486ef)** Ravi

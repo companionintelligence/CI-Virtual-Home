@@ -35,7 +35,7 @@ https://ci.computer/core
 Draft for a cut with synthetic narration. Check the destination and voice credit against the final video.
 
 - **Post** Play Dad’s lullaby again?
-- **Post** ✎ The last track is Dad singing. The family puts Spotify aside at bedtime and streams their own recordings from home with Navidrome.
+- **Post** ✎ The last track is Imran singing. By Zara’s crib, he puts Spotify aside and plays the family recording through Navidrome from the Core.
 - **[Post](../shared.md#companion-hub-lists-the-app-at-0-other-520cfa0a)** Companion Hub lists the app at $0. Other costs can apply. Check the privacy label.
 - **[Post](../shared.md#uncloud-your-life-compare-alternatives-9f5b6814)** UnCloud your life. Compare alternatives https://hub.ci.computer/store?category=alternatives
 - **Post** Try the interactive scene https://homes.ci.computer/s/navidrome

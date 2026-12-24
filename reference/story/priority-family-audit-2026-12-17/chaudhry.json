@@ -1,0 +1,803 @@
+{
+  "family": "chaudhry",
+  "sourceHome": "Lake Cabin (lakecabin; live production)",
+  "plannedHome": "Aurora (aurora; approved review-only casting, not implemented)",
+  "overview": "The live Lake Cabin story gives Noor, 36, credible backend-development work and Imran, 38, agency as the parent at home with one-year-old Zara. The wave from the doorway, remembered coffee, family recording and growing block towers make the technology serve recognisable family moments. Its main weaknesses are named and characterised agents, an unverified monthly-photo workflow, unclear attribution of grocery browser work, and several video stories that introduce an unexplained studio or larger household. The 23 authored beats are reviewed below, followed by the closing and all 10 numbered UnCloud videos. Social-entry overlays intentionally replace the underlying tour card; the five additional video apps create continuity questions when continuing into the tour, not broken initial cards. Aurora requires a future copy rewrite because its existing canal setting and room inventory do not supply this story's lake deck, telescope, nursery, crib or blocks. That is a planned-casting blocker, not a defect in today's Lake Cabin casting.",
+  "strengths": [
+    "Noor remains the backend developer in the authored source; merging code, discussing a query and diagramming a service fit her work.",
+    "Imran plans meals, reviews the grocery basket, records the refund, plays music and cares for the family photographs. His n8n collaboration with Noor does not conflict with being a stay-at-home parent.",
+    "The coffee-note and lunch-playlist beats give Noor a place in household life as well as paid work.",
+    "Imran explicitly reviews and submits the grocery order; Noor checks the agent's issue labels. Human responsibility is already present.",
+    "Memos-to-KitchenOwl, Jotty-to-KitchenOwl and Firefly III entries name the person doing the copying or recording instead of inventing automatic data exchange.",
+    "Family-owned music and home videos give Navidrome and Jellyfin specific purposes without promising access to subscription catalogues.",
+    "The lake camera and swan simulation are supplied by demo code; the wooden duck, printer and other video motifs are supplied by the compositor. They should not be reported as categorically missing props."
+  ],
+  "sources": [
+    {
+      "label": "Companion Core headless Wi-Fi setup",
+      "url": "https://docs.ci.computer/docs/companion-core/headless-wifi-setup",
+      "verifies": "A Core without a working network broadcasts a setup hotspot; credentials are entered through a portal and the phone later rejoins its usual network. The page also confirms a recovery USB ships with Core."
+    },
+    {
+      "label": "CI-OpenClaw upstream package",
+      "url": "https://github.com/companionintelligence/CI-OpenClaw",
+      "verifies": "The packaged agent has a headless browser, sandbox and optional Companion Memory connection. This supports attributing website interaction to the agent, not to a grocery-list app."
+    },
+    {
+      "label": "OpenClaw browser agent tools",
+      "url": "https://docs.openclaw.ai/tools/browser/agent-tools",
+      "verifies": "Browser navigation, snapshots and UI actions are supported; this does not establish a tested workflow for a particular grocer."
+    },
+    {
+      "label": "KitchenOwl official site",
+      "url": "https://kitchenowl.org/",
+      "verifies": "Shared shopping lists, recipes, meal plans and expenses support the household tasks. The reviewed story separately assigns the grocer's website work to OpenClaw."
+    },
+    {
+      "label": "n8n Read/Write Files from Disk",
+      "url": "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.readwritefile",
+      "verifies": "File workflows are possible, but container paths, mounted directories and file-access restrictions determine which files a self-hosted workflow can read or write."
+    },
+    {
+      "label": "Foldergram v1.2.2 upstream README",
+      "url": "https://raw.githubusercontent.com/foldergram/foldergram/v1.2.2/README.md",
+      "verifies": "Matches the local catalogue version: media folders under a configured gallery root are indexed, and library scanning is part of the workflow. It does not prove the Core packages share a photo directory."
+    },
+    {
+      "label": "Frigate tracked objects",
+      "url": "https://docs.frigate.video/configuration/objects/",
+      "verifies": "Bird is an available label; person is the default tracked object. Bird tracking needs configuration."
+    },
+    {
+      "label": "Frigate bird classification",
+      "url": "https://docs.frigate.video/configuration/bird_classification/",
+      "verifies": "Species classification is a separate, optional enrichment, disabled by default. Human identification of the swans need not imply this feature is configured."
+    },
+    {
+      "label": "Frigate recording",
+      "url": "https://docs.frigate.video/configuration/record/",
+      "verifies": "Camera-stream recording and retention are configurable. Exported clips are separate from normal recording retention."
+    },
+    {
+      "label": "Gitea overview",
+      "url": "https://docs.gitea.com/",
+      "verifies": "Self-hosted Git hosting and code review fit Noor's development work and a separately versioned map file."
+    },
+    {
+      "label": "Gitea pull requests",
+      "url": "https://docs.gitea.com/usage/issues-prs/pull-request/",
+      "verifies": "Reviewing and merging changes are ordinary Gitea operations."
+    },
+    {
+      "label": "Gitea labels",
+      "url": "https://docs.gitea.com/usage/issues-prs/labels/",
+      "verifies": "Issue and pull-request labels are real functionality; the story's browser operator is the agent."
+    },
+    {
+      "label": "Open WebUI provider connections",
+      "url": "https://docs.openwebui.com/getting-started/quick-start/connect-a-provider/",
+      "verifies": "Open WebUI sends prompts to the selected local or cloud provider. A local inference claim needs a local connection, as explicitly described in this family and supported by the local Hub catalogue snapshot."
+    },
+    {
+      "label": "Excalidraw upstream",
+      "url": "https://github.com/excalidraw/excalidraw",
+      "verifies": "Diagram drawing and image export support the sketch; manually attaching an exported sketch does not require an invented Gitea integration."
+    },
+    {
+      "label": "PairDrop upstream",
+      "url": "https://github.com/schlagmichdoch/PairDrop",
+      "verifies": "Browser-based file transfer between devices on the same local network supports Imran's clip transfer."
+    },
+    {
+      "label": "Jellyfin libraries",
+      "url": "https://jellyfin.org/docs/general/server/libraries/",
+      "verifies": "Server folders supply media libraries, supporting playback of the family's own video files."
+    },
+    {
+      "label": "Memos upstream",
+      "url": "https://github.com/usememos/memos",
+      "verifies": "Self-hosted Markdown notes and a personal timeline support retrieving the remembered coffee name."
+    },
+    {
+      "label": "Jotty upstream",
+      "url": "https://github.com/fccview/jotty",
+      "verifies": "The upstream README explicitly includes Kanban boards and task reordering. The Monday-soup board is not an unsupported feature claim."
+    },
+    {
+      "label": "Navidrome overview",
+      "url": "https://www.navidrome.org/docs/overview/",
+      "verifies": "Streaming an existing personal audio collection and playlists supports the lunch music and family lullaby."
+    },
+    {
+      "label": "Firefly III upstream",
+      "url": "https://github.com/firefly-iii/firefly-iii",
+      "verifies": "Personal bookkeeping, transactions and expense reporting support Imran manually recording the corrected grocery cost."
+    },
+    {
+      "label": "Immich mobile backup",
+      "url": "https://docs.immich.app/features/mobile-backup/",
+      "verifies": "Selected mobile albums can upload photos and videos to a configured server. This supports the additional backup example, without proving an Immich-to-Foldergram pipeline."
+    },
+    {
+      "label": "Grocy official site",
+      "url": "https://grocy.info/",
+      "verifies": "Purchase tracking, stock records and shopping lists support checking the recorded bag count; inventory requires recorded inputs."
+    },
+    {
+      "label": "Tandoor official documentation",
+      "url": "https://docs.tandoor.dev/",
+      "verifies": "Recipe scaling is explicitly supported, so tripling two eggs to six is a valid feature example."
+    },
+    {
+      "label": "Syncthing getting started",
+      "url": "https://docs.syncthing.net/intro/getting-started",
+      "verifies": "Configured devices can share a selected folder and synchronise its files; this supports existing digital sketches, not an unexplained conversion from paper."
+    },
+    {
+      "label": "AdventureLog official site",
+      "url": "https://adventurelog.app/",
+      "verifies": "Self-hosted locations, photos, notes and dated visits support remembering a previously logged cove."
+    },
+    {
+      "label": "King Arthur Baking buttermilk substitution tests",
+      "url": "https://www.kingarthurbaking.com/blog/2019/01/28/how-to-substitute-for-buttermilk",
+      "verifies": "Yoghurt mixtures can work in pancakes; type and consistency matter. The story's suggestion is plausible, but it is not a complete substitution recipe."
+    }
+  ],
+  "findings": [
+    {
+      "id": "chaudhry-01",
+      "priority": "P1",
+      "location": "Planned Aurora casting; introduction, garden, nursery, outro and lake-dependent videos",
+      "issue": "Future rewrite blocker only: the live story and bake are Lake Cabin. Aurora has a canal and different studies; its existing inventory contains no nursery, crib, building blocks or telescope. Its easel is on a balcony. A house-name substitution would leave unsupported room and prop references.",
+      "recommendation": "Keep today's Lake Cabin assessment separate. Before the approved Aurora casting is implemented, obtain a copy brief for the affected beats and current-location language, using Aurora's existing inventory. Do not implement the cast swap, add nursery props or move scene actions as part of this audit.",
+      "evidence": [
+        "content/families/chaudhry.json:4",
+        "content/families/chaudhry.json:105",
+        "content/families/chaudhry.json:503",
+        "content/families/chaudhry.json:784",
+        "content/houses/aurora.json:18",
+        "content/houses/aurora.json:2327",
+        "content/houses/aurora.json:3068",
+        "content/houses/aurora.json:3118",
+        "assets/showcase.ts:5",
+        "assets/showcase.ts:20"
+      ],
+      "sourceUrls": []
+    },
+    {
+      "id": "chaudhry-02",
+      "priority": "P2",
+      "location": "Member companion profiles; ftue-pick, ftue-hello, study-triage, kitchen-pebble; derived clips and character ads",
+      "issue": "Confirmed conflict with the copy brief: Sparrowhawk and Pebble are named agents with personality traits. The names recur in the greeting, label review and grocery story, including historic tour-derived captions.",
+      "recommendation": "Use 'the agent' throughout proposed public copy. Describe its browser task and human review boundary; remove invented names and personality descriptions. Preserve human names and stable beat/app identifiers.",
+      "evidence": [
+        "content/families/chaudhry.json:28",
+        "content/families/chaudhry.json:31",
+        "content/families/chaudhry.json:50",
+        "content/families/chaudhry.json:53",
+        "content/families/chaudhry.json:219",
+        "content/families/chaudhry.json:252",
+        "content/families/chaudhry.json:429",
+        "content/families/chaudhry.json:712",
+        "copy/houses/lakecabin.md:329",
+        "copy/houses/lakecabin.md:348",
+        "copy/houses/lakecabin.md:502"
+      ],
+      "sourceUrls": []
+    },
+    {
+      "id": "chaudhry-03",
+      "priority": "P2",
+      "location": "study-weekend; related monthly Foldergram story and historic social caption",
+      "issue": "A monthly photo-folder workflow is plausible in n8n, but the scenario does not state what supplies the photos or which date determines the month. Foldergram reads files; this is not a native photo-transfer feature demonstrated by the existing UI.",
+      "recommendation": "Keep the goal and Noor helping Imran. Describe sorting their existing digital photos into monthly folders, and identify it as a configured workflow example. Avoid suggesting a built-in Foldergram connector or guaranteed automatic import. Verify file access/date rules only before presenting an operating integration.",
+      "evidence": [
+        "content/families/chaudhry.json:335",
+        "content/families/chaudhry.json:357",
+        "content/families/chaudhry.json:817",
+        "content/story/catalog-apps.json:1175",
+        "content/story/catalog-apps.json:1189",
+        "copy/houses/lakecabin.md:398"
+      ],
+      "sourceUrls": [
+        "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.readwritefile",
+        "https://raw.githubusercontent.com/foldergram/foldergram/v1.2.2/README.md"
+      ]
+    },
+    {
+      "id": "chaudhry-04",
+      "priority": "P2",
+      "location": "kitchen-pebble; Imran profile and derived grocery captions",
+      "issue": "Attribution needs to survive removal of the agent's name: KitchenOwl is the primary app and only chip, while the grocer's website is operated by the OpenClaw agent. The existing body and internet note already distinguish these; do not recast this as a native KitchenOwl checkout feature or an automatic app integration.",
+      "recommendation": "Proposed wording: 'The agent opens the grocer's website and fills a basket from Imran's KitchenOwl list. Imran checks each item and places the order himself.' Retain the existing OpenClaw internet note. A particular grocer's compatibility remains untested here.",
+      "evidence": [
+        "content/families/chaudhry.json:52",
+        "content/families/chaudhry.json:60",
+        "content/families/chaudhry.json:694",
+        "content/families/chaudhry.json:712",
+        "content/families/chaudhry.json:716",
+        "copy/houses/lakecabin.md:348",
+        "copy/houses/lakecabin.md:502"
+      ],
+      "sourceUrls": [
+        "https://github.com/companionintelligence/CI-OpenClaw",
+        "https://docs.openclaw.ai/tools/browser/agent-tools",
+        "https://kitchenowl.org/"
+      ]
+    },
+    {
+      "id": "chaudhry-05",
+      "priority": "P2",
+      "location": "garden-camera hero demo; video 01 and its saved-clip payoff",
+      "issue": "Frigate can track birds when configured, and the family can identify the illustrated birds as swans. The scripted tracking markers are not evidence of a running detector or species classification. The recording-at-home premise is a valid app use.",
+      "recommendation": "Keep the human moment of showing Zara the swans and reviewing a clip stored at home. If detection wording is kept, say it is a configured bird-tracking example; do not imply automatic swan recognition. Leave the existing animation as an illustrative demo.",
+      "evidence": [
+        "content/families/chaudhry.json:450",
+        "content/families/chaudhry.json:465",
+        "assets/story/demo-lake.ts:110",
+        "assets/story/demo-lake.ts:129",
+        "assets/story/demo-lake.ts:158",
+        "assets/story/demo-lake.ts:206",
+        "scripts/film/uncloud-series.json:12",
+        "scripts/film/mix-uncloud.json:3",
+        "scripts/film/uncloud-posts.json:12"
+      ],
+      "sourceUrls": [
+        "https://docs.frigate.video/configuration/objects/",
+        "https://docs.frigate.video/configuration/bird_classification/",
+        "https://docs.frigate.video/configuration/record/"
+      ]
+    },
+    {
+      "id": "chaudhry-06",
+      "priority": "P2",
+      "location": "study-easel and its tour-derived social caption",
+      "issue": "Confirmed source mismatch: the script says boxes and arrows are drawn on the physical easel. The resolved prop is an easel whose recipe draws a sun, house and grass, with paint pots. The historic prop review records the same house picture.",
+      "recommendation": "Keep the existing Excalidraw sketch and manual Gitea attachment. Remove the assertion that the displayed physical easel carries a flowchart; foreground the digital drawing already in the source. Do not repaint the prop or request a new camera move.",
+      "evidence": [
+        "content/families/chaudhry.json:397",
+        "content/families/chaudhry.bake.json:20",
+        "content/houses/lakecabin.json:1216",
+        "assets/props/kids.ts:105",
+        "assets/props/kids.ts:121",
+        "reference/story/prop-review/observations.tsv:11",
+        "copy/houses/lakecabin.md:415"
+      ],
+      "sourceUrls": [
+        "https://github.com/excalidraw/excalidraw"
+      ]
+    },
+    {
+      "id": "chaudhry-07",
+      "priority": "P2",
+      "location": "nursery-album actor attribution",
+      "issue": "The body correctly makes Imran the operator, but member=zara makes the generated actor badge and copy-book stop owner Zara. She is one; the author note says this tag satisfies a validator rather than describing who uses Foldergram.",
+      "recommendation": "Keep Imran as the explicit verb subject in the headline and caption, for example 'Imran looks back at Zara's blocks.' Never describe Zara as uploading or managing the album. Record the remaining badge ambiguity for a separate implementation decision; do not change member tags or player behavior in this copy audit.",
+      "evidence": [
+        "content/families/chaudhry.json:66",
+        "content/families/chaudhry.json:796",
+        "content/families/chaudhry.json:817",
+        "content/families/chaudhry.json:856",
+        "assets/story/popup.ts:258",
+        "assets/story/popup.ts:262",
+        "copy/houses/lakecabin.md:267"
+      ],
+      "sourceUrls": []
+    },
+    {
+      "id": "chaudhry-08",
+      "priority": "P2",
+      "location": "Videos 02, 04, 05, 07, 10; continuation from social episodes into the full tour",
+      "issue": "Narrative continuity gap: Immich, Grocy, Tandoor, Syncthing and AdventureLog are additional video apps without introductions in the authored tour. Episode overlays intentionally replace the tour card, so their initial cards are not wrong. Continuing into the tour leaves their relationship to Foldergram, KitchenOwl and the established family routines unexplained.",
+      "recommendation": "Frame these as additional scripted examples and give each a clear, bounded purpose in proposed introductory copy: backup, pantry record, recipe scaling, file sync or travel journal. Do not claim data passes automatically between them or describe a route failure. Keep all current app choices and paths.",
+      "evidence": [
+        "scripts/film/uncloud-series.json:13",
+        "scripts/film/uncloud-series.json:15",
+        "scripts/film/uncloud-series.json:16",
+        "scripts/film/uncloud-series.json:18",
+        "scripts/film/uncloud-series.json:21",
+        "scripts/scene-links.mts:50",
+        "assets/story/episode.ts:98",
+        "assets/story/app-stories.ts:69",
+        "content/families/chaudhry.json:114"
+      ],
+      "sourceUrls": []
+    },
+    {
+      "id": "chaudhry-09",
+      "priority": "P2",
+      "location": "Video 04 Grocy voiceover",
+      "issue": "'Grocy counts the bags at home' can sound as though the software observes the shelf. The on-screen example is a stock record and a list; no physical counting or inventory-sensing integration is supplied. This is ambiguous wording, not proof that Grocy lacks stock arithmetic.",
+      "recommendation": "Use 'Grocy shows one bag in their pantry record' or equivalent. Keep the existing shelf check and syrup addition, with Imran or the family responsible for the recorded stock.",
+      "evidence": [
+        "scripts/film/uncloud-series.json:15",
+        "scripts/film/mix-uncloud.json:23",
+        "scripts/film/uncloud-posts.json:15",
+        "assets/story/episode.ts:63",
+        "scripts/film/lake_inserts.py:346",
+        "copy/videos/lakecabin-04-grocy.md:24"
+      ],
+      "sourceUrls": [
+        "https://grocy.info/"
+      ]
+    },
+    {
+      "id": "chaudhry-10",
+      "priority": "P2",
+      "location": "Video 05 Tandoor hook, payoff and post",
+      "issue": "Recipe scaling is valid and the two-to-six egg arithmetic is sound. The motivation is weaker: 'feed six' and 'the cabin fills up' introduce extra diners without a visit or occasion in this two-parent, one-baby story. This is an unintroduced situation, not a mathematical or app error.",
+      "recommendation": "Keep the existing scaling action and change the framing to 'Triple the pancake recipe?' with a payoff about the larger batch. Remove the unexplained visiting crowd rather than invent guests or change the cast.",
+      "evidence": [
+        "content/families/chaudhry.json:8",
+        "scripts/film/uncloud-series.json:16",
+        "scripts/film/mix-uncloud.json:28",
+        "scripts/film/uncloud-posts.json:16",
+        "copy/videos/lakecabin-05-tandoor.md:38"
+      ],
+      "sourceUrls": [
+        "https://docs.tandoor.dev/"
+      ]
+    },
+    {
+      "id": "chaudhry-11",
+      "priority": "P2",
+      "location": "Video 07 Syncthing payoff, voiceover and post",
+      "issue": "The 'studio' is an unexplained destination. Noor's established work is backend development in the study, and the tour's Excalidraw sketch is a service flow. Lake sketches can be a hobby, but the video should not silently give her an artist's workplace or imply paper drawings become files by synchronisation.",
+      "recommendation": "Use the existing post's concrete description, 'copies the sketch files between laptops,' across the payoff and narration. Retain the digital filenames and avoid an invented studio, scanning step or artistic occupation.",
+      "evidence": [
+        "content/families/chaudhry.json:24",
+        "content/families/chaudhry.json:397",
+        "scripts/film/uncloud-series.json:18",
+        "scripts/film/mix-uncloud.json:38",
+        "scripts/film/uncloud-posts.json:18",
+        "scripts/film/lake_inserts.py:652",
+        "copy/videos/lakecabin-07-syncthing.md:16"
+      ],
+      "sourceUrls": [
+        "https://docs.syncthing.net/intro/getting-started"
+      ]
+    },
+    {
+      "id": "chaudhry-12",
+      "priority": "P2",
+      "location": "Closing body and existing Core CTA",
+      "issue": "The closing asks the viewer to find a camera app and inspect its Hub label, but its sole authored CTA says 'See Companion Core' and leads to the hardware page. The requested next action and visible button differ.",
+      "recommendation": "Keep the destination and button unchanged. Align the closing sentence with seeing the Core that holds the family's recordings and pictures; leave the Hub-label check as secondary information rather than the button's implied task.",
+      "evidence": [
+        "content/families/chaudhry.json:844",
+        "content/families/chaudhry.json:846",
+        "content/families/chaudhry.json:847",
+        "copy/houses/lakecabin.md:288"
+      ],
+      "sourceUrls": []
+    },
+    {
+      "id": "chaudhry-13",
+      "priority": "P3",
+      "location": "Author note about the deck camera",
+      "issue": "The note says the IP camera is not in the 3D scene. That remains true of the static house inventory, but the featured stop mounts a camera prop and its opened demo mounts swans. Using the note as the complete runtime inventory would produce a false missing-camera finding.",
+      "recommendation": "In a future authorised copy refresh, distinguish the static house from the supplied demo camera and simulation. Preserve the useful clarification that the family already owns the camera and it is not in the Core box.",
+      "evidence": [
+        "content/families/chaudhry.json:854",
+        "assets/story/demos.ts:20",
+        "assets/story/demo-lake.ts:19",
+        "assets/story/demo-lake.ts:66",
+        "assets/story/demo-lake.ts:155",
+        "assets/story/lake-event.ts:27"
+      ],
+      "sourceUrls": []
+    }
+  ],
+  "stops": [
+    {
+      "id": "ftue-delivery",
+      "verdict": "Keep",
+      "characterFit": "Imran holds Zara while Noor takes the parcel: specific, shared family care.",
+      "appFit": "No app claim; this introduces the hardware delivery.",
+      "sceneFit": "The bake resolves a Lake Cabin front door. The people and parcel are narrated actions, not verified animations.",
+      "issue": "The current lake setting is coherent; only the planned Aurora wording needs reconsideration.",
+      "recommendation": "Keep the division of actions and doorway moment in the live script.",
+      "findings": [
+        "chaudhry-01"
+      ]
+    },
+    {
+      "id": "ftue-unbox",
+      "verdict": "Keep",
+      "characterFit": "Zara claiming the empty carton gives a believable baby moment without making her operate hardware.",
+      "appFit": "No app operation; recovery USB is supported by Core documentation.",
+      "sceneFit": "Core resolves on the study desk; the source does not establish a rendered unpacking sequence.",
+      "issue": "The family detail works. The complete current retail kit was not independently inspected.",
+      "recommendation": "Keep the carton detail as narration and avoid implying a demonstrated unpacking interaction.",
+      "findings": []
+    },
+    {
+      "id": "ftue-plug-in",
+      "verdict": "Keep",
+      "characterFit": "Both adults participate; this does not treat Noor as the only technically capable parent.",
+      "appFit": "The setup hotspot is documented for a Core with no working network.",
+      "sceneFit": "The resolved Core and power emphasis support the setup vignette.",
+      "issue": "No editorial contradiction; narration compresses boot time.",
+      "recommendation": "Keep the sequence without adding an instant-ready or always-offline promise.",
+      "findings": []
+    },
+    {
+      "id": "ftue-join",
+      "verdict": "Keep",
+      "characterFit": "Imran performs the phone setup himself.",
+      "appFit": "Joining the setup network and choosing home Wi-Fi match the documented flow; this is a summary rather than complete setup instructions.",
+      "sceneFit": "The phone is a caption-card illustration at the Core anchor, not an established physical handset prop.",
+      "issue": "The compressed story omits pairing and the network handoff, but does not claim to be a full guide.",
+      "recommendation": "Keep it a short setup vignette; do not present the three phone rows as exhaustive instructions.",
+      "findings": []
+    },
+    {
+      "id": "ftue-pick",
+      "verdict": "Revise",
+      "characterFit": "Code for Noor and groceries for Imran fit their established activities.",
+      "appFit": "Gitea, KitchenOwl and optional agent memory have separate purposes; the later basket uses the shopping list, not an asserted memory integration.",
+      "sceneFit": "Core anchor and existing phone rows support a narrated app-selection moment.",
+      "issue": "The caption names Imran's agent and introduces Memory without a later explicit memory task.",
+      "recommendation": "Replace the invented name with 'the agent'; keep Memory optional setup context and avoid implying it supplies grocery automation.",
+      "findings": [
+        "chaudhry-02",
+        "chaudhry-04",
+        "SH-02"
+      ]
+    },
+    {
+      "id": "ftue-hello",
+      "verdict": "Revise",
+      "characterFit": "Issue labels are relevant to Noor's development work.",
+      "appFit": "A greeting about a browser errand fits the agent; it is not autonomous code authoring.",
+      "sceneFit": "Core anchor supports the conversation as caption/dialogue rather than a verified chat screen.",
+      "issue": "Headline, body and dialogue attribution personify a named agent.",
+      "recommendation": "Use 'A first message to the agent' and neutral agent attribution; retain Noor's bounded issue-label task.",
+      "findings": [
+        "chaudhry-02",
+        "SH-02"
+      ]
+    },
+    {
+      "id": "study-repo",
+      "verdict": "Keep",
+      "characterFit": "A backend developer merging her fix while waving to Zara is both professionally and personally specific.",
+      "appFit": "Gitea supports private repositories and pull-request merging; Noor remains the committer.",
+      "sceneFit": "The bake resolves the study Core workstation; no claim is needed that a readable PR is visible.",
+      "issue": "No substantive copy defect; moving one project is a properly bounded GitHub alternative claim.",
+      "recommendation": "Keep the wave and the limitation to this project.",
+      "findings": []
+    },
+    {
+      "id": "study-model",
+      "verdict": "Keep",
+      "characterFit": "Investigating a slow query fits Noor's backend role; she commits the resulting fix.",
+      "appFit": "A local model through Open WebUI is explicit and matches the catalogue's local inference wiring; upstream also allows other providers.",
+      "sceneFit": "The target is a bookshelf, not a query display. Treat this as narrated work beside the workstation.",
+      "issue": "'By default' is broader than needed for this household's stated local configuration.",
+      "recommendation": "Keep the local-model task; optionally replace 'by default' with wording tied to this setup, without claiming all Open WebUI connections are local.",
+      "findings": []
+    },
+    {
+      "id": "study-weekend",
+      "verdict": "Verify",
+      "characterFit": "Imran owns the photo-organising need and builds with Noor's help; no role mismatch.",
+      "appFit": "n8n file handling and Foldergram folder indexing are plausible, but their existing Core configuration is unverified.",
+      "sceneFit": "The bake resolves the study room, not a visible monthly-folder workflow.",
+      "issue": "The caption guarantees successful photo sorting without supplying the integration prerequisites.",
+      "recommendation": "Verify the workflow before retaining the completed-automation claim; keep the collaboration and monthly-photo purpose.",
+      "findings": [
+        "chaudhry-03"
+      ]
+    },
+    {
+      "id": "study-easel",
+      "verdict": "Revise",
+      "characterFit": "A service diagram and issue attachment fit Noor's work.",
+      "appFit": "Excalidraw drawing and manual attachment to a Gitea issue are credible separate actions.",
+      "sceneFit": "The resolved easel's source art is a house picture, not boxes and arrows.",
+      "issue": "The physical drawing described by the caption contradicts the prop recipe.",
+      "recommendation": "Foreground the existing digital Excalidraw sketch; remove the unsupported description of the easel's surface.",
+      "findings": [
+        "chaudhry-06"
+      ]
+    },
+    {
+      "id": "study-triage",
+      "verdict": "Revise",
+      "characterFit": "Noor chooses the issues and checks the labels; her judgement remains central.",
+      "appFit": "Gitea supplies labels; the agent supplies browser interaction. Reviewing labels after application is the stated sequence, not approval before every click.",
+      "sceneFit": "The Core workstation resolves, but a live issue-label screen is not established.",
+      "issue": "The named agent conflicts with the brief; GitLab comparison also shifts away from the earlier GitHub project without a narrative reason.",
+      "recommendation": "Use 'the agent' and retain the actual review order. Prefer task wording over implying a second repository migration; keep the existing app and service metadata untouched.",
+      "findings": [
+        "chaudhry-02",
+        "SH-02"
+      ]
+    },
+    {
+      "id": "garden-camera",
+      "verdict": "Verify",
+      "characterFit": "Noor saving wildlife to show Zara gives the camera a caring family purpose.",
+      "appFit": "Local recording is credible; the associated bird-detection simulation requires a configured example, not an accuracy guarantee.",
+      "sceneFit": "Deck anchor resolves and demo code supplies a camera and swans. No missing-camera claim is warranted.",
+      "issue": "Bird configuration remains unverified; the writer note also predates the runtime camera prop.",
+      "recommendation": "Keep the swan moment and narrow recording claim; resolve the detection wording and inventory note before the next copy release.",
+      "findings": [
+        "chaudhry-05",
+        "chaudhry-13",
+        "chaudhry-01"
+      ]
+    },
+    {
+      "id": "garden-heron",
+      "verdict": "Keep",
+      "characterFit": "Imran shares the wildlife clip with Zara, then uses the telescope himself.",
+      "appFit": "Same-network PairDrop file transfer is supported; no automatic Frigate-to-PairDrop connector is claimed.",
+      "sceneFit": "The bake resolves a telescope on Lake Deck; the phone clip is narrated, not verified screen content.",
+      "issue": "Three actions make the caption busy, but the telescope and transfer are both motivated.",
+      "recommendation": "Keep the explicit human transfer; shorten the telescope coda only if copy space requires it. Rebrief for Aurora separately.",
+      "findings": [
+        "chaudhry-01"
+      ]
+    },
+    {
+      "id": "living-tv",
+      "verdict": "Keep",
+      "characterFit": "Both parents watching Zara's first year is a strong family payoff.",
+      "appFit": "Jellyfin plays their own video library; the Plex alternative is bounded to home movies.",
+      "sceneFit": "The tv role resolves to the existing TV stand. Playback remains a scripted story, not a tested client session.",
+      "issue": "No substantive copy defect in the live lake setting.",
+      "recommendation": "Keep the home-video scope; distinguish an archived lake memory from a current Aurora location in any future rewrite.",
+      "findings": [
+        "chaudhry-01"
+      ]
+    },
+    {
+      "id": "living-couch",
+      "verdict": "Keep",
+      "characterFit": "Noor remembering the coffee and helping with the list connects her to everyday household life.",
+      "appFit": "Memos retrieval followed by Noor manually copying to KitchenOwl avoids an invented integration.",
+      "sceneFit": "The sofa resolves; the coffee name and list are narrated rather than supplied screen props.",
+      "issue": "No substantive defect; this is one of the clearest small domestic tasks.",
+      "recommendation": "Keep Noor as the person doing the copying.",
+      "findings": []
+    },
+    {
+      "id": "kitchen-week",
+      "verdict": "Keep",
+      "characterFit": "Imran's meal planning fits his household role without making him technically dependent.",
+      "appFit": "Jotty really supports Kanban; Imran manually adds ingredients to KitchenOwl.",
+      "sceneFit": "The fridge resolves and motivates checking food; the source does not establish a displayed meal board on its door.",
+      "issue": "Two apps in one caption add complexity, but the division of work is explicit.",
+      "recommendation": "Keep planning in Jotty and shopping in KitchenOwl distinct; avoid an automatic board-to-list claim.",
+      "findings": []
+    },
+    {
+      "id": "kitchen-swap",
+      "verdict": "Keep",
+      "characterFit": "Imran asks about a cooking interruption and handles the next shopping-list entry himself.",
+      "appFit": "Open WebUI relays a model suggestion. Yoghurt is a plausible buttermilk substitute depending on recipe, type and consistency, not a confirmed recipe instruction here.",
+      "sceneFit": "The range resolves; the pot-on-hob supports cooking context, not proof of visible pancake preparation.",
+      "issue": "The source only says the model suggests yoghurt; it does not supply quantities or guarantee success.",
+      "recommendation": "Keep it a suggestion and preserve Imran's manual buttermilk entry. Any future instructional substitution needs recipe-specific verification; do not invent ratios.",
+      "findings": []
+    },
+    {
+      "id": "kitchen-playlist",
+      "verdict": "Keep",
+      "characterFit": "Noor choosing lunch music broadens her role beyond the developer desk.",
+      "appFit": "Navidrome streams files from the family's own collection, a well-bounded music example.",
+      "sceneFit": "The counter resolves. The caption does not need to promise an animated speaker or visible player.",
+      "issue": "No substantive defect; ownership of the music files is clear.",
+      "recommendation": "Keep the family collection explicit and avoid suggesting an Apple Music subscription catalogue transfers with it.",
+      "findings": []
+    },
+    {
+      "id": "kitchen-pebble",
+      "verdict": "Revise",
+      "characterFit": "Imran checking every item and submitting the order preserves his responsibility.",
+      "appFit": "The agent operates the grocer's browser; KitchenOwl holds the list. This is not native KitchenOwl checkout.",
+      "sceneFit": "The breakfast bar resolves; the shopping basket is a narrated website state, not an established device prop.",
+      "issue": "The invented agent name and sole KitchenOwl chip can obscure who supplies the browser work.",
+      "recommendation": "Use the neutral browser-task wording in chaudhry-04 and retain the existing internet note and human submission limit.",
+      "findings": [
+        "chaudhry-02",
+        "chaudhry-04",
+        "SH-02"
+      ]
+    },
+    {
+      "id": "kitchen-spend",
+      "verdict": "Keep",
+      "characterFit": "The missing tin and refund make Imran's bookkeeping concrete.",
+      "appFit": "Manual recording in Firefly III is supported; no bank feed or automatic refund reconciliation is promised.",
+      "sceneFit": "The breakfast bar resolves. The delivery and receipt are narrative context, not verified visible props.",
+      "issue": "No substantive defect; the person rather than the app checks the refund.",
+      "recommendation": "Keep 'Imran checks' and 'records'; avoid stronger automation language.",
+      "findings": []
+    },
+    {
+      "id": "nursery-lullaby",
+      "verdict": "Keep",
+      "characterFit": "Imran choosing a family recording by Zara's crib is intimate and age-appropriate.",
+      "appFit": "Navidrome can stream that existing audio file; this does not imply it records singing or imports Spotify tracks.",
+      "sceneFit": "The crib resolves in the live nursery. No sleeping person or physical music player is established by the bake.",
+      "issue": "The source fits Lake Cabin; Aurora has no corresponding crib or nursery.",
+      "recommendation": "Keep the family recording in the live copy. Require an approved location brief before carrying this beat into Aurora.",
+      "findings": [
+        "chaudhry-01"
+      ]
+    },
+    {
+      "id": "nursery-album",
+      "verdict": "Revise",
+      "characterFit": "Imran is the credible operator; Zara is the subject of the photographs and the block play.",
+      "appFit": "Folder-based browsing is supported. Adding photos and seeing them indexed should not imply an unverified instant import pipeline.",
+      "sceneFit": "The toys role resolves to building blocks, which support the growth motif rather than displaying an album.",
+      "issue": "The generated stop owner is Zara despite Imran doing the app work.",
+      "recommendation": "Make Imran the headline and caption's active subject; retain the warm block-tower comparison and flag the existing actor badge separately.",
+      "findings": [
+        "chaudhry-07",
+        "chaudhry-01"
+      ]
+    },
+    {
+      "id": "outro-street",
+      "verdict": "Keep",
+      "characterFit": "The parents revisiting the swan morning ties the camera to shared family memory.",
+      "appFit": "It recaps an existing recorded clip, not a new integrated photo-and-video archive.",
+      "sceneFit": "The exterior resolves to Lake Cabin; replay itself is narrated rather than an exterior-screen action.",
+      "issue": "The live conclusion works, but its title and location cannot be transferred verbatim to Aurora.",
+      "recommendation": "Keep the shared-memory payoff and avoid implying every recording is kept indefinitely or automatically joined to the photo library.",
+      "findings": [
+        "chaudhry-01"
+      ]
+    }
+  ],
+  "videos": [
+    {
+      "number": 1,
+      "app": "frigate",
+      "verdict": "Verify",
+      "issue": "Character: Noor showing wildlife to Zara fits. App: recording is credible, while the linked hero's two-bird detection needs configuration evidence. Scene: camera and swans are supplied simulations, not a real detector session. The camera-waking hook is less precise than the existing 'What moved in the reeds?' wording.",
+      "recommendation": "Keep the swan clip and family purpose; verify the configured detection example and prefer the existing motion question. Treat 'swans' as human identification.",
+      "findings": [
+        "chaudhry-05",
+        "chaudhry-13",
+        "chaudhry-01"
+      ]
+    },
+    {
+      "number": 2,
+      "app": "immich",
+      "verdict": "Keep",
+      "issue": "Character: Noor setting up a family backup is plausible; Zara is a photo subject, not an app user. App: server backup is supported. Scene: the compositor supplies the duck and illustrated nap print. This additional app needs context only when the viewer continues into the Foldergram tour story.",
+      "recommendation": "Keep the backup example and duck motif. Clarify backup versus Foldergram browsing in continuation copy without inventing a shared-library pipeline or promising a complete disaster-recovery strategy.",
+      "findings": [
+        "chaudhry-08",
+        "chaudhry-01"
+      ]
+    },
+    {
+      "number": 3,
+      "app": "navidrome",
+      "verdict": "Keep",
+      "issue": "Character: Dad's recording is a plausible warmer detail within the established family-recording story. App: streaming their own songs is supported. Scene: the crib anchor and supplied mobile illustration support the lullaby; the nonhero interaction does not actually stream music from Navidrome.",
+      "recommendation": "Keep the recording ownership and bedtime purpose. Retain adult attribution and do not imply the physical mobile is a connected speaker; rebrief nursery language for Aurora.",
+      "findings": [
+        "chaudhry-01"
+      ]
+    },
+    {
+      "number": 4,
+      "app": "grocy",
+      "verdict": "Revise",
+      "issue": "Character: checking pancake supplies fits Imran's household work. App: recorded stock and shopping-list functions fit, but 'counts the bags' can imply physical sensing. Scene: the compositor supplies the bag and list; the episode reveals scripted text rather than inspecting inventory.",
+      "recommendation": "Say the pantry record shows one bag and keep the existing syrup addition. Explain Grocy's additional stock-record purpose when continuing into the KitchenOwl tour.",
+      "findings": [
+        "chaudhry-09",
+        "chaudhry-08"
+      ]
+    },
+    {
+      "number": 5,
+      "app": "tandoor",
+      "verdict": "Revise",
+      "issue": "Character: a larger pancake batch fits; six diners and a cabin filling with visitors are unintroduced. App: scaling two eggs to six is valid. Scene: egg, bowl and dial illustrations are supplied; the nonhero card does not calculate a live recipe.",
+      "recommendation": "Frame the same action as tripling the pancake recipe. Remove the invented crowd motivation, preserve the arithmetic and explain Tandoor as the additional recipe-scaling example.",
+      "findings": [
+        "chaudhry-10",
+        "chaudhry-08",
+        "chaudhry-01"
+      ]
+    },
+    {
+      "number": 6,
+      "app": "gitea",
+      "verdict": "Keep",
+      "issue": "Character: a developer keeping a trail-map side project in Git is credible without changing Noor's profession. App: version history supports retaining the old and revised files. Scene: workstation shots and supplied map illustration support the example; buttons do not commit real changes.",
+      "recommendation": "Keep Noor making the edit and Gitea retaining its history. Distinguish this map example from the work project in continuation copy without claiming automatic route generation.",
+      "findings": []
+    },
+    {
+      "number": 7,
+      "app": "syncthing",
+      "verdict": "Revise",
+      "issue": "Character: sketching can be a hobby, but the unexplained studio suggests a different occupation or location. App: synchronising existing PNG files between configured laptops is supported. Scene: sketch and laptop inserts are supplied; paper-to-file conversion and actual file transfer are not demonstrated.",
+      "recommendation": "Use 'copies the sketch files between laptops' in the payoff, voiceover and post. Keep Noor's developer role and avoid inventing a studio or digitisation workflow.",
+      "findings": [
+        "chaudhry-11",
+        "chaudhry-08"
+      ]
+    },
+    {
+      "number": 8,
+      "app": "open-webui",
+      "verdict": "Keep",
+      "issue": "Character: Noor asking for an indoor craft idea is plausible; the copy never says the baby folds boats or uses the model. App: the local model is explicit. Scene: rain, printer and paper-boat motifs are supplied illustrations; the text-reveal episode does not query a model or print instructions.",
+      "recommendation": "Keep the bounded idea-generation story and adult user. Treat the printer as illustration, not an Open WebUI printing integration; do not broaden the local claim to every provider configuration.",
+      "findings": []
+    },
+    {
+      "number": 9,
+      "app": "jellyfin",
+      "verdict": "Keep",
+      "issue": "Character: the family's first-summer memory extends the established home-video beat. App: their own media library is an appropriate Plex comparison. Scene: the compositor supplies the movie frame and boat motif even though the montage uses nursery and sofa shots; the episode does not perform live playback.",
+      "recommendation": "Keep the family-library scope and memory. In an Aurora rewrite, decide whether lake references are explicitly archived memories before retaining 'here' or cabin wording.",
+      "findings": [
+        "chaudhry-01"
+      ]
+    },
+    {
+      "number": 10,
+      "app": "adventurelog",
+      "verdict": "Keep",
+      "issue": "Character: remembering a previously logged paddle is plausible for this lakeside family; no claim puts Zara in the boat. App: a journal with locations and dated visits supports the lookup. Scene: lake exterior, journal and paddle illustrations support a scripted example, not GPS tracking or a live journal search.",
+      "recommendation": "Keep the already-logged outing and journal wording. Give this additional app context on tour continuation, without inventing automatic trip capture; review current-location language before Aurora casting.",
+      "findings": [
+        "chaudhry-08",
+        "chaudhry-01"
+      ]
+    }
+  ],
+  "nextUpdate": [
+    "First resolve the two configuration questions: n8n-to-Foldergram file access/indexing and the Frigate bird-tracking/recording example. Record verified prerequisites before strengthening any claim.",
+    "Replace agent names and traits with 'the agent' in profiles, greeting, label review, grocery copy, derived tour clips and character ads; retain human review boundaries and stable identifiers.",
+    "Make the grocery browser operator explicit and keep KitchenOwl's list separate from the agent's website work.",
+    "Correct the physical-easel description and foreground Imran in the baby-album headline, without changing props, member tags or player behavior.",
+    "For the numbered videos, clarify recorded pantry stock, replace the unexplained studio, and frame the Tandoor example as recipe multiplication rather than an unintroduced gathering.",
+    "Give additional video apps clear purposes when continuing into the full tour. Preserve intentional episode overlays and avoid invented app-to-app data flow.",
+    "Align closing prose with the existing Core CTA. Preserve destinations and app choices.",
+    "Prepare a separate Aurora copy brief for lake, deck, telescope, study-easel and nursery references. Keep the current Lake Cabin script/cast intact until that future rewrite is authorised; do not implement the planned swap."
+  ],
+  "limits": [
+    "Script and source-code audit only. No fresh rendered video, browser walkthrough, app session, detector run or geometry verification was performed.",
+    "All 23 authored beats, member work/age/agent profiles, popup text, phone rows, dialogue, closing and notes were read. This is family/v1 and supplies no per-beat detail/steps/facts objects; the three steps of each numbered video were reviewed separately.",
+    "Read the authored bake's resolved roles, the current house inventory, corresponding Lake Cabin copy book including tour-derived and historic captions, all 10 lakecabin video copy documents, and their series, voiceover and post sources. The 10 tour-derived social clips in the house copy book are a different set from the 10 numbered UnCloud videos.",
+    "Source code and the existing prop-review observations inform scene fit. Prior observations are historic evidence, not newly inspected screenshots or a claim about today's final framing.",
+    "Explicit social-entry routes replace the tour card with an episode overlay. Nonhero episodes 02–10 reveal scripted text and do not operate apps or update 3D props. The Frigate hero has dedicated simulation behavior. No duplicate route/host mismatch table is supplied here.",
+    "Primary upstream documentation was checked on 2026-12-17. General feature support does not establish the installed Core package configuration, camera compatibility, merchant compatibility or successful integrations. Foldergram v1.2.2 was checked to match the local catalogue snapshot.",
+    "No unsupported capability was inferred solely from absence in a short feature list. The yoghurt substitution remains a plausible suggestion, not a confirmed error or a supplied recipe.",
+    "Live production is Chaudhry/Lake Cabin and Halvorsen/Aurora. The approved review-only plan reverses those homes; it has not been implemented. Noor's authored role here is backend developer, not the journalist role in an older planning brief.",
+    "Only reference/story/priority-family-audit-2026-12-17/chaudhry.json was written. No story source, application code, copy book, prop, path, app choice or casting was changed."
+  ],
+  "closingReview": {
+    "id": "closing",
+    "verdict": "Revise",
+    "characterFit": "The question about what to keep at home follows the family's recordings and photographs.",
+    "appFit": "Checking an app label is sensible, but the supplied button opens Core hardware information.",
+    "sceneFit": "This is an end card; no additional room action is needed.",
+    "issue": "The requested next step does not match the existing CTA.",
+    "recommendation": "Align the closing prose with 'See Companion Core' and preserve the existing destination.",
+    "findings": [
+      "chaudhry-12"
+    ]
+  },
+  "counts": {
+    "Keep": 15,
+    "Revise": 6,
+    "Verify": 2
+  }
+}

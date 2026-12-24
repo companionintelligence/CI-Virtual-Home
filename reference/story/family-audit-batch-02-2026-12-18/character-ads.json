@@ -1,0 +1,1597 @@
+[
+  {
+    "family": "brennan-hollin",
+    "id": "brennan-hollin-sally",
+    "member": "sally",
+    "name": "Sally",
+    "archetype": "organiser",
+    "status": "ready",
+    "hook": {
+      "beat": "office-follow",
+      "kind": "title",
+      "text": "Three follow-ups after a client call",
+      "rule": "flagged"
+    },
+    "beats": [
+      "office-follow"
+    ],
+    "captions": [
+      "Juniper drafts three follow-ups from Sally’s list in Twenty. Sally reads each one before keeping it in the client’s record on the Core."
+    ],
+    "chips": [
+      "Twenty",
+      "alternative to Salesforce"
+    ],
+    "apps": [
+      {
+        "id": "twenty",
+        "replaces": [
+          "Salesforce"
+        ]
+      }
+    ],
+    "disclosures": [
+      "fictional-family",
+      "scripted-scenes",
+      "stylised-art",
+      "names-owners",
+      "attribution-agents"
+    ],
+    "cta": {
+      "label": "See Companion Core",
+      "url": "https://ci.computer/core"
+    },
+    "aspects": [
+      "9x16",
+      "1x1",
+      "4x5",
+      "16x9"
+    ],
+    "durationS": 15.866666666666667,
+    "frames": 476,
+    "timeline": {
+      "parts": [
+        {
+          "beat": "office-follow",
+          "kind": "hook",
+          "at": 0,
+          "end": 12,
+          "narrAt": 2,
+          "narrEnd": 11.2,
+          "sentences": "2/2",
+          "tour": {
+            "from": 187.244,
+            "to": 199.244
+          }
+        }
+      ],
+      "pads": [
+        {
+          "t0": 12,
+          "t1": 12.35,
+          "to": "end"
+        }
+      ],
+      "end": {
+        "t0": 12.35,
+        "t1": 15.867,
+        "panelAt": 12.55
+      }
+    },
+    "notes": [],
+    "hash": "6bcbe219ea70ef19c2d5fd0c772bd5fd9befc39d5a28fa765d0d1d35956a714a",
+    "verdict": "Revise",
+    "issue": "The single office-follow caption duplicates the named-helper and review/save ambiguity. Twenty’s CRM task fits Sally, but the vanity scene is not a demonstration of record creation.",
+    "recommendation": "Apply the same generic-agent and proposed-entry/review/save wording as the tour and derived cut 03. Keep the existing app/service mapping, disclosures, human approval and CTA."
+  },
+  {
+    "family": "brennan-hollin",
+    "id": "brennan-hollin-john",
+    "member": "john",
+    "name": "John",
+    "archetype": "builder",
+    "status": "ready",
+    "hook": {
+      "beat": "study-code",
+      "kind": "title",
+      "text": "Where John keeps his code",
+      "rule": "flagged"
+    },
+    "beats": [
+      "study-code"
+    ],
+    "captions": [
+      "John lost a project when his laptop died. Now he uses Code Server to open VS Code in a browser, with his files on the Core."
+    ],
+    "chips": [
+      "Code Server",
+      "alternative to VS Code"
+    ],
+    "apps": [
+      {
+        "id": "code-server",
+        "replaces": [
+          "VS Code (Proprietary)"
+        ]
+      }
+    ],
+    "disclosures": [
+      "fictional-family",
+      "scripted-scenes",
+      "stylised-art",
+      "names-owners"
+    ],
+    "cta": {
+      "label": "See Companion Core",
+      "url": "https://ci.computer/core"
+    },
+    "aspects": [
+      "9x16",
+      "1x1",
+      "4x5",
+      "16x9"
+    ],
+    "durationS": 17.066666666666666,
+    "frames": 512,
+    "timeline": {
+      "parts": [
+        {
+          "beat": "study-code",
+          "kind": "hook",
+          "at": 0,
+          "end": 13.2,
+          "narrAt": 2,
+          "narrEnd": 12.4,
+          "sentences": "2/2",
+          "tour": {
+            "from": 236.322,
+            "to": 247.62
+          }
+        }
+      ],
+      "pads": [
+        {
+          "t0": 13.2,
+          "t1": 13.55,
+          "to": "end"
+        }
+      ],
+      "end": {
+        "t0": 13.55,
+        "t1": 17.067,
+        "panelAt": 13.75
+      }
+    },
+    "notes": [],
+    "hash": "06dcb64f762c81d8744117b65b7d478fd7c8813aacd2d8dc1c625ad043ba912f",
+    "verdict": "Keep",
+    "issue": "The single study-code ad is a suitable software-work vignette. Its project-loss history motivates moving the workspace; it does not promise a tested backup. The rendered monitor is generic.",
+    "recommendation": "Keep the caption and Code Server/VS Code task chip. Preserve listing-versus-family-screen provenance and avoid stronger durability claims."
+  },
+  {
+    "family": "brennan-hollin",
+    "id": "brennan-hollin-steve",
+    "member": "steve",
+    "name": "Steve",
+    "archetype": "gamer",
+    "status": "ready",
+    "hook": {
+      "beat": "living-session",
+      "kind": "title",
+      "text": "Steve’s game on the TV",
+      "rule": "flagged"
+    },
+    "beats": [
+      "living-session"
+    ],
+    "captions": [
+      "Steve signs into Steam to play a game he owns. Steam Headless runs it on the Core downstairs. Steve plays in the TV’s browser."
+    ],
+    "chips": [
+      "Steam Headless",
+      "alternative to GeForce Now"
+    ],
+    "apps": [
+      {
+        "id": "steam-headless",
+        "replaces": [
+          "GeForce Now"
+        ]
+      }
+    ],
+    "disclosures": [
+      "fictional-family",
+      "scripted-scenes",
+      "stylised-art",
+      "names-owners"
+    ],
+    "cta": {
+      "label": "See Companion Core",
+      "url": "https://ci.computer/core"
+    },
+    "aspects": [
+      "9x16",
+      "1x1",
+      "4x5",
+      "16x9"
+    ],
+    "durationS": 16.266666666666666,
+    "frames": 488,
+    "timeline": {
+      "parts": [
+        {
+          "beat": "living-session",
+          "kind": "hook",
+          "at": 0,
+          "end": 12.4,
+          "narrAt": 2,
+          "narrEnd": 11.6,
+          "sentences": "3/3",
+          "tour": {
+            "from": 69.369,
+            "to": 80.067
+          }
+        }
+      ],
+      "pads": [
+        {
+          "t0": 12.4,
+          "t1": 12.75,
+          "to": "end"
+        }
+      ],
+      "end": {
+        "t0": 12.75,
+        "t1": 16.267,
+        "panelAt": 12.95
+      }
+    },
+    "notes": [],
+    "hash": "9e513ef736933aa3d516a6f614aa7c5c42d14623419811a14450eeeef34979b0",
+    "verdict": "Verify",
+    "issue": "The ad matches the owned-game story and includes Steam sign-in, but neither the plain TV prop nor the ready label proves a working game on that device.",
+    "recommendation": "Keep the editorial concept and existing comparison/disclosures. Verify TV browser, controls and Core/game compatibility before treating it as an actual demonstrated session."
+  },
+  {
+    "family": "brennan-hollin",
+    "id": "brennan-hollin-jean",
+    "member": "jean",
+    "name": "Jean",
+    "archetype": "learner",
+    "status": "ready",
+    "hook": {
+      "beat": "kids-notes",
+      "kind": "title",
+      "text": "Three years of school notes",
+      "rule": "flagged"
+    },
+    "beats": [
+      "kids-notes"
+    ],
+    "captions": [
+      "Jean’s school notes used to live in Notion. She opens them in Obsidian. Three years in one folder on the Core."
+    ],
+    "chips": [
+      "Obsidian",
+      "alternative to Notion"
+    ],
+    "apps": [
+      {
+        "id": "obsidian",
+        "replaces": [
+          "Notion"
+        ]
+      }
+    ],
+    "disclosures": [
+      "fictional-family",
+      "scripted-scenes",
+      "stylised-art",
+      "names-owners"
+    ],
+    "cta": {
+      "label": "See Companion Core",
+      "url": "https://ci.computer/core"
+    },
+    "aspects": [
+      "9x16",
+      "1x1",
+      "4x5",
+      "16x9"
+    ],
+    "durationS": 15.066666666666666,
+    "frames": 452,
+    "timeline": {
+      "parts": [
+        {
+          "beat": "kids-notes",
+          "kind": "hook",
+          "at": 0,
+          "end": 11.2,
+          "narrAt": 2,
+          "narrEnd": 10.4,
+          "sentences": "3/3",
+          "tour": {
+            "from": 109.007,
+            "to": 118.505
+          }
+        }
+      ],
+      "pads": [
+        {
+          "t0": 11.2,
+          "t1": 11.55,
+          "to": "end"
+        }
+      ],
+      "end": {
+        "t0": 11.55,
+        "t1": 15.067,
+        "panelAt": 11.75
+      }
+    },
+    "notes": [],
+    "hash": "26ef1e857f707c57535f6e0a2ae6948d6c9e940e9910cddf73bec6c60086182c",
+    "verdict": "Keep",
+    "issue": "The single notes ad fits Jean’s school work and does not conflict with piano teaching/performing. The scene is a lounge, not a vault recording.",
+    "recommendation": "Keep the notes hook/caption and task-specific Notion comparison. Add canonical musical interests to the profile without forcing them into this standalone ad."
+  },
+  {
+    "family": "brennan-merrow",
+    "id": "brennan-merrow-sally",
+    "member": "sally",
+    "name": "Sally",
+    "archetype": "organiser",
+    "status": "ready",
+    "hook": {
+      "beat": "office-draft",
+      "kind": "title",
+      "text": "Juniper drafts the renewal, Sally checks",
+      "rule": "flagged"
+    },
+    "beats": [
+      "office-draft"
+    ],
+    "captions": [
+      "Juniper drafts a renewal reply from last spring's thread, which Sally connected to Companion Memory. Sally checks the figures, then sends it herself."
+    ],
+    "chips": [
+      "Companion Memory"
+    ],
+    "apps": [
+      {
+        "id": "ci-memory",
+        "replaces": []
+      }
+    ],
+    "disclosures": [
+      "fictional-family",
+      "scripted-scenes",
+      "stylised-art",
+      "attribution-agents"
+    ],
+    "cta": {
+      "label": "See Companion Core",
+      "url": "https://ci.computer/core"
+    },
+    "aspects": [
+      "9x16",
+      "1x1",
+      "4x5",
+      "16x9"
+    ],
+    "durationS": 15.866666666666667,
+    "frames": 476,
+    "timeline": {
+      "parts": [
+        {
+          "beat": "office-draft",
+          "kind": "hook",
+          "at": 0,
+          "end": 12,
+          "narrAt": 2,
+          "narrEnd": 11.2,
+          "sentences": "2/2",
+          "tour": {
+            "from": 243.428,
+            "to": 253.726
+          }
+        }
+      ],
+      "pads": [
+        {
+          "t0": 12,
+          "t1": 12.35,
+          "to": "end"
+        }
+      ],
+      "end": {
+        "t0": 12.35,
+        "t1": 15.867,
+        "panelAt": 12.55
+      }
+    },
+    "notes": [],
+    "hash": "65978cdf1a6a1b21157c543ba3db4b3e92f0b1454d6e807564ad024b83753292",
+    "verdict": "Revise",
+    "issue": "The single renewal hook/caption inherits the named agent. Sally's source review and manual send are otherwise appropriate.",
+    "recommendation": "Use a generic agent identity while retaining Companion Memory, Sally's figure check, scripted disclosures and existing See Companion Core CTA."
+  },
+  {
+    "family": "brennan-merrow",
+    "id": "brennan-merrow-john",
+    "member": "john",
+    "name": "John",
+    "archetype": "builder",
+    "status": "ready",
+    "hook": {
+      "beat": "garage-repos",
+      "kind": "title",
+      "text": "John pushes the shelf-jig branch",
+      "rule": "flagged"
+    },
+    "beats": [
+      "garage-repos"
+    ],
+    "captions": [
+      "Before leaving the garage, John pushes his shelf-jig branch to Gitea. The Core holds the code, issues and pull requests."
+    ],
+    "chips": [
+      "Gitea",
+      "alternative to GitHub"
+    ],
+    "apps": [
+      {
+        "id": "gitea",
+        "replaces": [
+          "GitHub"
+        ]
+      }
+    ],
+    "disclosures": [
+      "fictional-family",
+      "scripted-scenes",
+      "stylised-art",
+      "names-owners"
+    ],
+    "cta": {
+      "label": "See Companion Core",
+      "url": "https://ci.computer/core"
+    },
+    "aspects": [
+      "9x16",
+      "1x1",
+      "4x5",
+      "16x9"
+    ],
+    "durationS": 15,
+    "frames": 450,
+    "timeline": {
+      "parts": [
+        {
+          "beat": "garage-repos",
+          "kind": "hook",
+          "at": 0,
+          "end": 10.8,
+          "narrAt": 2,
+          "narrEnd": 10,
+          "sentences": "2/2",
+          "tour": {
+            "from": 315.125,
+            "to": 324.223
+          }
+        }
+      ],
+      "pads": [
+        {
+          "t0": 10.8,
+          "t1": 11.15,
+          "to": "end"
+        }
+      ],
+      "end": {
+        "t0": 11.15,
+        "t1": 15,
+        "panelAt": 11.35
+      }
+    },
+    "notes": [],
+    "hash": "87f35811721fd5f8e8d6d8e9f4a04871bab16e885cea759f091c800aa1b5151c",
+    "verdict": "Keep",
+    "issue": "The Gitea coding task suits John; the bicycle image is garage context, not a functioning repository demo.",
+    "recommendation": "Keep the coding vignette, task-specific GitHub mapping and scripted disclosures. Clarifying 'shelf-jig code' is optional; preserve the existing Core CTA."
+  },
+  {
+    "family": "brennan-merrow",
+    "id": "brennan-merrow-steve",
+    "member": "steve",
+    "name": "Steve",
+    "archetype": "gamer",
+    "status": "ready",
+    "hook": {
+      "beat": "den-steam",
+      "kind": "title",
+      "text": "Steve plays on the den TV",
+      "rule": "flagged"
+    },
+    "beats": [
+      "den-steam"
+    ],
+    "captions": [
+      "Steve signs into his Valve account. Steam Headless runs his game on the kitchen Core. He plays in the browser on the den TV."
+    ],
+    "chips": [
+      "Steam Headless",
+      "alternative to GeForce Now"
+    ],
+    "apps": [
+      {
+        "id": "steam-headless",
+        "replaces": [
+          "GeForce Now"
+        ]
+      }
+    ],
+    "disclosures": [
+      "fictional-family",
+      "scripted-scenes",
+      "stylised-art",
+      "names-owners"
+    ],
+    "cta": {
+      "label": "See Companion Core",
+      "url": "https://ci.computer/core"
+    },
+    "aspects": [
+      "9x16",
+      "1x1",
+      "4x5",
+      "16x9"
+    ],
+    "durationS": 16.266666666666666,
+    "frames": 488,
+    "timeline": {
+      "parts": [
+        {
+          "beat": "den-steam",
+          "kind": "hook",
+          "at": 0,
+          "end": 12.4,
+          "narrAt": 2,
+          "narrEnd": 11.6,
+          "sentences": "3/3",
+          "tour": {
+            "from": 379.597,
+            "to": 390.295
+          }
+        }
+      ],
+      "pads": [
+        {
+          "t0": 12.4,
+          "t1": 12.75,
+          "to": "end"
+        }
+      ],
+      "end": {
+        "t0": 12.75,
+        "t1": 16.267,
+        "panelAt": 12.95
+      }
+    },
+    "notes": [],
+    "hash": "8997c50752970de54a295bd539dafa33f736af64fcd92a0608943b10e8106468",
+    "verdict": "Revise",
+    "issue": "The caption omits the tour's graphics restriction while asserting a working TV game session.",
+    "recommendation": "Carry a concise hardware/browser qualification into the ad or its visible end detail; retain the Valve account, task comparison and scripted Core CTA."
+  },
+  {
+    "family": "brennan-merrow",
+    "id": "brennan-merrow-jean",
+    "member": "jean",
+    "name": "Jean",
+    "archetype": "learner",
+    "status": "ready",
+    "hook": {
+      "beat": "kids-floorplan",
+      "kind": "title",
+      "text": "The shared room, drawn to scale",
+      "rule": "flagged"
+    },
+    "beats": [
+      "kids-floorplan"
+    ],
+    "captions": [
+      "Jean usually draws diagrams in Lucidchart. Today she opens draw.io from the Core and draws her bedroom to scale. Will the shelf fit?"
+    ],
+    "chips": [
+      "draw.io",
+      "alternative to Lucidchart"
+    ],
+    "apps": [
+      {
+        "id": "drawio",
+        "replaces": [
+          "Lucidchart"
+        ]
+      }
+    ],
+    "disclosures": [
+      "fictional-family",
+      "scripted-scenes",
+      "stylised-art",
+      "names-owners"
+    ],
+    "cta": {
+      "label": "See Companion Core",
+      "url": "https://ci.computer/core"
+    },
+    "aspects": [
+      "9x16",
+      "1x1",
+      "4x5",
+      "16x9"
+    ],
+    "durationS": 15.866666666666667,
+    "frames": 476,
+    "timeline": {
+      "parts": [
+        {
+          "beat": "kids-floorplan",
+          "kind": "hook",
+          "at": 0,
+          "end": 12,
+          "narrAt": 2,
+          "narrEnd": 11.2,
+          "sentences": "3/3",
+          "tour": {
+            "from": 175.784,
+            "to": 186.082
+          }
+        }
+      ],
+      "pads": [
+        {
+          "t0": 12,
+          "t1": 12.35,
+          "to": "end"
+        }
+      ],
+      "end": {
+        "t0": 12.35,
+        "t1": 15.867,
+        "panelAt": 12.55
+      }
+    },
+    "notes": [],
+    "hash": "1a7e651869bd2ee7ec934ac78d87370c2cebc4c8e52a30768c25b00822ec2564",
+    "verdict": "Keep",
+    "issue": "The scale-plan hook and draw.io caption fit Jean and the shared-room image; no fit result or automatic scan is claimed.",
+    "recommendation": "Keep this separate school/design interest. Musical continuity belongs primarily in her profile/calendar context, without forcing it into the plan ad."
+  },
+  {
+    "family": "adeniran",
+    "id": "adeniran-folake",
+    "member": "folake",
+    "name": "Folake",
+    "archetype": "organiser",
+    "status": "ready",
+    "hook": {
+      "beat": "living-books",
+      "kind": "title",
+      "text": "Thursday’s invoice deadline",
+      "rule": "flagged"
+    },
+    "beats": [
+      "living-books"
+    ],
+    "captions": [
+      "Folake used to invoice clients in QuickBooks. From the couch, she opens Akaunting. The books sit on her living room Core."
+    ],
+    "chips": [
+      "Akaunting",
+      "alternative to QuickBooks"
+    ],
+    "apps": [
+      {
+        "id": "akaunting",
+        "replaces": [
+          "QuickBooks"
+        ]
+      }
+    ],
+    "disclosures": [
+      "fictional-family",
+      "scripted-scenes",
+      "stylised-art",
+      "names-owners"
+    ],
+    "cta": {
+      "label": "See Companion Core",
+      "url": "https://ci.computer/core"
+    },
+    "aspects": [
+      "9x16",
+      "1x1",
+      "4x5",
+      "16x9"
+    ],
+    "durationS": 15.066666666666666,
+    "frames": 452,
+    "timeline": {
+      "parts": [
+        {
+          "beat": "living-books",
+          "kind": "hook",
+          "at": 0,
+          "end": 11.2,
+          "narrAt": 2,
+          "narrEnd": 10.4,
+          "sentences": "3/3",
+          "tour": {
+            "from": 74.408,
+            "to": 83.906
+          }
+        }
+      ],
+      "pads": [
+        {
+          "t0": 11.2,
+          "t1": 11.55,
+          "to": "end"
+        }
+      ],
+      "end": {
+        "t0": 11.55,
+        "t1": 15.067,
+        "panelAt": 11.75
+      }
+    },
+    "notes": [],
+    "hash": "98f4e2cd01eaa56f31ee1a9f08b43afbf511523ca5aacda1f079aa809b346588",
+    "verdict": "Revise",
+    "issue": "The current one-beat plan needs an invoice action and business scope. Separately, the legacy silent 360x640 MP4 is stale by hash and visibly says Folake closes the month, with clients' invoices/other people's books captions, rather than the current deadline and invoice-clients wording. The old comparison says replaces QuickBooks; the current plan says alternative to QuickBooks.",
+    "recommendation": "Resolve practice billing versus clients' records in copy first; later regenerate from the approved current ad plan. Keep the old MP4 as a labelled reference, not proof of the revised script or Akaunting operation."
+  },
+  {
+    "family": "adeniran",
+    "id": "adeniran-kunle",
+    "member": "kunle",
+    "name": "Kunle",
+    "archetype": "builder",
+    "status": "ready",
+    "hook": {
+      "beat": "garage-repos",
+      "kind": "title",
+      "text": "Kunle files a bug against himself",
+      "rule": "flagged"
+    },
+    "beats": [
+      "garage-repos"
+    ],
+    "captions": [
+      "Kunle spots a bug in his test script at the garage bench. He opens a Gitea issue alongside the code on the Core."
+    ],
+    "chips": [
+      "Gitea",
+      "alternative to GitHub"
+    ],
+    "apps": [
+      {
+        "id": "gitea",
+        "replaces": [
+          "GitHub"
+        ]
+      }
+    ],
+    "disclosures": [
+      "fictional-family",
+      "scripted-scenes",
+      "stylised-art",
+      "names-owners"
+    ],
+    "cta": {
+      "label": "See Companion Core",
+      "url": "https://ci.computer/core"
+    },
+    "aspects": [
+      "9x16",
+      "1x1",
+      "4x5",
+      "16x9"
+    ],
+    "durationS": 15.866666666666667,
+    "frames": 476,
+    "timeline": {
+      "parts": [
+        {
+          "beat": "garage-repos",
+          "kind": "hook",
+          "at": 0,
+          "end": 12,
+          "narrAt": 2,
+          "narrEnd": 11.2,
+          "sentences": "2/2",
+          "tour": {
+            "from": 218.606,
+            "to": 228.904
+          }
+        }
+      ],
+      "pads": [
+        {
+          "t0": 12,
+          "t1": 12.35,
+          "to": "end"
+        }
+      ],
+      "end": {
+        "t0": 12.35,
+        "t1": 15.867,
+        "panelAt": 12.55
+      }
+    },
+    "notes": [],
+    "hash": "f7c3d7dc3fd6873968f9d249c595ae1bf68ad3214c88f89f709c1cbdc2157fa3",
+    "verdict": "Verify",
+    "issue": "The current issue-filing plan is editorially sound. The legacy MP4 has a stale hash and sampled captions with older wording about the issue and code sitting together on the Core; its replaces GitHub chip differs from the current alternative label. The garage imagery does not show software operating.",
+    "recommendation": "Keep the current task; later regenerate/review the render against the approved plan. Verify media freshness separately from app fit and do not infer a live bug filing from the image."
+  },
+  {
+    "family": "adeniran",
+    "id": "adeniran-tobi",
+    "member": "tobi",
+    "name": "Tobi",
+    "archetype": "gamer",
+    "status": "ready",
+    "hook": {
+      "beat": "loft-play",
+      "kind": "title",
+      "text": "Tobi opens Steam on the Core",
+      "rule": "flagged"
+    },
+    "beats": [
+      "loft-play"
+    ],
+    "captions": [
+      "After lessons, Tobi opens Steam in a browser on his laptop. Steam Headless runs the session on the Core, and his Valve account keeps the library."
+    ],
+    "chips": [
+      "Steam Headless",
+      "alternative to GeForce Now"
+    ],
+    "apps": [
+      {
+        "id": "steam-headless",
+        "replaces": [
+          "GeForce Now"
+        ]
+      }
+    ],
+    "disclosures": [
+      "fictional-family",
+      "scripted-scenes",
+      "stylised-art",
+      "names-owners"
+    ],
+    "cta": {
+      "label": "See Companion Core",
+      "url": "https://ci.computer/core"
+    },
+    "aspects": [
+      "9x16",
+      "1x1",
+      "4x5",
+      "16x9"
+    ],
+    "durationS": 17.066666666666666,
+    "frames": 512,
+    "timeline": {
+      "parts": [
+        {
+          "beat": "loft-play",
+          "kind": "hook",
+          "at": 0,
+          "end": 13.2,
+          "narrAt": 2,
+          "narrEnd": 12.4,
+          "sentences": "2/2",
+          "tour": {
+            "from": 255.549,
+            "to": 267.147
+          }
+        }
+      ],
+      "pads": [
+        {
+          "t0": 13.2,
+          "t1": 13.55,
+          "to": "end"
+        }
+      ],
+      "end": {
+        "t0": 13.55,
+        "t1": 17.067,
+        "panelAt": 13.75
+      }
+    },
+    "notes": [],
+    "hash": "ed8261288df79679dd70881acafd4aa6ab0cd921ef349caab15d44d2491c6d58",
+    "verdict": "Verify",
+    "issue": "The current plan is editorially sound, and the old sampled hook, laptop narration and Valve-library boundary agree. Its plan hash is nevertheless stale and its replaces GeForce Now chip differs from the current alternative label. No additional sampled body mismatch or gaming-performance proof is established.",
+    "recommendation": "Keep the current task/account boundary. Verify a future render against the approved plan rather than approving this stale silent reference from a matching hook or duration; make no stronger hardware claim."
+  },
+  {
+    "family": "adeniran",
+    "id": "adeniran-ife",
+    "member": "ife",
+    "name": "Ife",
+    "archetype": "learner",
+    "status": "ready",
+    "hook": {
+      "beat": "green-lookup",
+      "kind": "title",
+      "text": "Why does the lake rise?",
+      "rule": "flagged"
+    },
+    "beats": [
+      "green-lookup"
+    ],
+    "captions": [
+      "At her desk, Ife opens Readeck. She reads an article she saved on the Core about what happens to the lake after rain."
+    ],
+    "chips": [
+      "Readeck",
+      "alternative to Instapaper"
+    ],
+    "apps": [
+      {
+        "id": "readeck",
+        "replaces": [
+          "Instapaper"
+        ]
+      }
+    ],
+    "disclosures": [
+      "fictional-family",
+      "scripted-scenes",
+      "stylised-art",
+      "names-owners"
+    ],
+    "cta": {
+      "label": "See Companion Core",
+      "url": "https://ci.computer/core"
+    },
+    "aspects": [
+      "9x16",
+      "1x1",
+      "4x5",
+      "16x9"
+    ],
+    "durationS": 15.866666666666667,
+    "frames": 476,
+    "timeline": {
+      "parts": [
+        {
+          "beat": "green-lookup",
+          "kind": "hook",
+          "at": 0,
+          "end": 12,
+          "narrAt": 2,
+          "narrEnd": 11.2,
+          "sentences": "2/2",
+          "tour": {
+            "from": 140.494,
+            "to": 150.792
+          }
+        }
+      ],
+      "pads": [
+        {
+          "t0": 12,
+          "t1": 12.35,
+          "to": "end"
+        }
+      ],
+      "end": {
+        "t0": 12.35,
+        "t1": 15.867,
+        "panelAt": 12.55
+      }
+    },
+    "notes": [],
+    "hash": "e32b61df682bb682aafe3d46c5cca2e6ebfe6626eb1f6004746b13936cc7ce9a",
+    "verdict": "Verify",
+    "issue": "The current lake-article plan fits Ife and Readeck. The legacy MP4 has both a stale hash and the visibly older Ife reads a saved article hook, older saved-article sentence order, and replaces Instapaper wording. It is not a current render of Why does the lake rise?.",
+    "recommendation": "Keep the current saved-reading task and later regenerate/review the approved plan. Preserve the old clip only as a labelled reference; the desk image is not article retrieval evidence."
+  },
+  {
+    "family": "kovacs",
+    "id": "kovacs-eszter",
+    "member": "eszter",
+    "name": "Eszter",
+    "archetype": "organiser",
+    "status": "ready",
+    "hook": {
+      "beat": "salon-docs",
+      "kind": "title",
+      "text": "Half-term plans from the sofa",
+      "rule": "flagged"
+    },
+    "beats": [
+      "salon-docs"
+    ],
+    "captions": [
+      "Eszter used Microsoft Office to plan half-term. From the sofa, she opens LibreOffice in her browser and saves the schedule on the Core."
+    ],
+    "chips": [
+      "LibreOffice",
+      "alternative to Microsoft Office"
+    ],
+    "apps": [
+      {
+        "id": "libreoffice",
+        "replaces": [
+          "Microsoft Office"
+        ]
+      }
+    ],
+    "disclosures": [
+      "fictional-family",
+      "scripted-scenes",
+      "stylised-art",
+      "names-owners"
+    ],
+    "cta": {
+      "label": "See Companion Core",
+      "url": "https://ci.computer/core"
+    },
+    "aspects": [
+      "9x16",
+      "1x1",
+      "4x5",
+      "16x9"
+    ],
+    "durationS": 15.866666666666667,
+    "frames": 476,
+    "timeline": {
+      "parts": [
+        {
+          "beat": "salon-docs",
+          "kind": "hook",
+          "at": 0,
+          "end": 12,
+          "narrAt": 2,
+          "narrEnd": 11.2,
+          "sentences": "2/2",
+          "tour": {
+            "from": 94.367,
+            "to": 104.665
+          }
+        }
+      ],
+      "pads": [
+        {
+          "t0": 12,
+          "t1": 12.35,
+          "to": "end"
+        }
+      ],
+      "end": {
+        "t0": 12.35,
+        "t1": 15.867,
+        "panelAt": 12.55
+      }
+    },
+    "notes": [],
+    "hash": "519b22864558f1755af18efe27ce5db4314dcbc0b0c94bfac0faeabc7ac3e5cc",
+    "verdict": "Keep",
+    "issue": "The ad selects salon-docs and retains its complete caption: household scheduling suits Eszter, LibreOffice and the sofa. Generated ready status is not evidence that the sheet was edited.",
+    "recommendation": "Keep the concrete half-term task and existing Microsoft Office comparison; retain the fictional/scripted/stylised disclosures and See Companion Core CTA."
+  },
+  {
+    "family": "kovacs",
+    "id": "kovacs-gabor",
+    "member": "gabor",
+    "name": "Gabor",
+    "archetype": "builder",
+    "status": "ready",
+    "hook": {
+      "beat": "den-repos",
+      "kind": "title",
+      "text": "A breeze fools the rain gauge",
+      "rule": "flagged"
+    },
+    "beats": [
+      "den-repos"
+    ],
+    "captions": [
+      "The rain gauge reports rain on a dry, breezy day. At the trestle table, Gabor logs the bug in Forgejo and merges his fix on the Core."
+    ],
+    "chips": [
+      "Forgejo",
+      "alternative to GitHub"
+    ],
+    "apps": [
+      {
+        "id": "forgejo",
+        "replaces": [
+          "GitHub"
+        ]
+      }
+    ],
+    "disclosures": [
+      "fictional-family",
+      "scripted-scenes",
+      "stylised-art",
+      "names-owners"
+    ],
+    "cta": {
+      "label": "See Companion Core",
+      "url": "https://ci.computer/core"
+    },
+    "aspects": [
+      "9x16",
+      "1x1",
+      "4x5",
+      "16x9"
+    ],
+    "durationS": 17.466666666666665,
+    "frames": 524,
+    "timeline": {
+      "parts": [
+        {
+          "beat": "den-repos",
+          "kind": "hook",
+          "at": 0,
+          "end": 13.6,
+          "narrAt": 2,
+          "narrEnd": 12.8,
+          "sentences": "2/2",
+          "tour": {
+            "from": 138.743,
+            "to": 150.641
+          }
+        }
+      ],
+      "pads": [
+        {
+          "t0": 13.6,
+          "t1": 13.95,
+          "to": "end"
+        }
+      ],
+      "end": {
+        "t0": 13.95,
+        "t1": 17.467,
+        "panelAt": 14.15
+      }
+    },
+    "notes": [],
+    "hash": "4de6d8b510fd6ebc909f15ad9e223b24d6d6a85c431a19b9cd9b5b2eb5b3ac7d",
+    "verdict": "Keep",
+    "issue": "The den-repos hook fits the engineer and his hobby; full frame 11 supports the table setting. It is not a recorded repository or repair demonstration.",
+    "recommendation": "Keep the issue/merge story and GitHub mapping without adding CI, deployment or a verified sensor-fix outcome."
+  },
+  {
+    "family": "kovacs",
+    "id": "kovacs-bence",
+    "member": "bence",
+    "name": "Bence",
+    "archetype": "gamer",
+    "status": "ready",
+    "hook": {
+      "beat": "tv-steam",
+      "kind": "title",
+      "text": "Bence opens Steam on the TV",
+      "rule": "flagged"
+    },
+    "beats": [
+      "tv-steam"
+    ],
+    "captions": [
+      "After school, Bence signs in with his own Valve account. With Steam Headless on the Core, he can open Steam in the TV’s browser."
+    ],
+    "chips": [
+      "Steam Headless",
+      "alternative to GeForce Now"
+    ],
+    "apps": [
+      {
+        "id": "steam-headless",
+        "replaces": [
+          "GeForce Now"
+        ]
+      }
+    ],
+    "disclosures": [
+      "fictional-family",
+      "scripted-scenes",
+      "stylised-art",
+      "names-owners"
+    ],
+    "cta": {
+      "label": "See Companion Core",
+      "url": "https://ci.computer/core"
+    },
+    "aspects": [
+      "9x16",
+      "1x1",
+      "4x5",
+      "16x9"
+    ],
+    "durationS": 16.266666666666666,
+    "frames": 488,
+    "timeline": {
+      "parts": [
+        {
+          "beat": "tv-steam",
+          "kind": "hook",
+          "at": 0,
+          "end": 12.4,
+          "narrAt": 2,
+          "narrEnd": 11.6,
+          "sentences": "2/2",
+          "tour": {
+            "from": 196.641,
+            "to": 207.339
+          }
+        }
+      ],
+      "pads": [
+        {
+          "t0": 12.4,
+          "t1": 12.75,
+          "to": "end"
+        }
+      ],
+      "end": {
+        "t0": 12.75,
+        "t1": 16.267,
+        "panelAt": 12.95
+      }
+    },
+    "notes": [],
+    "hash": "127250a8d8eb2477943fb2ed415e2867c2ba30c308a8e51d0e66a46f9471c476",
+    "verdict": "Keep",
+    "issue": "The tv-steam caption retains his Valve account. Actual browser and graphics compatibility remain unverified; the card planner preserves the source hardware note even though this manifest's caption field omits notes.",
+    "recommendation": "Keep the account, hardware note and narrow at-home streaming task with the existing GeForce Now mapping."
+  },
+  {
+    "family": "kovacs",
+    "id": "kovacs-reka",
+    "member": "reka",
+    "name": "Reka",
+    "archetype": "learner",
+    "status": "ready",
+    "hook": {
+      "beat": "west-reading",
+      "kind": "title",
+      "text": "Reka opens the history chapter",
+      "rule": "flagged"
+    },
+    "beats": [
+      "west-reading"
+    ],
+    "captions": [
+      "Reka’s teacher shared a history book as a PDF. Upstairs by the bookshelf, Reka opens the family’s copy in BookLore and reads the next chapter."
+    ],
+    "chips": [
+      "BookLore",
+      "alternative to Kindle"
+    ],
+    "apps": [
+      {
+        "id": "booklore",
+        "replaces": [
+          "Kindle"
+        ]
+      }
+    ],
+    "disclosures": [
+      "fictional-family",
+      "scripted-scenes",
+      "stylised-art",
+      "names-owners"
+    ],
+    "cta": {
+      "label": "See Companion Core",
+      "url": "https://ci.computer/core"
+    },
+    "aspects": [
+      "9x16",
+      "1x1",
+      "4x5",
+      "16x9"
+    ],
+    "durationS": 16.666666666666668,
+    "frames": 500,
+    "timeline": {
+      "parts": [
+        {
+          "beat": "west-reading",
+          "kind": "hook",
+          "at": 0,
+          "end": 12.8,
+          "narrAt": 2,
+          "narrEnd": 12,
+          "sentences": "2/2",
+          "tour": {
+            "from": 255.933,
+            "to": 267.031
+          }
+        }
+      ],
+      "pads": [
+        {
+          "t0": 12.8,
+          "t1": 13.15,
+          "to": "end"
+        }
+      ],
+      "end": {
+        "t0": 13.15,
+        "t1": 16.667,
+        "panelAt": 13.35
+      }
+    },
+    "notes": [],
+    "hash": "c0145c3354d3c0db72b52770654c2cc79f2124e90a73f95bbaf917eca772b76e",
+    "verdict": "Keep",
+    "issue": "The west-reading hook and full history-PDF caption fit Reka. The bookshelf does not demonstrate a BookLore session or conversion of a physical book.",
+    "recommendation": "Keep the teacher-shared PDF, metadata internet note and Kindle comparison scoped to reading/library management."
+  },
+  {
+    "family": "haddad",
+    "id": "haddad-dalia",
+    "member": "dalia",
+    "name": "Dalia",
+    "archetype": "organiser",
+    "status": "ready",
+    "hook": {
+      "beat": "den-enquiry",
+      "kind": "title",
+      "text": "A new courtyard house enquiry",
+      "rule": "flagged"
+    },
+    "beats": [
+      "den-enquiry"
+    ],
+    "captions": [
+      "Dalia switched from Salesforce to Twenty on her Core. An architect asks about a courtyard house. Pippin records the enquiry and Dalia checks it."
+    ],
+    "chips": [
+      "Twenty",
+      "alternative to Salesforce"
+    ],
+    "apps": [
+      {
+        "id": "twenty",
+        "replaces": [
+          "Salesforce"
+        ]
+      }
+    ],
+    "disclosures": [
+      "fictional-family",
+      "scripted-scenes",
+      "stylised-art",
+      "names-owners",
+      "attribution-agents"
+    ],
+    "cta": {
+      "label": "See Companion Core",
+      "url": "https://ci.computer/core"
+    },
+    "aspects": [
+      "9x16",
+      "1x1",
+      "4x5",
+      "16x9"
+    ],
+    "durationS": 16.266666666666666,
+    "frames": 488,
+    "timeline": {
+      "parts": [
+        {
+          "beat": "den-enquiry",
+          "kind": "hook",
+          "at": 0,
+          "end": 12.4,
+          "narrAt": 2,
+          "narrEnd": 11.6,
+          "sentences": "3/3",
+          "tour": {
+            "from": 73.765,
+            "to": 84.463
+          }
+        }
+      ],
+      "pads": [
+        {
+          "t0": 12.4,
+          "t1": 12.75,
+          "to": "end"
+        }
+      ],
+      "end": {
+        "t0": 12.75,
+        "t1": 16.267,
+        "panelAt": 12.95
+      }
+    },
+    "notes": [],
+    "hash": "ecb44282ab6211d15cd85a9f0174b95d7f14867b5b05037eaf2057b613776374",
+    "verdict": "Revise",
+    "issue": "The ad's single enquiry caption repeats the named agent and ambiguous approval sequence. Its flagged hook and Twenty/Salesforce chips fit Dalia's role.",
+    "recommendation": "Propagate the neutral agent and preparation-before-review wording, retaining the same beat, chips, disclosures and Core CTA. 'ready' is a generated script status, not integration evidence."
+  },
+  {
+    "family": "haddad",
+    "id": "haddad-samir",
+    "member": "samir",
+    "name": "Samir",
+    "archetype": "builder",
+    "status": "ready",
+    "hook": {
+      "beat": "lounge-repo",
+      "kind": "title",
+      "text": "Samir tags the export script",
+      "rule": "flagged"
+    },
+    "beats": [
+      "lounge-repo"
+    ],
+    "captions": [
+      "Friday afternoon, the export script runs clean. Samir tags it and pushes it to Forgejo from the sofa. The history stays on the Core."
+    ],
+    "chips": [
+      "Forgejo",
+      "alternative to GitHub"
+    ],
+    "apps": [
+      {
+        "id": "forgejo",
+        "replaces": [
+          "GitHub"
+        ]
+      }
+    ],
+    "disclosures": [
+      "fictional-family",
+      "scripted-scenes",
+      "stylised-art",
+      "names-owners"
+    ],
+    "cta": {
+      "label": "See Companion Core",
+      "url": "https://ci.computer/core"
+    },
+    "aspects": [
+      "9x16",
+      "1x1",
+      "4x5",
+      "16x9"
+    ],
+    "durationS": 16.266666666666666,
+    "frames": 488,
+    "timeline": {
+      "parts": [
+        {
+          "beat": "lounge-repo",
+          "kind": "hook",
+          "at": 0,
+          "end": 12.4,
+          "narrAt": 2,
+          "narrEnd": 11.6,
+          "sentences": "3/3",
+          "tour": {
+            "from": 110.211,
+            "to": 120.909
+          }
+        }
+      ],
+      "pads": [
+        {
+          "t0": 12.4,
+          "t1": 12.75,
+          "to": "end"
+        }
+      ],
+      "end": {
+        "t0": 12.75,
+        "t1": 16.267,
+        "panelAt": 12.95
+      }
+    },
+    "notes": [],
+    "hash": "8522efbe13026dcd7b9f95ca7a5012e028f6ff3f136bd6d19e6a7488e90fc5eb",
+    "verdict": "Keep",
+    "issue": "The single Friday script/tag/push caption fits Samir's technical role and Forgejo. The date is coherent as an isolated character vignette.",
+    "recommendation": "Keep the script, repository-hosting comparison and Core CTA; do not infer CI execution, deployment or a real Git session from the sofa."
+  },
+  {
+    "family": "haddad",
+    "id": "haddad-yasmin",
+    "member": "yasmin",
+    "name": "Yasmin",
+    "archetype": "learner",
+    "status": "ready",
+    "hook": {
+      "beat": "bed-lookup",
+      "kind": "title",
+      "text": "Yasmin’s source disappears",
+      "rule": "flagged"
+    },
+    "beats": [
+      "bed-lookup"
+    ],
+    "captions": [
+      "Reading in bed, Yasmin finds a broken link in her essay. She opens the screenshot and PDF she saved earlier in Linkwarden on the Core."
+    ],
+    "chips": [
+      "Linkwarden",
+      "alternative to Raindrop.io"
+    ],
+    "apps": [
+      {
+        "id": "linkwarden",
+        "replaces": [
+          "Raindrop.io"
+        ]
+      }
+    ],
+    "disclosures": [
+      "fictional-family",
+      "scripted-scenes",
+      "stylised-art",
+      "names-owners"
+    ],
+    "cta": {
+      "label": "See Companion Core",
+      "url": "https://ci.computer/core"
+    },
+    "aspects": [
+      "9x16",
+      "1x1",
+      "4x5",
+      "16x9"
+    ],
+    "durationS": 16.666666666666668,
+    "frames": 500,
+    "timeline": {
+      "parts": [
+        {
+          "beat": "bed-lookup",
+          "kind": "hook",
+          "at": 0,
+          "end": 12.8,
+          "narrAt": 2,
+          "narrEnd": 12,
+          "sentences": "2/2",
+          "tour": {
+            "from": 280.063,
+            "to": 290.911
+          }
+        }
+      ],
+      "pads": [
+        {
+          "t0": 12.8,
+          "t1": 13.15,
+          "to": "end"
+        }
+      ],
+      "end": {
+        "t0": 13.15,
+        "t1": 16.667,
+        "panelAt": 13.35
+      }
+    },
+    "notes": [],
+    "hash": "3f7ba31f897ca4936c5add3826655fa5f5da5c4a584a6e1eaeac2b7d2d3ffb69",
+    "verdict": "Keep",
+    "issue": "The single saved-source caption fits Yasmin's adult study role and Linkwarden's preservation task. The age, bedroom context and earlier-save prerequisite align.",
+    "recommendation": "Keep the current caption, hook, preservation comparison and Core CTA. Do not turn an earlier preserved copy into recovery of a never-saved page."
+  }
+]

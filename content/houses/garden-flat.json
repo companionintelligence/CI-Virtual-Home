@@ -588,6 +588,19 @@
               "rot": 180,
               "color": "#cb937b",
               "src": "compose@1"
+            },
+            {
+              "type": "wall-art",
+              "artStyle": "stone-balance",
+              "w": 0.74,
+              "h": 0.56,
+              "src": "art@1",
+              "at": [
+                4.745,
+                -0.122
+              ],
+              "rot": 0,
+              "y": 1.549
             }
           ],
           "lock": true
@@ -759,6 +772,19 @@
               "src": "compose@1"
             },
             {
+              "type": "wall-art",
+              "artStyle": "orbital",
+              "w": 0.74,
+              "h": 0.56,
+              "src": "art@1",
+              "at": [
+                -2.55,
+                -0.122
+              ],
+              "rot": 0,
+              "y": 1.549
+            },
+            {
               "type": "pot-on-hob",
               "at": [
                 -2.219,
@@ -875,14 +901,14 @@
             {
               "type": "framed-print",
               "at": [
-                -0.827,
-                0.61
+                -0.4,
+                -0.122
               ],
-              "rot": 90,
+              "rot": 0,
               "w": 0.77,
               "h": 0.569,
               "motif": "botanical",
-              "y": 1.45,
+              "y": 1.544,
               "src": "compose@1"
             },
             {
@@ -1035,6 +1061,19 @@
               "rot": 90,
               "color": "#bf8c60",
               "src": "compose@1"
+            },
+            {
+              "type": "wall-art",
+              "artStyle": "sun-study",
+              "w": 0.74,
+              "h": 0.56,
+              "src": "art@1",
+              "at": [
+                -0.422,
+                -3.095
+              ],
+              "rot": 90,
+              "y": 1.549
             },
             {
               "type": "tripod-floor-lamp",
@@ -1289,6 +1328,19 @@
               "src": "compose@1"
             },
             {
+              "type": "wall-art",
+              "artStyle": "paper-cut",
+              "w": 0.74,
+              "h": 0.56,
+              "src": "art@1",
+              "at": [
+                4.665,
+                -1.778
+              ],
+              "rot": 180,
+              "y": 1.549
+            },
+            {
               "type": "tripod-floor-lamp",
               "at": [
                 4.871,
@@ -1415,13 +1467,13 @@
               "type": "canvas-art",
               "at": [
                 6.685,
-                -0.273
+                -0.278
               ],
               "rot": 180,
               "w": 0.5,
               "h": 0.39,
               "motif": "line",
-              "y": 1.545,
+              "y": 1.634,
               "src": "compose@1"
             },
             {
@@ -1433,6 +1485,19 @@
               "rot": 180,
               "color": "#86a291",
               "src": "compose@1"
+            },
+            {
+              "type": "wall-art",
+              "artStyle": "city-blocks",
+              "w": 0.74,
+              "h": 0.56,
+              "src": "art@1",
+              "at": [
+                5.278,
+                -3.01
+              ],
+              "rot": 90,
+              "y": 1.549
             }
           ],
           "lock": true
@@ -1759,7 +1824,8 @@
             "z": -4.5,
             "w": 12.2,
             "d": 7.9
-          }
+          },
+          "items": []
         },
         {
           "no": "13",

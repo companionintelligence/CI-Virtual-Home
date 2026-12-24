@@ -430,6 +430,19 @@
                 0.25
               ],
               "y": 0.484
+            },
+            {
+              "type": "wall-art",
+              "artStyle": "tidal-lines",
+              "w": 0.34,
+              "h": 0.42,
+              "src": "art@1",
+              "at": [
+                0.65,
+                1.722
+              ],
+              "rot": 180,
+              "y": 1.619
             }
           ]
         },
@@ -653,6 +666,19 @@
               ]
             },
             {
+              "type": "wall-art",
+              "artStyle": "stone-balance",
+              "w": 0.74,
+              "h": 0.56,
+              "src": "art@1",
+              "at": [
+                -8.712,
+                0.35
+              ],
+              "rot": 90,
+              "y": 1.549
+            },
+            {
               "type": "candle-trio",
               "at": [
                 -7.731,
@@ -859,6 +885,19 @@
               "color": "#3a2a20"
             },
             {
+              "type": "wall-art",
+              "artStyle": "city-blocks",
+              "w": 0.74,
+              "h": 0.56,
+              "src": "art@1",
+              "at": [
+                -8.712,
+                -1.025
+              ],
+              "rot": 90,
+              "y": 1.549
+            },
+            {
               "type": "pot-on-hob",
               "at": [
                 -6.489,
@@ -917,12 +956,12 @@
             {
               "type": "cafe-curtain",
               "at": [
-                -6.194,
+                -6.15,
                 -4.316
               ],
-              "w": 1.063,
+              "w": 0.95,
               "h": 0.805,
-              "y": 1.045,
+              "y": 1.395,
               "color": "#dbccb8",
               "src": "dress@1",
               "dk": "l1.04:windows:0"
@@ -930,15 +969,28 @@
             {
               "type": "cafe-curtain",
               "at": [
-                -5.006,
+                -5.05,
                 -4.316
               ],
-              "w": 1.062,
+              "w": 0.95,
               "h": 0.805,
-              "y": 1.045,
+              "y": 1.395,
               "color": "#dbccb8",
               "src": "dress@1",
               "dk": "l1.04:windows:1"
+            },
+            {
+              "type": "cafe-curtain",
+              "at": [
+                -3.95,
+                -4.316
+              ],
+              "w": 0.95,
+              "h": 0.805,
+              "y": 1.395,
+              "color": "#dbccb8",
+              "src": "dress@1",
+              "dk": "l1.04:windows:2"
             }
           ]
         },
@@ -1017,8 +1069,8 @@
             {
               "type": "rocking-chair",
               "at": [
-                6.2,
-                -6
+                4.75,
+                -6.75
               ],
               "rot": 190,
               "color": "#4a3526"
@@ -1026,26 +1078,26 @@
             {
               "type": "rocking-chair",
               "at": [
-                7,
-                -6.8
+                5.8,
+                -7.45
               ],
-              "rot": 170,
+              "rot": 180,
               "color": "#4a3526"
             },
             {
               "type": "rocking-chair",
               "at": [
-                7.9,
-                -6
+                8.7,
+                -6.75
               ],
-              "rot": 150,
+              "rot": 160,
               "color": "#4a3526"
             },
             {
               "type": "nesting-tables",
               "at": [
-                7,
-                -5.85
+                5.7,
+                -6.4
               ],
               "color": "#3a2a20"
             }
@@ -1093,10 +1145,10 @@
               "type": "canvas-art",
               "at": [
                 7.2,
-                -0.63
+                -0.578
               ],
               "rot": 180,
-              "y": 1.35,
+              "y": 1.69,
               "w": 0.9,
               "h": 0.6,
               "motif": "landscape"
@@ -1153,9 +1205,22 @@
               "color": "#b9a68c"
             },
             {
+              "type": "wall-art",
+              "artStyle": "orbital",
+              "w": 0.74,
+              "h": 0.56,
+              "src": "art@1",
+              "at": [
+                4.65,
+                -0.578
+              ],
+              "rot": 180,
+              "y": 1.549
+            },
+            {
               "type": "leaner-mirror",
               "at": [
-                4.18,
+                3.55,
                 -0.743
               ],
               "rot": 180,
@@ -1198,19 +1263,20 @@
             {
               "type": "gallery-wall",
               "at": [
-                8.37,
-                1
+                3.95,
+                2.912
               ],
-              "rot": 270,
-              "y": 1.45,
-              "w": 1.7,
+              "rot": 180,
+              "y": 1.469,
+              "w": 1.36,
               "motifs": [
                 "geometric",
                 "line",
                 "botanical",
                 "abstract"
               ],
-              "frame": "#3a2a20"
+              "frame": "#3a2a20",
+              "h": 0.72
             },
             {
               "type": "easel",
@@ -1241,11 +1307,11 @@
             {
               "type": "canvas-art",
               "at": [
-                4.6,
-                2.87
+                4.03,
+                -0.422
               ],
-              "rot": 180,
-              "y": 1.5,
+              "rot": 0,
+              "y": 1.479,
               "w": 0.55,
               "h": 0.7,
               "motif": "mountains"
@@ -1253,14 +1319,27 @@
             {
               "type": "canvas-art",
               "at": [
-                6.9,
-                2.87
+                7.12,
+                2.912
               ],
               "rot": 180,
-              "y": 1.5,
+              "y": 1.479,
               "w": 0.55,
               "h": 0.7,
               "motif": "botanical"
+            },
+            {
+              "type": "wall-art",
+              "artStyle": "sun-study",
+              "w": 0.74,
+              "h": 0.56,
+              "src": "art@1",
+              "at": [
+                7.875,
+                -0.422
+              ],
+              "rot": 0,
+              "y": 1.549
             },
             {
               "type": "floor-lamp",
@@ -1297,10 +1376,10 @@
               "type": "triptych",
               "at": [
                 2,
-                1.727
+                1.722
               ],
               "rot": 180,
-              "y": 2.35,
+              "y": 1.86,
               "w": 1.2,
               "motif": "line",
               "frame": "#3a2a20"
@@ -1311,6 +1390,19 @@
                 3.45,
                 -2.9
               ]
+            },
+            {
+              "type": "wall-art",
+              "artStyle": "woven-grid",
+              "w": 0.74,
+              "h": 0.56,
+              "src": "art@1",
+              "at": [
+                2.922,
+                1.29
+              ],
+              "rot": 270,
+              "y": 1.93
             },
             {
               "type": "floor-lamp",
@@ -1702,6 +1794,19 @@
               "color": "#efece6"
             },
             {
+              "type": "wall-art",
+              "artStyle": "paper-cut",
+              "w": 0.74,
+              "h": 0.56,
+              "src": "art@1",
+              "at": [
+                8.412,
+                -0.75
+              ],
+              "rot": 270,
+              "y": 1.549
+            },
+            {
               "type": "dresser-set",
               "at": [
                 8.26,
@@ -1890,11 +1995,11 @@
             {
               "type": "canvas-art",
               "at": [
-                1.65,
-                2.88
+                2.922,
+                0.6
               ],
-              "rot": 180,
-              "y": 1.35,
+              "rot": 270,
+              "y": 1.579,
               "w": 0.7,
               "h": 0.5,
               "motif": "arches"
@@ -2179,11 +2284,11 @@
             {
               "type": "canvas-art",
               "at": [
-                -7.31,
-                1
+                -7.312,
+                1.735
               ],
               "rot": 90,
-              "y": 1.5,
+              "y": 1.629,
               "w": 0.5,
               "h": 0.4,
               "motif": "story-moon"

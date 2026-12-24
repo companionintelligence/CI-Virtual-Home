@@ -1,0 +1,9 @@
+# Six-drawer lowboy 1.60 x 0.46 x 0.72 m: overhanging top, inset drawers with a shadow gap, tapered legs, ring pulls. Metres.
+units("m")
+F = -.230
+COLS = [-.5265, 0, .5265]
+wood = union([box(1.60, .47, .024, at=(0,.002,.708)) | bevel(all, .007, segs=3), box(.022, .45, .480, at=(-.783,.004,.456)) | bevel(all,.003,segs=1), box(.022, .45, .480, at=(.783,.004,.456)) | bevel(all,.003,segs=1), box(1.57, .45, .022, at=(0,.004,.212)) | bevel(all,.003,segs=1), box(1.56, .010, .48, at=(0,.222,.456)), box(1.56, .40, .47, at=(0,.018,.456)), box(1.56, .034, .016, at=(0,F+.019,.460))] + [box(.016, .034, .47, at=(x,F+.019,.456)) for x in [-.263,.263]] + [cone(.015, .027, .205, segs=24) | rot(sy*-4,sx*-4,0) | move(sx*.700, sy*.160, .102) for (sx,sy) in [(-1,-1),(1,-1),(-1,1),(1,1)]]) | smooth(angle=32)
+_front = box(.500, .020, .226) | bevel(all, .0035, segs=2)
+wood_front = union([_front | move(x, F+.008, .337) for x in COLS] + [_front | move(x, F+.008, .581) for x in COLS]) | smooth(angle=32)
+_pull = union([cyl(.013, .006, segs=24) | rot(90,0,0) | move(0,-.003,.018), torus(.024, .0032, segs=32, rings=10) | rot(78,0,0) | move(0,-.012,-.004), sphere(.006, segs=16, rings=8, at=(0,-.010,.019))])
+metal = union([_pull | move(x, F-.002, .345) for x in COLS] + [_pull | move(x, F-.002, .589) for x in COLS]) | smooth(angle=50)

@@ -23,7 +23,7 @@ export const stories = {
   aurora: {
     person: 'Mats', app: 'Home Assistant', alternative: 'Google Home', slug: 'home-assistant',
     question: 'Movie night without a cloud account?',
-    action: 'Start movie night', payoff: 'Lights down, curtains closed. Your Core runs the scene at home.',
+    action: 'Start movie night', payoff: 'Lights down, curtains closed. A preview of movie night at home.',
   },
   lakecabin: {
     person: 'Noor', app: 'Frigate', alternative: 'Ring', slug: 'frigate',
@@ -33,17 +33,17 @@ export const stories = {
   mesamariposa: {
     person: 'Ravi', app: 'AudioMass', alternative: 'Adobe Audition', slug: 'audiomass',
     question: 'Can you trim just the two taps?',
-    action: 'Trim the record', payoff: 'The music starts on the first note. The edit happens in your browser.',
+    action: 'Trim the sample', payoff: 'Compare the trim with the original. The edit happens in your browser.',
   },
   'studio-loft': {
     person: 'Ximena', app: 'ComfyUI', alternative: 'Midjourney', slug: 'comfyui',
-    question: 'Which paper makes the red pop?',
-    action: 'Compare three proofs', payoff: 'Three proofs, one poster. Ximena made them on her Core.',
+    question: 'Same artwork. Which paper?',
+    action: 'Compare three samples', payoff: 'Three illustrated samples. Choose a paper to explore.',
   },
   seraphine: {
-    person: 'Sally', app: 'Paperless-ngx', alternative: 'Google Drive', slug: 'paperless',
-    question: 'When was the piano last tuned?',
-    action: 'Search for “tuning”', payoff: 'October. Sally found both receipts on the family’s Core.',
+    person: 'John', app: 'Paperless-ngx', alternative: 'Google Drive', slug: 'paperless',
+    question: 'Who last tuned Jean’s piano?',
+    action: 'Find the tuning invoices', payoff: 'Brightwater’s October invoice. John can check before calling.',
   },
 } as const satisfies Record<typeof showcase[number]['id'], {
   person: string; app: string; alternative: string; slug: string; question: string; action: string; payoff: string;

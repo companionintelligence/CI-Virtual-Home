@@ -1,0 +1,325 @@
+{
+  "reports": [
+    {
+      "group": "assets",
+      "file": "/tmp/ci-home-models-fix-20261222/audit/audit.json",
+      "copy": "input-audits/assets-0.json",
+      "sha256": "db47bbf14324e9cea061bb115a7e488ad401bc1bf4d7756287435b0b12059637",
+      "generatedAt": "2026-12-22T02:43:19.741Z",
+      "finishedAt": "2026-12-22T02:46:42.735Z",
+      "method": {
+        "scope": "Isolated models with actual native house materials, canonical shader/texture enrichment and identical batching policy. This is not a full-home or physical-device performance test.",
+        "timing": "Sequential warmed balanced ABBA blocks. CPU submission, GPU elapsed timer queries and fenced wall-time proxy are separate; no inferred display FPS.",
+        "mobile": "390\u00d7844 CSS px, DPR2, touch and 4\u00d7 host CPU emulation. Host GPU; not a physical phone."
+      },
+      "profiles": [
+        {
+          "id": "desktop",
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "cpuRate": 1,
+          "mobile": false
+        },
+        {
+          "id": "mobile",
+          "width": 390,
+          "height": 844,
+          "dpr": 2,
+          "cpuRate": 4,
+          "mobile": true
+        }
+      ],
+      "options": {
+        "blocks": 2,
+        "samples": 24,
+        "warmup": 16,
+        "loops": 3
+      },
+      "environment": {
+        "platform": "linux",
+        "cpu": "13th Gen Intel(R) Core(TM) i9-13950HX",
+        "loadAverage": [
+          1.81,
+          1.58,
+          1.54
+        ],
+        "launchArgs": [
+          "--use-gl=angle",
+          "--use-angle=default",
+          "--ignore-gpu-blocklist",
+          "--enable-gpu-rasterization",
+          "--no-sandbox"
+        ],
+        "browser": "154.0.8037.0"
+      },
+      "inputs": {
+        "room-creator.html": "6763691206847e719c2f4b65561d73f63af1ff87cb8d0603b9a3ca06765ddbb8",
+        "assets/featured-surfaces.js": "de61448119b46c5dc7c331ef60b633714235894bb52ce725751694578665a2e3",
+        "assets/viewer-batch.js": "31f1fc89c5c994ec092a140aa5391f019ff21075476a4027d9a01e57d03e705d",
+        "assets/vendor/three/three.module.min.js": "f7cee3c7533449a1505cc12cb5128b89e3d4fd3d7ea62b05f9f5464a217472ee"
+      },
+      "sourceInputsSha256": null
+    },
+    {
+      "group": "assets",
+      "file": "/tmp/ci-home-models-fix-20261222/expanded/audit.json",
+      "copy": "input-audits/assets-1.json",
+      "sha256": "72f7ed8f8b88152bef72dc955a096dd1c15698ef309b2de7825caf97cbbab733",
+      "generatedAt": "2026-12-22T02:57:25.621Z",
+      "finishedAt": "2026-12-22T02:59:13.367Z",
+      "method": {
+        "scope": "Isolated models with actual native house materials, canonical shader/texture enrichment and identical batching policy. This is not a full-home or physical-device performance test.",
+        "timing": "Sequential warmed balanced ABBA blocks. CPU submission, GPU elapsed timer queries and fenced wall-time proxy are separate; no inferred display FPS.",
+        "mobile": "390\u00d7844 CSS px, DPR2, touch and 4\u00d7 host CPU emulation. Host GPU; not a physical phone."
+      },
+      "profiles": [
+        {
+          "id": "desktop",
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "cpuRate": 1,
+          "mobile": false
+        },
+        {
+          "id": "mobile",
+          "width": 390,
+          "height": 844,
+          "dpr": 2,
+          "cpuRate": 4,
+          "mobile": true
+        }
+      ],
+      "options": {
+        "blocks": 2,
+        "samples": 24,
+        "warmup": 16,
+        "loops": 3
+      },
+      "environment": {
+        "platform": "linux",
+        "cpu": "13th Gen Intel(R) Core(TM) i9-13950HX",
+        "loadAverage": [
+          0.83,
+          1.46,
+          1.6
+        ],
+        "launchArgs": [
+          "--use-gl=angle",
+          "--use-angle=default",
+          "--ignore-gpu-blocklist",
+          "--enable-gpu-rasterization",
+          "--no-sandbox"
+        ],
+        "browser": "154.0.8037.0"
+      },
+      "inputs": {
+        "room-creator.html": "6763691206847e719c2f4b65561d73f63af1ff87cb8d0603b9a3ca06765ddbb8",
+        "assets/featured-surfaces.js": "de61448119b46c5dc7c331ef60b633714235894bb52ce725751694578665a2e3",
+        "assets/viewer-batch.js": "31f1fc89c5c994ec092a140aa5391f019ff21075476a4027d9a01e57d03e705d",
+        "assets/vendor/three/three.module.min.js": "f7cee3c7533449a1505cc12cb5128b89e3d4fd3d7ea62b05f9f5464a217472ee"
+      },
+      "sourceInputsSha256": null
+    },
+    {
+      "group": "instances",
+      "file": "/tmp/ci-home-models-fix-20261222/bvh-instances/audit.json",
+      "copy": "input-audits/instances-0.json",
+      "sha256": "dab85f54aba0af02a871c9dbba1481de2cba602b83aab7f967aa49a5456ec651",
+      "generatedAt": "2026-12-22T03:10:37.459Z",
+      "finishedAt": "2026-12-22T03:10:54.662Z",
+      "method": {
+        "scope": "Isolated models with actual native house materials, canonical shader/texture enrichment and identical batching policy. This is not a full-home or physical-device performance test.",
+        "timing": "Sequential warmed balanced ABBA blocks. CPU submission, GPU elapsed timer queries and fenced wall-time proxy are separate; no inferred display FPS.",
+        "mobile": "390\u00d7844 CSS px, DPR2, touch and 4\u00d7 host CPU emulation. Host GPU; not a physical phone."
+      },
+      "profiles": [
+        {
+          "id": "desktop",
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "cpuRate": 1,
+          "mobile": false
+        },
+        {
+          "id": "mobile",
+          "width": 390,
+          "height": 844,
+          "dpr": 2,
+          "cpuRate": 4,
+          "mobile": true
+        }
+      ],
+      "options": {
+        "blocks": 2,
+        "samples": 24,
+        "warmup": 16,
+        "loops": 3
+      },
+      "environment": {
+        "platform": "linux",
+        "cpu": "13th Gen Intel(R) Core(TM) i9-13950HX",
+        "loadAverage": [
+          1.55,
+          2.64,
+          2.32
+        ],
+        "launchArgs": [
+          "--use-gl=angle",
+          "--use-angle=default",
+          "--ignore-gpu-blocklist",
+          "--enable-gpu-rasterization",
+          "--no-sandbox"
+        ],
+        "browser": "154.0.8037.0"
+      },
+      "inputs": {
+        "room-creator.html": "6763691206847e719c2f4b65561d73f63af1ff87cb8d0603b9a3ca06765ddbb8",
+        "assets/featured-surfaces.js": "de61448119b46c5dc7c331ef60b633714235894bb52ce725751694578665a2e3",
+        "assets/viewer-batch.js": "31f1fc89c5c994ec092a140aa5391f019ff21075476a4027d9a01e57d03e705d",
+        "assets/vendor/three/three.module.min.js": "f7cee3c7533449a1505cc12cb5128b89e3d4fd3d7ea62b05f9f5464a217472ee"
+      },
+      "sourceInputsSha256": null
+    },
+    {
+      "group": "repeat",
+      "file": "/tmp/ci-home-models-fix-20261222/targeted/audit.json",
+      "copy": "input-audits/repeat-0.json",
+      "sha256": "bd8b07c6b38f072cb39ad7b5745c77bbff9ce73042153fc223f2fd76d16f9a0d",
+      "generatedAt": "2026-12-22T02:50:24.225Z",
+      "finishedAt": "2026-12-22T02:53:20.743Z",
+      "method": {
+        "scope": "Isolated models with actual native house materials, canonical shader/texture enrichment and identical batching policy. This is not a full-home or physical-device performance test.",
+        "timing": "Sequential warmed balanced ABBA blocks. CPU submission, GPU elapsed timer queries and fenced wall-time proxy are separate; no inferred display FPS.",
+        "mobile": "390\u00d7844 CSS px, DPR2, touch and 4\u00d7 host CPU emulation. Host GPU; not a physical phone."
+      },
+      "profiles": [
+        {
+          "id": "desktop",
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "cpuRate": 1,
+          "mobile": false
+        },
+        {
+          "id": "mobile",
+          "width": 390,
+          "height": 844,
+          "dpr": 2,
+          "cpuRate": 4,
+          "mobile": true
+        }
+      ],
+      "options": {
+        "blocks": 4,
+        "samples": 48,
+        "warmup": 16,
+        "loops": 3
+      },
+      "environment": {
+        "platform": "linux",
+        "cpu": "13th Gen Intel(R) Core(TM) i9-13950HX",
+        "loadAverage": [
+          2.05,
+          1.77,
+          1.63
+        ],
+        "launchArgs": [
+          "--use-gl=angle",
+          "--use-angle=default",
+          "--ignore-gpu-blocklist",
+          "--enable-gpu-rasterization",
+          "--no-sandbox"
+        ],
+        "browser": "154.0.8037.0"
+      },
+      "inputs": {
+        "room-creator.html": "6763691206847e719c2f4b65561d73f63af1ff87cb8d0603b9a3ca06765ddbb8",
+        "assets/featured-surfaces.js": "de61448119b46c5dc7c331ef60b633714235894bb52ce725751694578665a2e3",
+        "assets/viewer-batch.js": "31f1fc89c5c994ec092a140aa5391f019ff21075476a4027d9a01e57d03e705d",
+        "assets/vendor/three/three.module.min.js": "f7cee3c7533449a1505cc12cb5128b89e3d4fd3d7ea62b05f9f5464a217472ee"
+      },
+      "sourceInputsSha256": null
+    },
+    {
+      "group": "repeat",
+      "file": "/tmp/ci-home-models-fix-20261222/barrel-wrap/audit.json",
+      "copy": "input-audits/repeat-1.json",
+      "sha256": "bc5b26a1a50c52908f3e198a80e9a5c4b16c7a2f25300e44e51bbb422e166b89",
+      "generatedAt": "2026-12-22T02:56:24.258Z",
+      "finishedAt": "2026-12-22T02:56:48.570Z",
+      "method": {
+        "scope": "Isolated models with actual native house materials, canonical shader/texture enrichment and identical batching policy. This is not a full-home or physical-device performance test.",
+        "timing": "Sequential warmed balanced ABBA blocks. CPU submission, GPU elapsed timer queries and fenced wall-time proxy are separate; no inferred display FPS.",
+        "mobile": "390\u00d7844 CSS px, DPR2, touch and 4\u00d7 host CPU emulation. Host GPU; not a physical phone."
+      },
+      "profiles": [
+        {
+          "id": "desktop",
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "cpuRate": 1,
+          "mobile": false
+        },
+        {
+          "id": "mobile",
+          "width": 390,
+          "height": 844,
+          "dpr": 2,
+          "cpuRate": 4,
+          "mobile": true
+        }
+      ],
+      "options": {
+        "blocks": 4,
+        "samples": 24,
+        "warmup": 16,
+        "loops": 3
+      },
+      "environment": {
+        "platform": "linux",
+        "cpu": "13th Gen Intel(R) Core(TM) i9-13950HX",
+        "loadAverage": [
+          0.77,
+          1.58,
+          1.65
+        ],
+        "launchArgs": [
+          "--use-gl=angle",
+          "--use-angle=default",
+          "--ignore-gpu-blocklist",
+          "--enable-gpu-rasterization",
+          "--no-sandbox"
+        ],
+        "browser": "154.0.8037.0"
+      },
+      "inputs": {
+        "room-creator.html": "6763691206847e719c2f4b65561d73f63af1ff87cb8d0603b9a3ca06765ddbb8",
+        "assets/featured-surfaces.js": "de61448119b46c5dc7c331ef60b633714235894bb52ce725751694578665a2e3",
+        "assets/viewer-batch.js": "31f1fc89c5c994ec092a140aa5391f019ff21075476a4027d9a01e57d03e705d",
+        "assets/vendor/three/three.module.min.js": "f7cee3c7533449a1505cc12cb5128b89e3d4fd3d7ea62b05f9f5464a217472ee"
+      },
+      "sourceInputsSha256": null
+    }
+  ],
+  "currentAuthoredSourcesSha256": {
+    "trestle-table": "5358b983bb8d130bad98b47c39ea2d7b89cccfb7519cbf13dd1c26d369cfe52e",
+    "ladderback-chair": "306270e4c79b0112ca51839785f2f81e6a9c0f2b54a23330426b6699e976fd4e",
+    "rocking-chair": "b2cb00b125d8d1f3d16bfaec0543bc5a452a6d6fb3a35ae67ca0368c4846d664",
+    "nesting-tables": "fd9b3f61c597f52565e93c04f8cb5eda7381c263daac6a150d18a1e8f504c600",
+    "round-coffee-table": "e76261e15adae0a2606d3e3191ec2184b9d971471d3cc72759440edf1166d89c",
+    "barrel-chair": "7004821963bfd9a3818d5b5dad9f600c6261920df3a399a867ea3f285e730293",
+    "bird-of-paradise": "a2ba2d51febbdbf02f670ec6c995d08b52bd9097390d86b72e5fb4f83ba289d8",
+    "sleigh-bed": "fac82503db3726ee3d9c3032ca8066b6f0517d40704a6a404321e92bdc1a52d3",
+    "mission-armchair": "72ed0dfc0e2e83e99787361ca70990e70b9db7bfb4d82a2dea64bfd27b049d65",
+    "rattan-armchair": "b6fddc9cb846c89bff1c1fe19feb6daf9676649f3263405112a560dde0d25a45",
+    "canopy-bed": "b13149dea64df524be264f82d03970f1f6b03120fdd70b675cc3a97d356370ef"
+  },
+  "authoredManifestSha256": "df4660de719c33afe105d8c6b7fc30c532b566adf6cd466f78ebbf76a14edd37",
+  "generatedManifestSha256": "15d1ed0aca7c48e844dd39e7145e5d2051f23bd59a7acf6a2f16131993871ea4",
+  "repeatSelection": "Last explicitly supplied whole-case override, never the lower/faster value"
+}

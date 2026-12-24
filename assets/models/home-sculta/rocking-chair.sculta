@@ -1,0 +1,18 @@
+# REVIEW PROTOTYPE; strict results are recorded separately. Metres, Y up; front +Z. No rocking animation.
+# Keep frame/cushion native materials and the existing floor-centred parent.
+units("m")
+def eased(w,h,d,r) = box(w,h,d) | bevel(all,r,segs=1)
+# Rocker profile in (-Z,Y), extruded across X. Floor minimum is Y=.002.
+_rocker = [(1.016*sin(-0.475+0.950*i/12),1.018-1.016*cos(-0.475+0.950*i/12)) for i in range(13)] + [(0.980*sin(0.475-0.950*i/12),1.018-0.980*cos(0.475-0.950*i/12)) for i in range(13)]
+_runners = [extrude2d(_rocker,-0.018,0.018) | rot(0,90,0) | move((2*i-1)*0.270,0,0) for i in range(2)]
+_legs = [eased(0.035,0.354,0.035,0.002) | move((2*(i%2)-1)*0.270,0.217,(2*floor(i/2)-1)*0.220) for i in range(4)]
+_seat = eased(0.600,0.050,0.550,0.004) | move(0,0.415,0)
+# Rake is a shear in depth, not a rotated box intersecting the seat or crest.
+def back(x,w,d) = extrude2d([(-d/2,-0.004),(d/2,-0.004),(d/2+0.15*0.519,0.519),(-d/2+0.15*0.519,0.519)],-w/2,w/2) | rot(0,90,0) | move(x,0.440,-0.240)
+_stiles = [back((2*i-1)*0.270,0.040,0.040) for i in range(2)]
+_spindles = [back(-0.180+0.090*i,0.020,0.020) for i in range(5)]
+_crest = eased(0.600,0.070,0.040,0.004) | move(0,0.991,-0.32265)
+_arms = [eased(0.060,0.035,0.486,0.004) | move((2*i-1)*0.300,0.700,-0.013) for i in range(2)]
+_arm_posts = [eased(0.030,0.2465,0.030,0.002) | move((2*i-1)*0.285,0.56125,0.200) for i in range(2)]
+wood = union([_seat,_crest]+_runners+_legs+_stiles+_spindles+_arms+_arm_posts) | smooth(angle=32)
+fabric_seat = box(0.500,0.050,0.460) | bevel(all,0.014,segs=2) | move(0,0.465,0.020) | smooth(angle=38)

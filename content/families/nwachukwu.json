@@ -25,14 +25,8 @@
       "colour": "chart-1",
       "archetype": "organiser",
       "companion": {
-        "name": "Gingersnap",
         "runtime": "Hermes",
         "job": "Drafts Ngozi’s replies to the hall committee and her sister from short notes.",
-        "personality": [
-          "gentle",
-          "warm",
-          "patient"
-        ],
         "voice": "v-warm-f",
         "memory": false,
         "limits": "Drafts only. Ngozi reads each draft and sends it herself."
@@ -47,14 +41,8 @@
       "colour": "chart-2",
       "archetype": "host",
       "companion": {
-        "name": "Crumpet",
         "runtime": "Hermes",
         "job": "Turns Emeka’s quick notes into short messages for the neighbours and the parish council.",
-        "personality": [
-          "steady",
-          "practical",
-          "cheerful"
-        ],
         "voice": "v-steady-m",
         "memory": false,
         "limits": "Drafts only. Emeka reads each draft and sends it himself."
@@ -245,7 +233,7 @@
         "id": "ci-hermes",
         "replaces": []
       },
-      "capability": "an agent that connects to chat apps, email and more from one self-hosted app",
+      "capability": "draft replies from notes you supply through your chosen messaging platform",
       "anchor": {
         "role": "core"
       },
@@ -253,13 +241,13 @@
         "framing": "medium"
       },
       "popup": {
-        "title": "Gingersnap says hello",
-        "body": "From the loveseat, Ngozi sends her first message to the agent she named Gingersnap. The reply comes from the Core nearby.",
+        "title": "Ngozi sends her first message",
+        "body": "From the loveseat, Ngozi sends her agent a first message. The reply comes from the Core nearby.",
         "note": "Messages pass through the chat service you choose."
       },
       "say": {
         "speaker": "ngozi",
-        "text": "Good morning, Ngozi. This is Gingersnap. Where shall we begin?"
+        "text": "Good morning, Ngozi. Where shall we begin?"
       },
       "film": true
     },
@@ -314,7 +302,7 @@
         ]
       },
       "service": "kindle",
-      "capability": "read ebooks in your browser, with text-to-speech; your library lives on your Core",
+      "capability": "read ebooks in your browser, with text-to-speech",
       "anchor": {
         "role": "toys",
         "room": "kids",
@@ -335,11 +323,12 @@
       },
       "popup": {
         "title": "Chidi hears the chapter read aloud",
-        "body": "On the rug by the toy box, Chidi settles into a chapter, and Koodo Reader reads it aloud. The family’s ebooks sit in one library on the Core.",
+        "body": "Chidi settles on the rug by the toy box. Koodo Reader reads aloud from the family’s configured Core library.",
         "chips": [
           "Koodo Reader",
           "alternative to Kindle"
-        ]
+        ],
+        "note": "Core storage needs a configured data source; sync licensing varies by installed version."
       }
     },
     {
@@ -396,7 +385,7 @@
         ]
       },
       "service": "backblaze",
-      "capability": "back up your files with encryption before they leave your Core",
+      "capability": "back up selected files with encryption to a configured local disk",
       "anchor": {
         "role": "core"
       },
@@ -406,11 +395,12 @@
       },
       "popup": {
         "title": "A backup of the family files",
-        "body": "On the first Saturday, Ngozi backs up the family files. Duplicati encrypts them on the Core before copying them to a local disk.",
+        "body": "On the first Saturday, Ngozi runs her configured Duplicati backup. Selected family folders are encrypted and copied to a local disk.",
         "chips": [
           "Duplicati",
           "alternative to Backblaze"
-        ]
+        ],
+        "note": "Backup needs selected folders, a connected disk, encryption and a saved passphrase."
       }
     },
     {
@@ -425,7 +415,7 @@
         "id": "ci-hermes",
         "replaces": []
       },
-      "capability": "an agent that connects to chat apps, email and more from one self-hosted app",
+      "capability": "draft replies from notes you supply through your chosen messaging platform",
       "anchor": {
         "role": "couch",
         "room": "living",
@@ -437,7 +427,7 @@
       },
       "popup": {
         "title": "A change to the hall booking",
-        "body": "Ngozi types three lines about the new booking. Gingersnap drafts a reply using the Core’s local model. Ngozi reads it on the loveseat and sends it herself.",
+        "body": "Ngozi types three lines about the new booking. Her agent drafts a reply on the Core’s local model. Ngozi reads it on the loveseat and sends it herself.",
         "chips": [
           "Hermes"
         ],
@@ -555,7 +545,7 @@
         "id": "ci-hermes",
         "replaces": []
       },
-      "capability": "an agent that connects to chat apps, email and more from one self-hosted app",
+      "capability": "draft replies from notes you supply through your chosen messaging platform",
       "anchor": {
         "role": "counter"
       },
@@ -565,7 +555,7 @@
       },
       "popup": {
         "title": "The bus shelter needs a bench",
-        "body": "Emeka tells Crumpet about the missing bench. Crumpet drafts a note to the parish council. Emeka reads it at the counter and sends it himself.",
+        "body": "Emeka tells his agent about the missing bench. It drafts a note to the parish council. Emeka reads it at the counter and sends it himself.",
         "chips": [
           "Hermes"
         ],
@@ -716,7 +706,7 @@
       },
       "popup": {
         "title": "An agenda for the hall committee",
-        "body": "Ngozi opens LibreOffice in her browser to draft the hall committee’s agenda. She saves the document on the Core.",
+        "body": "Ngozi drafts the hall committee’s agenda in LibreOffice in her browser. She saves it on the Core, then exports and downloads a PDF.",
         "chips": [
           "LibreOffice",
           "alternative to Microsoft Office"
@@ -753,7 +743,7 @@
       },
       "popup": {
         "title": "One file for the committee",
-        "body": "The hall booking has a new date. Ngozi puts the confirmation behind the agenda in Stirling-PDF. She sends the committee one file for the meeting.",
+        "body": "After the booking date changes, Ngozi uploads both PDFs to Stirling-PDF. She merges agenda then confirmation, downloads the file and sends it to the committee.",
         "chips": [
           "Stirling-PDF",
           "alternative to Adobe Acrobat"
@@ -826,11 +816,12 @@
       },
       "popup": {
         "title": "Who took the ripe tomatoes?",
-        "body": "Who’s been at the tomatoes? Emeka chose Frigate over Ring to record patio footage on his Core. A squirrel fills the frame.",
+        "body": "Emeka reviews patio footage in Frigate on the Core. A squirrel fills the frame by the tomatoes.",
         "chips": [
           "Frigate",
           "alternative to Ring"
-        ]
+        ],
+        "note": "Requires a compatible IP camera and configured recording storage."
       },
       "film": true
     },
@@ -864,7 +855,7 @@
       },
       "popup": {
         "title": "A job for the tallest tomatoes",
-        "body": "The tallest tomato plant leans over the deck. Emeka adds canes to his garden checklist in Jotty. Chidi finds enough string for all three plants.",
+        "body": "The tallest tomato plant leans over the patio. Emeka adds canes to his garden checklist in Jotty. Chidi finds enough string for all three plants.",
         "chips": [
           "Jotty",
           "alternative to Todoist"
@@ -892,7 +883,7 @@
     }
   ],
   "closing": {
-    "body": "Keep receipts, family photos and favourite stories on a Companion Core at home. Browse the Companion Hub store and pick your first apps.",
+    "body": "Explore Companion Core for your family’s receipts, photos and favorite stories at home.",
     "cta": {
       "label": "See Companion Core",
       "url": "https://ci.computer/core"
@@ -902,9 +893,10 @@
     "The living room has a loveseat and no TV; the only TV item is in the Bedroom. No beat says TV or screen. The media beat at the couch is PhotoPrism, told without any device screen.",
     "Ngozi's office is the loveseat and the trestle table (no desk). Her room chapter is the living room; papers, budget and the hall agenda are told at the dining table, which the house has.",
     "Chapter order is the walk: Core, Kids Corner (open to the living room, on the Core's side), back to the Core and the loveseat, kitchen, dining table by the back door, garden patio, street.",
-    "Frigate needs an IP camera the family has bought (catalog hardware caveat); the beat body says an IP camera and points it at the border, never at a person.",
-    "Duplicati beat names a local disk as the destination, never a cloud provider. Firefly III beat has the bills typed in; no bank import service or Data Importer is claimed.",
+    "Frigate needs a compatible IP camera, configured feed, recording policy and storage. Emeka reviews the patio footage; the scene does not claim automated squirrel classification.",
+    "Duplicati backs up selected mounted folders to a configured local disk with encryption enabled. Keep the passphrase. Firefly III bills are entered manually; no bank import is claimed.",
     "Hermes beats carry the chat-service note; both agents draft and the person reads and sends. No Companion Memory is mentioned or connected.",
-    "Chidi uses no agent. His two Audiobookshelf beats and his Koodo Reader beat are an adult-supervised child tour: no profile of him, no listening log. The reader beat sits on the toy box rug, with no device or screen described."
+    "Chidi uses family-selected stories with adult supervision and no agent. His apps are Audiobookshelf, Koodo Reader and mStream; no unverified promise about listening logs or profiles is made.",
+    "Koodo Reader’s Core library needs its Docker data source selected. Verify persisted uploads and the installed version’s sync license. Basic reading is separate from optional synchronization."
   ]
 }

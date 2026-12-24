@@ -1,0 +1,852 @@
+{
+  "adler": {
+    "bake": "estimated",
+    "cuts": [
+      {
+        "id": "adler-ruth",
+        "member": "ruth",
+        "name": "Ruth",
+        "archetype": "organiser",
+        "status": "ready",
+        "hook": {
+          "beat": "ruth-clients",
+          "kind": "title",
+          "text": "The bakery’s new labels",
+          "rule": "flagged"
+        },
+        "beats": [
+          "ruth-clients"
+        ],
+        "captions": [
+          "The bakery sends Ruth its label artwork. She’s switched from Google Drive to Nextcloud for client files. The originals stay on her lounge Core."
+        ],
+        "chips": [
+          "Nextcloud",
+          "alternative to Google Drive"
+        ],
+        "apps": [
+          {
+            "id": "nextcloud",
+            "replaces": [
+              "Google Drive"
+            ]
+          }
+        ],
+        "disclosures": [
+          "fictional-family",
+          "scripted-scenes",
+          "stylised-art",
+          "names-owners"
+        ],
+        "cta": {
+          "label": "See Companion Core",
+          "url": "https://ci.computer/core"
+        },
+        "aspects": [
+          "9x16",
+          "1x1",
+          "4x5",
+          "16x9"
+        ],
+        "durationS": 16.266666666666666,
+        "frames": 488,
+        "timeline": {
+          "parts": [
+            {
+              "beat": "ruth-clients",
+              "kind": "hook",
+              "at": 0,
+              "end": 12.4,
+              "narrAt": 2,
+              "narrEnd": 11.6,
+              "sentences": "3/3",
+              "tour": {
+                "from": 130.374,
+                "to": 141.072
+              }
+            }
+          ],
+          "pads": [
+            {
+              "t0": 12.4,
+              "t1": 12.75,
+              "to": "end"
+            }
+          ],
+          "end": {
+            "t0": 12.75,
+            "t1": 16.267,
+            "panelAt": 12.95
+          }
+        },
+        "notes": [],
+        "hash": "87e5fb12b8b4f9adc9f4ec21e3859871058519f99a8798a463817134fa6457a2"
+      },
+      {
+        "id": "adler-noam",
+        "member": "noam",
+        "name": "Noam",
+        "archetype": "builder",
+        "status": "ready",
+        "hook": {
+          "beat": "landing-repo",
+          "kind": "title",
+          "text": "A steering fix for the rover",
+          "rule": "flagged"
+        },
+        "beats": [
+          "landing-repo"
+        ],
+        "captions": [
+          "At his standing desk, Noam pushes the steering fix to Gitea. He keeps the rover’s code on the Core downstairs."
+        ],
+        "chips": [
+          "Gitea",
+          "alternative to GitHub"
+        ],
+        "apps": [
+          {
+            "id": "gitea",
+            "replaces": [
+              "GitHub"
+            ]
+          }
+        ],
+        "disclosures": [
+          "fictional-family",
+          "scripted-scenes",
+          "stylised-art",
+          "names-owners"
+        ],
+        "cta": {
+          "label": "See Companion Core",
+          "url": "https://ci.computer/core"
+        },
+        "aspects": [
+          "9x16",
+          "1x1",
+          "4x5",
+          "16x9"
+        ],
+        "durationS": 15,
+        "frames": 450,
+        "timeline": {
+          "parts": [
+            {
+              "beat": "landing-repo",
+              "kind": "hook",
+              "at": 0,
+              "end": 10.8,
+              "narrAt": 2,
+              "narrEnd": 10,
+              "sentences": "2/2",
+              "tour": {
+                "from": 271.543,
+                "to": 280.641
+              }
+            }
+          ],
+          "pads": [
+            {
+              "t0": 10.8,
+              "t1": 11.15,
+              "to": "end"
+            }
+          ],
+          "end": {
+            "t0": 11.15,
+            "t1": 15,
+            "panelAt": 11.35
+          }
+        },
+        "notes": [],
+        "hash": "82bd2691d41c96b20ea2f5d37dab780bbcdee9fa70b3824df2f7cf4201e4d9bc"
+      }
+    ]
+  },
+  "banerjee": {
+    "bake": "estimated",
+    "cuts": [
+      {
+        "id": "banerjee-ananya",
+        "member": "ananya",
+        "name": "Ananya",
+        "archetype": "organiser",
+        "status": "ready",
+        "hook": {
+          "beat": "living-board",
+          "kind": "title",
+          "text": "Ananya moves the strap to prototype",
+          "rule": "flagged"
+        },
+        "beats": [
+          "living-board"
+        ],
+        "captions": [
+          "A client approves a leather strap, so Ananya moves its card to prototype on the studio’s Planka board. The cards stay on the Core."
+        ],
+        "chips": [
+          "Planka",
+          "alternative to Trello"
+        ],
+        "apps": [
+          {
+            "id": "planka",
+            "replaces": [
+              "Trello"
+            ]
+          }
+        ],
+        "disclosures": [
+          "fictional-family",
+          "scripted-scenes",
+          "stylised-art",
+          "names-owners"
+        ],
+        "cta": {
+          "label": "See Companion Core",
+          "url": "https://ci.computer/core"
+        },
+        "aspects": [
+          "9x16",
+          "1x1",
+          "4x5",
+          "16x9"
+        ],
+        "durationS": 16.266666666666666,
+        "frames": 488,
+        "timeline": {
+          "parts": [
+            {
+              "beat": "living-board",
+              "kind": "hook",
+              "at": 0,
+              "end": 12.4,
+              "narrAt": 2,
+              "narrEnd": 11.6,
+              "sentences": "2/2",
+              "tour": {
+                "from": 185.842,
+                "to": 196.54
+              }
+            }
+          ],
+          "pads": [
+            {
+              "t0": 12.4,
+              "t1": 12.75,
+              "to": "end"
+            }
+          ],
+          "end": {
+            "t0": 12.75,
+            "t1": 16.267,
+            "panelAt": 12.95
+          }
+        },
+        "notes": [],
+        "hash": "e54bec923ce3db27917c8c26256fd346f16a140837063502fd7eeb98f3d94f8b"
+      },
+      {
+        "id": "banerjee-rohan",
+        "member": "rohan",
+        "name": "Rohan",
+        "archetype": "builder",
+        "status": "ready",
+        "hook": {
+          "beat": "study-tag",
+          "kind": "title",
+          "text": "A release for the rain gauge",
+          "rule": "flagged"
+        },
+        "beats": [
+          "study-tag"
+        ],
+        "captions": [
+          "At his desk by the stairs, Rohan tags the release of his rain-gauge app. Forgejo keeps the code on the Core."
+        ],
+        "chips": [
+          "Forgejo",
+          "alternative to GitHub"
+        ],
+        "apps": [
+          {
+            "id": "forgejo",
+            "replaces": [
+              "GitHub"
+            ]
+          }
+        ],
+        "disclosures": [
+          "fictional-family",
+          "scripted-scenes",
+          "stylised-art",
+          "names-owners"
+        ],
+        "cta": {
+          "label": "See Companion Core",
+          "url": "https://ci.computer/core"
+        },
+        "aspects": [
+          "9x16",
+          "1x1",
+          "4x5",
+          "16x9"
+        ],
+        "durationS": 15.066666666666666,
+        "frames": 452,
+        "timeline": {
+          "parts": [
+            {
+              "beat": "study-tag",
+              "kind": "hook",
+              "at": 0,
+              "end": 11.2,
+              "narrAt": 2,
+              "narrEnd": 10.4,
+              "sentences": "2/2",
+              "tour": {
+                "from": 62.208,
+                "to": 71.706
+              }
+            }
+          ],
+          "pads": [
+            {
+              "t0": 11.2,
+              "t1": 11.55,
+              "to": "end"
+            }
+          ],
+          "end": {
+            "t0": 11.55,
+            "t1": 15.067,
+            "panelAt": 11.75
+          }
+        },
+        "notes": [],
+        "hash": "1e9534f94ccfa56af5a9ca0e6d0a55bb62ed54ac9860da9cf544ad273f14da63"
+      }
+    ]
+  },
+  "jankowski": {
+    "bake": "estimated",
+    "cuts": [
+      {
+        "id": "jankowski-agnieszka",
+        "member": "agnieszka",
+        "name": "Agnieszka",
+        "archetype": "organiser",
+        "status": "ready",
+        "hook": {
+          "beat": "desk-payroll",
+          "kind": "title",
+          "text": "Agnieszka files the payroll report",
+          "rule": "flagged"
+        },
+        "beats": [
+          "desk-payroll",
+          "desk-deal"
+        ],
+        "captions": [
+          "Agnieszka used Google Drive for payroll. Upstairs, she saves this month’s report in Nextcloud on the Core downstairs.",
+          "The boatyard has signed its letter. Truffle opens the deal in Twenty on the Core."
+        ],
+        "chips": [
+          "Nextcloud",
+          "alternative to Google Drive"
+        ],
+        "apps": [
+          {
+            "id": "nextcloud",
+            "replaces": [
+              "Google Drive"
+            ]
+          },
+          {
+            "id": "twenty",
+            "replaces": [
+              "Salesforce"
+            ]
+          }
+        ],
+        "disclosures": [
+          "fictional-family",
+          "scripted-scenes",
+          "stylised-art",
+          "names-owners",
+          "attribution-agents"
+        ],
+        "cta": {
+          "label": "See Companion Core",
+          "url": "https://ci.computer/core"
+        },
+        "aspects": [
+          "9x16",
+          "1x1",
+          "4x5",
+          "16x9"
+        ],
+        "durationS": 21.6,
+        "frames": 648,
+        "timeline": {
+          "parts": [
+            {
+              "beat": "desk-payroll",
+              "kind": "hook",
+              "at": 0,
+              "end": 10,
+              "narrAt": 2,
+              "narrEnd": 9.2,
+              "sentences": "2/2",
+              "tour": {
+                "from": 206.612,
+                "to": 214.66
+              }
+            },
+            {
+              "beat": "desk-deal",
+              "kind": "extend",
+              "at": 10.35,
+              "end": 17.75,
+              "narrAt": 10.95,
+              "narrEnd": 16.95,
+              "sentences": "2/3",
+              "tour": {
+                "from": 216.962,
+                "to": 224.362
+              }
+            }
+          ],
+          "pads": [
+            {
+              "t0": 10,
+              "t1": 10.35,
+              "to": 1
+            },
+            {
+              "t0": 17.75,
+              "t1": 18.1,
+              "to": "end"
+            }
+          ],
+          "end": {
+            "t0": 18.1,
+            "t1": 21.6,
+            "panelAt": 18.3
+          }
+        },
+        "notes": [
+          "desk-payroll alone is under 15 s: the cut goes on to desk-deal (2 of 3 sentences)"
+        ],
+        "hash": "23b1082260931eea849a6e799346de14addb673c2de2f6b5c08cd1cc7a468daa"
+      },
+      {
+        "id": "jankowski-tomasz",
+        "member": "tomasz",
+        "name": "Tomasz",
+        "archetype": "builder",
+        "status": "ready",
+        "hook": {
+          "beat": "table-repo",
+          "kind": "title",
+          "text": "A branch for the sensor settings",
+          "rule": "flagged"
+        },
+        "beats": [
+          "table-repo"
+        ],
+        "captions": [
+          "At the octagonal table, Tomasz saves a client’s sensor settings in a separate Forgejo branch. He can review earlier versions on the Core."
+        ],
+        "chips": [
+          "Forgejo",
+          "alternative to GitHub"
+        ],
+        "apps": [
+          {
+            "id": "forgejo",
+            "replaces": [
+              "GitHub"
+            ]
+          }
+        ],
+        "disclosures": [
+          "fictional-family",
+          "scripted-scenes",
+          "stylised-art",
+          "names-owners"
+        ],
+        "cta": {
+          "label": "See Companion Core",
+          "url": "https://ci.computer/core"
+        },
+        "aspects": [
+          "9x16",
+          "1x1",
+          "4x5",
+          "16x9"
+        ],
+        "durationS": 15.866666666666667,
+        "frames": 476,
+        "timeline": {
+          "parts": [
+            {
+              "beat": "table-repo",
+              "kind": "hook",
+              "at": 0,
+              "end": 12,
+              "narrAt": 2,
+              "narrEnd": 11.2,
+              "sentences": "2/2",
+              "tour": {
+                "from": 79.722,
+                "to": 90.02
+              }
+            }
+          ],
+          "pads": [
+            {
+              "t0": 12,
+              "t1": 12.35,
+              "to": "end"
+            }
+          ],
+          "end": {
+            "t0": 12.35,
+            "t1": 15.867,
+            "panelAt": 12.55
+          }
+        },
+        "notes": [],
+        "hash": "2e78362334af4c347f100a999cc00959fa6cfc1e1c3f3a7e95d9a1648ea5dd2e"
+      }
+    ]
+  },
+  "tuala": {
+    "bake": "estimated",
+    "cuts": [
+      {
+        "id": "tuala-malia",
+        "member": "malia",
+        "name": "Malia",
+        "archetype": "maker",
+        "status": "ready",
+        "hook": {
+          "beat": "kitchen-stock",
+          "kind": "title",
+          "text": "Jasmine tea for the next shop",
+          "rule": "flagged"
+        },
+        "beats": [
+          "kitchen-stock"
+        ],
+        "captions": [
+          "At the counter, Malia checks how much jasmine tea is left. She updates the pantry count in Grocy and adds tea to the shopping list."
+        ],
+        "chips": [
+          "Grocy",
+          "alternative to AnyList"
+        ],
+        "apps": [
+          {
+            "id": "grocy",
+            "replaces": [
+              "AnyList"
+            ]
+          }
+        ],
+        "disclosures": [
+          "fictional-family",
+          "scripted-scenes",
+          "stylised-art",
+          "names-owners"
+        ],
+        "cta": {
+          "label": "See Companion Core",
+          "url": "https://ci.computer/core"
+        },
+        "aspects": [
+          "9x16",
+          "1x1",
+          "4x5",
+          "16x9"
+        ],
+        "durationS": 16.666666666666668,
+        "frames": 500,
+        "timeline": {
+          "parts": [
+            {
+              "beat": "kitchen-stock",
+              "kind": "hook",
+              "at": 0,
+              "end": 12.8,
+              "narrAt": 2,
+              "narrEnd": 12,
+              "sentences": "2/2",
+              "tour": {
+                "from": 170.634,
+                "to": 181.732
+              }
+            }
+          ],
+          "pads": [
+            {
+              "t0": 12.8,
+              "t1": 13.15,
+              "to": "end"
+            }
+          ],
+          "end": {
+            "t0": 13.15,
+            "t1": 16.667,
+            "panelAt": 13.35
+          }
+        },
+        "notes": [],
+        "hash": "f0fe0fdf1bcffb839dc2b85c6fc2a81bc88985690698c69f445e931b90ef12f7"
+      },
+      {
+        "id": "tuala-sione",
+        "member": "sione",
+        "name": "Sione",
+        "archetype": "builder",
+        "status": "ready",
+        "hook": {
+          "beat": "study-site",
+          "kind": "title",
+          "text": "New pages for a cheesemaker",
+          "rule": "flagged"
+        },
+        "beats": [
+          "study-site"
+        ],
+        "captions": [
+          "A cheesemaker needs new pages by Friday. Sione used to build them in Squarespace. Now WordPress keeps drafts and pictures together on his Core."
+        ],
+        "chips": [
+          "WordPress",
+          "alternative to Squarespace"
+        ],
+        "apps": [
+          {
+            "id": "wordpress",
+            "replaces": [
+              "Squarespace"
+            ]
+          }
+        ],
+        "disclosures": [
+          "fictional-family",
+          "scripted-scenes",
+          "stylised-art",
+          "names-owners"
+        ],
+        "cta": {
+          "label": "See Companion Core",
+          "url": "https://ci.computer/core"
+        },
+        "aspects": [
+          "9x16",
+          "1x1",
+          "4x5",
+          "16x9"
+        ],
+        "durationS": 16.266666666666666,
+        "frames": 488,
+        "timeline": {
+          "parts": [
+            {
+              "beat": "study-site",
+              "kind": "hook",
+              "at": 0,
+              "end": 12.4,
+              "narrAt": 2,
+              "narrEnd": 11.6,
+              "sentences": "3/3",
+              "tour": {
+                "from": 66.281,
+                "to": 76.979
+              }
+            }
+          ],
+          "pads": [
+            {
+              "t0": 12.4,
+              "t1": 12.75,
+              "to": "end"
+            }
+          ],
+          "end": {
+            "t0": 12.75,
+            "t1": 16.267,
+            "panelAt": 12.95
+          }
+        },
+        "notes": [],
+        "hash": "dc25cf6ae2260f5e46e432216789256dde5f510e8f00b6d4a8fc7c7457936516"
+      }
+    ]
+  },
+  "gill": {
+    "bake": "estimated",
+    "cuts": [
+      {
+        "id": "gill-harpreet",
+        "member": "harpreet",
+        "name": "Harpreet",
+        "archetype": "host",
+        "status": "ready",
+        "hook": {
+          "beat": "kitchen-list",
+          "kind": "title",
+          "text": "Mint for lunch with friends",
+          "rule": "flagged"
+        },
+        "beats": [
+          "kitchen-list"
+        ],
+        "captions": [
+          "Eight friends are coming for Sunday lunch. Harpreet starts a KitchenOwl shopping list at the breakfast bar. Jaswinder adds mint."
+        ],
+        "chips": [
+          "KitchenOwl"
+        ],
+        "apps": [
+          {
+            "id": "kitchenowl",
+            "replaces": []
+          }
+        ],
+        "disclosures": [
+          "fictional-family",
+          "scripted-scenes",
+          "stylised-art"
+        ],
+        "cta": {
+          "label": "See Companion Core",
+          "url": "https://ci.computer/core"
+        },
+        "aspects": [
+          "9x16",
+          "1x1",
+          "4x5",
+          "16x9"
+        ],
+        "durationS": 15,
+        "frames": 450,
+        "timeline": {
+          "parts": [
+            {
+              "beat": "kitchen-list",
+              "kind": "hook",
+              "at": 0,
+              "end": 10.8,
+              "narrAt": 2,
+              "narrEnd": 10,
+              "sentences": "3/3",
+              "tour": {
+                "from": 212.912,
+                "to": 222.01
+              }
+            }
+          ],
+          "pads": [
+            {
+              "t0": 10.8,
+              "t1": 11.15,
+              "to": "end"
+            }
+          ],
+          "end": {
+            "t0": 11.15,
+            "t1": 15,
+            "panelAt": 11.35
+          }
+        },
+        "notes": [],
+        "hash": "1d39da4ebb85424faf294dc07ab96e1f83ca0dd49367378f32042080a57c1203"
+      },
+      {
+        "id": "gill-jaswinder",
+        "member": "jaswinder",
+        "name": "Jaswinder",
+        "archetype": "organiser",
+        "status": "ready",
+        "hook": {
+          "beat": "reading-vault",
+          "kind": "title",
+          "text": "A sign-in for the plumber’s site",
+          "rule": "flagged"
+        },
+        "beats": [
+          "reading-vault"
+        ],
+        "captions": [
+          "Jaswinder saves their sign-in for the plumber’s website in VaultWarden on the Core. Harpreet finds it through the Bitwarden apps on his phone."
+        ],
+        "chips": [
+          "VaultWarden",
+          "alternative to LastPass"
+        ],
+        "apps": [
+          {
+            "id": "vaultwarden",
+            "replaces": [
+              "LastPass"
+            ]
+          }
+        ],
+        "disclosures": [
+          "fictional-family",
+          "scripted-scenes",
+          "stylised-art",
+          "names-owners"
+        ],
+        "cta": {
+          "label": "See Companion Core",
+          "url": "https://ci.computer/core"
+        },
+        "aspects": [
+          "9x16",
+          "1x1",
+          "4x5",
+          "16x9"
+        ],
+        "durationS": 15.866666666666667,
+        "frames": 476,
+        "timeline": {
+          "parts": [
+            {
+              "beat": "reading-vault",
+              "kind": "hook",
+              "at": 0,
+              "end": 12,
+              "narrAt": 2,
+              "narrEnd": 11.2,
+              "sentences": "2/2",
+              "tour": {
+                "from": 159.8,
+                "to": 170.098
+              }
+            }
+          ],
+          "pads": [
+            {
+              "t0": 12,
+              "t1": 12.35,
+              "to": "end"
+            }
+          ],
+          "end": {
+            "t0": 12.35,
+            "t1": 15.867,
+            "panelAt": 12.55
+          }
+        },
+        "notes": [],
+        "hash": "2d1beab3a421f41be3b0cbb756f04e75b98ded1383473eb606c5c9a4916ac61b"
+      }
+    ]
+  }
+}

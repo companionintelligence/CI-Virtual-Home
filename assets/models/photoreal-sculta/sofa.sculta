@@ -1,0 +1,25 @@
+# Track-arm sofa: a rounded frame, plump box cushions with piped edges, turned legs. +Z up, front = -Y. Metres.
+# W, D and N (seats) are set for each size by scripts/photoreal/cook-models.mts, right after units().
+units("m")
+# ---- soft goods: a cushion is a loft of rounded-rectangle rings that swells toward its middle. UB: a boxy unit ring; UR: a rounder one
+def sp(v, e) = v/(abs(v)+0.000000001)*pow(abs(v)+0.000000001, 2/e)
+UB = [(sp(cos(2*pi*(i+.5)/56), 12)/2, sp(sin(2*pi*(i+.5)/56), 12)/2, cos(2*pi*(i+.5)/56)/2, sin(2*pi*(i+.5)/56)/2) for i in range(56)]
+UR = [(sp(cos(2*pi*(i+.5)/56), 6)/2, sp(sin(2*pi*(i+.5)/56), 6)/2, cos(2*pi*(i+.5)/56)/2, sin(2*pi*(i+.5)/56)/2) for i in range(56)]
+# rings from the underside to the crown: (scale of the ring, height as a share of h/2, share of the crown, how boxy the ring is)
+RG = [(.06,-1,-.4,0),(.36,-1,-.36,.08),(.66,-1,-.24,.35),(.88,-1,-.08,.75),(1,-1,0,1),(1.45,-.86,0,1),(1.75,-.60,0,1),(2,0,0,1),(1.75,.60,0,1),(1.45,.86,0,1),(1,1,0,1),(.95,1,.10,.88),(.84,1,.29,.62),(.68,1,.54,.34),(.48,1,.77,.13),(.26,1,.93,.03),(.05,1,1,0)]
+# a ring under 1 is part of the top or bottom panel; from 1 to 2 it turns the edge of radius r
+def cush(U, w, d, h, crown, r) = loft([(z*h/2+c*crown, [((x*b+ox*(1-b))*(min(q,1)*(w-2*r)+max(q-1,0)*2*r), (y*b+oy*(1-b))*(min(q,1)*(d-2*r)+max(q-1,0)*2*r)) for (x,y,ox,oy) in U]) for (q,z,c,b) in RG])
+def welt(U, w, d, z) = sweep([(.0055*cos(k*pi/3), .0055*sin(k*pi/3)) for k in range(6)], [(x*w, y*d, z) for (x,y,ox,oy) in U], closed=true)
+A = .175
+IW = W - 2*A
+CW = IW/N - .006
+SEATS = [(i-(N-1)/2)*(IW/N) for i in range(N)]
+_arm = cush(UB, A, D-.01, .50, .016, .035)
+frame = union([box(W-.03, D-.05, .20, z0=.105) | bevel(all, .022, segs=3), cush(UB, IW+.05, .20, .52, .012, .035) | move(0, D/2-.105, .53), _arm | move(W/2-A/2, 0, .36), _arm | move(A/2-W/2, 0, .36)]) | smooth(angle=50)
+_seat = cush(UB, CW, D-.225, .150, .030, .032)
+seat = union([_seat | move(x, -.082, .388) for x in SEATS]) | smooth(angle=60)
+_welt = union([welt(UB, CW-.028, D-.253, .064), welt(UB, CW-.028, D-.253, -.064)])
+seat_welt = union([_welt | move(x, -.082, .388) for x in SEATS]) | smooth(angle=60)
+_back = cush(UR, CW, .40, .150, .050, .045) | rot(78,0,0)
+back = union([_back | move(x, D/2-.265, .665) for x in SEATS]) | smooth(angle=60)
+wood = union([cone(.016, .024, .11, segs=20, at=(sx*(W/2-.075), sy*(D/2-.075), .055)) for (sx,sy) in [(-1,-1),(1,-1),(-1,1),(1,1)]]) | smooth(angle=40)

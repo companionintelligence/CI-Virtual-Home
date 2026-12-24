@@ -1,0 +1,148 @@
+[
+  {
+    "family": "adler",
+    "surname": "Adler",
+    "home": "Sunny Home",
+    "stops": 24,
+    "stopVerdicts": {
+      "Keep": 19,
+      "Revise": 3,
+      "Verify": 2
+    },
+    "sceneScripts": 10,
+    "sceneScriptVerdicts": {
+      "Keep": 6,
+      "Revise": 2,
+      "Verify": 2
+    },
+    "characterAds": 2,
+    "findings": 5,
+    "headline": "A design agency, a rover in progress and one Companion Core.",
+    "overview": "A credible couple balances Ruth’s small design agency with Noam’s robotics work and weekend rover. The bakery brief, client records and delay note form a useful business thread; the rover notebook, Git repository, parts order and wiring pictures fit Noam’s interests. Keep the many sound tasks and actual locations. Five targeted findings address digital personas, the configured n8n folder action, inherited blanket data-locality wording, Pi-hole’s published DNS route and the closing invitation. Reviewed all 24 stops, ten exact derived cuts, both character ads and the eight-beat film independently of capture labels.",
+    "nextUpdate": [
+      "Apply adler-01 to both companion objects, all three named-agent stops, self-introduction and hidden notes. Preserve operational fields, attribution and the legacy landing-lupin ID.",
+      "Clarify the configured n8n brief-to-folder operation and trigger/rule under adler-02, and replace the inherited broad data-residence capability under adler-03. Keep both apps and Noam helping Ruth.",
+      "Add a concise compatible-DNS-route qualification under adler-04. Leave the actual Hub/router/client route as Verify rather than attempting configuration during editorial work.",
+      "Align the closing invitation to the unchanged Core hardware CTA under adler-05. Preserve warm named setup/outro participants.",
+      "Retain sound tasks without new setup tutorials: owned music, CRM records, supplied client files, manual PDF merge, household shopping, checked receipt totals, calendar sync, notebook/model question, Git push, reviewed order, vector logo and garden/photo records.",
+      "After authorized text edits, parent can regenerate the ten derived plans, both ads and film timing, preserving exact notes/chips and existing paths/controls. No new audiovisual master or running app session is established by those plans."
+    ]
+  },
+  {
+    "family": "banerjee",
+    "surname": "Banerjee",
+    "home": "The Palms",
+    "stops": 23,
+    "stopVerdicts": {
+      "Keep": 15,
+      "Revise": 4,
+      "Verify": 4
+    },
+    "sceneScripts": 10,
+    "sceneScriptVerdicts": {
+      "Keep": 6,
+      "Revise": 2,
+      "Verify": 2
+    },
+    "characterAds": 2,
+    "findings": 7,
+    "headline": "A product design studio and an indie app share one Companion Core.",
+    "overview": "Reviewed all 23 authored stops, both partners' jobs/limits, capabilities, dialogue, author notes and closing; all ten exact derived scene scripts, both current character ads and the eight-part film selection. The design-studio and indie-development tasks fit the cast, and the visible desk/laptop, piano, TV, coffee maker, glass table, laundry, pool and planted court support the story. Required copy fixes are personal agent identity removal, the missing Immich startup note and closing/CTA alignment. Model routes, calendar clients, Logseq persistence and tldraw deployment licensing remain specific Verify questions, not established product failures.",
+    "nextUpdate": [
+      "Remove both personal agent identities/personality arrays and all prose/self-naming references, preserving human/product names, operational settings, attribution IDs and warm setup.",
+      "Scope model-location assertions and have Ananya check the draft requirements against her supplied brief. Preserve Rohan's fixes/review/manual paste and Ananya's request check/manual send.",
+      "Establish the existing shared calendar's connected phone clients; keep the Planning and Baikal changes separate.",
+      "Remove or verify the Logseq journal's Core-storage claim. Keep the observation and app without adding a storage service or unsupported sync.",
+      "Retain the whiteboard task while checking deployment licensing; avoid blanket free-use promises.",
+      "Add the short Immich startup note in source and align closing.body with the existing Core CTA. Parent can regenerate all ten cuts, two ads and the film/timing from approved copy.",
+      "Keep the supported desk, piano, TV, coffee, laundry and garden moments. No source, app, pose, scene, control, capture or generated manifest was changed by this audit."
+    ]
+  },
+  {
+    "family": "jankowski",
+    "surname": "Jankowski",
+    "home": "New Eco House",
+    "stops": 23,
+    "stopVerdicts": {
+      "Keep": 14,
+      "Revise": 5,
+      "Verify": 4
+    },
+    "sceneScripts": 10,
+    "sceneScriptVerdicts": {
+      "Keep": 4,
+      "Verify": 3,
+      "Revise": 3
+    },
+    "characterAds": 2,
+    "findings": 8,
+    "headline": "A bookkeeper, a device consultant and one Companion Core by the sea.",
+    "overview": "Reviewed all 23 authored stops, both adult profiles and complete agent jobs/limits, capabilities, dialogue, eight author notes and closing; all ten exact derived scene plans, two character ads and the eight-beat film selection. Agnieszka's bookkeeping/HR work and Tomasz's IoT consulting motivate the business tools, with shared chores, food and music providing ordinary loving household life. Both contact sheets and selected full frames support the locations. Main copy work removes digital personas, aligns the browser agent's job with approval limits, scopes local-model and ebook-storage claims, distinguishes camera zones from recording filters, clarifies configured report collection and billing ownership, and fixes the closing destination. Untested household setup is not treated as product failure.",
+    "nextUpdate": [
+      "Remove both digital identities/personality fields and every named-agent prose reference, retaining human/product names, operational runtime/voice/memory and all stable IDs.",
+      "Align the OpenClaw job with proposed changes plus Agnieszka's approval; retain Tomasz's supplied handover notes and manual read/send. Preserve those boundaries when shortening the actual two-part payroll/CRM cut.",
+      "Scope configured local inference, Koodo Docker data-source storage, Activepieces report inputs and Frigate required-zone review rules. Keep actual models, app sessions, file routes, compatible sensors and recordings under Verify rather than adding services or tutorials.",
+      "Clarify the service invoice's business ownership under jankowski-07 and align the closing under jankowski-08. Preserve sound monetr budget allocation, local visitor signing, repository history and separate household examples.",
+      "Keep all scenes, apps, chip contracts, controls and film flags. Parent regeneration should carry approved text/notes into ten scene plans, both character ads and film timing; screenshots and ready labels do not certify app operation or audiovisual masters."
+    ]
+  },
+  {
+    "family": "tuala",
+    "surname": "Tuala",
+    "home": "Flowery Cottage",
+    "stops": 22,
+    "stopVerdicts": {
+      "Keep": 12,
+      "Revise": 8,
+      "Verify": 2
+    },
+    "sceneScripts": 10,
+    "sceneScriptVerdicts": {
+      "Keep": 4,
+      "Revise": 4,
+      "Verify": 2
+    },
+    "characterAds": 2,
+    "findings": 7,
+    "headline": "Two people, one Companion Core, and a cottage full of drawings.",
+    "overview": "The cottage story fits Malia's botanical illustration and Sione's web development, with warm shared setup, household routines and support for the print business. The actual desk, fireplace, sofa, farmhouse table, sunroom easel/bistro table and garden beds support the settings. Preserve all apps, scenes and interactions. Remove digital personas, make the model and drawing handoffs concrete, scope the email workflow's data claim, correct internal evidence assurances and align the closing with its Core button. Unproved provider, controller, storage and notification configuration remains Verify.",
+    "nextUpdate": [
+      "Make a later copy-only pass for tuala-01 through tuala-07, preserving cast, jobs/archetypes, house/slug, app/service/with metadata, IDs, attribution/approval, spatial values, film flags, controls and CTA.",
+      "Remove agent names and personality fields from profiles, titles, narration, dialogue and author notes while retaining bounded operational jobs, voice/runtime/memory and human checks. Legacy beat IDs remain stable.",
+      "Make model inputs/checks and the digitised-drawing save/export handoff concrete. Keep model selection and drawing persistence under Verify rather than adding integrations or storage services.",
+      "Scope the n8n capability to hosted workflows and its email input/output to configured connections. Preserve Sione's source-order check and avoid an implied storefront integration.",
+      "Keep dashboard layout as a manual design task and qualify live controller/light entities. Verify Wallos reminder delivery and Joplin client configuration separately; do not turn every ordinary action into a tutorial.",
+      "Correct internal QA/garden notes and align the closing with Core. The parent owns regenerated scripts, ads, timing, bakes, Desktop material and audiovisual review."
+    ]
+  },
+  {
+    "family": "gill",
+    "surname": "Gill",
+    "home": "Valley-View Villa",
+    "stops": 24,
+    "stopVerdicts": {
+      "Keep": 14,
+      "Revise": 3,
+      "Verify": 7
+    },
+    "sceneScripts": 10,
+    "sceneScriptVerdicts": {
+      "Verify": 5,
+      "Keep": 4,
+      "Revise": 1
+    },
+    "characterAds": 2,
+    "findings": 9,
+    "headline": "A retired couple, one Companion Core, and a table that fills most weekends.",
+    "overview": "The 24-stop tour gives Harpreet a coherent hosting/cooking routine and Jaswinder distinct paperwork, planning and travel-history tasks, with affectionate shared participation. Most premises and room choices fit. Copy should remove agent identities, clarify uploaded/searchable scans and document tagging, make shared-vault and calendar handoffs explicit, scope device/media prerequisites, align the closing with its Core CTA and correct stale author notes. Unverified household configuration remains Verify. Narrated people, handheld devices, rain, calendars and personal papers need not all be rendered.",
+    "nextUpdate": [
+      "Apply gill-01 throughout companion metadata and all greeting/task prose, retaining functional jobs/limits, human names and stable legacy IDs. Keep real food/spice references and the existing affectionate family participation.",
+      "Scope scan import, indexing/search and checked document tags (gill-02/-03) without saying current Immich cannot perform OCR or requiring a new scanner prop.",
+      "Make intentional vault sharing/client access and manual calendar entry explicit (gill-04/-05), with concise notes for configured clients. Add no account-sharing shortcut, new app metadata, invitation or email workflow.",
+      "Scope the compatible network bulb and media/client boundaries (gill-06/-09) without inventing bridges, rendered controls, outside subscriptions or energy savings.",
+      "Align the closing with its protected Core button (gill-07) and correct the internal bench/Garden Room mappings, disclosure placement and media-status note (gill-08). Preserve the sound narrated bench scene and existing anchor.",
+      "Retain the manual address lookup, independent planning, bookkeeping rule, recipe writing, garden records and historical flight entries. Avoid new cultural biographies, age stereotypes, commercial roles or clinical claims.",
+      "Parent should regenerate all ten exact scene plans, both actual character ads and selected film timing after approved copy. Preserve apps, service chips, scenes, control structures, spatial paths and existing disclosures; no audiovisual approval is inferred from this review."
+    ]
+  }
+]

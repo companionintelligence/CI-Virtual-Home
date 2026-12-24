@@ -25,17 +25,11 @@
       "colour": "chart-1",
       "archetype": "organiser",
       "companion": {
-        "name": "Truffle",
         "runtime": "OpenClaw",
-        "job": "Opens Twenty in its own browser and moves the deals Agnieszka names.",
-        "personality": [
-          "brisk",
-          "careful",
-          "tidy"
-        ],
+        "job": "Opens the Twenty deals Agnieszka names and prepares proposed stage changes.",
         "voice": "v-clear-f",
         "memory": false,
-        "limits": "Prepares entries only. Agnieszka checks every field before it stands."
+        "limits": "Prepares changes only. Agnieszka checks and approves every field before saving."
       }
     },
     {
@@ -47,14 +41,8 @@
       "colour": "chart-2",
       "archetype": "builder",
       "companion": {
-        "name": "Gadget",
         "runtime": "Hermes",
-        "job": "Drafts the handover notes Tomasz sends to clients after an install.",
-        "personality": [
-          "curious",
-          "bright",
-          "gentle"
-        ],
+        "job": "Drafts client handovers from installation notes Tomasz supplies.",
         "voice": "v-light-m",
         "memory": false,
         "limits": "Drafts only. Tomasz reads every note and sends it himself."
@@ -249,12 +237,12 @@
         "framing": "medium"
       },
       "popup": {
-        "title": "Truffle says hello",
-        "body": "Agnieszka greets the agent she named Truffle. Truffle answers from the Core on its shelf."
+        "title": "Agnieszka sends a first message",
+        "body": "At the sunroom shelf, Agnieszka sends her first message. The agent replies from the Core."
       },
       "say": {
         "speaker": "agnieszka",
-        "text": "Good morning, Agnieszka. Truffle here. Which client first?"
+        "text": "Good morning, Agnieszka. Which client comes first?"
       },
       "film": true
     },
@@ -271,7 +259,7 @@
         ]
       },
       "service": "kindle",
-      "capability": "read ebooks in your browser, with notes and highlights; your library lives on your Core",
+      "capability": "read ebooks with notes and highlights, using a configured library data source",
       "anchor": {
         "role": "couch",
         "room": "living",
@@ -290,11 +278,12 @@
       },
       "popup": {
         "title": "Agnieszka picks up where she stopped",
-        "body": "After lunch, Agnieszka stretches along the sectional with a thick biography from the family’s ebook library. Koodo Reader keeps her place and her margin notes on the Core.",
+        "body": "After lunch, Agnieszka settles on the sectional with a biography in Koodo Reader. Her configured library keeps her place and margin notes on the Core.",
         "chips": [
           "Koodo Reader",
           "alternative to Kindle"
-        ]
+        ],
+        "note": "On-Core reading data uses the reader’s configured Docker data source."
       }
     },
     {
@@ -352,7 +341,7 @@
       "with": [
         "jupyterlab"
       ],
-      "capability": "a chat interface wired to the local model on your Core",
+      "capability": "a chat interface using the local model selected in settings",
       "anchor": {
         "role": "dining-table",
         "room": "living",
@@ -370,11 +359,12 @@
       },
       "popup": {
         "title": "Where are the missing readings?",
-        "body": "In JupyterLab, Tomasz sorts a client’s sensor readings. He asks about the gaps through Open WebUI. By default, the question stays on the Core.",
+        "body": "Tomasz sorts readings in JupyterLab, then pastes a selected summary into Open WebUI. He checks its explanation of the gaps against the notebook.",
         "chips": [
           "Open WebUI",
           "alternative to ChatGPT"
-        ]
+        ],
+        "note": "The summary stays local when the selected model and enabled tools run locally."
       }
     },
     {
@@ -389,7 +379,7 @@
         "id": "ci-hermes",
         "replaces": []
       },
-      "capability": "an agent that talks to you through the messaging platform you pick",
+      "capability": "an agent that drafts handovers from notes sent through your chosen messaging platform",
       "anchor": {
         "role": "dining-table",
         "room": "living",
@@ -407,7 +397,7 @@
       },
       "popup": {
         "title": "A handover for the client",
-        "body": "Tomasz sends Gadget his installation notes. Gadget drafts a handover using the Core’s local model. Tomasz reads it and sends it to the client himself.",
+        "body": "Tomasz supplies the agent with installation notes for a handover draft. He checks it, then sends it to the client himself.",
         "chips": [
           "Hermes"
         ],
@@ -477,7 +467,7 @@
       },
       "popup": {
         "title": "The oldest mackerel goes first",
-        "body": "A neighbour’s boat lands more mackerel than the street can eat. Agnieszka dates the spare bags in HomeHub’s expiry tracker on the Core, so the oldest gets cooked first.",
+        "body": "A neighbor’s boat lands more mackerel than the street can eat. Agnieszka dates the spare bags in HomeHub’s expiry tracker on the Core, so the oldest gets cooked first.",
         "chips": [
           "HomeHub",
           "alternative to Cozi"
@@ -513,7 +503,8 @@
         "chips": [
           "Home Assistant",
           "alternative to Google Home"
-        ]
+        ],
+        "note": "Readings need compatible Wi-Fi sensors configured in Home Assistant."
       },
       "film": true
     },
@@ -665,15 +656,16 @@
       },
       "popup": {
         "title": "The boatyard signs on",
-        "body": "The boatyard has signed its letter. Truffle opens the deal in Twenty on the Core. Agnieszka checks the new stage before the deal moves forward.",
+        "body": "The boatyard has signed its letter. The agent proposes a stage change in Twenty; Agnieszka checks, approves and saves it.",
         "chips": [
           "Twenty",
           "alternative to Salesforce"
-        ]
+        ],
+        "note": "Opening the deal requires an authenticated agent browser session in Twenty."
       },
       "say": {
         "speaker": "agnieszka",
-        "text": "The stage is ready. Please check it before it moves on."
+        "text": "Please check the proposed stage before saving."
       }
     },
     {
@@ -707,11 +699,12 @@
       },
       "popup": {
         "title": "Friday’s reports are ready for billing",
-        "body": "Tomasz set up Activepieces on the Core to gather clients’ device reports each Friday. Agnieszka has them to hand when she prepares invoices.",
+        "body": "Tomasz’s configured Activepieces flow gathers approved client device reports each Friday. Agnieszka reviews them before preparing invoices.",
         "chips": [
           "Activepieces",
           "alternative to Zapier"
-        ]
+        ],
+        "note": "Collection needs configured report access, actions and a Friday schedule."
       }
     },
     {
@@ -745,7 +738,7 @@
       },
       "popup": {
         "title": "The boatyard gets its first invoice",
-        "body": "This week the boatyard’s first invoice goes out. Agnieszka raises it in Akaunting on the Core, beside her other clients’ invoices and expenses.",
+        "body": "Agnieszka creates the boatyard’s first service invoice in Akaunting. It joins her firm’s other invoices to clients and business expenses.",
         "chips": [
           "Akaunting",
           "alternative to QuickBooks"
@@ -812,7 +805,7 @@
       },
       "popup": {
         "title": "An album on the deck",
-        "body": "After a client call, Tomasz takes his phone to the deck bench. Over home Wi-Fi, Navidrome streams the album Agnieszka mentioned at breakfast.",
+        "body": "After a client call, Tomasz takes his phone to the deck bench. Over home Wi-Fi, Navidrome streams their copy of the album Agnieszka mentioned at breakfast.",
         "chips": [
           "Navidrome",
           "alternative to Spotify"
@@ -848,11 +841,12 @@
       },
       "popup": {
         "title": "Tomasz marks the driveway boundary",
-        "body": "Cars on the lane keep triggering clips. Tomasz marks his own driveway as a zone in Frigate. Recordings from his camera stay on the Core.",
+        "body": "Passing cars clutter the review alerts. Tomasz sets Frigate alerts to require his driveway zone. Recordings stay on the Core.",
         "chips": [
           "Frigate",
           "alternative to Ring"
-        ]
+        ],
+        "note": "Zones filter review events; recording and retention settings are separate."
       },
       "film": true
     },
@@ -877,7 +871,7 @@
     }
   ],
   "closing": {
-    "body": "Your client files, invoices and device settings can sit on a Companion Core at home. Browse the Companion Hub store and pick your first apps.",
+    "body": "Your client files and device settings can have a home on a Companion Core. See how it could fit your work and family life.",
     "cta": {
       "label": "See Companion Core",
       "url": "https://ci.computer/core"
@@ -886,11 +880,11 @@
   "notes": [
     "No TV, screen or fireplace in this home: the media beat is living-read at the couch (Koodo Reader). No text says TV or screen.",
     "Bedroom 2 has the only desk (the writing desk): Agnieszka’s anchors are that desk, then the room. Tomasz sits at the octagonal table in the Sunroom Lounge (dining-table, room living).",
-    "garden-zone assumes the family fitted their own IP camera over the garage door: it is not in the Core box or the 3D scene. Frigate: no detection claim, nothing prevented.",
-    "Truffle is OpenClaw (ftue-hello and desk-deal open apps on the Core only: no website). Gadget is Hermes; table-gadget is the first Hermes beat and carries the chat-service note. Tomasz sends every note.",
+    "The family’s IP camera above the garage is separate from the Core and not modeled. Frigate needs its stream, required-zone review rule and recording/retention settings. A zone is not a privacy crop.",
+    "OpenClaw proposes local Twenty updates through an authenticated browser; Agnieszka approves before saving. Hermes drafts from Tomasz’s supplied notes; he checks and sends. Preserve its chat-service note.",
     "Docuseal is spelled as the catalog does. The client signs on her phone over the home Wi-Fi, so no outside signer needs the Core. No legal claim; Akaunting carries no accounting advice.",
-    "Apps over the fleet 40 percent cap (immich, hortusfox, paperless, vaultwarden) were left out. table-notebook: Open WebUI carries the chip, JupyterLab is the companion; the question stays on the Core by default.",
-    "desk-flow names no Nextcloud step: the Activepieces listing does not promise one.",
-    "desk-handbook (LibreOffice) is the one office-suite beat, no feature claim. kitchen-sensors sits on the second counter run; the dining beats use the nook and dining room tables."
+    "Open WebUI and Hermes use the selected local backend for these tasks. Tomasz supplies notebook summaries manually. Koodo’s Core storage needs its Docker data source selected; verify reading-data sync.",
+    "desk-flow uses approved client reports through a configured source connection and Friday schedule. No Nextcloud integration is assumed.",
+    "desk-handbook uses LibreOffice. kitchen-sensors needs compatible configured Wi-Fi entities, at the second counter run; dining beats use the nook and dining-room tables. No unlisted suite feature is implied."
   ]
 }

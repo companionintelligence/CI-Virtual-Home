@@ -1,0 +1,592 @@
+{
+  "family": "nwachukwu",
+  "home": "Cute Starter Cottage",
+  "sourceHome": "cutestarter",
+  "overview": "A loving, coherent grandparents-and-grandchild household. Ngozi’s papers and committee drafts fit her established experience; Emeka’s cooking, garden and practical messages fit his interests; Chidi’s stories, family photos and tomato counting suit an eight-year-old. Most premises should stay. Eight targeted findings cover authored agent identities, configured ebook/backup/camera boundaries, a clearer PDF handoff, patio wording, an inaccurate hidden child-privacy note and the closing CTA mismatch. Reviewed all 24 stops, ten derived scripts, three character ads and the selected film independently of capture automation labels.",
+  "strengths": [
+    "Named family members cooperate naturally during setup, shopping and gardening. First run and Your turn are phase headings, not missing actor badges; no setup/outro anonymisation is warranted.",
+    "Both agents receive supplied notes and only draft. Ngozi and Emeka read and send their own messages; the three chat-service notes already state the external-channel boundary.",
+    "PhotoPrism’s family-photo reveal leaves recognition to Grandpa. Papra retrieves a receipt already filed, Firefly III uses manual household entries, and Grist combines Chidi’s observation with Emeka’s record keeping.",
+    "Audiobookshelf stories, Koodo read-aloud and the family’s mStream recordings provide distinct, age-appropriate listening/reading examples. The biscuit wager and familiar stories give the child a human motivation without an agent or invented biography.",
+    "The actual shelf/Core, low bookshelf, toy box, single bed, loveseat, kitchen appliances and trestle table support the indoor walk. No desk, living-room television or dedicated app demonstration is needed.",
+    "The committee booking, agenda and combined meeting file form a useful thread. The tomatoes and unfinished whale story give the tour an affectionate closing callback. Existing food and music choices need no inferred cultural explanation."
+  ],
+  "sources": [
+    {
+      "label": "Koodo Reader: Docker deployment",
+      "url": "https://koodoreader.com/en/document/deploy-docker",
+      "verifies": "Web storage defaults to the browser; selecting the configured Docker data source can put the library on the server. The Hub package enables that server and persists uploads. This supports Core storage as a possibility, not proof of the family’s selected source or saved books."
+    },
+    {
+      "label": "Koodo Reader: FAQ",
+      "url": "https://koodoreader.com/en/faq",
+      "verifies": "Distinguishes optional cloud Koodo Sync and current trial/paid synchronization boundaries. Check the installed version’s applicable storage/sync licence; basic reading and read-aloud should not be declared paid or unsupported merely because synchronization has a licence boundary."
+    },
+    {
+      "label": "Duplicati: set up a backup",
+      "url": "https://docs.duplicati.com/getting-started/set-up-a-backup-in-the-ui",
+      "verifies": "A backup job selects its source, destination, encryption/passphrase and schedule. Naming a local disk does not establish mounted family folders or a completed backup. These are household setup questions, not a failure of encrypted backup capability."
+    },
+    {
+      "label": "Frigate: getting started",
+      "url": "https://docs.frigate.video/guides/getting_started/",
+      "verifies": "Frigate needs a configured camera stream and recording configuration to retain footage. The package and patio still cannot establish a connected camera or recorded squirrel clip. The scene can remain human review of footage; it need not promise automatic squirrel classification."
+    },
+    {
+      "label": "Baikal: official introduction",
+      "url": "https://sabre.io/baikal/",
+      "verifies": "Baikal is a CalDAV/CardDAV server used with compatible calendar clients. The calendar-to-two-phones premise fits this architecture; the source does not claim Baikal itself is a phone calendar editor. Client/account configuration was not tested."
+    },
+    {
+      "label": "LibreOffice: export as PDF",
+      "url": "https://help.libreoffice.org/latest/en-GB/text/shared/01/ref_pdf_export.html",
+      "verifies": "LibreOffice can explicitly export a document as a PDF. This supports a concise manual handoff from the drafted agenda to the existing PDF-merging task; it does not establish an automatic connection between the two packaged apps."
+    },
+    {
+      "label": "Audiobookshelf: API reference",
+      "url": "https://api.audiobookshelf.org/",
+      "verifies": "Documents per-user listening sessions, listening statistics and media progress. This makes a blanket no-listening-log assurance inappropriate without setup evidence. It does not prove a named child account exists or require adding one."
+    }
+  ],
+  "findings": [
+    {
+      "id": "nwachukwu-01",
+      "priority": "P1",
+      "location": "members[].companion; ftue-hello; living-draft; kitchen-reply; dialogue; derived scene 08 and film",
+      "issue": "Two authored agents retain personal names and personality arrays. Names remain in the greeting title/body/self-introduction and two drafting bodies even though the UI may label agents generically. The existing operational jobs and human-send limits are sound.",
+      "recommendation": "Remove companion name and personality fields entirely. Use the person’s agent or the real product name in prose and remove the self-naming introduction. Preserve runtime, voice, memory, jobs/limits, human names, all stable IDs and attribution, and the installation/chat disclosures. Keep the literal biscuit wager; it is not an agent identity.",
+      "evidence": [
+        "content/families/nwachukwu.json:28",
+        "content/families/nwachukwu.json:31",
+        "content/families/nwachukwu.json:50",
+        "content/families/nwachukwu.json:53",
+        "content/families/nwachukwu.json:257",
+        "content/families/nwachukwu.json:262",
+        "content/families/nwachukwu.json:440",
+        "content/families/nwachukwu.json:568",
+        "reference/story/family-audit-batch-05-2026-12-18/script-snapshot.json:1010"
+      ]
+    },
+    {
+      "id": "nwachukwu-02",
+      "priority": "P2",
+      "location": "kids-reader capability/body; derived scene 05",
+      "issue": "The library is stated to live on the Core without specifying the selected storage source. The current Hub compose does enable the HTTP data source and OPDS and mounts uploads, so Core storage is supported. Selection, persisted books and the applicable installed-version sync licence remain unverified. Read-aloud itself is a supported premise, not an app mismatch.",
+      "recommendation": "Keep Chidi’s read-aloud chapter and the Kindle mapping. Scope the library to the family’s configured Core data source, with a concise note about selecting Docker storage and checking applicable sync licensing. Do not imply opening the web reader alone moves books to the Core, or invent a paid-reading requirement, DRM conversion or new storage service.",
+      "evidence": [
+        "content/families/nwachukwu.json:317",
+        "content/families/nwachukwu.json:338",
+        "content/story/catalog-apps.json:6481",
+        "../CI-Marketplace/apps/koodo-reader/docker-compose.json:12",
+        "../CI-Marketplace/apps/koodo-reader/docker-compose.json:16",
+        "../CI-Marketplace/apps/koodo-reader/docker-compose.json:36",
+        "../CI-Marketplace/apps/koodo-reader/docker-compose.json:43",
+        "reference/story/family-audit-batch-05-2026-12-18/script-snapshot.json:920",
+        "/home/liam/Desktop/Featured family script review/Batch 05 - 2026-12-18/screenshots/nwachukwu/frames.json:574"
+      ]
+    },
+    {
+      "id": "nwachukwu-03",
+      "priority": "P2",
+      "location": "living-backup; derived scene 07; backup author note",
+      "issue": "Local encrypted backups fit the task, but this household’s selected source folders, disk access and encryption job are unverified. The sibling compose declares only Duplicati state under /data, not the family-file source or backup-disk mount. Unlike the prior family, this body does not claim a disk is physically beside the visible Core.",
+      "recommendation": "Keep Ngozi’s first-Saturday routine and existing Backblaze comparison. Scope it to selected folders in her configured encrypted local backup, using a short note for accessible source/destination paths and the retained key. Do not imply installation protects every app automatically or offers the same offsite protection as a separate remote copy.",
+      "evidence": [
+        "content/families/nwachukwu.json:399",
+        "content/families/nwachukwu.json:409",
+        "content/families/nwachukwu.json:906",
+        "../CI-Marketplace/apps/duplicati/docker-compose.json:10",
+        "reference/story/family-audit-batch-05-2026-12-18/script-snapshot.json:980",
+        "/home/liam/Desktop/Featured family script review/Batch 05 - 2026-12-18/screenshots/nwachukwu/frames.json:736"
+      ]
+    },
+    {
+      "id": "nwachukwu-04",
+      "priority": "P2",
+      "location": "garden-camera; Frigate author note; derived scene 04; selected film camera beat",
+      "issue": "Frigate can record a configured compatible IP-camera stream, but this camera/feed, recording settings and retained clip are unverified. The hidden author note says the body names an IP camera and border-only view; the actual body and exact derived part do neither. The part note is null. No automatic squirrel-recognition claim is made, and an absent rendered camera is not proof no camera could be installed.",
+      "recommendation": "Keep the tomato mystery and local-recording purpose. Make Emeka’s review of recorded footage explicit and add a concise existing-card note requiring a compatible configured camera and recording storage. Correct the author note to match the actual wording. Keep Ring as the existing task comparison; do not promise model detection, accuracy, prevention, remote access or savings.",
+      "evidence": [
+        "content/families/nwachukwu.json:812",
+        "content/families/nwachukwu.json:829",
+        "content/families/nwachukwu.json:905",
+        "content/story/catalog-apps.json:1664",
+        "../CI-Marketplace/apps/frigate/docker-compose.json:6",
+        "../CI-Marketplace/apps/frigate/docker-compose.json:9",
+        "reference/story/family-audit-batch-05-2026-12-18/script-snapshot.json:890",
+        "/home/liam/Desktop/Featured family script review/Batch 05 - 2026-12-18/screenshots/nwachukwu/frames.json:1708",
+        "/home/liam/Desktop/Featured family script review/Batch 05 - 2026-12-18/screenshots/nwachukwu/22-desktop.jpg"
+      ]
+    },
+    {
+      "id": "nwachukwu-05",
+      "priority": "P3",
+      "location": "table-agenda followed by table-booking",
+      "issue": "The linked document task is sound, but the agenda is saved merely as a document before the next beat combines it in a PDF tool. Its PDF export and manual handoff are left implicit. The two packages do not declare a shared household-document mount. This is a clarity gap, not an explicit claim of automatic integration or a product failure.",
+      "recommendation": "Have Ngozi export the agenda as a PDF in table-agenda, then supply the agenda PDF and booking confirmation to Stirling-PDF, merge them in the desired order, download and send the result. Keep the existing apps, committee purpose, table and human-send action; mention only each beat’s declared app in that beat. A short handoff is sufficient.",
+      "evidence": [
+        "content/families/nwachukwu.json:719",
+        "content/families/nwachukwu.json:739",
+        "content/families/nwachukwu.json:756",
+        "../CI-Marketplace/apps/libreoffice/docker-compose.json:9",
+        "../CI-Marketplace/apps/stirling-pdf/docker-compose.json:10",
+        "/home/liam/Desktop/Featured family script review/Batch 05 - 2026-12-18/screenshots/nwachukwu/19-desktop.jpg",
+        "/home/liam/Desktop/Featured family script review/Batch 05 - 2026-12-18/screenshots/nwachukwu/20-mobile.jpg"
+      ]
+    },
+    {
+      "id": "nwachukwu-06",
+      "priority": "P3",
+      "location": "garden-trusses body",
+      "issue": "The source calls the outdoor surface a deck. The actual house/plan and inspected full frames show a ground-level brick patio, and the bake resolves the stable deck anchor role to type patio. The garden checklist and three-plant task themselves are sensible.",
+      "recommendation": "Use patio in the prose while preserving the deck anchor ID, camera and scene. Keep Emeka’s checklist and Chidi helping with string. No tomato model, canes or new prop interaction needs to be added.",
+      "evidence": [
+        "content/families/nwachukwu.json:867",
+        "content/houses/cutestarter.json:1757",
+        "content/houses/cutestarter.plan.json:1",
+        "content/families/nwachukwu.bake.json:33",
+        "/home/liam/Desktop/Featured family script review/Batch 05 - 2026-12-18/screenshots/nwachukwu/frames.json:1789",
+        "/home/liam/Desktop/Featured family script review/Batch 05 - 2026-12-18/screenshots/nwachukwu/23-mobile.jpg"
+      ]
+    },
+    {
+      "id": "nwachukwu-07",
+      "priority": "P2",
+      "location": "final author note about Chidi’s apps and privacy",
+      "issue": "The child-room examples are one Audiobookshelf beat, one Koodo Reader beat and one mStream beat; the note describes two Audiobookshelf beats. It also asserts no profile and no listening log without account/retention evidence. Audiobookshelf supports user progress and listening-session records. This is hidden source copy, not a privacy claim spoken by the whale-story excerpt, and it does not prove Chidi has his own account.",
+      "recommendation": "Correct the app description and retain the sound intent that Chidi has no agent and uses family-selected material. Remove the blanket no-log assurance or precisely scope it to a verified setup. Do not invent a child-access ban, require a new account, disable a useful progress feature, or change the warm listening story.",
+      "evidence": [
+        "content/families/nwachukwu.json:273",
+        "content/families/nwachukwu.json:311",
+        "content/families/nwachukwu.json:352",
+        "content/families/nwachukwu.json:908",
+        "content/story/catalog-apps.json:6397",
+        "../CI-Marketplace/apps/audiobookshelf/docker-compose.json:16"
+      ]
+    },
+    {
+      "id": "nwachukwu-08",
+      "priority": "P2",
+      "location": "closing.body versus closing.cta",
+      "issue": "The closing invites browsing the Companion Hub store and picking apps, but its sole See Companion Core button opens https://ci.computer/core. This is an invitation/destination mismatch even without a price or privacy claim. The separate biscuit/tomato outro is coherent.",
+      "recommendation": "End the closing body with an invitation to explore Companion Core for the household’s receipts, photos and stories. Preserve the exact CTA label and URL and the warm outro. Do not add another button or type the engine-added signoff into source.",
+      "evidence": [
+        "content/families/nwachukwu.json:889",
+        "content/families/nwachukwu.json:895",
+        "content/families/nwachukwu.json:897",
+        "content/families/nwachukwu.json:898"
+      ]
+    }
+  ],
+  "stops": [
+    {
+      "id": "ftue-delivery",
+      "verdict": "Keep",
+      "characterFit": "Emeka carries the parcel while Ngozi makes space: warm shared setup.",
+      "appFit": "Core delivery, without a new app claim.",
+      "sceneFit": "Front entry/top step leads to the actual Core shelf.",
+      "issue": "No attribution defect in this first-run family action.",
+      "recommendation": "Keep both grandparents’ participation and the current order.",
+      "findings": []
+    },
+    {
+      "id": "ftue-unbox",
+      "verdict": "Keep",
+      "characterFit": "Eight-year-old Chidi can read the guide while Emeka unboxes.",
+      "appFit": "An ordinary setup explanation, not proof of hardware contents or app operation.",
+      "sceneFit": "Core shelf matches setup; people and loose packaging need not be rendered.",
+      "issue": "First run is a valid phase header despite absent member metadata.",
+      "recommendation": "Keep Chidi reading aloud and Emeka helping.",
+      "findings": []
+    },
+    {
+      "id": "ftue-plug-in",
+      "verdict": "Keep",
+      "characterFit": "Ngozi connects power and Chidi presses the button; no age or role contradiction.",
+      "appFit": "Fits the existing Core wake/network sequence.",
+      "sceneFit": "Core close-up and existing ring/wake emphasis suit setup.",
+      "issue": "No reason to anonymise named family cooperation.",
+      "recommendation": "Keep people, order and existing emphasis.",
+      "findings": []
+    },
+    {
+      "id": "ftue-join",
+      "verdict": "Keep",
+      "characterFit": "Ngozi handles phone setup without stereotyping a grandparent’s abilities.",
+      "appFit": "The stated Wi-Fi steps match the existing illustrative phone rows.",
+      "sceneFit": "Core and phone-style caption fit; a real network join was not tested.",
+      "issue": "Generic first-run phase heading is not an actor badge.",
+      "recommendation": "Keep Ngozi’s action and phone control structure.",
+      "findings": []
+    },
+    {
+      "id": "ftue-pick",
+      "verdict": "Keep",
+      "characterFit": "Ngozi chooses papers/drafting tools; Emeka chooses shopping and stories for Chidi.",
+      "appFit": "Hermes, Papra, KitchenOwl and Audiobookshelf fit the existing purposes.",
+      "sceneFit": "Continues Core/phone setup after joining the network.",
+      "issue": "Joint named participation is coherent; no agent personal name is present here.",
+      "recommendation": "Keep both grandparents’ choices and the exact installation disclosure.",
+      "findings": []
+    },
+    {
+      "id": "ftue-hello",
+      "verdict": "Revise",
+      "characterFit": "Ngozi initiating the first message fits her later committee drafting.",
+      "appFit": "Hermes supports supplied messaging; the existing chat-service note correctly scopes the channel.",
+      "sceneFit": "Loveseat and Core are nearby; messages need not appear on a 3D screen.",
+      "issue": "Title, body and authored greeting retain the digital identity.",
+      "recommendation": "Apply nwachukwu-01 while retaining Ngozi’s warm greeting and disclosure.",
+      "findings": [
+        "nwachukwu-01"
+      ]
+    },
+    {
+      "id": "kids-lookup",
+      "verdict": "Keep",
+      "characterFit": "A whale story and biscuit wager fit an eight-year-old and affectionate grandparent interaction.",
+      "appFit": "Audiobookshelf suits supplied family audiobooks; no Audible purchase import or DRM removal is claimed.",
+      "sceneFit": "Actual low bookshelf/Kids Corner fits choosing a story.",
+      "issue": "The excerpt is sound. A separate hidden author note makes an unverified no-log assurance, addressed in nwachukwu-07.",
+      "recommendation": "Keep this listening story and task-specific Audible comparison; correct the hidden note without adding a child-access rule.",
+      "findings": [
+        "nwachukwu-07"
+      ]
+    },
+    {
+      "id": "kids-reader",
+      "verdict": "Verify",
+      "characterFit": "A read-aloud chapter fits Chidi’s established reading interest.",
+      "appFit": "Koodo supports reading/read-aloud; Core library storage depends on selected data source and applicable installed sync licence.",
+      "sceneFit": "Toy box and room rug exist; the close-up need not show the whole rug or a device.",
+      "issue": "Core storage is a supported configured route, not an automatic property of opening the reader.",
+      "recommendation": "Apply nwachukwu-02; retain the child’s chapter, current scene and Kindle mapping.",
+      "findings": [
+        "nwachukwu-02"
+      ]
+    },
+    {
+      "id": "kids-stories",
+      "verdict": "Keep",
+      "characterFit": "A family recording of Grandpa’s tortoise story gives Chidi a familiar after-school choice.",
+      "appFit": "mStream can stream the family’s own audio files; a spoken recording does not require an audiobook-specific service.",
+      "sceneFit": "The single bed is present and correctly resolved.",
+      "issue": "No app mismatch or evidence of a real tortoise/pet. The hidden note’s two-Audiobookshelf description should not overwrite this mStream task.",
+      "recommendation": "Keep the recording premise, bed and music-service mapping as a personal-audio alternative.",
+      "findings": []
+    },
+    {
+      "id": "living-backup",
+      "verdict": "Verify",
+      "characterFit": "Ngozi’s scheduled care for family files fits her paper-organising role.",
+      "appFit": "Encrypted backup to selected local storage is supported; actual job, source/destination access and key are unverified.",
+      "sceneFit": "The shelf/Core is visible; the disk is not explicitly placed on that shelf.",
+      "issue": "No missing-disk visual contradiction. Package state storage alone does not establish access to family files.",
+      "recommendation": "Apply nwachukwu-03 with a concise configured-backup scope; retain the first-Saturday routine.",
+      "findings": [
+        "nwachukwu-03"
+      ]
+    },
+    {
+      "id": "living-draft",
+      "verdict": "Revise",
+      "characterFit": "Ngozi supplies three booking lines, reads the draft and sends it herself; the job/limit boundary is strong.",
+      "appFit": "A local-model Hermes draft from supplied text is supported by the catalog’s default route; the chat channel is separately disclosed.",
+      "sceneFit": "Actual loveseat supports the seated task.",
+      "issue": "The digital personal name remains in the body.",
+      "recommendation": "Apply nwachukwu-01; keep the supplied notes, human read/send and exact chat-service note.",
+      "findings": [
+        "nwachukwu-01"
+      ]
+    },
+    {
+      "id": "living-photos",
+      "verdict": "Keep",
+      "characterFit": "Chidi compares a smile and Grandpa recognises Grandma: a loving intergenerational moment.",
+      "appFit": "PhotoPrism browsing of supplied old scans fits; Grandpa, not software, identifies the person.",
+      "sceneFit": "Actual loveseat suits family viewing; no TV or displayed photo prop is required.",
+      "issue": "No automatic scanner or facial-recognition integration is asserted by ordinary language about old scans.",
+      "recommendation": "Keep this reveal and the narrow Google Photos comparison.",
+      "findings": []
+    },
+    {
+      "id": "living-week",
+      "verdict": "Keep",
+      "characterFit": "Emeka coordinates sports day and the school run for his grandchild.",
+      "appFit": "Baikal syncs a calendar through compatible clients; the body does not say it is a phone editing app.",
+      "sceneFit": "Living-room/loveseat setting fits an offscreen calendar check.",
+      "issue": "Client/account setup is assumed rather than tested, but the described server/client division is sensible.",
+      "recommendation": "Keep the calendar task; no new account, service or feature is needed.",
+      "findings": []
+    },
+    {
+      "id": "kitchen-list",
+      "verdict": "Keep",
+      "characterFit": "Both grandparents contribute to one shopping list from different places.",
+      "appFit": "KitchenOwl is designed for household groceries and shared lists.",
+      "sceneFit": "Actual fridge and nearby loveseat support the two actions.",
+      "issue": "No physical fridge-list prop or automatic recipe transfer is claimed.",
+      "recommendation": "Keep the plantain/tomato-paste exchange without adding cultural biography.",
+      "findings": []
+    },
+    {
+      "id": "kitchen-reply",
+      "verdict": "Revise",
+      "characterFit": "Emeka’s practical bus-shelter observation fits his established work history without inventing a new role.",
+      "appFit": "Hermes drafts from his supplied observation; Emeka reads and sends the note.",
+      "sceneFit": "Counter exists; the bus shelter can be an offscreen subject.",
+      "issue": "The digital personal name remains twice in the body.",
+      "recommendation": "Apply nwachukwu-01; retain the supplied input, human check/send and exact chat-service note.",
+      "findings": [
+        "nwachukwu-01"
+      ]
+    },
+    {
+      "id": "kitchen-music",
+      "verdict": "Keep",
+      "characterFit": "Cooking to his own albums fits Emeka’s stated household activity and authored music choice.",
+      "appFit": "Jellyfin can serve owned music to a client phone; no commercial catalog or automatic integration is promised.",
+      "sceneFit": "The full frame shows the pot/range and kettle. A narrated phone need not be a rendered demo prop.",
+      "issue": "The actual body is a bounded music-to-phone task; broad catalog wording is not evidence of a demonstrated every-device deployment.",
+      "recommendation": "Keep the own-collection music example and Plex mapping; no ancestry or additional taste should be inferred.",
+      "findings": []
+    },
+    {
+      "id": "table-papers",
+      "verdict": "Keep",
+      "characterFit": "Ngozi retrieving a filed receipt fits her organising experience.",
+      "appFit": "Papra’s archive target is well suited to infrequently needed warranty paperwork.",
+      "sceneFit": "Actual trestle table and existing kitchen kettle support the example.",
+      "issue": "The receipt was explicitly filed earlier; no scanner integration or automatic warranty decision is claimed. Last warranty day and one day left are compatible ordinary language.",
+      "recommendation": "Keep this concrete retrieval motivation and Google Drive mapping.",
+      "findings": []
+    },
+    {
+      "id": "table-budget",
+      "verdict": "Keep",
+      "characterFit": "The retired treasurer applies existing record-keeping experience to household bills.",
+      "appFit": "Manual entry and budgeting fit Firefly III; no bank import, financial advice or savings promise is made.",
+      "sceneFit": "Actual trestle table fits the paperwork task.",
+      "issue": "No requirement to infer current church finances or a paid bank connection.",
+      "recommendation": "Keep the household scope and manual entry; treat bills as ordinary expense records rather than inventing a new accounting workflow.",
+      "findings": []
+    },
+    {
+      "id": "table-agenda",
+      "verdict": "Revise",
+      "characterFit": "Committee agenda drafting follows Ngozi’s existing hall-booking thread.",
+      "appFit": "The browser-accessible LibreOffice package fits document editing and supports PDF export.",
+      "sceneFit": "Full frame 19 shows the trestle table; no desk is invented.",
+      "issue": "The linked next step would be clearer with an explicit PDF export, rather than just saving an unspecified document.",
+      "recommendation": "Apply the small handoff clarification in nwachukwu-05; retain the suite and committee purpose.",
+      "findings": [
+        "nwachukwu-05"
+      ]
+    },
+    {
+      "id": "table-booking",
+      "verdict": "Revise",
+      "characterFit": "Ngozi combines meeting paperwork and sends it herself, fitting the established committee task.",
+      "appFit": "Stirling-PDF merging fits once the agenda and confirmation are supplied as PDF inputs.",
+      "sceneFit": "Same trestle table continues the paperwork sequence.",
+      "issue": "Manual input/output handoff is implicit; no automatic app connection is explicitly claimed.",
+      "recommendation": "Apply nwachukwu-05: upload/select the PDFs, merge in order, download and send. Keep the existing apps and controls.",
+      "findings": [
+        "nwachukwu-05"
+      ]
+    },
+    {
+      "id": "garden-journal",
+      "verdict": "Keep",
+      "characterFit": "Chidi counts tomatoes and Emeka records them; both have concrete roles.",
+      "appFit": "Grist rows/columns can track plant counts over time without premium formulas or automated sensing.",
+      "sceneFit": "Actual patio/garden supports outdoor observation; every crop need not be a rendered interactive prop.",
+      "issue": "The child is observing, not being required to administer a database. A prior count is a sensible saved example.",
+      "recommendation": "Keep the thirteen-versus-nine observation, manual row and plant columns.",
+      "findings": []
+    },
+    {
+      "id": "garden-camera",
+      "verdict": "Verify",
+      "characterFit": "Emeka investigates a practical garden question, continuing his tomato interest.",
+      "appFit": "Frigate can record a configured compatible camera; no automatic squirrel classification is stated.",
+      "sceneFit": "Full frame 22 establishes a brick patio, not a camera feed, squirrel clip or running recorder.",
+      "issue": "Hardware/feed/recording setup is unverified; the author note does not accurately describe the actual caption.",
+      "recommendation": "Apply nwachukwu-04, retaining the mystery and human observation of footage.",
+      "findings": [
+        "nwachukwu-04"
+      ]
+    },
+    {
+      "id": "garden-trusses",
+      "verdict": "Revise",
+      "characterFit": "Emeka plans plant support and Chidi helps with string: warm joint gardening.",
+      "appFit": "Jotty’s lightweight checklist fits this small practical job.",
+      "sceneFit": "The resolved surface is a visible brick patio, not a deck.",
+      "issue": "Only the surface wording needs correction; there is no need to manufacture missing tomato/cane animations.",
+      "recommendation": "Apply nwachukwu-06: use patio in prose and keep all anchor/camera values and the existing checklist task.",
+      "findings": [
+        "nwachukwu-06"
+      ]
+    },
+    {
+      "id": "outro-street",
+      "verdict": "Keep",
+      "characterFit": "The tomato mystery and unfinished whale story recall Emeka and Chidi’s earlier moments.",
+      "appFit": "Recaps the authored recording/listening scenario without a new capability.",
+      "sceneFit": "Street/home aerial fits the closing overview.",
+      "issue": "No room-beat doer rule applies. The conditional camera premise is handled upstream; the separate closing has the CTA mismatch.",
+      "recommendation": "Keep the warm callback and film flag; correct the separate closing invitation under nwachukwu-08.",
+      "findings": []
+    }
+  ],
+  "videos": [
+    {
+      "number": 1,
+      "id": "nwachukwu-scene-01-kids-lookup",
+      "verdict": "Keep",
+      "issue": "The whale story and biscuit wager fit Chidi and the family library. No privacy assurance appears in this excerpt.",
+      "recommendation": "Keep the hook, own-library task and Audiobookshelf/Audible comparison.",
+      "findings": []
+    },
+    {
+      "number": 2,
+      "id": "nwachukwu-scene-02-kitchen-list",
+      "verdict": "Keep",
+      "issue": "The two grandparents’ shared list is coherent and uses the actual fridge setting.",
+      "recommendation": "Keep both contributions, KitchenOwl and the existing end CTA.",
+      "findings": []
+    },
+    {
+      "number": 3,
+      "id": "nwachukwu-scene-03-table-papers",
+      "verdict": "Keep",
+      "issue": "Papra retrieving a receipt already filed fits its archive target and Ngozi’s role.",
+      "recommendation": "Keep the warranty motivation and Papra/Google Drive mapping.",
+      "findings": []
+    },
+    {
+      "number": 4,
+      "id": "nwachukwu-scene-04-garden-camera",
+      "verdict": "Verify",
+      "issue": "The part describes patio recording but has no camera/setup note. A compatible stream, recording settings and retained clip are unverified.",
+      "recommendation": "Apply nwachukwu-04 with human footage review and a short camera/recording qualification; preserve the Ring mapping.",
+      "findings": [
+        "nwachukwu-04"
+      ]
+    },
+    {
+      "number": 5,
+      "id": "nwachukwu-scene-05-kids-reader",
+      "verdict": "Verify",
+      "issue": "Read-aloud is appropriate; the blanket Core-library statement depends on the selected storage source and applicable installed sync licence.",
+      "recommendation": "Apply nwachukwu-02 while retaining the chapter, toy-box scene and Kindle comparison.",
+      "findings": [
+        "nwachukwu-02"
+      ]
+    },
+    {
+      "number": 6,
+      "id": "nwachukwu-scene-06-kids-stories",
+      "verdict": "Keep",
+      "issue": "A family spoken recording is a valid personal-audio use of mStream and fits Chidi’s after-school story.",
+      "recommendation": "Keep the familiar story; do not infer a real pet or a streaming-catalog replacement.",
+      "findings": []
+    },
+    {
+      "number": 7,
+      "id": "nwachukwu-scene-07-living-backup",
+      "verdict": "Verify",
+      "issue": "Local encrypted backup is supported, but source/destination access and the configured job remain unverified.",
+      "recommendation": "Apply nwachukwu-03, keeping selected family files and the local disk without offsite-protection equivalence.",
+      "findings": [
+        "nwachukwu-03"
+      ]
+    },
+    {
+      "number": 8,
+      "id": "nwachukwu-scene-08-living-draft",
+      "verdict": "Revise",
+      "issue": "The part still names the agent. Supplied booking notes, human reading/sending and the actual chat-service note are already sound.",
+      "recommendation": "Apply nwachukwu-01; retain the exact disclosure, bounded handoff and real software attribution.",
+      "findings": [
+        "nwachukwu-01"
+      ]
+    },
+    {
+      "number": 9,
+      "id": "nwachukwu-scene-09-living-photos",
+      "verdict": "Keep",
+      "issue": "The family-photo reveal fits PhotoPrism browsing and leaves identity recognition to Grandpa.",
+      "recommendation": "Keep the human reveal and narrow Google Photos comparison; no automated identity claim is needed.",
+      "findings": []
+    },
+    {
+      "number": 10,
+      "id": "nwachukwu-scene-10-living-week",
+      "verdict": "Keep",
+      "issue": "The calendar example correctly describes Baikal syncing changes to client phones.",
+      "recommendation": "Keep the sports-day coordination and Google Calendar mapping; client configuration is not operationally certified.",
+      "findings": []
+    }
+  ],
+  "derivedAds": [
+    {
+      "id": "nwachukwu-ngozi",
+      "verdict": "Keep",
+      "issue": "Single-part table-papers ad fits Ngozi’s role and Papra’s archive purpose. It refers to a receipt already filed and makes no scanning or automated-claim promise.",
+      "recommendation": "Keep the warranty hook, caption, Papra/Google Drive task comparison, disclosures and See Companion Core CTA. Ready is planning metadata, not proof of a rendered master.",
+      "findings": []
+    },
+    {
+      "id": "nwachukwu-emeka",
+      "verdict": "Keep",
+      "issue": "Single-part kitchen-list ad gives Emeka the first shopping addition and Ngozi the second. This is coherent family cooperation, not a conflicting ad attribution.",
+      "recommendation": "Keep the shared list, actual items, KitchenOwl, disclosures and Core CTA; do not force a sole actor or add cultural biography.",
+      "findings": []
+    },
+    {
+      "id": "nwachukwu-chidi",
+      "verdict": "Keep",
+      "issue": "Single-part kids-lookup ad is an age-appropriate family-audiobook wager. The hidden no-log assurance is not in its caption.",
+      "recommendation": "Keep the biscuit hook, family library, Audiobookshelf/Audible comparison, disclosures and Core CTA; no new child-access rule is needed.",
+      "findings": []
+    }
+  ],
+  "filmReview": {
+    "verdict": "Revise",
+    "issue": "The eight selected beats are ftue-delivery, ftue-plug-in, ftue-hello, kids-lookup, kitchen-list, table-papers, garden-camera and outro-street. They give a coherent family arc and preserve the biscuit/tomato callbacks. The greeting still contains a digital identity; the camera setup remains Verify. The bake/snapshot estimate is 85.75 seconds with voiceSha null, not verified final speech or a new independent short master.",
+    "recommendation": "Keep the selection, order and film flags. Apply nwachukwu-01’s identity removal, scope the camera under nwachukwu-04, and align the closing under nwachukwu-08. Preserve named family setup, the existing disclosures and human observation. Parent can regenerate captions and timing after authorized copy edits without changing spatial paths."
+  },
+  "closingReview": {
+    "verdict": "Revise",
+    "issue": "The first sentence fits the household’s established receipts, photos and stories. The store-shopping invitation conflicts with the existing See Companion Core hardware button.",
+    "recommendation": "Apply nwachukwu-08 to the invitation alone, preserving the button label/destination and engine-managed signoff. Keep outro-street’s affectionate biscuit and tomato callback."
+  },
+  "nextUpdate": [
+    "Remove both agent identities/personality fields and all three affected-stop prose references plus the self-naming dialogue under nwachukwu-01. Retain human names, product names, operational boundaries and legacy IDs.",
+    "Scope the selected Core ebook library and configured encrypted local backup under nwachukwu-02 and nwachukwu-03. Keep unresolved installed-version, licence, mount and key questions as Verify rather than claiming tests passed.",
+    "Clarify Emeka reviewing his configured camera’s recorded patio clip and correct the mismatched Frigate author note under nwachukwu-04. Retain the human tomato mystery without inventing an object-detection promise.",
+    "Make the short agenda PDF handoff explicit under nwachukwu-05 and replace prose deck with patio under nwachukwu-06. Preserve apps, anchor IDs and all interactions.",
+    "Correct the hidden child-app/count/privacy note under nwachukwu-07. Keep the age-appropriate listening stories, family supervision intent and absence of an agent for Chidi.",
+    "Align the closing invitation with the unchanged Core hardware CTA under nwachukwu-08. Preserve warm named first-run and outro participation.",
+    "Parent can propagate final authorized text and existing notes/chips into all ten derived plans, three ads and the selected film. Script regeneration does not establish an audiovisual master or a live household app session."
+  ],
+  "limits": [
+    "Only this Batch05 audit JSON was written during the review. Nwachukwu production source, bake, house/plan, catalog, packages, manifests, Desktop material and captures were read only. Kamau’s phase-one source/resolutions remain frozen; parent owns their integration and any final refinements.",
+    "Reviewed the complete family story and three cast records, both companion jobs/limits/runtime/voice/memory records, seven chapters, all 24 stops, three authored say lines, seven author notes, closing, ten exact snapshot cuts, all three current ads and the eight-beat film. There is no separate profile-bio/day-outline field or detail panel in this legacy source; none is required or proposed.",
+    "Viewed both contact sheets: /home/liam/Desktop/Featured family script review/Batch 05 - 2026-12-18/contact-sheets/nwachukwu-desktop.jpg and nwachukwu-mobile.jpg. Full frames inspected under the same Batch05 screenshots/nwachukwu folder: 08-desktop.jpg, 10-desktop.jpg, 16-desktop.jpg, 19-desktop.jpg, 20-mobile.jpg, 21-mobile.jpg, 22-desktop.jpg and 23-mobile.jpg.",
+    "frames.json contains all 24 stop IDs in both desktop and mobile: 48 base captures, no More panels, no demo pins, zero reported horizontal overflow and zero target overlap. Parent reports no out-of-viewport cards. Bounded internal card scrolling is not page overflow; cropped initial footers alone are not an inaccessible-text finding. Still poses and UI measurements do not certify all transitions, accessibility, geometry, app operation or a release.",
+    "Actual props checked include the shelf/Core, low bookshelf, toy box, single bed, room rugs, loveseat, kettle/range/fridge, trestle table and brick patio. The toy-box close-up does not show every part of the Kids Corner rug; a rug exists in that room, so no missing-rug contradiction was inferred. Phones, people, saved documents, garden crops and camera footage may be narrated offscreen; no rendered humans or dedicated prop/app demos are expected.",
+    "The patio/deck wording is a concrete surface mismatch supported by both house data and the view. In contrast, the local backup disk is not stated to sit beside the Core, so its absence from the shelf close-up is not a missing-prop finding. The garden camera and squirrel are a narrated recording scenario, not a claim that the 3D view displays live video.",
+    "The source is a room-led routine montage: first Saturday, after school, sports day and a before-weekend listening wager need not be one continuous day. The kettle may work during cooking and break in a later example. Existing food, music, committee/church work and story choices are authored interests, not evidence for further cultural biography, a pet, household income or absent relatives’ circumstances.",
+    "Seven focused primary sources address storage/licensing, backups, camera configuration, calendar architecture, PDF export and listening records. Other app-fit decisions use the actual catalog/media/package evidence; not every app was independently researched or tested. No installed applications, accounts, camera streams, mounts, licences, speech voices or real files were operated or configured.",
+    "Current sibling packages support possibilities rather than proving deployments. Koodo’s server storage is enabled and persisted in its package; the selected data source/licence remain Verify. Duplicati exposes only its state mount in the examined compose. Frigate persists config and recordings but needs a configured camera and recording policy. Catalog/package versions also differ for Frigate (0.18.0 versus 0.16.4), Duplicati (2.4.0.0 versus 2.3.0.4), Baikal and Audiobookshelf; no version-specific installed behavior is certified.",
+    "Baikal’s compatible calendar clients are a normal implied part of the explicitly server-based calendar example; it was not treated as a fictional calendar editor or product failure. mStream can play the supplied family audio collection; the tortoise story is not evidence of a real pet or a culturally inferred tradition. PhotoPrism’s old scans are supplied pictures and Grandpa performs the recognition; no automatic scanner or identity integration is assumed.",
+    "The exact snapshot includes each part’s text, chips, note, hook and end panel. Scene 08 carries the chat-service note and real software attribution. Camera scene 04 actually has a null part note; its hidden author note is not that on-card qualification. The hidden no-listening-log assurance likewise is not spoken by the sound whale-story excerpt.",
+    "All ten cuts are derived plans with estimated durations of 15.47–17.87 seconds, not ten independently voiced 18-second masters. The three current manifest ads are nwachukwu-ngozi, nwachukwu-emeka and nwachukwu-chidi; ready labels are planning metadata. existing-media.json is empty and parent’s repository/Desktop search found no matching local MP4/WebM. No media discovery or new renders were run for this audit.",
+    "App media includes generic Grist and LibreOffice QA welcome/start screenshots, not recordings of this family’s tasks. Relevant Duplicati, Koodo Reader, Frigate, Baikal, Audiobookshelf and other entries mostly offer logos without accepted task screenshots. Such assets do not prove books, backups, streams, records or saved outputs exist.",
+    "cost-reference.json supplies a historical modelled construction comparison, not a current quote, household wealth or narrative fact. No new saving figure or unrelated service comparison is recommended. Existing Hub app $0/Privacy & costs UI does not establish that hardware, disks, cameras, optional synchronization or every compared service is free.",
+    "Keep means the editorial premise is sound, Verify retains a specific household-configuration question, and Revise identifies a copy issue. Successful captures and Keep rows are independent of real-app, deployment, speech, geometry and release certification."
+  ]
+}

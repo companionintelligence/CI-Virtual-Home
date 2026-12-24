@@ -1,0 +1,156 @@
+{
+  "basis": "Same historical comparison used for the first review packet: modeled indoor room rectangles at the NAHB 2024 survey ratio. Union rectangles per level to avoid double counts; exclude garages and exterior rooms. Rounded to USD 10,000. Not a current quote, property value, household income or fixed narrative fact. Land, local conditions and unmodeled space are excluded. Outdoor pool/terrace areas and decorative portal, column and planting annotation rectangles are excluded by name.",
+  "benchmark": {
+    "constructionUSD": 428215,
+    "finishedSqFt": 2647,
+    "year": 2024,
+    "source": "https://www.nahb.org/-/media/NAHB/news-and-economics/docs/housing-economics-plus/special-studies/2025/special-study-cost-of-constructing-a-home-2024-january-2025.pdf"
+  },
+  "homes": [
+    {
+      "slug": "adler",
+      "family": "Adler",
+      "house": "sunnyhome",
+      "home": "Sunny Home",
+      "stops": 24,
+      "batch": 6,
+      "status": "Queued",
+      "report": null,
+      "interiorAreaM2": 201.0,
+      "interiorAreaSqFt": 2164,
+      "illustrative2024ConstructionUSD": 350000,
+      "includedRooms": [
+        "l1/Library Lounge",
+        "l1/Dining",
+        "l1/Kitchen",
+        "l1/Stair Hall",
+        "l1/Vestibule",
+        "l1/WC",
+        "l1/Primary Bedroom",
+        "l1/Dressing Nook",
+        "l2/Loft",
+        "l2/Upper Landing"
+      ],
+      "excludedRooms": [
+        "l1/Deck Dining",
+        "l1/Plunge Court"
+      ]
+    },
+    {
+      "slug": "banerjee",
+      "family": "Banerjee",
+      "house": "palms",
+      "home": "The Palms",
+      "stops": 23,
+      "batch": 6,
+      "status": "Queued",
+      "report": null,
+      "interiorAreaM2": 168.72,
+      "interiorAreaSqFt": 1816,
+      "illustrative2024ConstructionUSD": 290000,
+      "includedRooms": [
+        "l1/Stair Study",
+        "l1/Living Room",
+        "l1/Kitchen",
+        "l1/Laundry",
+        "l1/Mudroom",
+        "l1/Cloak Lobby",
+        "l1/Powder Room",
+        "l2/Gallery Landing",
+        "l2/Guest Bedroom",
+        "l2/Primary Bedroom",
+        "l2/Primary Bath"
+      ],
+      "excludedRooms": [
+        "l1/Portal Frame"
+      ]
+    },
+    {
+      "slug": "jankowski",
+      "family": "Jankowski",
+      "house": "neweco",
+      "home": "New Eco House",
+      "stops": 23,
+      "batch": 6,
+      "status": "Queued",
+      "report": null,
+      "interiorAreaM2": 273.8,
+      "interiorAreaSqFt": 2947,
+      "illustrative2024ConstructionUSD": 480000,
+      "includedRooms": [
+        "l2/Entry Hall",
+        "l2/Breakfast Nook",
+        "l2/Kitchen",
+        "l2/Dining Room",
+        "l2/Sunroom Lounge",
+        "l3/Primary Bedroom",
+        "l3/Hall Bath",
+        "l3/Primary Bath & Dressing",
+        "l3/Bedroom 2",
+        "l3/Upper Landing"
+      ],
+      "excludedRooms": [
+        "l1/Garage"
+      ]
+    },
+    {
+      "slug": "tuala",
+      "family": "Tuala",
+      "house": "flowerycottage",
+      "home": "Flowery Cottage",
+      "stops": 22,
+      "batch": 6,
+      "status": "Queued",
+      "report": null,
+      "interiorAreaM2": 114.74,
+      "interiorAreaSqFt": 1235,
+      "illustrative2024ConstructionUSD": 200000,
+      "includedRooms": [
+        "l1/Study",
+        "l1/Bathroom",
+        "l1/Living Room",
+        "l1/Dining Room",
+        "l1/Kitchen",
+        "l1/Sunroom",
+        "l2/Entry Landing"
+      ],
+      "excludedRooms": [
+        "l1/Garage"
+      ]
+    },
+    {
+      "slug": "gill",
+      "family": "Gill",
+      "house": "valleyview",
+      "home": "Valley-View Villa",
+      "stops": 24,
+      "batch": 6,
+      "status": "Queued",
+      "report": null,
+      "interiorAreaM2": 217.1,
+      "interiorAreaSqFt": 2337,
+      "illustrative2024ConstructionUSD": 380000,
+      "includedRooms": [
+        "l1/Hearth Salon",
+        "l1/Reading Lounge",
+        "l1/Kitchen",
+        "l1/Dining Hall",
+        "l1/Bay Seat",
+        "l1/Stair Hall",
+        "l1/Garden Room",
+        "l2/Primary Suite",
+        "l2/Primary Ensuite",
+        "l2/Dressing Room",
+        "l2/Upper Landing"
+      ],
+      "excludedRooms": [
+        "l1/Slider Palms",
+        "l1/Terrace Column",
+        "l1/Pool Peninsula",
+        "l1/Timber Portal",
+        "l1/Cabana Terrace",
+        "l2/Roof Deck"
+      ]
+    }
+  ]
+}
