@@ -81,7 +81,8 @@ ${toolsBand(ctx)}
 ${startBand()}
 ${closing({ body: 'Start with one job your team rents a service for today.' })}`;
   return {
-    path: 'workplace', title, description, place: 'offices', preview, body, styles: ['site/styles/list.css'], scripts: ['site/client/workplace.ts'],
+    // The captions under real screenshots are written for the families' pages.
+    path: 'workplace', title, description, place: 'offices', preview, body: raw(body.text.replaceAll('Not a recording of this family.', 'Not a recording of this company.')), styles: ['site/styles/list.css'], scripts: ['site/client/workplace.ts'],
     ...(OFFICES_PUBLIC ? { ld: pageLd('workplace', title, description, preview.src, name) } : { noindex: 'nofollow' as const }), fine: ['fictional-company'],
   };
 }

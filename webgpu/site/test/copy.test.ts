@@ -108,7 +108,7 @@ describe('the repository’s copy gate (scripts/story/lib/site-copy.mts)', () =>
 });
 
 describe('comparisons', () => {
-  // counsel has not cleared these (content/story/lander.json)
+  // These are on hold (content/story/lander.json).
   const service = new Map(readJson<{ services: { id: string; name: string }[] }>('content/story/services.json').services.map(s => [s.id, s.name]));
   const name = new Map(readJson<{ apps: { id: string; name: string }[] }>('content/story/catalog-apps.json').apps.map(a => [a.id, a.name]));
   const held = readJson<{ hold: string[] }>('content/story/lander.json').hold.map((pair) => { const [s, a] = pair.split('|'); return { service: service.get(s)!, app: a, name: name.get(a)! }; });
@@ -178,10 +178,10 @@ describe('what a page never says', () => {
   test('the stories written for the apps keep the rules that are always on', () => {
     for (const s of appStories.filter(s => !s.film)) for (const text of [s.hook, s.action, s.outcome, s.tip]) expect(errorBans.filter(ban => ban.test(text)).map(String), `${s.id}: ${text}`).toEqual([]);
   });
-  test('a screenshot keeps the caption it came with', () => {
+  test('a screenshot keeps the caption it came with, except that an office is no family', () => {
     const captions = new Set([...Object.values(media.apps).flatMap(a => a.shot?.caption ?? []), ...media.ci.hub.map(s => s.caption), ...media.ci.portal.map(s => s.caption)]);
     let shown = 0;
-    for (const [route, page] of pages) for (const [, figure] of page.matchAll(/<figure class="shot">([\s\S]*?)<\/figure>/g)) { shown++; expect([...captions].some(c => wordsOf(figure).endsWith(c)), `${route}: ${wordsOf(figure)}`).toBe(true); }
+    for (const [route, page] of pages) for (const [, figure] of page.matchAll(/<figure class="shot">([\s\S]*?)<\/figure>/g)) { shown++; expect([...captions].some(c => wordsOf(figure).endsWith(route === 'workplace' ? c.replace('this family.', 'this company.') : c)), `${route}: ${wordsOf(figure)}`).toBe(true); }
     expect(shown).toBeGreaterThan(100);
   });
   test('the offices go by the name of the place, never a company’s', () => {

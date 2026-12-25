@@ -1,6 +1,6 @@
 # The site around the 3D homes
 
-Every page of homes.ci.computer except the player: the front page, a page for each of the 36 homes and 36 families, the list of app stories, the offices (a draft, see below), the 404 page and the door from the old player's addresses. Node writes them as plain HTML from the repository's own data (`content/`, `portal/`, `assets/`, `scripts/story/`). They read without JavaScript; `client/` adds search, filters, dialogs and the homes that open. There is no framework at run time.
+Every page of homes.ci.computer except the player: the front page, a page for each of the 36 homes and 36 families, the list of app stories, the offices, the 404 page and the door from the old player's addresses. Node writes them as plain HTML from the repository's own data (`content/`, `portal/`, `assets/`, `scripts/story/`). They read without JavaScript; `client/` adds search, filters, dialogs and the homes that open. There is no framework at run time.
 
 The player is `../tour.html` and `../src/`, and is not part of this folder. The plugin gives that page its share tags and the poster of each place.
 
@@ -48,14 +48,14 @@ A set counts only when all of its files are there and of one size: they lie exac
 - Every page opens at midday, on every visit. Another light only ever comes from the visitor's own hand.
 - `pnpm site:houses` plans each home, writes `public/brand/houses/<id>.svg` (closed, `-open` and `-roof`) and `data/rooms.json`. `test/opened.test.ts` fails when they are out of date.
 
-## The offices are a draft
+## The offices
 
-`OFFICES_PUBLIC` in `data/status.ts` is `false` until the owner and counsel say otherwise. While it is:
+They are public, as they were on the site before. The owner decided so on 25 December 2026. `OFFICES_PUBLIC` in `data/status.ts` is `true`, and with it the offices have their link in the header and footer, a band on the front page, their stories in the list of apps, and `/workplace` in the sitemap.
 
-- `/workplace` still answers the addresses that are already shared (`/s/<app>`, `workplace?space=…&app=…`). The people who come have seen an app in a film, so that app is first: its name, what it does and its place in the store. Then the page says that the offices are a work in progress. It is `noindex, nofollow` with no canonical address.
-- No other page leads to an office or names one, and `sitemap.xml` leaves them out. A story set at work stays in the list of apps with its hook, its app and its listing, and leads to the store.
+- `/workplace?space=<office>&app=<app>` opens an office at one of its apps. `/s/<app>` leads there from the films, so the row of that app is brought to the top of the screen with its story open. It stays in its place when a story above it closes.
+- An office belongs to a company, not to a family. The small print, the ticker and the captions on this page say so.
 
-`true` shows them: the Offices link in the header and footer, the offices on the front page and in the list of apps, and `/workplace` in the sitemap. `test/offices.test.ts` checks both states. The published site has that link in its header and the offices in its list of apps, though not in its sitemap, so publishing this one with `false` takes them down.
+`false` takes them back to a draft: no page leads to an office or names one, `sitemap.xml` leaves them out, and `/workplace` only answers the addresses that are already shared. It then begins with the app of the link, says that the offices are a work in progress, and is `noindex, nofollow` without a canonical address. `test/offices.test.ts` checks both states.
 
 ## Words
 
@@ -63,7 +63,7 @@ A set counts only when all of its files are there and of one size: they lie exac
 - claims.json says nothing of Companion Scan, Compass, Capture or the server on a stick. Those sentences are ci.computer's (`apps/site/app/page.tsx` in CI-Public-Website, without its prices and sizes), with its note that Scan and Capture are in pre-release. Change them here when they change there.
 - No price, date or Core specification is written here. Each band links to ci.computer.
 - The pictures of Scan and Compass are simulations. ci.computer says so beside them, and so do their cards. A new picture from there keeps the label that it has there.
-- `content/story/lander.json` holds seven comparisons that counsel has not cleared (`hold`). `mayCompare()` in `data/pairs.ts` keeps them, and any pair a copy rule stops, off every page. The list of apps is the exception: it prints the store's own comparisons, as the published one does.
+- `content/story/lander.json` puts seven comparisons on hold (`hold`). `mayCompare()` in `data/pairs.ts` keeps them, and any pair a copy rule stops, off the pages. The list of apps prints the store's own comparisons, as the published one does.
 - `test/copy.test.ts` runs the repository's copy gate (`scripts/story/lib/site-copy.mts`) over the pages. The guard that keeps builders' names out reads the pages, the data in `public/` and the player's source.
 
 ## Addresses that must not change

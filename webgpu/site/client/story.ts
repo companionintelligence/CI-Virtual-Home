@@ -35,7 +35,8 @@ export function tell(s: AppStory, checked: string, room: boolean): Node[] {
     s.alternatives.length > 0 && make('p', {}, `Hub compares this task with ${list(s.alternatives)}. Features can differ.`),
     s.deprecated && make('p', {}, away(listing('opencode'), 'OpenCode in the Hub store', 'Open OpenCode in the Companion Hub store', '')));
   return [
-    make('p', {}, useFor(s)),
+    // The task of a filmed story is the title of its film, which makes no sentence.
+    ...(s.film ? [] : [make('p', {}, useFor(s))]),
     make('div', { class: 'panel-result' }, make('p', {}, s.outcome), s.tip !== label && make('p', {}, s.tip)),
     make('p', { class: 'actions' }, room && make('a', { class: 'btn btn-primary btn-small', href: tourOf(s), 'data-campaign': '' }, icon('cube'), make('span', {}, 'See it in 3D')),
       away(listing(s.id), `${priceLine}: view the listing`, `Open ${s.name} in the Companion Hub store`, `btn btn-${room ? 'secondary' : 'primary'} btn-small`), room && share(s)),

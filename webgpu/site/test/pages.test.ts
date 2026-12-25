@@ -120,7 +120,8 @@ describe('the head of a page', () => {
   test('a page is either in the sitemap or out of every search', () => {
     expect([...pages.keys()].filter(r => !metaOf(r).robots?.includes('noindex'))).toEqual(listed);
     expect([...text['sitemap.xml'].matchAll(/<loc>([^<]*)</g)].map(m => m[1])).toEqual(listed.map(r => SITE + r));
-    expect(listed).toHaveLength(2 + 2 * homes.length);
+    // The front page, the apps, the offices, and two for each home.
+    expect(listed).toHaveLength(3 + 2 * homes.length);
   });
 });
 

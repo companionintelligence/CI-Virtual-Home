@@ -53,6 +53,14 @@ if (rooms && bar) {
   const read = (): void => { const q = new URLSearchParams(location.search); show(q.get('space') ?? '', undefined, q.get('app') ?? undefined); };
   const here = (): string => offices.find(o => o.hasAttribute('data-open'))!.dataset.space!;
 
+  /** A row keeps its place on the screen when a story above it closes. */
+  function hold(row: Element, change: () => void): void {
+    const top = row.getBoundingClientRect().top, moved = (): number => row.getBoundingClientRect().top - top;
+    change();
+    row.closest('.desks')!.scrollTop += moved();
+    scrollBy({ top: moved(), behavior: 'instant' });
+  }
+
   rooms.setAttribute('data-one', '');
   for (const d of doors) d.addEventListener('click', (e) => { if (plainClick(e)) { e.preventDefault(); go(d.dataset.go!); } });
   for (const t of tabs) t.onclick = () => go(here(), t.dataset.stationButton);
@@ -60,8 +68,8 @@ if (rooms && bar) {
     const a = (e.target as Element).closest<HTMLAnchorElement>('.desk a[data-story]');
     if (!a || !plainClick(e)) return;
     e.preventDefault();
-    const again = a.closest('li')!.hasAttribute('aria-current');
-    go(here(), a.closest<HTMLElement>('.desk')!.dataset.station, again ? undefined : a.dataset.story);
+    const row = a.closest('li')!, again = row.hasAttribute('aria-current');
+    hold(row, () => go(here(), a.closest<HTMLElement>('.desk')!.dataset.station, again ? undefined : a.dataset.story));
   });
   const share = one<HTMLButtonElement>('[data-share]', bar)!;
   share.onclick = async () => {
@@ -81,7 +89,8 @@ if (rooms && bar) {
   addEventListener('popstate', read);
   read();
   const card = one('[data-link-app]'), chosen = one<HTMLAnchorElement>('.desk li[aria-current] a[data-story]', rooms), top = scrollY;
-  chosen?.closest('li')!.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+  // Who followed a link to an app finds it near the top, with room under it for its story, which comes a moment later.
+  chosen?.closest('li')!.scrollIntoView({ block: 'start', behavior: 'instant' });
   // While the offices are a draft (data/status.ts) the page has a place for the app at its top. The list of the desk is at the app, and the page stays where it is.
   if (chosen && card) { introduce(card, chosen); scrollTo({ top, behavior: 'instant' }); }
 }

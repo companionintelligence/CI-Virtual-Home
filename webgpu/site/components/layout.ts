@@ -32,9 +32,10 @@ export interface Page {
 }
 
 /** The phrases the gold bar carries: approved lines only, in the words of claims.json. */
-const TICKER = [disclosure('fictional-family'), count, claim('hub-count'), claim('local-by-default'), claim('memory-optin'), SIGNOFF];
-const ticker = (): Html => {
-  const run = (hidden: boolean): Html => html`<ul class="ticker-run"${hidden && raw(' aria-hidden="true"')}>${TICKER.map(t => html`<li>${t}</li>`)}</ul>`;
+const TICKER = [count, claim('hub-count'), claim('local-by-default'), claim('memory-optin'), SIGNOFF];
+const ticker = (place: Place): Html => {
+  const all = [disclosure(place === 'offices' ? 'fictional-company' : 'fictional-family'), ...TICKER];
+  const run = (hidden: boolean): Html => html`<ul class="ticker-run"${hidden && raw(' aria-hidden="true"')}>${all.map(t => html`<li>${t}</li>`)}</ul>`;
   return html`<div class="ticker" role="region" aria-label="In short"><div class="ticker-track">${run(false)}${run(true)}</div>
   <button class="ticker-pause needs-js" type="button" data-ticker aria-pressed="false" aria-label="Pause the moving text">${icon('pause')}${icon('play')}</button></div>`;
 };
@@ -125,7 +126,7 @@ export function document(ctx: Ctx, page: Page): string {
   const scripts = ['site/client/site.ts', ...(page.scripts ?? [])];
   const preload = (page.hero ?? []).map(h => html`<link rel="preload" as="image" href="${at(ctx, h.picture.src)}"${h.picture.set.length > 1 &&
     html` imagesrcset="${h.picture.set.map(s => `${at(ctx, s.src)} ${s.width}w`).join(', ')}" imagesizes="${h.sizes}"`}${h.media && html` media="${h.media}"`} fetchpriority="high">\n`);
-  const main = `${ticker()}\n${header(ctx, page.place)}\n<main id="main" tabindex="-1">\n${page.body}\n</main>\n${footer(ctx, page)}`;
+  const main = `${ticker(page.place)}\n${header(ctx, page.place)}\n<main id="main" tabindex="-1">\n${page.body}\n</main>\n${footer(ctx, page)}`;
   return `<!doctype html>
 <html lang="en">
 <head>

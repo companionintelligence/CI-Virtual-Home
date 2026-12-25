@@ -1,6 +1,6 @@
 # The 3D homes in WebGPU
 
-A renderer for the 36 homes, 8 offices and one coastal home of homes.ci.computer, and the site around them. It draws with three.js on WebGPU, falls back to WebGL 2 by itself, and runs on desktops, phones and headsets. Everything you see is drawn by code: no bought or downloaded models or pictures.
+A renderer for the 36 homes, 8 offices and one coastal home of homes.ci.computer, and the site around them. It draws with three.js on WebGPU, falls back to WebGL 2 by itself, and runs on desktops, phones and headsets. Everything in a home is drawn by code: no bought or downloaded models or pictures. The pages around the homes also show logos, screenshots of the apps and two backdrops, listed in [THIRD_PARTY.md](../THIRD_PARTY.md).
 
 - [docs/CHECKLIST.md](docs/CHECKLIST.md): what to check before a release, and how to bring your own homes and models.
 - [site/README.md](site/README.md): the pages around the homes.
