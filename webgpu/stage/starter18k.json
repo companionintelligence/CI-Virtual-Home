@@ -1,0 +1,153 @@
+{
+  "place": "starter18k", "story": "cardoso",
+  "stops": {
+    "bedroom-rota": {
+      "at": "core@4.9,-3.6,0",
+      "set": [
+        { "thing": "week-planner", "n": 1 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "six names on the rota, the fourth day empty and ringed"
+    },
+    "bedroom-story": {
+      "at": "loft-bed@4.9,2,0",
+      "set": [
+        { "thing": "low-seat", "n": 3 }
+      ],
+      "camera": { "framing": "medium" },
+      "why": "his place marked halfway, his sneakers left at the ladder"
+    },
+    "bedroom-forms": {
+      "at": "headboard-bed@4.9,-0.1,0",
+      "set": [
+        { "thing": "page-fan", "n": 2 },
+        { "thing": "glasses", "n": 4 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "the three pages of the swimming form on the bed"
+    },
+    "bedroom-shifts": {
+      "at": "chest-of-drawers@2.3,-2.2,0",
+      "set": [
+        { "thing": "task-board", "n": 1 }
+      ],
+      "camera": { "framing": "medium" },
+      "why": "a new card on the fourth day, only the sixth open"
+    },
+    "bedroom-renewals": {
+      "at": "chest-of-drawers@2.3,-2.2,0",
+      "set": [
+        { "thing": "letter", "n": 13 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "the broadband letter in front, its renewal day ringed in red"
+    },
+    "kids-snail": {
+      "at": "play-tent@3,5.2,0",
+      "set": [
+        { "thing": "floor-toy", "n": 8 }
+      ],
+      "camera": { "framing": "medium" },
+      "wish": "Turn the play tent round so that its opening faces the room: now it opens to the window and from inside only its closed back shows.",
+      "why": "the snail of the story waits beside the tent"
+    },
+    "kids-lamps": {
+      "at": "floor-lamp@2.4,4,0",
+      "set": [
+        { "thing": "floor-toy", "n": 6 }
+      ],
+      "camera": { "framing": "medium" },
+      "hour": "golden-hour",
+      "why": "the half-done puzzle at the foot of the floor lamp"
+    },
+    "living-cartoon": {
+      "at": "round-coffee-table@-4,3.3,0",
+      "set": [
+        { "thing": "small-device", "n": 3 }
+      ],
+      "camera": { "framing": "medium" },
+      "why": "the router he sets up, in front of Leo's sofa"
+    },
+    "living-film": {
+      "at": "tv-stand@-4.3,1.3,0",
+      "set": [
+        { "thing": "floor-toy", "n": 1 }
+      ],
+      "camera": { "framing": "wide" },
+      "why": "his first shoes and push cart beside the television"
+    },
+    "living-snail": {
+      "at": "mid-century-sofa@-4,5,0",
+      "set": [
+        { "thing": "small-toy", "n": 5 },
+        { "thing": "laptop" },
+        { "thing": "small-device", "n": 2 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "the snail at the microphone, the laptop beside it"
+    },
+    "kitchen-list": {
+      "at": "counter-run@-5.6,-0.6,0",
+      "set": [
+        { "thing": "bottle", "n": 1 },
+        { "thing": "small-box", "n": 5 },
+        { "thing": "fridge-sheet", "on": "fridge@-5.6,0.5,0", "n": 1 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "the milk nearly gone, milk and biscuits last on the list"
+    },
+    "kitchen-week": {
+      "at": "breakfast-bar@-2.1,0.3,0",
+      "set": [
+        { "thing": "week-planner", "n": 1 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "the school bus on the trip day, the basket moved to midweek"
+    },
+    "kitchen-vault": {
+      "at": "dishwasher@-3.1,-3.6,0",
+      "set": [
+        { "thing": "letter", "n": 39 },
+        { "thing": "keys", "n": 1 },
+        { "thing": "phone" }
+      ],
+      "camera": { "framing": "close" },
+      "why": "the school's sign-in letter with its key, Tiago's phone beside it"
+    },
+    "kitchen-reply": {
+      "at": "counter-run@-5.6,-2.6,0",
+      "set": [
+        { "thing": "standing-card", "n": 84 },
+        { "thing": "standing-card", "n": 75 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "two invitations for the same day, two replies to write"
+    },
+    "kitchen-recipe": {
+      "at": "range@-5.6,-1.5,0",
+      "set": [
+        { "thing": "low-seat", "n": 6 }
+      ],
+      "camera": { "framing": "medium" },
+      "why": "the tins and the cookbook on Leo's stool by the stove"
+    },
+    "garden-snail": {
+      "at": "picnic-table@2.8,-7,0",
+      "set": [
+        { "thing": "produce", "n": 7 },
+        { "thing": "camera", "n": 1 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "the snail's shell and trail, the camera, last week's caterpillar"
+    },
+    "garden-water": {
+      "at": "fence@-2.9,-8.4,0",
+      "set": [
+        { "thing": "flower-pots", "n": 2 },
+        { "thing": "shoes", "n": 2, "color": "#e8b92f" }
+      ],
+      "camera": { "framing": "medium" },
+      "why": "the new fern in its pot in the shady corner"
+    }
+  }
+}

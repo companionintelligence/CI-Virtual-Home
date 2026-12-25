@@ -1,0 +1,152 @@
+{
+  "place": "familyhome",
+  "story": "whitaker",
+  "stops": {
+    "living-week": {
+      "at": "octagonal-table@-2.3,-2,0",
+      "set": [
+        { "thing": "week-planner", "n": 1 },
+        { "thing": "coffee-for-two" },
+        { "thing": "bag", "n": 1 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "the school bag heads every day; the coffee is for two"
+    },
+    "living-photos": {
+      "at": "loveseat@0.5,-2.3,0",
+      "set": [
+        { "thing": "floor-toy", "n": 1 }
+      ],
+      "camera": { "framing": "medium", "eye": "low" },
+      "why": "tiny shoes in midstep, on their way to the loveseat"
+    },
+    "living-pdf": {
+      "at": "crib@-3.3,-1,0",
+      "set": [
+        { "thing": "floor-papers", "n": 6 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "a year laid out in months, the one asked for set aside"
+    },
+    "kitchen-list": {
+      "at": "breakfast-bar@2,-2.4,0",
+      "set": [
+        { "thing": "food-bowl", "n": 5 },
+        { "thing": "notepad", "n": 1 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "two spotted bananas left, so they go on the list"
+    },
+    "kitchen-vault": {
+      "at": "sink-run@2.5,-4.1,0",
+      "set": [
+        { "thing": "bill" },
+        { "thing": "paper-bag", "n": 2 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "three small fees ringed on the statement explain the bakery's gap"
+    },
+    "kitchen-lunch": {
+      "at": "range@4.6,-1.8,0",
+      "set": [
+        { "thing": "standing-card", "on": "counter-run@4.6,-2.5,0", "n": 87 },
+        { "thing": "jar", "on": "counter-run@4.6,-2.5,0", "n": 2, "color": "#e8cf8c" }
+      ],
+      "camera": { "framing": "close" },
+      "why": "the pot is on, the spaghetti ready, the invitation drafted"
+    },
+    "kitchen-meals": {
+      "at": "fridge@4.6,-1,0",
+      "set": [
+        { "thing": "fridge-note", "n": 7 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "Alfie's page of the cookbook, carrots drawn in orange"
+    },
+    "dining-invoice": {
+      "at": "trestle-table@3,2.2,0",
+      "set": [
+        { "thing": "bill", "n": 1 },
+        { "thing": "laptop" }
+      ],
+      "camera": { "framing": "close" },
+      "wish": "The trestle table is Hannah's desk in this whole chapter, so leave the four place settings off it.",
+      "why": "the bakery's invoice, totaled and ready to send"
+    },
+    "dining-reminder": {
+      "at": "sideboard@4.7,0.5,0",
+      "set": [
+        { "thing": "page-fan", "n": 2 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "three reminders, each amount ringed and ticked against the list"
+    },
+    "dining-receipt": {
+      "at": "sideboard@4.7,0.5,0",
+      "set": [
+        { "thing": "receipts", "n": 1 },
+        { "thing": "posy", "n": 1, "color": "#e0607a" }
+      ],
+      "camera": { "framing": "close", "from": "left" },
+      "why": "the florist's receipt, right beside her tulips"
+    },
+    "dining-folder": {
+      "at": "bird-of-paradise@4.4,3.9,0",
+      "set": [
+        { "thing": "floor-files", "n": 1 }
+      ],
+      "camera": { "framing": "close", "eye": "low" },
+      "why": "the third tab is March, its statement already pulled up"
+    },
+    "dining-quarter": {
+      "at": "trestle-table@3,2.2,0",
+      "set": [
+        { "thing": "crayon-set" },
+        { "thing": "typed-page", "n": 4 }
+      ],
+      "camera": { "framing": "medium", "from": "left" },
+      "why": "Nell's crayons and Hannah's summary share the table"
+    },
+    "garden-bed": {
+      "at": "garden-beds@-6.9,-7.1,0",
+      "set": [
+        { "thing": "vegetable-bed", "n": 3 }
+      ],
+      "camera": { "framing": "close", "eye": "low" },
+      "why": "one red strawberry over the edge of the raised bed"
+    },
+    "garden-fan": {
+      "at": "greenhouse@-3.6,-9.9,0",
+      "set": [
+        { "thing": "workshop-gear", "on": "deck@-3.6,-9.9,0", "n": 2 }
+      ],
+      "camera": { "framing": "medium" },
+      "why": "the greenhouse, and the fan that starts at ten"
+    },
+    "kids-lookup": {
+      "at": "kids-desk@-3,3.5,1",
+      "set": [
+        { "thing": "notepad", "n": 1 },
+        { "thing": "headphones" }
+      ],
+      "camera": { "framing": "close" },
+      "why": "Friday's words ticked off, the headphones she listens with"
+    },
+    "kids-story": {
+      "at": "beanbag@-2.1,2.3,1",
+      "set": [
+        { "thing": "low-seat", "n": 15 }
+      ],
+      "camera": { "framing": "close", "eye": "low" },
+      "why": "her teddy sits ready, the book open at the ribbon"
+    },
+    "kids-lullaby": {
+      "at": "crib@-3.5,-1.7,1",
+      "set": [
+        { "thing": "low-seat", "n": 3 }
+      ],
+      "camera": { "framing": "medium" },
+      "why": "the little speaker beside the crib plays his nap song"
+    }
+  }
+}

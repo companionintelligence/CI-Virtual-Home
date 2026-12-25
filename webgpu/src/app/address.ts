@@ -1,0 +1,65 @@
+import type { Tier } from '../core/tiers';
+import type { HomeView } from '../scene/OpenHome';
+import type { LightingPreset } from '../scene/SkyAndLightingSystem';
+
+/** What an address asks the page to show. Everything else in it, such as the tags of a campaign, is left alone. */
+export interface Address {
+  home: string | null; office: string | null; family: string | null; beat: string | null; member: string | null; app: string | null;
+  /** Where a custom home's file is. */ spec: string | null;
+  /** A time of day: a preset, or an hour. */ time: LightingPreset | number | null;
+  /** How the home is opened; null when it stands whole. */ view: HomeView | null;
+  /** A room to put in front of an opened home, or to begin in. */ room: string | null;
+  /** A quiet picture inside another page. */ embed: boolean;
+  webgl: boolean;
+  /** The quality of the picture, for this visit only. */ quality: Tier | null;
+}
+
+const ID = /^[a-z0-9][a-z0-9-]{0,63}$/i, ROOM = /^[a-z0-9][a-z0-9.-]{0,63}$/i;
+/** The parameters that are the page's own. */
+const OWN: readonly string[] = ['home', 'house', 'office', 'family', 'beat', 'member', 'app', 'spec', 'tod', 'view', 'storey', 'cut', 'room', 'play', 'embed'];
+/** Those a shared link never passes on: where this visitor came from. */
+const PASSING = /^(utm_\w+|fbclid|ttclid|gclid|msclkid|entry|renderer|q)$/;
+/** The times of day by name, with the names older links use. */
+const TIMES: Record<string, LightingPreset> = {
+  'overcast-morning': 'overcast-morning', 'bright-midday': 'bright-midday', 'golden-hour': 'golden-hour', 'blue-hour': 'blue-hour',
+  morning: 'overcast-morning', day: 'bright-midday', golden: 'golden-hour', dusk: 'blue-hour', night: 'blue-hour',
+};
+
+const id = (value: string | null, shape = ID): string | null => (value !== null && shape.test(value) ? value : null);
+
+/** `x:0.42`: a cut across x, with everything before 42 percent of the home left standing; `-x:0.42` leaves what is past it. Seen from above, that would be the roof alone, so with y the sign says nothing. */
+const CUT = /^(-?)([xyz]):(0?\.\d+|[01](?:\.0*)?)$/;
+const share = (n: number): number => Math.round(n * 100) / 100;
+/** The storey counts from 0 at the lowest one. */
+function viewOf(q: URLSearchParams): HomeView | null {
+  const mode = q.get('view'), storey = q.get('storey') ?? '', cut = CUT.exec(q.get('cut') ?? '');
+  if (mode === 'floors') return { mode };
+  if (mode === 'dollhouse') return { mode, ...(/^\d$/.test(storey) && { storey: Number(storey) }) };
+  return mode === 'cut' ? { mode, ...(cut && { cut: { axis: cut[2] as 'x' | 'y' | 'z', at: share(Number(cut[3])), flip: cut[1] === '-' && cut[2] !== 'y' } }) } : null;
+}
+const written = ({ mode, storey, cut }: HomeView): [string, string][] => (mode === 'whole' ? [] : [['view', mode], ...(mode === 'dollhouse' && storey !== undefined ? [['storey', String(storey)] as [string, string]] : []), ...(mode === 'cut' && cut ? [['cut', `${cut.flip ? '-' : ''}${cut.axis}:${share(cut.at)}`] as [string, string]] : [])]);
+
+export function readAddress(search: string): Address {
+  const q = new URLSearchParams(search), tod = q.get('tod')?.trim().toLowerCase() ?? '', hour = tod === '' ? NaN : Number(tod), office = id(q.get('office'));
+  return {
+    home: office ? null : id(q.get('home') ?? q.get('house')), office, family: id(q.get('family')), beat: id(q.get('beat')), member: id(q.get('member')), app: id(q.get('app')), spec: q.get('spec')?.trim() || null,
+    time: Number.isFinite(hour) ? Math.min(24, Math.max(0, hour)) : TIMES[tod] ?? null, view: viewOf(q), room: id(q.get('room'), ROOM), embed: q.has('embed') && q.get('embed') !== '0', webgl: q.get('renderer') === 'webgl',
+    quality: /^[012]$/.test(q.get('q') ?? '') ? Number(q.get('q')) as Tier : null,
+  };
+}
+
+/** What a visitor is looking at, for the address bar and for a link. */
+export interface Here { home?: string | null; office?: string | null; family?: string | null; beat?: string | null; time?: LightingPreset | number | null; spec?: string | null; view?: HomeView | null; room?: string | null }
+
+function compose(here: Here, base: string, keep: (key: string) => boolean): string {
+  const url = new URL(base), rest = [...url.searchParams].filter(([key]) => !OWN.includes(key) && keep(key));
+  const own = ([['home', here.home], ['office', here.office], ['family', here.family], ['beat', here.beat], ['tod', typeof here.time === 'number' ? String(Math.round(here.time * 100) / 100) : here.time], ['spec', here.spec]] as const).flatMap(([key, value]): [string, string][] => (value ? [[key, value]] : []));
+  // A colon needs no code in an address, and an address is there to be read.
+  url.search = new URLSearchParams([...own, ...(here.view ? written(here.view) : []), ...(here.room ? [['room', here.room]] : []), ...rest]).toString().replace(/(cut=-?[xyz])%3A/, '$1:');
+  url.hash = '';
+  return url.href;
+}
+/** The address for the bar: the visitor's place, and every parameter that is not the page's own. */
+export const addressOf = (here: Here, base: string): string => compose(here, base, () => true);
+/** The same place, for someone else. */
+export const linkTo = (here: Here, base: string): string => compose(here, base, (key) => !PASSING.test(key));

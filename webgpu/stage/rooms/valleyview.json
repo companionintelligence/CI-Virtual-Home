@@ -1,0 +1,17 @@
+{
+  "l2/Dressing Room": [
+    {"type":"lowboy-dresser","at":[-2.28,-10.2],"rot":90,"w":1.05},
+    {"type":"round-mirror","at":[-2.512,-10.2],"rot":90,"y":1.6,"r":0.36},
+    {"type":"patterned-rug","at":[-0.95,-10.35],"w":1.9,"d":1.4,"pattern":"border","color":"#7a9cc6"},
+    {"type":"leaner-mirror","at":[0.35,-9.19],"rot":180},
+    {"type":"shoe-rack","at":[-1.5,-9.25],"rot":180,"w":0.8},
+    {"type":"robe-hook","at":[-2.2,-9.12],"rot":180,"y":0.75},
+    {"type":"shoes","at":[-0.85,-10.15],"n":1},
+    {"type":"bag","at":[-1.4,-10.2],"y":0.43,"n":1},
+    {"type":"shoe-rack","at":[0.42,-11.55],"w":0.75},
+    {"type":"canvas-art","at":[0.42,-11.68],"w":0.6,"h":0.6,"motif":"botanical","y":1.6},
+    {"type":"globe-lamp","at":[0.52,-10.75],"rot":270,"y":0.75},
+    {"type":"framed-print","at":[0.78,-9.45],"rot":270,"w":0.5,"h":0.65,"motif":"line"},
+    {"type":"chandelier","at":[-0.95,-10.35],"drop":0.45,"w":0.55}
+  ]
+}

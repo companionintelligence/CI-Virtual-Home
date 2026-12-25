@@ -1,0 +1,12 @@
+{
+  "l1/Coat Nook": [
+    {"type":"door-mat","at":[-0.5,2.75],"w":0.75},
+    {"type":"framed-print","at":[-0.75,3.922],"rot":180,"y":1.6,"w":0.4,"h":0.5,"motif":"botanical"}
+  ],
+  "l1/Stair Hall": [
+    {"type":"patterned-rug","at":[1.45,0.9],"rot":90,"w":3.4,"d":1.9,"pattern":"kilim","color":"#a8573a"},
+    {"type":"lounge-chair","at":[2.35,2.35],"rot":215,"color":"#7f8055"},
+    {"type":"drum-table","at":[1.55,2.75],"color":"#4a3524"},
+    {"type":"ottoman","at":[1.5,1.5],"color":"#c9783f"}
+  ]
+}

@@ -1,0 +1,181 @@
+{
+  "place": "corner-penthouse", "story": "voss",
+  "stops": {
+    "living-start": {
+      "at": "core@-6,-4.9,2",
+      "set": [
+        { "thing": "phone" },
+        { "thing": "bell", "n": 3 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "the Core checks the bike shop, the phone gets the alert"
+    },
+    "living-house-book": {
+      "at": "lounge-chair@-8,-1.6,2",
+      "set": [
+        { "thing": "folder", "n": 2 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "the manual lies open by the window over the street"
+    },
+    "living-playlist": {
+      "at": "ladder-shelf@-5.3,-4.8,2",
+      "set": [
+        { "thing": "board-easel", "n": 8 }
+      ],
+      "camera": { "framing": "medium" },
+      "why": "three robot sketches by the hearth, her favorite ringed"
+    },
+    "living-game": {
+      "at": "mid-century-sofa@-3.8,-2.9,2",
+      "set": [
+        { "thing": "game-controller" },
+        { "thing": "laptop" }
+      ],
+      "camera": { "framing": "close" },
+      "why": "her laptop and controller wait on the sofa seat"
+    },
+    "living-sunday": {
+      "at": "round-coffee-table@-3.8,-4,2",
+      "set": [
+        { "thing": "card-rows", "n": 2 },
+        { "thing": "standing-card", "n": 34 }
+      ],
+      "camera": { "framing": "close", "eye": "seated" },
+      "why": "spring cards with a bicycle, for customers ticked on the list"
+    },
+    "kitchen-pantry": {
+      "at": "fridge@2.4,-4.1,2",
+      "set": [
+        { "thing": "fridge-sheet", "n": 3 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "four magnets on the week's dinners show whose turn it is"
+    },
+    "kitchen-stock": {
+      "at": "wood-stool@3,-1.6,2",
+      "set": [
+        { "thing": "material-samples", "n": 9 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "tubes, brake pads and his count, carried up from the shop"
+    },
+    "kitchen-translate": {
+      "at": "breakfast-bar@3.8,-2.1,2",
+      "set": [
+        { "thing": "notebook" },
+        { "thing": "laptop" }
+      ],
+      "camera": { "framing": "close" },
+      "why": "two underlined lines in Yara's exercise book on the bar"
+    },
+    "kitchen-draft": {
+      "at": "dishwasher@3.1,-4.1,2",
+      "set": [
+        { "thing": "page-fan", "n": 1 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "summary beside the original letters on the free worktop"
+    },
+    "nook-invoice": {
+      "at": "writing-desk@-0.2,-4.1,2",
+      "set": [
+        { "thing": "tickets", "n": 5 }
+      ],
+      "camera": { "framing": "medium" },
+      "why": "today's repair tags lie on his desk"
+    },
+    "nook-tags": {
+      "at": "lounge-chair@-1.5,-3.7,2",
+      "set": [
+        { "thing": "wall-sheet", "n": 1 }
+      ],
+      "camera": { "framing": "medium" },
+      "why": "one tag pinned on each pick-up day, one day ringed"
+    },
+    "nook-warranty": {
+      "at": "ladder-shelf@0.8,-3.5,2",
+      "set": [
+        { "thing": "bicycle", "color": "#2f5d3a" }
+      ],
+      "camera": { "framing": "medium" },
+      "why": "the frame in question, its warranty card and receipt tied on"
+    },
+    "nook-order": {
+      "at": "writing-desk@-0.2,-4.1,2",
+      "set": [
+        { "thing": "material-samples", "n": 9 },
+        { "thing": "camera", "n": 1 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "parts laid out for their shop photos, camera beside them"
+    },
+    "room-quests": {
+      "at": "headboard-bed@-1.2,-7.6,2",
+      "set": [
+        { "thing": "notepad", "n": 2 },
+        { "thing": "open-book" }
+      ],
+      "camera": { "framing": "close" },
+      "why": "ticked study topics on her bed, a game die on top"
+    },
+    "room-subscriptions": {
+      "at": "side-table@-1.9,-6.6,2",
+      "set": [
+        { "thing": "standing-card", "n": 23 },
+        { "thing": "headphones" }
+      ],
+      "camera": { "framing": "close" },
+      "why": "renewal days ringed in red, headphones for the music"
+    },
+    "office-letter": {
+      "at": "standing-desk@4.2,-7.3,2",
+      "set": [
+        { "thing": "typed-page", "n": 3 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "the redrafted letter on the free corner of her desk"
+    },
+    "office-bundle": {
+      "at": "shell-chair@3.6,-7.3,2",
+      "set": [
+        { "thing": "typed-page", "n": 1 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "finished bundle under its index, on the chair at her desk"
+    },
+    "office-folders": {
+      "at": "ladder-shelf@2.4,-6.7,2",
+      "set": [
+        { "thing": "floor-files", "n": 2 }
+      ],
+      "camera": { "framing": "close", "eye": "low" },
+      "why": "practice and shop papers in two boxes beside the shelf"
+    },
+    "yara-essay": {
+      "at": "headboard-bed@5.7,-7.6,2",
+      "set": [
+        { "thing": "card-rows", "n": 3 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "one card for each cause, being put in order"
+    },
+    "yara-slides": {
+      "at": "headboard-bed@5.7,-7.6,2",
+      "set": [
+        { "thing": "laptop" },
+        { "thing": "laptop" }
+      ],
+      "camera": { "framing": "medium" },
+      "why": "the two laptops of the card, side by side on her bed"
+    },
+    "terrace-read": {
+      "at": "deck@8.8,-4,0",
+      "set": [
+        { "thing": "low-seat", "n": 1 }
+      ],
+      "camera": { "framing": "medium" },
+      "why": "her e-reader and sun hat between the two terrace loungers"
+    }
+  }
+}

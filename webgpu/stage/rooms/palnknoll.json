@@ -1,0 +1,19 @@
+{
+  "l0/Undercroft": [
+    {"type":"farmhouse-table","at":[-0.9,-3],"rot":90,"w":2.2,"d":0.9,"color":"#a8784a","laid":false},
+    {"type":"herb-pots","at":[-0.9,-2.4],"rot":90,"y":0.76},
+    {"type":"watering-can","at":[-0.9,-3.1],"rot":90,"y":0.76,"color":"#c4643f"},
+    {"type":"book-stack","at":[-0.9,-3.7],"rot":90,"y":0.76},
+    {"type":"work-bench-seat","at":[-1.65,-3],"rot":90,"w":1.8,"color":"#a8784a"},
+    {"type":"work-bench-seat","at":[-0.15,-3],"rot":270,"w":1.8,"color":"#a8784a"},
+    {"type":"flatweave-rug","at":[-0.9,-3],"rot":90,"w":3.2,"d":2.2,"color":"#8aa8c4"},
+    {"type":"pendant-lamp","at":[-0.9,-3.6],"y":2.8,"drop":1.05,"color":"#5f86a8"},
+    {"type":"pendant-lamp","at":[-0.9,-2.4],"y":2.8,"drop":1.05,"color":"#5f86a8"},
+    {"type":"potting-bench","at":[1.175,-3.2],"rot":270,"color":"#8aa8c4"},
+    {"type":"steel-shelving","at":[1.195,-1.55],"rot":270,"w":1.4,"color":"#5f86a8"},
+    {"type":"bicycle","at":[-2.55,0.95],"color":"#c4643f"},
+    {"type":"canvas-art","at":[-2.922,0.95],"rot":90,"y":1.7,"w":1.2,"h":0.8,"motif":"seascape"},
+    {"type":"ponytail-palm","at":[1.05,3.75],"color":"#c4643f"},
+    {"type":"snake-plant","at":[-2.6,3.8],"color":"#8aa8c4"}
+  ]
+}

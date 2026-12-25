@@ -1,0 +1,21 @@
+{
+  "place": "newcrest", "story": "petrov",
+  "stops": {
+    "kitchen-shelf": { "at": "counter-run@1.4,-5.6,1", "set": [{ "thing": "photo-prints", "n": 5 }, { "thing": "phone" }, { "thing": "small-toy", "n": 12 }], "camera": { "framing": "close", "eye": "standing" }, "why": "playground pictures and his phone, right under the Core's shelf" },
+    "kitchen-lemons": { "at": "kitchen-island@-0.2,-2.6,1", "set": [{ "thing": "produce", "n": 3 }, { "thing": "paper-bag", "n": 1 }], "camera": { "framing": "close", "eye": "standing" }, "why": "the last lemon, and flour enough, on the island" },
+    "kitchen-barley": { "at": "range@4.1,-1.4,1", "set": [{ "thing": "cooking-pot", "n": 1, "color": "#e9dcc0" }, { "thing": "notepad", "on": "counter-run@4.1,-3.4,1", "n": 1 }], "camera": { "framing": "close", "eye": "standing" }, "why": "Mila's porridge cools beside the stove, the list lies next to it" },
+    "kitchen-recipe": { "at": "counter-run@4.1,-3.4,1", "set": [{ "thing": "standing-card", "n": 3 }, { "thing": "food-board", "n": 3 }], "camera": { "framing": "close", "eye": "standing" }, "why": "his mother's stained card beside fresh dumplings" },
+    "loft-plan": { "at": "mid-century-sofa@0.7,0.8,2", "set": [{ "thing": "week-planner", "on": "round-coffee-table@0.7,2.2,2", "n": 1 }], "camera": { "framing": "close", "eye": "standing" }, "why": "the review has moved one day forward, in front of the sofa" },
+    "loft-paper": { "at": "daybed@0.6,-3.4,2", "set": [{ "thing": "bill", "n": 10 }], "camera": { "framing": "close", "eye": "standing" }, "why": "last winter's gas bill, found from the daybed" },
+    "loft-nettle": { "at": "writing-desk@0.7,5.2,2", "set": [{ "thing": "notepad", "n": 1 }, { "thing": "laptop" }], "camera": { "framing": "close", "eye": "standing" }, "why": "her five points beside the laptop on the loft desk" },
+    "loft-files": { "at": "cube-storage@-2.2,-0.3,2", "set": [{ "thing": "folder", "n": 3 }], "camera": { "framing": "close", "eye": "seated" }, "why": "the boiler's folder has its own place on the loft shelf" },
+    "living-week": { "at": "chesterfield-sofa@-3.1,3.3,1", "set": [{ "thing": "open-book", "n": 37 }, { "thing": "teddy-bear" }], "camera": { "framing": "medium", "eye": "seated" }, "why": "story hour: the picture book open on the sofa" },
+    "living-vault": { "at": "writing-desk@0.7,5.2,2", "set": [{ "thing": "letter", "n": 76 }, { "thing": "notepad", "n": 3 }], "camera": { "framing": "close", "eye": "seated" }, "why": "the childcare letter and its password note on the loft desk" },
+    "living-renewals": { "at": "fireplace@-3.2,0.6,1", "set": [{ "thing": "standing-card", "n": 23 }], "camera": { "framing": "close", "eye": "standing" }, "why": "the renewal day, ringed, right over the fire" },
+    "living-film": { "at": "tv-stand@4,5.2,0", "set": [{ "thing": "disc-cases", "on": "round-coffee-table@2,5.4,0", "n": 3 }], "camera": { "framing": "medium", "eye": "seated" }, "why": "their own films on the table, the TV behind them" },
+    "nursery-songs": { "at": "toy-box@4,-4.7,0", "set": [{ "thing": "floor-toy", "n": 2 }, { "thing": "floor-gear", "n": 12 }], "camera": { "framing": "medium", "eye": "seated" }, "why": "a drum for Mila beside the old family tapes" },
+    "nursery-nap": { "at": "tripod-floor-lamp@1.1,-3.8,0", "camera": { "framing": "medium", "eye": "seated" }, "hour": "golden-hour", "why": "the nursery lamp he dims, with the cot behind it" },
+    "garden-beds": { "at": "*hydrangea@-10.2,12.5,0", "set": [{ "thing": "watering-can", "n": 1 }], "camera": { "framing": "medium", "eye": "standing" }, "why": "fresh leaves under the willow, just watered" },
+    "garden-deck": { "at": "deck@7.5,2.4,0", "set": [{ "thing": "low-seat", "n": 5 }], "camera": { "framing": "medium", "eye": "standing" }, "why": "her notes and headset out on the side deck" }
+  }
+}

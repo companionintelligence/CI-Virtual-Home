@@ -1,0 +1,135 @@
+// Writes public/stories/: one file for each family and office with what its tour says, and index.json with who lives where.
+// Usage: node --no-warnings scripts/build-stories.mjs [--check]
+import { createHash } from 'node:crypto';
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { runnerImport } from 'vite';
+
+const APP = resolve(import.meta.dirname, '..'), REPO = resolve(APP, '..'), OUT = join(APP, 'public/stories');
+const load = async (file) => (await runnerImport(join(APP, file), { configFile: false, root: APP, logLevel: 'error' })).module;
+const json = (file) => JSON.parse(readFileSync(join(REPO, file), 'utf8'));
+const { homes } = await load('site/data/homes.ts'), { offices, stationNames, questionsIn, storiesIn } = await load('site/data/directory.ts');
+const { appName, appMedia, privacyLabel } = await load('site/data/apps.ts'), { disclosure, errorBans } = await load('site/data/claims.ts'), { links } = await load('site/data/links.ts');
+
+/** Comparisons counsel has not cleared, by the words the stories use. */
+const services = json('content/story/services.json').services, named = new Map(services.flatMap((s) => [s.name, ...s.aliases].map((n) => [n.toLowerCase(), s.id])));
+const held = new Set(json('content/story/lander.json').hold);
+const mayCompare = (app, service) => !held.has(`${named.get(service.replace(/\s*\(.*?\)\s*/g, ' ').trim().toLowerCase())}|${app}`) && !errorBans.some((ban) => ban.test(`${appName(app)}, alternative to ${service}`));
+
+const tidy = (text) => text?.replace(/\s+/g, ' ').trim();
+const list = (words, last) => (words.length < 2 ? words.join('') : `${words.slice(0, -1).join(', ')} ${last} ${words.at(-1)}`);
+/** Drops what is empty, so a file holds only what there is to say. */
+const lean = (value) => (Array.isArray(value) ? value.map(lean) : value && typeof value === 'object'
+  ? Object.fromEntries(Object.entries(value).filter(([, v]) => v !== undefined && v !== null && v !== '' && v !== false && !(Array.isArray(v) && v.length === 0)).map(([k, v]) => [k, lean(v)])) : value);
+const app = (id, name = appName(id)) => ({ id, name, logo: appMedia(id)?.logo?.file });
+
+const COMPARES = /^(replaces|alternative to) /i;
+/** The apps a beat names, what they are alternatives to, and its other labels. */
+function chips(beat) {
+  const rest = [...(beat.popup.chips ?? [])], ids = [...new Set([...(beat.app ? [beat.app.id] : []), ...(beat.with ?? [])])];
+  const apps = ids.map((id) => {
+    const full = appName(id), at = rest.findIndex((label, i) => !COMPARES.test(label) && (full.toLowerCase() === label.trim().toLowerCase() || (id === beat.app?.id && i === 0 && (full === id || full.startsWith(`${label} `)))));
+    return app(id, at >= 0 ? rest.splice(at, 1)[0].trim() : full);
+  });
+  const told = rest.filter((label) => COMPARES.test(label)).map((label) => label.replace(COMPARES, '').trim());
+  const against = beat.app ? (told.length ? told : beat.app.replaces ?? []).filter((service) => mayCompare(beat.app.id, service)) : [];
+  return { apps, against: list(against, 'or'), tags: rest.filter((label) => !COMPARES.test(label)) };
+}
+
+const example = (s) => ({
+  app: app(s.id, s.name), against: s.deprecated ? '' : list(s.alternatives.filter((service) => mayCompare(s.id, service)), 'or'),
+  hook: s.hook, action: s.action, outcome: s.outcome, tip: s.tip === privacyLabel(s) ? '' : s.tip, privacy: privacyLabel(s), license: s.license, legacy: s.deprecated,
+});
+
+/** Recordings of the narrator, copied under a name that changes with their contents. */
+function narration(slug, written) {
+  const lock = join(REPO, `content/families/${slug}.voice.json`);
+  if (!existsSync(lock)) return null;
+  const clips = {};
+  for (const [id, clip] of Object.entries(JSON.parse(readFileSync(lock, 'utf8')).clips)) {
+    const file = join(REPO, `content/families/${slug}/audio`, clip.file.split('/').at(-1));
+    if (!existsSync(file)) continue;
+    const bytes = readFileSync(file), name = `audio/${slug}/${id}.${createHash('sha256').update(bytes).digest('hex').slice(0, 10)}.m4a`;
+    written.set(name, bytes);
+    clips[id] = { file: name, ms: clip.durationMs, words: clip.words };
+  }
+  return Object.keys(clips).length ? clips : null;
+}
+
+/** Which place each stop of a tour shows, and how: webgpu/stage/<place>.json. The small things it adds are in the home's own file, see build-homes.mjs. */
+const stageOf = (id) => { const file = join(APP, 'stage', `${id}.json`); return existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')).stops : {}; };
+/** The camera a stop was given for its place, or else the one its story asks for. Things on a seat or a shelf cannot be seen from behind it. */
+const cameraFor = (stop, { from, ...rest }) => stop?.camera ?? { ...rest, ...(from && !(from === 'behind' && stop?.set?.length) && { from }) };
+/** Where the camera stands at each stop: scripts/cameras.json, see aim-tours.mjs. A stop that is not in it is looked for by the player. */
+const cameras = existsSync(join(APP, 'scripts/cameras.json')) ? JSON.parse(readFileSync(join(APP, 'scripts/cameras.json'), 'utf8')) : {};
+/** The first two stops of a family are the same in every home. */
+const ARRIVAL = { 'ftue-delivery': { at: 'front-door', camera: { framing: 'medium' } }, 'ftue-unbox': { at: 'core', camera: { framing: 'close' } } };
+
+const KINDS = { ftue: 'setup', room: 'room', outside: 'outside', outro: 'end' };
+/** What the five homes with something to try let a visitor do. */
+const TRIES = { aurora: 'movie-night', lakecabin: 'camera', mesamariposa: 'record', 'studio-loft': 'proofs', seraphine: 'receipts' };
+const NEXT = { aurora: 'core', lakecabin: 'core', mesamariposa: 'hub', 'studio-loft': 'core', seraphine: 'stick' };
+
+function familyStory(home, written) {
+  const { family, feature } = home, { file } = family, stage = { ...stageOf(home.id), ...ARRIVAL }, kind = new Map(file.chapters.map((c) => [c.id, KINDS[c.kind]])), clips = narration(family.slug, written), stories = storiesIn(home.id);
+  const own = (person) => {
+    const rooms = file.chapters.filter((c) => c.kind === 'room' || c.kind === 'outside').map((c) => ({ id: c.id, beats: file.beats.filter((b) => b.chapter === c.id && b.member === person) }));
+    return (rooms.reduce((best, r) => (r.beats.length > best.beats.length ? r : best), rooms[0]).beats[0] ?? file.beats.find((b) => b.member === person))?.id;
+  };
+  return {
+    id: family.slug, kind: 'family', place: home.id, placeName: home.name, title: family.label, label: disclosure('fictional-family'),
+    tagline: family.tagline, about: family.story, address: family.address, page: `family/${family.slug}`,
+    people: family.people.map((p) => ({ id: p.id, name: p.name, age: p.age, role: p.role, work: p.work, bio: p.bio, colour: Number(p.colour.replace(/\D/g, '')) || 1, start: own(p.id), agent: p.agent && { runtime: p.agent.runtime, job: p.agent.job, limits: p.agent.limits } })),
+    chapters: file.chapters.map((c) => ({ id: c.id, title: c.title, kind: KINDS[c.kind] })),
+    beats: file.beats.map((b) => {
+      const speaker = b.say && file.members.find((m) => m.id === b.say.speaker), { apps, against, tags } = chips(b), { popup, detail } = b;
+      return {
+        id: b.id, chapter: b.chapter, person: b.member, title: tidy(popup.title), body: tidy(popup.body), note: tidy(popup.note), steps: popup.phone && { title: popup.phone.header, rows: popup.phone.rows },
+        apps, against, tags, quote: speaker && { by: speaker.companion ? `${speaker.name}’s agent` : speaker.name, text: tidy(b.say.text) },
+        more: detail && { before: tidy(detail.before), after: tidy(detail.after), steps: detail.steps?.map(tidy), fact: tidy(detail.fact) },
+        anchor: b.anchor, place: stage[b.id]?.at, camera: { ...cameraFor(stage[b.id], Object.fromEntries(Object.entries(b.camera ?? {}).filter(([, v]) => v !== 'auto'))), at: cameras[family.slug]?.[b.id] }, hour: stage[b.id]?.hour, wakes: b.emphasis?.wake === true, seconds: b.minSeconds,
+        examples: kind.get(b.chapter) === 'setup' ? [] : stories.filter((s) => s.beat === b.id).map(example),
+        activity: feature?.beat === b.id ? { id: TRIES[home.id], question: feature.question, action: feature.action, payoff: feature.payoff, next: NEXT[home.id] } : undefined,
+      };
+    }),
+    closing: tidy(file.closing.body),
+    fine: [disclosure('scripted-scenes'), ...(clips ? [disclosure('synthetic-voice')] : []), disclosure('stylised-art')],
+    small: ['fictional-family', 'scripted-scenes', 'stylised-art', 'launch-not-offer', 'not-frontier', 'internet-steps', 'attribution-agents', 'names-logos-owners'].map(disclosure), clips,
+  };
+}
+
+/** Stops of an office's tour at each desk; the rest of its stories are in the list. */
+const PER_DESK = 3;
+function officeStory(office) {
+  const stage = stageOf(office.id), all = questionsIn(office.id), desks = Object.keys(stationNames).filter((id) => all.some((s) => s.beat === id));
+  return {
+    id: office.id, kind: 'office', place: office.id, placeName: office.name, title: office.name, label: disclosure('fictional-company'),
+    tagline: `${office.look}.`, about: 'Every stop is one small job, and the app from the Companion Hub store that does it.', page: `workplace?space=${office.id}`, people: [],
+    chapters: desks.map((id) => ({ id, title: stationNames[id], kind: 'room' })),
+    beats: desks.flatMap((id) => all.filter((s) => s.beat === id).map((s, i) => ({
+      id: `${id}-${s.id}`, chapter: id, title: s.hook, body: s.outcome, note: s.tip, apps: [app(s.id, s.name)], against: example(s).against, tags: [],
+      anchor: { role: id, nth: i % PER_DESK }, place: stage[`${id}-${s.id}`]?.at, camera: { ...cameraFor(stage[`${id}-${s.id}`], { framing: i === 0 ? 'wide' : 'medium' }), at: cameras[office.id]?.[`${id}-${s.id}`] }, hour: stage[`${id}-${s.id}`]?.hour, aside: i >= PER_DESK, examples: [example(s)],
+    }))),
+    closing: 'Start with one job your team rents a service for today.', fine: [disclosure('scripted-scenes'), disclosure('stylised-art')],
+    small: ['fictional-company', 'scripted-scenes', 'stylised-art', 'launch-not-offer', 'not-frontier', 'apps-availability', 'names-logos-owners'].map(disclosure), clips: null,
+  };
+}
+
+const { items, siteItems, zones, zoneRooms, rooms, kindNames, home } = json('content/story/roles.json');
+const written = new Map(), stories = [...homes.map((h) => familyStory(h, written)), ...offices.map(officeStory)];
+for (const story of stories) written.set(`${story.id}.json`, JSON.stringify(lean(story)));
+written.set('index.json', JSON.stringify({
+  places: stories.map((s) => ({ id: s.place, name: s.placeName, kind: s.kind, story: s.id, title: s.title })), roles: { items, siteItems, zones, zoneRooms, rooms, kindNames, home },
+  links: { site: links.site, core: links.core, download: links.download, docs: links.docs, store: links.store, stick: links.stick },
+}));
+
+if (process.argv.includes('--check')) {
+  const stale = [...written].filter(([name, data]) => !existsSync(join(OUT, name)) || !readFileSync(join(OUT, name)).equals(Buffer.from(data))).map(([name]) => name);
+  if (stale.length) { console.error(`Stale: ${stale.join(', ')}. Run scripts/build-stories.mjs.`); process.exit(1); }
+  console.log(`${written.size} files are current`);
+} else {
+  mkdirSync(OUT, { recursive: true });
+  for (const name of readdirSync(OUT, { recursive: true }).map(String)) if (/\.(json|m4a)$/.test(name) && !written.has(name)) rmSync(join(OUT, name));
+  for (const [name, data] of written) { mkdirSync(join(OUT, name, '..'), { recursive: true }); writeFileSync(join(OUT, name), data); }
+  console.log(`${homes.length} families and ${offices.length} offices in public/stories, ${Math.round([...written.values()].reduce((sum, d) => sum + d.length, 0) / 1024)} kB`);
+}

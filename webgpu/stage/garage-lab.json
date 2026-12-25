@@ -1,0 +1,340 @@
+{
+  "place": "garage-lab",
+  "story": "garage-lab",
+  "stops": {
+    "desk-seafile": {
+      "at": "office-desk@3.2,-0.2,0",
+      "set": [
+        {
+          "thing": "printed-sheet",
+          "n": 11
+        },
+        {
+          "thing": "tablet",
+          "n": 5
+        }
+      ],
+      "camera": {
+        "framing": "close"
+      },
+      "why": "the rack drawing with its wider gap, the workshop tablet on it"
+    },
+    "desk-fizzy": {
+      "at": "filing-cabinet@6.2,1.2,0",
+      "set": [
+        {
+          "thing": "desk-device",
+          "n": 11
+        }
+      ],
+      "camera": {
+        "framing": "close",
+        "eye": "seated"
+      },
+      "why": "three packs, only the green one still without its photo"
+    },
+    "desk-anything-llm": {
+      "at": "office-desk@4.7,-1,0",
+      "set": [
+        {
+          "thing": "desk-device",
+          "n": 5
+        }
+      ],
+      "camera": {
+        "framing": "close"
+      },
+      "why": "the leaf on the bike display, and the page that explains it"
+    },
+    "desk-snipe-it": {
+      "at": "cargo-bike@-2.9,2.4,0",
+      "set": [
+        {
+          "thing": "open-carton",
+          "n": 6,
+          "color": "#e0692a"
+        }
+      ],
+      "camera": {
+        "framing": "close"
+      },
+      "why": "the orange case and its tablet wear the same tag"
+    },
+    "desk-dify": {
+      "at": "office-desk@4.7,-0.2,0",
+      "set": [
+        {
+          "thing": "small-device",
+          "n": 6
+        }
+      ],
+      "camera": {
+        "framing": "close"
+      },
+      "why": "two displays, told apart by one button or two"
+    },
+    "desk-grafana": {
+      "at": "work-stool@-5.7,3.4,0",
+      "set": [
+        {
+          "thing": "toy-vehicle",
+          "n": 2
+        }
+      ],
+      "camera": {
+        "framing": "close",
+        "eye": "seated"
+      },
+      "why": "the orange bike falls back just below the crest"
+    },
+    "desk-open-notebook": {
+      "at": "office-desk@3.2,-1,0",
+      "set": [
+        {
+          "thing": "desk-device",
+          "n": 7
+        },
+        {
+          "thing": "typed-page",
+          "n": 13
+        }
+      ],
+      "camera": {
+        "framing": "close"
+      },
+      "why": "ride seven's report, the wind blowing against the way home"
+    },
+    "desk-windows-arm": {
+      "at": "rubber-plant@6.1,-2.1,0",
+      "set": [
+        {
+          "thing": "wall-sheet",
+          "n": 10
+        }
+      ],
+      "camera": {
+        "framing": "close"
+      },
+      "why": "six columns, the last one spilling over the edge"
+    },
+    "desk-fossflow": {
+      "at": "bookshelf@0.6,-1.7,0",
+      "set": [
+        {
+          "thing": "task-board",
+          "n": 3
+        }
+      ],
+      "camera": {
+        "framing": "close"
+      },
+      "why": "two threads leave the bench by the window, one to each display"
+    },
+    "desk-jupyter-notebook": {
+      "at": "whiteboard@0.5,-0.6,0",
+      "set": [
+        {
+          "thing": "workshop-gear",
+          "n": 5
+        }
+      ],
+      "camera": {
+        "framing": "close"
+      },
+      "why": "the wheel that measures laps: two equal ribbons, one longer"
+    },
+    "desk-obsidian-mcp": {
+      "at": "conference-table@5,2.8,0",
+      "set": [
+        {
+          "thing": "toy-vehicle",
+          "n": 2,
+          "color": "#2f62ad"
+        }
+      ],
+      "camera": {
+        "framing": "close",
+        "eye": "seated"
+      },
+      "why": "two blue bikes now, so the cargo one has a tag"
+    },
+    "desk-gitingest": {
+      "at": "office-desk@3.2,-0.2,0",
+      "set": [
+        {
+          "thing": "timer",
+          "n": 1
+        },
+        {
+          "thing": "standing-card",
+          "n": 29
+        }
+      ],
+      "camera": {
+        "framing": "close"
+      },
+      "why": "the stopwatch's seconds, drawn as two and a half rounds"
+    },
+    "desk-prometheus-pve-exporter": {
+      "at": "rack-shelf@-5,-3.8,0",
+      "set": [
+        {
+          "thing": "desk-device",
+          "n": 10
+        }
+      ],
+      "camera": {
+        "framing": "close",
+        "eye": "seated"
+      },
+      "why": "one needle at three quarters, the other barely moving"
+    },
+    "table-mattermost": {
+      "at": "conference-table@5,2.8,0",
+      "set": [
+        {
+          "thing": "toy-vehicle",
+          "n": 2,
+          "color": "#2f62ad"
+        },
+        {
+          "thing": "week-planner",
+          "n": 3
+        }
+      ],
+      "camera": {
+        "framing": "close",
+        "eye": "seated"
+      },
+      "why": "the blue bike stands on its hours, the thumb on ours"
+    },
+    "table-budibase": {
+      "at": "hazard-line@-4.7,2.4,0",
+      "set": [
+        {
+          "thing": "board-easel",
+          "n": 9
+        }
+      ],
+      "camera": {
+        "framing": "close"
+      },
+      "why": "the cargo bike, and the free Friday afternoon on the board behind"
+    },
+    "table-slack-mcp": {
+      "at": "bistro-table@-2.2,-1.6,0",
+      "set": [
+        {
+          "thing": "small-box",
+          "n": 5
+        }
+      ],
+      "camera": {
+        "framing": "close"
+      },
+      "why": "the tin that gave the test loop its shape and name"
+    },
+    "table-xyops": {
+      "at": "counter-run@0,-3.8,0",
+      "set": [
+        {
+          "thing": "typed-page",
+          "n": 4
+        },
+        {
+          "thing": "coffee-for-two"
+        }
+      ],
+      "camera": {
+        "framing": "close"
+      },
+      "why": "the report lies ready, the first coffee cup still upside down"
+    },
+    "studio-paddle-ocr": {
+      "at": "drawer-bench@-6.3,2.8,0",
+      "set": [
+        {
+          "thing": "hardware",
+          "n": 1
+        },
+        {
+          "thing": "bill"
+        }
+      ],
+      "camera": {
+        "framing": "close"
+      },
+      "why": "two rows on the faded list, each with its bracket"
+    },
+    "server-zitadel": {
+      "at": "filing-cabinet@-3.6,-2.9,0",
+      "set": [
+        {
+          "thing": "headgear",
+          "n": 1,
+          "color": "#f2f2ee"
+        },
+        {
+          "thing": "tickets",
+          "n": 2
+        }
+      ],
+      "camera": {
+        "framing": "close"
+      },
+      "why": "the rider's badge may look, the lab's badge may write"
+    },
+    "server-influxdb": {
+      "at": "carton-stack@-3.6,-2,0",
+      "set": [
+        {
+          "thing": "workshop-gear",
+          "n": 6
+        }
+      ],
+      "camera": {
+        "framing": "close"
+      },
+      "why": "the hub motor, and its tallest spike just before the hilltop"
+    },
+    "server-termix": {
+      "at": "rack-shelf@-5,-3.8,0",
+      "set": [
+        {
+          "thing": "wall-sheet",
+          "n": 2
+        }
+      ],
+      "camera": {
+        "framing": "close"
+      },
+      "why": "two charts, the later one with the lap around the park"
+    },
+    "server-ci-tools-cache-mounts": {
+      "at": "carton-stack@-3.6,-2,0",
+      "set": [
+        {
+          "thing": "wall-sheet",
+          "n": 4
+        }
+      ],
+      "camera": {
+        "framing": "close"
+      },
+      "why": "the guide sheet: two machines drawing on one store"
+    },
+    "server-netcable": {
+      "at": "rack-shelf@-5,-3.8,0",
+      "set": [
+        {
+          "thing": "small-device",
+          "n": 8
+        }
+      ],
+      "camera": {
+        "framing": "close"
+      },
+      "why": "the little gray switch, its orange cable ending at bench three"
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "l1/Laundry": [
+    {"type":"counter-run","at":[3.5,-5.11],"w":1.2,"color":"#40566b","top":"butcher"},
+    {"type":"sink-run","at":[5,-5.1],"w":1.8,"color":"#40566b","top":"butcher"},
+    {"type":"counter-run","at":[6.5,-5.11],"w":1.2,"color":"#40566b","top":"butcher"},
+    {"type":"upper-cabinets","at":[3.5,-5.422],"y":1.45,"w":1.2,"color":"#40566b"},
+    {"type":"upper-cabinets","at":[6.5,-5.422],"y":1.45,"w":1.2,"color":"#40566b"},
+    {"type":"farmhouse-table","at":[5.4,-2.75],"w":1.7,"d":0.85,"color":"#b98f62","laid":false},
+    {"type":"towel-stack","at":[4.9,-2.75],"y":0.76},
+    {"type":"towel-stack","at":[5.45,-2.75],"y":0.76,"variant":1},
+    {"type":"small-box","at":[5.95,-2.75],"y":0.76},
+    {"type":"flatweave-rug","at":[5.4,-2.75],"w":2.8,"d":1.9,"color":"#c9a27a"},
+    {"type":"laundry-hamper","at":[7.71,-3.75],"rot":270,"color":"#d9c7a3"},
+    {"type":"laundry-hamper","at":[7.71,-3.2],"rot":270,"color":"#40566b"},
+    {"type":"towel-ladder","at":[7.75,-1.55],"rot":270},
+    {"type":"snake-plant","at":[7.55,-0.8],"color":"#c4643f"},
+    {"type":"pendant-lamp","at":[5.4,-2.75],"y":2.75,"drop":0.95,"color":"#c4643f"}
+  ],
+  "l1/Spa & Gym": [
+    {"type":"leaner-mirror","at":[2,4.82],"rot":180,"w":0.9,"h":2},
+    {"type":"leaner-mirror","at":[3,4.82],"rot":180,"w":0.9,"h":2},
+    {"type":"leaner-mirror","at":[4,4.82],"rot":180,"w":0.9,"h":2},
+    {"type":"yoga-mat","at":[3.95,3],"rot":90,"color":"#c4643f"},
+    {"type":"yoga-mat","at":[3.95,2.15],"rot":90,"color":"#6f9a8b"},
+    {"type":"hottub","at":[6.7,3.65],"color":"#a8784a"},
+    {"type":"bath-mat","at":[5.25,3.7],"rot":90,"color":"#efe6d2"},
+    {"type":"wood-stool","at":[5.25,4.6],"h":0.5},
+    {"type":"towel-stack","at":[5.25,4.6],"y":0.5},
+    {"type":"towel-ladder","at":[7.75,1.65],"rot":270},
+    {"type":"bench","at":[5.35,0.03],"w":1.3,"color":"#a8784a"},
+    {"type":"towel-stack","at":[5,0.03],"y":0.48},
+    {"type":"candle-set","at":[5.65,0.03],"y":0.48},
+    {"type":"indoor-palm","at":[7.5,0.6],"color":"#efe6d2"},
+    {"type":"triptych","at":[2.3,-0.222],"y":1.75,"motif":"landscape"},
+    {"type":"framed-print","at":[5.35,-0.222],"y":1.65,"w":0.6,"h":0.8,"motif":"botanical"},
+    {"type":"snake-plant","at":[5.25,1],"color":"#a8784a"}
+  ]
+}

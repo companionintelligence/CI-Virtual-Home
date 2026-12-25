@@ -1,0 +1,11 @@
+{
+  "l1/Garage": [
+    {"type":"steel-shelving","at":[-6.255,1.95],"rot":90,"w":1.4,"color":"#6f7a7c","load":["boxes","bins","boxes","paper"]},
+    {"type":"tall-cabinet","at":[-1.5,1.85],"rot":270,"w":1,"color":"#7a5b41"},
+    {"type":"framed-poster","at":[-5.35,1.092],"y":1.65,"colors":["#f1e6d0","#3d5c5f","#e0a92f","#c8452f"],"variant":0},
+    {"type":"wall-hooks","at":[-1.288,3.95],"rot":270},
+    {"type":"carton-stack","at":[-1.52,4.55],"rot":270},
+    {"type":"bar-light","at":[-3.8,1.9]},
+    {"type":"bar-light","at":[-3.8,3.7]}
+  ]
+}

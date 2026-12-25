@@ -1,0 +1,143 @@
+{
+  "place": "riverbend",
+  "story": "watanabe",
+  "stops": {
+    "living-scratch": {
+      "at": "sideboard@6.4,-5.7,0",
+      "set": [
+        { "thing": "record-sleeves", "n": 2 }
+      ],
+      "camera": { "framing": "close", "eye": "standing" },
+      "why": "the scratched record beside the turntable it skips on"
+    },
+    "living-chapter": {
+      "at": "slipcover-sofa@7,-2.3,0",
+      "set": [
+        { "thing": "headphones" },
+        { "thing": "bag", "n": 1 }
+      ],
+      "camera": { "framing": "medium", "eye": "seated" },
+      "why": "his headphones wait on the sofa, his school bag beside it"
+    },
+    "living-field": {
+      "at": "low-bookshelf@7.3,3.6,0",
+      "set": [
+        { "thing": "book-stack", "n": 4, "color": "#d9762b" }
+      ],
+      "camera": { "framing": "close", "eye": "standing" },
+      "why": "Haruo's field books, one open on the low shelf"
+    },
+    "living-caption": {
+      "at": "round-coffee-table@8.4,-2.3,0",
+      "set": [
+        { "thing": "photo-prints", "n": 1 }
+      ],
+      "camera": { "framing": "close", "eye": "standing" },
+      "why": "the willow photo, its caption lines still empty"
+    },
+    "kenji-river": {
+      "at": "kids-desk@7.2,-0.5,1",
+      "set": [
+        { "thing": "notebook", "n": 82 }
+      ],
+      "camera": { "framing": "close", "eye": "seated" },
+      "why": "his sentence, and a river that meanders across the page"
+    },
+    "kenji-bridge": {
+      "at": "toy-box@8.4,-0.7,1",
+      "set": [
+        { "thing": "floor-model", "n": 1 }
+      ],
+      "camera": { "framing": "medium", "eye": "standing" },
+      "why": "the water wheel, drawn and measured beside the toy box"
+    },
+    "nursery-light": {
+      "at": "lowboy-dresser@2.7,4.7,1",
+      "camera": { "framing": "close", "eye": "standing" },
+      "hour": "golden-hour",
+      "why": "the globe lamp itself, glowing warm on the nursery dresser"
+    },
+    "nursery-list": {
+      "at": "changing-table@1.2,2.6,1",
+      "set": [
+        { "thing": "open-carton", "n": 2 }
+      ],
+      "camera": { "framing": "medium", "eye": "standing" },
+      "why": "two diapers left in the box beside the changing table"
+    },
+    "emi-hours": {
+      "at": "writing-desk@-4.5,3,1",
+      "set": [
+        { "thing": "week-planner", "n": 3 },
+        { "thing": "small-device", "n": 7 }
+      ],
+      "camera": { "framing": "medium", "eye": "standing" },
+      "wish": "Emi works at this desk all day but it has no chair: a desk chair should stand in front of it.",
+      "why": "Tuesday on paper, and the baby monitor for Sora's nap"
+    },
+    "emi-quiz": {
+      "at": "headboard-bed@-1.4,3.9,1",
+      "set": [
+        { "thing": "card-rows", "n": 1 }
+      ],
+      "camera": { "framing": "medium", "eye": "seated" },
+      "why": "the river quiz spread out on the bed they sit on"
+    },
+    "emi-issue": {
+      "at": "writing-desk@-4.5,3,1",
+      "set": [
+        { "thing": "typed-page", "n": 2 },
+        { "thing": "laptop" }
+      ],
+      "camera": { "framing": "close", "eye": "seated" },
+      "why": "the failing line ringed in red, next to her laptop"
+    },
+    "emi-copies": {
+      "at": "chest-of-drawers@-3.5,-0.7,1",
+      "set": [
+        { "thing": "backup-disk" },
+        { "thing": "small-device", "n": 2 }
+      ],
+      "camera": { "framing": "close", "eye": "standing" },
+      "why": "the separate disk, and the recorder that caught the river"
+    },
+    "kitchen-pickles": {
+      "at": "range@-3,-5.6,0",
+      "set": [
+        { "thing": "jar", "n": 4 }
+      ],
+      "camera": { "framing": "close", "eye": "standing" },
+      "why": "jars and salt right beside the pot on the range"
+    },
+    "kitchen-split": {
+      "at": "counter-run@-1.8,-3.7,0",
+      "set": [
+        { "thing": "receipts", "n": 1 },
+        { "thing": "produce", "n": 2, "color": "#dfe6c8" }
+      ],
+      "camera": { "framing": "close", "eye": "standing" },
+      "why": "the market receipt beside what she bought"
+    },
+    "kitchen-boiler": {
+      "at": "washing-machine@-11.6,-5,0",
+      "set": [
+        { "thing": "wall-boiler" }
+      ],
+      "camera": { "framing": "medium", "eye": "standing" },
+      "why": "the boiler on the laundry wall, just off the kitchen"
+    },
+    "garden-willow": {
+      "at": "*willow@-18.8,-3.4,0",
+      "camera": { "framing": "wide", "eye": "standing" },
+      "why": "the willow he photographs from the same spot each month"
+    },
+    "garden-geese": {
+      "at": "pond@-15.9,7,0",
+      "set": [
+        { "thing": "floor-gear", "n": 2 }
+      ],
+      "camera": { "framing": "wide", "eye": "standing" },
+      "why": "the family's own camera watches the pond and lawn for geese"
+    }
+  }
+}

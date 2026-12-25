@@ -1,0 +1,190 @@
+{
+  "place": "two-bed-flat",
+  "story": "steyn",
+  "stops": {
+    "living-dns": {
+      "at": "core@-5.6,0.6,1",
+      "set": [
+        { "thing": "tablet", "n": 4 }
+      ],
+      "camera": { "framing": "close", "eye": "standing" },
+      "why": "Tamsin's tablet beside the Core that filters for it"
+    },
+    "living-story": {
+      "at": "chesterfield-sofa@-5.4,2.8,1",
+      "set": [
+        { "thing": "closed-book", "n": 77, "color": "#1f3a68" },
+        { "thing": "headphones", "color": "#e8c02f" },
+        { "thing": "teddy-bear" }
+      ],
+      "camera": { "framing": "close", "eye": "seated" },
+      "why": "the ribbon keeps her place, the headphones wait beside her bear"
+    },
+    "living-note": {
+      "at": "trunk-coffee-table@-4.3,2.8,1",
+      "set": [
+        { "thing": "notepad", "n": 3 }
+      ],
+      "camera": { "framing": "close", "eye": "standing" },
+      "why": "a password read once: seal broken, note torn in two"
+    },
+    "living-page": {
+      "at": "chesterfield-sofa@-5.4,2.8,1",
+      "set": [
+        { "thing": "sketch", "n": 28 },
+        { "thing": "phone" }
+      ],
+      "camera": { "framing": "medium", "eye": "standing" },
+      "why": "her plan for the link page, the phone ready to test"
+    },
+    "dining-clip": {
+      "at": "glass-dining-table@-0.2,3,1",
+      "set": [
+        { "thing": "wall-sheet", "n": 3 }
+      ],
+      "camera": { "framing": "medium", "eye": "standing" },
+      "why": "the page before and after rewording, pinned up by his table"
+    },
+    "dining-pages": {
+      "at": "windsor-chair@-0.7,3,1",
+      "set": [
+        { "thing": "typed-page", "n": 1 }
+      ],
+      "camera": { "framing": "medium", "eye": "standing" },
+      "why": "the thick report on the chair, six pages pulled out"
+    },
+    "dining-tape": {
+      "at": "glass-dining-table@-0.2,3,1",
+      "set": [
+        { "thing": "small-device", "n": 2 },
+        { "thing": "headphones" }
+      ],
+      "camera": { "framing": "close", "eye": "seated" },
+      "why": "the recorder that taped the interview, headphones beside it"
+    },
+    "dining-draft": {
+      "at": "glass-dining-table@-0.2,3,1",
+      "set": [
+        { "thing": "typed-page", "n": 6 }
+      ],
+      "camera": { "framing": "close", "eye": "standing" },
+      "why": "the follow-up letter, its date corrected in red"
+    },
+    "dining-write": {
+      "at": "glass-dining-table@-0.2,3,1",
+      "set": [
+        { "thing": "typed-page", "n": 1 },
+        { "thing": "glasses", "n": 2 },
+        { "thing": "laptop" }
+      ],
+      "camera": { "framing": "medium", "eye": "seated" },
+      "why": "his draft and his laptop, where he writes the feature"
+    },
+    "kitchen-board": {
+      "at": "range@2.6,2.8,1",
+      "set": [
+        { "thing": "card-rows", "on": "counter-run@2.6,2.2,1", "n": 1 }
+      ],
+      "camera": { "framing": "medium", "eye": "standing" },
+      "why": "seven drawn dinners laid out beside the stove"
+    },
+    "kitchen-pitch": {
+      "at": "fridge@2.6,1.6,1",
+      "set": [
+        { "thing": "fridge-sheet", "n": 5 }
+      ],
+      "camera": { "framing": "close", "eye": "standing" },
+      "why": "his paper cards on the fridge, from idea to filed"
+    },
+    "kitchen-poster": {
+      "at": "tall-cabinet@1.1,1.7,1",
+      "set": [
+        { "thing": "poster", "on": "room@1.9,2.3,1", "n": 3 }
+      ],
+      "camera": { "framing": "medium", "eye": "standing" },
+      "why": "the proof on the wall, seen from across the kitchen"
+    },
+    "kitchen-papers": {
+      "at": "counter-run@2.6,3.6,1",
+      "set": [
+        { "thing": "folder", "n": 1 }
+      ],
+      "camera": { "framing": "close", "eye": "standing" },
+      "why": "contract, boiler certificate and receipt in one folder on the counter"
+    },
+    "kids-paint": {
+      "at": "play-rug@-1.3,-3.1,1",
+      "set": [
+        { "thing": "floor-papers", "on": "room@-1.5,-3.1,1", "n": 2 }
+      ],
+      "camera": { "framing": "medium", "eye": "standing" },
+      "wish": "The easel stands hidden in the corner behind the loft bed; it should stand free in front of the window, because Tamsin paints there.",
+      "why": "her finished paintings in rows, the camera beside them"
+    },
+    "kids-send": {
+      "at": "kids-desk@-0.5,-4.4,1",
+      "set": [
+        { "thing": "sketch", "n": 37 },
+        { "thing": "tablet", "n": 4 }
+      ],
+      "camera": { "framing": "close", "eye": "standing" },
+      "why": "her crayon drawing and the tablet that sends it"
+    },
+    "kids-plan": {
+      "at": "kids-desk@-0.5,-4.4,1",
+      "set": [
+        { "thing": "wall-sheet", "n": 1 }
+      ],
+      "camera": { "framing": "medium", "eye": "seated" },
+      "why": "the week over her desk, a brush drawn on Thursday"
+    },
+    "alcove-plan": {
+      "at": "writing-desk@-4.7,-0.8,1",
+      "set": [
+        { "thing": "notepad", "n": 2 },
+        { "thing": "timer", "n": 2 }
+      ],
+      "camera": { "framing": "close", "eye": "standing" },
+      "why": "three jobs on paper, the timer set for the first"
+    },
+    "alcove-list": {
+      "at": "writing-desk@-4.7,-0.8,1",
+      "set": [
+        { "thing": "small-box", "n": 1 }
+      ],
+      "camera": { "framing": "medium", "eye": "standing" },
+      "why": "one card for each supporter, home again on her desk"
+    },
+    "alcove-icon": {
+      "at": "bookshelf@-5.8,-0.5,1",
+      "set": [
+        { "thing": "picture-stand", "n": 1 }
+      ],
+      "camera": { "framing": "close", "eye": "standing" },
+      "why": "one photo in three sizes, the smallest fits the leaflet"
+    },
+    "alcove-tracker": {
+      "at": "bookshelf@-5.8,-0.5,1",
+      "set": [
+        { "thing": "open-carton", "n": 1 }
+      ],
+      "camera": { "framing": "medium", "eye": "seated" },
+      "why": "the leaflets left over and the street list, by the bookshelf"
+    },
+    "court-call": {
+      "at": "bench@-3.4,-8,0",
+      "camera": { "framing": "medium", "eye": "standing" },
+      "why": "her notepad and phone lie here, beside Matthias's articles"
+    },
+    "court-read": {
+      "at": "bench@-3.4,-8,0",
+      "set": [
+        { "thing": "page-fan", "n": 7 },
+        { "thing": "notepad", "n": 4 },
+        { "thing": "phone" }
+      ],
+      "camera": { "framing": "close", "eye": "seated" },
+      "why": "the week's long articles, kept for Sunday under a stone"
+    }
+  }
+}

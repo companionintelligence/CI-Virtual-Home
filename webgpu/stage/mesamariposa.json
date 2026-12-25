@@ -1,0 +1,148 @@
+{
+  "place": "mesamariposa", "story": "iyer",
+  "stops": {
+    "living-playlist": {
+      "at": "coffee-table@-8.6,1.5,0",
+      "set": [
+        { "thing": "record-sleeves", "n": 1 },
+        { "thing": "phone" },
+        { "thing": "small-device", "n": 1 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "his own records, the phone that plays them and the speaker"
+    },
+    "table-brochure": {
+      "at": "trestle-table@-7.8,5.6,0",
+      "set": [
+        { "thing": "page-fan", "n": 6 },
+        { "thing": "typed-page", "n": 5 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "the Spanish brochure and the draft she ticks line by line"
+    },
+    "table-reschedule": {
+      "at": "fireplace@-6.8,3.8,0",
+      "set": [
+        { "thing": "wall-sheet", "n": 1 }
+      ],
+      "camera": { "framing": "medium" },
+      "why": "two free lesson times ringed green, one card waiting to move"
+    },
+    "table-clearing": {
+      "at": "trestle-table@-7.8,5.6,0",
+      "set": [
+        { "thing": "food-bowl", "n": 8 }
+      ],
+      "camera": { "framing": "medium" },
+      "why": "the used breakfast dishes that Arjun has to clear"
+    },
+    "table-columns": {
+      "at": "trestle-table@-7.8,5.6,0",
+      "set": [
+        { "thing": "typed-page", "n": 12 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "a contract in two columns, each clause joined to its translation"
+    },
+    "table-glossary": {
+      "at": "tripod-floor-lamp@-5.3,5.9,0",
+      "set": [
+        { "thing": "small-furniture", "n": 3 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "one card drawn from her word cabinet, the client's call on top"
+    },
+    "kitchen-recipe": {
+      "at": "kitchen-cart@-4.7,3.8,0",
+      "set": [
+        { "thing": "jar", "n": 1, "color": "#5a3420" },
+        { "thing": "notepad", "n": 1 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "one spoonful left in the jar, the shopping list beside it"
+    },
+    "kitchen-bell": {
+      "at": "range@-1.8,2.7,0",
+      "set": [
+        { "thing": "food-bowl", "n": 7 },
+        { "thing": "phone" }
+      ],
+      "camera": { "framing": "close" },
+      "why": "a full bowl by the pot, the phone calls the others"
+    },
+    "guest-session": {
+      "at": "wall-tv@2.3,3.1,1",
+      "set": [
+        { "thing": "floor-gear", "n": 13 }
+      ],
+      "camera": { "framing": "medium" },
+      "why": "steering wheel and pedals wait before the race on screen"
+    },
+    "guest-vault": {
+      "at": "upholstered-bed@-0.3,4.7,1",
+      "set": [
+        { "thing": "notebook" },
+        { "thing": "laptop" }
+      ],
+      "camera": { "framing": "close" },
+      "why": "struck-out passwords in his notebook, the laptop next to it"
+    },
+    "guest-match": {
+      "at": "wall-art@-10.4,0.5,1",
+      "camera": { "framing": "close" },
+      "why": "Kavya's framed frog, the picture Arjun photographs"
+    },
+    "kids-tortoise": {
+      "at": "kids-desk@-4.5,5,1",
+      "set": [
+        { "thing": "card-rows", "n": 1 },
+        { "thing": "small-toy", "n": 1 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "the cards of her animal quiz, the toy tortoise beside them"
+    },
+    "kids-label": {
+      "at": "wall-art@-1.5,4.9,1",
+      "camera": { "framing": "close", "eye": "standing" },
+      "why": "the frog painting with its Spanish label underneath"
+    },
+    "kids-journal": {
+      "at": "floor-cushion@-4.6,6.1,1",
+      "set": [
+        { "thing": "floor-papers", "n": 1 },
+        { "thing": "bag", "n": 1 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "one line in her journal beside the library book, after school"
+    },
+    "records-trim": {
+      "at": "record-player@-7.1,-1.7,1",
+      "why": "the visitor trims the sample at Ravi's record player"
+    },
+    "records-week": {
+      "at": "lowboy-dresser@-6.7,-1.7,1",
+      "set": [
+        { "thing": "disc-cases", "n": 2 }
+      ],
+      "camera": { "framing": "medium" },
+      "why": "a gap in the row: the fourth day is free for retakes"
+    },
+    "records-delivery": {
+      "at": "canopy-bed@-8.9,0,1",
+      "set": [
+        { "thing": "hardware", "n": 2 },
+        { "thing": "small-device", "n": 2 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "handle, hinge and recorder: what the door sounds were made with"
+    },
+    "garden-planter": {
+      "at": "planter@-7,-8.6,0",
+      "set": [
+        { "thing": "watering-can", "n": 1 }
+      ],
+      "camera": { "framing": "medium", "eye": "standing" },
+      "why": "the planter by the pool and the can Ravi picks up"
+    }
+  }
+}

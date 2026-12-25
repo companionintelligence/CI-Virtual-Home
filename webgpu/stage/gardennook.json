@@ -1,0 +1,149 @@
+{
+  "place": "gardennook",
+  "story": "kamau",
+  "stops": {
+    "living-album": {
+      "at": "coffee-table@4.7,-2.1,0",
+      "set": [
+        { "thing": "photo-prints", "n": 6 },
+        { "thing": "small-toy", "n": 3 }
+      ],
+      "camera": { "framing": "close", "eye": "standing" },
+      "why": "the same tiny socks in every picture, and the socks"
+    },
+    "living-backup": {
+      "at": "core@8,-2.4,0",
+      "set": [
+        { "thing": "backup-disk" }
+      ],
+      "camera": { "framing": "close", "eye": "standing" },
+      "why": "the backup disk lies beside the Core"
+    },
+    "living-out": {
+      "at": "ladder-shelf@8.2,-1,0",
+      "set": [
+        { "thing": "floor-gear", "n": 3, "color": "#2f5d3a" }
+      ],
+      "camera": { "framing": "medium", "eye": "standing" },
+      "why": "the stroller is ready beside a lamp that switches off"
+    },
+    "nook-repos": {
+      "at": "rattan-armchair@6.3,-5.4,0",
+      "set": [
+        { "thing": "laptop" },
+        { "thing": "small-device", "on": "nesting-tables@7.4,-5.8,0", "n": 7, "w": 0.1, "d": 0.09 }
+      ],
+      "camera": { "framing": "close", "eye": "standing" },
+      "why": "her laptop in the rattan chair, the baby monitor beside it"
+    },
+    "nook-flow": {
+      "at": "nesting-tables@7.4,-5.8,0",
+      "set": [
+        { "thing": "table-clock" }
+      ],
+      "camera": { "framing": "medium", "eye": "seated" },
+      "hour": "golden-hour",
+      "why": "the nook lamp itself, with nine o'clock beside it"
+    },
+    "nook-rowan": {
+      "at": "wall-art@5.5,-5.4,0",
+      "set": [
+        { "thing": "floor-papers", "n": 1 }
+      ],
+      "camera": { "framing": "close", "eye": "standing" },
+      "why": "sketch, crossed-out draft and her own version"
+    },
+    "nook-rehearsal": {
+      "at": "bird-of-paradise@7.6,-4.7,0",
+      "set": [
+        { "thing": "low-seat", "n": 4 }
+      ],
+      "camera": { "framing": "close", "eye": "seated" },
+      "why": "the microphone of her practice run, headphones for listening back"
+    },
+    "dining-note": {
+      "at": "trestle-table@4.9,2,0",
+      "set": [
+        { "thing": "material-samples", "n": 2, "color": "#efe6d0" }
+      ],
+      "camera": { "framing": "close", "eye": "standing" },
+      "why": "paint, color cards and the old note with the code"
+    },
+    "dining-plant": {
+      "at": "peace-lily@8.1,3.2,0",
+      "set": [
+        { "thing": "watering-can", "n": 3, "color": "#2f5d3a" }
+      ],
+      "camera": { "framing": "medium", "eye": "standing" },
+      "why": "the lily, and the can with its waterings ticked off"
+    },
+    "kitchen-list": {
+      "at": "dishwasher@-5,-0.1,0",
+      "set": [
+        { "thing": "jar", "n": 1, "color": "#f3efe4" },
+        { "thing": "open-carton", "n": 2 }
+      ],
+      "camera": { "framing": "close", "eye": "standing" },
+      "why": "rice, cardamom and diapers run low; the fridge stands right behind"
+    },
+    "kitchen-plan": {
+      "at": "range@-4.2,1.9,0",
+      "set": [
+        { "thing": "produce", "n": 1 },
+        { "thing": "paper-bag", "n": 1 }
+      ],
+      "camera": { "framing": "close", "eye": "standing" },
+      "why": "greens from outside, and hardly any maize flour left"
+    },
+    "kitchen-swap": {
+      "at": "counter-run@-3.6,1.9,0",
+      "set": [
+        { "thing": "food-board", "n": 2 },
+        { "thing": "phone" }
+      ],
+      "camera": { "framing": "close", "eye": "standing" },
+      "why": "apron, lunch and the phone that told him"
+    },
+    "nursery-rhymes": {
+      "at": "crib@-6.9,0.4,0",
+      "set": [
+        { "thing": "low-seat", "n": 3 }
+      ],
+      "camera": { "framing": "medium", "eye": "standing" },
+      "why": "her cot, and the rhyme on a stool beside it"
+    },
+    "garden-beans": {
+      "at": "pergola@-1.3,-5.7,0",
+      "set": [
+        { "thing": "vegetable-bed", "on": "*lavender@-3.2,-8.4,0", "n": 1 }
+      ],
+      "camera": { "framing": "medium", "eye": "standing" },
+      "why": "beans that climb, by the pergola, with last year's plan"
+    },
+    "garden-read": {
+      "at": "lounger-set@12.8,6.7,0",
+      "set": [
+        { "thing": "tablet", "n": 3 },
+        { "thing": "food-board", "n": 1 }
+      ],
+      "camera": { "framing": "medium", "eye": "seated" },
+      "why": "book and lunch wait on the lounger"
+    },
+    "garden-seeds": {
+      "at": "picnic-table@-1.6,-5.9,0",
+      "set": [
+        { "thing": "seedling-tray", "n": 1 }
+      ],
+      "camera": { "framing": "close", "eye": "standing" },
+      "why": "all the spare seedlings, and the note he posts himself"
+    },
+    "garden-swap": {
+      "at": "cushioned-bench@-9,4.6,0",
+      "set": [
+        { "thing": "seedling-tray", "n": 1 }
+      ],
+      "camera": { "framing": "close", "eye": "standing" },
+      "why": "one tomato left in the tray, waiting for its neighbor"
+    }
+  }
+}

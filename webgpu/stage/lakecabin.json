@@ -1,0 +1,131 @@
+{
+  "place": "lakecabin", "story": "chaudhry",
+  "stops": {
+    "study-repo": {
+      "at": "core@5.2,2.6,0",
+      "set": [
+        { "thing": "sketch", "n": 25 }
+      ],
+      "camera": { "framing": "medium" },
+      "why": "two lines join beside the Core; Zara's duck keeps her company"
+    },
+    "study-model": {
+      "at": "core@5.2,2.6,0",
+      "set": [
+        { "thing": "printed-sheet", "n": 5 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "one far too long bar beside the Core that explains it"
+    },
+    "study-weekend": {
+      "at": "floor-lamp@3.3,1.8,0",
+      "set": [
+        { "thing": "floor-files", "n": 4 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "photos filed by month in the free corner of the study"
+    },
+    "study-easel": {
+      "at": "easel@8,2.5,0",
+      "set": [
+        { "thing": "low-seat", "n": 2 }
+      ],
+      "camera": { "framing": "medium" },
+      "wish": "The painting on the easel should show a house, as the card says, and not only trees and a path.",
+      "why": "her sketch of boxes and arrows right beside the easel"
+    },
+    "study-triage": {
+      "at": "bookshelf@3.2,0.4,0",
+      "set": [
+        { "thing": "task-board", "n": 1 }
+      ],
+      "camera": { "framing": "medium" },
+      "why": "cards with colored labels, half of them already ticked by Noor"
+    },
+    "garden-camera": {
+      "at": "deck@7.4,-6.4,0",
+      "why": "the deck over the reeds, where the visitor checks the camera"
+    },
+    "garden-heron": {
+      "at": "telescope@7.2,-6.3,0",
+      "set": [
+        { "thing": "small-toy", "on": "nesting-tables@5.7,-6.4,0", "n": 8 },
+        { "thing": "phone", "on": "nesting-tables@5.7,-6.4,0" }
+      ],
+      "camera": { "framing": "medium" },
+      "why": "two toy swans and his phone, the telescope and lake behind"
+    },
+    "living-tv": {
+      "at": "tv-stand@0.6,-0.3,0",
+      "set": [
+        { "thing": "camera", "n": 2 },
+        { "thing": "small-toy", "n": 3 }
+      ],
+      "camera": { "framing": "medium", "eye": "seated" },
+      "why": "TV with the home video camera and Zara's first shoes"
+    },
+    "living-couch": {
+      "at": "sofa@-3.4,0.2,0",
+      "set": [
+        { "thing": "paper-bag", "n": 3 },
+        { "thing": "phone" }
+      ],
+      "camera": { "framing": "close" },
+      "why": "the empty bag whose name she looks up on her phone"
+    },
+    "kitchen-week": { "at": "fridge@-3.5,-3.9,0", "set": [{"thing": "fridge-sheet", "n": 3}], "camera": {"framing": "medium"}, "why": "the dinners of the week on the fridge, soup moved a day on" },
+    "kitchen-swap": {
+      "at": "range@-6.5,-4,0",
+      "set": [
+        { "thing": "cooking-pot", "n": 2 },
+        { "thing": "bottle", "on": "sink-run@-5.4,-4,0", "n": 1 },
+        { "thing": "bottle", "on": "sink-run@-5.4,-4,0", "n": 2 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "a pancake by the hob, empty bottle and yogurt beside it"
+    },
+    "kitchen-playlist": {
+      "at": "counter-run@-7.4,-4,0",
+      "set": [
+        { "thing": "small-device", "n": 1 },
+        { "thing": "phone" }
+      ],
+      "camera": { "framing": "close" },
+      "why": "music on the counter where lunch is being cut"
+    },
+    "kitchen-pebble": {
+      "at": "breakfast-bar@-6.2,-2.2,0",
+      "set": [
+        { "thing": "shopping-basket" },
+        { "thing": "notepad", "n": 1 }
+      ],
+      "camera": { "framing": "medium" },
+      "why": "a filled basket and the list he checks it against"
+    },
+    "kitchen-spend": {
+      "at": "breakfast-bar@-6.2,-2.2,0",
+      "set": [
+        { "thing": "food-board", "n": 10 },
+        { "thing": "receipts", "n": 1 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "one can missing from the tray, the receipt beside it"
+    },
+    "nursery-lullaby": {
+      "at": "crib@-4.3,2.6,1",
+      "set": [
+        { "thing": "guitar-stand" }
+      ],
+      "camera": { "framing": "medium" },
+      "why": "the guitar of Imran's own lullaby stands by the crib"
+    },
+    "nursery-album": {
+      "at": "building-blocks@-3.3,-0.8,1",
+      "set": [
+        { "thing": "floor-papers", "n": 5 }
+      ],
+      "camera": { "framing": "close", "eye": "low" },
+      "why": "her block tower and its photos, taller from month to month"
+    }
+  }
+}

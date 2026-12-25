@@ -1,0 +1,22 @@
+{
+  "place": "palnknoll", "story": "hwang",
+  "stops": {
+    "living-music": { "at": "grand-piano@0.2,-5.7,1", "set": [{ "thing": "small-device", "on": "cushioned-bench@0.2,-4.1,1", "n": 1 }, { "thing": "disc-cases", "on": "cushioned-bench@0.2,-4.1,1", "n": 1 }], "camera": { "framing": "wide", "eye": "standing" }, "why": "morning light on the piano, their own CDs and the speaker" },
+    "living-dns": { "at": "loveseat@-2.5,2.4,1", "set": [{ "thing": "small-device", "on": "coffee-table@-0.9,2.1,1", "n": 3 }, { "thing": "laptop" }], "camera": { "framing": "medium", "eye": "standing" }, "why": "the router in front of the loveseat, where he changes its setting" },
+    "kitchen-pantry": { "at": "breakfast-bar@4.2,-4.8,1", "set": [{ "thing": "jar", "n": 1, "color": "#f3efe4" }, { "thing": "notepad", "n": 1 }], "camera": { "framing": "close", "eye": "standing" }, "why": "an almost empty rice jar, and the list it goes on" },
+    "kitchen-chores": { "at": "counter-run@2.8,-6.6,1", "set": [{ "thing": "fruit-bowl" }, { "thing": "paper-bag", "n": 2 }, { "thing": "phone" }], "camera": { "framing": "close", "eye": "standing" }, "why": "the fruit bowl half filled, the family phone beside it" },
+    "dining-manual": { "at": "glass-dining-table@5.4,-1.9,1", "set": [{ "thing": "folder", "n": 2 }], "camera": { "framing": "medium", "eye": "standing" }, "wish": "The door of the powder room beside the dining table should be closed, because its toilet shows in pictures of the table.", "why": "her guest guide, open at the pump and the water tap" },
+    "dining-poppy": { "at": "barrel-chair@3.6,-1.9,1", "set": [{ "thing": "letter", "n": 16 }], "camera": { "framing": "close", "eye": "standing" }, "why": "the reply to the piano teacher, with its one changed word" },
+    "dining-paper": { "at": "glass-dining-table@5.4,-1.9,1", "set": [{ "thing": "letter", "n": 37 }], "camera": { "framing": "close", "eye": "seated" }, "why": "the mooring letter itself, just out of its envelope" },
+    "dining-backup": { "at": "core@-2.5,-3.4,1", "set": [{ "thing": "backup-disk" }], "camera": { "framing": "close", "eye": "standing" }, "why": "the second copy goes to the disk beside the Core" },
+    "dining-lesson": { "at": "console-table@8.3,2,1", "set": [{ "thing": "week-planner", "n": 1 }, { "thing": "bag", "n": 1 }], "camera": { "framing": "medium", "eye": "standing" }, "why": "the lesson moves to Friday, the school bag waits below" },
+    "garden-otter": { "at": "pool@11.8,7.7,0", "set": [{ "thing": "floor-cushion", "color": "#e8735a" }], "camera": { "framing": "medium", "eye": "standing" }, "why": "the wet cushion at the pool, with an otter's paw prints" },
+    "garden-pump": { "at": "pool@11.1,12.4,0", "set": [{ "thing": "workshop-gear", "n": 1 }], "camera": { "framing": "close", "eye": "standing" }, "why": "the pump, and the smart plug that will switch it" },
+    "study-forge": { "at": "writing-desk@7.4,0,2", "set": [{ "thing": "open-book", "n": 80 }, { "thing": "laptop" }], "camera": { "framing": "close", "eye": "standing" }, "why": "the printed tide tables that his app has to match" },
+    "study-linnet": { "at": "cube-storage@8.2,-1.6,2", "set": [{ "thing": "typed-page", "n": 9 }], "camera": { "framing": "close", "eye": "standing" }, "why": "the drafted changelog, read and ticked group by group" },
+    "study-notebook": { "at": "writing-desk@7.4,0,2", "set": [{ "thing": "wall-sheet", "n": 2 }], "camera": { "framing": "medium", "eye": "standing" }, "why": "two tide curves, the same shape but one hour apart" },
+    "kids-otter": { "at": "house-bed@7.4,1.8,2", "set": [{ "thing": "small-toy", "n": 7 }, { "thing": "sketch", "n": 74 }], "camera": { "framing": "medium", "eye": "seated" }, "why": "the otter and the three lines she wrote about it" },
+    "kids-korean": { "at": "rocking-horse@7.9,3,2", "set": [{ "thing": "low-seat", "n": 9 }], "camera": { "framing": "medium", "eye": "seated" }, "why": "the birthday card for her grandmother, still being made" },
+    "kids-shelf": { "at": "low-bookshelf@4.8,0.6,2", "set": [{ "thing": "low-seat", "n": 1 }, { "thing": "headphones" }], "camera": { "framing": "close", "eye": "seated" }, "why": "the ebook open on her cushion beside the low shelf" }
+  }
+}

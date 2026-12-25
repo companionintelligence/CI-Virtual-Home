@@ -1,0 +1,21 @@
+{
+  "place": "neweco", "story": "jankowski",
+  "stops": {
+    "living-read": { "at": "l-sectional@-7.6,2.4,1", "set": [{ "thing": "open-book" }], "camera": { "framing": "medium", "eye": "seated" }, "why": "her place and her margin notes, open on the sectional" },
+    "table-repo": { "at": "octagonal-table@-5.6,2.2,1", "set": [{ "thing": "small-device", "n": 4 }, { "thing": "notebook", "n": 25 }, { "thing": "laptop" }], "camera": { "framing": "close", "eye": "standing" }, "why": "the client's open sensor beside the branch he drew for it" },
+    "table-notebook": { "at": "octagonal-table@-5.6,2.2,1", "set": [{ "thing": "printed-sheet", "n": 3 }], "camera": { "framing": "close", "eye": "seated" }, "why": "the curve of readings with its two gaps ringed" },
+    "table-gadget": { "at": "rattan-armchair@-4,3.4,1", "set": [{ "thing": "small-box", "n": 2 }], "camera": { "framing": "medium", "eye": "standing" }, "why": "the client's sensors, packed with the handover sheet" },
+    "kitchen-deck-oil": { "at": "counter-run@0,-5.6,1", "set": [{ "thing": "material-samples", "n": 2, "color": "#c98a3a" }], "camera": { "framing": "close", "eye": "standing" }, "why": "the oil and the brush for the deck, put out for Tomasz" },
+    "kitchen-mackerel": { "at": "breakfast-bar@1.9,-3.7,1", "set": [{ "thing": "food-board", "n": 5 }], "camera": { "framing": "close", "eye": "standing" }, "why": "the neighbor's mackerel, bagged and marked by date" },
+    "kitchen-sensors": { "at": "counter-run@3,-5.6,1", "set": [{ "thing": "small-device", "n": 4 }], "camera": { "framing": "close", "eye": "seated" }, "why": "the kitchen's own sensor, in plain sight on the counter" },
+    "dining-sign": { "at": "pedestal-dining-table@-5.8,-3.1,1", "set": [{ "thing": "letter", "n": 36 }, { "thing": "coffee-for-two" }, { "thing": "phone" }], "camera": { "framing": "close", "eye": "standing" }, "why": "the boatyard's letter, a phone to sign on, and the tea" },
+    "dining-budget": { "at": "pedestal-dining-table@-0.5,4.8,1", "set": [{ "thing": "savings", "n": 4 }], "camera": { "framing": "close", "eye": "seated" }, "why": "one jar for the van, one for the renewals" },
+    "desk-payroll": { "at": "writing-desk@0.4,1.8,2", "set": [{ "thing": "folder", "n": 1 }, { "thing": "laptop" }], "camera": { "framing": "close", "eye": "standing" }, "why": "this month's payroll folder, open beside her laptop" },
+    "desk-deal": { "at": "lowboy-dresser@0.5,3.7,2", "set": [{ "thing": "toy-vehicle", "n": 1 }, { "thing": "letter" }], "camera": { "framing": "close", "eye": "standing" }, "why": "the boatyard's signed letter leans on a little boat" },
+    "desk-flow": { "at": "ladderback-chair@-0.3,1.8,2", "set": [{ "thing": "typed-page", "n": 1 }], "camera": { "framing": "close", "eye": "standing" }, "why": "Friday's reports, stacked on the chair where she cannot miss them" },
+    "desk-invoice": { "at": "lowboy-dresser@0.5,3.7,2", "set": [{ "thing": "bill", "n": 37 }], "camera": { "framing": "close", "eye": "seated" }, "why": "the first invoice with the little boat at its head" },
+    "desk-handbook": { "at": "writing-desk@0.4,1.8,2", "set": [{ "thing": "folder", "n": 2 }], "camera": { "framing": "medium", "eye": "seated" }, "why": "the handbook's first page is drafted, the next is still empty" },
+    "garden-music": { "at": "bench@-3.1,-9.4,0", "set": [{ "thing": "record-sleeves", "n": 1 }, { "thing": "small-device", "n": 1 }, { "thing": "phone" }], "camera": { "framing": "medium", "eye": "seated" }, "why": "the album and a small speaker on the deck bench" },
+    "garden-zone": { "at": "driveway@6.8,9.1,0", "set": [{ "thing": "pool-gear", "n": 3 }, { "thing": "floor-gear", "n": 2 }], "camera": { "framing": "medium", "eye": "standing" }, "why": "cones and a cord mark where his driveway ends" }
+  }
+}

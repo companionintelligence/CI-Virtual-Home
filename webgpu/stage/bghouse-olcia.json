@@ -1,0 +1,249 @@
+{
+  "place": "bghouse-olcia",
+  "story": "hovsepian",
+  "stops": {
+    "office-notes": {
+      "at": "tuxedo-sofa@-5.8,-2.9,1",
+      "set": [
+        {
+          "thing": "letter",
+          "n": 1
+        },
+        {
+          "thing": "laptop"
+        }
+      ],
+      "camera": {
+        "framing": "close"
+      },
+      "why": "the bakery's advert, moved one month along by an arrow"
+    },
+    "office-newsletter": {
+      "at": "patterned-rug@-3.9,-2.7,1",
+      "set": [
+        {
+          "thing": "floor-papers",
+          "n": 4
+        }
+      ],
+      "camera": {
+        "framing": "medium"
+      },
+      "why": "five notices laid out in the order they will appear"
+    },
+    "office-contract": {
+      "at": "core@-3.4,-4.4,1",
+      "set": [
+        {
+          "thing": "typed-page",
+          "n": 7
+        }
+      ],
+      "camera": {
+        "framing": "close",
+        "eye": "seated"
+      },
+      "why": "the contract's last page, its renewal date ringed in red"
+    },
+    "office-invoice": {
+      "at": "slipper-chair@-4.8,-3.7,1",
+      "set": [
+        {
+          "thing": "clipboard",
+          "n": 2
+        },
+        {
+          "thing": "bill"
+        }
+      ],
+      "camera": {
+        "framing": "close"
+      },
+      "why": "a month of hours, and the invoice they add up to"
+    },
+    "kitchen-dinners": {
+      "at": "counter-run@1.4,-2.5,1",
+      "set": [
+        {
+          "thing": "pot-on-hob"
+        },
+        {
+          "thing": "table-clock"
+        }
+      ],
+      "camera": {
+        "framing": "close"
+      },
+      "why": "dinner is ready at six, when his last call ends"
+    },
+    "kitchen-pudding": {
+      "at": "fridge@5,-4.6,1",
+      "set": [
+        {
+          "thing": "fridge-note",
+          "n": 7
+        }
+      ],
+      "camera": {
+        "framing": "close"
+      },
+      "why": "Nare drew the apricots at the head of the list"
+    },
+    "living-repo": {
+      "at": "loveseat@3.3,-0.8,0",
+      "set": [
+        {
+          "thing": "laptop"
+        },
+        {
+          "thing": "typed-page",
+          "on": "nesting-tables@4.7,-0.9,0",
+          "n": 2
+        }
+      ],
+      "camera": {
+        "framing": "close"
+      },
+      "why": "his laptop and the scripts, a clock at noon on them"
+    },
+    "living-hours": {
+      "at": "nesting-tables@4.7,-0.9,0",
+      "set": [
+        {
+          "thing": "notebook",
+          "n": 24
+        }
+      ],
+      "camera": {
+        "framing": "close",
+        "eye": "seated"
+      },
+      "why": "hours worked beside hours estimated, his watch on the page"
+    },
+    "nare-reads": {
+      "at": "loveseat@3.3,-0.8,0",
+      "set": [
+        {
+          "thing": "bag",
+          "n": 1
+        }
+      ],
+      "camera": {
+        "framing": "medium",
+        "eye": "seated"
+      },
+      "why": "her class novel on her school bag, beside his loveseat"
+    },
+    "living-walnut": {
+      "at": "media-credenza@3.9,0.7,0",
+      "set": [
+        {
+          "thing": "typed-page",
+          "n": 7
+        }
+      ],
+      "camera": {
+        "framing": "close"
+      },
+      "why": "three paragraphs, and one blank left for the date"
+    },
+    "living-release": {
+      "at": "nesting-tables@4.7,-0.9,0",
+      "set": [
+        {
+          "thing": "task-board",
+          "n": 1
+        }
+      ],
+      "camera": {
+        "framing": "medium"
+      },
+      "why": "one card moves on to testing, the other waits for Monday"
+    },
+    "living-tapes": {
+      "at": "wall-tv@3.9,0.9,0",
+      "set": [
+        {
+          "thing": "disc-cases",
+          "on": "media-credenza@3.9,0.7,0",
+          "n": 2
+        }
+      ],
+      "camera": {
+        "framing": "medium",
+        "eye": "seated"
+      },
+      "why": "his holiday tapes under the TV, one pulled out by Nare"
+    },
+    "living-archive": {
+      "at": "ladder-shelf@5.1,0.7,0",
+      "set": [
+        {
+          "thing": "open-carton",
+          "n": 5
+        }
+      ],
+      "camera": {
+        "framing": "close"
+      },
+      "why": "the tape that snapped, and the disk for a second copy"
+    },
+    "nare-lookup": {
+      "at": "upholstered-bed@3.6,-3.8,0",
+      "set": [
+        {
+          "thing": "floor-model",
+          "n": 4
+        }
+      ],
+      "camera": {
+        "framing": "medium",
+        "eye": "seated"
+      },
+      "why": "Nare's lighthouse, her quiz cards at its foot"
+    },
+    "nare-fractions": {
+      "at": "chest-of-drawers@5,-4.7,0",
+      "set": [
+        {
+          "thing": "bottle",
+          "n": 5
+        }
+      ],
+      "camera": {
+        "framing": "close"
+      },
+      "why": "the ice cube floats, and she draws what she sees"
+    },
+    "nare-letter": {
+      "at": "upholstered-bed@3.6,-3.8,0",
+      "set": [
+        {
+          "thing": "letter",
+          "n": 69
+        }
+      ],
+      "camera": {
+        "framing": "close",
+        "eye": "seated"
+      },
+      "why": "her letter abroad, the airmail envelope ready beside it"
+    },
+    "garden-drive": {
+      "at": "driveway@-3.1,6.9,0",
+      "set": [
+        {
+          "thing": "bin"
+        },
+        {
+          "thing": "waste-bins",
+          "n": 1
+        }
+      ],
+      "camera": {
+        "framing": "medium"
+      },
+      "why": "the bin and a full crate by the drive: did it come?"
+    }
+  }
+}

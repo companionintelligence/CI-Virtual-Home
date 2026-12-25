@@ -1,0 +1,145 @@
+{
+  "place": "sunnyhome",
+  "story": "adler",
+  "stops": {
+    "living-music": {
+      "at": "trunk-coffee-table@-5.4,2.2,0",
+      "set": [
+        { "thing": "disc-cases", "n": 1 }
+      ],
+      "camera": { "framing": "close", "eye": "standing" },
+      "why": "the old CDs she ripped, on the trunk by the sunny rug"
+    },
+    "living-dns": {
+      "at": "core@-7.2,-1.4,0",
+      "set": [
+        { "thing": "small-device", "n": 3 }
+      ],
+      "camera": { "framing": "medium", "eye": "standing" },
+      "why": "the router he sets, standing beside the Core"
+    },
+    "ruth-pipeline": {
+      "at": "sofa@-6.9,2.2,0",
+      "set": [
+        { "thing": "letter", "n": 38 },
+        { "thing": "letter", "n": 32 }
+      ],
+      "camera": { "framing": "close", "eye": "standing" },
+      "why": "two enquiries: one ticked, one going back into its envelope"
+    },
+    "ruth-clients": {
+      "at": "core@-7.2,-1.4,0",
+      "set": [
+        { "thing": "material-samples", "n": 7 }
+      ],
+      "camera": { "framing": "close", "eye": "standing" },
+      "why": "the bakery's label sheet beside the Core that keeps it"
+    },
+    "ruth-flow": {
+      "at": "barrel-chair@-4,1.5,0",
+      "set": [
+        { "thing": "floor-files", "n": 1 }
+      ],
+      "camera": { "framing": "medium", "eye": "standing" },
+      "why": "one folder for each brief, boxed beside the armchair"
+    },
+    "ruth-draft": {
+      "at": "barrel-chair@-4,2.9,0",
+      "set": [
+        { "thing": "typed-page", "n": 6 },
+        { "thing": "standing-card", "n": 23 }
+      ],
+      "camera": { "framing": "close", "eye": "standing" },
+      "why": "the note with its corrected date, read in the armchair"
+    },
+    "ruth-vault": {
+      "at": "core@-7.2,-1.4,0",
+      "set": [
+        { "thing": "notepad", "n": 3 }
+      ],
+      "camera": { "framing": "close", "eye": "seated" },
+      "why": "a new password and its key, beside the Core's vault"
+    },
+    "ruth-print": {
+      "at": "trestle-table@-4.3,-2.7,0",
+      "set": [
+        { "thing": "material-samples", "n": 7 }
+      ],
+      "camera": { "framing": "close", "eye": "standing" },
+      "wish": "The trestle table is laid for dinner for four; here it should be a bare work table, because Ruth puts the label artwork and the spec sheet together on it.",
+      "why": "label artwork and spec sheet, clipped into one for the printer"
+    },
+    "kitchen-lemons": {
+      "at": "range@5.1,2.7,0",
+      "set": [
+        { "thing": "bottle", "on": "counter-run@5.1,1.8,0", "n": 3 },
+        { "thing": "food-bowl", "on": "counter-run@5.1,1.8,0", "n": 1, "color": "#e6cd94" }
+      ],
+      "camera": { "framing": "medium", "eye": "standing" },
+      "why": "the pot on the range, the oil bottle nearly empty beside it"
+    },
+    "kitchen-receipts": {
+      "at": "sink-run@3.2,2.5,0",
+      "set": [
+        { "thing": "bill", "n": 21 },
+        { "thing": "pocket-calculator" }
+      ],
+      "camera": { "framing": "close", "eye": "standing" },
+      "why": "the printing bill on the counter, its total ringed and checked"
+    },
+    "kitchen-visit": {
+      "at": "fridge@5.1,3.5,0",
+      "set": [
+        { "thing": "fridge-sheet", "n": 2 }
+      ],
+      "camera": { "framing": "close", "eye": "standing" },
+      "why": "Saturday marked for the visit, the proof check moved to Friday"
+    },
+    "landing-notebook": {
+      "at": "standing-desk@-0.6,-1.5,1",
+      "set": [
+        { "thing": "wall-sheet", "n": 2 }
+      ],
+      "camera": { "framing": "medium", "eye": "standing" },
+      "why": "four wheel speeds charted by his desk, one falling behind"
+    },
+    "landing-repo": {
+      "at": "standing-desk@-0.6,-1.5,1",
+      "set": [
+        { "thing": "desk-device", "n": 8 }
+      ],
+      "camera": { "framing": "close", "eye": "standing" },
+      "why": "the steering unit his fix is written for"
+    },
+    "landing-lupin": {
+      "at": "standing-desk@-0.6,-1.5,1",
+      "set": [
+        { "thing": "small-furniture", "n": 3 }
+      ],
+      "camera": { "framing": "medium", "eye": "seated" },
+      "why": "the parts list beside his desk, ticked off before he orders"
+    },
+    "garden-deck": {
+      "at": "outdoor-table@5.3,-8.3,0",
+      "set": [
+        { "thing": "sketch", "n": 2 },
+        { "thing": "laptop" }
+      ],
+      "camera": { "framing": "medium", "eye": "standing" },
+      "why": "her laptop and the wheat ear sketches on the deck table"
+    },
+    "garden-border": {
+      "at": "*daisy@-8.4,13.8,0",
+      "camera": { "framing": "medium", "eye": "standing" },
+      "why": "the orange daisies on the front lawn, in full flower"
+    },
+    "garden-rover": {
+      "at": "*daisy@-9.6,12.7,0",
+      "set": [
+        { "thing": "workshop-gear", "n": 7 }
+      ],
+      "camera": { "framing": "close", "eye": "low" },
+      "why": "the rover by the daisies, its wires and white plug showing"
+    }
+  }
+}

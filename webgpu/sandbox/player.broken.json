@@ -1,0 +1,9 @@
+{
+  "version": 1, "id": "Ridge Cabin", "name": "", "seed": 77, "ceilingHeight": 3,
+  "exterior": { "finish": "marble" },
+  "rooms": [{ "id": "living", "name": "Living", "rect": { "x": -4, "z": -3, "w": 6 }, "floor": { "finish": "hardwood" }, "walls": { "finish": "plaster", "tint": "red" } }],
+  "openings": [{ "kind": "gate", "at": [0, 3], "width": 1 }],
+  "roofs": [],
+  "terrain": { "slope": 0.16, "seaLevel": -30, "hills": 34 },
+  "viewpoint": { "eye": [-13, 3.6, 16], "target": [0.6, 1.3, 1.5] }
+}

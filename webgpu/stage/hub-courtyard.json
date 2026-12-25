@@ -1,0 +1,239 @@
+{
+  "place": "hub-courtyard", "story": "hub-courtyard",
+  "stops": {
+    "desk-indico": {
+      "at": "coffee-table@9.3,-7.1,0",
+      "set": [
+        { "thing": "letter", "n": 50 },
+        { "thing": "small-device", "n": 9 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "talk, gap and demo on one sheet, with the path between"
+    },
+    "desk-pi-web": {
+      "at": "office-desk@-2,-4.9,0",
+      "set": [
+        { "thing": "printed-sheet", "n": 12 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "the same rain, once as bars and once as dots"
+    },
+    "desk-arkanum": {
+      "at": "office-desk@-2,-7.8,0",
+      "set": [
+        { "thing": "printed-sheet", "n": 6 },
+        { "thing": "glasses", "n": 1 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "the tiny rain labels under a magnifying glass"
+    },
+    "desk-seatable": {
+      "at": "trough-planter@2.6,-3.2,0",
+      "set": [
+        { "thing": "flower-pots", "n": 1 }
+      ],
+      "camera": { "framing": "medium" },
+      "why": "two striped and two plain pots, all four labels blank"
+    },
+    "desk-operately": {
+      "at": "trough-planter@-1.1,-3.2,0",
+      "set": [
+        { "thing": "flower-pots", "n": 4 }
+      ],
+      "camera": { "framing": "medium" },
+      "why": "eight planters with a sensor, two still waiting"
+    },
+    "desk-maxkb": {
+      "at": "office-desk@1.7,-4.9,0",
+      "set": [
+        { "thing": "small-box", "n": 2, "color": "#2b5cab" }
+      ],
+      "camera": { "framing": "close" },
+      "why": "the rain cover in its carton, the packing sketch beside it"
+    },
+    "desk-netdata": {
+      "at": "office-desk@5.5,-4.9,0",
+      "set": [
+        { "thing": "printed-sheet", "n": 3 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "a flat afternoon with one tall peak after lunch"
+    },
+    "desk-bytebase": {
+      "at": "office-desk@1.7,-7.8,0",
+      "set": [
+        { "thing": "rain-gauge", "n": 1 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "one measure of rain, a fine ruler and a coarse one"
+    },
+    "desk-answer": {
+      "at": "office-desk@5.5,-6.3,0",
+      "set": [
+        { "thing": "sketch", "n": 28 },
+        { "thing": "phone" }
+      ],
+      "camera": { "framing": "close" },
+      "why": "the sketch with the newest reading ringed on the right"
+    },
+    "desk-showdoc": {
+      "at": "office-desk@5.5,-7.8,0",
+      "set": [
+        { "thing": "jar", "n": 2, "color": "#4a3525" },
+        { "thing": "printed-sheet", "n": 4 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "a jar not quite half full, on the page that says how"
+    },
+    "desk-jupyterhub": {
+      "at": "sofa@9.4,-8.3,0",
+      "set": [
+        { "thing": "notebook", "n": 24 },
+        { "thing": "notebook", "n": 93 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "two notebooks, the same rain as bars and as a rising line"
+    },
+    "desk-openshell-base": {
+      "at": "low-bookshelf@-3.3,-2.8,1",
+      "set": [
+        { "thing": "rain-gauge", "n": 3 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "seven days of rain in seven tubes, the fourth nearly full"
+    },
+    "desk-louter": {
+      "at": "office-desk@-2.8,-4.9,0",
+      "set": [
+        { "thing": "card-rows", "n": 2 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "one line on each card, the third bed drawn damp"
+    },
+    "desk-gigapipe": {
+      "at": "office-desk@1,-6.3,0",
+      "set": [
+        { "thing": "timer", "n": 1 },
+        { "thing": "printed-sheet", "n": 5 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "a moment to arrive, twelve seconds to redraw"
+    },
+    "desk-crawl4ai": {
+      "at": "office-desk@4.7,-6.3,0",
+      "set": [
+        { "thing": "card-rows", "n": 1 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "the setup pages in reading order, from spot to chart"
+    },
+    "desk-github-mcp": {
+      "at": "office-desk@1,-4.9,0",
+      "set": [
+        { "thing": "printed-sheet", "n": 6 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "the labels stand on their heads, ringed in red"
+    },
+    "desk-xinference": {
+      "at": "office-desk@-2.8,-6.3,0",
+      "set": [
+        { "thing": "seedling-tray", "n": 4 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "one tray dried out, the other still damp and green"
+    },
+    "desk-zensical": {
+      "at": "office-desk@-2,-6.3,0",
+      "set": [
+        { "thing": "open-book", "n": 63 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "the guide open at the drawing with the blue cover off"
+    },
+    "table-rocketchat": {
+      "at": "conference-table@-8.4,2.6,0",
+      "set": [
+        { "thing": "seedling-tray", "n": 5 },
+        { "thing": "photo-prints", "n": 3 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "terracotta pulled forward, white markers bright against its rim"
+    },
+    "table-wikijs": {
+      "at": "conference-table@-8.3,5.4,0",
+      "set": [
+        { "thing": "small-device", "n": 11 },
+        { "thing": "open-book", "n": 63 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "the planter light and the guide open at its slow pulse"
+    },
+    "table-mqttx-web": {
+      "at": "conference-table@3.7,-4.2,1",
+      "set": [
+        { "thing": "seedling-tray", "n": 8 }
+      ],
+      "camera": { "framing": "medium" },
+      "why": "the window box just watered, its sensor in wet soil"
+    },
+    "table-qinglong": {
+      "at": "conference-table@8.2,4.7,0",
+      "set": [
+        { "thing": "typed-page", "n": 4 },
+        { "thing": "food-bowl", "n": 3 },
+        { "thing": "desk-cup" }
+      ],
+      "camera": { "framing": "close" },
+      "why": "the finished rain report beside toast that is still untouched"
+    },
+    "studio-codegraphcontext-mcp": {
+      "at": "test-rig@8,1.3,0",
+      "set": [
+        { "thing": "board-easel", "n": 1 }
+      ],
+      "camera": { "framing": "medium" },
+      "why": "one card, two red threads, two things to check"
+    },
+    "studio-excalidraw-mcp": {
+      "at": "work-stool@9.8,0.6,0",
+      "set": [
+        { "thing": "sketch", "n": 63 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "sensor, receiver and chart joined by arrows, before the seedlings"
+    },
+    "server-uptime-kuma": {
+      "at": "rack-shelf@-10.6,-4.3,0",
+      "set": [
+        { "thing": "board-easel", "n": 7 }
+      ],
+      "camera": { "framing": "medium" },
+      "why": "one red check as the doors opened, green until closing"
+    },
+    "server-influxdb2": {
+      "at": "steel-shelving@-7.7,-3.4,0",
+      "set": [
+        { "thing": "flower-pots", "n": 3 }
+      ],
+      "camera": { "framing": "medium" },
+      "why": "the sunny planter has wilted, the shaded one still stands"
+    },
+    "server-chrony": {
+      "at": "rack-shelf@-10.6,-4.3,0",
+      "set": [
+        { "thing": "rain-gauge", "n": 2 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "two dials side by side, the gauge one minute ahead"
+    },
+    "server-stunnel": {
+      "at": "core@-10.6,-4.3,0",
+      "set": [
+        { "thing": "small-device", "n": 6 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "the old pot display beside the Core that feeds it"
+    }
+  }
+}

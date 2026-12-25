@@ -1,0 +1,125 @@
+{
+  "place": "aurora",
+  "story": "halvorsen",
+  "stops": {
+    "office-deal": {
+      "at": "ottoman@7.5,3.9,0",
+      "set": [
+        { "thing": "clipboard", "n": 2 },
+        { "thing": "bag", "n": 3 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "put down after the venue visit, five guests added by hand"
+    },
+    "office-hold": {
+      "at": "floor-lamp@4.3,2,0",
+      "set": [
+        { "thing": "week-planner", "n": 2 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "two notes on one Saturday: both clients want that morning"
+    },
+    "office-pack": {
+      "at": "lowboy-dresser@7.7,2,0",
+      "set": [
+        { "thing": "typed-page", "n": 15 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "her printed copy, fresh from the printer beside it"
+    },
+    "office-guests": {
+      "at": "bookshelf@9.2,2.5,0",
+      "set": [
+        { "thing": "board-easel", "n": 2 }
+      ],
+      "camera": { "framing": "medium" },
+      "why": "her seating chart; the cousins' two tables carry red stickers"
+    },
+    "living-week": {
+      "at": "coffee-table@8.6,-2.8,0",
+      "set": [
+        { "thing": "week-planner", "n": 2 },
+        { "thing": "coffee-for-two" }
+      ],
+      "camera": { "framing": "close", "eye": "seated" },
+      "why": "both diaries open side by side, right by the sofa"
+    },
+    "living-scene": {
+      "at": "tv-stand@8.4,-4.5,0",
+      "hour": "golden-hour",
+      "why": "the television the film starts on; the demo plays here"
+    },
+    "kitchen-dinner": {
+      "at": "counter-run@1.3,-4.6,0",
+      "set": [
+        { "thing": "notepad", "n": 1 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "the herb pots stand here; dill goes on the list"
+    },
+    "kitchen-crew": {
+      "at": "breakfast-bar@-1.4,-2.6,0",
+      "set": [
+        { "thing": "receipts", "n": 1 },
+        { "thing": "food-board", "n": 1 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "the crew's lunch bill beside their empty lunch boxes"
+    },
+    "up-push": {
+      "at": "writing-desk@-6,1.5,1",
+      "set": [
+        { "thing": "typed-page", "n": 2 },
+        { "thing": "small-toy", "n": 4 }
+      ],
+      "camera": { "framing": "medium" },
+      "why": "his desk upstairs; the faulty line is ringed in red"
+    },
+    "up-model": {
+      "at": "dual-monitor-arm@-5.9,1.5,1",
+      "camera": { "framing": "close" },
+      "why": "the two screens: the test on one, the model on the other"
+    },
+    "up-issue": {
+      "at": "writing-desk@-6,1.5,1",
+      "set": [
+        { "thing": "wall-sheet", "n": 5 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "her wish on one page, taped up beside his desk"
+    },
+    "up-hours": {
+      "at": "writing-desk@-6,1.5,1",
+      "set": [
+        { "thing": "week-planner", "n": 1 },
+        { "thing": "post-pile" }
+      ],
+      "camera": { "framing": "close" },
+      "why": "the week's hours by client, and the bills ready to post"
+    },
+    "up-thyme": {
+      "at": "floor-lamp@-6.3,-2.6,1",
+      "set": [
+        { "thing": "low-seat", "n": 2 }
+      ],
+      "camera": { "framing": "close", "eye": "seated" },
+      "why": "Thursday away from the desk: only these notes know the hours"
+    },
+    "garden-plants": {
+      "at": "planter@3.5,4.8,0",
+      "set": [
+        { "thing": "workshop-gear", "n": 1 }
+      ],
+      "camera": { "framing": "medium" },
+      "why": "the pump and its drip hose water this planter by the pool"
+    },
+    "garden-pool": {
+      "at": "pool@8.5,6.7,0",
+      "set": [
+        { "thing": "pool-gear", "n": 1 }
+      ],
+      "camera": { "framing": "medium", "eye": "standing" },
+      "why": "the skimmer lies at the water's edge, leaves in its net"
+    }
+  }
+}

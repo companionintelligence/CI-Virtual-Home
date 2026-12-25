@@ -1,0 +1,149 @@
+{
+  "place": "valleyview",
+  "story": "gill",
+  "stops": {
+    "living-parade": {
+      "at": "mid-century-sofa@-6,-11.2,0",
+      "set": [
+        { "thing": "small-toy", "n": 11 },
+        { "thing": "camera", "n": 2 }
+      ],
+      "camera": { "framing": "medium", "eye": "standing" },
+      "why": "flags from the parade and the camera that filmed it"
+    },
+    "reading-contacts": {
+      "at": "round-coffee-table@-5.3,-9.7,0",
+      "set": [
+        { "thing": "standing-card", "n": 64 },
+        { "thing": "standing-card", "n": 65 },
+        { "thing": "standing-card", "n": 5 }
+      ],
+      "camera": { "framing": "close", "eye": "seated" },
+      "why": "three cards and three envelopes still waiting for an address"
+    },
+    "reading-papers": {
+      "at": "nesting-tables@-6.4,-5,0",
+      "set": [
+        { "thing": "letter", "n": 59 }
+      ],
+      "camera": { "framing": "close", "eye": "standing" },
+      "why": "his old certificate out of its envelope, ready to scan"
+    },
+    "reading-lamp": {
+      "at": "floor-lamp@-8.5,-6,0",
+      "camera": { "framing": "medium", "eye": "seated" },
+      "hour": "golden-hour",
+      "why": "the floor lamp, lit, behind the chaise she reads on"
+    },
+    "reading-cumin": {
+      "at": "chaise-lounge@-7.5,-5,0",
+      "set": [
+        { "thing": "letter", "n": 40 }
+      ],
+      "camera": { "framing": "close", "eye": "standing" },
+      "why": "the council's letter, her three points ticked in the margin"
+    },
+    "reading-map": {
+      "at": "bookshelf@-3.2,-4.2,0",
+      "set": [
+        { "thing": "floor-papers", "n": 3 }
+      ],
+      "camera": { "framing": "close", "eye": "standing" },
+      "why": "the council's river path map, unfolded before the bookshelf"
+    },
+    "reading-vault": {
+      "at": "cushioned-bench@0.9,-3.1,0",
+      "set": [
+        { "thing": "standing-card", "n": 9 },
+        { "thing": "keys", "n": 1 }
+      ],
+      "camera": { "framing": "close", "eye": "standing" },
+      "why": "the plumber's card and a password's dots under shared keys"
+    },
+    "living-week": {
+      "at": "round-coffee-table@7.6,-9.5,0",
+      "set": [
+        { "thing": "week-planner", "n": 3 },
+        { "thing": "timer", "n": 3 }
+      ],
+      "camera": { "framing": "medium", "eye": "seated" },
+      "why": "letter, half an hour of nothing, accounts, before her sofa"
+    },
+    "dining-ledger": {
+      "at": "oval-dining-table@0.8,-5.7,0",
+      "set": [
+        { "thing": "bill", "n": 8 },
+        { "thing": "pocket-calculator" }
+      ],
+      "camera": { "framing": "close", "eye": "standing" },
+      "why": "the month's water bill, checked at the oval table"
+    },
+    "kitchen-list": {
+      "at": "breakfast-bar@-0.2,-9.2,0",
+      "set": [
+        { "thing": "posy", "n": 2, "color": "#4f8f4a" },
+        { "thing": "notepad", "n": 1 },
+        { "thing": "plate-stack" }
+      ],
+      "camera": { "framing": "medium", "eye": "standing" },
+      "why": "mint beside the list, plates stacked for eight friends"
+    },
+    "kitchen-recipe": {
+      "at": "sink-run@1.8,-8.8,0",
+      "set": [
+        { "thing": "food-bowl", "n": 9 }
+      ],
+      "camera": { "framing": "close", "eye": "standing" },
+      "why": "each spice measured, each step written on the card"
+    },
+    "kitchen-fridge": {
+      "at": "fridge@1.8,-10.5,0",
+      "set": [
+        { "thing": "fridge-sheet", "n": 2 }
+      ],
+      "camera": { "framing": "close", "eye": "standing" },
+      "why": "the three calendars on the fridge that one now replaces"
+    },
+    "kitchen-range": {
+      "at": "range@1.8,-11.3,0",
+      "camera": { "framing": "close", "eye": "standing" },
+      "why": "the pot simmering on the range, the spoon across it"
+    },
+    "garden-planters": {
+      "at": "bench@4.9,-3.9,0",
+      "set": [
+        { "thing": "watering-can", "on": "indoor-palm@6.9,-4.2,0", "n": 1 },
+        { "thing": "floor-gear", "on": "indoor-palm@6.9,-4.2,0", "n": 5 }
+      ],
+      "camera": { "framing": "medium", "eye": "standing" },
+      "wish": "The three planters by the pool stand on the raised terrace, but what is set beside them sinks to the garden 1.4 m below: let it stand on the paving, then the watering can belongs there.",
+      "why": "his watering can and the rain gauge beside the potted palm"
+    },
+    "garden-cabana": {
+      "at": "bench@-7.2,3.1,0",
+      "set": [
+        { "thing": "food-bowl", "n": 1, "color": "#f3ead6" },
+        { "thing": "closed-book", "color": "#5b7a4e" },
+        { "thing": "headphones", "color": "#f4f2ec" }
+      ],
+      "camera": { "framing": "close", "eye": "standing" },
+      "why": "his garlic and her novel, side by side on the bench"
+    },
+    "bedroom-trip": {
+      "at": "vanity-desk@0.5,-10.4,1",
+      "set": [
+        { "thing": "tickets", "n": 3 }
+      ],
+      "camera": { "framing": "close", "eye": "seated" },
+      "why": "last year's boarding passes, laid out on her vanity"
+    },
+    "bedroom-prints": {
+      "at": "upholstered-bed@-4.2,-6.6,1",
+      "set": [
+        { "thing": "photo-album", "n": 2 }
+      ],
+      "camera": { "framing": "close", "eye": "standing" },
+      "why": "the album on the bed, its spine split and pages loose"
+    }
+  }
+}

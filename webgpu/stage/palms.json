@@ -1,0 +1,21 @@
+{
+  "place": "palms", "story": "banerjee",
+  "stops": {
+    "study-tag": { "at": "writing-desk@-4.4,6.4,0", "set": [{ "thing": "rain-gauge", "n": 1 }], "camera": { "framing": "close", "eye": "seated" }, "why": "a rain gauge with a tag tied on, for the release" },
+    "study-notes": { "at": "laptop@-4.3,6.4,0", "set": [{ "thing": "notepad", "n": 2 }], "camera": { "framing": "close", "eye": "standing" }, "why": "his list of fixes, all ticked, beside the laptop" },
+    "study-notebook": { "at": "grand-piano@-1.2,6.6,0", "set": [{ "thing": "floor-gear", "n": 8 }], "camera": { "framing": "wide", "eye": "standing" }, "why": "the rain chart and its gap, beside the piano he tries" },
+    "living-quiet": { "at": "coffee-table@-2.3,1.5,0", "set": [{ "thing": "week-planner", "n": 1 }, { "thing": "phone" }], "camera": { "framing": "close", "eye": "standing" }, "why": "Thursday is empty, her review has moved to Friday" },
+    "living-film": { "at": "tv-stand@-2.5,3,0", "set": [{ "thing": "material-samples", "on": "coffee-table@-2.3,1.5,0", "n": 6 }], "camera": { "framing": "medium", "eye": "seated" }, "why": "the strap with its loose stitch, in front of the TV" },
+    "living-brief": { "at": "lounge-chair@-0.9,1.7,0", "set": [{ "thing": "typed-page", "n": 8 }], "camera": { "framing": "close", "eye": "standing" }, "why": "the client's brief, marked and checked against her list" },
+    "living-watch": { "at": "core@-4.3,3.8,0", "set": [{ "thing": "small-device", "n": 3 }], "camera": { "framing": "medium", "eye": "seated" }, "why": "the updated router stands beside the Core that keeps watch" },
+    "living-strap": { "at": "l-sectional@-2.3,0,0", "set": [{ "thing": "sketch", "n": 57 }], "camera": { "framing": "close", "eye": "seated" }, "why": "the strap joint, with the buckle moved along" },
+    "living-board": { "at": "wall-art@-0.5,2.6,0", "set": [{ "thing": "task-board", "n": 1 }], "camera": { "framing": "medium", "eye": "standing" }, "why": "the strap's card is just crossing into the last column" },
+    "living-sample": { "at": "core@-4.3,3.8,0", "set": [{ "thing": "material-samples", "n": 6 }, { "thing": "clipboard", "n": 2 }], "camera": { "framing": "close", "eye": "standing" }, "why": "the sample request, checked row by row on her desk" },
+    "kitchen-pantry": { "at": "counter-run@0,3,0", "set": [{ "thing": "bottle", "n": 4 }], "camera": { "framing": "close", "eye": "standing" }, "why": "descaler beside the coffee maker, and a jar almost out of beans" },
+    "kitchen-receipts": { "at": "kitchen-island@1.8,2.2,0", "set": [{ "thing": "bill", "n": 21 }], "camera": { "framing": "close", "eye": "standing" }, "why": "the print shop's bills, known by their four color dots" },
+    "kitchen-vault": { "at": "glass-dining-table@3.4,4.9,0", "set": [{ "thing": "notebook" }, { "thing": "laptop" }], "camera": { "framing": "close", "eye": "standing" }, "why": "the old notebook he no longer needs, at the glass table" },
+    "laundry-bedding": { "at": "washing-machine@4.7,1.9,0", "set": [{ "thing": "small-box", "n": 7 }, { "thing": "laundry-basket" }], "camera": { "framing": "medium", "eye": "standing" }, "why": "the empty detergent box lies on the washing machine" },
+    "garden-swatches": { "at": "pool@8.8,-7.6,0", "set": [{ "thing": "low-seat", "n": 10 }], "camera": { "framing": "medium", "eye": "standing" }, "why": "the leather swatches and her phone, right at the pool's edge" },
+    "garden-court": { "at": "*zinnia@1.4,8.4,0", "camera": { "framing": "close", "eye": "seated" }, "why": "the court's new flowers from close by, nothing in front" }
+  }
+}

@@ -1,0 +1,402 @@
+{
+  "place": "contractor-yard",
+  "story": "contractor-yard",
+  "stops": {
+    "desk-asciiflow": {
+      "at": "office-desk@-11.3,1.9,0",
+      "set": [
+        {
+          "thing": "sketch",
+          "n": 54
+        }
+      ],
+      "camera": {
+        "framing": "close"
+      },
+      "why": "two drawer boxes in the note, an arrow at the shallow one"
+    },
+    "desk-medusa": {
+      "at": "pinup-wall@-8.5,-3.4,0",
+      "set": [
+        {
+          "thing": "small-furniture",
+          "n": 5
+        }
+      ],
+      "camera": {
+        "framing": "close"
+      },
+      "why": "four oak stools ready to go, and one in ash"
+    },
+    "desk-docmost": {
+      "at": "office-desk@-9.8,1.9,0",
+      "set": [
+        {
+          "thing": "wood-samples",
+          "n": 7
+        }
+      ],
+      "camera": {
+        "framing": "close"
+      },
+      "why": "the curved shelves, a folded card spacer between each pair"
+    },
+    "desk-grist": {
+      "at": "office-desk@-12.8,1.9,0",
+      "set": [
+        {
+          "thing": "hardware",
+          "n": 5
+        }
+      ],
+      "camera": {
+        "framing": "close"
+      },
+      "why": "eight handles, six handles, and the two left over"
+    },
+    "desk-odoo": {
+      "at": "low-bookshelf@-8.7,-0.4,0",
+      "set": [
+        {
+          "thing": "wood-samples",
+          "n": 5
+        }
+      ],
+      "camera": {
+        "framing": "close"
+      },
+      "why": "six tops on the shelf, four already tagged for another order"
+    },
+    "desk-poznote": {
+      "at": "office-desk@-9.9,2.3,1",
+      "set": [
+        {
+          "thing": "sketch",
+          "n": 56
+        }
+      ],
+      "camera": {
+        "framing": "close"
+      },
+      "why": "the pencil curve, and the handle carved from it"
+    },
+    "desk-outline": {
+      "at": "office-desk@-11.3,-2,0",
+      "set": [
+        {
+          "thing": "wood-samples",
+          "n": 6
+        }
+      ],
+      "camera": {
+        "framing": "close"
+      },
+      "why": "three drawer fronts with one grain line running through"
+    },
+    "desk-quarkdown": {
+      "at": "office-desk@-11.4,2.3,1",
+      "set": [
+        {
+          "thing": "open-book",
+          "n": 58
+        },
+        {
+          "thing": "hardware",
+          "n": 2
+        }
+      ],
+      "camera": {
+        "framing": "close"
+      },
+      "why": "the hinge drawn beside step three, with room below it"
+    },
+    "desk-triliumnext": {
+      "at": "filing-cabinet@-8.9,4.6,1",
+      "set": [
+        {
+          "thing": "task-board",
+          "n": 2
+        }
+      ],
+      "camera": {
+        "framing": "close"
+      },
+      "why": "one finish chart, the same four rows for oak and ash"
+    },
+    "desk-embeddinggemma": {
+      "at": "office-desk@-12.9,1.5,1",
+      "set": [
+        {
+          "thing": "small-furniture",
+          "n": 2
+        }
+      ],
+      "camera": {
+        "framing": "close"
+      },
+      "why": "the drawer that will not close, its runner marked in red"
+    },
+    "desk-fast-note-sync": {
+      "at": "office-desk@-12.8,-2.7,0",
+      "set": [
+        {
+          "thing": "sketch",
+          "n": 55
+        },
+        {
+          "thing": "laptop"
+        }
+      ],
+      "camera": {
+        "framing": "close"
+      },
+      "why": "the sketch from the shop, now beside the desk's laptop"
+    },
+    "desk-tooljet": {
+      "at": "reception-desk@-4,2.8,0",
+      "set": [
+        {
+          "thing": "wood-samples",
+          "n": 2
+        }
+      ],
+      "camera": {
+        "framing": "close"
+      },
+      "why": "two pieces of birch ply, already at the front desk"
+    },
+    "table-campfire": {
+      "at": "open-shelving@-2.9,3.4,1",
+      "set": [
+        {
+          "thing": "small-furniture",
+          "n": 7
+        }
+      ],
+      "camera": {
+        "framing": "close",
+        "eye": "low"
+      },
+      "why": "the pale oak is found: it props the short leg"
+    },
+    "table-mailarchiver": {
+      "at": "display-table@-4.1,2.2,1",
+      "set": [
+        {
+          "thing": "sketch",
+          "n": 54
+        },
+        {
+          "thing": "hardware",
+          "n": 4
+        }
+      ],
+      "camera": {
+        "framing": "close"
+      },
+      "why": "two plain brass knobs on each wide drawer, as agreed"
+    },
+    "table-isso": {
+      "at": "conference-table@-4.1,-3.1,0",
+      "set": [
+        {
+          "thing": "small-furniture",
+          "n": 8
+        }
+      ],
+      "camera": {
+        "framing": "close"
+      },
+      "why": "the stool with 5 cm sawn off each leg"
+    },
+    "table-leafwiki": {
+      "at": "leaning-sash@-2.9,0.4,1",
+      "set": [
+        {
+          "thing": "small-furniture",
+          "n": 1
+        }
+      ],
+      "camera": {
+        "framing": "close"
+      },
+      "why": "half dull, half satin: the wax and cloth beside it"
+    },
+    "table-akaunting": {
+      "at": "pinup-wall@-4.3,-0.5,1",
+      "set": [
+        {
+          "thing": "small-furniture",
+          "n": 6
+        }
+      ],
+      "camera": {
+        "framing": "close"
+      },
+      "why": "four shelves in the case, the fifth still leaning beside it"
+    },
+    "table-reddit-mcp": {
+      "at": "rubber-plant@-13.5,-4.5,1",
+      "set": [
+        {
+          "thing": "small-furniture",
+          "n": 1
+        }
+      ],
+      "camera": {
+        "framing": "close"
+      },
+      "why": "the ripples in the maple, and two offcuts to compare"
+    },
+    "table-spacebot": {
+      "at": "conference-table@-11.2,-2.8,1",
+      "set": [
+        {
+          "thing": "task-board",
+          "n": 2
+        }
+      ],
+      "camera": {
+        "framing": "close"
+      },
+      "why": "six finishes, and the maple still without its label"
+    },
+    "studio-picsur": {
+      "at": "drawer-bench@0.2,-4.5,0",
+      "set": [
+        {
+          "thing": "wood-samples",
+          "n": 3
+        }
+      ],
+      "camera": {
+        "framing": "close"
+      },
+      "why": "the fine line where oak and walnut dovetails meet"
+    },
+    "studio-tweakcad": {
+      "at": "drawer-bench@3.9,-4.5,0",
+      "set": [
+        {
+          "thing": "material-samples",
+          "n": 10
+        }
+      ],
+      "camera": {
+        "framing": "close"
+      },
+      "why": "six chunky pencils in the tray, with a little room to spare"
+    },
+    "studio-subatic": {
+      "at": "drawer-bench@3.9,-4.5,0",
+      "set": [
+        {
+          "thing": "wood-samples",
+          "n": 4
+        }
+      ],
+      "camera": {
+        "framing": "close"
+      },
+      "why": "the two halves of the walnut leaf, meeting down the middle"
+    },
+    "studio-yt-navigator": {
+      "at": "leaning-sash@-2.1,0.6,0",
+      "set": [
+        {
+          "thing": "floor-model",
+          "n": 5
+        }
+      ],
+      "camera": {
+        "framing": "close"
+      },
+      "why": "the curved bookcase, still in cardboard and tape"
+    },
+    "studio-funclip": {
+      "at": "sawhorse-set@5.2,-2.6,0",
+      "set": [
+        {
+          "thing": "small-furniture",
+          "n": 2
+        },
+        {
+          "thing": "floor-gear",
+          "n": 1
+        }
+      ],
+      "camera": {
+        "framing": "close"
+      },
+      "why": "the camera on the drawer, just before it glides shut"
+    },
+    "server-stalwart-mail": {
+      "at": "rack-shelf@-4.4,1,0",
+      "set": [
+        {
+          "thing": "sketch",
+          "n": 45
+        }
+      ],
+      "camera": {
+        "framing": "close",
+        "eye": "seated"
+      },
+      "why": "the window bench on paper, with two ash samples from the yard"
+    },
+    "server-keila": {
+      "at": "carton-stack@-5.1,-1.8,0",
+      "set": [
+        {
+          "thing": "chest"
+        }
+      ],
+      "camera": {
+        "framing": "close"
+      },
+      "why": "the oak chest, and the class date above its picture"
+    },
+    "server-samba": {
+      "at": "drawer-bench@0.2,-4.5,0",
+      "set": [
+        {
+          "thing": "laptop"
+        },
+        {
+          "thing": "wood-samples",
+          "n": 2
+        }
+      ],
+      "camera": {
+        "framing": "close"
+      },
+      "why": "the new template beside the old one, its second slot showing"
+    },
+    "server-freepbx": {
+      "at": "reception-desk@-4,2.8,0",
+      "set": [
+        {
+          "thing": "desk-device",
+          "n": 3
+        }
+      ],
+      "camera": {
+        "framing": "close"
+      },
+      "why": "the front desk phone that rings with the workshop's"
+    },
+    "server-mysql": {
+      "at": "steel-shelving@-2.8,-0.9,0",
+      "set": [
+        {
+          "thing": "open-carton",
+          "n": 7
+        }
+      ],
+      "camera": {
+        "framing": "close"
+      },
+      "why": "eight brass pulls in the bin, six in reserve"
+    }
+  }
+}

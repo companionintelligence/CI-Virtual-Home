@@ -1,0 +1,106 @@
+import { button, h, icon, link, type Child } from '../ui/dom';
+import { against, type AppMark, type Beat, type Example, type Links, type Person, type Place, type Story } from './story';
+
+/** Logos and other pictures of the site are named from its root, where this page is as well. */
+const logo = (app: AppMark): Child => app.logo && h('img', { class: 'app-logo', src: app.logo, alt: `${app.name} logo`, width: 32, height: 32, decoding: 'async' });
+const paragraph = (text: string | undefined, kind?: string): Child => text && h('p', { class: kind }, text);
+/** Words with a hyphen, such as Wi-Fi, stay on one line. */
+const whole = (text: string): Child[] => text.split(/(\S+-\S+)/).map((part, i) => (i % 2 ? h('span', { class: 'whole' }, part) : part));
+
+/** Whose stop it is, in small capitals. */
+export const kicker = (name: string, where?: string): HTMLElement => h('p', { class: 'kicker' }, h('b', null, name), where && h('span', null, where));
+
+/** "Jellyfin, alternative to Netflix", each app with its own logo beside its name. */
+function appLine({ apps = [], against: services }: Beat): Child {
+  if (apps.length === 0) return null;
+  const [first, ...others] = apps;
+  return h('ul', { class: 'apps', 'aria-label': 'Apps' }, h('li', { class: 'app' }, logo(first!), h('span', null, h('b', null, first!.name), services && `, ${against(services)}`)), ...others.map((app) => h('li', { class: 'app' }, logo(app), h('span', null, h('b', null, app.name)))));
+}
+
+/** One small job an app can do. The result shows when it is asked for. */
+function exampleOf(example: Example, links: Links, asked: boolean): HTMLElement {
+  const { app, hook, action, outcome, tip, privacy, license, legacy } = example, result = h('div', { class: 'example-result', role: 'status' });
+  const facts = h('details', { class: 'example-facts' }, h('summary', null, 'Privacy and costs'), h('p', null, privacy), h('p', null, 'Free on Hub. Hardware, hosting, licenses and connected services can cost extra.'), license && h('p', null, `License: ${license}`), legacy && h('p', null, 'Legacy listing. See OpenCode for new installs.'));
+  const store = link(`${links.store}/${app.id}`, `${app.name} on Companion Hub`, { class: 'more-link', icon: 'out' });
+  if (!asked) return h('div', { class: 'example' }, store, facts);
+  const go = h('button', { type: 'button', class: 'btn', on: { click: () => { result.replaceChildren(h('p', null, outcome), ...(tip ? [h('p', { class: 'hint' }, tip)] : [])); go.hidden = true; } } }, h('span', null, action));
+  return h('div', { class: 'example' }, h('p', { class: 'example-head' }, logo(app), h('span', null, h('b', null, app.name), example.against && `, ${against(example.against)}`)), h('p', { class: 'example-hook' }, hook), go, result, store, facts);
+}
+
+export interface StopActions { links: Links; /** Opens what there is to try. */ activity(): void; /** Extra reading was opened or closed. */ more(open: boolean): void }
+
+/** The words of one stop. */
+export function stopCard(story: Story, beat: Beat, actions: StopActions): HTMLElement {
+  const chapter = story.chapters.find((c) => c.id === beat.chapter), person = story.people?.find((p) => p.id === beat.person), { more, examples = [] } = beat;
+  const extra: Child[] = [
+    more?.before && h('div', { class: 'pair' }, h('p', null, h('b', null, 'Rented before'), more.before), more.after && h('p', null, h('b', null, 'On the Core now'), more.after)), !more?.before && more?.after && paragraph(more.after),
+    more?.steps && h('ol', { class: 'steps' }, ...more.steps.map((s) => h('li', null, s))), paragraph(more?.fact, 'hint'),
+    ...examples.map((e) => exampleOf(e, actions.links, e.hook !== beat.title)),
+  ].filter(Boolean) as Child[];
+  const body = h('div', { class: 'more-body', id: `more-${beat.id}`, hidden: true }, ...extra), label = h('span', null, 'More');
+  const toggle = h('button', { type: 'button', class: 'more-toggle', 'aria-expanded': 'false', 'aria-controls': body.id, on: { click: () => {
+    body.hidden = !body.hidden;
+    toggle.setAttribute('aria-expanded', String(!body.hidden));
+    label.textContent = body.hidden ? 'More' : 'Less';
+    // In a card that cannot grow any more, what was opened comes up to be read.
+    const area = toggle.closest('.card-scroll');
+    if (area && !body.hidden && area.scrollHeight > area.clientHeight) area.scrollTo({ top: area.scrollTop + toggle.getBoundingClientRect().top - area.getBoundingClientRect().top - 32, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    actions.more(!body.hidden);
+  } } }, label, icon('more'));
+  return h('article', { class: 'card glass card-stop', 'aria-labelledby': `stop-${beat.id}`, style: person && `--person:var(--chart-${person.colour})` },
+    h('div', { class: 'card-scroll' },
+      kicker(person?.name ?? chapter?.title ?? story.title, person ? chapter?.title : undefined),
+      h('h2', { id: `stop-${beat.id}`, tabindex: -1 }, ...whole(beat.title)),
+      h('p', { class: 'card-text' }, ...spoken(beat.body)),
+      beat.quote && h('blockquote', null, h('p', null, '“', ...spoken(beat.quote.text), '”'), h('cite', null, beat.quote.by)),
+      beat.steps && h('div', { class: 'phone' }, h('h3', null, beat.steps.title), h('ol', null, ...beat.steps.rows.map((row) => h('li', null, row)))),
+      appLine(beat),
+      beat.tags && h('p', { class: 'tags' }, ...beat.tags.map((t) => h('span', null, t))),
+      paragraph(beat.note, 'hint'),
+      (beat.activity || extra.length > 0) && h('div', { class: 'card-line' }, beat.activity && h('button', { type: 'button', class: 'btn primary card-try', on: { click: () => actions.activity() } }, icon('plus'), h('span', null, beat.activity.action)), extra.length > 0 && toggle),
+      extra.length > 0 && body));
+}
+/** Each word on its own, so the one being spoken can be lit. */
+const spoken = (text: string): Child[] => text.split(/(\s+)/).map((part) => (/\S/.test(part) ? h('span', { class: 'word' }, part) : part));
+
+/** What happens at a place in the home, for someone who has not started the tour. */
+export function momentCard(story: Story, beat: Beat, watch: () => void, close: () => void): HTMLElement {
+  const chapter = story.chapters.find((c) => c.id === beat.chapter), person = story.people?.find((p) => p.id === beat.person);
+  return h('article', { class: 'card glass card-moment', 'aria-labelledby': `moment-${beat.id}`, style: person && `--person:var(--chart-${person.colour})` },
+    h('div', { class: 'card-scroll' }, kicker(beat.wakes ? 'Companion Core' : person?.name ?? chapter?.title ?? story.title, beat.wakes || person ? chapter?.title : undefined), h('h2', { id: `moment-${beat.id}`, tabindex: -1 }, ...whole(beat.title)), h('p', { class: 'card-text' }, ...whole(beat.body)), paragraph(story.label, 'fiction')),
+    h('div', { class: 'card-actions' }, h('button', { type: 'button', class: 'btn primary', on: { click: watch } }, icon('play'), h('span', null, 'Watch this moment')), h('button', { type: 'button', class: 'btn', on: { click: close } }, h('span', null, 'Close'))));
+}
+
+export interface StartActions { start(sound: boolean): void; startWith(person: Person): void; /** Someone is pointed at, or nobody any more. */ meet(person: Person | null): void; look(): void }
+/** What a visitor sees first. `from` is the stop a shared link opens at. */
+export function startCard(story: Story, from: Beat | null, actions: StartActions): HTMLElement {
+  const voiced = story.clips !== undefined, stops = story.beats.filter((b) => !b.aside).length, people = story.people ?? [];
+  const main = from ? 'Play from here' : 'Start the tour';
+  return h('article', { class: 'card glass card-start', 'aria-labelledby': 'start-title' },
+    h('div', { class: 'card-scroll' },
+      kicker(story.title),
+      h('h2', { id: 'start-title', class: 'hook', tabindex: -1 }, ...whole(from ? from.title : story.tagline)),
+      paragraph(story.label, 'fiction'),
+      from ? paragraph(from.body, 'card-text') : null,
+      people.length > 0 && h('div', { class: 'people', role: 'group', 'aria-label': 'Start with one person' }, ...people.map((p) => h('button', { type: 'button', class: 'person', style: `--person:var(--chart-${p.colour})`, disabled: !p.start, 'data-person': p.id, on: { click: () => actions.startWith(p), pointerenter: () => actions.meet(p), pointerleave: () => actions.meet(null), focus: () => actions.meet(p), blur: () => actions.meet(null) } }, h('b', null, p.name), h('span', null, `${p.age}, ${p.work ?? p.role.toLowerCase()}`)))),
+      h('details', { class: 'about-story' }, h('summary', null, story.kind === 'family' ? 'About this family' : 'About this office'), h('p', null, story.about), ...story.fine.map((t) => paragraph(t, 'hint')))),
+    h('div', { class: 'card-actions' },
+      voiced && h('button', { type: 'button', class: 'btn primary', on: { click: () => actions.start(true) } }, icon('sound'), h('span', null, `${main} with sound`)),
+      h('button', { type: 'button', class: voiced ? 'btn' : 'btn primary', on: { click: () => actions.start(false) } }, icon('play'), h('span', null, voiced ? 'With captions only' : main)),
+      h('button', { type: 'button', class: 'btn', on: { click: () => actions.look() } }, h('span', null, 'Look around')),
+      h('span', { class: 'card-length' }, `${stops} stops`)));
+}
+
+export interface EndActions { again(): void; look(): void }
+export function endCard(story: Story, links: Links, next: Place | null, nextHref: string | null, actions: EndActions): HTMLElement {
+  return h('article', { class: 'card glass card-end', 'aria-labelledby': 'end-title' },
+    h('div', { class: 'card-scroll' },
+      kicker(story.title),
+      h('h2', { id: 'end-title', class: 'hook', tabindex: -1 }, 'UnCloud your life.'),
+      paragraph(story.label, 'fiction'),
+      paragraph(story.closing, 'card-text'),
+      h('div', { class: 'end-ways' }, link(links.core, 'Buy Companion Core', { class: 'btn primary', icon: 'out' }), link(links.download, 'Download Companion', { icon: 'out' }), link(links.docs, 'Read the docs', { icon: 'out' }), link(story.page, story.kind === 'family' ? 'Read the family’s story' : 'About this office', { icon: 'arrow' })),
+      next && nextHref && h('a', { class: 'end-next', href: nextHref, 'data-home': true, 'data-campaign': true }, h('span', null, story.kind === 'family' ? 'Next home' : 'Next office'), h('b', null, next.name), next.title !== next.name && h('span', null, next.title), icon('arrow')),
+      paragraph('Installing apps uses the internet.', 'hint')),
+    h('div', { class: 'card-actions' }, button({ icon: 'replay', label: 'Play again', text: true, press: () => actions.again() }), button({ icon: 'orbit', label: 'Look around', text: true, press: () => actions.look() })));
+}

@@ -1,0 +1,22 @@
+{
+  "place": "modernhouse1", "story": "moreau",
+  "stops": {
+    "lounge-forms": { "at": "cube-storage@6,-1.3,0", "set": [{ "thing": "floor-files", "n": 1 }], "camera": { "framing": "medium", "eye": "standing" }, "why": "the household papers, the invoice she wanted pulled up out of them" },
+    "lounge-reading": { "at": "chesterfield-sofa@7.6,1.2,0", "set": [{ "thing": "closed-book", "color": "#5b7a4e" }], "camera": { "framing": "medium", "eye": "seated" }, "why": "their shared novel, put down on the chesterfield" },
+    "lounge-tansy": { "at": "nesting-tables@7.3,2.8,0", "set": [{ "thing": "standing-card", "n": 86 }, { "thing": "phone" }], "camera": { "framing": "close", "eye": "seated" }, "why": "the dentist's proposed time, waiting beside the sofa for an answer" },
+    "lounge-week": { "at": "round-coffee-table@5.6,1.3,0", "set": [{ "thing": "week-planner", "n": 1 }], "camera": { "framing": "close", "eye": "standing" }, "why": "the staff rota with one bar moved to Monday" },
+    "kitchen-budget": { "at": "kitchen-island@4.9,-2.8,0", "set": [{ "thing": "receipts", "n": 2 }, { "thing": "food-board", "n": 1 }], "camera": { "framing": "close", "eye": "standing" }, "why": "her lunch receipts, sorted on the island" },
+    "kitchen-dns": { "at": "dishwasher@5.7,-4.6,0", "set": [{ "thing": "food-bowl", "n": 6 }, { "thing": "tablet", "n": 2 }], "camera": { "framing": "close", "eye": "standing" }, "why": "the cake she bakes, with the recipe tablet beside the batter" },
+    "kitchen-list": { "at": "counter-run@3.6,-4.6,0", "set": [{ "thing": "jar", "n": 1, "color": "#5f7a34" }, { "thing": "fridge-sheet", "on": "fridge@2.9,-4.6,0", "n": 1 }], "camera": { "framing": "close", "eye": "standing" }, "why": "the empty jar, with the list on the fridge beside it" },
+    "gardenroom-repos": { "at": "chaise-lounge@-4.6,-6.3,0", "set": [{ "thing": "sketch", "n": 44 }, { "thing": "laptop" }], "camera": { "framing": "medium", "eye": "standing" }, "why": "the stuck door, drawn beside his laptop on the chaise" },
+    "gardenroom-sparrow": { "at": "rattan-armchair@-3,-5.4,0", "set": [{ "thing": "notepad", "n": 1 }, { "thing": "game-controller" }], "camera": { "framing": "close", "eye": "standing" }, "why": "two lines for the playtesters, on the chair near the potting bench" },
+    "gardenroom-model": { "at": "round-coffee-table@-3.4,-6.3,0", "set": [{ "thing": "small-model", "n": 14 }], "camera": { "framing": "close", "eye": "seated" }, "why": "the three caves he picked for Hugo, in a row" },
+    "garden-plants": { "at": "*hydrangea@-5.9,5.1,0", "set": [{ "thing": "watering-can", "n": 1 }], "camera": { "framing": "medium", "eye": "standing" }, "why": "the front garden's flowers with the watering can beside them" },
+    "hugo-play": { "at": "platform-bed@5.3,0,1", "set": [{ "thing": "game-controller" }, { "thing": "laptop" }], "camera": { "framing": "medium", "eye": "seated" }, "why": "he plays on his bed, with the controller beside the laptop" },
+    "hugo-model": { "at": "platform-bed@5.3,0,1", "set": [{ "thing": "sketch", "n": 60 }], "camera": { "framing": "close", "eye": "standing" }, "why": "the lantern's flat facets, worked out on the bed" },
+    "hugo-handoff": { "at": "chest-of-drawers@4.5,2.7,1", "set": [{ "thing": "small-model", "n": 9 }], "camera": { "framing": "close", "eye": "seated" }, "why": "the finished lantern, ready to go to his father" },
+    "lea-notes": { "at": "kids-desk@6.6,-1.7,1", "set": [{ "thing": "typed-page", "n": 11 }], "camera": { "framing": "close", "eye": "standing" }, "why": "three endings tried, one chosen, on her desk" },
+    "lea-saved-article": { "at": "low-bookshelf@3.9,-1.4,1", "set": [{ "thing": "small-model", "n": 8 }], "camera": { "framing": "close", "eye": "seated" }, "why": "her balloon for the science homework, on the shelf" },
+    "lea-menu": { "at": "house-bed@5,-2.3,1", "set": [{ "thing": "standing-card", "n": 4 }], "camera": { "framing": "close", "eye": "standing" }, "why": "Saturday's Italian menu, drawn on her bed" }
+  }
+}

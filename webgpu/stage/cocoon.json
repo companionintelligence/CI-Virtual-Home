@@ -1,0 +1,147 @@
+{
+  "place": "cocoon",
+  "story": "quintero",
+  "stops": {
+    "living-plan": {
+      "at": "chesterfield-sofa@4,0.4,0",
+      "set": [
+        { "thing": "week-planner", "n": 1 },
+        { "thing": "tickets", "n": 2 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "her shifts are blocked out in color; the badge is the clinic's"
+    },
+    "living-film": {
+      "at": "tv-stand@-6.3,-6,0",
+      "set": [
+        { "thing": "tickets", "on": "ottoman@-5.1,-6,0", "n": 1 },
+        { "thing": "food-bowl", "on": "ottoman@-5.1,-6,0", "n": 2 }
+      ],
+      "camera": { "framing": "medium", "eye": "seated" },
+      "why": "Camila's ticket is punched, Mateo's is next; the TV is behind"
+    },
+    "kitchen-bar": {
+      "at": "breakfast-bar@-0.2,-2.7,0",
+      "set": [
+        { "thing": "seedling-tray", "n": 7 },
+        { "thing": "notepad", "n": 1 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "the basil is picked bare, so it goes on the list"
+    },
+    "kitchen-fridge": {
+      "at": "fridge@-1.9,-4.7,0",
+      "set": [
+        { "thing": "fridge-note", "n": 17 },
+        { "thing": "bell", "on": "dishwasher@-1.2,-4.6,0", "n": 4 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "the lesson note with its fee envelope, the recorder beside it"
+    },
+    "dining-forms": {
+      "at": "farmhouse-table@4.3,-2.9,0",
+      "set": [
+        { "thing": "desk-device", "n": 4 },
+        { "thing": "page-fan", "n": 2 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "the forms go through the scanner, each with its label"
+    },
+    "dining-thimble": {
+      "at": "farmhouse-table@4.3,-2.9,0",
+      "set": [
+        { "thing": "typed-page", "n": 3 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "the agent's draft with his own changes written in by hand"
+    },
+    "dining-vault": {
+      "at": "farmhouse-table@4.3,-2.9,0",
+      "set": [
+        { "thing": "savings", "n": 2 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "one locked box holds the school, library and swim club cards"
+    },
+    "dining-willow": {
+      "at": "bentwood-chair@5.8,-2.9,0",
+      "set": [
+        { "thing": "bag", "n": 2 }
+      ],
+      "camera": { "framing": "close", "eye": "seated" },
+      "why": "the swim bag stayed packed on its chair: lesson missed"
+    },
+    "camila-pages": {
+      "at": "kids-desk@-3,-2.5,1",
+      "set": [
+        { "thing": "letter", "n": 72 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "one tab for each topic, the queen bee on top"
+    },
+    "camila-card": {
+      "at": "single-bed@-1.4,-1.9,1",
+      "set": [
+        { "thing": "letter", "n": 39 },
+        { "thing": "notebook" }
+      ],
+      "camera": { "framing": "close", "eye": "seated" },
+      "why": "the school news and her Spanish copy, ready to read aloud"
+    },
+    "camila-moon": {
+      "at": "dresser@-3.3,0.1,1",
+      "set": [
+        { "thing": "standing-card", "n": 78 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "her ring of paper moons, one for every phase"
+    },
+    "mateo-paint": {
+      "at": "easel@-2.2,1,1",
+      "set": [
+        { "thing": "floor-papers", "n": 2 }
+      ],
+      "camera": { "framing": "close", "eye": "seated", "from": "front" },
+      "wish": "The easel holds an autumn landscape; it should hold Mateo's finished dragon, green with orange wings, in a child's thick crayon strokes.",
+      "why": "his dragon portrait and the tries that led to it"
+    },
+    "mateo-blocks": {
+      "at": "floor-cushion@-4.6,0.8,1",
+      "set": [
+        { "thing": "floor-toy", "n": 4 }
+      ],
+      "camera": { "framing": "close", "from": "left" },
+      "why": "the same dragon again, cube by cube, beside the floor cushion"
+    },
+    "den-repo": {
+      "at": "sofa@8.2,1.9,0",
+      "set": [
+        { "thing": "notebook", "n": 25 }
+      ],
+      "camera": { "framing": "close", "eye": "seated" },
+      "why": "his script changes sketched as a line that forks and rejoins"
+    },
+    "den-watch": {
+      "at": "ottoman@8.2,0.6,0",
+      "set": [
+        { "thing": "clipboard", "n": 1 },
+        { "thing": "phone" }
+      ],
+      "camera": { "framing": "close" },
+      "why": "one app failed its check; the phone would tell him"
+    },
+    "den-dns": {
+      "at": "wall-tv@8.1,-1.4,0",
+      "camera": { "framing": "medium", "eye": "seated" },
+      "why": "the den television whose ads and trackers are filtered"
+    },
+    "garden-beans": {
+      "at": "garden-beds@8.3,-8.9,0",
+      "set": [
+        { "thing": "vegetable-bed", "n": 1 }
+      ],
+      "camera": { "framing": "close", "eye": "standing" },
+      "why": "two rows of beans side by side, one clearly ahead"
+    }
+  }
+}

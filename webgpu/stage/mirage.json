@@ -1,0 +1,141 @@
+{
+  "place": "mirage", "story": "tesfaye",
+  "stops": {
+    "kitchen-gitea": {
+      "at": "round-dining-table@4.8,-1.7,1",
+      "set": [
+        { "thing": "week-planner", "n": 1 },
+        { "thing": "laptop" }
+      ],
+      "camera": { "framing": "medium" },
+      "why": "the boat rota on the round table where Dawit works"
+    },
+    "kitchen-paper": {
+      "at": "counter-run@6.2,-7.6,1",
+      "set": [
+        { "thing": "page-fan", "n": 10 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "the boiler letter and the school trip form on the counter"
+    },
+    "kitchen-errand": {
+      "at": "sideboard@1.8,-0.7,1",
+      "set": [
+        { "thing": "letter", "n": 36 },
+        { "thing": "keys", "n": 3 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "the boat form, ticked field by field, beside the boat key"
+    },
+    "kitchen-model": {
+      "at": "fridge@1.9,-2.5,1",
+      "set": [
+        { "thing": "fridge-sheet", "n": 2 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "three boats struck out and drawn again one week later"
+    },
+    "loggia-meals": {
+      "at": "trestle-table@1.5,1.5,1",
+      "set": [
+        { "thing": "paper-bag", "n": 1 },
+        { "thing": "jar", "n": 2, "color": "#e07a3a" },
+        { "thing": "notepad", "n": 1 }
+      ],
+      "camera": { "framing": "medium", "eye": "standing" },
+      "why": "teff flour, lentils and the list on the long loggia table"
+    },
+    "garden-herbs": {
+      "at": "planter@8.4,1.1,0",
+      "set": [
+        { "thing": "garden-gear", "n": 2 }
+      ],
+      "camera": { "framing": "medium", "eye": "standing" },
+      "why": "seed packets and trowel beside the planter on the balcony"
+    },
+    "living-photos": {
+      "at": "coffee-table@-0.8,-5.8,1",
+      "set": [
+        { "thing": "photo-prints", "n": 1 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "four portfolio prints before the sofa, one already chosen"
+    },
+    "living-scene": {
+      "at": "floor-lamp@0.6,-7.5,1",
+      "camera": { "framing": "wide" },
+      "hour": "golden-hour",
+      "why": "the pendant and the floor lamp of the scene in one view"
+    },
+    "living-takes": {
+      "at": "upright-piano@0.8,-1,1",
+      "set": [
+        { "thing": "small-device", "n": 2 },
+        { "thing": "headphones" }
+      ],
+      "camera": { "framing": "medium" },
+      "why": "the recorder on the piano that took Thursday's practice"
+    },
+    "living-crit": {
+      "at": "sofa@-0.9,-7.4,1",
+      "set": [
+        { "thing": "photo-prints", "n": 1 },
+        { "thing": "laptop" }
+      ],
+      "camera": { "framing": "close" },
+      "why": "his tutor's notes stuck on the print, the laptop beside it"
+    },
+    "den-tasks": {
+      "at": "tuxedo-sofa@-9.5,-3.7,1",
+      "set": [
+        { "thing": "standing-card", "n": 35 },
+        { "thing": "keys", "n": 2 },
+        { "thing": "phone" }
+      ],
+      "camera": { "framing": "close" },
+      "why": "a landing plane and the car key: someone has to drive"
+    },
+    "den-pad": {
+      "at": "ottoman@-10.7,-3.7,1",
+      "set": [
+        { "thing": "page-fan", "n": 1 }
+      ],
+      "camera": { "framing": "medium" },
+      "why": "one paragraph marked by both of them, green and blue"
+    },
+    "den-memory": {
+      "at": "nesting-tables@-9.4,-2.2,1",
+      "set": [
+        { "thing": "notebook" },
+        { "thing": "toy-vehicle", "n": 1 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "her original note, its regatta line ringed, by a model boat"
+    },
+    "loft-coots": {
+      "at": "telescope@4.9,0.5,3",
+      "set": [
+        { "thing": "low-seat", "n": 2 }
+      ],
+      "camera": { "framing": "medium" },
+      "wish": "Turn the telescope half round and tilt it down, so that it looks out of the south window to the pond: now its lens points into the room.",
+      "why": "the telescope, and seven days of coots in tally strokes"
+    },
+    "loft-lookup": {
+      "at": "low-bookshelf@0.4,-1.9,3",
+      "set": [
+        { "thing": "open-book" }
+      ],
+      "camera": { "framing": "close" },
+      "why": "the poem for Friday, open on the low bookshelf"
+    },
+    "loft-poem": {
+      "at": "daybed@2.7,0.7,3",
+      "set": [
+        { "thing": "typed-page", "n": 11 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "two tries struck out, her own version of the line underlined"
+    }
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "place": "payorote",
+  "story": "salazar",
+  "stops": {
+    "nook-tag": {
+      "at": "core@-3.8,2.8,0",
+      "set": [
+        { "thing": "typed-page", "n": 10 }
+      ],
+      "camera": { "framing": "close", "eye": "standing" },
+      "why": "the finished script with its tag, beside the Core that keeps it"
+    },
+    "nook-aspen": {
+      "at": "cube-storage@-4,1.8,0",
+      "set": [
+        { "thing": "floor-files", "n": 3 }
+      ],
+      "camera": { "framing": "medium", "eye": "seated" },
+      "why": "three libraries to check: three flagged handbooks at his bookshelf"
+    },
+    "nook-model": {
+      "at": "sleigh-bed@-3,5.2,0",
+      "set": [
+        { "thing": "card-rows", "n": 3 }
+      ],
+      "camera": { "framing": "close", "eye": "standing" },
+      "why": "March laid out day by day, with one day missing"
+    },
+    "nook-flow": {
+      "at": "floor-lamp@-3,1.5,0",
+      "set": [
+        { "thing": "tube-bin" }
+      ],
+      "camera": { "framing": "medium", "eye": "standing" },
+      "why": "prints rolled for the post, the packing slip on the carton"
+    },
+    "nook-pdf": {
+      "at": "core@-3.8,2.8,0",
+      "set": [
+        { "thing": "typed-page", "n": 1 }
+      ],
+      "camera": { "framing": "medium", "eye": "standing" },
+      "why": "a month of timesheets, all under one clip"
+    },
+    "living-scene": {
+      "at": "floor-lamp@-1.5,5.7,0",
+      "camera": { "framing": "medium", "eye": "standing" },
+      "hour": "golden-hour",
+      "why": "the floor lamp with the smart bulb, switched on"
+    },
+    "living-timelapse": {
+      "at": "wall-tv@1.4,1.3,0",
+      "camera": { "framing": "medium", "eye": "seated" },
+      "wish": "The television shows dunes at dusk; it should show a half-painted canvas with a broad blue wash, because Valeria's time-lapse is playing.",
+      "why": "the wall TV the time-lapse plays on"
+    },
+    "kitchen-pantry": {
+      "at": "counter-run@5,2.8,0",
+      "set": [
+        { "thing": "bottle", "n": 3 },
+        { "thing": "produce", "n": 3 },
+        { "thing": "notepad", "n": 1 }
+      ],
+      "camera": { "framing": "close", "eye": "standing" },
+      "why": "the nearly empty oil bottle, lemons and their list"
+    },
+    "kitchen-chores": { "at": "fridge@5,5.2,0", "set": [{"thing": "waste-bins", "n": 1}], "camera": {"framing": "close", "eye": "standing"}, "why": "recycling and compost wait on the floor by the fridge" },
+    "loft-lines": {
+      "at": "cube-storage@-2.7,3.2,1",
+      "set": [
+        { "thing": "sketch", "n": 73 }
+      ],
+      "camera": { "framing": "close", "eye": "standing" },
+      "why": "her pencil sketch, and the clean line traced from it"
+    },
+    "loft-photos": {
+      "at": "cube-storage@-2.9,0.3,1",
+      "set": [
+        { "thing": "picture-stand", "n": 1 }
+      ],
+      "camera": { "framing": "close", "eye": "standing" },
+      "why": "one canvas photographed, then made smaller twice"
+    },
+    "loft-shop": { "at": "writing-desk@-3.2,1.2,1", "set": [{"thing": "open-book", "n": 81}], "camera": {"framing": "medium", "eye": "standing"}, "why": "her desk by the shelf, the catalog open at two pages" },
+    "loft-hazel": { "at": "writing-desk@-3.2,1.2,1", "set": [{"thing": "wood-samples", "n": 1}], "camera": {"framing": "close", "eye": "seated"}, "why": "six frame samples on her list of six prints" },
+    "loft-notes": { "at": "easel@-0.9,1.5,1", "set": [{"thing": "low-seat", "n": 2}], "camera": {"framing": "medium", "eye": "standing"}, "why": "her notes on a stool beside the easel, where she mixes the green" },
+    "garden-statement": {
+      "at": "planter@-3.9,8,0",
+      "set": [
+        { "thing": "small-furniture", "on": "pendant-lamp@-2.9,7.6,0", "n": 4 }
+      ],
+      "camera": { "framing": "close", "eye": "standing" },
+      "why": "the proposal's first pages on a chair beside the planter"
+    },
+    "garden-ride": {
+      "at": "bench@-10.2,9,0",
+      "set": [
+        { "thing": "bicycle" },
+        { "thing": "printed-sheet", "n": 7 }
+      ],
+      "camera": { "framing": "medium", "eye": "standing" },
+      "why": "a bicycle at the bench, both lake routes on the map"
+    }
+  }
+}

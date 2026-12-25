@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Virtual homes in 3D | Companion Intelligence</title>
+<meta name="description" content="Walk through a virtual home in 3D and follow the family who lives there. Fictional family. Real software.">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#0b1a1f">
+<link rel="icon" href="/brand/ci-mark.svg" type="image/svg+xml">
+<link rel="icon" href="./portal/icons/favicon.ico" sizes="48x48" vite-ignore>
+<link rel="apple-touch-icon" href="./portal/icons/apple-touch-icon.png" vite-ignore>
+<link rel="preload" href="/brand/fonts/manrope-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+html{font-size:17px}
+body{margin:0;background:#0b1a1f;overflow:hidden}
+#cover{position:fixed;inset:0;z-index:30;overflow:hidden;background:linear-gradient(160deg,#dcebe6,#a9c9c4 55%,#6d9a98);color:#0a222e;font:400 1rem/1.5 Manrope,'Manrope Fallback',system-ui,sans-serif;letter-spacing:.2pt;transition:opacity .5s,visibility .5s}
+#cover[hidden]{display:none}
+#cover[data-state=gone]{opacity:0;visibility:hidden;pointer-events:none}
+.embed #cover{display:none}
+.cover-picture{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cover-picture[hidden]{display:none}
+.cover-card{position:absolute;left:50%;bottom:max(32px,calc(16px + env(safe-area-inset-bottom)));translate:-50% 0;display:grid;grid-template-columns:auto 1fr;gap:2px 14px;align-items:center;width:min(440px,calc(100vw - 32px));box-sizing:border-box;padding:16px 20px;border-radius:5px;background:rgb(255 255 255/.86);box-shadow:inset 0 0 0 1px rgb(255 255 255/.62),0 1px 2px rgb(0 0 0/.14),0 12px 32px rgb(0 0 0/.24)}
+.cover-card p,.cover-card h1,.cover-card ul{margin:0}
+.cover-card img{grid-row:1/span 2}
+.cover-name{font-size:1.18rem;font-weight:700;line-height:1.25}
+.cover-step{font-size:.86rem;color:#3a524b}
+.cover-bar{grid-column:1/-1;-webkit-appearance:none;appearance:none;display:block;width:100%;height:4px;margin-top:12px;border:0;border-radius:2px;overflow:hidden;background:rgb(10 34 46/.16);color:#0a6358}
+.cover-bar::-webkit-progress-bar{background:rgb(10 34 46/.16)}
+.cover-bar::-webkit-progress-value{background:#0a6358;transition:width .3s}
+.cover-bar::-moz-progress-bar{background:#0a6358}
+#cover[data-slow] .cover-step::after{content:'. The first visit takes a little longer.'}
+#cover[data-state=failed] .cover-card{bottom:auto;top:50%;translate:-50% -50%;display:block;width:min(560px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;padding:28px}
+#cover[data-state=failed] h1{text-wrap:balance;margin-top:14px;font-size:1.7rem;font-weight:700;line-height:1.18;outline:none}
+#cover[data-state=failed] h1+p{margin-top:10px;font-size:1.06rem}
+.cover-ways{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.cover-ways a{display:inline-flex;align-items:center;gap:8px;min-height:44px;box-sizing:border-box;padding:8px 16px;border-radius:3px;background:rgb(10 99 88/.1);color:#0a222e;font-size:.95rem;font-weight:600;text-decoration:none}
+.cover-ways a.primary{background:#0a6358;color:#f0fdf4}
+@media (prefers-reduced-motion:reduce){#cover{transition-duration:.01s}}
+</style>
+<script type="application/json" id="places"><!-- places --></script>
+</head>
+<body>
+<div id="app"></div>
+<div id="overlay"></div>
+<div id="sticks"></div>
+<main id="ui"></main>
+<div id="cover" data-state="loading">
+<img class="cover-picture" alt="" hidden>
+<div class="cover-card glass"><img src="/brand/ci-mark.svg" alt="" width="40" height="40"><p class="cover-name">Virtual homes</p><p class="cover-step" role="status">Opening the home</p><progress class="cover-bar" aria-label="Building the home"></progress></div>
+</div>
+<script>
+// The picture of the home that was asked for, before anything else has loaded, and a way on if this page's own scripts do not come.
+(function () {
+  var q = new URLSearchParams(location.search), all = {}, cover = document.getElementById('cover'), id = q.get('office') || q.get('home') || q.get('house'), family = q.get('family'), done = false;
+  try { all = JSON.parse(document.getElementById('places').textContent); } catch (e) { /* Without the site around it there are no pictures. */ }
+  if (q.has('embed') && q.get('embed') !== '0') document.documentElement.classList.add('embed');
+  if (!id && family) for (var k in all) if (all[k].story === 'family/' + family) { id = k; break; }
+  var place = Object.prototype.hasOwnProperty.call(all, id) ? all[id] : null, picture = cover.querySelector('.cover-picture');
+  if (place) cover.querySelector('.cover-name').textContent = place.name;
+  if (place && place.src) { picture.onerror = function () { picture.hidden = true; }; picture.src = innerHeight > innerWidth && place.tall || place.src; picture.hidden = false; }
+  function fail() {
+    if (done || document.documentElement.hasAttribute('data-app')) return;
+    done = true;
+    var card = cover.querySelector('.cover-card'), ways = document.createElement('div'), title = document.createElement('h1'), text = document.createElement('p');
+    title.textContent = 'This home could not be opened';
+    text.textContent = 'Part of the page did not load. Try again in a moment, or read the home’s story.';
+    ways.className = 'cover-ways';
+    [[location.href, 'Try again'], place && place.story && [place.story, place.story.indexOf('family/') ? 'About this office' : 'Read the family’s story'], ['./', 'All homes']].forEach(function (way, i) {
+      if (!way) return;
+      var a = document.createElement('a');
+      a.href = way[0]; a.textContent = way[1]; if (!i) a.className = 'primary';
+      ways.appendChild(a);
+    });
+    card.replaceChildren(card.firstElementChild, title, text, ways);
+    cover.dataset.state = 'failed';
+    if (parent !== window) parent.postMessage({ type: 'tour:failed' }, location.origin);
+  }
+  // Only this page's own files count: a blocked third party must not stop a home.
+  addEventListener('error', function (e) {
+    var from = e.target && e.target !== window && e.target.tagName === 'SCRIPT' ? e.target.src : e.filename || '';
+    if (from.indexOf(location.origin) === 0 && !/campaign\.js/.test(from)) fail();
+  }, true);
+  // A slow line takes its time. The page gives up when no file at all has come for 20 seconds, and for a minute while the browser itself still waits for one.
+  var still = 0, files = new PerformanceObserver(function () { still = 0; }), watch = setInterval(function () {
+    if (!document.documentElement.hasAttribute('data-app') && (document.hidden || ++still < (document.readyState === 'complete' ? 20 : 60))) return;
+    clearInterval(watch);
+    files.disconnect();
+    fail();
+  }, 1000);
+  files.observe({ type: 'resource', buffered: true });
+})();
+</script>
+<noscript><style>#cover .cover-bar,#cover .cover-step{display:none}</style><div style="position:fixed;z-index:31;left:16px;right:16px;top:16px;padding:16px;background:#fff;color:#0a222e;font:1rem/1.5 system-ui,sans-serif">The 3D homes need JavaScript. <a href="./">Every home and family can be read without it.</a> <a href="https://ci.computer">ci.computer</a> · <a href="https://ci.computer/core">Buy Companion Core</a> · <a href="https://ci.computer/download">Download Companion</a> · <a href="https://docs.ci.computer/docs/apps-available/first-party-apps">Docs</a></div></noscript>
+<script src="./portal/campaign.js" defer vite-ignore></script>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

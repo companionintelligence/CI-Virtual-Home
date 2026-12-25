@@ -1,0 +1,149 @@
+{
+  "place": "cutestarter",
+  "story": "nwachukwu",
+  "stops": {
+    "kids-lookup": {
+      "at": "low-bookshelf@4.8,1,0",
+      "set": [
+        { "thing": "small-toy", "n": 6 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "the whale from his story and the biscuit he bets"
+    },
+    "kids-reader": {
+      "at": "toy-box@1.4,3.2,0",
+      "set": [
+        { "thing": "low-seat", "n": 1 },
+        { "thing": "small-device", "n": 1 }
+      ],
+      "camera": { "framing": "medium" },
+      "why": "his cushion by the toy box, and the speaker that reads aloud"
+    },
+    "kids-stories": {
+      "at": "single-bed@4.3,2.4,0",
+      "set": [
+        { "thing": "small-toy", "n": 1 },
+        { "thing": "headphones" }
+      ],
+      "camera": { "framing": "close" },
+      "why": "the tortoise of Grandpa's stories, headphones ready on his bed"
+    },
+    "living-backup": {
+      "at": "core@0.6,1.4,0",
+      "set": [
+        { "thing": "backup-disk" }
+      ],
+      "camera": { "framing": "close" },
+      "why": "the Core and the local disk that takes the copy"
+    },
+    "living-photos": {
+      "at": "slipper-chair@-3.4,2.8,0",
+      "set": [
+        { "thing": "photo-album", "n": 1 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "the family album beside the loveseat, one photo taken out"
+    },
+    "living-draft": {
+      "at": "loveseat@-2.7,1.4,0",
+      "set": [
+        { "thing": "letter", "n": 39 },
+        { "thing": "glasses", "n": 2 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "the hall booking with its changed line, read on the loveseat"
+    },
+    "living-week": {
+      "at": "loveseat@-2.7,1.4,0",
+      "set": [
+        { "thing": "bag", "n": 2, "color": "#b3202c" }
+      ],
+      "camera": { "framing": "medium" },
+      "why": "Chidi's kit for sports day, packed beside the loveseat"
+    },
+    "kitchen-list": {
+      "at": "fridge@-4.6,-1.3,0",
+      "set": [
+        { "thing": "fridge-sheet", "n": 1 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "the list on the fridge: a plantain and a tin drawn last"
+    },
+    "kitchen-reply": {
+      "at": "counter-run@-4.6,-2.3,0",
+      "set": [
+        { "thing": "sketch", "n": 48 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "his bus shelter, the missing bench drawn in red"
+    },
+    "kitchen-music": {
+      "at": "counter-run@-3.3,-3.1,0",
+      "set": [
+        { "thing": "disc-cases", "n": 1 },
+        { "thing": "phone" }
+      ],
+      "camera": { "framing": "close" },
+      "why": "his old singles and the phone, between kettle and stew"
+    },
+    "table-papers": {
+      "at": "trestle-table@-1.4,-2,0",
+      "set": [
+        { "thing": "kettle" },
+        { "thing": "receipts", "n": 1 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "the broken kettle on the table and its receipt, found in time"
+    },
+    "table-budget": {
+      "at": "trestle-table@-1.4,-2,0",
+      "set": [
+        { "thing": "page-fan", "n": 5 },
+        { "thing": "pocket-calculator" }
+      ],
+      "camera": { "framing": "close", "eye": "seated" },
+      "why": "this month's bills in three clips, one for each budget"
+    },
+    "table-agenda": {
+      "at": "trestle-table@-1.4,-2,0",
+      "set": [
+        { "thing": "letter", "n": 39 },
+        { "thing": "bell", "n": 1 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "seven points on a page and the bell that opens the meeting"
+    },
+    "table-booking": {
+      "at": "ladderback-chair@-1.4,-2.6,0",
+      "set": [
+        { "thing": "folder", "n": 1 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "agenda and confirmation under one clip: one file"
+    },
+    "garden-journal": {
+      "at": "patio@-0.6,-5.6,0",
+      "set": [
+        { "thing": "vegetable-bed", "n": 2 }
+      ],
+      "camera": { "framing": "medium" },
+      "why": "green tomatoes on the patio, thirteen strokes on Chidi's slate"
+    },
+    "garden-camera": {
+      "at": "steps@-0.2,-4.1,0",
+      "set": [
+        { "thing": "garden-gear", "n": 3 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "what the squirrel left: two bitten tomatoes on the back steps"
+    },
+    "garden-trusses": {
+      "at": "*lavender@-4.9,-6.6,0",
+      "set": [
+        { "thing": "vegetable-bed", "n": 2 }
+      ],
+      "camera": { "framing": "medium" },
+      "why": "the tallest plant leans; canes and string lie ready"
+    }
+  }
+}
