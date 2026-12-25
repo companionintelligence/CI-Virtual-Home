@@ -16,11 +16,9 @@ import { coreMark, lookInto, opened } from './toy.ts';
 import { button, disc, logo, orbit, shot } from './ui.ts';
 
 interface Cut { file: string; small: string; width: number; height: number; alt: string }
-export const CORE: Record<'chalk' | 'charcoal' | 'room' | 'counter', Cut> = {
+export const CORE: Record<'chalk' | 'charcoal', Cut> = {
   chalk: { file: 'core-chalk.webp', small: 'core-chalk-640.webp', width: 1200, height: 778, alt: 'Companion Core in chalk, seen from the front with its perforated top panel' },
   charcoal: { file: 'core-charcoal.webp', small: 'core-charcoal-640.webp', width: 1200, height: 637, alt: 'Companion Core in charcoal, seen from the front corner' },
-  room: { file: 'core-living-room.webp', small: 'core-living-room-640.webp', width: 1200, height: 900, alt: 'Companion Core in chalk, standing upright on a wooden shelf in a living room' },
-  counter: { file: 'core-stone-counter.webp', small: 'core-stone-counter-640.webp', width: 1200, height: 900, alt: 'Companion Core in charcoal, lying flat on a stone counter beside a plant' },
 };
 export const corePicture = (ctx: Ctx, which: keyof typeof CORE, sizes: string, cls = ''): Html => {
   const c = CORE[which];
@@ -109,17 +107,20 @@ export const agentsBand = (ctx: Ctx, families: readonly Family[], o: { title?: s
   <p class="actions">${button(at(ctx, 'apps?q=agent'), 'See the agents', { look: 'link' })}</p>
 </div></section>`;
 
-interface Tool { id: string; name: string; text: string; href: string; action: string; image: string; width: number; height: number; alt: string }
+interface Tool {
+  id: string; name: string; text: string; href: string; action: string; image: string; width: number; height: number; alt: string;
+  /** The app's screen drawn over a photograph, not taken from a phone. ci.computer says so beside the same picture, and so does this. */ simulated?: true;
+}
 const TOOLS: Tool[] = [
-  { id: 'scan', name: 'Companion Scan', text: 'Capture a room in 3D, with the things in it tagged. Scan is in pre-release.', href: links.scan, action: 'Explore Scan', image: 'scan.webp', width: 540, height: 1170, alt: 'The Scan phone app looking at a café corner, with tags on two chairs, a table, a lamp and a picture' },
-  { id: 'compass', name: 'Companion Compass', text: 'Hold up your phone to see the hills, towns and landmarks around you. Connect your Memory and its places and events appear too. Compass reads from Memory and never writes to it.', href: links.compass, action: 'Explore Compass', image: 'compass.webp', width: 540, height: 1169, alt: 'The Compass view in a Palermo park, with its marker on Palermo Cathedral and a card about it' },
+  { id: 'scan', name: 'Companion Scan', text: 'Capture a room in 3D, with the things in it tagged. Scan is in pre-release.', href: links.scan, action: 'Explore Scan', image: 'scan.webp', width: 540, height: 1170, simulated: true, alt: 'A simulation of the Scan app: a café corner, with tags on two chairs, a table, a lamp and a picture' },
+  { id: 'compass', name: 'Companion Compass', text: 'Hold up your phone to see the hills, towns and landmarks around you. Connect your Memory and its places and events appear too. Compass reads from Memory and never writes to it.', href: links.compass, action: 'Explore Compass', image: 'compass.webp', width: 540, height: 1169, simulated: true, alt: 'A simulation of the Compass app: a park in Palermo, with the names of landmarks over it and Palermo Cathedral picked out' },
   { id: 'stick', name: 'Server on a stick', text: 'An installer that puts Companion Hub and local AI models on a PC you already own.', href: links.stick, action: 'See the stick', image: 'stick.webp', width: 900, height: 675, alt: 'A yellow USB drive labelled Companion OS Installer' },
 ];
 export const toolsBand = (ctx: Ctx): Html => html`<section class="section tools-band" id="tools" aria-labelledby="tools-title"><div class="wrap">
   <header class="head"><div><p class="eyebrow">Around the Core</p><h2 class="title" id="tools-title">More ways to bring your world home</h2></div>
     <div class="head-side"><p class="lede">Companion Memory fills from what you bring in: supported importers, browser extensions, your own exports, or Companion Capture, a desktop app that is still pre-release. Two phone apps cover the places around you.</p></div></header>
   <ul class="tools">${TOOLS.map(t => html`<li class="tool tool-${t.id}"><img src="${at(ctx, `brand/${t.image}`)}" alt="${t.alt}" width="${t.width}" height="${t.height}" loading="lazy" decoding="async">
-    <div><h3>${t.name}</h3><p>${t.text}</p>${button(t.href, t.action, { look: 'link' })}</div></li>`)}</ul>
+    <div><h3>${t.name}</h3><p>${t.text}</p>${t.simulated && html`<p class="small">The picture is a simulation of the app.</p>`}${button(t.href, t.action, { look: 'link' })}</div></li>`)}</ul>
   <p class="small">Each has its own page on <a href="${links.site}">ci.computer</a>, with where it stands today.</p>
 </div></section>`;
 

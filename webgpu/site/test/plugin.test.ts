@@ -1,8 +1,12 @@
 // What the plugin answers in development, and what it leaves to the player and its tools without loading any of the site.
+import fs from 'node:fs';
+import path from 'node:path';
 import { resolveConfig } from 'vite';
 import { expect, test } from 'vitest';
+import { APP } from '../data/repo.ts';
 import { answers, site } from '../plugin.ts';
-import { files, routes, shortLinks } from '../render.ts';
+import { CAMPAIGN, files, routes, shortLinks } from '../render.ts';
+import { tagsOf } from './pages.ts';
 
 test('every page, short link and file of the site is answered', () => {
   for (const path of [...routes.map(r => `/${r}`), ...shortLinks.keys(), ...Object.keys(files()).map(f => `/${f}`), '/index.html', '/homes', '/family/', '/homes/seraphine/']) expect(answers(path), path).toBe(true);
@@ -16,4 +20,9 @@ test('the pages alone are built into a folder of their own, or into the one that
   expect(await folder('site')).toBe('dist/site');
   expect(await folder('site', 'elsewhere')).toBe('elsewhere');
   expect(await folder('production')).toBe('dist');
+});
+test('the player’s page asks for the campaign script by the address the other pages use', async () => {
+  const { handler } = site().transformIndexHtml as { handler(html: string, at: { path: string }): Promise<string> };
+  const page = tagsOf(await handler(fs.readFileSync(path.join(APP, 'tour.html'), 'utf8'), { path: '/tour.html' }));
+  expect(page.filter(t => t.name === 'script' && t.at.src?.includes('campaign')).map(t => t.at.src)).toEqual([`./${CAMPAIGN}`]);
 });

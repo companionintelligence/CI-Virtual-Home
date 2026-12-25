@@ -6,7 +6,7 @@ import type { Ctx } from '../context.ts';
 import { appMedia } from '../data/apps.ts';
 import { appStories, offices, questionsIn, stationNames, storiesIn } from '../data/directory.ts';
 import type { AppStory, Office, Station } from '../data/directory.ts';
-import { COMPANY } from '../data/links.ts';
+import { COMPANY, links } from '../data/links.ts';
 import { mayCompare } from '../data/pairs.ts';
 import { OFFICES_PUBLIC } from '../data/status.ts';
 import { ledger, shotsOf, swapRow } from '../components/cards.ts';
@@ -23,7 +23,7 @@ import type { Html } from '../html.ts';
 const stations = Object.keys(stationNames) as Station[];
 function row(ctx: Ctx, s: AppStory): Html {
   const beside = against({ ...s, alternatives: s.alternatives.filter(a => mayCompare(s.id, a)) });
-  return html`<li>${badge(ctx, s.id, s.name)}<div><a href="${deskAt(ctx, s)}" data-campaign data-story="${s.id}">${s.hook}</a><p><b>${s.name}</b>${beside && `. ${beside}`}</p></div></li>`;
+  return html`<li>${badge(ctx, s.id, s.name)}<div><a href="${deskAt(ctx, s)}" data-campaign data-story="${s.id}"${!OFFICES_PUBLIC && html` data-use="${s.action}"`}>${s.hook}</a><p><b>${s.name}</b>${beside && `. ${beside}`}</p></div></li>`;
 }
 
 /** Four services this office did without, and the apps that do the job. */
@@ -52,12 +52,18 @@ function room(ctx: Ctx, o: Office, first: boolean): Html {
 </article>`;
 }
 
+/** While the offices are a draft, everybody here has followed a link to one of the apps: that app comes before the offices. Its name is in the address, so client/workplace.ts writes it in, from the app's own row. */
+const linked = (ctx: Ctx): Html => html`<div class="link-app" data-link-app role="group" aria-labelledby="link-app">
+    <div><p class="link-app-name" id="link-app">Looking for an app you saw?</p><p>You can find it in the Companion Hub store.</p></div>
+    <p class="actions">${button(links.store, 'Open the Companion Hub store')}${button(at(ctx, 'apps?scope=work'), 'Find it by name', { look: 'secondary' })}</p></div>
+  <p class="draft-note" role="note">These offices are a work in progress. For now, only shared links lead here.</p>`;
+
 export function workplacePage(ctx: Ctx): Page {
   const name = 'Explore the offices', title = `${name} · ${COMPANY}`, preview = { src: 'portal/hero.jpg', alt: HERO_ALT };
   const description = 'Explore fictional workplaces in 3D. Choose a workstation to see how a team uses Companion Hub apps.';
   const shown = [...new Set(appStories.filter(s => !s.family).map(s => s.id))];
   const body = html`<section class="list-hero work-hero" aria-labelledby="work-title"><div class="wrap">${orbit()}${!OFFICES_PUBLIC && html`
-  <p class="draft-note" role="note">Draft for review. This page is not public.</p>`}
+  ${linked(ctx)}`}
   <p class="eyebrow">Fictional workplaces in 3D</p><h1 class="display" id="work-title">${name}</h1>
   <p class="lede">Choose an office, then a desk. Each story is one small job and the app from the Companion Hub store that does it.</p>${fictional('fictional-company')}
   <nav class="office-nav" aria-label="Offices"><ul>${offices.map(o => html`<li><a href="${officeAt(ctx, o)}" data-go="${o.id}" data-campaign><span class="office-thumb">${officePicture(ctx, o, '160px')}</span>${o.name}</a></li>`)}</ul></nav>

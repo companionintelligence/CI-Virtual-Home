@@ -9,6 +9,7 @@ import { count } from '../data/pairs.ts';
 import { homes } from '../data/homes.ts';
 import { offices } from '../data/directory.ts';
 import { COMPANY, SITE, links } from '../data/links.ts';
+import { CAMPAIGN } from '../data/repo.ts';
 import { OFFICES_PUBLIC } from '../data/status.ts';
 import type { Picture } from '../data/pictures.ts';
 import { icon, mark, sprite } from './icons.ts';
@@ -140,7 +141,7 @@ ${page.noindex ? html`<meta name="robots" content="noindex, ${page.noindex}">\n`
 <link rel="apple-touch-icon" href="${at(ctx, 'portal/icons/apple-touch-icon.png')}">
 <link rel="manifest" href="${at(ctx, 'site.webmanifest')}">
 ${preload}<link rel="preload" href="${at(ctx, 'brand/fonts/manrope-latin-var.woff2')}" as="font" type="font/woff2" crossorigin>
-${styles.map(s => html`<link rel="stylesheet" href="${ctx.asset(s)}">\n`)}`}${page.first ? `<script data-cfasync="false">${page.first}</script>\n` : ''}<script src="${ctx.asset('portal/campaign.js')}" defer data-cfasync="false"></script>
+${styles.map(s => html`<link rel="stylesheet" href="${ctx.asset(s)}">\n`)}`}${page.first ? `<script data-cfasync="false">${page.first}</script>\n` : ''}<script src="${ctx.asset(CAMPAIGN)}" defer data-cfasync="false"></script>
 ${scripts.map(s => `<script type="module" src="${ctx.asset(s)}" data-cfasync="false"></script>`).join('\n')}
 ${ldScript([orgLd(SITE), siteLd(SITE), ...(page.ld ?? [])])}
 </head>

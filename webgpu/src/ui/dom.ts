@@ -22,7 +22,7 @@ export const fill = (parent: Element, ...children: Child[]): void => { parent.re
 const LINES = {
   play: '<path d="M7 4.5v15l12-7.5z" fill="currentColor" stroke-linejoin="round"/>', pause: '<path d="M8.5 5v14M15.5 5v14" stroke-width="3"/>',
   next: '<path d="M5 5.5v13l9.5-6.5z" fill="currentColor" stroke-linejoin="round"/><path d="M18.5 5.5v13" stroke-width="2.4"/>', back: '<path d="M19 5.5v13L9.5 12z" fill="currentColor" stroke-linejoin="round"/><path d="M5.5 5.5v13" stroke-width="2.4"/>',
-  close: '<path d="M6 6l12 12M18 6 6 18"/>', more: '<path d="M6 9.5l6 6 6-6"/>', less: '<path d="M6 14.5l6-6 6 6"/>', arrow: '<path d="M4.5 12h15M13 5.5l6.5 6.5-6.5 6.5"/>', out: '<path d="M8 7h9v9M17 7 6.5 17.5"/>', check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  close: '<path d="M6 6l12 12M18 6 6 18"/>', more: '<path d="M6 9.5l6 6 6-6"/>', less: '<path d="M6 14.5l6-6 6 6"/>', arrow: '<path d="M4.5 12h15M13 5.5l6.5 6.5-6.5 6.5"/>', left: '<path d="M19.5 12h-15M11 5.5 4.5 12l6.5 6.5"/>', out: '<path d="M8 7h9v9M17 7 6.5 17.5"/>', check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
   orbit: '<path d="M7 13.5 12 9l5 4.5V18H7z"/><path d="M19.5 9.6c1.3 1 2 2.1 2 3.4 0 3.6-4.3 6.5-9.5 6.500S2.5 16.6 2.5 13c0-3.2 3.3-5.8 7.6-6.4"/><path d="M8 3.800l2.7 2.7-2.7 2.7"/>',
   walk: '<circle cx="13" cy="4.6" r="1.9"/><path d="M8 11.500l3-3 2.6.6 1.8 3 3 1M12.8 9.500l-1.4 4.8 3 2.7.8 4.500M11.3 14.3 9.8 18 6.5 21"/>',
   photo: '<path d="M4 8h3.400l1.5-2.500h6.200L16.6 8H20v11H4z"/><circle cx="12" cy="13.2" r="3.4"/>',
@@ -41,6 +41,7 @@ const LINES = {
   ar: '<path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4"/><path d="M12 7.500l4 2.300v4.500l-4 2.3-4-2.300V9.800zM8 9.800l4 2.3 4-2.300M12 12.100v4.5"/>',
   sound: '<path d="M4 9.500v5h3.500l5 4v-13l-5 4zM16 9a4.5 4.5 0 0 1 0 6M18.5 6.500a8 8 0 0 1 0 11"/>', mute: '<path d="M4 9.500v5h3.500l5 4v-13l-5 4zM16.5 9.500l5 5M21.5 9.500l-5 5"/>',
   list: '<path d="M9 6.500h11M9 12h11M9 17.500h11"/><path d="M4.5 6.500v.1M4.5 12v.1M4.5 17.500v.1" stroke-width="2.6"/>',
+  full: '<path d="M4.5 9V4.5H9M15 4.5h4.5V9M19.5 15v4.5H15M9 19.5H4.5V15"/>', window: '<path d="M9 4.5V9H4.5M19.5 9H15V4.5M15 19.5V15h4.5M4.5 15H9v4.5"/>',
   home: '<path d="M4 11.5 12 5l8 6.500M6.5 10v9h11v-9"/>', replay: '<path d="M5 12a7 7 0 1 0 2.3-5.200M5 4.500v4h4"/>', dots: '<path d="M5.5 12v.1M12 12v.1M18.5 12v.1" stroke-width="3"/>', plus: '<path d="M12 5v14M5 12h14"/>', search: '<circle cx="11" cy="11" r="6"/><path d="M15.5 15.5 20 20"/>',
 } as const;
 export type IconName = keyof typeof LINES;

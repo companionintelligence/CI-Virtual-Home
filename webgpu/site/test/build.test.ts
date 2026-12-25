@@ -1,4 +1,5 @@
 // The site as it is sent out: `vite build --mode site`, kept in memory.
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { gzipSync } from 'node:zlib';
@@ -33,6 +34,15 @@ describe('the built site', () => {
         }
       }
       expect([...wrong], route).toEqual([]);
+    }
+  });
+  test('no page can meet a script or a style sheet from another day: the contents are in every address', () => {
+    // The host keeps a script for four hours, whatever _headers says.
+    const campaign = `portal/campaign.js?v=${createHash('sha256').update(text('portal/campaign.js')).digest('hex').slice(0, 10)}`;
+    for (const route of routes) {
+      const root = route === '404' ? '/' : route.includes('/') ? '../' : './';
+      const named = tagsOf(text(`${route || 'index'}.html`)).flatMap(t => (t.name === 'script' ? t.at.src : t.at.rel === 'stylesheet' ? t.at.href : undefined) ?? []);
+      expect(named.filter(a => !/^(?:\/|\.{1,2}\/)assets\/[\w.-]+-[\w-]{8}\.(?:js|css)$/.test(a)), route).toEqual(route === 'room-creator' ? [] : [root + campaign]);
     }
   });
   test('the style sheets and scripts name no file that is not sent either', () => {

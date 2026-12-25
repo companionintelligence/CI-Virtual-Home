@@ -1,6 +1,8 @@
 // The offices, as a draft (data/status.ts says false) and as they will be when they are out.
 import { beforeAll, describe, expect, test, vi } from 'vitest';
-import { offices } from '../data/directory.ts';
+import { listing } from '../data/apps.ts';
+import { appStories, offices } from '../data/directory.ts';
+import { links as ways } from '../data/links.ts';
 import { OFFICES_PUBLIC } from '../data/status.ts';
 import { files, posters, shortLinks } from '../render.ts';
 import { pages, tagsOf, wordsOf } from './pages.ts';
@@ -17,11 +19,12 @@ describe('while the offices are a draft', () => {
       for (const o of offices) { expect(text.includes(o.name), `${route}: ${o.name}`).toBe(false); expect(page.includes(o.id), `${route}: ${o.id}`).toBe(false); }
     }
   });
-  test('their page says so, and no search may list it or follow it', () => {
+  test('their page says so to the people who follow a link to it, and no search may list it or follow it', () => {
     const page = pages.get('workplace')!;
     expect(page).toContain('<meta name="robots" content="noindex, nofollow">');
     expect(page).not.toContain('rel="canonical"');
-    expect(wordsOf(page)).toContain('Draft for review. This page is not public.');
+    expect(wordsOf(page)).toContain('These offices are a work in progress. For now, only shared links lead here.');
+    expect(wordsOf(page)).not.toMatch(/for review|not public/i);
     expect(files()['sitemap.xml']).not.toContain('workplace');
     expect(files()['app-links.tsv']).not.toMatch(new RegExp(offices.map(o => o.name).join('|')));
   });
@@ -30,6 +33,21 @@ describe('while the offices are a draft', () => {
     expect(shared.length).toBeGreaterThan(100);
     for (const to of shared) expect(links(pages.get('workplace')!), to).toContain(`.${to}`);
     for (const o of offices) expect(posters()[o.id].name).toBe(o.name);
+  });
+  test('the app comes first: a place for it at the top, and all that is said of it in its row', () => {
+    const page = pages.get('workplace')!, body = page.slice(page.indexOf('<main'));
+    // Without a script that place leads to the store. client/workplace.ts writes the app in from the row.
+    expect(links(body)[0]).toBe(ways.store);
+    expect(body.indexOf('data-link-app')).toBeLessThan(body.indexOf('<h1'));
+    const rows = new Map([...body.matchAll(/<li>(<(?:img|span) class="logo[\s\S]*?)<\/li>/g)].map(([, row]) => [/ data-story="([^"]+)"/.exec(row)?.[1], row]));
+    const shared = appStories.filter(s => shortLinks.get(`/s/${s.id}`)!.startsWith('/workplace?'));
+    for (const s of shared) {
+      const row = rows.get(s.id)!, link = tagsOf(row).find(t => t.at['data-story'])!;
+      expect(link.at['data-use'], s.id).toBe(s.action);
+      expect(wordsOf(row), s.id).toContain(`${s.hook} ${s.name}`);
+      expect(row, s.id).toContain(`<p><b>${s.name.replace(/&/g, '&amp;')}</b>`);
+      expect(listing(s.id)).toMatch(/^https:\/\/hub\.ci\.computer\/store\/[\w.-]+$/);
+    }
   });
   test('a story set in one keeps its app: it leads to the store', () => {
     const cards = [...pages.get('apps')!.matchAll(/<li class="story-card"[^>]*data-scope="[^"]*\bwork\b[^"]*"[\s\S]*?<\/li>/g)].map(m => m[0]);
@@ -56,6 +74,6 @@ describe('once they are out', () => {
     expect(render.listed).toContain('workplace');
     expect(render.files()['sitemap.xml']).toContain('https://homes.ci.computer/workplace<');
     expect(page('workplace')).toContain('<link rel="canonical" href="https://homes.ci.computer/workplace">');
-    expect(page('workplace')).not.toMatch(/noindex|Draft for review/);
+    expect(page('workplace')).not.toMatch(/noindex|draft-note|work in progress|data-link-app|data-use/);
   });
 });

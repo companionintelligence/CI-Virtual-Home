@@ -58,7 +58,7 @@
 .mark > * { position: absolute; bottom: 14px; left: 0; translate: -50%; display: flex; align-items: center; gap: 8px; pointer-events: auto; text-decoration: none; }
 /* The stem to its point, and a target of 44 px around a lower plate. */
 .mark > *::after { content: ''; position: absolute; left: calc(50% - .75px); top: 100%; width: 1.5px; height: 10px; background: #fff; }
-.mark > a::before { content: ''; position: absolute; inset: -9px 0; }
+.mark > a::before { content: ''; position: absolute; inset: -9px min(0px, (100% - 44px) / 2); }
 .mark-below > * { bottom: auto; top: 14px; } .mark-below > *::after { top: auto; bottom: 100%; }
 .mark .disc { width: 26px; height: 26px; margin-left: -4px; font-size: .74rem; }
 .mark .discs { gap: 0; } .mark .discs .disc + .disc { margin-left: -8px; }
@@ -70,8 +70,8 @@
 @media (hover: hover) { .mark a:hover { background: #fff; z-index: 2; } .mark-room a:hover { background: #0a6358; border-color: #0a6358; color: #fff; } }
 
 .toy-grip { translate: -50% calc(-100% - 12px); top: max(66px, calc(100% + (var(--y) - 1 - .2 * var(--p)) * var(--z) * 100%)); display: flex; align-items: center; gap: 8px; min-height: 44px; padding-inline: 12px 14px; font-size: .84rem; touch-action: none; cursor: grab; }
-/* With the floors apart the roof is as high as the picture goes: the grip gives way. */
-.toy[data-at='2'] .toy-grip span { display: none; } .toy[data-at='2'] .toy-grip { padding-inline: 13px; }
+/* With the floors apart the roof is as high as the picture goes: the grip gives way, to it and to the names under it. */
+.toy[data-at='2'] .toy-grip span { display: none; } .toy[data-at='2'] .toy-grip { padding-inline: 13px; translate: -50% calc(-100% - 16px); }
 .toy-grip .icon { color: var(--vh-action); }
 .lean .toy-day, .lean .toy-keys, .lean .toy-grip { display: none; }
 

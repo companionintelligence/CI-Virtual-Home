@@ -1,5 +1,6 @@
 import { ResourceScope, type Disposable } from '../core/ResourceScope';
 import { h } from '../ui/dom';
+import { ownFile } from './address';
 
 /** The most a home's file may weigh; the largest of ours is a tenth of it. */
 const MOST = 4_000_000;
@@ -13,6 +14,19 @@ export function readSpec(text: string): unknown {
   try { source = JSON.parse(text); } catch (error) { throw new Error(`This is not valid JSON. ${error instanceof Error ? error.message : ''}`.trim()); }
   if (typeof source !== 'object' || source === null || Array.isArray(source)) throw new Error('A home is described by one JSON object.');
   return source;
+}
+
+/** What is said of an address that leads away from this site. */
+const OURS = 'A link can only open a home file that is on this site. To see a home of your own, open any home here and choose its file under “About this home”.';
+
+/** Fetches the file of a home that a link names. Only this site is asked for one, and it may only bring models of this site: nobody else's home stands under our name. Throws an error that can be shown as it is. */
+export async function fetchSpec(address: string, page: string, get = fetch): Promise<string> {
+  const file = ownFile(address, page), answer = file && await get(file, { redirect: 'manual' });
+  if (!file || !answer || answer.type === 'opaqueredirect') throw new Error(OURS);
+  if (!answer.ok) throw new Error(`The address answered ${answer.status}.`);
+  const text = await answer.text(), { models } = readSpec(text) as { models?: { url?: unknown }[] };
+  for (const model of Array.isArray(models) ? models : []) if (typeof model?.url === 'string' && !ownFile(model.url, file)) throw new Error(`Its model “${model.url}” is not on this site.`);
+  return text;
 }
 
 const KINDS: Record<string, string> = { number: 'a number', int: 'a whole number', string: 'text', boolean: 'true or false', array: 'a list', tuple: 'a list', object: 'an object', null: 'null', NaN: 'a number' };

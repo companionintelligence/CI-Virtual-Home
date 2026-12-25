@@ -24,7 +24,7 @@ Then open <http://localhost:5199> for the site, or go straight to a home:
 | `&q=0`, `1` or `2` | Another quality level |
 | `&renderer=webgl` | WebGL 2 |
 | `tour?home=cocoon&family=quintero` | A family's guided tour |
-| `tour?spec=samples/garden-studio.json` | A home from a file |
+| `tour?spec=samples/garden-studio.json` | A home from a file of this site |
 | `sandbox/` | Pages for work: single pieces of furniture, plants, finishes, the sky, a pretend headset |
 
 `pnpm test` runs the tests, `pnpm typecheck` and `pnpm typecheck:site` the types, `pnpm build` writes `dist/`.

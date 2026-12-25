@@ -86,10 +86,10 @@ h3 { font-size: .78rem; font-weight: 700; color: var(--soft); }
 .hud-top { position: absolute; top: calc(var(--edge) + var(--safe-t)); left: calc(var(--edge) + var(--safe-l)); right: calc(var(--edge) + var(--safe-r)); display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
 .hud-title { display: flex; align-items: center; gap: 12px; min-height: 60px; max-width: min(560px, 48vw); padding: 8px 18px 8px 10px; }
 .hud-mark { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: var(--radius-control); }
-.hud-title h1 { font-size: 1.06rem; font-weight: 700; line-height: 1.2; text-wrap: balance; }
+.hud-name { font-size: 1.06rem; font-weight: 700; line-height: 1.2; text-wrap: balance; }
 .hud-line { margin-top: 2px; font-size: .8rem; line-height: 1.35; color: var(--soft); }
 .hud-label { white-space: nowrap; }
-.hud-ways { display: flex; align-items: center; gap: 2px; min-height: 60px; padding: 8px; }
+.hud-ways { display: flex; flex: none; align-items: center; gap: 2px; min-height: 60px; padding: 8px; }
 .hud-xr { display: contents; }
 .hud-next { margin-left: 6px; }
 
@@ -219,6 +219,7 @@ h3 { font-size: .78rem; font-weight: 700; color: var(--soft); }
 .room[aria-current], .stop[aria-current] { background: var(--act); color: var(--on-act); font-weight: 600; }
 .about-ways { display: grid; gap: 6px; margin: 4px 0 16px; }
 .fine + .fine { margin-top: 8px; }
+.about-legal { display: flex; gap: 24px; margin-top: 8px; }
 .about .hint { margin-bottom: 10px; }
 .more-list { display: grid; gap: 2px; margin-inline: -8px; }
 .row { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 50px; padding: 8px; border-radius: var(--radius-control); color: var(--ink); font-size: 1rem; font-weight: 600; text-align: left; text-decoration: none; }

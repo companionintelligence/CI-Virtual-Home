@@ -15,8 +15,8 @@ export interface Address {
 }
 
 const ID = /^[a-z0-9][a-z0-9-]{0,63}$/i, ROOM = /^[a-z0-9][a-z0-9.-]{0,63}$/i;
-/** The parameters that are the page's own. */
-const OWN: readonly string[] = ['home', 'house', 'office', 'family', 'beat', 'member', 'app', 'spec', 'tod', 'view', 'storey', 'cut', 'room', 'play', 'embed'];
+/** The parameters that are the page's own. The last ones are of the player before this one and say nothing any more, so they are not carried on. */
+const OWN: readonly string[] = ['home', 'house', 'office', 'family', 'beat', 'member', 'app', 'spec', 'tod', 'view', 'storey', 'cut', 'room', 'play', 'embed', 'mode', 'shot', 't', 'lighting', 'planner'];
 /** Those a shared link never passes on: where this visitor came from. */
 const PASSING = /^(utm_\w+|fbclid|ttclid|gclid|msclkid|entry|renderer|q)$/;
 /** The times of day by name, with the names older links use. */
@@ -25,7 +25,8 @@ const TIMES: Record<string, LightingPreset> = {
   morning: 'overcast-morning', day: 'bright-midday', golden: 'golden-hour', dusk: 'blue-hour', night: 'blue-hour',
 };
 
-const id = (value: string | null, shape = ID): string | null => (value !== null && shape.test(value) ? value : null);
+/** A name out of an address. `constructor` and its like are none: every list has something under those. */
+const id = (value: string | null, shape = ID): string | null => (value !== null && shape.test(value) && !(value in {}) ? value : null);
 
 /** `x:0.42`: a cut across x, with everything before 42 percent of the home left standing; `-x:0.42` leaves what is past it. Seen from above, that would be the roof alone, so with y the sign says nothing. */
 const CUT = /^(-?)([xyz]):(0?\.\d+|[01](?:\.0*)?)$/;
@@ -43,7 +44,7 @@ export function readAddress(search: string): Address {
   const q = new URLSearchParams(search), tod = q.get('tod')?.trim().toLowerCase() ?? '', hour = tod === '' ? NaN : Number(tod), office = id(q.get('office'));
   return {
     home: office ? null : id(q.get('home') ?? q.get('house')), office, family: id(q.get('family')), beat: id(q.get('beat')), member: id(q.get('member')), app: id(q.get('app')), spec: q.get('spec')?.trim() || null,
-    time: Number.isFinite(hour) ? Math.min(24, Math.max(0, hour)) : TIMES[tod] ?? null, view: viewOf(q), room: id(q.get('room'), ROOM), embed: q.has('embed') && q.get('embed') !== '0', webgl: q.get('renderer') === 'webgl',
+    time: Number.isFinite(hour) ? Math.min(24, Math.max(0, hour)) : Object.hasOwn(TIMES, tod) ? TIMES[tod]! : null, view: viewOf(q), room: id(q.get('room'), ROOM), embed: q.has('embed') && q.get('embed') !== '0', webgl: q.get('renderer') === 'webgl',
     quality: /^[012]$/.test(q.get('q') ?? '') ? Number(q.get('q')) as Tier : null,
   };
 }
@@ -63,3 +64,12 @@ function compose(here: Here, base: string, keep: (key: string) => boolean): stri
 export const addressOf = (here: Here, base: string): string => compose(here, base, () => true);
 /** The same place, for someone else. */
 export const linkTo = (here: Here, base: string): string => compose(here, base, (key) => !PASSING.test(key));
+
+/** Where a file of this site is, given its address as it is seen from `base`. Null for every other address: what a link brings is shown under this site's name, so it has to be this site's own. */
+export function ownFile(address: string, base: string): string | null {
+  let url: URL;
+  try { url = new URL(address, base); } catch { return null; }
+  // A blob has the origin of the page that made it, and a name before the host is there to make an address look like another one.
+  const { origin, protocol } = new URL(base);
+  return url.origin === origin && url.protocol === protocol && url.username === '' && url.password === '' ? url.href : null;
+}

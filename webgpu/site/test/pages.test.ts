@@ -56,6 +56,14 @@ describe('what there is a page of', () => {
 describe('the head of a page', () => {
   const metaOf = (route: string): Record<string, string> => Object.fromEntries(tags.get(route)!.filter(t => t.name === 'meta').map(t => [t.at.name ?? t.at.property ?? 'charset', t.at.content ?? t.at.charset]));
   const titleOf = (route: string): string => /<title>([^<]*)<\/title>/.exec(pages.get(route)!)![1];
+  /** A link to the page has words and a picture where it is shared. */
+  const looks = (route: string): void => {
+    const meta = metaOf(route);
+    for (const key of ['og:title', 'og:description', 'og:image', 'og:image:alt', 'twitter:card', 'twitter:image']) expect(meta[key], key).toBeTruthy();
+    // Some apps that show links read no further than this.
+    expect(pages.get(route)!.indexOf('og:image"')).toBeLessThan(4096);
+    expect(fs.existsSync(path.join(ROOT, meta['og:image'].slice(SITE.length)))).toBe(true);
+  };
 
   test.each([...pages.keys()])('/%s is well formed', (route) => {
     const page = pages.get(route)!, list = tags.get(route)!, named = list.flatMap(t => t.at.id ?? []);
@@ -87,12 +95,18 @@ describe('the head of a page', () => {
     expect(tags.get(route)!.find(t => t.at.rel === 'canonical')!.at.href).toBe(url);
     expect(meta['og:url']).toBe(url);
     expect(meta.robots).toBeUndefined();
-    for (const key of ['og:title', 'og:description', 'og:image', 'og:image:alt', 'twitter:card', 'twitter:image']) expect(meta[key], key).toBeTruthy();
-    // Some apps that show links read no further than this.
-    expect(page.indexOf('og:image"')).toBeLessThan(4096);
-    expect(fs.existsSync(path.join(ROOT, meta['og:image'].slice(SITE.length)))).toBe(true);
+    looks(route);
     const graph = JSON.parse(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(page)![1]) as { '@graph': { '@type': string }[] };
     expect(graph['@graph'].map(g => g['@type'])).toEqual(expect.arrayContaining(['Organization', 'WebSite']));
+  });
+  test('an old link into the player still has its picture, and names no address that would take its home away', () => {
+    const { description, robots, 'og:url': url } = metaOf('room-creator');
+    looks('room-creator');
+    expect(description.length).toBeGreaterThan(50);
+    expect(description.length).toBeLessThanOrEqual(160);
+    expect(robots).toBe('noindex, follow');
+    expect(url).toBeUndefined();
+    expect(tags.get('room-creator')!.some(t => t.at.rel === 'canonical')).toBe(false);
   });
   test('the first picture is asked for before the style sheet has been read, at the size the page shows', () => {
     for (const route of read) for (const p of tags.get(route)!.filter(t => t.name === 'link' && t.at.as === 'image')) {
@@ -182,20 +196,37 @@ describe('links', () => {
       expect(problem(plain.href, ''), `${from} ${to}`).toBeNull();
     }
   });
+  test('every picture in public/brand/ is on a page: all of that folder is sent', () => {
+    const shown = new Set([...tags].flatMap(([route]) => addresses(route)).map(a => /\bbrand\/([^/?#]+)$/.exec(a)?.[1]));
+    expect(fs.readdirSync(path.join(APP, 'public/brand'), { withFileTypes: true }).filter(f => f.isFile() && !shown.has(f.name)).map(f => f.name)).toEqual([]);
+  });
   test('the portal’s files that are named are sent along', () => {
     const sent = new Set(portalFiles([...pages.values(), ...Object.values(text), JSON.stringify(posters())]));
-    for (const [route] of tags) for (const a of addresses(route)) { const at = /^(?:\.{0,2}\/)(portal\/[^?#]+)$/.exec(a)?.[1]; if (at) expect(sent.has(at), at).toBe(true); }
+    for (const [route] of tags) for (const a of addresses(route)) { const at = /^(?:\.{0,2}\/)(portal\/[^?#]+)/.exec(a)?.[1]; if (at) expect(sent.has(at), at).toBe(true); }
     for (const at of sent) expect(fs.existsSync(path.join(ROOT, at)), at).toBe(true);
   });
 });
 
 describe('from a home’s story to a product', () => {
+  test.each([...pages.keys()])('/%s leads to ci.computer, the docs and the small print', (route) => {
+    expect(tags.get(route)!.filter(t => t.name === 'a').map(t => t.at.href)).toEqual(expect.arrayContaining([links.site, links.core, links.download, links.docs, links.privacy, links.terms]));
+  });
   test.each(read)('/%s offers the Core, the Hub and the store', (route) => {
     const to = tags.get(route)!.filter(t => t.name === 'a').map(t => t.at.href);
     expect(to).toEqual(expect.arrayContaining([links.core, links.download, links.store]));
     // Once in the header, once beside the product, once at the end.
     expect(to.filter(a => a === links.core).length).toBeGreaterThanOrEqual(3);
     expect(ids.get(route)!.has('core')).toBe(true);
+  });
+  test('a drawn picture of an app says so, beside it and in the words that stand for it', () => {
+    // ci.computer says it beside these two as well.
+    let shown = 0;
+    for (const [route, page] of pages) for (const { 0: picture, 1: name, index } of page.matchAll(/<img src="[^"]*brand\/(scan|compass)\.webp"[^>]*>/g)) {
+      shown++;
+      expect(tagsOf(picture)[0].at.alt, `${route} ${name}`).toMatch(/^A simulation of the /);
+      expect(wordsOf(page.slice(index, page.indexOf('</li>', index))), `${route} ${name}`).toContain('The picture is a simulation of the app.');
+    }
+    expect(shown).toBe(2 * read.length);
   });
   test('a screenshot says what it is', () => {
     for (const [route, page] of pages) for (const [, figure] of page.matchAll(/<figure class="shot">([\s\S]*?)<\/figure>/g)) expect(wordsOf(figure), route).toMatch(/screenshot/i);

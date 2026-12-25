@@ -1,7 +1,9 @@
 // One office and one desk at a time, with the chosen story told in its place in the list. ?space=<office>&app=<app> says which, as it always has.
+import { listing } from '../../../assets/story/app-stories.ts';
 import type { AppStory, Directory } from '../../../assets/story/app-stories.ts';
-import { all, centre, make, one, plainClick } from './dom.ts';
-import { directory, tell } from './story.ts';
+import { useFor } from '../text.ts';
+import { all, centre, icon, make, one, plainClick } from './dom.ts';
+import { away, directory, tell } from './story.ts';
 
 const rooms = one('[data-rooms]'), bar = one('[data-work]');
 if (rooms && bar) {
@@ -67,7 +69,19 @@ if (rooms && bar) {
     const address = app ? new URL(`./s/${encodeURIComponent(app)}`, location.href).href : new URL(`./workplace?space=${here()}`, location.href).href;
     try { await navigator.clipboard.writeText(address); share.textContent = 'Copied'; setTimeout(() => { share.textContent = 'Copy scene link'; }, 2500); } catch { prompt('Copy the scene link', address); }
   };
+  /** The app a shared link named, before anything else on the page: its name, what it does, its place in the store. */
+  function introduce(card: HTMLElement, chosen: HTMLAnchorElement): void {
+    const row = chosen.closest('li')!, app = chosen.dataset.story!, name = one('b', row)!.textContent, beside = one('p', row)!.textContent.slice(name.length + 2);
+    card.replaceChildren(one('.logo', row)!.cloneNode(true),
+      make('div', {}, make('p', { class: 'small' }, 'The app in your link'), make('p', { class: 'link-app-name', id: 'link-app' }, name), beside && make('p', { class: 'small' }, beside)),
+      make('p', { class: 'link-app-use' }, make('b', {}, 'One small job at a fictional company.'), ` ${chosen.textContent} ${useFor({ action: chosen.dataset.use! })}`),
+      make('p', { class: 'actions' }, away(listing(app), 'Open in the Companion Hub store', `Open ${name} in the Companion Hub store`, 'btn btn-primary'),
+        make('a', { class: 'btn btn-secondary', href: `./tour?${new URLSearchParams({ office: here(), app })}`, 'data-campaign': '' }, icon('cube'), make('span', {}, 'See it in 3D'))));
+  }
   addEventListener('popstate', read);
   read();
-  if (new URLSearchParams(location.search).has('app')) one('.desk li[aria-current]')?.scrollIntoView({ block: 'nearest' });
+  const card = one('[data-link-app]'), chosen = one<HTMLAnchorElement>('.desk li[aria-current] a[data-story]', rooms), top = scrollY;
+  chosen?.closest('li')!.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+  // While the offices are a draft (data/status.ts) the page has a place for the app at its top. The list of the desk is at the app, and the page stays where it is.
+  if (chosen && card) { introduce(card, chosen); scrollTo({ top, behavior: 'instant' }); }
 }

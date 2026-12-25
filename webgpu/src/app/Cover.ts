@@ -14,10 +14,11 @@ export interface Way { href: string; label: string }
 /** What is seen while a home is being built: its picture and how far along it is. If nothing can be drawn it says so, and leads on from there. */
 export class Cover {
   private readonly picture = h('img', { class: 'cover-picture', alt: '', decoding: 'async' });
-  private readonly name = h('p', { class: 'cover-name' });
+  private readonly name = h('h1', { class: 'cover-name' });
   private readonly step = h('p', { class: 'cover-step', role: 'status' });
   private readonly bar = h('progress', { class: 'cover-bar', max: 1, 'aria-label': 'Building the home' });
   private readonly card: HTMLElement;
+  private under: { setCovered(covered: boolean): void } | null = null;
   private slow = 0;
 
   /** Takes over what the page itself showed until now. */
@@ -30,8 +31,12 @@ export class Cover {
     this.picture.addEventListener('error', () => { this.picture.hidden = true; });
   }
 
+  /** Tells the controls beneath whenever this lies over them. The page has one heading: it is here for as long, and theirs for the rest of the time. */
+  over(controls: { setCovered(covered: boolean): void }): void { this.under = controls; controls.setCovered(!this.root.hidden); }
+
   show(id: string | null, name: string | null): void {
     const poster = id === null ? undefined : this.posters[id], src = (innerHeight > innerWidth && poster?.tall) || poster?.src;
+    this.under?.setCovered(true);
     this.picture.hidden = !src;
     if (src && this.picture.getAttribute('src') !== src) this.picture.src = src;
     this.name.textContent = poster?.name ?? name ?? 'Virtual home';
@@ -54,6 +59,12 @@ export class Cover {
     delete this.root.dataset.slow;
     if (this.root.hidden) return;
     this.root.dataset.state = 'gone';
+    if (this.under) {
+      // The name can still be seen while it fades, but it is no heading any more.
+      const title = this.card.querySelector('h1');
+      title?.replaceWith(h('p', { class: 'cover-name', 'aria-hidden': 'true' }, title.textContent));
+      this.under.setCovered(false);
+    }
     const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     await new Promise((done) => { window.setTimeout(done, calm ? 0 : 520); });
     if (this.root.dataset.state === 'gone') this.root.hidden = true;
@@ -62,6 +73,7 @@ export class Cover {
   /** `problems` lists everything that is wrong, `retry` is for what may work a second time. */
   fail(title: string, text: string, ways: readonly Way[], { problems = [], retry }: { problems?: readonly string[]; retry?: (() => void) | undefined } = {}): void {
     window.clearTimeout(this.slow);
+    this.under?.setCovered(true);
     const heading = h('h1', { tabindex: -1 }, title), actions: Child[] = ways.map((way, i) => link(way.href, way.label, { class: i === 0 ? 'btn primary' : 'btn', target: null, icon: 'arrow' }));
     if (retry) actions.push(button({ icon: 'replay', label: 'Try again', text: true, press: retry }));
     fill(this.card, h('img', { src: 'brand/ci-mark.svg', alt: '', width: 40, height: 40 }), heading, h('p', null, text), problems.length > 0 && h('ul', { class: 'cover-problems' }, ...problems.map((p) => h('li', null, p))), h('div', { class: 'cover-ways' }, ...actions));
@@ -69,6 +81,9 @@ export class Cover {
     this.root.hidden = false;
     heading.focus({ preventScroll: true });
   }
+
+  /** It says that something went wrong, over everything else on the page. */
+  get failed(): boolean { return this.root.dataset.state === 'failed'; }
 
   storyOf(id: string): string | null { return this.posters[id]?.story ?? null; }
   nameOf(id: string): string | null { return this.posters[id]?.name ?? null; }

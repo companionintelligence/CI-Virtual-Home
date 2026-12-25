@@ -151,8 +151,8 @@ html:has(.jump) { scroll-padding-top: 124px; }
 .day ul li { position: relative; }
 .day ul .disc { position: absolute; left: -44px; top: -2px; }
 .day ul p { line-height: 1.5; }
-.day ul a { display: inline-flex; align-items: center; min-height: 32px; font-size: .86rem; }
-@media (max-width: 760px) { .day > li { grid-template-columns: 1fr; } .day ul a { min-height: 44px; } }
+.day ul a { display: inline-flex; align-items: center; min-height: 44px; font-size: .86rem; }
+@media (max-width: 760px) { .day > li { grid-template-columns: 1fr; } }
 
 /* Every app on their Core */
 .runs-band { background: var(--vh-porcelain); }

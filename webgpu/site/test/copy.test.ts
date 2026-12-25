@@ -11,7 +11,7 @@ import { bans, claim, claims, disclosure, errorBans } from '../data/claims.ts';
 import { appStories, offices } from '../data/directory.ts';
 import { homes } from '../data/homes.ts';
 import { mayCompare } from '../data/pairs.ts';
-import { ROOT, readJson } from '../data/repo.ts';
+import { APP, ROOT, readJson } from '../data/repo.ts';
 import { inRoom } from '../data/words.ts';
 import { files } from '../render.ts';
 import { markedWith, pages, read, tagsOf, wordsOf } from './pages.ts';
@@ -130,6 +130,16 @@ describe('comparisons', () => {
 
 describe('what a page never says', () => {
   const all: [string, string][] = [...pages, ...Object.entries(files())];
+  /** Every place where a home is credited: to who built it, or by what its file was filed under. */
+  const credits = (texts: readonly [string, string][]): string[] => {
+    const terms = guardTerms(builderHandles(ROOT));
+    expect(terms.length).toBeGreaterThan(8);
+    const filed = homes.flatMap((h) => {
+      const spec = readJson<{ name: string; source?: string }>(`content/houses/${h.id}.json`);
+      return [spec.source ?? [], spec.name !== h.name && spec.name.length > 12 ? spec.name : []].flat();
+    });
+    return texts.flatMap(([file, text]) => [...scanText(file, text, terms), ...filed.filter(f => text.includes(f)).map(f => `${file}: ${f}`)]);
+  };
   test('no long dash, exclamation mark or picture letter', () => {
     const store = new Set(appStories.map(s => s.name));
     for (const [file, text] of all) {
@@ -139,17 +149,17 @@ describe('what a page never says', () => {
     for (const [route, text] of words) expect([...store].filter(n => n.includes('!')).reduce((t, n) => t.replaceAll(n, ''), text), route).not.toContain('!');
   });
   test('nobody’s name but ours on a home: no author, source or build name from its file', () => {
-    const terms = guardTerms(builderHandles(ROOT));
-    expect(terms.length).toBeGreaterThan(8);
-    expect(all.flatMap(([file, text]) => scanText(file, text, terms))).toEqual([]);
-    for (const h of homes) {
-      const spec = readJson<{ name: string; source?: string }>(`content/houses/${h.id}.json`);
-      for (const [file, text] of all) {
-        if (spec.source) expect(text.includes(spec.source), `${file}: the source of ${h.id}`).toBe(false);
-        if (spec.name !== h.name && spec.name.length > 12) expect(text.includes(spec.name), `${file}: ${spec.name}`).toBe(false);
-      }
-    }
+    expect(credits(all)).toEqual([]);
     for (const [file, text] of all) expect(text, file).not.toMatch(/"(?:author|source|notes)"\s*:/);
+  });
+  test('nor in what the player reads, or in the player itself', () => {
+    const under = (folder: string, kind: RegExp): [string, string][] =>
+      fs.readdirSync(path.join(APP, folder), { recursive: true, encoding: 'utf8' }).filter(f => kind.test(f)).map(f => [`${folder}/${f}`, fs.readFileSync(path.join(APP, folder, f), 'utf8')]);
+    const data = under('public', /\.(?:json|svg|txt)$/), source = under('src', /\.(?:ts|css|json)$/);
+    expect(Math.min(data.length, source.length)).toBeGreaterThan(100);
+    // The source is read whole, comments and all: the guard has no false alarm there, so nothing has to tell a visitor's words from the rest.
+    expect(credits([...data, ...source, ['tour.html', fs.readFileSync(path.join(APP, 'tour.html'), 'utf8')]])).toEqual([]);
+    for (const [file, text] of data) expect(/"(?:author|source|notes)"\s*:/.exec(text)?.[0], file).toBeUndefined();
   });
   test('no working notes, empty values or markup shown as text', () => {
     for (const [route, page] of pages) {

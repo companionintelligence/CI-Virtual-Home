@@ -16,6 +16,7 @@ The player is `../tour.html` and `../src/`, and is not part of this folder. The 
 | `pnpm test` | Includes `test/`: pages, words, links, short links and the build. |
 | `pnpm site:pictures` | Narrow copies of new renders, for phones and cards. Needs ffmpeg. |
 | `pnpm site:houses` | The little house of each home, and which room each story is in. After a change of a home, its stories or `src/ui/littleHouse.ts`. |
+| `node site/scripts/targets.mjs` | Measures every control of every kind of page on a phone, upright and on its side, and fails if a finger has less than 44 px of one. After a change to a control or a style. About a minute, in Playwright's Chromium. |
 
 ## Where things are
 
@@ -23,6 +24,7 @@ The player is `../tour.html` and `../src/`, and is not part of this folder. The 
 - `data/` reads the repository. `pages/` has one file for each kind of page. `components/` holds what they share.
 - `styles/tokens.css` is CI-Common's file, unchanged. `styles/site.css` is on every page, the others on theirs.
 - `data/status.ts` says what is public.
+- `portal/campaign.js` is sent as it is. Its address ends in the start of its hash (`CAMPAIGN` in `data/repo.ts`), because the host keeps a script for four hours.
 - `client/` is the browser's part. `client/story.ts` and `text.ts` are the only code both sides share.
 
 ## Pictures of the homes
@@ -50,18 +52,19 @@ A set counts only when all of its files are there and of one size: they lie exac
 
 `OFFICES_PUBLIC` in `data/status.ts` is `false` until the owner and counsel say otherwise. While it is:
 
-- `/workplace` still answers the addresses that are already shared (`/s/<app>`, `workplace?space=…&app=…`), says that it is a draft, and is `noindex, nofollow` with no canonical address.
+- `/workplace` still answers the addresses that are already shared (`/s/<app>`, `workplace?space=…&app=…`). The people who come have seen an app in a film, so that app is first: its name, what it does and its place in the store. Then the page says that the offices are a work in progress. It is `noindex, nofollow` with no canonical address.
 - No other page leads to an office or names one, and `sitemap.xml` leaves them out. A story set at work stays in the list of apps with its hook, its app and its listing, and leads to the store.
 
-`true` brings back what the published site has: the Offices link in the header and footer, the offices on the front page and in the list of apps, and `/workplace` in the sitemap. `test/offices.test.ts` checks both states. The published site shows the offices today, so publishing this one with `false` takes them down.
+`true` shows them: the Offices link in the header and footer, the offices on the front page and in the list of apps, and `/workplace` in the sitemap. `test/offices.test.ts` checks both states. The published site has that link in its header and the offices in its list of apps, though not in its sitemap, so publishing this one with `false` takes them down.
 
 ## Words
 
 - A sentence from `content/story/claims.json` is printed by its id (`claim('hub-what')`), never retyped. A claim on hold throws.
 - claims.json says nothing of Companion Scan, Compass, Capture or the server on a stick. Those sentences are ci.computer's (`apps/site/app/page.tsx` in CI-Public-Website, without its prices and sizes), with its note that Scan and Capture are in pre-release. Change them here when they change there.
 - No price, date or Core specification is written here. Each band links to ci.computer.
-- `content/story/lander.json` holds eight comparisons that counsel has not cleared (`hold`). `mayCompare()` in `data/pairs.ts` keeps them, and any pair a copy rule stops, off every page. The list of apps is the exception: it prints the store's own comparisons, as the published one does.
-- `test/copy.test.ts` runs the repository's copy gate (`scripts/story/lib/site-copy.mts`) over the pages, and the guard that keeps builders' names out.
+- The pictures of Scan and Compass are simulations. ci.computer says so beside them, and so do their cards. A new picture from there keeps the label that it has there.
+- `content/story/lander.json` holds seven comparisons that counsel has not cleared (`hold`). `mayCompare()` in `data/pairs.ts` keeps them, and any pair a copy rule stops, off every page. The list of apps is the exception: it prints the store's own comparisons, as the published one does.
+- `test/copy.test.ts` runs the repository's copy gate (`scripts/story/lib/site-copy.mts`) over the pages. The guard that keeps builders' names out reads the pages, the data in `public/` and the player's source.
 
 ## Addresses that must not change
 
@@ -76,5 +79,5 @@ A set counts only when all of its files are there and of one size: they lie exac
 | `public/brand/ci-lockup.svg`, `ci-mark.svg`, `hub-wordmark.svg`, `memory-wordmark.svg` | CI-Common, same commit: `assets/logos/lockup-on-light.svg`, `mark-tight.svg`, `product/companion-hub-color-wordmark.svg`, `product/companion-memory-color-wordmark.svg` |
 | `public/brand/ci-lockup-white.svg` | CI-Public-Website `apps/site/public/ci-logo-white-banner.svg`, commit bbdf203f4d312a55fc10f648aad0c24acb465472 |
 | `public/brand/fonts/` | CI-Public-Website, same commit: Manrope, SIL Open Font Licence (text beside the file) |
-| `public/brand/*.webp` | CI-Public-Website `apps/site/public/`, same commit, made smaller: `home/ci/core-silver-cut`, `core-black-angle-cut`, `hub-devices-light`; `home/gallery-living-room-white`, `gallery-stone-counter-black`; `stick/usb-hero`; `scan/stills/scan-cafe-after-tags`; `compass/stills/palermo-card` |
+| `public/brand/*.webp` | CI-Public-Website `apps/site/public/`, same commit, made smaller: `home/ci/core-silver-cut`, `core-black-angle-cut`, `hub-devices-light`; `stick/usb-hero`; `scan/stills/scan-cafe-after-tags`; `compass/stills/palermo-card` |
 | Icons in `components/icons.ts` | Lucide (ISC); the marks of the places we post are the ones ci.computer shows |

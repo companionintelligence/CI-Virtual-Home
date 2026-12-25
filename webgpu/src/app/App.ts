@@ -12,13 +12,13 @@ import type { HomePlan, PlanRoom } from '../scene/plan';
 import type { HomeView } from '../scene/OpenHome';
 import type { PlanRequest, Planned } from '../scene/planPlace';
 import { Marks } from '../ui/Marks';
-import { PRESETS, StudioHUD } from '../ui/StudioHUD';
+import { PRESETS, StudioHUD, type HudWay } from '../ui/StudioHUD';
 import { h } from '../ui/dom';
 import { ownRooms, storeys } from '../ui/words';
 import type { PanelContent } from '../xr/panelLayout';
 import { addressOf, linkTo, readAddress, type Address, type Here } from './address';
 import { Cover, readPosters, type Way } from './Cover';
-import { FileDrop, plainly, readSpec } from './files';
+import { fetchSpec, FileDrop, plainly, readSpec } from './files';
 import { Headset } from './Headset';
 import { calm, HomeSession } from './HomeSession';
 import { Views, WHOLE } from './Views';
@@ -112,7 +112,8 @@ export class App implements Disposable {
     const hud = this.hud = this.scope.own(new StudioHUD({
       parent: stage.ui, engine, session, views: this.views, tone: 'agx', goToRoom: (room) => void this.views.enter(room), share: () => void this.share(), openFiles: (list) => void files.open(list), tour: () => this.tell(),
     }));
-    const files = this.scope.own(new FileDrop(stage.ui, (text, others) => void this.build(text, null, others), (message) => hud.say(message)));
+    cover.over(hud);
+    const files = this.scope.own(new FileDrop(stage.ui, (text, others) => void this.build(text, null, others), (message) => { if (cover.failed) cover.fail('This file cannot be opened', message, HOME_WAYS); else hud.say(message); }));
     this.headset = this.scope.own(new Headset({
       engine, session, hud, panel: () => this.panel(), press: (id) => this.press(id), changed: (on) => { marks.refit(); if (on) this.tour?.again(); },
       restart: () => { const url = new URL(addressOf(this.here(), location.href)); url.searchParams.set('renderer', 'webgl'); location.assign(url.href); },
@@ -158,13 +159,15 @@ export class App implements Disposable {
   /** Shows what an address asks for. */
   async follow(address: Address): Promise<void> {
     if (address.spec) {
+      const turn = ++this.turn;
       let text: string;
-      try {
-        const answer = await fetch(address.spec);
-        if (!answer.ok) throw new Error(`The address answered ${answer.status}.`);
-        text = await answer.text();
-      } catch (error) { this.cover.fail('This home’s file could not be loaded', error instanceof Error ? error.message : String(error), HOME_WAYS); return; }
-      await this.build(text, address.spec, new Map(), address);
+      try { text = await fetchSpec(address.spec, location.href); } catch (error) {
+        if (turn !== this.turn) return;
+        this.leave();
+        this.cover.fail('This home’s file could not be loaded', error instanceof Error ? error.message : String(error), HOME_WAYS);
+        return;
+      }
+      if (turn === this.turn) await this.build(text, address.spec, new Map(), address);
       return;
     }
     const by = address.home ?? address.office ?? this.stories?.places.find((p) => p.story === address.family)?.id ?? null, place = by !== null && this.stories ? placeOf(this.stories, by) : undefined;
@@ -242,6 +245,8 @@ export class App implements Disposable {
     await lifted;
     if (turn === this.turn && own) this.review([...planned.problems.map(plainly), ...models?.problems ?? []], models?.note ?? null);
     if (turn === this.turn && !apart && !calm()) this.tour?.present(room !== null);
+    // Whatever else an old link says leaves the address, so nobody passes it on.
+    if (turn === this.turn && address) this.write();
   }
 
   /** Fetches the models that someone's home brought along. */
@@ -275,10 +280,12 @@ export class App implements Disposable {
     const { hud, stories, session } = this;
     document.title = `${name} in 3D | Virtual Homes`;
     if (!hud) return;
-    const next = this.next = stories ? placeAfter(stories, place?.id ?? null) : null, nextHref = next && this.wayTo(next);
+    // The homes go round, so the one before is the one that this comes after.
+    const next = this.next = stories ? placeAfter(stories, place?.id ?? null) : null, previous = stories?.places.find((p) => placeAfter(stories, p.id) === (place ?? next)), nextHref = next && this.wayTo(next);
+    const way = (to: Place | null | undefined): HudWay | null => (to ? { name: to.name, href: this.wayTo(to), what: to.kind === 'office' ? 'office' : 'home' } : null);
     hud.setPlace({
-      name, line: story ? (story.kind === 'family' ? `Home of ${story.title.replace(/^The /, 'the ')}.` : story.tagline) : null, label: story?.label ?? null, next: next && nextHref ? { name: next.name, href: nextHref, what: next.kind === 'office' ? 'office' : 'home' } : null,
-      story: story && { href: story.page, label: story.kind === 'family' ? 'Read the family’s story' : 'About this office' }, small: story?.small ?? [], links: stories?.links ?? LINKS,
+      name, line: story ? (story.kind === 'family' ? `Home of ${story.title.replace(/^The /, 'the ')}.` : story.tagline) : null, label: story?.label ?? null, next: way(next), previous: way(previous),
+      story: story && { href: story.page, label: story.kind === 'family' ? 'Read the family’s story' : 'About this office' }, small: story?.small ?? [], links: { ...LINKS, ...stories?.links },
     });
     hud.setHome(plan);
     if (story && stories) {
@@ -400,7 +407,8 @@ export class App implements Disposable {
 }
 
 class MissingHome extends Error {}
-const LINKS = { site: 'https://ci.computer', core: 'https://ci.computer/core', download: 'https://ci.computer/download', docs: 'https://docs.ci.computer/docs/apps-available/first-party-apps' };
+/** Where this page sends a visitor. The stories bring the first four along as well. */
+export const LINKS = { site: 'https://ci.computer', core: 'https://ci.computer/core', download: 'https://ci.computer/download', docs: 'https://docs.ci.computer/docs/apps-available/first-party-apps', privacy: 'https://ci.computer/privacy-policy', terms: 'https://ci.computer/terms-of-service' };
 const HOME_WAYS: readonly Way[] = [{ href: 'tour', label: 'Open the coastal home' }, { href: './', label: 'All homes' }];
 
 function waysFor(cover: Cover, id: string | null): Way[] {

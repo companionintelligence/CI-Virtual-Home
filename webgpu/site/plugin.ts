@@ -10,6 +10,7 @@ interface Renderer {
   shortLinks: ReadonlyMap<string, string>;
   posters(): unknown;
   playerHead(title: string, description: string): string;
+  CAMPAIGN: string;
   files(): Record<string, string>;
   portalFiles(texts: Iterable<string>): string[];
 }
@@ -72,8 +73,8 @@ export function site(): Plugin {
         // While a page of the site is being edited the player still opens, without its poster. A build stops.
         const render = await current().catch((error: unknown) => { if (!developing) throw error; return null; });
         if (!render) return guarded(html);
-        const { posters, playerHead } = render, title = /<title>([^<]*)</.exec(html)?.[1] ?? '', words = /(<meta name="description" content="([^"]*)">)/.exec(html);
-        return guarded(html.replace('<!-- places -->', () => JSON.stringify(posters()).replace(/</g, '\\u003c')).replace(words?.[1] ?? '</title>', found => `${found}\n${playerHead(title, words?.[2] ?? '')}`));
+        const { posters, playerHead, CAMPAIGN } = render, title = /<title>([^<]*)</.exec(html)?.[1] ?? '', words = /(<meta name="description" content="([^"]*)">)/.exec(html);
+        return guarded(html.replace('portal/campaign.js', CAMPAIGN).replace('<!-- places -->', () => JSON.stringify(posters()).replace(/</g, '\\u003c')).replace(words?.[1] ?? '</title>', found => `${found}\n${playerHead(title, words?.[2] ?? '')}`));
       },
     },
 

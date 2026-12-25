@@ -11,7 +11,7 @@ export const directory = (): Promise<Directory> => loaded ??= fetch('./story/dir
   .catch((e: unknown) => { loaded = undefined; throw e; });
 
 export const tourOf = (s: AppStory): string => `./tour?${new URLSearchParams(s.family ? { home: s.place, family: s.family, beat: s.beat, app: s.id } : { office: s.place, app: s.id })}`;
-const away = (href: string, text: string, label: string, cls: string): HTMLAnchorElement =>
+export const away = (href: string, text: string, label: string, cls: string): HTMLAnchorElement =>
   make('a', { href, class: cls, target: '_blank', rel: 'noopener noreferrer', 'aria-label': label }, make('span', {}, text), icon('out'));
 
 export function logoOf(s: AppStory): HTMLElement {

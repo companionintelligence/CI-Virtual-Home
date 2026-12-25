@@ -19,6 +19,7 @@ import { homePage } from './pages/home.ts';
 import { missingPage } from './pages/missing.ts';
 import { workplacePage } from './pages/workplace.ts';
 
+export { CAMPAIGN } from './data/repo.ts';
 /** Every address the generator answers, without a leading slash. '404' is what any other one gets. */
 export const routes: readonly string[] = ['', 'apps', 'workplace', ...homes.map(h => `homes/${h.id}`), ...homes.map(h => `family/${h.family.slug}`), '404', 'room-creator'];
 /** The addresses a search may list. */

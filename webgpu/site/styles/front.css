@@ -24,7 +24,7 @@
   .wall li:nth-child(n + 13) { display: none; }
   .hero-view { aspect-ratio: 5 / 4; } .hero-frame::before { inset: -8px 8px 60px -8px; }
   /* As large as it can be with the three keys still on the first screen. */
-  .hero .toy-view { aspect-ratio: auto; height: clamp(240px, 100svh - 484px, 100vw); }
+  .hero .toy-view { aspect-ratio: auto; height: clamp(240px, 100svh - 488px, 100vw); }
   .hero-moments { grid-template-columns: 1fr; } .hero-moments a { min-height: 60px; align-items: center; }
 }
 

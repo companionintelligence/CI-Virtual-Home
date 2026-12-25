@@ -5,8 +5,8 @@ import { DataUtils, Vector3 } from 'three/webgpu';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { bakeLight } from '../scripts/light/bake';
 import { packLight } from '../scripts/light/pack';
-import { addressOf, linkTo, readAddress } from '../src/app/address';
-import { plainly, readSpec } from '../src/app/files';
+import { addressOf, linkTo, ownFile, readAddress } from '../src/app/address';
+import { fetchSpec, plainly, readSpec } from '../src/app/files';
 import { IdlePolicy } from '../src/app/idle';
 import { isSlow, lightOf, receive, sendForLight } from '../src/app/light';
 import { availableEffects, EFFECTS, resolveFeatures, withoutEffects, type Effect } from '../src/core/features';
@@ -155,12 +155,22 @@ describe('the address', () => {
   it('takes no name that could be a path, and no hour that is none', () => {
     expect(readAddress('?home=../../etc&office=a%2Fb&beat=%3Cb%3E&tod=soon')).toMatchObject({ home: null, office: null, beat: null, time: null });
     expect(readAddress('')).toEqual({ home: null, office: null, family: null, beat: null, member: null, app: null, spec: null, time: null, view: null, room: null, embed: false, webgl: false, quality: null });
+    // Every object has something under these names, and it is no home and no hour.
+    for (const name of ['constructor', 'toString', 'valueOf', 'hasOwnProperty', '__proto__']) expect(readAddress(`?home=${name}&family=${name}&member=${name}&room=${name}&tod=${name}`), name).toEqual(readAddress(''));
   });
   it('keeps what belongs to others in the bar, and passes no trace of the visitor on', () => {
     const base = 'https://homes.example/tour?home=aurora&member=mats&utm_source=x&fbclid=1&q=1&ref=friend#top', here = { home: 'seraphine', family: 'brennan', beat: 'office-tuning', time: 17.253 };
     expect(addressOf(here, base)).toBe('https://homes.example/tour?home=seraphine&family=brennan&beat=office-tuning&tod=17.25&utm_source=x&fbclid=1&q=1&ref=friend');
     expect(linkTo(here, base)).toBe('https://homes.example/tour?home=seraphine&family=brennan&beat=office-tuning&tod=17.25&ref=friend');
     expect(linkTo({}, base)).toBe('https://homes.example/tour?ref=friend');
+  });
+  it('drops what only the player before this one understood', () => {
+    const old = 'mode=view&house=aurora&shot=hero&t=0.4&lighting=dusk&planner=v2&play=1', base = `https://homes.example/tour?${old}&ref=friend`;
+    expect(readAddress(`?${old}`)).toEqual(readAddress('?home=aurora'));
+    for (const write of [addressOf, linkTo]) {
+      expect(write({ home: 'aurora' }, base)).toBe('https://homes.example/tour?home=aurora&ref=friend');
+      expect(write({}, base)).toBe('https://homes.example/tour?ref=friend');
+    }
   });
   it('comes back to the same place', () => {
     for (const time of ['blue-hour', 6.5, 0, null] as const) {
@@ -194,6 +204,53 @@ describe('a room in the address', () => {
     expect(back({ home: 'aurora', view: { mode: 'dollhouse', storey: 1 }, room: 'l2.3' })).toMatchObject({ view: { mode: 'dollhouse', storey: 1 }, room: 'l2.3' });
     expect(back({ home: 'aurora', room: 'l1.0' })).toMatchObject({ view: null, room: 'l1.0' });
     expect(addressOf({ home: 'aurora' }, `${base}&room=l2.3`)).toBe('https://homes.example/tour?home=aurora&ref=friend');
+  });
+});
+
+describe('a home file that a link names', () => {
+  const page = 'https://homes.example/tour?spec=x', file = 'https://homes.example/samples/garden.json', AWAY = /^A link can only open a home file that is on this site\./;
+  /** A server that has one file, and what it was asked for. */
+  const server = (body: unknown = { name: 'Garden studio' }, answer: object = { ok: true, status: 200, type: 'basic' }): { asked: unknown[][]; get: typeof fetch } => {
+    const asked: unknown[][] = [];
+    return { asked, get: ((...request: unknown[]) => { asked.push(request); return Promise.resolve({ text: () => Promise.resolve(JSON.stringify(body)), ...answer }); }) as unknown as typeof fetch };
+  };
+
+  it('is fetched from this site, however its address is written', async () => {
+    for (const address of ['samples/garden.json', './samples/garden.json', '/samples/garden.json', file, '//homes.example/samples/garden.json', 'HTTPS://Homes.Example:443/samples/garden.json']) {
+      const { asked, get } = server();
+      expect(JSON.parse(await fetchSpec(address, page, get)), address).toEqual({ name: 'Garden studio' });
+      expect(asked, address).toEqual([[file, { redirect: 'manual' }]]);
+    }
+  });
+  it('is not even asked for anywhere else', async () => {
+    for (const address of [
+      'https://example.com/home.json', 'http://homes.example/samples/garden.json', 'https://homes.example:8443/samples/garden.json', 'https://homes.example.com/home.json', 'https://sub.homes.example/home.json',
+      '//example.com/home.json', '\\\\example.com\\home.json', '/\\example.com/home.json', '/\t/example.com/home.json',
+      'https://someone@homes.example/samples/garden.json', 'https://homes.example:secret@homes.example/samples/garden.json', 'https://:secret@homes.example/samples/garden.json', 'https://homes.example@example.com/home.json',
+      'data:application/json,{"name":"Mine"}', 'blob:https://homes.example/1b9d6bcd-bbfd-4b2d-9b5d-ab8dfbbd4bed', 'blob:null/1b9d6bcd', 'file:///home.json', 'javascript:alert(1)', 'https://', 'https://[',
+    ]) {
+      const { asked, get } = server();
+      expect(ownFile(address, page), address).toBe(null);
+      await expect(fetchSpec(address, page, get), address).rejects.toThrow(AWAY);
+      expect(asked, address).toEqual([]);
+    }
+  });
+  it('is not followed when the site itself sends it elsewhere', async () => {
+    // A browser does not say where to: the answer has no status and nothing to read.
+    const { asked, get } = server(null, { ok: false, status: 0, type: 'opaqueredirect' });
+    await expect(fetchSpec('moved.json', page, get)).rejects.toThrow(AWAY);
+    expect(asked).toEqual([['https://homes.example/moved.json', { redirect: 'manual' }]]);
+  });
+  it('brings no model from anywhere else', async () => {
+    const from = (...urls: unknown[]): Promise<string> => fetchSpec(file, page, server({ models: urls.map((url) => ({ url })) }).get);
+    await expect(from('stool.glb', '../models/lamp.glb', file.replace('.json', '.glb'))).resolves.toContain('stool.glb');
+    for (const url of ['https://example.com/stool.glb', '//example.com/stool.glb', 'data:model/gltf-binary;base64,AA', 'blob:https://homes.example/1', 'https://someone@homes.example/stool.glb']) await expect(from('stool.glb', url), url).rejects.toThrow(`Its model “${url}” is not on this site.`);
+    // What is no address is for the planner to complain about.
+    for (const body of [{ models: 'none' }, { models: [null, 7, {}, { url: 3 }] }]) await expect(fetchSpec(file, page, server(body).get)).resolves.toBe(JSON.stringify(body));
+  });
+  it('says what is wrong with one that is not there, or is no home', async () => {
+    await expect(fetchSpec('gone.json', page, server(null, { ok: false, status: 404, type: 'basic' }).get)).rejects.toThrow('The address answered 404.');
+    await expect(fetchSpec(file, page, server([1]).get)).rejects.toThrow('A home is described by one JSON object.');
   });
 });
 

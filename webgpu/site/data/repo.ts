@@ -1,4 +1,5 @@
 // The repository's own content, read once. Everything a page says comes from these files.
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -12,3 +13,5 @@ export function readJson<T>(file: string): T {
   return cache.get(full) as T;
 }
 export const exists = (file: string): boolean => fs.existsSync(path.join(ROOT, file));
+/** The one script that is not named by its contents: the start of its hash is in its address, so that no page meets a copy from before it in a cache. */
+export const CAMPAIGN = `portal/campaign.js?v=${createHash('sha256').update(fs.readFileSync(path.join(ROOT, 'portal/campaign.js'))).digest('hex').slice(0, 10)}`;

@@ -50,6 +50,19 @@ describe.skipIf(!has)('the pictures of a home that opens', () => {
     }
     expect(pages.get('')!.match(/<div class="cast" data-lift=/g)).toHaveLength(homes.filter(h => above(h.id)).length);
   });
+  test('on a small phone, where a person is their disc alone, each has 44 pixels to press', () => {
+    let pairs = 0;
+    for (const h of homes.filter(h => above(h.id))) {
+      const page = pages.get(`family/${h.family.slug}`)!, zoom = Number(/--zoom-phone:([\d.]+)/.exec(page)![1]);
+      const discs = [.../<ul class="toy-marks"[\s\S]*?<\/ul>/.exec(page)![0].matchAll(/<li class="mark mark-who( mark-below)?" data-in="([^"]+)" style="--x:([\d.-]+);--y:([\d.-]+);--x2:([\d.-]+);--y2:([\d.-]+)"/g)];
+      // As data/labels.ts reckons: the picture is 410 pixels wide, and a disc stands 28 over or under its point.
+      for (const [state, z] of [[1, zoom], [2, 1]]) {
+        const at = discs.filter(d => d[2].includes(String(state))).map(d => [(.5 + (Number(d[1 + 2 * state]) - .5) * z) * 410, (1 + (Number(d[2 + 2 * state]) - 1) * z) * 256.25 + (d[1] ? 28 : -28)]);
+        for (const [i, a] of at.entries()) for (const b of at.slice(i + 1)) { pairs++; expect(Math.max(Math.abs(a[0] - b[0]), Math.abs(a[1] - b[1])), `${h.family.slug} ${state}`).toBeGreaterThanOrEqual(44); }
+      }
+    }
+    expect(pairs).toBeGreaterThan(10);
+  });
 });
 
 describe('the first screen of the front page', () => {

@@ -28,7 +28,18 @@ What to check before a release, and how to bring your own homes and models. All 
 - [ ] `pnpm build && node scripts/check-budget.mjs` stays under 3 MB of download on a phone and 6 MB on a desktop.
 - [ ] **On a real phone, not yet done:** 60 frames a second, heat after five minutes, and Safari.
 
-## 4. Your own home
+## 4. The page around the picture
+
+- [ ] The page has one heading at every moment: while it loads, with a home on show, and on the card that says what went wrong. Listen to it once with a screen reader.
+- [ ] The full screen button (under More on a phone) and F fill the screen and give it back. When Escape ends it, the button changes back. Photo, a tour and a phone held sideways go on working.
+- [ ] Where the browser has no full screen, as on an iPhone or inside another page that does not allow it, the button and the key are not there.
+- [ ] N opens the next home and P the one before, and full screen stays on. In a text field and in Photo they do nothing.
+- [ ] "About this home" has links to the privacy notice and the terms.
+- [ ] `tour?spec=https://example.com/home.json` ends on a card that says what a link may open, and nothing is asked of that address.
+- [ ] An old link such as `tour?mode=view&house=aurora&shot=hero&t=0.4&lighting=dusk&planner=v2` opens Aurora Villa. The address then says `tour?home=aurora&family=halvorsen`, and so does the link to share.
+- [ ] **On real devices, not yet done:** full screen on an Android phone and an iPad, and no button for it on an iPhone.
+
+## 5. Your own home
 
 A home is a JSON file. Two formats work, and the page tells them apart:
 
@@ -39,13 +50,13 @@ A home is a JSON file. Two formats work, and the page tells them apart:
 
 Open one in any of these ways:
 
-- `tour?spec=<address>`, for example `tour?spec=samples/garden-studio.json&view=dollhouse&tod=17.8`. A file on another site needs CORS headers there.
-- Drop the file on the page, or choose it in the settings.
+- `tour?spec=<address>`, for example `tour?spec=samples/garden-studio.json&view=dollhouse&tod=17.8`. The file and the models it names must be on the same site as the page. Every other address is refused, also one that the site redirects to, because what a link opens is shown under the site's name.
+- Drop the file on the page, or choose it under "About this home".
 - Copy the JSON text and paste it into the page.
 
 `node scripts/home-spec.mjs my-home.json` checks a `HomeSpec` without a browser and names every fault. In the page, a file with mistakes leaves the home on show standing and lists what to change.
 
-## 5. Your own models
+## 6. Your own models
 
 Both formats take a list called `models`:
 
@@ -58,7 +69,7 @@ Both formats take a list called `models`:
 
 | Field | Meaning |
 | --- | --- |
-| `url` | The `.glb` or `.gltf` file, as seen from the home's file |
+| `url` | The `.glb` or `.gltf` file, as seen from the home's file. In a home that a link opens, only one on the same site |
 | `at` | The middle of its foot, x and z in metres |
 | `size` | Width, height, depth in metres. The model is fitted in and keeps its proportions |
 | `turn` | Degrees counter-clockwise from above. 0 faces south |
