@@ -216,14 +216,14 @@ kit, and what it brings (HyperFrames, GSAP, Manrope, all listed in CI-Common's o
 
 ## The WebGPU homes (`webgpu/`)
 
-A package of its own with its own lockfile (`webgpu/pnpm-lock.yaml`). Its textures, furniture, plants, light and pictures are first-party and made by its own code; no third-party image, texture or model is in it.
+A package of its own with its own lockfile (`webgpu/pnpm-lock.yaml`). The homes, their textures, furniture, plants, light and pictures are first-party and made by its own code. The pictures of products come from the company's own website; two of them show a photograph that is not ours (the last two rows).
 What ships carries [`webgpu/public/licences.txt`](webgpu/public/licences.txt) with it.
 
 **Shipped**
 
 | Component | Version | Licence | Where | Licence text |
 |---|---|---|---|---|
-| [three.js](https://threejs.org) (`three/webgpu`, `three/tsl`) with the addons KTX2Loader, GLTFLoader and, from `tsl/display`, Bloom, DepthOfField, Godrays, GTAO, lensDirt, Lensflare, RecurrentDenoise, ReprojectedBeauty, SSAO, SSR, SSS, TemporalReproject and TRAA | 0.188.0, unmodified | MIT, © 2010-2026 three.js authors | bundled | `webgpu/public/licences.txt` |
+| [three.js](https://threejs.org) (`three/webgpu`, `three/tsl`) with the addons KTX2Loader, GLTFLoader and, from `tsl/display`, Bloom, DepthOfField, Godrays, GTAO, lensDirt, Lensflare, RecurrentDenoise, ReprojectedBeauty, SSAO, SSR, TemporalReproject and TRAA | 0.188.0; the build changes one number in it, how long shaders are compiled before the next frame (`webgpu/vite.config.ts`) | MIT, © 2010-2026 three.js authors | bundled | `webgpu/public/licences.txt` |
 | [Zod](https://zod.dev) | 4.6.7 | MIT, © 2025 Colin McDonnell | bundled | `webgpu/public/licences.txt` |
 | [Basis Universal](https://github.com/BinomialLLC/basis_universal) transcoder, the files `examples/jsm/libs/basis/basis_transcoder.{js,wasm}` of three.js 0.188.0, byte for byte | as packaged there | Apache-2.0, © 2016-2026 Binomial LLC | `webgpu/public/basis/` | `webgpu/public/licences.txt` |
 | [ktx-parse](https://github.com/donmccurdy/KTX-Parse), the file `examples/jsm/libs/ktx-parse.module.js` of three.js 0.188.0 | as packaged there | MIT, © 2020 Don McCurdy | bundled | `webgpu/public/licences.txt` |
@@ -231,6 +231,8 @@ What ships carries [`webgpu/public/licences.txt`](webgpu/public/licences.txt) wi
 | [Lucide](https://lucide.dev) icon outlines | 0.469.0, as in the table above | ISC (portions MIT) | `webgpu/site/components/icons.ts`, `webgpu/src/ui/` | `webgpu/public/licences.txt` |
 | [Manrope](https://github.com/sharanda/manrope), variable, Latin subset | v4.504, the file in the table above | OFL-1.1 | `webgpu/public/brand/fonts/` | `webgpu/public/brand/fonts/LICENSE-Manrope.txt` |
 | `lowbias32`, an integer hash by Chris Wellons | - | public domain | `webgpu/src/scene/foliage/lawn.ts` | - |
+| [Comfy Café](https://polyhaven.com/a/comfy_cafe) by Sergej Majboroda, Poly Haven: the room behind the simulated screen of Companion Scan | - | CC0-1.0 | `webgpu/public/brand/scan.webp` | - |
+| [Palermo Park](https://polyhaven.com/a/palermo_park) by Andreas Mischok, Poly Haven: the park behind the simulated screen of Companion Compass | - | CC0-1.0 | `webgpu/public/brand/compass.webp` | - |
 
 **Build and test tooling, not shipped**
 

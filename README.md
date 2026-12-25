@@ -25,8 +25,9 @@ compiled from it:
 | **CAD floor plans** — one blueprint sheet per level, SVG + PNG, and a `floorplans.json` index | `scripts/generate_floor_plans.py` | `scenes/floorplans/` |
 | **Isometric cutaways** — landscape + portrait SVG and a pure-vector Lottie animation per house | `scripts/generate_house_iso.py` | `scenes/svg/`, `scenes/lottie-scenes/`, `scenes/manifest.json` |
 | **Product-shot videos** — frame-stepped, deterministic H.264 per house × shot, with posters | `scripts/render-house-shots.mts` (headless Chromium) | `video/houses/` (gitignored; browse with `video/houses/index.html`) |
-| **Web portal** — a gallery of the homes and a live player to fly their camera paths | [`index.html`](index.html), `room-creator.html?mode=view` ([`assets/viewer.ts`](assets/viewer.ts)), `scripts/build-portal.mts` | `dist/` → <https://homes.ci.computer/> (Cloudflare Pages, deployed from `main`; see [Deploying](#deploying)) |
-| **Family stories**: a fictional family in every home, each member doing their job on one Companion Core, told as the case for uncloud: a page and a narrated tour per family | `content/families/<slug>.json` (the contract: [`reference/story/personas.md`](reference/story/personas.md)), `content/story/`, `scripts/story/`, `assets/story/` | `family/<slug>` and `room-creator?mode=view&house=<id>&family=<slug>` on the same site (see [The family stories](#the-family-stories)) |
+| **The site**: a page for every home, family and app story, and the 3D player | [`webgpu/`](webgpu/README.md), a package of its own | `webgpu/dist/` → <https://homes.ci.computer/> (Cloudflare Pages, deployed from `main`; see [Deploying](#deploying)) |
+| **The portal before it**: a gallery of the homes and a player to fly their camera paths. Not published any more | [`index.html`](index.html), `room-creator.html?mode=view` ([`assets/viewer.ts`](assets/viewer.ts)), `scripts/build-portal.mts` | `dist/` |
+| **Family stories**: a fictional family in every home, each member doing their job on one Companion Core, told as the case for uncloud: a page and a narrated tour per family | `content/families/<slug>.json` (the contract: [`reference/story/personas.md`](reference/story/personas.md)), `content/story/`, `scripts/story/`, `assets/story/` | `family/<slug>` and `tour?home=<id>&family=<slug>` on the same site (see [The family stories](#the-family-stories)) |
 
 36 homes ship today, each a spec in `content/houses/<id>.json`: 30 houses, and six apartments that Companion Intelligence wrote itself
 (a unit in a block, [`reference/APARTMENTS.md`](reference/APARTMENTS.md)). The specs' `author` and `source` fields are internal records
@@ -76,6 +77,12 @@ pnpm exec playwright install chromium   # its browser, once (skipped if ~/Librar
 pnpm run build                     # assets/**/*.ts → sibling .js the page loads
 pnpm run serve                     # http://localhost:8080/room-creator.html?house=aurora — the editor
                                    # http://localhost:8080/ — the portal's gallery
+```
+
+The site that is published has its own packages and its own server:
+
+```bash
+cd webgpu && pnpm install && pnpm dev   # http://localhost:5199
 ```
 
 `room-creator.html` is plain ES modules with an importmap — no bundler — so any static server over the repo
@@ -157,6 +164,8 @@ Every script resolves the repo from its own location, so they run from any direc
 ## Layout
 
 ```
+webgpu/                    the site that is published, a package of its own: src/ (renderer and player), site/ (the pages), public/ (light,
+                           pictures, home files, all derived and committed), test/; webgpu/README.md describes it
 room-creator.html          the editor + renderer page; loads assets/*.js and content/houses/*.json.
                            ?mode=view is the portal's player (assets/viewer.ts, portal/viewer.css); &family=<slug> adds the tour
 index.html                 the portal's front page: the families and their homes (portal/gallery.css, portal/gallery.js, portal/campaign.js)
@@ -274,6 +283,9 @@ Every `__house*` hook the gates and the portal use is unchanged; the editor adds
 `pnpm run ui:test` is the acceptance for all of it.
 
 ## The web portal
+
+> **What is published now is [`webgpu/`](webgpu/README.md).** This chapter describes the pages and the player before it. They still build and can be tested here, and the site reads much of the same data
+> (`content/`, the logos and screenshots in `portal/`, the rules in `scripts/`), but `ci.yml` no longer hands them to `deploy.yml`.
 
 [`index.html`](index.html) features five homes from [the showcase](assets/showcase.ts). The gallery uses pre-rendered views and loads WebGL when visitors step inside. All 36 homes appear in the gallery. Eight interactive offices and the [searchable Hub stories](docs/app-stories.md) have their own tabs. Use `pnpm run portal:build -- --featured-only` to ship just the five original homes and their 50 campaign links.
 
@@ -397,16 +409,15 @@ links above, a `<script>` without `data-cfasync="false"`, a second `<h1>` or inv
 `pnpm run portal:thumbs --house <id>` on a GPU and commit the new thumbnail and preview with the change.
 `portal:test` is the check to run before pushing portal work.
 
-**What CI runs of it, and what stays by hand.** `ci.yml` runs the copy lint over the built `dist/` and, without blocking yet, `portal:test --only gallery,pages,previews,caching,failures,campaign,hooks,webkit` on
-Chromium and software GL (and on WebKit when Playwright's build is installed; there is no Firefox leg). The player, motion and editor legs need a GPU and stay with you: run `pnpm run portal:test` on one
-before a push that touches them. Paid traffic lands in engines no leg covers, so before each campaign someone records a pass on real devices, and writes the result in the pull request:
+**What CI runs of it, and what stays by hand.** Nothing of this portal is published, so `ci.yml` only runs its quick Node tests and its bake locks, in a job of their own that stops nothing. The site in `webgpu/` is type-checked, tested and built
+there; what needs a graphics card is in [its checklist](webgpu/docs/CHECKLIST.md). Paid traffic lands in engines that no test covers, so before each campaign someone records a pass on real devices, and writes the result in the pull request:
 
 | Device or app | Open | Pass when |
 |---|---|---|
 | iOS Safari | the front page, a family page, `family/<slug>` then "Take the tour" | the page reads, the tour starts or ends on the failure card with a way back, the links to ci.computer open |
 | Instagram, Facebook and TikTok in-app browsers (iOS and Android) | a family page from an ad link with `utm_source` set | the page reads without script, the tour starts or says why not, the campaign tags ride on the Core and Download links |
 | Android Chrome | the same three | the same, and the seek bar and the tour card are 44 px targets |
-| A desktop browser with WebGL off | `room-creator?mode=view&house=aurora&family=brennan` | the failure card, with "Read the family's story" |
+| A desktop browser with WebGPU and WebGL off | `tour?home=aurora&family=halvorsen` | the failure card, with a way back to the pages |
 
 The site is public to anyone with its address, and it serves what a browser needs to draw the homes: the
 compiled engine (`assets/**/*.js`), three.js, the fonts and the 36 specs.
@@ -524,9 +535,9 @@ on your own hardware. The contract for the writers, the validator and the film i
 
 The site is the Cloudflare Pages project `ci-virtual-home`, a direct-upload project (Cloudflare does not watch
 the repository), served at <https://homes.ci.computer/> and <https://ci-virtual-home.pages.dev/>.
-[`ci.yml`](.github/workflows/ci.yml) assembles the site (`pnpm install`, `build`, `portal:build`) and keeps it as an
-artifact; [`deploy.yml`](.github/workflows/deploy.yml) uploads that artifact with a pinned Wrangler once `ci` has
-passed. Both workflows are currently gated to manual dispatch. Run `ci` on `main`, wait for it to pass, then run
+[`ci.yml`](.github/workflows/ci.yml) type-checks, tests and builds the site in [`webgpu/`](webgpu/README.md) and keeps
+`webgpu/dist/` as an artifact; [`deploy.yml`](.github/workflows/deploy.yml) uploads that artifact with a pinned Wrangler
+once `ci` has passed. Both workflows are currently gated to manual dispatch. Run `ci` on `main`, wait for it to pass, then run
 `deploy` on `main`. Nothing in `deploy.yml` builds, installs or runs repository code.
 
 | When | Where it goes |
@@ -536,36 +547,24 @@ passed. Both workflows are currently gated to manual dispatch. Run `ci` on `main
 
 A red `main` does not go live; it stays on the last commit that passed. With automatic triggers restored, a preview is the pull request as `ci` checked
 it out (merged with `main`; a PR that conflicts with `main` gets no `ci` run, so no preview), labelled with the PR's
-head commit, and its link previews point at the preview, never at production. A run only ever publishes the current
+head commit. A run only ever publishes the current
 head of `main`, or of its open pull request: re-running an old run, or one that lost the race to a newer push, skips
 with a notice instead of putting an older tree over a newer one. Pull requests from forks, and Dependabot's, get no
 preview, and **Run workflow** on any branch but `main` does nothing.
 
-**Caching.** The engine's modules are not fingerprinted by file name (`assets/viewer.js` is the same URL on every
-deploy), and a browser can keep an old copy of one while the page that asks for it is new. That happened on the first
-pass-4 deploy: a visitor who had opened the site in the previous four hours ran the *new* page against *old* modules
-and every home stopped with "This home could not be opened" (`'./assets/shot-track.js' does not provide an export named
-'trackView'`). Two layers keep it from happening again:
+**The way back.** Cloudflare keeps every deployment. To return to the one before, open the project's **Deployments** in the
+dashboard and choose **Rollback** on it. The portal that was published before `webgpu/` can only come back
+this way: taking the change back is not enough, because the portal's own checks no longer passed on `main` when it was replaced.
 
-- **The page names every module by a hash of its content.** `portal:build` adds each `assets/**/*.js` (not
-  `vendor/`) to the page's import map as `./assets/x.js` → `./assets/x.js?v=<hash>`, adds an import map to `index.html` (just before its first module, after its charset, title and preview tags),
-  and puts the same `?v=` on the `<script>`, `<link rel="stylesheet">` and `<link rel="modulepreload">` tags. A module's
-  own relative imports resolve to the plain URL, which the map rewrites, so a module never needs to know its
-  neighbours' hashes and a change to one file changes only its own URL. The page itself is never cached, so it always
-  says which versions it wants, and whatever an old build left in a browser's cache under the plain URLs is never
-  asked for. This does not depend on any server or CDN setting.
-- **[`portal/_headers`](portal/_headers)** (copied to the site root) asks every file to revalidate
-  (`Cache-Control: public, max-age=0, must-revalidate`; unchanged files cost one empty 304), except the story's folders of files named by a
-  content hash (`audio/`, `film/`, `portal/og/`, `portal/fonts/`, `story/families.*`), which are kept for a year. `ci-virtual-home.pages.dev`
-  honours it. **`homes.ci.computer` does not by itself**: that zone's *Browser Cache TTL* (Cloudflare dashboard →
-  `ci.computer` → Caching → Configuration, four hours by default) rewrites `.js`, `.css` and `.webp` responses to
-  `max-age=14400` whatever the origin sends (checked: same deployment, `pages.dev` says 0, `homes.ci.computer` says
-  14400 for those and 0 for `.json` and `.html`). Set it to **Respect Existing Headers** if you want revalidation on the
-  custom domain too; the fingerprints make the site correct either way.
+**Caching.** Everything that belongs to one version of the page carries a hash of its content: Vite's scripts and styles
+(`assets/`) and the light in their file names, the pages' campaign script in its address. Pages, home files, stories and packed
+trees keep their names and are asked for again on every visit. `webgpu/site/render.ts` writes `_headers`: every file revalidates
+(`Cache-Control: public, max-age=0, must-revalidate`) except the folders whose names carry a hash, which are kept for a year.
 
-`portal:test` checks both: every module is in both import maps with its content hash, the player pulls every module by
-its hash, and with every un-hashed module URL poisoned the player still starts. Do not rename or move a module without
-rebuilding, and do not add a `<script>` or `<link>` to `assets/` or `portal/` that bypasses the build's rewriting.
+`ci-virtual-home.pages.dev` honours that. **`homes.ci.computer` does not by itself**: that zone's *Browser Cache TTL*
+(Cloudflare dashboard → `ci.computer` → Caching → Configuration, four hours by default) rewrites the answers for scripts, styles
+and some pictures to `max-age=14400` whatever the origin sends. So a picture that changes under the same name can look old for up to
+four hours. Set it to **Respect Existing Headers** if you want revalidation on the custom domain too.
 
 **What the token can do.** Cloudflare's **Pages · Edit** permission cannot be limited to one project: the token can
 publish to, or delete, every Pages project on the account, and this account holds seven today, among them the
@@ -609,17 +608,14 @@ matters, turn on Cloudflare Access for the project's preview deployments in its 
 deployments in the dashboard.
 
 **By hand** — only when the workflow cannot, since it skips `ci` and every guard above. From a clean clone of
-`main`, with Wrangler logged in to that account (`pnpm dlx wrangler@4.143.0 login`). `portal:build` leaves files it
-does not own in `dist/` (`export:core`'s models, for one), so start from an empty `dist/`:
+`main`, with Wrangler logged in to that account (`pnpm dlx wrangler@4.143.0 login`):
 
 ```bash
-rm -rf dist && pnpm install --frozen-lockfile && pnpm run build
-pnpm run portal:build --site-url https://homes.ci.computer/
+cd webgpu && pnpm install --frozen-lockfile && pnpm build
 pnpm dlx wrangler@4.143.0 pages deploy dist --project-name=ci-virtual-home --branch=main
 ```
 
-Any other `--branch` is a preview; build it with that preview's own `--site-url`
-(`https://<branch>.ci-virtual-home.pages.dev/`), or its link previews point at production. Wrangler is deliberately
+Any other `--branch` is a preview. Its canonical addresses and link previews name production. Wrangler is deliberately
 not a devDependency: the workflow installs it in the upload job alone, so a normal `pnpm install` does not pull it in.
 
 **GitHub Pages is retired** for this repository. Its github.io address redirects to the organisation's old custom
@@ -718,7 +714,8 @@ reviewed frame by frame, committed with that change. Failing runs leave `*.actua
 `test/diff/`.
 
 CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs what needs no GPU: install, build, typecheck,
-spec validation, the floor-plan-graph tests, `pnpm run test:node` (the quick test scripts) and the portal build. 150 frames through a software rasteriser would cost the better
+spec validation, the floor-plan-graph tests, the story gates, and the type checks, tests and build of the site in `webgpu/`. The quick test
+scripts (`pnpm run test:node`) run there too, without stopping it. 150 frames through a software rasteriser would cost the better
 part of an hour of runner time per push, so the render gate runs locally before you push, as it did in
 CI-Common.
 
