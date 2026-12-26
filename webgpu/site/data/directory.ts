@@ -24,7 +24,7 @@ type Work = [id: string, name: string, look: string, wall: string, floor: string
 const work: Record<string, Work> = {
   cinema: ['startup-loft', 'Cinema software loft', 'Brick cinema loft with a projector, red screening seats and arched windows', '#ac5c41', '#ba7950', '#da3545', '#f5ae2b', '#ffb678', '#edb271'],
   battery: ['garage-lab', 'Cargo bike lab', 'Converted garage with a cargo bike and battery testing bench', '#697f89', '#a4ada9', '#f55822', '#f8ba20', '#87c6ed', '#e6b471'],
-  museum: ['dev-shop-unit', 'Museum guide studio', 'Museum guide studio with gallery plinths, exhibits and a mobile device lab', '#948ab6', '#d3c6b5', '#7461d7', '#ffa52a', '#b3bffa', '#f2ddbe'],
+  museum: ['dev-shop-unit', 'Museum guide studio', 'Studio with gallery plinths, exhibits and a mobile device lab', '#948ab6', '#d3c6b5', '#7461d7', '#ffa52a', '#b3bffa', '#f2ddbe'],
   design: ['agency-printworks', 'Print workshop', 'Print studio with a wall of poster proofs, a plotter and packaging samples', '#494050', '#c7b9ab', '#f53779', '#15c3b4', '#8ae5ef', '#f1cf9b'],
   architect: ['practice-townhouse', 'Architecture practice', 'Townhouse architecture practice with drawing cabinets and a scale model', '#f2dfbf', '#aa7147', '#137777', '#cd7731', '#9ac4e3', '#9a5531'],
   florist: ['shop-backoffice', 'Wedding florist', 'Florist’s workroom with a striped awning, bouquets and a wedding wreath', '#ffdeca', '#c1a79a', '#f3657a', '#eb9258', '#ffcf99', '#f0bd80'],

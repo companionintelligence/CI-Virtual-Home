@@ -7,9 +7,9 @@ import { Spring, homeTop, type HomeCut, type HomeView } from '../scene/OpenHome'
 import type { HomePlan, PlanRoom } from '../scene/plan';
 import { LIGHTING_PRESETS, type LightingPreset } from '../scene/SkyAndLightingSystem';
 import { DAY, hourOf, onDome, shareAt, shareOf, type Dome } from './arc';
-import { button, choice, h, icon } from './dom';
+import { button, choice, h, icon, tapOrClick } from './dom';
 import { cutAt, faceAt, littleFaces, littlePlan, placeOf, reachOf, skyAt, type Face, type LittlePlan, type LittlePose } from './littleHouse';
-import { clock, floorNames, ownRooms, roomName } from './words';
+import { clock, floorNames, ownRooms, roomName, type What } from './words';
 
 const LOOKS: readonly { id: Look; name: string }[] = [{ id: 'whole', name: 'Outside' }, { id: 'dollhouse', name: 'Dollhouse' }, { id: 'floors', name: 'Floors' }, { id: 'cut', name: 'Cut' }, { id: 'walk', name: 'Walk' }];
 const TICKS: readonly { id: LightingPreset; name: string }[] = [{ id: 'overcast-morning', name: 'Overcast morning' }, { id: 'bright-midday', name: 'Bright midday' }, { id: 'golden-hour', name: 'Golden hour' }, { id: 'blue-hour', name: 'Blue hour' }];
@@ -106,6 +106,7 @@ export class ViewControl implements Disposable {
   private readonly hint = h('p', { class: 'toy-hint' });
   private readonly session: HomeSession;
   private plan: HomePlan | null = null;
+  private what: What = 'home';
   private own: ReadonlySet<string> = new Set();
   private model: Model | null = null;
   private faces: Face[] = [];
@@ -169,9 +170,11 @@ export class ViewControl implements Disposable {
   /** Closes it where it lies over the home. Returns whether it did. */
   close(): boolean { if (this.wide || !this.open) return false; this.fold(false); return true; }
 
-  setHome(plan: HomePlan): void {
+  setHome(plan: HomePlan, what: What): void {
     const names = floorNames(plan.storeys);
+    for (const [element, label] of [[this.card, `The ${what} and its sky`], [this.looks.element, `How the ${what} is shown`], [this.knife, `Where the ${what} is cut`]] as const) element.setAttribute('aria-label', label);
     this.plan = plan;
+    this.what = what;
     this.own = ownRooms(plan);
     this.model = new Model(littlePlan(plan));
     this.looks.offer(LOOKS.filter(({ id }) => id !== 'floors' || plan.storeys.length > 1));
@@ -221,7 +224,7 @@ export class ViewControl implements Disposable {
   }
   private say(): void {
     const { look } = this.views, offer = this.over && this.offer(this.over);
-    this.hint.textContent = offer ? offer.text : look === 'walk' ? (this.room ? `You are in: ${roomName(this.room.name)}` : 'You are outside') : look === 'dollhouse' ? 'Tap a room to go in' : 'Tap the roof, a floor or the door';
+    this.hint.textContent = offer ? offer.text : look === 'walk' ? (this.room ? `You are in: ${roomName(this.room.name)}` : 'You are outside') : `${tapOrClick()} ${look === 'dollhouse' ? 'a room to go in' : 'the roof, a floor or the door'}`;
   }
 
   private showTime(): void {
@@ -355,7 +358,7 @@ export class ViewControl implements Disposable {
     const { views, plan } = this, { look } = views, storeys = plan!.storeys, open = storeys[storey] && !storeys[storey]!.empty, name = open && floorNames(storeys)[storey]!.name.toLowerCase();
     const show = (text: string, act: () => void): { text: string; act(): void } => ({ text, act });
     if (part === 'door') return look === 'walk' ? null : show('Walk in', () => views.walk());
-    if (part === 'ground' || part === 'tree') return look === 'whole' ? null : show(look === 'walk' ? 'Go outside' : 'Close the home', () => views.choose('whole'));
+    if (part === 'ground' || part === 'tree') return look === 'whole' ? null : show(look === 'walk' ? 'Go outside' : `Close the ${this.what}`, () => views.choose('whole'));
     if (part === 'roof') return show('Lift the roof', () => views.choose('dollhouse'));
     if (part === 'storey' && (look === 'dollhouse' || look === 'walk')) {
       const inside = room && this.own.has(room) && plan!.rooms.find((r) => r.id === room);

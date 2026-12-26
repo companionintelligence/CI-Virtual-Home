@@ -1,5 +1,4 @@
 // The eight offices. Everything is on the page; the script shows one office and one desk at a time and keeps ?space=…&app=… links working.
-import { HERO_ALT } from '../../../scripts/portal-pages.mts';
 import { html, raw } from '../html.ts';
 import { at, tour } from '../context.ts';
 import type { Ctx } from '../context.ts';
@@ -8,6 +7,7 @@ import { appStories, offices, questionsIn, stationNames, storiesIn } from '../da
 import type { AppStory, Office, Station } from '../data/directory.ts';
 import { COMPANY, links } from '../data/links.ts';
 import { mayCompare } from '../data/pairs.ts';
+import { OFFICES_PREVIEW } from '../data/pictures.ts';
 import { OFFICES_PUBLIC } from '../data/status.ts';
 import { ledger, shotsOf, swapRow } from '../components/cards.ts';
 import { icon } from '../components/icons.ts';
@@ -59,7 +59,7 @@ const linked = (ctx: Ctx): Html => html`<div class="link-app" data-link-app role
   <p class="draft-note" role="note">These offices are a work in progress. For now, only shared links lead here.</p>`;
 
 export function workplacePage(ctx: Ctx): Page {
-  const name = 'Explore the offices', title = `${name} · ${COMPANY}`, preview = { src: 'portal/hero.jpg', alt: HERO_ALT };
+  const name = 'Explore the offices', title = `${name} · ${COMPANY}`;
   const description = 'Explore fictional workplaces in 3D. Choose a workstation to see how a team uses Companion Hub apps.';
   const shown = [...new Set(appStories.filter(s => !s.family).map(s => s.id))];
   const body = html`<section class="list-hero work-hero" aria-labelledby="work-title"><div class="wrap">${orbit()}${!OFFICES_PUBLIC && html`
@@ -81,8 +81,7 @@ ${toolsBand(ctx)}
 ${startBand()}
 ${closing({ body: 'Start with one job your team rents a service for today.' })}`;
   return {
-    // The captions under real screenshots are written for the families' pages.
-    path: 'workplace', title, description, place: 'offices', preview, body: raw(body.text.replaceAll('Not a recording of this family.', 'Not a recording of this company.')), styles: ['site/styles/list.css'], scripts: ['site/client/workplace.ts'],
-    ...(OFFICES_PUBLIC ? { ld: pageLd('workplace', title, description, preview.src, name) } : { noindex: 'nofollow' as const }), fine: ['fictional-company'],
+    path: 'workplace', title, description, place: 'offices', preview: OFFICES_PREVIEW, body, styles: ['site/styles/list.css'], scripts: ['site/client/workplace.ts'],
+    ...(OFFICES_PUBLIC ? { ld: pageLd('workplace', title, description, OFFICES_PREVIEW.src, name) } : { noindex: 'nofollow' as const }), fine: ['fictional-company', 'internet-steps'],
   };
 }

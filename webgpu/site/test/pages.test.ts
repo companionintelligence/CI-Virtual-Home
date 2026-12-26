@@ -3,10 +3,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, test } from 'vitest';
 import { appStories, offices } from '../data/directory.ts';
-import { homes, indoors } from '../data/homes.ts';
+import { HERO, homes, indoors } from '../data/homes.ts';
 import { SITE, links } from '../data/links.ts';
+import { OFFICES_PREVIEW, PREVIEW, measure } from '../data/pictures.ts';
 import { APP, ROOT, readJson } from '../data/repo.ts';
-import { files, listed, portalFiles, posters, shortLinks } from '../render.ts';
+import { numberWord } from '../data/words.ts';
+import { files, listed, playerHead, portalFiles, posters, shortLinks } from '../render.ts';
 import { pages, read, tagsOf, wordsOf } from './pages.ts';
 
 const text = files();
@@ -62,7 +64,9 @@ describe('the head of a page', () => {
     for (const key of ['og:title', 'og:description', 'og:image', 'og:image:alt', 'twitter:card', 'twitter:image']) expect(meta[key], key).toBeTruthy();
     // Some apps that show links read no further than this.
     expect(pages.get(route)!.indexOf('og:image"')).toBeLessThan(4096);
-    expect(fs.existsSync(path.join(ROOT, meta['og:image'].slice(SITE.length)))).toBe(true);
+    const picture = meta['og:image'].slice(SITE.length), file = [ROOT, path.join(APP, 'public')].map(folder => path.join(folder, picture)).find(f => fs.existsSync(f));
+    expect(file, picture).toBeDefined();
+    expect(measure(file!), picture).toEqual({ width: 1200, height: 630 });
   };
 
   test.each([...pages.keys()])('/%s is well formed', (route) => {
@@ -107,6 +111,16 @@ describe('the head of a page', () => {
     expect(robots).toBe('noindex, follow');
     expect(url).toBeUndefined();
     expect(tags.get('room-creator')!.some(t => t.at.rel === 'canonical')).toBe(false);
+  });
+  test('the site’s own picture is described as it is, on every page that is shared with it', () => {
+    // It shows the front page's home. The old portal's words for it (HERO_ALT) say "two-storey".
+    expect(PREVIEW.alt).toContain(`${numberWord(HERO.storeys)} storeys`);
+    const own = [...pages.keys()].filter(route => metaOf(route)['og:image'] === SITE + PREVIEW.src);
+    expect(own).toEqual(['', 'apps', '404', 'room-creator']);
+    for (const route of own) for (const key of ['og:image:alt', 'twitter:image:alt']) expect(metaOf(route)[key], `${route} ${key}`).toBe(PREVIEW.alt);
+    expect(playerHead('', '')).toContain(`<meta property="og:image:alt" content="${PREVIEW.alt}">`);
+    // The page about the offices shows one of them.
+    expect(metaOf('workplace')).toMatchObject({ 'og:image': SITE + OFFICES_PREVIEW.src, 'og:image:alt': OFFICES_PREVIEW.alt });
   });
   test('the first picture is asked for before the style sheet has been read, at the size the page shows', () => {
     for (const route of read) for (const p of tags.get(route)!.filter(t => t.name === 'link' && t.at.as === 'image')) {
@@ -232,6 +246,12 @@ describe('from a home’s story to a product', () => {
   test('a screenshot says what it is', () => {
     for (const [route, page] of pages) for (const [, figure] of page.matchAll(/<figure class="shot">([\s\S]*?)<\/figure>/g)) expect(wordsOf(figure), route).toMatch(/screenshot/i);
   });
+});
+
+test('a home has as many storeys in its facts as in its description', () => {
+  const said = new Map(homes.filter(h => !h.apartment).flatMap((h) => { const n = /^(single|one|two|three|four)-storey/i.exec(h.style)?.[1].toLowerCase(); return n ? [[h, n === 'single' ? 1 : ['one', 'two', 'three', 'four'].indexOf(n) + 1] as const] : []; }));
+  expect(said.size).toBeGreaterThan(6);
+  for (const [h, n] of said) for (const route of [`homes/${h.id}`, `family/${h.family.slug}`]) { expect(h.storeys, h.id).toBe(n); expect(wordsOf(pages.get(route)!), route).toMatch(new RegExp(`\\b${n} storeys?\\b`)); }
 });
 
 describe('the floor plans', () => {

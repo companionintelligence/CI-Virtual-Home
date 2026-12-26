@@ -1,14 +1,13 @@
 // The whole site as text: every page, and the files beside them. Pure functions of the repository's data, so two builds of one tree are the same bytes.
 import fs from 'node:fs';
 import path from 'node:path';
-import { HERO_ALT } from '../../scripts/portal-pages.mts';
 import type { Ctx } from './context.ts';
 import { document, shared } from './components/layout.ts';
 import { checked, listing, privacyLabel } from './data/apps.ts';
 import { appStories, hasRoom, offices, placeName } from './data/directory.ts';
 import { homeByFamily, homeById, homes } from './data/homes.ts';
 import { SITE } from './data/links.ts';
-import { picture, render } from './data/pictures.ts';
+import { PREVIEW, picture, render } from './data/pictures.ts';
 import { ROOT } from './data/repo.ts';
 import { OFFICES_PUBLIC } from './data/status.ts';
 import { appsPage } from './pages/apps.ts';
@@ -58,7 +57,7 @@ export const posters = (): Record<string, { name: string; src: string | null; ta
 const upright = (id: string): { tall?: string } => { const tall = render(id, 'tall')?.src; return tall ? { tall } : {}; };
 
 /** The player's own page (tour.html) shared as a link: its words, and the picture of the front page. No address: the home is in the query, and an app that shows links would drop it. */
-export const playerHead = (title: string, description: string): string => `${shared({ title, description, preview: { src: 'portal/hero.jpg', alt: HERO_ALT } })}`;
+export const playerHead = (title: string, description: string): string => `${shared({ title, description, preview: PREVIEW })}`;
 
 /** The files that are not pages. */
 export function files(): Record<string, string> {

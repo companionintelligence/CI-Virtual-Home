@@ -17,7 +17,7 @@ export interface HeadsetOptions {
 
 const NAMES: Record<XRMode, string> = { vr: 'Enter VR', ar: 'View in AR' };
 const ANSWERS: Partial<Record<XROutcome, string>> = {
-  refused: 'The headset was not allowed. You can try again.', unsupported: 'This headset cannot show the home.', failed: 'The headset could not be started. You can try again.', ended: 'The headset ended the visit.',
+  refused: 'The headset was not allowed. You can try again.', unsupported: 'This headset cannot be used here.', failed: 'The headset could not be started. You can try again.', ended: 'The headset ended the visit.',
 };
 /** The light glass of the page, opaque: behind it is a room that moves. */
 const COLORS = { plate: 'rgba(250,253,252,0.97)', line: 'rgba(10,34,46,0.16)', text: '#0a222e', muted: '#3a524b', button: '#e3f0ec', accent: '#0a6358', onAccent: '#f0fdf4' };

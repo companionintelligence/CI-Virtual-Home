@@ -4,24 +4,30 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { LINKS as SITE_LINKS } from '../../scripts/portal-pages.mts';
 import { LINKS } from '../src/app/App';
 import { Cover } from '../src/app/Cover';
+import { Keys } from '../src/navigation/Keys';
+import { startCard, stopCard } from '../src/player/cards';
+import type { Story } from '../src/player/story';
+import { TourView } from '../src/player/TourView';
+import { planPlace } from '../src/scene/planPlace';
+import { Panels } from '../src/ui/Panels';
 import { StudioHUD, type HudPlace } from '../src/ui/StudioHUD';
-import { anything, openPage, Piece } from './support/page';
+import { anything, but, openPage, Piece } from './support/page';
 
 afterEach(() => { vi.unstubAllGlobals(); });
 
 const html = readFileSync(join(import.meta.dirname, '../tour.html'), 'utf8'), element = (piece: Piece): HTMLElement => piece as unknown as HTMLElement;
 const aurora: HudPlace = {
-  name: 'Aurora Villa', line: 'Home of the Halvorsen family.', label: 'Fictional family. Real software.', story: { href: 'family/halvorsen', label: 'Read the family’s story' }, small: ['The first of the small print.', 'The last of it.'], links: LINKS,
+  name: 'Aurora Villa', what: 'home', line: 'Home of the Halvorsen family.', label: 'Fictional family. Real software.', story: { href: 'family/halvorsen', label: 'Read the family’s story' }, small: ['The first of the small print.', 'The last of it.'], links: LINKS,
   next: { name: 'Winthrop Farmhouse', href: 'tour?home=seraphine', what: 'home' }, previous: { name: 'Warehouse Loft', href: 'tour?home=loft', what: 'home' },
 };
 
-/** The cover over the controls, as the page puts them together, with nothing on show yet. */
-function start(full = true) {
+/** The cover over the controls, as the page puts them together, with nothing on show yet. `session` is what the home itself is to do. */
+function start(full = true, session: object = {}) {
   const page = openPage(full), ui = new Piece('main'), root = new Piece('div');
   page.body.append(ui, root);
   const cover = new Cover(element(root), { aurora: { name: 'Aurora Villa', src: null, story: 'family/halvorsen' }, seraphine: { name: 'Winthrop Farmhouse', src: null, story: 'family/brennan' } });
-  cover.show('aurora', null);
-  const hud = new StudioHUD({ parent: element(ui), engine: anything(), session: anything(), views: anything(), tone: 'agx', goToRoom: () => {}, share: () => {}, openFiles: () => {}, tour: () => {} });
+  cover.show('aurora', null, 'home');
+  const hud = new StudioHUD({ parent: element(ui), engine: anything(), session: but(session), views: anything(), tone: 'agx', goToRoom: () => {}, share: () => {}, openFiles: () => {}, tour: () => {} });
   cover.over(hud);
   const find = (selector: string, words?: string): Piece => ui.querySelectorAll(selector).find((p) => words === undefined || p.textContent.startsWith(words) || p.getAttribute('aria-label') === words)!;
   /** A key goes down, with the keyboard on `target`. */
@@ -47,11 +53,11 @@ describe('the heading of the page', () => {
     expect(headings()).toEqual(['controls: Aurora Villa']);
     // What fades is not read out again.
     expect(root.querySelector('.cover-name')).toMatchObject({ localName: 'p', attributes: { 'aria-hidden': 'true' }, textContent: 'Aurora Villa' });
-    cover.show('seraphine', null);
+    cover.show('seraphine', null, 'home');
     expect(headings()).toEqual(['cover: Winthrop Farmhouse']);
     cover.fail('This home could not be opened', 'It did not come.', []);
     expect(headings()).toEqual(['cover: This home could not be opened']);
-    cover.show('seraphine', null);
+    cover.show('seraphine', null, 'home');
     hud.setPlace({ ...aurora, name: 'Winthrop Farmhouse' });
     await cover.lift();
     expect({ headings: headings(), inert: ui.inert }).toEqual({ headings: ['controls: Winthrop Farmhouse'], inert: false });
@@ -59,17 +65,24 @@ describe('the heading of the page', () => {
     cover.fail('The picture stopped', 'The graphics device was taken back.', []);
     expect({ headings: headings(), inert: ui.inert }).toEqual({ headings: ['cover: The picture stopped'], inert: true });
   });
+  it('is only clipped where there is no room for it, and never taken from those who listen', () => {
+    const css = readFileSync(join(import.meta.dirname, '../src/ui/tour.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, ''), rules = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].map(([, to = '', does = '']) => ({ to: to.trim(), does }));
+    const hiding = (how: string): string[] => rules.filter(({ to, does }) => /\.hud-(top|title|name)\b/.test(to) && does.includes(how)).map(({ to }) => to), states = (to: string): string[] => to.match(/data-[a-z]+(='\w+')?/g) ?? [];
+    expect(hiding('display: none')).toEqual([]);
+    const kept = rules.filter(({ to, does }) => /\.hud-name$/.test(to) && does.includes('visibility: visible')).flatMap(({ to }) => states(to));
+    for (const to of hiding('visibility: hidden')) expect(kept, to).toEqual(expect.arrayContaining(states(to)));
+  });
   it('gives the keyboard back to whoever had it before the cover came up', async () => {
     const { page, cover, find, show } = start(), next = (): Piece => find('.hud-next');
     await show();
     next().focus();
-    cover.show('seraphine', null);
+    cover.show('seraphine', null, 'home');
     // The browser takes it from what cannot be reached.
     page.body.focus();
-    cover.show('seraphine', null);
+    cover.show('seraphine', null, 'home');
     await cover.lift();
     expect(page.activeElement).toBe(next());
-    cover.show('aurora', null);
+    cover.show('aurora', null, 'home');
     page.body.focus();
     find('.hud-photo').focus();
     await cover.lift();
@@ -139,7 +152,7 @@ describe('the homes on either side', () => {
     press('P');
     expect(taken).toEqual(['tour?home=seraphine', 'tour?home=loft']);
     // Not while a home is on its way, not while a picture is taken, and not while someone writes.
-    cover.show('seraphine', null);
+    cover.show('seraphine', null, 'home');
     press('n');
     await cover.lift();
     ui.dataset.photo = '';
@@ -159,6 +172,136 @@ describe('the homes on either side', () => {
     press('n');
     press('p');
     expect({ hidden: rows.map((a) => a.hidden), taken, keys: ui.querySelectorAll('kbd').map((k) => k.textContent).includes('P N') }).toEqual({ hidden: [true, true, true], taken: [], keys: false });
+  });
+});
+
+describe('a key', () => {
+  const dialog = (page: { body: Piece }): Piece => { const over = Object.assign(new Piece('dialog'), { attributes: { open: '' } }); page.body.append(over); return over; };
+
+  it('is for the dialog that lies over the page, whatever has the keyboard', async () => {
+    const { page, ui, hud, find, press, show } = start(), taken: string[] = [], keys = new Keys();
+    await show();
+    keys.active = true;
+    for (const a of ui.querySelectorAll('a[data-home]')) a.addEventListener('click', () => taken.push(a.href));
+    find('.tool', 'Picture and quality').click();
+    const over = dialog(page);
+    page.body.focus();
+    for (const [key, code] of [['n', 'KeyN'], ['p', 'KeyP'], ['f', 'KeyF'], ['Escape', 'Escape'], ['w', 'KeyW']] as const) press(key, { code });
+    expect({ taken, full: page.fullscreenElement, panel: hud.panels.active, walks: keys.steering.forward }).toEqual({ taken: [], full: null, panel: 'picture', walks: 0 });
+    over.remove();
+    for (const [key, code] of [['Escape', 'Escape'], ['w', 'KeyW'], ['n', 'KeyN']] as const) press(key, { code });
+    expect({ taken, panel: hud.panels.active, walks: keys.steering.forward }).toEqual({ taken: ['tour?home=seraphine'], panel: null, walks: 1 });
+    keys.dispose();
+  });
+  it('that walks is no letter of the page as well, whatever is written on it', async () => {
+    const { page, ui, press, show } = start(), taken: string[] = [];
+    await show();
+    for (const a of ui.querySelectorAll('a[data-home]')) a.addEventListener('click', () => taken.push(a.href));
+    // Where others have E and Q, Colemak has an F, Bépo a P, and Turkish F an F.
+    for (const [key, code] of [['f', 'KeyE'], ['p', 'KeyE'], ['f', 'KeyQ']] as const) press(key, { code });
+    expect({ taken, full: page.fullscreenElement }).toEqual({ taken: [], full: null });
+    // Dvorak has its N where others have L.
+    press('n', { code: 'KeyL' });
+    expect(taken).toEqual(['tour?home=seraphine']);
+  });
+});
+
+describe('what has the keyboard', () => {
+  it('is the button that can be seen, once a sheet has closed that was opened from another one', async () => {
+    const { page, hud, find, show } = start(), more = find('.tool', 'More');
+    await show();
+    // On a phone there is no room for the button of its own.
+    Object.assign(more, { offsetParent: page.body });
+    more.click();
+    find('.row', 'About this home').click();
+    expect(page.activeElement).toMatchObject({ localName: 'h2', textContent: 'About this home' });
+    hud.close();
+    expect(page.activeElement).toBe(more);
+  });
+  it('is the heading of a card of the tour that comes up, unless it is on something else', () => {
+    const page = openPage(), ui = new Piece('main'), other = new Piece('button'), watched: Piece[] = [];
+    let grown = (): void => {};
+    page.body.append(ui, other);
+    vi.stubGlobal('ResizeObserver', class { constructor(then: () => void) { grown = then; } observe(piece: Piece): void { watched.push(piece); } disconnect(): void { watched.length = 0; } });
+    const tale = { id: 'halvorsen', kind: 'family', title: 'The Halvorsen family', tagline: 'Two studies.', about: 'They moved in.', fine: [], chapters: [{ id: 'one', title: 'One', kind: 'setup' }], beats: [{ id: 'door', chapter: 'one', title: 'The door', body: 'It opens.' }] } as unknown as Story;
+    const view = new TourView(element(ui), tale, new Panels(element(ui)), anything());
+    view.put(startCard(tale, null, anything()), 'ready');
+    view.greet();
+    expect(page.activeElement).toMatchObject({ localName: 'h2', textContent: 'Two studies.' });
+    // Its words may outgrow it without the card itself getting any larger.
+    const area = ui.querySelector('.card-scroll')!;
+    expect(watched).toEqual([ui.querySelector('.tour-card'), ...area.children]);
+    grown();
+    expect(area.hasAttribute('data-more')).toBe(false);
+    Object.assign(area, { scrollTop: 0, clientHeight: 120, scrollHeight: 206 });
+    grown();
+    expect(area.hasAttribute('data-more')).toBe(true);
+    // The next stop takes the card away, and what was pressed on it.
+    view.put(stopCard(tale, tale.beats[0]!, anything()), 'on');
+    expect(page.activeElement.getAttribute('aria-label')).toBe('Pause');
+    other.focus();
+    view.put(startCard(tale, null, anything()), 'ready');
+    view.greet();
+    expect({ on: page.activeElement, said: ui.querySelector('.vh')!.textContent }).toEqual({ on: other, said: 'Two studies.' });
+    view.dispose();
+  });
+});
+
+describe('what helps with Photo', () => {
+  it('goes when it is over, and when something else comes up', async () => {
+    let mode = (_: string): void => {};
+    const { hud, find, show } = start(true, { nav: but({ onMode: (then: typeof mode) => { mode = then; return () => {}; } }) }), toast = find('.toast'), said = (): string | null => (toast.hasAttribute('data-shown') ? toast.textContent : null);
+    await show();
+    mode('photo');
+    expect(said()).toMatch(/^(Tap|Drag) /);
+    mode('orbit');
+    expect(said()).toBe(null);
+    hud.hint('Look around.');
+    find('.tool', 'Picture and quality').click();
+    expect(said()).toBe(null);
+    // What has happened is still said beside a panel.
+    hud.say('Link copied.');
+    find('.tool', 'More').click();
+    expect(said()).toBe('Link copied.');
+  });
+});
+
+describe('an office', () => {
+  /** Whatever is read, or read out, and speaks of a home. */
+  const homes = (ui: Piece): string[] => ui.querySelectorAll('*').flatMap((p) => [...p.children.filter((c) => typeof c === 'string'), p.attributes.title, p.attributes['aria-label']]).filter((words): words is string => /\bhomes?\b/i.test(words ?? ''));
+  const florist: HudPlace = { ...aurora, name: 'Wedding florist', what: 'office', line: 'A florist.', label: 'Fictional company. Real software.', story: { href: 'workplace#florist', label: 'About this office' }, next: { name: 'Joinery yard', href: 'tour?office=joinery', what: 'office' }, previous: { name: 'Architecture practice', href: 'tour?office=practice', what: 'office' } };
+
+  it('is called one by all the controls', async () => {
+    const { ui, hud, cover, find } = start(), answer = planPlace({ kind: 'office', source: 'shop-backoffice', options: { quality: 0.4, texelsPerMetre: 2 } });
+    if (!answer.ok) throw new Error(answer.message);
+    hud.setPlace(florist);
+    hud.setHome(answer.plan);
+    await cover.lift();
+    // The site has a name, its front page a list, and whoever is here may have a home as well.
+    expect(homes(ui)).toEqual(['Companion Intelligence Virtual Homes, front page', 'Your own home']);
+    expect(ui.querySelectorAll('.room')[0]!.textContent).toBe('The whole office');
+    expect(find('.hud-photo').attributes.title).toBe('Take a picture of this office');
+    expect(ui.querySelectorAll('dd').map((d) => d.textContent)).toEqual(expect.arrayContaining(['Previous stop, next stop', 'Previous office, next office']));
+  });
+  it('is called one before the program is there, and when it does not come', () => {
+    for (const [search, step, title, ways] of [
+      ['?office=florist', 'Opening the office', 'This office could not be opened', ['Try again', 'About this office', 'All homes']], ['?office=nowhere', 'Opening the office', 'This office could not be opened', ['Try again', 'All offices', 'All homes']],
+      ['?home=aurora', 'Opening the home', 'This home could not be opened', ['Try again', 'Read the family’s story', 'All homes']], ['', 'Opening the home', 'This home could not be opened', ['Try again', 'All homes']],
+    ] as const) {
+      const page = openPage(), cover = new Piece('div'), box = Object.assign(new Piece('div'), { attributes: { class: 'cover-card' } }), parts = Object.fromEntries(['picture', 'name', 'step', 'bar'].map((name) => [name, Object.assign(new Piece('p'), { attributes: { class: `cover-${name}` } })])), places = new Piece('script');
+      places.append(JSON.stringify({ florist: { name: 'Wedding florist', story: 'workplace#florist' }, aurora: { name: 'Aurora Villa', story: 'family/halvorsen' } }));
+      box.append(new Piece('img'), parts.name!, parts.step!, parts.bar!);
+      cover.append(parts.picture!, box);
+      page.body.append(cover);
+      let failed = (_: object): void => {};
+      const origin = 'https://homes.test', own = { location: { search, href: `${origin}/tour${search}`, origin }, parent: window, addEventListener: (_: string, then: typeof failed) => { failed = then; }, setInterval: () => 0, PerformanceObserver: class { observe(): void {} disconnect(): void {} } };
+      Object.assign(page, { getElementById: (id: string) => (id === 'cover' ? cover : places) });
+      new Function(...Object.keys(own), /<script>([\s\S]*?)<\/script>/.exec(html)![1]!)(...Object.values(own));
+      expect([parts.step!.textContent, parts.bar!.attributes['aria-label']]).toEqual([step, step.replace('Opening', 'Building')]);
+      failed({ target: { tagName: 'SCRIPT', src: `${origin}/assets/tour.js` } });
+      expect({ title: cover.querySelector('h1')!.textContent, ways: cover.querySelectorAll('a').map((a) => a.textContent) }).toEqual({ title, ways });
+      vi.unstubAllGlobals();
+    }
   });
 });
 

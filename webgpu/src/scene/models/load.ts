@@ -1,4 +1,5 @@
-import { Box3, CompressedTexture, LoadingManager, Matrix4, Vector3, type InstancedMesh, type Material, type Mesh, type MeshStandardMaterial, type Object3D, type SkinnedMesh, type Texture, type WebGPURenderer } from 'three/webgpu';
+import { Box3, CompressedTexture, LoaderUtils, LoadingManager, Matrix4, Vector3, type InstancedMesh, type Material, type Mesh, type MeshStandardMaterial, type Object3D, type SkinnedMesh, type Texture, type WebGPURenderer } from 'three/webgpu';
+import type { GLTF } from 'three/addons/loaders/GLTFLoader.js';
 import type { Disposable } from '../../core/ResourceScope';
 import { OPEN_SKY } from '../../rendering/tsl/zoneLighting';
 import type { Vec3 } from '../geometry/MeshBuilder';
@@ -14,13 +15,29 @@ export interface ModelBatch extends PackedBatch { source: Material; /** Paint in
 /** The models of a home. Its owner disposes them once no home shows them any more. */
 export interface ModelSet extends Disposable { batches: ModelBatch[]; /** What could not be loaded, in words. */ problems: string[]; /** Said when they are too heavy for this device. */ note: string | null }
 
-export interface ModelOptions { renderer: WebGPURenderer; /** The address that theirs are seen from. */ base: string; /** For a phone or a headset. */ light: boolean; /** For a home that has no address of its own: the files that were dropped on the page together with its file, by name. */ files?: ReadonlyMap<string, File> }
+export interface ModelOptions { renderer: WebGPURenderer; /** The address that theirs are seen from. */ base: string; /** For a phone or a headset. */ light: boolean; /** For a home that has no address of its own: the files that were dropped on the page together with its file, by name. Without them a link opened the home, and nothing of it is taken from another site. */ files?: ReadonlyMap<string, File> }
 
 /** A model as its file has it: meshes by material, before it is fitted to a place. */
 interface Shape { source: Material; positions: Float32Array; normals: Float32Array; uvs: Float32Array; second: Float32Array | null; colors: Float32Array | null; indices: Uint32Array }
 
 const reasonOf = (error: unknown): string => { const answer = (error as { response?: Response } | null)?.response; return answer ? `its address answered ${answer.status}` : error instanceof Error ? error.message : String(error); };
-const nameOf = (url: string): string => decodeURIComponent(url.split(/[?#]/)[0]!.split('/').at(-1)!);
+/** The name of a file at the end of an address. A percent sign may also be just that. */
+const nameOf = (url: string): string => url.split(/[?#]/)[0]!.split('/').at(-1)!.replace(/(?:%[\da-f]{2})+/gi, (coded) => { try { return decodeURIComponent(coded); } catch { return coded; } });
+
+/** The buffers and pictures that the file of a model leaves outside of itself. */
+function partsOf(file: ArrayBuffer): string[] {
+  const head = new DataView(file), packed = file.byteLength > 20 && head.getUint32(0, true) === 0x46546c67, text = new TextDecoder().decode(packed ? new Uint8Array(file, 20, head.getUint32(12, true)) : file);
+  const { buffers = [], images = [] } = JSON.parse(text) as Partial<Record<'buffers' | 'images', { uri?: string }[]>>;
+  return [...buffers, ...images].flatMap(({ uri }) => (uri && !/^data:/i.test(uri) ? [uri] : []));
+}
+
+/** Fetches something of a home that a link opened. That home stands under our name, so all of it has to be on this site, and no redirect may lead away from it. */
+async function fetchOwn(address: URL, base: string): Promise<Response> {
+  if (address.origin !== new URL(base).origin) throw new Error('its address is not on this site');
+  const answer = await fetch(address, { redirect: 'error' }).catch(() => { throw new Error('its address gave no file of this site'); });
+  if (!answer.ok) throw Object.assign(new Error(), { response: answer });
+  return answer;
+}
 
 /** Loads the models that a plan has places for. One that cannot be loaded is left out, with a word about it, and nobody walks around its empty place. */
 export async function loadModels(plan: Pick<HomePlan, 'models' | 'rooms' | 'colliders'>, { renderer, base, light, files }: ModelOptions): Promise<ModelSet> {
@@ -28,8 +45,18 @@ export async function loadModels(plan: Pick<HomePlan, 'models' | 'rooms' | 'coll
   const dispose = (): void => { for (const root of roots) release(root); };
   if (placed.length === 0) return { batches, problems, note: null, dispose };
   const [{ GLTFLoader }, { KTX2Loader }, { MeshoptDecoder }] = await Promise.all([import('three/addons/loaders/GLTFLoader.js'), import('three/addons/loaders/KTX2Loader.js'), import('three/addons/libs/meshopt_decoder.module.js')]);
-  const links = new Map([...files ?? []].map(([name, file]) => [name, URL.createObjectURL(file)])), manager = new LoadingManager().setURLModifier((url) => links.get(nameOf(url)) ?? url);
+  // Files that were dropped are known by their names, those of a linked home by their addresses.
+  const links = new Map([...files ?? []].map(([name, file]) => [name, URL.createObjectURL(file)])), manager = new LoadingManager().setURLModifier((url) => links.get(files ? nameOf(url) : new URL(url, base).href) ?? url);
   const pictures = new KTX2Loader(manager).setTranscoderPath(`${import.meta.env.BASE_URL}basis/`).setWorkerLimit(2).detectSupport(renderer), loader = new GLTFLoader(manager).setKTX2Loader(pictures).setMeshoptDecoder(MeshoptDecoder);
+  const linked = async (address: URL): Promise<GLTF> => {
+    const file = await (await fetchOwn(address, base)).arrayBuffer();
+    const parts = await Promise.all(partsOf(file).map(async (uri) => {
+      const part = new URL(uri, address);
+      try { return [part.href, await (await fetchOwn(part, base)).blob()] as const; } catch (error) { throw new Error(`it needs “${nameOf(uri)}”, and ${reasonOf(error)}`); }
+    }));
+    for (const [at, blob] of parts) if (!links.has(at)) links.set(at, URL.createObjectURL(blob));
+    return loader.parseAsync(file, LoaderUtils.extractUrlBase(address.href));
+  };
   try {
     await Promise.all([...new Set(placed.map((m) => m.url))].map(async (url) => {
       const own = placed.filter((m) => m.url === url), left = files !== undefined && !links.has(nameOf(url)) && !/^[a-z][a-z\d+.-]*:/i.test(url);
@@ -37,7 +64,7 @@ export async function loadModels(plan: Pick<HomePlan, 'models' | 'rooms' | 'coll
         if (left) throw new Error('it did not come along');
         const href = new URL(url, base);
         if (!/^(https?|blob):$/.test(href.protocol)) throw new Error('its address is not one of the web');
-        const { scene } = await loader.loadAsync(href.href);
+        const { scene } = await (files ? loader.loadAsync(href.href) : linked(href));
         roots.push(scene);
         const shapes = shapesOf(scene);
         if (shapes.length === 0) throw new Error('it has no surfaces');

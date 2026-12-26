@@ -92,6 +92,7 @@ export class Engine implements Disposable {
   private readonly featureListeners = new Set<(features: TierFeatures) => void>();
   private readonly errorListeners = new Set<(error: Error) => void>();
   private draw: FrameHandler = () => { this.renderer.render(this.scene, this.camera); };
+  private stopped: Error | null = null;
   private last: number | null = null;
   private elapsed = 0;
   private untilMeasure = MEASURE_EVERY;
@@ -169,8 +170,10 @@ export class Engine implements Disposable {
     return () => { this.featureListeners.delete(listener); };
   }
 
+  /** The picture has stopped for good. Whoever asks after that is told at once. */
   onError(listener: (error: Error) => void): () => void {
     this.errorListeners.add(listener);
+    if (this.stopped) listener(this.stopped);
     return () => { this.errorListeners.delete(listener); };
   }
 
@@ -255,6 +258,7 @@ export class Engine implements Disposable {
   }
 
   private fail(error: Error): void {
+    this.stopped = error;
     console.error(error);
     for (const listener of [...this.errorListeners]) listener(error);
   }

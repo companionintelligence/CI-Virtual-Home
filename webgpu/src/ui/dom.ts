@@ -90,5 +90,8 @@ export function choice(label: string, kind: string, choose: (id: string) => void
   };
 }
 
+/** What one does here to something on the screen. */
+export const tapOrClick = (): 'Tap' | 'Click' => (window.matchMedia('(pointer: coarse)').matches ? 'Tap' : 'Click');
+
 /** Everything in an element that the keyboard can reach. */
 export const stops = (element: Element): HTMLElement[] => [...element.querySelectorAll<HTMLElement>('a[href],button:not([disabled]),input:not([disabled]),select,summary,[tabindex="0"]')].filter((e) => e.offsetParent !== null);

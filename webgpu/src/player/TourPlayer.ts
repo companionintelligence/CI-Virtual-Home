@@ -3,6 +3,7 @@ import type { FrameContext } from '../core/Engine';
 import { ResourceScope, type Disposable } from '../core/ResourceScope';
 import { calm, type Daytime, type HomeSession } from '../app/HomeSession';
 import type { Views } from '../app/Views';
+import { inDialog } from '../navigation/Keys';
 import type { Command, Motion } from '../navigation/NavigationController';
 import { lookingAt, turnTo, viewTan, type Pose } from '../navigation/pose';
 import type { Growth } from '../scene/foliage/crowns';
@@ -111,6 +112,10 @@ export class TourPlayer implements Disposable {
     }), 'ready');
     hud.setTour(null);
   }
+  /** Puts it up for someone who asked for it. */
+  invite(): void { this.open(); this.present(); this.view.focus(); }
+  /** The home can be seen now, and the start card beside it. */
+  greet(): void { if (this.inviting) this.view.greet(); }
   /** The start card is up. */
   private get inviting(): boolean { return this.options.parent.dataset.tour === 'ready'; }
   /** The roof is off for the start card alone, and not because someone wanted to see that. */
@@ -154,7 +159,11 @@ export class TourPlayer implements Disposable {
   get busy(): boolean { return this.director.state.phase === 'playing' || this.director.held; }
 
   /** The tour's button in the dock: starts it, or goes on with it. */
-  resume(): void { if (this.director.state.phase === 'ready') void this.start(false); else this.director.play(); }
+  resume(): void {
+    if (this.director.state.phase === 'ready') { void this.start(false); return; }
+    this.director.play();
+    this.view.focusBar();
+  }
 
   async start(sound: boolean, index = this.director.state.index): Promise<void> {
     // The context has to be made right here, in the click.
@@ -253,13 +262,16 @@ export class TourPlayer implements Disposable {
 
   /** The camera is the visitor's; the tour waits where it is. */
   private letGo(): void {
+    const held = this.view.focused;
     this.visitCount++;
     this.narrator.stop();
     this.closeDemo(false);
     this.view.closeMore();
     this.hint(null, 'off');
     this.offer();
-    if (!this.told && this.director.running) { this.told = true; this.options.hud.say('Look around. The tour waits for you.'); }
+    // Its card and its bar are gone, and the button that goes on with it has come.
+    if (held) this.options.hud.focusTour();
+    if (!this.told && this.director.running) { this.told = true; this.options.hud.hint('Look around. The tour waits for you.'); }
   }
 
   private finish(): void {
@@ -271,7 +283,7 @@ export class TourPlayer implements Disposable {
     this.clearing = this.unpacking;
     onStop(null);
     hud.setTour(null);
-    this.view.put(endCard(story, index.links, next, nextHref, { again: () => this.director.start(0), look: () => this.director.close() }), 'ended');
+    this.view.put(endCard(story, index.links, next, nextHref, { again: () => void this.start(false, 0), look: () => this.director.close() }), 'ended');
     this.view.reveal();
     this.view.focus();
     const closing = story.clips?.closing;
@@ -537,7 +549,7 @@ export class TourPlayer implements Disposable {
   }
 
   private key(event: KeyboardEvent): void {
-    if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) return;
+    if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey || inDialog()) return;
     const { director, view, options: { story, hud } } = this, { phase, astray } = director.state, on = director.running && !astray;
     const take = (act: () => void): void => { event.preventDefault(); event.stopPropagation(); act(); };
     if (event.key === 'Escape') {

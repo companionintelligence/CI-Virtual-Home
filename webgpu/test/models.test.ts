@@ -126,6 +126,50 @@ describe('loading', () => {
     expect(set.problems).toEqual([]); expect(set.batches).toHaveLength(2); expect(get).toHaveBeenCalledTimes(1); expect(plan.colliders).toHaveLength(2);
     set.dispose();
   });
+  it('takes a dropped file whatever signs are in its name', async () => {
+    for (const [url, name] of [['chair 50%.glb', 'chair 50%.glb'], ['models/100%25.glb', '100%.glb'], ['st%C3%BChl%.glb', 'stühl%.glb']] as const) {
+      const set = await loadModels(wish(url), { renderer, base: 'https://example.com/homes/mine.json', light: true, files: new Map([[name, new File([glb([box()], [plain])], name)]]) });
+      expect({ problems: set.problems, batches: set.batches.length }, url).toEqual({ problems: [], batches: 1 });
+      set.dispose();
+    }
+    expect((await loadModels(wish('chair 50%.glb'), { renderer, base: 'https://example.com/', light: true, files: new Map() })).problems).toEqual(['“chair 50%.glb” is missing. Drop it together with the home’s file.']);
+  });
+  /** This site with some files on it, and another one that `moved` leads to. As in a browser, blobs are fetched as well. */
+  const site = (files: Record<string, BodyInit>, moved: string[] = []): { asked: string[] } => {
+    const asked: string[] = [], real = fetch;
+    vi.stubGlobal('fetch', async (what: Request | URL | string, init?: RequestInit) => {
+      const url = what instanceof Request ? what.url : String(what), path = url.replace('https://example.com/', '');
+      if (url.startsWith('blob:')) return real(what, init);
+      asked.push(url);
+      if (moved.includes(path)) { if (init?.redirect === 'error') throw new TypeError('Failed to fetch'); asked.push(`https://elsewhere.test/${path}`); return new Response(glb([box()], [plain])); }
+      return path in files ? new Response(files[path]) : new Response(null, { status: 404 });
+    });
+    return { asked };
+  };
+  /** The same model as text, with its shape in a file beside it. */
+  const text = (uri: string): string => { const file = glb([box()], [plain]), n = new DataView(file.buffer).getUint32(12, true), all = JSON.parse(new TextDecoder().decode(file.subarray(20, 20 + n))) as { buffers: object[] }; return JSON.stringify({ ...all, buffers: [{ ...all.buffers[0], uri }] }); };
+  const shape = (): Uint8Array<ArrayBuffer> => { const file = glb([box()], [plain]); return file.slice(28 + new DataView(file.buffer).getUint32(12, true)); };
+
+  it('follows no redirect for a home that a link opened, and says so', async () => {
+    const { asked } = site({ 'homes/box.glb': glb([box()], [plain]) }, ['homes/moved.glb']), plan = wish('box.glb', 'moved.glb', 'gone.glb'), set = await loadModels(plan, { renderer, base: 'https://example.com/homes/linked.json', light: true });
+    expect(asked.sort()).toEqual(['https://example.com/homes/box.glb', 'https://example.com/homes/gone.glb', 'https://example.com/homes/moved.glb']);
+    expect(set.batches).toHaveLength(1); expect(plan.colliders).toHaveLength(1);
+    expect(set.problems.sort()).toEqual(['“gone.glb” could not be loaded: its address answered 404', '“moved.glb” could not be loaded: its address gave no file of this site']);
+    set.dispose();
+  });
+  it('takes what such a model is made of from this site as well, as seen from the model', async () => {
+    const { asked } = site({ 'homes/a/box.gltf': text('../parts/box%20one.bin'), 'homes/parts/box%20one.bin': shape(), 'homes/off.gltf': text('https://elsewhere.test/box.bin'), 'homes/led.gltf': text('moved.bin') }, ['homes/moved.bin']);
+    const set = await loadModels(wish('a/box.gltf', 'off.gltf', 'led.gltf'), { renderer, base: 'https://example.com/homes/linked.json', light: true });
+    expect(set.batches).toHaveLength(1); expect(set.batches[0]!.indices).toHaveLength(36);
+    expect(asked.filter((url) => !url.startsWith('https://example.com/'))).toEqual([]);
+    expect(set.problems.sort()).toEqual(['“led.gltf” could not be loaded: it needs “moved.bin”, and its address gave no file of this site', '“off.gltf” could not be loaded: it needs “box.bin”, and its address is not on this site']);
+    set.dispose();
+  });
+  it('lets a home of one’s own name a model anywhere on the web', async () => {
+    const { asked } = site({}, ['chair.glb']), set = await loadModels(wish('https://example.com/chair.glb'), { renderer, base: 'https://example.com/', light: true, files: new Map() });
+    expect(set.problems).toEqual([]); expect(asked).toContain('https://elsewhere.test/chair.glb');
+    set.dispose();
+  });
   it('names a file that was left behind, and asks no address for it', async () => {
     const get = vi.fn(fetch), plan = wish('models/gone.glb');
     vi.stubGlobal('fetch', get);
@@ -133,9 +177,8 @@ describe('loading', () => {
     expect(set.problems).toEqual(['“gone.glb” is missing. Drop it together with the home’s file.']); expect(get).not.toHaveBeenCalled(); expect(plan.colliders).toEqual([]);
   });
   it('says what it could not load, and leaves no invisible thing in the way', async () => {
-    vi.stubGlobal('fetch', async (request: Request) => new Response(null, { status: request.url.endsWith('gone.glb') ? 404 : 500 }));
-    const plan = wish('gone.glb', 'javascript:alert(1)'), set = await loadModels(plan, { renderer, base: 'https://example.com/homes/mine.json', light: false });
-    expect(set.batches).toEqual([]); expect(plan.colliders).toEqual([]);
+    const { asked } = site({}), plan = wish('gone.glb', 'javascript:alert(1)'), set = await loadModels(plan, { renderer, base: 'https://example.com/homes/mine.json', light: false });
+    expect(set.batches).toEqual([]); expect(plan.colliders).toEqual([]); expect(asked).toEqual(['https://example.com/homes/gone.glb']);
     expect(set.problems.sort()).toEqual(['“gone.glb” could not be loaded: its address answered 404', '“javascript:alert(1)” could not be loaded: its address is not one of the web']);
   });
 });

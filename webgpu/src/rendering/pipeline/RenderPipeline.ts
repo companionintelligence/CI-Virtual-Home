@@ -56,6 +56,15 @@ function read(pass: TextureNode, camera: Camera): V4 {
   return Fn((builder: NodeBuilder) => (builder.camera === camera ? plain : pass).sample(screenUV))() as unknown as V4;
 }
 
+/**
+ * Has copies of what a pass draws into freed like any other texture. Such a copy still says that a pass owns it, so three.js does not listen for its end and left one
+ * on the graphics card, as large as the picture, for every size the picture ever had.
+ */
+export function freeCopies(drawn: Texture, renderer: WebGPURenderer): void {
+  const { _textures: textures } = renderer as unknown as { _textures: { _destroyTexture(texture: Texture): void } }, copy = drawn.clone.bind(drawn);
+  drawn.clone = () => { const made = copy(); made.addEventListener('dispose', () => textures._destroyTexture(made)); return made; };
+}
+
 /** Whether a frame goes straight to the screen, without a single post pass. */
 export const drawsDirectly = (features: TierFeatures): boolean => features.ambientOcclusion === null && features.bloom === null && features.screenSpace === null;
 
@@ -259,14 +268,15 @@ export class RenderPipeline implements Disposable {
       traced.thickness.value = screenSpace.reflections.thickness;
       // One ray per pixel sparkles. It is gathered over frames, following what is mirrored, and over neighbours whose surface is alike.
       const distances = traced.getHitDistanceNode() as unknown as TextureNode, finish = (at: V2): V2 => vec2(metalOf((motion.sample(at) as unknown as V4).w as unknown as F), (surface.sample(at) as unknown as V4).w) as unknown as V2;
+      freeCopies(surface.value, this.context.renderer);
       const gathered = this.resting(this.own(scope, temporalReproject(traced.getTextureNode() as unknown as V4, depth, surface, motion, camera, { mode: 'specular', hitDistance: distances, normalDecode: (value) => value.xyz as unknown as V3 })), seenTruly);
       const settled = this.resting(this.own(scope, recurrentDenoise((gathered as unknown as { getTextureNode(): TextureNode }).getTextureNode() as unknown as V4, camera, {
         depth: depth as unknown as V4, normal: surface as unknown as V4, metalRoughness: Object.assign(finish(uv() as unknown as V2), { sample: finish }), raw: traced as unknown as V4, hitDistance: distances, mode: 'specular',
       })), seenTruly);
       gathered.setHistoryTexture(settled);
-      // three.js lets go of neither: the depth of the frame before, and its copy of that frame's surfaces.
+      // Nor does three.js let go of the depth of the frame before.
       const { _textures: textures } = this.context.renderer as unknown as { _textures: { _destroyTexture(texture: Texture): void } };
-      scope.defer(() => { for (const left of [before.getPreviousTexture('depth'), (gathered as unknown as { _previousNormalTexture: Texture })._previousNormalTexture]) textures._destroyTexture(left); });
+      scope.defer(() => textures._destroyTexture(before.getPreviousTexture('depth')));
       // Only gloss, and only where most rays found something: brushed steel smears its surroundings until the room's probe says it as well, without the clouds that scattered hits leave.
       const here = vec2(metalOf(read(motion, camera).w as unknown as F), read(surface, camera).w).toVar(), found = read(settled.getTextureNode(), camera).toVar() as unknown as V4;
       shading.indirectSpecular = found.mul(smoothstep(0.3, 0.2, here.y)).mul(smoothstep(0.35, 0.85, found.w)).mul(trueLight);

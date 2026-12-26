@@ -92,8 +92,9 @@ h3 { font-size: 1.12rem; line-height: 1.28; font-weight: 600; letter-spacing: -.
 /* Standing still, the strip shows as many whole sentences as fit on its one line. Where motion is welcome they all pass by. */
 @media (prefers-reduced-motion: no-preference) {
   .js .ticker-track { display: flex; width: max-content; animation: ticker 80s linear infinite; }
-  .js .ticker-run { display: flex; flex-wrap: nowrap; gap: 0; padding: 0; }
-  .js .ticker-run li { padding-inline: 22px; }
+  /* The bar moves on by one run and begins again: a run shorter than a wide screen would leave a gap behind it. */
+  .js .ticker-run { display: flex; flex-wrap: nowrap; gap: 0; padding: 0; min-width: 100vw; }
+  .js .ticker-run li { flex: 1 0 auto; padding-inline: 22px; text-align: center; }
   .js .ticker-run li::after { content: '/'; position: absolute; right: -3px; opacity: .6; }
   .js .ticker[data-paused] .ticker-track, .js .ticker:hover .ticker-track, .js .ticker:focus-within .ticker-track { animation-play-state: paused; }
   .js .ticker-pause { position: absolute; right: 0; top: 0; width: 56px; height: 44px; display: grid; place-items: center; border: 0; color: inherit; background: linear-gradient(90deg, transparent, #7f6128 26%); }

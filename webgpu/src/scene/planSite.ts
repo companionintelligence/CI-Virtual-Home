@@ -31,7 +31,7 @@ export function planSite(source: unknown, options: PlanOptions, sown?: (sown: So
 export function answered(make: () => Planned): PlanAnswer {
   try { return { ok: true, ...steadily(make) }; } catch (error) {
     const problems = error instanceof HomeSpecError ? [...error.problems] : [];
-    return { ok: false, missing: false, message: problems.length > 0 ? 'This home cannot be built as it is described.' : error instanceof Error ? error.message : String(error), problems };
+    return { ok: false, missing: false, message: problems.length > 0 ? 'It cannot be built as it is described.' : error instanceof Error ? error.message : String(error), problems };
   }
 }
 

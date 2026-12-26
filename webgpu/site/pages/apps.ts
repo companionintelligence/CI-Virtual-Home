@@ -1,6 +1,5 @@
 // Every app story in one searchable list.
 import { compareLabel, hubAlternatives } from '../../../assets/story/uncloud.ts';
-import { HERO_ALT } from '../../../scripts/portal-pages.mts';
 import { html, raw } from '../html.ts';
 import type { Html } from '../html.ts';
 import { at } from '../context.ts';
@@ -13,6 +12,7 @@ import { homes } from '../data/homes.ts';
 import { houseOf } from '../data/houses.ts';
 import { COMPANY, links } from '../data/links.ts';
 import { strip } from '../data/pairs.ts';
+import { PREVIEW } from '../data/pictures.ts';
 import { OFFICES_PUBLIC } from '../data/status.ts';
 import { shotsOf } from '../components/cards.ts';
 import { icon } from '../components/icons.ts';
@@ -30,7 +30,7 @@ export const ordered: readonly AppStory[] = [...appStories].sort((a, b) => place
 const houses = (ctx: Ctx): Html => html`<style>${raw(homes.flatMap(h => { const own = houseOf(h.id); return own ? [`[data-place=${h.id}]>.story-place::before{background-image:url(${at(ctx, own.src)})}`] : []; }).join(''))}</style>`;
 
 export function appsPage(ctx: Ctx): Page {
-  const name = 'Find an app story', title = `${name} · ${COMPANY}`, preview = { src: 'portal/hero.jpg', alt: HERO_ALT };
+  const name = 'Find an app story', title = `${name} · ${COMPANY}`;
   const description = 'Compare Hub apps with familiar cloud services. Try an example in a 3D room and check costs and privacy before you install.';
   const body = html`<section class="list-hero apps-hero" aria-labelledby="apps-title"><div class="wrap">${appsAround(ctx)}
   <p class="eyebrow">Companion Hub store</p><h1 class="display" id="apps-title">${name}</h1>
@@ -57,10 +57,10 @@ ${toolsBand(ctx)}
 ${closing({ body: 'Keep the apps you like. Run them on a computer you own.' })}
 ${storyDialog()}`;
   return {
-    path: 'apps', title, description, place: 'apps', preview, body, styles: ['site/styles/list.css'], scripts: ['site/client/apps.ts'], ld: pageLd('apps', title, description, preview.src, name),
-    fine: ['fictional-family', 'fictional-company'],
-    footNote: html`<p>Fictional families and companies. Real software. Each example shows a scripted task. Features can differ from the services named.</p>
-      <p>Prices and privacy labels come from the <a href="${links.store}">Companion Hub store</a>, checked ${checkedOn}. ${costNote} Some apps use external providers. Review the listing and your settings before you use real data.</p>
+    path: 'apps', title, description, place: 'apps', preview: PREVIEW, body, styles: ['site/styles/list.css'], scripts: ['site/client/apps.ts'], ld: pageLd('apps', title, description, PREVIEW.src, name),
+    fine: ['fictional-family', 'fictional-company', 'internet-steps'],
+    footNote: html`<p>An app’s features can differ from those of the services named beside it.</p>
+      <p>Prices and privacy labels come from the <a href="${links.store}">Companion Hub store</a>, checked ${checkedOn}. Some apps use external providers. Review the listing and your settings before you use real data.</p>
       <p><a href="${at(ctx, 'app-links.tsv')}" download>Download all story and store links (TSV)</a></p>`,
   };
 }

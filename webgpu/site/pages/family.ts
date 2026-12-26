@@ -85,7 +85,7 @@ function runs(ctx: Ctx, f: Family): Html {
     const note = [others.length > 0 && `Alternative to ${either(others)}`, makerNote(id)].filter(Boolean).join('. ');
     return html`<li>${appLink(ctx, id, appName(id), 'swap-app', true)}${note && html`<p>${note}</p>`}${l && html`<details class="more"><summary>Privacy label${icon('down')}</summary><p>${privacyLabel(l).replace('diagnostics', 'app performance and error data')}</p></details>`}</li>`;
   })}</ul><p class="small">Companion Hub lists these apps at no charge. ${costNote} Listings checked ${checkedOn}.</p>
-  <p class="small">${disclosure('third-party-apps')} A logo belongs to its project. It shows which app is named beside it.</p>`);
+  <p class="small" data-fine="names-owners">${disclosure('names-owners')}</p>`);
 }
 
 export function familyPage(ctx: Ctx, h: Home): Page {
@@ -121,7 +121,7 @@ ${pager(ctx, [{ rel: 'prev', href: `family/${before.family.slug}`, title: before
   return {
     path: `family/${f.slug}`, title, description, place: 'homes', preview, body, styles: ['site/styles/place.css', 'site/styles/toy.css'], scripts: ['site/client/family.ts', 'site/client/lift.ts', ...(o ? ['site/client/toy.ts'] : [])],
     hero: [o ? { picture: firstOf(o), sizes: toySizes(o) } : { picture: wide, sizes: SIZES }], ld: pageLd(`family/${f.slug}`, title, description, preview.src, f.label),
-    first: forward({ home: h.id, family: f.slug }, ['t', 'shot', 'tod', 'play', 'beat', 'member']), fine: ['fictional-family', ...(f.narrated ? ['synthetic-voice'] : []), 'names-owners'],
+    first: forward({ home: h.id, family: f.slug }, ['t', 'shot', 'tod', 'play', 'beat', 'member']), fine: ['fictional-family', ...(f.narrated ? ['synthetic-voice'] : [])],
     footNote: html`<p>The home is <a href="${at(ctx, `homes/${h.id}`)}" data-campaign>${h.name}</a>. The families on this site are made up. They are not customers.</p>`,
   };
 }

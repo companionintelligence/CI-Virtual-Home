@@ -74,7 +74,7 @@ export const hubBand = (ctx: Ctx): Html => html`<section class="section hub" id=
 export const memoryBand = (ctx: Ctx): Html => {
   const picture = appMedia('ci-memory')?.shot;
   return html`<section class="section memory" id="memory" aria-labelledby="memory-title"><div class="wrap split">
-  <div class="split-copy">${wordmark(ctx, 'memory')}<h2 class="title" id="memory-title">The context stays with the family</h2>
+  <div class="split-copy">${wordmark(ctx, 'memory')}<h2 class="title" id="memory-title">The context stays with you</h2>
     <p class="lede">${claim('memory-file')}</p>
     ${points([claim('memory-graph'), claim('memory-optin'), claim('memory-agents')])}
     <p class="actions">${button(links.memory, 'See Companion Memory')}</p></div>
@@ -117,7 +117,7 @@ const TOOLS: Tool[] = [
   { id: 'stick', name: 'Server on a stick', text: 'An installer that puts Companion Hub and local AI models on a PC you already own.', href: links.stick, action: 'See the stick', image: 'stick.webp', width: 900, height: 675, alt: 'A yellow USB drive labelled Companion OS Installer' },
 ];
 export const toolsBand = (ctx: Ctx): Html => html`<section class="section tools-band" id="tools" aria-labelledby="tools-title"><div class="wrap">
-  <header class="head"><div><p class="eyebrow">Around the Core</p><h2 class="title" id="tools-title">More ways to bring your world home</h2></div>
+  <header class="head"><div><p class="eyebrow">Around the Core</p><h2 class="title" id="tools-title">More ways to bring your world in</h2></div>
     <div class="head-side"><p class="lede">Companion Memory fills from what you bring in: supported importers, browser extensions, your own exports, or Companion Capture, a desktop app that is still pre-release. Two phone apps cover the places around you.</p></div></header>
   <ul class="tools">${TOOLS.map(t => html`<li class="tool tool-${t.id}"><img src="${at(ctx, `brand/${t.image}`)}" alt="${t.alt}" width="${t.width}" height="${t.height}" loading="lazy" decoding="async">
     <div><h3>${t.name}</h3><p>${t.text}</p>${t.simulated && html`<p class="small">The picture is a simulation of the app.</p>`}${button(t.href, t.action, { look: 'link' })}</div></li>`)}</ul>
@@ -135,7 +135,7 @@ export const startBand = (): Html => html`<section class="section start" id="sta
   </ol>
 </div></section>`;
 
-export const RUNS_HUB = 'Companion Hub is where you install apps on the Core. Pick one in the Companion Hub store and Hub sets it up. Installing apps uses the internet.';
+export const RUNS_HUB = 'Companion Hub is where you install apps on the Core. Pick one in the Companion Hub store and Hub sets it up.';
 export const RUNS_ACCOUNT = 'Your Companion account pairs your devices with the Hub and lists them. The apps and their files stay on the Core.';
 /** How the Core starts and what each piece does, as the family pages have always told it. */
 export const firstRun = (ctx: Ctx): Html => html`<section class="section firstrun" id="runs" aria-labelledby="runs-title"><div class="wrap">

@@ -65,7 +65,7 @@ export function planHome(spec: HomeSpec, texelsPerMetre: number = OCCLUSION_DEFA
     min: [Math.min(...covered.map((r) => r.x)), Math.min(-1.2, ...spec.beds.map((o) => o.y - o.drop)), Math.min(...covered.map((r) => r.z))],
     max: [Math.max(...covered.map(right)), Math.max(...spec.roofs.map((r) => ceiling + 0.02 + r.raise + r.thickness)), Math.max(...covered.map(bottom))],
   };
-  const storeys = [{ name: 'Ground floor', levels: [0], floor: 0, ceiling, outline: spec.rooms.map((r) => r.rect) }];
+  const storeys = [{ name: 'Ground floor', levels: [0], names: ['Ground floor'], floor: 0, ceiling, outline: spec.rooms.map((r) => r.rect) }];
   return {
     id: spec.id, name: spec.name, seed: spec.seed, ...packBatches(b, rooms, { texelsPerMetre, poolZones: water ? [water.zone] : [], luminaires: h.luminaires, storeys, lot: ground.plot }), storeys, rooms, openings: h.openings, luminaires: h.luminaires, glazing: h.glazing,
     colliders: b.colliders, occluders: b.occluders, walkable: h.walkable, waters: water ? [water] : [], plants: h.plants, grass: h.grass, ground, items: h.items, anchors: [], ...(models.length > 0 && { models }), bounds, viewpoint: spec.viewpoint, views: spec.views, ...(spec.landings && { landings: spec.landings }),

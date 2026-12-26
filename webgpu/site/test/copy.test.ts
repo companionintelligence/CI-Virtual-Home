@@ -64,6 +64,23 @@ describe('the fine print each kind of page owes', () => {
       for (const surface of ['family-fold', 'family-start', 'family-footer'] as const) owes(`family/${f.slug}`, surface, facts);
     }
   });
+  test('and says it once: no line of the small print has a twin beside it', () => {
+    for (const [route, page] of pages) {
+      const foot = page.slice(page.indexOf('<div class="foot-fine">')), printed = markedWith(foot, 'data-fine').map(([id]) => id), sentences = (wordsOf(foot).match(/[^.]+\./g) ?? []).filter(s => s.trim().split(' ').length > 4);
+      expect(new Set(printed).size, route).toBe(printed.length);
+      expect(new Set(sentences).size, route).toBe(sentences.length);
+      // A family's page owes both lines about names. The one about comparisons stands under its comparisons.
+      expect(printed, route).not.toContain('names-owners');
+      expect(markedWith(page, 'data-fine').filter(([id]) => id === 'names-owners'), route).toHaveLength(route.startsWith('family/') ? 1 : 0);
+    }
+  });
+  test('a page that says everything stays local says what uses the internet, once', () => {
+    // The note of the claim hub-what in claims.json asks for the two together.
+    for (const [route, page] of pages) {
+      const words = wordsOf(page);
+      expect(words.split(disclosure('internet-steps')).length - 1, route).toBe(words.includes(claim('hub-what')) ? 1 : 0);
+    }
+  });
   test('a page says a voice is synthetic when there is one to hear, and only then', () => {
     const speaking = new Set(homes.filter(h => h.family.narrated).map(h => `family/${h.family.slug}`));
     for (const [route, page] of pages) expect(page.includes('data-fine="synthetic-voice"'), route).toBe(page.includes('data-film') || speaking.has(route));
@@ -178,10 +195,11 @@ describe('what a page never says', () => {
   test('the stories written for the apps keep the rules that are always on', () => {
     for (const s of appStories.filter(s => !s.film)) for (const text of [s.hook, s.action, s.outcome, s.tip]) expect(errorBans.filter(ban => ban.test(text)).map(String), `${s.id}: ${text}`).toEqual([]);
   });
-  test('a screenshot keeps the caption it came with, except that an office is no family', () => {
+  test('a screenshot keeps the caption it came with, except that it speaks of whom the page shows', () => {
+    const both = 'a family or company on this site.', whose: Record<string, string> = { '': both, apps: both, 404: both, workplace: 'this company.' };
     const captions = new Set([...Object.values(media.apps).flatMap(a => a.shot?.caption ?? []), ...media.ci.hub.map(s => s.caption), ...media.ci.portal.map(s => s.caption)]);
     let shown = 0;
-    for (const [route, page] of pages) for (const [, figure] of page.matchAll(/<figure class="shot">([\s\S]*?)<\/figure>/g)) { shown++; expect([...captions].some(c => wordsOf(figure).endsWith(route === 'workplace' ? c.replace('this family.', 'this company.') : c)), `${route}: ${wordsOf(figure)}`).toBe(true); }
+    for (const [route, page] of pages) for (const [, figure] of page.matchAll(/<figure class="shot">([\s\S]*?)<\/figure>/g)) { shown++; expect([...captions].some(c => wordsOf(figure).endsWith(c.replace('this family.', whose[route] ?? 'this family.'))), `${route}: ${wordsOf(figure)}`).toBe(true); }
     expect(shown).toBeGreaterThan(100);
   });
   test('the offices go by the name of the place, never a company’s', () => {

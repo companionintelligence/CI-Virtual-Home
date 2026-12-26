@@ -195,10 +195,26 @@ describe('from where an opened home is looked at', () => {
 });
 
 describe('the names of the floors', () => {
-  it('counts from the ground, and says when one lies under it', () => {
-    expect(floorNames([{ floor: 0 }]).map((f) => f.name)).toEqual(['First floor']);
-    expect(floorNames([{ floor: -2.8 }, { floor: 0.2 }, { floor: 3.2 }]).map((f) => f.name)).toEqual(['Basement', 'First floor', 'Second floor']);
-    for (const id of ids) { const names = floorNames(plan(id).storeys); expect(new Set(names.map((f) => f.name)).size, id).toBe(names.length); if (names.length > 2) for (const f of names) expect(f.short.length).toBeLessThanOrEqual(8); }
+  const called = (storeys: Parameters<typeof floorNames>[0], key: 'name' | 'short' = 'name'): string[] => floorNames(storeys).map((f) => f[key]);
+
+  it('come from the plan, and no two floors of a home have the same', () => {
+    expect(called([{ name: 'GROUND  FLOOR plan', floor: 0 }, { name: 'Loft', floor: 3 }, { name: 'loft', floor: 6 }])).toEqual(['Ground floor', 'Loft', 'Loft 2']);
+    for (const id of ids) for (const key of ['name', 'short'] as const) expect(new Set(called(plan(id).storeys, key)).size, id).toBe(plan(id).storeys.length);
+  });
+  it('are counted from the ground where the plan has none, and say when a floor lies under it', () => {
+    expect(called([{ floor: 0 }])).toEqual(['First floor']);
+    expect(called([{ floor: -2.8 }, { name: ' ', floor: 0.2 }, { floor: 3.2 }])).toEqual(['Basement', 'First floor', 'Second floor']);
+    // Over a ground floor lies the first.
+    expect(called([{ floor: -2.8 }, { name: 'Ground Floor', floor: 0 }, { floor: 3 }, { floor: 6 }])).toEqual(['Basement', 'Ground floor', 'First floor', 'Second floor']);
+  });
+  it('are written out, unless more than three stand side by side', () => {
+    expect(called(plan('aurora').storeys, 'short')).toEqual(['Ground floor', 'Upper floor', 'Roof pavilions']);
+    expect(called(plan('mirage').storeys, 'short')).toEqual(['Street', 'Main', 'Bedroom', 'Clerestory']);
+    // Two of its four storeys are the home, but all four are in the row.
+    expect(called(plan('walkup-duplex').storeys, 'short')).toEqual(['Ground', 'Gallery', 'Bedroom', 'Top']);
+    expect(called(['Podium ground floor', 'Floor two', 'Floor three', 'Roof'].map((name, i) => ({ name, floor: i * 3 })), 'short')).toEqual(['Ground', 'Two', 'Three', 'Roof']);
+    expect(called(['Floor of bedrooms', 'Floor of guests', 'Floor', 'Attic floor'].map((name, i) => ({ name, floor: i * 3 })), 'short')).toEqual(['Bedrooms', 'Guests', 'Floor', 'Attic']);
+    expect(called(['East floor', 'East level', 'West floor', 'West level'].map((name, i) => ({ name, floor: i * 3 })), 'short')).toEqual(['1', '2', '3', '4']);
   });
 });
 

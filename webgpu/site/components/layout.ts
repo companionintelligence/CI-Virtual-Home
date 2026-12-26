@@ -31,10 +31,13 @@ export interface Page {
   /** Where this page's own facts come from. */ footNote?: Part;
 }
 
+/** Whom a page shows, by the labels it owes: families, companies, or both. Its gold bar, its captions and its footer speak of them. */
+const shows = (page: Page): { families: boolean; companies: boolean } => ({ families: !!page.fine?.includes('fictional-family'), companies: !!page.fine?.includes('fictional-company') });
+
 /** The phrases the gold bar carries: approved lines only, in the words of claims.json. */
-const TICKER = [count, claim('hub-count'), claim('local-by-default'), claim('memory-optin'), SIGNOFF];
-const ticker = (place: Place): Html => {
-  const all = [disclosure(place === 'offices' ? 'fictional-company' : 'fictional-family'), ...TICKER];
+const TICKER = [claim('hub-count'), claim('local-by-default'), claim('memory-optin'), SIGNOFF];
+const ticker = (page: Page): Html => {
+  const { families, companies } = shows(page), all = [families && disclosure('fictional-family'), companies && disclosure('fictional-company'), families && count, ...TICKER].filter(Boolean);
   const run = (hidden: boolean): Html => html`<ul class="ticker-run"${hidden && raw(' aria-hidden="true"')}>${all.map(t => html`<li>${t}</li>`)}</ul>`;
   return html`<div class="ticker" role="region" aria-label="In short"><div class="ticker-track">${run(false)}${run(true)}</div>
   <button class="ticker-pause needs-js" type="button" data-ticker aria-pressed="false" aria-label="Pause the moving text">${icon('pause')}${icon('play')}</button></div>`;
@@ -67,7 +70,15 @@ const ALWAYS = ['scripted-scenes', 'stylised-art'];
 const NAMES = ['launch-not-offer', 'apps-availability', 'third-party-apps', 'attribution-agents', 'names-logos-owners'];
 const fine = (ids: readonly string[]): Html => html`${ids.map(id => html`<p data-fine="${id}">${disclosure(id)}</p>`)}`;
 
+/** The caption of a real screenshot is written for a family's page. */
+const CAPTION = 'Not a recording of this family.';
+const captioned = (page: Page): string => {
+  const { families, companies } = shows(page);
+  return companies ? page.body.text.replaceAll(CAPTION, families ? 'Not a recording of a family or company on this site.' : 'Not a recording of this company.') : page.body.text;
+};
+
 function footer(ctx: Ctx, page: Page): Html {
+  const { families, companies } = shows(page);
   const column = (title: string, items: [string, string][]): Html => html`<nav class="foot-col" aria-label="${title}"><h2>${title}</h2><ul>${items.map(([label, href]) =>
     html`<li><a href="${href}"${!/^https?:/.test(href) && raw(' data-campaign')}>${label}</a></li>`)}</ul></nav>`;
   return html`<footer class="foot"><div class="wrap">
@@ -83,7 +94,7 @@ function footer(ctx: Ctx, page: Page): Html {
       <ul>${homes.map(h => html`<li>${house(ctx, h)}<a href="${at(ctx, `homes/${h.id}`)}" data-campaign>${h.name}</a><a href="${at(ctx, `family/${h.family.slug}`)}" data-campaign>${h.family.label}</a></li>`)}
       ${OFFICES_PUBLIC && offices.map(o => html`<li><a href="${at(ctx, `workplace?space=${o.id}`)}" data-campaign>${o.name}</a></li>`)}</ul></details>
     <div class="foot-fine">
-      <div><h2>In the 3D homes</h2>${fine(SCENES.filter(id => ALWAYS.includes(id) || page.fine?.includes(id)))}</div>
+      <div><h2>In the 3D ${[families && 'homes', companies && 'offices'].filter(Boolean).join(' and ')}</h2>${fine(SCENES.filter(id => ALWAYS.includes(id) || page.fine?.includes(id)))}</div>
       <div><h2>Products and names</h2>${fine([...NAMES, ...(page.fine ?? []).filter(id => !SCENES.includes(id))])}</div>
       ${page.footNote && html`<div><h2>This page</h2>${page.footNote}</div>`}
     </div>
@@ -126,7 +137,7 @@ export function document(ctx: Ctx, page: Page): string {
   const scripts = ['site/client/site.ts', ...(page.scripts ?? [])];
   const preload = (page.hero ?? []).map(h => html`<link rel="preload" as="image" href="${at(ctx, h.picture.src)}"${h.picture.set.length > 1 &&
     html` imagesrcset="${h.picture.set.map(s => `${at(ctx, s.src)} ${s.width}w`).join(', ')}" imagesizes="${h.sizes}"`}${h.media && html` media="${h.media}"`} fetchpriority="high">\n`);
-  const main = `${ticker(page.place)}\n${header(ctx, page.place)}\n<main id="main" tabindex="-1">\n${page.body}\n</main>\n${footer(ctx, page)}`;
+  const main = `${ticker(page)}\n${header(ctx, page.place)}\n<main id="main" tabindex="-1">\n${captioned(page)}\n</main>\n${footer(ctx, page)}`;
   return `<!doctype html>
 <html lang="en">
 <head>

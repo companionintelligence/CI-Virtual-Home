@@ -8,7 +8,8 @@ What to check before a release, and how to bring your own homes and models. All 
 - [ ] `tour?home=aurora&renderer=webgl` draws the same picture with WebGL 2, at tier 1 unless you ask for another (`&q=0`, `1` or `2`). Browsers without WebGPU get this by themselves.
 - [ ] A headset browser that cannot present WebGPU starts on WebGL 2 at once.
 - [ ] With both turned off, the page says so and links to the written story. It never stays on an endless loader.
-- [ ] When the graphics device is taken away, the picture is replaced by a card with a button to try again.
+- [ ] When the graphics device is taken away, also while a home is still loading, the picture is replaced by a card with a button to try again. The card stays until the button is pressed.
+- [ ] At tier 2, dragging the edge of the window back and forth, turning the screen and full screen leave no textures behind: `GPUDevice.createTexture` and `GPUTexture.destroy` are called equally often.
 - [ ] `node scripts/check-leaks.mjs` and `node scripts/check-leaks.mjs --webgl` end without a complaint.
 
 ## 2. Headsets
@@ -33,7 +34,8 @@ What to check before a release, and how to bring your own homes and models. All 
 - [ ] The page has one heading at every moment: while it loads, with a home on show, and on the card that says what went wrong. Listen to it once with a screen reader.
 - [ ] The full screen button (under More on a phone) and F fill the screen and give it back. When Escape ends it, the button changes back. Photo, a tour and a phone held sideways go on working.
 - [ ] Where the browser has no full screen, as on an iPhone or inside another page that does not allow it, the button and the key are not there.
-- [ ] N opens the next home and P the one before, and full screen stays on. In a text field and in Photo they do nothing.
+- [ ] N opens the next home and P the one before, and full screen stays on. In a text field, in Photo and while a dialog is open they do nothing.
+- [ ] With the keyboard alone: whatever is closed gives the focus back to the button that opened it, and a card of the tour takes the focus to its heading.
 - [ ] "About this home" has links to the privacy notice and the terms.
 - [ ] `tour?spec=https://example.com/home.json` ends on a card that says what a link may open, and nothing is asked of that address.
 - [ ] An old link such as `tour?mode=view&house=aurora&shot=hero&t=0.4&lighting=dusk&planner=v2` opens Aurora Villa. The address then says `tour?home=aurora&family=halvorsen`, and so does the link to share.
@@ -50,7 +52,7 @@ A home is a JSON file. Two formats work, and the page tells them apart:
 
 Open one in any of these ways:
 
-- `tour?spec=<address>`, for example `tour?spec=samples/garden-studio.json&view=dollhouse&tod=17.8`. The file and the models it names must be on the same site as the page. Every other address is refused, also one that the site redirects to, because what a link opens is shown under the site's name.
+- `tour?spec=<address>`, for example `tour?spec=samples/garden-studio.json&view=dollhouse&tod=17.8`. The file, the models it names and the files that those are made of must be on the same site as the page. Every other address is refused, and so is one that the site answers with a redirect, because what a link opens is shown under the site's name. A home that you drop or paste may name models anywhere on the web.
 - Drop the file on the page, or choose it under "About this home".
 - Copy the JSON text and paste it into the page.
 

@@ -14,7 +14,7 @@ import type { PlanRequest, Planned } from '../scene/planPlace';
 import { Marks } from '../ui/Marks';
 import { PRESETS, StudioHUD, type HudWay } from '../ui/StudioHUD';
 import { h } from '../ui/dom';
-import { ownRooms, storeys } from '../ui/words';
+import { ownRooms, storeys, type What } from '../ui/words';
 import type { PanelContent } from '../xr/panelLayout';
 import { addressOf, linkTo, readAddress, type Address, type Here } from './address';
 import { Cover, readPosters, type Way } from './Cover';
@@ -59,7 +59,11 @@ export class App implements Disposable {
   private next: Place | null = null;
   private turn = 0;
   /** A home is on its way. The address names it already, with the story it was opened for. */
-  private coming = false;
+  private coming = true;
+  /** The graphics device was taken back. Only the page opened anew can draw again. */
+  private lost = false;
+  /** What the address asks of a story that did not come. It stays there, so that the page opened anew asks for it again. */
+  private missed: Address | null = null;
   /** Light worked out beforehand that is on its way, or waits for a quiet moment. */
   private sent: AbortController | null = null;
   private beat: string | null = null;
@@ -72,8 +76,8 @@ export class App implements Disposable {
   static async open(stage: Stage): Promise<App> {
     const address = readAddress(location.search), planner = new HomePlanner(), nursery = new Nursery(), cover = new Cover(stage.cover, readPosters());
     document.documentElement.classList.toggle('embed', address.embed);
-    const id = address.office ?? address.home;
-    cover.show(id ?? (address.family ? null : 'coastal-hillside'), id || address.family || address.spec ? null : COASTAL);
+    const id = address.office ?? address.home, what = address.office ? 'office' : cover.whatOf(id);
+    cover.show(id ?? (address.family ? null : 'coastal-hillside'), id || address.family || address.spec ? null : COASTAL, what);
     planner.warm();
     nursery.warm();
     // The stories do not hold up a home, and a home does not need them.
@@ -88,11 +92,11 @@ export class App implements Disposable {
       planner.dispose();
       nursery.dispose();
       tell('tour:failed');
-      cover.fail('This home cannot be shown in 3D here', 'The page needs WebGPU or WebGL 2, which this browser does not offer or has turned off. The home and its story can also be read.', waysFor(cover, id));
+      cover.fail(`This ${what} cannot be shown in 3D here`, `The page needs WebGPU or WebGL 2, which this browser does not offer or has turned off. The ${what} and its ${what === 'office' ? 'stories' : 'story'} can also be read.`, waysFor(cover, id, what));
       throw error;
     }
     app.stories = await stories;
-    await app.follow(address);
+    if (!app.lost) await app.follow(address);
     return app;
   }
 
@@ -102,7 +106,17 @@ export class App implements Disposable {
     this.planner = this.scope.own(planner);
     this.nursery = this.scope.own(nursery);
     this.views = this.scope.own(new Views(session, { stray: (inside) => this.tour?.stray(inside), refused: () => this.hud?.say('This room is too full to stand in.') }));
-    this.scope.defer(engine.onError(() => { this.tour?.dispose(); this.tour = null; tell('tour:failed'); this.cover.fail('The picture stopped', 'The graphics device was taken back, which can happen when it is busy elsewhere.', waysFor(cover, this.id), { retry: () => location.reload() }); }));
+    this.scope.defer(engine.onError(() => {
+      // A home that is on its way stops there, or it would take the card away and leave an empty picture.
+      this.lost = true;
+      this.turn++;
+      this.sent?.abort();
+      this.tour?.dispose();
+      this.tour = null;
+      tell('tour:failed');
+      const { office, home } = readAddress(location.search);
+      cover.fail('The picture stopped', 'The graphics device was taken back, which can happen when it is busy elsewhere.', waysFor(cover, office ?? home ?? this.id), { retry: () => location.reload() });
+    }));
     engine.start();
     if (readAddress(location.search).embed) { this.watchView(); return; }
     const marks = this.marks = this.scope.own(new Marks({
@@ -113,7 +127,7 @@ export class App implements Disposable {
       parent: stage.ui, engine, session, views: this.views, tone: 'agx', goToRoom: (room) => void this.views.enter(room), share: () => void this.share(), openFiles: (list) => void files.open(list), tour: () => this.tell(),
     }));
     cover.over(hud);
-    const files = this.scope.own(new FileDrop(stage.ui, (text, others) => void this.build(text, null, others), (message) => { if (cover.failed) cover.fail('This file cannot be opened', message, HOME_WAYS); else hud.say(message); }));
+    const files = this.scope.own(new FileDrop(stage.ui, (text, others) => void this.build(text, null, others), (message) => { if (cover.failed) cover.fail('This file cannot be opened', message, HOME_WAYS); else if (cover.up) this.explain('This file cannot be opened', message); else hud.say(message); }));
     this.headset = this.scope.own(new Headset({
       engine, session, hud, panel: () => this.panel(), press: (id) => this.press(id), changed: (on) => { marks.refit(); if (on) this.tour?.again(); },
       restart: () => { const url = new URL(addressOf(this.here(), location.href)); url.searchParams.set('renderer', 'webgl'); location.assign(url.href); },
@@ -158,7 +172,9 @@ export class App implements Disposable {
 
   /** Shows what an address asks for. */
   async follow(address: Address): Promise<void> {
+    if (this.lost) { location.reload(); return; }
     if (address.spec) {
+      this.coming = true;
       const turn = ++this.turn;
       let text: string;
       try { text = await fetchSpec(address.spec, location.href); } catch (error) {
@@ -177,39 +193,49 @@ export class App implements Disposable {
 
   /** Builds a home from the text of a file. What is on show stays there when the file has problems. */
   async build(text: string, from: string | null, files: ReadonlyMap<string, File> = new Map(), address: Address | null = null): Promise<void> {
-    const first = this.session.place === null;
+    if (this.lost) return;
+    const { cover, turn } = this;
     try {
       const source = readSpec(text), named = (source as { name?: unknown }).name, showing: Showing = { kind: 'own', source, name: typeof named === 'string' && named.trim() !== '' ? named.trim().slice(0, 80) : 'Your home', from, files };
       await this.load(showing, undefined, address);
       if (from === null && this.showing === showing) history.pushState(null, '', addressOf({}, location.href));
     } catch (error) {
-      if (error instanceof PlanCanceled) return;
       const problems = error instanceof PlanError ? error.problems.map(plainly) : [], message = error instanceof PlanError && problems.length > 0 ? 'Everything that has to change in its file:' : error instanceof Error ? error.message : String(error);
-      if (first) this.cover.fail('This home cannot be built', message, HOME_WAYS, { problems });
+      // The home that was on its way under the cover was dropped for this one, so nothing else takes the cover away. What is no home at all has dropped nothing.
+      if (cover.up && (cover.failed || turn !== this.turn)) cover.fail('This home cannot be built', message, HOME_WAYS, { problems });
       else this.explain('This home cannot be built', message, problems);
     }
   }
 
+  /** Puts a home, an office or a file in place of what is on show. Whatever goes wrong before it can be seen ends on a card. */
   private async load(showing: Showing, place: Place | undefined, address: Address | null): Promise<void> {
     this.coming = true;
-    const turn = ++this.turn, { cover, session } = this, id = 'id' in showing ? showing.id : null, own = showing.kind === 'own', name = own ? showing.name : showing.kind === 'coastal' ? COASTAL : place?.name ?? cover.nameOf(id!);
+    const turn = ++this.turn, { cover } = this;
+    try { await this.raise(showing, place, address, turn); } catch (error) {
+      if (turn !== this.turn || error instanceof PlanCanceled) return;
+      // Under the cover, the address goes on naming what was asked for.
+      if (showing.kind === 'own') { this.coming = cover.up; throw error; }
+      if (!cover.up) throw error;
+      tell('tour:failed');
+      const id = 'id' in showing ? showing.id : null, what = whatOf(showing), ways = waysFor(cover, id, what);
+      if (!(error instanceof MissingHome || (error instanceof PlanError && error.missing))) {
+        console.error(error);
+        cover.fail(`This ${what} could not be opened`, error instanceof Error ? error.message : String(error), ways, { retry: () => void this.load(showing, place, address) });
+      } else if (place) cover.fail(`This ${what} is not open in 3D`, 'What happens in it can be read on its own page.', ways);
+      else cover.fail(`There is no ${what} at this address`, `It may have moved. Every ${what} is listed on the ${what === 'office' ? 'offices' : 'front'} page.`, ways);
+    }
+  }
+
+  /** The work of it, up to the home on screen. It stops without a word when something else is asked for on the way. */
+  private async raise(showing: Showing, place: Place | undefined, address: Address | null, turn: number): Promise<void> {
+    const { cover, session } = this, id = 'id' in showing ? showing.id : null, own = showing.kind === 'own', what = whatOf(showing), name = own ? showing.name : showing.kind === 'coastal' ? COASTAL : place?.name ?? cover.nameOf(id!);
     // A file is checked before anything on show is taken away for it.
-    if (!own) { this.leave(); cover.show(id ?? 'coastal-hillside', name); cover.progress('Drawing the plan', 0.08); }
+    if (!own) { this.leave(); cover.show(id ?? 'coastal-hillside', name, what); cover.progress('Drawing the plan', 0.08); }
     const story = place && !readAddress(location.search).embed ? loadStory(place.story).catch(() => null) : Promise.resolve(null);
     const light = own ? null : this.sendForLight(id ?? 'coastal-hillside');
-    let planned: Planned;
-    try { planned = await this.planner.plan(await this.request(showing), (sown) => { this.nursery.order(needsOf(sown, session.features)); }); } catch (error) {
-      if (turn !== this.turn || error instanceof PlanCanceled) return;
-      if (own) { this.coming = false; throw error; }
-      tell('tour:failed');
-      const missing = error instanceof MissingHome || (error instanceof PlanError && error.missing), what = showing.kind === 'office' ? 'office' : 'home';
-      if (!missing) cover.fail(`This ${what} could not be opened`, error instanceof Error ? error.message : String(error), waysFor(cover, id), { retry: () => void this.load(showing, place, address) });
-      else if (place) cover.fail(`This ${what} is not open in 3D`, 'What happens in it can be read on its own page.', waysFor(cover, id));
-      else cover.fail(`There is no ${what} at this address`, 'It may have moved. Every home is listed on the front page.', waysFor(cover, id));
-      return;
-    }
+    const planned = await this.planner.plan(await this.request(showing), (sown) => { this.nursery.order(needsOf(sown, session.features)); });
     if (turn !== this.turn) return;
-    if (own) { this.leave(); cover.show(null, name); }
+    if (own) { this.leave(); cover.show(null, name, what); }
     this.showing = showing;
     if (address && address.time !== null) { this.chosen = true; session.setTime(address.time, false); } else if (!this.chosen && !own) session.setTime(id ? 'bright-midday' : 'golden-hour', false);
     cover.progress('Building the rooms', 0.24);
@@ -225,6 +251,7 @@ export class App implements Disposable {
     await session.show(planned, { light: lightOf(now, plan), models, view: apart ? { mode: 'floors' } : view, progress: (share) => { if (turn === this.turn) cover.progress(share < 0.36 ? 'Building the rooms' : 'Lighting the rooms', 0.24 + share * 0.76); } });
     const told = await story;
     if (turn !== this.turn) return;
+    this.missed = !own && !told && (place || !this.stories) && address && leadsOn(address) ? address : null;
     this.introduce(planned, name ?? plan.name, place, told, within ? null : address);
     this.coming = false;
     // What the controls leave free of the picture is known only now. The home goes there before anyone sees it.
@@ -241,6 +268,7 @@ export class App implements Disposable {
     tell('tour:ready');
     if (later) void this.brighten(later, plan, this.sent!.signal);
     const lifted = cover.lift();
+    this.tour?.greet();
     if (apart) void this.views.gather(TOGETHER, lifted);
     await lifted;
     if (turn === this.turn && own) this.review([...planned.problems.map(plainly), ...models?.problems ?? []], models?.note ?? null);
@@ -284,7 +312,7 @@ export class App implements Disposable {
     const next = this.next = stories ? placeAfter(stories, place?.id ?? null) : null, previous = stories?.places.find((p) => placeAfter(stories, p.id) === (place ?? next)), nextHref = next && this.wayTo(next);
     const way = (to: Place | null | undefined): HudWay | null => (to ? { name: to.name, href: this.wayTo(to), what: to.kind === 'office' ? 'office' : 'home' } : null);
     hud.setPlace({
-      name, line: story ? (story.kind === 'family' ? `Home of ${story.title.replace(/^The /, 'the ')}.` : story.tagline) : null, label: story?.label ?? null, next: way(next), previous: way(previous),
+      name, what: whatOf(this.showing), line: story ? (story.kind === 'family' ? `Home of ${story.title.replace(/^The /, 'the ')}.` : story.tagline) : null, label: story?.label ?? null, next: way(next), previous: way(previous),
       story: story && { href: story.page, label: story.kind === 'family' ? 'Read the family’s story' : 'About this office' }, small: story?.small ?? [], links: { ...LINKS, ...stories?.links },
     });
     hud.setHome(plan);
@@ -294,7 +322,7 @@ export class App implements Disposable {
       if (address && (address.family || address.office || from !== null)) this.tour.open(); else hud.setTour('Take the tour');
     } else {
       hud.setTour(null);
-      if (place && address?.family) hud.say('The narrated tour could not load. Here is the house tour instead.');
+      if (this.missed) hud.say('The tour could not be loaded. Look around, or reload the page to try again.');
     }
     const moments = this.tour?.moments ?? [];
     this.marks?.setHome(plan, moments, (story?.people ?? []).filter((p) => moments.some((m) => m.person === p.id)));
@@ -305,8 +333,7 @@ export class App implements Disposable {
   /** The dock's tour button. */
   private tell(): void {
     const { tour } = this;
-    if (!tour) return;
-    if (tour.director.state.phase === 'ready') { tour.open(); tour.present(); } else tour.resume();
+    if (tour?.director.state.phase === 'ready') tour.invite(); else tour?.resume();
   }
 
   private async request(showing: Showing): Promise<PlanRequest> {
@@ -324,7 +351,7 @@ export class App implements Disposable {
 
   private panel(): PanelContent {
     const { tour, session, next } = this, told = tour?.panel, plan = session.place?.plan, here = this.room(), level = plan?.rooms.find((r) => r.id === here)?.level;
-    const floors = plan ? storeys(plan.rooms, ownRooms(plan)) : [], floor = floors.find((f) => f.rooms.some((r) => plan!.rooms.find((p) => p.id === r.id)?.level === level)) ?? floors[0];
+    const floors = plan ? storeys(plan.rooms, ownRooms(plan), plan.storeys) : [], floor = floors.find((f) => f.rooms.some((r) => plan!.rooms.find((p) => p.id === r.id)?.level === level)) ?? floors[0];
     return {
       title: this.name,
       rows: [
@@ -355,9 +382,9 @@ export class App implements Disposable {
   // ---- the address ----
 
   private here(): Here {
-    const { showing, stories, tour, marks } = this, { time, view } = this.session, place = this.id && stories ? placeOf(stories, this.id) : undefined, beat = this.beat ?? tour?.offered ?? null;
+    const { showing, stories, tour, marks, missed } = this, { time, view } = this.session, place = this.id && stories ? placeOf(stories, this.id) : undefined, beat = this.beat ?? tour?.offered ?? null;
     return {
-      home: showing.kind === 'home' ? showing.id : null, office: showing.kind === 'office' ? showing.id : null, family: place?.kind === 'family' && tour ? place.story : null, beat,
+      home: showing.kind === 'home' ? showing.id : null, office: showing.kind === 'office' ? showing.id : null, family: place?.kind === 'family' && tour ? place.story : missed?.family ?? null, beat: beat ?? missed?.beat ?? null, member: missed?.member ?? null, app: missed?.app ?? null,
       time: this.chosen ? time : null, view: tour?.baring || this.views.gathering ? WHOLE : view, room: beat === null ? marks?.leading ?? this.began : null, spec: showing.kind === 'own' ? showing.from : null,
     };
   }
@@ -381,9 +408,9 @@ export class App implements Disposable {
     if (missing.length > 0) this.explain('Parts of this home are missing', 'The rest of it stands. This is what could not be built from its file:', missing);
   }
 
-  private explain(title: string, message: string, problems: readonly string[]): void {
+  private explain(title: string, message: string, problems: readonly string[] = []): void {
     const dialog = h('dialog', { class: 'glass problems', 'aria-labelledby': 'problems-title' }, h('h2', { id: 'problems-title' }, title), h('p', null, message), problems.length > 0 && h('ul', { class: 'cover-problems' }, ...problems.map((p) => h('li', null, p))),
-      h('form', { method: 'dialog' }, h('button', { class: 'btn primary', autofocus: true }, h('span', null, 'Back to the home'))));
+      h('form', { method: 'dialog' }, h('button', { class: 'btn primary', autofocus: true }, h('span', null, 'Close'))));
     dialog.addEventListener('close', () => dialog.remove());
     this.stage.ui.append(dialog);
     dialog.showModal();
@@ -411,9 +438,11 @@ class MissingHome extends Error {}
 export const LINKS = { site: 'https://ci.computer', core: 'https://ci.computer/core', download: 'https://ci.computer/download', docs: 'https://docs.ci.computer/docs/apps-available/first-party-apps', privacy: 'https://ci.computer/privacy-policy', terms: 'https://ci.computer/terms-of-service' };
 const HOME_WAYS: readonly Way[] = [{ href: 'tour', label: 'Open the coastal home' }, { href: './', label: 'All homes' }];
 
-function waysFor(cover: Cover, id: string | null): Way[] {
-  const story = id === null ? null : cover.storyOf(id), office = story?.startsWith('workplace') === true;
-  return [...(story ? [{ href: story, label: office ? 'About this office' : 'Read the family’s story' }] : []), ...(id !== null && !office && cover.nameOf(id) ? [{ href: `homes/${id}`, label: 'See the home’s page' }] : []), { href: './', label: 'All homes' }];
+const whatOf = ({ kind }: Showing): What => (kind === 'office' ? 'office' : 'home');
+
+function waysFor(cover: Cover, id: string | null, what = cover.whatOf(id)): Way[] {
+  const story = id === null ? null : cover.storyOf(id), office = what === 'office';
+  return [...(story ? [{ href: story, label: office ? 'About this office' : 'Read the family’s story' }] : office ? [{ href: 'workplace', label: 'All offices' }] : []), ...(id !== null && !office && cover.nameOf(id) ? [{ href: `homes/${id}`, label: 'See the home’s page' }] : []), { href: './', label: 'All homes' }];
 }
 
 /** The room an address leads to. One that the family does not live in is no place to go, and a stop of a story says more than a room. */

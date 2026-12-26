@@ -117,7 +117,8 @@ function load(): Home[] {
     const apartment = apartments.has(house.id);
     return {
       id: house.id, name: displayName(house), apartment, style: oneSpace(house.style ?? ''), short: shortStyle(house.style),
-      storeys: apartment && plan ? plan.levels.length : house.storeys ?? plan?.levels.length ?? 1,
+      // As many as the 3D home parts into. The house list counts every level, a landing two steps up and a sunken garage too.
+      storeys: apartment && plan ? plan.levels.length : indoors[house.id]?.storeys.length ?? house.storeys ?? 1,
       areaSqm: house.areaSqm ?? 0, rooms: plan ? plan.levels.reduce((n, l) => n + l.rooms.length, 0) : 0,
       plan, places, family,
       feature: shown && story && {

@@ -1,4 +1,4 @@
-import { HERO_ALT, SITE_TITLE } from '../../../scripts/portal-pages.mts';
+import { SITE_TITLE } from '../../../scripts/portal-pages.mts';
 import { stories as uncloud } from '../../../assets/story/uncloud.ts';
 import { html, raw } from '../html.ts';
 import type { Html } from '../html.ts';
@@ -16,7 +16,7 @@ import { above, apart } from '../data/opened.ts';
 import type { Place } from '../data/opened.ts';
 import { besides, categories, count, featured, kinds, pairs, proof, strip } from '../data/pairs.ts';
 import type { Pair } from '../data/pairs.ts';
-import { picture, render } from '../data/pictures.ts';
+import { PREVIEW, picture, render } from '../data/pictures.ts';
 import { OFFICES_PUBLIC } from '../data/status.ts';
 import { capital, numberWord } from '../data/words.ts';
 import { either } from '../text.ts';
@@ -143,7 +143,7 @@ const store = (ctx: Ctx): Html => section({
 
 const work = (ctx: Ctx): Html => section({
   id: 'offices', eyebrow: 'At work', title: `${capital(numberWord(offices.length))} offices, the same Core`, cls: 'offices-band',
-  lede: 'Small teams rent software too. Pick a desk and see how a team uses the same apps.', aside: fictional('fictional-company'),
+  lede: 'Small teams rent software too. Pick a desk and see how a team uses apps from the same store.', aside: fictional('fictional-company'),
 }, html`<ul class="offices rail">${offices.map((o) => {
   const [q] = questionsIn(o.id);
   return html`<li class="office"><div class="home-pic">${officePicture(ctx, o, '(max-width: 640px) 80vw, 24vw')}</div><h3><a class="cover" href="${officeAt(ctx, o)}" data-campaign>${o.name}</a></h3><p>${q.hook}</p>${pairLine(ctx, q.id, q.name, besides(q.id, q.alternatives))}</li>`;
@@ -153,7 +153,7 @@ export function frontPage(ctx: Ctx): Page {
   const title = SITE_TITLE, description = `${count} Walk through one in 3D, see the apps on its Companion Core, and what each app is an alternative to.`;
   const own = opened ? firstOf(opened) : picture(HERO.id, 'wide')!, tall = opened ? null : render(HERO.id, 'tall');
   return {
-    path: '', title, description, place: 'homes', preview: { src: 'portal/hero.jpg', alt: HERO_ALT },
+    path: '', title, description, place: 'homes', preview: PREVIEW,
     styles: ['site/styles/front.css', 'site/styles/toy.css'], scripts: ['site/client/front.ts', 'site/client/lift.ts', ...(opened ? ['site/client/toy.ts'] : [])],
     hero: tall ? [{ picture: tall, sizes: '100vw', media: '(max-width: 640px)' }, { picture: own, sizes: HERO_SIZES, media: '(min-width: 641px)' }] : [{ picture: own, sizes: HERO_SIZES }],
     ld: [{

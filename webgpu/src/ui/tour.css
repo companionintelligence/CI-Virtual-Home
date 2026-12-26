@@ -101,7 +101,10 @@ h3 { font-size: .78rem; font-weight: 700; color: var(--soft); }
 [data-tour='on'] .hud-dock, [data-tour='ready'] .hud-dock, [data-tour='ended'] .hud-dock { display: none; }
 
 /* Photo Mode: a frame, a shutter, and the print that comes out */
-[data-photo] :is(.hud-top, .hud-dock, .toy, .toy-open, .panel, .marks, .tour-bar, .tour-card) { display: none; }
+[data-photo] :is(.hud-mark, .hud-line, .hud-ways, .hud-dock, .toy, .toy-open, .panel, .marks, .tour-bar, .tour-card) { display: none; }
+/* What the home is called stays the heading of the page, for those who listen. */
+[data-photo] .hud-top { display: contents; }
+[data-photo] .hud-title { position: absolute; top: 0; left: 0; width: 1px; height: 1px; min-height: 0; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .finder { position: absolute; inset: 0; overflow: hidden; }
 .finder-view { position: absolute; inset: calc(var(--edge) + var(--safe-t)) calc(var(--edge) + var(--safe-r)) calc(var(--bar) + 2 * var(--edge) + var(--safe-b)) calc(var(--edge) + var(--safe-l)); }
 .finder-frame { position: absolute; box-shadow: 0 0 0 200vmax rgb(4 22 32 / .46); transition: left .32s cubic-bezier(.3, .9, .3, 1), top .32s cubic-bezier(.3, .9, .3, 1), width .32s cubic-bezier(.3, .9, .3, 1), height .32s cubic-bezier(.3, .9, .3, 1); }
@@ -156,7 +159,8 @@ h3 { font-size: .78rem; font-weight: 700; color: var(--soft); }
 .toy-row { display: flex; align-items: center; justify-content: center; min-height: 44px; margin-block: 4px 6px; }
 .toy-hint { font-size: .84rem; font-weight: 600; color: var(--soft); text-align: center; }
 .toy-floors { flex: 1; }
-.toy-floors button { flex: 1; min-height: 40px; padding: 0 4px; font-size: .8rem; }
+.toy-floors button { flex: 1 1 auto; min-width: 0; min-height: 40px; padding: 0 4px; font-size: .8rem; }
+.toy-floors span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 @media (pointer: coarse) { .toy-floors button { min-height: 44px; } }
 .toy-slicing { display: flex; align-items: center; gap: 6px; flex: 1; }
 .toy-slicing .btn { padding-inline: 12px; font-size: .84rem; }
@@ -481,6 +485,8 @@ dialog form { margin-top: 18px; }
   .marks-who { top: calc(2 * var(--edge) + var(--head, 48px) + var(--safe-t)); max-height: calc(100dvh - 3 * var(--edge) - var(--head, 48px) - var(--safe-t) - var(--safe-b)); overflow: hidden auto; }
   .marks-who .segment { flex-direction: column; }
   [data-tour='on'] .hud-title, [data-tour='ready'] .hud-title, [data-tour='ended'] .hud-title { visibility: hidden; }
+  /* Under a card there is no room for the name, but it stays the heading of the page. */
+  :is([data-tour='on'], [data-tour='ready'], [data-tour='ended'], [data-tour='moment']) .hud-name { visibility: visible; position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
 @media (max-height: 500px) and (orientation: landscape) and (max-width: 640px) { .card-actions .btn { font-size: .88rem; padding-inline: 6px; } .card-actions .btn .icon { display: none; } .toy { width: 54vw; } .toy-looks button { padding: 0 2px; font-size: .765rem; } }
 

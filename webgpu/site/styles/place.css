@@ -59,7 +59,7 @@
 /* A room of the drawing is a door for a mouse; its name below is one for everybody. */
 .plan-spot { position: absolute; border-radius: 1px; transition: background-color .15s; } @media (hover: hover) { .plan-spot:hover { background: rgb(10 99 88 / .16); box-shadow: inset 0 0 0 1.5px #0a6358; } } @media (hover: none) { .plan-spot { display: none; } }
 .plan-rooms { display: flex; flex-wrap: wrap; gap: 0 20px; margin-top: 14px; padding-top: 8px; border-top: 1px solid var(--vh-mint-line); }
-.plan-rooms a { display: inline-flex; align-items: center; min-height: 44px; font-size: .88rem; font-weight: 600; text-decoration-color: rgb(10 99 88 / .35); }
+.plan-rooms a { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; font-size: .88rem; font-weight: 600; text-decoration-color: rgb(10 99 88 / .35); }
 @media (hover: hover) { .plan-rooms a:hover { text-decoration-color: currentColor; } }
 .plans + .small { margin-top: 18px; max-width: 90ch; }
 .spots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 22px var(--vh-gap); margin-bottom: 36px; }

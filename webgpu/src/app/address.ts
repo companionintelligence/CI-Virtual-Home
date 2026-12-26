@@ -50,11 +50,11 @@ export function readAddress(search: string): Address {
 }
 
 /** What a visitor is looking at, for the address bar and for a link. */
-export interface Here { home?: string | null; office?: string | null; family?: string | null; beat?: string | null; time?: LightingPreset | number | null; spec?: string | null; view?: HomeView | null; room?: string | null }
+export interface Here { home?: string | null; office?: string | null; family?: string | null; beat?: string | null; member?: string | null; app?: string | null; time?: LightingPreset | number | null; spec?: string | null; view?: HomeView | null; room?: string | null }
 
 function compose(here: Here, base: string, keep: (key: string) => boolean): string {
   const url = new URL(base), rest = [...url.searchParams].filter(([key]) => !OWN.includes(key) && keep(key));
-  const own = ([['home', here.home], ['office', here.office], ['family', here.family], ['beat', here.beat], ['tod', typeof here.time === 'number' ? String(Math.round(here.time * 100) / 100) : here.time], ['spec', here.spec]] as const).flatMap(([key, value]): [string, string][] => (value ? [[key, value]] : []));
+  const own = ([['home', here.home], ['office', here.office], ['family', here.family], ['beat', here.beat], ['member', here.member], ['app', here.app], ['tod', typeof here.time === 'number' ? String(Math.round(here.time * 100) / 100) : here.time], ['spec', here.spec]] as const).flatMap(([key, value]): [string, string][] => (value ? [[key, value]] : []));
   // A colon needs no code in an address, and an address is there to be read.
   url.search = new URLSearchParams([...own, ...(here.view ? written(here.view) : []), ...(here.room ? [['room', here.room]] : []), ...rest]).toString().replace(/(cut=-?[xyz])%3A/, '$1:');
   url.hash = '';

@@ -3,8 +3,10 @@ import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import { DataUtils, Vector3 } from 'three/webgpu';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { levelLabel } from '../../scripts/story/lib/plan-map.mts';
 import { bakeLight } from '../scripts/light/bake';
 import { packLight } from '../scripts/light/pack';
+import { homes as pages } from '../site/data/homes';
 import { addressOf, linkTo, ownFile, readAddress } from '../src/app/address';
 import { fetchSpec, plainly, readSpec } from '../src/app/files';
 import { IdlePolicy } from '../src/app/idle';
@@ -35,7 +37,7 @@ import { packBatches, type HomePlan } from '../src/scene/plan';
 import { openLight, planPlace } from '../src/scene/planPlace';
 import type { HomeView } from '../src/scene/OpenHome';
 import { createGround } from '../src/scene/terrain';
-import { clock, roomName, ownRooms, storeys } from '../src/ui/words';
+import { clock, floorNames, roomName, ownRooms, storeys } from '../src/ui/words';
 
 const data = join(import.meta.dirname, '../public');
 const read = <T>(file: string): T => JSON.parse(readFileSync(join(data, file), 'utf8')) as T;
@@ -163,6 +165,8 @@ describe('the address', () => {
     expect(addressOf(here, base)).toBe('https://homes.example/tour?home=seraphine&family=brennan&beat=office-tuning&tod=17.25&utm_source=x&fbclid=1&q=1&ref=friend');
     expect(linkTo(here, base)).toBe('https://homes.example/tour?home=seraphine&family=brennan&beat=office-tuning&tod=17.25&ref=friend');
     expect(linkTo({}, base)).toBe('https://homes.example/tour?ref=friend');
+    // What an address asks of a story stays in it for as long as the story has not come.
+    expect(addressOf({ office: 'garage-lab', member: 'sally', app: 'immich' }, 'https://homes.example/tour?office=garage-lab&app=immich')).toBe('https://homes.example/tour?office=garage-lab&member=sally&app=immich');
   });
   it('drops what only the player before this one understood', () => {
     const old = 'mode=view&house=aurora&shot=hero&t=0.4&lighting=dusk&planner=v2&play=1', base = `https://homes.example/tour?${old}&ref=friend`;
@@ -676,18 +680,36 @@ describe('words', () => {
   it('names rooms as people do', () => { expect(['Master Suite', 'KITCHEN', 'Living Room', 'Bath 2', 'TV Room', 'portal', 'Two-Car Garage'].map(roomName)).toEqual(['Primary suite', 'KITCHEN', 'Living room', 'Bath 2', 'TV room', 'Archway', 'Two-car garage']); });
   it('lists the rooms of every home once, storey by storey', () => {
     for (const place of index.places.filter((p) => p.kind === 'family')) {
-      const all = storeys(plan(place.id).plan.rooms), names = all.flatMap((s) => s.rooms.map((r) => `${s.name}/${r.name}`));
+      const { plan: home } = plan(place.id), all = storeys(home.rooms, undefined, home.storeys), names = all.flatMap((s) => s.rooms.map((r) => `${s.name}/${r.name}`));
       expect(all.length, place.id).toBeGreaterThan(0);
       expect(new Set(names).size, place.id).toBe(names.length);
       expect(names.join()).not.toMatch(/master/i);
     }
   });
-  it('sends nobody into a neighbor\'s flat, and calls a floor what it is called with the neighbors in it', () => {
-    const listed = (id: string): string[] => { const { plan: home } = plan(id); return storeys(home.rooms, ownRooms(home)).flatMap((s) => s.rooms.map((r) => `${s.name}/${r.name}`)); };
-    expect(listed('two-bed-flat').filter((name) => !name.startsWith('Second floor/'))).toEqual(['First floor/Stair lobby']);
-    expect(listed('two-bed-flat')).toContain('Second floor/Dining room');
-    for (const id of ['city-one-bed', 'garden-flat', 'studio-loft', 'two-bed-flat', 'walkup-duplex', 'corner-penthouse']) expect(listed(id).join(), id).not.toMatch(/flat|neighbou?r|parking|\bshop\b|\bstore\b|upper loft/i);
-    for (const id of ['aurora', 'riverbend', 'cutestarter']) expect(listed(id), id).toEqual(storeys(plan(id).plan.rooms).flatMap((s) => s.rooms.map((r) => `${s.name}/${r.name}`)));
+  /** The list of rooms as a visitor gets it. */
+  const listed = (id: string, kind?: Story['kind']): string[] => { const { plan: home } = plan(id, kind); return storeys(home.rooms, ownRooms(home), home.storeys).flatMap((s) => s.rooms.map((r) => `${s.name}/${r.name}`)); };
+  it('sends nobody to a neighbor, nor into a hall that has only a number', () => {
+    expect(listed('two-bed-flat').filter((name) => !name.startsWith('First floor/'))).toEqual(['Ground floor/Stair lobby']);
+    expect(listed('two-bed-flat')).toContain('First floor/Dining room');
+    expect(listed('garden-flat')).toContain('Garden floor/Stair hall');
+    for (const id of ['city-one-bed', 'garden-flat', 'studio-loft', 'two-bed-flat', 'walkup-duplex', 'corner-penthouse']) expect(listed(id).join(), id).not.toMatch(/flat|neighbou?r|parking|\bshop\b|\bstore\b|upper loft|common|\bcore\b/i);
+    for (const { id } of index.places.filter((p) => p.kind === 'office')) expect(listed(id, 'office').join(), id).not.toMatch(/neighbou?r/i);
+    for (const id of ['aurora', 'riverbend', 'cutestarter']) { const { plan: home } = plan(id); expect(listed(id), id).toEqual(storeys(home.rooms, undefined, home.storeys).flatMap((s) => s.rooms.map((r) => `${s.name}/${r.name}`))); }
+    expect(['Common Two', 'Core Hall', 'Common Room', 'Meeting Room B', "Kids' Room"].map(roomName)).toEqual(['Shared hall', 'Stair hall', 'Common room', 'Meeting room B', 'Kids’ room']);
+  });
+  it('calls a floor what the page about the home calls it, with the same rooms on it', () => {
+    expect(pages.map((p) => p.id).sort()).toEqual(index.places.filter((p) => p.kind === 'family').map((p) => p.id).sort());
+    for (const page of pages) {
+      const { plan: home } = plan(page.id), here = listed(page.id), floors = floorNames(home.storeys).map((f) => f.name);
+      for (const { label, rooms } of page.plan!.levels) {
+        expect(rooms.filter((r) => here.includes(`${label}/${roomName(r.name)}`)).length, `${page.id}, ${label}`).toBeGreaterThan(0);
+        // Two that lie half a storey apart open as one, under the name of the larger.
+        expect(floors.includes(label) || home.storeys.some((s) => s.names.length > 1 && s.names.some((name) => levelLabel(name, 0) === label)), `${page.id}, ${label}`).toBe(true);
+      }
+    }
+    // An office has its floors from its plan as well.
+    expect([...new Set(listed('practice-townhouse', 'office').map((name) => name.split('/')[0]))]).toEqual(['Ground floor', 'Drawing floor', 'Archive floor']);
+    expect(floorNames(plan('hub-courtyard', 'office').plan.storeys).map((f) => f.name)).toEqual(['Court level', 'Gallery level']);
   });
 });
 

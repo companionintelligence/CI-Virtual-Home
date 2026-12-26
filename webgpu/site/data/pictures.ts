@@ -59,5 +59,9 @@ export const picture = (id: string, view: 'wide' | 'inside'): Picture | null => 
     : portal(`portal/showcase/${id}.webp`, `portal/showcase/${id}-small.webp`) ?? portal(`portal/previews/${id}.jpg`, `portal/thumbs/${id}.webp`));
 /** The 1200 by 630 link preview: a JPEG, because some apps that show links cannot read WebP. */
 export const previewOf = (id: string): string | null => (fs.existsSync(path.join(ROOT, `portal/previews/${id}.jpg`)) ? `portal/previews/${id}.jpg` : null);
+/** The link preview of every page that has no picture of its own. The words are ours: the old portal's for the same picture (HERO_ALT) count one storey too few. */
+export const PREVIEW = { src: 'portal/hero.jpg', alt: 'A virtual home seen from above: a white modern house of three storeys, with a pool in front and a canal behind it.' };
+/** The one of the page about the offices: the inside of one of them, cut out of renders/agency-printworks-inside.webp. */
+export const OFFICES_PREVIEW = { src: 'renders/offices.jpg', alt: 'Inside a virtual office: two rows of desks in the sun, posters on the wall and a gallery above.' };
 /** A family's own link preview, drawn with its name (portal/og/<slug>.jpg). */
 export const familyPreview = (slug: string): string | null => (fs.existsSync(path.join(ROOT, `portal/og/${slug}.jpg`)) ? `portal/og/${slug}.jpg` : null);

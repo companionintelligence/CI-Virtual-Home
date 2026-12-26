@@ -2,7 +2,7 @@ import type { Vec3 } from './geometry/MeshBuilder';
 import type { Rect } from './schema/HomeSpec';
 
 /** One floor of a home as the views that open it show it; levels that overlap in height, as in a split-level home, count as one. */
-export interface Storey { name: string; /** Nothing of the home itself: flats of neighbours, a shop, or a landing with hardly anything on it. */ empty?: boolean; /** As `PlanRoom.level` counts them. */ levels: number[]; floor: number; /** Underside of its ceilings. */ ceiling: number; /** What it covers, up to the middle of its outside walls. */ outline: Rect[]; /** What its walls carry. */ roofs?: readonly Reach[] }
+export interface Storey { name: string; /** Nothing of the home itself: flats of neighbours, a shop, or a landing with hardly anything on it. */ empty?: boolean; /** As `PlanRoom.level` counts them. */ levels: number[]; /** What its file calls each of them; `name` is that of the largest. */ names: string[]; floor: number; /** Underside of its ceilings. */ ceiling: number; /** What it covers, up to the middle of its outside walls. */ outline: Rect[]; /** What its walls carry. */ roofs?: readonly Reach[] }
 /** How far a roof reaches with its gutters, the heights of its eaves and its ridge, and those of its top at `REACH_STEPS + 1` places along x, row after row along z. */
 export interface Reach { x0: number; z0: number; x1: number; z1: number; low: number; high: number; tops: number[]; /** Its chimney with the crown: west, north, east and south side. */ stack?: readonly [number, number, number, number] }
 export const REACH_STEPS = 16;
@@ -74,9 +74,10 @@ export function storeysOf(levels: readonly { name: string; index: number; floor:
   const out: Storey[] = [];
   for (const { name, index, floor, ceiling, outline } of [...levels].sort((p, q) => p.floor - q.floor)) {
     const below = out.at(-1), area = (rects: readonly Rect[]): number => rects.reduce((sum, r) => sum + r.w * r.d, 0);
-    if (!below || floor > below.ceiling - 1) { out.push({ name, levels: [index], floor, ceiling, outline: [...outline] }); continue; }
+    if (!below || floor > below.ceiling - 1) { out.push({ name, levels: [index], names: [name], floor, ceiling, outline: [...outline] }); continue; }
     if (area(outline) > area(below.outline)) below.name = name;
     below.levels.push(index);
+    below.names.push(name);
     below.ceiling = Math.max(below.ceiling, ceiling);
     below.outline.push(...outline);
   }

@@ -221,7 +221,9 @@ export class HomeSession implements Disposable {
     if (on === !this.off.has(name)) return;
     const before = built(this.features);
     if (on) this.off.delete(name); else this.off.add(name);
-    if (built(this.features) === before) { this.passes(); this.wake(); } else this.rebuild();
+    if (built(this.features) !== before) this.rebuild();
+    // While shaders are being built for the passes, others must not take their place: three.js would give those that are gone their textures back, and nobody would free them.
+    else if (this.busy === 0) { this.passes(); this.wake(); }
   }
 
   /** Shows the home on its lot and nothing around it, for a headset that shows the real room behind the home. */
@@ -319,7 +321,9 @@ export class HomeSession implements Disposable {
   /** The end of building. What was asked for meanwhile happens now. */
   private stands(): void {
     const { opened } = this, shown = this.home?.opened?.shown;
-    if (--this.busy === 0 && (shown ? shown !== opened : opened.mode !== 'whole')) this.take(true);
+    if (--this.busy > 0) return;
+    this.passes();
+    if (shown ? shown !== opened : opened.mode !== 'whole') this.take(true);
   }
   /** Sends the home to the view that was asked for last. */
   private take(atOnce: boolean): void {
@@ -340,10 +344,11 @@ export class HomeSession implements Disposable {
       await this.build(this.features, progress);
       await this.entire(() => this.home!.probes.prepare(this.engine.scene));
       await this.bake((share) => progress(0.35 + share * 0.6));
+      if (key !== built(this.features)) continue;
+      this.passes();
+      await this.rehearse();
+      await this.settle();
     } while (key !== built(this.features));
-    this.passes();
-    await this.rehearse();
-    await this.settle();
     progress(1);
     // Pictures and rugs are painted while the home is on show already. The rooms' reflections take them in once they are there.
     const home = this.home!;

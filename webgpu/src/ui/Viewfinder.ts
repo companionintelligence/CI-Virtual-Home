@@ -1,7 +1,7 @@
 import { ResourceScope, type Disposable } from '../core/ResourceScope';
 import { calm, type HomeSession } from '../app/HomeSession';
 import type { LightingPreset } from '../scene/SkyAndLightingSystem';
-import { button, h, icon, type IconName } from './dom';
+import { button, h, icon, tapOrClick, type IconName } from './dom';
 import { fileName, fitInto, jpeg, printOf, SHAPES, sizeOf } from './print';
 import { clock } from './words';
 
@@ -10,6 +10,7 @@ export interface ViewfinderOptions {
   /** The most pixels a picture may have on this device. */ pixels(): number;
   /** What the home is called. */ title(): string;
   say(text: string): void;
+  /** Says what helps right now; null takes it back. */ hint(text: string | null): void;
   /** Runs when Photo Mode is over and its button had the keyboard. */ left(): void;
 }
 
@@ -78,19 +79,18 @@ export class Viewfinder implements Disposable {
   private get blurs(): boolean { return this.options.session.features.screenSpace?.depthOfField != null; }
 
   private show(on: boolean): void {
-    const { parent, say } = this.options;
+    const { parent, hint } = this.options;
     if (on === !this.root.hidden) return;
     const held = this.root.contains(document.activeElement);
     this.root.hidden = !on;
-    if (!on) { this.drop(); delete parent.dataset.photo; if (held) this.options.left(); return; }
+    if (!on) { this.drop(); hint(null); delete parent.dataset.photo; if (held) this.options.left(); return; }
     parent.dataset.photo = '';
     // An upright window begins with an upright picture.
     if (this.at < 0) this.reshape(window.innerHeight > window.innerWidth ? 2 : 0); else this.fit();
     this.shutter.focus({ preventScroll: true });
     if (this.told) return;
     this.told = true;
-    const touch = window.matchMedia('(pointer: coarse)').matches;
-    say(this.blurs ? `${touch ? 'Tap' : 'Click'} what should be sharp.` : touch ? 'Drag to look around, pinch to step closer.' : 'Drag to look around, scroll to step closer.');
+    hint(this.blurs ? `${tapOrClick()} what should be sharp.` : `Drag to look around, ${tapOrClick() === 'Tap' ? 'pinch' : 'scroll'} to step closer.`);
   }
 
   private reshape(at: number): void {
@@ -143,6 +143,7 @@ export class Viewfinder implements Disposable {
     this.taking = true;
     this.shutter.setAttribute('aria-busy', 'true');
     this.drop();
+    this.options.hint(null);
     if (!calm()) { this.root.dataset.flash = ''; window.setTimeout(() => { delete this.root.dataset.flash; }, 420); }
     try {
       const picture = await session.photograph(session.nav.finder, w, height);

@@ -1,7 +1,7 @@
 import { sunAt } from '../scene/atmosphere';
 import type { HomePlan } from '../scene/plan';
 import type { Reach } from '../scene/walls';
-import { ownRooms } from './words';
+import { livedIn } from './words';
 
 /** A stretch of ground. */
 export interface Span { x0: number; z0: number; x1: number; z1: number }
@@ -80,7 +80,7 @@ const spanOf = ({ x, z, w, d }: { x: number; z: number; w: number; d: number }):
 
 /** Reads from a plan what the little house shows of it. */
 export function littlePlan(plan: HomePlan): LittlePlan {
-  const areas = plan.storeys.map((s) => outline(s.outline.map(spanOf))), roofed = plan.storeys.some((s) => s.roofs), lived = ownRooms(plan);
+  const areas = plan.storeys.map((s) => outline(s.outline.map(spanOf))), roofed = plan.storeys.some((s) => s.roofs), lived = livedIn(plan);
   const storeys = plan.storeys.map((s, k): LittleStorey => {
     const { area, edges } = areas[k]!, above = areas[k + 1]?.area ?? [], within = (y: number): boolean => y > s.floor - 0.3 && y < s.ceiling + 0.3, own = plan.rooms.filter((r) => r.indoor && s.levels.includes(r.level));
     const walls = edges.map((e): LittleWall => {

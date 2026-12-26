@@ -6,7 +6,7 @@ import type { Ctx } from '../context.ts';
 import { listing, priceLine } from '../data/apps.ts';
 import { hasRoom, placeName } from '../data/directory.ts';
 import { against } from '../text.ts';
-import type { AppStory } from '../data/directory.ts';
+import type { AppStory, Station } from '../data/directory.ts';
 import { icon } from './icons.ts';
 import { badge } from './ui.ts';
 
@@ -23,7 +23,7 @@ export function storyCard(ctx: Ctx, s: AppStory): Html {
   return html`<li class="story-card" data-app="${s.id}" data-place="${hasRoom(s) ? s.place : ''}" data-scope="${scopes}" data-find="${s.categories.join(' ')}">
   <p class="story-app">${badge(ctx, s.id, s.name)}<span><b>${s.name}</b>${against(s) && html`<small>${against(s)}</small>`}</span></p>
   <h3><a class="cover" ${link} data-story="${s.id}">${s.hook}</a></h3>
-  <p class="story-place">${placeName(s.place)}${hasRoom(s) && `, ${room(s)}`}</p>
+  <p class="story-place">${hasRoom(s) && !s.family && icon(s.beat as Station)}${placeName(s.place)}${hasRoom(s) && `, ${room(s)}`}</p>
   <p class="story-foot"><span>${priceLine}</span><a href="${listing(s.id)}" target="_blank" rel="noopener noreferrer" aria-label="Open ${s.name} in the Companion Hub store">View in Hub store${icon('out')}</a></p>${flag && html`<p class="story-flag">${flag}</p>`}
 </li>`;
 }

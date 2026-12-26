@@ -22,6 +22,7 @@ body{margin:0;background:#0b1a1f;overflow:hidden}
 .cover-picture[hidden]{display:none}
 .cover-card{position:absolute;left:50%;bottom:max(32px,calc(16px + env(safe-area-inset-bottom)));translate:-50% 0;display:grid;grid-template-columns:auto 1fr;gap:2px 14px;align-items:center;width:min(440px,calc(100vw - 32px));box-sizing:border-box;padding:16px 20px;border-radius:5px;background:rgb(255 255 255/.86);box-shadow:inset 0 0 0 1px rgb(255 255 255/.62),0 1px 2px rgb(0 0 0/.14),0 12px 32px rgb(0 0 0/.24)}
 .cover-card p,.cover-card h1,.cover-card ul{margin:0}
+.cover-card p{text-wrap:pretty}
 .cover-card img{grid-row:1/span 2}
 .cover-name{font-size:1.18rem;font-weight:700;line-height:1.25}
 .cover-step{font-size:.86rem;color:#3a524b}
@@ -47,7 +48,7 @@ body{margin:0;background:#0b1a1f;overflow:hidden}
 <main id="ui"></main>
 <div id="cover" data-state="loading">
 <img class="cover-picture" alt="" hidden>
-<div class="cover-card glass"><img src="/brand/ci-mark.svg" alt="" width="40" height="40"><h1 class="cover-name">Virtual homes</h1><p class="cover-step" role="status">Opening the home</p><progress class="cover-bar" aria-label="Building the home"></progress></div>
+<div class="cover-card glass"><img src="/brand/ci-mark.svg" alt="" width="40" height="40"><h1 class="cover-name">Virtual homes</h1><p class="cover-step" role="status"></p><progress class="cover-bar" aria-label="Loading"></progress></div>
 </div>
 <script>
 // The picture of the home that was asked for, before anything else has loaded, and a way on if this page's own scripts do not come.
@@ -56,17 +57,19 @@ body{margin:0;background:#0b1a1f;overflow:hidden}
   try { all = JSON.parse(document.getElementById('places').textContent); } catch (e) { /* Without the site around it there are no pictures. */ }
   if (q.has('embed') && q.get('embed') !== '0') document.documentElement.classList.add('embed');
   if (!id && family) for (var k in all) if (all[k].story === 'family/' + family) { id = k; break; }
-  var place = Object.prototype.hasOwnProperty.call(all, id) ? all[id] : null, picture = cover.querySelector('.cover-picture');
+  var place = Object.prototype.hasOwnProperty.call(all, id) ? all[id] : null, story = place && place.story, what = q.get('office') || story && story.indexOf('family/') ? 'office' : 'home', picture = cover.querySelector('.cover-picture');
   if (place) cover.querySelector('.cover-name').textContent = place.name;
+  cover.querySelector('.cover-step').textContent = 'Opening the ' + what;
+  cover.querySelector('.cover-bar').setAttribute('aria-label', 'Building the ' + what);
   if (place && place.src) { picture.onerror = function () { picture.hidden = true; }; picture.src = innerHeight > innerWidth && place.tall || place.src; picture.hidden = false; }
   function fail() {
     if (done || document.documentElement.hasAttribute('data-app')) return;
     done = true;
     var card = cover.querySelector('.cover-card'), ways = document.createElement('div'), title = document.createElement('h1'), text = document.createElement('p');
-    title.textContent = 'This home could not be opened';
-    text.textContent = 'Part of the page did not load. Try again in a moment, or read the home’s story.';
+    title.textContent = 'This ' + what + ' could not be opened';
+    text.textContent = 'Part of the page did not load. Try again in a moment' + (story ? what === 'office' ? ', or read about the office.' : ', or read the family’s story.' : '.');
     ways.className = 'cover-ways';
-    [[location.href, 'Try again'], place && place.story && [place.story, place.story.indexOf('family/') ? 'About this office' : 'Read the family’s story'], ['./', 'All homes']].forEach(function (way, i) {
+    [[location.href, 'Try again'], story ? [story, what === 'office' ? 'About this office' : 'Read the family’s story'] : what === 'office' && ['workplace', 'All offices'], ['./', 'All homes']].forEach(function (way, i) {
       if (!way) return;
       var a = document.createElement('a');
       a.href = way[0]; a.textContent = way[1]; if (!i) a.className = 'primary';
@@ -91,7 +94,7 @@ body{margin:0;background:#0b1a1f;overflow:hidden}
   files.observe({ type: 'resource', buffered: true });
 })();
 </script>
-<noscript><style>#cover .cover-bar,#cover .cover-step{display:none}</style><div style="position:fixed;z-index:31;left:16px;right:16px;top:16px;padding:16px;background:#fff;color:#0a222e;font:1rem/1.5 system-ui,sans-serif">The 3D homes need JavaScript. <a href="./">Every home and family can be read without it.</a> <a href="https://ci.computer">ci.computer</a> · <a href="https://ci.computer/core">Buy Companion Core</a> · <a href="https://ci.computer/download">Download Companion</a> · <a href="https://docs.ci.computer/docs/apps-available/first-party-apps">Docs</a> · <a href="https://ci.computer/privacy-policy">Privacy</a> · <a href="https://ci.computer/terms-of-service">Terms</a></div></noscript>
+<noscript><style>#cover .cover-bar,#cover .cover-step{display:none}.no-script{position:fixed;z-index:31;left:16px;right:16px;top:16px;padding:14px 18px 6px;border-radius:5px;background:#fff;color:#0a222e;font:400 1rem/1.5 Manrope,'Manrope Fallback',system-ui,sans-serif}.no-script p{margin:0}.no-script a{display:inline-flex;align-items:center;min-height:44px;margin-right:14px;color:#0a6358;font-weight:600}</style><div class="no-script"><p>The 3D view needs JavaScript. Every home and office can be read without it.</p><a href="./">All homes</a> <a href="workplace">All offices</a> <a href="https://ci.computer">ci.computer</a> <a href="https://ci.computer/core">Buy Companion Core</a> <a href="https://ci.computer/download">Download Companion</a> <a href="https://docs.ci.computer/docs/apps-available/first-party-apps">Docs</a> <a href="https://ci.computer/privacy-policy">Privacy</a> <a href="https://ci.computer/terms-of-service">Terms</a></div></noscript>
 <script src="./portal/campaign.js" defer vite-ignore></script>
 <script type="module" src="/src/main.ts"></script>
 </body>

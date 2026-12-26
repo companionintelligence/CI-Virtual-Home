@@ -30,6 +30,7 @@ export class TourView implements Disposable {
   private readonly pin = h('i', { class: 'pin', 'aria-hidden': 'true' });
   private readonly items: HTMLButtonElement[] = [];
   private readonly chapters: Panel;
+  private readonly observer: ResizeObserver;
   /** Stops that are part of the tour, as indices into the story. */
   private readonly told: number[];
   private card: HTMLElement | null = null;
@@ -47,7 +48,7 @@ export class TourView implements Disposable {
     this.scrubber.addEventListener('input', () => this.name(this.told[this.scrubber.valueAsNumber]!));
     this.scrubber.addEventListener('change', () => controls.goTo(this.told[this.scrubber.valueAsNumber]!));
     this.bar = h('div', { class: 'tour-bar glass', role: 'group', 'aria-label': 'Tour', hidden: true }, this.progress,
-      button({ icon: 'back', label: 'Stop before', class: 'tool', press: () => controls.back() }), this.playButton, button({ icon: 'next', label: 'Next stop', class: 'tool', press: () => controls.next() }),
+      button({ icon: 'back', label: 'Previous stop', class: 'tool', press: () => controls.back() }), this.playButton, button({ icon: 'next', label: 'Next stop', class: 'tool', press: () => controls.next() }),
       this.scrubber, this.count, chaptersButton, this.soundButton, button({ icon: 'close', label: 'Leave the tour', class: 'tool', press: () => controls.leave() }));
     this.lead.setAttribute('class', 'lead'); this.lead.setAttribute('aria-hidden', 'true');
     this.lead.append(this.line);
@@ -56,10 +57,10 @@ export class TourView implements Disposable {
     parent.append(this.root);
     this.scope.defer(() => { this.root.remove(); this.chapters.element.remove(); delete this.parent.dataset.tour; });
     this.chapters = panels.add('chapters', 'Chapters', [chaptersButton], 'dock', [this.list(controls)], (open) => { if (open) this.items.find((b) => b.hasAttribute('aria-current'))?.scrollIntoView({ block: 'center' }); });
-    const fit = (): void => { this.fade(); if (this.holder.dataset.shown === 'true') controls.fit(); }, observer = new ResizeObserver(fit);
-    observer.observe(this.holder);
+    const fit = (): void => { this.fade(); if (this.holder.dataset.shown === 'true') controls.fit(); };
+    this.observer = new ResizeObserver(fit);
     panels.onChange.add(fit);
-    this.scope.defer(() => { observer.disconnect(); panels.onChange.delete(fit); });
+    this.scope.defer(() => { this.observer.disconnect(); panels.onChange.delete(fit); });
     this.arrange(null);
   }
 
@@ -73,6 +74,7 @@ export class TourView implements Disposable {
 
   /** Puts up a card, unseen until `reveal`, so its size is known before the camera leaves. */
   put(card: HTMLElement | null, kind: 'ready' | 'on' | 'ended' | 'moment' | 'off'): void {
+    const held = this.holder.contains(document.activeElement);
     this.card = card;
     fill(this.holder, card);
     this.holder.dataset.shown = 'false';
@@ -82,7 +84,13 @@ export class TourView implements Disposable {
     if (kind !== 'on') this.chapters.hide(false);
     this.parent.dataset.tour = kind;
     this.area?.addEventListener('scroll', () => this.fade(), { passive: true });
-    if (kind === 'on') this.suit();
+    // What is in the card may grow while the card itself does not.
+    this.observer.disconnect();
+    for (const e of [this.holder, ...this.area?.children ?? []]) this.observer.observe(e);
+    if (kind !== 'on') return;
+    this.suit();
+    // The last stop took the keyboard away with its card.
+    if (held) this.focusBar();
   }
   private get area(): HTMLElement | null { return this.card?.querySelector<HTMLElement>('.card-scroll') ?? null; }
   /** Gives the words of a stop the room they need: beside the picture a wider card, and where that is not enough narrower margins, with the apps before the text so that they are always seen. */
@@ -156,9 +164,11 @@ export class TourView implements Disposable {
   toggleChapters(): void { this.chapters.toggle(); }
   /** Closes the extra reading on the card. Returns whether it was open. */
   closeMore(): boolean { const more = this.holder.querySelector<HTMLButtonElement>('.more-toggle[aria-expanded=true]'); more?.click(); return more != null; }
+  /** Whoever listens hears of a card that has come up by itself. Its heading gets the keyboard, unless that is on something else. */
+  greet(): void { if (document.activeElement === document.body) this.focus(); else this.voice.textContent = [...this.holder.querySelectorAll('.kicker b, h2')].map((e) => e.textContent).join(': '); }
   focus(): void { this.holder.querySelector<HTMLElement>('h2')?.focus({ preventScroll: true }); }
-  /** The keyboard is on the card. */
-  get focused(): boolean { return this.holder.contains(document.activeElement); }
+  /** The keyboard is on something of the tour. */
+  get focused(): boolean { return [this.root, this.chapters.element].some((e) => e.contains(document.activeElement)); }
   focusBar(): void { this.playButton.focus({ preventScroll: true }); }
   dispose(): void { this.scope.dispose(); }
 
