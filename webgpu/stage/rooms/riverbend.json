@@ -1,0 +1,22 @@
+{
+  "l1/Two-Car Garage": [
+    {"type":"car","at":[-7.05,2.35],"color":"#7b2f2a","variant":0},
+    {"type":"tall-cabinet","at":[-5.335,-0.5],"rot":270,"w":1,"color":"#7b5634"},
+    {"type":"tall-cabinet","at":[-5.335,0.55],"rot":270,"w":1,"color":"#7b5634"},
+    {"type":"carton-stack","at":[-5.34,-1.65],"rot":270},
+    {"type":"framed-poster","at":[-5.12,3.6],"rot":270,"colors":["#f1e6d0","#7b2f2a","#27507a","#e0a92f"],"variant":1}
+  ],
+  "l2/Bedroom Three": [
+    {"type":"patterned-rug","at":[7.2,2.35],"w":2.6,"d":2.6,"pattern":"check","color":"#c98a5a"},
+    {"type":"play-tent","at":[7,4.15],"rot":180,"color":"#e0b25a"},
+    {"type":"building-blocks","at":[6.85,2.3]},
+    {"type":"floor-toy","at":[7.75,2.75],"n":1},
+    {"type":"toy-vehicle","at":[7.6,1.75],"rot":30,"n":1},
+    {"type":"teddy-bear","at":[6.2,3.1],"rot":90},
+    {"type":"low-bookshelf","at":[5.24,1.55],"rot":90,"w":1.1,"color":"#7d8b6a"},
+    {"type":"curtains","at":[6.9,4.88],"rot":180,"w":1.6,"color":"#c98a5a"},
+    {"type":"curtains","at":[9.7,4.88],"rot":180,"w":1.6,"color":"#c98a5a"},
+    {"type":"pendant-lamp","at":[7.2,2.35],"drop":0.5,"w":0.5,"color":"#7d8b6a"},
+    {"type":"small-toy","at":[7.1,1.6],"n":2}
+  ]
+}

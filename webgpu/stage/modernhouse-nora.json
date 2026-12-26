@@ -1,0 +1,21 @@
+{
+  "place": "modernhouse-nora", "story": "rahimi",
+  "stops": {
+    "office-slots": { "at": "core@3.5,-4.6,0", "set": [{ "thing": "wall-sheet", "n": 1 }], "camera": { "framing": "medium", "eye": "standing" }, "why": "two lessons have changed places on the planner over her desk" },
+    "office-quince": { "at": "core@3.5,-4.6,0", "set": [{ "thing": "page-fan", "n": 2 }], "camera": { "framing": "close", "eye": "standing" }, "why": "three drafts, one per student, lie ready to be read" },
+    "office-vault": { "at": "core@3.5,-4.6,0", "set": [{ "thing": "notebook" }], "camera": { "framing": "close", "eye": "seated" }, "why": "the paper notebook she copies the sign-ins from" },
+    "living-photos": { "at": "round-coffee-table@5.8,0.4,0", "set": [{ "thing": "photo-prints", "n": 2 }, { "thing": "museum-piece", "n": 7 }], "camera": { "framing": "close", "eye": "standing" }, "why": "the sea holiday lies in prints in front of the sofa" },
+    "living-tv": { "at": "tv-stand@4.8,0,0", "camera": { "framing": "medium", "eye": "seated" }, "hour": "golden-hour", "why": "the living room TV the concert film plays on" },
+    "kitchen-intake": { "at": "breakfast-bar@-4.8,0,0", "set": [{ "thing": "clipboard", "n": 1 }], "camera": { "framing": "close", "eye": "standing" }, "why": "the trial form, with one question for each instrument" },
+    "kitchen-stew": { "at": "range@-5.4,1.3,0", "set": [{ "thing": "cooking-pot", "on": "counter-run@-4.7,1.3,0", "n": 1, "color": "#4c6b3a" }], "camera": { "framing": "close", "eye": "standing" }, "why": "his aunt's herb stew, just lifted off the stove beside it" },
+    "kitchen-papers": { "at": "round-dining-table@-5.8,-1.5,0", "set": [{ "thing": "bill", "n": 15 }], "camera": { "framing": "close", "eye": "standing" }, "why": "the repairer's bill for the cracked neck, on the round table" },
+    "kitchen-fridge": { "at": "breakfast-bar@-4.8,0,0", "set": [{ "thing": "produce", "n": 1 }, { "thing": "bottle", "n": 2 }], "camera": { "framing": "close", "eye": "seated" }, "why": "what needs using up has been taken out onto the counter" },
+    "garden-ntfy": { "at": "umbrella-table@-9.4,-1,0", "set": [{ "thing": "low-seat", "n": 4 }], "camera": { "framing": "medium", "eye": "seated" }, "why": "the microphone she has to check, out on the deck" },
+    "garden-flowers": { "at": "bed@-8.1,-1.9,0", "set": [{ "thing": "watering-can", "n": 1 }], "camera": { "framing": "medium", "eye": "standing" }, "why": "the flower bed by the pool deck, just watered" },
+    "bed-demo": { "at": "guitar-stand@6.4,-3.5,1", "set": [{ "thing": "floor-gear", "n": 7 }], "camera": { "framing": "medium", "eye": "seated" }, "why": "his guitar, and the tricky chord change ringed in red" },
+    "bed-notes": { "at": "lounge-chair@6.1,-4.3,1", "set": [{ "thing": "notebook", "n": 15 }], "camera": { "framing": "medium", "eye": "standing" }, "why": "the lounge chair with next week's plan on the seat" },
+    "bed-term": { "at": "dresser@5.1,3.5,1", "set": [{ "thing": "typed-page", "n": 1 }], "camera": { "framing": "close", "eye": "standing" }, "why": "the forms she ticks off as they come in" },
+    "bed-backing": { "at": "platform-bed@4,-3.8,1", "set": [{ "thing": "headphones" }, { "thing": "phone" }], "camera": { "framing": "close", "eye": "seated" }, "why": "he hears both takes sitting on the bed" },
+    "bed-strings": { "at": "guitar-stand@6.4,-3.5,1", "set": [{ "thing": "low-seat", "n": 7 }], "camera": { "framing": "close", "eye": "standing" }, "why": "fresh strings beside the guitar whose strings went dull" }
+  }
+}

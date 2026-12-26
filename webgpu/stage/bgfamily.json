@@ -1,0 +1,158 @@
+{
+  "place": "bgfamily",
+  "story": "brennan-hollin",
+  "stops": {
+    "living-session": {
+      "at": "tv-stand@-2.9,-0.3,0",
+      "set": [
+        { "thing": "game-controller", "on": "round-coffee-table@-2.9,1.9,0" }
+      ],
+      "camera": { "framing": "close", "eye": "seated" },
+      "why": "the TV he plays on, his controller ready on the coffee table"
+    },
+    "living-blocks": {
+      "at": "round-coffee-table@-2.9,1.9,0",
+      "set": [
+        { "thing": "small-model", "n": 13 }
+      ],
+      "camera": { "framing": "close", "eye": "seated" },
+      "why": "the wisteria porch in blocks, small enough for the coffee table"
+    },
+    "lounge-poster": {
+      "at": "club-chair@-9.7,0.9,0",
+      "set": [
+        { "thing": "floor-papers", "n": 2 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "three drafts side by side, the third one finished in color"
+    },
+    "kids-notes": {
+      "at": "club-chair@-7.8,0.9,0",
+      "set": [
+        { "thing": "book-stack", "n": 6 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "three school years in three colors, stacked on her armchair"
+    },
+    "kitchen-calendar": {
+      "at": "fridge@-0.6,-3.6,0",
+      "set": [
+        { "thing": "fridge-sheet", "n": 2 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "green calls, blue calls and the dinners in one week plan"
+    },
+    "kitchen-demo": {
+      "at": "counter-run@-0.6,-2.5,0",
+      "set": [
+        { "thing": "disc-cases", "n": 1 },
+        { "thing": "small-device", "n": 1 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "the band's old disc and the speaker, by the bread bin"
+    },
+    "office-desks": {
+      "at": "writing-desk@-4.7,5.4,1",
+      "set": [
+        { "thing": "typed-page", "n": 1 }
+      ],
+      "camera": { "framing": "medium" },
+      "why": "the latest proposal on Sally's own desk at the window"
+    },
+    "office-follow": {
+      "at": "slipper-chair@-3.5,2.5,1",
+      "set": [
+        { "thing": "page-fan", "n": 2 }
+      ],
+      "camera": { "framing": "close", "eye": "seated" },
+      "why": "three follow-ups on the reading chair, two of them checked"
+    },
+    "office-intake": {
+      "at": "vanity-stool@-4.7,4.8,1",
+      "set": [
+        { "thing": "clipboard", "n": 1 }
+      ],
+      "camera": { "framing": "close", "eye": "seated" },
+      "why": "her checklist, four steps ticked and four to go"
+    },
+    "office-renewals": {
+      "at": "low-bookshelf@-6.3,2.6,1",
+      "set": [
+        { "thing": "standing-card", "n": 23 },
+        { "thing": "post-pile" }
+      ],
+      "camera": { "framing": "close" },
+      "why": "renewal days ringed in red, and the bills behind them"
+    },
+    "kids-photos": {
+      "at": "vanity-desk@-3.5,5.5,1",
+      "set": [
+        { "thing": "picture-stand", "n": 1 }
+      ],
+      "camera": { "framing": "close", "eye": "seated" },
+      "why": "one art photo, large, medium and small enough"
+    },
+    "study-code": {
+      "at": "core@-3,-3.6,0",
+      "set": [
+        { "thing": "desk-device", "n": 1 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "the laptop that died, beside the Core that keeps his files"
+    },
+    "study-quill": {
+      "at": "cube-storage@-2,-0.9,0",
+      "set": [
+        { "thing": "page-fan", "n": 1 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "the same welcome card twice, the second one ringed"
+    },
+    "study-board": {
+      "at": "pin-board@-1.5,-3.9,0",
+      "camera": { "framing": "close", "eye": "standing" },
+      "why": "a real board with cards to move, in the same study"
+    },
+    "dining-quiz": {
+      "at": "glass-dining-table@-0.2,0.5,0",
+      "set": [
+        { "thing": "card-rows", "n": 2 }
+      ],
+      "camera": { "framing": "close", "eye": "seated" },
+      "why": "her question cards on the table where everyone plays"
+    },
+    "front-run": {
+      "at": "front-door@-4.7,6,0",
+      "set": [
+        { "thing": "shoes", "n": 1 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "her running shoes wait at the door every route starts from"
+    },
+    "front-camera": {
+      "at": "shrub@-2.4,9.2,0",
+      "set": [
+        { "thing": "parcel" }
+      ],
+      "camera": { "framing": "medium", "eye": "standing" },
+      "why": "the neighbor's parcel, half hidden by the blue hydrangea"
+    },
+    "front-car": {
+      "at": "car@-9.1,7.7,0",
+      "set": [
+        { "thing": "workshop-gear", "n": 3 }
+      ],
+      "camera": { "framing": "medium" },
+      "why": "oil can, cloth and dipstick beside the car on the gravel"
+    },
+    "back-tracker": {
+      "at": "patio-set@-9,-4.4,0",
+      "set": [
+        { "thing": "printed-sheet", "n": 4 },
+        { "thing": "pocket-calculator" }
+      ],
+      "camera": { "framing": "close", "eye": "standing" },
+      "why": "the quarter's figures and a calculator on the patio table"
+    }
+  }
+}

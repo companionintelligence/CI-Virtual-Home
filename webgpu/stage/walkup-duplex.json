@@ -1,0 +1,322 @@
+{
+  "place": "walkup-duplex",
+  "story": "rademaker",
+  "stops": {
+    "living-session": {
+      "at": "core@-3,0,1",
+      "set": [
+        {
+          "thing": "desk-device",
+          "n": 1
+        },
+        {
+          "thing": "game-controller"
+        }
+      ],
+      "camera": {
+        "framing": "medium",
+        "eye": "standing"
+      },
+      "why": "two laptops and one controller, on the Core's own desk"
+    },
+    "living-notes": {
+      "at": "open-shelving@-3.1,2.1,1",
+      "set": [
+        {
+          "thing": "crate",
+          "n": 4
+        }
+      ],
+      "camera": {
+        "framing": "medium",
+        "eye": "standing"
+      },
+      "why": "twelve notebooks for twelve years, the first one pulled up"
+    },
+    "living-audiobook": {
+      "at": "tuxedo-sofa@-1.2,2.4,1",
+      "set": [
+        {
+          "thing": "sketch",
+          "n": 36
+        },
+        {
+          "thing": "headphones",
+          "color": "#f1e7d3"
+        }
+      ],
+      "camera": {
+        "framing": "medium",
+        "eye": "standing"
+      },
+      "why": "headphones on his boat sketch, left on the sofa"
+    },
+    "living-model": {
+      "at": "round-coffee-table@-1.2,1.6,1",
+      "set": [
+        {
+          "thing": "small-model",
+          "n": 6
+        }
+      ],
+      "camera": {
+        "framing": "close",
+        "eye": "seated"
+      },
+      "why": "the low-poly boat, block by block, on the coffee table"
+    },
+    "living-dns": {
+      "at": "core@-3,0,1",
+      "set": [
+        {
+          "thing": "small-device",
+          "n": 3
+        }
+      ],
+      "camera": {
+        "framing": "close",
+        "eye": "standing"
+      },
+      "why": "the new router, back in step with the Core"
+    },
+    "kitchen-handout": {
+      "at": "trestle-table@1.4,-2.3,1",
+      "set": [
+        {
+          "thing": "typed-page",
+          "n": 1
+        }
+      ],
+      "camera": {
+        "framing": "medium",
+        "eye": "standing"
+      },
+      "why": "Thursday's worksheet, thirty copies, her corrections on the top one"
+    },
+    "kitchen-diagram": {
+      "at": "trestle-table@1.4,-2.3,1",
+      "set": [
+        {
+          "thing": "sketch",
+          "n": 79
+        }
+      ],
+      "camera": {
+        "framing": "close",
+        "eye": "standing"
+      },
+      "why": "waves, sun, cloud and rain: the sketch the card names"
+    },
+    "kitchen-merge": {
+      "at": "breakfast-bar@-1.7,-2.6,1",
+      "set": [
+        {
+          "thing": "page-fan",
+          "n": 2
+        },
+        {
+          "thing": "timer",
+          "n": 2
+        }
+      ],
+      "camera": {
+        "framing": "close",
+        "eye": "standing"
+      },
+      "why": "five essays, a red pen and the timer for her break"
+    },
+    "kitchen-draft": {
+      "at": "breakfast-bar@-1.7,-2.6,1",
+      "set": [
+        {
+          "thing": "page-fan",
+          "n": 1
+        },
+        {
+          "thing": "letter",
+          "n": 30
+        }
+      ],
+      "camera": {
+        "framing": "medium",
+        "eye": "standing"
+      },
+      "why": "last year's letter beside the new draft, its date ringed"
+    },
+    "kitchen-shop": {
+      "at": "fridge@0.3,-4,1",
+      "set": [
+        {
+          "thing": "fridge-sheet",
+          "n": 1
+        }
+      ],
+      "camera": {
+        "framing": "close",
+        "eye": "standing"
+      },
+      "why": "the list on the fridge door, ready for Sunday's shop"
+    },
+    "kitchen-chores": {
+      "at": "sink-run@-1.5,-4,1",
+      "set": [
+        {
+          "thing": "waste-bins",
+          "on": "fridge@0.3,-4,1",
+          "n": 3
+        }
+      ],
+      "camera": {
+        "framing": "medium",
+        "eye": "standing"
+      },
+      "why": "the bins by the balcony door, a wheel with four quarters"
+    },
+    "balcony-papers": {
+      "at": "bistro-table@1.2,-5.1,1",
+      "set": [
+        {
+          "thing": "letter",
+          "n": 30
+        },
+        {
+          "thing": "phone"
+        }
+      ],
+      "camera": {
+        "framing": "medium",
+        "eye": "standing"
+      },
+      "why": "his bus timetable, and the phone that would alert him"
+    },
+    "balcony-settext": {
+      "at": "bentwood-chair@1.8,-5.1,1",
+      "set": [
+        {
+          "thing": "open-book"
+        }
+      ],
+      "camera": {
+        "framing": "close",
+        "eye": "standing"
+      },
+      "why": "the book open at its bookmark, on the balcony chair"
+    },
+    "study-repos": {
+      "at": "writing-desk@2.1,2.1,2",
+      "set": [
+        {
+          "thing": "toy-vehicle",
+          "n": 3,
+          "color": "#c0392b"
+        },
+        {
+          "thing": "typed-page",
+          "n": 2
+        }
+      ],
+      "camera": {
+        "framing": "medium",
+        "eye": "standing"
+      },
+      "why": "a little bus on the code he has just changed"
+    },
+    "study-flow": {
+      "at": "writing-desk@2.1,2.1,2",
+      "set": [
+        {
+          "thing": "task-board",
+          "n": 1
+        }
+      ],
+      "camera": {
+        "framing": "close",
+        "eye": "standing"
+      },
+      "why": "three small automations as three linked cards, two already checked"
+    },
+    "study-permit": {
+      "at": "writing-desk@2.1,2.1,2",
+      "set": [
+        {
+          "thing": "letter",
+          "n": 31
+        },
+        {
+          "thing": "keys",
+          "n": 2
+        }
+      ],
+      "camera": {
+        "framing": "close",
+        "eye": "seated"
+      },
+      "why": "the parking form he checks row by row, his car key"
+    },
+    "bedroom-sources": {
+      "at": "flatweave-rug@-1.8,1.2,2",
+      "set": [
+        {
+          "thing": "floor-papers",
+          "on": "headboard-bed@-1.8,1.9,2",
+          "n": 1
+        }
+      ],
+      "camera": {
+        "framing": "medium",
+        "eye": "standing"
+      },
+      "why": "one quote marked in his essay and in both its sources"
+    },
+    "bedroom-german": {
+      "at": "headboard-bed@-1.8,1.9,2",
+      "set": [
+        {
+          "thing": "open-book",
+          "n": 33
+        },
+        {
+          "thing": "notebook"
+        }
+      ],
+      "camera": {
+        "framing": "close",
+        "eye": "seated"
+      },
+      "why": "one sentence written twice, the textbook open beside it"
+    },
+    "bedroom-aloud": {
+      "at": "tripod-floor-lamp@-3.1,1.8,2",
+      "set": [
+        {
+          "thing": "low-seat",
+          "n": 5
+        }
+      ],
+      "camera": {
+        "framing": "medium",
+        "eye": "seated"
+      },
+      "why": "headphones on the essay, where he sits and listens"
+    },
+    "three-split": {
+      "at": "upholstered-bed@2.5,-3.2,2",
+      "set": [
+        {
+          "thing": "small-box",
+          "n": 6,
+          "color": "#a9c8e0"
+        },
+        {
+          "thing": "savings",
+          "n": 1
+        }
+      ],
+      "camera": {
+        "framing": "medium",
+        "eye": "standing"
+      },
+      "why": "one present and two equal stacks of coins before it"
+    }
+  }
+}

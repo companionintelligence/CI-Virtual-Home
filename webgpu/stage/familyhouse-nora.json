@@ -1,0 +1,183 @@
+{
+  "place": "familyhouse-nora",
+  "story": "brennan-merrow",
+  "stops": {
+    "kitchen-board": {
+      "at": "whiteboard@5.2,-5.9,1",
+      "set": [
+        { "thing": "standing-card", "on": "core@5.5,-5.7,1", "n": 86 }
+      ],
+      "camera": { "framing": "close" },
+      "wish": "The kitchen board should be a white whiteboard with seven ruled day columns in colored marker lines, the fourth wiped to a gray smear, not a black chalkboard with zigzags.",
+      "why": "Thursday is wiped away; the dentist's card is still there"
+    },
+    "kitchen-hood": {
+      "at": "range-hood@7.7,-2.4,1",
+      "set": [
+        { "thing": "closed-book", "on": "counter-run@7.6,-1.6,1" },
+        { "thing": "receipts", "on": "counter-run@7.6,-1.6,1", "n": 1 },
+        { "thing": "hardware", "on": "counter-run@7.6,-1.6,1", "n": 6 }
+      ],
+      "camera": { "framing": "medium" },
+      "why": "the hood's filter is out, its warranty and receipt on top"
+    },
+    "kitchen-vocab": {
+      "at": "glass-dining-table@2.5,-4.9,1",
+      "set": [
+        { "thing": "notepad", "n": 1 },
+        { "thing": "notebook" }
+      ],
+      "camera": { "framing": "close" },
+      "why": "the five words she missed, copied out once more"
+    },
+    "living-dns": {
+      "at": "mid-century-sofa@5.9,3,1",
+      "set": [
+        { "thing": "card-rows", "n": 1 },
+        { "thing": "laptop" }
+      ],
+      "camera": { "framing": "close", "eye": "seated" },
+      "why": "her word cards by the laptop, waiting for the vocabulary site"
+    },
+    "kids-headphones": {
+      "at": "single-bed@-3.4,-4.9,1",
+      "set": [
+        { "thing": "headphones" },
+        { "thing": "phone" }
+      ],
+      "camera": { "framing": "close" },
+      "why": "Steve's headphones on his bed keep the shared room quiet"
+    },
+    "kids-clip": {
+      "at": "kids-desk@-5.8,-3.3,1",
+      "set": [
+        { "thing": "laptop" },
+        { "thing": "phone" }
+      ],
+      "camera": { "framing": "close" },
+      "why": "his phone beside her school laptop, one desk for both"
+    },
+    "kids-floorplan": {
+      "at": "single-bed@-7.2,-4.9,1",
+      "set": [
+        { "thing": "printed-sheet", "n": 2 },
+        { "thing": "hardware", "n": 3 }
+      ],
+      "camera": { "framing": "medium" },
+      "why": "the room to scale, the shelf a yellow slip to try out"
+    },
+    "kids-spellbook": {
+      "at": "low-bookshelf@-4.5,-5.8,1",
+      "set": [
+        { "thing": "standing-card", "n": 22 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "one card, three tools, ready for John to read at dinner"
+    },
+    "kids-reader": {
+      "at": "kids-desk@-5.8,-3.3,1",
+      "set": [
+        { "thing": "notepad", "n": 6 }
+      ],
+      "camera": { "framing": "close", "eye": "seated" },
+      "why": "two passages marked in yellow for class"
+    },
+    "office-notes": {
+      "at": "standing-desk@-3,-3.8,0",
+      "set": [
+        { "thing": "notepad", "n": 2 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "Friday's call notes on the left, Monday's to-do list beside them"
+    },
+    "office-draft": {
+      "at": "shell-chair@-2.4,-3.8,0",
+      "set": [
+        { "thing": "typed-page", "n": 3 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "the draft on top, last spring's letters clipped behind it"
+    },
+    "office-vault": {
+      "at": "standing-desk@-3,-3.8,0",
+      "set": [
+        { "thing": "card-rows", "n": 1 }
+      ],
+      "camera": { "framing": "close", "eye": "seated" },
+      "why": "five client keys tried and ticked, one still to test"
+    },
+    "office-invoice": {
+      "at": "cube-storage@-0.3,-0.9,0",
+      "set": [
+        { "thing": "page-fan", "n": 1 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "March's quote and this month's invoice, the same rate marked"
+    },
+    "office-newsletter": {
+      "at": "easel@-2.8,-5.6,0",
+      "set": [
+        { "thing": "wall-sheet", "n": 3 }
+      ],
+      "camera": { "framing": "medium" },
+      "why": "the quarter's four pages on the wall for a last check"
+    },
+    "garage-code": {
+      "at": "workbench@-5.9,0.5,0",
+      "set": [
+        { "thing": "small-furniture", "n": 1 }
+      ],
+      "camera": { "framing": "medium" },
+      "why": "the joiner's boards, marked and cut shorter"
+    },
+    "garage-repos": {
+      "at": "workbench@-5.9,0.5,0",
+      "set": [
+        { "thing": "hardware", "n": 7 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "his shelf jig, whose code he saves before leaving"
+    },
+    "garage-errand": {
+      "at": "washing-machine@-3.8,-4.1,0",
+      "set": [
+        { "thing": "hardware", "n": 1 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "the one bracket he has; the order asks for more"
+    },
+    "garage-backup": {
+      "at": "cube-storage@-0.3,2.2,0",
+      "set": [
+        { "thing": "backup-disk" },
+        { "thing": "bill" }
+      ],
+      "camera": { "framing": "close" },
+      "why": "the drive for the second copy, in its case"
+    },
+    "den-steam": {
+      "at": "tv-stand@7.7,-2.5,0",
+      "set": [
+        { "thing": "game-controller", "on": "round-coffee-table@5.8,-2.5,0" }
+      ],
+      "camera": { "framing": "medium", "eye": "seated" },
+      "why": "his controller on the table, the den TV behind it"
+    },
+    "den-take": {
+      "at": "drum-kit@2.8,-5.1,0",
+      "set": [
+        { "thing": "low-seat", "n": 14 }
+      ],
+      "camera": { "framing": "medium" },
+      "why": "the kit he played, the laptop he cuts the take on"
+    },
+    "garden-lavender": {
+      "at": "flowers@-0.7,7.3,0",
+      "set": [
+        { "thing": "floor-papers", "n": 10 }
+      ],
+      "camera": { "framing": "close", "eye": "low" },
+      "why": "one lavender, three summers, from one stepping stone"
+    }
+  }
+}

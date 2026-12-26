@@ -1,0 +1,135 @@
+{
+  "place": "vanilla",
+  "story": "mbatha",
+  "stops": {
+    "lib-repo": {
+      "at": "core@-8.5,1.3,0",
+      "set": [
+        { "thing": "small-box", "n": 3 }
+      ],
+      "camera": { "framing": "close", "eye": "standing" },
+      "why": "the stalled order beside the Core, its postcode ringed in red"
+    },
+    "lib-issue": {
+      "at": "club-chair@-6.2,2.9,0",
+      "set": [
+        { "thing": "flower-pots", "n": 1 }
+      ],
+      "camera": { "framing": "medium", "eye": "standing" },
+      "why": "three pot sizes and one plant, beside her club chair"
+    },
+    "lib-late": {
+      "at": "sideboard@-7.3,4.7,0",
+      "set": [
+        { "thing": "small-box", "n": 3 }
+      ],
+      "camera": { "framing": "close", "eye": "standing" },
+      "why": "the courier slips in a row, the two late ones flagged"
+    },
+    "lib-crm": {
+      "at": "cube-storage@-6.9,-0.7,0",
+      "set": [
+        { "thing": "small-box", "n": 1 }
+      ],
+      "camera": { "framing": "close", "eye": "standing" },
+      "why": "a card per customer, the wanted address pulled halfway out"
+    },
+    "green-journal": {
+      "at": "console-table@-11,-0.6,0",
+      "set": [
+        { "thing": "seedling-tray", "n": 6 }
+      ],
+      "camera": { "framing": "close", "eye": "standing" },
+      "why": "the jade plant halfway from its old pot into the new"
+    },
+    "green-buyer": {
+      "at": "console-table@-11,-0.6,0",
+      "set": [
+        { "thing": "flower-pots", "n": 1 }
+      ],
+      "camera": { "framing": "close", "eye": "seated" },
+      "why": "the two trays of aloes she promised for Monday"
+    },
+    "green-lamps": {
+      "at": "console-table@-11,-0.6,0",
+      "set": [
+        { "thing": "seedling-tray", "n": 2 }
+      ],
+      "camera": { "framing": "medium", "eye": "seated" },
+      "hour": "golden-hour",
+      "why": "the grow light on the bench, lit by its timer"
+    },
+    "green-courier": {
+      "at": "bird-of-paradise@-12.3,1.1,0",
+      "set": [
+        { "thing": "open-carton", "n": 4 }
+      ],
+      "camera": { "framing": "close", "eye": "standing" },
+      "why": "the aloes she packs while her agent fills in the form"
+    },
+    "living-week": {
+      "at": "modular-sectional@5.4,-0.4,0",
+      "set": [
+        { "thing": "crate", "n": 1 }
+      ],
+      "camera": { "framing": "medium", "eye": "standing" },
+      "why": "crates and labels for her, the folded stall table for him"
+    },
+    "living-film": {
+      "at": "wall-tv@5.4,-3,0",
+      "camera": { "framing": "close", "eye": "seated" },
+      "wish": "The television shows dunes at dusk; it should show the bare wooden frame of a greenhouse on a lawn, because their own time-lapse is playing.",
+      "why": "the television their time-lapse plays on"
+    },
+    "dining-books": {
+      "at": "pedestal-dining-table@8,-1.3,0",
+      "set": [
+        { "thing": "savings", "n": 2 },
+        { "thing": "bill", "n": 67 }
+      ],
+      "camera": { "framing": "medium", "eye": "seated" },
+      "why": "Saturday's takings beside the invoice for the garden center"
+    },
+    "dining-photos": {
+      "at": "pedestal-dining-table@8,-1.3,0",
+      "set": [
+        { "thing": "photo-prints", "n": 3 }
+      ],
+      "camera": { "framing": "close", "eye": "standing" },
+      "why": "three pictures of each plant, the chosen one marked in green"
+    },
+    "kitchen-meals": {
+      "at": "breakfast-bar@12.9,-2.3,0",
+      "set": [
+        { "thing": "produce", "n": 1 }
+      ],
+      "camera": { "framing": "close", "eye": "standing" },
+      "why": "the chives on the breakfast bar, with potatoes for the soup"
+    },
+    "kitchen-ping": {
+      "at": "counter-run@13.6,-4.9,0",
+      "set": [
+        { "thing": "cutting-board-set" },
+        { "thing": "phone" }
+      ],
+      "camera": { "framing": "medium", "eye": "standing" },
+      "why": "the phone glows beside her chopping board and the pot"
+    },
+    "garden-beds": {
+      "at": "*lavender@-9.6,10.1,0",
+      "set": [
+        { "thing": "garden-gear", "on": "pool@-9.5,8.4,0", "n": 1 }
+      ],
+      "camera": { "framing": "medium", "eye": "standing" },
+      "why": "cut lavender in the basket, the bush beside the pool"
+    },
+    "garden-deck": {
+      "at": "patio-set@-2.4,6.5,0",
+      "set": [
+        { "thing": "crate", "n": 1 }
+      ],
+      "camera": { "framing": "close", "eye": "seated" },
+      "why": "a crate counted for the stock list, one plant short"
+    }
+  }
+}

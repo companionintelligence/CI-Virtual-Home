@@ -1,0 +1,241 @@
+{
+  "place": "practice-townhouse", "story": "practice-townhouse",
+  "stops": {
+    "desk-minio": {
+      "at": "flat-file@1.3,-3.2,2",
+      "set": [
+        { "thing": "small-model", "n": 2 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "two old roof models, the larger one with the clock tower"
+    },
+    "desk-bentopdf": {
+      "at": "console-table@2.9,0.1,0",
+      "set": [
+        { "thing": "page-fan", "n": 3 },
+        { "thing": "hardware", "n": 3 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "just the two staircase sheets, with the builder's rule beside them"
+    },
+    "desk-owncloud": {
+      "at": "reception-desk@-3.1,2.1,0",
+      "set": [
+        { "thing": "tablet", "n": 5 },
+        { "thing": "printed-sheet", "n": 8 },
+        { "thing": "headgear", "n": 2 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "the site tablet ready to go, the wider gate ringed beside it"
+    },
+    "desk-etherpad": {
+      "at": "office-desk@-2.5,2.4,1",
+      "set": [
+        { "thing": "typed-page", "n": 3 },
+        { "thing": "sketch", "n": 45 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "the first draft, its one kept passage beside the window bench"
+    },
+    "desk-odysseus": {
+      "at": "conference-table@2.5,2.9,2",
+      "set": [
+        { "thing": "page-fan", "n": 3 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "old plan and new, an armchair where the copier stood"
+    },
+    "desk-affine": {
+      "at": "office-desk@1.3,2.6,1",
+      "set": [
+        { "thing": "sketch", "n": 46 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "skylights along the hall, a sample of frosted glass on top"
+    },
+    "desk-focalboard": {
+      "at": "pin-board@-0.3,3.2,1",
+      "set": [
+        { "thing": "wall-sheet", "n": 5 }
+      ],
+      "camera": { "framing": "medium" },
+      "why": "one drawing with a green sticker, two still with yellow"
+    },
+    "desk-leantime": {
+      "at": "office-desk@2.8,3.3,1",
+      "set": [
+        { "thing": "small-model", "n": 4 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "walls finished, the paths half cut, the trees still waiting"
+    },
+    "desk-openproject": {
+      "at": "flat-file@2.6,-2.3,1",
+      "set": [
+        { "thing": "floor-model", "n": 9 }
+      ],
+      "camera": { "framing": "medium" },
+      "why": "the pavilion model and the lamp for its daylight study"
+    },
+    "desk-ragflow": {
+      "at": "filing-cabinet@-4,-4.2,1",
+      "set": [
+        { "thing": "material-samples", "n": 4 },
+        { "thing": "folder", "n": 2 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "the survey open at the stair photo, such a brick beside it"
+    },
+    "desk-vikunja": {
+      "at": "office-desk@1.3,3.3,1",
+      "set": [
+        { "thing": "small-model", "n": 12 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "base, walls and tiny trees laid out in the week's order"
+    },
+    "desk-surfsense": {
+      "at": "club-chair@-3.3,3.4,2",
+      "set": [
+        { "thing": "folder", "n": 2 },
+        { "thing": "glasses", "n": 3 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "the west desks drawn in full sun, sunglasses on the page"
+    },
+    "desk-notion-mcp": {
+      "at": "office-desk@2.8,2.6,1",
+      "set": [
+        { "thing": "printed-sheet", "n": 8 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "the curved bench drawn under the pear tree, a pear on top"
+    },
+    "desk-freeter": {
+      "at": "office-desk@-3.5,-2.2,1",
+      "set": [
+        { "thing": "folder", "n": 1 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "brief, register and calendar together again in one folder"
+    },
+    "desk-hindsight": {
+      "at": "round-coffee-table@-2.3,2.9,2",
+      "set": [
+        { "thing": "small-model", "n": 11 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "the slatted roof that lays stripes of light on the steps"
+    },
+    "desk-jupyterlab": {
+      "at": "flat-file@1.3,-3.2,2",
+      "set": [
+        { "thing": "printed-sheet", "n": 10 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "one bright square on the roof, one odd row beside it"
+    },
+    "desk-pdfmathtranslate": {
+      "at": "conference-table@2.5,2.9,2",
+      "set": [
+        { "thing": "open-book", "n": 76 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "the winter sun diagram, a protractor laid on its angle"
+    },
+    "desk-blender-mcp": {
+      "at": "office-desk@-3.5,-2.2,1",
+      "set": [
+        { "thing": "small-model", "n": 1 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "the round window and its circle of light on the bench"
+    },
+    "desk-safebucket": {
+      "at": "slipper-chair@-2.1,-3.8,1",
+      "set": [
+        { "thing": "paper-rolls" }
+      ],
+      "camera": { "framing": "medium" },
+      "why": "three roof sheets, rolled and tied for the model maker"
+    },
+    "desk-unreal-engine-mcp": {
+      "at": "club-chair@-1.3,3.5,2",
+      "set": [
+        { "thing": "open-book" }
+      ],
+      "camera": { "framing": "medium" },
+      "why": "the reading chair near the window with its open book"
+    },
+    "table-plugnmeet": {
+      "at": "conference-table@2,2.6,0",
+      "set": [
+        { "thing": "printed-sheet", "n": 2 }
+      ],
+      "camera": { "framing": "medium" },
+      "why": "two little chairs in the bay, an arrow showing their turn"
+    },
+    "table-colanode": {
+      "at": "conference-table@2,2.6,0",
+      "set": [
+        { "thing": "sketch", "n": 91 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "the canopy keeps its curve, its overhang drawn shorter in orange"
+    },
+    "table-deerflow": {
+      "at": "conference-table@2,2.6,0",
+      "set": [
+        { "thing": "card-rows", "n": 1 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "rail, bench and porch, each idea with its source tab"
+    },
+    "table-mainsail": {
+      "at": "flat-file@2.6,-2.3,1",
+      "set": [
+        { "thing": "workshop-gear", "n": 8 }
+      ],
+      "camera": { "framing": "medium" },
+      "why": "the spiral staircase in the printer, only its landing missing"
+    },
+    "studio-hunyuan3d-rocm": {
+      "at": "flat-file@2.6,-2.3,1",
+      "set": [
+        { "thing": "small-model", "n": 4 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "little curved benches to try under the model's trees"
+    },
+    "server-remmina": {
+      "at": "core@2.6,-4.4,0",
+      "set": [
+        { "thing": "poster", "n": 6 }
+      ],
+      "camera": { "framing": "medium" },
+      "why": "the finished courtyard picture with its long evening shadows"
+    },
+    "server-teampass": {
+      "at": "filing-cabinet@1.2,-3.2,0",
+      "set": [
+        { "thing": "key-board" }
+      ],
+      "camera": { "framing": "close" },
+      "why": "a key for architects, one for interns, the third hook empty"
+    },
+    "server-netbird": {
+      "at": "flat-file@2.6,-2.3,1",
+      "set": [ { "thing": "laptop" } ],
+      "camera": { "framing": "medium" },
+      "why": "the laptop on the model table, beside the model itself"
+    },
+    "server-proxmox-backup": {
+      "at": "server-cabinet@3.9,-3.6,0",
+      "set": [
+        { "thing": "small-model", "n": 2 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "the plain roof is still there beside the one with skylights"
+    }
+  }
+}

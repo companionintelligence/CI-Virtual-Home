@@ -1,0 +1,136 @@
+{
+  "place": "flowerycottage",
+  "story": "tuala",
+  "stops": {
+    "study-site": {
+      "at": "core@-5.3,5.6,0",
+      "set": [
+        { "thing": "food-board", "n": 7 },
+        { "thing": "standing-card", "n": 26 }
+      ],
+      "camera": { "framing": "close", "eye": "seated" },
+      "why": "the cheesemaker's cheese on the sketch of his new page"
+    },
+    "study-model": {
+      "at": "task-chair@-5,4.9,0",
+      "set": [
+        { "thing": "bill", "on": "core@-5.3,5.6,0" },
+        { "thing": "pocket-calculator", "on": "core@-5.3,5.6,0" }
+      ],
+      "camera": { "framing": "close" },
+      "why": "the total ringed twice, because it does not add up"
+    },
+    "study-chai": {
+      "at": "zz-plant@-6.4,5.4,0",
+      "set": [
+        { "thing": "wall-sheet", "n": 9 }
+      ],
+      "camera": { "framing": "medium" },
+      "why": "six pictures, three of them still without a description"
+    },
+    "study-renewals": {
+      "at": "fireplace@-6.8,3.6,0",
+      "set": [
+        { "thing": "material-samples", "n": 5 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "letters for the font, a ringed day for its renewal"
+    },
+    "living-lights": {
+      "at": "slipcover-sofa@0.1,1.9,0",
+      "set": [
+        { "thing": "printed-sheet", "n": 2 },
+        { "thing": "phone" }
+      ],
+      "camera": { "framing": "close", "eye": "standing" },
+      "hour": "golden-hour",
+      "why": "both rooms on paper, the sunroom's lamps tied into one group"
+    },
+    "living-notes": {
+      "at": "nesting-tables@-0.9,1.9,0",
+      "set": [
+        { "thing": "notebook", "n": 68 },
+        { "thing": "desk-cup" }
+      ],
+      "camera": { "framing": "close", "eye": "seated" },
+      "why": "the fern before and after, noted beside her tea"
+    },
+    "living-film": {
+      "at": "tv-stand@-2.7,1.9,0",
+      "set": [
+        { "thing": "toy-vehicle", "n": 1 }
+      ],
+      "camera": { "framing": "medium", "eye": "seated" },
+      "wish": "The television in this living room should show a white rowboat on bright blue water, not a moon landscape.",
+      "why": "last summer's rowboat, on the screen and below it"
+    },
+    "kitchen-stock": {
+      "at": "counter-run@0.6,-2.6,0",
+      "set": [
+        { "thing": "jar", "n": 1, "color": "#6f7a45" },
+        { "thing": "notepad", "n": 1 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "one more pot of jasmine tea in the jar, then the list"
+    },
+    "kitchen-dinner": {
+      "at": "range@-2.5,-2.6,0",
+      "set": [
+        { "thing": "paper-bag", "on": "dishwasher@-1.8,-2.6,0", "n": 1 },
+        { "thing": "produce", "on": "dishwasher@-1.8,-2.6,0", "n": 6 },
+        { "thing": "standing-card", "on": "dishwasher@-1.8,-2.6,0", "n": 1 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "flour, half a coconut and the recipe for the buns"
+    },
+    "dining-plan": {
+      "at": "farmhouse-table@2.7,1.6,0",
+      "set": [
+        { "thing": "task-board", "n": 1 }
+      ],
+      "camera": { "framing": "medium" },
+      "why": "Saturday's jobs as cards above the farmhouse table"
+    },
+    "dining-orders": {
+      "at": "loveseat@3.9,1.6,0",
+      "set": [
+        { "thing": "open-carton", "n": 3 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "prints in the open carton, ticked off the packing list"
+    },
+    "sunroom-line": {
+      "at": "easel@8.5,4.9,0",
+      "set": [
+        { "thing": "leaning-print", "n": 5 }
+      ],
+      "camera": { "framing": "close", "eye": "seated" },
+      "wish": "The easel in the sunroom should hold Malia's pencil drawing of a single fern frond on cream paper, not a painted landscape.",
+      "why": "a narrow frame, and a fern tried for size"
+    },
+    "sunroom-shop": {
+      "at": "bistro-table@8.2,2.9,0",
+      "set": [
+        { "thing": "letter", "n": 66 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "four columbines, three captions still to write"
+    },
+    "sunroom-reply": {
+      "at": "rattan-armchair@5.5,3.5,0",
+      "set": [
+        { "thing": "picture-stand", "n": 2 }
+      ],
+      "camera": { "framing": "medium" },
+      "why": "the tall narrow print, made for a hall like this one"
+    },
+    "garden-alliums": {
+      "at": "planting@3.8,11,0",
+      "set": [
+        { "thing": "floor-gear", "n": 1 }
+      ],
+      "camera": { "framing": "close", "eye": "low" },
+      "why": "her camera, set up in front of three alliums"
+    }
+  }
+}

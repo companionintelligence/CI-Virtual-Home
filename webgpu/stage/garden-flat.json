@@ -1,0 +1,191 @@
+{
+  "place": "garden-flat",
+  "story": "penhallow",
+  "stops": {
+    "study-summary": {
+      "at": "wall-art@-0.4,-3.1,0",
+      "set": [
+        { "thing": "typed-page", "n": 5 }
+      ],
+      "camera": { "framing": "close", "eye": "standing" },
+      "why": "summary and original side by side on his desk, being ticked off"
+    },
+    "study-folders": {
+      "at": "tripod-floor-lamp@0.9,-4.2,0",
+      "set": [
+        { "thing": "floor-files", "n": 2 }
+      ],
+      "camera": { "framing": "close", "eye": "standing" },
+      "why": "two clients, two folders, in one crate by his lamp"
+    },
+    "study-backup": {
+      "at": "ladder-shelf@1.9,-4.1,0",
+      "set": [
+        { "thing": "backup-disk" }
+      ],
+      "camera": { "framing": "close", "eye": "standing" },
+      "why": "the USB drive is kept on this shelf"
+    },
+    "kids-reader": {
+      "at": "single-bed@3.3,-3.9,0",
+      "set": [
+        { "thing": "tablet", "n": 3 },
+        { "thing": "headphones", "color": "#e8c02f" }
+      ],
+      "camera": { "framing": "close", "eye": "standing" },
+      "why": "she listens to one more chapter on her bed"
+    },
+    "kids-record": {
+      "at": "kids-desk@4.7,-2.5,0",
+      "set": [
+        { "thing": "printed-sheet", "n": 9 },
+        { "thing": "tablet", "n": 1 }
+      ],
+      "camera": { "framing": "close", "eye": "standing" },
+      "why": "the ringed spike is the cough that is cut out"
+    },
+    "dining-merge": {
+      "at": "round-dining-table@6.6,1.5,0",
+      "set": [
+        { "thing": "page-fan", "n": 1 },
+        { "thing": "glasses", "n": 2 }
+      ],
+      "camera": { "framing": "close", "eye": "standing" },
+      "why": "her green line stands in his printed outline"
+    },
+    "dining-sign": {
+      "at": "round-dining-table@6.6,1.5,0",
+      "set": [
+        { "thing": "tablet", "n": 1 }
+      ],
+      "camera": { "framing": "close", "eye": "seated" },
+      "why": "the tablet he passes across the table for signing"
+    },
+    "living-note": {
+      "at": "sofa@3.2,1.9,0",
+      "set": [
+        { "thing": "notepad", "n": 3 }
+      ],
+      "camera": { "framing": "close", "eye": "standing" },
+      "why": "a password read once, then torn up"
+    },
+    "living-quiz": {
+      "at": "sofa@3.2,1.9,0",
+      "set": [
+        { "thing": "floor-papers", "n": 4 }
+      ],
+      "camera": { "framing": "close", "eye": "standing" },
+      "why": "her questions, and the one red cross on purpose"
+    },
+    "living-dns": {
+      "at": "tv-stand@5,0.2,0",
+      "set": [
+        { "thing": "standing-card", "n": 70 },
+        { "thing": "coffee-for-two" }
+      ],
+      "camera": { "framing": "close", "eye": "seated" },
+      "wish": "The television shows a dim landscape; it should show a gray night picture of a fox beside two planters.",
+      "why": "tea by the television, and the fox drawn from the clip"
+    },
+    "living-listen": {
+      "at": "fireplace@2.7,0.1,0",
+      "set": [
+        { "thing": "wall-sheet", "n": 8 }
+      ],
+      "camera": { "framing": "medium", "eye": "standing" },
+      "why": "all flights on one map above the fire"
+    },
+    "living-pair": {
+      "at": "fireplace@2.7,0.1,0",
+      "set": [
+        { "thing": "low-seat", "n": 12 }
+      ],
+      "camera": { "framing": "close", "eye": "standing" },
+      "why": "from phone to tablet: the photo of the school trip"
+    },
+    "kitchen-list": {
+      "at": "dishwasher@-3.8,1,0",
+      "set": [
+        { "thing": "clipboard", "n": 2 }
+      ],
+      "camera": { "framing": "close", "eye": "standing" },
+      "why": "one list, seven dinners, three people writing"
+    },
+    "kitchen-recipes": {
+      "at": "range@-2.2,0.2,0",
+      "set": [
+        { "thing": "produce", "n": 2, "color": "#b8324a" },
+        { "thing": "standing-card", "n": 3 }
+      ],
+      "camera": { "framing": "close", "eye": "standing" },
+      "why": "rhubarb and a pudding recipe, right beside the range"
+    },
+    "kitchen-text": {
+      "at": "counter-run@-3.8,2.7,0",
+      "set": [
+        { "thing": "letter", "n": 67 }
+      ],
+      "camera": { "framing": "close", "eye": "standing" },
+      "why": "the draft with the one word she changes"
+    },
+    "kitchen-schedule": {
+      "at": "fridge@-1.4,0.2,0",
+      "set": [
+        { "thing": "wall-calendar", "n": 2 }
+      ],
+      "camera": { "framing": "close", "eye": "standing" },
+      "why": "school run, dentist and plant swap in one week"
+    },
+    "kitchen-receipt": {
+      "at": "fridge@-1.4,0.2,0",
+      "set": [
+        { "thing": "fridge-sheet", "n": 6 }
+      ],
+      "camera": { "framing": "close", "eye": "standing" },
+      "why": "the note on the fridge is half off already"
+    },
+    "terrace-seasons": {
+      "at": "planter@7.4,6.3,0",
+      "set": [
+        { "thing": "vegetable-bed", "n": 4 }
+      ],
+      "camera": { "framing": "close", "eye": "standing" },
+      "why": "the patch of thyme and its three April pictures"
+    },
+    "terrace-music": {
+      "at": "patio-set@3.3,4.7,0",
+      "set": [
+        { "thing": "food-bowl", "n": 4 },
+        { "thing": "small-device", "n": 1 }
+      ],
+      "camera": { "framing": "medium", "eye": "standing" },
+      "why": "Sunday lunch is laid and her songs play beside it"
+    },
+    "terrace-rota": {
+      "at": "planter@2.1,6.3,0",
+      "set": [
+        { "thing": "watering-can", "n": 2 }
+      ],
+      "camera": { "framing": "close", "eye": "standing" },
+      "why": "the can with the tag he taps, by the pots"
+    },
+    "terrace-sources": {
+      "at": "bench@4.8,6,0",
+      "set": [
+        { "thing": "bill", "n": 11 },
+        { "thing": "bill", "n": 9 },
+        { "thing": "savings", "n": 1 }
+      ],
+      "camera": { "framing": "medium", "eye": "standing" },
+      "why": "money set aside for both bills, on the bench"
+    },
+    "terrace-sketch": {
+      "at": "bed@5,8.7,0",
+      "set": [
+        { "thing": "floor-papers", "n": 3 }
+      ],
+      "camera": { "framing": "close", "eye": "standing" },
+      "why": "next year's beds drawn beside this year's"
+    }
+  }
+}

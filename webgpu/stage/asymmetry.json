@@ -1,0 +1,148 @@
+{
+  "place": "asymmetry",
+  "story": "adeniran",
+  "stops": {
+    "living-books": {
+      "at": "round-coffee-table@3.7,-3.8,1",
+      "set": [
+        { "thing": "bill" },
+        { "thing": "pocket-calculator" }
+      ],
+      "camera": { "framing": "close", "eye": "seated" },
+      "why": "the draft invoice, its total being checked from the couch"
+    },
+    "living-music": {
+      "at": "mid-century-sofa@3.7,-4.9,1",
+      "set": [
+        { "thing": "record-sleeves", "n": 2 },
+        { "thing": "headphones" }
+      ],
+      "camera": { "framing": "close", "eye": "seated" },
+      "why": "the choir's old record and his headphones on the couch"
+    },
+    "living-paper": {
+      "at": "ottoman@4.6,-1.6,1",
+      "set": [
+        { "thing": "small-box", "n": 4 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "the shoebox itself, an arm's length from the Core"
+    },
+    "living-marlow": {
+      "at": "core@5.3,-2.1,1",
+      "set": [
+        { "thing": "letter" }
+      ],
+      "camera": { "framing": "close" },
+      "why": "the client's question lies next to the Core that drafts the reply"
+    },
+    "green-revision": {
+      "at": "upholstered-bed@6.8,-3,1",
+      "set": [
+        { "thing": "open-book", "n": 89 },
+        { "thing": "small-model", "n": 10 }
+      ],
+      "camera": { "framing": "close", "eye": "seated" },
+      "why": "the textbook they check the answer against, open on her bed"
+    },
+    "green-lookup": {
+      "at": "writing-desk@6.5,-5.1,1",
+      "set": [
+        { "thing": "letter", "n": 79 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "rain, hills and lake: the drawing answers her question"
+    },
+    "green-translate": {
+      "at": "writing-desk@6.5,-5.1,1",
+      "set": [
+        { "thing": "photo-prints", "n": 8 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "her postcard, written but not yet sent"
+    },
+    "kitchen-fridge": {
+      "at": "sink-run@-3.5,-5.1,1",
+      "set": [
+        { "thing": "food-bowl", "n": 4 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "Tuesday's chicken with its date strip, beside the fridge"
+    },
+    "kitchen-market": {
+      "at": "kitchen-island@-3.8,-3.1,1",
+      "set": [
+        { "thing": "jar", "n": 1, "color": "#eadfb8" },
+        { "thing": "standing-card", "n": 3 },
+        { "thing": "notepad", "n": 1 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "gran's recipe, and a jar with hardly any melon seeds left"
+    },
+    "kitchen-hours": {
+      "at": "kitchen-island@-3.8,-3.1,1",
+      "set": [
+        { "thing": "hardware", "n": 9 },
+        { "thing": "receipts", "n": 1 },
+        { "thing": "food-bowl", "n": 3 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "the new probe on its receipt, next to the breakfast toast"
+    },
+    "garage-repos": {
+      "at": "workbench@-0.1,0.1,0",
+      "set": [
+        { "thing": "typed-page", "n": 2 },
+        { "thing": "desk-device", "n": 2 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "his bench: the bug is ringed and has its own beetle"
+    },
+    "garage-tilly": {
+      "at": "cube-storage@0.7,1.3,0",
+      "set": [
+        { "thing": "small-device", "n": 5 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "two boards, two red tags: the same test failed twice"
+    },
+    "garage-ride": {
+      "at": "bicycle@-3,2.7,0",
+      "camera": { "framing": "close", "eye": "seated" },
+      "why": "the bicycle he rode round the lake, back in the garage"
+    },
+    "loft-play": {
+      "at": "headboard-bed@5,-4.4,3",
+      "set": [
+        { "thing": "laptop" },
+        { "thing": "game-controller" }
+      ],
+      "camera": { "framing": "close", "eye": "seated" },
+      "why": "his laptop and controller on the bed after lessons"
+    },
+    "loft-photos": {
+      "at": "lowboy-dresser@4,-1.5,3",
+      "set": [
+        { "thing": "small-box", "n": 8 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "three lake pictures, picked out of a tin of hundreds"
+    },
+    "garden-drive": {
+      "at": "planter@-1.9,2.8,0",
+      "set": [
+        { "thing": "parcel" }
+      ],
+      "camera": { "framing": "medium", "eye": "standing" },
+      "why": "the parts parcel, tucked away behind the lavender planter"
+    },
+    "garden-planters": {
+      "at": "planter@7.3,4.6,0",
+      "set": [
+        { "thing": "watering-can", "n": 1 }
+      ],
+      "camera": { "framing": "medium", "eye": "standing" },
+      "why": "the lavender she waters, her can standing before it"
+    }
+  }
+}

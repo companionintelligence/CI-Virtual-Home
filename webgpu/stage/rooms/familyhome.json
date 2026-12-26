@@ -1,0 +1,15 @@
+{
+  "l2/Nursery": [
+    {"type":"curtains","at":[-2.8,-4.422],"y":0,"w":1.7,"h":2.4,"color":"#e6a892"},
+    {"type":"curtains","at":[-3.922,-2.4],"rot":90,"y":0,"w":1.6,"h":2.4,"color":"#e6a892"},
+    {"type":"framed-print","at":[-1.678,-2.35],"rot":270,"y":1.55,"w":0.55,"h":0.7,"motif":"story-moon"},
+    {"type":"framed-print","at":[-1.678,-3.64],"rot":270,"y":1.6,"w":0.55,"h":0.7,"motif":"story-whale"},
+    {"type":"framed-print","at":[-3.45,-0.378],"rot":180,"y":1.55,"w":0.55,"h":0.7,"motif":"story-balloon"},
+    {"type":"teddy-bear","at":[-1.88,-3.52],"rot":270,"y":0.76},
+    {"type":"building-blocks","at":[-1.88,-3.86],"rot":270,"y":0.76},
+    {"type":"toy-vehicle","at":[-2.35,-2.75],"rot":35,"y":0},
+    {"type":"pouf","at":[-2.1,-2],"color":"#8fb3a6"},
+    {"type":"pendant-lamp","at":[-2.8,-2.4],"y":2.75,"drop":0.6,"color":"#e6a892"},
+    {"type":"laundry-hamper","at":[-3.55,-0.59],"rot":180,"color":"#efe3c4"}
+  ]
+}

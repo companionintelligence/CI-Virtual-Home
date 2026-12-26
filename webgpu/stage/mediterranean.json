@@ -1,0 +1,155 @@
+{
+  "place": "mediterranean", "story": "kovacs",
+  "stops": {
+    "salon-warranty": {
+      "at": "core@-1.2,-4.6,0",
+      "set": [
+        { "thing": "bill", "n": 12 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "the pump invoice beside the Core, the pool right behind it"
+    },
+    "salon-dns": {
+      "at": "tuxedo-sofa@1.9,-2.4,0",
+      "set": [
+        { "thing": "tablet", "n": 1 },
+        { "thing": "open-book", "n": 79 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "Gabor's tablet on the sofa, a weather map open beside it"
+    },
+    "salon-docs": {
+      "at": "tuxedo-sofa@-2.4,-2.4,0",
+      "set": [
+        { "thing": "week-planner", "n": 5 },
+        { "thing": "laptop" }
+      ],
+      "camera": { "framing": "close" },
+      "why": "her laptop on the sofa, the printed week beside it"
+    },
+    "salon-draft": {
+      "at": "coffee-table@-0.2,-2.4,0",
+      "set": [
+        { "thing": "letter", "n": 43 },
+        { "thing": "material-samples", "n": 4 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "the mason's quote and stone samples she is answering"
+    },
+    "den-repos": {
+      "at": "trestle-table@-4.7,-1.3,0",
+      "set": [
+        { "thing": "rain-gauge", "n": 2 },
+        { "thing": "laptop" }
+      ],
+      "camera": { "framing": "medium" },
+      "why": "the fooled rain gauge on the trestle table, beside his laptop"
+    },
+    "den-notebook": {
+      "at": "counter-run@-5.6,-4.3,0",
+      "set": [
+        { "thing": "printed-sheet", "n": 3 },
+        { "thing": "small-device", "n": 4 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "one line leaves the others, one sensor stands apart"
+    },
+    "den-sorrel": {
+      "at": "fireplace@-4.6,3.1,0",
+      "set": [
+        { "thing": "small-device", "n": 5 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "the burnt board and his note about it on the mantel"
+    },
+    "tv-steam": {
+      "at": "tv-stand@-3.8,7.6,0",
+      "set": [
+        { "thing": "game-controller" },
+        { "thing": "book-stack", "n": 2 }
+      ],
+      "camera": { "framing": "medium" },
+      "why": "schoolbooks put down before the TV, the controller already on top"
+    },
+    "tv-films": {
+      "at": "l-sectional@-3.8,4.4,0",
+      "set": [
+        { "thing": "standing-card", "n": 18 },
+        { "thing": "food-bowl", "n": 2 }
+      ],
+      "camera": { "framing": "medium", "eye": "seated" },
+      "why": "program of Reka's concert and popcorn on the sectional"
+    },
+    "tv-photos": {
+      "at": "l-sectional@-3.8,4.4,0",
+      "set": [
+        { "thing": "photo-prints", "n": 4 },
+        { "thing": "floor-toy", "n": 3 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "four shots of the goal, the ball over the line in one"
+    },
+    "west-reading": {
+      "at": "bookshelf@-5.7,6.4,1",
+      "set": [
+        { "thing": "low-seat", "n": 1 },
+        { "thing": "floor-papers", "n": 9 }
+      ],
+      "camera": { "framing": "medium" },
+      "why": "her e-reader by the bookshelf, a drawn history line before it"
+    },
+    "west-notes": {
+      "at": "canopy-bed@-4.8,2.9,1",
+      "set": [
+        { "thing": "notebook", "n": 90 },
+        { "thing": "headgear", "n": 4 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "her character drawn on the canopy bed, his mask beside him"
+    },
+    "west-homework": {
+      "at": "flatweave-rug@-4.1,2.9,1",
+      "set": [
+        { "thing": "low-seat", "n": 2 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "two methods side by side on paper, the same answer ringed"
+    },
+    "kitchen-supper": {
+      "at": "fridge@10.1,3.8,0",
+      "set": [
+        { "thing": "fridge-sheet", "n": 3 },
+        { "thing": "produce", "on": "counter-run@10.1,5,0", "n": 4 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "goulash slides to Friday on the fridge, its peppers wait beside"
+    },
+    "kitchen-card": {
+      "at": "counter-run@7.8,5.6,0",
+      "set": [
+        { "thing": "standing-card", "n": 66 },
+        { "thing": "typed-page", "n": 14, "color": "#cfdfea" }
+      ],
+      "camera": { "framing": "close" },
+      "why": "the grandmother's card, and Reka's reply begun by hand"
+    },
+    "kitchen-budget": {
+      "at": "counter-run@6.8,8.2,0",
+      "set": [
+        { "thing": "receipts", "n": 2 },
+        { "thing": "pocket-calculator" }
+      ],
+      "camera": { "framing": "close" },
+      "why": "the month's receipts sorted on the counter by the window"
+    },
+    "garden-fountain": {
+      "at": "garden-fountain@0,11.9,0",
+      "set": [
+        { "thing": "bag", "n": 4 }
+      ],
+      "camera": { "framing": "medium", "eye": "standing" },
+      "hour": "golden-hour",
+      "why": "fountain runs, lanterns glow, the cousins' bags have arrived"
+    }
+  }
+}

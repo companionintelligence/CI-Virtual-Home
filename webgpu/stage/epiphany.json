@@ -1,0 +1,154 @@
+{
+  "place": "epiphany",
+  "story": "haddad",
+  "stops": {
+    "den-enquiry": {
+      "at": "core@-1.4,-5.6,0",
+      "set": [
+        { "thing": "letter", "n": 41 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "the architect's letter, a courtyard house sketched at its foot"
+    },
+    "den-pipeline": {
+      "at": "zz-plant@0.5,-3.9,0",
+      "set": [
+        { "thing": "task-board", "n": 1 }
+      ],
+      "camera": { "framing": "medium" },
+      "why": "the delivery steps on the wall, one box already moved"
+    },
+    "den-brief": {
+      "at": "club-chair@-3,-1.9,0",
+      "set": [
+        { "thing": "folder", "n": 5 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "brief and site photos together in one project folder"
+    },
+    "lounge-repo": {
+      "at": "sofa@-6.9,-1.6,0",
+      "set": [
+        { "thing": "typed-page", "n": 10 },
+        { "thing": "laptop" }
+      ],
+      "camera": { "framing": "close", "eye": "seated" },
+      "why": "the script runs clean, so it gets a tag"
+    },
+    "lounge-read": {
+      "at": "sofa@-8.8,-3.4,0",
+      "set": [
+        { "thing": "open-book", "n": 47 }
+      ],
+      "camera": { "framing": "close", "eye": "seated" },
+      "why": "the roof drawing, marked with a ribbon for the call"
+    },
+    "lounge-errand": {
+      "at": "slipper-chair@-5.3,-4.5,0",
+      "set": [
+        { "thing": "typed-page", "n": 9 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "the list of changes, left on his chair to decide about"
+    },
+    "lounge-proof": {
+      "at": "trunk-coffee-table@-7,-3.3,0",
+      "set": [
+        { "thing": "picture-stand", "n": 3 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "one courtyard, morning and afternoon, side by side"
+    },
+    "garage-plotter": {
+      "at": "workbench@-11.4,3.6,0",
+      "set": [
+        { "thing": "sketch", "n": 25 },
+        { "thing": "laptop" }
+      ],
+      "camera": { "framing": "close" },
+      "why": "his map of the studio apps, checked off one by one"
+    },
+    "dining-week": {
+      "at": "glass-dining-table@-1.8,2.6,0",
+      "set": [
+        { "thing": "week-planner", "n": 4 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "exams ringed, reviews in blue: one day clashes"
+    },
+    "dining-renewal": {
+      "at": "sideboard@0.1,-0.3,0",
+      "set": [
+        { "thing": "material-samples", "n": 4 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "the texture library as cards, and the renewal day ringed"
+    },
+    "dining-map": {
+      "at": "glass-dining-table@-1.8,2.6,0",
+      "set": [
+        { "thing": "printed-sheet", "n": 7 }
+      ],
+      "camera": { "framing": "close", "eye": "seated" },
+      "why": "the river from memory, room left for its old course"
+    },
+    "kitchen-supper": {
+      "at": "kitchen-island@2.8,-3.3,0",
+      "set": [
+        { "thing": "food-board", "n": 4 },
+        { "thing": "standing-card", "n": 3 },
+        { "thing": "notepad", "n": 1 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "the squash is cut, the recipe wants limes, the list is out"
+    },
+    "kitchen-expiry": {
+      "at": "range@4.3,-5.6,0",
+      "set": [
+        { "thing": "bottle", "on": "counter-run@5,-5.6,0", "n": 1 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "the last of the cream, right beside the pot"
+    },
+    "bed-lookup": {
+      "at": "upholstered-bed@-2.8,0.5,1",
+      "set": [
+        { "thing": "page-fan", "n": 1 }
+      ],
+      "camera": { "framing": "close", "eye": "seated" },
+      "why": "the broken source struck out, its saved copy beside it"
+    },
+    "bed-translate": {
+      "at": "area-rug@-2.2,0.5,1",
+      "set": [
+        { "thing": "floor-papers", "on": "upholstered-bed@-2.8,0.5,1", "n": 1 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "the Dutch report on the rug, two passages already translated"
+    },
+    "bed-stats": {
+      "at": "lowboy-dresser@-3.7,-2.2,1",
+      "set": [
+        { "thing": "printed-sheet", "n": 4 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "the column of dates that will not parse, ringed in red"
+    },
+    "bed-river": {
+      "at": "armoire@0.9,2.4,1",
+      "set": [
+        { "thing": "workshop-gear", "n": 4 }
+      ],
+      "camera": { "framing": "medium" },
+      "why": "her river staff: two tags, one and the same flood mark"
+    },
+    "garden-topiary": {
+      "at": "*topiary-ball@1.2,7.7,0",
+      "set": [
+        { "thing": "garden-gear", "on": "bed@1.4,7,0", "n": 1, "color": "#6f9a4c" }
+      ],
+      "camera": { "framing": "close", "eye": "standing" },
+      "why": "the clipped ball, with the shears and clippings beside it"
+    }
+  }
+}

@@ -1,0 +1,280 @@
+{
+ "asymmetry": {
+  "wide": {"eye": [0, 2.1, 22.5], "yaw": 0, "lens": 24, "rise": 0.4, "weather": "bright-midday", "hour": 9.5, "ev": 0.3},
+  "tall": {"eye": [-4.18, 4.77, -1.98], "yaw": 292.5, "lens": 30, "rise": -0.22, "weather": "bright-midday", "hour": 16.3, "bright": 0.43},
+  "inside": {"eye": [0.3, 4.77, -0.5], "yaw": 37.5, "lens": 24, "rise": 0, "weather": "bright-midday", "hour": 8, "bright": 0.45},
+  "above": {"eye": [19.95, 38.47, 35.2], "yaw": 29, "pitch": 39, "lens": 45, "rise": 0, "weather": "bright-midday", "hour": 10, "ev": 0.65}
+ },
+ "aurora": {
+  "wide": {"eye": [16.42, 2.1, 18.43], "yaw": 37.5, "lens": 24, "rise": 0.31, "weather": "golden-hour"},
+  "tall": {"eye": [5.56, 1.55, -1.09], "yaw": 285, "lens": 30, "rise": -0.22, "weather": "bright-midday", "hour": 8, "bright": 0.57},
+  "inside": {"eye": [-4.71, 1.55, -3.54], "yaw": 270, "lens": 24, "rise": -0.22, "weather": "bright-midday", "hour": 9, "bright": 0.58},
+  "above": {"eye": [-15.7, 29.38, 31.47], "yaw": 331, "pitch": 35, "lens": 45, "rise": 0, "weather": "bright-midday", "hour": 15, "ev": 0.15},
+  "apart": {"eye": [-22.13, 46.15, 43.24], "yaw": 331, "pitch": 35, "lens": 45, "rise": 0, "weather": "bright-midday", "hour": 15, "ev": 0.35, "lights": true}
+ },
+ "bgfamily": {
+  "wide": {"eye": [11.97, 2.1, 20.48], "yaw": 28.5, "lens": 28, "rise": 0.29, "weather": "bright-midday", "hour": 8},
+  "tall": {"eye": [-2.14, 1.55, 2.24], "yaw": 322.5, "lens": 24, "rise": -0.22, "weather": "bright-midday", "hour": 8, "bright": 0.56},
+  "inside": {"eye": [0.49, 1.55, 0.54], "yaw": 105.5, "lens": 24, "rise": -0.22, "weather": "bright-midday", "hour": 9.5, "bright": 0.64},
+  "above": {"eye": [14.78, 31.48, 31.51], "yaw": 29, "pitch": 39, "lens": 45, "rise": 0, "weather": "bright-midday", "hour": 10, "ev": 0.4}
+ },
+ "bghouse-olcia": {
+  "wide": {"eye": [-17.21, 2.1, 12.82], "yaw": 316.5, "lens": 24, "rise": 0.3, "weather": "golden-hour"},
+  "tall": {"eye": [-10.42, 1.45, 12.93], "yaw": 322.5, "lens": 24, "rise": 0.43, "weather": "bright-midday", "hour": 8.5, "ev": 0.3},
+  "inside": {"eye": [0.22, 4.77, 3.16], "yaw": 75, "lens": 24, "rise": -0.22, "weather": "bright-midday", "hour": 10, "bright": 0.48},
+  "above": {"eye": [14.56, 29.56, 27.54], "yaw": 29, "pitch": 39, "lens": 45, "rise": 0, "weather": "bright-midday", "hour": 10, "ev": 0.4}
+ },
+ "city-one-bed": {
+  "wide": {"eye": [16.96, 2.2, 29.38], "yaw": 28, "lens": 24, "rise": 0.49, "weather": "bright-midday", "hour": 9.5, "ev": 0.3},
+  "tall": {"eye": [-2.68, 5.05, 2.72], "yaw": 135, "lens": 24, "rise": -0.22, "weather": "bright-midday", "hour": 8, "bright": 0.6},
+  "inside": {"eye": [-1.13, 5.05, 1.5], "yaw": 150, "lens": 24, "rise": -0.22, "weather": "bright-midday", "hour": 8, "bright": 0.63},
+  "above": {"eye": [-31.9, 48.15, 55.51], "yaw": 330, "pitch": 32, "lens": 45, "rise": 0, "weather": "bright-midday", "hour": 15.5, "ev": 0.15}
+ },
+ "cocoon": {
+  "wide": {"eye": [10.45, 1.45, 20.71], "yaw": 22.5, "lens": 28, "rise": 0.42, "weather": "bright-midday", "hour": 9.5, "ev": 0.3},
+  "tall": {"eye": [6.13, 1.55, -2.01], "yaw": 67.5, "lens": 30, "rise": -0.22, "weather": "bright-midday", "hour": 8, "bright": 0.54},
+  "inside": {"eye": [5.68, 1.55, -2.01], "yaw": 75, "lens": 24, "rise": -0.22, "weather": "bright-midday", "hour": 8, "bright": 0.53},
+  "above": {"eye": [19.22, 33.24, -33.36], "yaw": 150, "pitch": 39, "lens": 45, "rise": 0, "weather": "bright-midday", "hour": 10, "ev": 0.7, "storey": 0},
+  "apart": {"eye": [31.79, 38.89, 26.38], "yaw": 50, "pitch": 39, "lens": 45, "rise": 0, "weather": "bright-midday", "hour": 10, "ev": 0.5}
+ },
+ "corner-penthouse": {
+  "wide": {"eye": [16.1, 1.55, 17.48], "yaw": 28.5, "lens": 24, "rise": 0.44, "weather": "bright-midday", "hour": 10},
+  "tall": {"eye": [-6.49, 7.99, -2.45], "yaw": 292.5, "lens": 30, "rise": -0.22, "weather": "bright-midday", "hour": 16.3, "bright": 0.56},
+  "inside": {"eye": [-1.4, 7.99, -1.59], "yaw": 67.5, "lens": 28, "rise": -0.22, "weather": "bright-midday", "hour": 8, "bright": 0.58},
+  "above": {"eye": [39.8, 38.37, 35.78], "yaw": 45, "pitch": 32, "lens": 45, "rise": 0, "weather": "bright-midday", "hour": 10, "ev": 0.15}
+ },
+ "cutestarter": {
+  "wide": {"eye": [17.37, 2.35, 21.85], "yaw": 37.5, "lens": 35, "rise": 0.32, "weather": "golden-hour"},
+  "tall": {"eye": [-7.2, 2.25, 11.06], "yaw": 322.5, "lens": 24, "rise": 0.17, "weather": "bright-midday", "hour": 9.5, "ev": 0.3},
+  "inside": {"eye": [-0.28, 2, -3.18], "yaw": 165, "lens": 35, "rise": -0.22, "weather": "bright-midday", "hour": 10, "bright": 0.61},
+  "above": {"eye": [14.14, 23.38, 24.79], "yaw": 29, "pitch": 35, "lens": 45, "rise": 0, "weather": "bright-midday", "hour": 10, "ev": 0.4}
+ },
+ "epiphany": {
+  "wide": {"eye": [5.16, 2.2, 22.3], "yaw": 15, "lens": 28, "rise": 0.29, "weather": "bright-midday", "hour": 16},
+  "tall": {"eye": [4.6, 1.55, -0.15], "yaw": 15, "lens": 30, "rise": -0.22, "weather": "bright-midday", "hour": 8, "bright": 0.6},
+  "inside": {"eye": [0.99, 1.55, 3.88], "yaw": 67.5, "lens": 24, "rise": -0.22, "weather": "bright-midday", "hour": 9, "bright": 0.57},
+  "above": {"eye": [9.69, 26.86, 29.46], "yaw": 20, "pitch": 39, "lens": 45, "rise": 0, "weather": "bright-midday", "hour": 10, "ev": 0.7, "storey": 0},
+  "apart": {"eye": [12.65, 39.05, 37.53], "yaw": 20, "pitch": 39, "lens": 45, "rise": 0, "weather": "bright-midday", "hour": 10, "ev": 0.7}
+ },
+ "familyhome": {
+  "wide": {"eye": [9.52, 2.25, 19.56], "yaw": 21, "lens": 28, "rise": 0.42, "weather": "bright-midday", "hour": 15.5},
+  "tall": {"eye": [3.43, 2.15, 3.62], "yaw": 0, "lens": 30, "rise": -0.22, "weather": "bright-midday", "hour": 16.3, "bright": 0.55},
+  "inside": {"eye": [3.3, 2.15, 0.4], "yaw": 0, "lens": 24, "rise": -0.22, "weather": "bright-midday", "hour": 8, "bright": 0.58},
+  "above": {"eye": [11.77, 25.3, 24.21], "yaw": 29, "pitch": 39, "lens": 45, "rise": 0, "weather": "bright-midday", "hour": 10, "ev": 0.65}
+ },
+ "familyhouse-nora": {
+  "wide": {"eye": [14.62, 2.1, 25.25], "yaw": 30, "lens": 35, "rise": 0.31, "weather": "bright-midday", "hour": 9.5, "ev": 0.3},
+  "tall": {"eye": [3.27, 1.55, 0.97], "yaw": 322.5, "lens": 30, "rise": -0.22, "weather": "bright-midday", "hour": 8, "bright": 0.52},
+  "inside": {"eye": [3.84, 4.77, -1.79], "yaw": 180, "lens": 24, "rise": -0.22, "weather": "bright-midday", "hour": 8, "bright": 0.62},
+  "above": {"eye": [20.35, 35.25, 35.16], "yaw": 30, "pitch": 39, "lens": 45, "rise": 0, "weather": "bright-midday", "hour": 10, "ev": 0.4}
+ },
+ "flowerycottage": {
+  "wide": {"eye": [0.8, 2.1, 20.88], "yaw": 1.5, "lens": 24, "rise": 0.15, "weather": "bright-midday", "hour": 15.5},
+  "tall": {"eye": [-1.08, 1.55, 2.82], "yaw": 285, "lens": 30, "rise": 0, "weather": "bright-midday", "hour": 8, "bright": 0.65},
+  "inside": {"eye": [1.32, 1.55, 2.82], "yaw": 285, "lens": 24, "rise": -0.22, "weather": "bright-midday", "hour": 8, "bright": 0.61},
+  "above": {"eye": [13.28, 25.43, 28.83], "yaw": 29, "pitch": 39, "lens": 45, "rise": 0, "weather": "bright-midday", "hour": 10, "ev": 0.5}
+ },
+ "garden-flat": {
+  "wide": {"eye": [11.03, 1.45, 18.56], "yaw": 21, "lens": 28, "rise": 0.34, "weather": "bright-midday", "hour": 9.5, "ev": 0.3},
+  "tall": {"eye": [2.74, 1.55, 1.04], "yaw": 247.5, "lens": 30, "rise": -0.22, "weather": "bright-midday", "hour": 10, "bright": 0.58},
+  "inside": {"eye": [0, 1.55, 1.7], "yaw": 270, "lens": 28, "rise": -0.22, "weather": "bright-midday", "hour": 10, "bright": 0.68},
+  "above": {"eye": [18.56, 25.95, 31.3], "yaw": 30, "pitch": 32, "lens": 45, "rise": 0, "weather": "bright-midday", "hour": 10, "ev": 0.3}
+ },
+ "gardennook": {
+  "wide": {"eye": [0.1, 1.6, 18.5], "yaw": 4, "lens": 24, "rise": 0.12, "weather": "bright-midday", "hour": 9.5, "ev": 0.3},
+  "tall": {"eye": [3.26, 1.95, 0.32], "yaw": 330, "lens": 30, "rise": -0.22, "weather": "bright-midday", "hour": 8, "bright": 0.61},
+  "inside": {"eye": [7.28, 1.95, -4.18], "yaw": 127.5, "lens": 24, "rise": -0.22, "weather": "bright-midday", "hour": 8, "bright": 0.57},
+  "above": {"eye": [-26.65, 25.23, 25.07], "yaw": 315, "pitch": 32, "lens": 45, "rise": 0, "weather": "bright-midday", "hour": 15.5, "ev": 0.3}
+ },
+ "lakecabin": {
+  "wide": {"eye": [22.19, 1.67, -13.55], "yaw": 111, "lens": 28, "rise": 0.43, "weather": "bright-midday", "hour": 9.5, "ev": 0.3},
+  "tall": {"eye": [-4.35, 1.95, -2.43], "yaw": 142.5, "lens": 30, "rise": -0.22, "weather": "bright-midday", "hour": 8, "bright": 0.42},
+  "inside": {"eye": [-7.65, 1.95, -1.6], "yaw": 247.5, "lens": 24, "rise": -0.22, "weather": "bright-midday", "hour": 11.5, "bright": 0.49},
+  "above": {"eye": [18.11, 23.27, 23.61], "yaw": 36, "pitch": 35, "lens": 45, "rise": 0, "weather": "bright-midday", "hour": 10, "ev": 0.7}
+ },
+ "mediterranean": {
+  "wide": {"eye": [10.91, 2.25, 20.29], "yaw": 21, "lens": 24, "rise": 0.18, "weather": "bright-midday", "hour": 15.5},
+  "tall": {"eye": [-3.69, 1.89, 0.5], "yaw": 247.5, "lens": 30, "rise": -0.22, "weather": "bright-midday", "hour": 13, "bright": 0.45},
+  "inside": {"eye": [0.48, 1.89, 2.83], "yaw": 15, "lens": 24, "rise": -0.22, "weather": "bright-midday", "hour": 8, "bright": 0.58},
+  "above": {"eye": [17.54, 32.14, 34.92], "yaw": 29, "pitch": 39, "lens": 45, "rise": 0, "weather": "bright-midday", "hour": 10, "ev": 0.3}
+ },
+ "mesamariposa": {
+  "wide": {"eye": [-14.16, 1.45, 18.71], "yaw": 331.5, "lens": 24, "rise": 0.34, "weather": "bright-midday", "hour": 15.8},
+  "tall": {"eye": [-9.71, 1.55, 4.29], "yaw": 240, "lens": 24, "rise": -0.22, "weather": "bright-midday", "hour": 13, "bright": 0.5},
+  "inside": {"eye": [-5.46, 1.55, 3.04], "yaw": 37.5, "lens": 24, "rise": -0.22, "weather": "bright-midday", "hour": 15.5, "bright": 0.5},
+  "above": {"eye": [15.9, 22.57, 32.37], "yaw": 29, "pitch": 31, "lens": 45, "rise": 0, "weather": "bright-midday", "hour": 10, "ev": 0.2},
+  "apart": {"eye": [18.95, 39.8, 37.74], "yaw": 29, "pitch": 39, "lens": 45, "rise": 0, "weather": "bright-midday", "hour": 10, "ev": 0.15}
+ },
+ "mirage": {
+  "wide": {"eye": [-18.45, 1.55, 18.38], "yaw": 331.5, "lens": 24, "rise": 0.44, "weather": "bright-midday", "hour": 15.5},
+  "tall": {"eye": [-3.68, 4.77, -4.52], "yaw": 300, "lens": 30, "rise": -0.22, "weather": "bright-midday", "hour": 8, "bright": 0.42},
+  "inside": {"eye": [3.72, 4.77, -1.99], "yaw": 0, "lens": 24, "rise": 0, "weather": "bright-midday", "hour": 8, "bright": 0.48},
+  "above": {"eye": [-25.7, 33.56, 39.95], "yaw": 331, "pitch": 31, "lens": 45, "rise": 0, "weather": "bright-midday", "hour": 15.5, "ev": 0.55}
+ },
+ "modernhome-nora": {
+  "wide": {"eye": [14.03, 1.6, 24.05], "yaw": 30, "lens": 35, "rise": 0.42, "weather": "bright-midday", "hour": 8.5, "ev": 0.3},
+  "tall": {"eye": [-2.56, 1.85, 0.32], "yaw": 225, "lens": 24, "rise": -0.22, "weather": "bright-midday", "hour": 11.5, "bright": 0.53},
+  "inside": {"eye": [2.4, 1.85, 1.6], "yaw": 90, "lens": 24, "rise": 0, "weather": "bright-midday", "hour": 10, "bright": 0.51},
+  "above": {"eye": [-17.47, 24.82, 31.31], "yaw": 330, "pitch": 32, "lens": 45, "rise": 0, "weather": "bright-midday", "hour": 15.5, "ev": 0.35}
+ },
+ "modernhouse-nora": {
+  "wide": {"eye": [-6.99, 1.6, 17.47], "yaw": 346.5, "lens": 24, "rise": 0.37, "weather": "bright-midday", "hour": 9.5, "ev": 0.3},
+  "tall": {"eye": [3, 1.91, 1.16], "yaw": 270, "lens": 24, "rise": -0.22, "weather": "bright-midday", "hour": 10, "bright": 0.55},
+  "inside": {"eye": [4.07, 5.13, 1.05], "yaw": 0, "lens": 28, "rise": -0.22, "weather": "bright-midday", "hour": 10, "bright": 0.38},
+  "above": {"eye": [-17.49, 25.11, 30.92], "yaw": 330, "pitch": 32, "lens": 45, "rise": 0, "weather": "bright-midday", "hour": 15.5, "ev": 0.45}
+ },
+ "modernhouse1": {
+  "wide": {"eye": [15.68, 2.35, 22.05], "yaw": 30, "lens": 35, "rise": 0.32, "weather": "bright-midday", "hour": 9.5, "ev": 0.3},
+  "tall": {"eye": [1.95, 1.85, 0.35], "yaw": 247.5, "lens": 30, "rise": -0.22, "weather": "bright-midday", "hour": 11.5, "bright": 0.53},
+  "inside": {"eye": [1.95, 1.85, 0.35], "yaw": 270, "lens": 24, "rise": 0, "weather": "bright-midday", "hour": 8, "bright": 0.54},
+  "above": {"eye": [-20.03, 28.62, 20.34], "yaw": 317, "pitch": 39, "lens": 45, "rise": 0, "weather": "bright-midday", "hour": 15.5, "ev": 0.4}
+ },
+ "newcrest": {
+  "wide": {"eye": [28.12, 2.1, 22.81], "yaw": 52.5, "lens": 35, "rise": 0.41, "weather": "bright-midday", "hour": 9.5, "ev": 0.3},
+  "tall": {"eye": [-1.39, 4.77, 5.17], "yaw": 30, "lens": 30, "rise": -0.22, "weather": "bright-midday", "hour": 14.5, "bright": 0.48},
+  "inside": {"eye": [-2.76, 5.17, -0.69], "yaw": 300, "lens": 24, "rise": -0.22, "weather": "bright-midday", "hour": 8, "bright": 0.55},
+  "above": {"eye": [-26.8, 37.07, 37.11], "yaw": 324, "pitch": 35, "lens": 45, "rise": 0, "weather": "bright-midday", "hour": 15, "ev": 0.35, "storey": 1},
+  "apart": {"eye": [-28.1, 53.22, 50.77], "yaw": 331, "pitch": 35, "lens": 45, "rise": 0, "weather": "bright-midday", "hour": 15, "ev": 0.55}
+ },
+ "neweco": {
+  "wide": {"eye": [9.64, 1.55, 23.17], "yaw": 22.5, "lens": 24, "rise": 0.45, "weather": "golden-hour"},
+  "tall": {"eye": [-7.54, 2.28, -4.54], "yaw": 217.5, "lens": 30, "rise": -0.22, "weather": "bright-midday", "hour": 16.3, "bright": 0.51},
+  "inside": {"eye": [-1.1, 2.28, 1.5], "yaw": 105, "lens": 28, "rise": -0.22, "weather": "bright-midday", "hour": 10, "bright": 0.54},
+  "above": {"eye": [18.49, 31.24, 35.78], "yaw": 29, "pitch": 35, "lens": 45, "rise": 0, "weather": "bright-midday", "hour": 10, "ev": 0.35}
+ },
+ "onestory": {
+  "wide": {"eye": [-12.65, 1.45, 20.66], "yaw": 330, "lens": 28, "rise": 0.42, "weather": "bright-midday", "hour": 15.5},
+  "tall": {"eye": [3.6, 1.55, -4.45], "yaw": 315, "lens": 24, "rise": -0.22, "weather": "bright-midday", "hour": 8, "bright": 0.47},
+  "inside": {"eye": [-0.05, 1.55, 1.9], "yaw": 105, "lens": 35, "rise": -0.22, "weather": "bright-midday", "hour": 8, "bright": 0.52},
+  "above": {"eye": [15.82, 24.92, 27.63], "yaw": 29, "pitch": 35, "lens": 45, "rise": 0, "weather": "bright-midday", "hour": 10, "ev": 0.5}
+ },
+ "palms": {
+  "wide": {"eye": [4.97, 2.25, 23.04], "yaw": 15, "lens": 24, "rise": 0.26, "weather": "bright-midday", "hour": 9.5, "ev": 0.3},
+  "tall": {"eye": [-12.57, 1.7, -8.07], "yaw": 225, "lens": 24, "rise": 0.44, "weather": "bright-midday", "hour": 14.5},
+  "inside": {"eye": [-3.53, 2.06, 3.58], "yaw": 345, "lens": 24, "rise": -0.22, "weather": "bright-midday", "hour": 14.5, "bright": 0.51},
+  "above": {"eye": [20.75, 30.58, 41.26], "yaw": 30, "pitch": 32, "lens": 45, "rise": 0, "weather": "bright-midday", "hour": 10, "ev": 0.25}
+ },
+ "palnknoll": {
+  "wide": {"eye": [5.7, 2.1, 21.1], "yaw": 6, "lens": 24, "rise": 0.36, "weather": "bright-midday", "hour": 8},
+  "tall": {"eye": [4.29, 4.77, -3.35], "yaw": 225, "lens": 24, "rise": -0.22, "weather": "bright-midday", "hour": 15.5, "bright": 0.61},
+  "inside": {"eye": [-2, 4.77, -1.26], "yaw": 0, "lens": 24, "rise": -0.22, "weather": "bright-midday", "hour": 13, "bright": 0.6},
+  "above": {"eye": [-17.63, 30.39, 31.51], "yaw": 331, "pitch": 35, "lens": 45, "rise": 0, "weather": "bright-midday", "hour": 15.5, "ev": 0.5}
+ },
+ "payorote": {
+  "wide": {"eye": [8.49, 1.72, 21.02], "yaw": 16.5, "lens": 28, "rise": 0.42, "weather": "bright-midday", "hour": 8.5, "ev": 0.3},
+  "tall": {"eye": [4.32, 3.85, 5.52], "yaw": 52.5, "lens": 30, "rise": -0.22, "weather": "bright-midday", "hour": 9, "bright": 0.4},
+  "inside": {"eye": [4.12, 3.85, 5.52], "yaw": 52.5, "lens": 24, "rise": -0.22, "weather": "bright-midday", "hour": 9, "bright": 0.4},
+  "above": {"eye": [14.99, 22.58, 23.14], "yaw": 36, "pitch": 35, "lens": 45, "rise": 0, "weather": "bright-midday", "hour": 10, "ev": 0.7}
+ },
+ "riverbend": {
+  "wide": {"eye": [-7.67, 1.6, 26.25], "yaw": 345, "lens": 24, "rise": 0.51, "weather": "golden-hour"},
+  "tall": {"eye": [-0.82, 1.95, -3.96], "yaw": 285, "lens": 30, "rise": -0.22, "weather": "bright-midday", "hour": 8, "bright": 0.65},
+  "inside": {"eye": [-4.25, 1.95, -2.25], "yaw": 307.5, "lens": 28, "rise": -0.22, "weather": "bright-midday", "hour": 8, "bright": 0.58},
+  "above": {"eye": [41.18, 41.25, 40.36], "yaw": 45, "pitch": 32, "lens": 45, "rise": 0, "weather": "bright-midday", "hour": 10, "ev": 0.4}
+ },
+ "seraphine": {
+  "wide": {"eye": [2.95, 2.25, 24.45], "yaw": 7.5, "lens": 24, "rise": 0.38, "weather": "bright-midday", "hour": 9.5, "ev": 0.3},
+  "tall": {"eye": [17.42, 1.6, 19.47], "yaw": 45, "lens": 35, "rise": 0.45, "weather": "bright-midday", "hour": 9.5, "ev": 0.3},
+  "inside": {"eye": [-7.41, 2, 3.47], "yaw": 22.5, "lens": 28, "rise": -0.22, "weather": "bright-midday", "hour": 8, "bright": 0.56},
+  "above": {"eye": [-34.39, 34.63, 29.94], "yaw": 310, "pitch": 35, "lens": 45, "rise": 0, "weather": "bright-midday", "hour": 15, "ev": 0.45, "storey": 0},
+  "apart": {"eye": [22.89, 42.6, 43.67], "yaw": 29, "pitch": 35, "lens": 45, "rise": 0, "weather": "bright-midday", "hour": 10.5, "ev": 0.5}
+ },
+ "starter18k": {
+  "wide": {"eye": [0, 2.25, 20], "yaw": 0, "lens": 28, "rise": 0.24, "weather": "bright-midday", "hour": 9.5, "ev": 0.3},
+  "tall": {"eye": [0.82, 1.89, 0.52], "yaw": 127.5, "lens": 30, "rise": -0.22, "weather": "bright-midday", "hour": 9.5, "bright": 0.63},
+  "inside": {"eye": [-2.36, 1.89, 6.06], "yaw": 30, "lens": 24, "rise": -0.22, "weather": "bright-midday", "hour": 8, "bright": 0.55},
+  "above": {"eye": [17.85, 25.48, 32.58], "yaw": 30, "pitch": 32, "lens": 45, "rise": 0, "weather": "bright-midday", "hour": 10, "ev": 0.35}
+ },
+ "studio-loft": {
+  "wide": {"eye": [16.46, 2.22, 23.95], "yaw": 46.5, "lens": 28, "rise": 0.31, "weather": "bright-midday", "hour": 9.5, "ev": 0.3},
+  "tall": {"eye": [-2.48, 1.55, 0.02], "yaw": 135, "lens": 30, "rise": 0, "weather": "bright-midday", "hour": 9, "bright": 0.57},
+  "inside": {"eye": [-4.88, 1.55, -0.78], "yaw": 202.5, "lens": 28, "rise": -0.22, "weather": "bright-midday", "hour": 13, "bright": 0.6},
+  "above": {"eye": [-20.27, 37.05, 37.46], "yaw": 330, "pitch": 39, "lens": 45, "rise": 0, "weather": "bright-midday", "hour": 15.5, "ev": 0.25}
+ },
+ "sunnyhome": {
+  "wide": {"eye": [-4.5, 1.45, 20.9], "yaw": 354, "lens": 24, "rise": 0.46, "weather": "bright-midday", "hour": 15.5},
+  "tall": {"eye": [10.48, 2.1, 20.17], "yaw": 22.5, "lens": 30, "rise": 0.24, "weather": "bright-midday", "hour": 9.5, "ev": 0.3},
+  "inside": {"eye": [-3.15, 1.55, -1.28], "yaw": 150, "lens": 24, "rise": -0.22, "weather": "bright-midday", "hour": 8, "bright": 0.5},
+  "above": {"eye": [17.03, 29.19, 26.82], "yaw": 29, "pitch": 39, "lens": 45, "rise": 0, "weather": "bright-midday", "hour": 10, "ev": 0.7}
+ },
+ "two-bed-flat": {
+  "wide": {"eye": [12.26, 2.35, 29.24], "yaw": 28.5, "lens": 35, "rise": 0.4, "weather": "bright-midday", "hour": 9.5, "ev": 0.3},
+  "tall": {"eye": [9.43, 2.25, 15.99], "yaw": 21, "lens": 24, "rise": 0.42, "weather": "bright-midday", "hour": 9.5, "ev": 0.3},
+  "inside": {"eye": [-2.7, 5.31, -0.15], "yaw": 165, "lens": 24, "rise": -0.22, "weather": "bright-midday", "hour": 16, "bright": 0.64},
+  "above": {"eye": [-21.08, 31.63, 36.42], "yaw": 330, "pitch": 32, "lens": 45, "rise": 0, "weather": "bright-midday", "hour": 15.5, "ev": 0.15}
+ },
+ "valleyview": {
+  "wide": {"eye": [-12.85, 2.25, 16.25], "yaw": 330, "lens": 35, "rise": 0.27, "weather": "bright-midday", "hour": 15.5},
+  "tall": {"eye": [-15.82, 2.35, 5.42], "yaw": 316.5, "lens": 24, "rise": 0.38, "weather": "bright-midday", "hour": 15.5},
+  "inside": {"eye": [1.18, 2.95, -9.76], "yaw": 165, "lens": 24, "rise": -0.22, "weather": "bright-midday", "hour": 9, "bright": 0.61},
+  "above": {"eye": [20.19, 32.78, 26.06], "yaw": 30, "pitch": 37, "lens": 45, "rise": 0, "weather": "bright-midday", "hour": 10, "ev": 0.2}
+ },
+ "vanilla": {
+  "wide": {"eye": [-17.37, 2.2, 17.37], "yaw": 315, "lens": 24, "rise": 0.25, "weather": "bright-midday", "hour": 15.5},
+  "tall": {"eye": [10.45, 1.55, 0.9], "yaw": 60, "lens": 24, "rise": -0.22, "weather": "bright-midday", "hour": 9, "bright": 0.52},
+  "inside": {"eye": [10.9, 1.55, 0.9], "yaw": 82.5, "lens": 28, "rise": -0.22, "weather": "bright-midday", "hour": 8, "bright": 0.59},
+  "above": {"eye": [19.16, 28.95, 32.34], "yaw": 29, "pitch": 35, "lens": 45, "rise": 0, "weather": "bright-midday", "hour": 10, "ev": 0.5},
+  "apart": {"eye": [-20.32, 39.59, 36.17], "yaw": 331, "pitch": 39, "lens": 45, "rise": 0, "weather": "bright-midday", "hour": 15.5, "ev": 0.55}
+ },
+ "walkup-duplex": {
+  "wide": {"eye": [9.58, 1.45, 23.87], "yaw": 27, "lens": 24, "rise": 0.66, "weather": "bright-midday", "hour": 9.5, "ev": 0.3},
+  "tall": {"eye": [6.69, 1.45, 24.25], "yaw": 15, "lens": 30, "rise": 0.56, "weather": "bright-midday", "hour": 9.5, "ev": 0.3},
+  "inside": {"eye": [-0.55, 4.77, -3.07], "yaw": 163.5, "lens": 28, "rise": -0.22, "weather": "bright-midday", "hour": 9, "bright": 0.53},
+  "above": {"eye": [-15.57, 39.08, 42.55], "yaw": 340, "pitch": 35, "lens": 45, "rise": 0, "weather": "bright-midday", "hour": 15.5, "ev": 0.15}
+ },
+ "agency-printworks": {
+  "wide": {"eye": [10.33, 1.45, 17.88], "yaw": 30, "lens": 24, "rise": 0.44, "weather": "bright-midday", "hour": 9.5, "ev": 0.3},
+  "tall": {"eye": [-2.57, 1.55, 0.59], "yaw": 255, "lens": 24, "rise": -0.22, "weather": "bright-midday", "hour": 11.5, "bright": 0.47},
+  "inside": {"eye": [-5.3, 1.55, 3.1], "yaw": 285, "lens": 28, "rise": -0.22, "weather": "bright-midday", "hour": 8, "bright": 0.47},
+  "above": {"eye": [-19.45, 34.6, 34.32], "yaw": 330, "pitch": 39, "lens": 45, "rise": 0, "weather": "bright-midday", "hour": 15.5, "ev": 0.2}
+ },
+ "contractor-yard": {
+  "wide": {"eye": [19.47, 1.57, 26.42], "yaw": 37.5, "lens": 35, "rise": 0.18, "weather": "bright-midday", "hour": 9.5, "ev": 0.3},
+  "tall": {"eye": [-9.4, 1.55, -1.11], "yaw": 135, "lens": 30, "rise": -0.22, "weather": "bright-midday", "hour": 10, "bright": 0.53},
+  "inside": {"eye": [-1.01, 1.55, -0.56], "yaw": 322.5, "lens": 24, "rise": -0.22, "weather": "bright-midday", "hour": 14.5, "bright": 0.48},
+  "above": {"eye": [36.1, 33.95, 35.6], "yaw": 45, "pitch": 32, "lens": 45, "rise": 0, "weather": "bright-midday", "hour": 10, "ev": 0.35}
+ },
+ "dev-shop-unit": {
+  "wide": {"eye": [-13.21, 2.1, 17.21], "yaw": 322.5, "lens": 28, "rise": -0.09, "weather": "bright-midday", "hour": 9.5, "ev": 0.3},
+  "tall": {"eye": [8.62, 1.55, -1.37], "yaw": 30, "lens": 30, "rise": 0, "weather": "bright-midday", "hour": 8, "bright": 0.69},
+  "inside": {"eye": [2.09, 1.55, -1.27], "yaw": 150, "lens": 35, "rise": -0.22, "weather": "bright-midday", "hour": 9, "bright": 0.56},
+  "above": {"eye": [-20.1, 33.64, 35.02], "yaw": 330, "pitch": 39, "lens": 45, "rise": 0, "weather": "bright-midday", "hour": 15.5, "ev": 0.55}
+ },
+ "garage-lab": {
+  "wide": {"eye": [6.93, 1.45, 17.27], "yaw": 22.5, "lens": 28, "rise": 0.28, "weather": "bright-midday", "hour": 9.5, "ev": 0.3},
+  "tall": {"eye": [1.21, 1.55, -1.31], "yaw": 232.5, "lens": 30, "rise": -0.22, "weather": "bright-midday", "hour": 11.5, "bright": 0.58},
+  "inside": {"eye": [5.1, 1.55, 1.13], "yaw": 52.5, "lens": 28, "rise": -0.22, "weather": "bright-midday", "hour": 8, "bright": 0.51},
+  "above": {"eye": [-20.75, 23.6, 20.34], "yaw": 315, "pitch": 39, "lens": 45, "rise": 0, "weather": "bright-midday", "hour": 15.5, "ev": 0.4}
+ },
+ "hub-courtyard": {
+  "wide": {"eye": [5.6, 1.45, 19.74], "yaw": 15, "lens": 24, "rise": 0.36, "weather": "golden-hour"},
+  "tall": {"eye": [4.07, 1.55, -2.85], "yaw": 45, "lens": 24, "rise": -0.22, "weather": "bright-midday", "hour": 10, "bright": 0.56},
+  "inside": {"eye": [0.77, 5.07, -6.26], "yaw": 292.5, "lens": 24, "rise": -0.22, "weather": "bright-midday", "hour": 8, "bright": 0.58},
+  "above": {"eye": [-35.28, 32.01, 33.55], "yaw": 315, "pitch": 32, "lens": 45, "rise": 0, "weather": "bright-midday", "hour": 15.5, "ev": 0.4}
+ },
+ "practice-townhouse": {
+  "wide": {"eye": [0, 2.25, 22.1], "yaw": 0, "lens": 24, "rise": 0.3, "weather": "golden-hour"},
+  "tall": {"eye": [1.92, 9.01, 4.12], "yaw": 322.5, "lens": 24, "rise": 0, "weather": "bright-midday", "hour": 10, "bright": 0.55},
+  "inside": {"eye": [-0.88, 1.97, 1.32], "yaw": 255, "lens": 24, "rise": -0.22, "weather": "bright-midday", "hour": 11.5, "bright": 0.44},
+  "above": {"eye": [-18.94, 36.35, 33.15], "yaw": 330, "pitch": 39, "lens": 45, "rise": 0, "weather": "bright-midday", "hour": 15.5, "ev": 0.2}
+ },
+ "shop-backoffice": {
+  "wide": {"eye": [10.07, 2.1, 17.44], "yaw": 30, "lens": 28, "rise": 0.15, "weather": "bright-midday", "hour": 9.5, "ev": 0.3},
+  "tall": {"eye": [-0.35, 1.55, 4.04], "yaw": 90, "lens": 24, "rise": -0.22, "weather": "bright-midday", "hour": 8, "bright": 0.66},
+  "inside": {"eye": [-1.74, 1.55, 1.96], "yaw": 105, "lens": 28, "rise": -0.22, "weather": "bright-midday", "hour": 8, "bright": 0.63},
+  "above": {"eye": [13.07, 23.15, 28.93], "yaw": 25, "pitch": 35, "lens": 45, "rise": 0, "weather": "bright-midday", "hour": 10, "ev": 0.15}
+ },
+ "startup-loft": {
+  "wide": {"eye": [-11.37, 1.55, 11.57], "yaw": 324, "lens": 24, "rise": 0.15, "weather": "bright-midday", "hour": 9.5, "ev": 0.3},
+  "tall": {"eye": [3.22, 1.55, -2.98], "yaw": 142.5, "lens": 30, "rise": -0.22, "weather": "bright-midday", "hour": 10, "bright": 0.51},
+  "inside": {"eye": [0.42, 1.55, -3.38], "yaw": 195, "lens": 24, "rise": -0.22, "weather": "bright-midday", "hour": 10, "bright": 0.48},
+  "above": {"eye": [-16.11, 27.38, 28.09], "yaw": 330, "pitch": 39, "lens": 45, "rise": 0, "weather": "bright-midday", "hour": 15.5, "ev": 0.2}
+ },
+ "coastal-hillside": {
+  "wide": {"eye": [-14.4, 0.68, 15.26], "yaw": 307.5, "lens": 24, "rise": -0.1, "weather": "bright-midday", "hour": 16.3},
+  "tall": {"eye": [-5.67, 1.55, -3.18], "yaw": 225, "lens": 30, "rise": -0.22, "weather": "bright-midday", "hour": 15.5, "bright": 0.61},
+  "inside": {"eye": [1.34, 1.55, 0.83], "yaw": 90, "lens": 24, "rise": -0.22, "weather": "bright-midday", "hour": 9, "bright": 0.59},
+  "above": {"eye": [-21.03, 24.4, 33.84], "yaw": 324, "pitch": 31, "lens": 45, "rise": 0, "weather": "bright-midday", "hour": 16, "ev": 0.15},
+  "apart": {"eye": [-20.94, 30.53, 33.71], "yaw": 324, "pitch": 35, "lens": 45, "rise": 0, "weather": "bright-midday", "hour": 16, "ev": 0.15}
+ }
+}

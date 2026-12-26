@@ -1,0 +1,48 @@
+/** Which of a home's materials a `surface` of its own replaces in a piece. */
+export type Takes = 'fabric' | 'wood' | 'counter' | 'metal';
+/** What a piece can be asked for besides its place, size and surface. */
+export type Wish = 'color' | 'variant' | 'motif' | 'pattern' | 'hand' | 'drop' | 'seats' | 'lamp';
+export type Mount = 'floor' | 'rug' | 'wall' | 'ceiling' | 'top';
+type Size = readonly [w: number, h: number, d: number];
+export interface Furnishing {
+  /** Its type in the furniture registry; `coffee-table` is built for these homes. */ type: string; /** Usual width, height and depth. */ size: Size; mount: Mount; takes: Takes | null; wishes: readonly Wish[]; /** It comes in one size. */ fixed: boolean;
+  /** What the registry's width leaves out, for beds, which it measures by their mattress. */ frame?: number; /** Options it always has. */ options?: Readonly<Record<string, string | number>>;
+}
+const kind = (mount: Mount) => (type: string, size: Size, takes: Takes | null = null, wishes = 'color', more: Partial<Pick<Furnishing, 'fixed' | 'frame' | 'options'>> = {}): Furnishing => ({ type, size, mount, takes, wishes: wishes.split(' ').filter(Boolean) as Wish[], fixed: false, ...more });
+const stands = kind('floor'), lies = kind('rug'), hangs = kind('wall'), drops = kind('ceiling'), rests = kind('top'), ONE = { fixed: true } as const;
+
+/** Everything a home can be furnished with, by the name a home file uses. */
+export const FURNISHINGS = {
+  sectional: stands('l-sectional', [2.8, 0.91, 1.7], 'fabric', 'color hand'), 'low-sectional': stands('sectional', [2.4, 0.76, 1.8], 'fabric', 'color hand'), 'modular-sectional': stands('modular-sectional', [2.49, 0.87, 1.64], 'fabric', 'color hand'),
+  sofa: stands('sofa', [2.2, 0.9, 0.95], 'fabric'), loveseat: stands('loveseat', [1.5, 0.85, 0.85], 'fabric'), armchair: stands('club-chair', [0.82, 0.9, 0.68], 'fabric'), 'lounge-chair': stands('lounge-chair', [0.76, 0.85, 0.77], 'fabric'),
+  'swivel-chair': stands('barrel-chair', [0.78, 0.76, 0.76], 'fabric'), 'slipper-chair': stands('slipper-chair', [0.62, 0.88, 0.79], 'fabric'), 'wingback-chair': stands('wingback-armchair', [0.8, 1.1, 0.85], 'fabric'),
+  daybed: stands('daybed', [1.9, 0.8, 0.9], 'fabric'), ottoman: stands('ottoman', [0.7, 0.43, 0.5], 'fabric'), pouf: stands('pouf', [0.54, 0.38, 0.55], 'fabric'), 'upholstered-bench': stands('cushioned-bench', [1.2, 0.48, 0.4], 'fabric'), bench: stands('bench', [1.8, 0.48, 0.5], 'wood'),
+  'dining-chair': stands('dining-chair', [0.45, 0.9, 0.5], 'wood'), 'shell-chair': stands('shell-chair', [0.48, 0.79, 0.45]), 'bar-stool': stands('bar-stool', [0.4, 0.93, 0.4]), 'counter-stool': stands('saddle-stool', [0.38, 0.76, 0.34]),
+  'coffee-table': stands('coffee-table', [1.5, 0.34, 0.95], 'counter', ''), 'round-coffee-table': stands('round-coffee-table', [0.9, 0.42, 0.9], 'wood'), 'side-table': stands('side-table', [0.5, 0.55, 0.5], 'wood'), 'drum-table': stands('drum-table', [0.46, 0.52, 0.46], 'wood'),
+  'console-table': stands('console-table', [1.2, 0.85, 0.35], 'wood'), 'dining-table': stands('trestle-table', [2, 0.76, 0.9], 'wood'), 'oval-dining-table': stands('oval-dining-table', [2, 0.75, 1], 'wood'), 'round-dining-table': stands('round-dining-table', [1.2, 0.75, 1.2], 'wood', 'color seats'), 'dining-set': stands('dining-table', [2.1, 0.83, 2.04], 'wood'),
+  bed: stands('upholstered-bed', [1.84, 1.35, 2.11], 'fabric', 'color', { frame: 0.24 }), 'platform-bed': stands('platform-bed', [3.18, 1.1, 2.3], 'wood', 'color', { frame: 0.98 }), 'single-bed': stands('single-bed', [1, 0.9, 2], 'wood'), nightstand: stands('nightstand', [0.52, 0.57, 0.44], 'wood'),
+  bookshelf: stands('bookshelf', [1.18, 2, 0.35], 'wood'), 'open-shelving': stands('open-shelving', [1, 1.8, 0.35], 'wood'), 'media-cabinet': stands('media-credenza', [1.8, 0.72, 0.45], 'wood'), sideboard: stands('sideboard', [1.82, 0.95, 0.5], 'wood'), dresser: stands('dresser', [1.23, 0.85, 0.54]), wardrobe: stands('wardrobe', [2.2, 2.5, 0.64], 'wood'),
+  desk: stands('writing-desk', [1.2, 0.75, 0.6], 'wood'), 'office-desk': stands('office-desk', [1.6, 0.74, 0.8]), 'task-chair': stands('task-chair', [0.53, 0.98, 0.55], 'fabric'), 'grand-piano': stands('grand-piano', [1.51, 1.71, 2.38], null, 'color', ONE), fridge: stands('fridge', [0.9, 1.8, 0.74]),
+  bathtub: stands('soaking-tub', [1.62, 0.95, 0.85]), vanity: stands('double-vanity', [1.5, 1.9, 0.52]), 'single-vanity': stands('vanity-sink', [0.9, 1.9, 0.5]), toilet: stands('toilet', [0.39, 0.81, 0.67], null, 'color', ONE), shower: stands('shower-cubicle', [0.9, 2, 0.95], null, ''), 'towel-ladder': stands('towel-ladder', [0.53, 1.59, 0.34]),
+  'floor-lamp': stands('floor-lamp', [0.41, 1.65, 0.41], 'metal', 'color lamp'), 'arc-lamp': stands('arc-floor-lamp', [0.45, 2.15, 1.55]), 'tripod-lamp': stands('tripod-floor-lamp', [0.5, 1.64, 0.53], 'wood'),
+  planter: stands('olive-tree-pot', [0.44, 1.59, 0.44]), 'fiddle-leaf': stands('fiddle-leaf', [0.46, 2.44, 0.46]), 'bird-of-paradise': stands('bird-of-paradise', [0.4, 1.64, 0.4]), 'snake-plant': stands('snake-plant', [0.3, 0.87, 0.3]), 'pampas-vase': stands('pampas-vase', [0.37, 1.2, 0.37]), 'trough-planter': stands('trough-planter', [2, 0.9, 0.42]),
+  lounger: stands('sun-lounger', [0.7, 0.48, 1.9]), 'outdoor-sofa': stands('outdoor-sofa', [1.9, 0.86, 0.85], 'fabric'), 'fire-bowl': stands('fire-bowl', [0.9, 0.78, 0.9]), 'parasol-table': stands('umbrella-table', [2.2, 2.51, 2.2]), 'garden-bench': stands('garden-bench', [1.8, 0.48, 0.5], 'wood'), 'outdoor-table': stands('outdoor-table', [1.6, 0.74, 0.8], 'wood'),
+
+  rug: lies('patterned-rug', [3, 0.012, 2], null, 'color pattern'), 'round-rug': lies('patterned-rug', [2.4, 0.012, 2.4], null, 'color', { options: { shape: 'round' } }), 'wool-rug': lies('area-rug', [3.2, 0.018, 2.2]), 'flatweave-rug': lies('flatweave-rug', [2.4, 0.008, 1.78]), runner: lies('runner-rug', [0.8, 0.01, 2.5], null, 'color pattern'), 'bath-mat': lies('bath-mat', [0.8, 0.028, 0.5]), cowhide: lies('hide-rug', [1.53, 0.012, 1.91], null, ''),
+
+  artwork: hangs('wall-art', [0.8, 0.6, 0.04], null, 'motif'), 'framed-print': hangs('framed-print', [0.6, 0.8, 0.04], null, 'color motif'), canvas: hangs('canvas-art', [0.9, 0.6, 0.04], null, 'color motif'), triptych: hangs('triptych', [1.5, 0.7, 0.04], null, 'color motif'), mirror: hangs('arch-mirror', [0.7, 1.3, 0.04]), 'round-mirror': hangs('round-mirror', [0.6, 0.6, 0.04]),
+  television: hangs('wall-tv', [1.6, 0.9, 0.05]), 'wall-light': hangs('wall-sconce', [0.19, 0.3, 0.24], 'metal'), curtains: hangs('curtains', [2.1, 2.43, 0.13]),
+  pendant: drops('pendant-lamp', [0.4, 0.75, 0.4], 'metal', 'color drop'), 'bar-light': drops('bar-light', [1.5, 0.08, 0.07], null, 'drop'), chandelier: drops('chandelier', [0.8, 0.9, 0.76], 'metal', 'color drop'),
+
+  vase: rests('vase', [0.2, 0.56, 0.2]), flowers: rests('flower-jug', [0.24, 0.47, 0.21]), orchid: rests('orchid', [0.16, 0.53, 0.16]), bowl: rests('ceramic-bowl', [0.32, 0.1, 0.32]), 'fruit-bowl': rests('fruit-bowl', [0.3, 0.14, 0.3], null, 'color', ONE), tray: rests('tray-vignette', [0.42, 0.12, 0.3], null, 'variant'), books: rests('book-stack', [0.22, 0.09, 0.17]),
+  candles: rests('candle-trio', [0.3, 0.28, 0.16], null, 'color variant', ONE), centerpiece: rests('centerpiece', [0.28, 0.24, 0.19], null, 'color variant', ONE), sculpture: rests('sculpture', [0.21, 0.25, 0.16]), throw: rests('throw-blanket', [0.73, 0.16, 0.59]), cushions: rests('cushion-set', [1.31, 0.43, 0.25]), towels: rests('towel-stack', [0.28, 0.13, 0.21], null, 'color', ONE),
+  'table-lamp': rests('table-lamp', [0.3, 0.53, 0.3], 'metal', 'color variant lamp', ONE), 'globe-lamp': rests('globe-lamp', [0.26, 0.5, 0.26], 'metal', 'color', ONE), 'mushroom-lamp': rests('mushroom-lamp', [0.36, 0.37, 0.36], null, 'color', ONE), 'desk-lamp': rests('desk-lamp', [0.18, 0.47, 0.4], 'metal', 'color', ONE), laptop: rests('laptop', [0.32, 0.21, 0.29]), 'record-player': rests('record-player', [0.45, 0.13, 0.36], 'wood'),
+  kettle: rests('kettle', [0.26, 0.25, 0.21], null, 'color', ONE), 'coffee-maker': rests('coffee-maker', [0.24, 0.36, 0.36]), canisters: rests('canister-trio', [0.36, 0.22, 0.13], null, 'color', ONE), utensils: rests('utensil-crock', [0.16, 0.33, 0.16], null, 'color', ONE), 'cutting-boards': rests('cutting-board-set', [0.5, 0.12, 0.24], null, '', ONE), oils: rests('oil-pair', [0.24, 0.29, 0.14], null, 'color', ONE), 'place-setting': rests('place-setting', [0.46, 0.12, 0.36], null, 'color variant', ONE), 'companion-core': rests('companion-core', [0.232, 0.094, 0.205], null, '', ONE),
+} as const satisfies Record<string, Furnishing>;
+export type FurnitureKind = keyof typeof FURNISHINGS;
+export const FURNITURE_KINDS = Object.keys(FURNISHINGS) as [FurnitureKind, ...FurnitureKind[]];
+export const furnishing = (name: FurnitureKind): Furnishing => FURNISHINGS[name];
+
+const WHERE: Record<Mount, string> = { floor: 'on the floor', rug: 'rugs', wall: 'on a wall (`at` is a point by that wall, y its lower edge)', ceiling: 'from the ceiling', top: 'on top of furniture, a counter or a hearth' };
+/** The kinds in words: their size, which material `surface` replaces, and the options they know. */
+export const furnitureGuide = (): string => (Object.keys(WHERE) as Mount[]).map((mount) => `${WHERE[mount]}: ${FURNITURE_KINDS.filter((k) => FURNISHINGS[k].mount === mount).map((k) => { const { size, fixed, takes, wishes } = furnishing(k), more = wishes.filter((w) => w !== 'color'); return `${k} ${size.join('x')}${fixed ? ' only' : ''}${takes ? ` ${takes}` : ''}${wishes.includes('color') ? '' : ' plain'}${more.length > 0 ? ` [${more.join(' ')}]` : ''}`; }).join(', ')}`).join('. ');

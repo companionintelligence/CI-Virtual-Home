@@ -1,0 +1,595 @@
+{
+  "place": "startup-loft",
+  "story": "startup-loft",
+  "stops": {
+    "desk-mermaid-live": {
+      "at": "rubber-plant@-5.5,1.1,0",
+      "set": [
+        {
+          "thing": "board-easel",
+          "n": 4
+        }
+      ],
+      "camera": {
+        "framing": "medium",
+        "eye": "standing"
+      },
+      "why": "the green arrow loops from the full house back to the start"
+    },
+    "desk-matomo": {
+      "at": "office-desk@-2.6,1.8,0",
+      "set": [
+        {
+          "thing": "museum-piece",
+          "n": 6
+        },
+        {
+          "thing": "printed-sheet",
+          "n": 5
+        }
+      ],
+      "camera": {
+        "framing": "close",
+        "eye": "standing"
+      },
+      "why": "the trailer's reel, and visits four times as high"
+    },
+    "desk-litellm": {
+      "at": "office-desk@-4,2.6,0",
+      "set": [
+        {
+          "thing": "photo-prints",
+          "n": 2
+        }
+      ],
+      "camera": {
+        "framing": "close",
+        "eye": "standing"
+      },
+      "why": "one picture of the pier, two captions to choose from"
+    },
+    "desk-appsmith": {
+      "at": "office-desk@-2.6,2.6,0",
+      "set": [
+        {
+          "thing": "small-toy",
+          "n": 2
+        },
+        {
+          "thing": "printed-sheet",
+          "n": 1,
+          "color": "#c0392b"
+        }
+      ],
+      "camera": {
+        "framing": "close",
+        "eye": "seated"
+      },
+      "why": "the puppet film, and a seat plan without one free seat"
+    },
+    "desk-hoppscotch": {
+      "at": "office-desk@-1.2,1.8,0",
+      "set": [
+        {
+          "thing": "museum-piece",
+          "n": 8
+        }
+      ],
+      "camera": {
+        "framing": "close",
+        "eye": "standing"
+      },
+      "why": "a glass buoy with two show times, noon and six"
+    },
+    "desk-osticket": {
+      "at": "framed-poster@-5.4,3.7,0",
+      "set": [
+        {
+          "thing": "poster",
+          "n": 10
+        }
+      ],
+      "camera": {
+        "framing": "medium",
+        "eye": "standing"
+      },
+      "why": "the third picture has lost its caption"
+    },
+    "desk-bifrost": {
+      "at": "low-bookshelf@2.6,4.2,0",
+      "set": [
+        {
+          "thing": "toy-vehicle",
+          "n": 4,
+          "color": "#b8322a"
+        },
+        {
+          "thing": "card-rows",
+          "n": 2
+        }
+      ],
+      "camera": {
+        "framing": "close",
+        "eye": "standing"
+      },
+      "why": "a train, an empty station: the clue as a toy"
+    },
+    "desk-woodpecker-ci": {
+      "at": "snake-plant@-8.1,1.2,0",
+      "set": [
+        {
+          "thing": "wall-sheet",
+          "n": 7
+        }
+      ],
+      "camera": {
+        "framing": "medium",
+        "eye": "standing"
+      },
+      "why": "eleven tickets ticked, the twelfth ringed in red"
+    },
+    "desk-taiga": {
+      "at": "office-desk@-1.2,2.6,0",
+      "set": [
+        {
+          "thing": "sketch",
+          "n": 27
+        }
+      ],
+      "camera": {
+        "framing": "close",
+        "eye": "standing"
+      },
+      "why": "the bigger button, and the small phone it must still fit"
+    },
+    "desk-prometheus": {
+      "at": "round-dining-table@1.7,-2,0",
+      "set": [
+        {
+          "thing": "wall-sheet",
+          "n": 2
+        }
+      ],
+      "camera": {
+        "framing": "medium",
+        "eye": "standing"
+      },
+      "why": "one steep peak at noon, gone again by the end of lunch"
+    },
+    "desk-gitlab": {
+      "at": "writing-desk@-7.6,-0.5,0",
+      "set": [
+        {
+          "thing": "page-fan",
+          "n": 3
+        }
+      ],
+      "camera": {
+        "framing": "close",
+        "eye": "standing"
+      },
+      "why": "the same balcony twice, its last row breaks when it is small"
+    },
+    "desk-jaeger": {
+      "at": "bench@-8.1,3,0",
+      "set": [
+        {
+          "thing": "paper-rolls"
+        },
+        {
+          "thing": "timer",
+          "n": 1
+        }
+      ],
+      "camera": {
+        "framing": "close",
+        "eye": "standing"
+      },
+      "why": "the balcony drawing, slow to unroll, and a stopwatch beside it"
+    },
+    "desk-seelf": {
+      "at": "monstera@-4.9,4,0",
+      "set": [
+        {
+          "thing": "floor-model",
+          "n": 2
+        }
+      ],
+      "camera": {
+        "framing": "medium",
+        "eye": "standing"
+      },
+      "why": "the demo lobby on display, with its bigger clock"
+    },
+    "desk-langbot": {
+      "at": "door-mat@-7,4,0",
+      "set": [
+        {
+          "thing": "floor-gear",
+          "n": 9
+        }
+      ],
+      "camera": {
+        "framing": "medium",
+        "eye": "standing"
+      },
+      "why": "the rope stays up until the clock says seven"
+    },
+    "desk-rabbitmq": {
+      "at": "task-chair@-4,3.3,0",
+      "set": [
+        {
+          "thing": "printed-sheet",
+          "n": 1,
+          "color": "#2f7f6f"
+        }
+      ],
+      "camera": {
+        "framing": "close",
+        "eye": "standing"
+      },
+      "why": "a thick stack is drawn, only three sheets still wait"
+    },
+    "desk-kanban-mcp": {
+      "at": "office-desk@-1.2,2.6,0",
+      "set": [
+        {
+          "thing": "tickets",
+          "n": 1
+        },
+        {
+          "thing": "glasses",
+          "n": 1
+        }
+      ],
+      "camera": {
+        "framing": "close",
+        "eye": "seated"
+      },
+      "why": "the large ticket, waiting for the right width of its numbers"
+    },
+    "desk-everything-mcp": {
+      "at": "conference-chair@-7.6,0.2,0",
+      "set": [
+        {
+          "thing": "bell",
+          "n": 5
+        }
+      ],
+      "camera": {
+        "framing": "close",
+        "eye": "standing"
+      },
+      "why": "what goes in at one end comes out at the other"
+    },
+    "desk-astrbot": {
+      "at": "office-desk@-4,1.8,0",
+      "set": [
+        {
+          "thing": "tickets",
+          "n": 1
+        },
+        {
+          "thing": "timer",
+          "n": 3
+        }
+      ],
+      "camera": {
+        "framing": "close",
+        "eye": "seated"
+      },
+      "why": "the ticket waits in the basket while the sand runs"
+    },
+    "desk-n8n-mcp": {
+      "at": "counter-run@3.4,-4.1,0",
+      "set": [
+        {
+          "thing": "standing-card",
+          "n": 23
+        }
+      ],
+      "camera": {
+        "framing": "close",
+        "eye": "standing"
+      },
+      "why": "the films are meant for Friday, the ring hangs on Sunday"
+    },
+    "desk-gitea-mirror": {
+      "at": "fridge@-0.2,-4.1,0",
+      "set": [
+        {
+          "thing": "wall-sheet",
+          "n": 11
+        }
+      ],
+      "camera": {
+        "framing": "close",
+        "eye": "standing"
+      },
+      "why": "the two new aisle icons, now easy to tell apart"
+    },
+    "desk-whisper-webui": {
+      "at": "projection-screen@3.4,1.8,0",
+      "set": [
+        {
+          "thing": "floor-gear",
+          "n": 6
+        }
+      ],
+      "camera": {
+        "framing": "wide",
+        "eye": "seated"
+      },
+      "hour": "golden-hour",
+      "why": "the microphone stands ready beside the curtain"
+    },
+    "table-chatwoot": {
+      "at": "conference-table@-2.8,-2.7,0",
+      "set": [
+        {
+          "thing": "printed-sheet",
+          "n": 1
+        }
+      ],
+      "camera": {
+        "framing": "medium",
+        "eye": "standing"
+      },
+      "why": "the seating diagram from the reply, its center aisle in green"
+    },
+    "table-plane": {
+      "at": "round-dining-table@1.7,-2,0",
+      "set": [
+        {
+          "thing": "printed-sheet",
+          "n": 1
+        },
+        {
+          "thing": "small-toy",
+          "n": 10
+        }
+      ],
+      "camera": {
+        "framing": "close",
+        "eye": "standing"
+      },
+      "why": "the one bug left sits beside the front row's label"
+    },
+    "table-laudspeaker": {
+      "at": "conference-chair@-2.8,-1.9,0",
+      "set": [
+        {
+          "thing": "standing-card",
+          "n": 88
+        }
+      ],
+      "camera": {
+        "framing": "close",
+        "eye": "standing"
+      },
+      "why": "the invitation to a Sunday matinee, lying on a free seat"
+    },
+    "table-fluxer": {
+      "at": "conference-table@-2.8,-2.7,0",
+      "set": [
+        {
+          "thing": "bell",
+          "n": 2
+        }
+      ],
+      "camera": {
+        "framing": "close",
+        "eye": "seated"
+      },
+      "why": "the new chime itself, with the beater still beside it"
+    },
+    "table-paperclip": {
+      "at": "round-dining-table@1.7,-2,0",
+      "set": [
+        {
+          "thing": "page-fan",
+          "n": 1
+        },
+        {
+          "thing": "glasses",
+          "n": 1
+        }
+      ],
+      "camera": {
+        "framing": "medium",
+        "eye": "seated"
+      },
+      "why": "the same notes twice, one to write, one to check"
+    },
+    "table-docker-android": {
+      "at": "conference-chair@-2.1,-3.5,0",
+      "set": [
+        {
+          "thing": "printed-sheet",
+          "n": 1
+        },
+        {
+          "thing": "phone"
+        }
+      ],
+      "camera": {
+        "framing": "close",
+        "eye": "standing"
+      },
+      "why": "in the small frame, the last seat of the balcony disappears"
+    },
+    "table-stackstorm": {
+      "at": "conference-table@-2.8,-2.7,0",
+      "set": [
+        {
+          "thing": "poster",
+          "n": 7
+        }
+      ],
+      "camera": {
+        "framing": "medium",
+        "eye": "seated"
+      },
+      "why": "all three evening films are up, side by side"
+    },
+    "studio-drawio": {
+      "at": "cinema-seats@0.6,2.4,0",
+      "set": [
+        {
+          "thing": "board-easel",
+          "n": 2
+        }
+      ],
+      "camera": {
+        "framing": "medium",
+        "eye": "standing"
+      },
+      "why": "one red seat, two arrows: one viewer pays, one picks again"
+    },
+    "studio-snapify": {
+      "at": "film-projector@0.5,0.9,0",
+      "set": [
+        {
+          "thing": "small-furniture",
+          "n": 4
+        }
+      ],
+      "camera": {
+        "framing": "medium",
+        "eye": "seated"
+      },
+      "why": "a short clip that leads from the matinee to the late show"
+    },
+    "studio-remotion-studio": {
+      "at": "low-bookshelf@2.6,4.2,0",
+      "set": [
+        {
+          "thing": "floor-toy",
+          "n": 5
+        }
+      ],
+      "camera": {
+        "framing": "close",
+        "eye": "low"
+      },
+      "why": "the marked frame sits right above the first piano key"
+    },
+    "server-code-server": {
+      "at": "whiteboard@-5,-2.9,0",
+      "set": [
+        {
+          "thing": "wall-sheet",
+          "n": 7
+        }
+      ],
+      "camera": {
+        "framing": "wide",
+        "eye": "standing"
+      },
+      "why": "the long title in two lines, neatly above the seat"
+    },
+    "server-oneuptime": {
+      "at": "core@-6.7,-4.3,0",
+      "set": [
+        {
+          "thing": "small-device",
+          "n": 10
+        }
+      ],
+      "camera": {
+        "framing": "close",
+        "eye": "standing"
+      },
+      "why": "the green lamp is on again, right beside the Core"
+    },
+    "server-graylog": {
+      "at": "framed-poster@-6.7,1.6,0",
+      "set": [
+        {
+          "thing": "leaning-print",
+          "n": 6
+        }
+      ],
+      "camera": {
+        "framing": "medium",
+        "eye": "standing"
+      },
+      "why": "yesterday's poster is rolled up, the new one goes on the wall"
+    },
+    "server-voidauth": {
+      "at": "filing-cabinet@-5.3,-2.5,0",
+      "set": [
+        {
+          "thing": "headgear",
+          "n": 3,
+          "color": "#b3202c"
+        },
+        {
+          "thing": "keys",
+          "n": 1
+        }
+      ],
+      "camera": {
+        "framing": "close",
+        "eye": "standing"
+      },
+      "why": "one usher, one key, and a tag for each app"
+    },
+    "server-playwright-mcp": {
+      "at": "filing-cabinet@-5.3,-3.3,0",
+      "set": [
+        {
+          "thing": "desk-device",
+          "n": 9
+        }
+      ],
+      "camera": {
+        "framing": "medium",
+        "eye": "standing"
+      },
+      "why": "three buttons in a row, the comedy behind the third"
+    },
+    "server-flaresolverr": {
+      "at": "server@-6.7,-4.3,0",
+      "set": [
+        {
+          "thing": "poster",
+          "n": 9
+        }
+      ],
+      "camera": {
+        "framing": "medium",
+        "eye": "standing"
+      },
+      "why": "the title bar runs off the edge of the print"
+    },
+    "server-falco": {
+      "at": "cinema-seats@0.6,2.4,0",
+      "set": [
+        {
+          "thing": "floor-model",
+          "n": 3
+        }
+      ],
+      "camera": {
+        "framing": "medium",
+        "eye": "standing"
+      },
+      "why": "the sample ticket kiosk beside the seats, its notice lamp lit"
+    },
+    "server-nostream": {
+      "at": "conference-table@-2.8,-2.7,0",
+      "set": [
+        {
+          "thing": "small-model",
+          "n": 7
+        }
+      ],
+      "camera": {
+        "framing": "close",
+        "eye": "seated"
+      },
+      "why": "the clay film opens the night, the same on both cards"
+    }
+  }
+}

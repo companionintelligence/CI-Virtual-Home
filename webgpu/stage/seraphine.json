@@ -1,0 +1,166 @@
+{
+  "place": "seraphine",
+  "story": "brennan",
+  "stops": {
+    "office-split": {
+      "at": "core@-10.1,0.4,0",
+      "set": [
+        { "thing": "folder", "n": 4 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "one morning's post, sorted into two client folders on her desk"
+    },
+    "office-week": {
+      "at": "wall-art@-10,-1.3,0",
+      "set": [
+        { "thing": "week-planner", "n": 2 }
+      ],
+      "camera": { "framing": "close", "eye": "seated" },
+      "why": "one hour on Monday, set aside before the first call"
+    },
+    "office-letter": {
+      "at": "bookshelf@-7,-2.8,0",
+      "set": [
+        { "thing": "folder", "on": "vanity-stool@-6.9,-1.8,0", "n": 4, "color": "#2f4d3b" }
+      ],
+      "camera": { "framing": "medium" },
+      "why": "five years of client folders, taken down from the shelf"
+    },
+    "office-tuning": {
+      "at": "grand-piano@-8.4,-1.8,0",
+      "why": "Jean's piano itself; the demo plays here"
+    },
+    "office-draft": {
+      "at": "flatweave-rug@-9.1,0.6,0",
+      "set": [
+        { "thing": "wall-calendar", "n": 1 }
+      ],
+      "camera": { "framing": "close", "eye": "standing" },
+      "why": "the deadline has moved: a new date ringed above her desk"
+    },
+    "living-sign": {
+      "at": "bistro-table@-1.4,4.1,0",
+      "set": [
+        { "thing": "letter" }
+      ],
+      "camera": { "framing": "close", "eye": "seated" },
+      "why": "the signed letter and the pen, beside the chess board"
+    },
+    "living-film": {
+      "at": "tv-stand@-10,4.5,0",
+      "camera": { "framing": "medium", "eye": "seated" },
+      "hour": "golden-hour",
+      "wish": "The television shows moonlit dunes; it should show a lake in summer, because John's lake video is playing.",
+      "why": "the television both sofas look at, seen from the sofa"
+    },
+    "kitchen-board": {
+      "at": "breakfast-bar@2.1,-0.6,0",
+      "set": [
+        { "thing": "week-planner", "n": 5 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "the week's dinners, one evening taken by the dentist's card"
+    },
+    "kitchen-quest": {
+      "at": "fridge@-0.3,-2.6,0",
+      "set": [
+        { "thing": "waste-bins", "n": 2 },
+        { "thing": "fridge-sheet", "n": 4 }
+      ],
+      "camera": { "framing": "medium" },
+      "why": "the bag is ready to go out; the chart counts Steve's stars"
+    },
+    "suite-code": {
+      "at": "writing-desk@7.8,5.1,0",
+      "set": [
+        { "thing": "small-box", "n": 1 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "a book catalog anyone recognizes, beside John's laptop"
+    },
+    "suite-ask": {
+      "at": "ottoman@7,1.9,0",
+      "set": [
+        { "thing": "typed-page", "n": 2 }
+      ],
+      "camera": { "framing": "close", "eye": "seated" },
+      "why": "the failing line, ringed in red, before the loveseat"
+    },
+    "suite-manual": {
+      "at": "writing-desk@7.8,5.1,0",
+      "set": [
+        { "thing": "folder", "n": 3 }
+      ],
+      "camera": { "framing": "close", "eye": "seated" },
+      "why": "the house manual, with a tab for every chapter"
+    },
+    "steve-session": {
+      "at": "kids-desk@8.1,5,1",
+      "set": [
+        { "thing": "game-controller" },
+        { "thing": "laptop" }
+      ],
+      "camera": { "framing": "close" },
+      "wish": "Steve is sixteen: the red rocking horse beside his desk should give way to something a teenager owns, such as a skateboard.",
+      "why": "his controller and a laptop: he plays here, the Core works"
+    },
+    "steve-photos": {
+      "at": "cube-storage@8.7,3.9,1",
+      "set": [
+        { "thing": "photo-prints", "n": 1 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "his summer pictures, four laid apart for the family album"
+    },
+    "jean-french": {
+      "at": "single-bed@7.5,1.3,1",
+      "set": [
+        { "thing": "notebook" },
+        { "thing": "closed-book", "color": "#1f3a68" }
+      ],
+      "camera": { "framing": "close", "eye": "seated" },
+      "why": "her French paragraph about the lake, written on the bed"
+    },
+    "jean-reader": {
+      "at": "dresser@6.7,-0.9,1",
+      "set": [
+        { "thing": "book-stack", "n": 6 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "comics, schoolbooks and the recital program in one row"
+    },
+    "jean-sources": {
+      "at": "kids-desk@6.2,1.9,1",
+      "set": [
+        { "thing": "wall-sheet", "n": 3 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "the quoted line, marked yellow on both versions of the page"
+    },
+    "jean-aloud": {
+      "at": "kids-desk@6.2,1.9,1",
+      "set": [
+        { "thing": "typed-page", "n": 8 },
+        { "thing": "headphones", "color": "#f4f2ec" }
+      ],
+      "camera": { "framing": "medium", "eye": "seated" },
+      "why": "she listens at her desk; the long sentences are marked yellow"
+    },
+    "garden-pump": {
+      "at": "pool@7.6,-9.1,0",
+      "set": [
+        { "thing": "workshop-gear", "n": 1 }
+      ],
+      "camera": { "framing": "medium", "eye": "standing" },
+      "why": "the pump that needs one schedule, at the edge of the pool"
+    },
+    "garden-listen": {
+      "at": "lounger-set@5.4,-6.5,0",
+      "set": [
+        { "thing": "low-seat", "n": 13 }
+      ],
+      "camera": { "framing": "medium" },
+      "why": "two loungers by the pool, two listeners, one book"
+    }
+  }
+}

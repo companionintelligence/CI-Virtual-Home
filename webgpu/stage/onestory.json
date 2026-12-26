@@ -1,0 +1,21 @@
+{
+  "place": "onestory", "story": "dekker",
+  "stops": {
+    "living-album": { "at": "club-chair@-2.5,2.9,0", "set": [{ "thing": "photo-album", "n": 3 }], "camera": { "framing": "medium", "eye": "standing" }, "why": "his first summer, open on the chair beside the sofa" },
+    "living-contacts": { "at": "mission-armchair@-6.3,2.6,0", "set": [{ "thing": "notebook" }, { "thing": "phone" }], "camera": { "framing": "close", "eye": "standing" }, "why": "one address book, and the two phones that share it" },
+    "living-audio": { "at": "loveseat@-4.1,-1.9,0", "set": [{ "thing": "record-sleeves", "n": 2 }], "camera": { "framing": "medium", "eye": "seated" }, "why": "his old choir's record on the loveseat where he listens" },
+    "joris-windmill": { "at": "headboard-bed@-1.8,-2.3,0", "set": [{ "thing": "closed-book", "n": 52, "color": "#2f5f8a" }, { "thing": "headphones" }], "camera": { "framing": "medium", "eye": "seated" }, "why": "the windmill story and the headphones wait on the guest bed" },
+    "joris-honey": { "at": "chest-of-drawers@-3.1,-1.4,0", "set": [{ "thing": "jar", "n": 3 }, { "thing": "tablet", "n": 2 }], "camera": { "framing": "close", "eye": "standing" }, "why": "the foreign jar, its label turned toward his tablet" },
+    "joris-bees": { "at": "headboard-bed@-1.8,-2.3,0", "set": [{ "thing": "sketch", "n": 72 }], "camera": { "framing": "close", "eye": "standing" }, "why": "his bee and its facts, one line to a cell" },
+    "kitchen-apples": { "at": "breakfast-bar@3.5,-1.9,0", "set": [{ "thing": "produce", "n": 5 }, { "thing": "paper-bag", "n": 1 }, { "thing": "food-board", "n": 9 }], "camera": { "framing": "medium", "eye": "standing" }, "why": "windfalls, a full flour bag and tins for two cakes" },
+    "kitchen-loaf": { "at": "range@-0.1,-2.2,0", "set": [{ "thing": "food-board", "on": "counter-run@-0.1,-2.9,0", "n": 8 }, { "thing": "timer", "on": "counter-run@-0.1,-2.9,0", "n": 2 }], "camera": { "framing": "close", "eye": "standing" }, "why": "the loaf came out in time, the timer stands beside it" },
+    "kitchen-diary": { "at": "fridge@0,-3.6,0", "set": [{ "thing": "fridge-note", "n": 7 }], "camera": { "framing": "medium", "eye": "standing" }, "why": "the school's harvest notice, with Friday ringed" },
+    "dining-receipts": { "at": "pedestal-dining-table@4.9,-6.1,0", "set": [{ "thing": "small-box", "n": 4 }], "camera": { "framing": "close", "eye": "standing" }, "wish": "The dining table should not be laid for dinner while Willem works at it: its three place settings belong away for this tour.", "why": "the biscuit tin, tipped out with all its receipts" },
+    "dining-vault": { "at": "sideboard@6.3,-4.4,0", "set": [{ "thing": "standing-card", "n": 14 }, { "thing": "keys", "n": 1 }, { "thing": "phone" }], "camera": { "framing": "close", "eye": "standing" }, "why": "the guest's Wi-Fi card, with only dots where the password goes" },
+    "dining-service": { "at": "pedestal-dining-table@4.9,-6.1,0", "set": [{ "thing": "page-fan", "n": 2 }], "camera": { "framing": "close", "eye": "seated" }, "why": "the service letter with the date underlined, beside his glasses" },
+    "dining-insurance": { "at": "sideboard@6.3,-4.4,0", "set": [{ "thing": "savings", "n": 3 }], "camera": { "framing": "close", "eye": "seated" }, "why": "a little more each month, saved in a house-shaped money box" },
+    "garden-seeds": { "at": "outdoor-table@-3.2,-6.1,0", "set": [{ "thing": "seedling-tray", "n": 3 }], "camera": { "framing": "close", "eye": "standing" }, "why": "sweet peas and beans, already in a basket on the deck table" },
+    "garden-beds": { "at": "planter@-0.3,-8.5,0", "set": [{ "thing": "flower-pots", "n": 2 }], "camera": { "framing": "close", "eye": "low" }, "why": "the rosemary he has just potted, beside the flower trough" },
+    "garden-pool": { "at": "pool@-0.6,-11.7,0", "set": [{ "thing": "pool-gear", "n": 2 }], "camera": { "framing": "medium", "eye": "standing" }, "why": "the autumn cover, rolled up at the edge of the pool" }
+  }
+}

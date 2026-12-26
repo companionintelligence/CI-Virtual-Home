@@ -1,0 +1,15 @@
+{
+  "l1/Storage & Laundry": [
+    {"type":"counter-run","at":[-11.35,-5.11],"w":1.5,"color":"#4a5c66","top":"butcher"},
+    {"type":"sink-run","at":[-9.75,-5.1],"w":1.7,"color":"#4a5c66","top":"butcher"},
+    {"type":"counter-run","at":[-8.4,-5.11],"w":1,"color":"#4a5c66","top":"butcher"},
+    {"type":"upper-cabinets","at":[-11.35,-5.422],"y":1.45,"w":1.5,"color":"#4a5c66"},
+    {"type":"steel-shelving","at":[-10.1,-2.305],"rot":180,"w":1.5},
+    {"type":"runner-rug","at":[-9.7,-3.9],"rot":90,"w":0.9,"d":3.2,"color":"#c4643f"},
+    {"type":"laundry-hamper","at":[-12.71,-4.45],"rot":90,"color":"#d9c7a3"},
+    {"type":"towel-ladder","at":[-12.75,-2.45],"rot":90},
+    {"type":"wall-boiler","at":[-7.078,-3],"rot":270,"y":1.45},
+    {"type":"pendant-lamp","at":[-9.75,-4],"y":2.9,"drop":0.75,"color":"#c4643f"},
+    {"type":"snake-plant","at":[-12.5,-3.6],"color":"#c4643f"}
+  ]
+}

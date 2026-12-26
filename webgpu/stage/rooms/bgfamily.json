@@ -1,0 +1,7 @@
+{
+  "l2/Upper Landing": [
+    {"type":"gallery-wall","at":[-0.55,4.412],"rot":180,"y":1.62,"w":1.6,"h":0.95,"motifs":"landscape,botanical,line,abstract"},
+    {"type":"cushion-set","at":[-0.95,4.27],"rot":180,"y":0.48,"w":0.7},
+    {"type":"wall-sconce","at":[1.05,4.412],"rot":180,"y":1.7}
+  ]
+}

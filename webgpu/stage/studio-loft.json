@@ -1,0 +1,186 @@
+{
+  "place": "studio-loft",
+  "story": "valdivia",
+  "stops": {
+    "studio-lines": {
+      "at": "workbench@-1.9,2.6,0",
+      "set": [
+        { "thing": "material-samples", "n": 8 }
+      ],
+      "camera": { "framing": "close", "eye": "standing" },
+      "why": "one film for each ink, all three on her bench"
+    },
+    "studio-poster": {
+      "at": "core@-1.9,5.3,0",
+      "set": [
+        { "thing": "poster", "n": 2 }
+      ],
+      "camera": { "framing": "close", "eye": "standing" },
+      "why": "the poster proof hangs above the desk she works at"
+    },
+    "studio-reel": {
+      "at": "core@-1.9,5.3,0",
+      "set": [
+        { "thing": "laptop" },
+        { "thing": "camera", "n": 1 }
+      ],
+      "camera": { "framing": "medium", "eye": "standing" },
+      "why": "her camera and its memory cards on the laptop she edits with"
+    },
+    "studio-form": {
+      "at": "tripod-floor-lamp@-2.6,6.2,0",
+      "set": [
+        { "thing": "floor-papers", "n": 8 }
+      ],
+      "camera": { "framing": "medium", "eye": "standing" },
+      "why": "her sheet size, measured on the last pack of paper"
+    },
+    "studio-warranty": {
+      "at": "workbench@-1.9,2.6,0",
+      "set": [
+        { "thing": "material-samples", "n": 1 }
+      ],
+      "camera": { "framing": "close", "eye": "seated" },
+      "why": "ink swatches grouped by paper, three columns side by side"
+    },
+    "fridge-list": {
+      "at": "fridge@-1.9,1.2,0",
+      "set": [
+        { "thing": "fridge-sheet", "n": 1 }
+      ],
+      "camera": { "framing": "close", "eye": "standing" },
+      "why": "what is running low, listed on the fridge door"
+    },
+    "bar-plan": {
+      "at": "wall-art@-5.5,0,0",
+      "set": [
+        { "thing": "wall-sheet", "n": 1 }
+      ],
+      "camera": { "framing": "medium", "eye": "standing" },
+      "why": "the gap between two launches, ringed on the kitchen wall"
+    },
+    "bar-report": {
+      "at": "range@-1.9,-1,0",
+      "set": [
+        { "thing": "typed-page", "n": 4 }
+      ],
+      "camera": { "framing": "medium", "eye": "standing" },
+      "why": "the draft report beside the range where breakfast cooks"
+    },
+    "bar-posts": {
+      "at": "breakfast-bar@-3.9,0,0",
+      "set": [
+        { "thing": "card-rows", "n": 1 }
+      ],
+      "camera": { "framing": "medium", "eye": "standing" },
+      "why": "a week of posts as cards, four of them approved"
+    },
+    "counter-invoice": {
+      "at": "counter-run@-1.9,0.7,0",
+      "set": [
+        { "thing": "wood-samples", "n": 1 },
+        { "thing": "pocket-calculator" }
+      ],
+      "camera": { "framing": "close", "eye": "standing" },
+      "why": "frame samples on her quote, checked with the calculator"
+    },
+    "bar-signing": {
+      "at": "breakfast-bar@-3.9,0,0",
+      "set": [
+        { "thing": "tablet", "n": 1 },
+        { "thing": "wood-samples", "n": 1 }
+      ],
+      "camera": { "framing": "medium", "eye": "seated" },
+      "why": "the tablet to sign on, beside the framer's sample frame"
+    },
+    "counter-pipeline": {
+      "at": "breakfast-bar@-3.9,0,0",
+      "set": [
+        { "thing": "notepad", "n": 4 },
+        { "thing": "phone" }
+      ],
+      "camera": { "framing": "close", "eye": "standing" },
+      "why": "his notes beside the phone, right after the call"
+    },
+    "couch-list": {
+      "at": "mid-century-sofa@-5.4,2.9,0",
+      "set": [
+        { "thing": "letter", "n": 81 }
+      ],
+      "camera": { "framing": "medium", "eye": "standing" },
+      "why": "the next issue, marked up on the sofa he writes from"
+    },
+    "couch-draft": {
+      "at": "ottoman@-5.4,4.1,0",
+      "set": [
+        { "thing": "typed-page", "n": 5 }
+      ],
+      "camera": { "framing": "close", "eye": "seated" },
+      "why": "the brief on the ottoman, figure after figure ticked off"
+    },
+    "shelf-playbook": {
+      "at": "bookshelf@-7.8,3.2,0",
+      "camera": { "framing": "medium", "eye": "standing" },
+      "why": "a book for each client, all on this shelf"
+    },
+    "shelf-bundle": {
+      "at": "ottoman@-5.4,4.1,0",
+      "set": [
+        { "thing": "open-book" }
+      ],
+      "camera": { "framing": "close", "eye": "standing" },
+      "why": "the marked passage, tied to the brief by a red thread"
+    },
+    "couch-audio": {
+      "at": "mid-century-sofa@-5.4,2.9,0",
+      "set": [
+        { "thing": "open-book" },
+        { "thing": "headphones" }
+      ],
+      "camera": { "framing": "close", "eye": "seated" },
+      "why": "his yellow highlights, waiting in the book on the sofa"
+    },
+    "loft-wall": {
+      "at": "room@-6,4,0",
+      "why": "stays as it is: the visitor compares the three papers here"
+    },
+    "loft-lamps": {
+      "at": "tripod-floor-lamp@-7.7,1.8,0",
+      "camera": { "framing": "medium", "eye": "standing" },
+      "hour": "golden-hour",
+      "why": "the loft's big lamp, lit, as seen from the sofa"
+    },
+    "platform-records": {
+      "at": "lowboy-dresser@-7.7,-0.5,1",
+      "set": [
+        { "thing": "record-sleeves", "n": 1 }
+      ],
+      "camera": { "framing": "close", "eye": "standing" },
+      "why": "Sunday's records beside the turntable upstairs"
+    },
+    "platform-weekend": {
+      "at": "chest@-4.3,0.2,1",
+      "set": [
+        { "thing": "tube-bin" }
+      ],
+      "camera": { "framing": "medium", "eye": "standing" },
+      "why": "only the posters are left, rolled and ready to go down"
+    },
+    "court-reading": {
+      "at": "bench@-7.2,-6.7,0",
+      "set": [
+        { "thing": "page-fan", "n": 1 }
+      ],
+      "camera": { "framing": "medium", "eye": "standing" },
+      "why": "the page before and after the change, on the courtyard bench"
+    },
+    "court-prints": {
+      "at": "planter@-8.5,-3.6,0",
+      "set": [
+        { "thing": "leaning-print", "n": 3 }
+      ],
+      "camera": { "framing": "medium", "eye": "standing" },
+      "why": "the finished prints propped up in daylight by the planter"
+    }
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "place": "city-one-bed",
+  "story": "tehrani",
+  "stops": {
+    "nook-start": {
+      "at": "writing-desk@-6.9,5.6,1",
+      "set": [
+        { "thing": "laptop" },
+        { "thing": "notepad", "n": 5, "color": "#f0d264" }
+      ],
+      "camera": { "framing": "close" },
+      "why": "two laptops, and the list of addresses nobody needs any more"
+    },
+    "nook-backup": {
+      "at": "ladder-shelf@-7.7,2.9,1",
+      "set": [
+        { "thing": "backup-disk" }
+      ],
+      "camera": { "framing": "close" },
+      "why": "the disk on the ladder shelf that takes Friday's copy"
+    },
+    "nook-vault": {
+      "at": "writing-desk@-6.9,5.6,1",
+      "set": [
+        { "thing": "notepad", "n": 4 }
+      ],
+      "camera": { "framing": "close", "eye": "seated" },
+      "why": "his notes, with a question mark at each claim without a source"
+    },
+    "nook-archive": {
+      "at": "core@-6.4,2,1",
+      "set": [
+        { "thing": "letter", "n": 39 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "the notice in print, the quoted sentence marked, beside the Core"
+    },
+    "nook-merge": {
+      "at": "task-chair@-6.9,4.9,1",
+      "set": [
+        { "thing": "page-fan", "n": 4 },
+        { "thing": "bill" }
+      ],
+      "camera": { "framing": "close" },
+      "why": "grant story and match report, an invoice clipped to each"
+    },
+    "nook-board": {
+      "at": "wall-art@-6.9,1.7,1",
+      "set": [
+        { "thing": "wall-sheet", "n": 4 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "three committees, and a red ring around the one that approved"
+    },
+    "nook-photos": {
+      "at": "writing-desk@-6.9,5.6,1",
+      "set": [
+        { "thing": "typed-page", "n": 3 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "the grant piece, cut down to a single column"
+    },
+    "living-invoice": {
+      "at": "trunk-coffee-table@-3.8,4.7,1",
+      "set": [
+        { "thing": "open-carton", "n": 1 }
+      ],
+      "camera": { "framing": "medium", "eye": "standing" },
+      "why": "the school's notebooks, tied up, the invoice under the string"
+    },
+    "living-sign": {
+      "at": "sofa@-3.8,3.4,1",
+      "set": [
+        { "thing": "clipboard", "n": 2 }
+      ],
+      "camera": { "framing": "medium", "eye": "standing" },
+      "why": "the day's order rows on the sofa, two corrected in blue"
+    },
+    "living-customers": {
+      "at": "trunk-coffee-table@-3.8,4.7,1",
+      "set": [
+        { "thing": "small-box", "n": 1 },
+        { "thing": "phone" }
+      ],
+      "camera": { "framing": "close" },
+      "why": "one card for every customer; the school is due a call"
+    },
+    "living-visits": {
+      "at": "trunk-coffee-table@-3.8,4.7,1",
+      "set": [
+        { "thing": "book-stack", "n": 5 }
+      ],
+      "camera": { "framing": "close", "eye": "seated" },
+      "why": "the old range and the new one, side by side to compare"
+    },
+    "living-news": {
+      "at": "sofa@-3.8,3.4,1",
+      "set": [
+        { "thing": "letter", "n": 20 }
+      ],
+      "camera": { "framing": "close", "eye": "seated" },
+      "why": "the new-term letter and its envelope, on the sofa she writes on"
+    },
+    "living-podcast": {
+      "at": "club-chair@-5.1,4.8,1",
+      "set": [
+        { "thing": "closed-book", "n": 53 },
+        { "thing": "headphones" }
+      ],
+      "camera": { "framing": "close" },
+      "why": "local history to listen to, and a ribbon that keeps the place"
+    },
+    "laundry-receipt": {
+      "at": "washing-machine@-3.2,-0.8,1",
+      "set": [
+        { "thing": "laundry-basket" }
+      ],
+      "camera": { "framing": "medium", "eye": "standing" },
+      "why": "the bedding waits in its basket before the machine"
+    },
+    "balcony-stamp": {
+      "at": "bistro-table@-6.8,6.7,1",
+      "set": [
+        { "thing": "material-samples", "n": 5 }
+      ],
+      "camera": { "framing": "close", "eye": "standing" },
+      "why": "the shop's leaf stamp and its prints, out in the daylight"
+    },
+    "kitchen-feeds": {
+      "at": "counter-run@-0.9,5.6,1",
+      "set": [
+        { "thing": "page-fan", "n": 4 },
+        { "thing": "desk-cup" }
+      ],
+      "camera": { "framing": "close" },
+      "why": "two local papers and the coffee he reads them over"
+    },
+    "kitchen-subs": {
+      "at": "corner-run@-0.4,5.6,1",
+      "set": [
+        { "thing": "paper-rolls" }
+      ],
+      "camera": { "framing": "close" },
+      "why": "every paper he pays for has its tag: keep, keep, maybe"
+    },
+    "kitchen-calendar": {
+      "at": "counter-run@-2,5.6,1",
+      "set": [
+        { "thing": "week-planner", "n": 4 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "her deliveries in coral, his interviews in blue, one month"
+    },
+    "kitchen-list": {
+      "at": "fridge@-0.4,3.8,1",
+      "set": [
+        { "thing": "fridge-sheet", "n": 3 },
+        { "thing": "fridge-sheet", "n": 1 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "week's meal plan and shopping list, side by side"
+    },
+    "entry-stock": {
+      "at": "side-table@-0.4,1.3,1",
+      "set": [
+        { "thing": "open-carton", "n": 1 }
+      ],
+      "camera": { "framing": "medium", "eye": "standing" },
+      "why": "today's delivery, open, to be counted before it goes downstairs"
+    },
+    "front-event": {
+      "at": "front-door@1.5,6,0",
+      "set": [
+        { "thing": "board-easel", "n": 5 }
+      ],
+      "camera": { "framing": "medium", "eye": "standing" },
+      "why": "the board at the door invites to the lettering evening"
+    },
+    "front-ride": {
+      "at": "bicycle@-3.4,8.1,0",
+      "camera": { "framing": "medium", "eye": "standing" },
+      "why": "the bicycle he rides to his interviews"
+    }
+  }
+}

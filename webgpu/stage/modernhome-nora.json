@@ -1,0 +1,151 @@
+{
+  "place": "modernhome-nora", "story": "nguyen",
+  "stops": {
+    "living-music": {
+      "at": "round-coffee-table@-4.3,-4.6,0",
+      "set": [
+        { "thing": "record-sleeves", "n": 1 },
+        { "thing": "headphones" },
+        { "thing": "phone" }
+      ],
+      "camera": { "framing": "medium" },
+      "why": "three albums to choose from, headphones and phone before the sofa"
+    },
+    "living-album": {
+      "at": "slipcover-sofa@0.8,-4.8,0",
+      "set": [
+        { "thing": "photo-prints", "n": 2 },
+        { "thing": "toy-vehicle", "n": 1 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "last summer's ferry photos, his favorite marked with a star"
+    },
+    "garage-repo": {
+      "at": "bicycle@-5.8,0.4,0",
+      "set": [
+        { "thing": "low-seat", "n": 11 }
+      ],
+      "camera": { "framing": "medium" },
+      "why": "his bicycle in the garage, helmet, phone and script beside it"
+    },
+    "garage-roller": {
+      "at": "workbench@-6.4,2.9,0",
+      "set": [
+        { "thing": "hardware", "n": 8 },
+        { "thing": "letter", "n": 42 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "the worn door roller, and the letter that shows where it sticks"
+    },
+    "garage-ping": {
+      "at": "path@-3.5,8.1,0",
+      "set": [
+        { "thing": "bin" }
+      ],
+      "camera": { "framing": "medium", "eye": "standing" },
+      "why": "the full bin waits beside the driveway for Thursday"
+    },
+    "kitchen-chores": {
+      "at": "oval-dining-table@-0.4,3.2,0",
+      "set": [
+        { "thing": "place-setting" },
+        { "thing": "plate-stack" }
+      ],
+      "camera": { "framing": "medium" },
+      "why": "one place laid, three plates still to go round"
+    },
+    "kitchen-list": {
+      "at": "breakfast-bar@-1,0.5,0",
+      "set": [
+        { "thing": "food-board", "n": 6 },
+        { "thing": "notepad", "n": 1 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "one egg and one orange left, so both go on the list"
+    },
+    "dining-week": {
+      "at": "oval-dining-table@-0.4,3.2,0",
+      "set": [
+        { "thing": "week-planner", "n": 2 },
+        { "thing": "standing-card", "n": 18 },
+        { "thing": "tickets", "n": 2 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "the week, the concert program and her hospital badge"
+    },
+    "dining-form": {
+      "at": "fridge@-3.4,4.5,0",
+      "set": [
+        { "thing": "fridge-note", "n": 30 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "the trip form on the fridge, one box still empty"
+    },
+    "dining-vault": {
+      "at": "counter-run@-3.4,0.6,0",
+      "set": [
+        { "thing": "notepad", "n": 5 },
+        { "thing": "keys", "n": 1 },
+        { "thing": "phone" }
+      ],
+      "camera": { "framing": "close" },
+      "why": "three tries struck out, and the right key beside the phone"
+    },
+    "kids-tides": {
+      "at": "writing-desk@-6.9,0,1",
+      "set": [
+        { "thing": "closed-book", "n": 80, "color": "#1f4e79" }
+      ],
+      "camera": { "framing": "medium" },
+      "why": "the sea book beside the laptop, the tides chapter marked"
+    },
+    "kids-bridge": {
+      "at": "writing-desk@-6.9,0,1",
+      "set": [
+        { "thing": "sketch", "n": 51 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "Bao's ramps in pencil, Mai's labels as flags at the turns"
+    },
+    "kids-welcome": {
+      "at": "floor-lamp@-5.8,-0.2,1",
+      "set": [
+        { "thing": "poster", "n": 8 }
+      ],
+      "camera": { "framing": "medium" },
+      "why": "her painted sign with Portuguese tiles, taped to the wall"
+    },
+    "kids-photo": {
+      "at": "patterned-rug@-6.2,1.9,1",
+      "set": [
+        { "thing": "floor-toy", "n": 7 }
+      ],
+      "camera": { "framing": "medium" },
+      "why": "the finished cardboard marble run beside the play rug"
+    },
+    "kids-fractions": {
+      "at": "bunk-bed@-5.2,2.4,1",
+      "set": [
+        { "thing": "open-book", "n": 83 }
+      ],
+      "camera": { "framing": "close" },
+      "why": "the science book open at the volcano, on the lower bunk"
+    },
+    "kids-reading": {
+      "at": "bunk-bed@-5.2,2.4,1",
+      "set": [
+        { "thing": "floor-files", "n": 3 }
+      ],
+      "camera": { "framing": "medium" },
+      "why": "nine finished books beside the bunk, a slip in each"
+    },
+    "garden-hydrangea": {
+      "at": "shrub@-1.6,10.3,0",
+      "set": [
+        { "thing": "floor-gear", "n": 5 }
+      ],
+      "camera": { "framing": "medium", "eye": "standing" },
+      "why": "red thread for last spring, green for now, beside the flowering shrub"
+    }
+  }
+}

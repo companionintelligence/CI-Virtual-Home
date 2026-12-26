@@ -2,11 +2,11 @@
 # ============================================================================
 # Install, compile the three.js engine (assets/**/*.ts → .js), typecheck scripts/ and assets/, validate the 30
 # HouseSpecs, run the pure-Node tests (the floor-plan graph, and the quick test scripts: spec types, kit, composer, shot QA, site …), run the
-# story gates (every family against the validator, the cast, the services registry, the bake locks, the ad plan), assemble the portal
-# site, whose build refuses a broken link, a missing thumbnail or stale compiled assets, and lint every word of that built site against
-# content/story/claims.json (scripts/story/check-copy.mts: the front page, the homes' pages, the family pages, the 404, the player, the tours).
-# That site is kept as an artifact: deploy.yml publishes it to Cloudflare Pages once this workflow has passed, and never builds or runs
-# anything from the repository itself.
+# story gates (every family against the validator, the cast, the services registry), then install, typecheck and build the site in webgpu/, a
+# package of its own with its own lockfile. Its tests run beside that, on three runners: they hold every page to content/story/claims.json with
+# the same rules as before (webgpu/site/test/copy.test.ts runs scripts/story/lib/site-copy.mts) and every link, short link and _redirects line to
+# a page that exists. The site is kept as an artifact: deploy.yml publishes it to Cloudflare Pages once every job here has passed, and never
+# builds or runs anything from the repository itself.
 #
 # The render gate — shot QA, determinism and the 120 golden frames — is deliberately NOT here: through a
 # software rasteriser it costs the better part of an hour of runner time per push, against a couple of minutes
@@ -35,10 +35,132 @@ permissions:
 
 jobs:
   check:
-    name: build · typecheck · validate · test
+    name: build · typecheck · validate · the site
     runs-on: ubuntu-latest
-    # a hung browser or a stuck install must not hold a runner for the default six hours (deploy.yml's jobs have a limit too)
+    # a stuck install must not hold a runner for the default six hours (deploy.yml's jobs have a limit too)
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: Setup pnpm (version from package.json → packageManager)
+        uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4.3.0
+
+      - name: Setup Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: |
+            pnpm-lock.yaml
+            webgpu/pnpm-lock.yaml
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Build browser assets
+        run: pnpm run build
+
+      - name: Typecheck
+        run: pnpm run typecheck
+
+      - name: Validate the HouseSpecs
+        run: pnpm run validate
+
+      - name: Floor-plan graph + wall compiler tests
+        run: pnpm run test
+
+      # the story gates (reference/story/validator.md): a family file that fails the validator, a cast or a services registry
+      # that is not what the files make now is red here, not live. None needs a browser or a GPU. The families are checked one
+      # after another by `story:validate`; its errors fail, its warnings (the phase-in of the v3 rules, reference/story/story-v3.md) print.
+      - name: Story gates (every family file, the cast, the services registry)
+        run: |
+          pnpm run story:validate
+          pnpm run story:cast -- --check
+          pnpm run story:cast-lint
+          pnpm run story:services:check
+
+      # Two story gates that are red while the fleet is being rewritten as story v3 (the cap on one app in 40 percent of the families, the small
+      # business share, and the ad plan of the three Brennan families, which `pnpm run story:ads -- --manifest` regenerates). They run and show
+      # in the log; they do not stop the workflow yet. Remove `continue-on-error` from each the day it is green on main.
+      - name: Story gate, not yet blocking (the whole fleet, --complete)
+        continue-on-error: true
+        run: pnpm run story:validate -- --complete
+
+      - name: Story gate, not yet blocking (content/story/ads.json is what the families make now)
+        continue-on-error: true
+        run: pnpm run story:ads -- --check
+
+      # The site that is published reads content/, portal/ and these modules: the claims' words, the logos and screenshots, the pairs, the campaign
+      # tags, the credit guard, the apartments, and the two workflows themselves.
+      - name: Node-only tests of what the published site reads
+        run: |
+          for t in ci-workflow deploy-workflow campaign app-media; do node --experimental-strip-types "scripts/test-$t.mts"; done
+          node --experimental-strip-types --test scripts/test-{fine-print,portal-redact,lander,pairs,apartment-unit}.mts
+
+      - name: Install the site's packages
+        working-directory: webgpu
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck the site
+        working-directory: webgpu
+        run: |
+          pnpm run typecheck
+          pnpm run typecheck:site
+
+      - name: Build the site
+        working-directory: webgpu
+        run: pnpm run build
+
+      # Kept for deploy.yml, which runs after this workflow and treats it as files to upload, never as anything to run.
+      # A fork's pull request is never published, so it keeps nothing. overwrite: a re-run of this job replaces it.
+      - name: Keep the site for deploy.yml
+        if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: site
+          path: webgpu/dist/
+          if-no-files-found: error
+          retention-days: 14
+          overwrite: true
+
+  # The site's tests: homes, light, walks, tours, pages, words and links. They keep a processor busy for some forty minutes, so three runners share them.
+  tests:
+    name: the site's tests, part ${{ matrix.part }} of 3
+    runs-on: ubuntu-latest
     timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: Setup pnpm (version from package.json → packageManager)
+        uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4.3.0
+
+      - name: Setup Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: webgpu/pnpm-lock.yaml
+
+      - name: Install the site's packages
+        working-directory: webgpu
+        run: pnpm install --frozen-lockfile
+
+      - name: Test the site
+        working-directory: webgpu
+        run: pnpm run test --shard=${{ matrix.part }}/3
+
+  # The player and the pages before webgpu/ (assets/, room-creator.html, scripts/) are not published any more. Their checks still run, beside the site's,
+  # and stop nothing. Remove this job with the code, or `continue-on-error` from a step the day it is green on main.
+  old-portal:
+    name: the old portal, not published
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - name: Checkout
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -58,99 +180,10 @@ jobs:
       - name: Build browser assets
         run: pnpm run build
 
-      - name: Typecheck
-        run: pnpm run typecheck
-
-      - name: Validate the HouseSpecs
-        run: pnpm run validate
-
-      - name: Floor-plan graph + wall compiler tests
-        run: pnpm run test
-
-      # the story gates (reference/story/validator.md): a family file that fails the validator, a cast, a services registry
-      # or a bake lock that is not what the files make now is red here, not live. None needs a browser or a GPU. The families are checked one
-      # after another by `story:validate`; its errors fail, its warnings (the phase-in of the v3 rules, reference/story/story-v3.md) print.
-      - name: Story gates (every family file, the cast, the services registry, the bake locks)
-        run: |
-          pnpm run story:validate
-          pnpm run story:cast -- --check
-          pnpm run story:cast-lint
-          pnpm run story:services:check
-          pnpm run story:bake -- --check --all
-
-      # Two story gates that are red while the fleet is being rewritten as story v3 (the cap on one app in 40 percent of the families, the small
-      # business share, and the ad plan of the three Brennan families, which `pnpm run story:ads -- --manifest` regenerates). They run and show
-      # in the log; they do not stop the workflow yet. Remove `continue-on-error` from each the day it is green on main.
-      - name: Story gate, not yet blocking (the whole fleet, --complete)
+      - name: Old portal, not yet blocking (bake locks)
         continue-on-error: true
-        run: pnpm run story:validate -- --complete
+        run: pnpm run story:bake -- --check --all
 
-      - name: Story gate, not yet blocking (content/story/ads.json is what the families make now)
+      - name: Old portal, not yet blocking (every quick Node test)
         continue-on-error: true
-        run: pnpm run story:ads -- --check
-
-      # every scripts/test-*.mts marked `@check-house quick` (found by glob, so the count moves; `pnpm run test:node` lists them): spec types,
-      # the kit's rules, QA v2's fault injection, the room composer, the site and species builders, the validator plugin seam, the copy lint
-      # and the story pages … pure Node, no browser, no GPU, a few minutes in all. A pull request that breaks one is red here, before
-      # deploy.yml can publish it.
-      - name: Node-only tests (spec types, kit, composer, shot QA, site …)
         run: pnpm run test:node
-
-      # the portal build's own gate — stale compiled assets, a spec or thumbnail missing for a listed home, a link to
-      # a file the site does not ship, a root-relative URL, hero figures that disagree with index.json — on every PR,
-      # not only on the push to main. It also assembles the site deploy.yml publishes. A pull request's is assembled
-      # for its own preview address (the same one deploy.yml uses: pr-<number>.ci-virtual-home.pages.dev), so its link
-      # previews name the preview; every other run takes build-portal.mts's default, the live site.
-      # On main (including a manual run) the build is strict (CI_STORY_STRICT, README → Deploying): a family that is stale
-      # or fails the validator, a casting family with no file, or a note from a ship step fails the build instead of dropping the family's page,
-      # tour and sitemap entry in silence. A pull request keeps the lenient build, so a draft family can still be previewed.
-      - name: Assemble the portal (link and staleness checks)
-        env:
-          SITE_URL: ${{ github.event_name == 'pull_request' && format('https://pr-{0}.ci-virtual-home.pages.dev/', github.event.pull_request.number) || '' }}
-          CI_STORY_STRICT: ${{ github.ref == 'refs/heads/main' && '1' || '' }}
-        run: pnpm run portal:build
-
-      # every word of the built site against content/story/claims.json: the front page, each home's page, each family's page, the 404, the
-      # player's HTML, the tours' data, the cards and the strings of the player's source. A banned phrase, a heading that is not sentence case or a
-      # disclosure claims.json owes a kind of page that is missing is red here. Disclosures nothing prints yet are listed, not failed, until
-      # `--strict` (README, the `story:copy` row).
-      - name: Copy lint over the built site
-        run: pnpm run story:copy -- dist
-
-      # Kept for deploy.yml, which runs after this workflow and treats it as files to upload, never as anything to run.
-      # A fork's pull request is never published, so it keeps nothing. overwrite: a re-run of this job replaces it.
-      - name: Keep the site for deploy.yml
-        if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
-        with:
-          name: site
-          path: dist/
-          if-no-files-found: error
-          retention-days: 14
-          overwrite: true
-
-      # The browser suite for the marketing surface, on Chromium and software GL (no GPU): the front page, the homes' and family pages, the link
-      # previews, the caching and the failure cards, the campaign passthrough and the story's own checks (accessibility, contrast, layout shift,
-      # 44 px targets). It runs after the site is kept, and it does not stop the workflow yet: the pinned Playwright is a pre-release build whose
-      # browser may not be downloadable from a runner, and a first run on a runner is the proof the legs hold there. Remove `continue-on-error` from
-      # both steps when they are green on main. The player, motion and editor legs need a GPU and stay with `pnpm run portal:test` on one; the
-      # engines paid traffic lands in (iOS Safari, the in-app browsers) are a by-hand pass before a campaign (README, "What CI runs of it").
-      - name: Install Chromium and WebKit for the portal tests
-        id: playwright
-        continue-on-error: true
-        run: pnpm exec playwright install --with-deps chromium webkit
-
-      - name: Portal browser tests (gallery, pages, previews, caching, failures, campaign, hooks)
-        if: steps.playwright.outcome == 'success'
-        continue-on-error: true
-        run: pnpm run portal:test -- --dir dist --shots portal-test-shots --only gallery,pages,previews,caching,failures,campaign,hooks,webkit
-
-      - name: Keep the portal test screenshots
-        if: always() && steps.playwright.outcome == 'success'
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
-        with:
-          name: portal-test-shots
-          path: portal-test-shots/
-          if-no-files-found: ignore
-          retention-days: 7
-          overwrite: true
