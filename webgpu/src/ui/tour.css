@@ -416,8 +416,8 @@ dialog form { margin-top: 18px; }
   .toy-looks button { min-height: 48px; font-size: .86rem; }
   .marks-who { top: calc(var(--edge) + var(--head, 52px) + 6px + var(--safe-t)); }
   .marks-who .segment button { padding: 0 9px; }
-  /* Below it would lie behind the card. */
-  .demo-stamp { top: calc(var(--edge) + var(--head, 52px) + 6px + var(--safe-t)); bottom: auto; }
+  /* Below it would lie behind the card, and above it over what the camera has seen. The card says the same. */
+  .demo-stamp { display: none; }
   [data-tour='moment'] .hud-dock { visibility: hidden; }
   .hud-tour { flex: 0 1 auto; min-width: 0; max-width: 118px; padding: 4px 12px; font-size: .84rem; white-space: normal; }
   .hud-tour .icon { display: none; }

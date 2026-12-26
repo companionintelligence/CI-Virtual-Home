@@ -295,9 +295,9 @@ describe('a picture that was taken', () => {
 });
 
 describe('the caption of the camera to try', () => {
-  it('is not behind the card where that is a sheet along the bottom', () => {
+  it('is left out where the card is a sheet along the bottom: it would lie behind the card, or over what the camera has seen', () => {
     const phone = css.slice(css.indexOf('@media (max-width: 767px) and (min-height: 501px)'), css.indexOf('@media (max-width: 359px)'));
-    expect(/\.demo-stamp \{([^}]*)\}/.exec(phone)?.[1]).toMatch(/top: calc\(.*--head.*bottom: auto/);
+    expect(/\.demo-stamp \{([^}]*)\}/.exec(phone)?.[1]).toMatch(/display: none/);
   });
 });
 
