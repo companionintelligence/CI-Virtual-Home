@@ -87,14 +87,10 @@ describe('the stories', () => {
 });
 
 describe('where a story is told', () => {
-  it('finds a place for every stop of every family', () => {
-    const lost: string[] = [];
-    for (const story of families) {
-      const { places } = plan(story.place);
-      for (const beat of story.beats) if (anchorsFor(places, index.roles, beat.anchor).length === 0) lost.push(`${story.id}/${beat.id} ${JSON.stringify(beat.anchor)}`);
-    }
-    expect(lost).toEqual([]);
-  }, 120_000);
+  it.each(families.map((story) => [story.id, story] as const))('finds a place for every stop of %s', (_, story) => {
+    const { places } = plan(story.place);
+    expect(story.beats.filter((beat) => anchorsFor(places, index.roles, beat.anchor).length === 0).map((beat) => `${beat.id} ${JSON.stringify(beat.anchor)}`)).toEqual([]);
+  });
 
   it('prefers a piece in the room it belongs in', () => {
     const { places } = plan('lakecabin'), couches = placesFor(places, index.roles, { role: 'couch' });
