@@ -1,6 +1,9 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join, normalize } from 'node:path';
-import { expect, it } from 'vitest';
+import { afterEach, expect, it, vi } from 'vitest';
+import { openPage } from './support/page';
+
+afterEach(() => { vi.doUnmock('../src/app/App'); vi.unstubAllGlobals(); });
 
 /** The files a page loads at once: everything its first one imports, and what that imports, but not what is only loaded when it is needed. */
 function loadedBy(first: string): Map<string, string | null> {
@@ -20,4 +23,16 @@ it('opens the 3D page without the builders of homes, which run in a worker', () 
   const from = loadedBy('src/main.ts'), chain = (file: string | null | undefined): string => (file ? `${file} < ${chain(from.get(file))}` : ''), builders = [...from.keys()].filter((file) => /furniture\/|house\/(planHouse|furnish|shell|roofs|stairs)|prints\/paint/.test(file));
   expect(from.size).toBeGreaterThan(80);
   expect(builders.map(chain)).toEqual([]);
+});
+
+it('does not start without its style sheet: the card in its head stays', async () => {
+  const open = vi.fn(() => new Promise(() => {}));
+  vi.doMock('../src/app/App', () => ({ App: { open } }));
+  for (const bare of [true, false]) {
+    const { dataset } = (openPage() as unknown as Document).documentElement;
+    if (bare) dataset.bare = '';
+    vi.resetModules();
+    await import('../src/main');
+    expect({ starts: open.mock.calls.length, app: dataset.app }).toEqual(bare ? { starts: 0, app: undefined } : { starts: 1, app: '' });
+  }
 });

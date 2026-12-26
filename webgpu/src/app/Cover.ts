@@ -89,8 +89,8 @@ export class Cover {
   /** It says that something went wrong. */
   get failed(): boolean { return this.up && this.root.dataset.state === 'failed'; }
 
-  /** The stories of the offices are on the page about them. */
-  whatOf(id: string | null): What { return id !== null && this.posters[id]?.story?.startsWith('workplace') ? 'office' : 'home'; }
+  /** The stories of the offices are on the page about them. Of a place that is not known there is only what the address calls it. */
+  whatOf(id: string | null, called: What = 'home'): What { const story = id === null ? null : this.storyOf(id); return story === null ? called : story.startsWith('workplace') ? 'office' : 'home'; }
   storyOf(id: string): string | null { return this.posters[id]?.story ?? null; }
   nameOf(id: string): string | null { return this.posters[id]?.name ?? null; }
 }

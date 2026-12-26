@@ -13,6 +13,8 @@ async function answer(request: PlanRequest): Promise<PlanAnswer> {
 }
 
 scope.onmessage = ({ data: job }) => {
-  if ('light' in job) { void openLight(job.light, job.home).then((light) => { scope.postMessage(light, light ? [...new Set(listsOf(light))] : []); }); return; }
-  void answer(job.request).then((planned) => { scope.postMessage(planned, planned.ok ? [...new Set(transferables(planned.plan))] : []); });
+  const done = 'light' in job ? openLight(job.light, job.home).then((light) => { scope.postMessage(light, light ? [...new Set(listsOf(light))] : []); })
+    : answer(job.request).then((planned) => { scope.postMessage(planned, planned.ok ? [...new Set(transferables(planned.plan))] : []); });
+  // The page hears only of errors, not of promises that fail: a part of this worker may not have come.
+  done.catch((error: unknown) => { reportError(error); });
 };

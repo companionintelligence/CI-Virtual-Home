@@ -12,7 +12,7 @@ export class Piece extends EventTarget {
     get: (_, key) => this.attributes[dashed(String(key))], set: (_, key, value) => { this.attributes[dashed(String(key))] = String(value); return true; }, deleteProperty: (_, key) => delete this.attributes[dashed(String(key))],
   });
   parent: Piece | null = null;
-  inert = false; offsetParent = null; offsetHeight = 0;
+  inert = false; offsetParent = null; offsetHeight = 0; tabIndex = 0;
 
   constructor(readonly localName: string) { super(); }
 
@@ -61,9 +61,13 @@ export class Piece extends EventTarget {
   focus(): void { Object.assign(document, { activeElement: this }); }
   click(): void { this.dispatchEvent(new Event('click')); }
   showModal(): void { this.attributes.open = ''; }
+  decode(): Promise<void> { return Promise.resolve(); }
   getContext(): unknown { return anything(); }
   getBoundingClientRect(): object { return { left: 0, top: 0, right: 0, bottom: 0, width: 0, height: 0 }; }
 }
+
+/** How things look that have no look: no edges, and no part of them covered. */
+const PLAIN = { paddingBottom: '0px', getPropertyValue: () => '0px' };
 
 /** Has whatever is asked of it, and does nothing whatever it is told. */
 export const anything = (): any => new Proxy(() => {}, { get: (_, key) => (key === 'then' ? undefined : key === Symbol.toPrimitive ? () => 0 : key === Symbol.iterator ? () => [][Symbol.iterator]() : anything()), apply: () => anything() });
@@ -80,7 +84,7 @@ export function openPage(full = true): EventTarget & { body: Piece; activeElemen
     querySelector: (selector: string) => body.querySelector(selector), createElement: (tag: string) => new Piece(tag), createElementNS: (_: string, tag: string) => new Piece(tag),
   });
   const browser = {
-    document: page, Element: Piece, HTMLElement: Piece, ResizeObserver: class { observe = nothing; disconnect = nothing; }, requestAnimationFrame: nothing, cancelAnimationFrame: nothing, innerWidth: 1440, innerHeight: 900,
+    document: page, Element: Piece, HTMLElement: Piece, ResizeObserver: class { observe = nothing; disconnect = nothing; }, requestAnimationFrame: nothing, cancelAnimationFrame: nothing, innerWidth: 1440, innerHeight: 900, getComputedStyle: () => PLAIN,
     window: Object.assign(new EventTarget(), { innerWidth: 1440, innerHeight: 900, setTimeout, clearTimeout, setInterval: nothing, clearInterval: nothing, matchMedia: () => Object.assign(new EventTarget(), { matches: true }) }),
   };
   for (const [name, value] of Object.entries(browser)) vi.stubGlobal(name, value);

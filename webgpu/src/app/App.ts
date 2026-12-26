@@ -76,7 +76,7 @@ export class App implements Disposable {
   static async open(stage: Stage): Promise<App> {
     const address = readAddress(location.search), planner = new HomePlanner(), nursery = new Nursery(), cover = new Cover(stage.cover, readPosters());
     document.documentElement.classList.toggle('embed', address.embed);
-    const id = address.office ?? address.home, what = address.office ? 'office' : cover.whatOf(id);
+    const id = address.office ?? address.home, what = cover.whatOf(id, address.office ? 'office' : 'home');
     cover.show(id ?? (address.family ? null : 'coastal-hillside'), id || address.family || address.spec ? null : COASTAL, what);
     planner.warm();
     nursery.warm();
@@ -121,13 +121,13 @@ export class App implements Disposable {
     if (readAddress(location.search).embed) { this.watchView(); return; }
     const marks = this.marks = this.scope.own(new Marks({
       parent: stage.ui, session, views: this.views, camera: engine.camera, picture: stage.canvas, cover: '.hud-title, .hud-ways, .hud-dock, .toy, .toy-open, .panel, .tour-card[data-shown=true]',
-      tell: (moment, place) => this.tour?.tell(moment.index, place), aside: () => this.tour?.untell(),
+      tell: (moment, place) => this.tour?.tell(moment.index, place), aside: () => this.tour?.untell(), left: () => this.hud?.focusRooms(),
     }));
     const hud = this.hud = this.scope.own(new StudioHUD({
       parent: stage.ui, engine, session, views: this.views, tone: 'agx', goToRoom: (room) => void this.views.enter(room), share: () => void this.share(), openFiles: (list) => void files.open(list), tour: () => this.tell(),
     }));
     cover.over(hud);
-    const files = this.scope.own(new FileDrop(stage.ui, (text, others) => void this.build(text, null, others), (message) => { if (cover.failed) cover.fail('This file cannot be opened', message, HOME_WAYS); else if (cover.up) this.explain('This file cannot be opened', message); else hud.say(message); }));
+    const files = this.scope.own(new FileDrop(stage.ui, (text, others) => void this.build(text, null, others), (message) => { if (this.lost) return; if (cover.failed) cover.fail('This file cannot be opened', message, HOME_WAYS); else if (cover.up) this.explain('This file cannot be opened', message); else hud.say(message); }));
     this.headset = this.scope.own(new Headset({
       engine, session, hud, panel: () => this.panel(), press: (id) => this.press(id), changed: (on) => { marks.refit(); if (on) this.tour?.again(); },
       restart: () => { const url = new URL(addressOf(this.here(), location.href)); url.searchParams.set('renderer', 'webgl'); location.assign(url.href); },
@@ -187,7 +187,7 @@ export class App implements Disposable {
       return;
     }
     const by = address.home ?? address.office ?? this.stories?.places.find((p) => p.story === address.family)?.id ?? null, place = by !== null && this.stories ? placeOf(this.stories, by) : undefined;
-    const showing: Showing = by === null ? { kind: 'coastal' } : { kind: address.office || place?.kind === 'office' ? 'office' : 'home', id: by };
+    const showing: Showing = by === null ? { kind: 'coastal' } : { kind: place ? (place.kind === 'office' ? 'office' : 'home') : this.cover.whatOf(by, address.office ? 'office' : 'home'), id: by };
     await this.load(showing, place, address);
   }
 
@@ -341,9 +341,9 @@ export class App implements Disposable {
     if (showing.kind === 'own') return { kind: 'custom', source: showing.source, options: {} };
     if (showing.kind === 'office') return { kind: 'office', source: showing.id, options: {} };
     const answer = await fetch(`homes/${showing.id}.json`);
+    if (!answer.ok && answer.status !== 404) throw new Error(`The plan of this home could not be loaded (${answer.status}).`);
     // A development server answers an unknown address with a page.
-    if (answer.status === 404 || !/json/.test(answer.headers.get('content-type') ?? '')) throw new MissingHome();
-    if (!answer.ok) throw new Error(`The plan of this home could not be loaded (${answer.status}).`);
+    if (!answer.ok || !/json/.test(answer.headers.get('content-type') ?? '')) throw new MissingHome();
     return { kind: 'house', source: await answer.json(), options: {} };
   }
 
@@ -388,8 +388,8 @@ export class App implements Disposable {
       time: this.chosen ? time : null, view: tour?.baring || this.views.gathering ? WHOLE : view, room: beat === null ? marks?.leading ?? this.began : null, spec: showing.kind === 'own' ? showing.from : null,
     };
   }
-  /** Keeps the address bar at what is on show, so a reload or a copied address comes back to it. */
-  private write(): void { if (this.hud && !this.coming) history.replaceState(null, '', addressOf(this.here(), location.href)); }
+  /** Keeps the address bar at what is on show, so a reload or a copied address comes back to it. Without a picture nothing is, and what was is what "Try again" opens. */
+  private write(): void { if (this.hud && !this.coming && !this.lost) history.replaceState(null, '', addressOf(this.here(), location.href)); }
   private wayTo(place: Place): string { return addressOf(place.kind === 'office' ? { office: place.id } : { home: place.id, family: place.story }, location.href); }
 
   private async share(): Promise<void> {

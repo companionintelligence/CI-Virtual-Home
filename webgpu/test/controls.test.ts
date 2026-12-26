@@ -13,9 +13,11 @@ import { Panels } from '../src/ui/Panels';
 import { StudioHUD, type HudPlace } from '../src/ui/StudioHUD';
 import { anything, but, openPage, Piece } from './support/page';
 
+vi.mock('../src/ui/print', async (original) => ({ ...await original<object>(), printOf: () => ({}), jpeg: () => Promise.resolve(new Blob(['a picture'], { type: 'image/jpeg' })) }));
+
 afterEach(() => { vi.unstubAllGlobals(); });
 
-const html = readFileSync(join(import.meta.dirname, '../tour.html'), 'utf8'), element = (piece: Piece): HTMLElement => piece as unknown as HTMLElement;
+const html = readFileSync(join(import.meta.dirname, '../tour.html'), 'utf8'), css = readFileSync(join(import.meta.dirname, '../src/ui/tour.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, ''), element = (piece: Piece): HTMLElement => piece as unknown as HTMLElement;
 const aurora: HudPlace = {
   name: 'Aurora Villa', what: 'home', line: 'Home of the Halvorsen family.', label: 'Fictional family. Real software.', story: { href: 'family/halvorsen', label: 'Read the family’s story' }, small: ['The first of the small print.', 'The last of it.'], links: LINKS,
   next: { name: 'Winthrop Farmhouse', href: 'tour?home=seraphine', what: 'home' }, previous: { name: 'Warehouse Loft', href: 'tour?home=loft', what: 'home' },
@@ -66,7 +68,7 @@ describe('the heading of the page', () => {
     expect({ headings: headings(), inert: ui.inert }).toEqual({ headings: ['cover: The picture stopped'], inert: true });
   });
   it('is only clipped where there is no room for it, and never taken from those who listen', () => {
-    const css = readFileSync(join(import.meta.dirname, '../src/ui/tour.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, ''), rules = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].map(([, to = '', does = '']) => ({ to: to.trim(), does }));
+    const rules = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].map(([, to = '', does = '']) => ({ to: to.trim(), does }));
     const hiding = (how: string): string[] => rules.filter(({ to, does }) => /\.hud-(top|title|name)\b/.test(to) && does.includes(how)).map(({ to }) => to), states = (to: string): string[] => to.match(/data-[a-z]+(='\w+')?/g) ?? [];
     expect(hiding('display: none')).toEqual([]);
     const kept = rules.filter(({ to, does }) => /\.hud-name$/.test(to) && does.includes('visibility: visible')).flatMap(({ to }) => states(to));
@@ -236,6 +238,13 @@ describe('what has the keyboard', () => {
     Object.assign(area, { scrollTop: 0, clientHeight: 120, scrollHeight: 206 });
     grown();
     expect(area.hasAttribute('data-more')).toBe(true);
+    // The empty edge below the last words is nothing to read, but for the part of it that lies behind the bar.
+    for (const [paddingBottom, clear, below, more] of [['16px', '0px', 11, false], ['16px', '0px', 17, true], ['28px', '14px', 13, false], ['28px', '14px', 15, true]] as const) {
+      vi.stubGlobal('getComputedStyle', () => ({ paddingBottom, getPropertyValue: () => clear }));
+      Object.assign(area, { scrollHeight: 120 + below });
+      grown();
+      expect(area.hasAttribute('data-more'), `${paddingBottom} ${clear} ${below}`).toBe(more);
+    }
     // The next stop takes the card away, and what was pressed on it.
     view.put(stopCard(tale, tale.beats[0]!, anything()), 'on');
     expect(page.activeElement.getAttribute('aria-label')).toBe('Pause');
@@ -266,6 +275,32 @@ describe('what helps with Photo', () => {
   });
 });
 
+describe('a picture that was taken', () => {
+  it('says beside its own buttons what has become of it, and nothing over them', async () => {
+    let mode = (_: string): void => {};
+    const { page, ui, find, show } = start(true, { photograph: () => Promise.resolve({}), nav: but({ onMode: (then: typeof mode) => { mode = then; return () => {}; } }) }), line = (): string => find('.print').querySelector('.fine')!.textContent;
+    Object.assign(page, { fonts: { load: () => Promise.resolve([]) } });
+    await show();
+    mode('photo');
+    find('.finder-shutter').click();
+    await vi.waitFor(() => { expect(find('.print').hidden).toBe(false); });
+    expect(line()).toBe('It stays on this device until you share it.');
+    find('.toast').removeAttribute('data-shown');
+    find('.print').querySelector('.btn')!.click();
+    expect({ line: line(), toast: ui.querySelector('.toast')!.hasAttribute('data-shown') }).toEqual({ line: 'Saved as aurora-villa-12-00-am.jpg', toast: false });
+    // The next one has not been saved yet.
+    mode('orbit');
+    expect(line()).toBe('It stays on this device until you share it.');
+  });
+});
+
+describe('the caption of the camera to try', () => {
+  it('is not behind the card where that is a sheet along the bottom', () => {
+    const phone = css.slice(css.indexOf('@media (max-width: 767px) and (min-height: 501px)'), css.indexOf('@media (max-width: 359px)'));
+    expect(/\.demo-stamp \{([^}]*)\}/.exec(phone)?.[1]).toMatch(/top: calc\(.*--head.*bottom: auto/);
+  });
+});
+
 describe('an office', () => {
   /** Whatever is read, or read out, and speaks of a home. */
   const homes = (ui: Piece): string[] => ui.querySelectorAll('*').flatMap((p) => [...p.children.filter((c) => typeof c === 'string'), p.attributes.title, p.attributes['aria-label']]).filter((words): words is string => /\bhomes?\b/i.test(words ?? ''));
@@ -286,8 +321,8 @@ describe('an office', () => {
   it('is called one before the program is there, and when it does not come', () => {
     for (const [search, step, title, ways] of [
       ['?office=florist', 'Opening the office', 'This office could not be opened', ['Try again', 'About this office', 'All homes']], ['?office=nowhere', 'Opening the office', 'This office could not be opened', ['Try again', 'All offices', 'All homes']],
-      ['?home=aurora', 'Opening the home', 'This home could not be opened', ['Try again', 'Read the family’s story', 'All homes']], ['', 'Opening the home', 'This home could not be opened', ['Try again', 'All homes']],
-    ] as const) {
+      ['?home=aurora', 'Opening the home', 'This home could not be opened', ['Try again', 'Read the family’s story', 'All homes']], ['?office=aurora', 'Opening the home', 'This home could not be opened', ['Try again', 'Read the family’s story', 'All homes']], ['?home=florist', 'Opening the office', 'This office could not be opened', ['Try again', 'About this office', 'All homes']], ['', 'Opening the home', 'This home could not be opened', ['Try again', 'All homes']],
+    ] as const) for (const [target, bare] of [[{ tagName: 'SCRIPT', src: 'https://homes.test/assets/tour.js' }, false], [{ tagName: 'LINK', rel: 'stylesheet', href: 'https://homes.test/assets/tour.css' }, true]] as const) {
       const page = openPage(), cover = new Piece('div'), box = Object.assign(new Piece('div'), { attributes: { class: 'cover-card' } }), parts = Object.fromEntries(['picture', 'name', 'step', 'bar'].map((name) => [name, Object.assign(new Piece('p'), { attributes: { class: `cover-${name}` } })])), places = new Piece('script');
       places.append(JSON.stringify({ florist: { name: 'Wedding florist', story: 'workplace#florist' }, aurora: { name: 'Aurora Villa', story: 'family/halvorsen' } }));
       box.append(new Piece('img'), parts.name!, parts.step!, parts.bar!);
@@ -298,7 +333,13 @@ describe('an office', () => {
       Object.assign(page, { getElementById: (id: string) => (id === 'cover' ? cover : places) });
       new Function(...Object.keys(own), /<script>([\s\S]*?)<\/script>/.exec(html)![1]!)(...Object.values(own));
       expect([parts.step!.textContent, parts.bar!.attributes['aria-label']]).toEqual([step, step.replace('Opening', 'Building')]);
-      failed({ target: { tagName: 'SCRIPT', src: `${origin}/assets/tour.js` } });
+      // A picture, or a file of someone else's, stops nothing.
+      failed({ target: { tagName: 'LINK', rel: 'icon', href: `${origin}/brand/ci-mark.svg` } });
+      failed({ target: { tagName: 'LINK', rel: 'stylesheet', href: 'https://elsewhere.test/other.css' } });
+      expect(cover.querySelector('h1')).toBe(null);
+      failed({ target });
+      // Without its style sheet the program is told not to start.
+      expect(document.documentElement.hasAttribute('data-bare')).toBe(bare);
       expect({ title: cover.querySelector('h1')!.textContent, ways: cover.querySelectorAll('a').map((a) => a.textContent) }).toEqual({ title, ways });
       vi.unstubAllGlobals();
     }
@@ -310,6 +351,8 @@ describe('where the page sends a visitor', () => {
     expect(LINKS).toEqual(SITE_LINKS);
     const without = /<noscript>([\s\S]*?)<\/noscript>/.exec(html)![1]!;
     expect([...without.matchAll(/href="(https:[^"]+)"/g)].map((m) => m[1])).toEqual(Object.values(LINKS));
+    // Even the shortest is wide enough for a finger.
+    expect(/\.no-script a\{([^}]*)\}/.exec(without)![1]).toMatch(/min-width:44px;min-height:44px/);
   });
   it('has the privacy notice and the terms among what is said about a home', async () => {
     const { ui, show } = start();

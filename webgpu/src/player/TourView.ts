@@ -102,8 +102,13 @@ export class TourView implements Disposable {
     if (card && over()) card.dataset.tight = '';
     this.fade();
   }
-  /** Lets the last words that are seen fade out where a card goes on below them. */
-  private fade(): void { const { area } = this; area?.toggleAttribute('data-more', area.scrollTop + area.clientHeight < area.scrollHeight - 4); }
+  /** Lets the last words that are seen fade out where a card goes on below them. The empty edge under the last ones is nothing to go on to, but for what the bar covers of it. */
+  private fade(): void {
+    const { area } = this;
+    if (!area) return;
+    const style = getComputedStyle(area), edge = parseFloat(style.paddingBottom) - parseFloat(style.getPropertyValue('--clear'));
+    area.toggleAttribute('data-more', area.scrollTop + area.clientHeight < area.scrollHeight - edge);
+  }
   reveal(): void { this.holder.dataset.shown = 'true'; }
   conceal(): void { this.holder.dataset.shown = 'false'; this.mark(null); }
 

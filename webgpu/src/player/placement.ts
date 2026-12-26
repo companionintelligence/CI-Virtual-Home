@@ -2,7 +2,7 @@ export interface Rect { x: number; y: number; w: number; h: number }
 export interface Size { w: number; h: number }
 export interface Insets { top: number; right: number; bottom: number; left: number }
 export type HalfOf = 'left' | 'right';
-/** `card`: beside its subject. `sheet`: along the bottom, on a phone. `side`: down one edge, on a phone lying on its side. */
+/** `card`: beside its subject. `sheet`: along the bottom, on a phone. `side`: down the left edge, on a phone lying on its side. */
 export type Layout = 'card' | 'sheet' | 'side';
 
 /** Pixels between a subject and its card, at least, and the share of the window's width it is moved away to its side, so that the picture around the subject stays open. */
@@ -14,11 +14,11 @@ export const layoutOf = ({ w, h }: Size): Layout => (h <= 500 && w > h ? 'side' 
 /** The part of the picture a card leaves free: its middle, from -1 to 1 to the right and up, and half its width and height on the same scale. */
 export interface Room extends Rect { /** The card is at its side, and not below. */ beside: boolean }
 
-/** Where in the picture a subject goes so that its card has room. */
+/** Where in the picture a subject goes so that its card has room. Only a card beside its subject has a choice of sides. */
 export function offsetFor(layout: Layout, window: Size, insets: Insets, card: Size, side: HalfOf): Room {
   const free = { top: insets.top, bottom: window.h - insets.bottom, left: insets.left, right: window.w - insets.right }, beside = layout !== 'sheet' && window.w >= card.w * 2.1;
   if (layout === 'sheet') free.bottom = window.h - card.h;
-  else if (beside) { if (side === 'left') free.left += card.w + GAP; else free.right -= card.w + GAP; }
+  else if (beside) { if (side === 'left' || layout === 'side') free.left += card.w + GAP; else free.right -= card.w + GAP; }
   // Too narrow for both side by side: the card goes under its subject.
   else free.bottom -= card.h + GAP;
   return { x: (free.left + free.right) / window.w - 1, y: 1 - (free.top + free.bottom) / window.h, w: (free.right - free.left) / window.w, h: (free.bottom - free.top) / window.h, beside };

@@ -391,6 +391,36 @@ describe('planning away from the page', () => {
       planner.dispose();
     }
   });
+  it('plans on the page itself when the worker does not come, however early that is known', async () => {
+    for (const late of [false, true]) {
+      const asked: unknown[] = [];
+      let gone = (): void => {};
+      vi.stubGlobal('Worker', class {
+        onerror: ((event: Event) => void) | null = null;
+        constructor() { gone = () => this.onerror?.(new Event('error')); }
+        postMessage(job: unknown): void { asked.push(job); }
+        terminate(): void {}
+      });
+      const planner = new HomePlanner();
+      planner.warm();
+      if (!late) gone();
+      const planned = planner.plan(nowhere).catch((e: unknown) => e);
+      if (late) gone();
+      expect(await planned).toMatchObject({ name: 'PlanError', missing: true });
+      expect(asked).toHaveLength(late ? 1 : 0);
+      planner.dispose();
+    }
+  }, 10_000);
+  it('hears of a part of the worker that does not come', async () => {
+    const said: unknown[] = [], inside = { onmessage: null as ((event: { data: unknown }) => void) | null, postMessage: (): void => { throw new TypeError('Failed to fetch dynamically imported module'); } };
+    vi.stubGlobal('self', inside);
+    vi.stubGlobal('reportError', (error: unknown) => { said.push(error); });
+    vi.resetModules();
+    await import('../src/scene/plan.worker');
+    inside.onmessage!({ data: { request: nowhere } });
+    inside.onmessage!({ data: { light: new Blob(['no light']), home: {} } });
+    await vi.waitFor(() => { expect(said).toHaveLength(2); }, 8000);
+  }, 10_000);
   it('unpacks the light of a home, and leaves its plan as it is', async () => {
     const b = new MeshBuilder();
     b.box(b.batch('room', { finish: 'plaster', color: '#bcbcbc' }), [0, 0, 0], [2, 1, 2]);
@@ -621,6 +651,13 @@ describe('where a card goes', () => {
     const left = offsetFor('card', room, bars, card, 'left'), right = offsetFor('card', room, bars, card, 'right');
     expect(left.x).toBeGreaterThan(0.2);
     expect(right.x).toBeCloseTo(-left.x);
+  });
+  it('moves it out from under a card that is always at the left, whichever side the story asks for', () => {
+    // A phone held sideways, and a window on a computer at 200 percent.
+    for (const window of [{ w: 844, h: 390 }, { w: 720, h: 450 }]) for (const side of ['left', 'right'] as const) {
+      const card = { w: Math.min(420, window.w * 0.45), h: 300 }, { x, w, beside } = offsetFor(layoutOf(window), window, { top: 12, right: 24, bottom: 12, left: 24 }, card, side), left = (x + 1 - w) / 2 * window.w;
+      expect({ beside, clear: left > card.w }, `${window.w} ${side}`).toEqual({ beside: true, clear: true });
+    }
   });
 });
 

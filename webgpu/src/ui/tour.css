@@ -132,7 +132,7 @@ h3 { font-size: .78rem; font-weight: 700; color: var(--soft); }
 .print-picture { display: block; max-width: min(340px, 100%); max-height: min(420px, 54dvh); border-radius: 2px; rotate: -2.5deg; box-shadow: 0 1px 2px rgb(0 0 0 / .3), 0 18px 44px rgb(0 0 0 / .42); animation: print .46s cubic-bezier(.2, 1.35, .4, 1); }
 .print-ways { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; max-width: 360px; padding: 8px; }
 .print-ways .tool { margin-left: auto; }
-.print-ways .fine { flex-basis: 100%; padding: 2px 6px 4px; }
+.print-ways .fine { flex-basis: 100%; min-height: calc(3em + 6px); padding: 2px 6px 4px; overflow-wrap: anywhere; }
 @keyframes print { 0% { opacity: 0; translate: 30% 46%; rotate: 9deg; scale: .5; } 45% { opacity: 1; } 100% { translate: 0; rotate: -2.5deg; scale: 1; } }
 
 /* The little house */
@@ -416,6 +416,8 @@ dialog form { margin-top: 18px; }
   .toy-looks button { min-height: 48px; font-size: .86rem; }
   .marks-who { top: calc(var(--edge) + var(--head, 52px) + 6px + var(--safe-t)); }
   .marks-who .segment button { padding: 0 9px; }
+  /* Below it would lie behind the card. */
+  .demo-stamp { top: calc(var(--edge) + var(--head, 52px) + 6px + var(--safe-t)); bottom: auto; }
   [data-tour='moment'] .hud-dock { visibility: hidden; }
   .hud-tour { flex: 0 1 auto; min-width: 0; max-width: 118px; padding: 4px 12px; font-size: .84rem; white-space: normal; }
   .hud-tour .icon { display: none; }

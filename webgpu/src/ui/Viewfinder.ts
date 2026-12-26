@@ -17,6 +17,8 @@ export interface ViewfinderOptions {
 /** What a picture can be done with. */
 interface Print { readonly url: string; readonly file: File; readonly picture: HTMLCanvasElement }
 
+/** What the print says until something has been done with it. */
+const STAYS = 'It stays on this device until you share it.';
 /** Milliseconds for which the lines of the thirds stay after the camera has moved. */
 const LINES = 700;
 
@@ -35,6 +37,7 @@ export class Viewfinder implements Disposable {
   private readonly image = h('img', { class: 'print-picture', alt: '' });
   private readonly sharer: HTMLButtonElement;
   private readonly card: HTMLElement;
+  private readonly line = h('p', { class: 'fine', role: 'status' }, STAYS);
   private readonly mark = h('img', { src: 'brand/ci-mark.svg', alt: '', width: 160, height: 160 });
   private print: Print | null = null;
   private at = -1;
@@ -53,7 +56,7 @@ export class Viewfinder implements Disposable {
     this.sharer = button({ icon: 'share', label: 'Share', text: true, press: () => void this.share() });
     this.card = h('section', { class: 'print', role: 'dialog', 'aria-label': 'Your picture', hidden: true }, this.image, h('div', { class: 'print-ways glass' },
       button({ label: 'Save', text: true, class: 'btn primary', press: () => { if (this.print) this.save(this.print.file); } }), this.sharer, button({ label: 'Picture only', text: true, press: () => void this.bare() }), button({ icon: 'close', label: 'Close', class: 'tool', press: () => this.close() }),
-      h('p', { class: 'fine' }, 'It stays on this device until you share it.')));
+      this.line));
     parent.append(this.root, this.card);
     this.scope.defer(() => { this.drop(); window.clearTimeout(this.moving); this.root.remove(); this.card.remove(); delete parent.dataset.photo; });
     this.scope.defer(nav.onMode((mode) => this.show(mode === 'photo')));
@@ -170,12 +173,13 @@ export class Viewfinder implements Disposable {
     way.click();
     way.remove();
     window.setTimeout(() => URL.revokeObjectURL(url), 10_000);
-    this.options.say(`Saved as ${file.name}`);
+    // Beside the buttons that were pressed: a toast would lie over them.
+    this.line.textContent = `Saved as ${file.name}`;
   }
 
   private async share(): Promise<void> {
     if (!this.print) return;
-    try { await navigator.share({ files: [this.print.file], title: this.image.alt }); } catch (error) { if (!(error instanceof DOMException && error.name === 'AbortError')) this.options.say('Sharing did not work. You can save the picture instead.'); }
+    try { await navigator.share({ files: [this.print.file], title: this.image.alt }); } catch (error) { if (!(error instanceof DOMException && error.name === 'AbortError')) this.line.textContent = 'Sharing did not work. You can save the picture instead.'; }
   }
 
   /** The picture without its paper. */
@@ -186,6 +190,7 @@ export class Viewfinder implements Disposable {
 
   private drop(): void {
     this.card.hidden = true;
+    this.line.textContent = STAYS;
     if (!this.print) return;
     URL.revokeObjectURL(this.print.url);
     this.image.removeAttribute('src');

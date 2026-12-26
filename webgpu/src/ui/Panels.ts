@@ -1,7 +1,7 @@
 import type { Disposable } from '../core/ResourceScope';
 import { button, h, stops, type Child } from './dom';
 
-export interface Panel { readonly element: HTMLElement; readonly open: boolean; /** Where its contents go. */ readonly body: HTMLElement; /** Calls it something else. */ name(title: string): void; show(): void; hide(refocus?: boolean): void; toggle(): void }
+export interface Panel { readonly element: HTMLElement; readonly open: boolean; /** Where its contents go. */ readonly body: HTMLElement; /** Calls it something else. */ name(title: string): void; show(): void; hide(refocus?: boolean): void; toggle(): void; /** Gives the keyboard to the control that opens it. */ back(): void }
 
 /** Small windows over the home: beside the dock on a wide screen, sheets from the bottom on a phone. One at a time; the home stays in reach behind them. */
 export class Panels implements Disposable {
@@ -44,9 +44,10 @@ export class Panels implements Disposable {
         for (const t of triggers) t.setAttribute('aria-expanded', 'false');
         opened(false);
         this.changed();
-        if (refocus && inside) opener()?.focus({ preventScroll: true });
+        if (refocus && inside) panel.back();
       },
       toggle: () => { if (element.hidden) panel.show(); else panel.hide(); },
+      back: () => opener()?.focus({ preventScroll: true }),
     };
     for (const t of triggers) { t.setAttribute('aria-expanded', 'false'); t.setAttribute('aria-haspopup', 'dialog'); t.addEventListener('click', () => panel.toggle()); }
     // Focus comes back to the control that opened it, not to the start of the page.

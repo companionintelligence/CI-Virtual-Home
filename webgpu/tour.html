@@ -57,7 +57,7 @@ body{margin:0;background:#0b1a1f;overflow:hidden}
   try { all = JSON.parse(document.getElementById('places').textContent); } catch (e) { /* Without the site around it there are no pictures. */ }
   if (q.has('embed') && q.get('embed') !== '0') document.documentElement.classList.add('embed');
   if (!id && family) for (var k in all) if (all[k].story === 'family/' + family) { id = k; break; }
-  var place = Object.prototype.hasOwnProperty.call(all, id) ? all[id] : null, story = place && place.story, what = q.get('office') || story && story.indexOf('family/') ? 'office' : 'home', picture = cover.querySelector('.cover-picture');
+  var place = Object.prototype.hasOwnProperty.call(all, id) ? all[id] : null, story = place && place.story, what = (story ? story.indexOf('family/') : q.get('office')) ? 'office' : 'home', picture = cover.querySelector('.cover-picture');
   if (place) cover.querySelector('.cover-name').textContent = place.name;
   cover.querySelector('.cover-step').textContent = 'Opening the ' + what;
   cover.querySelector('.cover-bar').setAttribute('aria-label', 'Building the ' + what);
@@ -79,10 +79,12 @@ body{margin:0;background:#0b1a1f;overflow:hidden}
     cover.dataset.state = 'failed';
     if (parent !== window) parent.postMessage({ type: 'tour:failed' }, location.origin);
   }
-  // Only this page's own files count: a blocked third party must not stop a home.
+  // Only this page's own files count: a blocked third party must not stop a home. Without its style sheet the program would run, but nobody could use it, so it is told not to (src/main.ts); the browser reports a style sheet before it runs a module.
   addEventListener('error', function (e) {
-    var from = e.target && e.target !== window && e.target.tagName === 'SCRIPT' ? e.target.src : e.filename || '';
-    if (from.indexOf(location.origin) === 0 && !/campaign\.js/.test(from)) fail();
+    var on = e.target && e.target !== window ? e.target : {}, sheet = on.tagName === 'LINK' && on.rel === 'stylesheet', from = on.tagName === 'SCRIPT' ? on.src : sheet ? on.href : e.filename || '';
+    if (from.indexOf(location.origin) !== 0 || /campaign\.js/.test(from)) return;
+    if (sheet) document.documentElement.setAttribute('data-bare', '');
+    fail();
   }, true);
   // A slow line takes its time. The page gives up when no file at all has come for 20 seconds, and for a minute while the browser itself still waits for one.
   var still = 0, files = new PerformanceObserver(function () { still = 0; }), watch = setInterval(function () {
@@ -94,7 +96,7 @@ body{margin:0;background:#0b1a1f;overflow:hidden}
   files.observe({ type: 'resource', buffered: true });
 })();
 </script>
-<noscript><style>#cover .cover-bar,#cover .cover-step{display:none}.no-script{position:fixed;z-index:31;left:16px;right:16px;top:16px;padding:14px 18px 6px;border-radius:5px;background:#fff;color:#0a222e;font:400 1rem/1.5 Manrope,'Manrope Fallback',system-ui,sans-serif}.no-script p{margin:0}.no-script a{display:inline-flex;align-items:center;min-height:44px;margin-right:14px;color:#0a6358;font-weight:600}</style><div class="no-script"><p>The 3D view needs JavaScript. Every home and office can be read without it.</p><a href="./">All homes</a> <a href="workplace">All offices</a> <a href="https://ci.computer">ci.computer</a> <a href="https://ci.computer/core">Buy Companion Core</a> <a href="https://ci.computer/download">Download Companion</a> <a href="https://docs.ci.computer/docs/apps-available/first-party-apps">Docs</a> <a href="https://ci.computer/privacy-policy">Privacy</a> <a href="https://ci.computer/terms-of-service">Terms</a></div></noscript>
+<noscript><style>#cover .cover-bar,#cover .cover-step{display:none}.no-script{position:fixed;z-index:31;left:16px;right:16px;top:16px;padding:14px 18px 6px;border-radius:5px;background:#fff;color:#0a222e;font:400 1rem/1.5 Manrope,'Manrope Fallback',system-ui,sans-serif}.no-script p{margin:0}.no-script a{display:inline-flex;align-items:center;min-width:44px;min-height:44px;margin-right:14px;color:#0a6358;font-weight:600}</style><div class="no-script"><p>The 3D view needs JavaScript. Every home and office can be read without it.</p><a href="./">All homes</a> <a href="workplace">All offices</a> <a href="https://ci.computer">ci.computer</a> <a href="https://ci.computer/core">Buy Companion Core</a> <a href="https://ci.computer/download">Download Companion</a> <a href="https://docs.ci.computer/docs/apps-available/first-party-apps">Docs</a> <a href="https://ci.computer/privacy-policy">Privacy</a> <a href="https://ci.computer/terms-of-service">Terms</a></div></noscript>
 <script src="./portal/campaign.js" defer vite-ignore></script>
 <script type="module" src="/src/main.ts"></script>
 </body>

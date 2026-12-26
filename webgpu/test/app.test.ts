@@ -40,8 +40,8 @@ let reload = vi.fn(), files = new Map<string, () => Promise<Response>>();
 const settled = async (): Promise<void> => { for (let i = 0; i < 12; i++) await new Promise((done) => { setTimeout(done, 0); }); };
 const where = (): string => location.href.replace('https://homes.test/', '');
 
-/** Someone opens an address of the page. */
-async function visit(address: string) {
+/** Someone opens an address of the page. `known` is what the page itself says of the places it knows. */
+async function visit(address: string, known: object = {}) {
   const at = new URL(address, 'https://homes.test/'), page = openPage(), go = (_: unknown, __: string, to: string): void => { at.href = new URL(to, at.href).href; };
   Object.assign(document.documentElement, { classList: { toggle: () => {} } });
   Object.assign(page, { baseURI: at.href, hidden: false });
@@ -52,6 +52,7 @@ async function visit(address: string) {
   vi.stubGlobal('fetch', (file: string) => files.get(new URL(file, at.href).pathname)?.() ?? Promise.resolve(new Response('', { status: 404 })));
   const cover = new Piece('div'), ui = new Piece('main'), stage = Object.fromEntries(['canvas', 'overlay', 'sticks'].map((name) => [name, new Piece('div')]));
   page.body.append(ui, cover);
+  Object.assign(page, { querySelector: (selector: string) => (selector === '#places' ? { textContent: JSON.stringify(known) } : page.body.querySelector(selector)) });
   const { App } = await import('../src/app/App'), opening = App.open({ ...stage, ui, cover } as unknown as Parameters<typeof App.open>[0]);
   await settled();
   /** What lies over the home: how it is meant, and its heading. */
@@ -91,6 +92,35 @@ describe('a graphics device that is taken back', () => {
     window.dispatchEvent(new Event('popstate'));
     await settled();
     expect({ card: card(), asked: world.planning.length, reloads: reload.mock.calls.length }).toEqual({ card: 'failed: The picture stopped', asked: 1, reloads: 1 });
+  });
+  it('leaves the address as it was, so that the page opened anew comes back to the same story', async () => {
+    const { card } = await visit('tour?home=aurora&family=halvorsen&beat=up-push');
+    world.planning[0]!.plan();
+    await settled();
+    const before = where();
+    world.lose(new Error('gone'));
+    // The home closes under the card, which is written down a little later.
+    world.light(true);
+    expect({ card: card(), where: where() }).toEqual({ card: 'failed: The picture stopped', where: before });
+  });
+  it('keeps the way back when a wrong file is dropped on its card', async () => {
+    const { card, cover } = await visit('tour?home=aurora'), wrong = Object.assign(new Event('drop', { cancelable: true }), { dataTransfer: { types: ['Files'], files: [{ name: 'chair.glb' }] } });
+    world.planning[0]!.plan();
+    await settled();
+    world.lose(new Error('gone'));
+    window.dispatchEvent(wrong);
+    await settled();
+    expect({ card: card(), again: cover.querySelectorAll('button').map((b) => b.textContent) }).toEqual({ card: 'failed: The picture stopped', again: ['Try again'] });
+  });
+});
+
+describe('a home whose file does not come', () => {
+  it('can be tried again when that is the fault of the server, and not when there is none', async () => {
+    for (const [status, title, again] of [[500, 'This home could not be opened', ['Try again']], [503, 'This home could not be opened', ['Try again']], [404, 'This home is not open in 3D', []]] as const) {
+      files.set('/homes/aurora.json', () => Promise.resolve(new Response('no', { status, headers: { 'content-type': 'text/plain' } })));
+      const { card, cover } = await visit('tour?home=aurora');
+      expect({ card: card(), again: cover.querySelectorAll('button').map((b) => b.textContent) }, String(status)).toEqual({ card: `failed: ${title}`, again });
+    }
   });
 });
 
@@ -163,6 +193,17 @@ describe('the address', () => {
     expect(card()).toBe('failed: There is no home at this address');
     world.light(true);
     expect(where()).toBe('tour?home=nowhere');
+  });
+  it('may call an office a home, or a home an office: what is known of it counts for more', async () => {
+    const known = { aurora: { name: 'Aurora Villa', src: null, story: 'family/halvorsen' }, florist: { name: 'Wedding florist', src: null, story: 'workplace?space=florist' } };
+    for (const index of [world.index, null]) for (const [asked, name, to] of [['tour?home=florist', 'Wedding florist', 'tour?office=florist'], ['tour?office=aurora', 'Aurora Villa', index ? 'tour?home=aurora&family=halvorsen' : 'tour?home=aurora']] as const) {
+      Object.assign(world, { index, planning: [] });
+      const { card } = await visit(asked, known);
+      expect(card()).toBe(`loading: ${name}`);
+      world.planning[0]!.plan();
+      await settled();
+      expect({ card: card(), where: where() }, `${asked} ${index ? 'with' : 'without'} the stories`).toEqual({ card: 'nothing', where: to });
+    }
   });
   it('is one of an office where the card says so', async () => {
     const { card, cover } = await visit('tour?office=nowhere');

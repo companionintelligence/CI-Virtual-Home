@@ -161,12 +161,14 @@ export class ViewControl implements Disposable {
     this.card.hidden = !open;
     this.opener.hidden = open && this.wide;
     this.opener.setAttribute('aria-expanded', String(open));
-    if (open && !this.wide) this.stage.querySelector<HTMLElement>('.toy-fold')?.focus({ preventScroll: true });
+    if (open && !this.wide) this.focus();
     if (!open && inside) this.opener.focus({ preventScroll: true });
     this.moved();
     this.fit();
     this.views.cover(open && !this.wide);
   }
+  /** Gives the keyboard to what folds it away. */
+  focus(): void { this.stage.querySelector<HTMLElement>('.toy-fold')?.focus({ preventScroll: true }); }
   /** Closes it where it lies over the home. Returns whether it did. */
   close(): boolean { if (this.wide || !this.open) return false; this.fold(false); return true; }
 

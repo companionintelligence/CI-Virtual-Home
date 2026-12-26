@@ -18,6 +18,7 @@ export interface MarkOptions {
   /** What lies over the picture. */ cover: string;
   /** Someone wants to know more about a moment. `place` is where it is now, in pixels, or null when it is out of sight. */ tell(moment: Moment, place: () => [number, number] | null): void;
   /** A place beside the rooms was tapped. */ aside(): void;
+  /** The names are gone, and one of them had the keyboard. */ left(): void;
 }
 
 interface Mark {
@@ -46,6 +47,8 @@ export class Marks implements Disposable {
   private own: ReadonlySet<string> = new Set();
   private forms: ReadonlyMap<string, Form> = new Map();
   private person = '';
+  /** The one the keyboard comes to first, as long as it is on show. */
+  private entry: Mark | null = null;
   /** In front of the others: the one pointed at, or else the one that is being told about, or else the room one came for. */
   private raised: Mark | null = null;
   private held: Mark | null = null;
@@ -129,13 +132,16 @@ export class Marks implements Disposable {
   /** The home, when names on it are of use: a headset has its own. */
   private get open(): OpenHome | null { const { session, views } = this.options, open = session.home?.opened; return open && open.mode !== 'whole' && session.nav.mode === 'orbit' && !views.gathering && !session.immersive ? open : null; }
 
+  /** The start card is up. */
+  private get invited(): boolean { return this.options.parent.dataset.tour === 'ready'; }
+
   private enter(room: string): void { this.options.views.enter(room).catch(console.error); }
 
   /** Goes along with the home and the camera. Which names have room is looked at less often, or with `anew` right away. */
   private follow(anew = false): void {
-    const { open } = this, was = this.root.hasAttribute('data-on');
-    this.root.toggleAttribute('data-on', open !== null);
-    if (!open) return;
+    const { open, root } = this, was = root.hasAttribute('data-on');
+    root.toggleAttribute('data-on', open !== null);
+    if (!open) { if (was && root.contains(document.activeElement)) this.options.left(); return; }
     this.place(open);
     const wait = EVERY - (performance.now() - this.sorted);
     if (anew || !was || wait <= 0) this.sort(open);
@@ -144,7 +150,7 @@ export class Marks implements Disposable {
 
   private place(open: OpenHome): void {
     // Beside the start card only the people are introduced.
-    const { options: { camera, parent, picture: { clientWidth: w, clientHeight: height } } } = this, invited = parent.dataset.tour === 'ready', rooms = new Map(open.rooms().map((r) => [r.room.id, r.at])), kept = keeps(open), p = new Vector3();
+    const { invited, options: { camera, picture: { clientWidth: w, clientHeight: height } } } = this, rooms = new Map(open.rooms().map((r) => [r.room.id, r.at])), kept = keeps(open), p = new Vector3();
     for (const m of this.marks) {
       const { moment, element } = m, room = m.room === null ? undefined : rooms.get(m.room);
       m.at = moment ? this.placeOf(moment, open, room !== undefined, kept) : room && (!invited || m === this.led?.mark) && (open.shown.mode !== 'cut' || this.beside(open, m.room!)) ? room : null;
@@ -154,6 +160,7 @@ export class Marks implements Disposable {
       m.x = (p.x + 1) / 2 * w; m.y = (1 - p.y) / 2 * height;
       element.style.transform = `translate(${m.x.toFixed(1)}px,${m.y.toFixed(1)}px)`;
     }
+    this.order();
   }
   private placeOf({ at, room }: Moment, open: OpenHome, standing: boolean, kept: (at: Vector3) => boolean): Vector3 | null {
     const place = new Vector3(...at), { slice } = open.partAt(place);
@@ -197,10 +204,16 @@ export class Marks implements Disposable {
     this.options.views.light(mark?.room ?? null);
   }
 
-  /** All names are one stop for the keyboard, and the arrow keys go through those on show. */
-  private stop(mark: Mark | null): void { for (const m of this.marks) m.element.tabIndex = m === mark ? 0 : -1; }
+  /** All names are one stop for the keyboard, and the arrow keys go through those on show. Under the start card, which leads to the same people, they are none. */
+  private stop(mark: Mark | null): void { this.entry = mark; this.order(); }
+  private order(): void {
+    const { within, entry } = this, to = this.invited ? null : within.find((m) => m === entry) ?? within[0];
+    for (const m of this.marks) { const at = m === to ? 0 : -1; if (m.element.tabIndex !== at) m.element.tabIndex = at; }
+  }
+  /** Those the keyboard gets to. */
+  private get within(): Mark[] { return this.marks.filter((m) => !m.element.hidden && (m.moment === null || this.person === '' || m.moment.person === this.person)); }
   private key(event: KeyboardEvent): void {
-    const list = this.marks.filter((m) => !m.element.hidden && (m.moment === null || this.person === '' || m.moment.person === this.person)), at = list.findIndex((m) => m.element === event.target), step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];
+    const list = this.within, at = list.findIndex((m) => m.element === event.target), step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];
     const to = event.key === 'Home' ? 0 : event.key === 'End' ? list.length - 1 : step === undefined || at < 0 ? -1 : (at + step + list.length) % list.length;
     if (to < 0) return;
     event.preventDefault(); event.stopPropagation();

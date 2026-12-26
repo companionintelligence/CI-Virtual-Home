@@ -14,7 +14,7 @@ export class PlanCanceled extends Error { constructor() { super('Planning was ca
 /** Plans homes in a worker, one at a time: asking for another one drops what is under way. Where workers are not allowed, all of it is done on the page itself. */
 export class HomePlanner implements Disposable {
   private worker: Worker | null = null;
-  private pending: { reject: (error: Error) => void } | null = null;
+  private pending: { reject: (error: Error) => void; /** Does the job on the page itself. */ here: () => void } | null = null;
   private blocked = false;
 
   /** `sown` hears of the plants while the rest is still being planned, if that is done in the worker. */
@@ -45,27 +45,31 @@ export class HomePlanner implements Disposable {
 
   private open(): Worker | null {
     if (this.worker) return this.worker;
-    try { return (this.worker = new Worker(new URL('./plan.worker.ts', import.meta.url), { type: 'module', name: 'planner' })); } catch { this.blocked = true; return null; }
+    try {
+      const worker = this.worker = new Worker(new URL('./plan.worker.ts', import.meta.url), { type: 'module', name: 'planner' });
+      // What is wrong with a home comes as an answer, so this is a worker that did not load, or not all of it. That may be known before anything is asked of it.
+      worker.onerror = (event) => {
+        event.preventDefault();
+        if (this.worker !== worker) return;
+        const { pending } = this;
+        this.pending = this.worker = null; this.blocked = true;
+        worker.terminate();
+        pending?.here();
+      };
+      return worker;
+    } catch { this.blocked = true; return null; }
   }
 
   private ask<Answer extends PlanAnswer | Unpacked | null>(job: Job, sown?: (sown: Sown) => void): Promise<Answer> {
     const worker = this.blocked ? null : this.open();
     if (!worker) return this.here(job);
     return new Promise((resolve, reject) => {
-      const pending = this.pending = { reject };
+      const pending = this.pending = { reject, here: () => { this.here<Answer>(job).then(resolve, reject); } };
       worker.onmessage = ({ data }: MessageEvent<Answer | { sown: Sown }>) => {
         if (this.pending !== pending) return;
         if (data && 'sown' in data) { sown?.(data.sown); return; }
         this.pending = null;
         resolve(data);
-      };
-      // The worker itself never throws, so this is one that could not be loaded.
-      worker.onerror = (event) => {
-        event.preventDefault();
-        if (this.pending !== pending) return;
-        this.pending = null; this.blocked = true;
-        worker.terminate(); this.worker = null;
-        this.here<Answer>(job).then(resolve, reject);
       };
       worker.postMessage(job);
     });

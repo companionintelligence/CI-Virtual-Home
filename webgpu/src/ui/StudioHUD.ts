@@ -196,6 +196,8 @@ export class StudioHUD implements Disposable {
   setTour(label: string | null): void { this.tourButton.hidden = label === null; this.tourLabel.textContent = label; }
   /** Gives the keyboard to the tour's button. */
   focusTour(): void { this.tourButton.focus({ preventScroll: true }); }
+  /** Gives the keyboard to the button of the rooms, or to what lies over it on a phone. */
+  focusRooms(): void { if (this.toy.open && !this.wide) this.toy.focus(); else this.panels.get('rooms')!.back(); }
 
   say(text: string): void {
     this.hinting = false;
